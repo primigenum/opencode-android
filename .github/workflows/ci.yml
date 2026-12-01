@@ -127,7 +127,12 @@ jobs:
         run: |
           tag="v0.2.${GITHUB_RUN_NUMBER}"
           cp app/build/outputs/apk/sideload/app-sideload.apk opencode-android.apk
-          gh release create "$tag" opencode-android.apk \
-            --title "0.2.${GITHUB_RUN_NUMBER}" \
-            --generate-notes \
-            --latest
+          if gh release view "$tag" > /dev/null 2>&1; then
+            # A re-run of the same workflow keeps the tag: replace the asset instead of failing.
+            gh release upload "$tag" opencode-android.apk --clobber
+          else
+            gh release create "$tag" opencode-android.apk \
+              --title "0.2.${GITHUB_RUN_NUMBER}" \
+              --generate-notes \
+              --latest
+          fi
