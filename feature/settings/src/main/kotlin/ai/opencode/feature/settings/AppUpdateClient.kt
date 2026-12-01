@@ -51,7 +51,8 @@ internal fun expectedVersionCode(tag: String): Long? =
 /**
  * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
  * `cacheDir/updates/`, and hands it to Android's installer through the app's FileProvider.
- * Unauthenticated GitHub calls: only made when the user asks, never polled.
+ * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
+ * polled.
  */
 class AppUpdateClient(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
@@ -268,8 +269,8 @@ class AppUpdateController(
 
     private fun installReady(current: AppUpdateState.Ready) {
         if (!client.canInstallPackages()) {
-            // Android 8+ needs this app allowed to install packages; the user grants it there and
-            // taps Install again.
+            // Android 8+ needs this app allowed to install packages; the resume retry installs
+            // once the user grants it.
             state = try {
                 client.openInstallPermissionSettings()
                 AppUpdateState.Ready(current.apk, permissionNeeded = true)
