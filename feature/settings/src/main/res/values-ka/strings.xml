@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">მიმართეთ კამერა QR კოდისკენ</string>
     <string name="settings_pairing_paste_link">დაწყვილების ბმულის ჩასმა</string>
     <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით OpenCode-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">განახლება</string>
+    <string name="settings_update_checking">განახლებების შემოწმება…</string>
+    <string name="settings_update_up_to_date">თქვენ გაქვთ უახლესი ვერსია.</string>
+    <string name="settings_update_available">ვერსია %1$s ხელმისაწვდომია.</string>
+    <string name="settings_update_downloading">მიმდინარეობს ჩამოტვირთვა… %1$d%%</string>
+    <string name="settings_update_ready">განახლება მზადაა დაყენებისთვის.</string>
+    <string name="settings_update_allow_installs">პარამეტრებში მიეცით OpenCode-ს აპების დაყენების უფლება და შემდეგ სცადეთ ხელახლა.</string>
+    <string name="settings_update_failed">განახლების დასრულება ვერ მოხერხდა.</string>
+    <string name="settings_update_install">დაყენება</string>
 </resources>

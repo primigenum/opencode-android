@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">ক্যামেরা QR কোডের দিকে ধরুন</string>
     <string name="settings_pairing_paste_link">পেয়ারিং লিঙ্ক পেস্ট করুন</string>
     <string name="settings_pairing_computer_hint">কম্পিউটারে OpenCode-এর সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে %1$s চালান।</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">আপডেট</string>
+    <string name="settings_update_checking">আপডেট খোঁজা হচ্ছে…</string>
+    <string name="settings_update_up_to_date">আপনি সর্বশেষ সংস্করণে আছেন।</string>
+    <string name="settings_update_available">সংস্করণ %1$s উপলব্ধ।</string>
+    <string name="settings_update_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
+    <string name="settings_update_ready">আপডেটটি ইনস্টল করার জন্য প্রস্তুত।</string>
+    <string name="settings_update_allow_installs">সেটিংসে OpenCode-কে অ্যাপ ইনস্টল করতে দিন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="settings_update_failed">আপডেটটি সম্পূর্ণ করা যায়নি।</string>
+    <string name="settings_update_install">ইনস্টল করুন</string>
 </resources>

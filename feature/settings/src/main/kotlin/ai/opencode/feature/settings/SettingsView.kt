@@ -13,6 +13,7 @@ import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
+import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -32,22 +33,30 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -77,6 +86,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /** Every Settings store page composables take (pages, not list rows, may hold a store). */
 typealias SettingsStore = StoreOf<SettingsFeature.State, SettingsFeature.Action>
@@ -278,6 +288,7 @@ private fun SettingsRootPage(store: SettingsStore) {
     val hideModels by remember { shared(ExperimentalFeature.hideModels.key).flow }.collectAsState()
     val notificationPermission by store.observe { it.notifications.permission }
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
+    val update = rememberAppUpdateController()
     val push = { page: SettingsPage ->
         returnFocus.opened(page)
         store.send(SettingsFeature.Action.PagePushed(page))
@@ -342,6 +353,86 @@ private fun SettingsRootPage(store: SettingsStore) {
                     push(SettingsPage.Developer)
                 }
             }
+            settingsSection(key = "update") {
+                SettingsRow(
+                    title = stringResource(R.string.settings_update_title),
+                    symbol = "arrow.down.circle.fill",
+                    tint = SettingsTint.Green,
+                    badge = AppVersion.current.version,
+                    onClick = { update.check() },
+                )
+            }
+        }
+    }
+    AppUpdateDialog(update)
+}
+
+/**
+ * The update the row offers: checking, the release's notes, download progress, and Android's
+ * install step. Retry re-checks the release; Cancel stops the job.
+ */
+@Composable
+private fun AppUpdateDialog(controller: AppUpdateController) {
+    val state = controller.state
+    if (state == AppUpdateState.Idle) return
+
+    OpenCodeAlertDialog(
+        onDismissRequest = { controller.dismiss() },
+        title = { Text(stringResource(R.string.settings_update_title)) },
+        text = { AppUpdateBody(state) },
+        confirmButton = {
+            when (state) {
+                is AppUpdateState.Available, is AppUpdateState.Ready ->
+                    TextButton(onClick = { controller.install() }) { Text(stringResource(R.string.settings_update_install)) }
+                is AppUpdateState.Failed ->
+                    TextButton(onClick = { controller.check() }) { Text(stringResource(CoreR.string.common_retry)) }
+                AppUpdateState.Checking, is AppUpdateState.Downloading ->
+                    TextButton(onClick = { controller.dismiss() }) { Text(stringResource(CoreR.string.common_cancel)) }
+                AppUpdateState.UpToDate ->
+                    TextButton(onClick = { controller.dismiss() }) { Text(stringResource(CoreR.string.common_close)) }
+                AppUpdateState.Idle -> Unit
+            }
+        },
+        dismissButton = when (state) {
+            is AppUpdateState.Available, is AppUpdateState.Ready ->
+                ({ TextButton(onClick = { controller.dismiss() }) { Text(stringResource(CoreR.string.common_cancel)) } })
+            is AppUpdateState.Failed ->
+                ({ TextButton(onClick = { controller.dismiss() }) { Text(stringResource(CoreR.string.common_close)) } })
+            else -> null
+        },
+    )
+}
+
+@Composable
+private fun AppUpdateBody(state: AppUpdateState) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        when (state) {
+            AppUpdateState.Checking -> Text(stringResource(R.string.settings_update_checking))
+            AppUpdateState.UpToDate -> Text(stringResource(R.string.settings_update_up_to_date))
+            is AppUpdateState.Available -> {
+                Text(stringResource(R.string.settings_update_available, state.release.version))
+                if (state.release.notes.isNotBlank()) {
+                    Text(
+                        state.release.notes,
+                        style = OpenCodeTextStyles.footnote,
+                        color = OpenCodeTheme.colors.secondaryText,
+                        modifier = Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState()),
+                    )
+                }
+            }
+            is AppUpdateState.Downloading -> {
+                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                Text(stringResource(R.string.settings_update_downloading, (state.progress * 100).roundToInt()))
+            }
+            is AppUpdateState.Ready ->
+                Text(stringResource(if (state.permissionNeeded) R.string.settings_update_allow_installs else R.string.settings_update_ready))
+            is AppUpdateState.Failed -> {
+                Text(stringResource(R.string.settings_update_failed))
+                state.message?.let {
+                    Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
+                }
+            }
+            AppUpdateState.Idle -> Unit
         }
     }
 }

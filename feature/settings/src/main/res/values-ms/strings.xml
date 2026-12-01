@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">Halakan kamera anda ke kod QR</string>
     <string name="settings_pairing_paste_link">Tampal pautan pemasangan</string>
     <string name="settings_pairing_computer_hint">Pada komputer anda, buka Tetapan → Memasangkan dalam OpenCode, atau jalankan %1$s dalam terminal.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Kemas kini</string>
+    <string name="settings_update_checking">Menyemak kemas kini…</string>
+    <string name="settings_update_up_to_date">Anda menggunakan versi terkini.</string>
+    <string name="settings_update_available">Versi %1$s tersedia.</string>
+    <string name="settings_update_downloading">Memuat turun… %1$d%%</string>
+    <string name="settings_update_ready">Kemas kini sedia untuk dipasang.</string>
+    <string name="settings_update_allow_installs">Benarkan OpenCode memasang apl dalam Tetapan, kemudian cuba lagi.</string>
+    <string name="settings_update_failed">Kemas kini tidak dapat diselesaikan.</string>
+    <string name="settings_update_install">Pasang</string>
 </resources>

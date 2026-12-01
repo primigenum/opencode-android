@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Kameranı QR koda yönəldin</string>
     <string name="settings_pairing_paste_link">Cütləşdirmə linkini yapışdır</string>
     <string name="settings_pairing_computer_hint">Kompüterinizdə OpenCode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda %1$s əmrini işlədin.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Yenilə</string>
+    <string name="settings_update_checking">Yeniləmələr yoxlanılır…</string>
+    <string name="settings_update_up_to_date">Ən son versiyadasınız.</string>
+    <string name="settings_update_available">Versiya %1$s mövcuddur.</string>
+    <string name="settings_update_downloading">Endirilir… %1$d%%</string>
+    <string name="settings_update_ready">Yeniləmə quraşdırmağa hazırdır.</string>
+    <string name="settings_update_allow_installs">OpenCode-a Tənzimləmələrdə tətbiq quraşdırmağa icazə verin, sonra yenidən cəhd edin.</string>
+    <string name="settings_update_failed">Yeniləməni tamamlamaq alınmadı.</string>
+    <string name="settings_update_install">Quraşdır</string>
 </resources>

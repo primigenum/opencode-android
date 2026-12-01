@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
     <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az OpenCode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Frissítés</string>
+    <string name="settings_update_checking">Frissítések keresése…</string>
+    <string name="settings_update_up_to_date">A legújabb verzió van telepítve.</string>
+    <string name="settings_update_available">%1$s verzió elérhető.</string>
+    <string name="settings_update_downloading">Letöltés… %1$d%%</string>
+    <string name="settings_update_ready">A frissítés telepítésre kész.</string>
+    <string name="settings_update_allow_installs">Engedélyezze az OpenCode-nak az alkalmazások telepítését a Beállításokban, majd próbálja újra.</string>
+    <string name="settings_update_failed">A frissítést nem sikerült befejezni.</string>
+    <string name="settings_update_install">Telepítés</string>
 </resources>

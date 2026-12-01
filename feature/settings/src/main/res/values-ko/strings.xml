@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">카메라로 QR 코드를 비추세요</string>
     <string name="settings_pairing_paste_link">페어링 링크 붙여넣기</string>
     <string name="settings_pairing_computer_hint">컴퓨터에서 OpenCode의 설정 → 페어링을 열거나 터미널에서 %1$s 명령을 실행하세요.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">업데이트</string>
+    <string name="settings_update_checking">업데이트 확인 중…</string>
+    <string name="settings_update_up_to_date">최신 버전을 사용 중입니다.</string>
+    <string name="settings_update_available">버전 %1$s을(를) 사용할 수 있습니다.</string>
+    <string name="settings_update_downloading">다운로드 중… %1$d%%</string>
+    <string name="settings_update_ready">업데이트를 설치할 준비가 되었습니다.</string>
+    <string name="settings_update_allow_installs">설정에서 OpenCode에 앱 설치를 허용한 다음 다시 시도하세요.</string>
+    <string name="settings_update_failed">업데이트를 마치지 못했습니다.</string>
+    <string name="settings_update_install">설치</string>
 </resources>

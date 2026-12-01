@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Насочи ја камерата кон QR кодот</string>
     <string name="settings_pairing_paste_link">Залепи врска за спарување</string>
     <string name="settings_pairing_computer_hint">На компјутерот, отвори Поставки → Спарување во OpenCode или изврши %1$s во терминал.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Ажурирај</string>
+    <string name="settings_update_checking">Проверка на ажурирања…</string>
+    <string name="settings_update_up_to_date">Ја имате најновата верзија.</string>
+    <string name="settings_update_available">Верзијата %1$s е достапна.</string>
+    <string name="settings_update_downloading">Се презема… %1$d%%</string>
+    <string name="settings_update_ready">Ажурирањето е подготвено за инсталација.</string>
+    <string name="settings_update_allow_installs">Дозволете OpenCode да инсталира апликации во Поставки, потоа обидете се повторно.</string>
+    <string name="settings_update_failed">Ажурирањето не можеше да се заврши.</string>
+    <string name="settings_update_install">Инсталирај</string>
 </resources>

@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Камераа QR код руу чиглүүлнэ үү</string>
     <string name="settings_pairing_paste_link">Хослуулах холбоосыг буулгах</string>
     <string name="settings_pairing_computer_hint">Компьютер дээрээ OpenCode-ийн Тохиргоо → Хослуулах хэсгийг нээх эсвэл терминалд %1$s ажиллуулна уу.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Шинэчлэх</string>
+    <string name="settings_update_checking">Шинэчлэлт шалгаж байна…</string>
+    <string name="settings_update_up_to_date">Танд хамгийн сүүлийн хувилбар байна.</string>
+    <string name="settings_update_available">%1$s хувилбар боломжтой.</string>
+    <string name="settings_update_downloading">Татаж байна… %1$d%%</string>
+    <string name="settings_update_ready">Шинэчлэлт суулгахад бэлэн.</string>
+    <string name="settings_update_allow_installs">Тохиргоонд OpenCode-д апп суулгахыг зөвшөөрөөд дахин оролдоно уу.</string>
+    <string name="settings_update_failed">Шинэчлэлтийг дуусгаж чадсангүй.</string>
+    <string name="settings_update_install">Суулгах</string>
 </resources>

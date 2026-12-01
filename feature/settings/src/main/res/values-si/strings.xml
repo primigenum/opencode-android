@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
     <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
     <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ OpenCode හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">යාවත්කාලීන කරන්න</string>
+    <string name="settings_update_checking">යාවත්කාලීන සොයමින්…</string>
+    <string name="settings_update_up_to_date">ඔබ සතුව නවතම අනුවාදය ඇත.</string>
+    <string name="settings_update_available">අනුවාදය %1$s ලබා ගත හැක.</string>
+    <string name="settings_update_downloading">බාගනිමින්… %1$d%%</string>
+    <string name="settings_update_ready">යාවත්කාලීනය ස්ථාපනයට සූදානම්.</string>
+    <string name="settings_update_allow_installs">සැකසුම් තුළ OpenCode ට යෙදුම් ස්ථාපනය කිරීමට ඉඩ දී නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_update_failed">යාවත්කාලීනය සම්පූර්ණ කළ නොහැකි විය.</string>
+    <string name="settings_update_install">ස්ථාපනය කරන්න</string>
 </resources>

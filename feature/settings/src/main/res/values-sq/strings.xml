@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
     <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
     <string name="settings_pairing_computer_hint">Në kompjuterin tënd, hap Cilësimet → Çiftimi në OpenCode, ose ekzekuto %1$s në një terminal.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Përditëso</string>
+    <string name="settings_update_checking">Po kërkohen përditësime…</string>
+    <string name="settings_update_up_to_date">Keni versionin më të fundit.</string>
+    <string name="settings_update_available">Versioni %1$s është i disponueshëm.</string>
+    <string name="settings_update_downloading">Po shkarkohet… %1$d%%</string>
+    <string name="settings_update_ready">Përditësimi është gati për instalim.</string>
+    <string name="settings_update_allow_installs">Lejo OpenCode të instalojë aplikacione në Cilësimet, pastaj provoni përsëri.</string>
+    <string name="settings_update_failed">Përditësimi nuk mund të përfundonte.</string>
+    <string name="settings_update_install">Instalo</string>
 </resources>

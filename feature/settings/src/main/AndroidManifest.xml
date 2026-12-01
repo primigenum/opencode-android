@@ -7,4 +7,17 @@
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <application>
+        <!-- Settings › Update: hands the downloaded APK in cache/updates to Android's installer. -->
+        <provider
+            android:name="ai.opencode.feature.settings.AppUpdateFileProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/app_update_paths" />
+        </provider>
+    </application>
+
 </manifest>

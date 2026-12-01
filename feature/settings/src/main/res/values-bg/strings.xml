@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Насочете камерата към QR кода</string>
     <string name="settings_pairing_paste_link">Поставяне на връзка за сдвояване</string>
     <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в OpenCode или изпълнете %1$s в терминал.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Актуализация</string>
+    <string name="settings_update_checking">Проверка за актуализации…</string>
+    <string name="settings_update_up_to_date">Използвате най-новата версия.</string>
+    <string name="settings_update_available">Версия %1$s е налична.</string>
+    <string name="settings_update_downloading">Изтегляне… %1$d%%</string>
+    <string name="settings_update_ready">Актуализацията е готова за инсталиране.</string>
+    <string name="settings_update_allow_installs">Разрешете на OpenCode да инсталира приложения в Настройки, след което опитайте отново.</string>
+    <string name="settings_update_failed">Актуализацията не можа да завърши.</string>
+    <string name="settings_update_install">Инсталирай</string>
 </resources>

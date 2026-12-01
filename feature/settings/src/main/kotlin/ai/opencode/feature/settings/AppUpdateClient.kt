@@ -1,0 +1,268 @@
+package ai.opencode.feature.settings
+
+import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.dependency
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.core.content.FileProvider
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.io.File
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+
+/** The release the in-app updater offers: tag `v0.2.N` with `versionCode = 100000 + N`. */
+data class AppUpdateRelease(
+    val tag: String,
+    val version: String,
+    val versionCode: Long,
+    val notes: String,
+    val downloadUrl: String,
+) {
+    fun isNewerThan(installedCode: Long): Boolean = versionCode > installedCode
+}
+
+/**
+ * The tag names the version and the code together: `v0.2.7` is versionCode 100007. Anything else
+ * (a Play tag, a hand-made name) is not something this updater can compare, so it says nothing.
+ */
+internal fun expectedVersionCode(tag: String): Long? =
+    Regex("""^v?0\.2\.(\d+)$""").find(tag)?.groupValues?.get(1)?.toLongOrNull()?.plus(100_000)
+
+/**
+ * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
+ * `cacheDir/updates/`, and hands it to Android's installer through the app's FileProvider.
+ * Unauthenticated GitHub calls: only made when the user asks, never polled.
+ */
+class AppUpdateClient(private val context: Context) {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    /** The latest release this app can install, or null when there is none (yet) for it. */
+    suspend fun latestRelease(): AppUpdateRelease? = withContext(Dispatchers.IO) {
+        val request = Request.Builder()
+            .url("https://api.github.com/repos/primigenum/opencode-android/releases/latest")
+            .header("Accept", "application/vnd.github+json")
+            .header("User-Agent", "opencode-android")
+            .build()
+        http.newCall(request).execute().use { response ->
+            // No release on the fork yet: nothing to offer, not an error.
+            if (response.code == 404) return@withContext null
+            if (!response.isSuccessful) throw IOException("GitHub answered ${response.code}")
+            val release = json.decodeFromString(GitHubRelease.serializer(), response.body.string())
+            val code = expectedVersionCode(release.tagName) ?: return@withContext null
+            val asset = release.assets.firstOrNull { it.name.endsWith(".apk", ignoreCase = true) }
+                ?: return@withContext null
+            AppUpdateRelease(
+                tag = release.tagName,
+                version = release.tagName.removePrefix("v"),
+                versionCode = code,
+                notes = release.body.orEmpty(),
+                downloadUrl = asset.downloadUrl,
+            )
+        }
+    }
+
+    /** Downloads [release]'s APK, replacing any earlier one, and reports `bytesRead / contentLength`. */
+    suspend fun download(release: AppUpdateRelease, onProgress: (Float) -> Unit): File =
+        withContext(Dispatchers.IO) {
+            val directory = File(context.cacheDir, "updates").apply { mkdirs() }
+            directory.listFiles()?.forEach { it.delete() }
+            val apk = File(directory, "opencode-update.apk")
+            try {
+                val request = Request.Builder()
+                    .url(release.downloadUrl)
+                    .header("User-Agent", "opencode-android")
+                    .build()
+                http.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) throw IOException("GitHub answered ${response.code}")
+                    val total = response.body.contentLength()
+                    response.body.byteStream().use { input ->
+                        apk.outputStream().use { output ->
+                            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                            var read = 0L
+                            var reported = -1
+                            while (true) {
+                                val count = input.read(buffer)
+                                if (count < 0) break
+                                output.write(buffer, 0, count)
+                                read += count
+                                // One state write per percent, not per read: the dialog redraws at most 100 times.
+                                if (total > 0) {
+                                    val percent = ((read * 100) / total).toInt().coerceIn(0, 100)
+                                    if (percent != reported) {
+                                        reported = percent
+                                        onProgress(percent / 100f)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (error: Throwable) {
+                apk.delete()
+                throw error
+            }
+            onProgress(1f)
+            apk
+        }
+
+    /** Whether Android lets this app request installs ("install unknown apps"). */
+    fun canInstallPackages(): Boolean = context.packageManager.canRequestPackageInstalls()
+
+    /** Where the user grants this app the install permission Android requires. */
+    fun openInstallPermissionSettings() {
+        val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /** Opens Android's installer on [apk]; the caller checks [canInstallPackages] first. */
+    fun install(apk: File) {
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.updates", apk)
+        val intent = Intent(Intent.ACTION_VIEW)
+            .setDataAndType(uri, "application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+    }
+
+    private companion object {
+        val http: OkHttpClient = OkHttpClient.Builder()
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .build()
+    }
+}
+
+/** The FileProvider declared in this module's manifest for the downloaded APK (`.updates`). */
+class AppUpdateFileProvider : FileProvider()
+
+/** What Settings › Update is doing; [Idle] hides the dialog. */
+sealed interface AppUpdateState {
+    data object Idle : AppUpdateState
+    data object Checking : AppUpdateState
+    data object UpToDate : AppUpdateState
+    data class Available(val release: AppUpdateRelease) : AppUpdateState
+    data class Downloading(val progress: Float) : AppUpdateState
+    data class Ready(val apk: File, val permissionNeeded: Boolean = false) : AppUpdateState
+    data class Failed(val message: String?) : AppUpdateState
+}
+
+/** Drives [AppUpdateClient] for Settings: one dialog, one running job, every error visible. */
+@Stable
+class AppUpdateController(
+    private val client: AppUpdateClient,
+    private val scope: CoroutineScope,
+) {
+    var state by mutableStateOf<AppUpdateState>(AppUpdateState.Idle)
+        private set
+
+    private var job: Job? = null
+
+    fun check() {
+        job?.cancel()
+        state = AppUpdateState.Checking
+        job = scope.launch {
+            val installed = AppVersion.current.build.toLongOrNull() ?: 0L
+            state = try {
+                val release = client.latestRelease()
+                if (release == null || !release.isNewerThan(installed)) AppUpdateState.UpToDate
+                else AppUpdateState.Available(release)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                AppUpdateState.Failed(error.message)
+            }
+        }
+    }
+
+    /** Downloads the offered release, or opens the installer once it's downloaded. */
+    fun install() {
+        when (val current = state) {
+            is AppUpdateState.Available -> download(current.release)
+            is AppUpdateState.Ready -> installReady(current)
+            is AppUpdateState.Failed -> check()
+            else -> Unit
+        }
+    }
+
+    fun dismiss() {
+        job?.cancel()
+        job = null
+        state = AppUpdateState.Idle
+    }
+
+    private fun download(release: AppUpdateRelease) {
+        job?.cancel()
+        state = AppUpdateState.Downloading(0f)
+        job = scope.launch {
+            state = try {
+                val apk = client.download(release) { progress ->
+                    if (isActive) state = AppUpdateState.Downloading(progress)
+                }
+                AppUpdateState.Ready(apk)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                AppUpdateState.Failed(error.message)
+            }
+        }
+    }
+
+    private fun installReady(current: AppUpdateState.Ready) {
+        if (!client.canInstallPackages()) {
+            // Android 8+ needs this app allowed to install packages; the user grants it there and
+            // taps Install again.
+            state = try {
+                client.openInstallPermissionSettings()
+                AppUpdateState.Ready(current.apk, permissionNeeded = true)
+            } catch (error: Exception) {
+                AppUpdateState.Failed(error.message)
+            }
+            return
+        }
+        try {
+            client.install(current.apk)
+            state = AppUpdateState.Idle
+        } catch (error: Exception) {
+            state = AppUpdateState.Failed(error.message)
+        }
+    }
+}
+
+/** Remembers an [AppUpdateController] for Settings' root page. */
+@Composable
+fun rememberAppUpdateController(): AppUpdateController {
+    val scope = rememberCoroutineScope()
+    return remember { AppUpdateController(AppUpdateClient(dependency(AppContext)), scope) }
+}
+
+@Serializable
+private data class GitHubRelease(
+    @SerialName("tag_name") val tagName: String,
+    val body: String? = null,
+    val assets: List<GitHubAsset> = emptyList(),
+)
+
+@Serializable
+private data class GitHubAsset(
+    val name: String,
+    @SerialName("browser_download_url") val downloadUrl: String,
+)

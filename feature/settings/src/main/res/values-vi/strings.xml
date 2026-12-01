@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
     <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenCode, hoặc chạy %1$s trong terminal.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Cập nhật</string>
+    <string name="settings_update_checking">Đang kiểm tra bản cập nhật…</string>
+    <string name="settings_update_up_to_date">Bạn đang dùng phiên bản mới nhất.</string>
+    <string name="settings_update_available">Đã có phiên bản %1$s.</string>
+    <string name="settings_update_downloading">Đang tải xuống… %1$d%%</string>
+    <string name="settings_update_ready">Bản cập nhật đã sẵn sàng để cài đặt.</string>
+    <string name="settings_update_allow_installs">Cho phép OpenCode cài đặt ứng dụng trong Cài đặt, rồi thử lại.</string>
+    <string name="settings_update_failed">Không thể hoàn tất cập nhật.</string>
+    <string name="settings_update_install">Cài đặt</string>
 </resources>

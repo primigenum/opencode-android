@@ -43,6 +43,16 @@ android {
             isDebuggable = false
             isProfileable = true
         }
+        // The release the in-app updater installs: R8 and Baseline Profiles as release, signed with
+        // the stable key in ~/.android/debug.keystore (CI's SIDELOAD_KEYSTORE_BASE64), arm64 only.
+        create("sideload") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".debug"
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            ndk { abiFilters += "arm64-v8a" }
+        }
     }
     buildFeatures {
         buildConfig = true

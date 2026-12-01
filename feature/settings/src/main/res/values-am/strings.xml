@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">ካሜራዎን ወደ QR ኮዱ ያነጣጥሩ</string>
     <string name="settings_pairing_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
     <string name="settings_pairing_computer_hint">በኮምፒውተርዎ ላይ የOpenCode ቅንብሮች → ማጣመር ይክፈቱ፣ ወይም በተርሚናል ውስጥ %1$s ያሂዱ።</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">አዘምን</string>
+    <string name="settings_update_checking">ማሻሻያዎችን በመፈተሽ ላይ…</string>
+    <string name="settings_update_up_to_date">የቅርብ ጊዜውን ስሪት እየተጠቀሙ ነው።</string>
+    <string name="settings_update_available">ስሪት %1$s ይገኛል።</string>
+    <string name="settings_update_downloading">በማውረድ ላይ… %1$d%%</string>
+    <string name="settings_update_ready">ማሻሻያው ለመጫን ተዘጋጅቷል።</string>
+    <string name="settings_update_allow_installs">OpenCode በቅንብሮች ውስጥ አፕሊኬሽኖችን እንዲጭን ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="settings_update_failed">ማሻሻያውን ማጠናቀቅ አልተቻለም።</string>
+    <string name="settings_update_install">ጫን</string>
 </resources>

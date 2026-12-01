@@ -217,4 +217,15 @@
     <string name="settings_pairing_point_camera">Pavērs kameru pret QR kodu</string>
     <string name="settings_pairing_paste_link">Ielīmēt savienošanas saiti</string>
     <string name="settings_pairing_computer_hint">Datorā atver OpenCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Atjaunināt</string>
+    <string name="settings_update_checking">Notiek atjauninājumu pārbaude…</string>
+    <string name="settings_update_up_to_date">Jums ir jaunākā versija.</string>
+    <string name="settings_update_available">Versija %1$s ir pieejama.</string>
+    <string name="settings_update_downloading">Lejupielāde… %1$d%%</string>
+    <string name="settings_update_ready">Atjauninājums ir gatavs instalēšanai.</string>
+    <string name="settings_update_allow_installs">Iestatījumos atļaujiet OpenCode instalēt lietotnes, pēc tam mēģiniet vēlreiz.</string>
+    <string name="settings_update_failed">Atjauninājumu neizdevās pabeigt.</string>
+    <string name="settings_update_install">Instalēt</string>
 </resources>

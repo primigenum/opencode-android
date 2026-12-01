@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Richt je camera op de QR-code</string>
     <string name="settings_pairing_paste_link">Koppellink plakken</string>
     <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in OpenCode, of voer %1$s uit in een terminal.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Bijwerken</string>
+    <string name="settings_update_checking">Zoeken naar updates…</string>
+    <string name="settings_update_up_to_date">Je hebt de nieuwste versie.</string>
+    <string name="settings_update_available">Versie %1$s is beschikbaar.</string>
+    <string name="settings_update_downloading">Downloaden… %1$d%%</string>
+    <string name="settings_update_ready">De update is klaar om te installeren.</string>
+    <string name="settings_update_allow_installs">Sta OpenCode toe apps te installeren in Instellingen en probeer het opnieuw.</string>
+    <string name="settings_update_failed">De update kon niet worden voltooid.</string>
+    <string name="settings_update_install">Installeren</string>
 </resources>

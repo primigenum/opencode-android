@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
     <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">དུས་མཐུན།</string>
+    <string name="settings_update_checking">དུས་མཐུན་ཞིབ་བཤེར་བྱེད་བཞིན་པ…</string>
+    <string name="settings_update_up_to_date">ཁྱེད་ཀྱིས་ཐོན་རིམ་གསར་ཤོས་བཀོལ་བཞིན་པ་རེད།</string>
+    <string name="settings_update_available">ཐོན་རིམ་ %1$s འཐོབ་ཡོད།</string>
+    <string name="settings_update_downloading">ཕབ་ལེན་བྱེད་བཞིན་པ… %1$d%%</string>
+    <string name="settings_update_ready">དུས་མཐུན་བཟོ་བ་སྒྲིག་འཇུག་བྱེད་པར་གྲ་སྒྲིག་ཡོད།</string>
+    <string name="settings_update_allow_installs">སྒྲིག་སྟངས་ནང་ OpenCode ལ་ཨེཔ་སྒྲིག་འཇུག་བྱེད་པའི་ཆོག་མཆན་སྤྲོད་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="settings_update_failed">དུས་མཐུན་བཟོ་བ་མཇུག་སྒྲིལ་མ་ཐུབ།</string>
+    <string name="settings_update_install">སྒྲིག་འཇུག</string>
 </resources>

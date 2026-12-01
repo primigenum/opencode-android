@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Kameranızı QR koduna doğrultun</string>
     <string name="settings_pairing_paste_link">Eşleştirme bağlantısını yapıştır</string>
     <string name="settings_pairing_computer_hint">Bilgisayarınızda OpenCode\'un Ayarlar → Eşleştirme bölümünü açın veya terminalde %1$s komutunu çalıştırın.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Güncelle</string>
+    <string name="settings_update_checking">Güncellemeler denetleniyor…</string>
+    <string name="settings_update_up_to_date">En son sürümü kullanıyorsunuz.</string>
+    <string name="settings_update_available">%1$s sürümü kullanılabilir.</string>
+    <string name="settings_update_downloading">İndiriliyor… %1$d%%</string>
+    <string name="settings_update_ready">Güncelleme yüklemeye hazır.</string>
+    <string name="settings_update_allow_installs">Ayarlar’da OpenCode’un uygulama yüklemesine izin verin, sonra tekrar deneyin.</string>
+    <string name="settings_update_failed">Güncelleme tamamlanamadı.</string>
+    <string name="settings_update_install">Yükle</string>
 </resources>

@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Vend myndatólinum móti QR-kotuni</string>
     <string name="settings_pairing_paste_link">Set paringarleinkju inn</string>
     <string name="settings_pairing_computer_hint">Opna innstillingarnar í OpenCode → Paring á telduni, ella koyr %1$s í eini farstøð.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Dagfør</string>
+    <string name="settings_update_checking">Leitar eftir dagføringum…</string>
+    <string name="settings_update_up_to_date">Tú hevur nýggju útgávuna.</string>
+    <string name="settings_update_available">Útgáva %1$s er tøk.</string>
+    <string name="settings_update_downloading">Heilar niður… %1$d%%</string>
+    <string name="settings_update_ready">Dagføringin er klár at seta í gongd.</string>
+    <string name="settings_update_allow_installs">Loyv OpenCode at seta appir í Innstillingum, og royn so aftur.</string>
+    <string name="settings_update_failed">Dagføringin kundi ikki gerast liðug.</string>
+    <string name="settings_update_install">Set í gongd</string>
 </resources>

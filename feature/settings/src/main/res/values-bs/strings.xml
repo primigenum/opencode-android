@@ -217,4 +217,15 @@
     <string name="settings_pairing_point_camera">Usmjeri kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi link za uparivanje</string>
     <string name="settings_pairing_computer_hint">Na računaru otvori Postavke → Uparivanje u aplikaciji OpenCode ili pokreni %1$s u terminalu.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Ažuriranje</string>
+    <string name="settings_update_checking">Provjeravanje ažuriranja…</string>
+    <string name="settings_update_up_to_date">Koristite najnoviju verziju.</string>
+    <string name="settings_update_available">Verzija %1$s je dostupna.</string>
+    <string name="settings_update_downloading">Preuzimanje… %1$d%%</string>
+    <string name="settings_update_ready">Ažuriranje je spremno za instalaciju.</string>
+    <string name="settings_update_allow_installs">Dozvolite OpenCode-u instaliranje aplikacija u Postavkama, pa pokušajte ponovo.</string>
+    <string name="settings_update_failed">Ažuriranje nije dovršeno.</string>
+    <string name="settings_update_install">Instaliraj</string>
 </resources>

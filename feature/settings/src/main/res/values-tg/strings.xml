@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Камераро ба рамзи QR равона кунед</string>
     <string name="settings_pairing_paste_link">Истиноди ҷуфткуниро часбонед</string>
     <string name="settings_pairing_computer_hint">Дар компютер Танзимотҳо → Ҷуфткунӣ-и OpenCode-ро кушоед ё %1$s-ро дар терминал иҷро кунед.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Навсозӣ</string>
+    <string name="settings_update_checking">Санҷиши навсозиҳо…</string>
+    <string name="settings_update_up_to_date">Шумо нусхаи охирин доред.</string>
+    <string name="settings_update_available">Нусхаи %1$s дастрас аст.</string>
+    <string name="settings_update_downloading">Боргирӣ… %1$d%%</string>
+    <string name="settings_update_ready">Навсозӣ барои насб омода аст.</string>
+    <string name="settings_update_allow_installs">Дар Танзимот ба OpenCode иҷозат диҳед, ки барномаҳоро насб кунад, ва сипас бори дигар кӯшиш кунед.</string>
+    <string name="settings_update_failed">Навсозиро анҷом додан муяссар нашуд.</string>
+    <string name="settings_update_install">Насб</string>
 </resources>

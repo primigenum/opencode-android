@@ -217,4 +217,15 @@
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
     <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenCode sau rulează %1$s într-un terminal.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Actualizează</string>
+    <string name="settings_update_checking">Se caută actualizări…</string>
+    <string name="settings_update_up_to_date">Aveți cea mai recentă versiune.</string>
+    <string name="settings_update_available">Versiunea %1$s este disponibilă.</string>
+    <string name="settings_update_downloading">Se descarcă… %1$d%%</string>
+    <string name="settings_update_ready">Actualizarea este gata de instalare.</string>
+    <string name="settings_update_allow_installs">Permiteți OpenCode să instaleze aplicații în Setări, apoi încercați din nou.</string>
+    <string name="settings_update_failed">Actualizarea nu a putut fi finalizată.</string>
+    <string name="settings_update_install">Instalează</string>
 </resources>

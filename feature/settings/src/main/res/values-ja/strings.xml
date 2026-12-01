@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
     <string name="settings_pairing_computer_hint">コンピューターでOpenCodeの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">アップデート</string>
+    <string name="settings_update_checking">アップデートを確認しています…</string>
+    <string name="settings_update_up_to_date">最新バージョンです。</string>
+    <string name="settings_update_available">バージョン %1$s を利用できます。</string>
+    <string name="settings_update_downloading">ダウンロード中… %1$d%%</string>
+    <string name="settings_update_ready">アップデートをインストールする準備ができました。</string>
+    <string name="settings_update_allow_installs">設定でOpenCodeにアプリのインストールを許可してから、もう一度お試しください。</string>
+    <string name="settings_update_failed">アップデートを完了できませんでした。</string>
+    <string name="settings_update_install">インストール</string>
 </resources>

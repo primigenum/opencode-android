@@ -39,9 +39,10 @@ Report the tag, the workflow run and the Play version code.
 
 ## What a push to dev does
 
-Runs `scripts/check.sh` and publishes the debug APK (`ai.opencode.mobilecode.debug`, installs
-beside the Play build) as the rolling `dev-latest` GitHub pre-release for sideloading. Nothing
-goes to Play.
+Runs `scripts/check.sh`, then publishes the signed `sideload` build
+(`ai.opencode.mobilecode.debug`, installs beside the Play build) as release `v0.2.<run>`: R8, arm64
+only, `versionCode` `100000 + <run>`. The app's **Settings › Update** reads `releases/latest` and
+installs it. Nothing goes to Play.
 
 ## Versions
 

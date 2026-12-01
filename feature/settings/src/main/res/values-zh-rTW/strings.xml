@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
     <string name="settings_pairing_computer_hint">在電腦上開啟 OpenCode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">更新</string>
+    <string name="settings_update_checking">正在檢查更新…</string>
+    <string name="settings_update_up_to_date">你已是最新版本。</string>
+    <string name="settings_update_available">版本 %1$s 可用。</string>
+    <string name="settings_update_downloading">正在下載… %1$d%%</string>
+    <string name="settings_update_ready">更新已準備好安裝。</string>
+    <string name="settings_update_allow_installs">在設定中允許 OpenCode 安裝應用程式，然後再試一次。</string>
+    <string name="settings_update_failed">無法完成更新。</string>
+    <string name="settings_update_install">安裝</string>
 </resources>

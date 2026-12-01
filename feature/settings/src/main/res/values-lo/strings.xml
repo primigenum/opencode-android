@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
     <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ OpenCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">ອັບເດດ</string>
+    <string name="settings_update_checking">ກຳລັງກວດຫາການອັບເດດ…</string>
+    <string name="settings_update_up_to_date">ທ່ານໃຊ້ເວີຊັນຫຼ້າສຸດແລ້ວ.</string>
+    <string name="settings_update_available">ມີເວີຊັນ %1$s ແລ້ວ.</string>
+    <string name="settings_update_downloading">ກຳລັງດາວໂຫຼດ… %1$d%%</string>
+    <string name="settings_update_ready">ການອັບເດດພ້ອມຕິດຕັ້ງແລ້ວ.</string>
+    <string name="settings_update_allow_installs">ອະນຸຍາດໃຫ້ OpenCode ຕິດຕັ້ງແອັບໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_update_failed">ບໍ່ສາມາດອັບເດດໃຫ້ສຳເລັດໄດ້.</string>
+    <string name="settings_update_install">ຕິດຕັ້ງ</string>
 </resources>

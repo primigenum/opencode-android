@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Rikta kameran mot QR-koden</string>
     <string name="settings_pairing_paste_link">Klistra in parkopplingslänk</string>
     <string name="settings_pairing_computer_hint">Öppna Inställningar → Parkoppling i OpenCode på datorn, eller kör %1$s i en terminal.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Uppdatera</string>
+    <string name="settings_update_checking">Söker efter uppdateringar…</string>
+    <string name="settings_update_up_to_date">Du har den senaste versionen.</string>
+    <string name="settings_update_available">Version %1$s är tillgänglig.</string>
+    <string name="settings_update_downloading">Laddar ned… %1$d%%</string>
+    <string name="settings_update_ready">Uppdateringen är klar att installeras.</string>
+    <string name="settings_update_allow_installs">Tillåt OpenCode att installera appar i Inställningar och försök igen.</string>
+    <string name="settings_update_failed">Uppdateringen kunde inte slutföras.</string>
+    <string name="settings_update_install">Installera</string>
 </resources>

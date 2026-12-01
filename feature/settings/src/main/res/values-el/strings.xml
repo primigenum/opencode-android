@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
     <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση του OpenCode ή εκτελέστε %1$s σε ένα τερματικό.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Ενημέρωση</string>
+    <string name="settings_update_checking">Έλεγχος για ενημερώσεις…</string>
+    <string name="settings_update_up_to_date">Έχετε την πιο πρόσφατη έκδοση.</string>
+    <string name="settings_update_available">Η έκδοση %1$s είναι διαθέσιμη.</string>
+    <string name="settings_update_downloading">Γίνεται λήψη… %1$d%%</string>
+    <string name="settings_update_ready">Η ενημέρωση είναι έτοιμη για εγκατάσταση.</string>
+    <string name="settings_update_allow_installs">Επιτρέψτε στο OpenCode να εγκαθιστά εφαρμογές στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
+    <string name="settings_update_failed">Δεν ήταν δυνατή η ολοκλήρωση της ενημέρωσης.</string>
+    <string name="settings_update_install">Εγκατάσταση</string>
 </resources>

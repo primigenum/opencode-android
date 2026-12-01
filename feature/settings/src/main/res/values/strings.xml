@@ -162,6 +162,16 @@
     <string name="settings_app_version">Version %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Version %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Update</string>
+    <string name="settings_update_checking">Checking for Updates…</string>
+    <string name="settings_update_up_to_date">You’re on the latest version.</string>
+    <string name="settings_update_available">Version %1$s is available.</string>
+    <string name="settings_update_downloading">Downloading… %1$d%%</string>
+    <string name="settings_update_ready">The update is ready to install.</string>
+    <string name="settings_update_allow_installs">Allow OpenCode to install apps in Settings, then try again.</string>
+    <string name="settings_update_failed">Couldn’t finish the update.</string>
+    <string name="settings_update_install">Install</string>
 
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Show the server</string>

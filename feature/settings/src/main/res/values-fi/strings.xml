@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
     <string name="settings_pairing_computer_hint">Avaa tietokoneella OpenCode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Päivitä</string>
+    <string name="settings_update_checking">Etsitään päivityksiä…</string>
+    <string name="settings_update_up_to_date">Käytössäsi on uusin versio.</string>
+    <string name="settings_update_available">Versio %1$s on saatavilla.</string>
+    <string name="settings_update_downloading">Ladataan… %1$d%%</string>
+    <string name="settings_update_ready">Päivitys on valmis asennettavaksi.</string>
+    <string name="settings_update_allow_installs">Salli OpenCoden asentaa sovelluksia Asetuksissa ja yritä uudelleen.</string>
+    <string name="settings_update_failed">Päivitystä ei voitu viimeistellä.</string>
+    <string name="settings_update_install">Asenna</string>
 </resources>

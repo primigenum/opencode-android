@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
     <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í OpenCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Uppfæra</string>
+    <string name="settings_update_checking">Leita að uppfærslum…</string>
+    <string name="settings_update_up_to_date">Þú ert með nýjustu útgáfuna.</string>
+    <string name="settings_update_available">Útgáfa %1$s er í boði.</string>
+    <string name="settings_update_downloading">Sæki… %1$d%%</string>
+    <string name="settings_update_ready">Uppfærslan er tilbúin til uppsetningar.</string>
+    <string name="settings_update_allow_installs">Leyfðu OpenCode að setja upp forrit í Stillingum og reyndu aftur.</string>
+    <string name="settings_update_failed">Ekki tókst að klára uppfærsluna.</string>
+    <string name="settings_update_install">Setja upp</string>
 </resources>

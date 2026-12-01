@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
     <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
     <string name="settings_pairing_computer_hint">Համակարգչում բացեք OpenCode-ի Կարգավորումներ → Զուգակցում բաժինը կամ տերմինալում գործարկեք %1$s։</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Թարմացնել</string>
+    <string name="settings_update_checking">Թարմացումների ստուգում…</string>
+    <string name="settings_update_up_to_date">Դուք ունեք վերջին տարբերակը։</string>
+    <string name="settings_update_available">Տարբերակ %1$s-ը հասանելի է։</string>
+    <string name="settings_update_downloading">Ներբեռնում… %1$d%%</string>
+    <string name="settings_update_ready">Թարմացումը պատրաստ է տեղադրման։</string>
+    <string name="settings_update_allow_installs">Կարգավորումներում թույլ տվեք OpenCode-ին տեղադրել հավելվածներ, ապա փորձեք կրկին։</string>
+    <string name="settings_update_failed">Չհաջողվեց ավարտել թարմացումը։</string>
+    <string name="settings_update_install">Տեղադրել</string>
 </resources>

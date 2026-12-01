@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">តម្រង់កាមេរ៉ាទៅកូដ QR</string>
     <string name="settings_pairing_paste_link">បិទភ្ជាប់តំណផ្គូផ្គង</string>
     <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័រ បើកការកំណត់ → កំពុងផ្គូផ្គង របស់ OpenCode ឬដំណើរការ %1$s ក្នុងស្ថានីយ។</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">ធ្វើបច្ចុប្បន្នភាព</string>
+    <string name="settings_update_checking">កំពុងពិនិត្យរកបច្ចុប្បន្នភាព…</string>
+    <string name="settings_update_up_to_date">អ្នកកំពុងប្រើកំណែចុងក្រោយបំផុត។</string>
+    <string name="settings_update_available">កំណែ %1$s មាន។</string>
+    <string name="settings_update_downloading">កំពុងទាញយក… %1$d%%</string>
+    <string name="settings_update_ready">បច្ចុប្បន្នភាពរួចរាល់សម្រាប់ដំឡើង។</string>
+    <string name="settings_update_allow_installs">អនុញ្ញាតឱ្យ OpenCode ដំឡើងកម្មវិធីក្នុងការកំណត់ បន្ទាប់មកព្យាយាមម្តងទៀត។</string>
+    <string name="settings_update_failed">មិនអាចបញ្ចប់បច្ចុប្បន្នភាពបានទេ។</string>
+    <string name="settings_update_install">ដំឡើង</string>
 </resources>

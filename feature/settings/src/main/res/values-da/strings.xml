@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Ret kameraet mod QR-koden</string>
     <string name="settings_pairing_paste_link">Indsæt parringslink</string>
     <string name="settings_pairing_computer_hint">Åbn Indstillinger → Parring i OpenCode på din computer, eller kør %1$s i en terminal.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Opdater</string>
+    <string name="settings_update_checking">Søger efter opdateringer…</string>
+    <string name="settings_update_up_to_date">Du har den nyeste version.</string>
+    <string name="settings_update_available">Version %1$s er tilgængelig.</string>
+    <string name="settings_update_downloading">Downloader… %1$d%%</string>
+    <string name="settings_update_ready">Opdateringen er klar til installation.</string>
+    <string name="settings_update_allow_installs">Tillad, at OpenCode installerer apps i Indstillinger, og prøv igen.</string>
+    <string name="settings_update_failed">Opdateringen kunne ikke fuldføres.</string>
+    <string name="settings_update_install">Installer</string>
 </resources>

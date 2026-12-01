@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Kamerany QR koduna gönükdiriň</string>
     <string name="settings_pairing_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
     <string name="settings_pairing_computer_hint">Kompýuteriňizde OpenCode programmasynyň Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda %1$s işlediň.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Täzele</string>
+    <string name="settings_update_checking">Täzelikler barlanýar…</string>
+    <string name="settings_update_up_to_date">Sizde iň täze wersiýa bar.</string>
+    <string name="settings_update_available">Wersiýa %1$s elýeterli.</string>
+    <string name="settings_update_downloading">Ýüklenýär… %1$d%%</string>
+    <string name="settings_update_ready">Täzelik gurmaga taýýar.</string>
+    <string name="settings_update_allow_installs">Sazlamalarda OpenCode-a programmalary gurmaga rugsat beriň, soňra gaýtadan synanyşyň.</string>
+    <string name="settings_update_failed">Täzeligi tamamlamak başartmady.</string>
+    <string name="settings_update_install">Guruň</string>
 </resources>

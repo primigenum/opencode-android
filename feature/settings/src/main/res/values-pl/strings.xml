@@ -220,4 +220,15 @@
     <string name="settings_pairing_point_camera">Skieruj aparat na kod QR</string>
     <string name="settings_pairing_paste_link">Wklej link parowania</string>
     <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia → Parowanie w OpenCode lub uruchom %1$s w terminalu.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Aktualizuj</string>
+    <string name="settings_update_checking">Sprawdzanie aktualizacji…</string>
+    <string name="settings_update_up_to_date">Masz najnowszą wersję.</string>
+    <string name="settings_update_available">Wersja %1$s jest dostępna.</string>
+    <string name="settings_update_downloading">Pobieranie… %1$d%%</string>
+    <string name="settings_update_ready">Aktualizacja jest gotowa do instalacji.</string>
+    <string name="settings_update_allow_installs">Zezwól OpenCode na instalowanie aplikacji w Ustawieniach, a następnie spróbuj ponownie.</string>
+    <string name="settings_update_failed">Nie udało się dokończyć aktualizacji.</string>
+    <string name="settings_update_install">Zainstaluj</string>
 </resources>

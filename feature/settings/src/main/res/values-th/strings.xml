@@ -211,4 +211,15 @@
     <string name="settings_pairing_point_camera">หันกล้องไปที่รหัส QR</string>
     <string name="settings_pairing_paste_link">วางลิงก์จับคู่</string>
     <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน OpenCode หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">อัปเดต</string>
+    <string name="settings_update_checking">กำลังตรวจหาการอัปเดต…</string>
+    <string name="settings_update_up_to_date">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
+    <string name="settings_update_available">มีเวอร์ชัน %1$s ให้ใช้</string>
+    <string name="settings_update_downloading">กำลังดาวน์โหลด… %1$d%%</string>
+    <string name="settings_update_ready">การอัปเดตพร้อมติดตั้ง</string>
+    <string name="settings_update_allow_installs">อนุญาตให้ OpenCode ติดตั้งแอปในการตั้งค่า แล้วลองอีกครั้ง</string>
+    <string name="settings_update_failed">ไม่สามารถอัปเดตให้เสร็จได้</string>
+    <string name="settings_update_install">ติดตั้ง</string>
 </resources>

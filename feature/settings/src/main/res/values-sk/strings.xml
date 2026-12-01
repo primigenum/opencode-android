@@ -220,4 +220,15 @@
     <string name="settings_pairing_point_camera">Namierte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Prilepiť odkaz na párovanie</string>
     <string name="settings_pairing_computer_hint">Na počítači otvorte v OpenCode Nastavenia → Párovanie alebo spustite %1$s v termináli.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Aktualizovať</string>
+    <string name="settings_update_checking">Kontrola aktualizácií…</string>
+    <string name="settings_update_up_to_date">Máte najnovšiu verziu.</string>
+    <string name="settings_update_available">Verzia %1$s je dostupná.</string>
+    <string name="settings_update_downloading">Sťahovanie… %1$d%%</string>
+    <string name="settings_update_ready">Aktualizácia je pripravená na inštaláciu.</string>
+    <string name="settings_update_allow_installs">Povoľte OpenCode inštalovať aplikácie v Nastaveniach a skúste to znova.</string>
+    <string name="settings_update_failed">Aktualizáciu sa nepodarilo dokončiť.</string>
+    <string name="settings_update_install">Nainštalovať</string>
 </resources>

@@ -220,4 +220,15 @@
     <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
     <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
     <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite OpenCode nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Atnaujinti</string>
+    <string name="settings_update_checking">Tikrinami naujinimai…</string>
+    <string name="settings_update_up_to_date">Turite naujausią versiją.</string>
+    <string name="settings_update_available">Versija %1$s prieinama.</string>
+    <string name="settings_update_downloading">Atsiunčiama… %1$d%%</string>
+    <string name="settings_update_ready">Naujinys paruoštas įdiegti.</string>
+    <string name="settings_update_allow_installs">Nustatymuose leiskite OpenCode diegti programas, tada bandykite dar kartą.</string>
+    <string name="settings_update_failed">Naujinio užbaigti nepavyko.</string>
+    <string name="settings_update_install">Įdiegti</string>
 </resources>

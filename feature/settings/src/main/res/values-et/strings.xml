@@ -214,4 +214,15 @@
     <string name="settings_pairing_point_camera">Suuna kaamera QR-koodile</string>
     <string name="settings_pairing_paste_link">Kleebi sidumislink</string>
     <string name="settings_pairing_computer_hint">Ava arvutis OpenCode’i Seaded → Sidumine või käivita terminalis %1$s.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Uuenda</string>
+    <string name="settings_update_checking">Värskenduste otsimine…</string>
+    <string name="settings_update_up_to_date">Teil on uusim versioon.</string>
+    <string name="settings_update_available">Versioon %1$s on saadaval.</string>
+    <string name="settings_update_downloading">Allalaadimine… %1$d%%</string>
+    <string name="settings_update_ready">Värskendus on installimiseks valmis.</string>
+    <string name="settings_update_allow_installs">Lubage OpenCode’il seadetes rakendusi installida ja proovige uuesti.</string>
+    <string name="settings_update_failed">Värskendust ei õnnestunud lõpetada.</string>
+    <string name="settings_update_install">Installi</string>
 </resources>

@@ -220,4 +220,15 @@
     <string name="settings_pairing_point_camera">Наведіть камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставити посилання для сполучення</string>
     <string name="settings_pairing_computer_hint">На комп’ютері відкрийте в OpenCode Налаштування → Сполучення або виконайте %1$s у терміналі.</string>
+
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Оновити</string>
+    <string name="settings_update_checking">Перевірка оновлень…</string>
+    <string name="settings_update_up_to_date">У вас найновіша версія.</string>
+    <string name="settings_update_available">Доступна версія %1$s.</string>
+    <string name="settings_update_downloading">Завантаження… %1$d%%</string>
+    <string name="settings_update_ready">Оновлення готове до встановлення.</string>
+    <string name="settings_update_allow_installs">Дозвольте OpenCode встановлювати програми в Налаштуваннях, потім спробуйте ще раз.</string>
+    <string name="settings_update_failed">Не вдалося завершити оновлення.</string>
+    <string name="settings_update_install">Встановити</string>
 </resources>
