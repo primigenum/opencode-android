@@ -22,10 +22,24 @@ class AppUpdateTests {
         assertNull(expectedVersionCode(""))
     }
 
+    @Test fun tagsThatDoNotFitThePatternAreIgnored() {
+        assertNull(expectedVersionCode("v0.2.99999999999999999999"))
+        assertNull(expectedVersionCode("v0.2.-1"))
+        assertNull(expectedVersionCode("v0.2.7.1"))
+        assertNull(expectedVersionCode("V0.2.7"))
+        assertNull(expectedVersionCode("v0.2.7 "))
+    }
+
     @Test fun onlyNewerReleasesAreOffered() {
         val release = AppUpdateRelease("v0.2.7", "0.2.7", 100_007L, "", "https://example.invalid/app.apk")
         assertEquals(true, release.isNewerThan(100_006L))
         assertEquals(false, release.isNewerThan(100_007L))
         assertEquals(false, release.isNewerThan(100_008L))
+        assertEquals(false, release.isNewerThan(Long.MAX_VALUE))
+    }
+
+    @Test fun aZeroInstalledCodeStillGetsTheRelease() {
+        val release = AppUpdateRelease("v0.2.7", "0.2.7", 100_007L, "", "https://example.invalid/app.apk")
+        assertEquals(true, release.isNewerThan(0L))
     }
 }

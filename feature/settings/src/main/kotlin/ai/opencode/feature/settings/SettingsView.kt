@@ -60,6 +60,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
@@ -83,6 +84,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
@@ -363,6 +367,26 @@ private fun SettingsRootPage(store: SettingsStore) {
                 )
             }
         }
+    }
+    AppUpdateDialog(update)
+}
+
+/**
+ * The app window's side of the updater: checks once per process as the app opens, downloads and
+ * installs a newer release on its own, and resumes a waiting install when the user comes back from
+ * granting Android's install permission. Settings › Update reads the same releases on demand.
+ */
+@Composable
+fun AppAutoUpdateLaunchEffect() {
+    val update = rememberAppUpdateController()
+    LaunchedEffect(Unit) { update.checkAutomaticallyOnLaunch() }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) update.retryPendingInstallOnResume()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
     }
     AppUpdateDialog(update)
 }

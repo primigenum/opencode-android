@@ -82,8 +82,6 @@ jobs:
     concurrency:
       group: publish-sideload
     env:
-      OC_VERSION_CODE: ${{ github.run_number + 100000 }}
-      OC_VERSION_NAME: 0.2.${{ github.run_number }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
@@ -119,6 +117,11 @@ jobs:
 
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
+
+      - name: Stamp the sideload version
+        run: |
+          echo "OC_VERSION_CODE=$((100000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "OC_VERSION_NAME=0.2.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
 
       - name: Build the signed sideload APK
         run: ./gradlew :app:assembleSideload

@@ -209,19 +209,59 @@ class AppUpdateController(
         state = AppUpdateState.Idle
     }
 
+    /**
+     * Runs once per process, as the app opens: a newer release downloads and hands itself to the
+     * installer without a tap, and with nothing to install (or no network) nothing is shown.
+     */
+    fun checkAutomaticallyOnLaunch() {
+        if (checkedOnLaunch) return
+        checkedOnLaunch = true
+        job?.cancel()
+        job = scope.launch {
+            val installed = AppVersion.current.build.toLongOrNull() ?: 0L
+            val release = try {
+                client.latestRelease()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
+            if (release == null || !release.isNewerThan(installed)) {
+                state = AppUpdateState.Idle
+                return@launch
+            }
+            startDownload(release)
+        }
+    }
+
+    /**
+     * Back from Android's install-permission screen: when the user has just allowed this app to
+     * install packages, the waiting APK goes to the installer without another tap.
+     */
+    fun retryPendingInstallOnResume() {
+        val current = state as? AppUpdateState.Ready ?: return
+        if (!current.permissionNeeded || !client.canInstallPackages()) return
+        installReady(current)
+    }
+
     private fun download(release: AppUpdateRelease) {
         job?.cancel()
+        startDownload(release)
+    }
+
+    /** The download installs the APK as soon as it lands. */
+    private fun startDownload(release: AppUpdateRelease) {
         state = AppUpdateState.Downloading(0f)
         job = scope.launch {
-            state = try {
+            try {
                 val apk = client.download(release) { progress ->
                     if (isActive) state = AppUpdateState.Downloading(progress)
                 }
-                AppUpdateState.Ready(apk)
+                installReady(AppUpdateState.Ready(apk))
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                AppUpdateState.Failed(error.message)
+                state = AppUpdateState.Failed(error.message)
             }
         }
     }
@@ -244,6 +284,11 @@ class AppUpdateController(
         } catch (error: Exception) {
             state = AppUpdateState.Failed(error.message)
         }
+    }
+
+    private companion object {
+        /** One launch check per process: a configuration change doesn't re-check. */
+        private var checkedOnLaunch = false
     }
 }
 
