@@ -13,7 +13,6 @@ import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.roundToInt
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * The shell glyph's physics (R1 Glide), fed as the app feeds it: a byte rate becomes Poisson
@@ -241,18 +240,18 @@ class ShellGlyphTests {
 
     @Test fun theProbeSlowsOnlyOnceEveryShellSitsUnchanged() {
         val meter = ShellOutputMeter()
-        assertEquals("Never read: read it now", 1.seconds, meter.probeInterval(listOf("sh_a"), now = 0.0))
+        assertEquals("Never read: read it now", ShellOutputMeter.probeInterval, meter.probeInterval(listOf("sh_a"), now = 0.0))
         meter.record("sh_a", size = 100, now = 0.0)
-        meter.record("sh_a", size = 100, now = 29.0)
-        assertEquals(1.seconds, meter.probeInterval(listOf("sh_a"), now = 29.5))
-        meter.record("sh_a", size = 100, now = 30.0)
-        assertEquals(ShellOutputMeter.idleProbeInterval, meter.probeInterval(listOf("sh_a"), now = 30.0))
+        meter.record("sh_a", size = 100, now = 14.0)
+        assertEquals(ShellOutputMeter.probeInterval, meter.probeInterval(listOf("sh_a"), now = 14.5))
+        meter.record("sh_a", size = 100, now = 15.0)
+        assertEquals(ShellOutputMeter.idleProbeInterval, meter.probeInterval(listOf("sh_a"), now = 15.0))
         // Another shell still growing keeps the pace.
-        meter.record("sh_b", size = 0, now = 10.0)
-        meter.record("sh_b", size = 50, now = 25.0)
-        assertEquals(1.seconds, meter.probeInterval(listOf("sh_a", "sh_b"), now = 40.0))
-        // Growth puts it straight back to a second.
+        meter.record("sh_b", size = 0, now = 20.0)
+        meter.record("sh_b", size = 50, now = 33.0)
+        assertEquals(ShellOutputMeter.probeInterval, meter.probeInterval(listOf("sh_a", "sh_b"), now = 40.0))
+        // Growth puts it straight back to the active pace.
         meter.record("sh_a", size = 900, now = 40.0)
-        assertEquals(1.seconds, meter.probeInterval(listOf("sh_a"), now = 40.0))
+        assertEquals(ShellOutputMeter.probeInterval, meter.probeInterval(listOf("sh_a"), now = 40.0))
     }
 }

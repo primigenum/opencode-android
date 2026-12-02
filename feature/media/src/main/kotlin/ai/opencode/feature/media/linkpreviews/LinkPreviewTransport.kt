@@ -15,6 +15,7 @@ import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
+import okhttp3.brotli.BrotliInterceptor
 import okio.Buffer
 import java.io.IOException
 import java.util.Base64
@@ -55,6 +56,7 @@ object LinkPreviewTransport {
     /**
      * Ephemeral and cookie-free, no HTTP cache, no redirects, 6 s idle and 10 s overall
      * timeouts, at most two connections per host, and nothing sent on a constrained path.
+     * Responses negotiate `br` and `gzip`; a byte range is asked for uncompressed.
      */
     val live: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -68,6 +70,8 @@ object LinkPreviewTransport {
             .callTimeout(10, TimeUnit.SECONDS)
             .dispatcher(Dispatcher().apply { maxRequestsPerHost = 2 })
             .addInterceptor(ConstrainedRefusal)
+            .addInterceptor(RangeIdentity)
+            .addInterceptor(BrotliInterceptor)
             .build()
     }
 
@@ -75,6 +79,15 @@ object LinkPreviewTransport {
         override fun intercept(chain: Interceptor.Chain): Response {
             if (NetworkPathMonitor.shared?.isConstrained == true) throw ConstrainedNetworkException()
             return chain.proceed(chain.request())
+        }
+    }
+
+    /** A range's offsets must address the bytes the service stored, not a compressed stream. */
+    private object RangeIdentity : Interceptor {
+        override fun intercept(chain: Interceptor.Chain): Response {
+            val request = chain.request()
+            if (request.header("Range") == null) return chain.proceed(request)
+            return chain.proceed(request.newBuilder().header("Accept-Encoding", "identity").build())
         }
     }
 

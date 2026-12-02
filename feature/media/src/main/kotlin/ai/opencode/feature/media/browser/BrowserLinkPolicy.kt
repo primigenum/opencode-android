@@ -2,6 +2,7 @@ package ai.opencode.feature.media
 
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.model.AgentFileReference
+import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.net.IDN
 
@@ -10,7 +11,7 @@ sealed interface BrowserLinkRoute {
     /** A file the agent named: the file viewer. */
     data class File(val reference: AgentFileReference) : BrowserLinkRoute
 
-    /** A public web page, with the in-app browser on. */
+    /** A web page the in-app browser takes, with the in-app browser on. */
     data class InAppBrowser(val url: String) : BrowserLinkRoute
 
     /** Everything else, as before: the browser or the app that owns the link. */
@@ -18,14 +19,14 @@ sealed interface BrowserLinkRoute {
 }
 
 /**
- * Which links the in-app browser takes: public `http(s)` pages only. Local and private-network
- * hosts, links with credentials, and signed links (whose query is a bearer secret) keep opening the
- * way they always have, so the browser, and the page context it sends, never touch them.
+ * Which links the in-app browser takes. A page the reader taps may be public or reach their own
+ * network (Tailscale, loopback, RFC 1918); previews stay strict ([LinkPreviewPolicy]). Links with
+ * credentials or a signed query never enter the browser.
  */
 object BrowserLinkPolicy {
     fun route(url: String, inAppBrowser: Boolean): BrowserLinkRoute {
         AgentFileReference.fromLinkURL(url)?.let { return BrowserLinkRoute.File(it) }
-        if (!inAppBrowser || !isPublicWebPage(url)) return BrowserLinkRoute.System
+        if (!inAppBrowser || !isBrowsableWebPage(url)) return BrowserLinkRoute.System
         return BrowserLinkRoute.InAppBrowser(url)
     }
 
@@ -46,8 +47,64 @@ object BrowserLinkPolicy {
     fun isPublicWebPage(url: String, allowsLoopback: Boolean = allowsLoopbackForLab): Boolean =
         LinkPreviewPolicy.isPublicWebURL(url, allowsCustomPort = true, allowsLoopback = allowsLoopback)
 
+    /**
+     * A page the browser may load from a deliberate action: a public page, or one on the reader's
+     * own network (Tailscale, loopback, RFC 1918). Credentials, signed queries and other schemes
+     * are out, as are IPv6 literals other than `[::1]`.
+     */
+    fun isBrowsableWebPage(url: String, allowsLoopback: Boolean = true): Boolean {
+        if (OpenCodePairingLink.shouldHandleOpenURL(url)) return false
+        val components = url.toHttpUrlOrNull() ?: return false
+        val scheme = components.scheme.lowercase()
+        if (scheme != "http" && scheme != "https") return false
+        if (components.username.isNotEmpty() || components.password.isNotEmpty()) return false
+        if (components.queryParameterNames.any(::isCredentialName)) return false
+        if (hasIPv6Host(url) && components.host != "::1") return false
+        if (isPublicWebPage(url, allowsLoopback)) return true
+        val host = components.host.lowercase().trim('.')
+        if (host.isEmpty()) return false
+        if (allowsLoopback && isLoopback(host)) return true
+        return isTailnetHost(host) || isPrivateIPv4(host)
+    }
+
     fun isLoopback(host: String): Boolean =
         host.trim('.') in setOf("localhost", "127.0.0.1", "::1", "[::1]")
+
+    private fun isTailnetHost(host: String): Boolean = host.endsWith(".ts.net") && host.split(".").size >= 3
+
+    private fun isPrivateIPv4(host: String): Boolean {
+        val parts = host.split('.')
+        if (parts.size != 4) return false
+        val octets = IntArray(4)
+        for ((index, part) in parts.withIndex()) {
+            if (part.isEmpty() || part.length > 3 || !part.all { it in '0'..'9' }) return false
+            // `010` and `001` read differently to a router than they do here.
+            if (part.length > 1 && part[0] == '0') return false
+            octets[index] = part.toInt()
+            if (octets[index] > 255) return false
+        }
+        return octets[0] == 10 ||
+            (octets[0] == 192 && octets[1] == 168) ||
+            (octets[0] == 172 && octets[1] in 16..31)
+    }
+
+    /** `[::ffff:127.0.0.1]` normalises to a loopback host, so the original authority decides. */
+    private fun hasIPv6Host(url: String): Boolean {
+        val start = url.indexOf("://")
+        return start >= 0 && url.getOrNull(start + 3) == '['
+    }
+
+    private fun isCredentialName(name: String): Boolean {
+        val lower = name.lowercase()
+        return lower in credentialQueryNames || credentialQueryFragments.any { lower.contains(it) }
+    }
+
+    private val credentialQueryNames = setOf(
+        "key", "apikey", "api_key", "auth", "authorization", "code", "sig", "sid", "session", "sessionid",
+        "jwt", "otp", "ticket", "pass", "pwd", "credential", "credentials", "x-amz-credential", "x-goog-credential",
+    )
+
+    private val credentialQueryFragments = listOf("token", "signature", "secret", "password")
 
     /**
      * The host a page is named by: Unicode rather than punycode, without `www.`; null when the
@@ -73,9 +130,9 @@ object BrowserLinkPolicy {
 }
 
 /**
- * What the page's own navigations may do: public pages load, and nothing else ever loads in the
- * browser, in the page or in its frames. A link the reader taps to a private host or another app
- * goes to the system; one a script or a redirect follows is cancelled.
+ * What the page's own navigations may do: public pages load, and a private-network page only when
+ * the reader taps it in the main frame. Frames, scripts and redirects never reach a private host;
+ * anything else goes to the system from a main-frame tap, and is cancelled otherwise.
  */
 object BrowserNavigationPolicy {
     sealed interface Decision {
@@ -100,7 +157,13 @@ object BrowserNavigationPolicy {
             "about" -> if (!isMainFrame || url in setOf("about:blank", "about:srcdoc")) Decision.Allow else Decision.Cancel
             "data", "blob" -> if (isMainFrame) Decision.Cancel else Decision.Allow
             "http", "https" ->
-                if (BrowserLinkPolicy.isPublicWebPage(url, allowsLoopback)) Decision.Allow else system(url, isMainFrame, isUserTap)
+                if (BrowserLinkPolicy.isPublicWebPage(url, allowsLoopback) ||
+                    (isMainFrame && isUserTap && BrowserLinkPolicy.isBrowsableWebPage(url))
+                ) {
+                    Decision.Allow
+                } else {
+                    system(url, isMainFrame, isUserTap)
+                }
             else -> system(url, isMainFrame, isUserTap)
         }
     }

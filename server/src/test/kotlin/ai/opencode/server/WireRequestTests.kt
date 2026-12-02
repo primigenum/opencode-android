@@ -3,10 +3,13 @@ package ai.opencode.server
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.withDependenciesSuspending
+import ai.opencode.core.diagnostics.DiagnosticsEvent
+import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.model.FileReadTarget
+import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
@@ -29,10 +32,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
+import java.io.ByteArrayOutputStream
 import java.time.Instant
 import java.util.Base64
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.zip.GZIPOutputStream
 import kotlin.time.Duration.Companion.seconds
+import okhttp3.Request
 import okhttp3.ResponseBody.Companion.toResponseBody
 
 /** Exact request bodies and failure handling for the live HTTP transport, captured below OkHttp. */
@@ -183,6 +189,28 @@ class WireRequestTests {
             assertEquals("GET", request.method)
             assertEquals("/api/shell", request.path)
             assertEquals(listOf("location[directory]" to "/a b"), request.queryItems)
+        }
+    }
+
+    @Test
+    fun startingAShellPostsTheCommandToItsLocation() = runTest {
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "POST /api/shell" -> Reply.Json(
+                    200,
+                    """{"location":{"directory":"/a b"},"data":{"id":"sh_9","status":"running","command":"bun dev","metadata":{},"time":{"started":1}}}""",
+                )
+                else -> Reply.Json(404, "{}")
+            }
+        }
+        withFixture(fixture) {
+            val shell = OpenCodeClient.liveValue.startShell(fixture.server, "/a b", "bun dev")
+
+            assertEquals(OpenCodeShell(id = "sh_9", command = "bun dev", sessionID = null, isListed = true, startedAt = Instant.ofEpochMilli(1)), shell)
+            val request = fixture.requests.single()
+            assertEquals("POST /api/shell", request.route)
+            assertEquals(listOf("location[directory]" to "/a b"), request.queryItems)
+            assertEquals(json("""{"command":"bun dev"}"""), request.json())
         }
     }
 
@@ -402,14 +430,14 @@ class WireRequestTests {
                     OpenCodeClient.liveValue.waitForIdle(wedged.server, "ses_1")
                 }
             }
-            assertEquals("Fast-failing /wait with active=true must terminate at the pass bound", 12, fastFailAttempts.get())
-            assertEquals(11, wedgedActiveChecks.get())
+            assertEquals("Fast-failing /wait with active=true must terminate at the pass bound", 3, fastFailAttempts.get())
+            assertEquals(2, wedgedActiveChecks.get())
         }
     }
 
     @Test
     fun waitForIdleReturnsImmediatelyWhenWaitFailsAndSessionIsNoLongerActive() = runTest {
-        assertEquals(25.seconds, WAIT_POLL_TIMEOUT)
+        assertEquals(120.seconds, WAIT_POLL_TIMEOUT)
         val waitAttempts = AtomicInteger(0)
         val activeChecks = AtomicInteger(0)
         val fixture = WireFixture { request ->
@@ -443,6 +471,73 @@ class WireRequestTests {
             assertEquals(1, waitAttempts.get())
             assertEquals(1, activeChecks.get())
         }
+    }
+
+    @Test
+    fun theAgentListIsReadOnceForTheAutocompleteAndTheChip() = runTest {
+        val fixture = WireFixture {
+            Reply.Json(
+                200,
+                """{"data":[
+                  {"id":"build","name":"build","mode":"primary"},
+                  {"id":"review","name":"review","mode":"subagent"},
+                  {"id":"general","name":"general","mode":"all"},
+                  {"id":"internal","name":"internal","mode":"all","hidden":true}
+                ]}""",
+            )
+        }
+        withFixture(fixture) {
+            val client = OpenCodeClient.liveValue
+
+            assertEquals(listOf("review", "general"), client.agents(fixture.server, "/a b").map { it.id })
+            assertEquals(listOf("build", "general"), client.primaryAgents(fixture.server, "/a b").map { it.id })
+            val reads = fixture.requests.filter { it.path == "/api/agent" }
+            assertEquals(1, reads.size)
+            assertEquals(listOf("location[directory]" to "/a b"), reads.single().queryItems)
+        }
+    }
+
+    @Test
+    fun compressedResponsesAreDecodedAndTheirWireEncodingIsReported() = runTest {
+        val body = """{"data":[{"id":"sk_1","name":"Review","description":"Checks a diff"}]}"""
+        val brotli = Base64.getDecoder().decode("G0UA4J0Hts0ju+HSgtfeEPlaZG8rZpOlrc1pHZauvi0C8jUXNuAEPH0aaRz5xpxWOoTPI7hNTEaZFYVQst9efXwH")
+        val recorder = DiagnosticsRecorder.shared
+        recorder.clear()
+        recorder.setEnabled(true)
+        try {
+            for ((encoding, compressed) in listOf("br" to brotli, "gzip" to gzip(body.encodeToByteArray()))) {
+                withFixture(WireFixture { Reply.Bytes(200, compressed, mapOf("Content-Encoding" to encoding, "Content-Type" to "application/json")) }) { fixture ->
+                    val skills = OpenCodeClient.liveValue.skills(fixture.server, "/a b")
+
+                    assertEquals(listOf(OpenCodeAutocompleteSkill("sk_1", "Review", "Checks a diff")), skills)
+                    assertEquals("br, gzip", fixture.requests.single().header("Accept-Encoding"))
+                    val end = recorder.snapshot().last { it.kind == DiagnosticsEvent.Kind.RequestEnd && it.path?.startsWith("/api/skill") == true }
+                    assertEquals(encoding, end.contentEncoding)
+                }
+            }
+        } finally {
+            recorder.clear()
+            recorder.setEnabled(false)
+        }
+    }
+
+    @Test
+    fun rangeReadsDoNotAskForCompression() = runTest {
+        withFixture(WireFixture { Reply.Bytes(206, "abc".encodeToByteArray(), mapOf("Content-Range" to "bytes 0-2/9")) }) { fixture ->
+            val request = Request.Builder().url("${fixture.url}/api/fs/read/part.bin").header("Range", "bytes=0-2").build()
+            OpenCodeTransport.testValue.request.newCall(request).execute().use { response ->
+                assertEquals(206, response.code)
+                assertEquals("abc", response.body.string())
+            }
+
+            assertEquals("identity", fixture.requests.single().header("Accept-Encoding"))
+        }
+    }
+
+    private fun gzip(bytes: ByteArray): ByteArray {
+        val out = ByteArrayOutputStream()
+        GZIPOutputStream(out).use { it.write(bytes) }
+        return out.toByteArray()
     }
 
     @Test

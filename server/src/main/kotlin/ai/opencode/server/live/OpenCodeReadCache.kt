@@ -3,6 +3,9 @@ package ai.opencode.server.live
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.R
+import ai.opencode.server.model.OpenCodeAutocompleteAgent
+import ai.opencode.server.model.OpenCodeAutocompleteCommand
+import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CancellationException
@@ -22,9 +25,9 @@ import kotlin.time.Duration.Companion.seconds
 internal data class KnownParent(val parent: String?)
 
 /**
- * Process-wide decoded reads shared by every screen: model catalogs for 30 s, session parents for
- * the app's lifetime, missing sessions for 5 s, in-flight session lookups joined, and a per-server
- * lookup permit pool.
+ * Process-wide decoded reads shared by every screen: model, agent, skill and command catalogs
+ * for 30 s, session parents for the app's lifetime, missing sessions for 5 s, in-flight session
+ * lookups joined, and a per-server lookup permit pool.
  */
 internal class OpenCodeReadCache {
     private val lock = Any()
@@ -34,11 +37,13 @@ internal class OpenCodeReadCache {
 
     private class CatalogEntry(val catalog: OpenCodeModelCatalog, val storedAt: Duration)
 
+    private class CatalogValue<T>(val value: T, val storedAt: Duration)
+
     private val modelCatalogs = HashMap<String, CatalogEntry>()
 
     fun modelCatalog(key: String): OpenCodeModelCatalog? = synchronized(lock) {
         val entry = modelCatalogs[key] ?: return null
-        if (now() - entry.storedAt >= MODEL_CATALOG_LIFETIME) return null
+        if (now() - entry.storedAt >= CATALOG_LIFETIME) return null
         entry.catalog
     }
 
@@ -51,6 +56,64 @@ internal class OpenCodeReadCache {
 
     fun forgetModelCatalogs(server: String) {
         synchronized(lock) { modelCatalogs.keys.removeAll { it.startsWith("$server|") } }
+    }
+
+    /**
+     * A location-scoped catalog read shared by the screens that ask together, with a read in
+     * flight joined rather than repeated.
+     */
+    private inner class CatalogCache<T> {
+        private val entries = HashMap<String, CatalogValue<T>>()
+        private val flights = HashMap<String, Deferred<T>>()
+
+        fun cached(key: String): T? = synchronized(lock) {
+            val entry = entries[key] ?: return null
+            if (now() - entry.storedAt >= CATALOG_LIFETIME) return null
+            entry.value
+        }
+
+        /**
+         * [fetch]'s answer for [key], or the answer of a read already in flight (which inherits
+         * the first caller's dependencies and retry scope).
+         */
+        suspend fun load(key: String, fetch: suspend () -> T): T {
+            cached(key)?.let { return it }
+            val context = currentCoroutineContext().minusKey(Job)
+            val flight = synchronized(lock) {
+                flights[key] ?: scope.async(context) {
+                    fetch().also { value ->
+                        synchronized(lock) { entries[key] = CatalogValue(value, now()) }
+                    }
+                }.also { created ->
+                    flights[key] = created
+                    created.invokeOnCompletion {
+                        synchronized(lock) { if (flights[key] === created) flights.remove(key) }
+                    }
+                }
+            }
+            return flight.await()
+        }
+
+        fun forget(server: String) {
+            synchronized(lock) { entries.keys.removeAll { it.startsWith("$server|") } }
+        }
+    }
+
+    private val agentCatalogs = CatalogCache<List<OpenCodeAutocompleteAgent>>()
+    private val skillCatalogs = CatalogCache<List<OpenCodeAutocompleteSkill>>()
+    private val commandCatalogs = CatalogCache<List<OpenCodeAutocompleteCommand>>()
+
+    suspend fun agents(key: String, fetch: suspend () -> List<OpenCodeAutocompleteAgent>): List<OpenCodeAutocompleteAgent> =
+        agentCatalogs.load(key, fetch)
+
+    suspend fun skills(key: String, fetch: suspend () -> List<OpenCodeAutocompleteSkill>): List<OpenCodeAutocompleteSkill> =
+        skillCatalogs.load(key, fetch)
+
+    suspend fun commands(key: String, fetch: suspend () -> List<OpenCodeAutocompleteCommand>): List<OpenCodeAutocompleteCommand> =
+        commandCatalogs.load(key, fetch)
+
+    fun forgetAgentCatalogs(server: String) {
+        agentCatalogs.forget(server)
     }
 
     private val sessionParents = HashMap<String, HashMap<String, String?>>()
@@ -151,7 +214,7 @@ internal class OpenCodeReadCache {
         val shared = OpenCodeReadCache()
 
         /** Long enough for screens that open together to share one fetch; short enough for config changes. */
-        private val MODEL_CATALOG_LIFETIME = 30.seconds
+        private val CATALOG_LIFETIME = 30.seconds
         private const val SESSION_PARENT_LIMIT = 4_096
         private val MISSING_SESSION_TTL = 5.seconds
 

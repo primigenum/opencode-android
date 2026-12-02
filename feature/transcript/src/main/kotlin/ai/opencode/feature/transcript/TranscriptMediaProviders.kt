@@ -13,7 +13,6 @@ import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.markdown.ui.InlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.LocalInlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.MarkdownBlocksView
-import ai.opencode.feature.transcript.markdown.ui.MarkdownLinks
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
 import androidx.compose.runtime.Composable
@@ -73,7 +72,7 @@ private fun perform(action: TranscriptAction, scope: CoroutineScope, onOpenFile:
     when (action) {
         is TranscriptAction.OpenFile -> onOpenFile(action.file)
         is TranscriptAction.LinkTapped -> {
-            val file = MarkdownLinks.fileReference(action.url)
+            val file = action.linkFile()
             if (file != null) onOpenFile(file) else scope.launch { dependency(OpenURLClient).open(action.url) }
         }
         is TranscriptAction.LinkMenu -> when (action.action) {

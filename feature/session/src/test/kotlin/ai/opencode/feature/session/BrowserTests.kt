@@ -317,7 +317,6 @@ class OpenLinksInAppsTests {
         val opened = LockIsolated(listOf<String>())
         val store = h.store(setOf(ExperimentalFeature.inAppBrowser), probed, opened, appClaims = true)
         val excluded = listOf(
-            "http://localhost:4096/", "http://192.168.1.20/admin", "https://box.taila8e7c7.ts.net/",
             "https://user:secret@example.com/", "https://bucket.s3.amazonaws.com/file?X-Amz-Signature=abc",
             "https://example.com/download?token=abc", "mailto:kit@example.com",
         )
@@ -326,6 +325,37 @@ class OpenLinksInAppsTests {
         assertTrue(probed.value.isEmpty())
         assertEquals("They open as they always have", excluded, opened.value)
         assertFalse(store.state.browser.isOpen)
+    }
+
+    @Test fun localLinksSkipTheSystemLookupAndOpenInTheApp() = linkTest { h ->
+        val probed = LockIsolated(listOf<String>())
+        val opened = LockIsolated(listOf<String>())
+        val store = h.store(setOf(ExperimentalFeature.inAppBrowser), probed, opened, appClaims = true)
+        for ((index, url) in listOf("http://localhost:4096/", "http://192.168.1.20/admin", "https://box.taila8e7c7.ts.net/").withIndex()) {
+            store.send(Action.LinkTapped(url))
+            store.receive(receivedBrowserOpen, "browser.open") {
+                it.copy(browser = it.browser.copy(pageID = UUID(0, index.toLong()), openedURL = url, url = url, isLoading = true))
+            }
+        }
+        store.finish()
+        assertTrue("The system's link lookup never sees them", probed.value.isEmpty())
+        assertTrue("Nor does another app claim them", opened.value.isEmpty())
+        assertTrue(store.state.browser.isOpen)
+    }
+
+    @Test fun privatePagesOpenInTheAppBrowserWithTheExperimentOff() = linkTest { h ->
+        val probed = LockIsolated(listOf<String>())
+        val opened = LockIsolated(listOf<String>())
+        val store = h.store(emptySet(), probed, opened, appClaims = true)
+        val url = "https://box.tailnet.ts.net:8080/x"
+        store.send(Action.LinkTapped(url))
+        store.receive(receivedBrowserOpen, "browser.open") {
+            it.copy(browser = it.browser.copy(pageID = UUID(0, 0), openedURL = url, url = url, isLoading = true))
+        }
+        store.finish()
+        assertTrue("The system's link lookup never sees it", probed.value.isEmpty())
+        assertTrue("Nor does another app claim it", opened.value.isEmpty())
+        assertTrue(store.state.browser.isOpen)
     }
 
     @Test fun openInAppBrowserSkipsTheApp() = linkTest { h ->
@@ -338,9 +368,11 @@ class OpenLinksInAppsTests {
         }
         assertTrue(probed.value.isEmpty())
         assertTrue(opened.value.isEmpty())
-        // A private link never opens in the browser, from the menu either.
+        // The menu opens a private link too: the reader tapped it.
         store.send(Action.LinkMenu(LinkMenuAction.OpenInAppBrowser, "http://192.168.1.20/"))
-        h.skipInFlightEffects()
+        store.receive(receivedBrowserOpen, "browser.open") {
+            it.copy(browser = it.browser.copy(pageID = UUID(0, 1), openedURL = "http://192.168.1.20/", url = "http://192.168.1.20/", isLoading = true))
+        }
     }
 
     // region Answers that arrive late
@@ -415,8 +447,12 @@ class OpenLinksInAppsTests {
             LinkMenuAction.actions(link, ExperimentalFeatures.enabling(emptySet())),
         )
         assertEquals(
-            listOf(LinkMenuAction.OpenInSafari, LinkMenuAction.Copy, LinkMenuAction.Share),
+            listOf(LinkMenuAction.OpenInAppBrowser, LinkMenuAction.OpenInSafari, LinkMenuAction.Copy, LinkMenuAction.Share),
             LinkMenuAction.actions("http://192.168.1.20/", browserOn),
+        )
+        assertEquals(
+            listOf(LinkMenuAction.OpenInAppBrowser, LinkMenuAction.OpenInSafari, LinkMenuAction.Copy, LinkMenuAction.Share),
+            LinkMenuAction.actions("https://box.taila8e7c7.ts.net/", browserOn),
         )
         assertEquals("Open in App Browser", LinkMenuText.accessibilityName(LinkMenuAction.OpenInAppBrowser, link, listOf(link)))
         assertEquals("Open in App", LinkMenuText.accessibilityName(LinkMenuAction.OpenInApp, link, listOf(link)))

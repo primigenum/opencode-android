@@ -4,6 +4,7 @@ import ai.opencode.feature.transcript.user.TranscriptSendFailure
 import ai.opencode.server.model.PastedTextSummary
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.TranscriptImagePreview
+import ai.opencode.feature.transcript.markdown.ui.MarkdownLinks
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeQueuedInput
@@ -49,6 +50,10 @@ sealed interface TranscriptAction {
      */
     data class OpenPastedText(val text: String, val summary: PastedTextSummary, val sourceID: String) : TranscriptAction
 }
+
+/** The file a link names, when the link is one: `opencode-file://open?path=…`. */
+fun TranscriptAction.linkFile(): AgentFileReference? =
+    (this as? TranscriptAction.LinkTapped)?.let { MarkdownLinks.fileReference(it.url) }
 
 /**
  * Value projection of a subagent session for a transcript tool row (iOS `TranscriptSubagent`),

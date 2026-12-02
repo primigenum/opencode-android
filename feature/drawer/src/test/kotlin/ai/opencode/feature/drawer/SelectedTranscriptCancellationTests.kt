@@ -279,6 +279,8 @@ class SelectedTranscriptCancellationTests {
     @Test fun foregroundStartCancelsPrefetchRefreshAndAncestryWithoutAutoResume() = runTest {
         val homeSession = session("home", 40)
         val otherSession = session("other", 30, idle = 2_000, viewed = 1_000)
+        // The cached "home" and "other" are skipped, so it's the one prefetch candidate the
+        // snapshot warms.
         val uncachedSession = session("uncached", 20, idle = 2_000, viewed = 1_000)
         val childSession = OpenCodeSession(
             id = "child", serverTitle = "Child", projectID = "p", directory = "/project",
@@ -789,9 +791,9 @@ class SelectedTranscriptCancellationTests {
             for (s in cachedSessions) initial.persistingTranscriptCache(including = s.id)
         }
 
-        // 1. Start a cached refresh on "s1", then cancel it by starting a foreground `.open` refresh
-        // on "home": "s1" enters `dirtyCachedTranscriptIDs`.
-        store.send(contentBatch("s1", "m1", "A")) { it.copy(refreshingTranscripts = setOf("s1")) }
+        // 1. An off-screen batch on "s1" marks it dirty, then a foreground `.open` refresh on
+        // "home" starts with "s1" still in `dirtyCachedTranscriptIDs`.
+        store.send(contentBatch("s1", "m1", "A")) { it.notingDirtyCachedTranscript("s1") }
         store.send(Action.detail(SessionFeature.Action.RefreshRequested(RefreshReason.Open))) {
             it.copy(refreshingTranscripts = emptySet(), dirtyCachedTranscriptIDs = listOf("s1")).updatingDetail { d ->
                 d.copy(nextRefreshID = 1, refresh = SessionFeature.State.Refresh(id = 1, reason = RefreshReason.Open))
@@ -1091,21 +1093,22 @@ class SelectedTranscriptCancellationTests {
         store.skipInFlightEffects()
     }
 
-    /** A read still waiting out its delay (live events' 2 s pause) is replaced by the press with one now. */
-    @Test fun pressingARowStillReplacesADelayedRead() = runTest {
+    /** A cached row's live events only mark its copy dirty off screen; pressing it reads that copy once. */
+    @Test fun pressingARowReadsTheCopyItsOffScreenBatchOnlyMarkedDirty() = runTest {
         val started = Collections.synchronizedList(mutableListOf<String>())
         val clock = TestClock()
         val store = drawerReadsStore(state(), clock, started, mutableListOf(), Collections.synchronizedMap(mutableMapOf()))
 
         store.send(contentBatch("other", "m", "A"))
-        assertEquals(setOf("other"), store.state.refreshingTranscripts)
+        assertEquals(listOf("other"), store.state.dirtyCachedTranscriptIDs)
+        assertTrue(store.state.refreshingTranscripts.isEmpty())
         assertTrue(store.state.fetchingTranscripts.isEmpty())
+        clock.advance(HomeFeature.cachedTranscriptRefreshDelay)
+        repeat(20) { yield() }
+        assertEquals("The batch reads nothing behind the scenes", 0, started.count { it == "other" })
         store.send(Action.DrawerRowPressed("other"))
         assertEquals(setOf("other"), store.state.fetchingTranscripts)
         assertTrue(eventually { started.count { it == "other" } == 1 })
-        clock.advance(HomeFeature.cachedTranscriptRefreshDelay)
-        repeat(20) { yield() }
-        assertEquals("The delayed read was replaced, not run as well", 1, started.count { it == "other" })
         store.skipInFlightEffects()
     }
 

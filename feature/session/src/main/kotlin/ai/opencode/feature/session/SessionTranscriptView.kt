@@ -38,6 +38,7 @@ import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptConfiguration
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.TranscriptTunables
+import ai.opencode.feature.transcript.linkFile
 import ai.opencode.feature.transcript.list.LocalTranscriptTimelinePaused
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.transcript.list.TranscriptList
@@ -51,6 +52,7 @@ import ai.opencode.feature.transcript.rows.TranscriptTimeStamps
 import ai.opencode.feature.transcript.user.TranscriptSendFailure
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.server.OpenCodePairingLink
+import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import android.content.Context
@@ -130,6 +132,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import androidx.lifecycle.repeatOnLifecycle
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -594,6 +597,21 @@ object SessionTranscriptView {
         reducedMotion: Boolean = false,
         theme: MermaidTheme = MermaidTheme.Light,
     ) {
+        fun openFile(file: AgentFileReference) {
+            host?.dismissComposerKeyboard()
+            val addDrawing = drawingHandler(store)
+            val server = store.state.server
+            val directory = store.state.session?.directory
+            val checks = dependency(AgentFileChecks)
+            val shown = checks.shown(server, directory, file) ?: file
+            val target = AgentFileDestination(shown, directory)
+            val items = store.state.hidingUndone(store.state.items)
+            val gallery = { destination: AgentFileDestination ->
+                SessionVisualMedia.preview(destination, items, server, directory, theme) { checks.shown(server, directory, it) }
+            }
+            val preview = gallery(target) ?: TranscriptImagePreview(target, server)
+            presenter?.presentPreview(preview, addDrawing, gallery, drawingAccessories(store, context))
+        }
         when (action) {
             is TranscriptAction.LinkMenu -> {
                 store.send(Action.LinkMenu(action.action, action.url))
@@ -618,20 +636,10 @@ object SessionTranscriptView {
                     flightAccessories = drawingAccessories(store, context),
                 )
             }
-            is TranscriptAction.OpenFile -> {
-                host?.dismissComposerKeyboard()
-                val addDrawing = drawingHandler(store)
-                val server = store.state.server
-                val directory = store.state.session?.directory
-                val checks = dependency(AgentFileChecks)
-                val file = checks.shown(server, directory, action.file) ?: action.file
-                val target = AgentFileDestination(file, directory)
-                val items = store.state.hidingUndone(store.state.items)
-                val gallery = { destination: AgentFileDestination ->
-                    SessionVisualMedia.preview(destination, items, server, directory, theme) { checks.shown(server, directory, it) }
-                }
-                val preview = gallery(target) ?: TranscriptImagePreview(target, server)
-                presenter?.presentPreview(preview, addDrawing, gallery, drawingAccessories(store, context))
+            is TranscriptAction.OpenFile -> openFile(action.file)
+            is TranscriptAction.LinkTapped -> {
+                val file = action.linkFile()
+                if (file != null) openFile(file) else store.send(Action.LinkTapped(action.url))
             }
             is TranscriptAction.OpenPastedText -> {
                 host?.dismissComposerKeyboard()
@@ -865,10 +873,13 @@ fun WorkingIndicator(activity: WorkingActivity, modifier: Modifier = Modifier) {
         if (activity.retry != null && activity.phase == WorkingActivity.Phase.running && !activity.needsInput) {
             // The server's retry counts down once a second.
             var now by remember { mutableStateOf(Instant.now()) }
-            LaunchedEffect(activity.retry) {
-                while (true) {
-                    now = Instant.now()
-                    delay(1000)
+            val lifecycleOwner = LocalLifecycleOwner.current
+            LaunchedEffect(activity.retry, lifecycleOwner) {
+                lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                    while (true) {
+                        now = Instant.now()
+                        delay(1000)
+                    }
                 }
             }
             Text(activity.title(now), style = style.copy(fontFeatureSettings = "tnum"), color = OpenCodeTheme.colors.secondaryText)

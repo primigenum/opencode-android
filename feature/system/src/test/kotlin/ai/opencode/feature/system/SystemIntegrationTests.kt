@@ -316,6 +316,23 @@ class SystemActionTests {
     }
 
     @Test
+    fun linksOpenLinksInSessions() {
+        assertEquals(
+            SystemAction("abc", SystemAction.Destination.OpenURL("https://example.com/a?b=1", "ses_1")),
+            SystemAction.fromUrl("opencode://open?url=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1&server=abc&session=ses_1"),
+        )
+        assertEquals(
+            SystemAction(destination = SystemAction.Destination.OpenURL("http://192.168.1.9:3000/x")),
+            SystemAction.fromUrl("opencode://open?url=http%3A%2F%2F192.168.1.9%3A3000%2Fx"),
+        )
+        assertNull(SystemAction.fromUrl("opencode://open?url=javascript%3Aalert(1)"))
+        assertNull(SystemAction.fromUrl("opencode://open?url=file%3A%2F%2F%2Fetc%2Fpasswd"))
+        assertNull(SystemAction.fromUrl("opencode://open?url=opencode%3A%2F%2Fsession%2Fses_1"))
+        assertNull(SystemAction.fromUrl("opencode://open?url=http%3A%2F%2F%2Fx"))
+        assertNull(SystemAction.fromUrl("opencode://open"))
+    }
+
+    @Test
     fun linksNeverStartCalls() {
         assertNull(SystemAction.fromUrl("opencode://call"))
         assertNull(SystemAction.fromUrl("https://session/ses_x"))

@@ -51,20 +51,56 @@ fun SessionLink.markRuns(text: InlineText): InlineText {
     return if (changed) InlineText(out) else text
 }
 
-/** A user message's plain text with its session IDs marked (desktop's `sessionReferenceText`), or null when it mentions none. */
+/**
+ * A user message's plain text with its session IDs and web URLs marked (desktop's
+ * `sessionReferenceText`), or null when it holds neither.
+ */
 fun SessionLink.marked(plain: String): InlineText? {
-    val found = mentions(plain)
-    if (found.isEmpty()) return null
-    val runs = ArrayList<InlineRun>()
+    val urls = webURLs(plain)
+    val found = mentions(plain).filter { mention ->
+        urls.none { (_, range) -> range.first <= mention.range.last && mention.range.first <= range.last }
+    }
+    if (urls.isEmpty() && found.isEmpty()) return null
+    val spans = ArrayList<Pair<String, IntRange>>(urls.size + found.size)
+    spans += urls
+    spans += found.map { url(it.id) to it.range }
+    spans.sortBy { it.second.first }
+    val runs = ArrayList<InlineRun>(spans.size * 2 + 1)
     var cursor = 0
-    for (mention in found) {
-        if (mention.range.first > cursor) runs.add(InlineRun(plain.substring(cursor, mention.range.first)))
-        runs.add(InlineRun(plain.substring(mention.range.first, mention.range.last + 1), link = url(mention.id)))
-        cursor = mention.range.last + 1
+    for ((link, range) in spans) {
+        if (range.first > cursor) runs.add(InlineRun(plain.substring(cursor, range.first)))
+        runs.add(InlineRun(plain.substring(range.first, range.last + 1), link = link))
+        cursor = range.last + 1
     }
     if (cursor < plain.length) runs.add(InlineRun(plain.substring(cursor)))
     return InlineText(runs)
 }
+
+/** Each `http(s)://` URL with its range, without the sentence's punctuation or an unbalanced `)`. */
+private fun webURLs(plain: String): List<Pair<String, IntRange>> {
+    if (!plain.contains("://")) return emptyList()
+    val result = ArrayList<Pair<String, IntRange>>()
+    var previousEnd = 0
+    for (scheme in webScheme.findAll(plain)) {
+        val start = scheme.range.first
+        if (start < previousEnd) continue
+        var end = scheme.range.last + 1
+        while (end < plain.length && !plain[end].isWhitespace() && plain[end] != '<' && plain[end] != '>') end++
+        while (end > scheme.range.last + 1) {
+            val last = plain[end - 1]
+            val match = plain.substring(start, end)
+            if (last in webTrailing || (last == ')' && match.count { it == '(' } < match.count { it == ')' })) end-- else break
+        }
+        val host = plain.getOrNull(scheme.range.last + 1)
+        if (end <= scheme.range.last + 1 || host == null || host in webTrailing || host in "/?#") continue
+        result += plain.substring(start, end) to (start until end)
+        previousEnd = end
+    }
+    return result
+}
+
+private val webScheme = Regex("https?://", RegexOption.IGNORE_CASE)
+private val webTrailing = ".,;:!?'\"".toSet()
 
 /** The session IDs linked in [text], once each, in order. */
 fun SessionLink.ids(text: InlineText): List<String> {

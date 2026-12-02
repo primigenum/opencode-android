@@ -44,6 +44,8 @@ import ai.opencode.feature.settings.onboarding.WelcomeView
 import ai.opencode.feature.settings.servers.PairingScannerView
 import ai.opencode.feature.system.clienttools.ClientToolsFeature
 import ai.opencode.feature.transcript.TranscriptMediaProviders
+import ai.opencode.feature.voice.VoiceOpenLinkDialog
+import ai.opencode.feature.voice.VoiceOpenLinkFeature
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.clienttools.ClientTool
 import ai.opencode.server.friendlyName
@@ -213,10 +215,18 @@ private fun AppAlerts(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val systemActionError by store.observe { it.systemActionError }
     val pairingError by store.observe { it.pairingError }
     val pendingPairing by store.observe { it.pendingPairing }
+    val textOpenLink by store.observe { it.textOpenLink.pending }
     shareError?.let { ErrorAlert(stringResource(R.string.app_alert_share_failed_title), it) { store.send(AppFeature.Action.ShareErrorDismissed) } }
     notificationError?.let { ErrorAlert(stringResource(R.string.app_alert_open_session_failed_title), it) { store.send(AppFeature.Action.NotificationErrorDismissed) } }
     systemActionError?.let { ErrorAlert(stringResource(R.string.app_alert_open_session_failed_title), it) { store.send(AppFeature.Action.SystemActionErrorDismissed) } }
     pairingError?.let { ErrorAlert(stringResource(R.string.app_alert_pairing_failed_title), it) { store.send(AppFeature.Action.PairingErrorDismissed) } }
+    textOpenLink?.let { call ->
+        VoiceOpenLinkDialog(
+            call = call,
+            onOpen = { store.send(AppFeature.Action.TextOpenLink(VoiceOpenLinkFeature.Action.OpenTapped)) },
+            onNotNow = { store.send(AppFeature.Action.TextOpenLink(VoiceOpenLinkFeature.Action.NotNowTapped)) },
+        )
+    }
     pendingPairing?.let { pending ->
         OpenCodeAlertDialog(
             onDismissRequest = { store.send(AppFeature.Action.PairingCancelled(pending.id)) },

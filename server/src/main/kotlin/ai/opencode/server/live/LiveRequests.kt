@@ -243,6 +243,18 @@ internal suspend fun requestCancelJob(server: OpenCodeServer, jobID: String) {
 
 // Shells.
 
+@Serializable private data class ShellBody(val command: String)
+
+/** Starts [command] in [directory] and returns its record (`POST /api/shell`). */
+internal suspend fun requestStartShell(server: OpenCodeServer, directory: String, command: String): OpenCodeShell =
+    request<DataPayload<ShellInfo>>(
+        "/api/shell",
+        query = locationQuery(directory),
+        method = "POST",
+        body = encodedBody(ShellBody(command), "command"),
+        server = server,
+    ).data.shell(isListed = true)
+
 internal suspend fun requestRunningShells(server: OpenCodeServer, directory: String): List<OpenCodeShell> =
     request<DataPayload<List<ShellInfo>>>("/api/shell", query = locationQuery(directory), server = server)
         .data.filter { it.status == "running" }.map { it.shell(isListed = true) }

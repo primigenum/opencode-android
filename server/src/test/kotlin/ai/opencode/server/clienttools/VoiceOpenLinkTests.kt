@@ -38,6 +38,26 @@ class VoiceOpenLinkTests {
         return names
     }
 
+    @Test fun theTextSocketListsOnlyOpenURLAndParsesItsLink() {
+        val send = ClientMcpProtocol.handle("""{"method":"tools/list","jsonrpc":"2.0","id":2}""", connection, setOf(ClientTool.openURL)) as ClientMcpProtocol.Step.Send
+        val listed = Json.parseToJsonElement(send.text).jsonObject["result"]!!.jsonObject["tools"]!!.jsonArray
+        assertEquals(listOf("open_url"), listed.map { it.jsonObject["name"]!!.jsonPrimitive.content })
+        val tool = listed.single().jsonObject
+        assertEquals(listOf("url"), tool["inputSchema"]!!.jsonObject["required"]!!.jsonArray.map { it.jsonPrimitive.content })
+        assertEquals(true, tool["annotations"]!!.jsonObject["openWorldHint"]!!.jsonPrimitive.boolean)
+
+        val text = """{"method":"tools/call","params":{"name":"open_url","arguments":{"url":" https://example.com/a?b=1 ","title":"Example"},"_meta":{"ai.opencode/sessionID":"ses_agent"}},"jsonrpc":"2.0","id":6}"""
+        assertEquals(
+            ClientMcpProtocol.Step.Call(
+                ClientToolCall(
+                    connection = connection, id = JsonRpcID.Number(6), tool = ClientTool.openURL,
+                    sessionID = "ses_agent", url = "https://example.com/a?b=1", title = "Example",
+                ),
+            ),
+            ClientMcpProtocol.handle(text, connection, setOf(ClientTool.openURL)),
+        )
+    }
+
     @Test fun theSocketListsOnlyWhatsOnAndParsesTheLink() {
         assertEquals(listOf("voice_request_screen", "voice_open_url"), list(both))
         assertEquals(listOf("voice_open_url"), list(links))

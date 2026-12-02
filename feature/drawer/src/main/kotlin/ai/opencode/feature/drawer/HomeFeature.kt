@@ -824,7 +824,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val liveUpdatesAfterLeaving: Duration = 30.seconds
 
         /** A cached session's live events, coalesced into one read this late. */
-        val cachedTranscriptRefreshDelay: Duration = 2.seconds
+        val cachedTranscriptRefreshDelay: Duration = 5.seconds
 
         /** Parent links kept beyond those above running sessions. */
         const val parentLinkLimit = 512
@@ -833,10 +833,10 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val snapshotRetryDelays: List<Int> = listOf(1, 2, 4, 8, 16, 30)
 
         /** How many uncached rows to warm after each snapshot. */
-        const val prefetchCount = 3
+        const val prefetchCount = 1
 
         /** Bounds the in-memory transcripts. */
-        const val transcriptMemoryLimit = 8
+        const val transcriptMemoryLimit = 4
 
         /** How long the app stays in the background before coming back opens a new session instead of the last one viewed. */
         val newSessionAfterAway: java.time.Duration = java.time.Duration.ofMinutes(30)

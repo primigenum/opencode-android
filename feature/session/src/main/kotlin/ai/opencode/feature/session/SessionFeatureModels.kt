@@ -6,6 +6,7 @@ import ai.opencode.feature.composer.RequestDockFeature
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.store.Effect
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
 import ai.opencode.feature.session.SessionFeature.Action
@@ -168,8 +169,15 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
         else Reduced(state.copy(shells = state.shells + shell))
     }
 
-    is Action.ShellEnded ->
-        Reduced(state.copy(shells = state.shells.filter { it.id != action.shellID }, endedShellIDs = state.endedShellIDs + action.shellID))
+    is Action.ShellEnded -> {
+        val next = state.copy(shells = state.shells.filter { it.id != action.shellID }, endedShellIDs = state.endedShellIDs + action.shellID)
+        val shellOutput = state.shellOutput
+        if (shellOutput == null || shellOutput.shell.id != action.shellID) {
+            Reduced(next)
+        } else {
+            Reduced(next, Effect.send(Action.ShellOutput(PresentationAction.Presented(ShellOutputFeature.Action.ShellEnded(action.shellID)))))
+        }
+    }
 
     Action.SessionInfoTapped -> {
         val (next, hasSheet) = state.ensureSessionSheet()

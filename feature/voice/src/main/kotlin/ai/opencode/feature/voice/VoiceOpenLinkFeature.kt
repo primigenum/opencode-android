@@ -12,6 +12,7 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.strings.localized
 import ai.opencode.core.store.cancellable
+import ai.opencode.server.TransportSecurity
 import ai.opencode.server.clienttools.ClientToolCall
 import ai.opencode.server.clienttools.ClientToolResult
 import ai.opencode.server.clienttools.ClientToolsClient
@@ -64,6 +65,7 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
         const val covered = "The user has another screen open in the OpenCode Android app, so they can’t see the request. Text the link instead."
         const val missing = "Pass the link to open as `url`."
         const val invalid = "That isn’t a link the phone can open. Pass a full https link or an app link."
+        const val httpNotLocal = "http links open only on the user's own network (Tailscale, localhost, a private address or a .local name). Use https for anything else."
         const val failed = "The user tapped Open, but nothing on the phone could open the link. Text it instead."
 
         fun scheme(scheme: String): String = "Only https links and app links can be opened, not $scheme: links."
@@ -169,13 +171,13 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
         private val SCHEME = Regex("^[a-z][a-z0-9+.\\-]*$")
 
         /**
-         * Schemes refused outright: `http`, script and file links, ones that act without a screen
+         * Schemes refused outright: script and file links, ones that act without a screen
          * (calls, texts, mail, shortcuts, installs), and the app's own (pairing and session links
-         * aren't an agent's to follow). Android adds `intent` (it can name any component),
-         * `content` and `android-app`.
+         * aren't an agent's to follow). `http` is refused unless its host is the user's own
+         * network. Android adds `intent` (it can name any component), `content` and `android-app`.
          */
         val refusedSchemes: Set<String> = setOf(
-            "http", "javascript", "vbscript", "file", "data", "blob", "about",
+            "javascript", "vbscript", "file", "data", "blob", "about",
             "tel", "telprompt", "sms", "mms", "imessage", "facetime", "facetime-audio", "facetime-group",
             "mailto", "message", "shortcuts", "workflow", "itms-services",
             "opencode", "opencode-ios",
@@ -194,6 +196,7 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
             val scheme = url.scheme?.lowercase()
             if (scheme == null || !SCHEME.matches(scheme)) return Link.Invalid(Failure(Refusal.invalid))
             if (scheme in refusedSchemes) return Link.Invalid(Failure(Refusal.scheme(scheme)))
+            if (scheme == "http" && (url.host.isNullOrEmpty() || !TransportSecurity.allowsInsecureHTTP(url.host))) return Link.Invalid(Failure(Refusal.httpNotLocal))
             if (scheme == "https" && url.host.isNullOrEmpty()) return Link.Invalid(Failure(Refusal.invalid))
             return Link.Valid(url)
         }

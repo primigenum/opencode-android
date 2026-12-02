@@ -109,6 +109,8 @@ class ShellOutputFeature : Reducer<ShellOutputFeature.State, ShellOutputFeature.
         data object Task : Action
         /** Android: the view left the screen or the app went inactive. */
         data object TaskEnded : Action
+        /** The server reported the shell over while its output is open: read its last state and bytes. */
+        data class ShellEnded(val shellID: String) : Action
         data class TailLocated(val start: Int) : Action
         data class OutputReceived(val page: OpenCodeShellOutputPage) : Action
         data class StatusReceived(val shell: OpenCodeShell) : Action
@@ -139,6 +141,9 @@ class ShellOutputFeature : Reducer<ShellOutputFeature.State, ShellOutputFeature.
         }
 
         Action.TaskEnded -> Reduced(state, Effect.cancel(CancelID.Poll))
+
+        is Action.ShellEnded ->
+            if (state.shell.id == action.shellID && state.isRunning) Reduced(state, poll(state)) else Reduced(state)
 
         is Action.TailLocated ->
             if (state.endCursor != null) Reduced(state) else Reduced(state.copy(startCursor = action.start, endCursor = action.start))

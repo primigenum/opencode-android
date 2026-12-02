@@ -2,6 +2,8 @@ package ai.opencode.feature.media
 
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.testing.eventually
+import ai.opencode.server.TestNetworkBlock
+import ai.opencode.server.testing.WireFixture
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -14,6 +16,7 @@ import org.junit.Rule
 import org.junit.Test
 import java.io.File
 import java.io.IOException
+import java.util.Base64
 
 /** Reply text as link extraction reads it (the transcript maps its Markdown blocks into these). */
 internal object LinkBlocks {
@@ -551,5 +554,48 @@ class LinkPreviewStoreTests {
             assertEquals(LinkPreview.Display.Github(title = "Add jittered backoff", details = updated.github!!, text = null), store.preview(pr).display)
             store.close()
         }
+    }
+}
+
+/** The preview transport's own client: `br` and `gzip` are negotiated and decoded; a range stays raw. */
+class LinkPreviewTransportTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    private val plain = """{"title":"Compressed response"}"""
+    private val brotli = Base64.getDecoder().decode("Gx4A+I2TpR5hVqIUGdprnba3Pm2IJJPUIm/QY55mUO4hDQ==")
+    private val gzip = Base64.getDecoder().decode("H4sIAAAAAAAAA6tWKsksyUlVslJyzs8tKEotLk5NUShKLS7IzytOVaoFAFhzbbUfAAAA")
+
+    private fun fetch(reply: WireFixture.Reply, range: String? = null): Pair<String, WireFixture.Request> {
+        WireFixture { reply }.use { fixture ->
+            val client = LinkPreviewTransport.live.newBuilder().addInterceptor(TestNetworkBlock.interceptor).build()
+            val request = Request.Builder().url("${fixture.url}/card").apply {
+                if (range != null) header("Range", range)
+            }.build()
+            client.newCall(request).execute().use { response ->
+                return response.body.string() to fixture.requests.single()
+            }
+        }
+    }
+
+    @Test
+    fun brotliAndGzipAreNegotiatedAndDecoded() {
+        val (brotliBody, brotliRequest) = fetch(
+            WireFixture.Reply.Bytes(200, brotli, mapOf("Content-Encoding" to "br", "Content-Type" to "application/json")),
+        )
+        assertEquals(plain, brotliBody)
+        assertEquals("br, gzip", brotliRequest.header("Accept-Encoding"))
+        val (gzipBody, _) = fetch(
+            WireFixture.Reply.Bytes(200, gzip, mapOf("Content-Encoding" to "gzip", "Content-Type" to "application/json")),
+        )
+        assertEquals(plain, gzipBody)
+    }
+
+    @Test
+    fun aRangeAsksForIdentity() {
+        val (_, request) = fetch(
+            WireFixture.Reply.Bytes(206, ByteArray(0), mapOf("Content-Type" to "application/json")),
+            range = "bytes=0-3",
+        )
+        assertEquals("identity", request.header("Accept-Encoding"))
     }
 }

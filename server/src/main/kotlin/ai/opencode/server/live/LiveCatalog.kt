@@ -36,17 +36,25 @@ import kotlin.time.Duration.Companion.seconds
 
 // Composer autocomplete.
 
+/** Catalogs are directory-sensitive: one decoded answer per server and location for the TTL. */
+private fun catalogKey(server: OpenCodeServer, directory: String?): String = "${server.persistenceID}|${directory ?: ""}"
+
 internal suspend fun requestSkills(server: OpenCodeServer, directory: String?): List<OpenCodeAutocompleteSkill> =
-    request<DataPayload<List<OpenCodeAutocompleteSkill>>>("/api/skill", query = locationQuery(directory), timeout = 20.seconds, server = server).data
+    OpenCodeReadCache.shared.skills(catalogKey(server, directory)) {
+        request<DataPayload<List<OpenCodeAutocompleteSkill>>>("/api/skill", query = locationQuery(directory), timeout = 20.seconds, server = server).data
+    }
 
 internal suspend fun requestAgents(server: OpenCodeServer, directory: String?): List<OpenCodeAutocompleteAgent> =
-    request<DataPayload<List<OpenCodeAutocompleteAgent>>>("/api/agent", query = locationQuery(directory), timeout = 20.seconds, server = server)
-        .data.filter { !it.hidden && it.mode != "primary" }
+    agentCatalog(server, directory).filter { !it.hidden && it.mode != "primary" }
 
 internal suspend fun requestPrimaryAgents(server: OpenCodeServer, directory: String?): List<OpenCodeAutocompleteAgent> =
-    OpenCodeAutocompleteAgent.choosable(
-        request<DataPayload<List<OpenCodeAutocompleteAgent>>>("/api/agent", query = locationQuery(directory), timeout = 20.seconds, server = server).data,
-    )
+    OpenCodeAutocompleteAgent.choosable(agentCatalog(server, directory))
+
+/** `/api/agent` is read once for both the autocomplete's list and the session's chip. */
+private suspend fun agentCatalog(server: OpenCodeServer, directory: String?): List<OpenCodeAutocompleteAgent> =
+    OpenCodeReadCache.shared.agents(catalogKey(server, directory)) {
+        request<DataPayload<List<OpenCodeAutocompleteAgent>>>("/api/agent", query = locationQuery(directory), timeout = 20.seconds, server = server).data
+    }
 
 @Serializable private data class AgentBody(val agent: String)
 @Serializable private data class ModelBody(val model: OpenCodeModelRef)
@@ -59,7 +67,9 @@ internal suspend fun requestSwitchAgent(server: OpenCodeServer, sessionID: Strin
 }
 
 internal suspend fun requestCommands(server: OpenCodeServer, directory: String?): List<OpenCodeAutocompleteCommand> =
-    request<DataPayload<List<OpenCodeAutocompleteCommand>>>("/api/command", query = locationQuery(directory), timeout = 20.seconds, server = server).data
+    OpenCodeReadCache.shared.commands(catalogKey(server, directory)) {
+        request<DataPayload<List<OpenCodeAutocompleteCommand>>>("/api/command", query = locationQuery(directory), timeout = 20.seconds, server = server).data
+    }
 
 internal suspend fun requestFindFiles(server: OpenCodeServer, directory: String, query: String, limit: Int): List<OpenCodeAutocompleteFile> {
     val items = locationQuery(directory) + listOf("query" to query, "type" to "file", "limit" to limit.toString())
@@ -111,7 +121,7 @@ internal suspend fun requestSendCommand(
 
 internal suspend fun requestModelCatalog(server: OpenCodeServer, directory: String?): OpenCodeModelCatalog {
     // Catalogs are directory-sensitive and large: share decoded results between features.
-    val key = "${server.persistenceID}|${directory ?: ""}"
+    val key = catalogKey(server, directory)
     OpenCodeReadCache.shared.modelCatalog(key)?.let { return it }
     // V2 ignores a bare `directory`; one catalog per opened session keeps the location set bounded.
     val query = locationQuery(directory)

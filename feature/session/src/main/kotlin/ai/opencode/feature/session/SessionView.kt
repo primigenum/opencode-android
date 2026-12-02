@@ -210,6 +210,7 @@ fun SessionView(
     }
     val isCovered by store.observe { it.isCovered }
     val isTranscriptCovered by store.observe { it.isTranscriptCovered }
+    val isShellOutputOpen by store.observe { it.shellOutput != null }
     // iOS `floatingCallCoverage(sessionLifecycle)`: what the Living Orb's card covers gives way.
     if (!isInertPreview) {
         SessionFloatingCallCoverage(store, callStore, composerHost, attachmentMenu)
@@ -292,7 +293,7 @@ fun SessionView(
             onOpenSubagent = { store.send(Action.SubagentTapped(it)) },
             onOpenShell = { store.send(Action.ShellOutputTapped(it)) },
             isCovered = composerHost.composerPanelCovers,
-            isPaused = isTranscriptCovered,
+            isPaused = isTranscriptCovered || isShellOutputOpen,
             inCall = work.inCall,
             transcript = scrollEdgeBridge.borrowedDrag,
             // The capsule draws above the + menu's dismiss area: tapping it closes the menu.

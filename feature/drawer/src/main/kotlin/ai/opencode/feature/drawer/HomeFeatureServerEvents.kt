@@ -101,14 +101,20 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
         }
 
         is OpenCodeServerEvent.ContentBatch -> {
-            // A cached session's copy follows its live events, one read per pause.
+            // The open session's transcript follows its own stream: a cached copy updates once per
+            // pause on screen, and waits marked dirty off screen until it opens or the foreground settles.
             var s = state.notingSessionActivityStep(event.sessionID, event.events)
-            val refresh = if (event.sessionID !in s.transcriptCache) {
-                Effect.none()
-            } else {
-                val reduced = refreshCachedTranscript(s, event.sessionID, after = HomeFeature.cachedTranscriptRefreshDelay, force = true)
-                s = reduced.state
-                reduced.effect
+            val refresh = when {
+                event.sessionID !in s.transcriptCache -> Effect.none()
+                !s.isOnScreen(event.sessionID) -> {
+                    s = s.notingDirtyCachedTranscript(event.sessionID)
+                    Effect.none()
+                }
+                else -> {
+                    val reduced = refreshCachedTranscript(s, event.sessionID, after = HomeFeature.cachedTranscriptRefreshDelay, force = true)
+                    s = reduced.state
+                    reduced.effect
+                }
             }
             val notify = Effect.merge(notifyVoiceContentBatch(s, event.sessionID, event.events), refresh)
             // Like the TUI's subagent footer, a new step means the session runs, even when its start
@@ -414,6 +420,10 @@ internal fun HomeFeature.familyAndListRefresh(state: State): HomeReduced {
     if (refreshed.state.sessionDetail == null) return Reduced(refreshed.state, refresh)
     return Reduced(refreshed.state, Effect.merge(refresh, sendToDetail(refreshed.state, SessionFeature.Action.FamilyRefreshRequested)))
 }
+
+/** Whether the session is Home's open one, at the stack's root or pushed over it. */
+private fun HomeFeature.State.isOnScreen(sessionID: String): Boolean =
+    sessionDetail?.session?.id == sessionID || subagentStack.any { it.session?.id == sessionID }
 
 private fun removingSnapshotQueuedInput(state: State, sessionID: String, inputID: String): State =
     state.updatingSnapshot(sessionID) { snapshot ->

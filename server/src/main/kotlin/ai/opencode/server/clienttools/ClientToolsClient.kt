@@ -76,8 +76,8 @@ class ClientToolsTarget(
 }
 
 /**
- * The tools the phone hosts, all for a live call: navigation during a session-delegator call, links
- * and audio, and the opt-in screen.
+ * The tools the phone hosts: opening a link from any session, and during a live call navigation,
+ * links and audio, and the opt-in screen.
  */
 enum class ClientTool(val rawValue: String) {
     voiceOpenSession("voice_open_session"),
@@ -85,6 +85,7 @@ enum class ClientTool(val rawValue: String) {
     voiceOpenURL("voice_open_url"),
     voicePlayAudio("voice_play_audio"),
     voiceAudioControl("voice_audio_control"),
+    openURL("open_url"),
     ;
 
     val description: String
@@ -98,7 +99,9 @@ enum class ClientTool(val rawValue: String) {
             voiceAudioControl ->
                 "Pause, resume or stop the audio playing on the user's voice call (started with voice_play_audio)."
             voiceOpenURL ->
-                "During a voice call, open a link on the user's Android phone: an https link (app links open their app when it's installed, such as https://m.uber.com/ul/…, else the browser) or an app's own link scheme. They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing OpenCode (then text them the link), or the link isn't https or an app link (no http, javascript, file, content, intent, data, tel, sms or mailto)."
+                "During a voice call, open a link on the user's Android phone: an https link (app links open their app when it's installed, such as https://m.uber.com/ul/…, else the browser), an app's own link scheme, or an http link on the user's own network (Tailscale, localhost, a private address or a .local name). They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing OpenCode (then text them the link), or the link isn't https, an app link, or http on the user's own network (no javascript, file, content, intent, data, tel, sms or mailto)."
+            openURL ->
+                "Open a link on the user's Android phone after a tap: an https link (app links open their app when it's installed, such as https://m.uber.com/ul/…, else the browser), an app's own link scheme, or an http link on the user's own network (Tailscale, localhost, a private address or a .local name). They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the phone isn't showing OpenCode, or the link isn't valid."
         }
 
     /** MCP hints: only the screen request is read-only. */
@@ -106,7 +109,7 @@ enum class ClientTool(val rawValue: String) {
         get() = buildJsonObject {
             when (this@ClientTool) {
                 voiceRequestScreen -> put("readOnlyHint", true)
-                voiceOpenURL -> {
+                voiceOpenURL, openURL -> {
                     put("readOnlyHint", false)
                     put("destructiveHint", false)
                     put("openWorldHint", true)
@@ -133,11 +136,11 @@ enum class ClientTool(val rawValue: String) {
                         put("description", "One short sentence the user sees on the card, saying why you want to see the screen.")
                     }
                 }
-                voiceOpenURL -> {
+                voiceOpenURL, openURL -> {
                     putJsonObject("properties") {
                         putJsonObject("url") {
                             put("type", "string")
-                            put("description", "The link to open: https (an app link opens its app) or an app's own scheme.")
+                            put("description", "The link to open: https (an app link opens its app), an app's own scheme, or http on the user's own network.")
                         }
                         putJsonObject("title") {
                             put("type", "string")
@@ -223,7 +226,7 @@ data class ClientToolCall(
     val sessionID: String? = null,
     /** `voice_request_screen`'s `reason`, trimmed; null when empty. */
     val reason: String? = null,
-    /** `voice_open_url`'s and `voice_play_audio`'s `url` and `title`, trimmed; null when empty. */
+    /** `voice_open_url`'s, `open_url`'s and `voice_play_audio`'s `url` and `title`, trimmed; null when empty. */
     val url: String? = null,
     val title: String? = null,
     /** `voice_audio_control`'s `action`. */

@@ -242,6 +242,7 @@ private fun BlockText(
 /** A file that isn't there keeps its name in code, without a link. */
 @Composable
 private fun withoutMissingFiles(inline: InlineText): InlineText {
+    if (inline.runs.none { it.link != null }) return inline
     val context = LocalTranscriptRowContext.current
     val server = context.server ?: return inline
     val checks = remember { dependency(AgentFileChecks) }

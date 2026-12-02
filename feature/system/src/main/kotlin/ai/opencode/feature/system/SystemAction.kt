@@ -40,16 +40,20 @@ data class SystemAction(
         data class Session(val id: String) : Destination
         /** A New Session draft, in a project when one is named. */
         data class Draft(val projectID: String?) : Destination
+
+        /** A link to open in [sessionID], or in the session Home picks when null. */
+        data class OpenURL(val url: String, val sessionID: String? = null) : Destination
     }
 
     companion object {
         const val URL_SCHEME = "opencode"
 
         /**
-         * `opencode://session/<id>?server=<key>`, `opencode://last-session?server=<key>` and
-         * `opencode://new-session?server=<key>&project=<id>`, where `<key>` may also be an address.
-         * `opencode://server/<base64url address>[/session/<id>]` is the web app's session route.
-         * Links only open: a web page must never be able to start a call.
+         * `opencode://session/<id>?server=<key>`, `opencode://last-session?server=<key>`,
+         * `opencode://new-session?server=<key>&project=<id>` and
+         * `opencode://open?url=<link>&server=<key>&session=<id>`, where `<key>` may also be an
+         * address. `opencode://server/<base64url address>[/session/<id>]` is the web app's session
+         * route. Links only open: a web page must never be able to start a call.
          */
         fun fromUrl(url: String): SystemAction? {
             val uri = runCatching { URI(url) }.getOrNull() ?: return null
@@ -70,6 +74,15 @@ data class SystemAction(
                 }
                 "last-session" -> SystemAction(query["server"], Destination.LastViewed)
                 "new-session" -> SystemAction(query["server"], Destination.Draft(query["project"]))
+                "open" -> {
+                    val link = query["url"] ?: return null
+                    if (link.isEmpty()) return null
+                    val target = runCatching { URI(link) }.getOrNull() ?: return null
+                    val scheme = target.scheme?.lowercase()
+                    if (scheme != "http" && scheme != "https") return null
+                    if (target.host.isNullOrEmpty()) return null
+                    SystemAction(query["server"], Destination.OpenURL(link, query["session"]?.takeIf { it.isNotEmpty() }))
+                }
                 "server" -> {
                     if (path.isEmpty()) return null
                     val address = runCatching { String(Base64.getUrlDecoder().decode(path[0]), Charsets.UTF_8) }.getOrNull() ?: return null

@@ -160,17 +160,17 @@ class TranscriptBenchmarkTests {
         store.send(HomeFeature.Action.ServerEvent(OpenCodeServerEvent.ExecutionStarted(sessionID = "ses_bg_child")))
         assertEquals(subagentsBefore, store.state.sessionDetail?.transcriptSubagents)
 
-        // 2. A cached background session streaming debounces its 2 s refresh on each batch.
+        // 2. A cached background session streaming only marks its copy dirty: no read mid-stream.
         store.send(HomeFeature.Action.ServerEvent(OpenCodeServerEvent.ContentBatch(bgSession.id, listOf(OpenCodeLiveContentEvent.TextDelta("msg_b1", 0, "A")))))
         settle()
         clock.advance(1500.milliseconds)
         store.send(HomeFeature.Action.ServerEvent(OpenCodeServerEvent.ContentBatch(bgSession.id, listOf(OpenCodeLiveContentEvent.TextDelta("msg_b1", 0, "B")))))
         settle()
-        clock.advance(1500.milliseconds)
         assertEquals(0, bgTranscriptCalls.value)
-        clock.advance(600.milliseconds)
+        assertTrue(bgSession.id in store.state.dirtyCachedTranscriptIDs)
+        clock.advance(HomeFeature.cachedTranscriptRefreshDelay)
         settle()
-        assertEquals(1, bgTranscriptCalls.value)
+        assertEquals(0, bgTranscriptCalls.value)
 
         // 3. A snapshot refresh while live, settled and with unchanged attention directories
         // doesn't read attention again.

@@ -520,6 +520,43 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
+    fun forgettingAgentCatalogsDropsOnlyThatServersCatalogs() = runTest {
+        val cache = OpenCodeReadCache()
+        val agent = OpenCodeAutocompleteAgent(id = "build", name = "build", mode = "primary")
+        var fetches = 0
+        val fetch: suspend () -> List<OpenCodeAutocompleteAgent> = { fetches += 1; listOf(agent) }
+        assertEquals(listOf(agent), cache.agents("srv|/work/repo", fetch))
+        assertEquals(listOf(agent), cache.agents("srv|/work/repo", fetch))
+        assertEquals(listOf(agent), cache.agents("other|/work/repo", fetch))
+        assertEquals(2, fetches)
+        cache.forgetAgentCatalogs("srv")
+        assertEquals(listOf(agent), cache.agents("srv|/work/repo", fetch))
+        assertEquals(listOf(agent), cache.agents("other|/work/repo", fetch))
+        assertEquals(3, fetches)
+    }
+
+    @Test
+    fun agentCatalogReadsInFlightAreJoined() = runTest {
+        val cache = OpenCodeReadCache()
+        val agent = OpenCodeAutocompleteAgent(id = "build", name = "build", mode = "primary")
+        val gate = CompletableDeferred<Unit>()
+        var fetches = 0
+        val fetch: suspend () -> List<OpenCodeAutocompleteAgent> = {
+            fetches += 1
+            gate.await()
+            listOf(agent)
+        }
+        val first = async { cache.agents("srv|/work/repo", fetch) }
+        runCurrent()
+        val second = async { cache.agents("srv|/work/repo", fetch) }
+        runCurrent()
+        gate.complete(Unit)
+        assertEquals(listOf(agent), first.await())
+        assertEquals(listOf(agent), second.await())
+        assertEquals(1, fetches)
+    }
+
+    @Test
     fun sessionLookupRegistryPreservesRemainingWaitersOnCancelAndRestartsWhenAllWaitersCancel() = runTest {
         val serverKey = "lookup-registry-${UUID.randomUUID().toString().lowercase()}"
         val expected = OpenCodeSession(

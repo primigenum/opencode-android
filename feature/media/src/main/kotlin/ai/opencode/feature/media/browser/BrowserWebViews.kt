@@ -372,7 +372,7 @@ class BrowserWebViews private constructor() {
         // Downloads and anything the page can't show go to the system.
         webView.setDownloadListener { url, _, contentDisposition, _, _ ->
             if (BrowserNavigationPolicy.handsToSystem(canShow = false, disposition = contentDisposition) &&
-                BrowserLinkPolicy.isPublicWebPage(url)
+                BrowserLinkPolicy.isBrowsableWebPage(url)
             ) requestExternal(entry, url)
         }
         webView.setOnTouchListener { _, event ->
@@ -570,7 +570,10 @@ class BrowserWebViews private constructor() {
                     if (heard) return
                     heard = true
                     window.stopLoading()
-                    if (url != null && BrowserLinkPolicy.isPublicWebPage(url) && entry.webView === view) view.loadUrl(url)
+                    val decision = BrowserNavigationPolicy.decide(url, isMainFrame = true, isUserTap = isUserGesture)
+                    if (decision == BrowserNavigationPolicy.Decision.Allow && url != null && entry.webView === view) {
+                        view.loadUrl(url)
+                    }
                     window.post { window.destroy() }
                 }
 

@@ -108,14 +108,22 @@ class ClientToolsTests {
         }
         val tools = setOf(ClientTool.voiceOpenURL, ClientTool.voicePlayAudio, ClientTool.voiceAudioControl)
 
-        // An open session, in the foreground or coming back to it, isn't a call: every tool
-        // refuses without one, so nothing connects.
         store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.ToolsChanged(tools))) {
             it.withClientTools { c -> c.copy(tools = tools) }
         }
+
+        // No call: an open session offers open_url while the app is in front, and closes in the background.
+        val text = ClientToolsTarget(server = server, directory = session.directory, tools = setOf(ClientTool.openURL))
         store.send(AppFeature.Action.ForegroundChanged(false)) { it.copy(isInForeground = false) }
+        store.receive(AppFeature.Action.ClientTools(ClientToolsFeature.Action.TargetChanged(null))) {
+            it.withClientTools { c -> c.copy(target = null, status = ClientToolsFeature.State.Status.Idle, connection = null) }
+        }
         store.send(AppFeature.Action.ForegroundChanged(true)) { it.copy(isInForeground = true) }
-        assertEquals(emptyList<ClientToolsTarget>(), sockets.value)
+        store.receive(AppFeature.Action.ClientTools(ClientToolsFeature.Action.TargetChanged(text))) {
+            it.withClientTools { c -> c.copy(target = text, status = ClientToolsFeature.State.Status.Connecting) }
+        }
+        waitFor { sockets.value.isNotEmpty() }
+        assertEquals(listOf(text), sockets.value)
 
         // Starting a call runs the whole call machinery; only the socket is checked here.
         store.exhaustive = false
@@ -125,15 +133,16 @@ class ClientToolsTests {
         assertEquals(false, store.state.home?.sessionDetail?.voice?.phase?.isTerminal)
         assertEquals(onCall, store.state.clientTools.target)
         assertEquals(ClientToolsFeature.State.Status.Connecting, store.state.clientTools.status)
-        waitFor { sockets.value.isNotEmpty() }
-        assertEquals(listOf(onCall), sockets.value)
+        waitFor { sockets.value.size >= 2 }
+        assertEquals(listOf(text, onCall), sockets.value)
 
         store.send(voiceAction(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended)))
         store.receive({ it is AppFeature.Action.ClientTools && it.action is ClientToolsFeature.Action.TargetChanged }, "targetChanged")
         assertNull(store.state.home?.sessionDetail?.voice)
-        assertNull(store.state.clientTools.target)
-        assertEquals(ClientToolsFeature.State.Status.Idle, store.state.clientTools.status)
-        assertEquals(listOf(onCall), sockets.value)
+        assertEquals(text, store.state.clientTools.target)
+        assertEquals(ClientToolsFeature.State.Status.Connecting, store.state.clientTools.status)
+        waitFor { sockets.value.size >= 3 }
+        assertEquals(listOf(text, onCall, text), sockets.value)
         effects.skipInFlightEffects()
     }
 
@@ -364,5 +373,53 @@ class ClientToolsTests {
         val three = setOf(ClientTool.voiceRequestScreen, ClientTool.voicePlayAudio, ClientTool.voiceAudioControl)
         state = state.withClientTools { it.copy(tools = three) }
         assertEquals(three, state.clientToolsTarget?.tools)
+    }
+
+    @Test fun aTextSessionInFrontOffersOnlyOpenURL() {
+        val state = appWithSession().withClientTools { it.copy(tools = screen) }
+        assertEquals(setOf(ClientTool.openURL), state.offeredClientTools)
+        assertEquals(
+            ClientToolsTarget(server = server, directory = session.directory, tools = setOf(ClientTool.openURL)),
+            state.clientToolsTarget,
+        )
+        assertNull(state.copy(isInForeground = false).clientToolsTarget)
+    }
+
+    @Test fun openURLIsRoutedToTheTextConsentCard() = runTest {
+        val effects = detachedScope(coroutineContext)
+        val store = shared.appStore(appWithSession(), effects) {
+            this[Clock] = TestClock()
+        }
+        val request = ClientToolCall(
+            connection = connection, id = JsonRpcID.Number(7), tool = ClientTool.openURL,
+            url = "https://example.com/a", title = "Example",
+        )
+        store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.Delegate(ClientToolsFeature.DelegateAction.ToolCalled(request))))
+        store.receive(AppFeature.Action.TextOpenLink(VoiceOpenLinkFeature.Action.Requested(request))) {
+            it.copy(textOpenLink = VoiceOpenLinkFeature.State(pending = request))
+        }
+        assertNull(store.state.home?.sessionDetail?.voice)
+        effects.skipInFlightEffects()
+    }
+
+    @Test fun openURLOutsideTheForegroundIsRefused() = runTest {
+        val effects = detachedScope(coroutineContext)
+        val store = shared.appStore(appWithSession().copy(isInForeground = false), effects)
+        val request = ClientToolCall(connection = connection, id = JsonRpcID.Number(8), tool = ClientTool.openURL, url = "https://example.com/a")
+        store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.Delegate(ClientToolsFeature.DelegateAction.ToolCalled(request))))
+        store.receive(AppFeature.Action.ClientTools(ClientToolsFeature.Action.Refuse(request, VoiceOpenLinkFeature.Refusal.background)))
+        effects.skipInFlightEffects()
+    }
+
+    @Test fun aTextCardsClosedConnectionClearsIt() = runTest {
+        val effects = detachedScope(coroutineContext)
+        val request = ClientToolCall(connection = connection, id = JsonRpcID.Number(9), tool = ClientTool.openURL, url = "https://example.com/a")
+        val state = appWithSession().copy(textOpenLink = VoiceOpenLinkFeature.State(pending = request))
+        val store = shared.appStore(state, effects)
+        store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.Delegate(ClientToolsFeature.DelegateAction.Disconnected(connection))))
+        store.receive(AppFeature.Action.TextOpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(connection))) {
+            it.copy(textOpenLink = VoiceOpenLinkFeature.State())
+        }
+        effects.skipInFlightEffects()
     }
 }

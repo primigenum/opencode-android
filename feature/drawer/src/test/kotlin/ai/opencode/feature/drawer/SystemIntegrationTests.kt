@@ -10,6 +10,8 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.media.OpenURLClient
+import ai.opencode.feature.media.UniversalLinkClient
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.session.withDraft
@@ -274,6 +276,50 @@ class SystemIntegrationTests {
     fun anUnlistedSessionIsIgnoredByHome() = runTest {
         val store = homeStore(this, { home() })
         store.send(opened(SystemAction.Destination.Session("ses_unknown"), startsCall = false))
+        store.finish()
+    }
+
+    @Test
+    fun aLinkInAnotherSessionOpensItThenTheLink() = runTest {
+        val store = homeStore(backgroundScope, { home() }) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(getSession = { _, _ -> newer }, transcript = hangingTranscript)
+            this[UniversalLinkClient] = UniversalLinkClient(open = { false })
+            this[OpenURLClient] = OpenURLClient(open = { true })
+            this[UuidClient] = UuidClient.incrementing()
+        }
+        store.exhaustive = false
+        val url = "https://example.com/a"
+        store.send(opened(SystemAction.Destination.OpenURL(url, sessionID = "ses_newer"), startsCall = false))
+        store.receive(HomeFeature.Action.SessionTapped("ses_newer"))
+        store.receive(HomeFeature.Action.detail(SessionFeature.Action.LinkTapped(url)))
+        store.skipInFlightEffects()
+    }
+
+    @Test
+    fun aLinkInTheOpenSessionOpensWithNoNavigation() = runTest {
+        val store = homeStore(
+            backgroundScope,
+            {
+                home().copy(sessionDetail = SessionFeature.State.session(server = server, session = newer, cachedItems = emptyList()))
+            },
+        ) {
+            this[UniversalLinkClient] = UniversalLinkClient(open = { false })
+            this[OpenURLClient] = OpenURLClient(open = { true })
+            this[UuidClient] = UuidClient.incrementing()
+        }
+        store.exhaustive = false
+        val url = "https://example.com/a"
+        store.send(opened(SystemAction.Destination.OpenURL(url, sessionID = "ses_newer"), startsCall = false))
+        store.receive(HomeFeature.Action.detail(SessionFeature.Action.LinkTapped(url)))
+        store.skipReceivedActions()
+        assertEquals(emptyMap<String, String>(), store.state.lastViewedSessionIDs)
+        store.skipInFlightEffects()
+    }
+
+    @Test
+    fun aLinkWithNoSessionToOpenIsIgnored() = runTest {
+        val store = homeStore(this, { HomeFeature.State(server, snapshot(emptyList(), emptyList())).openingDraft() })
+        store.send(opened(SystemAction.Destination.OpenURL("https://example.com/a", sessionID = "ses_unknown"), startsCall = false))
         store.finish()
     }
 

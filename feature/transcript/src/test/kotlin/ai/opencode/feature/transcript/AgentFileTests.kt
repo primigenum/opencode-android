@@ -83,6 +83,17 @@ class AgentFileMarkdownTests {
     }
 }
 
+class TranscriptActionFileLinkTests {
+    @Test fun onlyAFileLinkNamesAFile() {
+        assertEquals(
+            AgentFileReference(path = "OpenCode/SessionView.swift", line = 12),
+            TranscriptAction.LinkTapped("opencode-file://open?path=OpenCode%2FSessionView.swift&line=12").linkFile(),
+        )
+        assertNull("A web link stays a link", TranscriptAction.LinkTapped("https://opencode.ai").linkFile())
+        assertNull(TranscriptAction.OpenFile(AgentFileReference(path = "OpenCode/SessionView.swift")).linkFile())
+    }
+}
+
 class ToolSummaryTests {
     private fun tool(name: String, status: OpenCodeToolCall.Status = OpenCodeToolCall.Status.Completed): OpenCodeTranscriptItem =
         OpenCodeTranscriptItem.Tool(

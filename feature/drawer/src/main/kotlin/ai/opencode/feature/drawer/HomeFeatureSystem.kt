@@ -199,6 +199,15 @@ internal fun HomeFeature.openSystemDestination(
         is SystemAction.Destination.Session -> s.sessions.firstOrNull { it.id == destination.id } ?: return Reduced(s)
         SystemAction.Destination.LastViewed -> s.lastViewedOrNewestSession
         is SystemAction.Destination.Draft -> null
+        is SystemAction.Destination.OpenURL -> {
+            val target = destination.sessionID?.let { id -> s.sessions.firstOrNull { it.id == id } }
+                ?: s.sessionDetail?.session
+                ?: s.lastViewedOrNewestSession
+                ?: return Reduced(s)
+            val link = Effect.send<Action>(Action.detail(SessionFeature.Action.LinkTapped(destination.url)))
+            if (s.topDetail?.session?.id == target.id) return Reduced(s, link)
+            return Reduced(s, Effect.concatenate(Effect.send(Action.SessionTapped(target.id)), link))
+        }
     }
 
     if (session == null) {

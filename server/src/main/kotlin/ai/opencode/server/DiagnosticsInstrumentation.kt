@@ -17,6 +17,7 @@ import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.asResponseBody
+import okhttp3.brotli.BrotliInterceptor
 import okio.Buffer
 import okio.ForwardingSource
 import okio.buffer
@@ -39,7 +40,37 @@ internal object DiagnosticsInstrumentation {
     private val phasesByCall = ConcurrentHashMap<Call, DiagnosticsNetworkPhases>()
 
     fun OkHttpClient.Builder.recordingDiagnostics(): OkHttpClient.Builder =
-        addInterceptor(RecordingInterceptor).eventListenerFactory { call -> if (LabMarks.needsNetworkMetrics) MetricsListener(call.request()) else EventListener.NONE }
+        addInterceptor(RecordingInterceptor)
+            .addInterceptor(CompressedResponses)
+            .eventListenerFactory { call -> if (LabMarks.needsNetworkMetrics) MetricsListener(call.request()) else EventListener.NONE }
+
+    /**
+     * Asks for Brotli or gzip and hands back decoded bodies, so [RecordingInterceptor] counts what
+     * the app reads. A `Range` read stays untouched: partial content is not re-encoded.
+     */
+    private object CompressedResponses : Interceptor {
+        override fun intercept(chain: Interceptor.Chain): Response {
+            val request = chain.request()
+            if (request.header("Range") != null) {
+                return chain.proceed(request.newBuilder().header("Accept-Encoding", "identity").build())
+            }
+            val wire = CapturingChain(chain)
+            val response = BrotliInterceptor.intercept(wire)
+            val wireResponse = wire.response ?: return response
+            if (response.header("Content-Encoding") != null || response.networkResponse != null) return response
+            if (wireResponse.header("Content-Encoding") == null) return response
+            // A reply built in process has no wire view; attach it so diagnostics still names the encoding.
+            val attachable = wireResponse.networkResponse == null && wireResponse.cacheResponse == null && wireResponse.priorResponse == null
+            return if (attachable) response.newBuilder().networkResponse(wireResponse).build() else response
+        }
+
+        private class CapturingChain(private val delegate: Interceptor.Chain) : Interceptor.Chain by delegate {
+            var response: Response? = null
+                private set
+
+            override fun proceed(request: Request): Response = delegate.proceed(request).also { response = it }
+        }
+    }
 
     private fun ids(request: Request): Triple<String, String?, Int?> = Triple(
         request.header("X-OpenCode-Req") ?: UUID.randomUUID().toString().uppercase(),
@@ -73,7 +104,8 @@ internal object DiagnosticsInstrumentation {
             }
             val status = response.code
             val failed = status !in 200..299
-            val encoding = response.header("Content-Encoding")
+            // The decompressor strips the header; the wire response still names the algorithm.
+            val encoding = response.header("Content-Encoding") ?: response.networkResponse?.header("Content-Encoding")
             var ended = false
             val end = { bytes: Long?, error: IOException? ->
                 if (!ended) {

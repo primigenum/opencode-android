@@ -143,7 +143,8 @@ enum class LinkMenuAction(val rawValue: String) {
                 return if (OpenCodePairingLink.shareableURL(url) != null) listOf(Copy, Share) else emptyList()
             }
             val publicWebPage = BrowserLinkPolicy.isPublicWebPage(url)
-            val appBrowser = experimental(ai.opencode.core.sharing.ExperimentalFeature.inAppBrowser) && publicWebPage
+            val browsable = BrowserLinkPolicy.isBrowsableWebPage(url)
+            val appBrowser = experimental(ai.opencode.core.sharing.ExperimentalFeature.inAppBrowser) && browsable
             return entries.filter { action ->
                 when (action) {
                     OpenInAppBrowser -> appBrowser

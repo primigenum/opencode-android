@@ -236,7 +236,7 @@ class VoiceOpenLinkTests {
         scope.cancel()
     }
 
-    @Test fun onlyHttpsAndAppLinksAreOpened() {
+    @Test fun onlyHttpsAppLinksAndOwnNetworkHTTPAreOpened() {
         fun check(url: String?): Link =
             VoiceOpenLinkFeature.link(ClientToolCall(connection = connection, id = JsonRpcID.Number(1), tool = ClientTool.voiceOpenURL, url = url))
 
@@ -244,9 +244,17 @@ class VoiceOpenLinkTests {
         assertEquals(Link.Valid(URI("HTTPS://www.avianca.com/en/")), check("HTTPS://www.avianca.com/en/"))
         assertEquals(Link.Valid(URI("uber://?action=setPickup")), check("uber://?action=setPickup"))
         assertEquals(Link.Valid(URI("priority-pass://lounges")), check("priority-pass://lounges"))
+        // Plain HTTP only to the user's own network.
+        assertEquals(Link.Valid(URI("http://localhost:3000")), check("http://localhost:3000"))
+        assertEquals(Link.Valid(URI("http://192.168.1.9/x")), check("http://192.168.1.9/x"))
+        assertEquals(Link.Valid(URI("http://box.tailnet.ts.net/x")), check("http://box.tailnet.ts.net/x"))
+        assertEquals(Link.Valid(URI("http://[::1]/")), check("http://[::1]/"))
+        assertEquals(Link.Invalid(Failure(Refusal.httpNotLocal)), check("http://example.com"))
+        assertEquals(Link.Invalid(Failure(Refusal.httpNotLocal)), check("http://172.32.0.1"))
+        assertEquals(Link.Invalid(Failure(Refusal.httpNotLocal)), check("http:///x"))
         // Android adds its own ways into other apps' private surfaces: intent:, content:, android-app:.
         val refused = listOf(
-            "javascript", "file", "data", "tel", "sms", "facetime", "mailto", "http", "shortcuts", "opencode", "itms-services",
+            "javascript", "file", "data", "tel", "sms", "facetime", "mailto", "shortcuts", "opencode", "itms-services",
             "intent", "content", "android-app",
         )
         for (scheme in refused) {

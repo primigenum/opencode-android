@@ -84,6 +84,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.time.Duration
@@ -527,10 +528,13 @@ private fun ShellStatusLabel(state: ShellOutputFeature.State, runningGlyph: @Com
 private fun ElapsedTime(since: Instant, until: Instant?, style: androidx.compose.ui.text.TextStyle) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     if (until == null) {
-        LaunchedEffect(since) {
-            while (true) {
-                now = System.currentTimeMillis()
-                delay(1000 - (now - since.toEpochMilli()).mod(1000L))
+        val lifecycleOwner = LocalLifecycleOwner.current
+        LaunchedEffect(since, lifecycleOwner) {
+            lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    now = System.currentTimeMillis()
+                    delay(1000 - (now - since.toEpochMilli()).mod(1000L))
+                }
             }
         }
     }

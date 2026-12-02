@@ -58,10 +58,14 @@ private fun SessionFeature.openLink(url: String, state: State): Reduced<State, A
 
 /**
  * A reply's web link as it opens without Open Links in Apps: the in-app browser when it's on and
- * takes the link, else the system browser.
+ * takes the link, and for a private page the reader can reach; else the system browser.
  */
 private fun SessionFeature.openWithoutApps(url: String): Effect<Action> {
-    val route = BrowserLinkPolicy.route(url, inAppBrowser = experimentalFeatures(ExperimentalFeature.inAppBrowser))
+    val route = BrowserLinkPolicy.route(
+        url,
+        inAppBrowser = experimentalFeatures(ExperimentalFeature.inAppBrowser) ||
+            (BrowserLinkPolicy.isBrowsableWebPage(url) && !BrowserLinkPolicy.isPublicWebPage(url)),
+    )
     if (route is BrowserLinkRoute.InAppBrowser) {
         return Effect.send(Action.Browser(BrowserFeature.Action.Open(route.url)))
     }

@@ -75,7 +75,9 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             if (!action.isOpen) return Reduced(s.copy(serverSwitchNote = null))
             // The reader is about to choose a session: read the likeliest ones again now, so the
             // one they open already has what's new (ahead of any read still waiting out its delay).
-            val likely = s.sessionsByPriority().take(HomeFeature.prefetchCount).map { it.id }
+            // The screen's own session is already its to read.
+            val onScreen = setOfNotNull(s.sessionDetail?.session?.id, s.topDetail?.session?.id)
+            val likely = s.sessionsByPriority().filter { it.id !in onScreen }.take(HomeFeature.prefetchCount).map { it.id }
             val effects = likely.map { id ->
                 val reduced = refreshCachedTranscript(s, id, freshFor = freshFor(5), force = true)
                 s = reduced.state

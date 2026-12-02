@@ -538,7 +538,7 @@ class HomeFeatureTests {
     }
 
     @Test
-    fun snapshotPrefetchesHotAndRecentTranscriptsWithoutRegressingCache() = homeTest { h ->
+    fun snapshotPrefetchesTheHottestTranscriptWithoutRegressingCache() = homeTest { h ->
         val server = OpenCodeServer(url = "https://saved.example", username = "", password = "")
         fun session(id: String, seconds: Int) = OpenCodeSession(id = id, serverTitle = id, projectID = "p", directory = "/p", updatedAt = date(seconds))
         val sessions = listOf(session("old", 1), session("newest", 5), session("running", 2), session("cached", 4), session("mid", 3))
@@ -561,9 +561,8 @@ class HomeFeatureTests {
 
         store.send(Action.SnapshotRefreshed(snapshot))
         store.receive(Action.TranscriptPrefetched::class)
-        store.receive(Action.TranscriptPrefetched::class)
         store.finish()
-        assertEquals("running first, then recency; only the top three rows are candidates", listOf("running", "newest"), requested.value)
+        assertEquals("Only the top row is a prefetch candidate", listOf("running"), requested.value)
         assertEquals(1, store.state.transcriptCache["running"]?.size)
         assertEquals(longer, store.state.transcriptCache["cached"])
         assertNull(store.state.transcriptCache["mid"])

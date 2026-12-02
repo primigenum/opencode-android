@@ -49,6 +49,9 @@ class WireFixture(
     sealed interface Reply {
         data class Json(val status: Int, val body: String, val headers: Map<String, String> = emptyMap()) : Reply
 
+        /** A body served byte for byte, such as a compressed response. */
+        data class Bytes(val status: Int, val body: ByteArray, val headers: Map<String, String> = emptyMap()) : Reply
+
         /** No HTTP response: the connection failed this way. */
         data class Failure(val code: Int) : Reply
 
@@ -148,6 +151,18 @@ class WireFixture(
                     .apply { answer.headers.forEach { (name, value) -> header(name, value) } }
                     .apply { if (answer.headers.keys.none { it.equals("Content-Type", true) }) header("Content-Type", "application/json") }
                     .body(answer.body.toResponseBody((answer.headers["Content-Type"] ?: "application/json").toMediaType()))
+                    .build()
+            }
+            is Reply.Bytes -> {
+                val finalRequest = responseURL?.let { urlRequest.newBuilder().url(it).build() } ?: urlRequest
+                Response.Builder()
+                    .request(finalRequest)
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(answer.status)
+                    .message("")
+                    .apply { answer.headers.forEach { (name, value) -> header(name, value) } }
+                    .apply { if (answer.headers.keys.none { it.equals("Content-Type", true) }) header("Content-Type", "application/octet-stream") }
+                    .body(answer.body.toResponseBody((answer.headers["Content-Type"] ?: "application/octet-stream").toMediaType()))
                     .build()
             }
         }

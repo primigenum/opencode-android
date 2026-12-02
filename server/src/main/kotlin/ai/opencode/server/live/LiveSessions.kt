@@ -20,18 +20,18 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.serialization.Serializable
 
-internal val WAIT_POLL_TIMEOUT = 25.seconds
+internal val WAIT_POLL_TIMEOUT = 120.seconds
 
 /**
  * A long poll re-armed until the run settles. Each `/wait` and each active probe is sent
  * once: this loop is the wait's retry layer. A poll that runs out while the session is
  * active re-arms at once; a fast failure waits the shared session-wait backoff, for at most
- * 12 fast failures. A probe that fails ends the wait. A caller that owns the retries
+ * 3 fast failures. A probe that fails ends the wait. A caller that owns the retries
  * (`NetworkRetry.policy == .once`) gets a fast failure back after its one probe.
  */
 internal suspend fun requestWaitForIdle(server: OpenCodeServer, sessionID: String, clock: Clock) {
     val callerOwnsRetries = NetworkRetry.policy.current() == RetryPolicy.once
-    val maxPasses = 12
+    val maxPasses = 3
     var passes = 0
     while (currentCoroutineContext().isActive) {
         val started = clock.now()
@@ -47,7 +47,7 @@ internal suspend fun requestWaitForIdle(server: OpenCodeServer, sessionID: Strin
             )
             return
         } catch (waitError: OpenCodeClientError) {
-            val fast = clock.now() - started < 20.seconds
+            val fast = clock.now() - started < 95.seconds
             if (fast) passes += 1
             if (passes >= maxPasses || !waitError.isRetryableWaitError || !currentCoroutineContext().isActive) throw waitError
             val isStillActive = try {

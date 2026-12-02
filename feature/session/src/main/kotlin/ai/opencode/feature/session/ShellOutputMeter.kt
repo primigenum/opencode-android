@@ -97,11 +97,11 @@ class ShellOutputMeter {
     companion object {
         /** The process-wide meter, private to this module's glyphs and [ShellOutputMeterClient.liveValue]. */
         internal val shared = ShellOutputMeter()
-        val probeInterval: Duration = 1.seconds
+        val probeInterval: Duration = 2.seconds
 
         /** The probe's pace once every shell has sat unchanged for [IDLE_AFTER]: output that starts again shows within this. */
-        val idleProbeInterval: Duration = 3.seconds
-        const val IDLE_AFTER: Double = 30.0
+        val idleProbeInterval: Duration = 6.seconds
+        const val IDLE_AFTER: Double = 15.0
 
         /** A rate this old no longer describes the shell. */
         const val STALE_AFTER: Double = 2.5

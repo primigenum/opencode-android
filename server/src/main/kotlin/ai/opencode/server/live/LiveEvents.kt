@@ -157,6 +157,8 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
                         continue
                     }
                     if (event == OpenCodeServerEvent.ModelsChanged) OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
+                    // The session's chip refetches on this event; it must not read the old list back.
+                    if (event == OpenCodeServerEvent.AgentsChanged) OpenCodeReadCache.shared.forgetAgentCatalogs(server.persistenceID)
                     batches.receive(event)
                 }
             }

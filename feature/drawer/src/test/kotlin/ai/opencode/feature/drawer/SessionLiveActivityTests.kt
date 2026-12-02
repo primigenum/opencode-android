@@ -344,14 +344,14 @@ class SessionLiveActivityTests {
 
         val pushes = LockIsolated<List<SessionActivityAttributes.ContentState?>>(emptyList())
         val store = h.store(state) {
-            // The cached copy's next read waits out its pause, never reached here.
+            // The cached copy is only marked dirty; no read waits here.
             this[Clock] = TestClock()
             this[ExperimentalFeatures] = liveActivityOn
             this[SessionLiveActivityClient] = recorder(pushes)
         }
         store.send(elsewhere)
         store.send(batch) {
-            it.copy(refreshingTranscripts = setOf(open.id))
+            it.notingDirtyCachedTranscript(open.id)
                 .withActivity { tracked -> tracked.copy(content = tracked.content.copy(preview = "Fixed it.")) }
         }
         assertFalse(store.state.streamMovesSessionActivity(batch))

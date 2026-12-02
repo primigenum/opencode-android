@@ -95,6 +95,7 @@ class SystemActionActivity : Activity() {
         private const val EXTRA_DESTINATION = "destination"
         private const val EXTRA_SESSION = "session"
         private const val EXTRA_PROJECT = "project"
+        private const val EXTRA_OPEN_URL = "openUrl"
         private const val EXTRA_STARTS_CALL = "startsCall"
         private const val EXTRA_ORIGIN = "origin"
         /** A quick action's kind (`SystemQuickAction.Kind`), static or dynamic. */
@@ -124,6 +125,9 @@ class SystemActionActivity : Activity() {
                             putExtra(EXTRA_DESTINATION, "session").putExtra(EXTRA_SESSION, destination.id)
                         is SystemAction.Destination.Draft ->
                             putExtra(EXTRA_DESTINATION, "draft").putExtra(EXTRA_PROJECT, destination.projectID)
+                        is SystemAction.Destination.OpenURL ->
+                            putExtra(EXTRA_DESTINATION, "open").putExtra(EXTRA_OPEN_URL, destination.url)
+                                .putExtra(EXTRA_SESSION, destination.sessionID)
                     }
                     // Distinct data keeps PendingIntents for different actions apart.
                     data = Uri.parse("opencode-system://${action.hashCode()}")
@@ -161,6 +165,10 @@ class SystemActionActivity : Activity() {
                     "last" -> SystemAction.Destination.LastViewed
                     "session" -> SystemAction.Destination.Session(intent.getStringExtra(EXTRA_SESSION) ?: return null)
                     "draft" -> SystemAction.Destination.Draft(intent.getStringExtra(EXTRA_PROJECT))
+                    "open" -> SystemAction.Destination.OpenURL(
+                        intent.getStringExtra(EXTRA_OPEN_URL) ?: return null,
+                        intent.getStringExtra(EXTRA_SESSION),
+                    )
                     else -> return null
                 }
                 val originName = intent.getStringExtra(EXTRA_ORIGIN)

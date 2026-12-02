@@ -183,7 +183,7 @@ class TranscriptCachePersistenceTests {
         }
         val store = world.store(this, state)
 
-        // Incrementally prefetch all 18 sessions; RAM caps at 8, persisted cache caps at 16.
+        // Incrementally prefetch all 18 sessions; RAM caps at 4, persisted cache caps at 16.
         for (session in allSessions) {
             store.prefetch(session.id, listOf(OpenCodeTranscriptItem.UserText(id = "m_${session.id}", text = session.id)))
         }
@@ -257,7 +257,7 @@ class TranscriptCachePersistenceTests {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(viewSession = { _, _, _ -> })
         }
 
-        // Prefetch 10 sessions; RAM holds only 8 (`ses_03`...`ses_10`), while disk holds all 10.
+        // Prefetch 10 sessions; RAM holds only 4 (`ses_07`...`ses_10`), while disk holds all 10.
         for (session in sessions) {
             store.prefetch(session.id, listOf(OpenCodeTranscriptItem.UserText(id = "m_${session.id}", text = "Cached ${session.id}")))
         }
@@ -320,7 +320,7 @@ class TranscriptCachePersistenceTests {
     }
 
     @Test
-    fun catchUpPrefetchWarmsFullLookaheadPastOpenAndCachedQueueCards() = runTest {
+    fun catchUpPrefetchWarmsTheNextUncachedCardPastOpenAndCachedQueueCards() = runTest {
         val baseTime = 1_700_000_000L
         val sessions = (1..5).map { index -> makeSession("ses_$index", updatedAt = baseTime + (6 - index), idle = 200, viewed = 100) }
         val world = World()
@@ -349,17 +349,13 @@ class TranscriptCachePersistenceTests {
 
         // When the open card ("ses_1") settles its transcript, Catch Up prefetch skips both
         // the open card ("ses_1") and the already-cached card ("ses_2") and warms the next
-        // three uncached cards in the queue ("ses_3", "ses_4", "ses_5").
+        // uncached card in the queue ("ses_3").
         store.send(detail(SessionFeature.Action.AcceptedTranscriptUpdated(sessionID = "ses_1", items = listOf(OpenCodeTranscriptItem.UserText(id = "m_1", text = "Card 1")))))
-        store.receive(HomeFeature.Action.TranscriptPrefetched::class)
-        store.receive(HomeFeature.Action.TranscriptPrefetched::class)
         store.receive(HomeFeature.Action.TranscriptPrefetched::class)
         store.finish()
 
-        assertEquals(listOf("ses_3", "ses_4", "ses_5"), prefetched.value)
+        assertEquals(listOf("ses_3"), prefetched.value)
         assertNotNull(store.state.transcriptCache["ses_3"])
-        assertNotNull(store.state.transcriptCache["ses_4"])
-        assertNotNull(store.state.transcriptCache["ses_5"])
     }
 
     @Test

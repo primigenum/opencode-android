@@ -175,7 +175,8 @@ internal fun HomeFeature.refreshCachedTranscript(
 
 /**
  * Warms the transcript cache for the rows most likely to be opened next, so the first tap renders
- * at once. Only the top few are ever fetched, staggered behind the snapshot and the open session.
+ * at once. Only the top row that isn't already open or cached is fetched, staggered behind the
+ * snapshot and the open session.
  */
 internal fun HomeFeature.prefetchTranscripts(state: HomeFeature.State): Effect<HomeFeature.Action> {
     // Keep speculative history off the connection while an initial or foreground request is in
@@ -187,8 +188,9 @@ internal fun HomeFeature.prefetchTranscripts(state: HomeFeature.State): Effect<H
     val targets = if (catchUp != null) {
         catchUp.queue.filter { it in byID && it !in state.transcriptCache && it !in openIDs }.take(HomeFeature.prefetchCount)
     } else {
-        state.sessionsByPriority().take(HomeFeature.prefetchCount)
+        state.sessionsByPriority()
             .filter { it.id !in state.transcriptCache && it.id !in openIDs }
+            .take(HomeFeature.prefetchCount)
             .map { it.id }
     }
     if (targets.isEmpty()) return Effect.none()

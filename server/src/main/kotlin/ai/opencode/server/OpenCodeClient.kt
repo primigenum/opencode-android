@@ -65,6 +65,7 @@ import ai.opencode.server.live.requestShellOutput
 import ai.opencode.server.live.requestSkills
 import ai.opencode.server.live.requestStageRevert
 import ai.opencode.server.live.requestStartIntegrationOAuth
+import ai.opencode.server.live.requestStartShell
 import ai.opencode.server.live.requestStopShell
 import ai.opencode.server.live.requestRunningJobs
 import ai.opencode.server.live.requestCancelJob
@@ -182,6 +183,8 @@ data class OpenCodeClient(
     val replyForm: suspend (server: OpenCodeServer, sessionID: String, formID: String, answer: Map<String, OpenCodeFormValue>) -> Unit,
     val cancelForm: suspend (server: OpenCodeServer, sessionID: String, formID: String, message: String?) -> Unit,
     val getSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
+    /** Starts a command's shell in [directory] and returns it (`POST /api/shell`). */
+    val startShell: suspend (server: OpenCodeServer, directory: String, command: String) -> OpenCodeShell,
     /** Location-scoped: pass only the open session's directory. */
     val runningShells: suspend (server: OpenCodeServer, directory: String) -> List<OpenCodeShell>,
     /** The session's running background jobs, its descendants' included (`GET /api/experimental/job`). */
@@ -319,6 +322,7 @@ data class OpenCodeClient(
             replyForm = ::requestReplyForm,
             cancelForm = ::requestCancelForm,
             getSession = ::requestGetSession,
+            startShell = ::requestStartShell,
             runningShells = ::requestRunningShells,
             runningJobs = ::requestRunningJobs,
             cancelJob = ::requestCancelJob,
@@ -401,6 +405,7 @@ data class OpenCodeClient(
                     replyForm = { _, _, _, _ -> unimplemented("replyForm") },
                     cancelForm = { _, _, _, _ -> unimplemented("cancelForm") },
                     getSession = { _, _ -> unimplemented("getSession") },
+                    startShell = { _, _, _ -> unimplemented("startShell") },
                     runningShells = { _, _ -> unimplemented("runningShells") },
                     runningJobs = { _, _ -> emptyList() },
                     cancelJob = { _, _ -> },

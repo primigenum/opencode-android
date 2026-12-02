@@ -45,19 +45,42 @@ class BrowserLinkPolicyTests {
     }
 
     @Test
-    fun privateSignedAndOtherLinksKeepOpeningAsBefore() {
+    fun localPagesOpenFromATapAndTheRestKeepsOpeningAsBefore() {
+        // A deliberate tap reaches the reader's own network: loopback, LAN and Tailscale.
+        for (link in listOf(
+            "http://localhost:4096", "http://127.0.0.1:4110/lab/page", "http://192.168.1.20/admin",
+            "http://10.0.0.5", "http://172.20.1.1", "http://172.16.0.1", "http://172.31.255.254",
+            "http://[::1]:8080", "https://kits-shiny-computer.taila8e7c7.ts.net:4790/",
+            "http://localhost./", "https://nas.ts.net./",
+        )) {
+            assertEquals(link, BrowserLinkRoute.InAppBrowser(link), BrowserLinkPolicy.route(link, inAppBrowser = true))
+        }
         for (link in listOf(
             "mailto:kit@example.com", "tel:+15551234567", "file:///etc/hosts", "itms-apps://apps.apple.com/app/id1",
-            "http://localhost:4096", "http://127.0.0.1:4110/lab/page", "http://192.168.1.20/admin", "http://10.0.0.5",
-            "http://172.20.1.1", "http://100.101.102.103", "http://169.254.1.1", "http://[::1]:8080", "http://[fd00::1]/",
-            "https://kits-shiny-computer.taila8e7c7.ts.net:4790/", "http://printer.local/", "http://intranet/",
-            "https://user:secret@example.com/", "https://bucket.s3.amazonaws.com/file?X-Amz-Signature=abc",
+            "http://100.101.102.103", "http://169.254.1.1", "http://[fd00::1]/", "http://printer.local/",
+            "http://intranet/", "https://user:secret@example.com/", "https://bucket.s3.amazonaws.com/file?X-Amz-Signature=abc",
             "https://example.com/download?token=abc", "https://storage.example.com/blob?sv=2024&sig=abc",
-            "http://localhost./", "http://127.1/", "http://2130706433/", "http://[::ffff:127.0.0.1]/", "http://[::ffff:7f00:1]/",
-            "https://nas.ts.net./", "http://8.8.8.8/",
+            "http://127.1/", "http://2130706433/", "http://[::ffff:127.0.0.1]/", "http://[::ffff:7f00:1]/",
+            "http://8.8.8.8/", "http://172.32.0.1/", "http://192.168.1/", "http://010.1.1.1/", "http://192.168.001.1/",
         )) {
             assertEquals(link, BrowserLinkRoute.System, BrowserLinkPolicy.route(link, inAppBrowser = true))
         }
+    }
+
+    @Test
+    fun browsablePagesAreWebPagesOnTheReadersNetwork() {
+        assertTrue(BrowserLinkPolicy.isBrowsableWebPage("https://EXAMPLE.com./docs"))
+        assertTrue(BrowserLinkPolicy.isBrowsableWebPage("http://172.16.0.1/"))
+        assertTrue(BrowserLinkPolicy.isBrowsableWebPage("http://172.31.255.254/"))
+        assertTrue(BrowserLinkPolicy.isBrowsableWebPage("https://nas.taila8e7c7.ts.net/"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("http://172.32.0.1/"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("http://192.168.1/"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("http://192.168.1.256/"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("http://010.1.1.1/"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("http://ts.net/"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("mailto:a@b.c"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("https://example.com/?code=x"))
+        assertFalse(BrowserLinkPolicy.isBrowsableWebPage("https://user:secret@example.com/"))
     }
 
     @Test
@@ -67,7 +90,7 @@ class BrowserLinkPolicyTests {
     }
 
     @Test
-    fun pagesNeverLoadPrivateOrScriptedNavigations() {
+    fun privatePagesLoadOnlyFromAMainFrameTap() {
         val policy = BrowserNavigationPolicy
         val allow = BrowserNavigationPolicy.Decision.Allow
         val cancel = BrowserNavigationPolicy.Decision.Cancel
@@ -78,11 +101,19 @@ class BrowserLinkPolicyTests {
         for (link in listOf("http://localhost:4096/", "http://192.168.1.1/", "https://box.ts.net/", "https://u:p@example.com/", "mailto:a@b.c")) {
             assertEquals(link, cancel, policy.decide(link, isMainFrame = false, isUserTap = true, allowsLoopback = false))
         }
-        // The page itself: a tapped link leaves for the system; a script or redirect is stopped.
-        val lan = "http://192.168.1.1/"
-        assertEquals(BrowserNavigationPolicy.Decision.OpenInSystem(lan), policy.decide(lan, isMainFrame = true, isUserTap = true, allowsLoopback = false))
-        assertEquals(cancel, policy.decide(lan, isMainFrame = true, isUserTap = false, allowsLoopback = false))
-        assertEquals(cancel, policy.decide("tel:+15551234567", isMainFrame = true, isUserTap = false, allowsLoopback = false))
+        // A main-frame tap loads a page on the reader's network; a script or redirect is stopped.
+        for (link in listOf("http://localhost:4096/", "http://192.168.1.1/", "https://box.ts.net/", "http://10.1.2.3/", "http://[::1]:8080/")) {
+            assertEquals(link, allow, policy.decide(link, isMainFrame = true, isUserTap = true, allowsLoopback = false))
+            assertEquals(link, cancel, policy.decide(link, isMainFrame = true, isUserTap = false, allowsLoopback = false))
+        }
+        // Credentials, signed queries, local names and other apps leave for the system.
+        for (link in listOf(
+            "https://example.com/download?token=abc", "https://user:secret@example.com/",
+            "http://printer.local/", "http://intranet/", "http://8.8.8.8/", "tel:+15551234567",
+        )) {
+            assertEquals(link, BrowserNavigationPolicy.Decision.OpenInSystem(link), policy.decide(link, isMainFrame = true, isUserTap = true, allowsLoopback = false))
+            assertEquals(link, cancel, policy.decide(link, isMainFrame = true, isUserTap = false, allowsLoopback = false))
+        }
         // Pairing links never open in the browser or load in the page; a main-frame tap routes to pairing confirmation.
         for (pairing in listOf(
             "https://opencode.abc123.opentunnel.xyz/auth/connect/Ab3_x-9Q",
@@ -540,8 +571,13 @@ class OpenLinksInAppsTests {
             LinkMenuAction.actions(link, ExperimentalFeatures.enabling(emptySet())),
         )
         assertEquals(
-            listOf(LinkMenuAction.OpenInSafari, LinkMenuAction.Copy, LinkMenuAction.Share),
+            // A private page has no app to claim it, but the reader's own network is browsable.
+            listOf(LinkMenuAction.OpenInAppBrowser, LinkMenuAction.OpenInSafari, LinkMenuAction.Copy, LinkMenuAction.Share),
             LinkMenuAction.actions("http://192.168.1.20/", browserOn),
+        )
+        assertEquals(
+            listOf(LinkMenuAction.OpenInAppBrowser, LinkMenuAction.OpenInSafari, LinkMenuAction.Copy, LinkMenuAction.Share),
+            LinkMenuAction.actions("https://box.taila8e7c7.ts.net/", browserOn),
         )
         assertEquals("Open in App Browser", LinkMenuText.accessibilityName(LinkMenuAction.OpenInAppBrowser, url = link, among = listOf(link)))
         assertEquals("Open in App", LinkMenuText.accessibilityName(LinkMenuAction.OpenInApp, url = link, among = listOf(link)))

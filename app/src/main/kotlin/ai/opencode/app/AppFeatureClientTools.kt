@@ -26,13 +26,14 @@ import ai.opencode.server.clienttools.ClientToolCall
 import ai.opencode.server.clienttools.ClientToolsTarget
 import kotlin.coroutines.cancellation.CancellationException
 
-// The phone's client tools, all for a live call.
+// The phone's client tools: opening links from a session in text, and the call's tools.
 
 /** The directory a call's delegator session lives in, read from the server. */
 data class ClientToolsLocation(val sessionID: String, val directory: String)
 
 /**
- * The phone's tools' socket: Home's server, in the call's directory, for the length of the call.
+ * The phone's tools' socket: Home's server, in the call's directory for the length of the call,
+ * else in the session on screen while the app is in front.
  */
 internal val AppFeature.State.clientToolsTarget: ClientToolsTarget?
     get() {
@@ -41,9 +42,11 @@ internal val AppFeature.State.clientToolsTarget: ClientToolsTarget?
         val tools = offeredClientTools
         if (tools.isEmpty()) return null
         val home = home ?: return null
-        val voice = home.sessionDetail?.voice ?: return null
-        if (voice.phase.isTerminal) return null
-        return ClientToolsTarget(home.server, voice.target.directory, tools)
+        val voice = home.sessionDetail?.voice
+        if (voice != null && !voice.phase.isTerminal) return ClientToolsTarget(home.server, voice.target.directory, tools)
+        if (!isInForeground) return null
+        val directory = home.topDetail?.session?.directory ?: return null
+        return ClientToolsTarget(home.server, directory, tools)
     }
 
 /** The session a live call's delegator steers in another directory; it gets its own socket. */
@@ -65,11 +68,15 @@ internal val AppFeature.State.delegatorClientToolsTarget: ClientToolsTarget?
         return ClientToolsTarget(home.server, location.directory, offeredClientTools)
     }
 
-/** The tools the phone offers, plus opening sessions during a live session-delegator call. */
+/**
+ * The tools the phone offers: opening a link in text, or during a live call the call's tools, plus
+ * opening sessions during a live session-delegator call.
+ */
 internal val AppFeature.State.offeredClientTools: Set<ClientTool>
     get() {
         val voice = home?.sessionDetail?.voice
-        if (voice == null || voice.phase != VoiceFeature.State.Phase.Live || !voice.usesSessionDelegator) return clientTools.tools
+        if (voice == null || voice.phase.isTerminal) return setOf(ClientTool.openURL)
+        if (voice.phase != VoiceFeature.State.Phase.Live || !voice.usesSessionDelegator) return clientTools.tools
         return clientTools.tools + ClientTool.voiceOpenSession
     }
 
@@ -209,6 +216,13 @@ internal fun sharingScreenWithAgents(base: Reducer<AppFeature.State, AppFeature.
             embed = AppFeature.Action::VoiceOpenSession,
             child = VoiceOpenSessionFeature(),
         ),
+        scope(
+            state = { it.textOpenLink },
+            setState = { s, link -> s.copy(textOpenLink = link) },
+            action = { (it as? AppFeature.Action.TextOpenLink)?.action },
+            embed = AppFeature.Action::TextOpenLink,
+            child = VoiceOpenLinkFeature(),
+        ),
         base,
         Reducer { state, action -> routeClientTools(state, action) },
     )
@@ -334,17 +348,27 @@ private fun route(
     refuse: (ClientToolCall, String) -> AppFeature.Action,
 ): Effect<AppFeature.Action> {
     if (delegate is ClientToolsFeature.DelegateAction.Disconnected) {
-        if (state.home?.sessionDetail?.voice == null) return Effect.none()
-        val openSession: Effect<AppFeature.Action> = if (state.voiceOpenSession.inFlight) {
-            Effect.send(AppFeature.Action.VoiceOpenSession(VoiceOpenSessionFeature.Action.ConnectionClosed(delegate.connection)))
-        } else {
-            Effect.none()
+        val voice = state.home?.sessionDetail?.voice
+        var effect: Effect<AppFeature.Action> = Effect.none()
+        if (voice != null) {
+            val openSession: Effect<AppFeature.Action> = if (state.voiceOpenSession.inFlight) {
+                Effect.send(AppFeature.Action.VoiceOpenSession(VoiceOpenSessionFeature.Action.ConnectionClosed(delegate.connection)))
+            } else {
+                Effect.none()
+            }
+            effect = Effect.concatenate(
+                openSession,
+                Effect.send(voiceAction(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(delegate.connection)))),
+                Effect.send(voiceAction(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(delegate.connection)))),
+            )
         }
-        return Effect.concatenate(
-            openSession,
-            Effect.send(voiceAction(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(delegate.connection)))),
-            Effect.send(voiceAction(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(delegate.connection)))),
-        )
+        if (state.textOpenLink.pending != null) {
+            effect = Effect.concatenate(
+                effect,
+                Effect.send(AppFeature.Action.TextOpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(delegate.connection))),
+            )
+        }
+        return effect
     }
     val call = (delegate as ClientToolsFeature.DelegateAction.ToolCalled).call
     val isLive = state.home?.sessionDetail?.voice?.phase == VoiceFeature.State.Phase.Live
@@ -365,6 +389,13 @@ private fun route(
             val refusal = state.openLinkRefusal
             if (refusal != null) return Effect.send(refuse(call, refusal))
             return Effect.send(voiceAction(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.Requested(call))))
+        }
+        ClientTool.openURL -> {
+            // A bad link is refused for what it is, wherever the person is.
+            val link = VoiceOpenLinkFeature.link(call)
+            if (link is VoiceOpenLinkFeature.Link.Invalid) return Effect.send(refuse(call, link.failure.message))
+            if (!state.isInForeground) return Effect.send(refuse(call, VoiceOpenLinkFeature.Refusal.background))
+            return Effect.send(AppFeature.Action.TextOpenLink(VoiceOpenLinkFeature.Action.Requested(call)))
         }
         // Not refused in the background or under a sheet: nothing waits on the person, and
         // music on a call with the phone locked is normal.
