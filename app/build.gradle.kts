@@ -22,6 +22,17 @@ android {
             ?: ("0.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    val sideloadKeystore = providers.environmentVariable("OC_SIDELOAD_KEYSTORE").orNull
+    signingConfigs {
+        if (sideloadKeystore != null) {
+            create("sideloadRelease") {
+                storeFile = rootProject.file(sideloadKeystore)
+                storePassword = "android"
+                keyAlias = "AndroidDebugKey"
+                keyPassword = "android"
+            }
+        }
+    }
     // The release bundle is built unsigned; release.yml signs it with the Play upload key.
     buildTypes {
         debug {
@@ -43,13 +54,13 @@ android {
             isDebuggable = false
             isProfileable = true
         }
-        // The release the in-app updater installs: R8 and Baseline Profiles as release, signed with
-        // the stable key in ~/.android/debug.keystore (CI's SIDELOAD_KEYSTORE_BASE64), arm64 only.
+        // The release the in-app updater installs: R8 and Baseline Profiles as release, arm64 only.
+        // CI signs it with the stable key at OC_SIDELOAD_KEYSTORE; local builds use the debug key.
         create("sideload") {
             initWith(getByName("release"))
             matchingFallbacks += "release"
             applicationIdSuffix = ".debug"
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (sideloadKeystore != null) "sideloadRelease" else "debug")
             isDebuggable = false
             ndk { abiFilters += "arm64-v8a" }
         }
