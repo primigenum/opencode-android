@@ -20,7 +20,7 @@ class ThemePaletteTests {
     @Test
     fun allCuratedThemesResolveLightAndDarkPalettes() {
         assertEquals(
-            listOf("system", "oc-2", "tokyonight", "catppuccin", "dracula", "rosepine", "github"),
+            listOf("system", "oc-2", "tokyonight", "catppuccin", "dracula", "rosepine", "github", "nocturne"),
             AppTheme.entries.map { it.rawValue },
         )
 
@@ -137,5 +137,24 @@ class ThemePaletteTests {
         assertEquals(ThemePalette.tokyonight.dark.surfaceStrong.color, tokyoHighContrast.second)
         assertEquals(ThemePalette.tokyonight.light.canvasWeak.color, tokyoLight.first)
         assertEquals(ThemePalette.tokyonight.light.canvas.color, tokyoLight.second)
+    }
+
+    @Test
+    fun nocturneDarkVariantCapsLuminanceAndBlueDriveForNightUse() {
+        assertEquals(AppTheme.Nocturne, AppTheme.fromRawValue("nocturne"))
+        assertEquals("Nocturne", AppTheme.Nocturne.title)
+        val dark = ThemePalette.nocturne.dark
+
+        // Off-black plum canvas: deeper than 0.4% relative luminance, violet hue in 300..320°.
+        assertTrue("Nocturne dark canvas luminance ${dark.canvas.relativeLuminance}", dark.canvas.relativeLuminance in 0.001..0.004)
+        assertTrue("Nocturne dark canvas hue ${dark.canvas.oklch.third}", dark.canvas.oklch.third in 300.0..320.0)
+
+        // Primary text stays in the sleep-friendly window (no glaring near-white), while keeping ~11:1 contrast.
+        assertTrue("Nocturne dark text luminance ${dark.text.relativeLuminance}", dark.text.relativeLuminance in 0.45..0.60)
+        val textContrast = dark.text.contrastRatio(dark.canvas)
+        assertTrue("Nocturne dark text contrast $textContrast", textContrast in 9.5..12.5)
+
+        // Soft dusk violet accent uses crisp dark foreground rather than pure white.
+        assertEquals(ThemeRGBA(0.0667, 0.0667, 0.0784), dark.accent.highContrastForeground)
     }
 }
