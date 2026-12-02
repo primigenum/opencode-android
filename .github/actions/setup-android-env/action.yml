@@ -21,7 +21,9 @@ runs:
 
     - name: Install the SDK platform and build tools
       shell: bash
-      run: yes | sdkmanager "platforms;android-37.0" "build-tools;37.0.0" > /dev/null
+      # No `yes |`: composite steps run with `-o pipefail`, so yes dying of SIGPIPE would fail the
+      # step. setup-android already accepted every license, so sdkmanager never prompts here.
+      run: sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0"
 
     - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       with:
