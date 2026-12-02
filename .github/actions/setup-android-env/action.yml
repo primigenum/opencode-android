@@ -1,0 +1,32 @@
+name: Setup Android and Gradle
+description: Installs Temurin 17, Android SDK 37, the Google Maven Central mirror and Gradle cache handling.
+
+inputs:
+  cache-read-only:
+    description: Whether the Gradle cache is read-only
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+      with:
+        distribution: temurin
+        java-version: 17
+
+    - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+      with:
+        packages: platform-tools
+
+    - name: Install the SDK platform and build tools
+      shell: bash
+      run: yes | sdkmanager "platforms;android-37.0" "build-tools;37.0.0" > /dev/null
+
+    - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      with:
+        cache-read-only: ${{ inputs.cache-read-only }}
+
+    - name: Prefer Google's Maven Central mirror
+      shell: bash
+      run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
