@@ -1,6 +1,8 @@
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -43,8 +45,9 @@ private fun CommonExtension.configureCommon() {
     compileOptions.targetCompatibility = JavaVersion.VERSION_17
     buildFeatures.compose = true
     testOptions.unitTests.isReturnDefaultValues = true
-    // Robolectric tests render screens that read strings.xml.
-    testOptions.unitTests.isIncludeAndroidResources = true
+    // Robolectric reads strings from the source tree (SourceStrings parses values/strings*.xml);
+    // only modules whose tests mount ComposeView or load drawables package test resources.
+    testOptions.unitTests.isIncludeAndroidResources = false
     lint.abortOnError = true
     lint.warningsAsErrors = false
     lint.checkDependencies = false
@@ -74,6 +77,10 @@ class OpenCodeLibraryPlugin : Plugin<Project> {
         extensions.configure<LibraryExtension> {
             configureCommon()
             namespace = "ai.opencode." + path.removePrefix(":").replace(":", ".").replace("-", "")
+        }
+        // No module has src/androidTest, so those variants would only add lint and packaging work.
+        extensions.configure<LibraryAndroidComponentsExtension> {
+            beforeVariants { it.androidTest?.enable = false }
         }
         configureKotlin()
         addCommonDependencies()
@@ -109,6 +116,11 @@ class OpenCodeApplicationPlugin : Plugin<Project> {
         extensions.configure<ApplicationExtension> {
             configureCommon()
             defaultConfig.targetSdk = OpenCodeBuild.TARGET_SDK
+            // :app:lintDebug analyses every module; each library keeps checkDependencies off.
+            lint.checkDependencies = true
+        }
+        extensions.configure<ApplicationAndroidComponentsExtension> {
+            beforeVariants { it.androidTest?.enable = false }
         }
         configureKotlin()
         addCommonDependencies()

@@ -18,6 +18,8 @@ gradle.beforeSettings {
 }
 
 gradle.settingsEvaluated {
-    // An explicit repository disables the implicit Plugin Portal used by build-logic.
-    if (pluginManagement.repositories.size == 1) pluginManagement.repositories.gradlePluginPortal()
+    // An explicit repository list drops the implicit Plugin Portal that build-logic resolves from.
+    if (pluginManagement.repositories.none { it.name == "Gradle Central Plugin Repository" }) {
+        pluginManagement.repositories.gradlePluginPortal()
+    }
 }
