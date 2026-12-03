@@ -197,6 +197,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sendGeneration: Int = 0,
         /** Write through [withDraft]. */
         val draft: String = "",
+        /** The draft's words came from dictation and no edit has claimed them since. */
+        val draftFromDictation: Boolean = false,
         /** The draft produced by `⇧↩` or a single-newline paste (`nonSendNewlineInserted`). */
         val nonSendNewlineDraft: String? = null,
         val autocomplete: ComposerAutocompleteState = ComposerAutocompleteState(),

@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Стандардно за серверот</string>
     <string name="settings_sessions_default_agent">Стандарден агент</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Дијагностика</string>
+    <string name="settings_diagnostics_status_header">Статус</string>
+    <string name="settings_diagnostics_app_title">Апликација</string>
+    <string name="settings_diagnostics_engine_title">Механизам за диктирање</string>
+    <string name="settings_diagnostics_engine_system">Систем</string>
+    <string name="settings_diagnostics_engine_off">Исклучено</string>
+    <string name="settings_diagnostics_copy">Копирај</string>
+    <string name="settings_diagnostics_share">Сподели дијагностика</string>
+    <string name="settings_diagnostics_copied">Копирано</string>
+    <string name="settings_diagnostics_export_failed">Не можеше да се креира датотеката за дијагностика.</string>
+    <string name="settings_diagnostics_log_header">Дневник на апликацијата</string>
+    <string name="settings_diagnostics_log_empty">Нема неодамнешни редови во дневникот.</string>
+    <string name="settings_diagnostics_events_header">Времеплов</string>
+    <string name="settings_diagnostics_events_empty">Нема забележани настани.</string>
+    <string name="settings_diagnostics_loading">Се вчитува…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Вклучено</string>
     <string name="settings_value_off">Исклучено</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Верзија %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Верзија %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Ажурирај</string>
+    <string name="settings_update_checking">Проверка на ажурирања…</string>
+    <string name="settings_update_up_to_date">Ја имате најновата верзија.</string>
+    <string name="settings_update_available">Верзијата %1$s е достапна.</string>
+    <string name="settings_update_downloading">Се презема… %1$d%%</string>
+    <string name="settings_update_ready">Ажурирањето е подготвено за инсталација.</string>
+    <string name="settings_update_allow_installs">Дозволете OpenCode да инсталира апликации во Поставки, потоа обидете се повторно.</string>
+    <string name="settings_update_failed">Ажурирањето не можеше да се заврши.</string>
+    <string name="settings_update_install">Инсталирај</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Прикажи го серверот</string>
     <string name="settings_connection_milliseconds">%1$d мс</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Насочи ја камерата кон QR кодот</string>
     <string name="settings_pairing_paste_link">Залепи врска за спарување</string>
     <string name="settings_pairing_computer_hint">На компјутерот, отвори Поставки → Спарување во OpenCode или изврши %1$s во терминал.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Ажурирај</string>
-    <string name="settings_update_checking">Проверка на ажурирања…</string>
-    <string name="settings_update_up_to_date">Ја имате најновата верзија.</string>
-    <string name="settings_update_available">Верзијата %1$s е достапна.</string>
-    <string name="settings_update_downloading">Се презема… %1$d%%</string>
-    <string name="settings_update_ready">Ажурирањето е подготвено за инсталација.</string>
-    <string name="settings_update_allow_installs">Дозволете OpenCode да инсталира апликации во Поставки, потоа обидете се повторно.</string>
-    <string name="settings_update_failed">Ажурирањето не можеше да се заврши.</string>
-    <string name="settings_update_install">Инсталирај</string>
 </resources>

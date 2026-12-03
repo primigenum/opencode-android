@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
     <string name="settings_sessions_default_agent">Sjálfgefinn fulltrúi</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Greining</string>
+    <string name="settings_diagnostics_status_header">Staða</string>
+    <string name="settings_diagnostics_app_title">Forrit</string>
+    <string name="settings_diagnostics_engine_title">Raddinnsláttarvél</string>
+    <string name="settings_diagnostics_engine_system">Kerfi</string>
+    <string name="settings_diagnostics_engine_off">Slökkt</string>
+    <string name="settings_diagnostics_copy">Afrita</string>
+    <string name="settings_diagnostics_share">Deila greiningargögnum</string>
+    <string name="settings_diagnostics_copied">Afritað</string>
+    <string name="settings_diagnostics_export_failed">Ekki tókst að búa til greiningarskrána.</string>
+    <string name="settings_diagnostics_log_header">Atvikaskrá forrits</string>
+    <string name="settings_diagnostics_log_empty">Engar nýlegar línur í atvikaskrá.</string>
+    <string name="settings_diagnostics_events_header">Tímalína</string>
+    <string name="settings_diagnostics_events_empty">Engir skráðir atburðir.</string>
+    <string name="settings_diagnostics_loading">Hleður…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Kveikt</string>
     <string name="settings_value_off">Slökkt</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Útgáfa %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Útgáfa %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Uppfæra</string>
+    <string name="settings_update_checking">Leita að uppfærslum…</string>
+    <string name="settings_update_up_to_date">Þú ert með nýjustu útgáfuna.</string>
+    <string name="settings_update_available">Útgáfa %1$s er í boði.</string>
+    <string name="settings_update_downloading">Sæki… %1$d%%</string>
+    <string name="settings_update_ready">Uppfærslan er tilbúin til uppsetningar.</string>
+    <string name="settings_update_allow_installs">Leyfðu OpenCode að setja upp forrit í Stillingum og reyndu aftur.</string>
+    <string name="settings_update_failed">Ekki tókst að klára uppfærsluna.</string>
+    <string name="settings_update_install">Setja upp</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Sýna netþjóninn</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
     <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í OpenCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Uppfæra</string>
-    <string name="settings_update_checking">Leita að uppfærslum…</string>
-    <string name="settings_update_up_to_date">Þú ert með nýjustu útgáfuna.</string>
-    <string name="settings_update_available">Útgáfa %1$s er í boði.</string>
-    <string name="settings_update_downloading">Sæki… %1$d%%</string>
-    <string name="settings_update_ready">Uppfærslan er tilbúin til uppsetningar.</string>
-    <string name="settings_update_allow_installs">Leyfðu OpenCode að setja upp forrit í Stillingum og reyndu aftur.</string>
-    <string name="settings_update_failed">Ekki tókst að klára uppfærsluna.</string>
-    <string name="settings_update_install">Setja upp</string>
 </resources>

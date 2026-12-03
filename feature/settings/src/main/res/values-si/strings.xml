@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">දෝෂ විනිශ්චය</string>
+    <string name="settings_diagnostics_status_header">තත්ත්වය</string>
+    <string name="settings_diagnostics_app_title">යෙදුම</string>
+    <string name="settings_diagnostics_engine_title">හඬින් ලිවීමේ එන්ජිම</string>
+    <string name="settings_diagnostics_engine_system">පද්ධතිය</string>
+    <string name="settings_diagnostics_engine_off">අක්‍රියයි</string>
+    <string name="settings_diagnostics_copy">පිටපත් කරන්න</string>
+    <string name="settings_diagnostics_share">දෝෂ විනිශ්චය බෙදාගන්න</string>
+    <string name="settings_diagnostics_copied">පිටපත් කර ඇත</string>
+    <string name="settings_diagnostics_export_failed">දෝෂ විනිශ්චය ගොනුව සෑදීමට නොහැකි විය.</string>
+    <string name="settings_diagnostics_log_header">යෙදුම් ලොගය</string>
+    <string name="settings_diagnostics_log_empty">මෑත ලොග් පේළි නැත.</string>
+    <string name="settings_diagnostics_events_header">කාලරේඛාව</string>
+    <string name="settings_diagnostics_events_empty">වාර්තා වූ සිදුවීම් නැත.</string>
+    <string name="settings_diagnostics_loading">පූරණය වෙමින්…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">සක්‍රියයි</string>
     <string name="settings_value_off">අක්‍රියයි</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">අනුවාදය %1$s (%2$s)</string>
     <string name="settings_app_version_commit">අනුවාදය %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">යාවත්කාලීන කරන්න</string>
+    <string name="settings_update_checking">යාවත්කාලීන සොයමින්…</string>
+    <string name="settings_update_up_to_date">ඔබ සතුව නවතම අනුවාදය ඇත.</string>
+    <string name="settings_update_available">අනුවාදය %1$s ලබා ගත හැක.</string>
+    <string name="settings_update_downloading">බාගනිමින්… %1$d%%</string>
+    <string name="settings_update_ready">යාවත්කාලීනය ස්ථාපනයට සූදානම්.</string>
+    <string name="settings_update_allow_installs">සැකසුම් තුළ OpenCode ට යෙදුම් ස්ථාපනය කිරීමට ඉඩ දී නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_update_failed">යාවත්කාලීනය සම්පූර්ණ කළ නොහැකි විය.</string>
+    <string name="settings_update_install">ස්ථාපනය කරන්න</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">සේවාදායකය පෙන්වන්න</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
     <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
     <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ OpenCode හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">යාවත්කාලීන කරන්න</string>
-    <string name="settings_update_checking">යාවත්කාලීන සොයමින්…</string>
-    <string name="settings_update_up_to_date">ඔබ සතුව නවතම අනුවාදය ඇත.</string>
-    <string name="settings_update_available">අනුවාදය %1$s ලබා ගත හැක.</string>
-    <string name="settings_update_downloading">බාගනිමින්… %1$d%%</string>
-    <string name="settings_update_ready">යාවත්කාලීනය ස්ථාපනයට සූදානම්.</string>
-    <string name="settings_update_allow_installs">සැකසුම් තුළ OpenCode ට යෙදුම් ස්ථාපනය කිරීමට ඉඩ දී නැවත උත්සාහ කරන්න.</string>
-    <string name="settings_update_failed">යාවත්කාලීනය සම්පූර්ණ කළ නොහැකි විය.</string>
-    <string name="settings_update_install">ස්ථාපනය කරන්න</string>
 </resources>

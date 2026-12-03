@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">Lalai pelayan</string>
     <string name="settings_sessions_default_agent">Ejen lalai</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostik</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">Aplikasi</string>
+    <string name="settings_diagnostics_engine_title">Enjin imlak</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Dimatikan</string>
+    <string name="settings_diagnostics_copy">Salin</string>
+    <string name="settings_diagnostics_share">Kongsi diagnostik</string>
+    <string name="settings_diagnostics_copied">Disalin</string>
+    <string name="settings_diagnostics_export_failed">Tidak dapat mencipta fail diagnostik.</string>
+    <string name="settings_diagnostics_log_header">Log aplikasi</string>
+    <string name="settings_diagnostics_log_empty">Tiada baris log terkini.</string>
+    <string name="settings_diagnostics_events_header">Garis masa</string>
+    <string name="settings_diagnostics_events_empty">Tiada peristiwa direkodkan.</string>
+    <string name="settings_diagnostics_loading">Memuatkan…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Dihidupkan</string>
     <string name="settings_value_off">Dimatikan</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">Versi %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versi %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Kemas kini</string>
+    <string name="settings_update_checking">Menyemak kemas kini…</string>
+    <string name="settings_update_up_to_date">Anda menggunakan versi terkini.</string>
+    <string name="settings_update_available">Versi %1$s tersedia.</string>
+    <string name="settings_update_downloading">Memuat turun… %1$d%%</string>
+    <string name="settings_update_ready">Kemas kini sedia untuk dipasang.</string>
+    <string name="settings_update_allow_installs">Benarkan OpenCode memasang apl dalam Tetapan, kemudian cuba lagi.</string>
+    <string name="settings_update_failed">Kemas kini tidak dapat diselesaikan.</string>
+    <string name="settings_update_install">Pasang</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Tunjukkan pelayan</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">Halakan kamera anda ke kod QR</string>
     <string name="settings_pairing_paste_link">Tampal pautan pemasangan</string>
     <string name="settings_pairing_computer_hint">Pada komputer anda, buka Tetapan → Memasangkan dalam OpenCode, atau jalankan %1$s dalam terminal.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Kemas kini</string>
-    <string name="settings_update_checking">Menyemak kemas kini…</string>
-    <string name="settings_update_up_to_date">Anda menggunakan versi terkini.</string>
-    <string name="settings_update_available">Versi %1$s tersedia.</string>
-    <string name="settings_update_downloading">Memuat turun… %1$d%%</string>
-    <string name="settings_update_ready">Kemas kini sedia untuk dipasang.</string>
-    <string name="settings_update_allow_installs">Benarkan OpenCode memasang apl dalam Tetapan, kemudian cuba lagi.</string>
-    <string name="settings_update_failed">Kemas kini tidak dapat diselesaikan.</string>
-    <string name="settings_update_install">Pasang</string>
 </resources>

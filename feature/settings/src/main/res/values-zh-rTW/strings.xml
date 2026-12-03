@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">伺服器預設</string>
     <string name="settings_sessions_default_agent">預設代理程式</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">診斷</string>
+    <string name="settings_diagnostics_status_header">狀態</string>
+    <string name="settings_diagnostics_app_title">應用程式</string>
+    <string name="settings_diagnostics_engine_title">聽寫引擎</string>
+    <string name="settings_diagnostics_engine_system">系統</string>
+    <string name="settings_diagnostics_engine_off">關閉</string>
+    <string name="settings_diagnostics_copy">複製</string>
+    <string name="settings_diagnostics_share">分享診斷資訊</string>
+    <string name="settings_diagnostics_copied">已複製</string>
+    <string name="settings_diagnostics_export_failed">無法建立診斷檔案。</string>
+    <string name="settings_diagnostics_log_header">應用程式記錄</string>
+    <string name="settings_diagnostics_log_empty">沒有最近的記錄。</string>
+    <string name="settings_diagnostics_events_header">時間軸</string>
+    <string name="settings_diagnostics_events_empty">沒有已記錄的事件。</string>
+    <string name="settings_diagnostics_loading">載入中…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>
     <string name="settings_value_off">關閉</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">版本 %1$s (%2$s)</string>
     <string name="settings_app_version_commit">版本 %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">更新</string>
+    <string name="settings_update_checking">正在檢查更新…</string>
+    <string name="settings_update_up_to_date">你已是最新版本。</string>
+    <string name="settings_update_available">版本 %1$s 可用。</string>
+    <string name="settings_update_downloading">正在下載… %1$d%%</string>
+    <string name="settings_update_ready">更新已準備好安裝。</string>
+    <string name="settings_update_allow_installs">在設定中允許 OpenCode 安裝應用程式，然後再試一次。</string>
+    <string name="settings_update_failed">無法完成更新。</string>
+    <string name="settings_update_install">安裝</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">顯示伺服器</string>
     <string name="settings_connection_milliseconds">%1$d 毫秒</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
     <string name="settings_pairing_computer_hint">在電腦上開啟 OpenCode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">更新</string>
-    <string name="settings_update_checking">正在檢查更新…</string>
-    <string name="settings_update_up_to_date">你已是最新版本。</string>
-    <string name="settings_update_available">版本 %1$s 可用。</string>
-    <string name="settings_update_downloading">正在下載… %1$d%%</string>
-    <string name="settings_update_ready">更新已準備好安裝。</string>
-    <string name="settings_update_allow_installs">在設定中允許 OpenCode 安裝應用程式，然後再試一次。</string>
-    <string name="settings_update_failed">無法完成更新。</string>
-    <string name="settings_update_install">安裝</string>
 </resources>

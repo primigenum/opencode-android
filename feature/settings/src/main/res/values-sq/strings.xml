@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
     <string name="settings_sessions_default_agent">Agjenti i paracaktuar</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Statusi</string>
+    <string name="settings_diagnostics_app_title">Aplikacioni</string>
+    <string name="settings_diagnostics_engine_title">Motori i diktimit</string>
+    <string name="settings_diagnostics_engine_system">Sistemi</string>
+    <string name="settings_diagnostics_engine_off">Çaktivizuar</string>
+    <string name="settings_diagnostics_copy">Kopjo</string>
+    <string name="settings_diagnostics_share">Ndaj diagnostikën</string>
+    <string name="settings_diagnostics_copied">E kopjuar</string>
+    <string name="settings_diagnostics_export_failed">Nuk u krijua dot skedari i diagnostikës.</string>
+    <string name="settings_diagnostics_log_header">Regjistri i aplikacionit</string>
+    <string name="settings_diagnostics_log_empty">Nuk ka rreshta të fundit në regjistër.</string>
+    <string name="settings_diagnostics_events_header">Afati kohor</string>
+    <string name="settings_diagnostics_events_empty">Nuk ka ngjarje të regjistruara.</string>
+    <string name="settings_diagnostics_loading">Po ngarkohet…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aktivizuar</string>
     <string name="settings_value_off">Çaktivizuar</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Versioni %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versioni %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Përditëso</string>
+    <string name="settings_update_checking">Po kërkohen përditësime…</string>
+    <string name="settings_update_up_to_date">Keni versionin më të fundit.</string>
+    <string name="settings_update_available">Versioni %1$s është i disponueshëm.</string>
+    <string name="settings_update_downloading">Po shkarkohet… %1$d%%</string>
+    <string name="settings_update_ready">Përditësimi është gati për instalim.</string>
+    <string name="settings_update_allow_installs">Lejo OpenCode të instalojë aplikacione në Cilësimet, pastaj provoni përsëri.</string>
+    <string name="settings_update_failed">Përditësimi nuk mund të përfundonte.</string>
+    <string name="settings_update_install">Instalo</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Trego serverin</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
     <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
     <string name="settings_pairing_computer_hint">Në kompjuterin tënd, hap Cilësimet → Çiftimi në OpenCode, ose ekzekuto %1$s në një terminal.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Përditëso</string>
-    <string name="settings_update_checking">Po kërkohen përditësime…</string>
-    <string name="settings_update_up_to_date">Keni versionin më të fundit.</string>
-    <string name="settings_update_available">Versioni %1$s është i disponueshëm.</string>
-    <string name="settings_update_downloading">Po shkarkohet… %1$d%%</string>
-    <string name="settings_update_ready">Përditësimi është gati për instalim.</string>
-    <string name="settings_update_allow_installs">Lejo OpenCode të instalojë aplikacione në Cilësimet, pastaj provoni përsëri.</string>
-    <string name="settings_update_failed">Përditësimi nuk mund të përfundonte.</string>
-    <string name="settings_update_install">Instalo</string>
 </resources>

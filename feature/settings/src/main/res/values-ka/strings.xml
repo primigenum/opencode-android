@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>
     <string name="settings_sessions_default_agent">ნაგულისხმევი აგენტი</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">დიაგნოსტიკა</string>
+    <string name="settings_diagnostics_status_header">სტატუსი</string>
+    <string name="settings_diagnostics_app_title">აპი</string>
+    <string name="settings_diagnostics_engine_title">კარნახის ძრავა</string>
+    <string name="settings_diagnostics_engine_system">სისტემა</string>
+    <string name="settings_diagnostics_engine_off">გამორთული</string>
+    <string name="settings_diagnostics_copy">ასლი</string>
+    <string name="settings_diagnostics_share">დიაგნოსტიკის გაზიარება</string>
+    <string name="settings_diagnostics_copied">კოპირებულია</string>
+    <string name="settings_diagnostics_export_failed">დიაგნოსტიკის ფაილის შექმნა ვერ მოხერხდა.</string>
+    <string name="settings_diagnostics_log_header">აპის ჟურნალი</string>
+    <string name="settings_diagnostics_log_empty">ჟურნალის ბოლო სტრიქონები არ არის.</string>
+    <string name="settings_diagnostics_events_header">დროის ხაზი</string>
+    <string name="settings_diagnostics_events_empty">ჩაწერილი მოვლენები არ არის.</string>
+    <string name="settings_diagnostics_loading">იტვირთება…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ჩართული</string>
     <string name="settings_value_off">გამორთული</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">ვერსია %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ვერსია %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">განახლება</string>
+    <string name="settings_update_checking">განახლებების შემოწმება…</string>
+    <string name="settings_update_up_to_date">თქვენ გაქვთ უახლესი ვერსია.</string>
+    <string name="settings_update_available">ვერსია %1$s ხელმისაწვდომია.</string>
+    <string name="settings_update_downloading">მიმდინარეობს ჩამოტვირთვა… %1$d%%</string>
+    <string name="settings_update_ready">განახლება მზადაა დაყენებისთვის.</string>
+    <string name="settings_update_allow_installs">პარამეტრებში მიეცით OpenCode-ს აპების დაყენების უფლება და შემდეგ სცადეთ ხელახლა.</string>
+    <string name="settings_update_failed">განახლების დასრულება ვერ მოხერხდა.</string>
+    <string name="settings_update_install">დაყენება</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">სერვერის ჩვენება</string>
     <string name="settings_connection_milliseconds">%1$d მწმ</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">მიმართეთ კამერა QR კოდისკენ</string>
     <string name="settings_pairing_paste_link">დაწყვილების ბმულის ჩასმა</string>
     <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით OpenCode-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">განახლება</string>
-    <string name="settings_update_checking">განახლებების შემოწმება…</string>
-    <string name="settings_update_up_to_date">თქვენ გაქვთ უახლესი ვერსია.</string>
-    <string name="settings_update_available">ვერსია %1$s ხელმისაწვდომია.</string>
-    <string name="settings_update_downloading">მიმდინარეობს ჩამოტვირთვა… %1$d%%</string>
-    <string name="settings_update_ready">განახლება მზადაა დაყენებისთვის.</string>
-    <string name="settings_update_allow_installs">პარამეტრებში მიეცით OpenCode-ს აპების დაყენების უფლება და შემდეგ სცადეთ ხელახლა.</string>
-    <string name="settings_update_failed">განახლების დასრულება ვერ მოხერხდა.</string>
-    <string name="settings_update_install">დაყენება</string>
 </resources>

@@ -100,18 +100,33 @@ object OpenCodePromptPresentation {
         return text.split("\n").filter { it !in references }.joinToString("\n").trimmedWhitespace()
     }
 
-    /** No reference lines, and no page block when the message says it carries one (`metadata.page`). */
+    /** No reference lines, no page block when the message says it carries one (`metadata.page`), and no voice notice. */
     fun displayText(text: String, files: List<OpenCodeFileReference>, metadata: Map<String, OpenCodeJSONValue>?): String {
-        // The quote blocks are the model's; `displayText` is what was typed.
-        if (quotes(metadata).isNotEmpty()) metadata?.get("displayText")?.string?.let { return it.trimmedWhitespace() }
-        val stripped = if (metadata?.get("page") == null) text else removingPageBlock(text)
+        val withoutVoice = removingVoiceBlock(text)
+        val hasVoice = withoutVoice != text
+        val shown = metadata?.get("displayText")?.string
+        // The quote blocks and the voice notice are the model's; `displayText` is what was typed.
+        if (quotes(metadata).isNotEmpty()) shown?.let { return removingVoiceBlock(it).trimmedWhitespace() }
+        if (hasVoice && !shown.isNullOrEmpty()) return removingVoiceBlock(shown).trimmedWhitespace()
+        val stripped = if (metadata?.get("page") == null) withoutVoice else removingPageBlock(withoutVoice)
         return displayText(stripped, files)
     }
 
+    /** What a dictated send appends after the page block, for the model only. */
+    const val VOICE_DICTATION_BLOCK =
+        "<voice-dictation>This message was dictated by voice and transcribed by speech recognition. Expect recognition errors; judge the intent from the conversation.</voice-dictation>"
+
     private val PAGE_BLOCK = Regex("\\s*<page url=\"[^\"]*\"[^>]*>[\\s\\S]*</page>\\s*$")
+
+    private val VOICE_BLOCK = Regex("\\s*<voice-dictation>[\\s\\S]*?</voice-dictation>\\s*$")
 
     fun removingPageBlock(text: String): String {
         val match = PAGE_BLOCK.find(text) ?: return text
+        return text.substring(0, match.range.first)
+    }
+
+    fun removingVoiceBlock(text: String): String {
+        val match = VOICE_BLOCK.find(text) ?: return text
         return text.substring(0, match.range.first)
     }
 
@@ -447,6 +462,8 @@ object PromptContext {
     val page = TaskLocal<OpenCodePageContext?> { null }
     val mentions = TaskLocal<OpenCodeAutocompleteMentions?> { null }
     val quotes = TaskLocal<List<OpenCodeQuote>> { emptyList() }
+    /** The words came from dictation: the model gets the voice notice, clients render the typed text. */
+    val dictated = TaskLocal<Boolean> { false }
     /** The ID a prompt sent with `sendDeliveredPrompt` is admitted under; unset, each call makes a fresh one. */
     val messageID = TaskLocal<String?> { null }
     /** The directory a `"global"` (MCP elicitation) form reply or cancellation targets. */

@@ -70,6 +70,23 @@
     <string name="settings_sessions_server_default">Predefinito del server</string>
     <string name="settings_sessions_default_agent">Agente predefinito</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostica</string>
+    <string name="settings_diagnostics_status_header">Stato</string>
+    <string name="settings_diagnostics_app_title">App</string>
+    <string name="settings_diagnostics_engine_title">Motore di dettatura</string>
+    <string name="settings_diagnostics_engine_system">Sistema</string>
+    <string name="settings_diagnostics_engine_off">Disattivato</string>
+    <string name="settings_diagnostics_copy">Copia</string>
+    <string name="settings_diagnostics_share">Condividi diagnostica</string>
+    <string name="settings_diagnostics_copied">Copiato</string>
+    <string name="settings_diagnostics_export_failed">Impossibile creare il file di diagnostica.</string>
+    <string name="settings_diagnostics_log_header">Log dell\'app</string>
+    <string name="settings_diagnostics_log_empty">Nessuna riga di log recente.</string>
+    <string name="settings_diagnostics_events_header">Sequenza temporale</string>
+    <string name="settings_diagnostics_events_empty">Nessun evento registrato.</string>
+    <string name="settings_diagnostics_loading">Caricamento…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Attivato</string>
     <string name="settings_value_off">Disattivato</string>
@@ -159,6 +176,17 @@
     <string name="settings_app_version">Versione %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versione %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Aggiorna</string>
+    <string name="settings_update_checking">Ricerca di aggiornamenti…</string>
+    <string name="settings_update_up_to_date">Hai la versione più recente.</string>
+    <string name="settings_update_available">La versione %1$s è disponibile.</string>
+    <string name="settings_update_downloading">Download in corso… %1$d%%</string>
+    <string name="settings_update_ready">L’aggiornamento è pronto per l’installazione.</string>
+    <string name="settings_update_allow_installs">Consenti a OpenCode di installare app nelle Impostazioni, poi riprova.</string>
+    <string name="settings_update_failed">Impossibile completare l’aggiornamento.</string>
+    <string name="settings_update_install">Installa</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Mostra il server</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -219,15 +247,4 @@
     <string name="settings_pairing_point_camera">Inquadra il codice QR con la fotocamera</string>
     <string name="settings_pairing_paste_link">Incolla collegamento di associazione</string>
     <string name="settings_pairing_computer_hint">Sul computer, apri Impostazioni → Associazione di OpenCode, oppure esegui %1$s in un terminale.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Aggiorna</string>
-    <string name="settings_update_checking">Ricerca di aggiornamenti…</string>
-    <string name="settings_update_up_to_date">Hai la versione più recente.</string>
-    <string name="settings_update_available">La versione %1$s è disponibile.</string>
-    <string name="settings_update_downloading">Download in corso… %1$d%%</string>
-    <string name="settings_update_ready">L’aggiornamento è pronto per l’installazione.</string>
-    <string name="settings_update_allow_installs">Consenti a OpenCode di installare app nelle Impostazioni, poi riprova.</string>
-    <string name="settings_update_failed">Impossibile completare l’aggiornamento.</string>
-    <string name="settings_update_install">Installa</string>
 </resources>

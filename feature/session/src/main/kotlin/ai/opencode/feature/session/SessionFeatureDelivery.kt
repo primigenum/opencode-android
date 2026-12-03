@@ -346,20 +346,29 @@ internal fun SessionFeature.Companion.deliveryJob(
                 moveBackgroundWorkIfNeeded(sessionID)
                 attemptStarting()
                 log.info { "$sendID posting to $sessionID, attempt $attempts, ${pending.delivery.rawValue}" }
+                val promptStarted = TimeSource.Monotonic.markNow()
                 val posted: OpenCodeClientError? = PromptContext.page.withValue(page) {
                     PromptContext.mentions.withValue(pending.mentions) {
                         PromptContext.quotes.withValue(pending.quotes.map { it.quote }) {
-                            try {
-                                openCodeClient.sendPrompt(
-                                    server, sessionID, pending.text, attachments,
-                                    pending.files.mapNotNull { it.reference }, pending.messageID, pending.delivery,
-                                )
-                                null
-                            } catch (error: OpenCodeClientError) {
-                                error
+                            PromptContext.dictated.withValue(pending.dictated) {
+                                try {
+                                    openCodeClient.sendPrompt(
+                                        server, sessionID, pending.text, attachments,
+                                        pending.files.mapNotNull { it.reference }, pending.messageID, pending.delivery,
+                                    )
+                                    null
+                                } catch (error: OpenCodeClientError) {
+                                    error
+                                }
                             }
                         }
                     }
+                }
+                val promptMs = promptStarted.elapsedNow().inWholeMilliseconds
+                if (posted == null) {
+                    log.info { "$sendID prompt chars=${pending.text.length} dictated=${pending.dictated} status=ok ms=$promptMs" }
+                } else {
+                    log.error { "$sendID prompt chars=${pending.text.length} dictated=${pending.dictated} status=error ms=$promptMs ${posted.logSummary}" }
                 }
                 val applied = if (appliedModel) pending.model else null
                 if (posted == null) {

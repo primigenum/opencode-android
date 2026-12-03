@@ -2,8 +2,10 @@ package ai.opencode.feature.session
 
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.store.TestStore
 import ai.opencode.feature.composer.BufferConverter
 import ai.opencode.feature.composer.ComposerPersistence
+import ai.opencode.feature.composer.ComposerPersistenceStorage
 import ai.opencode.feature.composer.DictationAudioFormat
 import ai.opencode.feature.composer.DictationBuffer
 import ai.opencode.feature.composer.DictationCapture
@@ -16,6 +18,8 @@ import ai.opencode.feature.composer.DictationModel
 import ai.opencode.feature.composer.DictationResult
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.LiveDictation
+import ai.opencode.feature.composer.PendingPrompt
+import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
@@ -93,7 +97,9 @@ class SessionFeatureTestsDictation {
 
         store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Preparing) }
         store.send(Action.dictationSendTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
-        store.receive(Action.dictationUpdated("Send all final words")) { it.withDraft("Send all final words") }
+        store.receive(Action.dictationUpdated("Send all final words")) {
+            it.withDraft("Send all final words").copy(draftFromDictation = true)
+        }
         store.receive(Action.dictationStopped(errorMessage = null)) { it.withDictationPhase(DictationFeature.Phase.Idle) }
         store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer)) {
             it.copy(
@@ -105,7 +111,9 @@ class SessionFeatureTestsDictation {
 
     @Test fun heldMicKeepsWordsOffTheDraftAndSendsOnRelease() = sessionTest { h ->
         val feed = Channel<String>(Channel.UNLIMITED)
+        val outbox = PromptOutbox()
         val store = h.store(h.makeState()) {
+            this[PromptOutbox] = outbox
             this[DictationClient] = DictationClient(
                 start = { feed },
                 stop = {
@@ -128,7 +136,8 @@ class SessionFeatureTestsDictation {
         store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
         store.receive(Action.dictationUpdated("Rename the tab bar")) { it.withHoldText("Rename the tab bar") }
         store.receive(Action.dictationStopped(errorMessage = null)) {
-            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null).withDraft("Rename the tab bar")
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
+                .withDraft("Rename the tab bar").copy(draftFromDictation = true)
         }
         store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer)) {
             it.copy(
@@ -136,6 +145,66 @@ class SessionFeatureTestsDictation {
                 items = listOf(OpenCodeTranscriptItem.UserText(id = sentID, text = "Rename the tab bar")),
             ).withDraft("")
         }
+        val pending = outbox.capturedPrompt(testServer.persistenceID, store.state.session!!.id)
+        assertEquals("Rename the tab bar", pending.text)
+        assertTrue("A message sent from the hold was dictated", pending.dictated)
+    }
+
+    @Test fun aHoldWithNoWordsNeverMarksTheTypedDraft() = sessionTest { h ->
+        val session = testSession(directory = "/tmp/demo")
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val outbox = PromptOutbox()
+        val store = h.store(h.makeState(session = session, draft = "Typed")) {
+            this[PromptOutbox] = outbox
+            this[DictationClient] = DictationClient(start = { feed }, stop = { feed.close() })
+            sendClient(session, "Typed")
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan) {
+            it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = "Typed"))
+        }
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
+        store.receive(Action.dictationStopped(errorMessage = null))
+        assertFalse("A hold without words doesn't mark the typed draft", store.state.draftFromDictation)
+
+        store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer))
+        val pending = outbox.capturedPrompt(testServer.persistenceID, session.id)
+        assertEquals("Typed", pending.text)
+        assertFalse(pending.dictated)
+        store.finish()
+    }
+
+    @Test fun aWordlessSendingStoppedAfterARetapSendsUnmarked() = sendingStoppedAfterARetap("Typed", dictated = false)
+
+    @Test fun aSendingStoppedAfterARetapCarriesItsNewWordsAsDictated() = sendingStoppedAfterARetap("Typed Hola", dictated = true)
+
+    /** A `Sending` (a hold let go to send while the next recording runs) stops and goes out through the composer. */
+    private fun sendingStoppedAfterARetap(draft: String, dictated: Boolean) = sessionTest { h ->
+        val session = testSession()
+        val outbox = PromptOutbox()
+        val state = h.makeState(session = session).withSendingDictation(
+            DictationFeature.Sending(
+                recording = 0,
+                draft = DraftState(text = draft),
+                delivery = OpenCodeDelivery.Steer,
+                base = "Typed ",
+                sessionID = session.id,
+            ),
+        ).withDictationRecording(1)
+        val store = h.store(state) {
+            this[PromptOutbox] = outbox
+            sendClient(session, draft)
+        }
+        store.exhaustive = false
+
+        store.send(Action.Dictation(DictationFeature.Action.Stopped(errorMessage = null, recording = 0)))
+
+        val pending = outbox.capturedPrompt(testServer.persistenceID, session.id)
+        assertEquals(draft, pending.text)
+        assertEquals(dictated, pending.dictated)
+        store.finish()
     }
 
     /** Holds an async step until the test opens it. */
@@ -517,7 +586,8 @@ class SessionFeatureTestsDictation {
         store.receive(Action.dictationUpdated("the failing test"))
         feed.close()
         store.receive(Action.dictationStopped(errorMessage = null)) {
-            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null).withDraft("Check the failing test")
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
+                .withDraft("Check the failing test").copy(draftFromDictation = true)
         }
         store.finish()
         assertTrue(store.state.items.isEmpty())
@@ -751,4 +821,216 @@ class SessionFeatureTestsDictation {
         assertEquals("Check the failing test", store.state.draft)
         h.skipInFlightEffects()
     }
+
+    // region Dictation origin
+
+    /** Puts [words] in the draft the way a tap-to-dictate session does, without effects in the way. */
+    private suspend fun TestStore<State, Action>.dictateIntoDraft(words: String) {
+        send(Action.micTapped)
+        send(Action.dictationUpdated(words))
+        send(Action.dictationInsertTapped)
+        send(Action.dictationStopped(errorMessage = null))
+    }
+
+    private fun PromptOutbox.capturedPrompt(serverKey: String, sessionID: String): PendingPrompt {
+        val contents = contents(serverKey, sessionID)
+        return (contents.unsent.map { it.pending } + contents.admitted).single()
+    }
+
+    @Test fun dictationMarksTheDraftAndTypingClaimsIt() = sessionTest { h ->
+        val store = h.store(h.makeState()) {
+            this[DictationClient] = DictationClient(start = { Channel<String>(Channel.UNLIMITED) })
+        }
+        store.exhaustive = false
+
+        store.dictateIntoDraft("Hola")
+        assertEquals("Hola", store.state.draft)
+        assertTrue(store.state.draftFromDictation)
+
+        store.send(Action.Binding(BindingAction.Draft("Hola!")))
+        assertEquals("Hola!", store.state.draft)
+        assertFalse(store.state.draftFromDictation)
+        store.finish()
+    }
+
+    @Test fun clearingTheDraftClearsTheDictationMark() = sessionTest { h ->
+        val store = h.store(h.makeState()) {
+            this[DictationClient] = DictationClient(start = { Channel<String>(Channel.UNLIMITED) })
+        }
+        store.exhaustive = false
+
+        store.dictateIntoDraft("Hola")
+        assertTrue(store.state.draftFromDictation)
+        store.send(Action.Binding(BindingAction.Draft("")))
+        assertEquals("", store.state.draft)
+        assertFalse(store.state.draftFromDictation)
+        store.finish()
+    }
+
+    @Test fun typingUnderALiveRecordingKeepsTheDictationMark() = sessionTest { h ->
+        val state = h.makeState(draft = "Check").copy(
+            dictation = DictationFeature.State(phase = DictationFeature.Phase.Recording, base = "Check "),
+        )
+        val shown = h.state { state.showDictation("the failing test") }
+        assertEquals("Check the failing test", shown.draft)
+        assertTrue(shown.draftFromDictation)
+
+        val rebased = h.state { shown.setTyped("Check now") }
+        assertEquals("Check now the failing test", rebased.draft)
+        assertTrue(rebased.draftFromDictation)
+
+        val idle = h.state { shown.copy(dictation = DictationFeature.State()).setTyped("Check now") }
+        assertFalse(idle.draftFromDictation)
+    }
+
+    @Test fun sendingADictationCarriesItToThePendingPrompt() = sessionTest { h ->
+        val session = testSession(directory = "/tmp/demo")
+        val outbox = PromptOutbox()
+        val store = h.store(h.makeState(session = session)) {
+            this[PromptOutbox] = outbox
+            this[DictationClient] = DictationClient(start = { Channel<String>(Channel.UNLIMITED) })
+            sendClient(session, "Please refactor")
+        }
+        store.exhaustive = false
+
+        store.dictateIntoDraft("Please refactor")
+        assertTrue(store.state.draftFromDictation)
+        store.send(Action.SendTapped)
+        assertFalse(store.state.draftFromDictation)
+
+        val pending = outbox.capturedPrompt(testServer.persistenceID, session.id)
+        assertEquals("Please refactor", pending.text)
+        assertTrue(pending.dictated)
+        store.finish()
+    }
+
+    @Test fun typedTextCarriesNoDictationMark() = sessionTest { h ->
+        val session = testSession()
+        val outbox = PromptOutbox()
+        val store = h.store(h.makeState(session = session, draft = "Typed")) {
+            this[PromptOutbox] = outbox
+            sendClient(session, "Typed")
+        }
+        store.exhaustive = false
+
+        assertFalse(store.state.draftFromDictation)
+        store.send(Action.SendTapped)
+
+        val pending = outbox.capturedPrompt(testServer.persistenceID, session.id)
+        assertEquals("Typed", pending.text)
+        assertFalse(pending.dictated)
+        store.finish()
+    }
+
+    @Test fun anEmptyTranscriptNeverMarksTheTypedDraft() = sessionTest { h ->
+        val state = h.makeState(draft = "Typed").copy(
+            dictation = DictationFeature.State(phase = DictationFeature.Phase.Recording, base = "Typed "),
+        )
+        val shown = h.state { state.showDictation("") }
+        assertEquals("Typed", shown.draft.trimEnd())
+        assertFalse(shown.draftFromDictation)
+    }
+
+    /** The same-session branch of [SessionFeature.keepUnsent]: only words over the typed base count as dictated. */
+    @Test fun keepingAWordlessHoldUnsentNeverMarksTheDraft() = sessionTest { h ->
+        val feature = h.state { SessionFeature() }
+        val session = testSession()
+        val state = h.makeState(session = session)
+        fun sending(text: String) = DictationFeature.Sending(
+            recording = 0,
+            draft = DraftState(text = text),
+            delivery = OpenCodeDelivery.Steer,
+            base = "Typed ",
+            sessionID = session.id,
+        )
+
+        val wordless = h.state { feature.keepUnsent(sending("Typed"), state) }.state
+        assertEquals("Typed", wordless.draft)
+        assertFalse(wordless.draftFromDictation)
+
+        val withWords = h.state { feature.keepUnsent(sending("Typed Hola"), state) }.state
+        assertEquals("Typed Hola", withWords.draft)
+        assertTrue(withWords.draftFromDictation)
+    }
+
+    @Test fun aDictationKeepsItsMarkThroughPersistence() = sessionTest {
+        var data: ByteArray? = null
+        val storage = ComposerPersistenceStorage(
+            identity = "keeps-the-mark",
+            readStateData = { data },
+            writeStateData = { bytes ->
+                data = bytes
+                true
+            },
+            readAttachment = { null },
+            writeAttachment = { _, _ -> true },
+            removeAttachments = {},
+            removeAll = { data = null },
+        )
+        val dictated = PendingPrompt(messageID = "msg_dictated", text = "Hola", attachments = emptyList(), requestEpoch = 1, dictated = true)
+        val typed = PendingPrompt(messageID = "msg_typed", text = "Typed", attachments = emptyList(), requestEpoch = 1)
+        val first = ComposerPersistence.make(storage)
+        first.recordOutbox("srv", "ses_1", null, null, "ses_new", null, dictated, false, null)
+        first.recordOutbox("srv", "ses_1", null, null, "ses_new", null, typed, false, null)
+        first.flush()
+        assertTrue(String(data!!, Charsets.UTF_8).contains("\"dictated\":true"))
+
+        val reopened = ComposerPersistence.make(storage)
+        val restored = reopened.loadOutbox("srv", "ses_1").map { it.pending }
+        assertEquals(listOf("msg_dictated", "msg_typed"), restored.map { it.messageID })
+        assertEquals(listOf(true, false), restored.map { it.dictated })
+    }
+
+    /** A state file written before the mark existed decodes it as not dictated. */
+    @Test fun aPromptSavedBeforeTheMarkLoadsAsNotDictated() = sessionTest {
+        var data: ByteArray? = null
+        val storage = ComposerPersistenceStorage(
+            identity = "before-the-mark",
+            readStateData = { data },
+            writeStateData = { bytes ->
+                data = bytes
+                true
+            },
+            readAttachment = { null },
+            writeAttachment = { _, _ -> true },
+            removeAttachments = {},
+            removeAll = { data = null },
+        )
+        val dictated = PendingPrompt(messageID = "msg_old", text = "Hola", attachments = emptyList(), requestEpoch = 1, dictated = true)
+        val first = ComposerPersistence.make(storage)
+        first.recordOutbox("srv", "ses_1", null, null, "ses_new", null, dictated, false, null)
+        first.flush()
+        val json = String(data!!, Charsets.UTF_8)
+        assertTrue(json.contains("\"dictated\":true"))
+        data = json.replace(",\"dictated\":true", "").toByteArray(Charsets.UTF_8)
+
+        val reopened = ComposerPersistence.make(storage)
+        assertFalse(reopened.loadOutbox("srv", "ses_1").single().pending.dictated)
+    }
+
+    @Test fun retryingAFailedDictationKeepsItsMark() = sessionTest { h ->
+        val session = testSession()
+        val pending = PendingPrompt(
+            messageID = "msg_retry",
+            text = "Hola",
+            attachments = emptyList(),
+            requestEpoch = 1,
+            dictated = true,
+        )
+        val state = h.makeState(session = session).copy(failedSends = listOf(FailedSend(pending, "Couldn’t send message")))
+        val outbox = PromptOutbox()
+        val store = h.store(state) {
+            this[PromptOutbox] = outbox
+            sendClient(session, "Hola")
+        }
+        store.exhaustive = false
+
+        store.send(Action.FailedSendRetryTapped(pending.messageID))
+        val retried = outbox.capturedPrompt(testServer.persistenceID, session.id)
+        assertEquals("msg_retry", retried.messageID)
+        assertTrue(retried.dictated)
+        store.finish()
+    }
+
+    // endregion
 }

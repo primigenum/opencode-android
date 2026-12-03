@@ -1,6 +1,8 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.log.AppLog
 import ai.opencode.server.TransportSecurity
+import android.os.SystemClock
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.nio.ByteBuffer
@@ -82,17 +84,41 @@ internal class ParlaSttClient(
             .apply { if (language.isNotEmpty()) addFormDataPart("language", language) }
             .build()
         val request = Request.Builder().url(url).post(body).build()
+        val started = SystemClock.elapsedRealtime()
         return suspendCancellableCoroutine { continuation ->
             val call = httpClient.newCall(request)
             onCall(call)
             continuation.invokeOnCancellation { call.cancel() }
             call.enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
-                    if (continuation.isActive) continuation.resumeWithException(DictationError.AudioFormatUnavailable())
+                    if (!continuation.isActive) return
+                    if (!call.isCanceled()) {
+                        AppLog.voice.error(
+                            "dictation_upload status=0 ms=${SystemClock.elapsedRealtime() - started} kind=error error=${e.javaClass.simpleName}",
+                        )
+                    }
+                    continuation.resumeWithException(DictationError.AudioFormatUnavailable())
                 }
 
                 override fun onResponse(call: Call, response: Response) {
-                    if (continuation.isActive) continuation.resumeWith(runCatching { read(response) })
+                    if (!continuation.isActive) return
+                    val status = response.code
+                    val result = runCatching { read(response) }
+                    val elapsed = SystemClock.elapsedRealtime() - started
+                    result.fold(
+                        onSuccess = { text ->
+                            AppLog.voice.info(
+                                "dictation_upload status=$status ms=$elapsed kind=${if (text == null) "no_speech" else "ok"} chars=${text?.length ?: 0}",
+                            )
+                        },
+                        onFailure = { error ->
+                            val code = (error as? DictationError.Recognizer)?.code
+                            AppLog.voice.error(
+                                "dictation_upload status=$status ms=$elapsed kind=error error=${code ?: error.javaClass.simpleName}",
+                            )
+                        },
+                    )
+                    continuation.resumeWith(result)
                 }
             })
         }
@@ -164,6 +190,7 @@ internal class ParlaDictationModel private constructor(
                 results.close()
                 return
             }
+            AppLog.voice.info("dictation_audio audio_ms=${audio.size / 32} bytes=${audio.size + WAV_HEADER_BYTES}")
             try {
                 val text = client.transcribe(encodePcm16MonoWav(audio)) { call -> upload = call }
                 if (text != null) results.send(DictationResult(text, isFinal = true))

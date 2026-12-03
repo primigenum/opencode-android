@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">서버 기본값</string>
     <string name="settings_sessions_default_agent">기본 에이전트</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">진단</string>
+    <string name="settings_diagnostics_status_header">상태</string>
+    <string name="settings_diagnostics_app_title">앱</string>
+    <string name="settings_diagnostics_engine_title">음성 입력 엔진</string>
+    <string name="settings_diagnostics_engine_system">시스템</string>
+    <string name="settings_diagnostics_engine_off">끄기</string>
+    <string name="settings_diagnostics_copy">복사</string>
+    <string name="settings_diagnostics_share">진단 정보 공유</string>
+    <string name="settings_diagnostics_copied">복사됨</string>
+    <string name="settings_diagnostics_export_failed">진단 파일을 만들 수 없어요.</string>
+    <string name="settings_diagnostics_log_header">앱 로그</string>
+    <string name="settings_diagnostics_log_empty">최근 로그가 없어요.</string>
+    <string name="settings_diagnostics_events_header">타임라인</string>
+    <string name="settings_diagnostics_events_empty">기록된 이벤트가 없어요.</string>
+    <string name="settings_diagnostics_loading">로딩 중…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">켜기</string>
     <string name="settings_value_off">끄기</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">버전 %1$s (%2$s)</string>
     <string name="settings_app_version_commit">버전 %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">업데이트</string>
+    <string name="settings_update_checking">업데이트 확인 중…</string>
+    <string name="settings_update_up_to_date">최신 버전을 사용 중입니다.</string>
+    <string name="settings_update_available">버전 %1$s을(를) 사용할 수 있습니다.</string>
+    <string name="settings_update_downloading">다운로드 중… %1$d%%</string>
+    <string name="settings_update_ready">업데이트를 설치할 준비가 되었습니다.</string>
+    <string name="settings_update_allow_installs">설정에서 OpenCode에 앱 설치를 허용한 다음 다시 시도하세요.</string>
+    <string name="settings_update_failed">업데이트를 마치지 못했습니다.</string>
+    <string name="settings_update_install">설치</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">서버 보기</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">카메라로 QR 코드를 비추세요</string>
     <string name="settings_pairing_paste_link">페어링 링크 붙여넣기</string>
     <string name="settings_pairing_computer_hint">컴퓨터에서 OpenCode의 설정 → 페어링을 열거나 터미널에서 %1$s 명령을 실행하세요.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">업데이트</string>
-    <string name="settings_update_checking">업데이트 확인 중…</string>
-    <string name="settings_update_up_to_date">최신 버전을 사용 중입니다.</string>
-    <string name="settings_update_available">버전 %1$s을(를) 사용할 수 있습니다.</string>
-    <string name="settings_update_downloading">다운로드 중… %1$d%%</string>
-    <string name="settings_update_ready">업데이트를 설치할 준비가 되었습니다.</string>
-    <string name="settings_update_allow_installs">설정에서 OpenCode에 앱 설치를 허용한 다음 다시 시도하세요.</string>
-    <string name="settings_update_failed">업데이트를 마치지 못했습니다.</string>
-    <string name="settings_update_install">설치</string>
 </resources>

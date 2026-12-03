@@ -252,6 +252,8 @@ class DictationEngine(
      * of downloading it; a press loads with `install` true.
      */
     val loadModel: suspend (install: Boolean) -> DictationModel,
+    /** Whether presses transcribe through the configured Parla server rather than Android's recognizer. */
+    val usesParla: () -> Boolean = { false },
 ) {
     companion object {
         /** [serverURL] is the configured dictation server: empty keeps Android's recognizer. */
@@ -284,6 +286,7 @@ class DictationEngine(
                         speech.loadedModel(install).model()
                     }
                 },
+                usesParla = { serverURL().trim().isNotEmpty() },
             )
         }
     }

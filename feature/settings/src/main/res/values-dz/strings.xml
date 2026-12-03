@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">བརྟག་དཔྱད།</string>
+    <string name="settings_diagnostics_status_header">གནས་སྟངས།</string>
+    <string name="settings_diagnostics_app_title">གློག་རིམ།</string>
+    <string name="settings_diagnostics_engine_title">སྐད་ལས་ཡིག་འབེབས་ཀྱི་ཨིན་ཇིན།</string>
+    <string name="settings_diagnostics_engine_system">ལམ་ལུགས།</string>
+    <string name="settings_diagnostics_engine_off">ཨོཕ།</string>
+    <string name="settings_diagnostics_copy">འདྲ་བཤུས།</string>
+    <string name="settings_diagnostics_share">བརྟག་དཔྱད་བགོ་བཤའ་རྐྱབས།</string>
+    <string name="settings_diagnostics_copied">འདྲ་བཤུས་འབད་ཡོདཔ།</string>
+    <string name="settings_diagnostics_export_failed">བརྟག་དཔྱད་ཡིག་སྣོད་གསར་བསྐྲུན་འབད་མ་ཚུགས།</string>
+    <string name="settings_diagnostics_log_header">གློག་རིམ་གྱི་དྲན་དེབ།</string>
+    <string name="settings_diagnostics_log_empty">འཕྲལ་གྱི་དྲན་དེབ་གྲལ་ཐིག་མེད།</string>
+    <string name="settings_diagnostics_events_header">དུས་ཚོད།</string>
+    <string name="settings_diagnostics_events_empty">ཐོ་བཀོད་འབད་ཡོད་པའི་བྱུང་ལས་མེད།</string>
+    <string name="settings_diagnostics_loading">མངོན་གསལ་འབད་དོ།</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ཨོན།</string>
     <string name="settings_value_off">ཨོཕ།</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">ཐོན་རིམ་ %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ཐོན་རིམ་ %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">དུས་མཐུན།</string>
+    <string name="settings_update_checking">དུས་མཐུན་ཞིབ་བཤེར་བྱེད་བཞིན་པ…</string>
+    <string name="settings_update_up_to_date">ཁྱེད་ཀྱིས་ཐོན་རིམ་གསར་ཤོས་བཀོལ་བཞིན་པ་རེད།</string>
+    <string name="settings_update_available">ཐོན་རིམ་ %1$s འཐོབ་ཡོད།</string>
+    <string name="settings_update_downloading">ཕབ་ལེན་བྱེད་བཞིན་པ… %1$d%%</string>
+    <string name="settings_update_ready">དུས་མཐུན་བཟོ་བ་སྒྲིག་འཇུག་བྱེད་པར་གྲ་སྒྲིག་ཡོད།</string>
+    <string name="settings_update_allow_installs">སྒྲིག་སྟངས་ནང་ OpenCode ལ་ཨེཔ་སྒྲིག་འཇུག་བྱེད་པའི་ཆོག་མཆན་སྤྲོད་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
+    <string name="settings_update_failed">དུས་མཐུན་བཟོ་བ་མཇུག་སྒྲིལ་མ་ཐུབ།</string>
+    <string name="settings_update_install">སྒྲིག་འཇུག</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">སར་བར་སྟོན།</string>
     <string name="settings_connection_milliseconds">%1$d མི་ལི་སྐར་ཆ།</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
     <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">དུས་མཐུན།</string>
-    <string name="settings_update_checking">དུས་མཐུན་ཞིབ་བཤེར་བྱེད་བཞིན་པ…</string>
-    <string name="settings_update_up_to_date">ཁྱེད་ཀྱིས་ཐོན་རིམ་གསར་ཤོས་བཀོལ་བཞིན་པ་རེད།</string>
-    <string name="settings_update_available">ཐོན་རིམ་ %1$s འཐོབ་ཡོད།</string>
-    <string name="settings_update_downloading">ཕབ་ལེན་བྱེད་བཞིན་པ… %1$d%%</string>
-    <string name="settings_update_ready">དུས་མཐུན་བཟོ་བ་སྒྲིག་འཇུག་བྱེད་པར་གྲ་སྒྲིག་ཡོད།</string>
-    <string name="settings_update_allow_installs">སྒྲིག་སྟངས་ནང་ OpenCode ལ་ཨེཔ་སྒྲིག་འཇུག་བྱེད་པའི་ཆོག་མཆན་སྤྲོད་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།</string>
-    <string name="settings_update_failed">དུས་མཐུན་བཟོ་བ་མཇུག་སྒྲིལ་མ་ཐུབ།</string>
-    <string name="settings_update_install">སྒྲིག་འཇུག</string>
 </resources>

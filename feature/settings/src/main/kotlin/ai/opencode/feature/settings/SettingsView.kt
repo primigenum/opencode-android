@@ -172,6 +172,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Developer -> DeveloperSettingsView(store)
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
+        SettingsPage.Diagnostics -> DiagnosticsSettingsView(store)
     }
 }
 
@@ -332,6 +333,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                     SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", SettingsTint.Red, modifier = returnFocus.on(SettingsPage.Notifications)) {
                         push(SettingsPage.Notifications)
                     }
+                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_diagnostics_title), "doc.text.magnifyingglass", SettingsTint.Gray, modifier = returnFocus.on(SettingsPage.Diagnostics)) {
+                    push(SettingsPage.Diagnostics)
                 }
             }
             settingsSection(key = "whats-new") {

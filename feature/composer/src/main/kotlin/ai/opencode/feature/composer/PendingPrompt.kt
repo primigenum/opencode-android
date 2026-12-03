@@ -36,6 +36,8 @@ data class PendingPrompt(
     /** Chosen autocomplete chips carried with the prompt for edit/restore. */
     val chips: List<ComposerAutocompleteChip> = emptyList(),
     val quotes: List<ComposerQuote> = emptyList(),
+    /** The words came from dictation when they were sent, and never went back through an edit. */
+    val dictated: Boolean = false,
 ) {
     /** A queued send posted mid-run: the run it waits behind keeps its model. */
     val waitsBehindRun: Boolean get() = wasRunning && delivery == OpenCodeDelivery.Queue

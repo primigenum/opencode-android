@@ -46,9 +46,23 @@ import ai.opencode.core.sharing.shared
 
 // region Draft
 
-/** An edit drops [State.nonSendNewlineDraft]. */
+/** An edit drops [State.nonSendNewlineDraft] and the words' dictated origin. */
 fun State.withDraft(text: String): State =
-    copy(draft = text, nonSendNewlineDraft = if (nonSendNewlineDraft != text) null else nonSendNewlineDraft)
+    copy(
+        draft = text,
+        draftFromDictation = false,
+        nonSendNewlineDraft = if (nonSendNewlineDraft != text) null else nonSendNewlineDraft,
+    )
+
+/** Words the engine transcribed land in the draft: it stays marked as dictated until an edit. */
+fun State.withDictatedDraft(text: String): State = withDraft(text).copy(draftFromDictation = true)
+
+/**
+ * A held recording's words reach the draft. A hold that added nothing to the typed base is just
+ * that typed text, so it doesn't make the draft dictated.
+ */
+internal fun State.withHeldDictation(hold: DictationFeature.Hold): State =
+    if (hold.text.trimEnd() != dictationBase.trimEnd()) withDictatedDraft(hold.text) else withDraft(hold.text)
 
 // endregion
 
@@ -694,8 +708,9 @@ val State.draftState: DraftState
         quotes = pendingQuotes,
     )
 
-fun State.withDraftState(value: DraftState): State =
+fun State.withDraftState(value: DraftState, dictated: Boolean = false): State =
     withDraft(value.text).copy(
+        draftFromDictation = dictated,
         autocomplete = autocomplete.copy(chips = value.chips),
         composerAttachments = composerAttachments.copy(
             pendingAttachments = value.attachments,

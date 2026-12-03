@@ -287,13 +287,17 @@ class SessionFeatureTestsComposer {
         store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Preparing) }
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         feed.trySend("the spinner")
-        store.receive(Action.dictationUpdated("the spinner")) { it.withDraft("Fix the spinner") }
+        store.receive(Action.dictationUpdated("the spinner")) { it.withDraft("Fix the spinner").copy(draftFromDictation = true) }
         feed.trySend("the spinner ring")
-        store.receive(Action.dictationUpdated("the spinner ring")) { it.withDraft("Fix the spinner ring") }
+        store.receive(Action.dictationUpdated("the spinner ring")) {
+            it.withDraft("Fix the spinner ring").copy(draftFromDictation = true)
+        }
         // An intentional stop keeps the stream alive: the finalized transcript
         // (often the only accurate one) still lands in the draft.
         store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = null)) }
-        store.receive(Action.dictationUpdated("the spinner ring!")) { it.withDraft("Fix the spinner ring!") }
+        store.receive(Action.dictationUpdated("the spinner ring!")) {
+            it.withDraft("Fix the spinner ring!").copy(draftFromDictation = true)
+        }
         store.receive(Action.dictationStopped(errorMessage = null)) { it.withDictationPhase(DictationFeature.Phase.Idle) }
         // Late results after teardown must not clobber the draft.
         store.send(Action.dictationUpdated("ghost"))
@@ -319,7 +323,7 @@ class SessionFeatureTestsComposer {
         assertFalse(store.state.isDictating)
 
         feed.trySend("final words")
-        store.receive(Action.dictationUpdated("final words")) { it.withDraft("final words") }
+        store.receive(Action.dictationUpdated("final words")) { it.withDraft("final words").copy(draftFromDictation = true) }
         feed.close()
         store.receive(Action.dictationStopped(errorMessage = null)) { it.withDictationPhase(DictationFeature.Phase.Idle) }
     }

@@ -184,8 +184,13 @@ private fun SessionFeature.sendingDictationStopped(errorMessage: String?, record
     }
     // Sent through the composer's own path, with the newer recording's composer set aside and left running.
     val composer = next.draftState
-    val sent = sendComposer(sending.delivery, isDeferred = true, keepsDictation = true, state = next.withDraftState(sending.draft))
-    return Reduced(sent.state.withDraftState(composer), sent.effect)
+    val composerIsDictated = next.draftFromDictation
+    val dictated = sending.draft.text.trimEnd() != sending.base.trimEnd()
+    val sent = sendComposer(
+        sending.delivery, isDeferred = true, keepsDictation = true,
+        state = next.withDraftState(sending.draft, dictated = dictated),
+    )
+    return Reduced(sent.state.withDraftState(composer, dictated = composerIsDictated), sent.effect)
 }
 
 /** The live recording ended: its words land, and a send waiting on them goes. */
@@ -197,7 +202,7 @@ private fun SessionFeature.dictationStopped(errorMessage: String?, state: State)
     if (errorMessage != null) haptics.play(Haptic.error)
     // A held mic's words reach the draft only now: sent on success, kept for editing if the engine failed.
     val hold = next.dictationHold
-    if (hold != null) next = next.withDictationHold(null).withDraft(hold.text)
+    if (hold != null) next = next.withDictationHold(null).withHeldDictation(hold)
     next = next.applyBarEdit()
     val stop = stopDictation(next)
     next = stop.state
@@ -238,7 +243,7 @@ internal fun SessionFeature.stopDictation(state: State): Reduced<State, Action> 
  */
 internal fun SessionFeature.yieldDictation(state: State): Reduced<State, Action> {
     val hold = state.dictationHold
-    val kept = if (hold != null) state.withDraft(hold.text) else state
+    val kept = if (hold != null) state.withHeldDictation(hold) else state
     val stop = stopDictation(kept)
     return Reduced(stop.state, Effect.concatenate(stop.effect, releaseDictationHold(DictationHoldRelease.Call)))
 }

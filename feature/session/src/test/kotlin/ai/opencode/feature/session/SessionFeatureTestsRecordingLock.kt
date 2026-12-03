@@ -177,7 +177,8 @@ class SessionFeatureTestsRecordingLock {
             it.withHold { hold -> hold.copy(text = "Check the failing test suite") }
         }
         store.receive(Action.dictationStopped(errorMessage = null)) {
-            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null).withDraft("Check the failing test suite")
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
+                .withDraft("Check the failing test suite").copy(draftFromDictation = true)
         }
         assertTrue(store.state.items.isEmpty())
         store.finish()

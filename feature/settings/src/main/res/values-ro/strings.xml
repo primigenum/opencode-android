@@ -70,6 +70,23 @@
     <string name="settings_sessions_server_default">Implicit pe server</string>
     <string name="settings_sessions_default_agent">Agent implicit</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostic</string>
+    <string name="settings_diagnostics_status_header">Stare</string>
+    <string name="settings_diagnostics_app_title">Aplicație</string>
+    <string name="settings_diagnostics_engine_title">Motor de dictare</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Dezactivat</string>
+    <string name="settings_diagnostics_copy">Copiază</string>
+    <string name="settings_diagnostics_share">Distribuie diagnosticul</string>
+    <string name="settings_diagnostics_copied">Copiat</string>
+    <string name="settings_diagnostics_export_failed">Nu s-a putut crea fișierul de diagnostic.</string>
+    <string name="settings_diagnostics_log_header">Jurnalul aplicației</string>
+    <string name="settings_diagnostics_log_empty">Nicio linie recentă în jurnal.</string>
+    <string name="settings_diagnostics_events_header">Cronologie</string>
+    <string name="settings_diagnostics_events_empty">Niciun eveniment înregistrat.</string>
+    <string name="settings_diagnostics_loading">Se încarcă…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Dezactivat</string>
@@ -159,6 +176,17 @@
     <string name="settings_app_version">Versiunea %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versiunea %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Actualizează</string>
+    <string name="settings_update_checking">Se caută actualizări…</string>
+    <string name="settings_update_up_to_date">Aveți cea mai recentă versiune.</string>
+    <string name="settings_update_available">Versiunea %1$s este disponibilă.</string>
+    <string name="settings_update_downloading">Se descarcă… %1$d%%</string>
+    <string name="settings_update_ready">Actualizarea este gata de instalare.</string>
+    <string name="settings_update_allow_installs">Permiteți OpenCode să instaleze aplicații în Setări, apoi încercați din nou.</string>
+    <string name="settings_update_failed">Actualizarea nu a putut fi finalizată.</string>
+    <string name="settings_update_install">Instalează</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Arată serverul</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -219,15 +247,4 @@
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
     <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenCode sau rulează %1$s într-un terminal.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Actualizează</string>
-    <string name="settings_update_checking">Se caută actualizări…</string>
-    <string name="settings_update_up_to_date">Aveți cea mai recentă versiune.</string>
-    <string name="settings_update_available">Versiunea %1$s este disponibilă.</string>
-    <string name="settings_update_downloading">Se descarcă… %1$d%%</string>
-    <string name="settings_update_ready">Actualizarea este gata de instalare.</string>
-    <string name="settings_update_allow_installs">Permiteți OpenCode să instaleze aplicații în Setări, apoi încercați din nou.</string>
-    <string name="settings_update_failed">Actualizarea nu a putut fi finalizată.</string>
-    <string name="settings_update_install">Instalează</string>
 </resources>

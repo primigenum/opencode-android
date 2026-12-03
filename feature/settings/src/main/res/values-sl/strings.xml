@@ -71,6 +71,23 @@
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>
     <string name="settings_sessions_default_agent">Privzeti agent</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Stanje</string>
+    <string name="settings_diagnostics_app_title">Aplikacija</string>
+    <string name="settings_diagnostics_engine_title">Pogon za narekovanje</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Izklopljeno</string>
+    <string name="settings_diagnostics_copy">Kopiraj</string>
+    <string name="settings_diagnostics_share">Deli diagnostiko</string>
+    <string name="settings_diagnostics_copied">Kopirano</string>
+    <string name="settings_diagnostics_export_failed">Diagnostične datoteke ni bilo mogoče ustvariti.</string>
+    <string name="settings_diagnostics_log_header">Dnevnik aplikacije</string>
+    <string name="settings_diagnostics_log_empty">Ni nedavnih vrstic dnevnika.</string>
+    <string name="settings_diagnostics_events_header">Časovnica</string>
+    <string name="settings_diagnostics_events_empty">Ni zabeleženih dogodkov.</string>
+    <string name="settings_diagnostics_loading">Nalaganje…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Vklopljeno</string>
     <string name="settings_value_off">Izklopljeno</string>
@@ -161,6 +178,17 @@
     <string name="settings_app_version">Različica %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Različica %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Posodobi</string>
+    <string name="settings_update_checking">Preverjanje posodobitev…</string>
+    <string name="settings_update_up_to_date">Imate najnovejšo različico.</string>
+    <string name="settings_update_available">Različica %1$s je na voljo.</string>
+    <string name="settings_update_downloading">Prenašanje… %1$d%%</string>
+    <string name="settings_update_ready">Posodobitev je pripravljena za namestitev.</string>
+    <string name="settings_update_allow_installs">V Nastavitvah dovolite OpenCode namestitev aplikacij, nato poskusite znova.</string>
+    <string name="settings_update_failed">Posodobitve ni bilo mogoče dokončati.</string>
+    <string name="settings_update_install">Namesti</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Pokaži strežnik</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -222,15 +250,4 @@
     <string name="settings_pairing_point_camera">Usmeri kamero proti kodi QR</string>
     <string name="settings_pairing_paste_link">Prilepi povezavo za seznanjanje</string>
     <string name="settings_pairing_computer_hint">Na računalniku v OpenCode odpri Nastavitve → Seznanjanje ali v terminalu zaženi %1$s.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Posodobi</string>
-    <string name="settings_update_checking">Preverjanje posodobitev…</string>
-    <string name="settings_update_up_to_date">Imate najnovejšo različico.</string>
-    <string name="settings_update_available">Različica %1$s je na voljo.</string>
-    <string name="settings_update_downloading">Prenašanje… %1$d%%</string>
-    <string name="settings_update_ready">Posodobitev je pripravljena za namestitev.</string>
-    <string name="settings_update_allow_installs">V Nastavitvah dovolite OpenCode namestitev aplikacij, nato poskusite znova.</string>
-    <string name="settings_update_failed">Posodobitve ni bilo mogoče dokončati.</string>
-    <string name="settings_update_install">Namesti</string>
 </resources>

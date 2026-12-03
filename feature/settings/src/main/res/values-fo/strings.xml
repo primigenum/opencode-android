@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Forsett hjá ambætara</string>
     <string name="settings_sessions_default_agent">Forsettur agentur</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Feilgreining</string>
+    <string name="settings_diagnostics_status_header">Støða</string>
+    <string name="settings_diagnostics_app_title">Forrit</string>
+    <string name="settings_diagnostics_engine_title">Taluinnsláttarmotorur</string>
+    <string name="settings_diagnostics_engine_system">Skipan</string>
+    <string name="settings_diagnostics_engine_off">Sløkt</string>
+    <string name="settings_diagnostics_copy">Avrit</string>
+    <string name="settings_diagnostics_share">Deil feilgreining</string>
+    <string name="settings_diagnostics_copied">Avritað</string>
+    <string name="settings_diagnostics_export_failed">Kundi ikki stovna feilgreiningarskránna.</string>
+    <string name="settings_diagnostics_log_header">Forritsloggur</string>
+    <string name="settings_diagnostics_log_empty">Ongar nýligar logglinjur.</string>
+    <string name="settings_diagnostics_events_header">Tíðarlinja</string>
+    <string name="settings_diagnostics_events_empty">Ongar skrásettar hendingar.</string>
+    <string name="settings_diagnostics_loading">Heintar…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Tendrað</string>
     <string name="settings_value_off">Sløkt</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Útgáva %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Útgáva %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Dagfør</string>
+    <string name="settings_update_checking">Leitar eftir dagføringum…</string>
+    <string name="settings_update_up_to_date">Tú hevur nýggju útgávuna.</string>
+    <string name="settings_update_available">Útgáva %1$s er tøk.</string>
+    <string name="settings_update_downloading">Heilar niður… %1$d%%</string>
+    <string name="settings_update_ready">Dagføringin er klár at seta í gongd.</string>
+    <string name="settings_update_allow_installs">Loyv OpenCode at seta appir í Innstillingum, og royn so aftur.</string>
+    <string name="settings_update_failed">Dagføringin kundi ikki gerast liðug.</string>
+    <string name="settings_update_install">Set í gongd</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Vís ambætaran</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Vend myndatólinum móti QR-kotuni</string>
     <string name="settings_pairing_paste_link">Set paringarleinkju inn</string>
     <string name="settings_pairing_computer_hint">Opna innstillingarnar í OpenCode → Paring á telduni, ella koyr %1$s í eini farstøð.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Dagfør</string>
-    <string name="settings_update_checking">Leitar eftir dagføringum…</string>
-    <string name="settings_update_up_to_date">Tú hevur nýggju útgávuna.</string>
-    <string name="settings_update_available">Útgáva %1$s er tøk.</string>
-    <string name="settings_update_downloading">Heilar niður… %1$d%%</string>
-    <string name="settings_update_ready">Dagføringin er klár at seta í gongd.</string>
-    <string name="settings_update_allow_installs">Loyv OpenCode at seta appir í Innstillingum, og royn so aftur.</string>
-    <string name="settings_update_failed">Dagføringin kundi ikki gerast liðug.</string>
-    <string name="settings_update_install">Set í gongd</string>
 </resources>

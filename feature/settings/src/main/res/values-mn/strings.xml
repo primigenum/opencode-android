@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Серверийн өгөгдмөл</string>
     <string name="settings_sessions_default_agent">Өгөгдмөл агент</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Оношилгоо</string>
+    <string name="settings_diagnostics_status_header">Төлөв</string>
+    <string name="settings_diagnostics_app_title">Апп</string>
+    <string name="settings_diagnostics_engine_title">Дуугаар бичих хөдөлгүүр</string>
+    <string name="settings_diagnostics_engine_system">Систем</string>
+    <string name="settings_diagnostics_engine_off">Унтраалттай</string>
+    <string name="settings_diagnostics_copy">Хуулбарлах</string>
+    <string name="settings_diagnostics_share">Оношилгоог хуваалцах</string>
+    <string name="settings_diagnostics_copied">Хуулсан</string>
+    <string name="settings_diagnostics_export_failed">Оношилгооны файлыг үүсгэж чадсангүй.</string>
+    <string name="settings_diagnostics_log_header">Аппын бүртгэл</string>
+    <string name="settings_diagnostics_log_empty">Сүүлийн бүртгэлийн мөр алга.</string>
+    <string name="settings_diagnostics_events_header">Цагийн шугам</string>
+    <string name="settings_diagnostics_events_empty">Бүртгэгдсэн үйл явдал алга.</string>
+    <string name="settings_diagnostics_loading">Ачааж байна…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Асаалттай</string>
     <string name="settings_value_off">Унтраалттай</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Хувилбар %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Хувилбар %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Шинэчлэх</string>
+    <string name="settings_update_checking">Шинэчлэлт шалгаж байна…</string>
+    <string name="settings_update_up_to_date">Танд хамгийн сүүлийн хувилбар байна.</string>
+    <string name="settings_update_available">%1$s хувилбар боломжтой.</string>
+    <string name="settings_update_downloading">Татаж байна… %1$d%%</string>
+    <string name="settings_update_ready">Шинэчлэлт суулгахад бэлэн.</string>
+    <string name="settings_update_allow_installs">Тохиргоонд OpenCode-д апп суулгахыг зөвшөөрөөд дахин оролдоно уу.</string>
+    <string name="settings_update_failed">Шинэчлэлтийг дуусгаж чадсангүй.</string>
+    <string name="settings_update_install">Суулгах</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Серверийг харуулах</string>
     <string name="settings_connection_milliseconds">%1$d мс</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Камераа QR код руу чиглүүлнэ үү</string>
     <string name="settings_pairing_paste_link">Хослуулах холбоосыг буулгах</string>
     <string name="settings_pairing_computer_hint">Компьютер дээрээ OpenCode-ийн Тохиргоо → Хослуулах хэсгийг нээх эсвэл терминалд %1$s ажиллуулна уу.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Шинэчлэх</string>
-    <string name="settings_update_checking">Шинэчлэлт шалгаж байна…</string>
-    <string name="settings_update_up_to_date">Танд хамгийн сүүлийн хувилбар байна.</string>
-    <string name="settings_update_available">%1$s хувилбар боломжтой.</string>
-    <string name="settings_update_downloading">Татаж байна… %1$d%%</string>
-    <string name="settings_update_ready">Шинэчлэлт суулгахад бэлэн.</string>
-    <string name="settings_update_allow_installs">Тохиргоонд OpenCode-д апп суулгахыг зөвшөөрөөд дахин оролдоно уу.</string>
-    <string name="settings_update_failed">Шинэчлэлтийг дуусгаж чадсангүй.</string>
-    <string name="settings_update_install">Суулгах</string>
 </resources>

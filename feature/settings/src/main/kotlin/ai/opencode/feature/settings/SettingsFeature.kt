@@ -1,5 +1,14 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.dependencies.DateClient
+import ai.opencode.core.dependencies.PasteboardClient
+import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.diagnostics.DiagnosticsEvent
+import ai.opencode.core.diagnostics.DiagnosticsRecorder
+import ai.opencode.core.diagnostics.ProblemReportBuilder
+import ai.opencode.core.diagnostics.ProblemReportContext
+import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
@@ -8,6 +17,8 @@ import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
+import ai.opencode.core.strings.localized
+import ai.opencode.devtools.DevToolsClient
 import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
@@ -70,6 +81,8 @@ sealed interface SettingsPage {
     data object Playgrounds : SettingsPage
     /** Settings › Playgrounds › Motion. */
     data object MotionPlayground : SettingsPage
+    /** Settings › Diagnostics: recent app log and timeline, without Developer Mode. */
+    data object Diagnostics : SettingsPage
 }
 
 /**
@@ -99,6 +112,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val whatsNew: WhatsNewFeature.State = WhatsNewFeature.State(),
         val serverDetails: ServerDetailsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
+        val diagnostics: DiagnosticsPageState = DiagnosticsPageState(),
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
         val onboardingPlayground: OnboardingPlaygroundFeature.State? = null,
     ) {
@@ -151,6 +165,12 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
         data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
+
+        /** Diagnostics' page loaded its recent app log, timeline and dictation engine. */
+        data class DiagnosticsLoaded(val appLog: List<String>, val events: List<DiagnosticsEvent>, val engine: DictationEngine) : Action
+        data object DiagnosticsCopyTapped : Action
+        data object DiagnosticsShareTapped : Action
+        data class DiagnosticsExported(val error: String?) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
     }
@@ -281,6 +301,26 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         is Action.WhatsNew -> whatsNew(state, action.action)
         is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
         is Action.OnboardingPlayground -> Reduced(state)
+        is Action.DiagnosticsLoaded -> Reduced(
+            state.copy(
+                diagnostics = state.diagnostics.copy(
+                    loaded = true,
+                    appLog = action.appLog,
+                    events = action.events,
+                    engine = action.engine,
+                ),
+            ),
+        )
+        Action.DiagnosticsCopyTapped -> copyDiagnostics(state)
+        Action.DiagnosticsShareTapped -> shareDiagnostics(state)
+        is Action.DiagnosticsExported -> Reduced(
+            state.copy(
+                diagnostics = state.diagnostics.copy(
+                    isExporting = false,
+                    message = if (action.error == null) null else localized(R.string.settings_diagnostics_export_failed),
+                ),
+            ),
+        )
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
         }
@@ -300,6 +340,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
     private fun push(state: State, page: SettingsPage): Reduced<State, Action> {
         var next = state.copy(path = state.path + page)
+        var effect: Effect<Action> = Effect.none()
         val server = state.server
         when (page) {
             SettingsPage.ServerDetails ->
@@ -310,9 +351,63 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))
                 }
+            SettingsPage.Diagnostics -> {
+                next = next.copy(diagnostics = DiagnosticsPageState())
+                effect = loadDiagnostics()
+            }
             else -> Unit
         }
-        return Reduced(next)
+        return Reduced(next, effect)
+    }
+
+    /** The page's listings, read once as it opens: `AppLog` and the recorder never run from the view. */
+    private fun loadDiagnostics(): Effect<Action> {
+        val client = dependency(DevToolsClient)
+        val recorder = dependency(DiagnosticsRecorder)
+        return Effect.run { send ->
+            send(
+                Action.DiagnosticsLoaded(
+                    appLog = diagnosticsLogLines(client.appLog()),
+                    events = DiagnosticsRecorder.withoutExcerpts(recorder.snapshot().takeLast(DIAGNOSTICS_LISTING_LINES)),
+                    engine = currentDictationEngine(),
+                ),
+            )
+        }
+    }
+
+    private fun copyDiagnostics(state: State): Reduced<State, Action> {
+        val pasteboard = dependency(PasteboardClient)
+        val diagnostics = state.diagnostics
+        return Reduced(
+            state.copy(diagnostics = diagnostics.copy(message = localized(R.string.settings_diagnostics_copied))),
+            Effect.run { pasteboard.setString(diagnostics.copyText()) },
+        )
+    }
+
+    /** Zips the existing report bundle and hands it to the system's share sheet; no upload. */
+    private fun shareDiagnostics(state: State): Reduced<State, Action> {
+        if (state.diagnostics.isExporting) return Reduced(state)
+        val client = dependency(DevToolsClient)
+        val recorder = dependency(DiagnosticsRecorder)
+        val server = shared(ServerSharedKeys.savedServer).value
+        val bundle = ProblemReportBuilder.make(
+            id = dependency(UuidClient).next(),
+            context = ProblemReportContext(serverID = server?.persistenceID.orEmpty(), screen = "Settings › Diagnostics"),
+            device = client.device(),
+            now = dependency(DateClient).now(),
+            events = DiagnosticsRecorder.withoutExcerpts(recorder.snapshot()),
+            appLog = client.appLog(),
+            previousRun = DiagnosticsRecorder.withoutExcerpts(recorder.previousRunEvents()),
+        )
+        return Reduced(
+            state.copy(diagnostics = state.diagnostics.copy(isExporting = true, message = null)),
+            Effect.run<Action>(onError = { error, send -> send(Action.DiagnosticsExported(error.javaClass.simpleName)) }) { send ->
+                val file = client.writeBundle(bundle)
+                AppLog.app.info { "diagnostics_bundle id=${bundle.report.shortID} files=${bundle.files.size} bytes=${file.length()}" }
+                client.shareFile(file, "application/zip")
+                send(Action.DiagnosticsExported(null))
+            },
+        )
     }
 
     /** Leaving a page drops what only it owned, which cancels its reads. */

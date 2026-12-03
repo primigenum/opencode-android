@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Server standarti</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Holat</string>
+    <string name="settings_diagnostics_app_title">Ilova</string>
+    <string name="settings_diagnostics_engine_title">Ovozli kiritish mexanizmi</string>
+    <string name="settings_diagnostics_engine_system">Tizim</string>
+    <string name="settings_diagnostics_engine_off">O‘chirilgan</string>
+    <string name="settings_diagnostics_copy">Nusxalash</string>
+    <string name="settings_diagnostics_share">Diagnostikani ulashish</string>
+    <string name="settings_diagnostics_copied">Koʻchirildi</string>
+    <string name="settings_diagnostics_export_failed">Diagnostika faylini yaratib bo‘lmadi.</string>
+    <string name="settings_diagnostics_log_header">Ilova jurnali</string>
+    <string name="settings_diagnostics_log_empty">Oxirgi jurnal qatorlari yo‘q.</string>
+    <string name="settings_diagnostics_events_header">Vaqt jadvali</string>
+    <string name="settings_diagnostics_events_empty">Qayd etilgan hodisalar yo‘q.</string>
+    <string name="settings_diagnostics_loading">Yuklanmoqda…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Yoqilgan</string>
     <string name="settings_value_off">O‘chirilgan</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Versiya %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versiya %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Yangilash</string>
+    <string name="settings_update_checking">Yangilanishlar tekshirilmoqda…</string>
+    <string name="settings_update_up_to_date">Sizda eng so‘nggi versiya bor.</string>
+    <string name="settings_update_available">%1$s versiyasi mavjud.</string>
+    <string name="settings_update_downloading">Yuklanmoqda… %1$d%%</string>
+    <string name="settings_update_ready">Yangilanish o‘rnatishga tayyor.</string>
+    <string name="settings_update_allow_installs">Sozlamalarda OpenCode’ga ilovalar o‘rnatishga ruxsat bering, so‘ng qayta urinib ko‘ring.</string>
+    <string name="settings_update_failed">Yangilanishni yakunlab bo‘lmadi.</string>
+    <string name="settings_update_install">O‘rnatish</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Serverni ko‘rsatish</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
     <string name="settings_pairing_computer_hint">Kompyuteringizda OpenCode ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Yangilash</string>
-    <string name="settings_update_checking">Yangilanishlar tekshirilmoqda…</string>
-    <string name="settings_update_up_to_date">Sizda eng so‘nggi versiya bor.</string>
-    <string name="settings_update_available">%1$s versiyasi mavjud.</string>
-    <string name="settings_update_downloading">Yuklanmoqda… %1$d%%</string>
-    <string name="settings_update_ready">Yangilanish o‘rnatishga tayyor.</string>
-    <string name="settings_update_allow_installs">Sozlamalarda OpenCode’ga ilovalar o‘rnatishga ruxsat bering, so‘ng qayta urinib ko‘ring.</string>
-    <string name="settings_update_failed">Yangilanishni yakunlab bo‘lmadi.</string>
-    <string name="settings_update_install">O‘rnatish</string>
 </resources>

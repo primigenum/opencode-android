@@ -70,6 +70,23 @@
     <string name="settings_sessions_server_default">Servera noklusējums</string>
     <string name="settings_sessions_default_agent">Noklusējuma aģents</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Statuss</string>
+    <string name="settings_diagnostics_app_title">Lietotne</string>
+    <string name="settings_diagnostics_engine_title">Diktēšanas dzinējs</string>
+    <string name="settings_diagnostics_engine_system">Sistēma</string>
+    <string name="settings_diagnostics_engine_off">Izslēgts</string>
+    <string name="settings_diagnostics_copy">Kopēt</string>
+    <string name="settings_diagnostics_share">Kopīgot diagnostiku</string>
+    <string name="settings_diagnostics_copied">Nokopēts</string>
+    <string name="settings_diagnostics_export_failed">Neizdevās izveidot diagnostikas failu.</string>
+    <string name="settings_diagnostics_log_header">Lietotnes žurnāls</string>
+    <string name="settings_diagnostics_log_empty">Nav nesenu žurnāla rindu.</string>
+    <string name="settings_diagnostics_events_header">Laika skala</string>
+    <string name="settings_diagnostics_events_empty">Nav reģistrētu notikumu.</string>
+    <string name="settings_diagnostics_loading">Notiek ielāde…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Ieslēgts</string>
     <string name="settings_value_off">Izslēgts</string>
@@ -159,6 +176,17 @@
     <string name="settings_app_version">Versija %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versija %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Atjaunināt</string>
+    <string name="settings_update_checking">Notiek atjauninājumu pārbaude…</string>
+    <string name="settings_update_up_to_date">Jums ir jaunākā versija.</string>
+    <string name="settings_update_available">Versija %1$s ir pieejama.</string>
+    <string name="settings_update_downloading">Lejupielāde… %1$d%%</string>
+    <string name="settings_update_ready">Atjauninājums ir gatavs instalēšanai.</string>
+    <string name="settings_update_allow_installs">Iestatījumos atļaujiet OpenCode instalēt lietotnes, pēc tam mēģiniet vēlreiz.</string>
+    <string name="settings_update_failed">Atjauninājumu neizdevās pabeigt.</string>
+    <string name="settings_update_install">Instalēt</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Rādīt serveri</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -219,15 +247,4 @@
     <string name="settings_pairing_point_camera">Pavērs kameru pret QR kodu</string>
     <string name="settings_pairing_paste_link">Ielīmēt savienošanas saiti</string>
     <string name="settings_pairing_computer_hint">Datorā atver OpenCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Atjaunināt</string>
-    <string name="settings_update_checking">Notiek atjauninājumu pārbaude…</string>
-    <string name="settings_update_up_to_date">Jums ir jaunākā versija.</string>
-    <string name="settings_update_available">Versija %1$s ir pieejama.</string>
-    <string name="settings_update_downloading">Lejupielāde… %1$d%%</string>
-    <string name="settings_update_ready">Atjauninājums ir gatavs instalēšanai.</string>
-    <string name="settings_update_allow_installs">Iestatījumos atļaujiet OpenCode instalēt lietotnes, pēc tam mēģiniet vēlreiz.</string>
-    <string name="settings_update_failed">Atjauninājumu neizdevās pabeigt.</string>
-    <string name="settings_update_install">Instalēt</string>
 </resources>

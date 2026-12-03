@@ -71,6 +71,23 @@
     <string name="settings_sessions_server_default">Výchozí na serveru</string>
     <string name="settings_sessions_default_agent">Výchozí agent</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Stav</string>
+    <string name="settings_diagnostics_app_title">Aplikace</string>
+    <string name="settings_diagnostics_engine_title">Modul diktování</string>
+    <string name="settings_diagnostics_engine_system">Systém</string>
+    <string name="settings_diagnostics_engine_off">Vypnuto</string>
+    <string name="settings_diagnostics_copy">Kopírovat</string>
+    <string name="settings_diagnostics_share">Sdílet diagnostiku</string>
+    <string name="settings_diagnostics_copied">Zkopírováno</string>
+    <string name="settings_diagnostics_export_failed">Nepodařilo se vytvořit diagnostický soubor.</string>
+    <string name="settings_diagnostics_log_header">Protokol aplikace</string>
+    <string name="settings_diagnostics_log_empty">Žádné nedávné záznamy protokolu.</string>
+    <string name="settings_diagnostics_events_header">Časová osa</string>
+    <string name="settings_diagnostics_events_empty">Žádné zaznamenané události.</string>
+    <string name="settings_diagnostics_loading">Načítání…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuto</string>
     <string name="settings_value_off">Vypnuto</string>
@@ -161,6 +178,17 @@
     <string name="settings_app_version">Verze %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Verze %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Aktualizovat</string>
+    <string name="settings_update_checking">Kontrola aktualizací…</string>
+    <string name="settings_update_up_to_date">Máte nejnovější verzi.</string>
+    <string name="settings_update_available">Verze %1$s je k dispozici.</string>
+    <string name="settings_update_downloading">Stahování… %1$d%%</string>
+    <string name="settings_update_ready">Aktualizace je připravena k instalaci.</string>
+    <string name="settings_update_allow_installs">Povolte OpenCode instalovat aplikace v Nastavení a zkuste to znovu.</string>
+    <string name="settings_update_failed">Aktualizaci se nepodařilo dokončit.</string>
+    <string name="settings_update_install">Nainstalovat</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Zobrazit server</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -222,15 +250,4 @@
     <string name="settings_pairing_point_camera">Namiřte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Vložit párovací odkaz</string>
     <string name="settings_pairing_computer_hint">Na počítači otevřete v OpenCode Nastavení → Párování nebo v terminálu spusťte %1$s.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Aktualizovat</string>
-    <string name="settings_update_checking">Kontrola aktualizací…</string>
-    <string name="settings_update_up_to_date">Máte nejnovější verzi.</string>
-    <string name="settings_update_available">Verze %1$s je k dispozici.</string>
-    <string name="settings_update_downloading">Stahování… %1$d%%</string>
-    <string name="settings_update_ready">Aktualizace je připravena k instalaci.</string>
-    <string name="settings_update_allow_installs">Povolte OpenCode instalovat aplikace v Nastavení a zkuste to znovu.</string>
-    <string name="settings_update_failed">Aktualizaci se nepodařilo dokončit.</string>
-    <string name="settings_update_install">Nainstalovat</string>
 </resources>

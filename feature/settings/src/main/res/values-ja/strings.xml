@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">サーバーのデフォルト</string>
     <string name="settings_sessions_default_agent">デフォルトのエージェント</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">診断</string>
+    <string name="settings_diagnostics_status_header">状態</string>
+    <string name="settings_diagnostics_app_title">アプリ</string>
+    <string name="settings_diagnostics_engine_title">音声入力エンジン</string>
+    <string name="settings_diagnostics_engine_system">システム</string>
+    <string name="settings_diagnostics_engine_off">オフ</string>
+    <string name="settings_diagnostics_copy">コピー</string>
+    <string name="settings_diagnostics_share">診断情報を共有</string>
+    <string name="settings_diagnostics_copied">コピーしました</string>
+    <string name="settings_diagnostics_export_failed">診断ファイルを作成できませんでした。</string>
+    <string name="settings_diagnostics_log_header">アプリログ</string>
+    <string name="settings_diagnostics_log_empty">最近のログはありません。</string>
+    <string name="settings_diagnostics_events_header">タイムライン</string>
+    <string name="settings_diagnostics_events_empty">記録されたイベントはありません。</string>
+    <string name="settings_diagnostics_loading">読み込み中…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">オン</string>
     <string name="settings_value_off">オフ</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">バージョン %1$s (%2$s)</string>
     <string name="settings_app_version_commit">バージョン %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">アップデート</string>
+    <string name="settings_update_checking">アップデートを確認しています…</string>
+    <string name="settings_update_up_to_date">最新バージョンです。</string>
+    <string name="settings_update_available">バージョン %1$s を利用できます。</string>
+    <string name="settings_update_downloading">ダウンロード中… %1$d%%</string>
+    <string name="settings_update_ready">アップデートをインストールする準備ができました。</string>
+    <string name="settings_update_allow_installs">設定でOpenCodeにアプリのインストールを許可してから、もう一度お試しください。</string>
+    <string name="settings_update_failed">アップデートを完了できませんでした。</string>
+    <string name="settings_update_install">インストール</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">サーバーを表示</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
     <string name="settings_pairing_computer_hint">コンピューターでOpenCodeの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">アップデート</string>
-    <string name="settings_update_checking">アップデートを確認しています…</string>
-    <string name="settings_update_up_to_date">最新バージョンです。</string>
-    <string name="settings_update_available">バージョン %1$s を利用できます。</string>
-    <string name="settings_update_downloading">ダウンロード中… %1$d%%</string>
-    <string name="settings_update_ready">アップデートをインストールする準備ができました。</string>
-    <string name="settings_update_allow_installs">設定でOpenCodeにアプリのインストールを許可してから、もう一度お試しください。</string>
-    <string name="settings_update_failed">アップデートを完了できませんでした。</string>
-    <string name="settings_update_install">インストール</string>
 </resources>

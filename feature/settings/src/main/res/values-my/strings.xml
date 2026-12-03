@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">ဆာဗာ မူရင်း</string>
     <string name="settings_sessions_default_agent">မူရင်း အေးဂျင့်</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">စစ်ဆေးချက်များ</string>
+    <string name="settings_diagnostics_status_header">အခြေအနေ</string>
+    <string name="settings_diagnostics_app_title">အက်ပ်</string>
+    <string name="settings_diagnostics_engine_title">အသံဖြင့် စာရိုက်ခြင်း အင်ဂျင်</string>
+    <string name="settings_diagnostics_engine_system">စနစ်</string>
+    <string name="settings_diagnostics_engine_off">ပိတ်</string>
+    <string name="settings_diagnostics_copy">မိတ္တူ</string>
+    <string name="settings_diagnostics_share">စစ်ဆေးချက်များကို မျှဝေပါ</string>
+    <string name="settings_diagnostics_copied">ကူးယူထားသည်။</string>
+    <string name="settings_diagnostics_export_failed">စစ်ဆေးချက်ဖိုင်ကို မဖန်တီးနိုင်ပါ။</string>
+    <string name="settings_diagnostics_log_header">အက်ပ် မှတ်တမ်း</string>
+    <string name="settings_diagnostics_log_empty">လတ်တလော မှတ်တမ်းစာကြောင်း မရှိပါ။</string>
+    <string name="settings_diagnostics_events_header">အချိန်ဇယား</string>
+    <string name="settings_diagnostics_events_empty">မှတ်တမ်းတင်ထားသော ဖြစ်ရပ် မရှိပါ။</string>
+    <string name="settings_diagnostics_loading">တင်နေသည်…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ဖွင့်</string>
     <string name="settings_value_off">ပိတ်</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">ဗားရှင်း %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ဗားရှင်း %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">အပ်ဒိတ်လုပ်ရန်</string>
+    <string name="settings_update_checking">အပ်ဒိတ်များ စစ်ဆေးနေသည်…</string>
+    <string name="settings_update_up_to_date">သင်သည် နောက်ဆုံးဗားရှင်းကို အသုံးပြုနေသည်။</string>
+    <string name="settings_update_available">ဗားရှင်း %1$s ရနိုင်သည်။</string>
+    <string name="settings_update_downloading">ဒေါင်းလုဒ်လုပ်နေသည်… %1$d%%</string>
+    <string name="settings_update_ready">အပ်ဒိတ်ကို ထည့်သွင်းရန် အသင့်ဖြစ်သည်။</string>
+    <string name="settings_update_allow_installs">ဆက်တင်များတွင် OpenCode ကို အက်ပ်များ ထည့်သွင်းခွင့်ပြုပြီး ထပ်မံကြိုးစားပါ။</string>
+    <string name="settings_update_failed">အပ်ဒိတ်ကို အပြီးသတ်နိုင်ခြင်း မရှိပါ။</string>
+    <string name="settings_update_install">ထည့်သွင်းရန်</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">ဆာဗာကို ပြပါ</string>
     <string name="settings_connection_milliseconds">%1$d မီလီစက္ကန့်</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">ကင်မရာကို QR ကုဒ်ဆီ ချိန်ပါ</string>
     <string name="settings_pairing_paste_link">တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ</string>
     <string name="settings_pairing_computer_hint">ကွန်ပျူတာတွင် OpenCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်းကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို လုပ်ဆောင်ပါ။</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">အပ်ဒိတ်လုပ်ရန်</string>
-    <string name="settings_update_checking">အပ်ဒိတ်များ စစ်ဆေးနေသည်…</string>
-    <string name="settings_update_up_to_date">သင်သည် နောက်ဆုံးဗားရှင်းကို အသုံးပြုနေသည်။</string>
-    <string name="settings_update_available">ဗားရှင်း %1$s ရနိုင်သည်။</string>
-    <string name="settings_update_downloading">ဒေါင်းလုဒ်လုပ်နေသည်… %1$d%%</string>
-    <string name="settings_update_ready">အပ်ဒိတ်ကို ထည့်သွင်းရန် အသင့်ဖြစ်သည်။</string>
-    <string name="settings_update_allow_installs">ဆက်တင်များတွင် OpenCode ကို အက်ပ်များ ထည့်သွင်းခွင့်ပြုပြီး ထပ်မံကြိုးစားပါ။</string>
-    <string name="settings_update_failed">အပ်ဒိတ်ကို အပြီးသတ်နိုင်ခြင်း မရှိပါ။</string>
-    <string name="settings_update_install">ထည့်သွင်းရန်</string>
 </resources>

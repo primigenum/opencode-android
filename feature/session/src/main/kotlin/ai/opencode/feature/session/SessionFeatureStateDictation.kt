@@ -26,7 +26,8 @@ fun State.showDictation(transcript: String): State {
     val next = copy(dictation = dictation)
     if (text == null || text == draft) return next
     // The words land at the end: the caret the reader left mid-draft goes.
-    val shown = next.withDraft(text)
+    // Only real words make the draft dictated; an empty result just re-shows the typed base.
+    val shown = if (transcript.isEmpty()) next.withDraft(text) else next.withDictatedDraft(text)
     return shown.copy(autocomplete = shown.autocomplete.setCaret(offset = null, draftLength = text.length))
 }
 
@@ -44,7 +45,8 @@ val State.composerWithoutDictation: DraftState
 fun State.rebaseDictation(typed: String): State {
     val (dictation, text) = dictation.rebase(typed, draft)
     val next = copy(dictation = dictation)
-    return if (text != null) next.withDraft(text) else next
+    // Typing over live words rewrites them, so the draft keeps the origin it had.
+    return if (text != null) next.withDraft(text).copy(draftFromDictation = draftFromDictation) else next
 }
 
 val State.carriedDictation: DictationFeature.Carried?

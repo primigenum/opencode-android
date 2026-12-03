@@ -1,5 +1,6 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.log.AppLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -54,6 +55,11 @@ class LiveDictation(
         var results: Job? = null
         var hasWords = false
         var isReleased = false
+
+        /** The last transcript's length, for the end event. */
+        var chars = 0
+        val startedAtNanos = System.nanoTime()
+        var stoppedAtNanos = 0L
         private var micStopped = false
 
         /**
@@ -63,6 +69,7 @@ class LiveDictation(
         fun stopCapture() {
             if (micStopped) return
             micStopped = true
+            stoppedAtNanos = System.nanoTime()
             capture?.stop()
         }
 
@@ -289,6 +296,7 @@ class LiveDictation(
         }
         current = recording
         DictationLatency.mark("mic_live")
+        AppLog.voice.info("dictation_start engine=${if (engine.usesParla()) "parla" else "system"}")
         // When the consuming effect is cancelled without calling stop() (leaving
         // the screen), discard capture so the mic does not outlive it.
         output.invokeOnClose { cause ->
@@ -330,6 +338,7 @@ class LiveDictation(
                         DictationLatency.mark("first_words")
                         val text = finalized + result.text
                         if (result.isFinal) finalized = text
+                        recording.chars = text.length
                         if (text.isNotBlank()) {
                             recording.hasWords = true
                             recording.output.trySend(text)
@@ -471,6 +480,12 @@ class LiveDictation(
             recording.input.isDiscarded -> DictationEnd.Cancel
             recording.failed -> DictationEnd.Failed
             else -> synchronized(presses) { presses.ends[recording.press] } ?: DictationEnd.Insert
+        }
+        if (end == DictationEnd.Cancel) {
+            AppLog.voice.info("dictation_cancel")
+        } else {
+            val audioMs = if (recording.stoppedAtNanos > 0) (recording.stoppedAtNanos - recording.startedAtNanos) / 1_000_000 else 0L
+            AppLog.voice.info("dictation_end end=${end.rawValue} audio_ms=$audioMs chars=${recording.chars}")
         }
         engine.releaseSession(end, recording.sessionToken)
         // The next press starts warm. A load this press took and never used goes

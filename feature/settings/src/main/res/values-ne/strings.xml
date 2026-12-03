@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">सर्भरको पूर्वनिर्धारित</string>
     <string name="settings_sessions_default_agent">पूर्वनिर्धारित एजेन्ट</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">डायग्नोस्टिक्स</string>
+    <string name="settings_diagnostics_status_header">स्थिति</string>
+    <string name="settings_diagnostics_app_title">एप</string>
+    <string name="settings_diagnostics_engine_title">बोलेर लेख्ने इन्जिन</string>
+    <string name="settings_diagnostics_engine_system">प्रणाली</string>
+    <string name="settings_diagnostics_engine_off">बन्द</string>
+    <string name="settings_diagnostics_copy">प्रतिलिपि गर्नुहोस्</string>
+    <string name="settings_diagnostics_share">डायग्नोस्टिक्स साझा गर्नुहोस्</string>
+    <string name="settings_diagnostics_copied">प्रतिलिपि गरियो</string>
+    <string name="settings_diagnostics_export_failed">डायग्नोस्टिक्स फाइल सिर्जना गर्न सकिएन।</string>
+    <string name="settings_diagnostics_log_header">एप लग</string>
+    <string name="settings_diagnostics_log_empty">भर्खरका लग लाइनहरू छैनन्।</string>
+    <string name="settings_diagnostics_events_header">समयरेखा</string>
+    <string name="settings_diagnostics_events_empty">रेकर्ड गरिएका कुनै घटना छैनन्।</string>
+    <string name="settings_diagnostics_loading">लोड गर्दै…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">चालु</string>
     <string name="settings_value_off">बन्द</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">संस्करण %1$s (%2$s)</string>
     <string name="settings_app_version_commit">संस्करण %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">अद्यावधिक गर्नुहोस्</string>
+    <string name="settings_update_checking">अद्यावधिकहरू जाँच गर्दै…</string>
+    <string name="settings_update_up_to_date">तपाईंसँग नवीनतम संस्करण छ।</string>
+    <string name="settings_update_available">संस्करण %1$s उपलब्ध छ।</string>
+    <string name="settings_update_downloading">डाउनलोड गर्दै… %1$d%%</string>
+    <string name="settings_update_ready">अद्यावधिक स्थापना गर्न तयार छ।</string>
+    <string name="settings_update_allow_installs">सेटिङ्हरूमा OpenCode लाई एपहरू स्थापना गर्न अनुमति दिनुहोस्, त्यसपछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_update_failed">अद्यावधिक पूरा गर्न सकिएन।</string>
+    <string name="settings_update_install">स्थापना गर्नुहोस्</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">सर्भर देखाउनुहोस्</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">क्यामेरा QR कोडतिर फर्काउनुहोस्</string>
     <string name="settings_pairing_paste_link">जोड्ने लिङ्क टाँस्नुहोस्</string>
     <string name="settings_pairing_computer_hint">कम्प्युटरमा OpenCode को सेटिङहरू → जोड्दै खोल्नुहोस्, वा टर्मिनलमा %1$s चलाउनुहोस्।</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">अद्यावधिक गर्नुहोस्</string>
-    <string name="settings_update_checking">अद्यावधिकहरू जाँच गर्दै…</string>
-    <string name="settings_update_up_to_date">तपाईंसँग नवीनतम संस्करण छ।</string>
-    <string name="settings_update_available">संस्करण %1$s उपलब्ध छ।</string>
-    <string name="settings_update_downloading">डाउनलोड गर्दै… %1$d%%</string>
-    <string name="settings_update_ready">अद्यावधिक स्थापना गर्न तयार छ।</string>
-    <string name="settings_update_allow_installs">सेटिङ्हरूमा OpenCode लाई एपहरू स्थापना गर्न अनुमति दिनुहोस्, त्यसपछि फेरि प्रयास गर्नुहोस्।</string>
-    <string name="settings_update_failed">अद्यावधिक पूरा गर्न सकिएन।</string>
-    <string name="settings_update_install">स्थापना गर्नुहोस्</string>
 </resources>

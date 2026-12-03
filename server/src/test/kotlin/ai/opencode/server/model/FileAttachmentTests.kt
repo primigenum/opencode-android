@@ -44,6 +44,40 @@ class PromptPresentationTests {
     }
 
     @Test
+    fun aVoiceNoticeIsNeverShown() {
+        val text = "Hola\n\n${OpenCodePromptPresentation.VOICE_DICTATION_BLOCK}"
+        val withMetadata = mapOf(
+            "displayText" to OpenCodeJSONValue.Str("Hola"),
+            "comments" to OpenCodeJSONValue.Array(emptyList()),
+        )
+        assertEquals("Hola", OpenCodePromptPresentation.displayText(text, emptyList(), withMetadata))
+        assertEquals("Hola", OpenCodePromptPresentation.displayText(text, emptyList(), null))
+    }
+
+    @Test
+    fun theTypedDisplayTextWinsOverAVoiceNotice() {
+        val text = "Hola\n\n${OpenCodePromptPresentation.VOICE_DICTATION_BLOCK}"
+        val metadata = mapOf(
+            "displayText" to OpenCodeJSONValue.Str("Otro"),
+            "comments" to OpenCodeJSONValue.Array(emptyList()),
+        )
+        assertEquals("Otro", OpenCodePromptPresentation.displayText(text, emptyList(), metadata))
+    }
+
+    @Test
+    fun aVoiceNoticeAfterAPageBlockLeavesOnlyTheTypedText() {
+        val page = OpenCodePageContext(url = "https://example.com", title = "Example", visibleText = "Visible")
+        val model = OpenCodePromptPresentation.modelText("What does this change?", emptyList(), page)
+        val text = model + "\n\n" + OpenCodePromptPresentation.VOICE_DICTATION_BLOCK
+        assertEquals(
+            "What does this change?",
+            OpenCodePromptPresentation.displayText(text, emptyList(), mapOf("page" to OpenCodeJSONValue.Object(emptyMap()))),
+        )
+        // Without page metadata, text that looks like a block is the user's own.
+        assertEquals(model, OpenCodePromptPresentation.displayText(text, emptyList(), null))
+    }
+
+    @Test
     fun userMessagesRenderChipsInsteadOfReferenceLines() {
         val items = OpenCodeClient.decodeTranscript(
             """

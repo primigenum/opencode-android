@@ -268,7 +268,7 @@ internal fun SessionFeature.retry(failed: FailedSend, state: State): Reduced<Sta
     return submit(
         messageID = failed.id, text = pending.text, attachments = pending.attachments, files = pending.files,
         delivery = pending.delivery, page = pending.page, mentions = pending.mentions, chips = pending.chips,
-        quotes = pending.quotes, isRetry = true, state = next,
+        quotes = pending.quotes, isRetry = true, dictated = pending.dictated, state = next,
     )
 }
 

@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">លំនាំដើមរបស់ម៉ាស៊ីនមេ</string>
     <string name="settings_sessions_default_agent">ភ្នាក់ងារលំនាំដើម</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">ការវិនិច្ឆ័យ</string>
+    <string name="settings_diagnostics_status_header">ស្ថានភាព</string>
+    <string name="settings_diagnostics_app_title">កម្មវិធី</string>
+    <string name="settings_diagnostics_engine_title">ម៉ាស៊ីនបញ្ចូលដោយសំឡេង</string>
+    <string name="settings_diagnostics_engine_system">ប្រព័ន្ធ</string>
+    <string name="settings_diagnostics_engine_off">បិទ</string>
+    <string name="settings_diagnostics_copy">ចម្លង</string>
+    <string name="settings_diagnostics_share">ចែករំលែកការវិនិច្ឆ័យ</string>
+    <string name="settings_diagnostics_copied">ចម្លង</string>
+    <string name="settings_diagnostics_export_failed">មិនអាចបង្កើតឯកសារវិនិច្ឆ័យបានទេ។</string>
+    <string name="settings_diagnostics_log_header">កំណត់ហេតុកម្មវិធី</string>
+    <string name="settings_diagnostics_log_empty">គ្មានបន្ទាត់កំណត់ហេតុថ្មីៗទេ។</string>
+    <string name="settings_diagnostics_events_header">បន្ទាត់ពេលវេលា</string>
+    <string name="settings_diagnostics_events_empty">គ្មានព្រឹត្តិការណ៍ដែលបានកត់ត្រាទេ។</string>
+    <string name="settings_diagnostics_loading">កំពុងផ្ទុក…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">បើក</string>
     <string name="settings_value_off">បិទ</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">កំណែ %1$s (%2$s)</string>
     <string name="settings_app_version_commit">កំណែ %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">ធ្វើបច្ចុប្បន្នភាព</string>
+    <string name="settings_update_checking">កំពុងពិនិត្យរកបច្ចុប្បន្នភាព…</string>
+    <string name="settings_update_up_to_date">អ្នកកំពុងប្រើកំណែចុងក្រោយបំផុត។</string>
+    <string name="settings_update_available">កំណែ %1$s មាន។</string>
+    <string name="settings_update_downloading">កំពុងទាញយក… %1$d%%</string>
+    <string name="settings_update_ready">បច្ចុប្បន្នភាពរួចរាល់សម្រាប់ដំឡើង។</string>
+    <string name="settings_update_allow_installs">អនុញ្ញាតឱ្យ OpenCode ដំឡើងកម្មវិធីក្នុងការកំណត់ បន្ទាប់មកព្យាយាមម្តងទៀត។</string>
+    <string name="settings_update_failed">មិនអាចបញ្ចប់បច្ចុប្បន្នភាពបានទេ។</string>
+    <string name="settings_update_install">ដំឡើង</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">បង្ហាញម៉ាស៊ីនមេ</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">តម្រង់កាមេរ៉ាទៅកូដ QR</string>
     <string name="settings_pairing_paste_link">បិទភ្ជាប់តំណផ្គូផ្គង</string>
     <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័រ បើកការកំណត់ → កំពុងផ្គូផ្គង របស់ OpenCode ឬដំណើរការ %1$s ក្នុងស្ថានីយ។</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">ធ្វើបច្ចុប្បន្នភាព</string>
-    <string name="settings_update_checking">កំពុងពិនិត្យរកបច្ចុប្បន្នភាព…</string>
-    <string name="settings_update_up_to_date">អ្នកកំពុងប្រើកំណែចុងក្រោយបំផុត។</string>
-    <string name="settings_update_available">កំណែ %1$s មាន។</string>
-    <string name="settings_update_downloading">កំពុងទាញយក… %1$d%%</string>
-    <string name="settings_update_ready">បច្ចុប្បន្នភាពរួចរាល់សម្រាប់ដំឡើង។</string>
-    <string name="settings_update_allow_installs">អនុញ្ញាតឱ្យ OpenCode ដំឡើងកម្មវិធីក្នុងការកំណត់ បន្ទាប់មកព្យាយាមម្តងទៀត។</string>
-    <string name="settings_update_failed">មិនអាចបញ្ចប់បច្ចុប្បន្នភាពបានទេ។</string>
-    <string name="settings_update_install">ដំឡើង</string>
 </resources>

@@ -279,7 +279,7 @@ internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State)
     var next = state
     // A hands-free recording's words so far stay with the page they were said on.
     val hold = next.dictationHold
-    if (hold != null && hold.isLocked) next = next.withDraft(hold.text)
+    if (hold != null && hold.isLocked) next = next.withHeldDictation(hold)
     var stop: Effect<Action> = Effect.none()
     if (next.hasLiveDictation) {
         val stopped = stopDictation(next)

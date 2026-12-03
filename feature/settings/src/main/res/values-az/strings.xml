@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Serverin standartı</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diaqnostika</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">Tətbiq</string>
+    <string name="settings_diagnostics_engine_title">Diktə mühərriki</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Söndürülüb</string>
+    <string name="settings_diagnostics_copy">Kopyala</string>
+    <string name="settings_diagnostics_share">Diaqnostikanı paylaş</string>
+    <string name="settings_diagnostics_copied">Kopyalandı</string>
+    <string name="settings_diagnostics_export_failed">Diaqnostika faylını yaratmaq mümkün olmadı.</string>
+    <string name="settings_diagnostics_log_header">Tətbiq jurnalı</string>
+    <string name="settings_diagnostics_log_empty">Son jurnal sətri yoxdur.</string>
+    <string name="settings_diagnostics_events_header">Zaman xətti</string>
+    <string name="settings_diagnostics_events_empty">Qeydə alınmış hadisə yoxdur.</string>
+    <string name="settings_diagnostics_loading">Yüklənir…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>
     <string name="settings_value_off">Söndürülüb</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Versiya %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versiya %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Yenilə</string>
+    <string name="settings_update_checking">Yeniləmələr yoxlanılır…</string>
+    <string name="settings_update_up_to_date">Ən son versiyadasınız.</string>
+    <string name="settings_update_available">Versiya %1$s mövcuddur.</string>
+    <string name="settings_update_downloading">Endirilir… %1$d%%</string>
+    <string name="settings_update_ready">Yeniləmə quraşdırmağa hazırdır.</string>
+    <string name="settings_update_allow_installs">OpenCode-a Tənzimləmələrdə tətbiq quraşdırmağa icazə verin, sonra yenidən cəhd edin.</string>
+    <string name="settings_update_failed">Yeniləməni tamamlamaq alınmadı.</string>
+    <string name="settings_update_install">Quraşdır</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Serveri göstər</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Kameranı QR koda yönəldin</string>
     <string name="settings_pairing_paste_link">Cütləşdirmə linkini yapışdır</string>
     <string name="settings_pairing_computer_hint">Kompüterinizdə OpenCode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda %1$s əmrini işlədin.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Yenilə</string>
-    <string name="settings_update_checking">Yeniləmələr yoxlanılır…</string>
-    <string name="settings_update_up_to_date">Ən son versiyadasınız.</string>
-    <string name="settings_update_available">Versiya %1$s mövcuddur.</string>
-    <string name="settings_update_downloading">Endirilir… %1$d%%</string>
-    <string name="settings_update_ready">Yeniləmə quraşdırmağa hazırdır.</string>
-    <string name="settings_update_allow_installs">OpenCode-a Tənzimləmələrdə tətbiq quraşdırmağa icazə verin, sonra yenidən cəhd edin.</string>
-    <string name="settings_update_failed">Yeniləməni tamamlamaq alınmadı.</string>
-    <string name="settings_update_install">Quraşdır</string>
 </resources>

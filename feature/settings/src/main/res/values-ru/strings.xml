@@ -71,6 +71,23 @@
     <string name="settings_sessions_server_default">По умолчанию на сервере</string>
     <string name="settings_sessions_default_agent">Агент по умолчанию</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Диагностика</string>
+    <string name="settings_diagnostics_status_header">Статус</string>
+    <string name="settings_diagnostics_app_title">Приложение</string>
+    <string name="settings_diagnostics_engine_title">Движок диктовки</string>
+    <string name="settings_diagnostics_engine_system">Системный</string>
+    <string name="settings_diagnostics_engine_off">Выключено</string>
+    <string name="settings_diagnostics_copy">Копировать</string>
+    <string name="settings_diagnostics_share">Поделиться диагностикой</string>
+    <string name="settings_diagnostics_copied">Скопировано</string>
+    <string name="settings_diagnostics_export_failed">Не удалось создать файл диагностики.</string>
+    <string name="settings_diagnostics_log_header">Журнал приложения</string>
+    <string name="settings_diagnostics_log_empty">Нет недавних записей в журнале.</string>
+    <string name="settings_diagnostics_events_header">Хронология</string>
+    <string name="settings_diagnostics_events_empty">Нет записанных событий.</string>
+    <string name="settings_diagnostics_loading">Загрузка…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>
     <string name="settings_value_off">Выключено</string>
@@ -161,6 +178,17 @@
     <string name="settings_app_version">Версия %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Версия %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Обновить</string>
+    <string name="settings_update_checking">Проверка обновлений…</string>
+    <string name="settings_update_up_to_date">У вас последняя версия.</string>
+    <string name="settings_update_available">Доступна версия %1$s.</string>
+    <string name="settings_update_downloading">Загрузка… %1$d%%</string>
+    <string name="settings_update_ready">Обновление готово к установке.</string>
+    <string name="settings_update_allow_installs">Разрешите OpenCode устанавливать приложения в настройках, затем повторите попытку.</string>
+    <string name="settings_update_failed">Не удалось завершить обновление.</string>
+    <string name="settings_update_install">Установить</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Показать сервер</string>
     <string name="settings_connection_milliseconds">%1$d мс</string>
@@ -222,15 +250,4 @@
     <string name="settings_pairing_point_camera">Наведите камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставить ссылку сопряжения</string>
     <string name="settings_pairing_computer_hint">На компьютере откройте настройки OpenCode → Сопряжение или выполните %1$s в терминале.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Обновить</string>
-    <string name="settings_update_checking">Проверка обновлений…</string>
-    <string name="settings_update_up_to_date">У вас последняя версия.</string>
-    <string name="settings_update_available">Доступна версия %1$s.</string>
-    <string name="settings_update_downloading">Загрузка… %1$d%%</string>
-    <string name="settings_update_ready">Обновление готово к установке.</string>
-    <string name="settings_update_allow_installs">Разрешите OpenCode устанавливать приложения в настройках, затем повторите попытку.</string>
-    <string name="settings_update_failed">Не удалось завершить обновление.</string>
-    <string name="settings_update_install">Установить</string>
 </resources>

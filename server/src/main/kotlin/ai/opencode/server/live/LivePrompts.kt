@@ -52,6 +52,7 @@ private suspend fun postPrompt(
             page = PromptContext.page.current(),
             mentions = PromptContext.mentions.current(),
             quotes = PromptContext.quotes.current(),
+            dictated = PromptContext.dictated.current(),
         ),
         "message",
     )
@@ -73,19 +74,23 @@ internal fun promptBody(
     page: OpenCodePageContext? = null,
     mentions: OpenCodeAutocompleteMentions? = null,
     quotes: List<OpenCodeQuote> = emptyList(),
+    dictated: Boolean = false,
 ): PromptBody {
     val bounded = page?.bounded
     val attachmentFiles = attachments.map { PromptBody.File(uri = it.promptURI, name = it.name) }
     val mentionFiles = (mentions?.files ?: emptyList()).map { PromptBody.File(it.uri, it.name, it.description, it.mention) }
     val combinedFiles = attachmentFiles + mentionFiles
+    val typed = OpenCodePromptPresentation.displayText(text, files)
+    val voice = dictated && typed.isNotBlank()
+    val model = OpenCodePromptPresentation.modelText(text, files, bounded, quotes)
     return PromptBody(
         id = messageID,
-        text = OpenCodePromptPresentation.modelText(text, files, bounded, quotes),
+        text = if (voice) model + "\n\n" + OpenCodePromptPresentation.VOICE_DICTATION_BLOCK else model,
         files = combinedFiles.ifEmpty { null },
         agents = mentions?.agents?.ifEmpty { null },
         skills = mentions?.skills?.ifEmpty { null },
         delivery = delivery?.rawValue,
-        metadata = PromptBody.Metadata.of(text, files, bounded, quotes),
+        metadata = PromptBody.Metadata.of(text, files, bounded, quotes, voice),
     )
 }
 
@@ -127,12 +132,13 @@ internal data class PromptBody(
                 files: List<OpenCodeFileReference>,
                 page: OpenCodePageContext?,
                 quotes: List<OpenCodeQuote> = emptyList(),
+                dictated: Boolean = false,
             ): Metadata? {
-                if (files.isEmpty() && page == null && quotes.isEmpty()) return null
+                if (files.isEmpty() && page == null && quotes.isEmpty() && !dictated) return null
                 val comments = ArrayList<Comment>()
                 for (quote in quotes) comments += Comment("quote", quote.text, quote.comment?.trim()?.ifEmpty { null })
                 return Metadata(
-                    displayText = text,
+                    displayText = if (dictated) OpenCodePromptPresentation.displayText(text, files) else text,
                     comments = comments,
                     attachments = files.ifEmpty { null },
                     page = page?.let { Page(it.url, it.title, it.selection, it.scroll) },

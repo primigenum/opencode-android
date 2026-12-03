@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
     <string name="settings_sessions_default_agent">Tác nhân mặc định</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Chẩn đoán</string>
+    <string name="settings_diagnostics_status_header">Trạng thái</string>
+    <string name="settings_diagnostics_app_title">Ứng dụng</string>
+    <string name="settings_diagnostics_engine_title">Công cụ nhập giọng nói</string>
+    <string name="settings_diagnostics_engine_system">Hệ thống</string>
+    <string name="settings_diagnostics_engine_off">Tắt</string>
+    <string name="settings_diagnostics_copy">Sao chép</string>
+    <string name="settings_diagnostics_share">Chia sẻ chẩn đoán</string>
+    <string name="settings_diagnostics_copied">Đã sao chép</string>
+    <string name="settings_diagnostics_export_failed">Không thể tạo tệp chẩn đoán.</string>
+    <string name="settings_diagnostics_log_header">Nhật ký ứng dụng</string>
+    <string name="settings_diagnostics_log_empty">Không có dòng nhật ký nào gần đây.</string>
+    <string name="settings_diagnostics_events_header">Dòng thời gian</string>
+    <string name="settings_diagnostics_events_empty">Không có sự kiện nào được ghi lại.</string>
+    <string name="settings_diagnostics_loading">Đang tải…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>
     <string name="settings_value_off">Tắt</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">Phiên bản %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Phiên bản %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Cập nhật</string>
+    <string name="settings_update_checking">Đang kiểm tra bản cập nhật…</string>
+    <string name="settings_update_up_to_date">Bạn đang dùng phiên bản mới nhất.</string>
+    <string name="settings_update_available">Đã có phiên bản %1$s.</string>
+    <string name="settings_update_downloading">Đang tải xuống… %1$d%%</string>
+    <string name="settings_update_ready">Bản cập nhật đã sẵn sàng để cài đặt.</string>
+    <string name="settings_update_allow_installs">Cho phép OpenCode cài đặt ứng dụng trong Cài đặt, rồi thử lại.</string>
+    <string name="settings_update_failed">Không thể hoàn tất cập nhật.</string>
+    <string name="settings_update_install">Cài đặt</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Hiện máy chủ</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
     <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenCode, hoặc chạy %1$s trong terminal.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Cập nhật</string>
-    <string name="settings_update_checking">Đang kiểm tra bản cập nhật…</string>
-    <string name="settings_update_up_to_date">Bạn đang dùng phiên bản mới nhất.</string>
-    <string name="settings_update_available">Đã có phiên bản %1$s.</string>
-    <string name="settings_update_downloading">Đang tải xuống… %1$d%%</string>
-    <string name="settings_update_ready">Bản cập nhật đã sẵn sàng để cài đặt.</string>
-    <string name="settings_update_allow_installs">Cho phép OpenCode cài đặt ứng dụng trong Cài đặt, rồi thử lại.</string>
-    <string name="settings_update_failed">Không thể hoàn tất cập nhật.</string>
-    <string name="settings_update_install">Cài đặt</string>
 </resources>

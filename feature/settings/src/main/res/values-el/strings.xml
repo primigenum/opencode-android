@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
     <string name="settings_sessions_default_agent">Προεπιλεγμένος πράκτορας</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Διαγνωστικά</string>
+    <string name="settings_diagnostics_status_header">Κατάσταση</string>
+    <string name="settings_diagnostics_app_title">Εφαρμογή</string>
+    <string name="settings_diagnostics_engine_title">Μηχανή υπαγόρευσης</string>
+    <string name="settings_diagnostics_engine_system">Σύστημα</string>
+    <string name="settings_diagnostics_engine_off">Ανενεργό</string>
+    <string name="settings_diagnostics_copy">Αντιγραφή</string>
+    <string name="settings_diagnostics_share">Κοινοποίηση διαγνωστικών</string>
+    <string name="settings_diagnostics_copied">Αντιγράφηκε</string>
+    <string name="settings_diagnostics_export_failed">Αδυναμία δημιουργίας του αρχείου διαγνωστικών.</string>
+    <string name="settings_diagnostics_log_header">Αρχείο καταγραφής εφαρμογής</string>
+    <string name="settings_diagnostics_log_empty">Δεν υπάρχουν πρόσφατες γραμμές καταγραφής.</string>
+    <string name="settings_diagnostics_events_header">Χρονολόγιο</string>
+    <string name="settings_diagnostics_events_empty">Δεν υπάρχουν καταγεγραμμένα συμβάντα.</string>
+    <string name="settings_diagnostics_loading">Φόρτωση…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Ενεργό</string>
     <string name="settings_value_off">Ανενεργό</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Έκδοση %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Έκδοση %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Ενημέρωση</string>
+    <string name="settings_update_checking">Έλεγχος για ενημερώσεις…</string>
+    <string name="settings_update_up_to_date">Έχετε την πιο πρόσφατη έκδοση.</string>
+    <string name="settings_update_available">Η έκδοση %1$s είναι διαθέσιμη.</string>
+    <string name="settings_update_downloading">Γίνεται λήψη… %1$d%%</string>
+    <string name="settings_update_ready">Η ενημέρωση είναι έτοιμη για εγκατάσταση.</string>
+    <string name="settings_update_allow_installs">Επιτρέψτε στο OpenCode να εγκαθιστά εφαρμογές στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
+    <string name="settings_update_failed">Δεν ήταν δυνατή η ολοκλήρωση της ενημέρωσης.</string>
+    <string name="settings_update_install">Εγκατάσταση</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Εμφάνιση διακομιστή</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
     <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση του OpenCode ή εκτελέστε %1$s σε ένα τερματικό.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Ενημέρωση</string>
-    <string name="settings_update_checking">Έλεγχος για ενημερώσεις…</string>
-    <string name="settings_update_up_to_date">Έχετε την πιο πρόσφατη έκδοση.</string>
-    <string name="settings_update_available">Η έκδοση %1$s είναι διαθέσιμη.</string>
-    <string name="settings_update_downloading">Γίνεται λήψη… %1$d%%</string>
-    <string name="settings_update_ready">Η ενημέρωση είναι έτοιμη για εγκατάσταση.</string>
-    <string name="settings_update_allow_installs">Επιτρέψτε στο OpenCode να εγκαθιστά εφαρμογές στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
-    <string name="settings_update_failed">Δεν ήταν δυνατή η ολοκλήρωση της ενημέρωσης.</string>
-    <string name="settings_update_install">Εγκατάσταση</string>
 </resources>

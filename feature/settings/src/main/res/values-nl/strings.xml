@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostiek</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">App</string>
+    <string name="settings_diagnostics_engine_title">Dicteerengine</string>
+    <string name="settings_diagnostics_engine_system">Systeem</string>
+    <string name="settings_diagnostics_engine_off">Uit</string>
+    <string name="settings_diagnostics_copy">Kopiëren</string>
+    <string name="settings_diagnostics_share">Diagnostiek delen</string>
+    <string name="settings_diagnostics_copied">Gekopieerd</string>
+    <string name="settings_diagnostics_export_failed">Kan het diagnostiekbestand niet maken.</string>
+    <string name="settings_diagnostics_log_header">Applogboek</string>
+    <string name="settings_diagnostics_log_empty">Geen recente logregels.</string>
+    <string name="settings_diagnostics_events_header">Tijdlijn</string>
+    <string name="settings_diagnostics_events_empty">Geen vastgelegde gebeurtenissen.</string>
+    <string name="settings_diagnostics_loading">Laden…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aan</string>
     <string name="settings_value_off">Uit</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Versie %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versie %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Bijwerken</string>
+    <string name="settings_update_checking">Zoeken naar updates…</string>
+    <string name="settings_update_up_to_date">Je hebt de nieuwste versie.</string>
+    <string name="settings_update_available">Versie %1$s is beschikbaar.</string>
+    <string name="settings_update_downloading">Downloaden… %1$d%%</string>
+    <string name="settings_update_ready">De update is klaar om te installeren.</string>
+    <string name="settings_update_allow_installs">Sta OpenCode toe apps te installeren in Instellingen en probeer het opnieuw.</string>
+    <string name="settings_update_failed">De update kon niet worden voltooid.</string>
+    <string name="settings_update_install">Installeren</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Toon de server</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Richt je camera op de QR-code</string>
     <string name="settings_pairing_paste_link">Koppellink plakken</string>
     <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in OpenCode, of voer %1$s uit in een terminal.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Bijwerken</string>
-    <string name="settings_update_checking">Zoeken naar updates…</string>
-    <string name="settings_update_up_to_date">Je hebt de nieuwste versie.</string>
-    <string name="settings_update_available">Versie %1$s is beschikbaar.</string>
-    <string name="settings_update_downloading">Downloaden… %1$d%%</string>
-    <string name="settings_update_ready">De update is klaar om te installeren.</string>
-    <string name="settings_update_allow_installs">Sta OpenCode toe apps te installeren in Instellingen en probeer het opnieuw.</string>
-    <string name="settings_update_failed">De update kon niet worden voltooid.</string>
-    <string name="settings_update_install">Installeren</string>
 </resources>

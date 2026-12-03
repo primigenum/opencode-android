@@ -346,6 +346,7 @@ internal fun SessionFeature.sendComposer(
     }
     next = next.withDictationError(null)
     val savedDraft = next.draftState
+    val dictated = next.draftFromDictation
     val sentChips = next.autocomplete.chips
     val autocompleteResolution = if (sentChips.isNotEmpty()) {
         ComposerAutocompleteDraftResolution.resolve(draft = rawDraft, sentPromptText = text, chips = sentChips)
@@ -421,6 +422,7 @@ internal fun SessionFeature.sendComposer(
         quotes = quotes,
         chips = sentChips,
         isRetry = false,
+        dictated = dictated,
         state = next,
     )
     return Reduced(
@@ -434,7 +436,13 @@ internal fun SessionFeature.sendComposer(
  * for, here, in a subagent of this family, or through Home for another session.
  */
 internal fun SessionFeature.keepUnsent(sending: DictationFeature.Sending, state: State): Reduced<State, Action> {
-    if (sending.sessionID == state.session?.id) return Reduced(state.keepAsDraft(sending.draft))
+    // The held words were dictated, so the draft they land in remembers that; a hold that added
+    // nothing leaves the typed text unmarked.
+    if (sending.sessionID == state.session?.id) {
+        val next = state.keepAsDraft(sending.draft)
+        val dictated = sending.draft.text.trimEnd() != sending.base.trimEnd()
+        return Reduced(if (dictated) next.copy(draftFromDictation = true) else next)
+    }
     val target = sending.sessionID
     if (target != null && state.familySessions.any { it.id == target }) {
         val merged = (state.familyDrafts[target] ?: DraftState()).appending(sending.draft)
@@ -510,6 +518,7 @@ internal fun SessionFeature.submit(
     chips: List<ComposerAutocompleteChip> = emptyList(),
     quotes: List<ComposerQuote> = emptyList(),
     isRetry: Boolean,
+    dictated: Boolean = false,
     state: State,
 ): Reduced<State, Action> {
     var next = state
@@ -559,7 +568,7 @@ internal fun SessionFeature.submit(
     val pending = PendingPrompt(
         messageID = messageID, text = text, attachments = attachments, files = files,
         wasRunning = wasRunning, delivery = delivery, requestEpoch = requestEpoch, model = model, agent = agent, page = page,
-        mentions = mentions, chips = chips, quotes = quotes,
+        mentions = mentions, chips = chips, quotes = quotes, dictated = dictated,
     )
     if (wasRunning) {
         next = enqueueRunningPrompt(pending, next, isRetry = isRetry)

@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
     <string name="settings_sessions_default_agent">ነባሪ ወኪል</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">ዲያግኖስቲክስ</string>
+    <string name="settings_diagnostics_status_header">ሁኔታ</string>
+    <string name="settings_diagnostics_app_title">መተግበሪያ</string>
+    <string name="settings_diagnostics_engine_title">የድምፅ መጻፍ ሞተር</string>
+    <string name="settings_diagnostics_engine_system">ስርዓት</string>
+    <string name="settings_diagnostics_engine_off">ጠፍቷል</string>
+    <string name="settings_diagnostics_copy">ኮፒ</string>
+    <string name="settings_diagnostics_share">ዲያግኖስቲክስ አጋራ</string>
+    <string name="settings_diagnostics_copied">የተገለበጠ</string>
+    <string name="settings_diagnostics_export_failed">የዲያግኖስቲክስ ፋይሉን መፍጠር አልተቻለም።</string>
+    <string name="settings_diagnostics_log_header">የመተግበሪያ መዝገብ</string>
+    <string name="settings_diagnostics_log_empty">የቅርብ ጊዜ የመዝገብ መስመሮች የሉም።</string>
+    <string name="settings_diagnostics_events_header">የጊዜ መስመር</string>
+    <string name="settings_diagnostics_events_empty">የተመዘገቡ ክስተቶች የሉም።</string>
+    <string name="settings_diagnostics_loading">በመጫን ላይ…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>
     <string name="settings_value_off">ጠፍቷል</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">ስሪት %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ስሪት %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">አዘምን</string>
+    <string name="settings_update_checking">ማሻሻያዎችን በመፈተሽ ላይ…</string>
+    <string name="settings_update_up_to_date">የቅርብ ጊዜውን ስሪት እየተጠቀሙ ነው።</string>
+    <string name="settings_update_available">ስሪት %1$s ይገኛል።</string>
+    <string name="settings_update_downloading">በማውረድ ላይ… %1$d%%</string>
+    <string name="settings_update_ready">ማሻሻያው ለመጫን ተዘጋጅቷል።</string>
+    <string name="settings_update_allow_installs">OpenCode በቅንብሮች ውስጥ አፕሊኬሽኖችን እንዲጭን ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="settings_update_failed">ማሻሻያውን ማጠናቀቅ አልተቻለም።</string>
+    <string name="settings_update_install">ጫን</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">አገልጋዩን አሳይ</string>
     <string name="settings_connection_milliseconds">%1$d ሚሊሰከንድ</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">ካሜራዎን ወደ QR ኮዱ ያነጣጥሩ</string>
     <string name="settings_pairing_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
     <string name="settings_pairing_computer_hint">በኮምፒውተርዎ ላይ የOpenCode ቅንብሮች → ማጣመር ይክፈቱ፣ ወይም በተርሚናል ውስጥ %1$s ያሂዱ።</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">አዘምን</string>
-    <string name="settings_update_checking">ማሻሻያዎችን በመፈተሽ ላይ…</string>
-    <string name="settings_update_up_to_date">የቅርብ ጊዜውን ስሪት እየተጠቀሙ ነው።</string>
-    <string name="settings_update_available">ስሪት %1$s ይገኛል።</string>
-    <string name="settings_update_downloading">በማውረድ ላይ… %1$d%%</string>
-    <string name="settings_update_ready">ማሻሻያው ለመጫን ተዘጋጅቷል።</string>
-    <string name="settings_update_allow_installs">OpenCode በቅንብሮች ውስጥ አፕሊኬሽኖችን እንዲጭን ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።</string>
-    <string name="settings_update_failed">ማሻሻያውን ማጠናቀቅ አልተቻለም።</string>
-    <string name="settings_update_install">ጫን</string>
 </resources>

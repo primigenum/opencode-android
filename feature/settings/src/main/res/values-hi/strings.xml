@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>
     <string name="settings_sessions_default_agent">डिफ़ॉल्ट एजेंट</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">डायग्नोस्टिक्स</string>
+    <string name="settings_diagnostics_status_header">स्थिति</string>
+    <string name="settings_diagnostics_app_title">ऐप</string>
+    <string name="settings_diagnostics_engine_title">डिक्टेशन इंजन</string>
+    <string name="settings_diagnostics_engine_system">सिस्टम</string>
+    <string name="settings_diagnostics_engine_off">बंद</string>
+    <string name="settings_diagnostics_copy">कॉपी करें</string>
+    <string name="settings_diagnostics_share">डायग्नोस्टिक्स शेयर करें</string>
+    <string name="settings_diagnostics_copied">कॉपी किया गया</string>
+    <string name="settings_diagnostics_export_failed">डायग्नोस्टिक्स फ़ाइल नहीं बनाई जा सकी।</string>
+    <string name="settings_diagnostics_log_header">ऐप लॉग</string>
+    <string name="settings_diagnostics_log_empty">कोई हालिया लॉग पंक्ति नहीं है।</string>
+    <string name="settings_diagnostics_events_header">टाइमलाइन</string>
+    <string name="settings_diagnostics_events_empty">कोई इवेंट रिकॉर्ड नहीं हुआ है।</string>
+    <string name="settings_diagnostics_loading">लोड हो रहा है…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">चालू</string>
     <string name="settings_value_off">बंद</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">संस्करण %1$s (%2$s)</string>
     <string name="settings_app_version_commit">संस्करण %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">अपडेट करें</string>
+    <string name="settings_update_checking">अपडेट जाँचे जा रहे हैं…</string>
+    <string name="settings_update_up_to_date">आपके पास नवीनतम संस्करण है।</string>
+    <string name="settings_update_available">संस्करण %1$s उपलब्ध है।</string>
+    <string name="settings_update_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="settings_update_ready">अपडेट इंस्टॉल करने के लिए तैयार है।</string>
+    <string name="settings_update_allow_installs">सेटिंग्स में OpenCode को ऐप इंस्टॉल करने की अनुमति दें, फिर पुनः प्रयास करें।</string>
+    <string name="settings_update_failed">अपडेट पूरा नहीं हो सका।</string>
+    <string name="settings_update_install">इंस्टॉल करें</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">सर्वर दिखाएँ</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">कैमरा QR कोड की ओर करें</string>
     <string name="settings_pairing_paste_link">पेयरिंग लिंक पेस्ट करें</string>
     <string name="settings_pairing_computer_hint">कंप्यूटर पर OpenCode की सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में %1$s चलाएँ।</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">अपडेट करें</string>
-    <string name="settings_update_checking">अपडेट जाँचे जा रहे हैं…</string>
-    <string name="settings_update_up_to_date">आपके पास नवीनतम संस्करण है।</string>
-    <string name="settings_update_available">संस्करण %1$s उपलब्ध है।</string>
-    <string name="settings_update_downloading">डाउनलोड हो रहा है… %1$d%%</string>
-    <string name="settings_update_ready">अपडेट इंस्टॉल करने के लिए तैयार है।</string>
-    <string name="settings_update_allow_installs">सेटिंग्स में OpenCode को ऐप इंस्टॉल करने की अनुमति दें, फिर पुनः प्रयास करें।</string>
-    <string name="settings_update_failed">अपडेट पूरा नहीं हो सका।</string>
-    <string name="settings_update_install">इंस्टॉल करें</string>
 </resources>

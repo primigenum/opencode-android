@@ -68,6 +68,23 @@
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>
     <string name="settings_sessions_default_agent">ຕົວແທນເລີ່ມຕົ້ນ</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">ການວິນິດໄສ</string>
+    <string name="settings_diagnostics_status_header">ສະຖານະ</string>
+    <string name="settings_diagnostics_app_title">ແອັບ</string>
+    <string name="settings_diagnostics_engine_title">ເຄື່ອງຈັກການປ້ອນດ້ວຍສຽງ</string>
+    <string name="settings_diagnostics_engine_system">ລະບົບ</string>
+    <string name="settings_diagnostics_engine_off">ປິດ</string>
+    <string name="settings_diagnostics_copy">ສຳເນົາ</string>
+    <string name="settings_diagnostics_share">ແບ່ງປັນການວິນິດໄສ</string>
+    <string name="settings_diagnostics_copied">ສຳເນົາແລ້ວ</string>
+    <string name="settings_diagnostics_export_failed">ສ້າງໄຟລ໌ການວິນິດໄສບໍ່ໄດ້.</string>
+    <string name="settings_diagnostics_log_header">ບັນທຶກແອັບ</string>
+    <string name="settings_diagnostics_log_empty">ບໍ່ມີແຖວບັນທຶກຫຼ້າສຸດ.</string>
+    <string name="settings_diagnostics_events_header">ທາມລາຍ</string>
+    <string name="settings_diagnostics_events_empty">ບໍ່ມີເຫດການທີ່ບັນທຶກໄວ້.</string>
+    <string name="settings_diagnostics_loading">ກຳລັງໂຫຼດ…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ເປີດ</string>
     <string name="settings_value_off">ປິດ</string>
@@ -155,6 +172,17 @@
     <string name="settings_app_version">ເວີຊັນ %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ເວີຊັນ %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">ອັບເດດ</string>
+    <string name="settings_update_checking">ກຳລັງກວດຫາການອັບເດດ…</string>
+    <string name="settings_update_up_to_date">ທ່ານໃຊ້ເວີຊັນຫຼ້າສຸດແລ້ວ.</string>
+    <string name="settings_update_available">ມີເວີຊັນ %1$s ແລ້ວ.</string>
+    <string name="settings_update_downloading">ກຳລັງດາວໂຫຼດ… %1$d%%</string>
+    <string name="settings_update_ready">ການອັບເດດພ້ອມຕິດຕັ້ງແລ້ວ.</string>
+    <string name="settings_update_allow_installs">ອະນຸຍາດໃຫ້ OpenCode ຕິດຕັ້ງແອັບໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_update_failed">ບໍ່ສາມາດອັບເດດໃຫ້ສຳເລັດໄດ້.</string>
+    <string name="settings_update_install">ຕິດຕັ້ງ</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">ສະແດງເຊີບເວີ</string>
     <string name="settings_connection_milliseconds">%1$d ມິນລິວິນາທີ</string>
@@ -213,15 +241,4 @@
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
     <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ OpenCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">ອັບເດດ</string>
-    <string name="settings_update_checking">ກຳລັງກວດຫາການອັບເດດ…</string>
-    <string name="settings_update_up_to_date">ທ່ານໃຊ້ເວີຊັນຫຼ້າສຸດແລ້ວ.</string>
-    <string name="settings_update_available">ມີເວີຊັນ %1$s ແລ້ວ.</string>
-    <string name="settings_update_downloading">ກຳລັງດາວໂຫຼດ… %1$d%%</string>
-    <string name="settings_update_ready">ການອັບເດດພ້ອມຕິດຕັ້ງແລ້ວ.</string>
-    <string name="settings_update_allow_installs">ອະນຸຍາດໃຫ້ OpenCode ຕິດຕັ້ງແອັບໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
-    <string name="settings_update_failed">ບໍ່ສາມາດອັບເດດໃຫ້ສຳເລັດໄດ້.</string>
-    <string name="settings_update_install">ຕິດຕັ້ງ</string>
 </resources>

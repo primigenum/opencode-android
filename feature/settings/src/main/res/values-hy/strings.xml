@@ -69,6 +69,23 @@
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
     <string name="settings_sessions_default_agent">Լռելյայն գործակալ</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Ախտորոշում</string>
+    <string name="settings_diagnostics_status_header">Կարգավիճակ</string>
+    <string name="settings_diagnostics_app_title">Հավելված</string>
+    <string name="settings_diagnostics_engine_title">Թելադրման շարժիչ</string>
+    <string name="settings_diagnostics_engine_system">Համակարգ</string>
+    <string name="settings_diagnostics_engine_off">Անջատված</string>
+    <string name="settings_diagnostics_copy">Պատճեն</string>
+    <string name="settings_diagnostics_share">Կիսվել ախտորոշմամբ</string>
+    <string name="settings_diagnostics_copied">Պատճենված</string>
+    <string name="settings_diagnostics_export_failed">Չհաջողվեց ստեղծել ախտորոշման ֆայլը։</string>
+    <string name="settings_diagnostics_log_header">Հավելվածի մատյան</string>
+    <string name="settings_diagnostics_log_empty">Մատյանի վերջին տողեր չկան։</string>
+    <string name="settings_diagnostics_events_header">Ժամանակագիծ</string>
+    <string name="settings_diagnostics_events_empty">Գրանցված իրադարձություններ չկան։</string>
+    <string name="settings_diagnostics_loading">Բեռնվում է…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>
     <string name="settings_value_off">Անջատված</string>
@@ -157,6 +174,17 @@
     <string name="settings_app_version">Տարբերակ %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Տարբերակ %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">Թարմացնել</string>
+    <string name="settings_update_checking">Թարմացումների ստուգում…</string>
+    <string name="settings_update_up_to_date">Դուք ունեք վերջին տարբերակը։</string>
+    <string name="settings_update_available">Տարբերակ %1$s-ը հասանելի է։</string>
+    <string name="settings_update_downloading">Ներբեռնում… %1$d%%</string>
+    <string name="settings_update_ready">Թարմացումը պատրաստ է տեղադրման։</string>
+    <string name="settings_update_allow_installs">Կարգավորումներում թույլ տվեք OpenCode-ին տեղադրել հավելվածներ, ապա փորձեք կրկին։</string>
+    <string name="settings_update_failed">Չհաջողվեց ավարտել թարմացումը։</string>
+    <string name="settings_update_install">Տեղադրել</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">Ցույց տալ սերվերը</string>
     <string name="settings_connection_milliseconds">%1$d մվ</string>
@@ -216,15 +244,4 @@
     <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
     <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
     <string name="settings_pairing_computer_hint">Համակարգչում բացեք OpenCode-ի Կարգավորումներ → Զուգակցում բաժինը կամ տերմինալում գործարկեք %1$s։</string>
-
-    <!-- Settings › Update (the in-app sideload updater) -->
-    <string name="settings_update_title">Թարմացնել</string>
-    <string name="settings_update_checking">Թարմացումների ստուգում…</string>
-    <string name="settings_update_up_to_date">Դուք ունեք վերջին տարբերակը։</string>
-    <string name="settings_update_available">Տարբերակ %1$s-ը հասանելի է։</string>
-    <string name="settings_update_downloading">Ներբեռնում… %1$d%%</string>
-    <string name="settings_update_ready">Թարմացումը պատրաստ է տեղադրման։</string>
-    <string name="settings_update_allow_installs">Կարգավորումներում թույլ տվեք OpenCode-ին տեղադրել հավելվածներ, ապա փորձեք կրկին։</string>
-    <string name="settings_update_failed">Չհաջողվեց ավարտել թարմացումը։</string>
-    <string name="settings_update_install">Տեղադրել</string>
 </resources>
