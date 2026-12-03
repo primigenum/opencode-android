@@ -67,6 +67,7 @@ fun DiagnosticsEvent.diagnosticsLine(): String {
 /** Everything the page lists as plain text, for the clipboard: timings, counts and statuses only. */
 fun DiagnosticsPageState.copyText(): String = buildString {
     appendLine(localized(R.string.settings_diagnostics_title))
+    appendLine(AppVersion.current.displayLabel)
     appendLine("${localized(R.string.settings_diagnostics_engine_title)}: ${engine.label}")
     appendLine()
     appendLine(localized(R.string.settings_diagnostics_log_header))

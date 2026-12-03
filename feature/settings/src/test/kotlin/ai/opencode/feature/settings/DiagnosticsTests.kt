@@ -232,4 +232,12 @@ class DiagnosticsTests {
         val text = shared.read { state.copyText() }
         assertFalse(text.contains("stt.example"))
     }
+
+    @Test fun theCopiedTextCarriesTheAppVersion() {
+        val state = DiagnosticsPageState(loaded = true, appLog = listOf(sendLine), engine = DictationEngine.system)
+        val version = AppVersion.current.displayLabel
+        val lines = state.copyText().lines()
+        assertEquals("The second line is the app version", version, lines[1])
+        assertEquals("The version appears once", 1, lines.count { it == version })
+    }
 }
