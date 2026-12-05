@@ -650,14 +650,15 @@ class OpenCodeClientDecodingTests {
             assertEquals(listOf("msg_user", "msg_shell"), inputs.map { it.id })
             assertEquals("Queued user prompt", inputs[0].text)
             assertTrue(inputs[1].text.isEmpty())
-            val shellNotice = OpenCodeTranscriptItem.Notice(
+            val inboxNotice = OpenCodeTranscriptItem.Notice(
                 "msg_shell", "Shell finished · xcodebuild build-for-testing",
                 kind = TranscriptNoticeKind(TranscriptNoticeKind.Source.Shell, TranscriptNoticeKind.Outcome.Finished),
+                body = "model-facing result",
             )
-            assertEquals(shellNotice, inputs[1].notice)
+            assertEquals(inboxNotice, inputs[1].notice)
 
             val transcript = decode("""{"data":[{"id":"msg_shell","type":"synthetic","text":"<shell state=\"completed\">raw tool output</shell>","description":"xcodebuild build-for-testing","metadata":{"source":"shell","state":"completed"}}]}""")
-            assertEquals(listOf(shellNotice), transcript)
+            assertEquals(listOf(inboxNotice.copy(body = "raw tool output")), transcript)
         }
     }
 
@@ -674,6 +675,8 @@ class OpenCodeClientDecodingTests {
                 id = "msg_11a3e095b001b2ncKsYKEYDBv2",
                 text = "General finished · Small fixes: labels, rename test, awake",
                 kind = TranscriptNoticeKind(TranscriptNoticeKind.Source.Subagent, TranscriptNoticeKind.Outcome.Finished),
+                body = "The baseline rename UI run on unmodified main is still going.",
+                childID = "ses_child",
             )
 
             val inputs = OpenCodeClient.liveValue.pendingInputs(fixture.server, "ses_parent")
@@ -684,6 +687,37 @@ class OpenCodeClientDecodingTests {
             val history = decode(DELIVERED_SUBAGENT_NOTICE)
             assertEquals(listOf(notice), history)
         }
+    }
+
+    @Test
+    fun backgroundResultNoticeKeepsTheChildReportWithoutProtocolTails() {
+        val history = decode(
+            """{"data":[{"id":"msg_bg","type":"synthetic","text":"<background-result kind=\"subagent\" state=\"completed\">\nFixed the labels.\n\n## Bloqueos y faltas\nNinguno.\n\n## Nota de mejora\nNinguna.\n</background-result>","description":"Small fixes","metadata":{"source":"subagent","childID":"ses_child","state":"completed"}}]}""",
+        )
+        val notice = history.singleOrNull() as? OpenCodeTranscriptItem.Notice
+        assertNotNull(notice)
+        assertEquals("Fixed the labels.", notice?.body)
+        assertEquals("ses_child", notice?.childID)
+        assertEquals("Small fixes", notice?.text?.substringAfter(" · "))
+    }
+
+    @Test
+    fun syntheticBodiesKeepProtocolSectionsThatCarryContent() {
+        // Only an empty protocol tail is noise: a section that reports a real blocker must stay.
+        val history = decode(
+            """{"data":[{"id":"msg_bg","type":"synthetic","text":"Plan changed.\n\n## Bloqueos y faltas\nLa migración sigue pendiente.","description":"Update","metadata":{"source":"subagent","state":"completed"}}]}""",
+        )
+        val notice = history.singleOrNull() as? OpenCodeTranscriptItem.Notice
+        assertEquals("Plan changed.\n\n## Bloqueos y faltas\nLa migración sigue pendiente.", notice?.body)
+    }
+
+    @Test
+    fun shellSubtitlesDropASemicolonDirectoryPrefix() {
+        val shell = toolCall(
+            name = "shell",
+            input = OpenCodeJSONValue.Object(mapOf("command" to OpenCodeJSONValue.Str("cd /home/ovreuc/repo; bun test"))),
+        )
+        assertEquals("bun test", shell.subtitle)
     }
 
     @Test
@@ -1017,6 +1051,48 @@ class OpenCodeClientDecodingTests {
 
         val streaming = call("edit", emptyMap()).copy(input = OpenCodeJSONValue.Str("""{"path": "a.sw"""))
         assertEquals("Partial streamed input stays readable text", listOf("input"), streaming.arguments.map { it.first })
+    }
+
+    @Test
+    fun shellSubtitlesDropTheDirectoryAndSearchSubtitlesKeepThePattern() {
+        fun call(name: String, input: Map<String, OpenCodeJSONValue>) = toolCall(callID = "c", name = name, input = OpenCodeJSONValue.Object(input))
+        val command = "cd /home/ovreuc/Documentos/opencode/primigenum/rudabook-backend && bun run check"
+        val shell = call("shell", mapOf("command" to OpenCodeJSONValue.Str(command)))
+        assertEquals("bun run check", shell.subtitle)
+        assertEquals("The expanded body keeps the whole command", command, shell.input.obj?.get("command")?.string)
+
+        val quoted = call("shell", mapOf("command" to OpenCodeJSONValue.Str("cd \"/home/ovreuc/.config/opencode\" && rg workdir scripts")))
+        assertEquals("rg workdir scripts", quoted.subtitle)
+
+        val alone = call("shell", mapOf("command" to OpenCodeJSONValue.Str("# Navigate\ncd /home/ovreuc/Documentos/opencode/primigenum/rudabook-backend")))
+        assertEquals("cd primigenum/rudabook-backend", alone.subtitle)
+
+        val longPath = call(
+            "shell",
+            mapOf("command" to OpenCodeJSONValue.Str("bun /home/ovreuc/.config/opencode/scripts/config-graph.ts --audit")),
+        )
+        assertEquals("bun scripts/config-graph.ts --audit", longPath.subtitle)
+
+        val glob = call(
+            "glob",
+            mapOf(
+                "path" to OpenCodeJSONValue.Str("/home/ovreuc/Documentos/opencode/tools/opencode-android"),
+                "pattern" to OpenCodeJSONValue.Str("**/*Tool*.kt"),
+            ),
+        )
+        assertEquals("**/*Tool*.kt · opencode-android", glob.subtitle)
+
+        val grep = call(
+            "grep",
+            mapOf("path" to OpenCodeJSONValue.Str("/repo/opencode-android/"), "pattern" to OpenCodeJSONValue.Str("TODO")),
+        )
+        assertEquals("TODO · opencode-android", grep.subtitle)
+
+        val search = call("search", mapOf("path" to OpenCodeJSONValue.Str("."), "query" to OpenCodeJSONValue.Str("workdir parameter")))
+        assertEquals("workdir parameter · .", search.subtitle)
+
+        val searchWithPathOnly = call("search", mapOf("path" to OpenCodeJSONValue.Str("/repo/opencode-android")))
+        assertEquals("opencode-android", searchWithPathOnly.subtitle)
     }
 
     @Test

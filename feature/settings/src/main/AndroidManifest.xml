@@ -8,7 +8,12 @@
     <uses-permission android:name="android.permission.CAMERA" />
 
     <application>
-        <!-- Settings › Update: hands the downloaded APK in cache/updates to Android's installer. -->
+        <!-- Settings › Update: PackageInstaller session results for the downloaded APK. -->
+        <receiver
+            android:name="ai.opencode.feature.settings.AppUpdateInstallReceiver"
+            android:exported="false" />
+
+        <!-- Settings › Update: FileProvider for the downloaded APK under cache/updates. -->
         <provider
             android:name="ai.opencode.feature.settings.AppUpdateFileProvider"
             android:authorities="${applicationId}.updates"

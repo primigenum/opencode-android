@@ -75,6 +75,37 @@ class InlineRowsTests {
         assertEquals("Found the config", rows[1].detail)
     }
 
+    @Test fun shellRowDetailDropsTheDirectoryAndLongHomePaths() {
+        val rows = InlineToolRow.rows(listOf(
+            tool("t1", call("shell", mapOf("command" to str("cd /home/ovreuc/Documentos/opencode/primigenum && bun run check")))),
+        ))
+        assertEquals("bun run check", rows[0].detail)
+        assertTrue("A shell row stays mono", rows[0].detailIsCommand)
+    }
+
+    @Test fun noticeRowsCarryTheChildReportAndItsSession() {
+        val notice = OpenCodeTranscriptItem.Notice(
+            id = "n1", text = "General finished · Small fixes",
+            kind = TranscriptNoticeKind(TranscriptNoticeKind.Source.Subagent, TranscriptNoticeKind.Outcome.Finished),
+            body = "The baseline rename UI run on unmodified main is still going.",
+            childID = "ses_child",
+        )
+        val row = InlineToolRow.rows(listOf(notice)).single()
+        val kind = row.kind as InlineToolRow.Kind.Notice
+        assertEquals("The baseline rename UI run on unmodified main is still going.", kind.body)
+        assertEquals("ses_child", kind.childID)
+        assertEquals(TranscriptNoticeKind.Source.Subagent, kind.noticeKind?.source)
+        assertEquals("General finished", row.name)
+        assertEquals("Small fixes", row.detail)
+    }
+
+    @Test fun noticeSummarySkipsStatusLinesAndHeadings() {
+        val body = "## Summary\n**Estado: completed**\n`Fixed the labels.`\nMore detail."
+        assertEquals("Fixed the labels.", InlineToolRow.noticeSummary(body))
+        assertEquals("Plain", InlineToolRow.noticeSummary("\n \nPlain\nsecond"))
+        assertNull(InlineToolRow.noticeSummary(null))
+    }
+
     @Test fun executeNamesTheToolsItsScriptCalled() {
         val send = call("execute", mapOf("code" to str("return await tools.slack.send({ channel: '#people-ops', text })")))
         assertEquals("slack.send", InlineToolRow.detail(send))

@@ -26,7 +26,13 @@ data class InlineToolRow(
         data class Tool(val call: OpenCodeToolCall) : Kind
         /** Consecutive settled reads: “Read .config, README.md, …”. */
         data class Reads(val calls: List<OpenCodeToolCall>) : Kind
-        data class Notice(val text: String, val isError: Boolean) : Kind
+        data class Notice(
+            val text: String,
+            val isError: Boolean,
+            val body: String? = null,
+            val childID: String? = null,
+            val noticeKind: TranscriptNoticeKind? = null,
+        ) : Kind
     }
 
     val name: String
@@ -40,7 +46,7 @@ data class InlineToolRow(
         get() = when (kind) {
             is Kind.Tool -> detail(kind.call)
             is Kind.Reads -> kind.calls.mapNotNull(::detail).joinToString(", ").nonEmpty
-            is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty
+            is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty ?: noticeSummary(kind.body)
         }
 
     /** Only commands are mono. */
@@ -83,8 +89,7 @@ data class InlineToolRow(
                         }
                         rows += InlineToolRow(item.id, listOf(item.id), Kind.Tool(call))
                     }
-                    is OpenCodeTranscriptItem.Notice ->
-                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Notice(item.text, item.isError))
+                    is OpenCodeTranscriptItem.Notice -> rows += notice(item)
                     else -> continue
                 }
             }
@@ -93,6 +98,25 @@ data class InlineToolRow(
 
         private fun isMergeableRead(call: OpenCodeToolCall): Boolean =
             call.name == "read" && call.status == OpenCodeToolCall.Status.Completed && call.decline == null
+
+        fun notice(item: OpenCodeTranscriptItem.Notice): InlineToolRow =
+            InlineToolRow(item.id, listOf(item.id), Kind.Notice(item.text, item.isError, item.body, item.childID, item.kind))
+
+        private val STATUS_LINE = Regex("""^\*{0,2}Estado:.*""", RegexOption.IGNORE_CASE)
+
+        /**
+         * A body's first line that reads as a summary: status lines and Markdown headings say
+         * nothing on their own, and leading emphasis markers are dropped.
+         */
+        fun noticeSummary(body: String?): String? {
+            for (raw in body?.lineSequence() ?: return null) {
+                val line = raw.trim()
+                if (line.isEmpty() || line.startsWith("#") || STATUS_LINE.matches(line)) continue
+                val summary = line.trim('*', '`').trim()
+                if (summary.isNotEmpty()) return summary
+            }
+            return null
+        }
 
         /**
          * A row's one-line detail. Code Mode's `execute` names the tools its script called (or the

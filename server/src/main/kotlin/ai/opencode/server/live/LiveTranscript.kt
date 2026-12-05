@@ -314,7 +314,7 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
         if (model == null) emptyList() else listOf(OpenCodeTranscriptItem.ModelSwitch(message.id, model, message.previous?.ref))
     }
 
-    "synthetic" -> listOfNotNull(syntheticNotice(message.id, message.description, message.metadata))
+    "synthetic" -> listOfNotNull(syntheticNotice(message.id, message.description, message.metadata, message.text))
 
     // The run's end. A failed one repeats its last step's error, which that step already shows;
     // only a run that failed before any step is new here.
@@ -559,11 +559,43 @@ private fun compaction(message: MessagePayload): OpenCodeCompaction {
     )
 }
 
+private val SYNTHETIC_WRAPPER = Regex(
+    """(?s)^\s*<(?:background-result|subagent|shell)\b[^>]*>(.*)</(?:background-result|subagent|shell)>\s*$""",
+)
+
+private val BLOQUEOS_TAIL = Regex(
+    """(?is)(?:^|\n+)##\s+Bloqueos y faltas[ \t]*\n+[ \t]*Ninguno\.?[ \t]*(?:\([^)]*\))?[ \t]*""",
+)
+
+private val NOTA_MEJORA_TAIL = Regex(
+    """(?is)(?:^|\n+)##\s+Nota de mejora[ \t]*\n+[ \t]*Ninguna\.?[ \t]*""",
+)
+
+/**
+ * The readable part of a synthetic message's model-facing text: the report inside its wrapper,
+ * without the empty protocol sections that say nothing to the reader.
+ */
+internal fun cleanSyntheticBody(rawText: String?): String? {
+    val raw = rawText?.trimmedWhitespace()?.nonEmpty ?: return null
+    val inner = SYNTHETIC_WRAPPER.matchEntire(raw)?.groupValues?.get(1) ?: raw
+    return inner
+        .replace(BLOQUEOS_TAIL, "")
+        .replace(NOTA_MEJORA_TAIL, "")
+        .trimmedWhitespace()
+        .bounded(OpenCodeToolBounds.TEXT_LIMIT)
+        .nonEmpty
+}
+
 /**
  * The human-facing notice for a synthetic message, delivered or still in the inbox. Both
- * carry the same ID, so the row keeps its identity. Its model-facing `text` is never shown.
+ * carry the same ID, so the row keeps its identity. Its model-facing `text` becomes the body.
  */
-internal fun syntheticNotice(id: String, description: String?, metadata: Map<String, OpenCodeJSONValue>?): OpenCodeTranscriptItem? {
+internal fun syntheticNotice(
+    id: String,
+    description: String?,
+    metadata: Map<String, OpenCodeJSONValue>?,
+    rawText: String? = null,
+): OpenCodeTranscriptItem? {
     val text = description?.trimmedWhitespace()?.nonEmpty ?: return null
     val source = metadata?.get("source")?.string
     val state = metadata?.get("state")?.string
@@ -587,5 +619,7 @@ internal fun syntheticNotice(id: String, description: String?, metadata: Map<Str
         )
     }
     val label = kind?.heading(metadata?.get("agent")?.string) ?: localized(R.string.server_notice_session_update)
-    return OpenCodeTranscriptItem.Notice(id, "$label · $text", isError = failed, kind = kind)
+    val body = cleanSyntheticBody(rawText)
+    val childID = metadata?.get("childID")?.string?.trimmedWhitespace()?.nonEmpty
+    return OpenCodeTranscriptItem.Notice(id, "$label · $text", isError = failed, kind = kind, body = body, childID = childID)
 }

@@ -2,17 +2,23 @@ package ai.opencode.feature.settings
 
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInstaller
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -48,9 +54,12 @@ data class AppUpdateRelease(
 internal fun expectedVersionCode(tag: String): Long? =
     Regex("""^v?0\.2\.(\d+)$""").find(tag)?.groupValues?.get(1)?.toLongOrNull()?.plus(100_000)
 
+/** Unstamped local builds use `versionCode = 1`; only release-stamped builds auto-update at launch. */
+internal fun shouldAutoUpdateInstalledCode(installedCode: Long): Boolean = installedCode >= 100_000L
+
 /**
  * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
- * `cacheDir/updates/`, and hands it to Android's installer through the app's FileProvider.
+ * `cacheDir/updates/`, and installs it through a `PackageInstaller` session.
  * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
  * polled.
  */
@@ -135,13 +144,51 @@ class AppUpdateClient(private val context: Context) {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
-    /** Opens Android's installer on [apk]; the caller checks [canInstallPackages] first. */
+    /** Installs [apk] through a package installer session; the result goes to [AppUpdateInstallReceiver]. */
     fun install(apk: File) {
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.updates", apk)
-        val intent = Intent(Intent.ACTION_VIEW)
-            .setDataAndType(uri, "application/vnd.android.package-archive")
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
+        val installer = context.packageManager.packageInstaller
+        val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+            setAppPackageName(context.packageName)
+            setSize(apk.length())
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+            }
+        }
+        val sessionId = installer.createSession(params)
+        try {
+            installer.openSession(sessionId).use { session ->
+                apk.inputStream().use { input ->
+                    session.openWrite("base.apk", 0, apk.length()).use { output ->
+                        input.copyTo(output)
+                        session.fsync(output)
+                    }
+                }
+                val statusIntent = Intent(context, AppUpdateInstallReceiver::class.java)
+                    .setPackage(context.packageName)
+                val mutableFlag =
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+                val pendingIntent = PendingIntent.getBroadcast(
+                    context,
+                    sessionId,
+                    statusIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or mutableFlag,
+                )
+                session.commit(pendingIntent.intentSender)
+            }
+        } catch (error: Throwable) {
+            runCatching { installer.abandonSession(sessionId) }
+            throw error
+        }
+    }
+
+    /** Deletes the downloaded APK after Android installs it. */
+    fun clearDownloadedUpdate() {
+        clearDownloadedUpdates(context)
+    }
+
+    /** Shows the confirmation dialog PackageInstaller asked for with `STATUS_PENDING_USER_ACTION`. */
+    fun startInstallerConfirmation(intent: Intent) {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private companion object {
@@ -155,6 +202,72 @@ class AppUpdateClient(private val context: Context) {
 /** The FileProvider declared in this module's manifest for the downloaded APK (`.updates`). */
 class AppUpdateFileProvider : FileProvider()
 
+/** What PackageInstaller reported, freed of Android types so it is unit-testable. */
+internal sealed interface PackageInstallerOutcome {
+    data object Success : PackageInstallerOutcome
+    data object PendingUserAction : PackageInstallerOutcome
+    data class Failure(val message: String) : PackageInstallerOutcome
+}
+
+internal fun resolvePackageInstallerStatus(
+    status: Int,
+    message: String?,
+    hasConfirmIntent: Boolean,
+): PackageInstallerOutcome = when (status) {
+    PackageInstaller.STATUS_SUCCESS -> PackageInstallerOutcome.Success
+    PackageInstaller.STATUS_PENDING_USER_ACTION -> if (hasConfirmIntent) {
+        PackageInstallerOutcome.PendingUserAction
+    } else {
+        PackageInstallerOutcome.Failure("PackageInstaller requires user action but sent no confirmation intent")
+    }
+    else -> PackageInstallerOutcome.Failure(
+        message?.trim()?.takeIf { it.isNotEmpty() } ?: packageInstallerFailureMessage(status),
+    )
+}
+
+private fun packageInstallerFailureMessage(status: Int): String = when (status) {
+    PackageInstaller.STATUS_FAILURE_ABORTED -> "Installation aborted"
+    PackageInstaller.STATUS_FAILURE_BLOCKED -> "Installation blocked"
+    PackageInstaller.STATUS_FAILURE_CONFLICT -> "Installation conflict"
+    PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "Installation incompatible"
+    PackageInstaller.STATUS_FAILURE_INVALID -> "Installation invalid"
+    PackageInstaller.STATUS_FAILURE_STORAGE -> "Installation storage failure"
+    PackageInstaller.STATUS_FAILURE -> "Installation failed"
+    else -> "Installation failed (status $status)"
+}
+
+/** Receives the session result and hands it to the active [AppUpdateController]. */
+class AppUpdateInstallReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+        val confirmIntent =
+            if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) confirmationIntent(intent) else null
+        val outcome = resolvePackageInstallerStatus(
+            status = status,
+            message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE),
+            hasConfirmIntent = confirmIntent != null,
+        )
+        val controller = AppUpdateController.active
+        if (controller == null) {
+            if (outcome == PackageInstallerOutcome.Success) clearDownloadedUpdates(context)
+            return
+        }
+        controller.onPackageInstallerStatus(outcome, confirmIntent)
+    }
+}
+
+private fun confirmationIntent(intent: Intent): Intent? =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
+    } else {
+        @Suppress("DEPRECATION")
+        intent.getParcelableExtra(Intent.EXTRA_INTENT)
+    }
+
+internal fun clearDownloadedUpdates(context: Context) {
+    File(context.cacheDir, "updates").deleteRecursively()
+}
+
 /** What Settings › Update is doing; [Idle] hides the dialog. */
 sealed interface AppUpdateState {
     data object Idle : AppUpdateState
@@ -163,6 +276,7 @@ sealed interface AppUpdateState {
     data class Available(val release: AppUpdateRelease) : AppUpdateState
     data class Downloading(val progress: Float) : AppUpdateState
     data class Ready(val apk: File, val permissionNeeded: Boolean = false) : AppUpdateState
+    data object Installing : AppUpdateState
     data class Failed(val message: String?) : AppUpdateState
 }
 
@@ -176,6 +290,11 @@ class AppUpdateController(
         private set
 
     private var job: Job? = null
+    private var pendingConfirmationIntent: Intent? = null
+
+    init {
+        active = this
+    }
 
     fun check() {
         job?.cancel()
@@ -220,6 +339,10 @@ class AppUpdateController(
         job?.cancel()
         job = scope.launch {
             val installed = AppVersion.current.build.toLongOrNull() ?: 0L
+            if (!shouldAutoUpdateInstalledCode(installed)) {
+                state = AppUpdateState.Idle
+                return@launch
+            }
             val release = try {
                 client.latestRelease()
             } catch (cancelled: CancellationException) {
@@ -236,13 +359,50 @@ class AppUpdateController(
     }
 
     /**
-     * Back from Android's install-permission screen: when the user has just allowed this app to
-     * install packages, the waiting APK goes to the installer without another tap.
+     * Back from Android's install-permission screen or the package installer's confirmation
+     * dialog: relaunch a deferred confirmation and retry a waiting install.
      */
     fun retryPendingInstallOnResume() {
+        launchPendingConfirmation()
         val current = state as? AppUpdateState.Ready ?: return
         if (!current.permissionNeeded || !client.canInstallPackages()) return
         installReady(current)
+    }
+
+    /** PackageInstaller's result for the session [installReady] started. */
+    internal fun onPackageInstallerStatus(outcome: PackageInstallerOutcome, confirmIntent: Intent?) {
+        when (outcome) {
+            PackageInstallerOutcome.Success -> {
+                pendingConfirmationIntent = null
+                client.clearDownloadedUpdate()
+                state = AppUpdateState.Idle
+            }
+            PackageInstallerOutcome.PendingUserAction -> {
+                pendingConfirmationIntent = confirmIntent
+                state = AppUpdateState.Installing
+                launchPendingConfirmation()
+            }
+            is PackageInstallerOutcome.Failure -> {
+                pendingConfirmationIntent = null
+                state = AppUpdateState.Failed(outcome.message)
+            }
+        }
+    }
+
+    /** Stops listening for install results when its composition goes away. */
+    fun release() {
+        pendingConfirmationIntent = null
+        if (active === this) active = null
+    }
+
+    private fun launchPendingConfirmation() {
+        val intent = pendingConfirmationIntent ?: return
+        try {
+            client.startInstallerConfirmation(intent)
+            pendingConfirmationIntent = null
+        } catch (_: Exception) {
+            // Background activity launch restrictions defer it to the next ON_RESUME.
+        }
     }
 
     private fun download(release: AppUpdateRelease) {
@@ -281,23 +441,34 @@ class AppUpdateController(
         }
         try {
             client.install(current.apk)
-            state = AppUpdateState.Idle
+            state = AppUpdateState.Installing
         } catch (error: Exception) {
             state = AppUpdateState.Failed(error.message)
         }
     }
 
-    private companion object {
+    internal companion object {
         /** One launch check per process: a configuration change doesn't re-check. */
         private var checkedOnLaunch = false
+
+        /** The controller a PackageInstaller result should reach; the latest composition wins. */
+        @Volatile
+        var active: AppUpdateController? = null
     }
 }
 
-/** Remembers an [AppUpdateController] for Settings' root page. */
+/** The updater shared by the launch effect and Settings inside `OpenCodeAppTheme`. */
+val LocalAppUpdateController = staticCompositionLocalOf<AppUpdateController?> { null }
+
+/** Remembers the updater controller shared by the launch effect and Settings. */
 @Composable
 fun rememberAppUpdateController(): AppUpdateController {
     val scope = rememberCoroutineScope()
-    return remember { AppUpdateController(AppUpdateClient(dependency(AppContext)), scope) }
+    val controller = remember { AppUpdateController(AppUpdateClient(dependency(AppContext)), scope) }
+    DisposableEffect(controller) {
+        onDispose { controller.release() }
+    }
+    return controller
 }
 
 @Serializable

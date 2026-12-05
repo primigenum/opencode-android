@@ -182,7 +182,7 @@ internal fun pendingInputRows(payload: PendingInputsPayload): List<OpenCodePendi
     if (item.type == "move") return@mapNotNull null
     val source = item.payload
     if (item.type == "synthetic") {
-        val notice = syntheticNotice(item.id, source?.description, source?.metadata) ?: return@mapNotNull null
+        val notice = syntheticNotice(item.id, source?.description, source?.metadata, source?.text) ?: return@mapNotNull null
         return@mapNotNull OpenCodePendingInput(id = item.id, text = "", notice = notice)
     }
     val files = OpenCodePromptPresentation.files(source?.metadata)

@@ -247,19 +247,20 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
         DisclosedBand(isExpanded) {
             Column {
-                for (row in rows) InlineToolRowView(entry, row, subagents)
+                val loneNotice = rows.size == 1 && rows[0].kind is InlineToolRow.Kind.Notice
+                for (row in rows) InlineToolRowView(entry, row, subagents, loneNotice)
             }
         }
     }
 }
 
 @Composable
-private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subagents: Map<String, TranscriptSubagent>) {
+private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subagents: Map<String, TranscriptSubagent>, loneNotice: Boolean = false) {
     when (val kind = row.kind) {
         // The subagent card stays a card, in the band.
         is InlineToolRow.Kind.Tool if kind.call.isSubagent() ->
             SubagentToolView(kind.call, subagents, Modifier.padding(vertical = InlineRowMetrics.rowPadding))
-        is InlineToolRow.Kind.Notice -> InlineRowLabel(row, Modifier.semantics(mergeDescendants = true) {})
+        is InlineToolRow.Kind.Notice -> InlineNoticeDisclosure(entry, row, hideRedundantHeaderRow = loneNotice)
         is InlineToolRow.Kind.Tool -> InlineRowDisclosure(entry, row, listOf(row.id to kind.call))
         is InlineToolRow.Kind.Reads -> InlineRowDisclosure(entry, row, row.memberIDs.zip(kind.calls))
     }
@@ -306,6 +307,147 @@ private fun InlineRowDisclosure(entry: TranscriptEntry, row: InlineToolRow, bodi
 }
 
 /**
+ * A notice row: what a background shell or subagent reported. Inside a mixed group it folds like
+ * any row; [hideRedundantHeaderRow] drops the label that would repeat the group's own heading and
+ * shows the card as soon as the group opens.
+ */
+@Composable
+internal fun InlineNoticeDisclosure(entry: TranscriptEntry, row: InlineToolRow, hideRedundantHeaderRow: Boolean = false) {
+    val notice = row.kind as? InlineToolRow.Kind.Notice ?: return
+    val disclosure = LocalTranscriptRowContext.current.disclosure
+    val expanded = disclosure.isOpen(Kind, row.id)
+    val toggle = { disclosure.toggle(Kind, row.id, entry.id, crossFades = true) }
+    var detailFits by remember(row.id) { mutableStateOf(true) }
+    if (hideRedundantHeaderRow) {
+        NoticeBodyCard(entry, row, notice)
+        return
+    }
+    val expandable = notice.body != null || notice.childID != null || !detailFits
+    val expandedLabel = stringResource(R.string.transcript_expanded)
+    val collapsedLabel = stringResource(R.string.transcript_collapsed)
+    Column {
+        InlineRowLabel(
+            row,
+            if (expandable) {
+                Modifier
+                    .rowHitTarget(
+                        top = 0.dp,
+                        bottom = 0.dp,
+                        target = Modifier.rowClickable(
+                            role = Role.Button,
+                            onClickLabel = if (expanded) stringResource(R.string.transcript_tool_hide_click_label) else stringResource(R.string.transcript_tool_show_click_label),
+                            onClick = toggle,
+                        ),
+                    )
+                    .semantics(mergeDescendants = true) {
+                        stateDescription = if (expanded) expandedLabel else collapsedLabel
+                    }
+            } else {
+                Modifier.semantics(mergeDescendants = true) {}
+            },
+            onDetailFits = { detailFits = it },
+        )
+        DisclosedContent(expandable && expanded) {
+            NoticeBodyCard(entry, row, notice)
+        }
+    }
+}
+
+/**
+ * The notice's full card: the task it ran, the report the child sent back folded after a
+ * screenful, and a way into the child's session.
+ */
+@Composable
+private fun NoticeBodyCard(entry: TranscriptEntry, row: InlineToolRow, notice: InlineToolRow.Kind.Notice) {
+    val context = LocalTranscriptRowContext.current
+    val colors = OpenCodeTheme.colors
+    val shape = RoundedCornerShape(TranscriptMetrics.controlCornerRadius)
+    val detail = row.detail
+    Column(
+        Modifier
+            .padding(end = TranscriptMetrics.compact, bottom = TranscriptMetrics.clustered)
+            .fillMaxWidth()
+            .clip(shape)
+            .background(colors.canvas)
+            .border(0.5.dp, colors.border, shape),
+    ) {
+        if (detail != null) {
+            SelectionContainer {
+                Text(
+                    detail,
+                    Modifier.fillMaxWidth().padding(TranscriptMetrics.standard),
+                    style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
+                    color = colors.text,
+                )
+            }
+        }
+        val body = notice.body
+        if (body != null) {
+            if (detail != null) HorizontalDivider(thickness = 0.5.dp, color = colors.border)
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(colors.userBubble.copy(alpha = colors.userBubble.alpha * 0.6f))
+                    .padding(TranscriptMetrics.standard),
+                verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered),
+            ) {
+                val bodyKey = "${row.id}-body"
+                val showsAllBody = context.disclosure.isOpen(Kind, bodyKey)
+                val bodyLines = body.split("\n").size
+                SelectionContainer {
+                    Text(
+                        body,
+                        Modifier.fillMaxWidth(),
+                        style = OpenCodeTextStyles.subheadline,
+                        color = colors.secondaryText,
+                        maxLines = if (showsAllBody) Int.MAX_VALUE else foldedOutputLines,
+                        overflow = TextOverflow.Clip,
+                    )
+                }
+                if (bodyLines > foldedOutputLines) {
+                    Box(
+                        Modifier
+                            .heightIn(min = TranscriptMetrics.minimumHitSide)
+                            .rowHitTarget(top = 0.dp, bottom = 0.dp, target = Modifier.rowClickable { context.disclosure.toggle(Kind, bodyKey, entry.id) }),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Text(
+                            if (showsAllBody) stringResource(R.string.transcript_show_less) else pluralStringResource(R.plurals.transcript_tool_output_show_all, bodyLines, bodyLines),
+                            style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                            color = colors.secondaryText,
+                        )
+                    }
+                }
+            }
+        }
+        val childID = notice.childID
+        if (childID != null) {
+            HorizontalDivider(thickness = 0.5.dp, color = colors.border)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = TranscriptMetrics.minimumHitSide)
+                    .clickable(role = Role.Button) { context.send(TranscriptAction.SubagentTapped(childID)) }
+                    .padding(horizontal = TranscriptMetrics.standard),
+                horizontalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OpenCodeIcon("person.2", contentDescription = null, size = OpenCodeIconSize.small, tint = colors.secondaryText)
+                Text(
+                    stringResource(R.string.transcript_subagent_open_click_label),
+                    Modifier.weight(1f),
+                    style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                    color = colors.text,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                OpenCodeIcon("chevron.right", contentDescription = null, size = 14.dp, tint = colors.tertiaryText)
+            }
+        }
+    }
+}
+
+/**
  * The desktop's tool row (`basic-tool.css`): a faint tool glyph, a medium-weight name and a muted
  * detail; only commands are mono, and only failures are marked, in red.
  */
@@ -334,7 +476,12 @@ private fun InlineRowLabel(row: InlineToolRow, modifier: Modifier = Modifier, on
 /** The tool's glyph, by name (the desktop shows one per tool kind). */
 private fun toolGlyph(row: InlineToolRow): String {
     if (row.detailIsCommand) return "terminal"
-    if (row.kind is InlineToolRow.Kind.Reads) return "doc.text"
+    when (val kind = row.kind) {
+        is InlineToolRow.Kind.Reads -> return "doc.text"
+        is InlineToolRow.Kind.Notice ->
+            return if (kind.noticeKind?.source == TranscriptNoticeKind.Source.Shell) "terminal" else "person.2"
+        is InlineToolRow.Kind.Tool -> Unit
+    }
     val name = row.name.lowercase()
     return when {
         // Before "write": todowrite.

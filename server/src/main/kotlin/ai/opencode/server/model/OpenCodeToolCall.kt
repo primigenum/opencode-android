@@ -69,12 +69,18 @@ data class OpenCodeToolCall(
     /** The row's one-line detail: the command, file name, pattern, URL, or query. */
     val subtitle: String?
         get() {
-            if (isShell) return inputString("command")?.firstLine
+            if (isShell) return inputString("command")?.let(::shellSubtitle)
             if (name == "execute") {
                 inputString("code")?.let { code ->
                     val tools = calledTools(code)
                     return if (tools.isEmpty()) code.firstLine else tools.joinToString(", ")
                 }
+            }
+            if (name == "glob" || name == "grep" || name == "search") {
+                val pattern = inputString("pattern")?.firstLine ?: inputString("query")?.firstLine
+                val folder = inputPath?.trimEnd('/')?.substringAfterLast('/')?.ifEmpty { inputPath }
+                if (pattern != null && folder != null) return "$pattern · $folder"
+                if (pattern != null) return pattern
             }
             inputPath?.let { path -> return path.trimEnd('/').substringAfterLast('/').ifEmpty { path } }
             return listOf("pattern", "url", "query", "description", "name").firstNotNullOfOrNull(::inputString)?.firstLine
@@ -136,6 +142,33 @@ data class OpenCodeToolCall(
 
     companion object {
         const val DECLINED_MESSAGE = "The user declined this tool call"
+
+        private val CD_PREFIX = Regex("""^cd\s+(?:"[^"]+"|'[^']+'|\S+)\s*(?:&&|;)\s*""")
+
+        private val HOME_PATH = Regex("""(?<![\w.-])/(?:home|Users)/[^\s/"']+/((?:[^\s/"']+/)+[^\s/"']+)""")
+
+        /**
+         * A readable shell line: the first useful line without a leading `cd <dir> &&`, with long
+         * home paths shortened to their last two segments. The expanded body keeps the full command.
+         */
+        internal fun shellSubtitle(command: String): String {
+            val line = command.lineSequence()
+                .map { it.trim() }
+                .firstOrNull { it.isNotEmpty() && !it.startsWith("#") }
+                ?: return command.firstLine
+            var cleaned = line
+            var prefix = CD_PREFIX.find(cleaned)
+            while (prefix != null) {
+                cleaned = cleaned.removeRange(prefix.range).trimStart()
+                prefix = CD_PREFIX.find(cleaned)
+            }
+            return compactHomePaths(if (cleaned.isEmpty()) line else cleaned)
+        }
+
+        private fun compactHomePaths(command: String): String = HOME_PATH.replace(command) { match ->
+            val segments = match.groupValues[1].split('/').filter { it.isNotEmpty() }
+            if (segments.size < 3) match.value else segments.takeLast(2).joinToString("/")
+        }
 
         fun displayName(name: String): String {
             if (name == "bash") return localized(R.string.server_tool_shell)

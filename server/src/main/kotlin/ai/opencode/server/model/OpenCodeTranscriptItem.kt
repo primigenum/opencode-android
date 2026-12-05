@@ -197,13 +197,15 @@ sealed interface OpenCodeTranscriptItem {
         val name: String? = null,
     ) : OpenCodeTranscriptItem
 
-    /** [kind] is set for a shell's or subagent's notice. */
+    /** [kind] is set for a shell's or subagent's notice; [body] is what the child reported and [childID] its session. */
     @Serializable @SerialName("notice")
     data class Notice(
         override val id: String,
         val text: String,
         val isError: Boolean = false,
         val kind: TranscriptNoticeKind? = null,
+        val body: String? = null,
+        val childID: String? = null,
     ) : OpenCodeTranscriptItem
 
     /** Kept so the item set matches. Nothing makes it. */

@@ -39,8 +39,11 @@ import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeView
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
 import ai.opencode.feature.media.MediaView
+import ai.opencode.feature.settings.AppAutoUpdateLaunchEffect
+import ai.opencode.feature.settings.LocalAppUpdateController
 import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.feature.settings.onboarding.WelcomeView
+import ai.opencode.feature.settings.rememberAppUpdateController
 import ai.opencode.feature.settings.servers.PairingScannerView
 import ai.opencode.feature.system.clienttools.ClientToolsFeature
 import ai.opencode.feature.transcript.TranscriptMediaProviders
@@ -94,6 +97,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -177,7 +181,9 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     LaunchedEffect(store, clientTools) {
         store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.ToolsChanged(clientTools)))
     }
+    val update = rememberAppUpdateController()
     OpenCodeAppTheme {
+        CompositionLocalProvider(LocalAppUpdateController provides update) {
         // Media's file viewer renders Markdown files with the transcript's renderer.
         TranscriptMediaProviders {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -204,6 +210,8 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isScanning) PairingScannerPresenter(store)
             AppAlerts(store)
         }
+        }
+        AppAutoUpdateLaunchEffect(update)
         }
     }
 }

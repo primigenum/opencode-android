@@ -75,6 +75,31 @@ class TranscriptCachePersistenceTests {
     }
 
     @Test
+    fun noticesWithoutBodyOrChildIDStillDecodeAndKeepTheOnesTheyHave() {
+        val legacy = """
+            {"version":1,"entries":[{"serverID":"server","sessionID":"ses_notice","updatedAt":"2026-12-05T00:00:00Z",
+            "items":[{"type":"notice","id":"n1","text":"General finished · Review","isError":false}]}]}
+        """.trimIndent()
+        val restored = decoder.decodeFromString(CachedTranscriptSnapshots.serializer(), legacy)
+        val legacyNotice = restored.entries.single().items.single() as OpenCodeTranscriptItem.Notice
+        assertEquals("General finished · Review", legacyNotice.text)
+        assertNull("An old snapshot has no body", legacyNotice.body)
+        assertNull("An old snapshot has no child session", legacyNotice.childID)
+
+        val notice = OpenCodeTranscriptItem.Notice(
+            id = "n2", text = "General finished · Review",
+            body = "The baseline run is still going.", childID = "ses_child",
+        )
+        val snapshot = CachedTranscriptSnapshots(
+            entries = listOf(
+                CachedTranscriptSnapshots.Entry(serverID = "server", sessionID = "ses_notice", updatedAt = distantPast, items = listOf(notice)),
+            ),
+        )
+        val decoded = decoder.decodeFromString(CachedTranscriptSnapshots.serializer(), requireNotNull(snapshot.encodedForPersistence()).decodeToString())
+        assertEquals(listOf(notice), decoded.entries.single().items)
+    }
+
+    @Test
     fun transcriptPersistenceCoalescesAndKeepsProtectedFormat() {
         val memory = TranscriptCachePersistence.Storage.Memory()
         val storage = TranscriptCachePersistence.Storage.inMemory(memory)

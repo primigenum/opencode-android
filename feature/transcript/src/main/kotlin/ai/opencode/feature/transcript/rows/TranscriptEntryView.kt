@@ -123,13 +123,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
         is OpenCodeTranscriptItem.ModelSwitch ->
             ModelSwitchRule(ModelSwitchLabel(item.model, item.previous, item.name), item.model.providerID)
 
-        is OpenCodeTranscriptItem.Notice ->
-            Text(
-                item.text,
-                Modifier.fillMaxWidth(),
-                style = OpenCodeTextStyles.footnote,
-                color = if (item.isError) colors.danger else colors.secondaryText,
-            )
+        is OpenCodeTranscriptItem.Notice -> InlineNoticeDisclosure(entry, InlineToolRow.notice(item))
 
         is OpenCodeTranscriptItem.RunError ->
             RunErrorRow(

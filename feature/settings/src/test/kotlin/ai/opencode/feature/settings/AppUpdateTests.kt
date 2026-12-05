@@ -1,7 +1,10 @@
 package ai.opencode.feature.settings
 
+import android.content.pm.PackageInstaller
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The tag is the updater's whole contract: `v0.2.N` → versionCode `100000 + N`. */
@@ -41,5 +44,59 @@ class AppUpdateTests {
     @Test fun aZeroInstalledCodeStillGetsTheRelease() {
         val release = AppUpdateRelease("v0.2.7", "0.2.7", 100_007L, "", "https://example.invalid/app.apk")
         assertEquals(true, release.isNewerThan(0L))
+    }
+
+    @Test fun onlyStampedBuildsAutoUpdate() {
+        assertFalse(shouldAutoUpdateInstalledCode(0L))
+        assertFalse(shouldAutoUpdateInstalledCode(1L))
+        assertFalse(shouldAutoUpdateInstalledCode(99_999L))
+        assertTrue(shouldAutoUpdateInstalledCode(100_000L))
+        assertTrue(shouldAutoUpdateInstalledCode(100_017L))
+        assertTrue(shouldAutoUpdateInstalledCode(100_018L))
+    }
+
+    @Test fun packageInstallerSuccessIsInstalled() {
+        assertEquals(
+            PackageInstallerOutcome.Success,
+            resolvePackageInstallerStatus(PackageInstaller.STATUS_SUCCESS, null, hasConfirmIntent = false),
+        )
+    }
+
+    @Test fun packageInstallerPendingUserActionNeedsAConfirmationIntent() {
+        assertEquals(
+            PackageInstallerOutcome.PendingUserAction,
+            resolvePackageInstallerStatus(
+                PackageInstaller.STATUS_PENDING_USER_ACTION,
+                null,
+                hasConfirmIntent = true,
+            ),
+        )
+        assertEquals(
+            PackageInstallerOutcome.Failure("PackageInstaller requires user action but sent no confirmation intent"),
+            resolvePackageInstallerStatus(
+                PackageInstaller.STATUS_PENDING_USER_ACTION,
+                null,
+                hasConfirmIntent = false,
+            ),
+        )
+    }
+
+    @Test fun packageInstallerFailuresSurfaceTheirMessageOrACodeFallback() {
+        assertEquals(
+            PackageInstallerOutcome.Failure("blocked by policy"),
+            resolvePackageInstallerStatus(PackageInstaller.STATUS_FAILURE_BLOCKED, "blocked by policy", false),
+        )
+        assertEquals(
+            PackageInstallerOutcome.Failure("Installation blocked"),
+            resolvePackageInstallerStatus(PackageInstaller.STATUS_FAILURE_BLOCKED, null, false),
+        )
+        assertEquals(
+            PackageInstallerOutcome.Failure("Installation conflict"),
+            resolvePackageInstallerStatus(PackageInstaller.STATUS_FAILURE_CONFLICT, " ", false),
+        )
+        assertEquals(
+            PackageInstallerOutcome.Failure("Installation failed"),
+            resolvePackageInstallerStatus(PackageInstaller.STATUS_FAILURE, null, false),
+        )
     }
 }
