@@ -115,11 +115,15 @@ internal class TranscriptListScroller(
 
     private var resizeHold: Job? = null
 
-    private class Toggle(val key: Any, val top: Int, val height: Int, val atEnd: Boolean) {
+    /** [room] is how far the row may move up before what the reader pressed leaves the screen. */
+    private class Toggle(val key: Any, val top: Int, val height: Int, val atEnd: Boolean, val room: Int) {
         var target = height
     }
 
     private var toggle: Toggle? = null
+
+    /** Where the reader last put a finger down, from the top of the list. */
+    var pressY: Int? = null
 
     fun rowToggled(key: Any) {
         val row = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }
@@ -127,10 +131,20 @@ internal class TranscriptListScroller(
             toggle = null
             return
         }
-        val toggled = Toggle(key, rowTop(row.offset, row.size), row.size, isAtEnd)
+        val top = rowTop(row.offset, row.size)
+        val pressed = pressY
+        pressY = null
+        var room = top
+        if (pressed != null) room = pressed - state.layoutInfo.afterContentPadding
+        val toggled = Toggle(key, top, row.size, isAtEnd, maxOf(room, 0))
         toggle = toggled
         resizeHold?.cancel()
         if (!toggled.atEnd) hold { holdToggledRow(toggled) }
+    }
+
+    /** The toggled row has stopped moving: its later growth is the reply's, not the reader's. */
+    fun toggleEnded() {
+        toggle = null
     }
 
     fun rowResizing(key: Any, target: Int, nearEndDistance: Float) {
@@ -138,7 +152,7 @@ internal class TranscriptListScroller(
         val toggled = toggle
         if (toggled != null && toggled.key == key) {
             toggled.target = target
-            if (toggled.atEnd && target - toggled.height > maxOf(toggled.top, 0) && resizeHold?.isActive != true) {
+            if (toggled.atEnd && target - toggled.height > toggled.room && resizeHold?.isActive != true) {
                 hold { holdToggledRow(toggled) }
             }
             if (toggled.atEnd || resizeHold?.isActive == true) return
@@ -180,14 +194,13 @@ internal class TranscriptListScroller(
         var top = toggled.top
         if (toggled.atEnd) {
             // Decided from the target height: the current one is a frame old.
-            val room = maxOf(toggled.top, 0)
             val growth = toggled.target - toggled.height
-            if (growth <= room) {
+            if (growth <= toggled.room) {
                 state.requestScrollToItem(0)
                 return
             }
             val grown = (row.size - toggled.height).coerceIn(0, growth)
-            top = toggled.top - room * grown / growth
+            top = toggled.top - toggled.room * grown / growth
         }
         if (index + 1 < keys().size) {
             // Pinned by the row above: pinning its own bottom trails the growth by a frame.
@@ -268,6 +281,7 @@ internal class TranscriptListScroller(
             if (source == NestedScrollSource.UserInput) {
                 selectionHoldsEnd = false
                 holdsEarlierHistory = false
+                pressY = null
                 glide?.cancel()
                 // A reader's scroll wins over any in-flight hold: stop re-pinning rows under their finger.
                 resizeHold?.cancel()

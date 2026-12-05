@@ -47,6 +47,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Fijadas</string>
     <string name="drawer_section_recents">Recientes</string>
+    <string name="drawer_section_open">Abiertas</string>
+    <string name="drawer_section_today">Hoy</string>
+    <string name="drawer_section_older">Anteriores</string>
+    <string name="drawer_show_all">Mostrar todas</string>
+    <string name="drawer_all_projects">Todos los proyectos</string>
+    <string name="drawer_new_session_in_project">Nueva sesión en %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sesión</item>
         <item quantity="many">%1$d sesiones</item>
@@ -85,6 +91,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Abrir sesiones</string>
+    <string name="drawer_button_hide_sidebar_description">Ocultar barra lateral</string>
+    <string name="drawer_button_show_sidebar_description">Mostrar barra lateral</string>
     <string name="drawer_button_attention_state">Una sesión necesita tu respuesta</string>
     <string name="drawer_button_unread_state">Sesiones sin leer</string>
 

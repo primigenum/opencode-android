@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">კარნახი</string>
     <string name="settings_sessions_dictation_server_header">კარნახის სერვერი</string>
     <string name="settings_sessions_dictation_server_hint">დატოვეთ ცარიელი, რომ გამოიყენოთ სისტემის მეტყველების ამომცნობი.</string>
+    <string name="settings_sessions_transcript_header">ტრანსკრიპტი</string>
+    <string name="settings_sessions_verbosity">დეტალურობა</string>
+    <string name="settings_sessions_verbosity_low">დაბალი</string>
+    <string name="settings_sessions_verbosity_medium">საშუალო</string>
+    <string name="settings_sessions_verbosity_high">მაღალი</string>
+    <string name="settings_sessions_verbosity_low_summary">ხელსაწყოს გამოძახებები ერთ სტრიქონში იკეცება.</string>
+    <string name="settings_sessions_verbosity_medium_summary">ხელსაწყოს თითოეულ გამოძახებას თავისი სტრიქონი აქვს.</string>
+    <string name="settings_sessions_verbosity_high_summary">გარსის ბრძანებების, რედაქტირებისა და აზრების დეტალებიც ჩანს.</string>
+    <string name="settings_sessions_show_thinking">ფიქრის ჩვენება</string>
     <string name="settings_sessions_new_sessions_header">ახალი სესიები</string>
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>
     <string name="settings_sessions_default_agent">ნაგულისხმევი აგენტი</string>
+    <string name="settings_sessions_list_header">სესიების სია</string>
+    <string name="settings_sessions_group_by">დაჯგუფება</string>
+    <string name="settings_sessions_open_sessions">გახსნილი სესიები</string>
+    <string name="settings_sessions_open_sessions_footer">„გახსნილი სესიები“ თქვენ მიერ გახსნილ სესიებს სიის თავში ტოვებს, სანამ არ დახურავთ.</string>
+    <string name="settings_sessions_servers_header">სესიების ჩვენება სერვერებიდან</string>
+    <string name="settings_sessions_servers_footer">სესიების სიაში თქვენი სხვა სერვერების სესიებიც გამოჩნდება. რომელიმეს გახსნისას მის სერვერზე გადაერთვებით.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">ყველა %1$d სერვერის ჩვენება</item>
+        <item quantity="other">ყველა %1$d სერვერის ჩვენება</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">დიაგნოსტიკა</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">თქვენი OpenAI ანგარიში</string>
     <string name="settings_voice_account_place">ამ ტელეფონზე</string>
+    <string name="settings_voice_account_place_tablet">ამ პლანშეტზე</string>
     <string name="settings_voice_account_key_footer">ზარები სერვერის ნაცვლად თქვენს OpenAI ანგარიშს იყენებს.</string>
     <string name="settings_voice_account_use_for_calls">ზარებისთვის გამოყენება</string>
 

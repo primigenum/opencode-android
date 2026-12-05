@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Sabitlenenler</string>
     <string name="drawer_section_recents">Son kullanılanlar</string>
+    <string name="drawer_section_open">Açık</string>
+    <string name="drawer_section_today">Bugün</string>
+    <string name="drawer_section_older">Daha eski</string>
+    <string name="drawer_show_all">Tümünü göster</string>
+    <string name="drawer_all_projects">Tüm projeler</string>
+    <string name="drawer_new_session_in_project">%1$s projesinde yeni oturum</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d oturum</item>
         <item quantity="other">%1$d oturum</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Oturumları aç</string>
+    <string name="drawer_button_hide_sidebar_description">Yan paneli gizle</string>
+    <string name="drawer_button_show_sidebar_description">Yan paneli göster</string>
     <string name="drawer_button_attention_state">Bir oturumda yanıtınız gerekiyor</string>
     <string name="drawer_button_unread_state">Okunmamış oturumlar</string>
 

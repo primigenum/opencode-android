@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Berkidilen</string>
     <string name="drawer_section_recents">Soňky</string>
+    <string name="drawer_section_open">Açyk</string>
+    <string name="drawer_section_today">Bu gün</string>
+    <string name="drawer_section_older">Köne</string>
+    <string name="drawer_show_all">Hemmesini görkez</string>
+    <string name="drawer_all_projects">Ähli taslamalar</string>
+    <string name="drawer_new_session_in_project">%1$s taslamasynda täze sessiýa</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sessiýa</item>
         <item quantity="other">%1$d sessiýa</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Sessiýalary açyň</string>
+    <string name="drawer_button_hide_sidebar_description">Gapdal paneli gizle</string>
+    <string name="drawer_button_show_sidebar_description">Gapdal paneli görkez</string>
     <string name="drawer_button_attention_state">Bir sessiýada jogabyňyz gerek</string>
     <string name="drawer_button_unread_state">Okalmadyk sessiýalar</string>
 

@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Ghép cặp từ mọi nơi</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Chạy opencode pair --remote trên máy tính để kết nối từ bất kỳ mạng nào, không cần chung Wi-Fi hay dùng Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Quét mã hoặc dán liên kết mà lệnh hiển thị.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Chạy opencode pair --remote rồi thêm máy chủ trên điện thoại</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Chạy opencode pair --remote, sau đó thêm máy chủ trên %1$s của bạn</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Lần hoạt động gần nhất</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Chuyển máy chủ</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Tên máy chủ đang kết nối là tiêu đề ngăn điều hướng. Chạm vào để chuyển máy chủ hoặc thêm máy chủ mới.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Cài đặt hiển thị kết nối bằng nhịp đập trực tiếp, kèm độ trễ khứ hồi cạnh tên máy chủ.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Đổi tên máy chủ; tên này chỉ dùng trên điện thoại này.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Đổi tên máy chủ; chỉ %1$s này dùng tên đó.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Mở ngăn điều hướng, chạm tên máy chủ rồi thêm máy tính khác của bạn</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Chọn máy chủ giọng nói</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Trong Cài đặt › Giọng nói › Nhà cung cấp giọng nói, chọn máy chủ đã lưu để thực hiện cuộc gọi, hoặc dùng tài khoản OpenAI riêng trên điện thoại này.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Trong Cài đặt › Giọng nói › Nhà cung cấp giọng nói, chọn máy chủ đã lưu dùng cho cuộc gọi hoặc tài khoản OpenAI của riêng bạn trên %1$s này.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Quả cầu sống động nổi ở mọi nơi</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Phiên đầu tiên sẵn sàng</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ghép cặp máy tính đầu tiên giờ sẽ mở phiên mới trong dự án gần nhất, kèm vài câu hỏi để thử và một lần chạm để xác nhận đã kết nối. Khi mới cài ứng dụng, mục Có gì mới cũng được đánh dấu đã đọc.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Xem trước màn chào mừng</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Màn chào mừng mới khi mở lần đầu cho thấy OpenCode làm việc trên máy tính xách tay và được điều hướng bằng điện thoại, rồi ghép cặp chỉ trong một bước. Bật Xem trước màn chào mừng trong Cài đặt › Thực nghiệm › Ngăn điều hướng rồi chạm Hiện màn chào mừng để xem; đóng lại sẽ đưa bạn về màn trước.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Chọn văn bản trong ô soạn thảo</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Kết nối máy chủ ổn định hơn</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode thử đồng thời mọi địa chỉ của máy chủ và dùng địa chỉ phản hồi đầu tiên, nên có thể kết nối lại khi bạn rời nhà mà không cần tắt rồi bật VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Địa chỉ từng hoạt động trên mạng nhà bạn không còn được ưu tiên thử ở mọi nơi khác.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Mất kết nối thoáng qua, mở khóa điện thoại hay kéo bảng Cài đặt nhanh xuống không còn làm nháy thông báo. Đang kết nối lại hiện sau vài giây, còn Ngoại tuyến hiện sau khoảng 12 giây, hoặc 4 giây nếu điện thoại không có mạng.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Mất kết nối thoáng qua, mở khóa %1$s của bạn hoặc kéo Cài đặt nhanh xuống không còn nháy biểu ngữ nữa. Trạng thái Đang kết nối lại hiện sau vài giây, còn Ngoại tuyến sau khoảng 12 giây, hoặc 4 giây khi %1$s của bạn không có mạng.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Khi đang mở phiên trên máy chủ đã ghép cặp qua Tailscale, hãy tắt Wi-Fi và tiếp tục làm việc</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Gọi bằng khóa trên máy chủ</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Giọng nói qua máy chủ nay được bật cho mọi người, không còn công tắc. Cuộc gọi có thể dùng khóa trên máy chủ OpenCode, nên điện thoại này không cần khóa OpenAI riêng.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Khi bật Tự động chọn, cuộc gọi ưu tiên máy chủ bạn đang dùng, rồi đến khóa OpenAI trên điện thoại này, sau đó là máy chủ đã lưu khác đang sẵn sàng.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Nếu cả điện thoại này và máy chủ đều có khóa OpenAI, cuộc gọi nay sẽ dùng khóa của máy chủ. Để tiếp tục dùng khóa trên điện thoại, mở Tài khoản OpenAI của bạn trong Nhà cung cấp giọng nói và chạm Dùng cho cuộc gọi.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Giọng nói qua máy chủ hiện đã bật cho mọi người, không cần công tắc. Cuộc gọi có thể dùng khóa từ máy chủ OpenCode của bạn, nên %1$s này không cần khóa OpenAI riêng.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Khi bật Chọn tự động, cuộc gọi sẽ dùng máy chủ hiện tại, sau đó đến khóa OpenAI của bạn trên %1$s này, rồi đến máy chủ đã lưu khác đang sẵn sàng.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Nếu cả %1$s này và máy chủ của bạn đều có khóa OpenAI, cuộc gọi giờ sẽ dùng khóa của máy chủ. Để tiếp tục dùng khóa của bạn, hãy mở Tài khoản OpenAI của bạn trong Nhà cung cấp giọng nói rồi chạm Dùng cho cuộc gọi.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live nay cũng là một nhà cung cấp trên các máy chủ có khóa Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Nếu không thể bắt đầu cuộc gọi, ứng dụng sẽ nêu lý do và hiện nút để khắc phục.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Mở Cài đặt › Giọng nói và chạm Nhà cung cấp giọng nói</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Script trong tác vụ nền</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Script được tác nhân chuyển sang chạy nền sẽ hiện cạnh tác nhân phụ và shell. Tác nhân phụ vẫn nằm trong danh sách khi hình ảnh, video hoặc script của nó còn đang chạy. Bạn có thể dừng script hoặc tác nhân phụ ngay từ danh sách.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Màn hình ghép cặp mới</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Thiết lập điện thoại mới giờ bắt đầu bằng Ghép cặp với máy tính của bạn: các bước cho ứng dụng desktop hoặc CLI, sau đó quét mã, dán liên kết hoặc thêm máy chủ thủ công, trên lớp nền phản hồi theo ngón tay bạn.</string>
 </resources>

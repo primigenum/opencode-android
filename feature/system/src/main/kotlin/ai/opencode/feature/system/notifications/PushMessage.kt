@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.notifications
 
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -13,6 +14,7 @@ import kotlinx.serialization.json.longOrNull
  * One message of the server's push contract (`specs/v2/push.md` in the opencode repo). Every key
  * but `type` is optional and unknown keys are ignored, as the contract asks.
  */
+@Serializable
 data class PushMessage(
     val version: Int,
     val type: String,
@@ -28,6 +30,7 @@ data class PushMessage(
     val form: Form? = null,
     val turn: Turn? = null,
 ) {
+    @Serializable
     data class Permission(
         val requestID: String,
         val replySessionID: String,
@@ -40,8 +43,10 @@ data class PushMessage(
         val truncated: Boolean = false,
     )
 
+    @Serializable
     data class Option(val label: String, val value: String? = null, val description: String? = null)
 
+    @Serializable
     data class Field(
         val key: String,
         val type: String,
@@ -51,6 +56,7 @@ data class PushMessage(
         val options: List<Option> = emptyList(),
     )
 
+    @Serializable
     data class Form(
         val formID: String,
         val replySessionID: String,
@@ -59,6 +65,7 @@ data class PushMessage(
         val fields: List<Field> = emptyList(),
     )
 
+    @Serializable
     data class Turn(
         val outcome: String,
         val text: String? = null,

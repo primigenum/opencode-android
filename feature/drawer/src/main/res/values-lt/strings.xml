@@ -48,6 +48,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Prisegti</string>
     <string name="drawer_section_recents">Naujausi</string>
+    <string name="drawer_section_open">Atviri</string>
+    <string name="drawer_section_today">Šiandien</string>
+    <string name="drawer_section_older">Senesni</string>
+    <string name="drawer_show_all">Rodyti viską</string>
+    <string name="drawer_all_projects">Visi projektai</string>
+    <string name="drawer_new_session_in_project">Naujas seansas projekte %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d seansas</item>
         <item quantity="few">%1$d seansai</item>
@@ -89,6 +95,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Atidaryti seansus</string>
+    <string name="drawer_button_hide_sidebar_description">Slėpti šoninį skydelį</string>
+    <string name="drawer_button_show_sidebar_description">Rodyti šoninį skydelį</string>
     <string name="drawer_button_attention_state">Seansui reikia jūsų atsakymo</string>
     <string name="drawer_button_unread_state">Neperskaityti seansai</string>
 

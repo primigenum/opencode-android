@@ -3,9 +3,6 @@
     <string name="system_new_session">አዲስ ክፍለ ጊዜ</string>
     <string name="system_start_call">ጥሪ ጀምር</string>
     <string name="system_open_session">ክፍለ ጊዜውን ክፈት</string>
-    <string name="widget_start_call_description">በመረጡት ወይም ለመጨረሻ ጊዜ ባዩት ክፍለ ጊዜ የድምፅ ጥሪ ይጀምራል።</string>
-    <string name="widget_open_session_description">የመረጡትን ክፍለ ጊዜ ይከፍታል።</string>
-    <string name="widget_new_session_description">አዲስ የOpenCode ክፍለ ጊዜ ይከፍታል።</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">ተመርጧል</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">የቅርብ ጊዜ</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">ክፍለ ጊዜ ምረጥ</string>
 </resources>

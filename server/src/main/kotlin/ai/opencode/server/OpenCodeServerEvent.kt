@@ -104,8 +104,15 @@ sealed interface OpenCodeLiveContentEvent {
     ) : OpenCodeLiveContentEvent
     data class TextEnded(override val messageID: String, val ordinal: Int, val text: String) : OpenCodeLiveContentEvent
     data class ReasoningStarted(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
-    data class ReasoningDelta(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
-    data class ReasoningEnded(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
+    /** [delta] is set only while Show Thinking is on. [accumulatedText] is as [TextDelta.accumulatedText]. */
+    data class ReasoningDelta(
+        override val messageID: String,
+        val ordinal: Int,
+        val delta: String? = null,
+        val accumulatedText: String? = null,
+    ) : OpenCodeLiveContentEvent
+    /** [text] is set only while Show Thinking is on. */
+    data class ReasoningEnded(override val messageID: String, val ordinal: Int, val text: String? = null) : OpenCodeLiveContentEvent
     data class ToolInputStarted(override val messageID: String, val toolID: String, val name: String) : OpenCodeLiveContentEvent
     data class ToolInputDelta(override val messageID: String, val toolID: String, val delta: String) : OpenCodeLiveContentEvent
     data class ToolInputEnded(override val messageID: String, val toolID: String, val text: String) : OpenCodeLiveContentEvent
@@ -150,7 +157,9 @@ sealed interface OpenCodeLiveContentEvent {
             is ToolProgress -> "$messageID-tool-$toolID"
             is ToolSucceeded -> "$messageID-tool-$toolID"
             is ToolFailed -> "$messageID-tool-$toolID"
-            is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted, is ReasoningDelta, is ReasoningEnded -> null
+            is ReasoningDelta -> if (delta != null) "$messageID-reasoning-$ordinal" else null
+            is ReasoningEnded -> if (text != null) "$messageID-reasoning-$ordinal" else null
+            is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted -> null
         }
 
     val projectsRows: Boolean get() = transcriptItemID != null
@@ -160,7 +169,9 @@ sealed interface OpenCodeLiveContentEvent {
         this is TextDelta && next is TextDelta && accumulatedText == null && next.accumulatedText == null &&
             messageID == next.messageID && ordinal == next.ordinal ->
             TextDelta(messageID, ordinal, delta + next.delta)
-        this is ReasoningDelta && next is ReasoningDelta && messageID == next.messageID && ordinal == next.ordinal -> this
+        this is ReasoningDelta && next is ReasoningDelta && accumulatedText == null && next.accumulatedText == null &&
+            messageID == next.messageID && ordinal == next.ordinal ->
+            ReasoningDelta(messageID, ordinal, delta?.plus(next.delta.orEmpty()))
         this is ToolInputDelta && next is ToolInputDelta && messageID == next.messageID && toolID == next.toolID ->
             ToolInputDelta(messageID, toolID, delta + next.delta)
         else -> null

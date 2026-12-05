@@ -64,9 +64,27 @@
     <string name="settings_sessions_dictation">Dikte</string>
     <string name="settings_sessions_dictation_server_header">Server Dikte</string>
     <string name="settings_sessions_dictation_server_hint">Biarkan kosong untuk menggunakan pengenal suara sistem.</string>
+    <string name="settings_sessions_transcript_header">Transkrip</string>
+    <string name="settings_sessions_verbosity">Tingkat detail</string>
+    <string name="settings_sessions_verbosity_low">Rendah</string>
+    <string name="settings_sessions_verbosity_medium">Sedang</string>
+    <string name="settings_sessions_verbosity_high">Tinggi</string>
+    <string name="settings_sessions_verbosity_low_summary">Pemanggilan alat diringkas menjadi satu baris.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Setiap pemanggilan alat mendapat baris sendiri.</string>
+    <string name="settings_sessions_verbosity_high_summary">Perintah shell, pengeditan, dan pemikiran juga menampilkan detailnya.</string>
+    <string name="settings_sessions_show_thinking">Tampilkan pemikiran</string>
     <string name="settings_sessions_new_sessions_header">Sesi baru</string>
     <string name="settings_sessions_server_default">Bawaan server</string>
     <string name="settings_sessions_default_agent">Agen bawaan</string>
+    <string name="settings_sessions_list_header">Daftar sesi</string>
+    <string name="settings_sessions_group_by">Kelompokkan menurut</string>
+    <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_sessions_footer">Sesi terbuka menjaga sesi yang Anda buka tetap di bagian atas daftar sampai Anda menutupnya.</string>
+    <string name="settings_sessions_servers_header">Tampilkan sesi dari</string>
+    <string name="settings_sessions_servers_footer">Daftar sesi juga menampilkan sesi dari server Anda yang lain. Membuka salah satunya akan beralih ke servernya.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">Tampilkan semua %1$d server</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostik</string>
@@ -136,6 +154,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Akun OpenAI Anda</string>
     <string name="settings_voice_account_place">Di ponsel ini</string>
+    <string name="settings_voice_account_place_tablet">Di tablet ini</string>
     <string name="settings_voice_account_key_footer">Panggilan memakai akun OpenAI Anda, bukan server.</string>
     <string name="settings_voice_account_use_for_calls">Gunakan untuk panggilan</string>
 

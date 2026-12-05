@@ -3,9 +3,6 @@
     <string name="system_new_session">Naujas seansas</string>
     <string name="system_start_call">Pradėti skambutį</string>
     <string name="system_open_session">Atidaryti seansą</string>
-    <string name="widget_start_call_description">Pradeda balso skambutį pasirinktame arba paskiausiai peržiūrėtame seanse.</string>
-    <string name="widget_open_session_description">Atidaro pasirinktą seansą.</string>
-    <string name="widget_new_session_description">Atidaro naują OpenCode seansą.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Pasirinktas</string>
@@ -223,5 +220,4 @@
     <string name="system_share_recents_header">Naujausi</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Pasirinkite seansą</string>
 </resources>

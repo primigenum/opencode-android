@@ -48,6 +48,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Закреплённые</string>
     <string name="drawer_section_recents">Недавние</string>
+    <string name="drawer_section_open">Открытые</string>
+    <string name="drawer_section_today">Сегодня</string>
+    <string name="drawer_section_older">Ранее</string>
+    <string name="drawer_show_all">Показать все</string>
+    <string name="drawer_all_projects">Все проекты</string>
+    <string name="drawer_new_session_in_project">Новая сессия в %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d сессия</item>
         <item quantity="few">%1$d сессии</item>
@@ -89,6 +95,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Открыть сессии</string>
+    <string name="drawer_button_hide_sidebar_description">Скрыть боковую панель</string>
+    <string name="drawer_button_show_sidebar_description">Показать боковую панель</string>
     <string name="drawer_button_attention_state">В сессии нужен ваш ответ</string>
     <string name="drawer_button_unread_state">Непрочитанные сессии</string>
 

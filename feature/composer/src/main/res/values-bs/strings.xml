@@ -190,8 +190,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Otpremanje, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Dodano: %1$s</string>
-    <string name="composer_diff_removed_description">Uklonjeno: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nije moguće odbaciti zahtjev</string>
     <string name="composer_request_answer_failed">Nije moguće poslati odgovor</string>

@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Taluinnsláttur</string>
     <string name="settings_sessions_dictation_server_header">Taluinnsláttarambætari</string>
     <string name="settings_sessions_dictation_server_hint">Lat tað vera tómt fyri at brúka taluinnsláttin hjá skipanini.</string>
+    <string name="settings_sessions_transcript_header">Samrøðutekstur</string>
+    <string name="settings_sessions_verbosity">Smálutastig</string>
+    <string name="settings_sessions_verbosity_low">Lágt</string>
+    <string name="settings_sessions_verbosity_medium">Miðal</string>
+    <string name="settings_sessions_verbosity_high">Høgt</string>
+    <string name="settings_sessions_verbosity_low_summary">Tólkøll verða løgd saman á eina linju.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvørt tólkall fær sína egnu linju.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-skipanir, rættingar og tankar vísa eisini smálutirnar.</string>
+    <string name="settings_sessions_show_thinking">Vís hugsan</string>
     <string name="settings_sessions_new_sessions_header">Nýggjar setur</string>
     <string name="settings_sessions_server_default">Forsett hjá ambætara</string>
     <string name="settings_sessions_default_agent">Forsettur agentur</string>
+    <string name="settings_sessions_list_header">Setulisti</string>
+    <string name="settings_sessions_group_by">Bólka eftir</string>
+    <string name="settings_sessions_open_sessions">Opnar setur</string>
+    <string name="settings_sessions_open_sessions_footer">Opnar setur heldur setunum, sum tú opnar, ovast á listanum, til tú letur tær aftur.</string>
+    <string name="settings_sessions_servers_header">Vís setur frá</string>
+    <string name="settings_sessions_servers_footer">Setulistin vísir eisini setur frá tínum øðrum ambætarum. Opnar tú eina, verður skift til ambætaran hjá henni.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Vís %1$d ambætara</item>
+        <item quantity="other">Vís allar %1$d ambætararnar</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Feilgreining</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tín OpenAI-konta</string>
     <string name="settings_voice_account_place">Á hesi telefonini</string>
+    <string name="settings_voice_account_place_tablet">Á hesum teldlinum</string>
     <string name="settings_voice_account_key_footer">Samrøður brúka tína OpenAI-kontu í staðin fyri ein ambætara.</string>
     <string name="settings_voice_account_use_for_calls">Brúka til samrøður</string>
 

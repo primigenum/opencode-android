@@ -3,9 +3,6 @@
     <string name="system_new_session">Nova sessió</string>
     <string name="system_start_call">Inicia una trucada</string>
     <string name="system_open_session">Obre la sessió</string>
-    <string name="widget_start_call_description">Inicia una trucada de veu a la sessió que triïs o a l\'última que has vist.</string>
-    <string name="widget_open_session_description">Obre la sessió que triïs.</string>
-    <string name="widget_new_session_description">Obre una nova sessió d\'OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Seleccionada</string>
@@ -210,5 +207,4 @@
     <string name="system_share_recents_header">Recents</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Tria una sessió</string>
 </resources>

@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">পিন করা</string>
     <string name="drawer_section_recents">সাম্প্রতিক</string>
+    <string name="drawer_section_open">খোলা</string>
+    <string name="drawer_section_today">আজ</string>
+    <string name="drawer_section_older">পুরোনো</string>
+    <string name="drawer_show_all">সব দেখান</string>
+    <string name="drawer_all_projects">সব প্রকল্প</string>
+    <string name="drawer_new_session_in_project">%1$s-এ নতুন সেশন</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$dটি সেশন</item>
         <item quantity="other">%1$dটি সেশন</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">সেশন খুলুন</string>
+    <string name="drawer_button_hide_sidebar_description">সাইডবার লুকান</string>
+    <string name="drawer_button_show_sidebar_description">সাইডবার দেখান</string>
     <string name="drawer_button_attention_state">একটি সেশনে আপনার ইনপুট প্রয়োজন</string>
     <string name="drawer_button_unread_state">অপঠিত সেশন</string>
 

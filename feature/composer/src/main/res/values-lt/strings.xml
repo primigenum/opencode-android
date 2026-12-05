@@ -193,8 +193,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Įkeliama, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Pridėta: %1$s</string>
-    <string name="composer_diff_removed_description">Pašalinta: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepavyko atsisakyti užklausos</string>
     <string name="composer_request_answer_failed">Nepavyko išsiųsti atsakymo</string>

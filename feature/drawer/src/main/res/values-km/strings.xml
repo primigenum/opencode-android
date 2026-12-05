@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">បានខ្ទាស់</string>
     <string name="drawer_section_recents">ថ្មីៗ</string>
+    <string name="drawer_section_open">កំពុងបើក</string>
+    <string name="drawer_section_today">ថ្ងៃនេះ</string>
+    <string name="drawer_section_older">ចាស់ជាង</string>
+    <string name="drawer_show_all">បង្ហាញទាំងអស់</string>
+    <string name="drawer_all_projects">គម្រោងទាំងអស់</string>
+    <string name="drawer_new_session_in_project">សម័យថ្មីក្នុង %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">%1$d សម័យ</item>
     </plurals>
@@ -77,6 +83,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">បើកសម័យ</string>
+    <string name="drawer_button_hide_sidebar_description">លាក់ផ្ទាំងចំហៀង</string>
+    <string name="drawer_button_show_sidebar_description">បង្ហាញផ្ទាំងចំហៀង</string>
     <string name="drawer_button_attention_state">មានសម័យត្រូវការការឆ្លើយតបពីអ្នក</string>
     <string name="drawer_button_unread_state">សម័យមិនទាន់អាន</string>
 

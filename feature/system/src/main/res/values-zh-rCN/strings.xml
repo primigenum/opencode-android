@@ -3,9 +3,6 @@
     <string name="system_new_session">新建会话</string>
     <string name="system_start_call">发起通话</string>
     <string name="system_open_session">打开会话</string>
-    <string name="widget_start_call_description">在所选会话或上次查看的会话中发起语音通话。</string>
-    <string name="widget_open_session_description">打开所选会话。</string>
-    <string name="widget_new_session_description">打开一个新的 OpenCode 会话。</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">已选择</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">最近使用</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">选择会话</string>
 </resources>

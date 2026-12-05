@@ -130,6 +130,11 @@
     <string name="transcript_tool_search">搜索 %1$s</string>
     <string name="transcript_tool_search_quoted">搜索“%1$s”</string>
     <string name="transcript_tool_group_updates">更新</string>
+    <string name="transcript_thought">思考</string>
+    <string name="transcript_thinking">思考中</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="other">%1$d 次思考</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="other">已使用 %1$d 个工具</item>
     </plurals>

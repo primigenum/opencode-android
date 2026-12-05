@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Diktimi</string>
     <string name="settings_sessions_dictation_server_header">Serveri i diktimit</string>
     <string name="settings_sessions_dictation_server_hint">Lëre bosh për të përdorur njohësin e zërit të sistemit.</string>
+    <string name="settings_sessions_transcript_header">Transkripti</string>
+    <string name="settings_sessions_verbosity">Niveli i detajeve</string>
+    <string name="settings_sessions_verbosity_low">I ulët</string>
+    <string name="settings_sessions_verbosity_medium">Mesatar</string>
+    <string name="settings_sessions_verbosity_high">I lartë</string>
+    <string name="settings_sessions_verbosity_low_summary">Thirrjet e mjeteve mblidhen në një rresht.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Çdo thirrje mjeti ka rreshtin e vet.</string>
+    <string name="settings_sessions_verbosity_high_summary">Komandat shell, redaktimet dhe mendimet shfaqin edhe detajet e tyre.</string>
+    <string name="settings_sessions_show_thinking">Trego të menduarit</string>
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
     <string name="settings_sessions_default_agent">Agjenti i paracaktuar</string>
+    <string name="settings_sessions_list_header">Lista e sesioneve</string>
+    <string name="settings_sessions_group_by">Grupo sipas</string>
+    <string name="settings_sessions_open_sessions">Sesionet e hapura</string>
+    <string name="settings_sessions_open_sessions_footer">“Sesionet e hapura” i mban në krye të listës sesionet që hap, derisa t\'i mbyllësh.</string>
+    <string name="settings_sessions_servers_header">Trego sesionet nga</string>
+    <string name="settings_sessions_servers_footer">Lista e sesioneve tregon edhe sesione nga serverët e tu të tjerë. Kur hap një sesion, kalon te serveri i tij.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Trego %1$d server</item>
+        <item quantity="other">Trego të gjithë %1$d serverët</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Llogaria jote OpenAI</string>
     <string name="settings_voice_account_place">Në këtë telefon</string>
+    <string name="settings_voice_account_place_tablet">Në këtë tablet</string>
     <string name="settings_voice_account_key_footer">Thirrjet përdorin llogarinë tënde OpenAI në vend të një serveri.</string>
     <string name="settings_voice_account_use_for_calls">Përdor për thirrje</string>
 

@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Dikte</string>
     <string name="settings_sessions_dictation_server_header">Dikte sunucusu</string>
     <string name="settings_sessions_dictation_server_hint">Sistem konuşma tanıyıcısını kullanmak için boş bırakın.</string>
+    <string name="settings_sessions_transcript_header">Konuşma dökümü</string>
+    <string name="settings_sessions_verbosity">Ayrıntı düzeyi</string>
+    <string name="settings_sessions_verbosity_low">Düşük</string>
+    <string name="settings_sessions_verbosity_medium">Orta</string>
+    <string name="settings_sessions_verbosity_high">Yüksek</string>
+    <string name="settings_sessions_verbosity_low_summary">Araç çağrıları tek satırda toplanır.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Her araç çağrısı kendi satırında görünür.</string>
+    <string name="settings_sessions_verbosity_high_summary">Kabuk komutları, düzenlemeler ve düşünceler de ayrıntılarıyla gösterilir.</string>
+    <string name="settings_sessions_show_thinking">Düşünmeyi göster</string>
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>
     <string name="settings_sessions_default_agent">Varsayılan ajan</string>
+    <string name="settings_sessions_list_header">Oturum listesi</string>
+    <string name="settings_sessions_group_by">Gruplama</string>
+    <string name="settings_sessions_open_sessions">Açık oturumlar</string>
+    <string name="settings_sessions_open_sessions_footer">Açık oturumlar, açtığınız oturumları kapatana kadar listenin en üstünde tutar.</string>
+    <string name="settings_sessions_servers_header">Oturumları şuradan göster</string>
+    <string name="settings_sessions_servers_footer">Oturum listesi diğer sunucularınızdaki oturumları da gösterir. Birini açtığınızda o sunucuya geçilir.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">%1$d sunucuyu göster</item>
+        <item quantity="other">%1$d sunucunun tümünü göster</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Tanılama</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI hesabınız</string>
     <string name="settings_voice_account_place">Bu telefonda</string>
+    <string name="settings_voice_account_place_tablet">Bu tablette</string>
     <string name="settings_voice_account_key_footer">Aramalar sunucu yerine OpenAI hesabınızı kullanır.</string>
     <string name="settings_voice_account_use_for_calls">Aramalar için kullan</string>
 

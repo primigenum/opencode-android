@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">%1$s खोज्नुहोस्</string>
     <string name="transcript_tool_search_quoted">“%1$s” खोज्नुहोस्</string>
     <string name="transcript_tool_group_updates">अपडेटहरू</string>
+    <string name="transcript_thought">विचार</string>
+    <string name="transcript_thinking">सोच्दै</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d विचार</item>
+        <item quantity="other">%1$d विचारहरू</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">%1$d उपकरण प्रयोग गरियो</item>
         <item quantity="other">%1$d उपकरणहरू प्रयोग गरियो</item>

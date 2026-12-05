@@ -248,7 +248,8 @@ sealed interface TranscriptEntry {
                         flush()
                         entries += Single(item)
                     }
-                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice -> append(item, Run.Tools)
+                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice, is OpenCodeTranscriptItem.Reasoning ->
+                        append(item, Run.Tools)
                     is OpenCodeTranscriptItem.UserText, is OpenCodeTranscriptItem.UserImages, is OpenCodeTranscriptItem.UserFiles -> {
                         endReply()
                         turnHasRunError = false
@@ -295,7 +296,8 @@ sealed interface TranscriptEntry {
             fun kind(item: OpenCodeTranscriptItem): String = when {
                 item is OpenCodeTranscriptItem.Tool && isPendingQuestion(item) ->
                     if (isRunningOrStreaming(item.call)) "passes" else "breaks"
-                item is OpenCodeTranscriptItem.Tool || item is OpenCodeTranscriptItem.Notice -> "run:tools"
+                item is OpenCodeTranscriptItem.Tool || item is OpenCodeTranscriptItem.Notice ||
+                    item is OpenCodeTranscriptItem.Reasoning -> "run:tools"
                 item is OpenCodeTranscriptItem.UserText || item is OpenCodeTranscriptItem.UserImages ||
                     item is OpenCodeTranscriptItem.UserFiles -> "run:user:${promptID(item) ?: item.id}"
                 item is OpenCodeTranscriptItem.SendFailure || item is OpenCodeTranscriptItem.RunRetry -> "passes"

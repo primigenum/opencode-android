@@ -193,4 +193,6 @@
     <string name="media_mermaid_type_radar">Ռադարային դիագրամ</string>
     <string name="media_mermaid_type_treemap">Ծառաձև քարտեզ</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Ավելացված է՝ %1$s</string>
+    <string name="media_diff_removed_description">Հեռացված է՝ %1$s</string>
 </resources>

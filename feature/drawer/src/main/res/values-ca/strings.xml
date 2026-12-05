@@ -47,6 +47,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Fixades</string>
     <string name="drawer_section_recents">Recents</string>
+    <string name="drawer_section_open">Obertes</string>
+    <string name="drawer_section_today">Avui</string>
+    <string name="drawer_section_older">Anteriors</string>
+    <string name="drawer_show_all">Mostra-ho tot</string>
+    <string name="drawer_all_projects">Tots els projectes</string>
+    <string name="drawer_new_session_in_project">Nova sessió a %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sessió</item>
         <item quantity="many">%1$d sessions</item>
@@ -85,6 +91,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Obre les sessions</string>
+    <string name="drawer_button_hide_sidebar_description">Amaga la barra lateral</string>
+    <string name="drawer_button_show_sidebar_description">Mostra la barra lateral</string>
     <string name="drawer_button_attention_state">Una sessió necessita la teva resposta</string>
     <string name="drawer_button_unread_state">Sessions sense llegir</string>
 

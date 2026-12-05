@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Diktering</string>
     <string name="settings_sessions_dictation_server_header">Dikteringsserver</string>
     <string name="settings_sessions_dictation_server_hint">Lad feltet stå tomt for at bruge systemets talegenkendelse.</string>
+    <string name="settings_sessions_transcript_header">Transskription</string>
+    <string name="settings_sessions_verbosity">Detaljeniveau</string>
+    <string name="settings_sessions_verbosity_low">Lavt</string>
+    <string name="settings_sessions_verbosity_medium">Mellem</string>
+    <string name="settings_sessions_verbosity_high">Højt</string>
+    <string name="settings_sessions_verbosity_low_summary">Værktøjskald samles på én linje.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvert værktøjskald får sin egen linje.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-kommandoer, redigeringer og tanker viser også detaljer.</string>
+    <string name="settings_sessions_show_thinking">Vis tænkning</string>
     <string name="settings_sessions_new_sessions_header">Nye sessioner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
+    <string name="settings_sessions_list_header">Sessionsliste</string>
+    <string name="settings_sessions_group_by">Gruppér efter</string>
+    <string name="settings_sessions_open_sessions">Åbne sessioner</string>
+    <string name="settings_sessions_open_sessions_footer">Åbne sessioner holder de sessioner, du åbner, øverst på listen, indtil du lukker dem.</string>
+    <string name="settings_sessions_servers_header">Vis sessioner fra</string>
+    <string name="settings_sessions_servers_footer">Sessionslisten viser også sessioner fra dine andre servere. Når du åbner en, skifter du til dens server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Vis %1$d server</item>
+        <item quantity="other">Vis alle %1$d servere</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostik</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Din OpenAI-konto</string>
     <string name="settings_voice_account_place">På denne telefon</string>
+    <string name="settings_voice_account_place_tablet">På denne tablet</string>
     <string name="settings_voice_account_key_footer">Opkald bruger din OpenAI-konto i stedet for en server.</string>
     <string name="settings_voice_account_use_for_calls">Brug til opkald</string>
 

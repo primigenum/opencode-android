@@ -66,9 +66,29 @@
     <string name="settings_sessions_dictation">Ditado</string>
     <string name="settings_sessions_dictation_server_header">Servidor de ditado</string>
     <string name="settings_sessions_dictation_server_hint">Deixe vazio para usar o reconhecedor de fala do sistema.</string>
+    <string name="settings_sessions_transcript_header">Transcrição</string>
+    <string name="settings_sessions_verbosity">Detalhamento</string>
+    <string name="settings_sessions_verbosity_low">Baixo</string>
+    <string name="settings_sessions_verbosity_medium">Médio</string>
+    <string name="settings_sessions_verbosity_high">Alto</string>
+    <string name="settings_sessions_verbosity_low_summary">Chamadas de ferramenta são agrupadas em uma linha.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Cada chamada de ferramenta tem sua própria linha.</string>
+    <string name="settings_sessions_verbosity_high_summary">Comandos do shell, edições e pensamentos também mostram os detalhes.</string>
+    <string name="settings_sessions_show_thinking">Mostrar raciocínio</string>
     <string name="settings_sessions_new_sessions_header">Novas sessões</string>
     <string name="settings_sessions_server_default">Padrão do servidor</string>
     <string name="settings_sessions_default_agent">Agente padrão</string>
+    <string name="settings_sessions_list_header">Lista de sessões</string>
+    <string name="settings_sessions_group_by">Agrupar por</string>
+    <string name="settings_sessions_open_sessions">Sessões abertas</string>
+    <string name="settings_sessions_open_sessions_footer">Sessões abertas mantém as sessões que você abre no topo da lista até você fechá-las.</string>
+    <string name="settings_sessions_servers_header">Mostrar sessões de</string>
+    <string name="settings_sessions_servers_footer">A lista de sessões também mostra sessões dos seus outros servidores. Abrir uma sessão muda para o servidor dela.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Mostrar %1$d servidor</item>
+        <item quantity="many">Mostrar todos os %1$d servidores</item>
+        <item quantity="other">Mostrar todos os %1$d servidores</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnóstico</string>
@@ -140,6 +160,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Sua conta OpenAI</string>
     <string name="settings_voice_account_place">Neste celular</string>
+    <string name="settings_voice_account_place_tablet">Neste tablet</string>
     <string name="settings_voice_account_key_footer">As chamadas usam sua conta OpenAI em vez de um servidor.</string>
     <string name="settings_voice_account_use_for_calls">Usar nas chamadas</string>
 

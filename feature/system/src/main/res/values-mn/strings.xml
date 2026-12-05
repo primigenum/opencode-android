@@ -3,9 +3,6 @@
     <string name="system_new_session">Шинэ сесс</string>
     <string name="system_start_call">Дуудлага эхлүүлэх</string>
     <string name="system_open_session">Сессийг нээх</string>
-    <string name="widget_start_call_description">Сонгосон эсвэл сүүлд үзсэн сессэд дуут дуудлага эхлүүлнэ.</string>
-    <string name="widget_open_session_description">Таны сонгосон сессийг нээнэ.</string>
-    <string name="widget_new_session_description">Шинэ OpenCode сесс нээнэ.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Сонгосон</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Сүүлийн</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Сесс сонгох</string>
 </resources>

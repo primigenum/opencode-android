@@ -3,9 +3,6 @@
     <string name="system_new_session">เซสชันใหม่</string>
     <string name="system_start_call">เริ่มโทร</string>
     <string name="system_open_session">เปิดเซสชัน</string>
-    <string name="widget_start_call_description">เริ่มโทรด้วยเสียงในเซสชันที่เลือก หรือเซสชันที่คุณดูล่าสุด</string>
-    <string name="widget_open_session_description">เปิดเซสชันที่คุณเลือก</string>
-    <string name="widget_new_session_description">เปิดเซสชัน OpenCode ใหม่</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">เลือกแล้ว</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">ล่าสุด</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">เลือกเซสชัน</string>
 </resources>

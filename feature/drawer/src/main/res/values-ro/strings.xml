@@ -47,6 +47,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Fixate</string>
     <string name="drawer_section_recents">Recente</string>
+    <string name="drawer_section_open">Deschise</string>
+    <string name="drawer_section_today">Astăzi</string>
+    <string name="drawer_section_older">Mai vechi</string>
+    <string name="drawer_show_all">Afișează tot</string>
+    <string name="drawer_all_projects">Toate proiectele</string>
+    <string name="drawer_new_session_in_project">Sesiune nouă în %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sesiune</item>
         <item quantity="few">%1$d sesiuni</item>
@@ -85,6 +91,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Deschide sesiunile</string>
+    <string name="drawer_button_hide_sidebar_description">Ascunde panoul lateral</string>
+    <string name="drawer_button_show_sidebar_description">Arată panoul lateral</string>
     <string name="drawer_button_attention_state">O sesiune are nevoie de tine</string>
     <string name="drawer_button_unread_state">Sesiuni necitite</string>
 

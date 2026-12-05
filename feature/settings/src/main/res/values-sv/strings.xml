@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Diktering</string>
     <string name="settings_sessions_dictation_server_header">Dikteringsserver</string>
     <string name="settings_sessions_dictation_server_hint">Lämna tomt för att använda systemets taligenkänning.</string>
+    <string name="settings_sessions_transcript_header">Transkription</string>
+    <string name="settings_sessions_verbosity">Detaljnivå</string>
+    <string name="settings_sessions_verbosity_low">Låg</string>
+    <string name="settings_sessions_verbosity_medium">Medel</string>
+    <string name="settings_sessions_verbosity_high">Hög</string>
+    <string name="settings_sessions_verbosity_low_summary">Verktygsanrop fälls ihop till en rad.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Varje verktygsanrop får en egen rad.</string>
+    <string name="settings_sessions_verbosity_high_summary">Skalkommandon, redigeringar och tankar visar också detaljer.</string>
+    <string name="settings_sessions_show_thinking">Visa tänkande</string>
     <string name="settings_sessions_new_sessions_header">Nya sessioner</string>
     <string name="settings_sessions_server_default">Serverns standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
+    <string name="settings_sessions_list_header">Sessionslista</string>
+    <string name="settings_sessions_group_by">Gruppera efter</string>
+    <string name="settings_sessions_open_sessions">Öppna sessioner</string>
+    <string name="settings_sessions_open_sessions_footer">Öppna sessioner håller sessionerna du öppnar högst upp i listan tills du stänger dem.</string>
+    <string name="settings_sessions_servers_header">Visa sessioner från</string>
+    <string name="settings_sessions_servers_footer">Sessionslistan visar även sessioner från dina andra servrar. När du öppnar en byter du till dess server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Visa %1$d server</item>
+        <item quantity="other">Visa alla %1$d servrar</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostik</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ditt OpenAI-konto</string>
     <string name="settings_voice_account_place">På den här telefonen</string>
+    <string name="settings_voice_account_place_tablet">På den här surfplattan</string>
     <string name="settings_voice_account_key_footer">Samtal använder ditt OpenAI-konto i stället för en server.</string>
     <string name="settings_voice_account_use_for_calls">Använd för samtal</string>
 

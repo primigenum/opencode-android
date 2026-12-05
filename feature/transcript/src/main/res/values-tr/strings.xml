@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">%1$s ara</string>
     <string name="transcript_tool_search_quoted">“%1$s” ara</string>
     <string name="transcript_tool_group_updates">Güncellemeler</string>
+    <string name="transcript_thought">Düşünce</string>
+    <string name="transcript_thinking">Düşünüyor</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d düşünce</item>
+        <item quantity="other">%1$d düşünce</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">%1$d araç kullanıldı</item>
         <item quantity="other">%1$d araç kullanıldı</item>

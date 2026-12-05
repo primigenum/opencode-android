@@ -9,7 +9,6 @@ import ai.opencode.core.motion.PageTransitions
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
@@ -26,7 +25,6 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
-import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
@@ -143,7 +141,6 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
             },
         )
     }
-    OnboardingPlaygroundPresentation(store)
 }
 
 @Composable
@@ -173,28 +170,6 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
         SettingsPage.Diagnostics -> DiagnosticsSettingsView(store)
-    }
-}
-
-/** The Onboarding playground, full screen over Settings. */
-@Composable
-private fun OnboardingPlaygroundPresentation(store: SettingsStore) {
-    val shown by store.observe { it.onboardingPlayground != null }
-    if (!shown) return
-    Dialog(
-        onDismissRequest = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) {
-        val playground = remember(store) {
-            store.scope<SettingsFeature.State, SettingsFeature.Action, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.Action>(
-                state = { it.onboardingPlayground ?: ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State() },
-                action = { SettingsFeature.Action.OnboardingPlayground(PresentationAction.Presented(it)) },
-            )
-        }
-        OnboardingPlaygroundView(
-            playground,
-            onClose = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        )
     }
 }
 

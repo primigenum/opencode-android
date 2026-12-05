@@ -2,6 +2,7 @@ package ai.opencode.feature.system.notifications
 
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
+import ai.opencode.feature.system.widgets.home.HomeWidgetStore
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
@@ -35,13 +36,16 @@ class PushActionReceiver : BroadcastReceiver() {
         val pending = goAsync()
         scope.launch {
             try {
+                HomeWidgetStore.update(application) { it.answering(key, true) }
                 val outcome = withTimeoutOrNull(9.seconds) { send(intent, target) } ?: Outcome.Failed
                 AppLog.app.info { "Push action ${intent.action?.substringAfterLast('.')} outcome=$outcome" }
                 // The server also answers a reply with a clear; removing here just doesn't wait for it.
                 if (outcome == Outcome.Failed) {
+                    HomeWidgetStore.update(application) { it.answering(key, false) }
                     PushNotifications.showSendFailure(application, target)
                 } else {
                     PushNotifications.cancel(application, setOf(key), replied = RemoteInput.getResultsFromIntent(intent) != null)
+                    HomeWidgetStore.update(application) { it.cleared(setOf(key), System.currentTimeMillis()) }
                 }
             } finally {
                 pending.finish()

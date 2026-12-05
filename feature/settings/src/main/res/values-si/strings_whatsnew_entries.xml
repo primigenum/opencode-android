@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">ඕනෑම තැනක සිට යුගල කරන්න</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">එකම Wi-Fi ජාලයක් හෝ Tailscale නැතිව ඕනෑම ජාලයකින් සම්බන්ධ වීමට පරිගණකයේ opencode pair --remote ධාවනය කරන්න.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">පෙන්වන කේතය පරිලෝකනය කරන්න, නැතිනම් එහි ලැබෙන සබැඳිය අලවන්න.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote ධාවනය කර, දුරකථනයට සේවාදායකය එක් කරන්න</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote ධාවනය කර, පසුව ඔබේ %1$s හි සේවාදායකය එක් කරන්න</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">සැසි ක්‍රියාකාරී වූ වේලාව</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">සේවාදායකයන් මාරු කරන්න</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">දැනට සම්බන්ධ සේවාදායකය පැති පැනලයේ මාතෘකාවයි. වෙනත් සේවාදායකයකට මාරු වීමට හෝ එකක් එක් කිරීමට එය තට්ටු කරන්න.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">සැකසීම් තුළ සම්බන්ධතාවය සජීවී ස්පන්දනයක් ලෙසත්, සේවාදායක නම අසල දත්ත ගොස් එන කාලයත් පෙන්වයි.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">සේවාදායකය නැවත නම් කරන්න; එම නම භාවිත වන්නේ මේ දුරකථනයේ පමණි.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">සේවාදායකයක් නැවත නම් කරන්න; එම නම භාවිත කරන්නේ මෙම %1$s පමණි.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">පැති පැනලය විවෘත කර, සේවාදායක නම තට්ටු කර, ඔබේ අනෙක් පරිගණකය එක් කරන්න</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">හඬ සේවාදායකයක් තෝරන්න</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">සැකසීම් › හඬ › හඬ සපයන්නා තුළින්, ඇමතුම් සඳහා සුරැකි සේවාදායකයක් හෝ මේ දුරකථනයේ ඔබේම OpenAI ගිණුම තෝරන්න.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">සැකසීම් › හඬ › හඬ සපයන්නා තුළ, ඔබේ ඇමතුම් යා යුතු සුරැකි සේවාදායකය හෝ මෙම %1$s හි ඇති ඔබේම OpenAI ගිණුම තෝරන්න.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">ජීවමාන ගෝලය හැම තිරයකම</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">සූදානම් කළ පළමු සැසිය</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">පළමු පරිගණකය යුගල කළ විට දැන් එහි මෑතම ව්යාපෘතියේ නව සැසියක් විවෘත වෙයි. අසා බැලීමට ප්රශ්න කිහිපයක්ද ඇත. තට්ටු කිරීමකින් සම්බන්ධ වී ඇති බව තහවුරු වෙයි. අලුතින් ස්ථාපනය කළ විට අලුත් දේ දැනටමත් කියවූ ලෙස සලකයි.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">පිළිගැනීමේ පෙරදසුන</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">අලුත් ආරම්භක පිළිගැනීමේදී, දුරකථනයකින් මඟ පෙන්වමින් ලැප්ටොප් පරිගණකයක OpenCode වැඩ කරන අයුරු පෙන්වා, එක් පියවරකින් යුගල කරයි. එය බැලීමට සැකසීම් › පර්යේෂණාත්මක › පැති පැනලය හි පිළිගැනීමේ පෙරදසුන සක්‍රිය කර පිළිගැනීම පෙන්වන්න තට්ටු කරන්න. එය වැසූ විට ඔබ නැවත සිටි තැනට එයි.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">පණිවිඩ සකසනයේ පෙළ තෝරන්න</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">වඩා ස්ථාවර සේවාදායක සම්බන්ධතා</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode සේවාදායකයක සියලු ලිපින එකවර උත්සාහ කර මුලින්ම ප්‍රතිචාර දක්වන ලිපිනය භාවිත කරයි. ඒ නිසා නිවසින් පිටවූ විට VPN අක්‍රිය කර නැවත සක්‍රිය නොකරම යළි සම්බන්ධ වේ.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">නිවසේ ජාලයේ ක්‍රියා කළ ලිපිනය දැන් අනෙක් සෑම තැනකදීම මුලින් උත්සාහ නොකරයි.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">කෙටි විසන්ධි වීමකදී, දුරකථනයේ අගුල ඇරීමේදී හෝ ඉක්මන් සැකසීම් පහළට ඇදීමේදී දැන් බැනරයක් ක්ෂණිකව නොපෙනේ. නැවත සම්බන්ධ වෙමින් යන්න තත්පර කිහිපයකට පසුවත්, නොබැඳි යන්න තත්පර 12කට පමණ පසුවත් පෙනේ. දුරකථනයට ජාලයක් නැති නම් එය තත්පර 4කින් පෙනේ.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">කෙටි බිඳවැටීමකදී, ඔබේ %1$s අගුළු අරින විට හෝ ඉක්මන් සැකසීම් පහළට අදින විට තවදුරටත් බැනරයක් පෙන්වන්නේ නැත. තත්පර කිහිපයකින් “නැවත සම්බන්ධ වෙමින්” දිස්වන අතර, තත්පර 12 කින් පමණ—ඔබේ %1$s හි ජාලයක් නොමැති විට තත්පර 4 කින්—“නොබැඳි” දිස්වේ.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale සමඟ යුගල කළ සේවාදායකයක සැසියක් විවෘත කර Wi-Fi අක්‍රිය කර දිගටම වැඩ කරන්න</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">සේවාදායකයේ යතුරුවලින් ඇමතුම්</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">සේවාදායක හඬ දැන් ස්විචයක් නැතිව සැමට සක්‍රියයි. ඇමතුම්වලට ඔබේ OpenCode සේවාදායකයේ යතුරු භාවිත කළ හැකි නිසා මේ දුරකථනයට වෙනම OpenAI යතුරක් අවශ්‍ය නැත.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">ස්වයංක්‍රීයව තෝරන්න සක්‍රිය විට, ඇමතුම් පළමුව ඔබ සිටින සේවාදායකයත්, ඊළඟට මේ දුරකථනයේ OpenAI යතුරත්, අවසානයේ සූදානම්ව ඇති වෙනත් සුරැකි සේවාදායකයකුත් භාවිත කරයි.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">මේ දුරකථනයේ සහ සේවාදායකයේ දෙකේම OpenAI යතුරක් තිබේ නම් දැන් ඇමතුම් සේවාදායකයේ යතුර භාවිත කරයි. ඔබේ යතුර දිගටම භාවිත කිරීමට හඬ සපයන්නා තුළ ඔබේ OpenAI ගිණුම විවෘත කර ඇමතුම් සඳහා භාවිත කරන්න තට්ටු කරන්න.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">සේවාදායක හඬ දැන් ස්විචයක් නොමැතිව සැමට සක්‍රියයි. ඇමතුම් සඳහා ඔබේ OpenCode සේවාදායකයේ යතුරු භාවිත කළ හැකි බැවින්, මෙම %1$s සඳහා වෙනම OpenAI යතුරක් අවශ්‍ය නොවේ.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">“ස්වයංක්‍රීයව තෝරන්න” සක්‍රිය විට, ඇමතුම් පළමුව ඔබ සිටින සේවාදායකයද, පසුව මෙම %1$s හි ඇති ඔබේ OpenAI යතුරද, ඉන්පසු සූදානම්ව ඇති වෙනත් සුරැකි සේවාදායකයක්ද භාවිත කරයි.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">මෙම %1$s හි සහ ඔබේ සේවාදායකයේ දෙකෙහිම OpenAI යතුරක් තිබේ නම්, දැන් ඇමතුම් සේවාදායකයේ යතුර භාවිත කරයි. ඔබේ යතුර දිගටම භාවිත කිරීමට, හඬ සපයන්නා තුළ “ඔබේ OpenAI ගිණුම” විවෘත කර “ඇමතුම් සඳහා භාවිත කරන්න” තට්ටු කරන්න.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini යතුරක් ඇති සේවාදායකවල දැන් Gemini Live ද සපයන්නෙකු ලෙස ඇත.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">ඇමතුමක් ආරම්භ කළ නොහැකි නම් හේතුවත් එය නිවැරදි කරන බොත්තමත් පෙන්වයි.</string>
     <string name="settings_whatsnew_entry_server_voice_example">සැකසීම් › හඬ විවෘත කර හඬ සපයන්නා තට්ටු කරන්න</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">පසුබිම් කාර්යයන් තුළ ස්ක්‍රිප්ට්</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">නියෝජිතයා පසුබිමට යවන ස්ක්‍රිප්ට් උප නියෝජිතයින් හා ෂෙල් අසල පෙන්වයි. උප නියෝජිතයෙකුගේ රූප, වීඩියෝ හෝ ස්ක්‍රිප්ට් තවමත් ක්‍රියාත්මක නම් එය ලැයිස්තුවේ රැඳේ. දෙවර්ගයම ලැයිස්තුවෙන් නවත්වන්න පුළුවන්.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">නව යුගල කිරීමේ තිර</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">නව දුරකථනයක් සැකසීම දැන් “ඔබේ පරිගණකය සමඟ යුගල කරන්න” සමඟ ආරම්භ වේ: ඩෙස්ක්ටොප් යෙදුම හෝ CLI සඳහා පියවර, ඉන්පසු කේතය පරිලෝකනය කිරීම, සබැඳිය ඇලවීම හෝ සේවාදායකය අතින් එක් කිරීම, සියල්ල ඔබේ ඇඟිල්ලට ප්‍රතිචාර දක්වන ක්ෂේත්‍රයක් මතයි.</string>
 </resources>

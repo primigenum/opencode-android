@@ -14,6 +14,7 @@ import ai.opencode.server.ServerID
 import android.content.Intent
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 import java.io.File
 import java.net.ConnectException
 import java.nio.file.Files
@@ -111,6 +112,16 @@ class ShareCredentialsFrameworkTests {
                 assertEquals(item.title, shortcut.shortLabel)
             }
         }
+    }
+
+    @Test
+    fun sessionShortcutsShowTheSessionsInitials() {
+        val session = SystemQuickAction(SystemQuickAction.Kind.OpenSession, "Recent", symbol = SFSymbol.BubbleLeft, serverKey = "server", sessionID = "ses_1")
+        val shortcut = session.shortcut(RuntimeEnvironment.getApplication(), 0)
+        assertEquals(IconCompat.TYPE_ADAPTIVE_BITMAP, shortcut.icon.type)
+        assertEquals("SR", ShareSuggestion.initials("Session rendering lab"))
+        assertEquals("F", ShareSuggestion.initials("#429 fix"))
+        assertEquals("OC", ShareSuggestion.initials(""))
     }
 
     @Test

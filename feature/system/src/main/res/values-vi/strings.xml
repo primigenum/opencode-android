@@ -3,9 +3,6 @@
     <string name="system_new_session">Phiên mới</string>
     <string name="system_start_call">Bắt đầu cuộc gọi</string>
     <string name="system_open_session">Mở phiên</string>
-    <string name="widget_start_call_description">Bắt đầu cuộc gọi thoại trong phiên bạn chọn hoặc phiên bạn xem gần nhất.</string>
-    <string name="widget_open_session_description">Mở phiên bạn chọn.</string>
-    <string name="widget_new_session_description">Mở phiên OpenCode mới.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Đã chọn</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">Gần đây</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Chọn phiên</string>
 </resources>

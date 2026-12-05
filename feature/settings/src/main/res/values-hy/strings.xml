@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Թելադրում</string>
     <string name="settings_sessions_dictation_server_header">Թելադրման սերվեր</string>
     <string name="settings_sessions_dictation_server_hint">Թողեք դատարկ՝ համակարգի խոսքի ճանաչիչն օգտագործելու համար։</string>
+    <string name="settings_sessions_transcript_header">Սղագրություն</string>
+    <string name="settings_sessions_verbosity">Մանրամասնություն</string>
+    <string name="settings_sessions_verbosity_low">Ցածր</string>
+    <string name="settings_sessions_verbosity_medium">Միջին</string>
+    <string name="settings_sessions_verbosity_high">Բարձր</string>
+    <string name="settings_sessions_verbosity_low_summary">Գործիքների կանչերը ծալվում են մեկ տողում։</string>
+    <string name="settings_sessions_verbosity_medium_summary">Գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
+    <string name="settings_sessions_verbosity_high_summary">Ցույց են տրվում նաև Shell հրամանների, խմբագրումների և մտքերի մանրամասները։</string>
+    <string name="settings_sessions_show_thinking">Ցույց տալ մտածումը</string>
     <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
     <string name="settings_sessions_default_agent">Լռելյայն գործակալ</string>
+    <string name="settings_sessions_list_header">Նիստերի ցուցակ</string>
+    <string name="settings_sessions_group_by">Խմբավորել ըստ</string>
+    <string name="settings_sessions_open_sessions">Բաց նիստեր</string>
+    <string name="settings_sessions_open_sessions_footer">«Բաց նիստեր»-ը ձեր բացած նիստերը պահում է ցուցակի վերևում, մինչև դրանք փակեք։</string>
+    <string name="settings_sessions_servers_header">Որտեղից ցույց տալ նիստերը</string>
+    <string name="settings_sessions_servers_footer">Նիստերի ցուցակում երևում են նաև ձեր մյուս սերվերների նիստերը։ Որևէ մեկը բացելիս կանցնեք դրա սերվերին։</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Ցույց տալ բոլոր %1$d սերվերը</item>
+        <item quantity="other">Ցույց տալ բոլոր %1$d սերվերները</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Ախտորոշում</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ձեր OpenAI հաշիվը</string>
     <string name="settings_voice_account_place">Այս հեռախոսում</string>
+    <string name="settings_voice_account_place_tablet">Այս պլանշետում</string>
     <string name="settings_voice_account_key_footer">Զանգերն օգտագործում են ձեր OpenAI հաշիվը՝ սերվերի փոխարեն։</string>
     <string name="settings_voice_account_use_for_calls">Օգտագործել զանգերի համար</string>
 

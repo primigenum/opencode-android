@@ -47,6 +47,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Piespraustās</string>
     <string name="drawer_section_recents">Nesen lietotie</string>
+    <string name="drawer_section_open">Atvērtās</string>
+    <string name="drawer_section_today">Šodien</string>
+    <string name="drawer_section_older">Vecākas</string>
+    <string name="drawer_show_all">Rādīt visas</string>
+    <string name="drawer_all_projects">Visi projekti</string>
+    <string name="drawer_new_session_in_project">Jauna sesija projektā %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="zero">%1$d sesiju</item>
         <item quantity="one">%1$d sesija</item>
@@ -85,6 +91,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Atvērt sesijas</string>
+    <string name="drawer_button_hide_sidebar_description">Slēpt sānjoslu</string>
+    <string name="drawer_button_show_sidebar_description">Rādīt sānjoslu</string>
     <string name="drawer_button_attention_state">Sesijai vajadzīga tava ievade</string>
     <string name="drawer_button_unread_state">Nelasītas sesijas</string>
 

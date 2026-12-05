@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Собитшуда</string>
     <string name="drawer_section_recents">Охиринҳо</string>
+    <string name="drawer_section_open">Кушода</string>
+    <string name="drawer_section_today">Имрӯз</string>
+    <string name="drawer_section_older">Пешина</string>
+    <string name="drawer_show_all">Ҳамаро нишон диҳед</string>
+    <string name="drawer_all_projects">Ҳамаи лоиҳаҳо</string>
+    <string name="drawer_new_session_in_project">Сеанси нав дар %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d сессия</item>
         <item quantity="other">%1$d сессия</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Сессияҳоро кушоед</string>
+    <string name="drawer_button_hide_sidebar_description">Менюи паҳлуиро пинҳон кунед</string>
+    <string name="drawer_button_show_sidebar_description">Менюи паҳлуиро нишон диҳед</string>
     <string name="drawer_button_attention_state">Сессия ба посухи шумо ниёз дорад</string>
     <string name="drawer_button_unread_state">Сессияҳои нохонда</string>
 

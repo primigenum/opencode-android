@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">የተሰኩ</string>
     <string name="drawer_section_recents">የቅርብ ጊዜ</string>
+    <string name="drawer_section_open">ክፍት</string>
+    <string name="drawer_section_today">ዛሬ</string>
+    <string name="drawer_section_older">የቆየ</string>
+    <string name="drawer_show_all">ሁሉንም አሳይ</string>
+    <string name="drawer_all_projects">ሁሉም ፕሮጀክቶች</string>
+    <string name="drawer_new_session_in_project">በ%1$s ውስጥ አዲስ ክፍለ ጊዜ</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d ክፍለ ጊዜ</item>
         <item quantity="other">%1$d ክፍለ ጊዜዎች</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">ክፍለ ጊዜዎችን ክፈት</string>
+    <string name="drawer_button_hide_sidebar_description">የጎን አሞሌውን ደብቅ</string>
+    <string name="drawer_button_show_sidebar_description">የጎን አሞሌውን አሳይ</string>
     <string name="drawer_button_attention_state">አንድ ክፍለ ጊዜ የእርስዎን ግቤት ይፈልጋል</string>
     <string name="drawer_button_unread_state">ያልተነበቡ ክፍለ ጊዜዎች</string>
 

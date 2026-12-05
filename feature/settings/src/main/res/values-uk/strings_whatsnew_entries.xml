@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Сполучення звідусіль</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Запустіть opencode pair --remote на комп’ютері, щоб підключатися з будь-якої мережі без спільного Wi-Fi чи Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Відскануйте показаний код або вставте виведене посилання.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Запустіть opencode pair --remote, а потім додайте сервер на телефоні</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Запустіть opencode pair --remote, а потім додайте сервер на свій %1$s</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Коли сесії були активні</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Перемикання серверів</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Назва поточного сервера — у заголовку бічної панелі. Торкніться її, щоб перейти на інший сервер або додати новий.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">У налаштуваннях підключення показано пульсуючим індикатором, а поруч із назвою сервера — час відгуку.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Перейменуйте сервер — ця назва діятиме лише на цьому телефоні.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Перейменуйте сервер; цю назву використовує лише цей %1$s.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Відкрийте бічну панель, торкніться назви сервера й додайте інший комп’ютер</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Виберіть голосовий сервер</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">У розділі «Налаштування › Голос › Голосовий провайдер» виберіть збережений сервер для дзвінків або власний обліковий запис OpenAI на цьому телефоні.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">У розділі «Налаштування › Голос › Голосовий провайдер» виберіть, через який збережений сервер ітимуть дзвінки, або власний обліковий запис OpenAI, доданий на цей %1$s.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Жива куля поверх усіх екранів</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Перша сесія вже готова</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Після сполучення з першим комп’ютером тепер відкривається нова сесія в його останньому проєкті з кількома прикладами запитань. Один дотик підтверджує підключення. Після нового встановлення розділ «Що нового» вже позначено прочитаним.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Перегляд привітання</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Нове привітання під час першого запуску показує, як OpenCode працює на ноутбуці під керуванням телефона, а потім пропонує сполучення за один крок. Увімкніть «Перегляд привітання» в Налаштування › Експериментальні › Бічна панель і натисніть «Показати привітання». Закрийте його, щоб повернутися.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Виділення тексту в редакторі</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Стабільніше підключення до сервера</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode одночасно перевіряє всі адреси сервера й використовує ту, що відповість першою. Тож після виходу з дому підключення відновлюється без перезапуску VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Адреса, що працювала в домашній мережі, більше не перевіряється першою в усіх інших мережах.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Короткий обрив зв’язку, розблокування телефона чи відкриття швидких налаштувань більше не спричиняють блимання банера. «Повторне підключення» з’являється за кілька секунд, а «Не в мережі» — приблизно за 12, або за 4, якщо телефон не має мережі.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Банер більше не блимає через короткий обрив зв’язку, коли ви розблоковуєте %1$s або відкриваєте Швидкі налаштування. «Повторне підключення» з’являється за кілька секунд, а «Не в мережі» — приблизно за 12 або за 4, коли %1$s без мережі.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Відкрийте сесію на сервері, сполученому через Tailscale, вимкніть Wi-Fi і працюйте далі</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Дзвінки з ключами сервера</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Голос через сервер тепер увімкнено для всіх, без перемикача. Дзвінки можуть використовувати ключі вашого сервера OpenCode, тож цьому телефону не потрібен власний ключ OpenAI.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Якщо ввімкнено «Вибирати автоматично», для дзвінків спочатку використовується поточний сервер, потім — ключ OpenAI на цьому телефоні, а далі — інший готовий до роботи збережений сервер.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Якщо ключ OpenAI є і на телефоні, і на сервері, дзвінки тепер використовують ключ сервера. Щоб і далі використовувати ключ телефона, відкрийте «Ваш обліковий запис OpenAI» у розділі «Голосовий провайдер» і натисніть «Використовувати для дзвінків».</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Голос через сервер тепер увімкнено для всіх, без перемикача. Дзвінки можуть використовувати ключі вашого сервера OpenCode, тож цей %1$s не потребує власного ключа OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Коли ввімкнено «Вибирати автоматично», дзвінки використовують поточний сервер, потім ваш ключ OpenAI, доданий на цей %1$s, а потім інший готовий збережений сервер.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Якщо і цей %1$s, і ваш сервер мають ключ OpenAI, дзвінки тепер використовують ключ сервера. Щоб і далі використовувати свій, відкрийте «Ваш обліковий запис OpenAI» у розділі «Голосовий провайдер» і натисніть «Використовувати для дзвінків».</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live тепер теж доступний як провайдер на серверах із ключем Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Якщо дзвінок не вдається почати, ви побачите причину й кнопку для її усунення.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Відкрийте «Налаштування › Голос» і натисніть «Голосовий провайдер»</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скрипти у фоновій роботі</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скрипти, які агент переводить у фоновий режим, показуються поруч із субагентами й командами. Субагент залишається у списку, поки триває робота з його зображеннями, відео чи скриптами. І скрипт, і субагента можна зупинити зі списку.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Нові екрани сполучення</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Налаштування нового телефона тепер починається з екрана «Сполучити з комп’ютером»: кроки для десктопного застосунку або CLI, а далі відскануйте код, вставте посилання або додайте сервер вручну — на тлі поля, що відгукується на дотик.</string>
 </resources>

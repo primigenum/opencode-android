@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">leita eftir %1$s</string>
     <string name="transcript_tool_search_quoted">leita eftir “%1$s”</string>
     <string name="transcript_tool_group_updates">Dagføringar</string>
+    <string name="transcript_thought">Hugsan</string>
+    <string name="transcript_thinking">At hugsa</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d hugsan</item>
+        <item quantity="other">%1$d hugsanir</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">Brúkti %1$d tól</item>
         <item quantity="other">Brúkti %1$d tól</item>

@@ -159,44 +159,33 @@
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
         </service>
 
-        <!-- Home-screen widgets (iOS controls on the Lock Screen and Home Screen). -->
+        <!-- Home-screen widgets. -->
         <receiver
-            android:name=".widgets.StartCallWidgetReceiver"
+            android:name=".widgets.home.AskWidgetReceiver"
             android:exported="true"
-            android:label="@string/system_start_call">
+            android:label="@string/system_ask_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_start_call" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_home_ask" />
         </receiver>
         <receiver
-            android:name=".widgets.OpenSessionWidgetReceiver"
+            android:name=".widgets.home.NeedsYouWidgetReceiver"
             android:exported="true"
-            android:label="@string/system_open_session">
+            android:label="@string/system_home_widget_needs_you_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_open_session" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_home_needs_you" />
         </receiver>
         <receiver
-            android:name=".widgets.NewSessionWidgetReceiver"
+            android:name=".widgets.home.SessionsWidgetReceiver"
             android:exported="true"
-            android:label="@string/system_new_session">
+            android:label="@string/system_home_widget_sessions_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_new_session" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_home_sessions" />
         </receiver>
-        <!-- Choose Session (iOS SessionControlConfiguration). -->
-        <activity
-            android:name=".widgets.SessionWidgetConfigurationActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:taskAffinity=""
-            android:theme="@style/Theme.OpenCode.SystemDialog">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
     </application>
 </manifest>

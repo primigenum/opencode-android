@@ -3,9 +3,6 @@
     <string name="system_new_session">ལཱ་ཡུན་གསརཔ།</string>
     <string name="system_start_call">བོད་བརྡ་འགོ་བཙུགས།</string>
     <string name="system_open_session">ལཱ་ཡུན་ཁ་ཕྱེ།</string>
-    <string name="widget_start_call_description">ཁྱོད་ཀྱིས་གདམ་མི་ཡང་ན་མཇུག་ལུ་བལྟ་མི་ལཱ་ཡུན་ནང་སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགསཔ་ཨིན།</string>
-    <string name="widget_open_session_description">ཁྱོད་ཀྱིས་གདམ་མི་ལཱ་ཡུན་ཁ་ཕྱེཝ་ཨིན།</string>
-    <string name="widget_new_session_description">OpenCode ལཱ་ཡུན་གསརཔ་ཁ་ཕྱེཝ་ཨིན།</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">སེལ་འཐུ་འབད་ཡོདཔ།</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">འཕྲལ་གྱི།</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">ལཱ་ཡུན་གདམ་ཁ་རྐྱབས།</string>
 </resources>

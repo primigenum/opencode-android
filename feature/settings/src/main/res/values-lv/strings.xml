@@ -66,9 +66,29 @@
     <string name="settings_sessions_dictation">Diktēšana</string>
     <string name="settings_sessions_dictation_server_header">Diktēšanas serveris</string>
     <string name="settings_sessions_dictation_server_hint">Atstājiet tukšu, lai izmantotu sistēmas runas atpazītāju.</string>
+    <string name="settings_sessions_transcript_header">Sarunas pieraksts</string>
+    <string name="settings_sessions_verbosity">Detalizācija</string>
+    <string name="settings_sessions_verbosity_low">Zema</string>
+    <string name="settings_sessions_verbosity_medium">Vidēja</string>
+    <string name="settings_sessions_verbosity_high">Augsta</string>
+    <string name="settings_sessions_verbosity_low_summary">Instrumentu izsaukumi sakļaujas vienā rindā.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Katram instrumenta izsaukumam ir sava rinda.</string>
+    <string name="settings_sessions_verbosity_high_summary">Rāda arī čaulas komandu, labojumu un domu detaļas.</string>
+    <string name="settings_sessions_show_thinking">Rādīt domāšanu</string>
     <string name="settings_sessions_new_sessions_header">Jaunas sesijas</string>
     <string name="settings_sessions_server_default">Servera noklusējums</string>
     <string name="settings_sessions_default_agent">Noklusējuma aģents</string>
+    <string name="settings_sessions_list_header">Sesiju saraksts</string>
+    <string name="settings_sessions_group_by">Grupēt pēc</string>
+    <string name="settings_sessions_open_sessions">Atvērtās sesijas</string>
+    <string name="settings_sessions_open_sessions_footer">“Atvērtās sesijas” patur sesijas, kuras atver, saraksta augšpusē, līdz tās aizver.</string>
+    <string name="settings_sessions_servers_header">Rādīt sesijas no</string>
+    <string name="settings_sessions_servers_footer">Sesiju sarakstā redzamas arī sesijas no citiem taviem serveriem. Atverot kādu no tām, pārslēgsies uz attiecīgo serveri.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="zero">Rādīt visus %1$d serverus</item>
+        <item quantity="one">Rādīt visus %1$d serveri</item>
+        <item quantity="other">Rādīt visus %1$d serverus</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -140,6 +160,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tavs OpenAI konts</string>
     <string name="settings_voice_account_place">Šajā tālrunī</string>
+    <string name="settings_voice_account_place_tablet">Šajā planšetdatorā</string>
     <string name="settings_voice_account_key_footer">Zvaniem izmanto tavu OpenAI kontu, nevis serveri.</string>
     <string name="settings_voice_account_use_for_calls">Izmantot zvaniem</string>
 

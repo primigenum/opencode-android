@@ -187,8 +187,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Uploader, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Tilføjet: %1$s</string>
-    <string name="composer_diff_removed_description">Fjernet: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Kunne ikke afvise forespørgslen</string>
     <string name="composer_request_answer_failed">Kunne ikke sende svaret</string>

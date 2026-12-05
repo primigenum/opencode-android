@@ -3,9 +3,6 @@
     <string name="system_new_session">Nieuwe sessie</string>
     <string name="system_start_call">Oproep starten</string>
     <string name="system_open_session">Sessie openen</string>
-    <string name="widget_start_call_description">Start een spraakoproep in een sessie die je kiest, of de laatst bekeken sessie.</string>
-    <string name="widget_open_session_description">Opent een sessie die je kiest.</string>
-    <string name="widget_new_session_description">Opent een nieuwe OpenCode-sessie.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Geselecteerd</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Recent</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Sessie kiezen</string>
 </resources>

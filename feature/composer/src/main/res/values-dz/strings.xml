@@ -184,8 +184,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">སྐྱེལ་བཙུགས་འབད་དོ་, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">ཁ་སྐོང་བརྐྱབ་: %1$s</string>
-    <string name="composer_diff_removed_description">བཏོན་གཏང་ཡོདཔ་: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ཞུ་བ་ཁུངས་མེད་བརྩི་མ་ཚུགས།</string>
     <string name="composer_request_answer_failed">ལན་གཏང་མ་ཚུགས།</string>

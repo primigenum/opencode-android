@@ -3,9 +3,6 @@
     <string name="system_new_session">Nova sessão</string>
     <string name="system_start_call">Iniciar chamada</string>
     <string name="system_open_session">Abrir sessão</string>
-    <string name="widget_start_call_description">Inicia uma chamada de voz na sessão que você escolher ou na última que você visualizou.</string>
-    <string name="widget_open_session_description">Abre a sessão que você escolher.</string>
-    <string name="widget_new_session_description">Abre uma nova sessão do OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Selecionada</string>
@@ -210,5 +207,4 @@
     <string name="system_share_recents_header">Recentes</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Escolher sessão</string>
 </resources>

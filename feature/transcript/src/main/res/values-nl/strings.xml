@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">zoeken naar %1$s</string>
     <string name="transcript_tool_search_quoted">zoeken naar “%1$s”</string>
     <string name="transcript_tool_group_updates">Updates</string>
+    <string name="transcript_thought">Gedachte</string>
+    <string name="transcript_thinking">Denken</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d gedachte</item>
+        <item quantity="other">%1$d gedachten</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">%1$d hulpmiddel gebruikt</item>
         <item quantity="other">%1$d hulpmiddelen gebruikt</item>

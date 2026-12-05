@@ -30,7 +30,6 @@ import ai.opencode.feature.session.dictationPhase
 import ai.opencode.feature.session.dictationPress
 import ai.opencode.feature.session.unstartedUploadIDs
 import ai.opencode.feature.settings.SettingsFeature
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.feature.system.liveactivity.DictationActivityAttributes
 import ai.opencode.feature.system.liveactivity.DictationLiveActivity
 import ai.opencode.feature.system.liveactivity.DictationLiveActivityClient
@@ -48,7 +47,6 @@ import java.util.UUID
 
 private object SessionDetailSlot
 private object SettingsSlot
-private object WelcomeSlot
 private object SubagentStackSlot
 
 internal fun HomeFeature.builtBody(): Reducer<State, Action> {
@@ -88,15 +86,7 @@ internal fun HomeFeature.builtBody(): Reducer<State, Action> {
 private fun HomeFeature.fullBody(): Reducer<State, Action> =
     ifLet<State, Action, SettingsFeature.State, SettingsFeature.Action>(
         id = SettingsSlot,
-        parent = ifLet<State, Action, WelcomeFeature.State, WelcomeFeature.Action>(
-            id = WelcomeSlot,
-            parent = homeReducers(),
-            state = { it.welcome },
-            setState = { s: State, c: WelcomeFeature.State? -> s.copy(welcome = c) },
-            action = { (it as? Action.Welcome)?.action },
-            embed = Action::Welcome,
-            child = WelcomeFeature(),
-        ),
+        parent = homeReducers(),
         state = { it.settings },
         setState = { s: State, c: SettingsFeature.State? -> s.copy(settings = c) },
         action = { (it as? Action.SettingsScreen)?.action },
@@ -423,6 +413,11 @@ private fun Reducer<State, Action>.homeChildrenObservers(feature: HomeFeature): 
         // Shortcuts, launcher actions and search offer what the drawer does.
         .onChange({ it.systemPublication }) { _, _, state ->
             feature.publishToSystem(state)
+            Reduced(state)
+        }
+        // The home-screen widgets show the drawer's sessions and their status.
+        .onChange({ it.widgetPublication }) { _, publication, state ->
+            if (publication != null) feature.publishToWidgets(publication, state.server)
             Reduced(state)
         }
         // Whoever moves a live call (the drawer, New Session, a draft's project) only edits its

@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Закачени</string>
     <string name="drawer_section_recents">Последни</string>
+    <string name="drawer_section_open">Отворени</string>
+    <string name="drawer_section_today">Днес</string>
+    <string name="drawer_section_older">По-стари</string>
+    <string name="drawer_show_all">Покажи всички</string>
+    <string name="drawer_all_projects">Всички проекти</string>
+    <string name="drawer_new_session_in_project">Нова сесия в %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d сесия</item>
         <item quantity="other">%1$d сесии</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Отворете сесиите</string>
+    <string name="drawer_button_hide_sidebar_description">Скриване на страничната лента</string>
+    <string name="drawer_button_show_sidebar_description">Показване на страничната лента</string>
     <string name="drawer_button_attention_state">Сесия изисква вашия отговор</string>
     <string name="drawer_button_unread_state">Непрочетени сесии</string>
 

@@ -3,9 +3,6 @@
     <string name="system_new_session">Нова сесія</string>
     <string name="system_start_call">Почати дзвінок</string>
     <string name="system_open_session">Відкрити сесію</string>
-    <string name="widget_start_call_description">Починає голосовий дзвінок у вибраній або останній переглянутій сесії.</string>
-    <string name="widget_open_session_description">Відкриває вибрану сесію.</string>
-    <string name="widget_new_session_description">Відкриває нову сесію OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Вибрано</string>
@@ -223,5 +220,4 @@
     <string name="system_share_recents_header">Нещодавні</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Вибрати сесію</string>
 </resources>

@@ -9,12 +9,14 @@ import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.withinNodeLimit
 import ai.opencode.feature.transcript.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -113,7 +115,7 @@ fun RunErrorRow(
         }
     }
 
-    Box(
+    BoxWithConstraints(
         modifier
             .fillMaxWidth()
             // iOS `contextMenu`: the hold answers with the menu's tap.
@@ -124,6 +126,7 @@ fun RunErrorRow(
                 })
             },
     ) {
+        val lineFills = maxWidth < TranscriptMetrics.wideColumnWidth
         if (isAccessibilityTextSize()) {
             Column {
                 line(Modifier)
@@ -131,7 +134,7 @@ fun RunErrorRow(
             }
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                line(Modifier.weight(1f).alignByBaseline())
+                line(Modifier.weight(1f, fill = lineFills).alignByBaseline())
                 if (primary != null) RunErrorAction(primary, Modifier.alignByBaseline()) { perform(primary) }
             }
         }

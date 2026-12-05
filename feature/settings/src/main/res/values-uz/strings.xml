@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Ovozli kiritish</string>
     <string name="settings_sessions_dictation_server_header">Ovozli kiritish serveri</string>
     <string name="settings_sessions_dictation_server_hint">Tizimning nutqni tanish vositasidan foydalanish uchun bo‘sh qoldiring.</string>
+    <string name="settings_sessions_transcript_header">Suhbat matni</string>
+    <string name="settings_sessions_verbosity">Batafsillik</string>
+    <string name="settings_sessions_verbosity_low">Past</string>
+    <string name="settings_sessions_verbosity_medium">O‘rtacha</string>
+    <string name="settings_sessions_verbosity_high">Yuqori</string>
+    <string name="settings_sessions_verbosity_low_summary">Vosita chaqiruvlari bitta qatorga yig‘iladi.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buyruqlari, tahrirlar va fikrlarning tafsilotlari ham ko‘rsatiladi.</string>
+    <string name="settings_sessions_show_thinking">Fikrlashni ko‘rsatish</string>
     <string name="settings_sessions_new_sessions_header">Yangi sessiyalar</string>
     <string name="settings_sessions_server_default">Server standarti</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
+    <string name="settings_sessions_list_header">Sessiyalar ro‘yxati</string>
+    <string name="settings_sessions_group_by">Guruhlash</string>
+    <string name="settings_sessions_open_sessions">Ochiq sessiyalar</string>
+    <string name="settings_sessions_open_sessions_footer">“Ochiq sessiyalar” siz ochgan sessiyalarni yopmaguningizcha ro‘yxat yuqorisida saqlab turadi.</string>
+    <string name="settings_sessions_servers_header">Sessiyalar ko‘rsatiladigan serverlar</string>
+    <string name="settings_sessions_servers_footer">Sessiyalar ro‘yxatida boshqa serverlaringizdagi sessiyalar ham ko‘rsatiladi. Ulardan birini ochsangiz, uning serveriga o‘tiladi.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Barcha %1$d ta serverni ko‘rsatish</item>
+        <item quantity="other">Barcha %1$d ta serverni ko‘rsatish</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI hisobingiz</string>
     <string name="settings_voice_account_place">Bu telefonda</string>
+    <string name="settings_voice_account_place_tablet">Bu planshetda</string>
     <string name="settings_voice_account_key_footer">Qo‘ng‘iroqlar server o‘rniga OpenAI hisobingizdan foydalanadi.</string>
     <string name="settings_voice_account_use_for_calls">Qo‘ng‘iroqlar uchun ishlatish</string>
 

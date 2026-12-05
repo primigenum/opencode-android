@@ -3,9 +3,6 @@
     <string name="system_new_session">စက်ရှင်အသစ်</string>
     <string name="system_start_call">ခေါ်ဆိုမှု စတင်ပါ</string>
     <string name="system_open_session">စက်ရှင်ကို ဖွင့်ပါ</string>
-    <string name="widget_start_call_description">သင်ရွေးထားသော စက်ရှင် သို့မဟုတ် နောက်ဆုံးကြည့်ခဲ့သော စက်ရှင်တွင် အသံခေါ်ဆိုမှု စတင်ပါမည်။</string>
-    <string name="widget_open_session_description">သင်ရွေးထားသော စက်ရှင်ကို ဖွင့်ပါမည်။</string>
-    <string name="widget_new_session_description">OpenCode စက်ရှင်အသစ်ကို ဖွင့်ပါမည်။</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">ရွေးထားသည်</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">လတ်တလော</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">စက်ရှင်ကို ရွေးပါ</string>
 </resources>

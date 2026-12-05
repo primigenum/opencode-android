@@ -67,9 +67,30 @@
     <string name="settings_sessions_dictation">Narekovanje</string>
     <string name="settings_sessions_dictation_server_header">Strežnik za narekovanje</string>
     <string name="settings_sessions_dictation_server_hint">Pustite prazno za uporabo sistemskega razpoznavalnika govora.</string>
+    <string name="settings_sessions_transcript_header">Prepis</string>
+    <string name="settings_sessions_verbosity">Podrobnost</string>
+    <string name="settings_sessions_verbosity_low">Nizka</string>
+    <string name="settings_sessions_verbosity_medium">Srednja</string>
+    <string name="settings_sessions_verbosity_high">Visoka</string>
+    <string name="settings_sessions_verbosity_low_summary">Klici orodij se strnejo v eno vrstico.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Vsak klic orodja ima svojo vrstico.</string>
+    <string name="settings_sessions_verbosity_high_summary">Prikažejo se tudi podrobnosti ukazov lupine, urejanj in misli.</string>
+    <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
     <string name="settings_sessions_new_sessions_header">Nove seje</string>
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>
     <string name="settings_sessions_default_agent">Privzeti agent</string>
+    <string name="settings_sessions_list_header">Seznam sej</string>
+    <string name="settings_sessions_group_by">Združi po</string>
+    <string name="settings_sessions_open_sessions">Odprte seje</string>
+    <string name="settings_sessions_open_sessions_footer">Možnost Odprte seje obdrži seje, ki jih odprete, na vrhu seznama, dokler jih ne zaprete.</string>
+    <string name="settings_sessions_servers_header">Prikaži seje s strežnikov</string>
+    <string name="settings_sessions_servers_footer">Seznam sej prikazuje tudi seje z vaših drugih strežnikov. Če katero odprete, preklopite na njen strežnik.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Prikaži %1$d strežnik</item>
+        <item quantity="two">Prikaži vse strežnike (%1$d)</item>
+        <item quantity="few">Prikaži vse %1$d strežnike</item>
+        <item quantity="other">Prikaži vseh %1$d strežnikov</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -142,6 +163,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Vaš račun OpenAI</string>
     <string name="settings_voice_account_place">Na tem telefonu</string>
+    <string name="settings_voice_account_place_tablet">Na tej tablici</string>
     <string name="settings_voice_account_key_footer">Klici uporabljajo vaš račun OpenAI namesto strežnika.</string>
     <string name="settings_voice_account_use_for_calls">Uporabi za klice</string>
 

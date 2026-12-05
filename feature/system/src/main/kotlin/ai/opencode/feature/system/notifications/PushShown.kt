@@ -156,22 +156,28 @@ data class PushShown(
         }
 
         /** How many lines [text] takes when wrapped at spaces to [columns] monospaced characters. */
-        private fun wrappedLines(text: String, columns: Int): Int {
-            var lines = 0
+        private fun wrappedLines(text: String, columns: Int): Int = wrapped(text, columns).size
+
+        /** [text] wrapped at spaces to [columns] monospaced characters, a longer word broken at the line's end. */
+        internal fun wrapped(text: String, columns: Int): List<String> {
+            val lines = mutableListOf<String>()
             for (line in text.split('\n')) {
-                lines += 1
-                var used = 0
+                var current = ""
                 for (word in line.split(' ')) {
-                    val needed = if (used == 0) word.length else used + 1 + word.length
-                    if (needed <= columns) {
-                        used = needed
+                    val joined = if (current.isEmpty()) word else "$current $word"
+                    if (joined.length <= columns) {
+                        current = joined
                         continue
                     }
-                    if (used > 0) lines += 1
-                    val extra = (word.length - 1).coerceAtLeast(0) / columns
-                    lines += extra
-                    used = word.length - extra * columns
+                    if (current.isNotEmpty()) lines += current
+                    var rest = word
+                    while (rest.length > columns) {
+                        lines += rest.take(columns)
+                        rest = rest.drop(columns)
+                    }
+                    current = rest
                 }
+                lines += current
             }
             return lines
         }

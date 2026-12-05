@@ -3,9 +3,6 @@
     <string name="system_new_session">Նոր նիստ</string>
     <string name="system_start_call">Սկսել զանգ</string>
     <string name="system_open_session">Բացել նիստը</string>
-    <string name="widget_start_call_description">Սկսում է ձայնային զանգ ձեր ընտրած կամ վերջին դիտած նիստում։</string>
-    <string name="widget_open_session_description">Բացում է ձեր ընտրած նիստը։</string>
-    <string name="widget_new_session_description">Բացում է նոր OpenCode նիստ։</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Ընտրված է</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Վերջինները</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Ընտրեք նիստ</string>
 </resources>

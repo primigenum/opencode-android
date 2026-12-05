@@ -21,6 +21,7 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.composer.AttachmentMenuAnchors
 import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompletePanel
+import ai.opencode.feature.composer.ComposerAutocompleteTunables
 import ai.opencode.feature.composer.ComposerAutocompleteState
 import ai.opencode.feature.composer.ComposerAutocompleteTextBridge
 import ai.opencode.feature.composer.ComposerFileSource
@@ -115,6 +116,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -161,6 +163,8 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.min
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -230,6 +234,8 @@ class SessionComposerHost {
     internal var modelPanels: SessionModelPanels? by mutableStateOf(null)
     /** Composer Autocomplete's suggestions are open (iOS `autocompleteController.isOpen`), set by the composer. */
     internal var autocompleteCovers by mutableStateOf(false)
+    /** The pill row gave way to the header in a short window; the background-work capsule goes with it. */
+    internal var pillsGiveWay by mutableStateOf(false)
     /**
      * iOS `floatingCallCovers`: the Living Orb's card or sheet covers the composer, set by
      * `SessionFloatingCallCoverage`. The composer and its pills hide under it.
@@ -1026,36 +1032,53 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
         // A draft's recent projects stand above the composer as an overlay, so folding them, or
         // their leaving on the first send, never changes the transcript's insets.
         DraftProjectsOverlay(Modifier.align(Alignment.TopCenter))
+        // In a short window (landscape with the keys up) the pill row gives way rather than stand over the header.
+        val density = LocalDensity.current
+        val statusBar = WindowInsets.statusBarsIgnoringVisibility
+        var belowPillsTop by remember { mutableFloatStateOf(Float.NaN) }
+        var pillRowHeight by remember { mutableIntStateOf(0) }
+        val pillsFit by remember(host, density, statusBar) {
+            derivedStateOf {
+                val headerBottom = statusBar.getTop(density) + host.headerHeight * density.density
+                belowPillsTop.isNaN() || belowPillsTop - pillGap * density.density - pillRowHeight >= headerBottom
+            }
+        }
+        SideEffect { host.pillsGiveWay = !pillsFit }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(pillGap.dp)) {
             // The pill row joining or leaving moves the composer's top, and the transcript riding
             // it, on the row's own curve.
             AnimatedVisibility(
-                visible = s.hasBackgroundWork || s.queuedMessages.isNotEmpty(),
+                visible = (s.hasBackgroundWork || s.queuedMessages.isNotEmpty()) && pillsFit,
                 enter = expandVertically(composerColumnAnimation(opening = true, IntSize.VisibilityThreshold), Alignment.Bottom, clip = false),
                 exit = shrinkVertically(composerColumnAnimation(opening = false, IntSize.VisibilityThreshold), Alignment.Bottom, clip = false),
             ) {
-                HiddenUnderComposerPanel(host.composerPanelCovers) { ComposerPills() }
+                HiddenUnderComposerPanel(host.composerPanelCovers, Modifier.onSizeChanged { pillRowHeight = it.height }) { ComposerPills() }
             }
-            OpenCodeNoticePresence(s.settledRequestLoadError) { error ->
-                HiddenUnderComposerPanel(host.composerPanelCovers) {
-                    OpenCodeNotice(
-                        title = stringResource(R.string.session_requests_load_failed_title),
-                        detail = error,
-                        action = stringResource(CoreR.string.common_retry),
-                        onClick = { store.send(Action.refreshRequestsTapped) },
-                        modifier = Modifier.semantics { testTag = "request-load-error" },
-                    )
+            Column(
+                Modifier.onGloballyPositioned { belowPillsTop = it.boundsInWindow().top },
+                verticalArrangement = Arrangement.spacedBy(pillGap.dp),
+            ) {
+                OpenCodeNoticePresence(s.settledRequestLoadError) { error ->
+                    HiddenUnderComposerPanel(host.composerPanelCovers) {
+                        OpenCodeNotice(
+                            title = stringResource(R.string.session_requests_load_failed_title),
+                            detail = error,
+                            action = stringResource(CoreR.string.common_retry),
+                            onClick = { store.send(Action.refreshRequestsTapped) },
+                            modifier = Modifier.semantics { testTag = "request-load-error" },
+                        )
+                    }
                 }
-            }
-            ServerConnection()
-            // iOS `callRows`: none while a docked request's panel holds the composer's surface.
-            VoiceCallRowsCard(
-                store = callStore,
-                hidden = docksRequest,
-                reduceMotion = reducedMotion,
-            )
-            Box {
-                ComposerCapsule()
+                ServerConnection()
+                // iOS `callRows`: none while a docked request's panel holds the composer's surface.
+                VoiceCallRowsCard(
+                    store = callStore,
+                    hidden = docksRequest,
+                    reduceMotion = reducedMotion,
+                )
+                Box {
+                    ComposerCapsule()
+                }
             }
         }
     }
@@ -1295,7 +1318,27 @@ private fun SessionComposerEnv.ComposerCapsule() {
     ) {
         // iOS `composerSurfacePanel`: the request's panel, else the suggestions, on the surface.
         val autocompleteHeight = rememberAutocompletePanelHeight(autocomplete)
-        val autocompleteExtent = { if (showsAutocomplete) autocompleteHeight.value else 0f }
+        // Whole rows up to the header's bottom, else the status bar's, else the window's top.
+        val density = LocalDensity.current
+        val statusBar = WindowInsets.statusBarsIgnoringVisibility
+        val autocompleteShown = {
+            val belowWindowTop = host.surfaceTopInWindow / density.density
+            val belowStatusBar = belowWindowTop - statusBar.getTop(density) / density.density
+            val rowHeight = ComposerAutocompleteTunables.rowHeight.toFloat()
+            val padding = ComposerAutocompleteTunables.padding.toFloat()
+            val belowHeader = belowStatusBar - host.headerHeight
+            var room = belowWindowTop
+            if (belowStatusBar >= rowHeight + padding) {
+                room = belowStatusBar
+            }
+            if (belowHeader >= rowHeight + padding) {
+                room = belowHeader
+            }
+            val rows = floor((room - padding) / rowHeight)
+            val fit = if (rows >= 1f) rows * rowHeight + padding else 0f
+            if (room.isNaN()) autocompleteHeight.value else min(autocompleteHeight.value, fit)
+        }
+        val autocompleteExtent = { if (showsAutocomplete) autocompleteShown() else 0f }
         ComposerSurface(
             panel = when {
                 showsRequestPanel || docksRequest -> {
@@ -1305,7 +1348,7 @@ private fun SessionComposerEnv.ComposerCapsule() {
                     {
                         ComposerAutocompletePanel(
                             state = autocomplete,
-                            height = { autocompleteHeight.value },
+                            height = autocompleteShown,
                             onSelectRow = { store.send(Action.Autocomplete(ComposerAutocompleteAction.RowChosen(it))) },
                         )
                     }

@@ -3,9 +3,6 @@
     <string name="system_new_session">नयाँ सत्र</string>
     <string name="system_start_call">कल सुरु गर्नुहोस्</string>
     <string name="system_open_session">सत्र खोल्नुहोस्</string>
-    <string name="widget_start_call_description">तपाईंले छानेको वा पछिल्लो पटक हेरेको सत्रमा आवाज कल सुरु गर्छ।</string>
-    <string name="widget_open_session_description">तपाईंले छानेको सत्र खोल्छ।</string>
-    <string name="widget_new_session_description">नयाँ OpenCode सत्र खोल्छ।</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">चयन गरिएको</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">भर्खरका</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">सत्र छान्नुहोस्</string>
 </resources>

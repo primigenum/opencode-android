@@ -190,8 +190,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Отпремање, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Додато: %1$s</string>
-    <string name="composer_diff_removed_description">Уклоњено: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Није могуће одбацити захтев</string>
     <string name="composer_request_answer_failed">Није могуће послати одговор</string>

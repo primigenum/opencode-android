@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Đã ghim</string>
     <string name="drawer_section_recents">Gần đây</string>
+    <string name="drawer_section_open">Đang mở</string>
+    <string name="drawer_section_today">Hôm nay</string>
+    <string name="drawer_section_older">Cũ hơn</string>
+    <string name="drawer_show_all">Hiển thị tất cả</string>
+    <string name="drawer_all_projects">Tất cả dự án</string>
+    <string name="drawer_new_session_in_project">Phiên mới trong %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">%1$d phiên</item>
     </plurals>
@@ -77,6 +83,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Mở danh sách phiên</string>
+    <string name="drawer_button_hide_sidebar_description">Ẩn thanh bên</string>
+    <string name="drawer_button_show_sidebar_description">Hiện thanh bên</string>
     <string name="drawer_button_attention_state">Có phiên cần bạn phản hồi</string>
     <string name="drawer_button_unread_state">Có phiên chưa đọc</string>
 

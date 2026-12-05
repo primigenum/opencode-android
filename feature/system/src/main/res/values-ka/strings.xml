@@ -3,9 +3,6 @@
     <string name="system_new_session">ახალი სესია</string>
     <string name="system_start_call">ზარის დაწყება</string>
     <string name="system_open_session">სესიის გახსნა</string>
-    <string name="widget_start_call_description">იწყებს ხმოვან ზარს არჩეულ ან ბოლოს ნანახ სესიაში.</string>
-    <string name="widget_open_session_description">ხსნის არჩეულ სესიას.</string>
-    <string name="widget_new_session_description">ხსნის OpenCode-ის ახალ სესიას.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">არჩეულია</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">ბოლო</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">აირჩიე სესია</string>
 </resources>

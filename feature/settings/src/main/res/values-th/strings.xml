@@ -64,9 +64,27 @@
     <string name="settings_sessions_dictation">การพิมพ์ด้วยเสียง</string>
     <string name="settings_sessions_dictation_server_header">เซิร์ฟเวอร์การพิมพ์ด้วยเสียง</string>
     <string name="settings_sessions_dictation_server_hint">เว้นว่างไว้เพื่อใช้ตัวรู้จำเสียงของระบบ</string>
+    <string name="settings_sessions_transcript_header">บันทึกการสนทนา</string>
+    <string name="settings_sessions_verbosity">ระดับรายละเอียด</string>
+    <string name="settings_sessions_verbosity_low">ต่ำ</string>
+    <string name="settings_sessions_verbosity_medium">ปานกลาง</string>
+    <string name="settings_sessions_verbosity_high">สูง</string>
+    <string name="settings_sessions_verbosity_low_summary">ยุบการเรียกใช้เครื่องมือรวมเป็นบรรทัดเดียว</string>
+    <string name="settings_sessions_verbosity_medium_summary">แสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
+    <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์ การแก้ไข และความคิดด้วย</string>
+    <string name="settings_sessions_show_thinking">แสดงการคิด</string>
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>
     <string name="settings_sessions_default_agent">เอเจนต์เริ่มต้น</string>
+    <string name="settings_sessions_list_header">รายการเซสชัน</string>
+    <string name="settings_sessions_group_by">จัดกลุ่มตาม</string>
+    <string name="settings_sessions_open_sessions">เซสชันที่เปิดอยู่</string>
+    <string name="settings_sessions_open_sessions_footer">เซสชันที่เปิดอยู่จะเก็บเซสชันที่คุณเปิดไว้ด้านบนของรายการจนกว่าคุณจะปิด</string>
+    <string name="settings_sessions_servers_header">แสดงเซสชันจาก</string>
+    <string name="settings_sessions_servers_footer">รายการเซสชันจะแสดงเซสชันจากเซิร์ฟเวอร์อื่นของคุณด้วย เมื่อเปิดเซสชัน ระบบจะสลับไปยังเซิร์ฟเวอร์นั้น</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">แสดงเซิร์ฟเวอร์ทั้ง %1$d เครื่อง</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">การวินิจฉัย</string>
@@ -136,6 +154,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">บัญชี OpenAI ของคุณ</string>
     <string name="settings_voice_account_place">บนมือถือเครื่องนี้</string>
+    <string name="settings_voice_account_place_tablet">บนแท็บเล็ตเครื่องนี้</string>
     <string name="settings_voice_account_key_footer">การโทรใช้บัญชี OpenAI ของคุณแทนเซิร์ฟเวอร์</string>
     <string name="settings_voice_account_use_for_calls">ใช้สำหรับการโทร</string>
 

@@ -1,5 +1,9 @@
 package ai.opencode.server
 
+import ai.opencode.core.dependencies.withDependencies
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningEnded
@@ -227,6 +231,23 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
+    fun reasoningFramesCarryTheirTextWhileThinkingIsShown() {
+        val delta = "{\"type\":\"session.reasoning.delta\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"delta\":\"hm\"}}"
+        val end = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
+        withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+            shared(SharedKeys.showThinking).set(true)
+            val streamed = ReasoningDelta("m", 2, "hm")
+            val ended = ReasoningEnded("m", 2, "hmm")
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(streamed)), decodeStreamFrame(delta))
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(ended)), decodeStreamFrame(end))
+            assertEquals("m-reasoning-2", streamed.transcriptItemID)
+            assertEquals("m-reasoning-2", ended.transcriptItemID)
+            assertNull(ReasoningDelta("m", 2).transcriptItemID)
+            assertNull(ReasoningEnded("m", 2).transcriptItemID)
+        }
+    }
+
+    @Test
     fun adjacentDeltasForOnePartCoalesceWithoutReordering() {
         val pending = mutableListOf<OpenCodeLiveContentEvent>()
         pending.appendCoalescingDeltas(
@@ -236,6 +257,8 @@ class OpenCodeEventDecodingTests {
                 TextDelta("m", 1, "Other part"),
                 ReasoningDelta("m", 0),
                 ReasoningDelta("m", 0),
+                ReasoningDelta("m", 1, "Hm"),
+                ReasoningDelta("m", 1, "m"),
                 ToolInputDelta("m", "t", "{\"a\""),
             ),
         )
@@ -254,6 +277,7 @@ class OpenCodeEventDecodingTests {
                 TextDelta("m", 0, "Hello"),
                 TextDelta("m", 1, "Other part"),
                 ReasoningDelta("m", 0),
+                ReasoningDelta("m", 1, "Hmm"),
                 ToolInputDelta("m", "t", "{\"a\":1}"),
                 ToolInputDelta("m", "u", "{}"),
                 TextDelta("m", 0, "!"),

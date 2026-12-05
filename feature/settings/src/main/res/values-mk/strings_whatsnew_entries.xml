@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Спарување од секаде</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Изврши opencode pair --remote на компјутерот за да се поврзеш од која било мрежа, без заедничка Wi-Fi мрежа или Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Скенирај го прикажаниот код или залепи ја испишаната врска.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Изврши opencode pair --remote, па додај го серверот на телефонот</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Изврши opencode pair --remote, па додај го серверот на твојот %1$s</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Кога биле активни сесиите</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Смени сервер</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Тековниот сервер е насловот на страничното мени. Допри го за да смениш сервер или да додадеш нов.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Во поставките, врската се прикажува со пулсирање во живо, а времето на одзив стои до името на серверот.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Преименувај сервер; името важи само на овој телефон.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Преименувај сервер; само овој %1$s го користи тоа име.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Отвори го страничното мени, допри го името на серверот и додај го другиот компјутер</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Избери сервер за глас</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Во Поставки › Глас › Провајдер за глас, избери преку кој зачуван сервер ќе одат повиците или користи ја својата сметка на OpenAI на телефонов.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Во Поставки › Глас › Провајдер за глас, избери преку кој зачуван сервер да одат твоите повици или користи ја сопствената сметка на OpenAI на овој %1$s.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Живиот круг лебди насекаде</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Подготвена прва сесија</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Спарувањето на првиот компјутер сега отвора нова сесија во неговиот најнов проект, со неколку прашања за проба, а еден допир потврдува дека си поврзан. При нова инсталација, Што е ново веќе е означено како прочитано.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Преглед на добредојдето</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Новиот екран за добредојде при првото стартување го прикажува OpenCode како работи на лаптоп, насочуван од телефон, а потоа следи спарување во еден чекор. Вклучи Преглед на добредојдето во Поставки › Експериментален › Странично мени и допри Прикажи добредојде; затворањето те враќа назад.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Избери текст во полето за пораки</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Постабилни врски со серверите</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode ги пробува сите адреси на серверот одеднаш и ја користи првата што ќе одговори, па повторно се поврзува кога ќе излезеш од дома, без да го исклучуваш и вклучуваш VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Адресата што работела на домашната мрежа веќе не се пробува прва на сите други мрежи.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Краток прекин, отклучување на телефонот или спуштање на брзите поставки веќе не предизвикуваат трепкање на известување. „Повторно поврзување“ се појавува по неколку секунди, а „Нема врска“ по околу 12, или 4 кога телефонот нема мрежа.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Краток прекин, отклучување на твојот %1$s или спуштање на Брзи поставки повеќе не прикажува банер. „Повторно се поврзува“ се појавува по неколку секунди, а „Нема врска“ по околу 12, или по 4 кога твојот %1$s нема мрежа.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Со отворена сесија на сервер спарен преку Tailscale, исклучи Wi-Fi и продолжи со работа</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Повици со клучевите на серверот</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">„Глас преку сервер“ сега е вклучен за сите, без прекинувач. Повиците може да ги користат клучевите на твојот OpenCode сервер, па телефонот не мора да има свој клуч за OpenAI.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Со вклучено „Избери автоматски“, повиците прво го користат тековниот сервер, потоа клучот за OpenAI на телефонот, па друг зачуван сервер што е подготвен.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Ако и телефонот и серверот имаат клуч за OpenAI, повиците сега го користат клучот на серверот. За да продолжиш со твојот, отвори „Твојата сметка на OpenAI“ во „Давател за глас“ и допри „Користи за повици“.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Глас преку сервер сега е вклучен за сите, без прекинувач. Повиците можат да ги користат клучевите од твојот OpenCode сервер, па на овој %1$s не му треба сопствен клуч за OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Кога е вклучено „Избери автоматски“, повиците го користат серверот на кој си, потоа твојот клуч за OpenAI на овој %1$s, па друг зачуван сервер што е подготвен.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Ако и овој %1$s и твојот сервер имаат клуч за OpenAI, повиците сега го користат клучот од серверот. За да продолжиш да го користиш твојот, отвори „Твојата сметка на OpenAI“ во Провајдер за глас и допри „Користи за повици“.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live сега е достапен и како провајдер на сервери со клуч за Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Ако повикот не може да започне, се прикажуваат причината и копче за решавање на проблемот.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Отвори Поставки › Глас и допри „Давател за глас“</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скрипти во заднина</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скриптите што агентот ги префрла во заднина се прикажуваат покрај субагенсите и школките, а субагенсот останува во списокот додека неговите слики, видеа или скрипти сè уште се обработуваат. Можеш да ги запреш директно од списокот.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Нови екрани за спарување</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Поставувањето на нов телефон сега започнува со „Спари со твојот компјутер“: чекори за десктоп апликацијата или CLI, а потоа скенирај го кодот, залепи ја врската или додај го серверот рачно, над поле што реагира на твојот прст.</string>
 </resources>

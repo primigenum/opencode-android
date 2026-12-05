@@ -3,9 +3,6 @@
     <string name="system_new_session">ເຊດຊັນໃໝ່</string>
     <string name="system_start_call">ເລີ່ມການໂທ</string>
     <string name="system_open_session">ເປີດເຊດຊັນ</string>
-    <string name="widget_start_call_description">ເລີ່ມການໂທດ້ວຍສຽງໃນເຊດຊັນທີ່ເຈົ້າເລືອກ ຫຼື ເຊດຊັນທີ່ເບິ່ງຫຼ້າສຸດ.</string>
-    <string name="widget_open_session_description">ເປີດເຊດຊັນທີ່ເຈົ້າເລືອກ.</string>
-    <string name="widget_new_session_description">ເປີດເຊດຊັນ OpenCode ໃໝ່.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">ເລືອກແລ້ວ</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">ຫຼ້າສຸດ</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">ເລືອກເຊດຊັນ</string>
 </resources>

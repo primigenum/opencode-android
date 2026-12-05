@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">በድምፅ መጻፍ</string>
     <string name="settings_sessions_dictation_server_header">የድምፅ መጻፍ አገልጋይ</string>
     <string name="settings_sessions_dictation_server_hint">የስርዓቱን የንግግር ማወቂያ ለመጠቀም ባዶ ይተዉት።</string>
+    <string name="settings_sessions_transcript_header">የውይይት ጽሑፍ</string>
+    <string name="settings_sessions_verbosity">የዝርዝር መጠን</string>
+    <string name="settings_sessions_verbosity_low">ዝቅተኛ</string>
+    <string name="settings_sessions_verbosity_medium">መካከለኛ</string>
+    <string name="settings_sessions_verbosity_high">ከፍተኛ</string>
+    <string name="settings_sessions_verbosity_low_summary">የመሳሪያ ጥሪዎች በአንድ መስመር ይጠቃለላሉ።</string>
+    <string name="settings_sessions_verbosity_medium_summary">እያንዳንዱ የመሳሪያ ጥሪ የራሱ መስመር ይኖረዋል።</string>
+    <string name="settings_sessions_verbosity_high_summary">የሼል ትዕዛዞች፣ አርትዖቶች እና ሐሳቦች ዝርዝሮቻቸውንም ያሳያሉ።</string>
+    <string name="settings_sessions_show_thinking">ማሰብን አሳይ</string>
     <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
     <string name="settings_sessions_default_agent">ነባሪ ወኪል</string>
+    <string name="settings_sessions_list_header">የክፍለ ጊዜ ዝርዝር</string>
+    <string name="settings_sessions_group_by">በቡድን አደራጅ</string>
+    <string name="settings_sessions_open_sessions">ክፍት ክፍለ ጊዜዎች</string>
+    <string name="settings_sessions_open_sessions_footer">ክፍት ክፍለ ጊዜዎች የሚከፍቷቸውን ክፍለ ጊዜዎች እስኪዘጓቸው ድረስ በዝርዝሩ አናት ላይ ያቆያል።</string>
+    <string name="settings_sessions_servers_header">ክፍለ ጊዜዎችን ከሚከተሉት አሳይ</string>
+    <string name="settings_sessions_servers_footer">የክፍለ ጊዜ ዝርዝሩ የሌሎች አገልጋዮችዎን ክፍለ ጊዜዎችም ያሳያል። አንዱን መክፈት ወደ አገልጋዩ ይቀይራል።</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">ሁሉንም %1$d አገልጋይ አሳይ</item>
+        <item quantity="other">ሁሉንም %1$d አገልጋዮች አሳይ</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">ዲያግኖስቲክስ</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">የእርስዎ OpenAI መለያ</string>
     <string name="settings_voice_account_place">በዚህ ስልክ ላይ</string>
+    <string name="settings_voice_account_place_tablet">በዚህ ታብሌት ላይ</string>
     <string name="settings_voice_account_key_footer">ጥሪዎች ከአገልጋይ ይልቅ የእርስዎን OpenAI መለያ ይጠቀማሉ።</string>
     <string name="settings_voice_account_use_for_calls">ለጥሪዎች ተጠቀም</string>
 

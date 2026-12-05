@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Bərkidilmiş</string>
     <string name="drawer_section_recents">Son istifadə olunanlar</string>
+    <string name="drawer_section_open">Açıq</string>
+    <string name="drawer_section_today">Bu gün</string>
+    <string name="drawer_section_older">Daha əvvəl</string>
+    <string name="drawer_show_all">Hamısını göstər</string>
+    <string name="drawer_all_projects">Bütün layihələr</string>
+    <string name="drawer_new_session_in_project">%1$s layihəsində yeni sessiya</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sessiya</item>
         <item quantity="other">%1$d sessiya</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Sessiyaları aç</string>
+    <string name="drawer_button_hide_sidebar_description">Yan paneli gizlət</string>
+    <string name="drawer_button_show_sidebar_description">Yan paneli göstər</string>
     <string name="drawer_button_attention_state">Bir sessiyada müdaxiləniz lazımdır</string>
     <string name="drawer_button_unread_state">Oxunmamış sessiyalar</string>
 

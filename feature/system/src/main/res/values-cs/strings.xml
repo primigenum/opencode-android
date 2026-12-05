@@ -3,9 +3,6 @@
     <string name="system_new_session">Nová relace</string>
     <string name="system_start_call">Zahájit hovor</string>
     <string name="system_open_session">Otevřít relaci</string>
-    <string name="widget_start_call_description">Zahájí hlasový hovor ve vybrané nebo naposledy zobrazené relaci.</string>
-    <string name="widget_open_session_description">Otevře vybranou relaci.</string>
-    <string name="widget_new_session_description">Otevře novou relaci OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Vybráno</string>
@@ -223,5 +220,4 @@
     <string name="system_share_recents_header">Nedávné</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Vyberte relaci</string>
 </resources>

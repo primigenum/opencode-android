@@ -44,6 +44,7 @@ import ai.opencode.server.live.requestPrimaryAgents
 import ai.opencode.server.live.requestRedeemPairing
 import ai.opencode.server.live.requestRenameSession
 import ai.opencode.server.live.requestReplyForm
+import ai.opencode.server.live.requestMutedPushSessions
 import ai.opencode.server.live.requestOffersPush
 import ai.opencode.server.live.requestRegisterPushDevice
 import ai.opencode.server.live.requestRemovePushDevice
@@ -60,6 +61,7 @@ import ai.opencode.server.live.requestServerCapabilities
 import ai.opencode.server.live.requestSessionFamily
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
+import ai.opencode.server.live.requestSetPushSessionMuted
 import ai.opencode.server.live.requestShell
 import ai.opencode.server.live.requestShellOutput
 import ai.opencode.server.live.requestSkills
@@ -275,6 +277,16 @@ data class OpenCodeClient(
     val removePushDevice: suspend (server: OpenCodeServer, deviceID: String) -> Unit,
     /** Whether the server sends push notifications at all (`GET /api/experimental/push`). */
     val offersPush: suspend (server: OpenCodeServer) -> Boolean,
+    /**
+     * The sessions this phone gets no push notifications for (`GET /api/experimental/push`: its
+     * session bells at level `none`); null when the phone isn't registered.
+     */
+    val mutedPushSessions: suspend (server: OpenCodeServer, deviceID: String) -> Set<String>?,
+    /**
+     * Stops this phone's push notifications for one session, or lets them follow its level again
+     * (`PUT` or `DELETE /api/experimental/push/device/:deviceID/session/:sessionID`).
+     */
+    val setPushSessionMuted: suspend (server: OpenCodeServer, deviceID: String, sessionID: String, muted: Boolean) -> Unit,
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
@@ -363,6 +375,8 @@ data class OpenCodeClient(
             registerPushDevice = ::requestRegisterPushDevice,
             removePushDevice = ::requestRemovePushDevice,
             offersPush = ::requestOffersPush,
+            mutedPushSessions = ::requestMutedPushSessions,
+            setPushSessionMuted = ::requestSetPushSessionMuted,
         )
 
         /**
@@ -446,6 +460,8 @@ data class OpenCodeClient(
                     registerPushDevice = { _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
                     removePushDevice = { _, _ -> unimplemented("removePushDevice") },
                     offersPush = { unimplemented("offersPush") },
+                    mutedPushSessions = { _, _ -> unimplemented("mutedPushSessions") },
+                    setPushSessionMuted = { _, _, _, _ -> unimplemented("setPushSessionMuted") },
                 )
             }
 

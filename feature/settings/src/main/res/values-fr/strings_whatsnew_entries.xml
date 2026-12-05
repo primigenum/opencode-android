@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Couplage où que vous soyez</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Exécutez opencode pair --remote sur votre ordinateur pour vous connecter depuis n’importe quel réseau, sans Wi-Fi commun ni Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Scannez le code affiché ou collez le lien fourni.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Exécutez opencode pair --remote, puis ajoutez le serveur sur votre téléphone</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Exécutez opencode pair --remote, puis ajoutez le serveur sur votre %1$s</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Dernière activité des sessions</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Changer de serveur</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Le serveur actuel apparaît en titre du volet latéral. Touchez-le pour changer de serveur ou en ajouter un.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Les paramètres affichent la connexion sous forme de pulsation en direct, avec le temps aller-retour à côté du nom du serveur.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Renommez un serveur : ce nom ne sera utilisé que sur ce téléphone.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Renommez un serveur ; ce nom n’est utilisé que sur votre %1$s.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Ouvrez le volet latéral, touchez le nom du serveur et ajoutez votre autre ordinateur</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Choisir un serveur vocal</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Dans Paramètres › Voix › Fournisseur vocal, choisissez le serveur enregistré par lequel passent vos appels, ou votre propre compte OpenAI sur ce téléphone.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Dans Paramètres › Voix › Fournisseur vocal, choisissez le serveur enregistré utilisé pour vos appels, ou votre propre compte OpenAI sur votre %1$s.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">L’orbe animé flotte partout</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Une première session prête</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Le couplage de votre premier ordinateur ouvre désormais une session dans son projet le plus récent, avec quelques questions à essayer. Un appui confirme la connexion. Après une nouvelle installation, les nouveautés sont déjà marquées comme lues.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Aperçu de l’accueil</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Le nouvel accueil montre OpenCode au travail sur un ordinateur portable, piloté par un téléphone, puis propose un couplage en une étape. Activez Aperçu de l’accueil dans Paramètres › Expérimental › Volet latéral et appuyez sur Afficher l’accueil pour le voir. Fermez-le pour revenir.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Sélection dans la zone de saisie</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Connexions serveur plus stables</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode essaie toutes les adresses d’un serveur en même temps et utilise la première qui répond. La reconnexion se fait ainsi quand vous quittez votre domicile, sans désactiver puis réactiver le VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Une adresse qui fonctionnait sur votre réseau domestique n’est plus essayée en priorité sur les autres réseaux.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Une brève coupure, le déverrouillage du téléphone ou l’ouverture des réglages rapides ne font plus clignoter de bannière. « Reconnexion… » apparaît après quelques secondes, puis « Hors ligne » après environ 12 secondes, ou 4 si le téléphone n’a aucun réseau.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Une brève coupure, le déverrouillage de votre %1$s ou l’ouverture des Paramètres rapides n’affiche plus brièvement de bannière. Reconnexion en cours apparaît après quelques secondes, et Hors ligne après environ 12 secondes, ou 4 quand votre %1$s n’a pas de réseau.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Avec une session ouverte sur un serveur couplé via Tailscale, désactivez le Wi-Fi et continuez à travailler</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Appels avec les clés du serveur</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">La voix via le serveur est désormais activée pour tous, sans interrupteur. Les appels peuvent utiliser les clés de votre serveur OpenCode : ce téléphone n’a donc plus besoin de sa propre clé OpenAI.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Avec « Choisir automatiquement », les appels utilisent d’abord le serveur actuel, puis la clé OpenAI de ce téléphone, puis un autre serveur enregistré et prêt.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Si ce téléphone et votre serveur ont chacun une clé OpenAI, les appels utilisent désormais celle du serveur. Pour garder celle du téléphone, ouvrez « Votre compte OpenAI » dans « Fournisseur vocal » et appuyez sur « Utiliser pour les appels ».</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">La voix du serveur est maintenant activée pour tout le monde, sans interrupteur. Les appels peuvent utiliser les clés de votre serveur OpenCode, votre %1$s n’a donc pas besoin de sa propre clé OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Lorsque Choisir automatiquement est activé, les appels utilisent le serveur actuel, puis votre clé OpenAI sur votre %1$s, puis un autre serveur enregistré qui est prêt.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Si votre %1$s et votre serveur ont tous les deux une clé OpenAI, les appels utilisent désormais celle du serveur. Pour continuer à utiliser la vôtre, ouvrez Votre compte OpenAI dans Fournisseur vocal et appuyez sur Utiliser pour les appels.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live est aussi disponible comme fournisseur sur les serveurs disposant d’une clé Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Si un appel ne peut pas démarrer, la raison s’affiche avec un bouton pour résoudre le problème.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Ouvrez Paramètres › Voix et appuyez sur Fournisseur vocal</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts en arrière-plan</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Les scripts que l’agent passe en arrière-plan s’affichent avec les sous-agents et les shells. Un sous-agent reste dans la liste tant que ses images, vidéos ou scripts sont en cours. Vous pouvez arrêter un script ou un sous-agent depuis la liste.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nouveaux écrans de couplage</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">La configuration d’un nouveau téléphone commence maintenant par « Coupler avec votre ordinateur » : suivez les étapes pour l’application de bureau ou la CLI, puis scannez le code, collez le lien ou ajoutez le serveur manuellement, sur un fond qui réagit à votre doigt.</string>
 </resources>

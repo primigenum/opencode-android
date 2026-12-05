@@ -3,9 +3,6 @@
     <string name="system_new_session">新增工作階段</string>
     <string name="system_start_call">開始通話</string>
     <string name="system_open_session">開啟工作階段</string>
-    <string name="widget_start_call_description">在你選擇或上次檢視的工作階段中開始語音通話。</string>
-    <string name="widget_open_session_description">開啟你選擇的工作階段。</string>
-    <string name="widget_new_session_description">開啟新的 OpenCode 工作階段。</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">已選取</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">最近使用</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">選擇工作階段</string>
 </resources>

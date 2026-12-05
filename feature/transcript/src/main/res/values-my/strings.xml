@@ -130,6 +130,11 @@
     <string name="transcript_tool_search">%1$s ကို ရှာရန်</string>
     <string name="transcript_tool_search_quoted">“%1$s” ကို ရှာရန်</string>
     <string name="transcript_tool_group_updates">အပ်ဒိတ်များ</string>
+    <string name="transcript_thought">အတွေး</string>
+    <string name="transcript_thinking">စဉ်းစားနေသည်။</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="other">အတွေး %1$d ခု</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="other">ကိရိယာ %1$d ခု သုံးခဲ့သည်</item>
     </plurals>

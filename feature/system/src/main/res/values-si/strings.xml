@@ -3,9 +3,6 @@
     <string name="system_new_session">නව සැසිය</string>
     <string name="system_start_call">ඇමතුමක් අරඹන්න</string>
     <string name="system_open_session">සැසිය විවෘත කරන්න</string>
-    <string name="widget_start_call_description">ඔබ තෝරන හෝ අවසන් වරට බැලූ සැසියේ හඬ ඇමතුමක් අරඹයි.</string>
-    <string name="widget_open_session_description">ඔබ තෝරන සැසියක් විවෘත කරයි.</string>
-    <string name="widget_new_session_description">නව OpenCode සැසියක් විවෘත කරයි.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">තෝරා ඇත</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">මෑත</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">සැසිය තෝරන්න</string>
 </resources>

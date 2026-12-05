@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">დაწყვილება ნებისმიერი ადგილიდან</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">კომპიუტერზე გაუშვით opencode pair --remote და დაუკავშირდით ნებისმიერი ქსელიდან, საერთო Wi-Fi-სა თუ Tailscale-ის გარეშე.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">დაასკანირეთ ნაჩვენები კოდი ან ჩასვით გამოტანილი ბმული.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">გაუშვით opencode pair --remote, შემდეგ ტელეფონში დაამატეთ სერვერი</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">გაუშვით opencode pair --remote, შემდეგ გამოიყენეთ თქვენი %1$s სერვერის დასამატებლად</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">სესიების ბოლო აქტივობა</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">სერვერების გადართვა</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">გვერდითი პანელის სათაური მიმდინარე სერვერის სახელია. შეეხეთ სხვა სერვერზე გადასართავად ან დასამატებლად.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">პარამეტრებში კავშირი ცოცხალი პულსივით ჩანს, სერვერის სახელთან კი — მოთხოვნა-პასუხის დრო.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">გადაარქვით სერვერს სახელი; ეს სახელი მხოლოდ ამ ტელეფონში გამოჩნდება.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">გადაარქვით სერვერს სახელი — ამ სახელს მხოლოდ ეს %1$s იყენებს.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">გახსენით გვერდითი პანელი, შეეხეთ სერვერის სახელს და დაამატეთ სხვა კომპიუტერი</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">ხმოვანი სერვერის არჩევა</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">პარამეტრები › ხმა › ხმის პროვაიდერი — აირჩიეთ, რომელი შენახული სერვერით დარეკავთ, ან გამოიყენეთ თქვენი OpenAI ანგარიში ამ ტელეფონზე.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">გახსენით პარამეტრები › ხმა › ხმის პროვაიდერი და აირჩიეთ, რომელი შენახული სერვერის გავლით შესრულდეს ზარები, ან თქვენი OpenAI ანგარიში, რომელსაც ეს %1$s ინახავს.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">ცოცხალი სფერო ყველა ეკრანზე</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">პირველი სესია მზად არის</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">პირველი კომპიუტერის დაწყვილებისას ახლა მის ბოლო პროექტში ახალი სესია იხსნება, საცდელი კითხვებით. შეხებით დაადასტურებთ, რომ კავშირი დამყარებულია. ახალი ინსტალაციისას „რა არის ახალი“ უკვე წაკითხულადაა მონიშნული.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">მისალმების გადახედვა</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">პირველი გაშვების ახალი მისალმება აჩვენებს, როგორ მუშაობს OpenCode ლეპტოპზე და როგორ მართავს მას ტელეფონი, შემდეგ კი ერთ ნაბიჯში აწყვილებს მათ. სანახავად ჩართეთ „მისალმების გადახედვა“ აქ: პარამეტრები › ექსპერიმენტული › გვერდითი პანელი და შეეხეთ „მისალმების ჩვენებას“; დახურვისას უკან დაბრუნდებით.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">ტექსტის მონიშვნა რედაქტორში</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">უფრო საიმედო კავშირი სერვერებთან</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode სერვერის ყველა მისამართს ერთდროულად ამოწმებს და პირველსავე მოპასუხეს იყენებს. სახლიდან გასვლისას კავშირი VPN-ის გამორთვა-ჩართვის გარეშე აღდგება.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">სახლის ქსელში მომუშავე მისამართი სხვა ქსელებში პირველი აღარ მოწმდება.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">ხანმოკლე წყვეტისას, ტელეფონის განბლოკვისას ან სწრაფი პარამეტრების ჩამოწევისას ბანერი აღარ ციმციმებს. „კავშირი აღდგება“ რამდენიმე წამის შემდეგ ჩნდება, „ქსელგარეშე“ კი დაახლოებით 12 წამში, ან 4 წამში, თუ ტელეფონს ქსელი არ აქვს.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">როცა კავშირი ცოტა ხნით წყდება, თქვენი %1$s განიბლოკება ან სწრაფ პარამეტრებს ჩამოსწევთ, ბანერი წამიერად აღარ ჩნდება. „ხელახლა უკავშირდება“ რამდენიმე წამში ჩნდება, „ქსელგარეშე“ კი — დაახლოებით 12 წამში, ან 4 წამში, როცა თქვენი %1$s ქსელის გარეშეა.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale-ით დაწყვილებულ სერვერზე სესიის გახსნის შემდეგ გამორთეთ Wi-Fi და განაგრძეთ მუშაობა</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">ზარები სერვერის გასაღებებით</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">სერვერის ხმა ახლა ყველასთვის ჩართულია, ჩამრთველის გარეშე. ზარებს თქვენი OpenCode სერვერის გასაღებების გამოყენება შეუძლია, ამიტომ ამ ტელეფონს საკუთარი OpenAI გასაღები აღარ სჭირდება.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">თუ „ავტომატური არჩევა“ ჩართულია, ზარები ჯერ მიმდინარე სერვერს იყენებს, შემდეგ ამ ტელეფონზე შენახულ OpenAI გასაღებს, ბოლოს კი სხვა შენახულ, მზადყოფნაში მყოფ სერვერს.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">თუ OpenAI გასაღები ტელეფონსაც აქვს და სერვერსაც, ზარები ახლა სერვერისას იყენებს. თქვენის გამოყენების გასაგრძელებლად გახსენით „თქვენი OpenAI ანგარიში“ განყოფილებაში „ხმის პროვაიდერი“ და შეეხეთ „ზარებისთვის გამოყენება“-ს.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">სერვერის ხმა ახლა ყველასთვის ჩართულია, გადამრთველის გარეშე. ზარებისთვის შეგიძლიათ თქვენი OpenCode სერვერის გასაღებები გამოიყენოთ, ასე რომ, ეს %1$s აღარ საჭიროებს საკუთარ OpenAI გასაღებს.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">როცა „ავტომატური არჩევა“ ჩართულია, ზარები ჯერ იმ სერვერს იყენებს, რომელზეც ხართ, შემდეგ — თქვენს OpenAI გასაღებს, რომელსაც ეს %1$s ინახავს, ბოლოს კი — სხვა შენახულ სერვერს, რომელიც მზად არის.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">თუ ეს %1$s და თქვენი სერვერი ორივე ინახავს OpenAI გასაღებს, ზარები ახლა სერვერისას იყენებს. თუ გსურთ თქვენი გასაღების გამოყენება გააგრძელოთ, განყოფილებაში „ხმის პროვაიდერი“ გახსენით „თქვენი OpenAI ანგარიში“ და შეეხეთ ღილაკს „ზარებისთვის გამოყენება“.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live ახლა ასევე ხელმისაწვდომია პროვაიდერად სერვერებზე, რომლებსაც Gemini გასაღები აქვს.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">თუ ზარი ვერ იწყება, გამოჩნდება მიზეზი და ღილაკი პრობლემის მოსაგვარებლად.</string>
     <string name="settings_whatsnew_entry_server_voice_example">გახსენით პარამეტრები › ხმა და შეეხეთ „ხმის პროვაიდერი“-ს</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">სკრიპტები ფონურ სამუშაოებში</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">აგენტის მიერ ფონზე გადატანილი სკრიპტები ქვეაგენტებისა და გარსების გვერდით ჩანს. ქვეაგენტი სიაში რჩება, სანამ მისი სურათების, ვიდეოების ან სკრიპტების დამუშავება გრძელდება. ორივეს შეჩერება სიიდანვე შეგიძლიათ.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">დაწყვილების ახალი ეკრანები</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ახალი ტელეფონის გამართვა ახლა იწყება ეკრანით „კომპიუტერთან დაწყვილება“: ნაბიჯები დესკტოპის აპისთვის ან CLI-სთვის, შემდეგ კოდის სკანირება, ბმულის ჩასმა ან სერვერის ხელით დამატება — ველის ფონზე, რომელიც თქვენს თითზე რეაგირებს.</string>
 </resources>

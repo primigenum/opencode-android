@@ -245,6 +245,11 @@ class MainActivity : ComponentActivity() {
         outState.putString(SessionWindowTarget.EXTRA_SESSION_ID, shown.sessionID)
     }
 
+    override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {
+        super.onTopResumedActivityChanged(isTopResumedActivity)
+        if (isTopResumedActivity) SceneWindows.resumed(root)
+    }
+
     override fun onDestroy() {
         if (isFinishing) root.activityFinished()
         super.onDestroy()

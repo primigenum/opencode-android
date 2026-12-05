@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Seznanjanje od kjer koli</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">V računalniku zaženi opencode pair --remote za povezavo iz katerega koli omrežja, brez skupnega omrežja Wi-Fi ali Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Skeniraj prikazano kodo ali prilepi izpisano povezavo.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Zaženi opencode pair --remote, nato dodaj strežnik v telefonu</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Zaženite opencode pair --remote, nato dodajte strežnik na napravo (%1$s)</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Kdaj so bile seje aktivne</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Preklapljaj med strežniki</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Ime trenutnega strežnika je naslov stranskega predala. Tapni ga za preklop na drug strežnik ali dodajanje novega.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">V nastavitvah povezavo ponazarja utripanje, ob imenu strežnika pa je prikazan odzivni čas.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Preimenuj strežnik; novo ime se uporablja le v tem telefonu.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Preimenujte strežnik; to ime uporablja samo ta %1$s.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Odpri stranski predal, tapni ime strežnika in dodaj drug računalnik</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Izberi strežnik za glasovne klice</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">V Nastavitve › Glas › Ponudnik glasu izberi shranjeni strežnik za klice ali svoj račun OpenAI na tem telefonu.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">V razdelku Nastavitve › Glas › Ponudnik glasovnih storitev izberite, prek katerega shranjenega strežnika potekajo vaši klici, ali pa svoj račun OpenAI na tej napravi (%1$s).</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Živa kroglica lebdi povsod</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Prva seja je pripravljena</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Seznanjanje prvega računalnika zdaj odpre novo sejo v njegovem zadnjem projektu z nekaj vprašanji za preizkus. S tapom potrdiš, da povezava deluje. Ob novi namestitvi so Novosti že označene kot prebrane.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Predogled dobrodošlice</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nova dobrodošlica ob prvem zagonu pokaže OpenCode pri delu na prenosniku, ki ga upravlja telefon, nato pa sledi seznanjanje v enem koraku. Za ogled v Nastavitve › Eksperimentalno › Stranski predal vklopi Predogled dobrodošlice in tapni Pokaži dobrodošlico. Ko jo zapreš, se vrneš nazaj.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Izbiranje besedila v urejevalniku</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Zanesljivejše povezave s strežniki</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode preizkusi vse naslove strežnika hkrati in uporabi prvega, ki se odzove. Tako se ob odhodu od doma znova poveže brez izklapljanja in vklapljanja VPN-ja.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Naslov, ki je deloval v domačem omrežju, se drugje ne preizkuša več prvi.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Kratka prekinitev, odklep telefona ali odpiranje hitrih nastavitev ne sproži več obvestila. Ponovno povezovanje se prikaže po nekaj sekundah, Brez povezave pa po približno 12 oziroma 4, če telefon nima omrežja.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Kratek izpad, odklepanje naprave (%1$s) ali poteg hitrih nastavitev navzdol ne prikaže več pasice. Ponovno povezovanje se pojavi po nekaj sekundah, Brez povezave pa po približno 12 sekundah oziroma po 4, ko ta %1$s nima omrežja.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">V odprti seji na strežniku, seznanjenem prek Tailscale, izklopi Wi-Fi in nadaljuj delo</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Klici s ključi strežnika</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Glas prek strežnika je zdaj vklopljen za vse, brez stikala. Klici lahko uporabljajo ključe tvojega strežnika OpenCode, zato ta telefon ne potrebuje svojega ključa OpenAI.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Če je vklopljena možnost Izberi samodejno, klici najprej uporabijo trenutni strežnik, nato tvoj ključ OpenAI na tem telefonu, nato drug shranjeni strežnik, ki je pripravljen.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Če imata ta telefon in strežnik ključ OpenAI, klici zdaj uporabijo strežniškega. Če želiš še naprej uporabljati svojega, v razdelku Ponudnik glasu odpri Tvoj račun OpenAI in tapni Uporabi za klice.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Glas prek strežnika je zdaj vklopljen za vse, brez stikala. Klici lahko uporabljajo ključe vašega strežnika OpenCode, zato ta %1$s ne potrebuje svojega ključa OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Ko je možnost Izberi samodejno vklopljena, klici najprej uporabijo trenutni strežnik, nato vaš ključ OpenAI na tej napravi (%1$s), nato pa drug shranjeni strežnik, ki je pripravljen.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Če imata tako ta %1$s kot vaš strežnik ključ OpenAI, klici zdaj uporabijo ključ strežnika. Če želite še naprej uporabljati svoj ključ, v razdelku Ponudnik glasovnih storitev odprite Vaš račun OpenAI in tapnite Uporabi za klice.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Na strežnikih s ključem za Gemini je zdaj med ponudniki tudi Gemini Live.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Če klica ni mogoče začeti, se prikažeta razlog in gumb za odpravo težave.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Odpri Nastavitve › Glas in tapni Ponudnik glasu</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripte med opravili v ozadju</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripte, ki jih agent premakne v ozadje, so prikazane ob subagentih in lupinah. Subagent ostane na seznamu, dokler poteka delo z njegovimi slikami, videi ali skriptami. Skripte in subagente lahko ustavite na seznamu.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Novi zasloni za seznanjanje</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Nastavitev novega telefona se zdaj začne z zaslonom »Seznani z računalnikom«: sledite korakom za namizno aplikacijo ali CLI, nato skenirajte kodo, prilepite povezavo ali ročno dodajte strežnik – nad poljem, ki se odziva na vaš prst.</string>
 </resources>

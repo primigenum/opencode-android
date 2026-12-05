@@ -193,8 +193,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Nahrávání, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Přidáno: %1$s</string>
-    <string name="composer_diff_removed_description">Odebráno: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepodařilo se odmítnout požadavek</string>
     <string name="composer_request_answer_failed">Nepodařilo se odeslat odpověď</string>

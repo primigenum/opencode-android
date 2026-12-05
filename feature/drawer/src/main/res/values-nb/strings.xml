@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Festede</string>
     <string name="drawer_section_recents">Nylige</string>
+    <string name="drawer_section_open">Åpne</string>
+    <string name="drawer_section_today">I dag</string>
+    <string name="drawer_section_older">Eldre</string>
+    <string name="drawer_show_all">Vis alle</string>
+    <string name="drawer_all_projects">Alle prosjekter</string>
+    <string name="drawer_new_session_in_project">Ny sesjon i %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sesjon</item>
         <item quantity="other">%1$d sesjoner</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Åpne sesjoner</string>
+    <string name="drawer_button_hide_sidebar_description">Skjul sidepanel</string>
+    <string name="drawer_button_show_sidebar_description">Vis sidepanel</string>
     <string name="drawer_button_attention_state">En sesjon trenger svar fra deg</string>
     <string name="drawer_button_unread_state">Uleste sesjoner</string>
 

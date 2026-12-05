@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Ses bilen ýazmak</string>
     <string name="settings_sessions_dictation_server_header">Ses bilen ýazmak serweri</string>
     <string name="settings_sessions_dictation_server_hint">Ulgamyň ses tanasyny ulanmak üçin boş goýuň.</string>
+    <string name="settings_sessions_transcript_header">Ýazgy</string>
+    <string name="settings_sessions_verbosity">Jikme-jiklik derejesi</string>
+    <string name="settings_sessions_verbosity_low">Pes</string>
+    <string name="settings_sessions_verbosity_medium">Orta</string>
+    <string name="settings_sessions_verbosity_high">Ýokary</string>
+    <string name="settings_sessions_verbosity_low_summary">Gural çagyryşlary bir setire ýygnanýar.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Her gural çagyryşy aýratyn setirde görkezilýär.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buýruklarynyň, redaktirlemeleriň we pikirleriň jikme-jiklikleri hem görkezilýär.</string>
+    <string name="settings_sessions_show_thinking">Pikir ýöretmäni görkez</string>
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>
+    <string name="settings_sessions_list_header">Sessiýa sanawy</string>
+    <string name="settings_sessions_group_by">Toparlamak</string>
+    <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>
+    <string name="settings_sessions_open_sessions_footer">«Açyk sessiýalar» açan sessiýalaryňyzy olary ýapýançaňyz sanawyň ýokarsynda saklaýar.</string>
+    <string name="settings_sessions_servers_header">Sessiýalary görkeziljek serwerler</string>
+    <string name="settings_sessions_servers_footer">Sessiýa sanawy beýleki serwerleriňizdäki sessiýalary hem görkezýär. Birini açsaňyz, onuň serwerine geçilýär.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Ähli %1$d serweri görkez</item>
+        <item quantity="other">Ähli %1$d serweri görkez</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI hasabyňyz</string>
     <string name="settings_voice_account_place">Bu telefonda</string>
+    <string name="settings_voice_account_place_tablet">Bu planşetde</string>
     <string name="settings_voice_account_key_footer">Jaňlar serweriň ýerine OpenAI hasabyňyzy ulanýar.</string>
     <string name="settings_voice_account_use_for_calls">Jaňlar üçin ulan</string>
 

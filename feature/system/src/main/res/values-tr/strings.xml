@@ -3,9 +3,6 @@
     <string name="system_new_session">Yeni oturum</string>
     <string name="system_start_call">Arama başlat</string>
     <string name="system_open_session">Oturumu aç</string>
-    <string name="widget_start_call_description">Seçtiğiniz veya son görüntülediğiniz oturumda sesli arama başlatır.</string>
-    <string name="widget_open_session_description">Seçtiğiniz oturumu açar.</string>
-    <string name="widget_new_session_description">Yeni bir OpenCode oturumu açar.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Seçili</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Son kullanılanlar</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Oturum seç</string>
 </resources>

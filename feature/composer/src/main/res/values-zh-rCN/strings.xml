@@ -184,8 +184,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">正在上传，%1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">已添加：%1$s</string>
-    <string name="composer_diff_removed_description">已移除：%1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">无法忽略请求</string>
     <string name="composer_request_answer_failed">无法发送答案</string>

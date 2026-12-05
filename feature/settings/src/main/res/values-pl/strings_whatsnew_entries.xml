@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Parowanie z dowolnego miejsca</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Uruchom opencode pair --remote na komputerze, by łączyć się z dowolnej sieci, bez wspólnego Wi-Fi ani Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Zeskanuj wyświetlony kod lub wklej podany link.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Uruchom opencode pair --remote, a potem dodaj serwer na telefonie</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Uruchom opencode pair --remote, a potem dodaj serwer na swój %1$s</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Ostatnia aktywność sesji</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Przełączanie serwerów</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Nazwa bieżącego serwera jest tytułem panelu bocznego. Dotknij jej, by przełączyć serwer lub dodać nowy.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">W ustawieniach połączenie ma pulsujący wskaźnik, a obok nazwy serwera widać czas odpowiedzi.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Zmień nazwę serwera — będzie używana tylko na tym telefonie.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Zmień nazwę serwera; używa jej tylko ten %1$s.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Otwórz panel boczny, dotknij nazwy serwera i dodaj drugi komputer</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Wybierz serwer rozmów głosowych</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">W Ustawienia › Głos › Dostawca głosu wybierz zapisany serwer do obsługi rozmów lub własne konto OpenAI na tym telefonie.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">W menu Ustawienia › Głos › Dostawca głosu wybierz zapisany serwer do rozmów albo własne konto OpenAI, z którego korzysta ten %1$s.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Żywa kula nad każdym ekranem</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Pierwsza sesja gotowa do pracy</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Sparowanie pierwszego komputera otwiera teraz nową sesję w jego ostatnim projekcie, z kilkoma pytaniami do wypróbowania. Dotknięcie potwierdza połączenie. Po nowej instalacji sekcja Co nowego jest też od razu oznaczona jako przeczytana.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Podgląd powitania</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nowe powitanie przy pierwszym uruchomieniu pokazuje OpenCode pracujące na laptopie i sterowane telefonem, a potem umożliwia parowanie w jednym kroku. Włącz Podgląd powitania w Ustawienia › Eksperymentalne › Panel boczny i dotknij Pokaż powitanie. Po zamknięciu wrócisz do poprzedniego widoku.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Zaznaczanie tekstu w polu wiadomości</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Stabilniejsze połączenia z serwerem</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode próbuje wszystkich adresów serwera naraz i używa tego, który odpowie pierwszy. Dzięki temu po wyjściu z domu łączy się ponownie bez wyłączania i włączania VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Adres, który działał w sieci domowej, nie jest już sprawdzany jako pierwszy w innych sieciach.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Krótka przerwa, odblokowanie telefonu lub rozwinięcie szybkich ustawień nie powodują już migania banera. „Ponowne łączenie” pojawia się po kilku sekundach, a „Brak połączenia” po około 12 — lub 4, gdy telefon nie ma sieci.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Gdy na chwilę stracisz połączenie, odblokujesz %1$s lub rozwiniesz Szybkie ustawienia, baner już nie wyskakuje. „Ponowne łączenie” pojawia się po kilku sekundach, a „Brak połączenia” po ok. 12 – lub po 4, gdy %1$s nie ma sieci.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Otwórz sesję na serwerze sparowanym przez Tailscale, wyłącz Wi-Fi i pracuj dalej</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Rozmowy z kluczami serwera</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Rozmowy głosowe przez serwer są już włączone u wszystkich, bez przełącznika. Mogą korzystać z kluczy serwera OpenCode, więc telefon nie potrzebuje własnego klucza OpenAI.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Przy włączonej opcji Wybieraj automatycznie rozmowy korzystają najpierw z bieżącego serwera, potem z klucza OpenAI na telefonie, a na końcu z innego gotowego do użycia zapisanego serwera.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Jeśli telefon i serwer mają klucz OpenAI, rozmowy korzystają teraz z klucza serwera. Aby nadal używać klucza z telefonu, otwórz Twoje konto OpenAI w sekcji Dostawca głosu i dotknij Używaj do rozmów.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Głos z serwera jest już włączony dla wszystkich, bez przełącznika. Rozmowy mogą korzystać z kluczy twojego serwera OpenCode, więc ten %1$s nie potrzebuje własnego klucza OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Gdy opcja „Wybierz automatycznie” jest włączona, rozmowy używają najpierw bieżącego serwera, potem twojego klucza OpenAI, który ma ten %1$s, a na końcu innego gotowego zapisanego serwera.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Jeśli zarówno ten %1$s, jak i twój serwer mają klucz OpenAI, rozmowy korzystają teraz z klucza serwera. Aby nadal korzystać ze swojego, otwórz „Twoje konto OpenAI” w sekcji Dostawca głosu i dotknij „Używaj do rozmów”.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live jest teraz także dostępny jako dostawca na serwerach z kluczem Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Jeśli nie można rozpocząć rozmowy, zobaczysz powód i przycisk pozwalający rozwiązać problem.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Otwórz Ustawienia › Głos i dotknij Dostawca głosu</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skrypty w zadaniach w tle</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skrypty przeniesione przez agenta do tła widać obok podagentów i terminali. Podagent pozostaje na liście, dopóki trwają jego zadania związane z obrazami, filmami lub skryptami. Zarówno skrypt, jak i podagenta zatrzymasz z listy.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nowe ekrany parowania</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Konfiguracja nowego telefonu zaczyna się teraz od ekranu „Sparuj z komputerem”: kroki dla aplikacji desktopowej lub CLI, a potem zeskanowanie kodu, wklejenie linku lub ręczne dodanie serwera — na tle pola reagującego na dotyk palca.</string>
 </resources>

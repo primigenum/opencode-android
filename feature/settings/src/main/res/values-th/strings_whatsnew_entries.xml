@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">จับคู่ได้จากทุกที่</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">เรียกใช้ opencode pair --remote บนคอมพิวเตอร์เพื่อเชื่อมต่อจากทุกเครือข่าย ไม่ต้องใช้ Wi-Fi เดียวกันหรือ Tailscale</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">สแกนรหัสที่แสดง หรือวางลิงก์ที่ได้</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">เรียกใช้ opencode pair --remote แล้วเพิ่มเซิร์ฟเวอร์บนมือถือ</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">เรียกใช้ opencode pair --remote แล้วเพิ่มเซิร์ฟเวอร์บน%1$sของคุณ</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">เวลาที่เซสชันทำงานล่าสุด</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">สลับเซิร์ฟเวอร์</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">ชื่อเซิร์ฟเวอร์ที่ใช้อยู่แสดงเป็นหัวข้อแถบด้านข้าง แตะเพื่อสลับไปเซิร์ฟเวอร์อื่นหรือเพิ่มเซิร์ฟเวอร์</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">การตั้งค่าแสดงการเชื่อมต่อเป็นจังหวะชีพจรแบบสด พร้อมเวลารับส่งไปกลับข้างชื่อเซิร์ฟเวอร์</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">เปลี่ยนชื่อเซิร์ฟเวอร์ได้ โดยชื่อนี้จะใช้บนมือถือเครื่องนี้เท่านั้น</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">เปลี่ยนชื่อเซิร์ฟเวอร์ได้ โดยชื่อนี้จะใช้เฉพาะบน%1$sเครื่องนี้เท่านั้น</string>
     <string name="settings_whatsnew_entry_server_switcher_example">เปิดแถบด้านข้าง แตะชื่อเซิร์ฟเวอร์ แล้วเพิ่มคอมพิวเตอร์อีกเครื่อง</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">เลือกเซิร์ฟเวอร์เสียง</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">ใน การตั้งค่า › เสียง › ผู้ให้บริการเสียง เลือกให้การโทรผ่านเซิร์ฟเวอร์ที่บันทึกไว้ หรือใช้บัญชี OpenAI ของคุณบนมือถือเครื่องนี้</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">ในการตั้งค่า › เสียง › ผู้ให้บริการเสียง เลือกได้ว่าจะให้การโทรผ่านเซิร์ฟเวอร์ที่บันทึกไว้เครื่องไหน หรือใช้บัญชี OpenAI ของคุณเองบน%1$sเครื่องนี้</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">ลูกแก้วมีชีวิตลอยได้ทุกหน้า</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">เซสชันแรกพร้อมใช้</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">เมื่อจับคู่คอมพิวเตอร์เครื่องแรก จะเปิดเซสชันใหม่ในโปรเจกต์ล่าสุดของเครื่องนั้น พร้อมคำถามให้ลอง และแตะเพื่อยืนยันว่าเชื่อมต่อแล้ว เมื่อติดตั้งใหม่ มีอะไรใหม่จะถูกทำเครื่องหมายว่าอ่านแล้วด้วย</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">ดูตัวอย่างหน้าต้อนรับ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">หน้าต้อนรับครั้งแรกแบบใหม่แสดง OpenCode ทำงานบนแล็ปท็อปโดยมีมือถือคอยชี้นำ แล้วจับคู่ได้ในขั้นตอนเดียว เปิดดูตัวอย่างหน้าต้อนรับใน การตั้งค่า › การทดลอง › แถบด้านข้าง แล้วแตะแสดงหน้าต้อนรับเพื่อดู ปิดแล้วจะกลับมาที่เดิม</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">เลือกข้อความในช่องเขียนข้อความ</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">เชื่อมต่อเซิร์ฟเวอร์ได้เสถียรขึ้น</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode จะลองทุกที่อยู่ของเซิร์ฟเวอร์พร้อมกัน แล้วใช้ที่อยู่ที่ตอบก่อน จึงเชื่อมต่อใหม่ได้เมื่อคุณออกจากบ้าน โดยไม่ต้องปิดแล้วเปิด VPN</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">ที่อยู่ที่เคยใช้ได้บนเครือข่ายที่บ้านจะไม่ถูกลองก่อนเสมอเมื่ออยู่ที่อื่นอีกแล้ว</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">การหลุดชั่วครู่ ปลดล็อกมือถือ หรือดึงแผงการตั้งค่าด่วนลงมา จะไม่ทำให้แบนเนอร์กะพริบอีก สถานะกำลังเชื่อมต่อใหม่จะแสดงหลังผ่านไปไม่กี่วินาที และออฟไลน์หลังประมาณ 12 วินาที หรือ 4 วินาทีหากมือถือไม่มีเครือข่าย</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">การเชื่อมต่อหลุดชั่วครู่ การปลดล็อก%1$sของคุณ หรือการดึงการตั้งค่าด่วนลงมา จะไม่แสดงแบนเนอร์กะพริบขึ้นมาอีก สถานะ “กำลังเชื่อมต่อใหม่” จะแสดงหลังผ่านไปไม่กี่วินาที และ “ออฟไลน์” หลังประมาณ 12 วินาที หรือ 4 วินาทีเมื่อ%1$sของคุณไม่มีเครือข่าย</string>
     <string name="settings_whatsnew_entry_server_addresses_example">เปิดเซสชันบนเซิร์ฟเวอร์ที่จับคู่ผ่าน Tailscale แล้วปิด Wi-Fi และทำงานต่อได้เลย</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">โทรด้วยคีย์ของเซิร์ฟเวอร์</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">การโทรผ่านเซิร์ฟเวอร์เปิดให้ทุกคนใช้แล้วโดยไม่มีสวิตช์ การโทรใช้คีย์ของเซิร์ฟเวอร์ OpenCode ได้ มือถือเครื่องนี้จึงไม่ต้องมีคีย์ OpenAI ของตัวเอง</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">เมื่อเปิดเลือกอัตโนมัติ การโทรจะใช้เซิร์ฟเวอร์ที่คุณใช้อยู่ก่อน ตามด้วยคีย์ OpenAI บนมือถือเครื่องนี้ แล้วจึงใช้เซิร์ฟเวอร์อื่นที่บันทึกไว้และพร้อมใช้งาน</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">หากทั้งมือถือและเซิร์ฟเวอร์มีคีย์ OpenAI ตอนนี้การโทรจะใช้คีย์ของเซิร์ฟเวอร์ หากต้องการใช้คีย์บนมือถือต่อ ให้เปิดบัญชี OpenAI ของคุณในผู้ให้บริการเสียง แล้วแตะใช้สำหรับการโทร</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">เสียงผ่านเซิร์ฟเวอร์เปิดใช้งานให้ทุกคนแล้วโดยไม่ต้องมีสวิตช์ การโทรใช้คีย์จากเซิร์ฟเวอร์ OpenCode ของคุณได้ %1$sเครื่องนี้จึงไม่ต้องมีคีย์ OpenAI ของตัวเอง</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">เมื่อเปิด “เลือกอัตโนมัติ” การโทรจะใช้เซิร์ฟเวอร์ที่คุณใช้อยู่ก่อน จากนั้นใช้คีย์ OpenAI ของคุณบน%1$sเครื่องนี้ แล้วตามด้วยเซิร์ฟเวอร์อื่นที่บันทึกไว้และพร้อมใช้งาน</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">หากทั้ง%1$sเครื่องนี้และเซิร์ฟเวอร์ของคุณมีคีย์ OpenAI ตอนนี้การโทรจะใช้ของเซิร์ฟเวอร์ หากต้องการใช้ของคุณต่อไป ให้เปิด “บัญชี OpenAI ของคุณ” ในผู้ให้บริการเสียง แล้วแตะ “ใช้สำหรับการโทร”</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">ตอนนี้เลือก Gemini Live เป็นผู้ให้บริการได้ด้วย บนเซิร์ฟเวอร์ที่มีคีย์สำหรับ Gemini</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">หากเริ่มโทรไม่ได้ จะแจ้งสาเหตุและแสดงปุ่มสำหรับแก้ไข</string>
     <string name="settings_whatsnew_entry_server_voice_example">เปิดการตั้งค่า › เสียง แล้วแตะผู้ให้บริการเสียง</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">สคริปต์ในงานเบื้องหลัง</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">สคริปต์ที่เอเจนต์ย้ายไปทำงานเบื้องหลังจะแสดงข้างตัวแทนย่อยและเชลล์ ตัวแทนย่อยจะยังอยู่ในรายการขณะที่งานรูปภาพ วิดีโอ หรือสคริปต์ของตัวเองยังทำงานอยู่ หยุดสคริปต์หรือตัวแทนย่อยได้จากรายการ</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">หน้าจอจับคู่แบบใหม่</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ตอนนี้การตั้งค่ามือถือเครื่องใหม่จะเริ่มที่ “จับคู่กับคอมพิวเตอร์ของคุณ” มีขั้นตอนสำหรับแอปเดสก์ท็อปหรือ CLI จากนั้นสแกนรหัส วางลิงก์ หรือเพิ่มเซิร์ฟเวอร์เอง บนพื้นหลังที่ตอบสนองตามนิ้วของคุณ</string>
 </resources>

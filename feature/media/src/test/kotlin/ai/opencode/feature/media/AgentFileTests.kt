@@ -575,12 +575,26 @@ class AgentFileCheckTests {
     }
 
     @Test
-    fun onlyFilesInTheFolderOtherThanImagesAreChecked() {
+    fun fileOutsideTheFolderIsLookedForInItsOwnFoldersListing() = runTest {
+        val listing = """{"location":{"directory":"/work/app"},"data":[{"path":"../shots/a.png","type":"file"}]}"""
+        WireFixture { WireFixture.Reply.Json(200, listing) }.use { wire ->
+            assertEquals(AgentFileChecks.Result.Found(file("/work/shots/a.png")), AgentFileChecks.check(wire.server, directory, file("/work/shots/a.png")))
+            assertEquals(AgentFileChecks.Result.Missing, AgentFileChecks.check(wire.server, directory, file("/work/shots/b.png")))
+            val request = wire.requests.first()
+            assertEquals("/api/fs/list", request.path)
+            assertEquals(directory, request.queryValue("location[directory]"))
+            assertEquals("/work/shots", request.queryValue("path"))
+        }
+        assertEquals(AgentFileChecks.Result.Missing, check("/gone/a.png", 404))
+        assertEquals(AgentFileChecks.Result.Found(file("/old/a.png")), check("/old/a.png", 500))
+    }
+
+    @Test
+    fun everyFileWithAPathIsChecked() {
         assertTrue(AgentFileChecks.checks(file("clip.mp4"), directory))
-        assertTrue(AgentFileChecks.checks(file("/work/app/docs/spec.pdf"), directory))
-        assertFalse(AgentFileChecks.checks(file("/elsewhere/clip.mp4"), directory))
-        assertFalse(AgentFileChecks.checks(file("shot.png"), directory))
-        assertFalse(AgentFileChecks.checks(file("Main.kt"), directory))
+        assertTrue(AgentFileChecks.checks(file("/elsewhere/clip.mp4"), directory))
+        assertTrue(AgentFileChecks.checks(file("shot.png"), directory))
+        assertTrue(AgentFileChecks.checks(file("Main.kt"), directory))
     }
 
     @Test
@@ -592,14 +606,12 @@ class AgentFileCheckTests {
             gates.getOrPut(reference.path) { CompletableDeferred() }.await()
         }, dispatcher = Dispatchers.Unconfined)
         val files = listOf("a.mp4", "b.mp4", "c.mp4", "d.mp4", "e.mp4", "f.mp4").map(::file)
-        val outside = file("/elsewhere/x.mp4")
 
-        checks.watch(server, directory, files + outside)
+        checks.watch(server, directory, files)
         checks.watch(server, directory, files)
         assertEquals(listOf("a.mp4", "b.mp4", "c.mp4", "d.mp4"), started)
         assertEquals(AgentFileChecks.Status.Pending, checks.status(server, directory, files[0]))
         assertNull(checks.shown(server, directory, files[0]))
-        assertEquals(AgentFileChecks.Status.Found(outside), checks.status(server, directory, outside))
 
         gates.getValue("a.mp4").complete(AgentFileChecks.Result.Found(file("clips/a.mp4")))
         gates.getValue("b.mp4").complete(AgentFileChecks.Result.Missing)
@@ -650,9 +662,32 @@ class AgentFileCheckTests {
     }
 
     @Test
+    fun aBareNameIsFoundInAFolderTheReplyNames() {
+        val checks = AgentFileChecks(checker = { _, _, reference ->
+            if (reference.path == "/tmp/shots/a.png") AgentFileChecks.Result.Found(reference) else AgentFileChecks.Result.Missing
+        }, dispatcher = Dispatchers.Unconfined)
+        val folders = listOf("/tmp/other", "/tmp/shots")
+        checks.watch(server, directory, listOf(file("a.png"), file("b.png")), folders)
+        assertEquals(file("/tmp/shots/a.png"), checks.shown(server, directory, file("a.png"), folders))
+        assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, file("b.png"), folders))
+    }
+
+    @Test
+    fun aBareNameFoundAtAPathTheReplyAlsoNamesShowsOneCard() {
+        val checks = AgentFileChecks(checker = { _, _, reference ->
+            AgentFileChecks.Result.Found(if (reference.path == "spec.pdf") file("docs/spec.pdf") else reference)
+        }, dispatcher = Dispatchers.Unconfined)
+        val files = listOf(file("spec.pdf"), file("docs/spec.pdf"), file("clip.mp4"))
+        assertEquals(emptyList<AgentFileReference>(), checks.shown(server, directory, files))
+        checks.watch(server, directory, files)
+        assertEquals(listOf(file("docs/spec.pdf"), file("clip.mp4")), checks.shown(server, directory, files))
+    }
+
+    @Test
     fun aFileTheViewerCouldNotFindLosesItsCard() {
         val checks = AgentFileChecks(checker = { _, _, reference -> AgentFileChecks.Result.Found(reference) }, dispatcher = Dispatchers.Unconfined)
         val outside = file("/elsewhere/x.mp4")
+        checks.watch(server, directory, listOf(outside))
         assertEquals(AgentFileChecks.Status.Found(outside), checks.status(server, directory, outside))
         checks.markMissing(server, "/elsewhere/x.mp4")
         assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, outside))

@@ -48,6 +48,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Pripnuté</string>
     <string name="drawer_section_recents">Nedávne</string>
+    <string name="drawer_section_open">Otvorené</string>
+    <string name="drawer_section_today">Dnes</string>
+    <string name="drawer_section_older">Staršie</string>
+    <string name="drawer_show_all">Zobraziť všetko</string>
+    <string name="drawer_all_projects">Všetky projekty</string>
+    <string name="drawer_new_session_in_project">Nová relácia v %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d relácia</item>
         <item quantity="few">%1$d relácie</item>
@@ -89,6 +95,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Otvoriť relácie</string>
+    <string name="drawer_button_hide_sidebar_description">Skryť bočný panel</string>
+    <string name="drawer_button_show_sidebar_description">Zobraziť bočný panel</string>
     <string name="drawer_button_attention_state">Relácia potrebuje váš vstup</string>
     <string name="drawer_button_unread_state">Neprečítané relácie</string>
 

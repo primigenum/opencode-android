@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">ඉහළ රඳවා ඇති</string>
     <string name="drawer_section_recents">මෑත</string>
+    <string name="drawer_section_open">විවෘත</string>
+    <string name="drawer_section_today">අද</string>
+    <string name="drawer_section_older">පැරණි</string>
+    <string name="drawer_show_all">සියල්ල පෙන්වන්න</string>
+    <string name="drawer_all_projects">සියලු ව්‍යාපෘති</string>
+    <string name="drawer_new_session_in_project">%1$s තුළ නව සැසිය</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">සැසි %1$dක්</item>
         <item quantity="other">සැසි %1$dක්</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">සැසි විවෘත කරන්න</string>
+    <string name="drawer_button_hide_sidebar_description">පැති තීරුව සඟවන්න</string>
+    <string name="drawer_button_show_sidebar_description">පැති තීරුව පෙන්වන්න</string>
     <string name="drawer_button_attention_state">සැසියකට ඔබේ යෙදවුම අවශ්‍යයි</string>
     <string name="drawer_button_unread_state">නොකියවූ සැසි</string>
 

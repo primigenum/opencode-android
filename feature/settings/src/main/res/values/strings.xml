@@ -67,9 +67,28 @@
     <string name="settings_sessions_dictation">Dictation</string>
     <string name="settings_sessions_dictation_server_header">Dictation Server</string>
     <string name="settings_sessions_dictation_server_hint">Leave empty to use the system speech recognizer.</string>
+    <string name="settings_sessions_transcript_header">Transcript</string>
+    <string name="settings_sessions_verbosity">Verbosity</string>
+    <string name="settings_sessions_verbosity_low">Low</string>
+    <string name="settings_sessions_verbosity_medium">Medium</string>
+    <string name="settings_sessions_verbosity_high">High</string>
+    <string name="settings_sessions_verbosity_low_summary">Tool calls fold into one line.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Each tool call gets its own line.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell commands, edits and thoughts also show their details.</string>
+    <string name="settings_sessions_show_thinking">Show Thinking</string>
     <string name="settings_sessions_new_sessions_header">New Sessions</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
+    <string name="settings_sessions_list_header">Session List</string>
+    <string name="settings_sessions_group_by">Group By</string>
+    <string name="settings_sessions_open_sessions">Open Sessions</string>
+    <string name="settings_sessions_open_sessions_footer">Open Sessions keeps the sessions you open at the top of the list until you close them.</string>
+    <string name="settings_sessions_servers_header">Show Sessions From</string>
+    <string name="settings_sessions_servers_footer">The session list also shows sessions from your other servers. Opening one switches to its server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Show All %1$d Servers</item>
+        <item quantity="other">Show All %1$d Servers</item>
+    </plurals>
 
 
     <!-- Diagnostics -->
@@ -145,6 +164,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Your OpenAI Account</string>
     <string name="settings_voice_account_place">On This Phone</string>
+    <string name="settings_voice_account_place_tablet">On This Tablet</string>
     <string name="settings_voice_account_key_footer">Calls use your OpenAI account instead of a server.</string>
     <string name="settings_voice_account_use_for_calls">Use for Calls</string>
 

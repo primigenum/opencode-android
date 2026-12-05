@@ -192,4 +192,6 @@
     <string name="media_mermaid_type_radar">Carta radar</string>
     <string name="media_mermaid_type_treemap">Peta pokok</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Ditambah: %1$s</string>
+    <string name="media_diff_removed_description">Dibuang: %1$s</string>
 </resources>

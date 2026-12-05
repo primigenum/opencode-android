@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Զուգակցել ցանկացած վայրից</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Համակարգչում գործարկեք opencode pair --remote՝ ցանկացած ցանցից կապվելու համար՝ առանց ընդհանուր Wi-Fi-ի կամ Tailscale-ի։</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Սկանավորեք ցուցադրված կոդը կամ տեղադրեք արտածված հղումը։</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Գործարկեք opencode pair --remote, ապա հեռախոսում ավելացրեք սերվերը</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Գործարկեք opencode pair --remote հրամանը, ապա ավելացրեք սերվերը ձեր %1$sում</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Նիստերի վերջին ակտիվությունը</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Փոխել սերվերը</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Կողային վահանակի վերնագիրը ընթացիկ սերվերի անունն է։ Հպեք դրան՝ այլ սերվերի անցնելու կամ նորը ավելացնելու համար։</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Կարգավորումներում կապը ցուցադրվում է տրոփող ցուցիչով, իսկ սերվերի անվան կողքին՝ հարցման ու պատասխանի ընդհանուր ժամանակը։</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Վերանվանեք սերվերը․ այդ անունը կօգտագործվի միայն այս հեռախոսում։</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Վերանվանեք սերվերը։ Այդ անունն օգտագործում է միայն այս %1$sը։</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Բացեք կողային վահանակը, հպեք սերվերի անվանը և ավելացրեք ձեր մյուս համակարգիչը</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Ընտրել ձայնային սերվեր</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">«Կարգավորումներ › Ձայն › Ձայնային մատակարար» բաժնում ընտրեք, թե պահպանված որ սերվերով անցնեն զանգերը, կամ օգտագործեք այս հեռախոսում ձեր OpenAI հաշիվը։</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Կարգավորումներ › Ձայն › Ձայնի մատակարար բաժնում ընտրեք, թե որ պահված սերվերով անցնեն ձեր զանգերը, կամ ընտրեք ձեր սեփական OpenAI հաշիվը այս %1$sում։</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Կենդանի գնդիկը լողում է ամենուր</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Պատրաստ առաջին նիստ</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Առաջին համակարգիչը զուգակցելիս այժմ նոր նիստ է բացվում վերջին նախագծում՝ փորձելու մի քանի հարցերով, իսկ մեկ հպումը հաստատում է կապը։ Նոր տեղադրման դեպքում «Ի՞նչ նորություն կա» բաժինն արդեն ընթերցված է նշվում։</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Ողջույնի նախադիտում</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Առաջին գործարկման նոր ողջույնը ցույց է տալիս OpenCode-ի աշխատանքը նոթբուքում՝ հեռախոսով ուղղորդմամբ, ապա զուգակցում մեկ քայլով։ Միացրեք «Ողջույնի նախադիտումը» Կարգավորումներ › Փորձարարական › Կողային վահանակ բաժնում և հպեք «Ցույց տալ ողջույնը»։ Փակելիս կվերադառնաք նախորդ էկրանին։</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Տեքստի ընտրություն խմբագրիչում</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Ավելի կայուն կապ սերվերների հետ</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode-ը միաժամանակ փորձում է սերվերի բոլոր հասցեները և օգտագործում առաջինն արձագանքողը, ուստի տնից դուրս գալիս կապը վերականգնվում է՝ առանց VPN-ն անջատելու ու միացնելու։</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Տան ցանցում աշխատած հասցեն այլևս առաջինը չի փորձարկվում մյուս բոլոր ցանցերում։</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Կապի կարճ ընդհատումը, հեռախոսի ապակողպումը կամ արագ կարգավորումները ներքև քաշելն այլևս ծանուցման գոտի չեն թարթեցնում։ «Կապը վերականգնվում է» հայտնվում է մի քանի վայրկյանից, իսկ «Անցանց»՝ մոտ 12-ից, կամ 4-ից, եթե հեռախոսը ցանց չունի։</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Կապի կարճ ընդհատման, ձեր %1$sի ապակողպման կամ Արագ կարգավորումները իջեցնելու դեպքում բաններ այլևս չի հայտնվում։ «Կապը վերահաստատվում է» կարգավիճակը հայտնվում է մի քանի վայրկյան անց, իսկ «Անցանց»-ը՝ մոտ 12 վայրկյան անց, կամ 4, երբ ձեր %1$sը ցանց չունի։</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale-ով զուգակցված սերվերի նիստը բաց պահելով՝ անջատեք Wi-Fi-ը և շարունակեք աշխատել</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Զանգեր՝ սերվերի բանալիներով</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">«Սերվերի ձայնն» այժմ միացված է բոլորի համար՝ առանց անջատիչի։ Զանգերը կարող են օգտագործել ձեր OpenCode սերվերի բանալիները, ուստի այս հեռախոսին առանձին OpenAI բանալի պետք չէ։</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Երբ «Ընտրել ինքնաշխատ» միացված է, զանգերը նախ օգտագործում են ընթացիկ սերվերը, ապա՝ այս հեռախոսի OpenAI բանալին, հետո՝ պատրաստ մեկ այլ պահված սերվեր։</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Եթե և՛ այս հեռախոսը, և՛ սերվերը OpenAI բանալի ունեն, զանգերն այժմ օգտագործում են սերվերինը։ Ձերը շարունակելու համար «Ձայնի մատակարար» բաժնում բացեք «Ձեր OpenAI հաշիվը» և հպեք «Օգտագործել զանգերի համար»։</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Սերվերի ձայնն այժմ միացված է բոլորի համար՝ առանց փոխանջատիչի։ Զանգերը կարող են օգտագործել ձեր OpenCode սերվերի բանալիները, այնպես որ այս %1$sին սեփական OpenAI բանալի պետք չէ։</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Երբ «Ընտրել ավտոմատ» տարբերակը միացված է, զանգերն օգտագործում են ձեր ընթացիկ սերվերը, ապա՝ այս %1$sի ձեր OpenAI բանալին, իսկ հետո՝ մեկ այլ պահված սերվեր, որը պատրաստ է։</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Եթե և՛ այս %1$sը, և՛ ձեր սերվերն ունեն OpenAI բանալի, զանգերն այժմ օգտագործում են սերվերի բանալին։ Որպեսզի շարունակեք օգտագործել ձերը, «Ձայնի մատակարար» բաժնում բացեք «Ձեր OpenAI հաշիվը» և հպեք «Օգտագործել զանգերի համար»։</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live-ն այժմ նույնպես մատակարար է՝ Gemini բանալի ունեցող սերվերներում։</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Եթե զանգը չի սկսվում, ցուցադրվում է պատճառը և այն շտկող կոճակը։</string>
     <string name="settings_whatsnew_entry_server_voice_example">Բացեք Կարգավորումներ › Ձայն և հպեք «Ձայնի մատակարար»</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Սկրիպտներ՝ ֆոնային աշխատանքներում</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Գործակալի՝ ֆոն տեղափոխած սկրիպտները ցուցադրվում են ենթագործակալների և Shell-երի կողքին։ Ենթագործակալը մնում է ցուցակում, քանի դեռ նրա պատկերները, տեսանյութերը կամ սկրիպտները մշակվում են։ Երկուսն էլ կարող եք կանգնեցնել ցուցակից։</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Զուգակցման նոր էկրաններ</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Նոր հեռախոսի կարգավորումը հիմա սկսվում է «Զուգակցել ձեր համակարգչի հետ» էկրանից՝ դեսքթոփ հավելվածի կամ CLI-ի քայլերով, ապա կարող եք սկանավորել կոդը, տեղադրել հղումը կամ ձեռքով ավելացնել սերվերը՝ ձեր մատին արձագանքող դաշտի վրա։</string>
 </resources>

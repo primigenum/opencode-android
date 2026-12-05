@@ -194,4 +194,6 @@
     <string name="media_mermaid_type_radar">Радарски дијаграм</string>
     <string name="media_mermaid_type_treemap">Мапа стабла</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Додато: %1$s</string>
+    <string name="media_diff_removed_description">Уклоњено: %1$s</string>
 </resources>

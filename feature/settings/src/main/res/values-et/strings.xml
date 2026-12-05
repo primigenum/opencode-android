@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Dikteerimine</string>
     <string name="settings_sessions_dictation_server_header">Dikteerimisserver</string>
     <string name="settings_sessions_dictation_server_hint">Jäta tühjaks, et kasutada süsteemi kõnetuvastajat.</string>
+    <string name="settings_sessions_transcript_header">Vestluse tekst</string>
+    <string name="settings_sessions_verbosity">Detailsus</string>
+    <string name="settings_sessions_verbosity_low">Madal</string>
+    <string name="settings_sessions_verbosity_medium">Keskmine</string>
+    <string name="settings_sessions_verbosity_high">Kõrge</string>
+    <string name="settings_sessions_verbosity_low_summary">Tööriistakutsed koonduvad ühele reale.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Iga tööriistakutse saab oma rea.</string>
+    <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude, muudatuste ja mõtete üksikasju.</string>
+    <string name="settings_sessions_show_thinking">Näita mõtlemist</string>
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>
+    <string name="settings_sessions_list_header">Seansiloend</string>
+    <string name="settings_sessions_group_by">Rühmita</string>
+    <string name="settings_sessions_open_sessions">Avatud seansid</string>
+    <string name="settings_sessions_open_sessions_footer">„Avatud seansid“ hoiab seansid, mille avad, loendi ülaosas, kuni need sulged.</string>
+    <string name="settings_sessions_servers_header">Näita seansse serveritest</string>
+    <string name="settings_sessions_servers_footer">Seansiloend näitab ka sinu teiste serverite seansse. Seansi avamisel minnakse üle selle serverile.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Näita %1$d serverit</item>
+        <item quantity="other">Näita kõiki %1$d serverit</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Sinu OpenAI konto</string>
     <string name="settings_voice_account_place">Selles telefonis</string>
+    <string name="settings_voice_account_place_tablet">Selles tahvelarvutis</string>
     <string name="settings_voice_account_key_footer">Kõned kasutavad serveri asemel sinu OpenAI kontot.</string>
     <string name="settings_voice_account_use_for_calls">Kasuta kõnedeks</string>
 

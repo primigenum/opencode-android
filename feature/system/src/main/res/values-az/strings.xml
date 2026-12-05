@@ -3,9 +3,6 @@
     <string name="system_new_session">Yeni sessiya</string>
     <string name="system_start_call">Zəng başlat</string>
     <string name="system_open_session">Sessiyanı aç</string>
-    <string name="widget_start_call_description">Seçdiyiniz və ya son baxdığınız sessiyada səsli zəng başladır.</string>
-    <string name="widget_open_session_description">Seçdiyiniz sessiyanı açır.</string>
-    <string name="widget_new_session_description">Yeni OpenCode sessiyası açır.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Seçilib</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Son istifadə olunanlar</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Sessiya seçin</string>
 </resources>

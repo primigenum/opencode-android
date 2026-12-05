@@ -3,9 +3,6 @@
     <string name="system_new_session">Νέα συνεδρία</string>
     <string name="system_start_call">Έναρξη κλήσης</string>
     <string name="system_open_session">Άνοιγμα συνεδρίας</string>
-    <string name="widget_start_call_description">Ξεκινά φωνητική κλήση σε συνεδρία που επιλέγετε ή σε αυτή που είδατε τελευταία.</string>
-    <string name="widget_open_session_description">Ανοίγει μια συνεδρία που επιλέγετε.</string>
-    <string name="widget_new_session_description">Ανοίγει μια νέα συνεδρία OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Επιλεγμένη</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Πρόσφατα</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Επιλογή συνεδρίας</string>
 </resources>

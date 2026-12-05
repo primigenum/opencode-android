@@ -3,9 +3,6 @@
     <string name="system_new_session">Sesion i ri</string>
     <string name="system_start_call">Nis thirrjen</string>
     <string name="system_open_session">Hap sesionin</string>
-    <string name="widget_start_call_description">Nis një thirrje zanore në sesionin që zgjedh ose në atë që pe së fundi.</string>
-    <string name="widget_open_session_description">Hap sesionin që zgjedh.</string>
-    <string name="widget_new_session_description">Hap një sesion të ri në OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">I zgjedhur</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Të fundit</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Zgjidh një sesion</string>
 </resources>

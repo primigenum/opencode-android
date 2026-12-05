@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">%1$s хайх</string>
     <string name="transcript_tool_search_quoted">“%1$s” хайх</string>
     <string name="transcript_tool_group_updates">Шинэчлэлтүүд</string>
+    <string name="transcript_thought">Бодол</string>
+    <string name="transcript_thinking">Бодож байна</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d бодол</item>
+        <item quantity="other">%1$d бодол</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">%1$d хэрэгсэл ашигласан</item>
         <item quantity="other">%1$d хэрэгсэл ашигласан</item>

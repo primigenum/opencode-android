@@ -193,4 +193,6 @@
     <string name="media_mermaid_type_radar">রাডার চার্ট</string>
     <string name="media_mermaid_type_treemap">ট্রিম্যাপ</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">যোগ করা হয়েছে: %1$s</string>
+    <string name="media_diff_removed_description">সরানো হয়েছে: %1$s</string>
 </resources>

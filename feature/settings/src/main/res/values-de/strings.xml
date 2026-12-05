@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Diktieren</string>
     <string name="settings_sessions_dictation_server_header">Diktat-Server</string>
     <string name="settings_sessions_dictation_server_hint">Leer lassen, um die systemeigene Spracherkennung zu verwenden.</string>
+    <string name="settings_sessions_transcript_header">Transkript</string>
+    <string name="settings_sessions_verbosity">Detailgrad</string>
+    <string name="settings_sessions_verbosity_low">Niedrig</string>
+    <string name="settings_sessions_verbosity_medium">Mittel</string>
+    <string name="settings_sessions_verbosity_high">Hoch</string>
+    <string name="settings_sessions_verbosity_low_summary">Tool-Aufrufe werden in einer Zeile zusammengefasst.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Jeder Tool-Aufruf bekommt eine eigene Zeile.</string>
+    <string name="settings_sessions_verbosity_high_summary">Bei Shell-Befehlen, Bearbeitungen und Gedanken werden auch die Details angezeigt.</string>
+    <string name="settings_sessions_show_thinking">Gedankengänge anzeigen</string>
     <string name="settings_sessions_new_sessions_header">Neue Sitzungen</string>
     <string name="settings_sessions_server_default">Serverstandard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
+    <string name="settings_sessions_list_header">Sitzungsliste</string>
+    <string name="settings_sessions_group_by">Gruppieren nach</string>
+    <string name="settings_sessions_open_sessions">Offene Sitzungen</string>
+    <string name="settings_sessions_open_sessions_footer">Mit „Offene Sitzungen“ bleiben Sitzungen, die du öffnest, oben in der Liste, bis du sie schließt.</string>
+    <string name="settings_sessions_servers_header">Sitzungen anzeigen von</string>
+    <string name="settings_sessions_servers_footer">Die Sitzungsliste zeigt auch Sitzungen deiner anderen Server an. Beim Öffnen wird zum jeweiligen Server gewechselt.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">%1$d Server anzeigen</item>
+        <item quantity="other">Alle %1$d Server anzeigen</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnose</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Dein OpenAI-Konto</string>
     <string name="settings_voice_account_place">Auf diesem Handy</string>
+    <string name="settings_voice_account_place_tablet">Auf diesem Tablet</string>
     <string name="settings_voice_account_key_footer">Anrufe nutzen dein OpenAI-Konto statt eines Servers.</string>
     <string name="settings_voice_account_use_for_calls">Für Anrufe verwenden</string>
 

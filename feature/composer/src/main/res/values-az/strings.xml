@@ -187,8 +187,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yüklənir, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Əlavə edildi: %1$s</string>
-    <string name="composer_diff_removed_description">Silindi: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Sorğu bağlana bilmədi</string>
     <string name="composer_request_answer_failed">Cavab göndərilə bilmədi</string>

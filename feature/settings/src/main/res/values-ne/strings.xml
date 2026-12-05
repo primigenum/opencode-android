@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">बोलेर लेख्ने</string>
     <string name="settings_sessions_dictation_server_header">बोलेर लेख्ने सर्भर</string>
     <string name="settings_sessions_dictation_server_hint">प्रणालीको आवाज पहिचान प्रयोग गर्न खाली छोड्नुहोस्।</string>
+    <string name="settings_sessions_transcript_header">वार्तालापको पाठ</string>
+    <string name="settings_sessions_verbosity">विवरण स्तर</string>
+    <string name="settings_sessions_verbosity_low">कम</string>
+    <string name="settings_sessions_verbosity_medium">मध्यम</string>
+    <string name="settings_sessions_verbosity_high">उच्च</string>
+    <string name="settings_sessions_verbosity_low_summary">उपकरण प्रयोगहरू एउटै लाइनमा समेटिन्छन्।</string>
+    <string name="settings_sessions_verbosity_medium_summary">प्रत्येक उपकरण प्रयोग छुट्टै लाइनमा देखिन्छ।</string>
+    <string name="settings_sessions_verbosity_high_summary">शेल आदेशहरू, सम्पादनहरू र विचारहरूको विवरण पनि देखिन्छ।</string>
+    <string name="settings_sessions_show_thinking">सोचाइ देखाउनुहोस्</string>
     <string name="settings_sessions_new_sessions_header">नयाँ सत्रहरू</string>
     <string name="settings_sessions_server_default">सर्भरको पूर्वनिर्धारित</string>
     <string name="settings_sessions_default_agent">पूर्वनिर्धारित एजेन्ट</string>
+    <string name="settings_sessions_list_header">सत्र सूची</string>
+    <string name="settings_sessions_group_by">समूहबद्ध गर्ने आधार</string>
+    <string name="settings_sessions_open_sessions">खुला सत्रहरू</string>
+    <string name="settings_sessions_open_sessions_footer">खुला सत्रहरूले तपाईंले खोल्नुभएका सत्रहरूलाई बन्द नगरेसम्म सूचीको शीर्षमा राख्छ।</string>
+    <string name="settings_sessions_servers_header">सत्रहरू कहाँबाट देखाउने</string>
+    <string name="settings_sessions_servers_footer">सत्र सूचीमा तपाईंका अन्य सर्भरका सत्रहरू पनि देखिन्छन्। कुनै सत्र खोल्दा त्यसको सर्भरमा स्विच हुन्छ।</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">सबै %1$d सर्भर देखाउनुहोस्</item>
+        <item quantity="other">सबै %1$d सर्भरहरू देखाउनुहोस्</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">डायग्नोस्टिक्स</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">तपाईंको OpenAI खाता</string>
     <string name="settings_voice_account_place">यो फोनमा</string>
+    <string name="settings_voice_account_place_tablet">यो ट्याब्लेटमा</string>
     <string name="settings_voice_account_key_footer">कलहरूले सर्भरको सट्टा तपाईंको OpenAI खाता प्रयोग गर्छन्।</string>
     <string name="settings_voice_account_use_for_calls">कलका लागि प्रयोग गर्नुहोस्</string>
 

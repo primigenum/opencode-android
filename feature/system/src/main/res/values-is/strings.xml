@@ -3,9 +3,6 @@
     <string name="system_new_session">Ný seta</string>
     <string name="system_start_call">Hefja símtal</string>
     <string name="system_open_session">Opna setu</string>
-    <string name="widget_start_call_description">Hefur raddsímtal í setu sem þú velur eða þeirri sem þú skoðaðir síðast.</string>
-    <string name="widget_open_session_description">Opnar setu sem þú velur.</string>
-    <string name="widget_new_session_description">Opnar nýja OpenCode-setu.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valið</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Nýlegt</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Veldu setu</string>
 </resources>

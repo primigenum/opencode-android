@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Kiinnitetyt</string>
     <string name="drawer_section_recents">Viimeaikaiset</string>
+    <string name="drawer_section_open">Avoimet</string>
+    <string name="drawer_section_today">Tänään</string>
+    <string name="drawer_section_older">Vanhemmat</string>
+    <string name="drawer_show_all">Näytä kaikki</string>
+    <string name="drawer_all_projects">Kaikki projektit</string>
+    <string name="drawer_new_session_in_project">Uusi istunto projektissa %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d istunto</item>
         <item quantity="other">%1$d istuntoa</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Avaa istunnot</string>
+    <string name="drawer_button_hide_sidebar_description">Piilota sivuvalikko</string>
+    <string name="drawer_button_show_sidebar_description">Näytä sivuvalikko</string>
     <string name="drawer_button_attention_state">Istunnossa tarvitaan sinua</string>
     <string name="drawer_button_unread_state">Lukemattomia istuntoja</string>
 

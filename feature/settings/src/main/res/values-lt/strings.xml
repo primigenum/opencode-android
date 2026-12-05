@@ -67,9 +67,30 @@
     <string name="settings_sessions_dictation">Diktavimas</string>
     <string name="settings_sessions_dictation_server_header">Diktavimo serveris</string>
     <string name="settings_sessions_dictation_server_hint">Palikite tuščią, kad būtų naudojamas sistemos kalbos atpažintuvas.</string>
+    <string name="settings_sessions_transcript_header">Pokalbio išrašas</string>
+    <string name="settings_sessions_verbosity">Išsamumas</string>
+    <string name="settings_sessions_verbosity_low">Žemas</string>
+    <string name="settings_sessions_verbosity_medium">Vidutinis</string>
+    <string name="settings_sessions_verbosity_high">Aukštas</string>
+    <string name="settings_sessions_verbosity_low_summary">Įrankių iškvietimai sutraukiami į vieną eilutę.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Kiekvienas įrankio iškvietimas rodomas atskiroje eilutėje.</string>
+    <string name="settings_sessions_verbosity_high_summary">Taip pat rodoma išsami apvalkalo komandų, pataisymų ir minčių informacija.</string>
+    <string name="settings_sessions_show_thinking">Rodyti mąstymą</string>
     <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
     <string name="settings_sessions_server_default">Serverio numatytasis</string>
     <string name="settings_sessions_default_agent">Numatytasis agentas</string>
+    <string name="settings_sessions_list_header">Seansų sąrašas</string>
+    <string name="settings_sessions_group_by">Grupuoti pagal</string>
+    <string name="settings_sessions_open_sessions">Atidaryti seansai</string>
+    <string name="settings_sessions_open_sessions_footer">Parinktis „Atidaryti seansai“ laiko jūsų atidarytus seansus sąrašo viršuje, kol jų neuždarysite.</string>
+    <string name="settings_sessions_servers_header">Rodyti seansus iš</string>
+    <string name="settings_sessions_servers_footer">Seansų sąraše taip pat rodomi seansai iš kitų jūsų serverių. Atidarius seansą perjungiama į jo serverį.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Rodyti visus %1$d serverį</item>
+        <item quantity="few">Rodyti visus %1$d serverius</item>
+        <item quantity="many">Rodyti visus %1$d serverio</item>
+        <item quantity="other">Rodyti visus %1$d serverių</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -142,6 +163,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Jūsų OpenAI paskyra</string>
     <string name="settings_voice_account_place">Šiame telefone</string>
+    <string name="settings_voice_account_place_tablet">Šioje planšetėje</string>
     <string name="settings_voice_account_key_footer">Skambučiams vietoj serverio naudojama jūsų OpenAI paskyra.</string>
     <string name="settings_voice_account_use_for_calls">Naudoti skambučiams</string>
 

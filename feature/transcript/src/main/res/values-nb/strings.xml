@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">søk etter %1$s</string>
     <string name="transcript_tool_search_quoted">søk etter «%1$s»</string>
     <string name="transcript_tool_group_updates">Oppdateringer</string>
+    <string name="transcript_thought">Tanke</string>
+    <string name="transcript_thinking">Tenker</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d tanke</item>
+        <item quantity="other">%1$d tanker</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">Brukte %1$d verktøy</item>
         <item quantity="other">Brukte %1$d verktøy</item>

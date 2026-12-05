@@ -190,8 +190,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">S\'està pujant, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Afegit: %1$s</string>
-    <string name="composer_diff_removed_description">Eliminat: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">No s\'ha pogut descartar la sol·licitud</string>
     <string name="composer_request_answer_failed">No s\'ha pogut enviar la resposta</string>

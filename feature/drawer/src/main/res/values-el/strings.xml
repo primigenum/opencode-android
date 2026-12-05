@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Καρφιτσωμένες</string>
     <string name="drawer_section_recents">Πρόσφατα</string>
+    <string name="drawer_section_open">Ανοιχτές</string>
+    <string name="drawer_section_today">Σήμερα</string>
+    <string name="drawer_section_older">Παλαιότερα</string>
+    <string name="drawer_show_all">Εμφάνιση όλων</string>
+    <string name="drawer_all_projects">Όλα τα έργα</string>
+    <string name="drawer_new_session_in_project">Νέα συνεδρία στο %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d συνεδρία</item>
         <item quantity="other">%1$d συνεδρίες</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Άνοιγμα συνεδριών</string>
+    <string name="drawer_button_hide_sidebar_description">Απόκρυψη πλαϊνού μενού</string>
+    <string name="drawer_button_show_sidebar_description">Εμφάνιση πλαϊνού μενού</string>
     <string name="drawer_button_attention_state">Μια συνεδρία χρειάζεται τη συμβολή σας</string>
     <string name="drawer_button_unread_state">Αδιάβαστες συνεδρίες</string>
 

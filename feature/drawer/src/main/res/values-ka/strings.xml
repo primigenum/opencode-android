@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">ჩამაგრებული</string>
     <string name="drawer_section_recents">ბოლო</string>
+    <string name="drawer_section_open">ღია</string>
+    <string name="drawer_section_today">დღეს</string>
+    <string name="drawer_section_older">ძველი</string>
+    <string name="drawer_show_all">ყველას ჩვენება</string>
+    <string name="drawer_all_projects">ყველა პროექტი</string>
+    <string name="drawer_new_session_in_project">ახალი სესია პროექტში %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d სესია</item>
         <item quantity="other">%1$d სესია</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">სესიების გახსნა</string>
+    <string name="drawer_button_hide_sidebar_description">გვერდითი პანელის დამალვა</string>
+    <string name="drawer_button_show_sidebar_description">გვერდითი პანელის ჩვენება</string>
     <string name="drawer_button_attention_state">სესიას თქვენი პასუხი სჭირდება</string>
     <string name="drawer_button_unread_state">წაუკითხავი სესიები</string>
 

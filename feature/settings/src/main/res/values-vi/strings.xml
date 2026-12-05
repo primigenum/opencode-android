@@ -64,9 +64,27 @@
     <string name="settings_sessions_dictation">Nhập bằng giọng nói</string>
     <string name="settings_sessions_dictation_server_header">Máy chủ nhập giọng nói</string>
     <string name="settings_sessions_dictation_server_hint">Để trống để dùng trình nhận dạng giọng nói của hệ thống.</string>
+    <string name="settings_sessions_transcript_header">Bản chép lời</string>
+    <string name="settings_sessions_verbosity">Mức độ chi tiết</string>
+    <string name="settings_sessions_verbosity_low">Thấp</string>
+    <string name="settings_sessions_verbosity_medium">Trung bình</string>
+    <string name="settings_sessions_verbosity_high">Cao</string>
+    <string name="settings_sessions_verbosity_low_summary">Các lần gọi công cụ được thu gọn thành một dòng.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mỗi lần gọi công cụ nằm trên một dòng riêng.</string>
+    <string name="settings_sessions_verbosity_high_summary">Lệnh shell, chỉnh sửa và suy nghĩ cũng hiển thị chi tiết.</string>
+    <string name="settings_sessions_show_thinking">Hiện suy luận</string>
     <string name="settings_sessions_new_sessions_header">Phiên mới</string>
     <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
     <string name="settings_sessions_default_agent">Tác nhân mặc định</string>
+    <string name="settings_sessions_list_header">Danh sách phiên</string>
+    <string name="settings_sessions_group_by">Nhóm theo</string>
+    <string name="settings_sessions_open_sessions">Phiên đang mở</string>
+    <string name="settings_sessions_open_sessions_footer">Phiên đang mở giữ các phiên bạn mở ở đầu danh sách cho đến khi bạn đóng chúng.</string>
+    <string name="settings_sessions_servers_header">Hiển thị phiên từ</string>
+    <string name="settings_sessions_servers_footer">Danh sách phiên cũng hiển thị phiên từ các máy chủ khác của bạn. Mở một phiên sẽ chuyển sang máy chủ của phiên đó.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">Hiển thị tất cả %1$d máy chủ</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Chẩn đoán</string>
@@ -136,6 +154,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tài khoản OpenAI của bạn</string>
     <string name="settings_voice_account_place">Trên điện thoại này</string>
+    <string name="settings_voice_account_place_tablet">Trên máy tính bảng này</string>
     <string name="settings_voice_account_key_footer">Cuộc gọi dùng tài khoản OpenAI của bạn thay vì máy chủ.</string>
     <string name="settings_voice_account_use_for_calls">Dùng cho cuộc gọi</string>
 

@@ -67,9 +67,30 @@
     <string name="settings_sessions_dictation">Диктування</string>
     <string name="settings_sessions_dictation_server_header">Сервер диктування</string>
     <string name="settings_sessions_dictation_server_hint">Залиште поле порожнім, щоб використовувати системний розпізнавач мовлення.</string>
+    <string name="settings_sessions_transcript_header">Розшифровка</string>
+    <string name="settings_sessions_verbosity">Детальність</string>
+    <string name="settings_sessions_verbosity_low">Низька</string>
+    <string name="settings_sessions_verbosity_medium">Середня</string>
+    <string name="settings_sessions_verbosity_high">Висока</string>
+    <string name="settings_sessions_verbosity_low_summary">Виклики інструментів згортаються в один рядок.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Кожен виклик інструмента займає окремий рядок.</string>
+    <string name="settings_sessions_verbosity_high_summary">Команди термінала, редагування й думки також показуються з деталями.</string>
+    <string name="settings_sessions_show_thinking">Показувати міркування</string>
     <string name="settings_sessions_new_sessions_header">Нові сесії</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>
+    <string name="settings_sessions_list_header">Список сесій</string>
+    <string name="settings_sessions_group_by">Групувати за</string>
+    <string name="settings_sessions_open_sessions">Відкриті сесії</string>
+    <string name="settings_sessions_open_sessions_footer">Параметр «Відкриті сесії» залишає сесії, які ви відкриваєте, вгорі списку, доки ви їх не закриєте.</string>
+    <string name="settings_sessions_servers_header">Показувати сесії із серверів</string>
+    <string name="settings_sessions_servers_footer">Список сесій також показує сесії з інших ваших серверів. Якщо відкрити одну з них, ви перемкнетеся на її сервер.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Показувати всі %1$d сервер</item>
+        <item quantity="few">Показувати всі %1$d сервери</item>
+        <item quantity="many">Показувати всі %1$d серверів</item>
+        <item quantity="other">Показувати всі %1$d серверів</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Діагностика</string>
@@ -142,6 +163,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ваш обліковий запис OpenAI</string>
     <string name="settings_voice_account_place">На цьому телефоні</string>
+    <string name="settings_voice_account_place_tablet">На цьому планшеті</string>
     <string name="settings_voice_account_key_footer">Для дзвінків використовується ваш обліковий запис OpenAI замість сервера.</string>
     <string name="settings_voice_account_use_for_calls">Використовувати для дзвінків</string>
 

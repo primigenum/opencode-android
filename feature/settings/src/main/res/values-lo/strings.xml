@@ -64,9 +64,27 @@
     <string name="settings_sessions_dictation">ການປ້ອນດ້ວຍສຽງ</string>
     <string name="settings_sessions_dictation_server_header">ເຊີບເວີການປ້ອນດ້ວຍສຽງ</string>
     <string name="settings_sessions_dictation_server_hint">ປະໄວ້ຫວ່າງເພື່ອໃຊ້ຕົວຮັບຮູ້ສຽງຂອງລະບົບ.</string>
+    <string name="settings_sessions_transcript_header">ບົດຖອດສຽງ</string>
+    <string name="settings_sessions_verbosity">ລະດັບລາຍລະອຽດ</string>
+    <string name="settings_sessions_verbosity_low">ຕ່ຳ</string>
+    <string name="settings_sessions_verbosity_medium">ປານກາງ</string>
+    <string name="settings_sessions_verbosity_high">ສູງ</string>
+    <string name="settings_sessions_verbosity_low_summary">ການເອີ້ນໃຊ້ເຄື່ອງມືຈະຫຍໍ້ເປັນແຖວດຽວ.</string>
+    <string name="settings_sessions_verbosity_medium_summary">ການເອີ້ນໃຊ້ເຄື່ອງມືແຕ່ລະຄັ້ງຈະມີແຖວຂອງຕົນເອງ.</string>
+    <string name="settings_sessions_verbosity_high_summary">ຄຳສັ່ງ shell, ການແກ້ໄຂ ແລະຄວາມຄິດຈະສະແດງລາຍລະອຽດນຳ.</string>
+    <string name="settings_sessions_show_thinking">ສະແດງການຄິດ</string>
     <string name="settings_sessions_new_sessions_header">ເຊດຊັນໃໝ່</string>
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>
     <string name="settings_sessions_default_agent">ຕົວແທນເລີ່ມຕົ້ນ</string>
+    <string name="settings_sessions_list_header">ລາຍການເຊດຊັນ</string>
+    <string name="settings_sessions_group_by">ຈັດກຸ່ມຕາມ</string>
+    <string name="settings_sessions_open_sessions">ເຊດຊັນທີ່ເປີດຢູ່</string>
+    <string name="settings_sessions_open_sessions_footer">ເຊດຊັນທີ່ເປີດຢູ່ ຈະເກັບເຊດຊັນທີ່ເຈົ້າເປີດໄວ້ຢູ່ເທິງສຸດຂອງລາຍການ ຈົນກວ່າເຈົ້າຈະປິດມັນ.</string>
+    <string name="settings_sessions_servers_header">ສະແດງເຊດຊັນຈາກ</string>
+    <string name="settings_sessions_servers_footer">ລາຍການເຊດຊັນຍັງສະແດງເຊດຊັນຈາກເຊີບເວີອື່ນໆຂອງເຈົ້າ. ການເປີດເຊດຊັນໃດໜຶ່ງຈະສະຫຼັບໄປທີ່ເຊີບເວີຂອງມັນ.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">ສະແດງທັງໝົດ %1$d ເຊີບເວີ</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">ການວິນິດໄສ</string>
@@ -136,6 +154,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ບັນຊີ OpenAI ຂອງເຈົ້າ</string>
     <string name="settings_voice_account_place">ໃນໂທລະສັບນີ້</string>
+    <string name="settings_voice_account_place_tablet">ໃນແທັບເລັດນີ້</string>
     <string name="settings_voice_account_key_footer">ການໂທໃຊ້ບັນຊີ OpenAI ຂອງເຈົ້າແທນເຊີບເວີ.</string>
     <string name="settings_voice_account_use_for_calls">ໃຊ້ສຳລັບການໂທ</string>
 

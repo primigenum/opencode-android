@@ -8,6 +8,7 @@ import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
+import ai.opencode.server.live.awaitResponse
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeDelivery
@@ -39,6 +40,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.GZIPOutputStream
 import kotlin.time.Duration.Companion.seconds
 import okhttp3.Request
+import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
 
 /** Exact request bodies and failure handling for the live HTTP transport, captured below OkHttp. */
@@ -101,6 +103,33 @@ class WireRequestTests {
                 json("""{"callbackURL":"$url","expiresAt":1795644290720,"publicKey":"phone-public","platform":"android","name":"Pixel 8","settings":{"default":"attention"}}"""),
                 request.json(),
             )
+        }
+    }
+
+    @Test
+    fun mutingASessionsPushesSetsThisPhonesBellToNone() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"data":{"level":"none"}}""") }) { fixture ->
+            OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device", "ses_1", true)
+            val request = fixture.requests.first()
+            assertEquals("PUT /api/experimental/push/device/device/session/ses_1", request.route)
+            assertEquals(json("""{"level":"none"}"""), request.json())
+        }
+        withFixture(WireFixture { Reply.status(204) }) { fixture ->
+            OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device", "ses_1", false)
+            assertEquals("DELETE /api/experimental/push/device/device/session/ses_1", fixture.requests.first().route)
+        }
+    }
+
+    @Test
+    fun mutedPushSessionsAreThisPhonesBellsAtNone() = runTest {
+        val reply = """{"data":{"settings":{"default":"all"},"sessions":{"ses_shared":{"level":"none"}},"devices":[
+            {"id":"other","name":"Tablet","platform":"android","settings":{"default":"all"},"paused":false,"sessions":{"ses_other":{"level":"none"}}},
+            {"id":"device","name":"Pixel 8","platform":"android","settings":{"default":"all"},"paused":false,"sessions":{"ses_1":{"level":"none"},"ses_2":{"level":"all","until":1795644290720}}}
+        ]}}"""
+        withFixture(WireFixture { Reply.Json(200, reply) }) { fixture ->
+            assertEquals(setOf("ses_1"), OpenCodeClient.liveValue.mutedPushSessions(fixture.server, "device"))
+            assertEquals("GET /api/experimental/push", fixture.requests.first().route)
+            assertEquals(null, OpenCodeClient.liveValue.mutedPushSessions(fixture.server, "unregistered"))
         }
     }
 
@@ -649,5 +678,23 @@ class WireRequestTests {
         for (address in allowed) assertTrue("should allow $address", !refused(address))
         for (address in blocked) assertTrue("should block $address", refused(address))
         assertTrue("HTTPS is never refused", !refused("https://8.8.8.8:9"))
+    }
+
+    @Test
+    fun aResponseTooLargeToHoldIsAnError() = runBlocking {
+        fun call(body: okhttp3.ResponseBody): okhttp3.Call {
+            val client = okhttp3.OkHttpClient.Builder()
+                .addInterceptor { chain ->
+                    okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
+                        .code(200).message("").body(body).build()
+                }
+                .build()
+            return client.newCall(okhttp3.Request.Builder().url("http://127.0.0.1:9/api/session/ses_1/message").build())
+        }
+        val tooLarge = "The server’s response is too large for this device."
+        assertEquals(tooLarge, expectClientError { call(ByteArray(17).toResponseBody()).awaitResponse(maxBytes = 16) }.message)
+        val streamed = okio.Buffer().write(ByteArray(17)).asResponseBody(contentLength = -1)
+        assertEquals(tooLarge, expectClientError { call(streamed).awaitResponse(maxBytes = 16) }.message)
+        assertEquals(16, call(ByteArray(16).toResponseBody()).awaitResponse(maxBytes = 16).body.size)
     }
 }

@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">पिन गरिएका</string>
     <string name="drawer_section_recents">भर्खरका</string>
+    <string name="drawer_section_open">खुला</string>
+    <string name="drawer_section_today">आज</string>
+    <string name="drawer_section_older">पुरानो</string>
+    <string name="drawer_show_all">सबै देखाउनुहोस्</string>
+    <string name="drawer_all_projects">सबै परियोजनाहरू</string>
+    <string name="drawer_new_session_in_project">%1$s मा नयाँ सत्र</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d सत्र</item>
         <item quantity="other">%1$d सत्र</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">सत्रहरू खोल्नुहोस्</string>
+    <string name="drawer_button_hide_sidebar_description">साइडबार लुकाउनुहोस्</string>
+    <string name="drawer_button_show_sidebar_description">साइडबार देखाउनुहोस्</string>
     <string name="drawer_button_attention_state">एउटा सत्रमा तपाईंको इनपुट चाहिन्छ</string>
     <string name="drawer_button_unread_state">नपढिएका सत्रहरू</string>
 

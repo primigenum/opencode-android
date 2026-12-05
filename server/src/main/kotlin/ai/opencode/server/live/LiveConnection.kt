@@ -168,3 +168,33 @@ internal suspend fun requestOffersPush(server: OpenCodeServer): Boolean = try {
     if (error.statusCode != 404) throw error
     false
 }
+
+@Serializable
+private data class PushBell(val level: String)
+
+@Serializable
+private data class PushInfoReply(val data: Data) {
+    @Serializable
+    data class Data(val devices: List<Device>)
+
+    @Serializable
+    data class Device(val id: String, val sessions: Map<String, PushBell>)
+}
+
+internal suspend fun requestMutedPushSessions(server: OpenCodeServer, deviceID: String): Set<String>? {
+    val reply = request<PushInfoReply>("/api/experimental/push", timeout = 3.seconds, retry = RetryPolicy.once, followsRedirects = false, server = server)
+    val device = reply.data.devices.firstOrNull { it.id == deviceID } ?: return null
+    return device.sessions.filterValues { it.level == "none" }.keys
+}
+
+internal suspend fun requestSetPushSessionMuted(server: OpenCodeServer, deviceID: String, sessionID: String, muted: Boolean) {
+    perform(
+        "/api/experimental/push/device/$deviceID/session/$sessionID",
+        method = if (muted) "PUT" else "DELETE",
+        body = if (muted) encodedBody(PushBell("none")) else null,
+        timeout = 3.seconds,
+        retry = RetryPolicy.once,
+        followsRedirects = false,
+        server = server,
+    )
+}

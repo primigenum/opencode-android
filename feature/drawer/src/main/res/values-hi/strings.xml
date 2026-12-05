@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">पिन किए गए</string>
     <string name="drawer_section_recents">हाल के</string>
+    <string name="drawer_section_open">खुले</string>
+    <string name="drawer_section_today">आज</string>
+    <string name="drawer_section_older">पुराने</string>
+    <string name="drawer_show_all">सभी दिखाएँ</string>
+    <string name="drawer_all_projects">सभी प्रोजेक्ट</string>
+    <string name="drawer_new_session_in_project">%1$s में नया सेशन</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d सेशन</item>
         <item quantity="other">%1$d सेशन</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">सेशन खोलें</string>
+    <string name="drawer_button_hide_sidebar_description">साइडबार छिपाएँ</string>
+    <string name="drawer_button_show_sidebar_description">साइडबार दिखाएँ</string>
     <string name="drawer_button_attention_state">एक सेशन में आपका इनपुट चाहिए</string>
     <string name="drawer_button_unread_state">न पढ़े गए सेशन</string>
 

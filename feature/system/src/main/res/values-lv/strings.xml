@@ -3,9 +3,6 @@
     <string name="system_new_session">Jauna sesija</string>
     <string name="system_start_call">Sākt zvanu</string>
     <string name="system_open_session">Atvērt sesiju</string>
-    <string name="widget_start_call_description">Sāk balss zvanu izvēlētajā vai pēdējā skatītajā sesijā.</string>
-    <string name="widget_open_session_description">Atver izvēlēto sesiju.</string>
-    <string name="widget_new_session_description">Atver jaunu OpenCode sesiju.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Atlasīta</string>
@@ -210,5 +207,4 @@
     <string name="system_share_recents_header">Nesen lietotie</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Izvēlies sesiju</string>
 </resources>

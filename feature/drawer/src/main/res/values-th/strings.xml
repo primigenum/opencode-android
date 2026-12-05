@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">ปักหมุดแล้ว</string>
     <string name="drawer_section_recents">ล่าสุด</string>
+    <string name="drawer_section_open">เปิดอยู่</string>
+    <string name="drawer_section_today">วันนี้</string>
+    <string name="drawer_section_older">ก่อนหน้านี้</string>
+    <string name="drawer_show_all">แสดงทั้งหมด</string>
+    <string name="drawer_all_projects">ทุกโปรเจกต์</string>
+    <string name="drawer_new_session_in_project">เซสชันใหม่ใน %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">%1$d เซสชัน</item>
     </plurals>
@@ -77,6 +83,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">เปิดรายการเซสชัน</string>
+    <string name="drawer_button_hide_sidebar_description">ซ่อนแถบด้านข้าง</string>
+    <string name="drawer_button_show_sidebar_description">แสดงแถบด้านข้าง</string>
     <string name="drawer_button_attention_state">มีเซสชันที่ต้องการคำตอบจากคุณ</string>
     <string name="drawer_button_unread_state">เซสชันที่ยังไม่อ่าน</string>
 

@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Диктуване</string>
     <string name="settings_sessions_dictation_server_header">Сървър за диктуване</string>
     <string name="settings_sessions_dictation_server_hint">Оставете празно, за да използвате системния разпознавател на реч.</string>
+    <string name="settings_sessions_transcript_header">Препис</string>
+    <string name="settings_sessions_verbosity">Подробност</string>
+    <string name="settings_sessions_verbosity_low">Ниска</string>
+    <string name="settings_sessions_verbosity_medium">Средна</string>
+    <string name="settings_sessions_verbosity_high">Висока</string>
+    <string name="settings_sessions_verbosity_low_summary">Извикванията на инструменти се свиват в един ред.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Всяко извикване на инструмент е на отделен ред.</string>
+    <string name="settings_sessions_verbosity_high_summary">За shell командите, редакциите и мислите се показват и подробности.</string>
+    <string name="settings_sessions_show_thinking">Показване на мисленето</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>
     <string name="settings_sessions_default_agent">Агент по подразбиране</string>
+    <string name="settings_sessions_list_header">Списък със сесии</string>
+    <string name="settings_sessions_group_by">Групиране по</string>
+    <string name="settings_sessions_open_sessions">Отворени сесии</string>
+    <string name="settings_sessions_open_sessions_footer">„Отворени сесии“ задържа сесиите, които отворите, най-отгоре в списъка, докато не ги затворите.</string>
+    <string name="settings_sessions_servers_header">Показване на сесии от</string>
+    <string name="settings_sessions_servers_footer">Списъкът със сесии показва и сесии от другите ви сървъри. Отварянето на някоя от тях превключва към сървъра ѝ.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Покажи %1$d сървър</item>
+        <item quantity="other">Покажи всички %1$d сървъра</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Диагностика</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Вашият акаунт в OpenAI</string>
     <string name="settings_voice_account_place">На този телефон</string>
+    <string name="settings_voice_account_place_tablet">На този таблет</string>
     <string name="settings_voice_account_key_footer">Обажданията използват вашия акаунт в OpenAI вместо сървър.</string>
     <string name="settings_voice_account_use_for_calls">Използване за обаждания</string>
 

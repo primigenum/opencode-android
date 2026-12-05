@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Istalgan joydan juftlash</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Umumiy Wi-Fi yoki Tailscale ishlatmay, istalgan tarmoqdan ulanish uchun kompyuterda opencode pair --remote buyrug‘ini bajaring.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Ko‘rsatilgan kodni skanerlang yoki chiqarilgan havolani joylashtiring.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote buyrug‘ini bajaring, so‘ng telefonda serverni qo‘shing</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote buyrug‘ini ishga tushiring, so‘ng serverni %1$sda qo‘shing</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Sessiyalarning oxirgi faolligi</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Serverni almashtirish</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Ulangan serveringiz yon panel sarlavhasida ko‘rinadi. Boshqa serverga o‘tish yoki server qo‘shish uchun uni bosing.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Sozlamalarda ulanish jonli puls shaklida, server nomi yonida esa borib-kelish vaqti ko‘rsatiladi.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Server nomini o‘zgartiring; bu nom faqat shu telefonda ishlatiladi.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Server nomini o‘zgartiring; bu nom faqat shu %1$sda ishlatiladi.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Yon panelni oching, server nomini bosing va boshqa kompyuteringizni qo‘shing</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Ovoz serverini tanlang</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Sozlamalar › Ovoz › Ovoz provayderi bo‘limida qo‘ng‘iroqlar uchun saqlangan serverni yoki shu telefondagi shaxsiy OpenAI hisobingizni tanlang.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Sozlamalar › Ovoz › Ovoz provayderi bo‘limida qo‘ng‘iroqlar qaysi saqlangan server orqali o‘tishini yoki shu %1$sdagi o‘z OpenAI hisobingizni tanlang.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Jonli sharcha barcha ekranlarda</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Birinchi sessiya tayyor</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Birinchi kompyuteringizni juftlaganingizda, endi uning oxirgi loyihasida sinab ko‘rish uchun bir nechta savolli yangi sessiya ochiladi. Bir marta bosish ulanishni tasdiqlaydi. Yangi o‘rnatilganda Nima yangilik? ham o‘qilgan deb belgilanadi.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Salomlashuvni oldindan ko‘rish</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Yangi ilk salomlashuvda OpenCode noutbukda ishlashi va telefon uni boshqarishi ko‘rsatiladi, keyin bir qadamda juftlanadi. Ko‘rish uchun Sozlamalar › Tajriba › Yon panel ichida Salomlashuvni oldindan ko‘rishni yoqing va Salomlashuvni ko‘rsatishni bosing. Yopsangiz, avvalgi ekranga qaytasiz.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Yozish maydonida matn tanlash</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Barqarorroq server ulanishlari</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode serverning barcha manzillarini bir vaqtda sinab, birinchi javob berganiga ulanadi. Uydan chiqqaningizda VPNni o‘chirib-yoqmasdan qayta ulanadi.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Uy tarmog‘ida ishlagan manzil endi boshqa joylarda ham birinchi bo‘lib sinalmaydi.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Qisqa uzilishda, telefon qulfini ochganda yoki tezkor sozlamalarni pastga tortganda banner endi miltillamaydi. Qayta ulanmoqda bir necha soniyadan keyin, Oflayn esa taxminan 12 soniyada, telefon tarmoqqa ulanmagan bo‘lsa 4 soniyada chiqadi.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Qisqa uzilishda, %1$s qulfini ochganda yoki Tezkor sozlamalarni pastga tortganda endi darrov banner chiqmaydi. “Qayta ulanmoqda” bir necha soniyadan so‘ng, “Oflayn” esa taxminan 12 soniyadan so‘ng — %1$sda tarmoq bo‘lmaganda esa 4 soniyadan so‘ng chiqadi.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale orqali juftlangan serverda seansni ochib, Wi-Fi’ni o‘chiring va ishlashda davom eting</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Server kalitlari bilan qo‘ng‘iroqlar</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Server ovozi endi hamma uchun yoqilgan, alohida tugmasi yo‘q. Qo‘ng‘iroqlar OpenCode serveringiz kalitlaridan foydalanishi mumkin, shuning uchun telefonga alohida OpenAI kaliti kerak emas.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Avtomatik tanlash yoqilgan bo‘lsa, qo‘ng‘iroqlar avval joriy serverdan, keyin telefondagi OpenAI kalitidan, so‘ng tayyor turgan boshqa saqlangan serverdan foydalanadi.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Telefonda ham, serverda ham OpenAI kaliti bo‘lsa, endi server kaliti ishlatiladi. Telefon kalitidan foydalanishda davom etish uchun Ovoz provayderi ichida OpenAI hisobingizni ochib, Qo‘ng‘iroqlar uchun foydalanish tugmasini bosing.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Server ovozi endi hamma uchun alohida tugmasiz yoqilgan. Qo‘ng‘iroqlar OpenCode serveringiz kalitlaridan foydalanishi mumkin, shuning uchun bu %1$sga alohida OpenAI kaliti kerak emas.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">“Avtomatik tanlash” yoqilganda, qo‘ng‘iroqlar hozirgi serveringizdan, so‘ng shu %1$sdagi OpenAI kalitingizdan, undan keyin esa tayyor bo‘lgan boshqa saqlangan serverdan foydalanadi.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Agar bu %1$sda ham, serveringizda ham OpenAI kaliti bo‘lsa, qo‘ng‘iroqlar endi server kalitidan foydalanadi. O‘z kalitingizni ishlatishda davom etish uchun Ovoz provayderi bo‘limida “OpenAI hisobingiz”ni oching va “Qo‘ng‘iroqlar uchun ishlatish” tugmasini bosing.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini kaliti bor serverlarda Gemini Live ham endi provayder sifatida mavjud.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Qo‘ng‘iroq boshlanmasa, sababi va uni tuzatadigan tugma ko‘rsatiladi.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Sozlamalar › Ovoz bo‘limini ochib, Ovoz provayderini bosing</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Fondagi ishlar orasida skriptlar</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Agent fonga o‘tkazgan skriptlar subagentlar va shelllar yonida ko‘rinadi. Subagentning rasm, video yoki skriptlari hali ishlayotgan bo‘lsa, u ro‘yxatda qoladi. Har ikkalasini ham ro‘yxatdan to‘xtatish mumkin.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Yangi juftlash ekranlari</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Yangi telefonni sozlash endi “Kompyuteringiz bilan juftlash” ekranidan boshlanadi: desktop ilovasi yoki CLI uchun qadamlar, so‘ng kodni skanerlash, havolani joylashtirish yoki serverni qo‘lda qo‘shish — barchasi barmog‘ingizga javob beradigan maydon ustida.</string>
 </resources>

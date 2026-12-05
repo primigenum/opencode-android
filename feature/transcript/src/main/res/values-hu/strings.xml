@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">keresés: %1$s</string>
     <string name="transcript_tool_search_quoted">keresés: „%1$s”</string>
     <string name="transcript_tool_group_updates">Frissítések</string>
+    <string name="transcript_thought">Gondolat</string>
+    <string name="transcript_thinking">Gondolkodás</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d gondolat</item>
+        <item quantity="other">%1$d gondolat</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">%1$d eszköz használva</item>
         <item quantity="other">%1$d eszköz használva</item>

@@ -194,4 +194,6 @@
     <string name="media_mermaid_type_radar">Graphique radar</string>
     <string name="media_mermaid_type_treemap">Carte arborescente</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Ajout : %1$s</string>
+    <string name="media_diff_removed_description">Suppression : %1$s</string>
 </resources>

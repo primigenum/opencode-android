@@ -3,9 +3,6 @@
     <string name="system_new_session">Uus seanss</string>
     <string name="system_start_call">Alusta kõnet</string>
     <string name="system_open_session">Ava seanss</string>
-    <string name="widget_start_call_description">Alustab häälkõnet valitud või viimati vaadatud seansis.</string>
-    <string name="widget_open_session_description">Avab valitud seansi.</string>
-    <string name="widget_new_session_description">Avab uue OpenCode\'i seansi.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valitud</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Hiljutised</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Vali seanss</string>
 </resources>

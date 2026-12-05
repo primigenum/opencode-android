@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Disematkan</string>
     <string name="drawer_section_recents">Terkini</string>
+    <string name="drawer_section_open">Terbuka</string>
+    <string name="drawer_section_today">Hari ini</string>
+    <string name="drawer_section_older">Lama</string>
+    <string name="drawer_show_all">Tunjuk semua</string>
+    <string name="drawer_all_projects">Semua projek</string>
+    <string name="drawer_new_session_in_project">Sesi baharu dalam %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">%1$d sesi</item>
     </plurals>
@@ -77,6 +83,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Buka sesi</string>
+    <string name="drawer_button_hide_sidebar_description">Sembunyi panel sisi</string>
+    <string name="drawer_button_show_sidebar_description">Tunjukkan panel sisi</string>
     <string name="drawer_button_attention_state">Satu sesi memerlukan input anda</string>
     <string name="drawer_button_unread_state">Sesi belum dibaca</string>
 

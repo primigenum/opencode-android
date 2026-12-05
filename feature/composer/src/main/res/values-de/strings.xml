@@ -187,8 +187,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Wird hochgeladen, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Hinzugefügt: %1$s</string>
-    <string name="composer_diff_removed_description">Entfernt: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Anfrage konnte nicht verworfen werden</string>
     <string name="composer_request_answer_failed">Antwort konnte nicht gesendet werden</string>

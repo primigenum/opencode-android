@@ -3,9 +3,6 @@
     <string name="system_new_session">नया सेशन</string>
     <string name="system_start_call">कॉल शुरू करें</string>
     <string name="system_open_session">सेशन खोलें</string>
-    <string name="widget_start_call_description">आपके चुने हुए या पिछली बार देखे गए सेशन में वॉइस कॉल शुरू करता है।</string>
-    <string name="widget_open_session_description">आपका चुना हुआ सेशन खोलता है।</string>
-    <string name="widget_new_session_description">नया OpenCode सेशन खोलता है।</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">चुना हुआ</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">हाल के</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">सेशन चुनें</string>
 </resources>

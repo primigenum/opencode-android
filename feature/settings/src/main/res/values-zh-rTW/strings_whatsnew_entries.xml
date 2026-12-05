@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">隨處都能配對</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">在電腦上執行 opencode pair --remote，就能從任何網路連線，不必使用同一個 Wi-Fi 或 Tailscale。</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">掃描顯示的 QR 碼，或貼上輸出的連結。</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">執行 opencode pair --remote，再用手機新增伺服器</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">執行 opencode pair --remote，接著在你的%1$s上新增伺服器</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">查看上次活動時間</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">切換伺服器</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">側邊欄標題會顯示目前的伺服器。點一下即可切換或新增伺服器。</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">設定頁面會以即時心跳顯示連線狀態，並在伺服器名稱旁顯示往返延遲。</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">重新命名伺服器，只會影響這台手機上的名稱。</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">重新命名伺服器；只有這台%1$s會使用這個名稱。</string>
     <string name="settings_whatsnew_entry_server_switcher_example">開啟側邊欄，點一下伺服器名稱，再新增另一台電腦</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">選擇語音伺服器</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">在「設定 › 音色 › 語音提供者」中，選擇通話要透過哪台已儲存的伺服器，或使用這支手機上你自己的 OpenAI 帳號。</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">在「設定 › 語音 › 語音提供者」中，選擇通話要透過哪個已儲存的伺服器，或使用這台%1$s上你自己的 OpenAI 帳戶。</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">動態光球隨處懸浮</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">首次工作階段準備就緒</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">首次配對電腦後，現在會在最近使用的專案中開啟新工作階段，提供幾個可試問的問題，點一下即可確認已連線。全新安裝也會將「最新消息」預先標為已讀。</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">歡迎畫面預覽</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">全新的首次啟動畫面會展示 OpenCode 在筆電上工作、由手機引導的情境，接著一步完成配對。在「設定 › 實驗性 › 側邊欄」開啟「歡迎畫面預覽」，再點「顯示歡迎畫面」即可查看；關閉後會回到原畫面。</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">在輸入區選取文字</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">伺服器連線更穩定</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode 會同時嘗試伺服器的所有位址，並使用最先回應的位址，讓你離家後也能重新連線，不必關閉再開啟 VPN。</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">在家中網路可用的位址，不再於其他網路一律優先嘗試。</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">短暫斷線、解鎖手機或下拉快速設定時，不再閃現橫幅。幾秒後才會顯示「正在重新連線」，約 12 秒後顯示「離線」；若手機沒有網路，則約 4 秒後顯示。</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">短暫斷線、解鎖你的%1$s或下拉快速設定時，不會再閃現橫幅。幾秒後才會顯示「重新連線中」，約 12 秒後顯示「離線」，若你的%1$s沒有網路則為 4 秒。</string>
     <string name="settings_whatsnew_entry_server_addresses_example">在透過 Tailscale 配對的伺服器上開啟工作階段，關閉 Wi-Fi 後繼續工作</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">使用伺服器金鑰通話</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">伺服器語音現已全面開放，不再設有開關。通話可使用 OpenCode 伺服器的金鑰，這支手機不必另設 OpenAI 金鑰。</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">開啟「自動選擇」後，通話會依序使用目前連線的伺服器、這支手機上的 OpenAI 金鑰，最後是其他已儲存且可用的伺服器。</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">若手機和伺服器都有 OpenAI 金鑰，通話現在會使用伺服器的金鑰。若要繼續使用手機上的金鑰，請在「語音提供者」中開啟「你的 OpenAI 帳戶」，再點一下「用於通話」。</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">伺服器語音現已全面開啟，不需手動開關。通話可使用你的 OpenCode 伺服器金鑰，因此這台%1$s不必另外設定 OpenAI 金鑰。</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">開啟「自動選擇」後，通話會優先使用目前的伺服器，其次是這台%1$s上的 OpenAI 金鑰，最後是其他已儲存且就緒的伺服器。</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">如果這台%1$s和你的伺服器都有 OpenAI 金鑰，通話現在會使用伺服器的金鑰。若想繼續使用自己的金鑰，請在「語音提供者」中開啟「你的 OpenAI 帳戶」，然後點一下「用於通話」。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">設有 Gemini 金鑰的伺服器，現在也能選用 Gemini Live 作為提供者。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">無法開始通話時，會說明原因並顯示可解決問題的按鈕。</string>
     <string name="settings_whatsnew_entry_server_voice_example">開啟「設定 › 語音」，再點一下「語音提供者」</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">背景工作中顯示腳本</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">代理程式移到背景執行的腳本，會與子代理和 Shell 一起顯示。子代理只要仍在處理圖片、影片或執行腳本，就會留在清單中。兩者都能直接從清單停止。</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">全新配對畫面</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">設定新手機現在會從「與你的電腦配對」開始：提供桌面版或 CLI 步驟，接著掃描配對碼、貼上連結或手動新增伺服器，背景還會隨指尖觸控互動回應。</string>
 </resources>

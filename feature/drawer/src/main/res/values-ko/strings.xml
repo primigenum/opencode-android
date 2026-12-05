@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">고정됨</string>
     <string name="drawer_section_recents">최근</string>
+    <string name="drawer_section_open">열림</string>
+    <string name="drawer_section_today">오늘</string>
+    <string name="drawer_section_older">이전</string>
+    <string name="drawer_show_all">모두 표시</string>
+    <string name="drawer_all_projects">모든 프로젝트</string>
+    <string name="drawer_new_session_in_project">%1$s에 새 세션 만들기</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">세션 %1$d개</item>
     </plurals>
@@ -77,6 +83,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">세션 열기</string>
+    <string name="drawer_button_hide_sidebar_description">사이드바 숨기기</string>
+    <string name="drawer_button_show_sidebar_description">사이드바 표시</string>
     <string name="drawer_button_attention_state">입력이 필요한 세션이 있어요</string>
     <string name="drawer_button_unread_state">읽지 않은 세션</string>
 

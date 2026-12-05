@@ -1,8 +1,12 @@
 package ai.opencode.server
 
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.dependencies.withDependencies
 import ai.opencode.core.diagnostics.DiagnosticsEvent
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.ACTIVE_ANCESTRY_CONCURRENCY
 import ai.opencode.server.live.OpenCodeReadCache
@@ -980,6 +984,30 @@ class OpenCodeClientDecodingTests {
         assertNull(calls[1].declineReason)
         assertEquals("Use run-2", calls[2].declineReason)
         assertNull(calls[3].declineReason)
+    }
+
+    @Test
+    fun decodesThoughtsOnlyWhileThinkingIsShown() {
+        val page = """
+            {"data":[
+              {"id":"msg_a","type":"assistant","content":[
+                {"type":"reasoning","text":"","state":{"reasoningEncryptedContent":"opaque"}},
+                {"type":"reasoning","text":" Check the tests first. "},
+                {"type":"text","text":"Done"}
+              ]}
+            ]}
+        """.trimIndent()
+        assertEquals(listOf("msg_a-text-0"), decode(page).map { it.id })
+        withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+            shared(SharedKeys.showThinking).set(true)
+            assertEquals(
+                listOf(
+                    OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first."),
+                    OpenCodeTranscriptItem.AssistantMarkdown("msg_a-text-0", "Done"),
+                ),
+                decode(page),
+            )
+        }
     }
 
     @Test

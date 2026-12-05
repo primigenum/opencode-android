@@ -3,9 +3,6 @@
     <string name="system_new_session">Sesiune nouă</string>
     <string name="system_start_call">Pornește un apel</string>
     <string name="system_open_session">Deschide sesiunea</string>
-    <string name="widget_start_call_description">Pornește un apel vocal într-o sesiune aleasă sau în ultima sesiune afișată.</string>
-    <string name="widget_open_session_description">Deschide o sesiune aleasă.</string>
-    <string name="widget_new_session_description">Deschide o sesiune OpenCode nouă.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Selectată</string>
@@ -210,5 +207,4 @@
     <string name="system_share_recents_header">Recente</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Alege o sesiune</string>
 </resources>

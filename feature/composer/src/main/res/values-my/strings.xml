@@ -184,8 +184,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">အပ်လုဒ်လုပ်နေသည်၊ %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">ထည့်ထားသည်: %1$s</string>
-    <string name="composer_diff_removed_description">ဖယ်ရှားခဲ့သည်: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">တောင်းဆိုမှုကို မပယ်နိုင်ပါ</string>
     <string name="composer_request_answer_failed">အဖြေ မပို့နိုင်ပါ</string>

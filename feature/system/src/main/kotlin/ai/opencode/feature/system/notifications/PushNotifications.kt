@@ -4,7 +4,10 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.feature.system.R
+import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.intents.SystemActionActivity
+import ai.opencode.feature.system.widgets.home.HomeWidgetData
+import ai.opencode.feature.system.widgets.home.HomeWidgetStore
 import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -51,15 +54,16 @@ internal object PushNotifications {
     fun handle(context: Context, ref: String, message: PushMessage) {
         val now = System.currentTimeMillis()
         if (message.type == "clear" && message.version == 1) {
-            var removed = 0
+            val removed = mutableSetOf<String>()
             for (id in message.ids) {
                 val key = "$ref:$id"
                 if (updateLedger(context) { it.clear(key, message.time, now) }) {
                     cancel(context, setOf(key))
-                    removed += 1
+                    removed += key
                 }
             }
-            AppLog.app.info { "Push clear ids=${message.ids.size} removed=$removed" }
+            HomeWidgetStore.update(context) { it.cleared(removed, now) }
+            AppLog.app.info { "Push clear ids=${message.ids.size} removed=${removed.size}" }
             return
         }
         val shown = PushShown.from(message, codeColumns(context)) ?: return
@@ -67,6 +71,10 @@ internal object PushNotifications {
         if (!updateLedger(context) { it.message(key, message.time, now) }) {
             AppLog.app.info { "Push type=${message.type} dropped as stale" }
             return
+        }
+        SessionNotifications.shared.server(ref)?.let { server ->
+            val request = HomeWidgetData.Request(key, ref, message)
+            HomeWidgetStore.update(context) { it.pushed(SessionDirectory.serverKey(server.persistenceID), request, shown.kind, now) }
         }
         post(context, ref, key, message, shown)
     }
@@ -239,13 +247,7 @@ internal object PushNotifications {
                 views.setTextViewText(description, row.description)
                 if (shown.rows.size < rows.size) views.setInt(description, "setMaxLines", 2)
             }
-            val answer = broadcast(context, PushActionReceiver.ACTION_ANSWER, target, discriminator = "row$index") {
-                putExtra(PushActionReceiver.EXTRA_REPLY_SESSION, form.replySessionID)
-                putExtra(PushActionReceiver.EXTRA_FORM, form.formID)
-                putExtra(PushActionReceiver.EXTRA_FIELD, field.key)
-                putExtra(PushActionReceiver.EXTRA_VALUE, row.value)
-            }
-            views.setOnClickPendingIntent(container, answer)
+            views.setOnClickPendingIntent(container, pending(context, answerIntent(context, target, form, field, row.value, "row$index")))
         }
         if (shown.rows.isNotEmpty()) views.setInt(R.id.push_text, "setMaxLines", 3)
         if (shown.more > 0) {
@@ -286,11 +288,7 @@ internal object PushNotifications {
     private fun decision(
         context: Context, target: Target, permission: PushMessage.Permission, decision: String, title: Int, locked: Boolean,
     ): NotificationCompat.Action {
-        val intent = broadcast(context, PushActionReceiver.ACTION_PERMISSION, target, discriminator = decision) {
-            putExtra(PushActionReceiver.EXTRA_REPLY_SESSION, permission.replySessionID)
-            putExtra(PushActionReceiver.EXTRA_REQUEST, permission.requestID)
-            putExtra(PushActionReceiver.EXTRA_DECISION, decision)
-        }
+        val intent = pending(context, permissionIntent(context, target, permission, decision))
         return NotificationCompat.Action.Builder(0, localized(title), intent).setAuthenticationRequired(locked).build()
     }
 
@@ -303,9 +301,28 @@ internal object PushNotifications {
             .build()
     }
 
+    /** A permission button's broadcast, for the notification and the Needs You widget. */
+    fun permissionIntent(context: Context, target: Target, permission: PushMessage.Permission, decision: String): Intent =
+        intent(context, PushActionReceiver.ACTION_PERMISSION, target, discriminator = decision) {
+            putExtra(PushActionReceiver.EXTRA_REPLY_SESSION, permission.replySessionID)
+            putExtra(PushActionReceiver.EXTRA_REQUEST, permission.requestID)
+            putExtra(PushActionReceiver.EXTRA_DECISION, decision)
+        }
+
+    /** A question option's broadcast, for the notification and the Needs You widget. */
+    fun answerIntent(context: Context, target: Target, form: PushMessage.Form, field: PushMessage.Field, value: String, discriminator: String): Intent =
+        intent(context, PushActionReceiver.ACTION_ANSWER, target, discriminator) {
+            putExtra(PushActionReceiver.EXTRA_REPLY_SESSION, form.replySessionID)
+            putExtra(PushActionReceiver.EXTRA_FORM, form.formID)
+            putExtra(PushActionReceiver.EXTRA_FIELD, field.key)
+            putExtra(PushActionReceiver.EXTRA_VALUE, value)
+        }
+
     private fun broadcast(
         context: Context, action: String, target: Target, discriminator: String = "", mutable: Boolean = false, fill: Intent.() -> Unit = {},
-    ): PendingIntent {
+    ): PendingIntent = pending(context, intent(context, action, target, discriminator, fill), mutable)
+
+    private fun intent(context: Context, action: String, target: Target, discriminator: String, fill: Intent.() -> Unit): Intent {
         val intent = Intent(context, PushActionReceiver::class.java)
             .setAction(action)
             .setData(Uri.parse("opencode-push://${Uri.encode(target.key)}/$action/$discriminator"))
@@ -314,6 +331,10 @@ internal object PushNotifications {
             .putExtra(PushActionReceiver.EXTRA_SESSION, target.sessionID)
             .putExtra(PushActionReceiver.EXTRA_TITLE, target.title)
         intent.fill()
+        return intent
+    }
+
+    private fun pending(context: Context, intent: Intent, mutable: Boolean = false): PendingIntent {
         // A typed reply is added to the intent by the system, so that one can't be immutable.
         val mutability = if (mutable) PendingIntent.FLAG_MUTABLE else PendingIntent.FLAG_IMMUTABLE
         return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or mutability)

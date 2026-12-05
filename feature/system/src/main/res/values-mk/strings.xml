@@ -3,9 +3,6 @@
     <string name="system_new_session">Нова сесија</string>
     <string name="system_start_call">Започни повик</string>
     <string name="system_open_session">Отвори сесија</string>
-    <string name="widget_start_call_description">Започнува гласовен повик во избрана сесија или во последната што ја прегледа.</string>
-    <string name="widget_open_session_description">Отвора сесија по твој избор.</string>
-    <string name="widget_new_session_description">Отвора нова сесија во OpenCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Избрана</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Неодамнешни</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Изберете сесија</string>
 </resources>

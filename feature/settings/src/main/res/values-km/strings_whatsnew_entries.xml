@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">ផ្គូផ្គងពីគ្រប់ទីកន្លែង</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">ដំណើរការ opencode pair --remote លើកុំព្យូទ័រ ដើម្បីភ្ជាប់ពីបណ្តាញណាក៏បាន ដោយមិនបាច់ប្រើ Wi-Fi រួមគ្នា ឬ Tailscale។</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">ស្កេនកូដដែលវាបង្ហាញ ឬបិទភ្ជាប់តំណដែលវាបញ្ចេញ។</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">ដំណើរការ opencode pair --remote រួចបន្ថែមម៉ាស៊ីនមេលើទូរសព្ទ</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">ដំណើរការ opencode pair --remote រួចបន្ថែមម៉ាស៊ីនមេលើ%1$sរបស់អ្នក</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">ពេលសម័យសកម្មចុងក្រោយ</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">ប្តូរម៉ាស៊ីនមេ</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">ម៉ាស៊ីនមេដែលអ្នកកំពុងប្រើ ជាចំណងជើងផ្ទាំងចំហៀង។ ប៉ះវាដើម្បីប្តូរទៅម៉ាស៊ីនមេផ្សេង ឬបន្ថែមថ្មី។</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">ការកំណត់បង្ហាញការតភ្ជាប់ជាសញ្ញាជីពចរផ្ទាល់ ដោយមានរយៈពេលទៅមកនៅក្បែរឈ្មោះម៉ាស៊ីនមេ។</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">ប្តូរឈ្មោះម៉ាស៊ីនមេ ដោយឈ្មោះនេះប្រើតែលើទូរសព្ទនេះប៉ុណ្ណោះ។</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">ប្តូរឈ្មោះម៉ាស៊ីនមេ។ មានតែ%1$sនេះប៉ុណ្ណោះដែលប្រើឈ្មោះនោះ។</string>
     <string name="settings_whatsnew_entry_server_switcher_example">បើកផ្ទាំងចំហៀង ប៉ះឈ្មោះម៉ាស៊ីនមេ រួចបន្ថែមកុំព្យូទ័រមួយទៀតរបស់អ្នក</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">ជ្រើសរើសម៉ាស៊ីនមេសំឡេង</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">ក្នុង ការកំណត់ › សំឡេង › អ្នកផ្តល់សេវាសំឡេង ជ្រើសរើសម៉ាស៊ីនមេដែលបានរក្សាទុកសម្រាប់ការហៅ ឬគណនី OpenAI ផ្ទាល់ខ្លួននៅលើទូរសព្ទនេះ។</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">នៅក្នុង ការកំណត់ › សំឡេង › អ្នកផ្តល់សេវាសំឡេង ជ្រើសរើសម៉ាស៊ីនមេដែលបានរក្សាទុកសម្រាប់ការហៅរបស់អ្នក ឬគណនី OpenAI ផ្ទាល់ខ្លួនរបស់អ្នកលើ%1$sនេះ។</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">រង្វង់មានចលនាអណ្តែតគ្រប់ទីកន្លែង</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">សម័យដំបូងដែលត្រៀមរួច</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">ការផ្គូផ្គងកុំព្យូទ័រដំបូងរបស់អ្នក ឥឡូវបើកសម័យថ្មីក្នុងគម្រោងដែលបានប្រើថ្មីបំផុត ជាមួយសំណួរមួយចំនួនសម្រាប់សាកល្បង ហើយគ្រាន់តែប៉ះម្តងដើម្បីបញ្ជាក់ថាបានភ្ជាប់។ ការដំឡើងថ្មីក៏សម្គាល់ «មានអ្វីថ្មី» ថាបានអានរួចដែរ។</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">មើលការស្វាគមន៍ជាមុន</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">ការស្វាគមន៍ថ្មីពេលបើកលើកដំបូងបង្ហាញ OpenCode ធ្វើការលើកុំព្យូទ័រយួរដៃ ខណៈទូរសព្ទណែនាំវា រួចផ្គូផ្គងក្នុងមួយជំហាន។ បើក មើលការស្វាគមន៍ជាមុន ក្នុង ការកំណត់ › ពិសោធន៍ › ផ្ទាំងចំហៀង ហើយប៉ះ បង្ហាញការស្វាគមន៍ ដើម្បីមើល។ បិទវាដើម្បីត្រឡប់មកវិញ។</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">ជ្រើសរើសអត្ថបទក្នុងប្រអប់សរសេរ</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">ការតភ្ជាប់ម៉ាស៊ីនមេកាន់តែមានស្ថិរភាព</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode សាកល្បងអាសយដ្ឋានទាំងអស់របស់ម៉ាស៊ីនមេក្នុងពេលតែមួយ ហើយប្រើអាសយដ្ឋានដែលឆ្លើយតបមុនគេ។ ដូច្នេះវាភ្ជាប់ឡើងវិញពេលអ្នកចេញពីផ្ទះ ដោយមិនចាំបាច់បិទបើក VPN ទេ។</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">អាសយដ្ឋានដែលធ្លាប់ដំណើរការលើបណ្ដាញនៅផ្ទះ លែងត្រូវបានសាកល្បងមុនគេនៅគ្រប់ទីកន្លែងផ្សេងទៀតហើយ។</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">ការដាច់មួយភ្លែត ការដោះសោទូរសព្ទ ឬការអូសផ្ទាំងការកំណត់រហ័សចុះ លែងធ្វើឱ្យផ្ទាំងជូនដំណឹងលេចមួយភ្លែតទៀតហើយ។ «កំពុងភ្ជាប់ឡើងវិញ» បង្ហាញក្រោយពីរបីវិនាទី ហើយ «គ្មានអ៊ីនធឺណិត» បង្ហាញក្រោយប្រហែល 12 វិនាទី ឬ 4 វិនាទី បើទូរសព្ទគ្មានបណ្ដាញ។</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">ការដាច់ការតភ្ជាប់មួយភ្លែត ការដោះសោ%1$sរបស់អ្នក ឬការអូសការកំណត់រហ័សចុះ នឹងលែងលោតផ្ទាំងជូនដំណឹងភ្លាមៗទៀតហើយ។ «កំពុងភ្ជាប់ឡើងវិញ» នឹងបង្ហាញបន្ទាប់ពីប៉ុន្មានវិនាទី ហើយ «គ្មានអ៊ីនធឺណិត» បន្ទាប់ពីប្រហែល 12 វិនាទី ឬ 4 វិនាទី ពេល%1$sរបស់អ្នកគ្មានបណ្តាញ។</string>
     <string name="settings_whatsnew_entry_server_addresses_example">ពេលបើកសម័យលើម៉ាស៊ីនមេដែលផ្គូផ្គងតាម Tailscale សូមបិទ Wi-Fi ហើយបន្តធ្វើការ</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">ហៅដោយប្រើសោម៉ាស៊ីនមេរបស់អ្នក</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">សំឡេងតាមម៉ាស៊ីនមេ ឥឡូវបើកសម្រាប់គ្រប់គ្នា ដោយគ្មានកុងតាក់។ ការហៅអាចប្រើសោរបស់ម៉ាស៊ីនមេ OpenCode ដូច្នេះទូរសព្ទនេះមិនចាំបាច់មានសោ OpenAI ផ្ទាល់ខ្លួនទេ។</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">ពេលបើក «ជ្រើសរើសដោយស្វ័យប្រវត្តិ» ការហៅប្រើម៉ាស៊ីនមេដែលអ្នកកំពុងភ្ជាប់មុន បន្ទាប់មកសោ OpenAI លើទូរសព្ទនេះ រួចម៉ាស៊ីនមេផ្សេងដែលបានរក្សាទុក និងត្រៀមរួចរាល់។</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">បើទាំងទូរសព្ទនេះ និងម៉ាស៊ីនមេមានសោ OpenAI ការហៅឥឡូវប្រើសោរបស់ម៉ាស៊ីនមេ។ ដើម្បីបន្តប្រើសោរបស់អ្នក សូមបើក «គណនី OpenAI របស់អ្នក» ក្នុង «អ្នកផ្តល់សេវាសំឡេង» រួចប៉ះ «ប្រើសម្រាប់ការហៅ»។</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">សំឡេងម៉ាស៊ីនមេឥឡូវនេះបានបើកសម្រាប់គ្រប់គ្នា ដោយគ្មានប៊ូតុងបិទបើកទេ។ ការហៅអាចប្រើសោពីម៉ាស៊ីនមេ OpenCode របស់អ្នក ដូច្នេះ%1$sនេះមិនចាំបាច់មានសោ OpenAI ផ្ទាល់ខ្លួនទេ។</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">ពេលបើក «ជ្រើសរើសដោយស្វ័យប្រវត្តិ» ការហៅនឹងប្រើម៉ាស៊ីនមេដែលអ្នកកំពុងប្រើមុន បន្ទាប់មកសោ OpenAI របស់អ្នកលើ%1$sនេះ រួចម៉ាស៊ីនមេដែលបានរក្សាទុកផ្សេងទៀតដែលរួចរាល់។</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">បើទាំង%1$sនេះ និងម៉ាស៊ីនមេរបស់អ្នកសុទ្ធតែមានសោ OpenAI ការហៅឥឡូវនេះនឹងប្រើសោរបស់ម៉ាស៊ីនមេ។ ដើម្បីបន្តប្រើសោរបស់អ្នក សូមបើក «គណនី OpenAI របស់អ្នក» ក្នុង «អ្នកផ្តល់សេវាសំឡេង» រួចប៉ះ «ប្រើសម្រាប់ការហៅ»។</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">ឥឡូវ Gemini Live ក៏ជាអ្នកផ្តល់សេវាដែរ លើម៉ាស៊ីនមេដែលមានសោសម្រាប់ Gemini។</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">ការហៅដែលមិនអាចចាប់ផ្ដើមបាន នឹងប្រាប់មូលហេតុ ហើយបង្ហាញប៊ូតុងសម្រាប់ដោះស្រាយ។</string>
     <string name="settings_whatsnew_entry_server_voice_example">បើក ការកំណត់ › សំឡេង រួចប៉ះ «អ្នកផ្តល់សេវាសំឡេង»</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">ស្គ្រីបក្នុងការងារផ្ទៃខាងក្រោយ</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">ស្គ្រីបដែលភ្នាក់ងារផ្លាស់ទីទៅផ្ទៃខាងក្រោយ បង្ហាញនៅក្បែរភ្នាក់ងាររងនិងសែល។ ភ្នាក់ងាររងនៅតែមានក្នុងបញ្ជី ខណៈរូបភាព វីដេអូ ឬស្គ្រីបរបស់វានៅកំពុងដំណើរការ។ អ្នកអាចឈប់ស្គ្រីប ឬភ្នាក់ងាររងពីបញ្ជីបាន។</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">អេក្រង់ផ្គូផ្គងថ្មី</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ការរៀបចំទូរសព្ទថ្មីឥឡូវនេះចាប់ផ្ដើមដោយ “ផ្គូផ្គងជាមួយកុំព្យូទ័ររបស់អ្នក”៖ មានជំហានសម្រាប់កម្មវិធីដេស្កតុប ឬ CLI បន្ទាប់មកស្កេនកូដ បិទភ្ជាប់តំណ ឬបន្ថែមម៉ាស៊ីនមេដោយដៃ នៅលើផ្ទៃដែលឆ្លើយតបនឹងម្រាមដៃរបស់អ្នក។</string>
 </resources>

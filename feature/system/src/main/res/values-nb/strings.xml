@@ -3,9 +3,6 @@
     <string name="system_new_session">Ny sesjon</string>
     <string name="system_start_call">Start samtale</string>
     <string name="system_open_session">Åpne sesjon</string>
-    <string name="widget_start_call_description">Starter en talesamtale i en sesjon du velger, eller den du så på sist.</string>
-    <string name="widget_open_session_description">Åpner en sesjon du velger.</string>
-    <string name="widget_new_session_description">Åpner en ny OpenCode-sesjon.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valgt</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Nylige</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Velg sesjon</string>
 </resources>

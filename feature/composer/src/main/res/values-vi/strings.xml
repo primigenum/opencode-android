@@ -184,8 +184,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Đang tải lên, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Đã thêm: %1$s</string>
-    <string name="composer_diff_removed_description">Đã xóa: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Không thể bỏ qua yêu cầu</string>
     <string name="composer_request_answer_failed">Không thể gửi câu trả lời</string>

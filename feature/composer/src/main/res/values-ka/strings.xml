@@ -187,8 +187,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">იტვირთება, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">დამატებულია: %1$s</string>
-    <string name="composer_diff_removed_description">ამოღებულია: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">მოთხოვნის დატოვება ვერ მოხერხდა</string>
     <string name="composer_request_answer_failed">პასუხი ვერ გაიგზავნა</string>

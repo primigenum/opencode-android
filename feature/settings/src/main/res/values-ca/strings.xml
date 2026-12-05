@@ -66,9 +66,29 @@
     <string name="settings_sessions_dictation">Dictat</string>
     <string name="settings_sessions_dictation_server_header">Servidor de dictat</string>
     <string name="settings_sessions_dictation_server_hint">Deixa-ho buit per fer servir el reconeixedor de veu del sistema.</string>
+    <string name="settings_sessions_transcript_header">Transcripció</string>
+    <string name="settings_sessions_verbosity">Nivell de detall</string>
+    <string name="settings_sessions_verbosity_low">Baix</string>
+    <string name="settings_sessions_verbosity_medium">Mitjà</string>
+    <string name="settings_sessions_verbosity_high">Alt</string>
+    <string name="settings_sessions_verbosity_low_summary">Les crides d\'eines s\'agrupen en una sola línia.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Cada crida d\'eina té la seva pròpia línia.</string>
+    <string name="settings_sessions_verbosity_high_summary">Les ordres de shell, les edicions i els pensaments també mostren els detalls.</string>
+    <string name="settings_sessions_show_thinking">Mostra el pensament</string>
     <string name="settings_sessions_new_sessions_header">Noves sessions</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>
     <string name="settings_sessions_default_agent">Agent per defecte</string>
+    <string name="settings_sessions_list_header">Llista de sessions</string>
+    <string name="settings_sessions_group_by">Agrupa per</string>
+    <string name="settings_sessions_open_sessions">Sessions obertes</string>
+    <string name="settings_sessions_open_sessions_footer">«Sessions obertes» manté les sessions que obres a dalt de la llista fins que les tanquis.</string>
+    <string name="settings_sessions_servers_header">Mostra les sessions de</string>
+    <string name="settings_sessions_servers_footer">La llista de sessions també mostra sessions dels teus altres servidors. Si n\'obres una, es canvia al seu servidor.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Mostra %1$d servidor</item>
+        <item quantity="many">Mostra tots els %1$d servidors</item>
+        <item quantity="other">Mostra tots els %1$d servidors</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnòstic</string>
@@ -140,6 +160,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">El teu compte d\'OpenAI</string>
     <string name="settings_voice_account_place">En aquest mòbil</string>
+    <string name="settings_voice_account_place_tablet">En aquesta tauleta</string>
     <string name="settings_voice_account_key_footer">Les trucades fan servir el teu compte d\'OpenAI en lloc d\'un servidor.</string>
     <string name="settings_voice_account_use_for_calls">Fes servir per a trucades</string>
 

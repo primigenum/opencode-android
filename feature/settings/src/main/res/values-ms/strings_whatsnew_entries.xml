@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Berpasangan dari mana-mana</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Jalankan opencode pair --remote pada komputer anda untuk menyambung dari mana-mana rangkaian, tanpa Wi-Fi yang sama atau Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Imbas kod yang dipaparkan atau tampal pautan yang dikeluarkan.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Jalankan opencode pair --remote, kemudian tambah pelayan pada telefon anda</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Jalankan opencode pair --remote, kemudian tambah pelayan pada %1$s anda</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Waktu sesi aktif</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Tukar pelayan</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Pelayan yang sedang digunakan menjadi tajuk panel sisi. Ketik untuk bertukar ke pelayan lain atau menambah pelayan.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Tetapan memaparkan sambungan sebagai denyutan langsung, dengan masa pergi balik di sebelah nama pelayan.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Tukar nama pelayan; hanya telefon ini menggunakan nama tersebut.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Tukar nama pelayan; hanya %1$s ini menggunakan nama itu.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Buka panel sisi, ketik nama pelayan dan tambah komputer anda yang lain</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Pilih pelayan suara</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Dalam Tetapan › Suara › Penyedia suara, pilih pelayan tersimpan untuk panggilan anda, atau gunakan akaun OpenAI anda sendiri pada telefon ini.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Dalam Tetapan › Suara › Penyedia suara, pilih pelayan tersimpan yang digunakan untuk panggilan anda, atau akaun OpenAI anda sendiri pada %1$s ini.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Bebola hidup terapung di mana-mana</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Sesi pertama siap sedia</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Memasangkan komputer pertama anda kini membuka sesi baharu dalam projek terkininya, dengan beberapa soalan untuk dicuba. Satu ketikan mengesahkan sambungan anda. Pemasangan aplikasi baharu juga menandakan Apa yang baharu sebagai sudah dibaca.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pratonton alu-aluan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Skrin alu-aluan baharu pada pelancaran pertama menunjukkan OpenCode bekerja pada komputer riba sambil telefon menghalakannya, kemudian memasangkan peranti dalam satu langkah. Hidupkan Pratonton alu-aluan dalam Tetapan › Eksperimen › Panel sisi dan ketik Tunjukkan alu-aluan untuk melihatnya; tutup untuk kembali.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Pilih teks dalam ruang karang</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Sambungan pelayan lebih stabil</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode mencuba semua alamat pelayan serentak dan menggunakan yang memberi respons dahulu, jadi ia menyambung semula apabila anda keluar rumah tanpa perlu mematikan dan menghidupkan VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Alamat yang berjaya pada rangkaian rumah anda tidak lagi dicuba dahulu di semua tempat lain.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Sambungan terputus sebentar, membuka kunci telefon atau menarik turun Tetapan pantas tidak lagi memaparkan sepanduk seketika. Menyambung semula muncul selepas beberapa saat, dan Luar talian selepas kira-kira 12 saat, atau 4 saat jika telefon tiada rangkaian.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Gangguan seketika, membuka kunci %1$s anda atau menarik ke bawah Tetapan Pantas tidak lagi memaparkan sepanduk. Menyambung semula muncul selepas beberapa saat, dan Luar talian selepas kira-kira 12 saat, atau 4 saat apabila %1$s anda tiada rangkaian.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Dengan sesi terbuka pada pelayan yang dipasangkan melalui Tailscale, matikan Wi-Fi dan teruskan kerja</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Panggilan dengan kunci pelayan anda</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Suara pelayan kini dihidupkan untuk semua, tanpa suis. Panggilan boleh menggunakan kunci pelayan OpenCode anda, jadi telefon ini tidak memerlukan kunci OpenAI sendiri.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Apabila Pilih secara automatik dihidupkan, panggilan menggunakan pelayan semasa, kemudian kunci OpenAI pada telefon ini, kemudian pelayan tersimpan lain yang sedia digunakan.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Jika telefon dan pelayan anda kedua-duanya mempunyai kunci OpenAI, panggilan kini menggunakan kunci pelayan. Untuk terus menggunakan kunci telefon, buka Akaun OpenAI anda dalam Penyedia suara dan ketik Gunakan untuk panggilan.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Suara pelayan kini dihidupkan untuk semua orang, tanpa suis. Panggilan boleh menggunakan kunci pelayan OpenCode anda, jadi %1$s ini tidak memerlukan kunci OpenAI sendiri.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Apabila Pilih secara automatik dihidupkan, panggilan menggunakan pelayan semasa anda, kemudian kunci OpenAI anda pada %1$s ini, dan seterusnya pelayan tersimpan lain yang sedia.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Jika kedua-dua %1$s ini dan pelayan anda mempunyai kunci OpenAI, panggilan kini menggunakan kunci pelayan. Untuk terus menggunakan kunci anda, buka Akaun OpenAI anda dalam Penyedia suara dan ketik Gunakan untuk panggilan.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live kini juga tersedia sebagai penyedia pada pelayan yang mempunyai kunci Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Panggilan yang tidak dapat dimulakan menyatakan sebabnya dan memaparkan butang untuk membetulkannya.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Buka Tetapan › Suara dan ketik Penyedia suara</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skrip dalam kerja latar belakang</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skrip yang dialihkan oleh ejen ke latar belakang dipaparkan bersama subagen dan shell. Subagen kekal disenaraikan selagi imej, video atau skripnya masih berjalan. Hentikan skrip atau subagen terus daripada senarai.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Skrin pemasangan baharu</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Menyediakan telefon baharu kini bermula dengan Pasangkan dengan komputer anda: langkah untuk aplikasi desktop atau CLI, kemudian imbas kod, tampal pautan atau tambah pelayan secara manual, di atas medan yang bertindak balas terhadap jari anda.</string>
 </resources>

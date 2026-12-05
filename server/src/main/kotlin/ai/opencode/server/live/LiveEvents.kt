@@ -7,6 +7,8 @@ import ai.opencode.core.diagnostics.DiagnosticsFailurePhase
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.diagnostics.DiagnosticsStreamName
 import ai.opencode.core.diagnostics.DiagnosticsStreamProgress
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.EventBatcher
 import ai.opencode.server.EventBatcherHooks
@@ -588,8 +590,14 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.TextEnded(id, ordinal, text) }
         }
         "session.reasoning.started" -> ordinalContent(OpenCodeLiveContentEvent::ReasoningStarted)
-        "session.reasoning.delta" -> ordinalContent(OpenCodeLiveContentEvent::ReasoningDelta)
-        "session.reasoning.ended" -> ordinalContent(OpenCodeLiveContentEvent::ReasoningEnded)
+        "session.reasoning.delta" -> {
+            val delta = if (shared(SharedKeys.showThinking).value) data?.delta else null
+            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningDelta(id, ordinal, delta) }
+        }
+        "session.reasoning.ended" -> {
+            val text = if (shared(SharedKeys.showThinking).value) data?.text else null
+            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningEnded(id, ordinal, text) }
+        }
         "session.tool.input.started" -> {
             val name = data?.name ?: return null
             toolContent { messageID, toolID, _ -> OpenCodeLiveContentEvent.ToolInputStarted(messageID, toolID, name) }

@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Festar</string>
     <string name="drawer_section_recents">Nýlegt</string>
+    <string name="drawer_section_open">Opið</string>
+    <string name="drawer_section_today">Í dag</string>
+    <string name="drawer_section_older">Eldri</string>
+    <string name="drawer_show_all">Sýna allt</string>
+    <string name="drawer_all_projects">Öll verkefni</string>
+    <string name="drawer_new_session_in_project">Ný seta í %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d seta</item>
         <item quantity="other">%1$d setur</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Opna setur</string>
+    <string name="drawer_button_hide_sidebar_description">Fela hliðarstiku</string>
+    <string name="drawer_button_show_sidebar_description">Sýna hliðarstiku</string>
     <string name="drawer_button_attention_state">Seta þarf svar frá þér</string>
     <string name="drawer_button_unread_state">Ólesnar setur</string>
 

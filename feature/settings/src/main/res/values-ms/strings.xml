@@ -64,9 +64,27 @@
     <string name="settings_sessions_dictation">Imlak</string>
     <string name="settings_sessions_dictation_server_header">Pelayan imlak</string>
     <string name="settings_sessions_dictation_server_hint">Biarkan kosong untuk menggunakan pengecam pertuturan sistem.</string>
+    <string name="settings_sessions_transcript_header">Transkrip</string>
+    <string name="settings_sessions_verbosity">Tahap perincian</string>
+    <string name="settings_sessions_verbosity_low">Rendah</string>
+    <string name="settings_sessions_verbosity_medium">Sederhana</string>
+    <string name="settings_sessions_verbosity_high">Tinggi</string>
+    <string name="settings_sessions_verbosity_low_summary">Panggilan alat digabungkan menjadi satu baris.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Setiap panggilan alat mempunyai baris sendiri.</string>
+    <string name="settings_sessions_verbosity_high_summary">Arahan shell, suntingan dan pemikiran juga memaparkan butirannya.</string>
+    <string name="settings_sessions_show_thinking">Tunjukkan proses berfikir</string>
     <string name="settings_sessions_new_sessions_header">Sesi baharu</string>
     <string name="settings_sessions_server_default">Lalai pelayan</string>
     <string name="settings_sessions_default_agent">Ejen lalai</string>
+    <string name="settings_sessions_list_header">Senarai sesi</string>
+    <string name="settings_sessions_group_by">Kumpulkan mengikut</string>
+    <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_sessions_footer">Sesi terbuka mengekalkan sesi yang anda buka di bahagian atas senarai sehingga anda menutupnya.</string>
+    <string name="settings_sessions_servers_header">Tunjukkan sesi dari</string>
+    <string name="settings_sessions_servers_footer">Senarai sesi juga menunjukkan sesi dari pelayan anda yang lain. Membuka satu sesi akan beralih ke pelayannya.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">Tunjuk semua %1$d pelayan</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostik</string>
@@ -136,6 +154,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Akaun OpenAI anda</string>
     <string name="settings_voice_account_place">Pada telefon ini</string>
+    <string name="settings_voice_account_place_tablet">Pada tablet ini</string>
     <string name="settings_voice_account_key_footer">Panggilan menggunakan akaun OpenAI anda dan bukannya pelayan.</string>
     <string name="settings_voice_account_use_for_calls">Gunakan untuk panggilan</string>
 

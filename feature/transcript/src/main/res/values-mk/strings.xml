@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">пребарување на %1$s</string>
     <string name="transcript_tool_search_quoted">пребарување на „%1$s“</string>
     <string name="transcript_tool_group_updates">Ажурирања</string>
+    <string name="transcript_thought">Мисла</string>
+    <string name="transcript_thinking">Размислување</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d мисла</item>
+        <item quantity="other">%1$d мисли</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">Користена е %1$d алатка</item>
         <item quantity="other">Користени се %1$d алатки</item>

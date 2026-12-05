@@ -64,9 +64,27 @@
     <string name="settings_sessions_dictation">སྐད་ལས་ཡིག་འབེབས</string>
     <string name="settings_sessions_dictation_server_header">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར།</string>
     <string name="settings_sessions_dictation_server_hint">སྟོངམ་བཞག་ན་ ལམ་ལུགས་ཀྱི་སྐད་ངོས་འཛིན་ལག་ལེན་འཐབ་འོང་།</string>
+    <string name="settings_sessions_transcript_header">ཁ་སླབ་ཡིག་འབེབས།</string>
+    <string name="settings_sessions_verbosity">ཁ་གསལ་ཚད།</string>
+    <string name="settings_sessions_verbosity_low">དམའ་བ།</string>
+    <string name="settings_sessions_verbosity_medium">བར་མ།</string>
+    <string name="settings_sessions_verbosity_high">མཐོ་བ།</string>
+    <string name="settings_sessions_verbosity_low_summary">ལག་ཆ་བཀོལ་སྤྱོད་ཚུ་ གྲལ་ཐིག་གཅིག་ནང་བསྡུཝ་ཨིན།</string>
+    <string name="settings_sessions_verbosity_medium_summary">ལག་ཆ་བཀོལ་སྤྱོད་རེ་རེ་ལུ་ རང་སོའི་གྲལ་ཐིག་རེ་ཐོབ་ཨིན།</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell བརྡ་བཀོད་དང་ ཞུན་དག་ དེ་ལས་ བསམ་བློ་ཚུ་གི་ཁ་གསལ་ཡང་སྟོནམ་ཨིན།</string>
+    <string name="settings_sessions_show_thinking">བསམ་ཤེས་སྟོན།</string>
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>
+    <string name="settings_sessions_list_header">ལཱ་ཡུན་ཐོ།</string>
+    <string name="settings_sessions_group_by">སྡེ་ཚན་བཟོ་ཐངས།</string>
+    <string name="settings_sessions_open_sessions">ཁ་ཕྱེ་ཡོད་པའི་ལཱ་ཡུན་ཚུ།</string>
+    <string name="settings_sessions_open_sessions_footer">ཁ་ཕྱེ་ཡོད་པའི་ལཱ་ཡུན་ཚུ་གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་བའི་ལཱ་ཡུན་ཚུ་ ཁ་མ་བསྡམས་ཚུན་ཚོད་ ཐོའི་མགོ་ལུ་བཞགཔ་ཨིན།</string>
+    <string name="settings_sessions_servers_header">ལཱ་ཡུན་ཚུ་ག་ཏེ་ལས་སྟོན་ནི།</string>
+    <string name="settings_sessions_servers_footer">ལཱ་ཡུན་ཐོ་ནང་ ཁྱོད་ཀྱི་སར་བར་གཞན་ཚུ་གི་ལཱ་ཡུན་ཚུ་ཡང་སྟོནམ་ཨིན། གཅིག་ཁ་ཕྱེཝ་ད་ དེའི་སར་བར་ལུ་སོརཝ་ཨིན།</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">སར་བར་ %1$d ཆ་མཉམ་སྟོན།</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">བརྟག་དཔྱད།</string>
@@ -136,6 +154,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ།</string>
     <string name="settings_voice_account_place">འགྲུལ་འཕྲིན་འདི་གུ།</string>
+    <string name="settings_voice_account_place_tablet">ཊེབ་ལེཊ་འདི་གུ།</string>
     <string name="settings_voice_account_key_footer">བོད་བརྡ་ཚུ་གིས་སར་བར་གྱི་ཚབ་ལུ་ ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ་ལག་ལེན་འཐབ་ཨིན།</string>
     <string name="settings_voice_account_use_for_calls">བོད་བརྡའི་དོན་ལུ་ལག་ལེན་འཐབ།</string>
 

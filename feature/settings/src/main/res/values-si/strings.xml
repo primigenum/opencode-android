@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">හඬින් ලිවීම</string>
     <string name="settings_sessions_dictation_server_header">හඬින් ලිවීමේ සේවාදායකය</string>
     <string name="settings_sessions_dictation_server_hint">පද්ධති කථන හඳුනාගැනීම භාවිත කිරීමට හිස්ව තබන්න.</string>
+    <string name="settings_sessions_transcript_header">සංවාද පිටපත</string>
+    <string name="settings_sessions_verbosity">විස්තර මට්ටම</string>
+    <string name="settings_sessions_verbosity_low">අඩු</string>
+    <string name="settings_sessions_verbosity_medium">මධ්‍යම</string>
+    <string name="settings_sessions_verbosity_high">ඉහළ</string>
+    <string name="settings_sessions_verbosity_low_summary">මෙවලම් කැඳවීම් එක් පේළියකට හැකිළේ.</string>
+    <string name="settings_sessions_verbosity_medium_summary">සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
+    <string name="settings_sessions_verbosity_high_summary">ෂෙල් විධාන, සංස්කරණ සහ සිතුවිලිවල විස්තරද පෙන්වයි.</string>
+    <string name="settings_sessions_show_thinking">සිතීම පෙන්වන්න</string>
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>
+    <string name="settings_sessions_list_header">සැසි ලැයිස්තුව</string>
+    <string name="settings_sessions_group_by">සමූහගත කරන්න</string>
+    <string name="settings_sessions_open_sessions">විවෘත සැසි</string>
+    <string name="settings_sessions_open_sessions_footer">විවෘත සැසි මඟින් ඔබ විවෘත කරන සැසි, ඒවා වසන තෙක් ලැයිස්තුවේ ඉහළින් තබා ගනී.</string>
+    <string name="settings_sessions_servers_header">සැසි පෙන්වන සේවාදායකයන්</string>
+    <string name="settings_sessions_servers_footer">සැසි ලැයිස්තුවේ ඔබේ අනෙක් සේවාදායකයන්ගේ සැසි ද පෙන්වයි. ඉන් එකක් විවෘත කළ විට එහි සේවාදායකයට මාරු වේ.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">සේවාදායකයන් %1$d ම පෙන්වන්න</item>
+        <item quantity="other">සේවාදායකයන් %1$d ම පෙන්වන්න</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">දෝෂ විනිශ්චය</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ඔබේ OpenAI ගිණුම</string>
     <string name="settings_voice_account_place">මෙම දුරකථනයේ</string>
+    <string name="settings_voice_account_place_tablet">මෙම ටැබ්ලටයේ</string>
     <string name="settings_voice_account_key_footer">ඇමතුම් සඳහා සේවාදායකයක් වෙනුවට ඔබේ OpenAI ගිණුම භාවිත කරයි.</string>
     <string name="settings_voice_account_use_for_calls">ඇමතුම් සඳහා භාවිත කරන්න</string>
 

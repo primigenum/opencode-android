@@ -7,6 +7,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.InstantSerializer
 import ai.opencode.core.sharing.SharedKey
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
@@ -123,6 +124,8 @@ class SessionNotificationsClient(
     val register: suspend (OpenCodeServer) -> Unit = {},
     /** Whether the server sends notifications at all; null when it couldn't be asked. */
     val isOffered: suspend (OpenCodeServer) -> Boolean? = { true },
+    /** Tells a server which sessions are muted on this phone, so it sends no notifications for them. */
+    val syncMuted: suspend (OpenCodeServer) -> Unit = {},
     /** Drops a removed server's ref, callback and choice (by persistence ID). */
     val forget: suspend (String) -> Unit = {},
     /** Tells notifications which session is on screen so its own don't show. */
@@ -136,6 +139,7 @@ class SessionNotificationsClient(
                 setSetting = { server, setting -> SessionNotifications.shared.setSetting(server, setting) },
                 register = { SessionNotifications.shared.register(it) },
                 isOffered = { SessionNotifications.shared.isOffered(it) },
+                syncMuted = { SessionNotifications.shared.syncMuted(it) },
                 forget = { SessionNotifications.shared.forget(it) },
                 setVisibleSession = { shown, sessionID ->
                     val id = if (shown) sessionID else null
@@ -322,7 +326,32 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
         keys.establish(ref, serverKey)
         registered[key] = Registered(callback.url, level, Instant.now().plusSeconds(86_400))
         AppLog.app.info { "Push device registered" }
+        syncMuted(server, key, ref)
         return true
+    }
+
+    /** Makes this phone's silenced sessions on [server] match `SharedKeys.mutedSessionKeys`. */
+    suspend fun syncMuted(server: OpenCodeServer) {
+        val key = server.persistenceID
+        val ref = savedRef(key) ?: return
+        if (!setting(key).isOn) return
+        registering.withLock { withContext(Dispatchers.IO) { syncMuted(server, key, ref) } }
+    }
+
+    private suspend fun syncMuted(server: OpenCodeServer, key: String, ref: String) {
+        try {
+            val told = client.mutedPushSessions(server, ref) ?: return
+            val muted = HashSet<String>()
+            for (mutedKey in shared(SharedKeys.mutedSessionKeys).value) {
+                if (mutedKey.startsWith("$key|")) muted.add(mutedKey.removePrefix("$key|"))
+            }
+            for (sessionID in muted - told) client.setPushSessionMuted(server, ref, sessionID, true)
+            for (sessionID in told - muted) client.setPushSessionMuted(server, ref, sessionID, false)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            AppLog.app.info { "Muted sessions not synced: ${error::class.java.simpleName}" }
+        }
     }
 
     suspend fun isOffered(server: OpenCodeServer): Boolean? =

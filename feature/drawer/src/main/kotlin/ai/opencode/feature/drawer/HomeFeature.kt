@@ -39,7 +39,6 @@ import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPage
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -132,6 +131,13 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val runChangesDuringRefresh: Map<String, Boolean> = emptyMap(),
         /** Mirror of `SharedKeys.pinnedSessionKeys`. */
         val pinnedSessionKeys: List<String> = emptyList(),
+        /** Mirror of `SharedKeys.openSessionKeys`. */
+        val openSessionKeys: List<String> = emptyList(),
+        /** Session List Options: the one project the drawer lists, after its Show All. */
+        val drawerProject: OpenCodeProject? = null,
+        /** The other saved server [drawerProject] belongs to; null for this server's. */
+        val drawerProjectServer: OpenCodeServer? = null,
+        val otherServerReads: Map<String, Instant> = emptyMap(),
         /** Mirror of `SharedKeys.lastViewedSessionIDs`. */
         val lastViewedSessionIDs: Map<String, String> = emptyMap(),
         /** Mirror of `SharedKeys.sessionReadDates`. */
@@ -178,11 +184,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
          * Settings' root.
          */
         val settingsVoicePage: VoiceSettingsPage? = null,
-        /**
-         * Settings › Experimental › Show Welcome (Welcome Preview): the first-run welcome over the
-         * paired app, closed back to it with nothing unpaired.
-         */
-        val welcome: WelcomeFeature.State? = null,
         /** The run the Session Live Activity follows (Experimental), from an accepted send until it settles or another send takes over. */
         val sessionActivity: SessionLiveActivity.Tracked? = null,
         val sessionDetail: SessionFeature.State? = null,
@@ -461,7 +462,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val presentsOverHome: Boolean
             get() = catchUp != null ||
                 isSettingsShown ||
-                welcome != null ||
                 pendingDeletion != null ||
                 selectedTranscriptFetch != null ||
                 pendingSubagentPush != null ||
@@ -565,6 +565,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
                     activeSessionParents = snapshot.activeSessionParents ?: emptyMap(),
                     sessionPages = SessionPages(older = SessionPageCursor(next = snapshot.nextCursor)),
                     pinnedSessionKeys = shared(SharedKeys.pinnedSessionKeys).value,
+                    openSessionKeys = shared(SharedKeys.openSessionKeys).value,
                     lastViewedSessionIDs = shared(SharedKeys.lastViewedSessionIDs).value,
                     sessionReadDates = shared(SharedKeys.sessionReadDates).value,
                     sessionSeenWatermarks = shared(SharedKeys.sessionSeenWatermarks).value,
@@ -621,6 +622,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
     sealed interface DelegateAction {
         /** Connects to another saved server. */
         data class ServerSwitchTapped(val server: OpenCodeServer) : DelegateAction
+        /** Session List Options: a session of another saved server, which opens once that server connects. */
+        data class SessionOnServerTapped(val server: OpenCodeServer, val sessionID: String) : DelegateAction
         /** Renames a saved server in place, without reconnecting (Home also takes the name). */
         data class ServerRenamed(val server: OpenCodeServer, val name: String) : DelegateAction
         /** Opens a saved server's address, credentials and headers for editing. */
@@ -644,8 +647,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class Settings(val action: HomeSettingsFeature.Action) : Action
         /** The presented Settings ([State.settings]); its delegates are handled in `HomeFeatureSettings.kt`. */
         data class SettingsScreen(val action: PresentationAction<SettingsFeature.Action>) : Action
-        /** Show Welcome over Home ([State.welcome]); its pairing requests go to the app. */
-        data class Welcome(val action: PresentationAction<WelcomeFeature.Action>) : Action
         data class SearchChanged(val text: String) : Action
         /** The view popped (or pushed) Settings. */
         data class SettingsShownChanged(val isShown: Boolean) : Action
@@ -693,6 +694,14 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The unsent outbox changed: the list's unsent sessions are read again. */
         data object UnsentDraftsChanged : Action
         data class TogglePin(val sessionID: String) : Action
+        /** Session List Options: the close button of a row in Open. */
+        data class OpenSessionClosed(val sessionID: String, val server: OpenCodeServer) : Action
+        /** Session List Options: a project's Show All, or back to every project (null). */
+        data class DrawerProjectChanged(val project: OpenCodeProject?, val server: OpenCodeServer? = null) : Action
+        /** Session List Options: another saved server's sessions, read for the list. */
+        data class OtherServerSnapshotLoaded(val server: OpenCodeServer, val snapshot: OpenCodeHomeSnapshot) : Action
+        /** Session List Options: + on a project's header. */
+        data class NewSessionInProjectTapped(val directory: String) : Action
         data class ToggleMute(val sessionID: String) : Action
         data class ToggleHidden(val sessionID: String) : Action
         data class MovePinUp(val sessionID: String) : Action
@@ -773,6 +782,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
     /** Cancellation identities, shared with `HomeConnectionFeature`. */
     sealed interface CancelID {
         data object Events : CancelID
+        data object OtherServers : CancelID
         data object Refresh : CancelID
         data object ActiveAncestry : CancelID
         data object Attention : CancelID
@@ -834,6 +844,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
 
         /** How many uncached rows to warm after each snapshot. */
         const val prefetchCount = 1
+        /** Session List Options: how long another server's sessions stay unread again. */
+        const val otherServersFreshSeconds = 30L
 
         /** Bounds the in-memory transcripts. */
         const val transcriptMemoryLimit = 4

@@ -1,5 +1,7 @@
 package ai.opencode.server.live
 
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.ConnectionRoute
 import ai.opencode.server.OpenCodeServer
@@ -543,7 +545,10 @@ internal data class ContentPartPayload(
                     state = c.opt("state", ToolStatePayload::decode),
                     time = c.opt("time") { WireJson.decodeFromJsonElement(PartTime.serializer(), it) },
                 )
-                // Skip `"reasoning"` text and encrypted state payloads.
+                "reasoning" -> ContentPartPayload(
+                    type,
+                    text = if (shared(SharedKeys.showThinking).value) c.opt("text") { it.str() } else null,
+                )
                 else -> ContentPartPayload(type)
             }
         }

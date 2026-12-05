@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Overal koppelen</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Voer opencode pair --remote uit op je computer om via elk netwerk te verbinden, zonder gedeelde wifi of Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Scan de getoonde code of plak de link uit de uitvoer.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Voer opencode pair --remote uit en voeg de server toe op je telefoon</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Voer opencode pair --remote uit en voeg daarna de server toe op je %1$s</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Wanneer sessies actief waren</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Van server wisselen</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Je huidige server staat als titel in het zijmenu. Tik erop om van server te wisselen of er een toe te voegen.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Instellingen toont de verbinding als een live hartslag, met de reactietijd naast de servernaam.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Hernoem een server; de naam geldt alleen op deze telefoon.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Hernoem een server; alleen deze %1$s gebruikt die naam.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Open het zijmenu, tik op de servernaam en voeg je andere computer toe</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Kies een spraakserver</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Kies in Instellingen › Stem › Spraakaanbieder via welke opgeslagen server je oproepen lopen, of gebruik je eigen OpenAI-account op deze telefoon.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Kies in Instellingen › Stem › Spraakaanbieder via welke opgeslagen server je oproepen lopen, of kies je eigen OpenAI-account op deze %1$s.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Levende bol zweeft overal</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Je eerste sessie staat klaar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Als je je eerste computer koppelt, opent nu een nieuwe sessie in het meest recente project, met een paar vragen om te proberen. Met één tik bevestig je de verbinding. Bij een nieuwe installatie is Wat is er nieuw ook al als gelezen gemarkeerd.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Welkomstvoorbeeld</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Het nieuwe welkomstscherm laat zien hoe OpenCode op een laptop werkt en vanaf een telefoon wordt bijgestuurd. Daarna koppel je in één stap. Zet Welkomstvoorbeeld aan via Instellingen › Experimenteel › Zijmenu en tik op Welkomstscherm tonen om het te bekijken. Na sluiten keer je terug.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Tekst selecteren in de berichtinvoer</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Stabielere serververbindingen</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode probeert alle adressen van een server tegelijk en gebruikt het eerste dat reageert. Zo maakt de app opnieuw verbinding als je van huis gaat, zonder je VPN uit en aan te zetten.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Een adres dat op je thuisnetwerk werkte, wordt elders niet meer als eerste geprobeerd.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Bij een korte onderbreking, het ontgrendelen van je telefoon of het openen van Snelle instellingen flitst er geen banner meer op. Opnieuw verbinden verschijnt na een paar seconden en Offline na ongeveer 12, of 4 als je telefoon geen netwerk heeft.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Bij een korte onderbreking, het ontgrendelen van je %1$s of het omlaag vegen van Snelle instellingen flitst er geen banner meer in beeld. Opnieuw verbinden verschijnt na een paar seconden en Offline na ongeveer 12, of na 4 als je %1$s geen netwerk heeft.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Open een sessie op een via Tailscale gekoppelde server, zet wifi uit en werk verder</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Bellen met je serversleutels</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Stem via server staat nu voor iedereen aan, zonder schakelaar. Oproepen kunnen de sleutels van je OpenCode-server gebruiken, zodat deze telefoon geen eigen OpenAI-sleutel nodig heeft.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Met Automatisch kiezen aan gebruiken oproepen eerst je huidige server, dan je OpenAI-sleutel op deze telefoon en daarna een andere opgeslagen server die klaarstaat.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Als je telefoon en server allebei een OpenAI-sleutel hebben, gebruiken oproepen nu die van de server. Wil je die van je telefoon blijven gebruiken? Open Je OpenAI-account onder Aanbieder voor stem en tik op Gebruiken voor oproepen.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Spraak via server staat nu voor iedereen aan, zonder schakelaar. Oproepen kunnen de sleutels van je OpenCode-server gebruiken, zodat deze %1$s geen eigen OpenAI-sleutel nodig heeft.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Als Automatisch kiezen aanstaat, gebruiken oproepen eerst de server die je gebruikt, dan je OpenAI-sleutel op deze %1$s en daarna een andere opgeslagen server die klaar is.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Als zowel deze %1$s als je server een OpenAI-sleutel heeft, gebruiken oproepen nu die van de server. Om die van jou te blijven gebruiken, open je Je OpenAI-account in Spraakaanbieder en tik je op Gebruiken voor oproepen.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live is nu ook een aanbieder, op servers met een sleutel voor Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Als een oproep niet kan starten, zie je waarom en verschijnt er een knop om het op te lossen.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Open Instellingen › Stem en tik op Aanbieder voor stem</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts bij achtergrondtaken</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripts die de agent naar de achtergrond verplaatst, staan bij subagents en shells. Een subagent blijft in de lijst zolang zijn afbeeldingen, video\'s of scripts nog worden verwerkt of uitgevoerd. Je kunt beide vanuit de lijst stoppen.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nieuwe koppelschermen</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Een nieuwe telefoon instellen begint nu met Koppelen met je computer: stappen voor de desktop-app of de CLI, waarna je de code scant, de link plakt of de server handmatig toevoegt, boven een veld dat reageert op je vinger.</string>
 </resources>

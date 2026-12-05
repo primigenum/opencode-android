@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Υπαγόρευση</string>
     <string name="settings_sessions_dictation_server_header">Διακομιστής υπαγόρευσης</string>
     <string name="settings_sessions_dictation_server_hint">Αφήστε το κενό για να χρησιμοποιηθεί ο αναγνωριστής ομιλίας του συστήματος.</string>
+    <string name="settings_sessions_transcript_header">Καταγραφή συνομιλίας</string>
+    <string name="settings_sessions_verbosity">Επίπεδο λεπτομέρειας</string>
+    <string name="settings_sessions_verbosity_low">Χαμηλό</string>
+    <string name="settings_sessions_verbosity_medium">Μεσαίο</string>
+    <string name="settings_sessions_verbosity_high">Υψηλό</string>
+    <string name="settings_sessions_verbosity_low_summary">Οι κλήσεις εργαλείων συμπτύσσονται σε μία γραμμή.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Κάθε κλήση εργαλείου έχει τη δική της γραμμή.</string>
+    <string name="settings_sessions_verbosity_high_summary">Εμφανίζονται επίσης λεπτομέρειες για εντολές κελύφους, επεξεργασίες και σκέψεις.</string>
+    <string name="settings_sessions_show_thinking">Εμφάνιση σκέψης</string>
     <string name="settings_sessions_new_sessions_header">Νέες συνεδρίες</string>
     <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
     <string name="settings_sessions_default_agent">Προεπιλεγμένος πράκτορας</string>
+    <string name="settings_sessions_list_header">Λίστα συνεδριών</string>
+    <string name="settings_sessions_group_by">Ομαδοποίηση κατά</string>
+    <string name="settings_sessions_open_sessions">Ανοιχτές συνεδρίες</string>
+    <string name="settings_sessions_open_sessions_footer">Η επιλογή «Ανοιχτές συνεδρίες» διατηρεί τις συνεδρίες που ανοίγετε στην κορυφή της λίστας μέχρι να τις κλείσετε.</string>
+    <string name="settings_sessions_servers_header">Εμφάνιση συνεδριών από</string>
+    <string name="settings_sessions_servers_footer">Η λίστα συνεδριών εμφανίζει επίσης συνεδρίες από τους άλλους διακομιστές σας. Αν ανοίξετε μία, γίνεται εναλλαγή στον διακομιστή της.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Εμφάνιση του %1$d διακομιστή</item>
+        <item quantity="other">Εμφάνιση όλων των %1$d διακομιστών</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Διαγνωστικά</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ο λογαριασμός σας OpenAI</string>
     <string name="settings_voice_account_place">Σε αυτό το κινητό</string>
+    <string name="settings_voice_account_place_tablet">Σε αυτό το τάμπλετ</string>
     <string name="settings_voice_account_key_footer">Οι κλήσεις χρησιμοποιούν τον λογαριασμό σας OpenAI αντί για διακομιστή.</string>
     <string name="settings_voice_account_use_for_calls">Χρήση για κλήσεις</string>
 

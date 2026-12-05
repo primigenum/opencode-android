@@ -187,8 +187,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Ýüklenýär, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Goşuldy: %1$s</string>
-    <string name="composer_diff_removed_description">Aýyryldy: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Talaby aýryp bolmady</string>
     <string name="composer_request_answer_failed">Jogaby iberip bolmady</string>

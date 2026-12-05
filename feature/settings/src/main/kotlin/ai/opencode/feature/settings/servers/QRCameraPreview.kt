@@ -12,6 +12,7 @@ import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.lifecycle.awaitInstance
+import androidx.camera.viewfinder.core.ImplementationMode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
@@ -49,7 +50,9 @@ import kotlin.coroutines.cancellation.CancellationException
  *
  * @param isRunning the session runs only while true (and while the screen is started).
  * @param once report one code per appearance (the pairing scanner: a QR in frame fires repeatedly);
- *   false reports every decoded frame (the connect page and the onboarding playground).
+ *   false reports every decoded frame (the onboarding's scan page).
+ * @param embedded draws the picture in the view tree, so it can fade and sit under other drawing.
+ * @param onStreaming the camera's first frame has arrived.
  * @param onScanned a code's text, on the main thread. Never log it: it may be a pairing code.
  */
 @Composable
@@ -57,19 +60,26 @@ fun QRCameraPreview(
     isRunning: Boolean,
     modifier: Modifier = Modifier,
     once: Boolean = false,
+    embedded: Boolean = false,
+    onStreaming: () -> Unit = {},
     onScanned: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val latestOnScanned by rememberUpdatedState(onScanned)
-    val session = remember { QRCameraSession(once) { latestOnScanned(it) } }
+    val latestOnStreaming by rememberUpdatedState(onStreaming)
+    val session = remember { QRCameraSession(once, onStreaming = { latestOnStreaming() }) { latestOnScanned(it) } }
     DisposableEffect(session) { onDispose { session.close() } }
     LaunchedEffect(session, isRunning, lifecycleOwner) {
         if (isRunning) session.start(context, lifecycleOwner) else session.stop()
     }
     Box(modifier.background(Color.Black).clearAndSetSemantics {}) {
         session.surfaceRequest?.let { request ->
-            CameraXViewfinder(surfaceRequest = request, contentScale = ContentScale.Crop)
+            CameraXViewfinder(
+                surfaceRequest = request,
+                implementationMode = if (embedded) ImplementationMode.EMBEDDED else ImplementationMode.EXTERNAL,
+                contentScale = ContentScale.Crop,
+            )
         }
     }
 }
@@ -78,7 +88,11 @@ fun QRCameraPreview(
  * One capture session (plain object, not a reducer): CameraX use cases bound to the screen's
  * lifecycle, frames decoded off the main thread, codes delivered on it.
  */
-private class QRCameraSession(private val once: Boolean, private val onScanned: (String) -> Unit) {
+private class QRCameraSession(
+    private val once: Boolean,
+    private val onStreaming: () -> Unit,
+    private val onScanned: (String) -> Unit,
+) {
     var surfaceRequest: SurfaceRequest? by mutableStateOf(null)
         private set
 
@@ -115,7 +129,12 @@ private class QRCameraSession(private val once: Boolean, private val onScanned: 
             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
             .build()
             .also { analysis ->
+                var isStreaming = false
                 analysis.setAnalyzer(analysisExecutor) { image ->
+                    if (!isStreaming) {
+                        isStreaming = true
+                        mainExecutor.execute { if (running) onStreaming() }
+                    }
                     val text = image.use(decoder::decode) ?: return@setAnalyzer
                     mainExecutor.execute { deliver(text) }
                 }

@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Emparejar desde cualquier lugar</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Ejecuta opencode pair --remote en tu ordenador para conectarte desde cualquier red, sin compartir Wi-Fi ni usar Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Escanea el código que aparece o pega el enlace que muestra.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Ejecuta opencode pair --remote y añade el servidor en tu teléfono</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Ejecuta opencode pair --remote y luego añade el servidor en tu %1$s</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Última actividad de las sesiones</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Cambiar de servidor</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">El servidor actual aparece como título del panel lateral. Tócalo para cambiar de servidor o añadir uno.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Ajustes muestra la conexión con un pulso en directo y el tiempo de ida y vuelta junto al nombre del servidor.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Renombra un servidor; el nombre solo se usa en este teléfono.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Renombra un servidor; solo tu %1$s usa ese nombre.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Abre el panel lateral, toca el nombre del servidor y añade tu otro ordenador</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Elegir un servidor de voz</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">En Ajustes › Voz › Proveedor de voz, elige qué servidor guardado usar para las llamadas, o usa tu propia cuenta de OpenAI en este teléfono.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">En Ajustes › Voz › Proveedor de voz, elige qué servidor guardado usar para tus llamadas o tu propia cuenta de OpenAI en tu %1$s.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">La esfera viva flota en todas partes</string>
@@ -695,10 +695,6 @@
     <!-- 2026-10-28-01-first-pairing-ready-session -->
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Tu primera sesión, lista</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Al emparejar tu primer ordenador, ahora se abre una sesión en su proyecto más reciente, con preguntas para probar, y un toque confirma la conexión. En instalaciones nuevas, Novedades ya aparece como leído.</string>
-
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Vista previa de bienvenida</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">La nueva bienvenida inicial muestra OpenCode trabajando en un portátil mientras lo controlas desde un teléfono, y luego permite emparejar en un paso. Activa Vista previa de bienvenida en Ajustes › Experimental › Panel lateral y toca Mostrar bienvenida para verla; al cerrarla, vuelves donde estabas.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selecciona texto en el redactor</string>
@@ -846,14 +842,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Conexiones al servidor más estables</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode prueba todas las direcciones de un servidor a la vez y usa la primera que responde, así que se reconecta al salir de casa sin que tengas que desactivar y activar la VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Una dirección que funcionó en tu red de casa ya no se prueba primero en todas las demás redes.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Un corte breve, desbloquear el teléfono o desplegar los ajustes rápidos ya no hace aparecer un aviso fugaz. Reconectando aparece tras unos segundos, y Sin conexión tras unos 12, o 4 si el teléfono no tiene red.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Un corte breve, desbloquear tu %1$s o desplegar Ajustes rápidos ya no muestra un aviso fugaz. Reconectando aparece tras unos segundos y Sin conexión tras unos 12, o 4 si tu %1$s no tiene red.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Con una sesión abierta en un servidor emparejado con Tailscale, desactiva el Wi-Fi y sigue trabajando</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Llamadas con las claves del servidor</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Voz del servidor ya está activa para todos, sin interruptor. Las llamadas pueden usar las claves de tu servidor OpenCode, así que este teléfono no necesita su propia clave de OpenAI.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Con Elegir automáticamente activado, las llamadas usan el servidor actual; si no está disponible, tu clave de OpenAI en este teléfono y, por último, otro servidor guardado que esté listo.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Si tanto este teléfono como tu servidor tienen una clave de OpenAI, las llamadas ahora usan la del servidor. Para seguir usando la tuya, abre Tu cuenta de OpenAI en Proveedor de voz y toca Usar para llamadas.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Voz del servidor ahora está activada para todos, sin interruptor. Las llamadas pueden usar las claves de tu servidor de OpenCode, así que tu %1$s no necesita su propia clave de OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Con Elegir automáticamente activado, las llamadas usan el servidor que estás usando, luego tu clave de OpenAI en tu %1$s y después otro servidor guardado que esté listo.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Si tanto tu %1$s como tu servidor tienen una clave de OpenAI, las llamadas ahora usan la del servidor. Para seguir usando la tuya, abre Tu cuenta de OpenAI en Proveedor de voz y toca Usar para llamadas.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live también está disponible como proveedor en servidores con una clave de Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Si una llamada no puede iniciarse, se indica el motivo y se muestra un botón para solucionarlo.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Abre Ajustes › Voz y toca Proveedor de voz</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts en segundo plano</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Los scripts que el agente pasa a segundo plano aparecen junto a los subagentes y las shells. Los subagentes siguen en la lista mientras sus imágenes, vídeos o scripts estén en curso. Puedes detener tanto scripts como subagentes desde la lista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nuevas pantallas de emparejamiento</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar un teléfono nuevo ahora empieza con Emparejar con tu equipo: pasos para la aplicación de escritorio o la CLI, y luego escanea el código, pega el enlace o añade el servidor a mano, sobre un campo que responde a tu dedo.</string>
 </resources>

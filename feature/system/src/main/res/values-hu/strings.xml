@@ -3,9 +3,6 @@
     <string name="system_new_session">Új munkamenet</string>
     <string name="system_start_call">Hívás indítása</string>
     <string name="system_open_session">Munkamenet megnyitása</string>
-    <string name="widget_start_call_description">Hanghívást indít a kiválasztott vagy a legutóbb megnyitott munkamenetben.</string>
-    <string name="widget_open_session_description">Megnyitja a kiválasztott munkamenetet.</string>
-    <string name="widget_new_session_description">Új OpenCode-munkamenetet nyit meg.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Kijelölve</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Legutóbbiak</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Válasszon munkamenetet</string>
 </resources>

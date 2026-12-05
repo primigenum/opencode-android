@@ -33,9 +33,17 @@ It runs on Android 13 or newer.
 
 From then on **Settings › Update** checks the latest release and installs it in place; Android
 asks once to allow OpenCode to install apps. The version (Settings, at the bottom) is the
-release's `0.2.<run>`; development builds are `0.1.0-<short sha>`.
+release's `0.2.<run>`; development builds are `0.1.0-<short sha>`. The sideload APK and the
+Google Play build are signed with different keys, so to switch from one to the other, uninstall
+first.
 
 To install from a computer instead: `adb install -r opencode-android.apk`.
+
+Every push to `dev` also publishes a debug build as the rolling
+[`dev-latest` pre-release](https://github.com/anomalyco/opencode-android/releases/tag/dev-latest).
+It installs beside the release app, and its version (Settings, at the bottom) ends with the
+commit it was built from (for example `0.1.0-6be3053`). Each one is signed with a new debug key,
+so uninstall the previous debug build before installing the next.
 
 ## Build
 
@@ -45,3 +53,7 @@ scripts/check.sh                 # assemble, lint and unit tests for every modul
 ```
 
 Needs JDK 17 and the Android SDK with platform 37.
+
+## License
+
+OpenCode Android is licensed under the [MIT License](LICENSE).

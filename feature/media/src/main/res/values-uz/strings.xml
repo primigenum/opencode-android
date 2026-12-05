@@ -193,4 +193,6 @@
     <string name="media_mermaid_type_radar">Radar diagrammasi</string>
     <string name="media_mermaid_type_treemap">Daraxtsimon xarita</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Qo\'shilgan: %1$s</string>
+    <string name="media_diff_removed_description">Oʻchirildi: %1$s</string>
 </resources>

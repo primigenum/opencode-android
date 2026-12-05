@@ -130,6 +130,11 @@
     <string name="transcript_tool_search">ស្វែងរក %1$s</string>
     <string name="transcript_tool_search_quoted">ស្វែងរក “%1$s”</string>
     <string name="transcript_tool_group_updates">បច្ចុប្បន្នភាព</string>
+    <string name="transcript_thought">គំនិត</string>
+    <string name="transcript_thinking">ការគិត</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="other">គំនិត %1$d</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="other">បានប្រើឧបករណ៍ %1$d</item>
     </plurals>

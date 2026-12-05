@@ -48,6 +48,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Pripete</string>
     <string name="drawer_section_recents">Nedavne</string>
+    <string name="drawer_section_open">Odprte</string>
+    <string name="drawer_section_today">Danes</string>
+    <string name="drawer_section_older">Starejše</string>
+    <string name="drawer_show_all">Prikaži vse</string>
+    <string name="drawer_all_projects">Vsi projekti</string>
+    <string name="drawer_new_session_in_project">Nova seja v %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d seja</item>
         <item quantity="two">%1$d seji</item>
@@ -89,6 +95,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Odpri seje</string>
+    <string name="drawer_button_hide_sidebar_description">Skrij stransko vrstico</string>
+    <string name="drawer_button_show_sidebar_description">Pokaži stransko vrstico</string>
     <string name="drawer_button_attention_state">Seja potrebuje tvoj vnos</string>
     <string name="drawer_button_unread_state">Neprebrane seje</string>
 

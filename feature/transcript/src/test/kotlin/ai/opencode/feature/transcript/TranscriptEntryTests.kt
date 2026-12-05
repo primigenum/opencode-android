@@ -40,6 +40,19 @@ class TranscriptEntryTests {
     }
 
     @Test
+    fun thoughtsCollapseWithTools() {
+        val items = listOf(
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Look first."), tool("read"),
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-1", "Now edit."),
+            OpenCodeTranscriptItem.AssistantMarkdown("answer", ""),
+        )
+        val entries = TranscriptEntry.build(items)
+        assertEquals(listOf("group-m-reasoning-0", "answer"), entries.map { it.id })
+        assertEquals(listOf("m-reasoning-0", "read", "m-reasoning-1"), entries[0].itemIDs)
+        assertEquals(0, TranscriptEntry.entryStart(2, items))
+    }
+
+    @Test
     fun groupsConsecutiveUserAndToolItems() {
         val items = listOf(
             OpenCodeTranscriptItem.UserImages("text-images", emptyList()),

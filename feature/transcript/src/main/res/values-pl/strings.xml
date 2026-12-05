@@ -136,6 +136,14 @@
     <string name="transcript_tool_search">szukaj %1$s</string>
     <string name="transcript_tool_search_quoted">szukaj „%1$s”</string>
     <string name="transcript_tool_group_updates">Aktualizacje</string>
+    <string name="transcript_thought">Myśl</string>
+    <string name="transcript_thinking">Myślenie</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d myśl</item>
+        <item quantity="few">%1$d myśli</item>
+        <item quantity="many">%1$d myśli</item>
+        <item quantity="other">%1$d myśli</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">Użyto %1$d narzędzia</item>
         <item quantity="few">Użyto %1$d narzędzi</item>

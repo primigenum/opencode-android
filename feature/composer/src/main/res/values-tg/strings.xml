@@ -187,8 +187,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Бор карда мешавад, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Илова карда шуд: %1$s</string>
-    <string name="composer_diff_removed_description">Хориҷ карда шуд: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Рад кардани дархост нашуд</string>
     <string name="composer_request_answer_failed">Фиристодани ҷавоб нашуд</string>

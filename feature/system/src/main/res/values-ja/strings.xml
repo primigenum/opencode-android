@@ -3,9 +3,6 @@
     <string name="system_new_session">新しいセッション</string>
     <string name="system_start_call">通話を開始</string>
     <string name="system_open_session">セッションを開く</string>
-    <string name="widget_start_call_description">選択したセッションか、最後に表示したセッションで音声通話を開始します。</string>
-    <string name="widget_open_session_description">選択したセッションを開きます。</string>
-    <string name="widget_new_session_description">新しいOpenCodeセッションを開きます。</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">選択済み</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">最近使用</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">セッションを選択</string>
 </resources>

@@ -64,9 +64,27 @@
     <string name="settings_sessions_dictation">음성 입력</string>
     <string name="settings_sessions_dictation_server_header">음성 입력 서버</string>
     <string name="settings_sessions_dictation_server_hint">시스템 음성 인식기를 사용하려면 비워 두세요.</string>
+    <string name="settings_sessions_transcript_header">대화 기록</string>
+    <string name="settings_sessions_verbosity">상세 수준</string>
+    <string name="settings_sessions_verbosity_low">낮음</string>
+    <string name="settings_sessions_verbosity_medium">보통</string>
+    <string name="settings_sessions_verbosity_high">높음</string>
+    <string name="settings_sessions_verbosity_low_summary">도구 호출이 한 줄로 접혀요.</string>
+    <string name="settings_sessions_verbosity_medium_summary">각 도구 호출이 한 줄씩 표시돼요.</string>
+    <string name="settings_sessions_verbosity_high_summary">셸 명령어, 편집, 생각의 세부 정보도 표시돼요.</string>
+    <string name="settings_sessions_show_thinking">생각 과정 표시</string>
     <string name="settings_sessions_new_sessions_header">새 세션</string>
     <string name="settings_sessions_server_default">서버 기본값</string>
     <string name="settings_sessions_default_agent">기본 에이전트</string>
+    <string name="settings_sessions_list_header">세션 목록</string>
+    <string name="settings_sessions_group_by">그룹화 기준</string>
+    <string name="settings_sessions_open_sessions">열린 세션</string>
+    <string name="settings_sessions_open_sessions_footer">열린 세션은 내가 연 세션을 닫을 때까지 목록 맨 위에 유지해요.</string>
+    <string name="settings_sessions_servers_header">세션을 표시할 서버</string>
+    <string name="settings_sessions_servers_footer">세션 목록에 다른 서버의 세션도 표시돼요. 세션을 열면 해당 서버로 전환돼요.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">서버 %1$d개 모두 표시</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">진단</string>
@@ -136,6 +154,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">내 OpenAI 계정</string>
     <string name="settings_voice_account_place">이 휴대폰에서</string>
+    <string name="settings_voice_account_place_tablet">이 태블릿에서</string>
     <string name="settings_voice_account_key_footer">통화에 서버 대신 내 OpenAI 계정을 사용해요.</string>
     <string name="settings_voice_account_use_for_calls">통화에 사용</string>
 

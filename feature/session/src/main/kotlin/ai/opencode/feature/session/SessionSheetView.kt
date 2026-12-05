@@ -6,6 +6,7 @@ import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.core.ui.OpenCodeSpacing
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionRollDirection
 import ai.opencode.core.motion.MotionTransition
@@ -81,6 +82,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
@@ -931,12 +933,37 @@ fun SessionActionPresentations(sheet: StoreOf<SessionSheetFeature.State, Session
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 )
             },
-            // Three actions stack, Cancel last.
+            // One row when all three fit (Cancel, Auto Rename, Rename); otherwise stacked with Cancel last.
             confirmButton = {
-                Column(horizontalAlignment = Alignment.End) {
-                    TextButton(onClick = { sheet.send(SessionSheetFeature.Action.AutoRenameTapped) }) { Text(stringResource(R.string.session_auto_rename)) }
-                    TextButton(onClick = { sheet.send(SessionSheetFeature.Action.RenameSubmitted) }) { Text(stringResource(CoreR.string.common_rename)) }
-                    TextButton(onClick = { sheet.send(SessionSheetFeature.Action.IsRenamingChanged(false)) }) { Text(stringResource(CoreR.string.common_cancel)) }
+                Layout(
+                    content = {
+                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.IsRenamingChanged(false)) }) { Text(stringResource(CoreR.string.common_cancel)) }
+                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.AutoRenameTapped) }) { Text(stringResource(R.string.session_auto_rename)) }
+                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.RenameSubmitted) }) { Text(stringResource(CoreR.string.common_rename)) }
+                    },
+                ) { measurables, constraints ->
+                    val buttons = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
+                    val gap = OpenCodeSpacing.s8.roundToPx()
+                    val rowWidth = buttons.sumOf { it.width } + gap * (buttons.size - 1)
+                    if (rowWidth <= constraints.maxWidth) {
+                        layout(rowWidth, buttons.maxOf { it.height }) {
+                            var x = 0
+                            for (button in buttons) {
+                                button.placeRelative(x, 0)
+                                x += button.width + gap
+                            }
+                        }
+                    } else {
+                        val stacked = listOf(buttons[1], buttons[2], buttons[0])
+                        val width = buttons.maxOf { it.width }
+                        layout(width, buttons.sumOf { it.height }) {
+                            var y = 0
+                            for (button in stacked) {
+                                button.placeRelative(width - button.width, y)
+                                y += button.height
+                            }
+                        }
+                    }
                 }
             },
         )

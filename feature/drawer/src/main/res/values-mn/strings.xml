@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Бэхэлсэн</string>
     <string name="drawer_section_recents">Сүүлийн</string>
+    <string name="drawer_section_open">Нээлттэй</string>
+    <string name="drawer_section_today">Өнөөдөр</string>
+    <string name="drawer_section_older">Хуучин</string>
+    <string name="drawer_show_all">Бүгдийг харуулах</string>
+    <string name="drawer_all_projects">Бүх төсөл</string>
+    <string name="drawer_new_session_in_project">%1$s дотор шинэ сесс</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d сесс</item>
         <item quantity="other">%1$d сесс</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Сессүүдийг нээх</string>
+    <string name="drawer_button_hide_sidebar_description">Хажуугийн цэсийг нуух</string>
+    <string name="drawer_button_show_sidebar_description">Хажуугийн цэсийг харуулах</string>
     <string name="drawer_button_attention_state">Нэг сессэд таны оролцоо хэрэгтэй</string>
     <string name="drawer_button_unread_state">Уншаагүй сессүүд</string>
 

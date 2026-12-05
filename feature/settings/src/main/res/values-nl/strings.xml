@@ -65,9 +65,28 @@
     <string name="settings_sessions_dictation">Dicteren</string>
     <string name="settings_sessions_dictation_server_header">Dicteerserver</string>
     <string name="settings_sessions_dictation_server_hint">Laat dit leeg om de spraakherkenning van het systeem te gebruiken.</string>
+    <string name="settings_sessions_transcript_header">Transcriptie</string>
+    <string name="settings_sessions_verbosity">Detailniveau</string>
+    <string name="settings_sessions_verbosity_low">Laag</string>
+    <string name="settings_sessions_verbosity_medium">Gemiddeld</string>
+    <string name="settings_sessions_verbosity_high">Hoog</string>
+    <string name="settings_sessions_verbosity_low_summary">Hulpmiddelacties worden samengevouwen tot één regel.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Elke hulpmiddelactie krijgt een eigen regel.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-opdrachten, bewerkingen en gedachten tonen ook details.</string>
+    <string name="settings_sessions_show_thinking">Denken tonen</string>
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>
+    <string name="settings_sessions_list_header">Sessielijst</string>
+    <string name="settings_sessions_group_by">Groeperen op</string>
+    <string name="settings_sessions_open_sessions">Open sessies</string>
+    <string name="settings_sessions_open_sessions_footer">Met Open sessies blijven de sessies die je opent bovenaan de lijst staan tot je ze sluit.</string>
+    <string name="settings_sessions_servers_header">Sessies tonen van</string>
+    <string name="settings_sessions_servers_footer">De sessielijst toont ook sessies van je andere servers. Als je er een opent, wissel je naar die server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">%1$d server tonen</item>
+        <item quantity="other">Alle %1$d servers tonen</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostiek</string>
@@ -138,6 +157,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Je OpenAI-account</string>
     <string name="settings_voice_account_place">Op deze telefoon</string>
+    <string name="settings_voice_account_place_tablet">Op deze tablet</string>
     <string name="settings_voice_account_key_footer">Oproepen gebruiken je OpenAI-account in plaats van een server.</string>
     <string name="settings_voice_account_use_for_calls">Gebruiken voor oproepen</string>
 

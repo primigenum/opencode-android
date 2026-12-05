@@ -3,9 +3,6 @@
     <string name="system_new_session">Yangi sessiya</string>
     <string name="system_start_call">Qo‘ng‘iroqni boshlash</string>
     <string name="system_open_session">Sessiyani ochish</string>
-    <string name="widget_start_call_description">Siz tanlagan yoki oxirgi ko‘rgan sessiyada ovozli qo‘ng‘iroqni boshlaydi.</string>
-    <string name="widget_open_session_description">Siz tanlagan sessiyani ochadi.</string>
-    <string name="widget_new_session_description">Yangi OpenCode sessiyasini ochadi.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Tanlangan</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Oxirgilar</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Sessiyani tanlang</string>
 </resources>

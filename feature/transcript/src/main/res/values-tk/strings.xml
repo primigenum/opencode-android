@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">%1$s gözle</string>
     <string name="transcript_tool_search_quoted">“%1$s” gözle</string>
     <string name="transcript_tool_group_updates">Täzelenmeler</string>
+    <string name="transcript_thought">Pikir</string>
+    <string name="transcript_thinking">Pikir ýöretme</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d pikir</item>
+        <item quantity="other">%1$d pikir</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">%1$d gural ulanyldy</item>
         <item quantity="other">%1$d gural ulanyldy</item>

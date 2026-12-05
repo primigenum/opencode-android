@@ -10,7 +10,6 @@ import ai.opencode.core.diagnostics.ProblemReportBuilder
 import ai.opencode.core.diagnostics.ProblemReportContext
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.combine
@@ -19,7 +18,6 @@ import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
 import ai.opencode.core.strings.localized
 import ai.opencode.devtools.DevToolsClient
-import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
@@ -114,7 +112,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val diagnostics: DiagnosticsPageState = DiagnosticsPageState(),
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
-        val onboardingPlayground: OnboardingPlaygroundFeature.State? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -164,7 +161,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
-        data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
 
         /** Diagnostics' page loaded its recent app log, timeline and dictation engine. */
         data class DiagnosticsLoaded(val appLog: List<String>, val events: List<DiagnosticsEvent>, val engine: DictationEngine) : Action
@@ -195,8 +191,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
     }
 
-    private object OnboardingSlot
-
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
 
     private val body: Reducer<State, Action> = combine(
@@ -223,15 +217,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         ),
         ifLet(
             parent = ifLet(
-                parent = ifLet(
-                    id = OnboardingSlot,
-                    parent = core,
-                    state = { it.onboardingPlayground },
-                    setState = { s, c -> s.copy(onboardingPlayground = c) },
-                    action = { (it as? Action.OnboardingPlayground)?.action },
-                    embed = { Action.OnboardingPlayground(it) },
-                    child = OnboardingPlaygroundFeature(),
-                ),
+                parent = core,
                 state = { it.serverDetails },
                 setState = { s, c -> s.copy(serverDetails = c) },
                 action = { (it as? Action.ServerDetails)?.action },
@@ -293,14 +279,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.ShowSettingsRoot -> Reduced(
             state.copy(root = State.Root.settings, path = emptyList(), whatsNew = state.whatsNew.copy(isPresented = false)),
         )
-        is Action.Settings -> when (action.action) {
-            HomeSettingsFeature.Action.OnboardingPlaygroundOpened ->
-                Reduced(state.copy(onboardingPlayground = OnboardingPlaygroundFeature.State()))
-            else -> Reduced(state)
-        }
+        is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
         is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
-        is Action.OnboardingPlayground -> Reduced(state)
         is Action.DiagnosticsLoaded -> Reduced(
             state.copy(
                 diagnostics = state.diagnostics.copy(

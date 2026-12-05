@@ -2,7 +2,9 @@ package ai.opencode.feature.system.notifications
 
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.withDependenciesSuspending
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -65,6 +67,27 @@ class AppIconBadgeTests {
             notifications.ref(server.persistenceID)
             assertFalse(notifications.setSetting(server, PushSetting(isOn = false)))
             assertEquals(PushSetting(), notifications.setting(server.persistenceID))
+        }
+    }
+
+    @Test
+    fun mutedSessionsAreSilencedOnTheServerAndUnmutedOnesRestored() = runTest {
+        val sent = mutableListOf<String>()
+        withDependenciesSuspending({
+            this[SharedStore] = SharedStore.inMemory()
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                mutedPushSessions = { _, _ -> setOf("kept", "unmuted") },
+                setPushSessionMuted = { _, _, sessionID, muted -> sent += "$sessionID=$muted" },
+            )
+        }) {
+            val notifications = SessionNotifications { _, _ -> }
+            val key = server.persistenceID
+            shared(SharedKeys.mutedSessionKeys).set(setOf("$key|kept", "$key|muted", "other|elsewhere"))
+            notifications.syncMuted(server)
+            assertEquals("A phone that never registered sends nothing", emptyList<String>(), sent)
+            notifications.ref(key)
+            notifications.syncMuted(server)
+            assertEquals(listOf("muted=true", "unmuted=false"), sent)
         }
     }
 

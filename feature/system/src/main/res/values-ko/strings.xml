@@ -3,9 +3,6 @@
     <string name="system_new_session">새 세션</string>
     <string name="system_start_call">통화 시작</string>
     <string name="system_open_session">세션 열기</string>
-    <string name="widget_start_call_description">선택한 세션이나 마지막으로 본 세션에서 음성 통화를 시작합니다.</string>
-    <string name="widget_open_session_description">선택한 세션을 엽니다.</string>
-    <string name="widget_new_session_description">새 OpenCode 세션을 엽니다.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">선택됨</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">최근</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">세션 선택</string>
 </resources>

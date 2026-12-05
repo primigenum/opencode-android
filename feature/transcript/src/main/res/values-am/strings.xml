@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">%1$s ፈልግ</string>
     <string name="transcript_tool_search_quoted">“%1$s” ፈልግ</string>
     <string name="transcript_tool_group_updates">ዝማኔዎች</string>
+    <string name="transcript_thought">ሐሳብ</string>
+    <string name="transcript_thinking">ማሰብ</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d ሐሳብ</item>
+        <item quantity="other">%1$d ሐሳቦች</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">%1$d መሳሪያ ተጠቅሟል</item>
         <item quantity="other">%1$d መሳሪያዎች ተጠቅሟል</item>

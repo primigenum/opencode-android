@@ -3,9 +3,6 @@
     <string name="system_new_session">សម័យថ្មី។</string>
     <string name="system_start_call">ចាប់ផ្ដើមការហៅ</string>
     <string name="system_open_session">បើកសម័យ</string>
-    <string name="widget_start_call_description">ចាប់ផ្ដើមការហៅជាសំឡេងក្នុងសម័យដែលអ្នកជ្រើសរើស ឬសម័យដែលអ្នកបានមើលចុងក្រោយ។</string>
-    <string name="widget_open_session_description">បើកសម័យដែលអ្នកជ្រើសរើស។</string>
-    <string name="widget_new_session_description">បើកសម័យ OpenCode ថ្មី។</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">បានជ្រើសរើស</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">ថ្មីៗ</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">ជ្រើសរើសសម័យ</string>
 </resources>

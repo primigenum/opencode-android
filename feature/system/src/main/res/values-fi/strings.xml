@@ -3,9 +3,6 @@
     <string name="system_new_session">Uusi istunto</string>
     <string name="system_start_call">Aloita puhelu</string>
     <string name="system_open_session">Avaa istunto</string>
-    <string name="widget_start_call_description">Aloittaa äänipuhelun valitsemassasi tai viimeksi katsomassasi istunnossa.</string>
-    <string name="widget_open_session_description">Avaa valitsemasi istunnon.</string>
-    <string name="widget_new_session_description">Avaa uuden OpenCode-istunnon.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valittu</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Viimeaikaiset</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Valitse istunto</string>
 </resources>

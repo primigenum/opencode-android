@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Fästa</string>
     <string name="drawer_section_recents">Senaste</string>
+    <string name="drawer_section_open">Öppna</string>
+    <string name="drawer_section_today">I dag</string>
+    <string name="drawer_section_older">Äldre</string>
+    <string name="drawer_show_all">Visa alla</string>
+    <string name="drawer_all_projects">Alla projekt</string>
+    <string name="drawer_new_session_in_project">Ny session i %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d session</item>
         <item quantity="other">%1$d sessioner</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Öppna sessioner</string>
+    <string name="drawer_button_hide_sidebar_description">Dölj sidomenyn</string>
+    <string name="drawer_button_show_sidebar_description">Visa sidomenyn</string>
     <string name="drawer_button_attention_state">En session behöver ditt svar</string>
     <string name="drawer_button_unread_state">Olästa sessioner</string>
 

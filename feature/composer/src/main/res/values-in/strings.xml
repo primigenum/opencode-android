@@ -184,8 +184,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Mengunggah, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Ditambahkan: %1$s</string>
-    <string name="composer_diff_removed_description">Dihapus: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Gagal menutup permintaan</string>
     <string name="composer_request_answer_failed">Gagal mengirim jawaban</string>

@@ -187,8 +187,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Վերբեռնվում է, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Ավելացված է՝ %1$s</string>
-    <string name="composer_diff_removed_description">Հեռացված է՝ %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Չհաջողվեց փակել հարցումը</string>
     <string name="composer_request_answer_failed">Չհաջողվեց ուղարկել պատասխանը</string>

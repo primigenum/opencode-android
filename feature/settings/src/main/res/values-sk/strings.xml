@@ -67,9 +67,30 @@
     <string name="settings_sessions_dictation">Diktovanie</string>
     <string name="settings_sessions_dictation_server_header">Server pre diktovanie</string>
     <string name="settings_sessions_dictation_server_hint">Nechajte prázdne, použije sa systémový rozpoznávač reči.</string>
+    <string name="settings_sessions_transcript_header">Prepis</string>
+    <string name="settings_sessions_verbosity">Podrobnosť</string>
+    <string name="settings_sessions_verbosity_low">Nízka</string>
+    <string name="settings_sessions_verbosity_medium">Stredná</string>
+    <string name="settings_sessions_verbosity_high">Vysoká</string>
+    <string name="settings_sessions_verbosity_low_summary">Volania nástrojov sa zbalia do jedného riadka.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Každé volanie nástroja má vlastný riadok.</string>
+    <string name="settings_sessions_verbosity_high_summary">Príkazy shellu, úpravy a myšlienky zobrazujú aj podrobnosti.</string>
+    <string name="settings_sessions_show_thinking">Zobraziť premýšľanie</string>
     <string name="settings_sessions_new_sessions_header">Nové relácie</string>
     <string name="settings_sessions_server_default">Predvolené zo servera</string>
     <string name="settings_sessions_default_agent">Predvolený agent</string>
+    <string name="settings_sessions_list_header">Zoznam relácií</string>
+    <string name="settings_sessions_group_by">Zoskupiť podľa</string>
+    <string name="settings_sessions_open_sessions">Otvorené relácie</string>
+    <string name="settings_sessions_open_sessions_footer">Možnosť Otvorené relácie udržiava relácie, ktoré otvoríte, na začiatku zoznamu, kým ich nezavriete.</string>
+    <string name="settings_sessions_servers_header">Zobraziť relácie z</string>
+    <string name="settings_sessions_servers_footer">Zoznam relácií zobrazuje aj relácie z vašich ostatných serverov. Keď niektorú otvoríte, prepnete sa na jej server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Zobraziť %1$d server</item>
+        <item quantity="few">Zobraziť všetky %1$d servery</item>
+        <item quantity="many">Zobraziť všetkých %1$d serverov</item>
+        <item quantity="other">Zobraziť všetkých %1$d serverov</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostika</string>
@@ -142,6 +163,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Váš účet OpenAI</string>
     <string name="settings_voice_account_place">Na tomto telefóne</string>
+    <string name="settings_voice_account_place_tablet">Na tomto tablete</string>
     <string name="settings_voice_account_key_footer">Hovory používajú váš účet OpenAI namiesto servera.</string>
     <string name="settings_voice_account_use_for_calls">Použiť na hovory</string>
 

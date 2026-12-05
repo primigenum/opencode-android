@@ -3,9 +3,6 @@
     <string name="system_new_session">Täze sessiýa</string>
     <string name="system_start_call">Jaň başlat</string>
     <string name="system_open_session">Sessiýany açyň</string>
-    <string name="widget_start_call_description">Saýlan ýa-da soňky gören sessiýaňyzda sesli jaň başladýar.</string>
-    <string name="widget_open_session_description">Saýlan sessiýaňyzy açýar.</string>
-    <string name="widget_new_session_description">Täze OpenCode sessiýasyny açýar.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Saýlanan</string>
@@ -197,5 +194,4 @@
     <string name="system_share_recents_header">Soňky</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Sessiýa saýlaň</string>
 </resources>

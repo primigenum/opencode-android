@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Të fiksuara</string>
     <string name="drawer_section_recents">Të fundit</string>
+    <string name="drawer_section_open">Hapur</string>
+    <string name="drawer_section_today">Sot</string>
+    <string name="drawer_section_older">Më të vjetra</string>
+    <string name="drawer_show_all">Trego të gjitha</string>
+    <string name="drawer_all_projects">Të gjitha projektet</string>
+    <string name="drawer_new_session_in_project">Sesion i ri në %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sesion</item>
         <item quantity="other">%1$d sesione</item>
@@ -81,6 +87,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Hap sesionet</string>
+    <string name="drawer_button_hide_sidebar_description">Fshih panelin anësor</string>
+    <string name="drawer_button_show_sidebar_description">Trego panelin anësor</string>
     <string name="drawer_button_attention_state">Një sesion kërkon përgjigjen tënde</string>
     <string name="drawer_button_unread_state">Sesione të palexuara</string>
 

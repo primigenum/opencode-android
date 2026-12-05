@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">已釘選</string>
     <string name="drawer_section_recents">最近使用</string>
+    <string name="drawer_section_open">開啟中</string>
+    <string name="drawer_section_today">今天</string>
+    <string name="drawer_section_older">更早</string>
+    <string name="drawer_show_all">全部顯示</string>
+    <string name="drawer_all_projects">所有專案</string>
+    <string name="drawer_new_session_in_project">在 %1$s 中新增工作階段</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">%1$d 個工作階段</item>
     </plurals>
@@ -77,6 +83,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">開啟工作階段清單</string>
+    <string name="drawer_button_hide_sidebar_description">隱藏側邊欄</string>
+    <string name="drawer_button_show_sidebar_description">顯示側邊欄</string>
     <string name="drawer_button_attention_state">有工作階段需要你回應</string>
     <string name="drawer_button_unread_state">有未讀工作階段</string>
 

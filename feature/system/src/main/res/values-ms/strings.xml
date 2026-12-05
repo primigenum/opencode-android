@@ -3,9 +3,6 @@
     <string name="system_new_session">Sesi baharu</string>
     <string name="system_start_call">Mulakan panggilan</string>
     <string name="system_open_session">Buka sesi</string>
-    <string name="widget_start_call_description">Memulakan panggilan suara dalam sesi pilihan anda atau sesi terakhir yang anda lihat.</string>
-    <string name="widget_open_session_description">Membuka sesi pilihan anda.</string>
-    <string name="widget_new_session_description">Membuka sesi OpenCode baharu.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Dipilih</string>
@@ -184,5 +181,4 @@
     <string name="system_share_recents_header">Terkini</string>
 
     <!-- Widget configuration -->
-    <string name="system_widget_choose_session_title">Pilih sesi</string>
 </resources>

@@ -66,9 +66,29 @@
     <string name="settings_sessions_dictation">Dictare</string>
     <string name="settings_sessions_dictation_server_header">Server de dictare</string>
     <string name="settings_sessions_dictation_server_hint">Lasă gol pentru a folosi recunoașterea vocală a sistemului.</string>
+    <string name="settings_sessions_transcript_header">Transcriere</string>
+    <string name="settings_sessions_verbosity">Nivel de detalii</string>
+    <string name="settings_sessions_verbosity_low">Scăzut</string>
+    <string name="settings_sessions_verbosity_medium">Mediu</string>
+    <string name="settings_sessions_verbosity_high">Ridicat</string>
+    <string name="settings_sessions_verbosity_low_summary">Apelurile de instrumente se restrâng pe un singur rând.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Fiecare apel de instrument are propriul rând.</string>
+    <string name="settings_sessions_verbosity_high_summary">Se afișează și detaliile pentru comenzi shell, editări și gânduri.</string>
+    <string name="settings_sessions_show_thinking">Afișează gândirea</string>
     <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
     <string name="settings_sessions_server_default">Implicit pe server</string>
     <string name="settings_sessions_default_agent">Agent implicit</string>
+    <string name="settings_sessions_list_header">Listă de sesiuni</string>
+    <string name="settings_sessions_group_by">Grupează după</string>
+    <string name="settings_sessions_open_sessions">Sesiuni deschise</string>
+    <string name="settings_sessions_open_sessions_footer">„Sesiuni deschise” păstrează sesiunile pe care le deschizi în partea de sus a listei până le închizi.</string>
+    <string name="settings_sessions_servers_header">Afișează sesiuni de pe</string>
+    <string name="settings_sessions_servers_footer">Lista de sesiuni afișează și sesiuni de pe celelalte servere ale tale. Când deschizi una, treci pe serverul ei.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Afișează %1$d server</item>
+        <item quantity="few">Afișează toate cele %1$d servere</item>
+        <item quantity="other">Afișează toate cele %1$d de servere</item>
+    </plurals>
 
     <!-- Diagnostics -->
     <string name="settings_diagnostics_title">Diagnostic</string>
@@ -140,6 +160,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Contul tău OpenAI</string>
     <string name="settings_voice_account_place">Pe acest telefon</string>
+    <string name="settings_voice_account_place_tablet">Pe această tabletă</string>
     <string name="settings_voice_account_key_footer">Apelurile folosesc contul tău OpenAI în locul unui server.</string>
     <string name="settings_voice_account_use_for_calls">Folosește pentru apeluri</string>
 

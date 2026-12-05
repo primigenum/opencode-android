@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">αναζήτηση %1$s</string>
     <string name="transcript_tool_search_quoted">αναζήτηση «%1$s»</string>
     <string name="transcript_tool_group_updates">Ενημερώσεις</string>
+    <string name="transcript_thought">Σκέψη</string>
+    <string name="transcript_thinking">Σκέψη</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d σκέψη</item>
+        <item quantity="other">%1$d σκέψεις</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">Χρησιμοποιήθηκε %1$d εργαλείο</item>
         <item quantity="other">Χρησιμοποιήθηκαν %1$d εργαλεία</item>

@@ -132,6 +132,12 @@
     <string name="transcript_tool_search">etsi %1$s</string>
     <string name="transcript_tool_search_quoted">etsi ”%1$s”</string>
     <string name="transcript_tool_group_updates">Päivitykset</string>
+    <string name="transcript_thought">Ajatus</string>
+    <string name="transcript_thinking">Ajatellaan</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d ajatus</item>
+        <item quantity="other">%1$d ajatusta</item>
+    </plurals>
     <plurals name="transcript_tool_group_used">
         <item quantity="one">Käytetty %1$d työkalu</item>
         <item quantity="other">Käytetty %1$d työkalua</item>
