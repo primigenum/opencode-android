@@ -6,6 +6,7 @@ import androidx.camera.compose.CameraXViewfinder
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
+import androidx.camera.core.InitializationException
 import androidx.camera.core.Preview
 import androidx.camera.core.SurfaceRequest
 import androidx.camera.core.resolutionselector.ResolutionSelector
@@ -111,6 +112,9 @@ private class QRCameraSession(
         } catch (cancelled: CancellationException) {
             running = false
             throw cancelled
+        } catch (_: InitializationException) {
+            running = false
+            return
         }
         if (!running) return
         if (!provider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA) && !provider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)) return
