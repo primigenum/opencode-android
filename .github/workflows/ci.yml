@@ -163,29 +163,19 @@ jobs:
           BUMP: ${{ inputs.bump || 'patch' }}
         run: |
           set -euo pipefail
+          git fetch --tags --depth=1 origin
           latest=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/v" --jq '.[].ref' \
             | sed 's|^refs/tags/||' \
             | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' \
             | sort -V | tail -1)
-          latest=${latest:-v0.2.0}
-          IFS=. read -r major minor patch <<< "${latest#v}"
-          case "$BUMP" in
-            major) major=$((major + 1)); minor=0; patch=0 ;;
-            minor) minor=$((minor + 1)); patch=0 ;;
-            patch) patch=$((patch + 1)) ;;
-            *) echo "Unknown bump $BUMP" >&2; exit 1 ;;
-          esac
-          # The formula is monotonic only while minor and patch stay in 0..999.
-          if [ "$patch" -gt 999 ]; then patch=0; minor=$((minor + 1)); fi
-          if [ "$minor" -gt 999 ]; then minor=0; major=$((major + 1)); fi
-          # First release after the local v0.2.x cleanup must beat the installed 100024.
-          if [ "$major" -eq 0 ] && [ "$minor" -eq 2 ]; then
-            major=0; minor=3; patch=0
+          test -n "$latest" || { echo "No vX.Y.Z tag to bump" >&2; exit 1; }
+          # A re-run of the same commit reuses its tag instead of bumping again.
+          on_head=$(git tag --points-at HEAD | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' | sort -V | tail -1)
+          if [ -n "$on_head" ]; then
+            scripts/version.sh code "$on_head" >> "$GITHUB_ENV"
+          else
+            scripts/version.sh next "$latest" "$BUMP" >> "$GITHUB_ENV"
           fi
-          version="$major.$minor.$patch"
-          code=$((100000 + major * 1000000 + minor * 1000 + patch))
-          echo "OC_VERSION_NAME=$version" >> "$GITHUB_ENV"
-          echo "OC_VERSION_CODE=$code" >> "$GITHUB_ENV"
 
       - name: Build the signed sideload APK
         env:
