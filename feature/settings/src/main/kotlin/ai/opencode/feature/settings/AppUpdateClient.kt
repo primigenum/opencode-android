@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.runtime.Composable
@@ -41,11 +42,14 @@ data class AppUpdateRelease(
     fun isNewerThan(installedCode: Long): Boolean = versionCode > installedCode
 }
 
+/** The release asset the updater installs; any other APK in the release is ignored. */
+internal const val UPDATE_ASSET_NAME = "opencode-android.apk"
+
 /**
- * Maps a SemVer tag `vX.Y.Z` (Y and Z in 0..999) to a monotonic versionCode:
- * `100_000 + X * 1_000_000 + Y * 1_000 + Z`.
- * Legacy `v0.2.N` tags keep their published `100_000 + N` so old releases compare correctly;
- * `v0.3.0` starts at `103_000`, above every legacy code.
+ * Maps a SemVer tag `vX.Y.Z` to a monotonic versionCode:
+ * `100_000 + X * 1_000_000 + Y * 1_000 + Z`, with X <= 2000 and Y, Z in 0..999.
+ * Tags below `v0.3.0` are rejected: the legacy `v0.2.N` codes are not monotonic with this
+ * formula, so they are outside the contract.
  */
 internal fun expectedVersionCode(tag: String): Long? {
     val match = Regex("""^v?(\d+)\.(\d+)\.(\d+)$""").find(tag) ?: return null
@@ -53,9 +57,37 @@ internal fun expectedVersionCode(tag: String): Long? {
     val minor = match.groupValues[2].toLongOrNull() ?: return null
     val patch = match.groupValues[3].toLongOrNull() ?: return null
     if (major > 2_000L || minor !in 0L..999L || patch !in 0L..999L) return null
-    if (major == 0L && minor == 2L) return 100_000L + patch
+    if (major == 0L && minor < 3L) return null
     return 100_000L + major * 1_000_000L + minor * 1_000L + patch
 }
+
+/**
+ * Builds the update offer from a GitHub release: the tag maps to a versionCode and the exact
+ * asset [UPDATE_ASSET_NAME] is the one that installs. Null when either is missing.
+ */
+internal fun appUpdateRelease(
+    tag: String,
+    notes: String?,
+    assets: Map<String, String>,
+): AppUpdateRelease? {
+    val code = expectedVersionCode(tag) ?: return null
+    val downloadUrl = assets[UPDATE_ASSET_NAME] ?: return null
+    return AppUpdateRelease(
+        tag = tag,
+        version = tag.removePrefix("v"),
+        versionCode = code,
+        notes = notes.orEmpty(),
+        downloadUrl = downloadUrl,
+    )
+}
+
+/** Whether the downloaded APK is this app at the version the release advertises. */
+internal fun isValidUpdateApk(
+    packageName: String?,
+    versionCode: Long,
+    expectedPackageName: String,
+    expectedVersionCode: Long,
+): Boolean = packageName == expectedPackageName && versionCode == expectedVersionCode
 
 /**
  * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
@@ -78,15 +110,10 @@ class AppUpdateClient(private val context: Context) {
             if (response.code == 404) return@withContext null
             if (!response.isSuccessful) throw IOException("GitHub answered ${response.code}")
             val release = json.decodeFromString(GitHubRelease.serializer(), response.body.string())
-            val code = expectedVersionCode(release.tagName) ?: return@withContext null
-            val asset = release.assets.firstOrNull { it.name.endsWith(".apk", ignoreCase = true) }
-                ?: return@withContext null
-            AppUpdateRelease(
+            appUpdateRelease(
                 tag = release.tagName,
-                version = release.tagName.removePrefix("v"),
-                versionCode = code,
-                notes = release.body.orEmpty(),
-                downloadUrl = asset.downloadUrl,
+                notes = release.body,
+                assets = release.assets.associate { it.name to it.downloadUrl },
             )
         }
     }
@@ -130,6 +157,14 @@ class AppUpdateClient(private val context: Context) {
             } catch (error: Throwable) {
                 apk.delete()
                 throw error
+            }
+            // The installer trusts this file: it must be this app, at the version the release says.
+            val info = context.packageManager.getPackageArchiveInfo(apk.path, PackageManager.PackageInfoFlags.of(0))
+            val valid = info != null &&
+                isValidUpdateApk(info.packageName, info.longVersionCode, context.packageName, release.versionCode)
+            if (!valid) {
+                apk.delete()
+                throw IOException("Invalid update APK")
             }
             onProgress(1f)
             apk
