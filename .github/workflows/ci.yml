@@ -1,8 +1,8 @@
 # Checks every pull request and push to dev: translations, assemble, lint and unit tests run as
 # three parallel jobs on Blacksmith, fanned in by the `check` aggregator. Nothing here holds a
 # secret or an OIDC token except the sideload signing key, which only the publish job reads. A push
-# to dev then publishes the signed `sideload` build as release `v0.2.<run_number>`, which the app's
-# own Settings › Update installs. Play releases are release.yml.
+# to dev then publishes the signed `sideload` build as the next SemVer release `vX.Y.Z`, which the
+# app's own Settings › Update installs. Play releases are release.yml.
 name: CI
 
 on:
@@ -10,6 +10,12 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump from the latest tag
+        type: choice
+        options: [patch, minor, major]
+        default: patch
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -117,7 +123,7 @@ jobs:
 
   publish:
     needs: check
-    if: github.ref == 'refs/heads/dev' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -153,9 +159,33 @@ jobs:
           test "$fingerprint" = "$SIDELOAD_CERT_SHA256"
 
       - name: Stamp the sideload version
+        env:
+          BUMP: ${{ inputs.bump || 'patch' }}
         run: |
-          echo "OC_VERSION_CODE=$((100000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
-          echo "OC_VERSION_NAME=0.2.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          set -euo pipefail
+          latest=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/v" --jq '.[].ref' \
+            | sed 's|^refs/tags/||' \
+            | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' \
+            | sort -V | tail -1)
+          latest=${latest:-v0.2.0}
+          IFS=. read -r major minor patch <<< "${latest#v}"
+          case "$BUMP" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+            *) echo "Unknown bump $BUMP" >&2; exit 1 ;;
+          esac
+          # The formula is monotonic only while minor and patch stay in 0..999.
+          if [ "$patch" -gt 999 ]; then patch=0; minor=$((minor + 1)); fi
+          if [ "$minor" -gt 999 ]; then minor=0; major=$((major + 1)); fi
+          # First release after the local v0.2.x cleanup must beat the installed 100024.
+          if [ "$major" -eq 0 ] && [ "$minor" -eq 2 ]; then
+            major=0; minor=3; patch=0
+          fi
+          version="$major.$minor.$patch"
+          code=$((100000 + major * 1000000 + minor * 1000 + patch))
+          echo "OC_VERSION_NAME=$version" >> "$GITHUB_ENV"
+          echo "OC_VERSION_CODE=$code" >> "$GITHUB_ENV"
 
       - name: Build the signed sideload APK
         env:
@@ -170,14 +200,14 @@ jobs:
 
       - name: Publish the versioned release
         run: |
-          tag="v0.2.${GITHUB_RUN_NUMBER}"
+          tag="v${OC_VERSION_NAME}"
           cp app/build/outputs/apk/sideload/app-sideload.apk opencode-android.apk
           if gh release view "$tag" > /dev/null 2>&1; then
             # A re-run of the same workflow keeps the tag: replace the asset instead of failing.
             gh release upload "$tag" opencode-android.apk --clobber
           else
             gh release create "$tag" opencode-android.apk \
-              --title "0.2.${GITHUB_RUN_NUMBER}" \
+              --title "${OC_VERSION_NAME}" \
               --generate-notes \
               --latest
           fi

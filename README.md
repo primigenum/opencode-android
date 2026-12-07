@@ -18,7 +18,7 @@ https://play.google.com/apps/internaltest/4698009188042349382 with your @anoma.l
 account, tap **Become a tester**, then install OpenCode from Play. Every Play release (a
 `v0.x.y` GitHub Release) arrives as a Play update. Details in [docs/releasing.md](docs/releasing.md).
 
-**Sideload instead:** every push to `dev` publishes a signed release `v0.2.<run>` with the
+**Sideload instead:** every push to `dev` publishes a signed release `vX.Y.Z` with the
 `sideload` build (`ai.opencode.mobilecode.debug`, R8, arm64 only). Every release is signed with
 the same key, so one installs over the last, and the app updates itself: **Settings › Update**.
 It runs on Android 13 or newer.
@@ -33,7 +33,8 @@ It runs on Android 13 or newer.
 
 From then on **Settings › Update** checks the latest release and installs it in place; Android
 asks once to allow OpenCode to install apps. The version (Settings, at the bottom) is the
-release's `0.2.<run>`; development builds are `0.1.0-<short sha>`.
+release's `X.Y.Z`, with `versionCode = 100000 + X*1000000 + Y*1000 + Z` (the old `v0.2.N` tags
+keep `100000 + N`); development builds are `0.1.0-<short sha>`.
 
 To install from a computer instead: `adb install -r opencode-android.apk`.
 

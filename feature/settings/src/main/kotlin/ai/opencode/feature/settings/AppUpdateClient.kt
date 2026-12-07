@@ -30,7 +30,7 @@ import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-/** The release the in-app updater offers: tag `v0.2.N` with `versionCode = 100000 + N`. */
+/** The release the in-app updater offers: a SemVer tag `vX.Y.Z` and its mapped `versionCode`. */
 data class AppUpdateRelease(
     val tag: String,
     val version: String,
@@ -42,11 +42,20 @@ data class AppUpdateRelease(
 }
 
 /**
- * The tag names the version and the code together: `v0.2.7` is versionCode 100007. Anything else
- * (a Play tag, a hand-made name) is not something this updater can compare, so it says nothing.
+ * Maps a SemVer tag `vX.Y.Z` (Y and Z in 0..999) to a monotonic versionCode:
+ * `100_000 + X * 1_000_000 + Y * 1_000 + Z`.
+ * Legacy `v0.2.N` tags keep their published `100_000 + N` so old releases compare correctly;
+ * `v0.3.0` starts at `103_000`, above every legacy code.
  */
-internal fun expectedVersionCode(tag: String): Long? =
-    Regex("""^v?0\.2\.(\d+)$""").find(tag)?.groupValues?.get(1)?.toLongOrNull()?.plus(100_000)
+internal fun expectedVersionCode(tag: String): Long? {
+    val match = Regex("""^v?(\d+)\.(\d+)\.(\d+)$""").find(tag) ?: return null
+    val major = match.groupValues[1].toLongOrNull() ?: return null
+    val minor = match.groupValues[2].toLongOrNull() ?: return null
+    val patch = match.groupValues[3].toLongOrNull() ?: return null
+    if (major > 2_000L || minor !in 0L..999L || patch !in 0L..999L) return null
+    if (major == 0L && minor == 2L) return 100_000L + patch
+    return 100_000L + major * 1_000_000L + minor * 1_000L + patch
+}
 
 /**
  * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to

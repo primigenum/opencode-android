@@ -40,9 +40,9 @@ Report the tag, the workflow run and the Play version code.
 ## What a push to dev does
 
 Runs `scripts/check.sh`, then publishes the signed `sideload` build
-(`ai.opencode.mobilecode.debug`, installs beside the Play build) as release `v0.2.<run>`: R8, arm64
-only, `versionCode` `100000 + <run>`. The app's **Settings › Update** reads `releases/latest` and
-installs it. Nothing goes to Play.
+(`ai.opencode.mobilecode.debug`, installs beside the Play build) as release `vX.Y.Z`: R8, arm64
+only, `versionCode` `100000 + X*1000000 + Y*1000 + Z` (legacy `v0.2.N` tags keep `100000 + N`).
+The app's **Settings › Update** reads `releases/latest` and installs it. Nothing goes to Play.
 
 ## Versions
 

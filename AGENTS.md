@@ -6,7 +6,8 @@ The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive).
 Lives at github.com/anomalyco/opencode-android. Work goes on a feature branch → squash-merged PR
 into `dev`, the default branch.
 CI (`.github/workflows/ci.yml`) runs `scripts/check.sh` on every PR and push to `dev`; a push to
-`dev` then publishes the signed `sideload` build as release `v0.2.<run>`, which the app's own
+`dev` then publishes the signed `sideload` build as release `vX.Y.Z` (`versionCode =
+100000 + X*1000000 + Y*1000 + Z`; legacy `v0.2.N` keeps `100000 + N`), which the app's own
 Settings › Update installs. It signs with `SIDELOAD_KEYSTORE_BASE64`, so keep that key stable:
 changing it breaks every installed app's updates.
 `.github/workflows/release.yml` releases `dev` to Google Play at noon and 6 p.m. Central; run it
