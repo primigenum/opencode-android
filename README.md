@@ -33,8 +33,8 @@ It runs on Android 13 or newer.
 
 From then on **Settings › Update** checks the latest release and installs it in place; Android
 asks once to allow OpenCode to install apps. The version (Settings, at the bottom) is the
-release's `X.Y.Z`, with `versionCode = 100000 + X*1000000 + Y*1000 + Z` (the old `v0.2.N` tags
-keep `100000 + N`); development builds are `0.1.0-<short sha>`.
+release's `X.Y.Z`, with `versionCode = 100000 + X*1000000 + Y*1000 + Z` (`X <= 2000`, `Y` and `Z`
+in 0..999, from `v0.3.0`); development builds are `0.1.0-<short sha>`.
 
 To install from a computer instead: `adb install -r opencode-android.apk`.
 
@@ -43,6 +43,7 @@ To install from a computer instead: `adb install -r opencode-android.apk`.
 ```sh
 scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
 ./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+scripts/sideload-local.sh        # sideload APK stamped with the installed versionCode (never the next release's); local builds are not published
 ```
 
 Needs JDK 17 and the Android SDK with platform 37.
