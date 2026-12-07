@@ -182,6 +182,17 @@ jobs:
           OC_SIDELOAD_KEYSTORE: ${{ runner.temp }}/sideload.jks
         run: ./gradlew :app:assembleSideload
 
+      # The stamped env is only what Gradle was told; the APK is what users install.
+      - name: Verify the APK version
+        run: |
+          badging=$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging app/build/outputs/apk/sideload/app-sideload.apk)
+          for expected in \
+            "package: name='ai.opencode.mobilecode.debug'" \
+            "versionCode='${OC_VERSION_CODE}'" \
+            "versionName='${OC_VERSION_NAME}'"; do
+            grep -Fq "$expected" <<< "$badging" || { echo "APK mismatch: missing $expected" >&2; exit 1; }
+          done
+
       - name: Verify the sideload signature
         run: |
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs \
@@ -199,5 +210,8 @@ jobs:
             gh release create "$tag" opencode-android.apk \
               --title "${OC_VERSION_NAME}" \
               --generate-notes \
-              --latest
+              --latest \
+              --target "$GITHUB_SHA"
           fi
+          tag_sha=$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)
+          test "$tag_sha" = "$GITHUB_SHA" || { echo "Tag $tag points at $tag_sha, expected $GITHUB_SHA" >&2; exit 1; }
