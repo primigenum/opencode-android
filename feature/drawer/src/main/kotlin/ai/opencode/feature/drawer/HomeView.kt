@@ -174,7 +174,7 @@ private fun HomeLayout(
     // A subagent or a web page pushed over the session: its back gesture has the drag.
     val pushed by store.observe { it.subagentStack.isNotEmpty() || it.sessionDetail?.browser?.pageID != null }
     val settingsShown by store.observe { it.isSettingsShown }
-    val sheetPresented by store.observe { it.topDetail?.activePicker != null || it.topDetail?.shellOutput != null }
+    val sheetPresented by store.observe { it.topDetail?.activePicker != null || it.topDetail?.shellOutput != null || it.topDetail?.terminal != null }
     val catchUpProxy = remember { CatchUpStageProxy() }
     val currentReducedMotion by rememberUpdatedState(reducedMotion)
     // The last stack shown, so the stage keeps its last count while it fades out.
@@ -382,7 +382,7 @@ private fun HomeSessionStack(
     val drawerOpen by store.observe { it.isDrawerOpen }
     val sheetPresented by store.observe {
         val top = it.topDetail
-        top?.activePicker != null || top?.shellOutput != null
+        top?.activePicker != null || top?.shellOutput != null || top?.terminal != null
     }
     val listContext by remember(store) {
         store.states.map { it.sessionListContext(it.sessionDetail?.session) }.distinctUntilChanged()

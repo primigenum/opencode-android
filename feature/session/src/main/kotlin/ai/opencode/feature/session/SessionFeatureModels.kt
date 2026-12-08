@@ -381,6 +381,7 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
         restoredShellIDs = emptySet(),
         endedShellIDs = emptySet(),
         shellOutput = null,
+        terminal = null,
     )
     // The parent's page never stays over a subagent (or back).
     val closesPage = closeBrowser(next)

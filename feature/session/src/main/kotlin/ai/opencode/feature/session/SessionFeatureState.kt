@@ -119,7 +119,7 @@ val State.backgroundShells: List<OpenCodeShell>
 
 /** Something the person opened over this session. */
 val State.presentsOverSession: Boolean
-    get() = activePicker != null || voice != null || folderBrowser != null || shellOutput != null ||
+    get() = activePicker != null || voice != null || folderBrowser != null || shellOutput != null || terminal != null ||
         browser.isOpen || requestDock.isAnswering
 
 /** Only the transcript's tail can hold the run's current tool. */

@@ -141,6 +141,11 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
         else Reduced(state.copy(shellOutput = ShellOutputFeature.State(server = state.server, directory = session.directory, shell = shell)))
     }
 
+    is Action.TerminalTapped -> {
+        val directory = state.session?.directory ?: state.draftProject?.directory ?: ""
+        Reduced(state.copy(terminal = TerminalFeature.State(server = state.server, directory = directory)))
+    }
+
     is Action.LinkTapped -> {
         val id = SessionLink.id(action.url)
         if (id != null) openSessionLink(id, state) else openLink(action.url, state)
@@ -192,6 +197,8 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
     }
 
     is Action.ShellOutput -> Reduced(state)
+
+    is Action.Terminal -> Reduced(state)
 
     is Action.BackgroundHintElapsed ->
         if (state.foregroundWork?.key != action.key) Reduced(state) else Reduced(state.copy(movableWorkKey = action.key))

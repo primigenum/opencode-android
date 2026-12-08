@@ -211,7 +211,7 @@ fun SessionView(
     }
     val isCovered by store.observe { it.isCovered }
     val isTranscriptCovered by store.observe { it.isTranscriptCovered }
-    val isShellOutputOpen by store.observe { it.shellOutput != null }
+    val isShellOutputOpen by store.observe { it.shellOutput != null || it.terminal != null }
     // iOS `floatingCallCoverage(sessionLifecycle)`: what the Living Orb's card covers gives way.
     if (!isInertPreview) {
         SessionFloatingCallCoverage(store, callStore, composerHost, attachmentMenu)
@@ -1061,6 +1061,13 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
         { Action.ShellOutput(PresentationAction.Presented(it)) },
     )?.let { shell ->
         ShellOutputView(shell, onClose = { store.send(Action.ShellOutput(PresentationAction.Dismiss)) })
+    }
+
+    store.rememberOptionalScope<TerminalFeature.State, TerminalFeature.Action>(
+        { it.terminal },
+        { Action.Terminal(PresentationAction.Presented(it)) },
+    )?.let { terminal ->
+        TerminalView(terminal, onClose = { store.send(Action.Terminal(PresentationAction.Dismiss)) })
     }
 }
 

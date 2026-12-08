@@ -181,7 +181,7 @@ private fun AppFeature.State.clientToolScreenBlock(includingRequestDock: Boolean
         // A sheet presented by any mounted screen covers the one on top.
         var coversSession = top.browser.isOpen || (includingRequestDock && top.requestDock.isAnswering)
         for (screen in listOf(detail) + home.subagentStack) {
-            if (screen.activePicker != null || screen.folderBrowser != null || screen.shellOutput != null) coversSession = true
+            if (screen.activePicker != null || screen.folderBrowser != null || screen.shellOutput != null || screen.terminal != null) coversSession = true
         }
         if (presentsOverApp || coversHome || coversSession) return ClientToolCardBlock.Covered
         return null

@@ -561,6 +561,10 @@ private fun SessionMenu(
         MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
             send(Action.SessionMediaTapped)
         }
+        MenuItem(stringResource(R.string.session_terminal_title), SFSymbol.Terminal, Modifier.testTag("session-menu-terminal")) {
+            onDismiss()
+            send(Action.TerminalTapped)
+        }
         MenuItem(stringResource(R.string.session_info), SFSymbol.InfoCircle) { send(Action.SessionInfoTapped) }
         if (developerMode) {
             MenuItem("Report a Problem", SFSymbol.ExclamationmarkBubble, Modifier.testTag("session-menu-report-problem")) {

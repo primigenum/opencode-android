@@ -2,6 +2,8 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Running</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_terminal_title" translatable="false">Terminal</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Show running subagents, scripts and shells</string>
     <string name="session_background_work_collapsed_description">Collapsed</string>

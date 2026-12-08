@@ -361,6 +361,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val subagentToolSessionIDs: Set<String> = emptySet(),
         /** The live output sheet for one shell (`@Presents`). */
         val shellOutput: ShellOutputFeature.State? = null,
+        /** The live terminal over this session's folder (`@Presents`). */
+        val terminal: TerminalFeature.State? = null,
         /** Whether the Working line offers Move to Background at all. */
         val offersManualMoveToBackground: Boolean = MoveToBackground.showsManualAction,
         /** The foreground work that has blocked the run long enough to offer moving it. */
@@ -699,6 +701,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ShellStarted(val shell: OpenCodeShell) : Action
         data class ShellEnded(val shellID: String) : Action
         data class ShellOutputTapped(val shellID: String) : Action
+        /** Terminal: a live PTY over the session's (or the draft's) folder. */
+        data object TerminalTapped : Action
         data class JobsResponse(val sessionID: String, val jobs: List<OpenCodeJob>) : Action
         data class JobUpdated(val job: OpenCodeJob) : Action
         /** Stops a background script: cancels its job. */
@@ -711,6 +715,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** A row's Stop settled; [id] is the script's job or the subagent's session. */
         data class BackgroundStopFinished(val id: String, val isSubagent: Boolean, val failed: Boolean) : Action
         data class ShellOutput(val action: PresentationAction<ShellOutputFeature.Action>) : Action
+        data class Terminal(val action: PresentationAction<TerminalFeature.Action>) : Action
         data class BackgroundHintElapsed(val key: String) : Action
         data object MoveToBackgroundTapped : Action
         data class MoveToBackgroundFinished(
