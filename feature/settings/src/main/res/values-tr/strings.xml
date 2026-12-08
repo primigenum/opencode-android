@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Kayıtlı olay yok.</string>
     <string name="settings_diagnostics_loading">Yükleniyor…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Tanılama</string>
+    <string name="settings_diagnostics_status_header">Durum</string>
+    <string name="settings_diagnostics_app_title">Uygulama</string>
+    <string name="settings_diagnostics_engine_title">Dikte motoru</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Kapalı</string>
+    <string name="settings_diagnostics_copy">Kopyala</string>
+    <string name="settings_diagnostics_share">Tanılamayı paylaş</string>
+    <string name="settings_diagnostics_copied">Kopyalandı</string>
+    <string name="settings_diagnostics_export_failed">Tanılama dosyası oluşturulamadı.</string>
+    <string name="settings_diagnostics_log_header">Uygulama günlüğü</string>
+    <string name="settings_diagnostics_log_empty">Yakın tarihli günlük satırı yok.</string>
+    <string name="settings_diagnostics_events_header">Zaman çizelgesi</string>
+    <string name="settings_diagnostics_events_empty">Kayıtlı olay yok.</string>
+    <string name="settings_diagnostics_loading">Yükleniyor…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Açık</string>
     <string name="settings_value_off">Kapalı</string>

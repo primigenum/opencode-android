@@ -109,6 +109,23 @@
     <string name="settings_diagnostics_events_empty">Brak zapisanych zdarzeń.</string>
     <string name="settings_diagnostics_loading">Ładowanie…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostyka</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">Aplikacja</string>
+    <string name="settings_diagnostics_engine_title">Silnik dyktowania</string>
+    <string name="settings_diagnostics_engine_system">Systemowy</string>
+    <string name="settings_diagnostics_engine_off">Wyłączone</string>
+    <string name="settings_diagnostics_copy">Kopiuj</string>
+    <string name="settings_diagnostics_share">Udostępnij diagnostykę</string>
+    <string name="settings_diagnostics_copied">Skopiowano</string>
+    <string name="settings_diagnostics_export_failed">Nie udało się utworzyć pliku diagnostycznego.</string>
+    <string name="settings_diagnostics_log_header">Dziennik aplikacji</string>
+    <string name="settings_diagnostics_log_empty">Brak ostatnich wpisów w dzienniku.</string>
+    <string name="settings_diagnostics_events_header">Oś czasu</string>
+    <string name="settings_diagnostics_events_empty">Brak zapisanych zdarzeń.</string>
+    <string name="settings_diagnostics_loading">Ładowanie…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Włączone</string>
     <string name="settings_value_off">Wyłączone</string>

@@ -107,6 +107,23 @@
     <string name="settings_diagnostics_events_empty">Nema zabilježenih događaja.</string>
     <string name="settings_diagnostics_loading">Učitavanje…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Dijagnostika</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">Aplikacija</string>
+    <string name="settings_diagnostics_engine_title">Pogon za diktiranje</string>
+    <string name="settings_diagnostics_engine_system">Sustav</string>
+    <string name="settings_diagnostics_engine_off">Isključeno</string>
+    <string name="settings_diagnostics_copy">Kopirati</string>
+    <string name="settings_diagnostics_share">Podijeli dijagnostiku</string>
+    <string name="settings_diagnostics_copied">Kopirano</string>
+    <string name="settings_diagnostics_export_failed">Nije moguće stvoriti dijagnostičku datoteku.</string>
+    <string name="settings_diagnostics_log_header">Zapisnik aplikacije</string>
+    <string name="settings_diagnostics_log_empty">Nema nedavnih redaka zapisnika.</string>
+    <string name="settings_diagnostics_events_header">Vremenska linija</string>
+    <string name="settings_diagnostics_events_empty">Nema zabilježenih događaja.</string>
+    <string name="settings_diagnostics_loading">Učitavanje…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Uključeno</string>
     <string name="settings_value_off">Isključeno</string>

@@ -168,6 +168,12 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data object DiagnosticsShareTapped : Action
         data class DiagnosticsExported(val error: String?) : Action
 
+        /** Diagnostics' page loaded its recent app log, timeline and dictation engine. */
+        data class DiagnosticsLoaded(val appLog: List<String>, val events: List<DiagnosticsEvent>, val engine: DictationEngine) : Action
+        data object DiagnosticsCopyTapped : Action
+        data object DiagnosticsShareTapped : Action
+        data class DiagnosticsExported(val error: String?) : Action
+
         data class Delegate(val action: SettingsDelegate) : Action
     }
 

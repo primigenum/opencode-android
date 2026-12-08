@@ -788,11 +788,17 @@ private fun ContextRow(details: SessionSheetDetails) {
     ) {
         val fraction = details.contextFraction
         when {
-            fraction != null -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                SessionContextRing(fraction, Modifier.size(ringSize), lineWidth = 2.2.dp)
-                RollingNumber("${SessionContextRing.percent(fraction)}%", style = OpenCodeTextStyles.callout, alignment = alignment)
+            usage != null && fraction != null -> Column(
+                horizontalAlignment = if (isAccessibilitySize) Alignment.Start else Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    SessionContextRing(fraction, Modifier.size(ringSize), lineWidth = 2.2.dp)
+                    RollingNumber("${SessionContextRing.percent(fraction)}%", style = OpenCodeTextStyles.callout, alignment = alignment)
+                }
+                Text(SessionContextText.tokens(usage.tokens), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.tertiaryText, maxLines = 1)
             }
-            usage != null -> RollingNumber(stringResource(R.string.session_sheet_context_tokens, NumberFormat.getIntegerInstance(appFormattingLocale()).format(usage.tokens)), style = OpenCodeTextStyles.callout, alignment = alignment)
+            usage != null -> RollingNumber(SessionContextText.tokens(usage.tokens), style = OpenCodeTextStyles.callout, alignment = alignment)
             else -> Text("—", style = OpenCodeTextStyles.callout, color = OpenCodeTheme.colors.secondaryText)
         }
     }

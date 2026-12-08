@@ -103,6 +103,23 @@
     <string name="settings_diagnostics_events_empty">Tidak ada event yang tercatat.</string>
     <string name="settings_diagnostics_loading">Memuat…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostik</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">Aplikasi</string>
+    <string name="settings_diagnostics_engine_title">Mesin dikte</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Nonaktif</string>
+    <string name="settings_diagnostics_copy">Salin</string>
+    <string name="settings_diagnostics_share">Bagikan diagnostik</string>
+    <string name="settings_diagnostics_copied">Tersalin</string>
+    <string name="settings_diagnostics_export_failed">Gagal membuat berkas diagnostik.</string>
+    <string name="settings_diagnostics_log_header">Log aplikasi</string>
+    <string name="settings_diagnostics_log_empty">Tidak ada baris log terbaru.</string>
+    <string name="settings_diagnostics_events_header">Garis waktu</string>
+    <string name="settings_diagnostics_events_empty">Tidak ada event yang tercatat.</string>
+    <string name="settings_diagnostics_loading">Memuat…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aktif</string>
     <string name="settings_value_off">Nonaktif</string>

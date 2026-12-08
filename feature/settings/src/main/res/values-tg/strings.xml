@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Рӯйдодҳои сабтшуда нест.</string>
     <string name="settings_diagnostics_loading">Бор карда мешавад…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Ташхис</string>
+    <string name="settings_diagnostics_status_header">Ҳолат</string>
+    <string name="settings_diagnostics_app_title">Барнома</string>
+    <string name="settings_diagnostics_engine_title">Муҳаррики дикта</string>
+    <string name="settings_diagnostics_engine_system">Система</string>
+    <string name="settings_diagnostics_engine_off">Хомӯш</string>
+    <string name="settings_diagnostics_copy">Нусхабардорӣ</string>
+    <string name="settings_diagnostics_share">Ташхисро мубодила кунед</string>
+    <string name="settings_diagnostics_copied">Нусхабардорӣ</string>
+    <string name="settings_diagnostics_export_failed">Файли ташхис сохта нашуд.</string>
+    <string name="settings_diagnostics_log_header">Сабти барнома</string>
+    <string name="settings_diagnostics_log_empty">Сатрҳои охирини сабт нест.</string>
+    <string name="settings_diagnostics_events_header">Ҷадвали вақт</string>
+    <string name="settings_diagnostics_events_empty">Рӯйдодҳои сабтшуда нест.</string>
+    <string name="settings_diagnostics_loading">Бор карда мешавад…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Фаъол</string>
     <string name="settings_value_off">Хомӯш</string>

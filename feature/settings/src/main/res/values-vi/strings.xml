@@ -103,6 +103,23 @@
     <string name="settings_diagnostics_events_empty">Không có sự kiện nào được ghi lại.</string>
     <string name="settings_diagnostics_loading">Đang tải…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Chẩn đoán</string>
+    <string name="settings_diagnostics_status_header">Trạng thái</string>
+    <string name="settings_diagnostics_app_title">Ứng dụng</string>
+    <string name="settings_diagnostics_engine_title">Công cụ nhập giọng nói</string>
+    <string name="settings_diagnostics_engine_system">Hệ thống</string>
+    <string name="settings_diagnostics_engine_off">Tắt</string>
+    <string name="settings_diagnostics_copy">Sao chép</string>
+    <string name="settings_diagnostics_share">Chia sẻ chẩn đoán</string>
+    <string name="settings_diagnostics_copied">Đã sao chép</string>
+    <string name="settings_diagnostics_export_failed">Không thể tạo tệp chẩn đoán.</string>
+    <string name="settings_diagnostics_log_header">Nhật ký ứng dụng</string>
+    <string name="settings_diagnostics_log_empty">Không có dòng nhật ký nào gần đây.</string>
+    <string name="settings_diagnostics_events_header">Dòng thời gian</string>
+    <string name="settings_diagnostics_events_empty">Không có sự kiện nào được ghi lại.</string>
+    <string name="settings_diagnostics_loading">Đang tải…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>
     <string name="settings_value_off">Tắt</string>

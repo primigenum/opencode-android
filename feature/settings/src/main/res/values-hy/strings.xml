@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Գրանցված իրադարձություններ չկան։</string>
     <string name="settings_diagnostics_loading">Բեռնվում է…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Ախտորոշում</string>
+    <string name="settings_diagnostics_status_header">Կարգավիճակ</string>
+    <string name="settings_diagnostics_app_title">Հավելված</string>
+    <string name="settings_diagnostics_engine_title">Թելադրման շարժիչ</string>
+    <string name="settings_diagnostics_engine_system">Համակարգ</string>
+    <string name="settings_diagnostics_engine_off">Անջատված</string>
+    <string name="settings_diagnostics_copy">Պատճեն</string>
+    <string name="settings_diagnostics_share">Կիսվել ախտորոշմամբ</string>
+    <string name="settings_diagnostics_copied">Պատճենված</string>
+    <string name="settings_diagnostics_export_failed">Չհաջողվեց ստեղծել ախտորոշման ֆայլը։</string>
+    <string name="settings_diagnostics_log_header">Հավելվածի մատյան</string>
+    <string name="settings_diagnostics_log_empty">Մատյանի վերջին տողեր չկան։</string>
+    <string name="settings_diagnostics_events_header">Ժամանակագիծ</string>
+    <string name="settings_diagnostics_events_empty">Գրանցված իրադարձություններ չկան։</string>
+    <string name="settings_diagnostics_loading">Բեռնվում է…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>
     <string name="settings_value_off">Անջատված</string>

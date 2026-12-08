@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">কোনো রেকর্ড করা ইভেন্ট নেই।</string>
     <string name="settings_diagnostics_loading">লোড হচ্ছে…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">ডায়াগনস্টিকস</string>
+    <string name="settings_diagnostics_status_header">অবস্থা</string>
+    <string name="settings_diagnostics_app_title">অ্যাপ</string>
+    <string name="settings_diagnostics_engine_title">শ্রুতিলিখন ইঞ্জিন</string>
+    <string name="settings_diagnostics_engine_system">সিস্টেম</string>
+    <string name="settings_diagnostics_engine_off">বন্ধ</string>
+    <string name="settings_diagnostics_copy">কপি</string>
+    <string name="settings_diagnostics_share">ডায়াগনস্টিকস শেয়ার করুন</string>
+    <string name="settings_diagnostics_copied">কপি করা হয়েছে</string>
+    <string name="settings_diagnostics_export_failed">ডায়াগনস্টিকস ফাইল তৈরি করা যায়নি।</string>
+    <string name="settings_diagnostics_log_header">অ্যাপ লগ</string>
+    <string name="settings_diagnostics_log_empty">সাম্প্রতিক কোনো লগ লাইন নেই।</string>
+    <string name="settings_diagnostics_events_header">টাইমলাইন</string>
+    <string name="settings_diagnostics_events_empty">কোনো রেকর্ড করা ইভেন্ট নেই।</string>
+    <string name="settings_diagnostics_loading">লোড হচ্ছে…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">চালু</string>
     <string name="settings_value_off">বন্ধ</string>

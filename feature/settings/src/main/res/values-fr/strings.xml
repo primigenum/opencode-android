@@ -107,6 +107,23 @@
     <string name="settings_diagnostics_events_empty">Aucun événement enregistré.</string>
     <string name="settings_diagnostics_loading">Chargement…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostics</string>
+    <string name="settings_diagnostics_status_header">État</string>
+    <string name="settings_diagnostics_app_title">Application</string>
+    <string name="settings_diagnostics_engine_title">Moteur de dictée</string>
+    <string name="settings_diagnostics_engine_system">Système</string>
+    <string name="settings_diagnostics_engine_off">Désactivé</string>
+    <string name="settings_diagnostics_copy">Copier</string>
+    <string name="settings_diagnostics_share">Partager les diagnostics</string>
+    <string name="settings_diagnostics_copied">Copié</string>
+    <string name="settings_diagnostics_export_failed">Impossible de créer le fichier de diagnostics.</string>
+    <string name="settings_diagnostics_log_header">Journal de l’application</string>
+    <string name="settings_diagnostics_log_empty">Aucune ligne de journal récente.</string>
+    <string name="settings_diagnostics_events_header">Chronologie</string>
+    <string name="settings_diagnostics_events_empty">Aucun événement enregistré.</string>
+    <string name="settings_diagnostics_loading">Chargement…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Activé</string>
     <string name="settings_value_off">Désactivé</string>

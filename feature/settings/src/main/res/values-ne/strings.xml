@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">रेकर्ड गरिएका कुनै घटना छैनन्।</string>
     <string name="settings_diagnostics_loading">लोड गर्दै…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">डायग्नोस्टिक्स</string>
+    <string name="settings_diagnostics_status_header">स्थिति</string>
+    <string name="settings_diagnostics_app_title">एप</string>
+    <string name="settings_diagnostics_engine_title">बोलेर लेख्ने इन्जिन</string>
+    <string name="settings_diagnostics_engine_system">प्रणाली</string>
+    <string name="settings_diagnostics_engine_off">बन्द</string>
+    <string name="settings_diagnostics_copy">प्रतिलिपि गर्नुहोस्</string>
+    <string name="settings_diagnostics_share">डायग्नोस्टिक्स साझा गर्नुहोस्</string>
+    <string name="settings_diagnostics_copied">प्रतिलिपि गरियो</string>
+    <string name="settings_diagnostics_export_failed">डायग्नोस्टिक्स फाइल सिर्जना गर्न सकिएन।</string>
+    <string name="settings_diagnostics_log_header">एप लग</string>
+    <string name="settings_diagnostics_log_empty">भर्खरका लग लाइनहरू छैनन्।</string>
+    <string name="settings_diagnostics_events_header">समयरेखा</string>
+    <string name="settings_diagnostics_events_empty">रेकर्ड गरिएका कुनै घटना छैनन्।</string>
+    <string name="settings_diagnostics_loading">लोड गर्दै…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">चालु</string>
     <string name="settings_value_off">बन्द</string>

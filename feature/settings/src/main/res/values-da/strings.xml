@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Ingen registrerede hændelser.</string>
     <string name="settings_diagnostics_loading">Indlæser…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostik</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">App</string>
+    <string name="settings_diagnostics_engine_title">Dikteringsmotor</string>
+    <string name="settings_diagnostics_engine_system">System</string>
+    <string name="settings_diagnostics_engine_off">Fra</string>
+    <string name="settings_diagnostics_copy">Kopier</string>
+    <string name="settings_diagnostics_share">Del diagnostik</string>
+    <string name="settings_diagnostics_copied">Kopieret</string>
+    <string name="settings_diagnostics_export_failed">Kunne ikke oprette diagnostikfilen.</string>
+    <string name="settings_diagnostics_log_header">Applog</string>
+    <string name="settings_diagnostics_log_empty">Ingen nylige loglinjer.</string>
+    <string name="settings_diagnostics_events_header">Tidslinje</string>
+    <string name="settings_diagnostics_events_empty">Ingen registrerede hændelser.</string>
+    <string name="settings_diagnostics_loading">Indlæser…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Til</string>
     <string name="settings_value_off">Fra</string>

@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">ჩაწერილი მოვლენები არ არის.</string>
     <string name="settings_diagnostics_loading">იტვირთება…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">დიაგნოსტიკა</string>
+    <string name="settings_diagnostics_status_header">სტატუსი</string>
+    <string name="settings_diagnostics_app_title">აპი</string>
+    <string name="settings_diagnostics_engine_title">კარნახის ძრავა</string>
+    <string name="settings_diagnostics_engine_system">სისტემა</string>
+    <string name="settings_diagnostics_engine_off">გამორთული</string>
+    <string name="settings_diagnostics_copy">ასლი</string>
+    <string name="settings_diagnostics_share">დიაგნოსტიკის გაზიარება</string>
+    <string name="settings_diagnostics_copied">კოპირებულია</string>
+    <string name="settings_diagnostics_export_failed">დიაგნოსტიკის ფაილის შექმნა ვერ მოხერხდა.</string>
+    <string name="settings_diagnostics_log_header">აპის ჟურნალი</string>
+    <string name="settings_diagnostics_log_empty">ჟურნალის ბოლო სტრიქონები არ არის.</string>
+    <string name="settings_diagnostics_events_header">დროის ხაზი</string>
+    <string name="settings_diagnostics_events_empty">ჩაწერილი მოვლენები არ არის.</string>
+    <string name="settings_diagnostics_loading">იტვირთება…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ჩართული</string>
     <string name="settings_value_off">გამორთული</string>

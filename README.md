@@ -18,7 +18,7 @@ https://play.google.com/apps/internaltest/4698009188042349382 with your @anoma.l
 account, tap **Become a tester**, then install OpenCode from Play. Every Play release (a
 `v0.x.y` GitHub Release) arrives as a Play update. Details in [docs/releasing.md](docs/releasing.md).
 
-**Sideload instead:** every push to `dev` publishes a signed release `v0.2.<run>` with the
+**Sideload instead:** every push to `dev` publishes a signed release `vX.Y.Z` with the
 `sideload` build (`ai.opencode.mobilecode.debug`, R8, arm64 only). Every release is signed with
 the same key, so one installs over the last, and the app updates itself: **Settings › Update**.
 It runs on Android 13 or newer.
@@ -33,7 +33,8 @@ It runs on Android 13 or newer.
 
 From then on **Settings › Update** checks the latest release and installs it in place; Android
 asks once to allow OpenCode to install apps. The version (Settings, at the bottom) is the
-release's `0.2.<run>`; development builds are `0.1.0-<short sha>`. The sideload APK and the
+release's `X.Y.Z`, with `versionCode = 100000 + X*1000000 + Y*1000 + Z` (`X <= 2000`, `Y` and `Z`
+in 0..999, from `v0.3.0`); development builds are `0.1.0-<short sha>`. The sideload APK and the
 Google Play build are signed with different keys, so to switch from one to the other, uninstall
 first.
 
@@ -50,6 +51,7 @@ so uninstall the previous debug build before installing the next.
 ```sh
 scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
 ./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+scripts/sideload-local.sh        # sideload APK stamped with the installed versionCode (never the next release's); local builds are not published
 ```
 
 Needs JDK 17 and the Android SDK with platform 37.

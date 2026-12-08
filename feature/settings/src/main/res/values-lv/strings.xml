@@ -107,6 +107,23 @@
     <string name="settings_diagnostics_events_empty">Nav reģistrētu notikumu.</string>
     <string name="settings_diagnostics_loading">Notiek ielāde…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Statuss</string>
+    <string name="settings_diagnostics_app_title">Lietotne</string>
+    <string name="settings_diagnostics_engine_title">Diktēšanas dzinējs</string>
+    <string name="settings_diagnostics_engine_system">Sistēma</string>
+    <string name="settings_diagnostics_engine_off">Izslēgts</string>
+    <string name="settings_diagnostics_copy">Kopēt</string>
+    <string name="settings_diagnostics_share">Kopīgot diagnostiku</string>
+    <string name="settings_diagnostics_copied">Nokopēts</string>
+    <string name="settings_diagnostics_export_failed">Neizdevās izveidot diagnostikas failu.</string>
+    <string name="settings_diagnostics_log_header">Lietotnes žurnāls</string>
+    <string name="settings_diagnostics_log_empty">Nav nesenu žurnāla rindu.</string>
+    <string name="settings_diagnostics_events_header">Laika skala</string>
+    <string name="settings_diagnostics_events_empty">Nav reģistrētu notikumu.</string>
+    <string name="settings_diagnostics_loading">Notiek ielāde…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Ieslēgts</string>
     <string name="settings_value_off">Izslēgts</string>

@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Nuk ka ngjarje të regjistruara.</string>
     <string name="settings_diagnostics_loading">Po ngarkohet…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Statusi</string>
+    <string name="settings_diagnostics_app_title">Aplikacioni</string>
+    <string name="settings_diagnostics_engine_title">Motori i diktimit</string>
+    <string name="settings_diagnostics_engine_system">Sistemi</string>
+    <string name="settings_diagnostics_engine_off">Çaktivizuar</string>
+    <string name="settings_diagnostics_copy">Kopjo</string>
+    <string name="settings_diagnostics_share">Ndaj diagnostikën</string>
+    <string name="settings_diagnostics_copied">E kopjuar</string>
+    <string name="settings_diagnostics_export_failed">Nuk u krijua dot skedari i diagnostikës.</string>
+    <string name="settings_diagnostics_log_header">Regjistri i aplikacionit</string>
+    <string name="settings_diagnostics_log_empty">Nuk ka rreshta të fundit në regjistër.</string>
+    <string name="settings_diagnostics_events_header">Afati kohor</string>
+    <string name="settings_diagnostics_events_empty">Nuk ka ngjarje të regjistruara.</string>
+    <string name="settings_diagnostics_loading">Po ngarkohet…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aktivizuar</string>
     <string name="settings_value_off">Çaktivizuar</string>

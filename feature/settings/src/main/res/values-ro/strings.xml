@@ -107,6 +107,23 @@
     <string name="settings_diagnostics_events_empty">Niciun eveniment înregistrat.</string>
     <string name="settings_diagnostics_loading">Se încarcă…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostic</string>
+    <string name="settings_diagnostics_status_header">Stare</string>
+    <string name="settings_diagnostics_app_title">Aplicație</string>
+    <string name="settings_diagnostics_engine_title">Motor de dictare</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Dezactivat</string>
+    <string name="settings_diagnostics_copy">Copiază</string>
+    <string name="settings_diagnostics_share">Distribuie diagnosticul</string>
+    <string name="settings_diagnostics_copied">Copiat</string>
+    <string name="settings_diagnostics_export_failed">Nu s-a putut crea fișierul de diagnostic.</string>
+    <string name="settings_diagnostics_log_header">Jurnalul aplicației</string>
+    <string name="settings_diagnostics_log_empty">Nicio linie recentă în jurnal.</string>
+    <string name="settings_diagnostics_events_header">Cronologie</string>
+    <string name="settings_diagnostics_events_empty">Niciun eveniment înregistrat.</string>
+    <string name="settings_diagnostics_loading">Se încarcă…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Dezactivat</string>

@@ -1,8 +1,8 @@
 # Checks every pull request and push to dev: translations, assemble, lint and unit tests run as
 # three parallel jobs on Blacksmith, fanned in by the `check` aggregator. Nothing here holds a
 # secret or an OIDC token except the sideload signing key, which only the publish job reads. A push
-# to dev then publishes the signed `sideload` build as release `v0.2.<run_number>`, which the app's
-# own Settings › Update installs. Play releases are release.yml.
+# to dev then publishes the signed `sideload` build as the next SemVer release `vX.Y.Z`, which the
+# app's own Settings › Update installs. Play releases are release.yml.
 name: CI
 
 on:
@@ -10,6 +10,12 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump from the latest tag
+        type: choice
+        options: [patch, minor, major]
+        default: patch
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -117,7 +123,7 @@ jobs:
 
   publish:
     needs: check
-    if: github.ref == 'refs/heads/dev' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -153,14 +159,39 @@ jobs:
           test "$fingerprint" = "$SIDELOAD_CERT_SHA256"
 
       - name: Stamp the sideload version
+        env:
+          BUMP: ${{ inputs.bump || 'patch' }}
         run: |
-          echo "OC_VERSION_CODE=$((100000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
-          echo "OC_VERSION_NAME=0.2.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          set -euo pipefail
+          git fetch --tags --depth=1 origin
+          latest=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/v" --jq '.[].ref' \
+            | sed 's|^refs/tags/||' \
+            | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' \
+            | sort -V | tail -1)
+          test -n "$latest" || { echo "No vX.Y.Z tag to bump" >&2; exit 1; }
+          # A re-run of the same commit reuses its tag instead of bumping again.
+          on_head=$(git tag --points-at HEAD | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' | sort -V | tail -1)
+          if [ -n "$on_head" ]; then
+            scripts/version.sh code "$on_head" >> "$GITHUB_ENV"
+          else
+            scripts/version.sh next "$latest" "$BUMP" >> "$GITHUB_ENV"
+          fi
 
       - name: Build the signed sideload APK
         env:
           OC_SIDELOAD_KEYSTORE: ${{ runner.temp }}/sideload.jks
         run: ./gradlew :app:assembleSideload
+
+      # The stamped env is only what Gradle was told; the APK is what users install.
+      - name: Verify the APK version
+        run: |
+          badging=$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging app/build/outputs/apk/sideload/app-sideload.apk)
+          for expected in \
+            "package: name='ai.opencode.mobilecode.debug'" \
+            "versionCode='${OC_VERSION_CODE}'" \
+            "versionName='${OC_VERSION_NAME}'"; do
+            grep -Fq "$expected" <<< "$badging" || { echo "APK mismatch: missing $expected" >&2; exit 1; }
+          done
 
       - name: Verify the sideload signature
         run: |
@@ -170,14 +201,17 @@ jobs:
 
       - name: Publish the versioned release
         run: |
-          tag="v0.2.${GITHUB_RUN_NUMBER}"
+          tag="v${OC_VERSION_NAME}"
           cp app/build/outputs/apk/sideload/app-sideload.apk opencode-android.apk
           if gh release view "$tag" > /dev/null 2>&1; then
             # A re-run of the same workflow keeps the tag: replace the asset instead of failing.
             gh release upload "$tag" opencode-android.apk --clobber
           else
             gh release create "$tag" opencode-android.apk \
-              --title "0.2.${GITHUB_RUN_NUMBER}" \
+              --title "${OC_VERSION_NAME}" \
               --generate-notes \
-              --latest
+              --latest \
+              --target "$GITHUB_SHA"
           fi
+          tag_sha=$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)
+          test "$tag_sha" = "$GITHUB_SHA" || { echo "Tag $tag points at $tag_sha, expected $GITHUB_SHA" >&2; exit 1; }

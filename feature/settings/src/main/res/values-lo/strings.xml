@@ -103,6 +103,23 @@
     <string name="settings_diagnostics_events_empty">ບໍ່ມີເຫດການທີ່ບັນທຶກໄວ້.</string>
     <string name="settings_diagnostics_loading">ກຳລັງໂຫຼດ…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">ການວິນິດໄສ</string>
+    <string name="settings_diagnostics_status_header">ສະຖານະ</string>
+    <string name="settings_diagnostics_app_title">ແອັບ</string>
+    <string name="settings_diagnostics_engine_title">ເຄື່ອງຈັກການປ້ອນດ້ວຍສຽງ</string>
+    <string name="settings_diagnostics_engine_system">ລະບົບ</string>
+    <string name="settings_diagnostics_engine_off">ປິດ</string>
+    <string name="settings_diagnostics_copy">ສຳເນົາ</string>
+    <string name="settings_diagnostics_share">ແບ່ງປັນການວິນິດໄສ</string>
+    <string name="settings_diagnostics_copied">ສຳເນົາແລ້ວ</string>
+    <string name="settings_diagnostics_export_failed">ສ້າງໄຟລ໌ການວິນິດໄສບໍ່ໄດ້.</string>
+    <string name="settings_diagnostics_log_header">ບັນທຶກແອັບ</string>
+    <string name="settings_diagnostics_log_empty">ບໍ່ມີແຖວບັນທຶກຫຼ້າສຸດ.</string>
+    <string name="settings_diagnostics_events_header">ທາມລາຍ</string>
+    <string name="settings_diagnostics_events_empty">ບໍ່ມີເຫດການທີ່ບັນທຶກໄວ້.</string>
+    <string name="settings_diagnostics_loading">ກຳລັງໂຫຼດ…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ເປີດ</string>
     <string name="settings_value_off">ປິດ</string>

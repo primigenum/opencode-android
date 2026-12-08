@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Engir skráðir atburðir.</string>
     <string name="settings_diagnostics_loading">Hleður…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Greining</string>
+    <string name="settings_diagnostics_status_header">Staða</string>
+    <string name="settings_diagnostics_app_title">Forrit</string>
+    <string name="settings_diagnostics_engine_title">Raddinnsláttarvél</string>
+    <string name="settings_diagnostics_engine_system">Kerfi</string>
+    <string name="settings_diagnostics_engine_off">Slökkt</string>
+    <string name="settings_diagnostics_copy">Afrita</string>
+    <string name="settings_diagnostics_share">Deila greiningargögnum</string>
+    <string name="settings_diagnostics_copied">Afritað</string>
+    <string name="settings_diagnostics_export_failed">Ekki tókst að búa til greiningarskrána.</string>
+    <string name="settings_diagnostics_log_header">Atvikaskrá forrits</string>
+    <string name="settings_diagnostics_log_empty">Engar nýlegar línur í atvikaskrá.</string>
+    <string name="settings_diagnostics_events_header">Tímalína</string>
+    <string name="settings_diagnostics_events_empty">Engir skráðir atburðir.</string>
+    <string name="settings_diagnostics_loading">Hleður…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Kveikt</string>
     <string name="settings_value_off">Slökkt</string>

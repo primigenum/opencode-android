@@ -103,6 +103,23 @@
     <string name="settings_diagnostics_events_empty">Tiada peristiwa direkodkan.</string>
     <string name="settings_diagnostics_loading">Memuatkan…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostik</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">Aplikasi</string>
+    <string name="settings_diagnostics_engine_title">Enjin imlak</string>
+    <string name="settings_diagnostics_engine_system">Sistem</string>
+    <string name="settings_diagnostics_engine_off">Dimatikan</string>
+    <string name="settings_diagnostics_copy">Salin</string>
+    <string name="settings_diagnostics_share">Kongsi diagnostik</string>
+    <string name="settings_diagnostics_copied">Disalin</string>
+    <string name="settings_diagnostics_export_failed">Tidak dapat mencipta fail diagnostik.</string>
+    <string name="settings_diagnostics_log_header">Log aplikasi</string>
+    <string name="settings_diagnostics_log_empty">Tiada baris log terkini.</string>
+    <string name="settings_diagnostics_events_header">Garis masa</string>
+    <string name="settings_diagnostics_events_empty">Tiada peristiwa direkodkan.</string>
+    <string name="settings_diagnostics_loading">Memuatkan…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Dihidupkan</string>
     <string name="settings_value_off">Dimatikan</string>

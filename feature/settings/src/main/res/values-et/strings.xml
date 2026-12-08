@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Salvestatud sündmusi pole.</string>
     <string name="settings_diagnostics_loading">Laadimine…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostika</string>
+    <string name="settings_diagnostics_status_header">Olek</string>
+    <string name="settings_diagnostics_app_title">Rakendus</string>
+    <string name="settings_diagnostics_engine_title">Dikteerimismootor</string>
+    <string name="settings_diagnostics_engine_system">Süsteem</string>
+    <string name="settings_diagnostics_engine_off">Väljas</string>
+    <string name="settings_diagnostics_copy">Kopeeri</string>
+    <string name="settings_diagnostics_share">Jaga diagnostikat</string>
+    <string name="settings_diagnostics_copied">Kopeeritud</string>
+    <string name="settings_diagnostics_export_failed">Diagnostikafaili loomine ebaõnnestus.</string>
+    <string name="settings_diagnostics_log_header">Rakenduse logi</string>
+    <string name="settings_diagnostics_log_empty">Hiljutisi logiridu pole.</string>
+    <string name="settings_diagnostics_events_header">Ajaskaala</string>
+    <string name="settings_diagnostics_events_empty">Salvestatud sündmusi pole.</string>
+    <string name="settings_diagnostics_loading">Laadimine…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Sees</string>
     <string name="settings_value_off">Väljas</string>

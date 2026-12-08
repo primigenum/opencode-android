@@ -27,6 +27,7 @@ import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
+import kotlin.time.Duration.Companion.seconds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -127,8 +128,15 @@ class FirstSendSurvivesNavigationTests {
         store.send(Action.NewSessionTapped)
         createGate.yield()
         createGate.finish()
+        // The outbox delivers on its own dispatcher, so yields don't wait for it: poll the
+        // persisted outbox in real time until the failed send is held.
         val serverID = store.state.server.persistenceID
-        assertTrue(eventually(wallClock = true) { h.composerPersistence.unsentDrafts(serverID).firstOrNull()?.isFailed == true })
+        assertTrue(
+            "the failed send never became held",
+            eventually(wallClock = true, timeout = 5.seconds) {
+                h.composerPersistence.unsentDrafts(serverID).firstOrNull()?.isFailed == true
+            },
+        )
         store.send(Action.UnsentDraftsChanged)
         // The new session stays blank, and the failed one waits in the list.
         store.send(detail(SessionFeature.Action.Task))

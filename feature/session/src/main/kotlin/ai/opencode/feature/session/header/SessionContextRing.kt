@@ -107,6 +107,9 @@ object SessionContextRing {
 
 /** "64% of 400K", or the token count when the window is unknown. */
 object SessionContextText {
+    fun tokens(tokens: Int, locale: Locale = appFormattingLocale()): String =
+        localized(R.string.session_sheet_context_tokens, NumberFormat.getIntegerInstance(locale).format(tokens))
+
     fun summary(tokens: Int, limit: Int?, locale: Locale = appFormattingLocale()): String {
         if (limit == null || limit <= 0) return localized(R.string.session_sheet_context_tokens, NumberFormat.getIntegerInstance(locale).format(tokens))
         val percent = SessionContextRing.percent(tokens.toDouble() / limit.toDouble())

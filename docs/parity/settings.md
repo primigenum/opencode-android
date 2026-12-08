@@ -259,6 +259,8 @@ Also here: `HomeSettingsFeature.kt` (iOS `Drawer/HomeSettingsFeature.swift`, mov
 
 Android-only: Settings › Language (`LanguageSettingsView.kt`, `AppLanguageClient.kt`, `HomeSettingsFeature.AppLanguageChanged`) sets the app's language through Android's per-app language setting (`LocaleManager`), listing the languages in the generated `LocaleConfig` with a search field and a Suggested group of the phone's languages, as Android's App language screen does; iOS has no language setting.
 
+Android-only: Settings › Diagnostics (`DiagnosticsSettings.kt`, `DiagnosticsSettingsView.kt`, `SettingsFeature.Diagnostics`) is visible without Developer Mode: build/version, the dictation engine (`Parla`/`System`/`Off`, never the server URL), the last 20 `AppLog` lines and 20 `DiagnosticsRecorder` events, Copy, and Share diagnostics as a ZIP through `ProblemReportBuilder` and `:devtools`' FileProvider. It adds no network; the ZIP filters voice excerpts (`withoutExcerpts`) because sideload builds record with `includesTranscripts = true`.
+
 ## Tests
 
 iOS `OpenCodeTests` files that test `:feature:settings` code, ported into `feature/settings/src/test`

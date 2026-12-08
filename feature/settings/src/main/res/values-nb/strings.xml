@@ -105,6 +105,23 @@
     <string name="settings_diagnostics_events_empty">Ingen registrerte hendelser.</string>
     <string name="settings_diagnostics_loading">Laster…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">Diagnostikk</string>
+    <string name="settings_diagnostics_status_header">Status</string>
+    <string name="settings_diagnostics_app_title">App</string>
+    <string name="settings_diagnostics_engine_title">Dikteringsmotor</string>
+    <string name="settings_diagnostics_engine_system">System</string>
+    <string name="settings_diagnostics_engine_off">Av</string>
+    <string name="settings_diagnostics_copy">Kopier</string>
+    <string name="settings_diagnostics_share">Del diagnostikk</string>
+    <string name="settings_diagnostics_copied">Kopiert</string>
+    <string name="settings_diagnostics_export_failed">Kunne ikke opprette diagnostikkfilen.</string>
+    <string name="settings_diagnostics_log_header">Applogg</string>
+    <string name="settings_diagnostics_log_empty">Ingen nylige logglinjer.</string>
+    <string name="settings_diagnostics_events_header">Tidslinje</string>
+    <string name="settings_diagnostics_events_empty">Ingen registrerte hendelser.</string>
+    <string name="settings_diagnostics_loading">Laster…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">På</string>
     <string name="settings_value_off">Av</string>

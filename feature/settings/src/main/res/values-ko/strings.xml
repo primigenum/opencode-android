@@ -103,6 +103,23 @@
     <string name="settings_diagnostics_events_empty">기록된 이벤트가 없어요.</string>
     <string name="settings_diagnostics_loading">로딩 중…</string>
 
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">진단</string>
+    <string name="settings_diagnostics_status_header">상태</string>
+    <string name="settings_diagnostics_app_title">앱</string>
+    <string name="settings_diagnostics_engine_title">음성 입력 엔진</string>
+    <string name="settings_diagnostics_engine_system">시스템</string>
+    <string name="settings_diagnostics_engine_off">끄기</string>
+    <string name="settings_diagnostics_copy">복사</string>
+    <string name="settings_diagnostics_share">진단 정보 공유</string>
+    <string name="settings_diagnostics_copied">복사됨</string>
+    <string name="settings_diagnostics_export_failed">진단 파일을 만들 수 없어요.</string>
+    <string name="settings_diagnostics_log_header">앱 로그</string>
+    <string name="settings_diagnostics_log_empty">최근 로그가 없어요.</string>
+    <string name="settings_diagnostics_events_header">타임라인</string>
+    <string name="settings_diagnostics_events_empty">기록된 이벤트가 없어요.</string>
+    <string name="settings_diagnostics_loading">로딩 중…</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">켜기</string>
     <string name="settings_value_off">끄기</string>
