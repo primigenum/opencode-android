@@ -9,6 +9,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import java.util.zip.GZIPOutputStream
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.time.Duration.Companion.seconds
@@ -28,10 +29,15 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import okio.Buffer
 
 private const val WAV_HEADER_BYTES = 44
+
+/** Below this the framing overhead of gzip costs more than the pauses it saves. */
+private const val MIN_GZIP_BYTES = 1024
 
 /** A RIFF/WAVE file holding [pcm] as 16-bit mono samples: the platform's own header, then the audio. */
 internal fun encodePcm16MonoWav(pcm: ByteArray, sampleRate: Int = 16_000): ByteArray {
@@ -61,7 +67,8 @@ internal fun dictationLanguage(locale: Locale = Locale.getDefault()): String = w
 
 /**
  * Parla's `POST /api/stt`: one WAV uploaded as multipart, the transcript back. Plain HTTP is only
- * accepted to a private network, like every other request the app makes.
+ * accepted to a private network, like every other request the app makes. Dictations large enough to
+ * benefit go gzipped, which the server already inflates.
  */
 internal class ParlaSttClient(
     baseURL: String,
@@ -78,12 +85,17 @@ internal class ParlaSttClient(
      * so a cancel can stop it.
      */
     suspend fun transcribe(wav: ByteArray, onCall: (Call) -> Unit = {}): String? {
-        val body = MultipartBody.Builder()
+        val multipart = MultipartBody.Builder()
             .setType(MultipartBody.FORM)
             .addFormDataPart("file", "audio.wav", wav.toRequestBody(WAV_MEDIA_TYPE))
             .apply { if (language.isNotEmpty()) addFormDataPart("language", language) }
             .build()
-        val request = Request.Builder().url(url).post(body).build()
+        val gzipped = wav.size >= MIN_GZIP_BYTES
+        val request = Request.Builder()
+            .url(url)
+            .apply { if (gzipped) header("Content-Encoding", "gzip") }
+            .post(if (gzipped) multipart.gzipped() else multipart)
+            .build()
         val started = SystemClock.elapsedRealtime()
         return suspendCancellableCoroutine { continuation ->
             val call = httpClient.newCall(request)
@@ -142,6 +154,14 @@ internal class ParlaSttClient(
         const val HTTP_NO_SPEECH = 422
         val WAV_MEDIA_TYPE = "audio/wav".toMediaType()
     }
+}
+
+/** The body's bytes deflated, still labelled with its own content type and boundary. */
+private fun RequestBody.gzipped(): RequestBody {
+    val raw = Buffer().also { writeTo(it) }
+    val compressed = ByteArrayOutputStream()
+    GZIPOutputStream(compressed).use { it.write(raw.readByteArray()) }
+    return compressed.toByteArray().toRequestBody(contentType())
 }
 
 /**

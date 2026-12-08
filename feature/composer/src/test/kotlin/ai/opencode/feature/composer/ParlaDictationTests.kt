@@ -6,6 +6,7 @@ import java.nio.ByteOrder
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -84,7 +85,10 @@ class ParlaDictationTests {
             assertEquals("POST", request.method)
             assertEquals("/api/stt", request.path)
             assertTrue(request.getHeader("Content-Type")!!.startsWith("multipart/form-data"))
-            val body = request.body.readByteArray()
+            assertEquals("gzip", request.getHeader("Content-Encoding"))
+            val uploaded = request.body.readByteArray()
+            assertEquals(uploaded.size.toString(), request.getHeader("Content-Length"))
+            val body = gunzip(uploaded)
             val text = body.toString(Charsets.ISO_8859_1)
             assertTrue(text.contains("name=\"file\"; filename=\"audio.wav\""))
             assertTrue(text.contains("audio/wav"))
@@ -92,10 +96,33 @@ class ParlaDictationTests {
             assertTrue(text.contains("\r\n\r\nauto\r\n"))
             val riff = text.indexOf("RIFF")
             assertTrue("the upload carries a WAV", riff >= 0)
-            val wav = body.copyOfRange(riff, riff + 44)
-            val header = ByteBuffer.wrap(wav).order(ByteOrder.LITTLE_ENDIAN)
-            assertEquals(1_600 * 2, header.getInt(40))
-            assertEquals("WAVE", String(wav, 8, 4, Charsets.US_ASCII))
+            val wav = encodePcm16MonoWav(pcm(1_600) { it.toShort() })
+            assertArrayEquals(wav, body.copyOfRange(riff, riff + wav.size))
+        } finally {
+            server.close()
+        }
+    }
+
+    @Test
+    fun parlaClientSendsAShortUploadUncompressed() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(
+            MockResponse()
+                .setHeader("Content-Type", "application/json")
+                .setBody("""{"text":"uno","engine":"whisper-server","ms":5,"durationS":0.2,"language":"auto"}"""),
+        )
+        server.start()
+        try {
+            val client = ParlaSttClient(baseURL = server.url("/").toString(), language = "auto")
+            val wav = encodePcm16MonoWav(ByteArray(256) { it.toByte() })
+            assertEquals("uno", client.transcribe(wav))
+
+            val request = server.takeRequest(5, TimeUnit.SECONDS)!!
+            assertNull(request.getHeader("Content-Encoding"))
+            val body = request.body.readByteArray()
+            val riff = body.toString(Charsets.ISO_8859_1).indexOf("RIFF")
+            assertTrue("the upload carries a WAV", riff >= 0)
+            assertArrayEquals(wav, body.copyOfRange(riff, riff + wav.size))
         } finally {
             server.close()
         }
@@ -182,6 +209,15 @@ class ParlaDictationTests {
         assertEquals(listOf(2), synchronized(started) { started.toList() })
         dictation.cancel(press)
     }
+
+    private fun pcm(samples: Int, sample: (Int) -> Short): ByteArray {
+        val bytes = ByteBuffer.allocate(samples * 2).order(ByteOrder.LITTLE_ENDIAN)
+        bytes.asShortBuffer().put(ShortArray(samples, sample))
+        return bytes.array()
+    }
+
+    private fun gunzip(bytes: ByteArray): ByteArray =
+        GZIPInputStream(bytes.inputStream()).use { it.readBytes() }
 
     private fun engine(loads: AtomicInteger, started: MutableList<Int>) = DictationEngine(
         isPermissionGranted = { true },
