@@ -101,7 +101,7 @@ jobs:
           cache-read-only: ${{ github.ref != 'refs/heads/dev' }}
 
       - name: Run Android lint
-        run: ./gradlew :app:lintDebug --max-workers=2
+        run: ./gradlew lintDebug --max-workers=2
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
