@@ -12,8 +12,7 @@ own Settings › Update installs. Local sideload builds use `scripts/sideload-lo
 stamps the installed code (or the last release's), never the next release's; they are not
 published. It signs with `SIDELOAD_KEYSTORE_BASE64`, so keep that key stable:
 changing it breaks every installed app's updates.
-`.github/workflows/release.yml` releases `dev` to Google Play at noon and 6 p.m. Central; run it
-by hand to release sooner (`gh workflow run release.yml --ref dev -f bump=patch`).
+The only release is the sideload `vX.Y.Z` above; there is no Google Play pipeline.
 
 ## The iOS app is a reference
 

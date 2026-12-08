@@ -33,7 +33,7 @@ android {
             }
         }
     }
-    // The release bundle is built unsigned; release.yml signs it with the Play upload key.
+    // The release bundle is built unsigned; the sideload build is signed in CI with the sideload key.
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"

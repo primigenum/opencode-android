@@ -1,3 +1,2 @@
-# Workflows and the release scripts (.github/release/) hold the release secrets;
-# changing them needs Dax. See docs/releasing.md.
+# Workflows hold the sideload signing key; changing them needs Dax. See docs/releasing.md.
 /.github/ @thdxr

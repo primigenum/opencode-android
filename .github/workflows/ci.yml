@@ -1,8 +1,9 @@
 # Checks every pull request and push to dev: translations, assemble, lint and unit tests run as
-# three parallel jobs on Blacksmith, fanned in by the `check` aggregator. Nothing here holds a
-# secret or an OIDC token except the sideload signing key, which only the publish job reads. A push
-# to dev then publishes the signed `sideload` build as the next SemVer release `vX.Y.Z`, which the
-# app's own Settings › Update installs. Play releases are release.yml.
+# three parallel jobs on Blacksmith, fanned in by the `check` aggregator. A push to dev also builds
+# and signs the `sideload` APK in parallel; once `check` and `sideload` pass, `release` publishes it
+# as the next SemVer release `vX.Y.Z`, which the app's own Settings › Update installs. Nothing here
+# holds a secret or an OIDC token except the sideload signing key, which only the `sideload` job
+# reads, on ubuntu-24.04.
 name: CI
 
 on:
@@ -121,15 +122,15 @@ jobs:
           test "${{ needs.test.result }}" = "success"
           test "${{ needs.lint.result }}" = "success"
 
-  publish:
-    needs: check
+  sideload:
     if: github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
-      contents: write
-    concurrency:
-      group: publish-sideload
+      contents: read
+    outputs:
+      version_name: ${{ steps.version.outputs.version_name }}
+      version_code: ${{ steps.version.outputs.version_code }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -159,6 +160,7 @@ jobs:
           test "$fingerprint" = "$SIDELOAD_CERT_SHA256"
 
       - name: Stamp the sideload version
+        id: version
         env:
           BUMP: ${{ inputs.bump || 'patch' }}
         run: |
@@ -172,10 +174,13 @@ jobs:
           # A re-run of the same commit reuses its tag instead of bumping again.
           on_head=$(git tag --points-at HEAD | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' | sort -V | tail -1)
           if [ -n "$on_head" ]; then
-            scripts/version.sh code "$on_head" >> "$GITHUB_ENV"
+            stamp=$(scripts/version.sh code "$on_head")
           else
-            scripts/version.sh next "$latest" "$BUMP" >> "$GITHUB_ENV"
+            stamp=$(scripts/version.sh next "$latest" "$BUMP")
           fi
+          printf '%s\n' "$stamp" >> "$GITHUB_ENV"
+          printf '%s\n' "$stamp" | sed -n 's/^OC_VERSION_NAME=/version_name=/p' >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$stamp" | sed -n 's/^OC_VERSION_CODE=/version_code=/p' >> "$GITHUB_OUTPUT"
 
       - name: Build the signed sideload APK
         env:
@@ -199,10 +204,43 @@ jobs:
             app/build/outputs/apk/sideload/app-sideload.apk \
             | grep -Fq "certificate SHA-256 digest: $SIDELOAD_CERT_SHA256"
 
+      - name: Package the signed APK
+        run: |
+          cp app/build/outputs/apk/sideload/app-sideload.apk opencode-android.apk
+          sha256sum opencode-android.apk > opencode-android.apk.sha256
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: opencode-android
+          path: |
+            opencode-android.apk
+            opencode-android.apk.sha256
+          retention-days: 1
+
+  release:
+    needs: [check, sideload]
+    if: github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-sideload
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OC_VERSION_NAME: ${{ needs.sideload.outputs.version_name }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: opencode-android
+
+      - name: Verify the APK checksum
+        run: sha256sum -c opencode-android.apk.sha256
+
       - name: Publish the versioned release
         run: |
           tag="v${OC_VERSION_NAME}"
-          cp app/build/outputs/apk/sideload/app-sideload.apk opencode-android.apk
           if gh release view "$tag" > /dev/null 2>&1; then
             # A re-run of the same workflow keeps the tag: replace the asset instead of failing.
             gh release upload "$tag" opencode-android.apk --clobber
