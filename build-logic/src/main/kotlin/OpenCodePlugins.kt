@@ -51,6 +51,9 @@ private fun CommonExtension.configureCommon() {
     lint.abortOnError = true
     lint.warningsAsErrors = false
     lint.checkDependencies = false
+    // The CI lint job and check.sh run lintDebug; lintVital would lint the same sources again
+    // inside every release/sideload assembly.
+    lint.checkReleaseBuilds = false
     lint.disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
     // A string with no translation yet shows in English (docs/translating.md), so new English
     // text doesn't have to wait for every language.
