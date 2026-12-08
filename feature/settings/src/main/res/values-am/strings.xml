@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">በመጫን ላይ…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">ዲያግኖስቲክስ</string>
-    <string name="settings_diagnostics_status_header">ሁኔታ</string>
-    <string name="settings_diagnostics_app_title">መተግበሪያ</string>
-    <string name="settings_diagnostics_engine_title">የድምፅ መጻፍ ሞተር</string>
-    <string name="settings_diagnostics_engine_system">ስርዓት</string>
-    <string name="settings_diagnostics_engine_off">ጠፍቷል</string>
-    <string name="settings_diagnostics_copy">ኮፒ</string>
-    <string name="settings_diagnostics_share">ዲያግኖስቲክስ አጋራ</string>
-    <string name="settings_diagnostics_copied">የተገለበጠ</string>
-    <string name="settings_diagnostics_export_failed">የዲያግኖስቲክስ ፋይሉን መፍጠር አልተቻለም።</string>
-    <string name="settings_diagnostics_log_header">የመተግበሪያ መዝገብ</string>
-    <string name="settings_diagnostics_log_empty">የቅርብ ጊዜ የመዝገብ መስመሮች የሉም።</string>
-    <string name="settings_diagnostics_events_header">የጊዜ መስመር</string>
-    <string name="settings_diagnostics_events_empty">የተመዘገቡ ክስተቶች የሉም።</string>
-    <string name="settings_diagnostics_loading">በመጫን ላይ…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>

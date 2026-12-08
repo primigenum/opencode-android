@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Heintar…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Feilgreining</string>
-    <string name="settings_diagnostics_status_header">Støða</string>
-    <string name="settings_diagnostics_app_title">Forrit</string>
-    <string name="settings_diagnostics_engine_title">Taluinnsláttarmotorur</string>
-    <string name="settings_diagnostics_engine_system">Skipan</string>
-    <string name="settings_diagnostics_engine_off">Sløkt</string>
-    <string name="settings_diagnostics_copy">Avrit</string>
-    <string name="settings_diagnostics_share">Deil feilgreining</string>
-    <string name="settings_diagnostics_copied">Avritað</string>
-    <string name="settings_diagnostics_export_failed">Kundi ikki stovna feilgreiningarskránna.</string>
-    <string name="settings_diagnostics_log_header">Forritsloggur</string>
-    <string name="settings_diagnostics_log_empty">Ongar nýligar logglinjur.</string>
-    <string name="settings_diagnostics_events_header">Tíðarlinja</string>
-    <string name="settings_diagnostics_events_empty">Ongar skrásettar hendingar.</string>
-    <string name="settings_diagnostics_loading">Heintar…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Tendrað</string>

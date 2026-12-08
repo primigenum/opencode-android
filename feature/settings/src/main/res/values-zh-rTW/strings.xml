@@ -104,21 +104,6 @@
     <string name="settings_diagnostics_loading">載入中…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">診斷</string>
-    <string name="settings_diagnostics_status_header">狀態</string>
-    <string name="settings_diagnostics_app_title">應用程式</string>
-    <string name="settings_diagnostics_engine_title">聽寫引擎</string>
-    <string name="settings_diagnostics_engine_system">系統</string>
-    <string name="settings_diagnostics_engine_off">關閉</string>
-    <string name="settings_diagnostics_copy">複製</string>
-    <string name="settings_diagnostics_share">分享診斷資訊</string>
-    <string name="settings_diagnostics_copied">已複製</string>
-    <string name="settings_diagnostics_export_failed">無法建立診斷檔案。</string>
-    <string name="settings_diagnostics_log_header">應用程式記錄</string>
-    <string name="settings_diagnostics_log_empty">沒有最近的記錄。</string>
-    <string name="settings_diagnostics_events_header">時間軸</string>
-    <string name="settings_diagnostics_events_empty">沒有已記錄的事件。</string>
-    <string name="settings_diagnostics_loading">載入中…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>

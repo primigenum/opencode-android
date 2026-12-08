@@ -108,21 +108,6 @@
     <string name="settings_diagnostics_loading">Carregant…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnòstic</string>
-    <string name="settings_diagnostics_status_header">Estat</string>
-    <string name="settings_diagnostics_app_title">Aplicació</string>
-    <string name="settings_diagnostics_engine_title">Motor de dictat</string>
-    <string name="settings_diagnostics_engine_system">Sistema</string>
-    <string name="settings_diagnostics_engine_off">Desactivat</string>
-    <string name="settings_diagnostics_copy">Copia</string>
-    <string name="settings_diagnostics_share">Comparteix el diagnòstic</string>
-    <string name="settings_diagnostics_copied">Copiat</string>
-    <string name="settings_diagnostics_export_failed">No s\'ha pogut crear el fitxer de diagnòstic.</string>
-    <string name="settings_diagnostics_log_header">Registre de l\'aplicació</string>
-    <string name="settings_diagnostics_log_empty">No hi ha línies de registre recents.</string>
-    <string name="settings_diagnostics_events_header">Cronologia</string>
-    <string name="settings_diagnostics_events_empty">No hi ha esdeveniments registrats.</string>
-    <string name="settings_diagnostics_loading">Carregant…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>

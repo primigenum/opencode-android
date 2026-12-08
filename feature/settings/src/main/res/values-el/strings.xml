@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Φόρτωση…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Διαγνωστικά</string>
-    <string name="settings_diagnostics_status_header">Κατάσταση</string>
-    <string name="settings_diagnostics_app_title">Εφαρμογή</string>
-    <string name="settings_diagnostics_engine_title">Μηχανή υπαγόρευσης</string>
-    <string name="settings_diagnostics_engine_system">Σύστημα</string>
-    <string name="settings_diagnostics_engine_off">Ανενεργό</string>
-    <string name="settings_diagnostics_copy">Αντιγραφή</string>
-    <string name="settings_diagnostics_share">Κοινοποίηση διαγνωστικών</string>
-    <string name="settings_diagnostics_copied">Αντιγράφηκε</string>
-    <string name="settings_diagnostics_export_failed">Αδυναμία δημιουργίας του αρχείου διαγνωστικών.</string>
-    <string name="settings_diagnostics_log_header">Αρχείο καταγραφής εφαρμογής</string>
-    <string name="settings_diagnostics_log_empty">Δεν υπάρχουν πρόσφατες γραμμές καταγραφής.</string>
-    <string name="settings_diagnostics_events_header">Χρονολόγιο</string>
-    <string name="settings_diagnostics_events_empty">Δεν υπάρχουν καταγεγραμμένα συμβάντα.</string>
-    <string name="settings_diagnostics_loading">Φόρτωση…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Ενεργό</string>

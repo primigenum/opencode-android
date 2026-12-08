@@ -110,21 +110,6 @@
     <string name="settings_diagnostics_loading">Nalaganje…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostika</string>
-    <string name="settings_diagnostics_status_header">Stanje</string>
-    <string name="settings_diagnostics_app_title">Aplikacija</string>
-    <string name="settings_diagnostics_engine_title">Pogon za narekovanje</string>
-    <string name="settings_diagnostics_engine_system">Sistem</string>
-    <string name="settings_diagnostics_engine_off">Izklopljeno</string>
-    <string name="settings_diagnostics_copy">Kopiraj</string>
-    <string name="settings_diagnostics_share">Deli diagnostiko</string>
-    <string name="settings_diagnostics_copied">Kopirano</string>
-    <string name="settings_diagnostics_export_failed">Diagnostične datoteke ni bilo mogoče ustvariti.</string>
-    <string name="settings_diagnostics_log_header">Dnevnik aplikacije</string>
-    <string name="settings_diagnostics_log_empty">Ni nedavnih vrstic dnevnika.</string>
-    <string name="settings_diagnostics_events_header">Časovnica</string>
-    <string name="settings_diagnostics_events_empty">Ni zabeleženih dogodkov.</string>
-    <string name="settings_diagnostics_loading">Nalaganje…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Vklopljeno</string>

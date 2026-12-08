@@ -110,21 +110,6 @@
     <string name="settings_diagnostics_loading">Загрузка…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Диагностика</string>
-    <string name="settings_diagnostics_status_header">Статус</string>
-    <string name="settings_diagnostics_app_title">Приложение</string>
-    <string name="settings_diagnostics_engine_title">Движок диктовки</string>
-    <string name="settings_diagnostics_engine_system">Системный</string>
-    <string name="settings_diagnostics_engine_off">Выключено</string>
-    <string name="settings_diagnostics_copy">Копировать</string>
-    <string name="settings_diagnostics_share">Поделиться диагностикой</string>
-    <string name="settings_diagnostics_copied">Скопировано</string>
-    <string name="settings_diagnostics_export_failed">Не удалось создать файл диагностики.</string>
-    <string name="settings_diagnostics_log_header">Журнал приложения</string>
-    <string name="settings_diagnostics_log_empty">Нет недавних записей в журнале.</string>
-    <string name="settings_diagnostics_events_header">Хронология</string>
-    <string name="settings_diagnostics_events_empty">Нет записанных событий.</string>
-    <string name="settings_diagnostics_loading">Загрузка…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>

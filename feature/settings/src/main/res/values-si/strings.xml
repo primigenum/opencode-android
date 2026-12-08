@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">පූරණය වෙමින්…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">දෝෂ විනිශ්චය</string>
-    <string name="settings_diagnostics_status_header">තත්ත්වය</string>
-    <string name="settings_diagnostics_app_title">යෙදුම</string>
-    <string name="settings_diagnostics_engine_title">හඬින් ලිවීමේ එන්ජිම</string>
-    <string name="settings_diagnostics_engine_system">පද්ධතිය</string>
-    <string name="settings_diagnostics_engine_off">අක්‍රියයි</string>
-    <string name="settings_diagnostics_copy">පිටපත් කරන්න</string>
-    <string name="settings_diagnostics_share">දෝෂ විනිශ්චය බෙදාගන්න</string>
-    <string name="settings_diagnostics_copied">පිටපත් කර ඇත</string>
-    <string name="settings_diagnostics_export_failed">දෝෂ විනිශ්චය ගොනුව සෑදීමට නොහැකි විය.</string>
-    <string name="settings_diagnostics_log_header">යෙදුම් ලොගය</string>
-    <string name="settings_diagnostics_log_empty">මෑත ලොග් පේළි නැත.</string>
-    <string name="settings_diagnostics_events_header">කාලරේඛාව</string>
-    <string name="settings_diagnostics_events_empty">වාර්තා වූ සිදුවීම් නැත.</string>
-    <string name="settings_diagnostics_loading">පූරණය වෙමින්…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">සක්‍රියයි</string>

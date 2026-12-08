@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Зареждане…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Диагностика</string>
-    <string name="settings_diagnostics_status_header">Състояние</string>
-    <string name="settings_diagnostics_app_title">Приложение</string>
-    <string name="settings_diagnostics_engine_title">Механизъм за диктуване</string>
-    <string name="settings_diagnostics_engine_system">Система</string>
-    <string name="settings_diagnostics_engine_off">Изключено</string>
-    <string name="settings_diagnostics_copy">Копиране</string>
-    <string name="settings_diagnostics_share">Споделяне на диагностиката</string>
-    <string name="settings_diagnostics_copied">Копирано</string>
-    <string name="settings_diagnostics_export_failed">Неуспешно създаване на диагностичния файл.</string>
-    <string name="settings_diagnostics_log_header">Дневник на приложението</string>
-    <string name="settings_diagnostics_log_empty">Няма скорошни записи в дневника.</string>
-    <string name="settings_diagnostics_events_header">Хронология</string>
-    <string name="settings_diagnostics_events_empty">Няма записани събития.</string>
-    <string name="settings_diagnostics_loading">Зареждане…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>

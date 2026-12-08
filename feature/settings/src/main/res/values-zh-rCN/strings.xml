@@ -104,21 +104,6 @@
     <string name="settings_diagnostics_loading">加载中…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">诊断</string>
-    <string name="settings_diagnostics_status_header">状态</string>
-    <string name="settings_diagnostics_app_title">应用</string>
-    <string name="settings_diagnostics_engine_title">听写引擎</string>
-    <string name="settings_diagnostics_engine_system">系统</string>
-    <string name="settings_diagnostics_engine_off">关闭</string>
-    <string name="settings_diagnostics_copy">复制</string>
-    <string name="settings_diagnostics_share">分享诊断信息</string>
-    <string name="settings_diagnostics_copied">已复制</string>
-    <string name="settings_diagnostics_export_failed">无法创建诊断文件。</string>
-    <string name="settings_diagnostics_log_header">应用日志</string>
-    <string name="settings_diagnostics_log_empty">暂无最近日志。</string>
-    <string name="settings_diagnostics_events_header">时间表</string>
-    <string name="settings_diagnostics_events_empty">暂无事件记录。</string>
-    <string name="settings_diagnostics_loading">加载中…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">开启</string>

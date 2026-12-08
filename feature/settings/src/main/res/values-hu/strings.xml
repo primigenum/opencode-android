@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Betöltés…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnosztika</string>
-    <string name="settings_diagnostics_status_header">Állapot</string>
-    <string name="settings_diagnostics_app_title">Alkalmazás</string>
-    <string name="settings_diagnostics_engine_title">Diktálási motor</string>
-    <string name="settings_diagnostics_engine_system">Rendszer</string>
-    <string name="settings_diagnostics_engine_off">Kikapcsolva</string>
-    <string name="settings_diagnostics_copy">Másolás</string>
-    <string name="settings_diagnostics_share">Diagnosztika megosztása</string>
-    <string name="settings_diagnostics_copied">Másolva</string>
-    <string name="settings_diagnostics_export_failed">Nem sikerült létrehozni a diagnosztikai fájlt.</string>
-    <string name="settings_diagnostics_log_header">Alkalmazásnapló</string>
-    <string name="settings_diagnostics_log_empty">Nincsenek friss naplósorok.</string>
-    <string name="settings_diagnostics_events_header">Idővonal</string>
-    <string name="settings_diagnostics_events_empty">Nincsenek rögzített események.</string>
-    <string name="settings_diagnostics_loading">Betöltés…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Bekapcsolva</string>

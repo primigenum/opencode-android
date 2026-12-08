@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Ladataan…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostiikka</string>
-    <string name="settings_diagnostics_status_header">Tila</string>
-    <string name="settings_diagnostics_app_title">Sovellus</string>
-    <string name="settings_diagnostics_engine_title">Sanelumoottori</string>
-    <string name="settings_diagnostics_engine_system">Järjestelmä</string>
-    <string name="settings_diagnostics_engine_off">Pois käytöstä</string>
-    <string name="settings_diagnostics_copy">Kopioi</string>
-    <string name="settings_diagnostics_share">Jaa diagnostiikka</string>
-    <string name="settings_diagnostics_copied">Kopioitu</string>
-    <string name="settings_diagnostics_export_failed">Diagnostiikkatiedoston luominen epäonnistui.</string>
-    <string name="settings_diagnostics_log_header">Sovellusloki</string>
-    <string name="settings_diagnostics_log_empty">Ei viimeaikaisia lokirivejä.</string>
-    <string name="settings_diagnostics_events_header">Aikajana</string>
-    <string name="settings_diagnostics_events_empty">Ei tallennettuja tapahtumia.</string>
-    <string name="settings_diagnostics_loading">Ladataan…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Käytössä</string>

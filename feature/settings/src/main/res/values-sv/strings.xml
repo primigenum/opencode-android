@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Laddar…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostik</string>
-    <string name="settings_diagnostics_status_header">Status</string>
-    <string name="settings_diagnostics_app_title">App</string>
-    <string name="settings_diagnostics_engine_title">Dikteringsmotor</string>
-    <string name="settings_diagnostics_engine_system">System</string>
-    <string name="settings_diagnostics_engine_off">Av</string>
-    <string name="settings_diagnostics_copy">Kopiera</string>
-    <string name="settings_diagnostics_share">Dela diagnostik</string>
-    <string name="settings_diagnostics_copied">Kopierad</string>
-    <string name="settings_diagnostics_export_failed">Kunde inte skapa diagnostikfilen.</string>
-    <string name="settings_diagnostics_log_header">Applogg</string>
-    <string name="settings_diagnostics_log_empty">Inga senaste loggrader.</string>
-    <string name="settings_diagnostics_events_header">Tidslinje</string>
-    <string name="settings_diagnostics_events_empty">Inga registrerade händelser.</string>
-    <string name="settings_diagnostics_loading">Laddar…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">På</string>

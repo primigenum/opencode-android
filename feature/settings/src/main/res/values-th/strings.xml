@@ -104,21 +104,6 @@
     <string name="settings_diagnostics_loading">กำลังโหลด…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">การวินิจฉัย</string>
-    <string name="settings_diagnostics_status_header">สถานะ</string>
-    <string name="settings_diagnostics_app_title">แอป</string>
-    <string name="settings_diagnostics_engine_title">เอนจินการพิมพ์ด้วยเสียง</string>
-    <string name="settings_diagnostics_engine_system">ระบบ</string>
-    <string name="settings_diagnostics_engine_off">ปิด</string>
-    <string name="settings_diagnostics_copy">คัดลอก</string>
-    <string name="settings_diagnostics_share">แชร์ข้อมูลการวินิจฉัย</string>
-    <string name="settings_diagnostics_copied">คัดลอกแล้ว</string>
-    <string name="settings_diagnostics_export_failed">สร้างไฟล์การวินิจฉัยไม่ได้</string>
-    <string name="settings_diagnostics_log_header">บันทึกแอป</string>
-    <string name="settings_diagnostics_log_empty">ไม่มีรายการบันทึกล่าสุด</string>
-    <string name="settings_diagnostics_events_header">ไทม์ไลน์</string>
-    <string name="settings_diagnostics_events_empty">ไม่มีเหตุการณ์ที่บันทึกไว้</string>
-    <string name="settings_diagnostics_loading">กำลังโหลด…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">เปิด</string>

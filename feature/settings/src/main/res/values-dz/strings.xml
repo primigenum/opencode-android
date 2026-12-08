@@ -104,21 +104,6 @@
     <string name="settings_diagnostics_loading">མངོན་གསལ་འབད་དོ།</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">བརྟག་དཔྱད།</string>
-    <string name="settings_diagnostics_status_header">གནས་སྟངས།</string>
-    <string name="settings_diagnostics_app_title">གློག་རིམ།</string>
-    <string name="settings_diagnostics_engine_title">སྐད་ལས་ཡིག་འབེབས་ཀྱི་ཨིན་ཇིན།</string>
-    <string name="settings_diagnostics_engine_system">ལམ་ལུགས།</string>
-    <string name="settings_diagnostics_engine_off">ཨོཕ།</string>
-    <string name="settings_diagnostics_copy">འདྲ་བཤུས།</string>
-    <string name="settings_diagnostics_share">བརྟག་དཔྱད་བགོ་བཤའ་རྐྱབས།</string>
-    <string name="settings_diagnostics_copied">འདྲ་བཤུས་འབད་ཡོདཔ།</string>
-    <string name="settings_diagnostics_export_failed">བརྟག་དཔྱད་ཡིག་སྣོད་གསར་བསྐྲུན་འབད་མ་ཚུགས།</string>
-    <string name="settings_diagnostics_log_header">གློག་རིམ་གྱི་དྲན་དེབ།</string>
-    <string name="settings_diagnostics_log_empty">འཕྲལ་གྱི་དྲན་དེབ་གྲལ་ཐིག་མེད།</string>
-    <string name="settings_diagnostics_events_header">དུས་ཚོད།</string>
-    <string name="settings_diagnostics_events_empty">ཐོ་བཀོད་འབད་ཡོད་པའི་བྱུང་ལས་མེད།</string>
-    <string name="settings_diagnostics_loading">མངོན་གསལ་འབད་དོ།</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">ཨོན།</string>

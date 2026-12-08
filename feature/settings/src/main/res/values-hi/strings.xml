@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">लोड हो रहा है…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">डायग्नोस्टिक्स</string>
-    <string name="settings_diagnostics_status_header">स्थिति</string>
-    <string name="settings_diagnostics_app_title">ऐप</string>
-    <string name="settings_diagnostics_engine_title">डिक्टेशन इंजन</string>
-    <string name="settings_diagnostics_engine_system">सिस्टम</string>
-    <string name="settings_diagnostics_engine_off">बंद</string>
-    <string name="settings_diagnostics_copy">कॉपी करें</string>
-    <string name="settings_diagnostics_share">डायग्नोस्टिक्स शेयर करें</string>
-    <string name="settings_diagnostics_copied">कॉपी किया गया</string>
-    <string name="settings_diagnostics_export_failed">डायग्नोस्टिक्स फ़ाइल नहीं बनाई जा सकी।</string>
-    <string name="settings_diagnostics_log_header">ऐप लॉग</string>
-    <string name="settings_diagnostics_log_empty">कोई हालिया लॉग पंक्ति नहीं है।</string>
-    <string name="settings_diagnostics_events_header">टाइमलाइन</string>
-    <string name="settings_diagnostics_events_empty">कोई इवेंट रिकॉर्ड नहीं हुआ है।</string>
-    <string name="settings_diagnostics_loading">लोड हो रहा है…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">चालू</string>

@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Laden…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostiek</string>
-    <string name="settings_diagnostics_status_header">Status</string>
-    <string name="settings_diagnostics_app_title">App</string>
-    <string name="settings_diagnostics_engine_title">Dicteerengine</string>
-    <string name="settings_diagnostics_engine_system">Systeem</string>
-    <string name="settings_diagnostics_engine_off">Uit</string>
-    <string name="settings_diagnostics_copy">Kopiëren</string>
-    <string name="settings_diagnostics_share">Diagnostiek delen</string>
-    <string name="settings_diagnostics_copied">Gekopieerd</string>
-    <string name="settings_diagnostics_export_failed">Kan het diagnostiekbestand niet maken.</string>
-    <string name="settings_diagnostics_log_header">Applogboek</string>
-    <string name="settings_diagnostics_log_empty">Geen recente logregels.</string>
-    <string name="settings_diagnostics_events_header">Tijdlijn</string>
-    <string name="settings_diagnostics_events_empty">Geen vastgelegde gebeurtenissen.</string>
-    <string name="settings_diagnostics_loading">Laden…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aan</string>

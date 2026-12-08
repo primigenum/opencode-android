@@ -108,21 +108,6 @@
     <string name="settings_diagnostics_loading">Caricamento…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostica</string>
-    <string name="settings_diagnostics_status_header">Stato</string>
-    <string name="settings_diagnostics_app_title">App</string>
-    <string name="settings_diagnostics_engine_title">Motore di dettatura</string>
-    <string name="settings_diagnostics_engine_system">Sistema</string>
-    <string name="settings_diagnostics_engine_off">Disattivato</string>
-    <string name="settings_diagnostics_copy">Copia</string>
-    <string name="settings_diagnostics_share">Condividi diagnostica</string>
-    <string name="settings_diagnostics_copied">Copiato</string>
-    <string name="settings_diagnostics_export_failed">Impossibile creare il file di diagnostica.</string>
-    <string name="settings_diagnostics_log_header">Log dell\'app</string>
-    <string name="settings_diagnostics_log_empty">Nessuna riga di log recente.</string>
-    <string name="settings_diagnostics_events_header">Sequenza temporale</string>
-    <string name="settings_diagnostics_events_empty">Nessun evento registrato.</string>
-    <string name="settings_diagnostics_loading">Caricamento…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Attivato</string>

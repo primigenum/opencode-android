@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Ачааж байна…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Оношилгоо</string>
-    <string name="settings_diagnostics_status_header">Төлөв</string>
-    <string name="settings_diagnostics_app_title">Апп</string>
-    <string name="settings_diagnostics_engine_title">Дуугаар бичих хөдөлгүүр</string>
-    <string name="settings_diagnostics_engine_system">Систем</string>
-    <string name="settings_diagnostics_engine_off">Унтраалттай</string>
-    <string name="settings_diagnostics_copy">Хуулбарлах</string>
-    <string name="settings_diagnostics_share">Оношилгоог хуваалцах</string>
-    <string name="settings_diagnostics_copied">Хуулсан</string>
-    <string name="settings_diagnostics_export_failed">Оношилгооны файлыг үүсгэж чадсангүй.</string>
-    <string name="settings_diagnostics_log_header">Аппын бүртгэл</string>
-    <string name="settings_diagnostics_log_empty">Сүүлийн бүртгэлийн мөр алга.</string>
-    <string name="settings_diagnostics_events_header">Цагийн шугам</string>
-    <string name="settings_diagnostics_events_empty">Бүртгэгдсэн үйл явдал алга.</string>
-    <string name="settings_diagnostics_loading">Ачааж байна…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Асаалттай</string>

@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Ýüklenýär…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostika</string>
-    <string name="settings_diagnostics_status_header">Ýagdaý</string>
-    <string name="settings_diagnostics_app_title">Programma</string>
-    <string name="settings_diagnostics_engine_title">Ses bilen ýazmak hereketlendirijisi</string>
-    <string name="settings_diagnostics_engine_system">Ulgam</string>
-    <string name="settings_diagnostics_engine_off">Öçürilen</string>
-    <string name="settings_diagnostics_copy">Göçüriň</string>
-    <string name="settings_diagnostics_share">Diagnostikany paýlaş</string>
-    <string name="settings_diagnostics_copied">Göçürildi</string>
-    <string name="settings_diagnostics_export_failed">Diagnostika faýlyny döredip bolmady.</string>
-    <string name="settings_diagnostics_log_header">Programma žurnaly</string>
-    <string name="settings_diagnostics_log_empty">Soňky žurnal setiri ýok.</string>
-    <string name="settings_diagnostics_events_header">Wagt çyzgysy</string>
-    <string name="settings_diagnostics_events_empty">Ýazga alnan waka ýok.</string>
-    <string name="settings_diagnostics_loading">Ýüklenýär…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Işledilen</string>

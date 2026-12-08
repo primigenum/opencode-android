@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Yuklanmoqda…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostika</string>
-    <string name="settings_diagnostics_status_header">Holat</string>
-    <string name="settings_diagnostics_app_title">Ilova</string>
-    <string name="settings_diagnostics_engine_title">Ovozli kiritish mexanizmi</string>
-    <string name="settings_diagnostics_engine_system">Tizim</string>
-    <string name="settings_diagnostics_engine_off">O‘chirilgan</string>
-    <string name="settings_diagnostics_copy">Nusxalash</string>
-    <string name="settings_diagnostics_share">Diagnostikani ulashish</string>
-    <string name="settings_diagnostics_copied">Koʻchirildi</string>
-    <string name="settings_diagnostics_export_failed">Diagnostika faylini yaratib bo‘lmadi.</string>
-    <string name="settings_diagnostics_log_header">Ilova jurnali</string>
-    <string name="settings_diagnostics_log_empty">Oxirgi jurnal qatorlari yo‘q.</string>
-    <string name="settings_diagnostics_events_header">Vaqt jadvali</string>
-    <string name="settings_diagnostics_events_empty">Qayd etilgan hodisalar yo‘q.</string>
-    <string name="settings_diagnostics_loading">Yuklanmoqda…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Yoqilgan</string>

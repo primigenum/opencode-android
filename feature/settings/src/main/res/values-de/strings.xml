@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Wird geladen…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnose</string>
-    <string name="settings_diagnostics_status_header">Status</string>
-    <string name="settings_diagnostics_app_title">App</string>
-    <string name="settings_diagnostics_engine_title">Diktat-Engine</string>
-    <string name="settings_diagnostics_engine_system">System</string>
-    <string name="settings_diagnostics_engine_off">Aus</string>
-    <string name="settings_diagnostics_copy">Kopieren</string>
-    <string name="settings_diagnostics_share">Diagnose teilen</string>
-    <string name="settings_diagnostics_copied">Kopiert</string>
-    <string name="settings_diagnostics_export_failed">Diagnosedatei konnte nicht erstellt werden.</string>
-    <string name="settings_diagnostics_log_header">App-Protokoll</string>
-    <string name="settings_diagnostics_log_empty">Keine aktuellen Protokollzeilen.</string>
-    <string name="settings_diagnostics_events_header">Zeitachse</string>
-    <string name="settings_diagnostics_events_empty">Keine aufgezeichneten Ereignisse.</string>
-    <string name="settings_diagnostics_loading">Wird geladen…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">An</string>

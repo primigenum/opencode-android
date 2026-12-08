@@ -104,21 +104,6 @@
     <string name="settings_diagnostics_loading">読み込み中…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">診断</string>
-    <string name="settings_diagnostics_status_header">状態</string>
-    <string name="settings_diagnostics_app_title">アプリ</string>
-    <string name="settings_diagnostics_engine_title">音声入力エンジン</string>
-    <string name="settings_diagnostics_engine_system">システム</string>
-    <string name="settings_diagnostics_engine_off">オフ</string>
-    <string name="settings_diagnostics_copy">コピー</string>
-    <string name="settings_diagnostics_share">診断情報を共有</string>
-    <string name="settings_diagnostics_copied">コピーしました</string>
-    <string name="settings_diagnostics_export_failed">診断ファイルを作成できませんでした。</string>
-    <string name="settings_diagnostics_log_header">アプリログ</string>
-    <string name="settings_diagnostics_log_empty">最近のログはありません。</string>
-    <string name="settings_diagnostics_events_header">タイムライン</string>
-    <string name="settings_diagnostics_events_empty">記録されたイベントはありません。</string>
-    <string name="settings_diagnostics_loading">読み込み中…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">オン</string>

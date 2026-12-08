@@ -110,21 +110,6 @@
     <string name="settings_diagnostics_loading">Načítava sa…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostika</string>
-    <string name="settings_diagnostics_status_header">Stav</string>
-    <string name="settings_diagnostics_app_title">Aplikácia</string>
-    <string name="settings_diagnostics_engine_title">Nástroj na diktovanie</string>
-    <string name="settings_diagnostics_engine_system">Systém</string>
-    <string name="settings_diagnostics_engine_off">Vypnuté</string>
-    <string name="settings_diagnostics_copy">Kopírovať</string>
-    <string name="settings_diagnostics_share">Zdieľať diagnostiku</string>
-    <string name="settings_diagnostics_copied">Skopírované</string>
-    <string name="settings_diagnostics_export_failed">Nepodarilo sa vytvoriť diagnostický súbor.</string>
-    <string name="settings_diagnostics_log_header">Záznam aplikácie</string>
-    <string name="settings_diagnostics_log_empty">Žiadne nedávne riadky záznamu.</string>
-    <string name="settings_diagnostics_events_header">Časová os</string>
-    <string name="settings_diagnostics_events_empty">Žiadne zaznamenané udalosti.</string>
-    <string name="settings_diagnostics_loading">Načítava sa…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuté</string>

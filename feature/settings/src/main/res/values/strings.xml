@@ -111,22 +111,6 @@
 
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diagnostics</string>
-    <string name="settings_diagnostics_status_header">Status</string>
-    <string name="settings_diagnostics_app_title">App</string>
-    <string name="settings_diagnostics_engine_title">Dictation Engine</string>
-    <string name="settings_diagnostics_engine_parla" translatable="false">Parla</string>
-    <string name="settings_diagnostics_engine_system">System</string>
-    <string name="settings_diagnostics_engine_off">Off</string>
-    <string name="settings_diagnostics_copy">Copy</string>
-    <string name="settings_diagnostics_share">Share Diagnostics</string>
-    <string name="settings_diagnostics_copied">Copied</string>
-    <string name="settings_diagnostics_export_failed">Couldn’t create the diagnostics file.</string>
-    <string name="settings_diagnostics_log_header">App Log</string>
-    <string name="settings_diagnostics_log_empty">No recent log lines.</string>
-    <string name="settings_diagnostics_events_header">Timeline</string>
-    <string name="settings_diagnostics_events_empty">No recorded events.</string>
-    <string name="settings_diagnostics_loading">Loading…</string>
 
 
     <!-- Shared values -->

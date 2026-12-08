@@ -106,21 +106,6 @@
     <string name="settings_diagnostics_loading">Yüklənir…</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_title">Diaqnostika</string>
-    <string name="settings_diagnostics_status_header">Status</string>
-    <string name="settings_diagnostics_app_title">Tətbiq</string>
-    <string name="settings_diagnostics_engine_title">Diktə mühərriki</string>
-    <string name="settings_diagnostics_engine_system">Sistem</string>
-    <string name="settings_diagnostics_engine_off">Söndürülüb</string>
-    <string name="settings_diagnostics_copy">Kopyala</string>
-    <string name="settings_diagnostics_share">Diaqnostikanı paylaş</string>
-    <string name="settings_diagnostics_copied">Kopyalandı</string>
-    <string name="settings_diagnostics_export_failed">Diaqnostika faylını yaratmaq mümkün olmadı.</string>
-    <string name="settings_diagnostics_log_header">Tətbiq jurnalı</string>
-    <string name="settings_diagnostics_log_empty">Son jurnal sətri yoxdur.</string>
-    <string name="settings_diagnostics_events_header">Zaman xətti</string>
-    <string name="settings_diagnostics_events_empty">Qeydə alınmış hadisə yoxdur.</string>
-    <string name="settings_diagnostics_loading">Yüklənir…</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>
