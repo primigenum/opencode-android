@@ -156,20 +156,22 @@ class SessionMediaTests {
         val items = listOf(
             OpenCodeTranscriptItem.UserImages("msg_1-images", listOf(OpenCodeImageAttachment("att", byteArrayOf(1, 2), name = "hero.png"))),
             OpenCodeTranscriptItem.UserFiles("msg_1-files", listOf(OpenCodeTranscriptFile("brief", "brief.pdf", "application/pdf", "/project/docs/brief.pdf"))),
-            OpenCodeTranscriptItem.AssistantMarkdown("msg_2-text", "`media/clip.mp4`\n\n`media/memo.m4a`\n\nhttps://example.org/b"),
+            OpenCodeTranscriptItem.AssistantMarkdown("msg_2-text", "`media/memo.m4a`\n\n`media/clip.mp4`\n\nhttps://example.org/b"),
         )
         val all = SessionMedia.collect(items, dir)
         val memo = all.first { it.id == "file:/project/media/memo.m4a" }
         val gallery = SessionMedia.gallery(all, memo, server, dir)!!
-        // The session's order, oldest first; no PDF, paste or link.
-        assertEquals(listOf("att", "file:media/clip.mp4", "file:media/memo.m4a"), gallery.pages.map { it.id })
+        // The Media tab's order, newest first; no PDF, paste or link.
+        assertEquals(listOf("file:media/memo.m4a", "file:media/clip.mp4", "att"), gallery.pages.map { it.id })
         assertEquals(SessionMedia.zoomSourceID(memo), gallery.id)
-        val audio = gallery.pages.last()
+        assertEquals(gallery.id, gallery.pages.first().id)
+        assertEquals(SessionMedia.filtered(all, SessionMedia.Filter.media).map { SessionMedia.zoomSourceID(it) }, gallery.pages.map { it.id })
+        val audio = gallery.pages.first()
         assertEquals(AgentFileReference.Kind.Audio, audio.file?.reference?.kind)
         assertEquals(dir, audio.file?.directory)
         assertTrue(gallery.pages[1].isVideo)
-        assertEquals("hero.png", gallery.pages[0].label)
-        assertTrue(gallery.pages[0].original!!.contentEquals(byteArrayOf(1, 2)))
+        assertEquals("hero.png", gallery.pages[2].label)
+        assertTrue(gallery.pages[2].original!!.contentEquals(byteArrayOf(1, 2)))
         assertNull(SessionMedia.gallery(all, all.first { it.id == "file:/project/docs/brief.pdf" }, server, dir))
         assertNull(SessionMedia.gallery(all, all.first { it.isLink }, server, dir))
     }
