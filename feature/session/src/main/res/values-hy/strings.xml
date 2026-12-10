@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Բեռնվում է…</string>
     <string name="session_media_earlier_failed">Չհաջողվեց բեռնել նախորդ հաղորդագրությունները։ Ստուգեք կապը և կրկին փորձեք։</string>
     <string name="session_media_earlier_nothing_new">Հենց բեռնված հաղորդագրություններում նոր ոչինչ չկա։ Նախորդներում կարող է ավելին լինել։</string>
+    <string name="session_media_load_more_images">Բեռնել ավելի շատ պատկերներ</string>
+    <string name="session_media_looking_for_images">Փնտրվում են պատկերներ…</string>
+    <string name="session_media_window_failed">Չհաջողվեց բեռնել պատկերները։ Ստուգեք ձեր միացումը և կրկին փորձեք։</string>
 </resources>

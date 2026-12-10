@@ -324,4 +324,7 @@
     <string name="session_media_loading_earlier">Učitavanje…</string>
     <string name="session_media_earlier_failed">Nije moguće učitati ranije poruke. Provjeri vezu i pokušaj ponovo.</string>
     <string name="session_media_earlier_nothing_new">U upravo učitanim porukama nema ničeg novog. Ranije poruke možda imaju više.</string>
+    <string name="session_media_load_more_images">Učitaj još slika</string>
+    <string name="session_media_looking_for_images">Traženje slika…</string>
+    <string name="session_media_window_failed">Nije moguće učitati slike. Provjeri vezu i pokušaj ponovo.</string>
 </resources>

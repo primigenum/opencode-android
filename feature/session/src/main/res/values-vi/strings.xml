@@ -304,4 +304,7 @@
     <string name="session_media_loading_earlier">Đang tải…</string>
     <string name="session_media_earlier_failed">Không thể tải các tin nhắn trước đó. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="session_media_earlier_nothing_new">Không có gì mới trong các tin nhắn vừa tải. Các tin nhắn trước đó có thể còn nhiều nội dung hơn.</string>
+    <string name="session_media_load_more_images">Tải thêm hình ảnh</string>
+    <string name="session_media_looking_for_images">Đang tìm hình ảnh…</string>
+    <string name="session_media_window_failed">Không thể tải hình ảnh. Hãy kiểm tra kết nối và thử lại.</string>
 </resources>

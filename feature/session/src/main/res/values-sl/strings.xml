@@ -334,4 +334,7 @@
     <string name="session_media_loading_earlier">Nalaganje…</string>
     <string name="session_media_earlier_failed">Prejšnjih sporočil ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.</string>
     <string name="session_media_earlier_nothing_new">V pravkar naloženih sporočilih ni nič novega. Morda je več v prejšnjih.</string>
+    <string name="session_media_load_more_images">Naloži več slik</string>
+    <string name="session_media_looking_for_images">Iskanje slik…</string>
+    <string name="session_media_window_failed">Slik ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.</string>
 </resources>

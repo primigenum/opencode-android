@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">በመጫን ላይ…</string>
     <string name="session_media_earlier_failed">የቀደሙ መልእክቶችን መጫን አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።</string>
     <string name="session_media_earlier_nothing_new">አሁን በተጫኑት መልእክቶች ውስጥ አዲስ ነገር የለም። የቀደሙት ተጨማሪ ሊኖራቸው ይችላል።</string>
+    <string name="session_media_load_more_images">ተጨማሪ ምስሎችን ጫን</string>
+    <string name="session_media_looking_for_images">ምስሎችን በመፈለግ ላይ…</string>
+    <string name="session_media_window_failed">ምስሎችን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
 </resources>

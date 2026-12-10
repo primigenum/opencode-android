@@ -334,4 +334,7 @@
     <string name="session_media_loading_earlier">Načítava sa…</string>
     <string name="session_media_earlier_failed">Starší výstup sa nepodarilo načítať. Skontrolujte pripojenie a skúste znova.</string>
     <string name="session_media_earlier_nothing_new">Medzi práve načítanými správami nie je nič nové. Staršie môžu obsahovať viac.</string>
+    <string name="session_media_load_more_images">Načítať viac obrázkov</string>
+    <string name="session_media_looking_for_images">Hľadajú sa obrázky…</string>
+    <string name="session_media_window_failed">Nepodarilo sa načítať obrázky. Skontrolujte pripojenie a skúste znova.</string>
 </resources>

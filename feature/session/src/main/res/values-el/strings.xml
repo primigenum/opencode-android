@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Φόρτωση…</string>
     <string name="session_media_earlier_failed">Αδυναμία φόρτωσης προηγούμενων μηνυμάτων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="session_media_earlier_nothing_new">Δεν υπάρχει κάτι νέο στα μηνύματα που μόλις φορτώθηκαν. Τα προηγούμενα μπορεί να έχουν περισσότερα.</string>
+    <string name="session_media_load_more_images">Φόρτωση περισσότερων εικόνων</string>
+    <string name="session_media_looking_for_images">Αναζήτηση εικόνων…</string>
+    <string name="session_media_window_failed">Αδυναμία φόρτωσης εικόνων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
 </resources>

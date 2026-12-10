@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">පූරණය වෙමින්…</string>
     <string name="session_media_earlier_failed">පෙර පණිවිඩ පූරණය කිරීමට නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
     <string name="session_media_earlier_nothing_new">දැන් පූරණය වූ පණිවිඩවල අලුත් දෙයක් නැත. පෙර පණිවිඩවල තවත් තිබිය හැක.</string>
+    <string name="session_media_load_more_images">තවත් රූප පූරණය කරන්න</string>
+    <string name="session_media_looking_for_images">රූප සොයමින්…</string>
+    <string name="session_media_window_failed">රූප පූරණය කිරීමට නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
 </resources>

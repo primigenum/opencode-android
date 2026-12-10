@@ -304,4 +304,7 @@
     <string name="session_media_loading_earlier">མངོན་གསལ་འབད་དོ།</string>
     <string name="session_media_earlier_failed">ཧེ་མའི་འཕྲིན་དོན་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས། ཁྱོད་ཀྱི་མཐུད་ལམ་ཞིབ་དཔྱད་འབད་དེ་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
     <string name="session_media_earlier_nothing_new">ད་ལྟོ་མངོན་གསལ་འབད་ཡོད་པའི་འཕྲིན་དོན་ཚུ་ནང་གསརཔ་ག་ཅི་ཡང་མེད། ཧེ་མའི་ཚུ་ནང་མང་སུ་ཡོད་ཚུགས།</string>
+    <string name="session_media_load_more_images">པར་ཚུ་མངམ་མངོན་གསལ་འབད།</string>
+    <string name="session_media_looking_for_images">པར་ཚུ་འཚོལ་བཞིན་པ…</string>
+    <string name="session_media_window_failed">པར་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས། ཁྱོད་ཀྱི་མཐུད་ལམ་ཞིབ་དཔྱད་འབད་ཞིནམ་ལས་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
 </resources>

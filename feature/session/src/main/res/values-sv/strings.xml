@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Laddar…</string>
     <string name="session_media_earlier_failed">Kunde inte ladda tidigare meddelanden. Kontrollera anslutningen och försök igen.</string>
     <string name="session_media_earlier_nothing_new">Inget nytt bland de meddelanden som just laddades. Tidigare meddelanden kan innehålla mer.</string>
+    <string name="session_media_load_more_images">Ladda fler bilder</string>
+    <string name="session_media_looking_for_images">Söker efter bilder…</string>
+    <string name="session_media_window_failed">Kunde inte ladda bilderna. Kontrollera anslutningen och försök igen.</string>
 </resources>

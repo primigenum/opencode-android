@@ -304,4 +304,7 @@
     <string name="session_media_loading_earlier">読み込み中…</string>
     <string name="session_media_earlier_failed">以前のメッセージを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="session_media_earlier_nothing_new">読み込んだメッセージに新しい内容はありません。さらに以前のメッセージに続きがあるかもしれません。</string>
+    <string name="session_media_load_more_images">画像をさらに読み込む</string>
+    <string name="session_media_looking_for_images">画像を探しています…</string>
+    <string name="session_media_window_failed">画像を読み込めませんでした。接続を確認して、もう一度試してください。</string>
 </resources>

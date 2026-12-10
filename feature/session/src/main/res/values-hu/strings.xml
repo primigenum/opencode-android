@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Betöltés…</string>
     <string name="session_media_earlier_failed">Nem sikerült betölteni a korábbi üzeneteket. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="session_media_earlier_nothing_new">Az imént betöltött üzenetek között nincs semmi új. A korábbiakban lehet még több.</string>
+    <string name="session_media_load_more_images">További képek betöltése</string>
+    <string name="session_media_looking_for_images">Képek keresése…</string>
+    <string name="session_media_window_failed">Nem sikerült betölteni a képeket. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
 </resources>

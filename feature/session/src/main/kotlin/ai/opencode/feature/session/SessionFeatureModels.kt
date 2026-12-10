@@ -192,11 +192,25 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
     Action.ReportProblemTapped -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.ReportProblem)))
 
     Action.SessionMediaTapped -> {
-        if (state.session == null) {
+        val session = state.session
+        if (session == null) {
             Reduced(state)
         } else {
             haptics.play(Haptic.tap)
-            Reduced(state.copy(sessionMediaFilter = SessionMedia.Filter.media))
+            val opened = state.copy(sessionMediaFilter = SessionMedia.Filter.media)
+            if (session.revertMessageID != null) {
+                // An undone turn hides media: the tab falls back to the transcript, no scan.
+                Reduced(
+                    opened.copy(
+                        sessionMediaWindow = null,
+                        sessionMediaWindowLoading = false,
+                        sessionMediaWindowGeneration = state.sessionMediaWindowGeneration + 1,
+                    ),
+                    Effect.cancel(CancelID.SessionMediaScan),
+                )
+            } else {
+                openingSessionMedia(opened, date.now())
+            }
         }
     }
 
@@ -218,7 +232,16 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
         }
     }
 
-    Action.SessionMediaDismissed -> Reduced(state.copy(sessionMediaFilter = null, sessionMediaEarlier = null, sessionMediaNothingNew = false))
+    Action.SessionMediaDismissed -> Reduced(
+        state.copy(
+            sessionMediaFilter = null,
+            sessionMediaEarlier = null,
+            sessionMediaNothingNew = false,
+            sessionMediaWindowLoading = false,
+            sessionMediaWindowGeneration = state.sessionMediaWindowGeneration + 1,
+        ),
+        Effect.cancel(CancelID.SessionMediaScan),
+    )
 
     is Action.SessionMenu -> {
         val (next, hasSheet) = state.ensureSessionSheet()
@@ -320,6 +343,8 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
         newMessagesEarlierBaseline = null,
         newMessagesWatched = emptySet(),
         newMessagesFitThrough = null,
+        sessionMediaWindow = null,
+        sessionMediaWindowLoading = false,
     )
     next = cacheFamilyTranscript(next.itemsWithoutFailedSends, current.id, next)
     // A recording follows the screen, as across Home's switches: what was typed beside it stays in
@@ -426,6 +451,7 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
             Effect.cancel(CancelID.AutocompleteCommandWait),
             Effect.cancel(CancelID.Revert),
             Effect.cancel(CancelID.WindowReset),
+            Effect.cancel(CancelID.SessionMediaScan),
             // Clearing sessionSheet above cancels its auto-rename failure through ifLet teardown.
             endedCall,
             closesPage.effect,

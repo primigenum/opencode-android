@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Po ngarkohet…</string>
     <string name="session_media_earlier_failed">Mesazhet e mëparshme nuk u ngarkuan dot. Kontrollo lidhjen dhe provo sërish.</string>
     <string name="session_media_earlier_nothing_new">Asgjë e re te mesazhet që sapo u ngarkuan. Të mëparshmet mund të kenë më shumë.</string>
+    <string name="session_media_load_more_images">Ngarko më shumë imazhe</string>
+    <string name="session_media_looking_for_images">Po kërkohen imazhe…</string>
+    <string name="session_media_window_failed">Imazhet nuk u ngarkuan dot. Kontrollo lidhjen dhe provo sërish.</string>
 </resources>

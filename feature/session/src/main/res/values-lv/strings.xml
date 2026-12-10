@@ -324,4 +324,7 @@
     <string name="session_media_loading_earlier">Notiek ielāde…</string>
     <string name="session_media_earlier_failed">Neizdevās ielādēt iepriekšējās ziņas. Pārbaudi savienojumu un mēģini vēlreiz.</string>
     <string name="session_media_earlier_nothing_new">Tikko ielādētajās ziņās nekā jauna nav. Iepriekšējās var saturēt vairāk.</string>
+    <string name="session_media_load_more_images">Ielādēt vairāk attēlu</string>
+    <string name="session_media_looking_for_images">Meklē attēlus…</string>
+    <string name="session_media_window_failed">Neizdevās ielādēt attēlus. Pārbaudi savienojumu un mēģini vēlreiz.</string>
 </resources>

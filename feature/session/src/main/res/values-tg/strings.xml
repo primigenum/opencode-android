@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Бор карда мешавад…</string>
     <string name="session_media_earlier_failed">Паёмҳои қаблӣ бор нашуданд. Пайвастшавиро санҷед ва аз нав кӯшиш кунед.</string>
     <string name="session_media_earlier_nothing_new">Дар паёмҳои навбор чизи нав нест. Дар паёмҳои қаблӣ шояд бештар бошад.</string>
+    <string name="session_media_load_more_images">Тасвирҳои бештарро бор кунед</string>
+    <string name="session_media_looking_for_images">Ҷустуҷӯи тасвирҳо…</string>
+    <string name="session_media_window_failed">Тасвирҳо бор нашуданд. Пайвастшавиро санҷед ва аз нав кӯшиш кунед.</string>
 </resources>

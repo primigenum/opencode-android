@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Laden…</string>
     <string name="session_media_earlier_failed">Eerdere uitvoer laden mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="session_media_earlier_nothing_new">Niets nieuws in de zojuist geladen uitvoer. Eerdere uitvoer bevat mogelijk meer.</string>
+    <string name="session_media_load_more_images">Meer afbeeldingen laden</string>
+    <string name="session_media_looking_for_images">Afbeeldingen zoeken…</string>
+    <string name="session_media_window_failed">Kan afbeeldingen niet laden. Controleer je verbinding en probeer het opnieuw.</string>
 </resources>

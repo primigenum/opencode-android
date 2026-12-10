@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Laadimine…</string>
     <string name="session_media_earlier_failed">Varasemate sõnumite laadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="session_media_earlier_nothing_new">Äsja laaditud sõnumites pole siin midagi uut. Varasemates võib veel olla.</string>
+    <string name="session_media_load_more_images">Laadi rohkem pilte</string>
+    <string name="session_media_looking_for_images">Piltide otsimine…</string>
+    <string name="session_media_window_failed">Piltide laadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
 </resources>

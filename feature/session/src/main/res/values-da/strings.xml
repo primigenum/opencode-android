@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Indlæser…</string>
     <string name="session_media_earlier_failed">Kunne ikke indlæse tidligere beskeder. Tjek din forbindelse, og prøv igen.</string>
     <string name="session_media_earlier_nothing_new">Intet nyt her i de netop indlæste beskeder. Tidligere beskeder kan have mere.</string>
+    <string name="session_media_load_more_images">Indlæs flere billeder</string>
+    <string name="session_media_looking_for_images">Søger efter billeder…</string>
+    <string name="session_media_window_failed">Kunne ikke indlæse billeder. Tjek din forbindelse, og prøv igen.</string>
 </resources>

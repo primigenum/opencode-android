@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Ýüklenýär…</string>
     <string name="session_media_earlier_failed">Öňki habarlary ýükläp bolmady. Baglanyşygyňyzy barlap, täzeden synanyşyň.</string>
     <string name="session_media_earlier_nothing_new">Täze ýüklenen habarlarda bu ýerde täzelik ýok. Has öňkülerde has köp zat bolmagy mümkin.</string>
+    <string name="session_media_load_more_images">Has köp surat ýükläň</string>
+    <string name="session_media_looking_for_images">Suratlar gözlenýär…</string>
+    <string name="session_media_window_failed">Suratlary ýükläp bolmady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
 </resources>

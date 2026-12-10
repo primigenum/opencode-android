@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Ladataan…</string>
     <string name="session_media_earlier_failed">Aiempien viestien lataus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="session_media_earlier_nothing_new">Juuri ladatuissa viesteissä ei ole mitään uutta. Aiemmissa voi olla lisää.</string>
+    <string name="session_media_load_more_images">Lataa lisää kuvia</string>
+    <string name="session_media_looking_for_images">Etsitään kuvia…</string>
+    <string name="session_media_window_failed">Kuvia ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
 </resources>

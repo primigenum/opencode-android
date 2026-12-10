@@ -150,6 +150,29 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.ui.unit.lerp
 
+/** What the Media tab shows while its window is, or isn't, there. */
+internal enum class SessionMediaWindowMode {
+    /** The paged window's items. */
+    window,
+
+    /** No window yet and a scan is in flight: a spinner. */
+    loading,
+
+    /** An undone turn, or no window at all: the transcript's media. */
+    fallback,
+}
+
+/**
+ * [reverted] always falls back: an undone turn hides media, even from a window scanned before the
+ * revert arrived. Otherwise the window wins; a scan with no window yet shows its spinner.
+ */
+internal fun sessionMediaWindowMode(reverted: Boolean, hasWindow: Boolean, loading: Boolean): SessionMediaWindowMode = when {
+    reverted -> SessionMediaWindowMode.fallback
+    hasWindow -> SessionMediaWindowMode.window
+    loading -> SessionMediaWindowMode.loading
+    else -> SessionMediaWindowMode.fallback
+}
+
 /** What Session Media reads from the session while it's open. */
 @Immutable
 private data class SessionMediaModel(
@@ -162,7 +185,18 @@ private data class SessionMediaModel(
     val earlierFailed: Boolean,
     /** The last Load Earlier brought nothing for this tab. */
     val earlierNothingNew: Boolean,
+    /** The Media tab's paged window, newest first, with the cursors the next read starts from. */
+    val windowItems: List<SessionMediaRef> = emptyList(),
+    val windowPresent: Boolean = false,
+    val windowLoading: Boolean = false,
+    val windowFailed: Boolean = false,
+    val windowCanLoadMore: Boolean = false,
+    /** An undone turn: Media shows the transcript, never the window. */
+    val windowReverted: Boolean = false,
 ) {
+    val windowMode: SessionMediaWindowMode
+        get() = sessionMediaWindowMode(reverted = windowReverted, hasWindow = windowPresent, loading = windowLoading)
+
     companion object {
         fun from(state: State) = SessionMediaModel(
             items = state.sessionMediaItems,
@@ -172,6 +206,12 @@ private data class SessionMediaModel(
             isLoadingEarlier = state.isLoadingEarlier,
             earlierFailed = state.earlierHistoryError != null || state.earlierHistoryRetriesOnReconnect,
             earlierNothingNew = state.sessionMediaNothingNew,
+            windowItems = state.sessionMediaWindow?.items.orEmpty(),
+            windowPresent = state.sessionMediaWindow != null,
+            windowLoading = state.sessionMediaWindowLoading,
+            windowFailed = state.sessionMediaWindow?.failed == true,
+            windowCanLoadMore = state.sessionMediaWindow?.canLoadMore == true,
+            windowReverted = state.session?.revertMessageID != null,
         )
     }
 }
@@ -265,15 +305,34 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
         derivedStateOf { SessionMedia.collect(model.items, model.directory, now) { checks.shown(model.server, model.directory, it) } }
     }
     val directory = model.directory
+    // The Media tab's window, checked like the transcript's reply cards: a card shows once its
+    // file is found, with the resolved reference, and every unchecked one is watched meanwhile.
+    val windowItems = model.windowItems.toItems()
+    val windowShown = windowItems.mapNotNull { item ->
+        if (!item.needsCheck) return@mapNotNull item
+        val content = item.content as? SessionMedia.Content.File ?: return@mapNotNull item
+        val found = if (directory == null) content.reference else checks.shown(model.server, directory, content.reference) ?: return@mapNotNull null
+        item.copy(content = content.copy(reference = found))
+    }
     if (directory != null) {
-        val replyFiles = remember(model.items, directory) { SessionMedia.replyFiles(model.items).filter { AgentFileChecks.checks(it, directory) } }
+        val replyFiles = remember(model.items, windowItems, directory) {
+            (SessionMedia.replyFiles(model.items) + windowItems.filter { it.needsCheck }.mapNotNull { (it.content as? SessionMedia.Content.File)?.reference })
+                .filter { AgentFileChecks.checks(it, directory) }
+                .distinctBy { it.path }
+        }
         val generation = checks.generation(model.server, directory)
         DisposableEffect(replyFiles, model.server, directory, generation) {
             val release = checks.watch(model.server, directory, replyFiles)
             onDispose { release() }
         }
     }
-    val open = rememberSessionMediaOpener(store) { all }
+    val mediaShown = when (model.windowMode) {
+        SessionMediaWindowMode.window -> windowShown
+        SessionMediaWindowMode.loading -> emptyList()
+        SessionMediaWindowMode.fallback -> SessionMedia.filtered(all, SessionMedia.Filter.media)
+    }
+    // The viewer pages over what the tab shows: the window's own list when it is the one shown.
+    val open = rememberSessionMediaOpener(store) { mediaShown }
     val tabs = SessionMedia.Filter.entries
     val pager = rememberPagerState(initialPage = tabs.indexOf(filter)) { tabs.size }
     val scope = rememberCoroutineScope()
@@ -311,7 +370,11 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
         )
         SessionMediaFilters(
             pager = pager,
-            counts = tabs.associateWith { SessionMedia.filtered(all, it).size },
+            counts = mapOf(
+                SessionMedia.Filter.media to mediaShown.size,
+                SessionMedia.Filter.files to SessionMedia.filtered(all, SessionMedia.Filter.files).size,
+                SessionMedia.Filter.links to SessionMedia.filtered(all, SessionMedia.Filter.links).size,
+            ),
             onPick = pickTab,
             modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = TranscriptMetrics.readableColumnWidth),
         )
@@ -327,15 +390,19 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
             verticalAlignment = Alignment.Top,
         ) { page ->
             val pageFilter = tabs[page]
-            val shown = remember(all, pageFilter) { SessionMedia.filtered(all, pageFilter) }
+            val transcriptShown = remember(all, pageFilter) { SessionMedia.filtered(all, pageFilter) }
+            val shown = if (pageFilter == SessionMedia.Filter.media) mediaShown else transcriptShown
             BoxWithConstraints(Modifier.fillMaxSize().testTag("session-media-page-${pageFilter.id}")) {
                 val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                 val side = ((maxWidth - TranscriptMetrics.readableColumnWidth) / 2).coerceAtLeast(0.dp)
-                if (pageFilter == SessionMedia.Filter.media && shown.isNotEmpty()) {
+                val windowFooter: @Composable () -> Unit = { SessionMediaWindowFooter(store, model) }
+                if (pageFilter == SessionMedia.Filter.media && model.windowMode == SessionMediaWindowMode.loading) {
+                    SessionMediaWindowLoading(Modifier.fillMaxSize())
+                } else if (pageFilter == SessionMedia.Filter.media && shown.isNotEmpty()) {
                     // One list of months for both layouts: the same items in the same order.
                     val months = remember(shown, now) { SessionMedia.months(shown, now) }
                     when (layout) {
-                        SessionMedia.Layout.tiles -> SessionMediaGrid(months, model, previews, side, bottom, gridState, open, earlier = { SessionMediaEarlier(store, model) })
+                        SessionMedia.Layout.tiles -> SessionMediaGrid(months, model, previews, side, bottom, gridState, open, footer = windowFooter)
                         SessionMedia.Layout.list -> LazyColumn(
                             Modifier.fillMaxSize().testTag("session-media-media-list"),
                             state = mediaListState,
@@ -347,7 +414,8 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
                                     SessionMediaCard(item, model.server, model.directory, previews, onOpen = { open(item) })
                                 }
                             }
-                            if (model.hasEarlier) item(key = "earlier") { SessionMediaEarlier(store, model) }
+                            if (pageFilter == SessionMedia.Filter.media) item(key = "window-footer") { windowFooter() }
+                            else if (model.hasEarlier) item(key = "earlier") { SessionMediaEarlier(store, model) }
                         }
                     }
                 } else {
@@ -366,9 +434,83 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
                         items(shown, key = { it.id }) { item ->
                             SessionMediaCard(item, model.server, model.directory, previews, onOpen = { open(item) })
                         }
-                        if (model.hasEarlier) item(key = "earlier") { SessionMediaEarlier(store, model) }
+                        if (pageFilter == SessionMedia.Filter.media) item(key = "window-footer") { windowFooter() }
+                        else if (model.hasEarlier) item(key = "earlier") { SessionMediaEarlier(store, model) }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** No window yet and its first scan is in flight: a spinner where the Media list will be. */
+@Composable
+private fun SessionMediaWindowLoading(modifier: Modifier = Modifier) {
+    Column(
+        modifier.padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+    ) {
+        CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp, color = OpenCodeTheme.colors.secondaryText)
+        Text(
+            stringResource(R.string.session_media_looking_for_images),
+            style = OpenCodeTextStyles.footnote,
+            color = OpenCodeTheme.colors.secondaryText,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("session-media-window-loading"),
+        )
+    }
+}
+
+/**
+ * Media's window footer: a quiet note while a scan runs, "Load more images" when history remains,
+ * or the failure with a retry. The retry reopens Media (a load more is a no-op once the window
+ * failed). An undone turn shows nothing: the tab is the transcript's.
+ */
+@Composable
+private fun SessionMediaWindowFooter(store: StoreOf<State, Action>, model: SessionMediaModel) {
+    if (model.windowReverted || (!model.windowCanLoadMore && !model.windowFailed && !model.windowLoading)) return
+    val loading = model.windowLoading
+    val failed = model.windowFailed
+    val reducedMotion = rememberReduceMotion()
+    Column(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (loading || failed) {
+            Text(
+                stringResource(if (loading) R.string.session_media_looking_for_images else R.string.session_media_window_failed),
+                style = OpenCodeTextStyles.footnote,
+                color = if (failed && !loading) OpenCodeTheme.colors.destructive else OpenCodeTheme.colors.secondaryText,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("session-media-window-note"),
+            )
+        }
+        // With nothing older to read (or after a failure) only the note shows: a load more would do nothing.
+        if (model.windowCanLoadMore || model.windowFailed) {
+            // Busy, it keeps its label and width: a spinner takes the icon's place, and it takes no taps.
+            val loadingDescription = stringResource(R.string.session_media_loading_earlier)
+            OpenCodeSecondaryButton(
+                onClick = { store.send(if (failed) Action.SessionMediaTapped else Action.SessionMediaLoadMoreTapped) },
+                enabled = !loading,
+                modifier = Modifier
+                    .semantics { if (loading) stateDescription = loadingDescription }
+                    .testTag("session-media-load-more"),
+            ) {
+                Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
+                    if (loading && !reducedMotion) {
+                        CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = OpenCodeTheme.colors.secondaryText)
+                    } else {
+                        OpenCodeIcon(if (failed) "arrow.clockwise" else "photo.on.rectangle", contentDescription = null, size = 16.dp)
+                    }
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    if (failed) stringResource(CoreR.string.common_try_again) else stringResource(R.string.session_media_load_more_images),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                )
             }
         }
     }
@@ -428,7 +570,7 @@ private fun SessionMediaGrid(
     bottom: Dp,
     grid: LazyGridState,
     open: (SessionMedia.Item) -> Unit,
-    earlier: @Composable () -> Unit,
+    footer: @Composable () -> Unit,
 ) {
     // Image files are read as their tiles come on screen, as the transcript's previews are.
     val viewport = remember { SessionMediaImageViewport() }
@@ -461,7 +603,7 @@ private fun SessionMediaGrid(
                 SessionMediaTile(item, model.server, model.directory, previews, onOpen = { open(item) })
             }
         }
-        if (model.hasEarlier) item(key = "earlier", span = { GridItemSpan(maxLineSpan) }) { earlier() }
+        item(key = "window-footer", span = { GridItemSpan(maxLineSpan) }) { footer() }
     }
     }
 }

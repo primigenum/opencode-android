@@ -85,6 +85,8 @@ object SessionMedia {
         val row: Int = 0,
         /** When it was shared: its row's time, or the nearest earlier row's; null before any. */
         val date: Instant? = null,
+        /** A reply's file card, checked before it shows. */
+        val needsCheck: Boolean = false,
     ) {
         val isLink: Boolean get() = content is Content.Link
         val filter: Filter get() = filter(content)
