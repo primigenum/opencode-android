@@ -324,4 +324,7 @@
     <string name="session_media_loading_earlier">Carregando…</string>
     <string name="session_media_earlier_failed">Não foi possível carregar as mensagens anteriores. Verifique sua conexão e tente novamente.</string>
     <string name="session_media_earlier_nothing_new">Nada novo nas mensagens que acabaram de ser carregadas. As anteriores podem ter mais.</string>
+    <string name="session_media_load_more_images">Carregar mais imagens</string>
+    <string name="session_media_looking_for_images">Procurando imagens…</string>
+    <string name="session_media_window_failed">Não foi possível carregar as imagens. Verifique sua conexão e tente novamente.</string>
 </resources>

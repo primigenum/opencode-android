@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Се вчитува…</string>
     <string name="session_media_earlier_failed">Претходните пораки не се вчитаа. Провери ја врската и обиди се повторно.</string>
     <string name="session_media_earlier_nothing_new">Нема ништо ново во штотуку вчитаните пораки. Претходните може да имаат повеќе.</string>
+    <string name="session_media_load_more_images">Вчитај повеќе слики</string>
+    <string name="session_media_looking_for_images">Се бараат слики…</string>
+    <string name="session_media_window_failed">Сликите не се вчитаа. Провери ја врската и обиди се повторно.</string>
 </resources>

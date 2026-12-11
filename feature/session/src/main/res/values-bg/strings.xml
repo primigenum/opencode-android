@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Зареждане…</string>
     <string name="session_media_earlier_failed">По-ранните съобщения не можаха да бъдат заредени. Проверете връзката си и опитайте отново.</string>
     <string name="session_media_earlier_nothing_new">В току-що заредените съобщения няма нищо ново. По-ранните може да съдържат още.</string>
+    <string name="session_media_load_more_images">Заредете още изображения</string>
+    <string name="session_media_looking_for_images">Търсене на изображения…</string>
+    <string name="session_media_window_failed">Изображенията не можаха да се заредят. Проверете връзката си и опитайте отново.</string>
 </resources>

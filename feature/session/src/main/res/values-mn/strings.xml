@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Ачааж байна…</string>
     <string name="session_media_earlier_failed">Өмнөх мессежүүдийг ачаалж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="session_media_earlier_nothing_new">Дөнгөж ачаалсан мессежүүдэд шинэ зүйл алга. Үүнээс өмнөх мессежүүдэд байж магадгүй.</string>
+    <string name="session_media_load_more_images">Илүү олон зураг ачаалах</string>
+    <string name="session_media_looking_for_images">Зураг хайж байна…</string>
+    <string name="session_media_window_failed">Зургуудыг ачаалж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
 </resources>

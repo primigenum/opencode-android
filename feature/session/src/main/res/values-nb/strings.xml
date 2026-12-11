@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Laster…</string>
     <string name="session_media_earlier_failed">Kunne ikke laste inn tidligere meldinger. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="session_media_earlier_nothing_new">Ingenting nytt her i meldingene som nettopp ble lastet inn. Tidligere meldinger kan ha mer.</string>
+    <string name="session_media_load_more_images">Last inn flere bilder</string>
+    <string name="session_media_looking_for_images">Ser etter bilder…</string>
+    <string name="session_media_window_failed">Kunne ikke laste inn bilder. Sjekk tilkoblingen og prøv igjen.</string>
 </resources>

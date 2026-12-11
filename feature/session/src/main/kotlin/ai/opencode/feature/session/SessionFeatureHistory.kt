@@ -13,6 +13,7 @@ import ai.opencode.feature.session.SessionFeature.State.EarlierHistory
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
@@ -80,6 +81,10 @@ internal fun SessionFeature.reduceHistory(
 
     Action.SessionMediaLoadEarlierTapped -> sessionMediaLoadEarlier(state)
 
+    Action.SessionMediaLoadMoreTapped -> sessionMediaLoadMore(state)
+
+    is Action.SessionMediaWindowResponse -> sessionMediaWindowResponse(state, action)
+
     is Action.EarlierHistoryResponse -> followSessionMediaEarlier(earlierHistoryResponse(state, action))
 
     is Action.TranscriptResponse -> transcriptResponse(state, action)
@@ -139,6 +144,107 @@ private fun SessionFeature.followSessionMediaEarlier(reduced: Reduced<SessionFea
     val next = loadEarlierHistory(s.copy(visibleLimit = maxOf(s.visibleLimit, s.items.size), sessionMediaEarlier = search.copy(pagesLeft = search.pagesLeft - 1)))
     if (!next.state.isLoadingEarlier) return done(true)
     return Reduced(next.state, Effect.merge(reduced.effect, next.effect))
+}
+
+/**
+ * Opens Media from a cached window when the session did not change since it was saved and it is
+ * whole; otherwise scans history from the newest page, cutting the overlap at the cached window's
+ * newest message.
+ */
+internal fun SessionFeature.openingSessionMedia(state: SessionFeature.State, now: Instant): Reduced<SessionFeature.State, Action> {
+    val session = state.session ?: return Reduced(state)
+    val key = "${state.server.persistenceID}|${session.id}"
+    val cached = state.sessionMediaWindows.value.matching(key, now.toEpochMilli())
+    val nothingNew = cached != null && session.updatedAt.toEpochMilli() <= cached.updatedAtMillis &&
+        (cached.items.size >= SessionMediaWindows.maximumItems || cached.exhausted)
+    if (nothingNew) {
+        // Opening it is a use: LRU order and expiry count from here.
+        val touched = cached.copy(lastAccessedMillis = now.toEpochMilli())
+        state.sessionMediaWindows.update { it.setting(touched, key, touched.lastAccessedMillis) }
+        AppLog.app.debug { "Session Media: window from cache (${touched.items.size} items, exhausted ${touched.exhausted})" }
+        return Reduced(
+            state.copy(
+                sessionMediaWindow = SessionMediaScan(items = touched.items, snapshot = touched, canLoadMore = !touched.exhausted, failed = false),
+                sessionMediaWindowLoading = false,
+            ),
+        )
+    }
+    AppLog.app.debug { "Session Media: scanning (cached ${cached?.items?.size ?: 0}, updated ${session.updatedAt})" }
+    return scanningSessionMedia(state, cached, now)
+}
+
+/** The window scan's effect: one retry from the newest page, then its response. */
+private fun SessionFeature.scanningSessionMedia(
+    state: SessionFeature.State,
+    previous: SessionMediaSnapshot?,
+    now: Instant,
+): Reduced<SessionFeature.State, Action> {
+    val session = state.session ?: return Reduced(state)
+    val generation = state.sessionMediaWindowGeneration + 1
+    val server = state.server
+    val historyPage = openCodeClient.historyPage
+    val directory = session.directory
+    val updatedAt = session.updatedAt.toEpochMilli()
+    return Reduced(
+        state.copy(sessionMediaWindowGeneration = generation, sessionMediaWindowLoading = true),
+        Effect.run<Action> { send ->
+            val history = SessionMediaHistory(historyPage, directory)
+            var scan = history.refresh(server, session.id, previous, updatedAtMillis = updatedAt, now = now)
+            // A cached cursor may have aged out: retry once from the newest page.
+            if (scan.failed) scan = history.refresh(server, session.id, previous, updatedAtMillis = updatedAt, now = now)
+            if (!currentCoroutineContext().isActive) return@run
+            send(Action.SessionMediaWindowResponse(session.id, generation, scan, hadPrevious = previous != null))
+        }.cancellable(CancelID.SessionMediaScan, cancelInFlight = true),
+    )
+}
+
+private fun SessionFeature.sessionMediaLoadMore(state: SessionFeature.State): Reduced<SessionFeature.State, Action> {
+    val session = state.session
+    val window = state.sessionMediaWindow
+    if (state.sessionMediaFilter != SessionMedia.Filter.media || session == null || window == null ||
+        state.sessionMediaWindowLoading || !window.canLoadMore || session.revertMessageID != null
+    ) {
+        return Reduced(state)
+    }
+    val generation = state.sessionMediaWindowGeneration + 1
+    val server = state.server
+    val historyPage = openCodeClient.historyPage
+    val directory = session.directory
+    val updatedAt = session.updatedAt.toEpochMilli()
+    val now = date.now()
+    return Reduced(
+        state.copy(sessionMediaWindowGeneration = generation, sessionMediaWindowLoading = true),
+        Effect.run<Action> { send ->
+            val history = SessionMediaHistory(historyPage, directory)
+            var scan = history.loadMore(server, session.id, window.snapshot, window.items, now)
+            if (scan.failed) {
+                // Rebuild from the newest page once; a second failure keeps what was shown.
+                val rebuilt = history.refresh(server, session.id, window.snapshot, updatedAtMillis = updatedAt, now = now)
+                if (!rebuilt.failed) scan = rebuilt
+            }
+            if (!currentCoroutineContext().isActive) return@run
+            send(Action.SessionMediaWindowResponse(session.id, generation, scan, hadPrevious = true))
+        }.cancellable(CancelID.SessionMediaScan, cancelInFlight = true),
+    )
+}
+
+private fun SessionFeature.sessionMediaWindowResponse(
+    state: SessionFeature.State,
+    action: Action.SessionMediaWindowResponse,
+): Reduced<SessionFeature.State, Action> {
+    val session = state.session
+    if (session == null || session.id != action.sessionID || state.sessionMediaWindowGeneration != action.generation) {
+        return Reduced(state)
+    }
+    val scan = action.scan
+    // A failed scan over an older window keeps its items but moves its anchor: saving it would
+    // hide media until the anchor ages out.
+    if (!scan.failed || !action.hadPrevious) {
+        val key = "${state.server.persistenceID}|${session.id}"
+        val now = date.now().toEpochMilli()
+        state.sessionMediaWindows.update { it.setting(scan.snapshot, key, now) }
+    }
+    return Reduced(state.copy(sessionMediaWindow = scan, sessionMediaWindowLoading = false))
 }
 
 private fun earlierPhase(state: SessionFeature.State): String = when (state.earlierHistory) {

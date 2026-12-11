@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">लोड गर्दै…</string>
     <string name="session_media_earlier_failed">अघिल्ला सन्देशहरू लोड गर्न सकिएन। आफ्नो जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="session_media_earlier_nothing_new">भर्खरै लोड भएका सन्देशहरूमा यहाँ केही नयाँ छैन। अघिल्ला सन्देशहरूमा थप हुन सक्छ।</string>
+    <string name="session_media_load_more_images">थप छविहरू लोड गर्नुहोस्</string>
+    <string name="session_media_looking_for_images">छविहरू खोज्दै…</string>
+    <string name="session_media_window_failed">छविहरू लोड गर्न सकिएन। आफ्नो जडान जाँच्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
 </resources>

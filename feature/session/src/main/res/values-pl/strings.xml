@@ -334,4 +334,7 @@
     <string name="session_media_loading_earlier">Ładowanie…</string>
     <string name="session_media_earlier_failed">Nie udało się wczytać wcześniejszych wiadomości. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="session_media_earlier_nothing_new">W właśnie wczytanych wiadomościach nie ma nic nowego. Wcześniejsze mogą zawierać więcej.</string>
+    <string name="session_media_load_more_images">Załaduj więcej obrazów</string>
+    <string name="session_media_looking_for_images">Szukanie obrazów…</string>
+    <string name="session_media_window_failed">Nie udało się wczytać obrazów. Sprawdź połączenie i spróbuj ponownie.</string>
 </resources>

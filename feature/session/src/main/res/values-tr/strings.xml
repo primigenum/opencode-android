@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Yükleniyor…</string>
     <string name="session_media_earlier_failed">Önceki mesajlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="session_media_earlier_nothing_new">Yeni yüklenen mesajlarda yeni bir şey yok. Daha eskilerde olabilir.</string>
+    <string name="session_media_load_more_images">Daha fazla görsel yükle</string>
+    <string name="session_media_looking_for_images">Görseller aranıyor…</string>
+    <string name="session_media_window_failed">Görseller yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
 </resources>

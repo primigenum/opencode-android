@@ -334,4 +334,7 @@
     <string name="session_media_loading_earlier">Įkeliama…</string>
     <string name="session_media_earlier_failed">Nepavyko įkelti ankstesnių žinučių. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="session_media_earlier_nothing_new">Ką tik įkeltose žinutėse nieko naujo. Ankstesnėse gali būti daugiau.</string>
+    <string name="session_media_load_more_images">Įkelti daugiau vaizdų</string>
+    <string name="session_media_looking_for_images">Ieškoma vaizdų…</string>
+    <string name="session_media_window_failed">Nepavyko įkelti vaizdų. Patikrinkite ryšį ir bandykite dar kartą.</string>
 </resources>

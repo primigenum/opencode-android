@@ -324,4 +324,7 @@
     <string name="session_media_loading_earlier">Se încarcă…</string>
     <string name="session_media_earlier_failed">Mesajele anterioare nu s-au putut încărca. Verifică conexiunea și încearcă din nou.</string>
     <string name="session_media_earlier_nothing_new">Nimic nou în mesajele tocmai încărcate. Cele anterioare ar putea avea mai mult.</string>
+    <string name="session_media_load_more_images">Încarcă mai multe imagini</string>
+    <string name="session_media_looking_for_images">Se caută imagini…</string>
+    <string name="session_media_window_failed">Imaginile nu s-au putut încărca. Verifică conexiunea și încearcă din nou.</string>
 </resources>

@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Hleður…</string>
     <string name="session_media_earlier_failed">Ekki tókst að hlaða eldri skilaboðum. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="session_media_earlier_nothing_new">Ekkert nýtt hér í skilaboðunum sem voru að hlaðast. Eldri skilaboð gætu haft meira.</string>
+    <string name="session_media_load_more_images">Hlaða fleiri myndum</string>
+    <string name="session_media_looking_for_images">Leita að myndum…</string>
+    <string name="session_media_window_failed">Ekki tókst að hlaða myndum. Athugaðu tenginguna þína og reyndu aftur.</string>
 </resources>

@@ -316,4 +316,7 @@
     <string name="session_media_loading_earlier">Loading…</string>
     <string name="session_media_earlier_failed">Couldn’t load earlier messages. Check your connection and try again.</string>
     <string name="session_media_earlier_nothing_new">Nothing new here in the messages just loaded. Earlier ones may have more.</string>
+    <string name="session_media_load_more_images">Load more images</string>
+    <string name="session_media_looking_for_images">Looking for images…</string>
+    <string name="session_media_window_failed">Couldn’t load images. Check your connection and try again.</string>
 </resources>

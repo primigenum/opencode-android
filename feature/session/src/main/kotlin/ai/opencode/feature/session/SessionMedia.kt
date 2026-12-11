@@ -85,6 +85,8 @@ object SessionMedia {
         val row: Int = 0,
         /** When it was shared: its row's time, or the nearest earlier row's; null before any. */
         val date: Instant? = null,
+        /** A reply's file card, checked before it shows. */
+        val needsCheck: Boolean = false,
     ) {
         val isLink: Boolean get() = content is Content.Link
         val filter: Filter get() = filter(content)
@@ -263,12 +265,12 @@ object SessionMedia {
     }
 
     /**
-     * The viewer's gallery for a Media card: every media item, in the session's order (oldest
-     * first, as a transcript gallery pages), opening on [opening]. Pages carry the card's zoom ID.
+     * The viewer's gallery for a Media card: every media item, in the Media tab's order (newest
+     * first), opening on [opening]. Pages carry the card's zoom ID.
      */
     fun gallery(items: List<Item>, opening: Item, server: OpenCodeServer, directory: String?): TranscriptImagePreview? {
         if (opening.filter != Filter.media) return null
-        val pages = filtered(items, Filter.media).sortedBy { it.row }.mapNotNull { page(it, directory) }.distinctBy { it.id }
+        val pages = filtered(items, Filter.media).mapNotNull { page(it, directory) }.distinctBy { it.id }
         val id = zoomSourceID(opening)
         if (pages.none { it.id == id }) return null
         return TranscriptImagePreview(id, pages, server)

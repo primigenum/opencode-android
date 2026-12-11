@@ -331,6 +331,14 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionSheet: SessionSheetFeature.State? = null,
         /** Session Media's page over the session, on its filter; null while it's closed. */
         val sessionMediaFilter: SessionMedia.Filter? = null,
+        /** The Media tab's window: what it shows (newest first, cursors kept), the persistible 25 and its flags. */
+        val sessionMediaWindow: SessionMediaScan? = null,
+        /** A window scan is in flight. */
+        val sessionMediaWindowLoading: Boolean = false,
+        /** Bumped per scan: a response of a superseded or cancelled scan is dropped. */
+        val sessionMediaWindowGeneration: Int = 0,
+        /** Media windows per session, kept across launches. */
+        val sessionMediaWindows: Shared<SessionMediaWindows> = shared(SharedKeys.sessionMediaWindows),
         /** Media as tiles or a list; kept while the screen lives, across the viewer, tabs and reopening. */
         val sessionMediaLayout: SessionMedia.Layout = SessionMedia.Layout.tiles,
         /** Session Media's Load Earlier while it pages for its tab; null otherwise. */
@@ -795,6 +803,16 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class SessionMediaFilterPicked(val filter: SessionMedia.Filter) : Action
         /** Session Media's Load Earlier Messages: always an older page, never just the transcript's window. */
         data object SessionMediaLoadEarlierTapped : Action
+        /** Media's "Load more images": widens the window past what it shows. */
+        data object SessionMediaLoadMoreTapped : Action
+        /** A window scan's outcome; older generations are dropped. */
+        data class SessionMediaWindowResponse(
+            val sessionID: String,
+            val generation: Int,
+            val scan: SessionMediaScan,
+            /** A window was already shown or cached: a failed scan must not be saved over it. */
+            val hadPrevious: Boolean,
+        ) : Action
         /** Media's Tiles / List switch. */
         data class SessionMediaLayoutPicked(val layout: SessionMedia.Layout) : Action
         data object SessionMediaDismissed : Action
@@ -972,6 +990,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object Freshness : CancelID
         data object Watchdog : CancelID
         data object EarlierHistory : CancelID
+        data object SessionMediaScan : CancelID
         data object FamilyRefresh : CancelID
         data object Shells : CancelID
         data object Jobs : CancelID

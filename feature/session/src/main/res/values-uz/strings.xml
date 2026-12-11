@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Yuklanmoqda…</string>
     <string name="session_media_earlier_failed">Oldingi xabarlarni yuklab bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
     <string name="session_media_earlier_nothing_new">Hozir yuklangan xabarlarda yangilik yo‘q. Oldingilarida bo‘lishi mumkin.</string>
+    <string name="session_media_load_more_images">Ko‘proq rasm yuklash</string>
+    <string name="session_media_looking_for_images">Rasmlar qidirilmoqda…</string>
+    <string name="session_media_window_failed">Rasmlarni yuklab bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
 </resources>

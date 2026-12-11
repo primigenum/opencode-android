@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">लोड हो रहा है…</string>
     <string name="session_media_earlier_failed">पहले के संदेश लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="session_media_earlier_nothing_new">अभी लोड हुए संदेशों में कुछ नया नहीं है। पहले के संदेशों में और कुछ हो सकता है।</string>
+    <string name="session_media_load_more_images">और छवियाँ लोड करें</string>
+    <string name="session_media_looking_for_images">छवियाँ खोजी जा रही हैं…</string>
+    <string name="session_media_window_failed">छवियाँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
 </resources>

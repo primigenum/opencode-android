@@ -1,5 +1,7 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyValues
@@ -35,6 +37,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodePendingInput
@@ -1030,6 +1033,44 @@ class SessionFeatureTestsLoading {
     }
 
     private val page = SessionFeature.AuthoritativeRefresh.Scope.Page
+
+    @Test
+    fun openingMediaOnAFreshWindowReadsNoHistory() = sessionTest { h ->
+        val session = testSession(id = "ses_media", updatedAt = date(100))
+        val key = "${testServer.persistenceID}|${session.id}"
+        val refs = (1..25).map { index ->
+            SessionMediaRef(
+                "media:seed-$index",
+                SessionMedia.Origin.user,
+                image = OpenCodeImageAttachment("seed-$index", mediaHash = "seed-$index#".padEnd(64, '0')),
+            )
+        }
+        val snapshot = SessionMediaSnapshot(items = refs, updatedAtMillis = 200_000)
+        h.state {
+            shared(SharedKeys.sessionMediaWindows).set(
+                SessionMediaWindows()
+                    .setting(snapshot, key, 0)
+                    .setting(SessionMediaSnapshot(), "server-b|ses_other", 0),
+            )
+        }
+        val reads = LockIsolated(0)
+        val store = h.store(h.state { State.session(server = testServer, session = session) }) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                historyPage = { _, _, _ ->
+                    reads.increment()
+                    OpenCodeTranscriptPage(emptyList(), null)
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.SessionMediaTapped)
+        assertEquals(0, reads.value)
+        assertEquals(25, store.state.sessionMediaWindow?.items?.size)
+        assertEquals(true, store.state.sessionMediaWindow?.canLoadMore)
+        // Opening it is a use: the window moves to the end of the LRU order.
+        assertEquals(listOf("server-b|ses_other", key), h.state { shared(SharedKeys.sessionMediaWindows).value.order })
+        store.finish()
+    }
 
     private fun optimisticSend(state: State, sessionID: String, text: String): State {
         val id = "msg_00000000000100000000000000"

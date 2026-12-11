@@ -324,4 +324,7 @@
     <string name="session_media_loading_earlier">Carregant…</string>
     <string name="session_media_earlier_failed">No s\'han pogut carregar els missatges anteriors. Comprova la connexió i torna-ho a provar.</string>
     <string name="session_media_earlier_nothing_new">Als missatges que s\'acaben de carregar no hi ha res de nou. Els anteriors potser en tenen més.</string>
+    <string name="session_media_load_more_images">Carrega més imatges</string>
+    <string name="session_media_looking_for_images">S\'estan buscant imatges…</string>
+    <string name="session_media_window_failed">No s\'han pogut carregar les imatges. Comprova la connexió i torna-ho a provar.</string>
 </resources>

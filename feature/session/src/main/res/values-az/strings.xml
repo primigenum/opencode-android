@@ -314,4 +314,7 @@
     <string name="session_media_loading_earlier">Yüklənir…</string>
     <string name="session_media_earlier_failed">Əvvəlki mesajları yükləmək mümkün olmadı. Əlaqənizi yoxlayın və yenidən cəhd edin.</string>
     <string name="session_media_earlier_nothing_new">İndicə yüklənən mesajlarda yeni heç nə yoxdur. Əvvəlkilərdə daha çox ola bilər.</string>
+    <string name="session_media_load_more_images">Daha çox şəkil yüklə</string>
+    <string name="session_media_looking_for_images">Şəkillər axtarılır…</string>
+    <string name="session_media_window_failed">Şəkilləri yükləmək mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
 </resources>

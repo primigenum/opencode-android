@@ -334,4 +334,7 @@
     <string name="session_media_loading_earlier">Загрузка…</string>
     <string name="session_media_earlier_failed">Не удалось загрузить предыдущий вывод. Проверьте подключение и попробуйте снова.</string>
     <string name="session_media_earlier_nothing_new">В только что загруженном выводе ничего нового. Возможно, что-то есть в более раннем.</string>
+    <string name="session_media_load_more_images">Загрузить ещё изображения</string>
+    <string name="session_media_looking_for_images">Поиск изображений…</string>
+    <string name="session_media_window_failed">Не удалось загрузить изображения. Проверьте подключение и попробуйте снова.</string>
 </resources>

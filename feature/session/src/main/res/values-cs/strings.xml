@@ -334,4 +334,7 @@
     <string name="session_media_loading_earlier">Načítání…</string>
     <string name="session_media_earlier_failed">Starší zprávy se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="session_media_earlier_nothing_new">Mezi právě načtenými zprávami není nic nového. Starší zprávy mohou obsahovat více.</string>
+    <string name="session_media_load_more_images">Načíst další obrázky</string>
+    <string name="session_media_looking_for_images">Hledání obrázků…</string>
+    <string name="session_media_window_failed">Obrázky se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
 </resources>

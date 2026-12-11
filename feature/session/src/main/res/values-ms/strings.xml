@@ -304,4 +304,7 @@
     <string name="session_media_loading_earlier">Memuatkan…</string>
     <string name="session_media_earlier_failed">Tidak dapat memuatkan mesej terdahulu. Semak sambungan anda dan cuba lagi.</string>
     <string name="session_media_earlier_nothing_new">Tiada yang baharu dalam mesej yang baru dimuatkan. Mesej terdahulu mungkin ada lebih banyak.</string>
+    <string name="session_media_load_more_images">Muatkan lebih banyak imej</string>
+    <string name="session_media_looking_for_images">Mencari imej…</string>
+    <string name="session_media_window_failed">Tidak dapat memuatkan imej. Semak sambungan anda dan cuba lagi.</string>
 </resources>

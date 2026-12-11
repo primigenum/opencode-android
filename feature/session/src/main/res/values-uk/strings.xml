@@ -334,4 +334,7 @@
     <string name="session_media_loading_earlier">Завантаження…</string>
     <string name="session_media_earlier_failed">Не вдалося завантажити попередні повідомлення. Перевірте підключення й спробуйте ще раз.</string>
     <string name="session_media_earlier_nothing_new">У щойно завантажених повідомленнях нічого нового. Можливо, у попередніх є більше.</string>
+    <string name="session_media_load_more_images">Завантажити більше зображень</string>
+    <string name="session_media_looking_for_images">Пошук зображень…</string>
+    <string name="session_media_window_failed">Не вдалося завантажити зображення. Перевірте підключення та спробуйте ще раз.</string>
 </resources>

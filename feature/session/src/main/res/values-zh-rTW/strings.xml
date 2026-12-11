@@ -304,4 +304,7 @@
     <string name="session_media_loading_earlier">載入中…</string>
     <string name="session_media_earlier_failed">無法載入較早的訊息。請檢查連線後再試一次。</string>
     <string name="session_media_earlier_nothing_new">剛載入的訊息中沒有新內容，更早的訊息可能還有。</string>
+    <string name="session_media_load_more_images">載入更多圖片</string>
+    <string name="session_media_looking_for_images">正在尋找圖片…</string>
+    <string name="session_media_window_failed">無法載入圖片。請檢查連線並再試一次。</string>
 </resources>

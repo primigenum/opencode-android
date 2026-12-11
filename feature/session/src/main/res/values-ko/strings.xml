@@ -304,4 +304,7 @@
     <string name="session_media_loading_earlier">로딩 중…</string>
     <string name="session_media_earlier_failed">이전 메시지를 불러올 수 없어요. 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="session_media_earlier_nothing_new">방금 불러온 메시지에는 새로운 내용이 없어요. 더 이전 메시지에는 있을 수 있어요.</string>
+    <string name="session_media_load_more_images">이미지 더 불러오기</string>
+    <string name="session_media_looking_for_images">이미지 찾는 중…</string>
+    <string name="session_media_window_failed">이미지를 불러올 수 없어요. 연결을 확인하고 다시 시도해 주세요.</string>
 </resources>
