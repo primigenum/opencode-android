@@ -99,6 +99,14 @@ internal fun isValidUpdateApk(
 internal fun shouldAutoUpdateInstalledCode(installedCode: Long): Boolean = installedCode >= 100_000L
 
 /**
+ * The Update row's badge: the release version only when it is newer than the installed build.
+ * The row is the trigger to check, so an equal version would read as an offer to update to what
+ * already runs.
+ */
+internal fun updateBadge(release: AppUpdateRelease?, installedCode: Long): String? =
+    release?.takeIf { it.isNewerThan(installedCode) }?.version
+
+/**
  * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
  * `cacheDir/updates/`, and installs it through a `PackageInstaller` session.
  * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
@@ -333,6 +341,10 @@ class AppUpdateController(
     var state by mutableStateOf<AppUpdateState>(AppUpdateState.Idle)
         private set
 
+    /** The last fetched release; kept after a dismiss so the row's badge survives closing the dialog. */
+    var latest by mutableStateOf<AppUpdateRelease?>(null)
+        private set
+
     private var job: Job? = null
     private var pendingConfirmationIntent: Intent? = null
 
@@ -347,6 +359,7 @@ class AppUpdateController(
             val installed = AppVersion.current.build.toLongOrNull() ?: 0L
             state = try {
                 val release = client.latestRelease()
+                latest = release
                 if (release == null || !release.isNewerThan(installed)) AppUpdateState.UpToDate
                 else AppUpdateState.Available(release)
             } catch (cancelled: CancellationException) {
@@ -388,7 +401,7 @@ class AppUpdateController(
                 return@launch
             }
             val release = try {
-                client.latestRelease()
+                client.latestRelease().also { latest = it }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {

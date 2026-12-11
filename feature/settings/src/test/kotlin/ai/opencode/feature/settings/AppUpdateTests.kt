@@ -89,6 +89,20 @@ class AppUpdateTests {
         assertFalse(isValidUpdateApk(null, 103_001L, expectedPackage, 103_001L))
     }
 
+    @Test fun theBadgeIsHiddenWhenTheReleaseIsTheInstalledBuild() {
+        val release = AppUpdateRelease("v0.3.7", "0.3.7", 103_007L, "", "")
+        assertNull(updateBadge(release, 103_007L))
+    }
+
+    @Test fun theBadgeNamesTheReleaseNewerThanTheInstalledBuild() {
+        val release = AppUpdateRelease("v0.3.7", "0.3.7", 103_007L, "", "")
+        assertEquals("0.3.7", updateBadge(release, 1L))
+    }
+
+    @Test fun theBadgeIsHiddenWithoutARelease() {
+        assertNull(updateBadge(null, 1L))
+    }
+
     @Test fun onlyStampedBuildsAutoUpdate() {
         assertFalse(shouldAutoUpdateInstalledCode(0L))
         assertFalse(shouldAutoUpdateInstalledCode(1L))

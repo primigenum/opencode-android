@@ -340,7 +340,7 @@ private fun SettingsRootPage(store: SettingsStore) {
                     title = stringResource(R.string.settings_update_title),
                     symbol = "arrow.down.circle.fill",
                     tint = SettingsTint.Green,
-                    badge = AppVersion.current.version,
+                    badge = updateBadge(update.latest, AppVersion.current.build.toLongOrNull() ?: 0L),
                     onClick = { update.check() },
                 )
             }
