@@ -563,6 +563,45 @@ class ServerLinkTests {
         listener.cancel()
     }
 
+    @Test fun aChangeUnderTheVPNIsAReroute() {
+        val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied
+        val unsatisfied = NetworkPathMonitor.Snapshot.Status.Unsatisfied
+        val wifi = NetworkPathMonitor.Snapshot.Interface(type = "wifi", name = "wlan0")
+        val cellular = NetworkPathMonitor.Snapshot.Interface(type = "cellular", name = "rmnet0")
+        val tunnel = NetworkPathMonitor.Snapshot.Interface(type = "other", name = "tun0")
+        val interfaces = listOf(wifi, tunnel)
+        val onWifi = NetworkPathMonitor.Snapshot(satisfied, interfaces, underlying = listOf(wifi))
+        val onCellular = NetworkPathMonitor.Snapshot(satisfied, interfaces, underlying = listOf(cellular))
+        assertTrue("The transport under the VPN changed", onCellular.isReroute(onWifi))
+        assertFalse(onCellular.isReroute(onCellular))
+        val down = NetworkPathMonitor.Snapshot(unsatisfied, emptyList(), underlying = listOf(cellular))
+        assertFalse("Offline has nothing to route", down.isReroute(onWifi))
+        assertTrue("Back up, with the underlying network", onCellular.isReroute(down))
+    }
+
+    @Test fun aChangeUnderTheVPNIsOneDebouncedReroute() = runBlocking {
+        val path = Channel<NetworkPathMonitor.Snapshot>(Channel.UNLIMITED)
+        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds)
+        val count = AtomicInteger(0)
+        val listener = launch(Dispatchers.Default) { reroutes.collect { count.incrementAndGet() } }
+        val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied
+        val wifi = NetworkPathMonitor.Snapshot.Interface(type = "wifi", name = "wlan0")
+        val cellular = NetworkPathMonitor.Snapshot.Interface(type = "cellular", name = "rmnet0")
+        val tunnel = NetworkPathMonitor.Snapshot.Interface(type = "other", name = "tun0")
+        val base = NetworkPathMonitor.Snapshot(satisfied, listOf(wifi, tunnel), underlying = listOf(wifi))
+        path.send(base)
+        // The default callback and the underlying one land in the same burst: one signal.
+        path.send(base.copy(underlying = listOf(cellular)))
+        delay(300)
+        assertEquals(1, count.get())
+        // A second real change after it settles is another.
+        path.send(base.copy(underlying = listOf(wifi)))
+        delay(300)
+        assertEquals(2, count.get())
+        path.close()
+        listener.cancel()
+    }
+
     // Event stream watchdog
 
     @Test fun aStreamThatNeverOpensExpiresAtItsConnectDeadline() = runTest {
