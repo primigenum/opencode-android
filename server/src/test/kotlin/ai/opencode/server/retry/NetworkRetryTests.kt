@@ -515,22 +515,22 @@ class RetryPolicyTests {
         assertTrue(waits.drop(1).all { it == RetryBackoff.Decision.Retry(2.seconds) })
         backoff.reset()
         assertEquals(RetryBackoff.Decision.Retry(1.seconds), backoff.decide(transient, elapsed = Duration.ZERO, offline = false, unit = 1.0))
-        assertEquals(RetryBackoff.Decision.WaitForNetwork(null), backoff.decide(transient, elapsed = Duration.ZERO, offline = true, unit = 1.0))
+        assertEquals(RetryBackoff.Decision.WaitForNetwork(60.seconds), backoff.decide(transient, elapsed = Duration.ZERO, offline = true, unit = 1.0))
         backoff.reset()
         assertEquals(RetryBackoff.Decision.Retry(500.milliseconds), backoff.decide(transient, elapsed = Duration.ZERO, offline = false, unit = 0.0))
         assertEquals(RetryBackoff.Decision.Retry(1.seconds), backoff.decide(transient, elapsed = 15.seconds, offline = false, unit = 0.0))
     }
 
-    /** Fast for a handoff's worth of time, then doubling to five minutes, so a host that stays away isn't sent a packet every couple of seconds. */
+    /** Fast for a handoff's worth of time, then doubling to one minute, so a host that stays away isn't sent a packet every couple of seconds. */
     @Test
-    fun streamBackoffSlowsAfterFifteenSecondsToFiveMinutesAndAConnectionResetsIt() = runTest {
+    fun streamBackoffSlowsAfterFifteenSecondsToOneMinuteAndAConnectionResetsIt() = runTest {
         val clock = TestClock()
         val schedule = RetrySchedule(RetryPolicy.stream, clock, RetryEnvironment.online(1.0))
         assertEquals(RetryPause.Kind.Sleep(1.seconds), schedule.next(transient)?.kind)
         clock.advance(15.seconds)
         assertEquals(RetryPause.Kind.Sleep(2.seconds), schedule.next(transient)?.kind)
         clock.advance(1.seconds)
-        for (seconds in listOf(4, 8, 16, 32, 64, 128, 256, 300, 300)) {
+        for (seconds in listOf(4, 8, 16, 32, 60, 60)) {
             assertEquals(RetryPause.Kind.Sleep(seconds.seconds), schedule.next(transient)?.kind)
             clock.advance(seconds.seconds)
         }
@@ -538,6 +538,25 @@ class RetryPolicyTests {
         assertEquals(RetryPause.Kind.Sleep(1.seconds), schedule.next(transient)?.kind)
         clock.advance(15.seconds)
         assertEquals(RetryPause.Kind.Sleep(2.seconds), schedule.next(transient)?.kind)
+    }
+
+    /** A network wait that never hears back gives up at its limit instead of parking the loop. */
+    @Test
+    fun aNetworkWaitStopsAtItsLimit() = runTest {
+        val clock = ScriptedClock()
+        val environment = RetryEnvironment(random = { 0.5 }, isOffline = { true }, networkAvailable = { awaitCancellation() })
+        assertFalse(RetryPause(RetryPause.Kind.Network(60.seconds), clock, environment).run())
+        assertEquals(listOf(60.seconds), clock.sleeps)
+    }
+
+    /** A reroute makes the path usable: the wait ends at once, not at the limit. */
+    @Test
+    fun aRerouteEndsTheNetworkWaitBeforeItsLimit() = runTest {
+        // The sleep outlasts the clock, so only the reroute can end the wait.
+        val clock = ScriptedClock(holdsSleepsLongerThan = 59.seconds)
+        val environment = RetryEnvironment(random = { 0.5 }, isOffline = { true }, networkAvailable = {})
+        assertTrue(RetryPause(RetryPause.Kind.Network(60.seconds), clock, environment).run())
+        assertEquals(emptyList<Duration>(), clock.sleeps)
     }
 
     @Test
