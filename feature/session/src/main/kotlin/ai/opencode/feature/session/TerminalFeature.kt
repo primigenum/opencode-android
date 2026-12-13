@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
+import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
@@ -20,6 +21,7 @@ import ai.opencode.server.model.OpenCodePtyCreateInput
 import ai.opencode.server.model.OpenCodePtyEvent
 import ai.opencode.server.model.OpenCodePtySession
 import ai.opencode.server.model.OpenCodePtyStatus
+import kotlinx.coroutines.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
@@ -46,6 +48,8 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
         val cursors: Map<String, Long> = emptyMap(),
         /** The command bar's text, not yet sent. */
         val input: String = "",
+        /** A send waiting for the socket: it goes out once the stream connects. */
+        val sendOnConnect: Boolean = false,
         val isLoading: Boolean = true,
         val isConnecting: Boolean = false,
         val isConnected: Boolean = false,
@@ -78,6 +82,8 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
         data object ReconnectTapped : Action
         data class InputChanged(val text: String) : Action
         data object SendInputTapped : Action
+        /** The socket's answer to one frame: [accepted] false keeps the text and shows the failure. */
+        data class InputDelivery(val sentText: String, val accepted: Boolean) : Action
         data class QuickKeyTapped(val sequence: String) : Action
         data class ResizeRequested(val rows: Int, val cols: Int) : Action
         data class ResizeFinished(val result: Result<OpenCodePty>) : Action
@@ -118,7 +124,7 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
             session = null
             sessionPtyID = null
             Reduced(
-                state.copy(isConnecting = false, isConnected = false),
+                state.copy(isConnecting = false, isConnected = false, sendOnConnect = false),
                 Effect.cancel(listOf(CancelID.Load, CancelID.Stream, CancelID.CopiedFeedback)),
             )
         }
@@ -159,7 +165,15 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
             if (!isCurrent(state, action.ptyID, action.generation)) {
                 Reduced(state)
             } else {
-                Reduced(state.copy(isConnecting = false, isConnected = true, error = null))
+                AppLog.stream.notice { "connected pty=${action.ptyID} generation=${action.generation}" }
+                val next = state.copy(isConnecting = false, isConnected = true, error = null)
+                val active = activeSession(next)
+                if (next.sendOnConnect && active != null) {
+                    val text = next.input + "\n"
+                    Reduced(next, Effect.run<Action> { send -> send(Action.InputDelivery(text, deliver(active, action.ptyID, text))) })
+                } else {
+                    Reduced(next)
+                }
             }
         }
 
@@ -194,7 +208,7 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
                     session = null
                     sessionPtyID = null
                 }
-                Reduced(state.copy(isConnecting = false, isConnected = false))
+                Reduced(state.copy(isConnecting = false, isConnected = false, sendOnConnect = false))
             }
         }
 
@@ -210,6 +224,7 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
                     state.copy(
                         isConnecting = false,
                         isConnected = false,
+                        sendOnConnect = false,
                         error = localized(R.string.session_shell_refresh_failed),
                     ),
                 )
@@ -249,18 +264,52 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
 
         Action.SendInputTapped -> {
             val active = activeSession(state)
-            if (active == null) {
-                Reduced(state)
+            val selected = state.selectedPtyID
+            when {
+                state.sendOnConnect -> Reduced(state)
+                active != null -> {
+                    val text = state.input + "\n"
+                    Reduced(
+                        state,
+                        Effect.run<Action> { send ->
+                            send(Action.InputDelivery(text, deliver(active, selected.orEmpty(), text)))
+                        },
+                    )
+                }
+                selected != null -> open(state.copy(sendOnConnect = true), selected)
+                else -> Reduced(state)
+            }
+        }
+
+        is Action.InputDelivery -> {
+            AppLog.stream.notice { "delivery accepted=${action.accepted} length=${action.sentText.length}" }
+            if (action.accepted) {
+                Reduced(
+                    state.copy(
+                        input = if (state.input + "\n" == action.sentText) "" else state.input,
+                        sendOnConnect = false,
+                    ),
+                )
             } else {
-                val text = state.input + "\n"
-                Reduced(state.copy(input = ""), Effect.run { active.send(text) })
+                session = null
+                sessionPtyID = null
+                Reduced(
+                    state.copy(
+                        sendOnConnect = false,
+                        isConnecting = false,
+                        isConnected = false,
+                        error = localized(R.string.session_shell_refresh_failed),
+                    ),
+                )
             }
         }
 
         is Action.QuickKeyTapped -> {
             val active = activeSession(state)
             if (active == null) {
-                Reduced(state)
+                val selected = state.selectedPtyID
+                AppLog.stream.notice { "quick key dropped pty=${selected ?: "none"} length=${action.sequence.length}" }
+                if (selected == null) Reduced(state) else open(state, selected)
             } else {
                 dependency(HapticsClient).play(Haptic.selection)
                 Reduced(state, Effect.run { active.send(action.sequence) })
@@ -380,6 +429,7 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
             buffer(ptyID, seed = state.outputs[ptyID])
         }
         val generation = ++this.generation
+        AppLog.stream.notice { "open pty=$ptyID cursor=${cursor ?: "none"} generation=$generation resumes=$resumes" }
         val client = dependency(OpenCodeClient)
         val (server, directory) = state.server to state.directory
         val next = state.copy(
@@ -413,8 +463,14 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
                     OpenCodePtyEvent.Connected -> send(Action.StreamConnected(ptyID, generation))
                     is OpenCodePtyEvent.Output -> send(Action.OutputReceived(ptyID, generation, event.text))
                     is OpenCodePtyEvent.Cursor -> send(Action.CursorReceived(ptyID, generation, event.cursor))
-                    is OpenCodePtyEvent.Closed -> send(Action.StreamClosed(ptyID, generation))
-                    is OpenCodePtyEvent.Failed -> send(Action.StreamFailed(ptyID, generation))
+                    is OpenCodePtyEvent.Closed -> {
+                        AppLog.stream.notice { "closed pty=$ptyID code=${event.code} generation=$generation" }
+                        send(Action.StreamClosed(ptyID, generation))
+                    }
+                    is OpenCodePtyEvent.Failed -> {
+                        AppLog.stream.error { "failed pty=$ptyID generation=$generation" }
+                        send(Action.StreamFailed(ptyID, generation))
+                    }
                 }
             }
         } finally {
@@ -427,6 +483,19 @@ class TerminalFeature : Reducer<TerminalFeature.State, TerminalFeature.Action> {
         val selected = state.selectedPtyID ?: return null
         if (sessionPtyID != selected) return null
         return session
+    }
+
+    /** Sends one frame and reports whether the socket took it; a throw is a rejection, not a loss. */
+    private suspend fun deliver(session: OpenCodePtySession, ptyID: String, text: String): Boolean {
+        AppLog.stream.notice { "send pty=$ptyID length=${text.length}" }
+        return try {
+            session.send(text)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Throwable) {
+            AppLog.stream.error { "send failed pty=$ptyID: ${error.javaClass.simpleName}" }
+            false
+        }
     }
 
     private fun isCurrent(state: State, ptyID: String, generation: Int): Boolean =

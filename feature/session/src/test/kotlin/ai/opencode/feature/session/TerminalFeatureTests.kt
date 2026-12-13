@@ -44,11 +44,19 @@ private fun pty(
 /** What a connected PTY carries: the events it emits, what it was sent, and whether it was closed. */
 private class PtyStream {
     val events = MutableSharedFlow<OpenCodePtyEvent>(replay = 32, extraBufferCapacity = 32)
+
+    /** Every frame handed to [OpenCodePtySession.send], accepted or not. */
     val sent = LockIsolated(listOf<String>())
     val closed = LockIsolated(false)
+
+    /** Whether the socket accepts a frame; a dead socket answers false. */
+    val accepts = LockIsolated(true)
     val session = OpenCodePtySession(
         events = events,
-        send = { text -> sent.update { it + text }; true },
+        send = { text ->
+            sent.update { it + text }
+            accepts.value
+        },
         close = { closed.setValue(true) },
     )
 }
@@ -105,6 +113,17 @@ private fun Harness.terminal(
     dependencies: DependencyValues.Builder.() -> Unit = {},
 ): TestStore<TerminalFeature.State, TerminalFeature.Action> =
     store(state, { TerminalFeature() }, dependencies)
+
+/** Runs the task and waits for the first connection to report connected. */
+private suspend fun TestStore<TerminalFeature.State, TerminalFeature.Action>.openTerminal(server: PtyServer): PtyStream {
+    send(TerminalFeature.Action.Task)
+    receive(TerminalFeature.Action.PtysLoaded::class)
+    settle()
+    val stream = server.streams.value.single()
+    stream.events.tryEmit(OpenCodePtyEvent.Connected)
+    receive(TerminalFeature.Action.StreamConnected::class)
+    return stream
+}
 
 /** The reducer that lists, connects, renders, drives and closes a folder's PTYs. */
 class TerminalFeatureTests {
@@ -187,9 +206,11 @@ class TerminalFeatureTests {
         store.receive(TerminalFeature.Action.StreamConnected::class)
 
         store.send(TerminalFeature.Action.InputChanged("ls -la")) { it.copy(input = "ls -la") }
-        store.send(TerminalFeature.Action.SendInputTapped) { it.copy(input = "") }
+        store.send(TerminalFeature.Action.SendInputTapped)
         settle()
+        store.skipReceivedActions()
         assertEquals(listOf("ls -la\n"), stream.sent.value)
+        assertEquals("", store.state.input)
 
         store.send(TerminalFeature.Action.QuickKeyTapped("\u0003"))
         settle()
@@ -353,6 +374,133 @@ class TerminalFeatureTests {
         store.send(TerminalFeature.Action.TaskEnded) { it.copy(isConnecting = false, isConnected = false) }
         settle()
         assertTrue(stream.closed.value)
+        store.finish()
+    }
+
+    @Test fun aSendAfterTheStreamClosedReconnectsAndSendsOnceTheSocketIsBack() = sessionTest { h ->
+        val server = PtyServer(listed = listOf(pty("pty_1")))
+        val store = h.terminal { this[OpenCodeClient] = server.install(this[OpenCodeClient]) }
+        store.exhaustive = false
+        val first = store.openTerminal(server)
+        first.events.tryEmit(OpenCodePtyEvent.Cursor(42))
+        store.receive(TerminalFeature.Action.CursorReceived::class)
+        first.events.tryEmit(OpenCodePtyEvent.Closed(1000, "done"))
+        store.receive(TerminalFeature.Action.StreamClosed::class)
+        assertFalse(store.state.isConnected)
+
+        store.send(TerminalFeature.Action.InputChanged("ls"))
+        store.send(TerminalFeature.Action.SendInputTapped)
+        settle()
+
+        assertEquals(listOf("pty_1" to null, "pty_1" to 42L), server.connects.value)
+        val second = server.streams.value[1]
+        second.events.tryEmit(OpenCodePtyEvent.Connected)
+        store.receive(TerminalFeature.Action.StreamConnected::class)
+        settle()
+        store.skipReceivedActions()
+
+        assertEquals(listOf("ls\n"), second.sent.value)
+        assertEquals("", store.state.input)
+        store.finish()
+    }
+
+    @Test fun aRejectedFrameKeepsTheTextAndSurfacesTheFailure() = sessionTest { h ->
+        val server = PtyServer(listed = listOf(pty("pty_1")))
+        val store = h.terminal { this[OpenCodeClient] = server.install(this[OpenCodeClient]) }
+        store.exhaustive = false
+        val stream = store.openTerminal(server)
+        stream.accepts.setValue(false)
+
+        store.send(TerminalFeature.Action.InputChanged("ls"))
+        store.send(TerminalFeature.Action.SendInputTapped)
+        settle()
+        store.skipReceivedActions()
+
+        assertEquals("ls", store.state.input)
+        assertNotNull(store.state.error)
+        assertEquals(listOf("ls\n"), stream.sent.value)
+        assertEquals(1, server.connects.value.size)
+        store.finish()
+    }
+
+    @Test fun aSecondTapWhileTheSocketComesBackSendsOneFrame() = sessionTest { h ->
+        val server = PtyServer(listed = listOf(pty("pty_1")))
+        val store = h.terminal { this[OpenCodeClient] = server.install(this[OpenCodeClient]) }
+        store.exhaustive = false
+        val first = store.openTerminal(server)
+        first.events.tryEmit(OpenCodePtyEvent.Cursor(7))
+        store.receive(TerminalFeature.Action.CursorReceived::class)
+        first.events.tryEmit(OpenCodePtyEvent.Closed(1001, "gone"))
+        store.receive(TerminalFeature.Action.StreamClosed::class)
+
+        store.send(TerminalFeature.Action.InputChanged("ls"))
+        store.send(TerminalFeature.Action.SendInputTapped)
+        store.send(TerminalFeature.Action.SendInputTapped)
+        settle()
+
+        assertEquals(listOf("pty_1" to null, "pty_1" to 7L), server.connects.value)
+        val second = server.streams.value[1]
+        second.events.tryEmit(OpenCodePtyEvent.Connected)
+        store.receive(TerminalFeature.Action.StreamConnected::class)
+        settle()
+        store.skipReceivedActions()
+
+        assertEquals(listOf("ls\n"), second.sent.value)
+        store.finish()
+    }
+
+    @Test fun twoSendsReachThePtyInOrder() = sessionTest { h ->
+        val server = PtyServer(listed = listOf(pty("pty_1")))
+        val store = h.terminal { this[OpenCodeClient] = server.install(this[OpenCodeClient]) }
+        store.exhaustive = false
+        val stream = store.openTerminal(server)
+
+        store.send(TerminalFeature.Action.InputChanged("a"))
+        store.send(TerminalFeature.Action.SendInputTapped)
+        settle()
+        store.skipReceivedActions()
+        store.send(TerminalFeature.Action.InputChanged("b"))
+        store.send(TerminalFeature.Action.SendInputTapped)
+        settle()
+        store.skipReceivedActions()
+
+        assertEquals(listOf("a\n", "b\n"), stream.sent.value)
+        assertEquals("", store.state.input)
+        store.finish()
+    }
+
+    @Test fun aSendAfterTheStreamFailedRetriesOnTheNextTap() = sessionTest { h ->
+        val server = PtyServer(listed = listOf(pty("pty_1")))
+        val store = h.terminal { this[OpenCodeClient] = server.install(this[OpenCodeClient]) }
+        store.exhaustive = false
+        val first = store.openTerminal(server)
+        first.events.tryEmit(OpenCodePtyEvent.Cursor(42))
+        store.receive(TerminalFeature.Action.CursorReceived::class)
+        first.events.tryEmit(OpenCodePtyEvent.Closed(1002, "gone"))
+        store.receive(TerminalFeature.Action.StreamClosed::class)
+
+        store.send(TerminalFeature.Action.InputChanged("ls"))
+        store.send(TerminalFeature.Action.SendInputTapped)
+        settle()
+        assertEquals(listOf("pty_1" to null, "pty_1" to 42L), server.connects.value)
+        val second = server.streams.value[1]
+        second.events.tryEmit(OpenCodePtyEvent.Failed("boom"))
+        store.receive(TerminalFeature.Action.StreamFailed::class)
+        assertFalse(store.state.sendOnConnect)
+        assertFalse(store.state.isConnected)
+
+        store.send(TerminalFeature.Action.SendInputTapped)
+        settle()
+        assertEquals(listOf("pty_1" to null, "pty_1" to 42L, "pty_1" to 42L), server.connects.value)
+        assertEquals(3, server.streams.value.size)
+
+        server.streams.value[2].events.tryEmit(OpenCodePtyEvent.Connected)
+        store.receive(TerminalFeature.Action.StreamConnected::class)
+        settle()
+        store.skipReceivedActions()
+
+        assertEquals(listOf("ls\n"), server.streams.value[2].sent.value)
+        assertEquals("", store.state.input)
         store.finish()
     }
 
