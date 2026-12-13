@@ -23,6 +23,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -713,5 +715,63 @@ class ServerLinkTests {
         reader.cancel()
         assertTrue(done.get())
         assertEquals(TransportFailure.TimedOut, outcome.get()?.transport)
+    }
+
+    // Probe retry
+
+    /** One address, two transient failures: the third attempt connects. */
+    @Test fun aProbeRetriesATransientFailureOrTwo() = runTest {
+        val calls = AtomicInteger(0)
+        val store = ServerLinkStore(health = {
+            if (calls.incrementAndGet() < 3) throw OpenCodeClientError.unreachable(TransportFailure.TimedOut)
+        })
+        val server = OpenCodeServer(url = lan, username = "opencode", password = "1790000000.token")
+        withDependenciesSuspending({ this[Clock] = ImmediateClock() }) {
+            NetworkRetry.policy.withValue(RetryPolicy.request) {
+                NetworkRetry.environment.withValue(RetryEnvironment.online(unit = 0.0)) {
+                    assertEquals(lan, store.probe(server).url)
+                }
+            }
+        }
+        assertEquals(3, calls.get())
+    }
+
+    @Test fun aProbeGivesUpAfterItsAttempts() = runTest {
+        val calls = AtomicInteger(0)
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            throw OpenCodeClientError.unreachable(TransportFailure.TimedOut)
+        })
+        val server = OpenCodeServer(url = lan, username = "opencode", password = "1790000000.token")
+        withDependenciesSuspending({ this[Clock] = ImmediateClock() }) {
+            NetworkRetry.policy.withValue(RetryPolicy.request) {
+                NetworkRetry.environment.withValue(RetryEnvironment.online(unit = 0.0)) {
+                    val error = runCatching { store.probe(server) }.exceptionOrNull()
+                    assertTrue("A probe failure stays an OpenCodeClientError", error is OpenCodeClientError)
+                }
+            }
+        }
+        assertEquals(5, calls.get())
+    }
+
+    @Test fun aCancelledProbeDoesNotRetry() = runTest {
+        val calls = AtomicInteger(0)
+        val started = Channel<Unit>(Channel.UNLIMITED)
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            started.trySend(Unit)
+            awaitCancellation()
+        })
+        val server = OpenCodeServer(url = lan, username = "opencode", password = "1790000000.token")
+        withDependenciesSuspending({ this[Clock] = ImmediateClock() }) {
+            NetworkRetry.policy.withValue(RetryPolicy.request) {
+                NetworkRetry.environment.withValue(RetryEnvironment.online(unit = 0.0)) {
+                    val task = launch { runCatching { store.probe(server) } }
+                    started.receive()
+                    task.cancelAndJoin()
+                }
+            }
+        }
+        assertEquals(1, calls.get())
     }
 }
