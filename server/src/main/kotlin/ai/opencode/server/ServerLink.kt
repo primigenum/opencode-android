@@ -9,6 +9,7 @@ import ai.opencode.server.live.requestHealth
 import ai.opencode.server.retry.AppPhase
 import ai.opencode.server.retry.AppPhases
 import ai.opencode.server.retry.NetworkRetry
+import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
 import java.util.UUID
 import kotlin.math.roundToInt
@@ -293,37 +294,39 @@ class ServerLinkStore(
         }
         if (!racing && known) return resolve(server)
         return try {
-            probe(server)
+            // Already inside LiveTransport's retry: an inner window would nest.
+            probe(server, RetryPolicy.once)
         } catch (_: OpenCodeClientError) {
             resolve(server)
         }
     }
 
-    suspend fun probe(server: OpenCodeServer): OpenCodeServer {
-        val key = server.persistenceID
-        val credentials = Credentials(server.password, server.headers)
-        // The race outlives the caller that started it, as other callers share it; it keeps the
-        // caller's dependencies and retry scope.
-        val scope = CoroutineScope(currentCoroutineContext().minusKey(Job) + SupervisorJob())
-        val result = synchronized(lock) {
-            val running = races[key]
-            if (running != null && running.credentials == credentials) {
-                running.result
-            } else {
-                val id = UUID.randomUUID()
-                val task = scope.async {
-                    val (outcome, _) = race(server, health)
-                    val winner = outcome.map { it.url }
-                    settle(key, id, winner)
-                    winner
+    suspend fun probe(server: OpenCodeServer, retry: RetryPolicy? = null): OpenCodeServer =
+        NetworkRetry.run(retry, idempotency = RequestIdempotency.Idempotent, label = "GET /api/health (probe)") {
+            val key = server.persistenceID
+            val credentials = Credentials(server.password, server.headers)
+            // The race outlives the caller that started it, as other callers share it; it keeps the
+            // caller's dependencies and retry scope.
+            val scope = CoroutineScope(currentCoroutineContext().minusKey(Job) + SupervisorJob())
+            val result = synchronized(lock) {
+                val running = races[key]
+                if (running != null && running.credentials == credentials) {
+                    running.result
+                } else {
+                    val id = UUID.randomUUID()
+                    val task = scope.async {
+                        val (outcome, _) = race(server, health)
+                        val winner = outcome.map { it.url }
+                        settle(key, id, winner)
+                        winner
+                    }
+                    races[key] = Race(id, credentials, task)
+                    task
                 }
-                races[key] = Race(id, credentials, task)
-                task
             }
+            val winner = result.await().getOrThrow()
+            server.at(winner)
         }
-        val winner = result.await().getOrThrow()
-        return server.at(winner)
-    }
 
     fun adopt(server: OpenCodeServer) {
         synchronized(lock) {

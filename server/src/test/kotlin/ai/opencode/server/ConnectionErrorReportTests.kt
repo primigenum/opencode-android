@@ -16,6 +16,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.io.IOException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
@@ -142,5 +143,40 @@ class ConnectionErrorReportTests {
             assertFalse(privateValue, detail.logSummary.contains(privateValue))
             assertFalse(privateValue, logDescription(urlFailure).contains(privateValue))
         }
+    }
+
+    // Tailnet DNS failures
+
+    @Test
+    fun aTailnetHostThatFailsToResolveIsTheTailscaleDNSBug() {
+        assertTrue(UnknownHostException("studio.tail53af1a.ts.net").isTailnetDnsFailure("studio.tail53af1a.ts.net"))
+    }
+
+    @Test
+    fun theHostIsComparedTrimmedAndCaseInsensitive() {
+        assertTrue(UnknownHostException("studio").isTailnetDnsFailure("  STUDIO.TS.NET.  "))
+    }
+
+    @Test
+    fun onlyTheTailnetSuffixCounts() {
+        val error = UnknownHostException("studio")
+        assertFalse(error.isTailnetDnsFailure("studio.local"))
+        assertFalse(error.isTailnetDnsFailure("studio.ts.net.evil.com"))
+    }
+
+    @Test
+    fun aTimeoutIsNotADnsFailure() {
+        assertFalse(SocketTimeoutException("timeout").isTailnetDnsFailure("studio.tail53af1a.ts.net"))
+    }
+
+    @Test
+    fun aNestedCauseCountsAndACycleEnds() {
+        val unknown = UnknownHostException("studio.tail53af1a.ts.net")
+        assertTrue(IOException("wrapping", unknown).isTailnetDnsFailure("studio.tail53af1a.ts.net"))
+        // A chain that points back at itself terminates instead of looping.
+        val cyclic = object : IOException("cyclic") {
+            override val cause: Throwable get() = this
+        }
+        assertFalse(cyclic.isTailnetDnsFailure("studio.tail53af1a.ts.net"))
     }
 }

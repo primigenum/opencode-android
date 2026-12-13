@@ -215,3 +215,23 @@ data class ConnectionFailureDetail(
         }
     }
 }
+
+/**
+ * Whether this failure is the Tailscale DNS bug on a tailnet host: after a transport swap (Wi-Fi
+ * to cellular) MagicDNS can serve a stale answer, or its netstack is dead. Walks the cause chain
+ * with a hop limit, since a wrapped exception can point back at itself.
+ */
+internal fun Throwable.isTailnetDnsFailure(host: String): Boolean {
+    val normalized = host.trim().trimEnd('.').lowercase()
+    if (!normalized.endsWith(".ts.net")) return false
+    var current: Throwable? = this
+    var hops = 0
+    while (current != null && hops < MAX_CAUSE_HOPS) {
+        if (current is UnknownHostException) return true
+        current = current.cause
+        hops++
+    }
+    return false
+}
+
+private const val MAX_CAUSE_HOPS = 16

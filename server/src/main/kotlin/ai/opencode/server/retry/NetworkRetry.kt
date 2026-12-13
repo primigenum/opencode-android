@@ -120,6 +120,11 @@ data class RetryPolicy(
     val longestRetryAfter: Duration = 30.seconds,
     /** While the phone has no network path, wait for one (within the window). */
     val waitsForNetwork: Boolean = true,
+    /**
+     * The longest wait for a network path while offline, whatever the window says. Null: the
+     * rest of [retryWindow], or no limit when there is no window.
+     */
+    val networkWaitLimit: Duration? = null,
     /** Keep retries responsive briefly, then resume exponential backoff. */
     val fastWindow: Duration? = null,
     val fastMaxDelay: Duration = 2.seconds,
@@ -156,10 +161,19 @@ data class RetryPolicy(
 
         /**
          * The event stream doubles as the recovery probe. Waits stay within 2 s for the first 15 s
-         * (a tunnel or Wi-Fi handoff), then double to five minutes: some VPN clients stall the
-         * whole tunnel while packets to a dead peer queue.
+         * (a tunnel or Wi-Fi handoff), then double to one minute: some VPN clients stall the whole
+         * tunnel while packets to a dead peer queue, and a packet a minute is enough to notice
+         * recovery without parking the loop for five. The network wait is capped too, in case the
+         * path callback keeps saying offline after the tunnel is back.
          */
-        val stream = RetryPolicy(maxAttempts = null, baseDelay = 1.seconds, maxDelay = 300.seconds, retryWindow = null, fastWindow = 15.seconds)
+        val stream = RetryPolicy(
+            maxAttempts = null,
+            baseDelay = 1.seconds,
+            maxDelay = 60.seconds,
+            retryWindow = null,
+            fastWindow = 15.seconds,
+            networkWaitLimit = 60.seconds,
+        )
 
         /** Local consumers falling behind need time, not another address. */
         val streamOverflow = RetryPolicy(maxAttempts = null, baseDelay = 1.seconds, maxDelay = 15.seconds, retryWindow = null, waitsForNetwork = false)
@@ -223,7 +237,7 @@ class RetryBackoff(val policy: RetryPolicy) {
         if (verdict !is RetryVerdict.Transient) return Decision.GiveUp
         val remaining = policy.retryWindow?.let { it - elapsed }
         if (remaining != null && remaining <= Duration.ZERO) return Decision.GiveUp
-        if (offline && policy.waitsForNetwork) return Decision.WaitForNetwork(remaining)
+        if (offline && policy.waitsForNetwork) return Decision.WaitForNetwork(policy.networkWaitLimit ?: remaining)
         failures += 1
         policy.maxAttempts?.let { if (failures >= it) return Decision.GiveUp }
         var delay: Duration

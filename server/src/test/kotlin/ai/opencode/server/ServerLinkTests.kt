@@ -23,6 +23,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -561,6 +563,45 @@ class ServerLinkTests {
         listener.cancel()
     }
 
+    @Test fun aChangeUnderTheVPNIsAReroute() {
+        val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied
+        val unsatisfied = NetworkPathMonitor.Snapshot.Status.Unsatisfied
+        val wifi = NetworkPathMonitor.Snapshot.Interface(type = "wifi", name = "wlan0")
+        val cellular = NetworkPathMonitor.Snapshot.Interface(type = "cellular", name = "rmnet0")
+        val tunnel = NetworkPathMonitor.Snapshot.Interface(type = "other", name = "tun0")
+        val interfaces = listOf(wifi, tunnel)
+        val onWifi = NetworkPathMonitor.Snapshot(satisfied, interfaces, underlying = listOf(wifi))
+        val onCellular = NetworkPathMonitor.Snapshot(satisfied, interfaces, underlying = listOf(cellular))
+        assertTrue("The transport under the VPN changed", onCellular.isReroute(onWifi))
+        assertFalse(onCellular.isReroute(onCellular))
+        val down = NetworkPathMonitor.Snapshot(unsatisfied, emptyList(), underlying = listOf(cellular))
+        assertFalse("Offline has nothing to route", down.isReroute(onWifi))
+        assertTrue("Back up, with the underlying network", onCellular.isReroute(down))
+    }
+
+    @Test fun aChangeUnderTheVPNIsOneDebouncedReroute() = runBlocking {
+        val path = Channel<NetworkPathMonitor.Snapshot>(Channel.UNLIMITED)
+        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds)
+        val count = AtomicInteger(0)
+        val listener = launch(Dispatchers.Default) { reroutes.collect { count.incrementAndGet() } }
+        val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied
+        val wifi = NetworkPathMonitor.Snapshot.Interface(type = "wifi", name = "wlan0")
+        val cellular = NetworkPathMonitor.Snapshot.Interface(type = "cellular", name = "rmnet0")
+        val tunnel = NetworkPathMonitor.Snapshot.Interface(type = "other", name = "tun0")
+        val base = NetworkPathMonitor.Snapshot(satisfied, listOf(wifi, tunnel), underlying = listOf(wifi))
+        path.send(base)
+        // The default callback and the underlying one land in the same burst: one signal.
+        path.send(base.copy(underlying = listOf(cellular)))
+        delay(300)
+        assertEquals(1, count.get())
+        // A second real change after it settles is another.
+        path.send(base.copy(underlying = listOf(wifi)))
+        delay(300)
+        assertEquals(2, count.get())
+        path.close()
+        listener.cancel()
+    }
+
     // Event stream watchdog
 
     @Test fun aStreamThatNeverOpensExpiresAtItsConnectDeadline() = runTest {
@@ -713,5 +754,63 @@ class ServerLinkTests {
         reader.cancel()
         assertTrue(done.get())
         assertEquals(TransportFailure.TimedOut, outcome.get()?.transport)
+    }
+
+    // Probe retry
+
+    /** One address, two transient failures: the third attempt connects. */
+    @Test fun aProbeRetriesATransientFailureOrTwo() = runTest {
+        val calls = AtomicInteger(0)
+        val store = ServerLinkStore(health = {
+            if (calls.incrementAndGet() < 3) throw OpenCodeClientError.unreachable(TransportFailure.TimedOut)
+        })
+        val server = OpenCodeServer(url = lan, username = "opencode", password = "1790000000.token")
+        withDependenciesSuspending({ this[Clock] = ImmediateClock() }) {
+            NetworkRetry.policy.withValue(RetryPolicy.request) {
+                NetworkRetry.environment.withValue(RetryEnvironment.online(unit = 0.0)) {
+                    assertEquals(lan, store.probe(server).url)
+                }
+            }
+        }
+        assertEquals(3, calls.get())
+    }
+
+    @Test fun aProbeGivesUpAfterItsAttempts() = runTest {
+        val calls = AtomicInteger(0)
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            throw OpenCodeClientError.unreachable(TransportFailure.TimedOut)
+        })
+        val server = OpenCodeServer(url = lan, username = "opencode", password = "1790000000.token")
+        withDependenciesSuspending({ this[Clock] = ImmediateClock() }) {
+            NetworkRetry.policy.withValue(RetryPolicy.request) {
+                NetworkRetry.environment.withValue(RetryEnvironment.online(unit = 0.0)) {
+                    val error = runCatching { store.probe(server) }.exceptionOrNull()
+                    assertTrue("A probe failure stays an OpenCodeClientError", error is OpenCodeClientError)
+                }
+            }
+        }
+        assertEquals(5, calls.get())
+    }
+
+    @Test fun aCancelledProbeDoesNotRetry() = runTest {
+        val calls = AtomicInteger(0)
+        val started = Channel<Unit>(Channel.UNLIMITED)
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            started.trySend(Unit)
+            awaitCancellation()
+        })
+        val server = OpenCodeServer(url = lan, username = "opencode", password = "1790000000.token")
+        withDependenciesSuspending({ this[Clock] = ImmediateClock() }) {
+            NetworkRetry.policy.withValue(RetryPolicy.request) {
+                NetworkRetry.environment.withValue(RetryEnvironment.online(unit = 0.0)) {
+                    val task = launch { runCatching { store.probe(server) } }
+                    started.receive()
+                    task.cancelAndJoin()
+                }
+            }
+        }
+        assertEquals(1, calls.get())
     }
 }

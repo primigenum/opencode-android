@@ -23,6 +23,7 @@ import ai.opencode.server.OpenCodeTransport
 import ai.opencode.server.R
 import ai.opencode.server.SelfViewReceipts
 import ai.opencode.server.ServerLinkClient
+import ai.opencode.server.isTailnetDnsFailure
 import ai.opencode.core.log.AppLog
 import ai.opencode.server.retry.TransportFailure
 import kotlinx.coroutines.CoroutineScope
@@ -184,6 +185,13 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
             val category = DiagnosticsErrorCategory.of(error)
             if (category == DiagnosticsErrorCategory.Timeout) stream.record(DiagnosticsStreamName.Stalled, errorCategory = category)
             stream.record(DiagnosticsStreamName.Disconnected, errorCategory = category, failurePhase = DiagnosticsFailurePhase.BodyRead)
+            // The Tailscale DNS bug: a stale MagicDNS answer after a transport swap, or a dead
+            // netstack. No host or message: the log never carries an address.
+            val host = server.endpoint("/api/event")?.host
+            if (host != null && error.isTailnetDnsFailure(host)) {
+                DiagnosticsRecorder.shared.recordLink("tailnet_dns", "stream")
+                AppLog.stream.notice { "Event stream: Tailscale DNS lookup failed; reconnecting" }
+            }
             val expiry = watchdog.expiry
             if (poolReset.fired) {
                 // Fresh pools: a stream on the old one may be on a dead socket.

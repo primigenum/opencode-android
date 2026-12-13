@@ -10,6 +10,7 @@ import android.net.ConnectivityManager
 import android.net.LinkProperties
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.os.Bundle
 import android.os.PowerManager
 import ai.opencode.core.dependencies.Clock
@@ -51,6 +52,11 @@ class NetworkPathMonitor private constructor(context: Context) {
         val isExpensive: Boolean = false,
         /** Data Saver restricts this app (`NWPath.isConstrained`, Low Data Mode). */
         val isConstrained: Boolean = false,
+        /**
+         * The physical interfaces under the VPN, for deciding a reroute only: they never change
+         * what the default path means and their names never reach the log.
+         */
+        val underlying: List<Interface> = emptyList(),
     ) {
         enum class Status(val rawValue: String) {
             Satisfied("satisfied"),
@@ -106,6 +112,7 @@ class NetworkPathMonitor private constructor(context: Context) {
             if (previous == null || isOffline) return false
             if (previous.isOffline) return true
             if (status == Status.Satisfied && previous.status != Status.Satisfied) return true
+            if (previous.underlying != underlying) return true
             return previous.routeSignature != routeSignature
         }
 
@@ -134,6 +141,8 @@ class NetworkPathMonitor private constructor(context: Context) {
     private val power = context.getSystemService(PowerManager::class.java)
     private var capabilities: NetworkCapabilities? = null
     private var link: LinkProperties? = null
+    /** The non-VPN networks under the VPN, by network: a transport swap there may not change the default's snapshot. */
+    private val underlyings = LinkedHashMap<Network, Pair<NetworkCapabilities, LinkProperties>>()
 
     init {
         val manager = connectivity
@@ -158,19 +167,58 @@ class NetworkPathMonitor private constructor(context: Context) {
                     receive(Snapshot(Snapshot.Status.Unsatisfied, emptyList()))
                 }
             })
+            // The VPN is the default network, so swapping the transport under it (Wi-Fi to
+            // cellular) may leave the default's snapshot unchanged. Watch the non-VPN network too
+            // and let a change there reroute through the same debounce.
+            manager.registerNetworkCallback(
+                NetworkRequest.Builder()
+                    .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    .addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                    .build(),
+                object : ConnectivityManager.NetworkCallback() {
+                    override fun onAvailable(network: Network) =
+                        noteUnderlying(network, manager.getNetworkCapabilities(network), manager.getLinkProperties(network))
+
+                    override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) =
+                        noteUnderlying(network, networkCapabilities, manager.getLinkProperties(network))
+
+                    override fun onLinkPropertiesChanged(network: Network, linkProperties: LinkProperties) =
+                        noteUnderlying(network, manager.getNetworkCapabilities(network), linkProperties)
+
+                    override fun onLost(network: Network) {
+                        synchronized(lock) { underlyings.remove(network) }
+                        publish()
+                    }
+                },
+            )
         }
     }
 
+    /** Records what a non-VPN network reports; nothing is published until both parts are known. */
+    private fun noteUnderlying(network: Network, capabilities: NetworkCapabilities?, linkProperties: LinkProperties?) {
+        val changed = synchronized(lock) {
+            val previous = underlyings[network]
+            val caps = capabilities ?: previous?.first ?: return@synchronized false
+            val link = linkProperties ?: previous?.second ?: return@synchronized false
+            underlyings[network] = caps to link
+            true
+        }
+        if (changed) publish()
+    }
+
     private fun publish() {
-        val (caps, properties) = synchronized(lock) { capabilities to link }
+        val (caps, properties, beneath) = synchronized(lock) {
+            Triple(
+                capabilities,
+                link,
+                underlyings.values.map { (underlyingCaps, underlyingLink) ->
+                    Snapshot.Interface(kind(underlyingCaps), underlyingLink.interfaceName ?: "")
+                }.sortedWith(compareBy({ it.type }, { it.name })),
+            )
+        }
         caps ?: return
         val satisfied = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-        val physical = when {
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "cellular"
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "wiredEthernet"
-            else -> "other"
-        }
+        val physical = kind(caps)
         val name = properties?.interfaceName ?: ""
         // A VPN is the default network itself, carrying its underlying transport: the physical link
         // first (its name isn't reported), then the tunnel.
@@ -187,8 +235,16 @@ class NetworkPathMonitor private constructor(context: Context) {
                 interfaces = interfaces,
                 isExpensive = !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED),
                 isConstrained = constrained,
+                underlying = beneath,
             ),
         )
+    }
+
+    private fun kind(capabilities: NetworkCapabilities): String = when {
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "cellular"
+        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "wiredEthernet"
+        else -> "other"
     }
 
     /** Null until the first path arrives. */

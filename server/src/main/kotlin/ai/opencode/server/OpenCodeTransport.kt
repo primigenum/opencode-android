@@ -2,7 +2,9 @@ package ai.opencode.server
 
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.server.DiagnosticsInstrumentation.recordingDiagnostics
+import ai.opencode.server.net.TailnetDns
 import okhttp3.Dispatcher
+import okhttp3.Dns
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
@@ -58,17 +60,17 @@ class OpenCodeTransport private constructor(
     val media: OkHttpClient get() = current().media
 
     companion object Key : DependencyKey<OpenCodeTransport> {
-        override val liveValue: OpenCodeTransport by lazy { OpenCodeTransport(RotatingPools { pools(TransportSecurity.interceptor) }) }
+        override val liveValue: OpenCodeTransport by lazy { OpenCodeTransport(RotatingPools { pools(TransportSecurity.interceptor, TailnetDns.liveValue) }) }
 
         /**
          * Fresh pools (their own dispatcher and connection pool), each request first passing
-         * [guard].
+         * [guard] and resolving hosts through [dns].
          */
-        internal fun pools(guard: okhttp3.Interceptor?): Pools {
+        internal fun pools(guard: okhttp3.Interceptor?, dns: Dns = Dns.SYSTEM): Pools {
             // OkHttp caps calls per host at 5 by default; the event stream and a `/wait` long poll
             // hold two, and family fan-out needs more.
             val dispatcher = Dispatcher().apply { maxRequestsPerHost = maxRequests }
-            val base = OkHttpClient.Builder().dispatcher(dispatcher).apply {
+            val base = OkHttpClient.Builder().dispatcher(dispatcher).dns(dns).apply {
                 // Before connecting, and again for every redirect hop.
                 if (guard != null) addInterceptor(guard).addNetworkInterceptor(guard)
             }.build()
@@ -102,7 +104,7 @@ class OpenCodeTransport private constructor(
          */
         override val testValue: OpenCodeTransport by lazy {
             fun OkHttpClient.blocked() = newBuilder().addInterceptor(TestNetworkBlock.interceptor).build()
-            val live = pools(guard = null)
+            val live = pools(guard = null, dns = Dns.SYSTEM)
             OpenCodeTransport(
                 request = live.request.blocked(),
                 measuredRequest = live.measuredRequest.blocked(),
