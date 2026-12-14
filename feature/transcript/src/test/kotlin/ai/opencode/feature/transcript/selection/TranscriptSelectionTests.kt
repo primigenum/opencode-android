@@ -248,4 +248,88 @@ A second line in the same paragraph.
         val all = TextRange(0, document.length)
         assertEquals("A chipy line.\n\nlet s = \"a\u00A0b\u2060c\"", document.copiedText(all))
     }
+
+    @Test
+    fun aLongParagraphBecomesSeveralLeavesOfOneBlock() {
+        val body = buildString {
+            append("Start **bold** and [a link](https://example.com/page) and $sessionID with 🎉 emoji.\n")
+            var index = 0
+            while (length < 12_000) {
+                append("word${index++} ")
+                if (index % 20 == 0) append('\n')
+            }
+            append("End.")
+        }
+        val document = document(body, item = "a1")
+        val leaves = document.leaves
+        assertEquals("one block", 1, leaves.map { it.blockIndex }.distinct().size)
+        assertTrue(leaves.size > 1)
+        assertEquals((0 until leaves.size).toList(), leaves.map { it.key.part })
+        assertEquals(leaves.size, leaves.map { it.key }.distinct().size)
+        for ((index, leaf) in leaves.withIndex()) assertEquals(index, document.index(leaf.key))
+        val all = TextRange(0, document.length)
+        val expected = leaves.joinToString("") { TranscriptSelectionDocument.readable(it.text) }
+        assertEquals("chunks join back with nothing between them", expected, document.copiedText(all))
+        assertEquals(expected, document.quotedText(all))
+        assertEquals("no line is lost or added", body.count { it == '\n' }, expected.count { it == '\n' })
+        assertTrue(expected.contains("Fix the composer"))
+        assertTrue(expected.contains("🎉"))
+        assertTrue(expected.contains("bold"))
+    }
+
+    @Test
+    fun aSelectionAcrossTwoChunksCopiesExactly() {
+        val document = document("word ".repeat(2_000), item = "a1")
+        val leaves = document.leaves
+        assertTrue(leaves.size > 1)
+        val first = leaves[0]
+        val second = leaves[1]
+        val start = document.starts[0] + first.text.length - 3
+        val end = document.starts[1] + 4
+        val expected = TranscriptSelectionDocument.readable(first.text.substring(first.text.length - 3)) +
+            TranscriptSelectionDocument.readable(second.text.substring(0, 4))
+        assertEquals(expected, document.copiedText(TextRange(start, end - start)))
+    }
+
+    @Test
+    fun aLongListItemCopiesItsPrefixOnce() {
+        val long = "item word ".repeat(1_000).trim()
+        val document = document("- $long\n- short item", item = "a1")
+        val firstItem = document.leaves.filter { it.blockIndex == 0 }
+        assertTrue(firstItem.size > 1)
+        assertEquals("- ", (firstItem[0].role as TranscriptSelectionLeaf.Role.ListItem).prefix)
+        assertTrue(firstItem.drop(1).all { (it.role as TranscriptSelectionLeaf.Role.ListItem).prefix.isEmpty() })
+        val copied = document.copiedText(TextRange(0, document.length))
+        assertTrue(copied, copied.startsWith("- item word"))
+        assertEquals("the prefix is copied once", 1, Regex("(^|\\n)- item word").findAll(copied).count())
+        assertTrue(copied, copied.contains("\n- short item"))
+    }
+
+    @Test
+    fun aShortBlockKeepsOneLeafWithPartZero() {
+        val document = document("A short paragraph.\n\n> A short quote.", item = "a1")
+        assertEquals(2, document.leaves.size)
+        assertEquals(listOf(0, 0), document.leaves.map { it.key.part })
+        assertEquals(listOf(0, 1), document.leaves.map { it.blockIndex })
+        assertEquals(TranscriptSelectionLeafKey("a1", 0), document.leaves[0].key)
+        assertEquals(TranscriptSelectionLeafKey("a1", 1), document.leaves[1].key)
+    }
+
+    @Test
+    fun aPartitionedReplySelectsAsOneDocument() {
+        // Longer than the list's partition gate, with one block long enough to chunk.
+        val body = "Long paragraph " + "l".repeat(9_000) + "\n\n" +
+            (1..200).joinToString("\n\n") { "Paragraph $it " + "w".repeat(160) }
+        val blocks = OpenCodeMarkdownBlock.blocks(body, inlineCache = null)
+        val document = TranscriptSelectionDocument.make(listOf(TranscriptSelectionRow("a1", blocks)), context())
+        // The reply's parts are list rows, not selection items: one document for the whole reply.
+        assertEquals(listOf("a1"), document.itemIDs)
+        assertEquals(document.leaves.size, document.leaves.map { it.key }.distinct().size)
+        assertEquals(blocks.size, document.leaves.map { it.blockIndex }.distinct().size)
+        val chunked = document.leaves.groupBy { it.key.blockID }.values.first { it.size > 1 }
+        assertEquals((0 until chunked.size).toList(), chunked.map { it.key.part })
+        // All paragraphs: the copy is the source, blocks a blank line apart, chunks with nothing between.
+        assertEquals(body, document.copiedText(TextRange(0, document.length)))
+        assertEquals(body, document.quotedText(TextRange(0, document.length)))
+    }
 }

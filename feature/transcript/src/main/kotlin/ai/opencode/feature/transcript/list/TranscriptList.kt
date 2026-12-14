@@ -30,6 +30,7 @@ import ai.opencode.feature.transcript.TranscriptLayoutTuning
 import ai.opencode.feature.transcript.TranscriptRowContext
 import ai.opencode.feature.transcript.TranscriptTunables
 import ai.opencode.feature.transcript.links.LinkPreviewArrivals
+import ai.opencode.feature.transcript.markdown.MarkdownStreamClient
 import ai.opencode.feature.transcript.markdown.ui.LocalInlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.LocalLinkPreviewRow
 import ai.opencode.feature.transcript.markdown.ui.LocalTranscriptTextReveal
@@ -292,7 +293,8 @@ private fun TranscriptListContent(
     val newDivider = remember { NewDividerState() }
     val reduceMotion = rememberReduceMotion()
     val mark = configuration.newMessages
-    val builder = remember { TranscriptSnapshotBuilder() }
+    val markdown = dependency(MarkdownStreamClient)
+    val builder = remember(markdown) { TranscriptSnapshotBuilder(markdown) }
     val dividerDecision = if (mark != null && newDivider.decidedGeneration != mark.generation) mark.entryID to false else null
     val snapshot = builder.build(configuration, newDivider.fitGeneration, dividerDecision)
     val items = snapshot.items.asReversed()
@@ -724,10 +726,17 @@ private fun TranscriptListContent(
                                         WorkingLineFallback(Modifier.padding(vertical = TranscriptMetrics.flowHalf))
                                     }
                                 }
-                                is TranscriptItemID.Message -> {
-                                    val row = snapshot.rows[item.stableID] ?: return@RowArrival
-                                    val props = snapshot.props[item.stableID] ?: RowProps()
-                                    val run = snapshot.runs[item.stableID] ?: UserMessageRun.alone
+                                is TranscriptItemID.Message, is TranscriptItemID.MessagePart -> {
+                                    val stableID = when (item) {
+                                        is TranscriptItemID.Message -> item.stableID
+                                        is TranscriptItemID.MessagePart -> item.stableID
+                                        else -> return@RowArrival
+                                    }
+                                    val row = snapshot.rows[stableID] ?: return@RowArrival
+                                    val props = snapshot.props[stableID] ?: RowProps()
+                                    val run = snapshot.runs[stableID] ?: UserMessageRun.alone
+                                    // Null for an unsplit reply's single row.
+                                    val part = snapshot.parts[item.key]
                                     val lastHeight = remember { IntArray(1) }
                                     val rowHeight = remember { RowHeightMotion() }
                                     Box(
@@ -748,9 +757,9 @@ private fun TranscriptListContent(
                                     ) {
                                         CompositionLocalProvider(
                                             LocalRowHeightMotion provides rowHeight,
-                                            LocalAgentImageRow provides item.stableID,
-                                            LocalLinkPreviewRevision provides (linkRevisions[item.stableID] ?: 0),
-                                            LocalLinkPreviewRow provides item.stableID,
+                                            LocalAgentImageRow provides stableID,
+                                            LocalLinkPreviewRevision provides (linkRevisions[stableID] ?: 0),
+                                            LocalLinkPreviewRow provides stableID,
                                         ) {
                                             if (row is MessageRow.Queued && row.input.isCompaction) {
                                                 TranscriptQueuedInputView(row.input, Modifier.padding(vertical = TranscriptMetrics.sectionHalf))
@@ -758,7 +767,7 @@ private fun TranscriptListContent(
                                                 val entry = row as? MessageRow.Entry
                                                 val queued = row as? MessageRow.Queued
                                                 TranscriptMessageRow(
-                                                    rowID = item.stableID,
+                                                    rowID = stableID,
                                                     entry = entry?.entry,
                                                     queued = queued?.input,
                                                     failure = entry?.failure,
@@ -767,6 +776,7 @@ private fun TranscriptListContent(
                                                     run = run,
                                                     revealArrival = (entry?.entry?.userMessageID ?: queued?.input?.id)?.let(agentReveal::arrival),
                                                     drawsRunJoin = false,
+                                                    part = part,
                                                 )
                                             }
                                         }

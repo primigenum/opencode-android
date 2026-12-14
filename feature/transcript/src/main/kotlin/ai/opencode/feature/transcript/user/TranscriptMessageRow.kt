@@ -6,6 +6,7 @@ import ai.opencode.feature.transcript.RowProps
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptDisclosureState
 import ai.opencode.feature.transcript.TranscriptEntry
+import ai.opencode.feature.transcript.list.MessagePart
 import ai.opencode.feature.transcript.list.TranscriptQueuedInputView
 import ai.opencode.feature.transcript.rowInsets
 import ai.opencode.feature.transcript.rows.TranscriptEntryView
@@ -43,6 +44,8 @@ fun TranscriptMessageRow(
      * [userRunJoin] outside its rows' clips (`animateContentSize`, the arrival), which would cut it off.
      */
     drawsRunJoin: Boolean = true,
+    /** The reply's part this row draws, when a long reply is split across rows. */
+    part: MessagePart? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalTranscriptRowContext.current
@@ -53,13 +56,16 @@ fun TranscriptMessageRow(
 
     // A run's messages stack as close as one message's own surfaces: the upper message's bottom
     // reaches into the lower one's top half. Only the upper row's edge moves; no message moves
-    // inside its row as a run forms or breaks.
+    // inside its row as a run forms or breaks. A split reply keeps its turn margins on its first
+    // and last parts only.
     val insets = entry?.rowInsets ?: queued?.rowInsets
-    var top = insets?.top ?: TranscriptMetrics.turnHalf
-    var bottom = insets?.bottom ?: TranscriptMetrics.turnHalf
+    val first = part == null || part.index == 0
+    val last = part == null || part.index == part.count - 1
+    var top = if (first) insets?.top ?: TranscriptMetrics.turnHalf else 0.dp
+    var bottom = if (last) insets?.bottom ?: TranscriptMetrics.turnHalf else 0.dp
     val half = TranscriptMetrics.turnHalf
-    if (run.joinsAbove) top = half
-    if (run.joinsBelow) bottom = if (drawsRunJoin) UserMessageRun.spacing - half else 0.dp
+    if (first && run.joinsAbove) top = half
+    if (last && run.joinsBelow) bottom = if (drawsRunJoin) UserMessageRun.spacing - half else 0.dp
 
     TopAnchoredRow(modifier) {
         // A negative bottom half (a run's join) overlaps the next row.
@@ -93,7 +99,7 @@ fun TranscriptMessageRow(
                         onOpenLink = { send(TranscriptAction.LinkTapped(it)) },
                     )
                 }
-                entry != null -> TranscriptEntryView(entry, rowID, props)
+                entry != null -> TranscriptEntryView(entry, rowID, props, part = part)
                 queued != null -> TranscriptQueuedInputView(queued)
             }
         }

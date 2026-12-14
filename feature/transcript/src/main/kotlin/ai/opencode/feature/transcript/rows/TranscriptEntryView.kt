@@ -12,6 +12,7 @@ import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptDisclosureState
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.links.LinkPreviewReplyEnd
+import ai.opencode.feature.transcript.list.MessagePart
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.markdown.rememberMarkdownBlocks
 import ai.opencode.feature.transcript.markdown.ui.DisclosedContent
@@ -66,11 +67,12 @@ fun TranscriptEntryView(
     rowID: String,
     props: RowProps,
     modifier: Modifier = Modifier,
+    part: MessagePart? = null,
 ) {
     val context = LocalTranscriptRowContext.current
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopStart) {
         when (entry) {
-            is TranscriptEntry.Single -> ItemView(entry, entry.item, rowID, props)
+            is TranscriptEntry.Single -> ItemView(entry, entry.item, rowID, props, part)
             is TranscriptEntry.UserGroup -> Unit
             is TranscriptEntry.ToolGroup -> InlineToolGroupView(entry, rowID, entry.tools, props.subagents)
             is TranscriptEntry.ReplyEnd -> {
@@ -85,7 +87,7 @@ fun TranscriptEntryView(
 }
 
 @Composable
-private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID: String, props: RowProps) {
+private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID: String, props: RowProps, part: MessagePart?) {
     val context = LocalTranscriptRowContext.current
     val colors = OpenCodeTheme.colors
     when (item) {
@@ -105,13 +107,27 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             val parsed = rememberMarkdownBlocks(item.id, item.text, isStreaming = props.isGrowing)
             // Appended PR cards belong in the finished reply's link stack. Filter before layout
             // so hidden cards leave no paragraph gaps.
-            val blocks = remember(parsed) { parsed.filter { it.kind !is OpenCodeMarkdownBlock.Kind.PullRequest } }
+            val all = remember(parsed) { parsed.filter { it.kind !is OpenCodeMarkdownBlock.Kind.PullRequest } }
+            // The same blocks and indexes the list's planner split: same client, same held marker.
+            val blocks = remember(all, part?.startBlock, part?.endBlock) {
+                if (part == null) all else all.subList(part.startBlock, part.endBlock)
+            }
             val quote = remember(context) { QuoteTextHandler { context.send(TranscriptAction.QuoteTextTapped(it)) } }
             CompositionLocalProvider(
                 LocalQuoteTextHandler provides quote,
                 LocalSessionLinks provides SessionLinkContext(props.sessionLinks, rowID),
             ) {
-                MarkdownBlocksView(blocks, Modifier.fillMaxWidth(), rowID = item.id, isGrowing = props.isGrowing, selectionItemID = item.id)
+                MarkdownBlocksView(
+                    blocks,
+                    Modifier.fillMaxWidth(),
+                    rowID = item.id,
+                    isGrowing = props.isGrowing,
+                    leadingKind = if (part != null && part.startBlock > 0) all[part.startBlock - 1].kind else null,
+                    contextBlocks = all,
+                    growsTail = props.isGrowing && (part == null || part.index == part.count - 1),
+                    revealItem = if (part == null || part.index == 0) item.id else "${item.id}#${part.index}",
+                    selectionItemID = item.id,
+                )
             }
         }
 

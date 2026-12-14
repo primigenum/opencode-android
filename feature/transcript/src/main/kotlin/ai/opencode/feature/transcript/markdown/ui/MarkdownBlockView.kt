@@ -19,6 +19,7 @@ import ai.opencode.feature.transcript.R
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.markdown.InlineRun
 import ai.opencode.feature.transcript.markdown.InlineText
+import ai.opencode.feature.transcript.markdown.MarkdownChunking
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock.Kind
 import ai.opencode.feature.transcript.selection.LocalTranscriptReplySelection
@@ -43,8 +44,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -228,14 +231,56 @@ private fun BlockText(
         isGrowing = isGrowingTail,
     )
     val shownInline = checkedFileLinks(inline)
-    val presented = remember(shownInline, options, sessionLinks.targets, style.colors, density, siteIcon, linkRevision) {
-        MarkdownPresentation.present(shownInline, options, style, sessionLinks.targets, density, listener, siteIcon)
+    // Ranges from the original text: the selection document computes the same limits from it.
+    val chunks = remember(inline) { MarkdownChunking.chunks(inline) }
+    if (chunks.size == 1) {
+        val presented = remember(shownInline, options, sessionLinks.targets, style.colors, density, siteIcon, linkRevision) {
+            MarkdownPresentation.present(shownInline, options, style, sessionLinks.targets, density, listener, siteIcon)
+        }
+        QuoteSelectionContainer(kind, inReply = selection != null, modifier) {
+            ArrivingText(presented, presented.mapArrivals(grown), textStyle, tint, selectionKey = selection, onTextLayout = onTextLayout)
+        }
+        ReportsSessionLinks(presented.sessionIDs)
+        val fetchable = presented.fetchableLinks
+        if (fetchable.isNotEmpty() && linkStore != null && linkRow != null) {
+            LaunchedEffect(linkStore, fetchable, linkRow) { linkStore.inlineLinksAppeared(fetchable, linkRow) }
+        }
+        return
     }
+    // One Text per chunk: each is laid out on its own, so a huge block never becomes one
+    // multi-megabyte text. The block keeps its identity: one Quote action, one link report.
+    val presented = ArrayList<PresentedText>(chunks.size)
     QuoteSelectionContainer(kind, inReply = selection != null, modifier) {
-        ArrivingText(presented, presented.mapArrivals(grown), textStyle, tint, selectionKey = selection, onTextLayout = onTextLayout)
+        // The container provides the block's Quote action to its content; only the first chunk
+        // gets it, so TalkBack meets one action per block and not one per chunk.
+        val quoteAction = LocalQuoteAccessibilityAction.current
+        Column {
+            for ((index, chunk) in chunks.withIndex()) {
+                key(index) {
+                    val chunkOptions = options.copy(isGrowing = isGrowingTail && index == chunks.lastIndex)
+                    val shownChunk = MarkdownChunking.slice(shownInline, chunk.start, chunk.end)
+                    val text = remember(shownChunk, chunkOptions, sessionLinks.targets, style.colors, density, siteIcon, linkRevision) {
+                        MarkdownPresentation.present(shownChunk, chunkOptions, style, sessionLinks.targets, density, listener, siteIcon)
+                    }
+                    presented += text
+                    val chunkGrown = grown
+                        .filter { it.offset in chunk.start until chunk.end }
+                        .map { it.copy(offset = it.offset - chunk.start) }
+                    // One Quote action per block: TalkBack must not meet it once per chunk.
+                    CompositionLocalProvider(LocalQuoteAccessibilityAction provides if (index == 0) quoteAction else null) {
+                        ArrivingText(
+                            text, text.mapArrivals(chunkGrown), textStyle, tint,
+                            selectionKey = selection?.copy(part = index),
+                            // A list marker aligns on the first line's baseline.
+                            onTextLayout = if (index == 0) onTextLayout else null,
+                        )
+                    }
+                }
+            }
+        }
     }
-    ReportsSessionLinks(presented.sessionIDs)
-    val fetchable = presented.fetchableLinks
+    ReportsSessionLinks(presented.flatMap { it.sessionIDs }.distinct())
+    val fetchable = presented.flatMap { it.fetchableLinks }.distinct()
     if (fetchable.isNotEmpty() && linkStore != null && linkRow != null) {
         LaunchedEffect(linkStore, fetchable, linkRow) { linkStore.inlineLinksAppeared(fetchable, linkRow) }
     }
