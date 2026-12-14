@@ -23,6 +23,11 @@ import androidx.compose.ui.Modifier
  * @param imageScope the reply these blocks belong to, when they're only part of it.
  * @param selectionItemID the reply row these blocks are (iOS `selectionItemID`): their text
  *   joins the list's one selection across the reply. Null keeps each block selectable alone.
+ * @param leadingKind the block before [blocks] in the reply, for the first block's gap when
+ *   [blocks] is only a part of it.
+ * @param contextBlocks the reply's whole blocks when [blocks] is a part: what image and folder
+ *   lookups and the image link plan read, so a part sees the same context as the whole reply.
+ * @param growsTail whether [blocks] holds the reply's growing tail (its last part).
  */
 @Composable
 fun MarkdownBlocksView(
@@ -33,6 +38,9 @@ fun MarkdownBlocksView(
     revealItem: String? = rowID,
     imageScope: AgentImageScope? = null,
     selectionItemID: String? = null,
+    leadingKind: OpenCodeMarkdownBlock.Kind? = null,
+    contextBlocks: List<OpenCodeMarkdownBlock> = blocks,
+    growsTail: Boolean = isGrowing,
 ) {
     val style = currentMarkdownStyle()
     // The list's reveal when it provides one; otherwise this row's own (a row LazyColumn
@@ -41,13 +49,13 @@ fun MarkdownBlocksView(
     val arrivals = if (revealItem != null) reveal.arrivals(revealItem, blocks, reveal.now()) else emptyMap()
     if (revealItem != null && !isGrowing) reveal.settle(revealItem)
     // Image Link Previews (experimental): thumbnails under prose blocks with direct-image links.
-    val imageLinks = ai.opencode.feature.transcript.links.rememberImageLinkPlan(blocks, isGrowing)
+    val imageLinks = ai.opencode.feature.transcript.links.rememberImageLinkPlan(contextBlocks, isGrowing)
     androidx.compose.runtime.CompositionLocalProvider(
         LocalTranscriptTextReveal provides reveal,
         LocalAgentImageOccurrence provides (imageScope?.occurrence ?: rowID ?: LocalAgentImageOccurrence.current),
-        LocalAgentImageSiblings provides (imageScope?.siblings ?: remember(blocks) { namedImages(blocks) }),
+        LocalAgentImageSiblings provides (imageScope?.siblings ?: remember(contextBlocks) { namedImages(contextBlocks) }),
         LocalLinkPreviewRow provides (rowID ?: LocalLinkPreviewRow.current),
-        LocalAgentFileFolders provides remember(blocks) { namedFolders(blocks) },
+        LocalAgentFileFolders provides remember(contextBlocks) { namedFolders(contextBlocks) },
     ) {
         Column(modifier) {
             for ((index, block) in blocks.withIndex()) {
@@ -56,9 +64,9 @@ fun MarkdownBlocksView(
                     Column {
                     MarkdownBlockView(
                         block,
-                        gap = style.gap(if (index == 0) null else blocks[index - 1].kind, block.kind),
+                        gap = style.gap(if (index == 0) leadingKind else blocks[index - 1].kind, block.kind),
                         arrivals = arrivals[block.id].orEmpty(),
-                        isGrowingTail = isGrowing && index == blocks.size - 1,
+                        isGrowingTail = growsTail && index == blocks.size - 1,
                         selectionItemID = selectionItemID,
                     )
                     imageLinks[block.id]?.let { ai.opencode.feature.transcript.links.BlockImageLinks(block, it) }

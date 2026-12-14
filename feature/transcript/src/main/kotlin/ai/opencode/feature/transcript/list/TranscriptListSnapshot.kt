@@ -5,6 +5,8 @@ import ai.opencode.feature.transcript.RowProps
 import ai.opencode.feature.transcript.TranscriptConfiguration
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.TranscriptRowIdentityPlan
+import ai.opencode.feature.transcript.markdown.MarkdownStreamClient
+import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.user.TranscriptSendFailure
 import ai.opencode.feature.transcript.user.UserMessageRun
 import ai.opencode.server.model.OpenCodeDelivery
@@ -20,6 +22,13 @@ sealed interface TranscriptItemID {
     data object History : TranscriptItemID { override val key = "history" }
     data object Empty : TranscriptItemID { override val key = "empty" }
     data class Message(val stableID: String) : TranscriptItemID { override val key = "m:$stableID" }
+    /** A later lazy row of one reply split by [MessageParts]; part 0 is the [Message]. */
+    data class MessagePart(val stableID: String, val part: Int) : TranscriptItemID {
+        init {
+            require(part > 0) { "part 0 is the Message row, was $part" }
+        }
+        override val key = "m:$stableID#$part"
+    }
     data object Working : TranscriptItemID { override val key = "working" }
     data object NewDivider : TranscriptItemID { override val key = "new" }
 
@@ -29,6 +38,7 @@ sealed interface TranscriptItemID {
             History -> "history"
             Empty -> "empty"
             is Message -> "message"
+            is MessagePart -> "message"
             Working -> "working"
             NewDivider -> "new"
         }
@@ -55,9 +65,11 @@ data class TranscriptListSnapshot(
     val rows: Map<String, MessageRow>,
     val props: Map<String, RowProps>,
     val runs: Map<String, UserMessageRun>,
+    /** Each split reply's part by row key, part 0 under `m:stableID` included. */
+    val parts: Map<String, MessagePart> = emptyMap(),
 ) {
     companion object {
-        val empty = TranscriptListSnapshot(emptyList(), emptyList(), emptyMap(), emptyMap(), emptyMap())
+        val empty = TranscriptListSnapshot(emptyList(), emptyList(), emptyMap(), emptyMap(), emptyMap(), emptyMap())
 
         /**
          * iOS `buildSnapshotItems(from:supersededQueuedIDs:)`: entries win over queued rows and
@@ -71,6 +83,7 @@ data class TranscriptListSnapshot(
             supersededQueuedIDs: Set<String>,
             sessionLinkIDsByStableID: Map<String, Set<String>>,
             drawsNewDivider: (NewMessagesPlacement) -> Boolean,
+            blocksFor: ((item: OpenCodeTranscriptItem.AssistantMarkdown, streaming: Boolean) -> List<OpenCodeMarkdownBlock>)? = null,
         ): TranscriptListSnapshot {
             val entryRows = configuration.entries.map { entry ->
                 val messageID = entry.userMessageID
@@ -88,6 +101,7 @@ data class TranscriptListSnapshot(
                 .map { input -> (queuedStableIDs[input.id] ?: input.id) to MessageRow.Queued(input, configuration.deliveryNotes[input.id]) }
             val rows = LinkedHashMap<String, MessageRow>()
             val props = HashMap<String, RowProps>()
+            val parts = HashMap<String, MessagePart>()
             val growingStableID: String? = if (configuration.isRunning) {
                 entryRows.lastOrNull { (_, row) ->
                     (row.entry as? TranscriptEntry.Single)?.item is OpenCodeTranscriptItem.AssistantMarkdown
@@ -96,8 +110,8 @@ data class TranscriptListSnapshot(
                 null
             }
 
-            fun admit(list: List<Pair<String, MessageRow>>): List<TranscriptItemID> = list.mapNotNull { (stableID, row) ->
-                if (rows.containsKey(stableID)) return@mapNotNull null
+            fun admit(list: List<Pair<String, MessageRow>>): List<TranscriptItemID> = list.flatMap { (stableID, row) ->
+                if (rows.containsKey(stableID)) return@flatMap emptyList()
                 rows[stableID] = row
                 when (row) {
                     is MessageRow.Entry -> {
@@ -132,7 +146,23 @@ data class TranscriptListSnapshot(
                         }
                     }
                 }
-                TranscriptItemID.Message(stableID)
+                // A huge reply becomes one lazy row per part: rows, props and runs stay keyed by
+                // the reply's stable ID, only the list row IDs multiply.
+                val item = ((row as? MessageRow.Entry)?.entry as? TranscriptEntry.Single)?.item
+                if (item is OpenCodeTranscriptItem.AssistantMarkdown && item.text.length > MessageParts.gateChars && blocksFor != null) {
+                    val blocks = blocksFor(item, stableID == growingStableID).filter { it.kind !is OpenCodeMarkdownBlock.Kind.PullRequest }
+                    val spans = MessageParts.plan(blocks)
+                    if (spans != null) {
+                        val ids = ArrayList<TranscriptItemID>(spans.size)
+                        for ((index, span) in spans.withIndex()) {
+                            val id = if (index == 0) TranscriptItemID.Message(stableID) else TranscriptItemID.MessagePart(stableID, index)
+                            parts[id.key] = MessagePart(stableID, index, spans.size, span.start, span.endExclusive)
+                            ids += id
+                        }
+                        return@flatMap ids
+                    }
+                }
+                listOf(TranscriptItemID.Message(stableID))
             }
 
             val entryItems = admit(entryRows)
@@ -159,7 +189,7 @@ data class TranscriptListSnapshot(
             // Working closes the transcript; steering messages wait below it.
             if (configuration.isRunning) items += TranscriptItemID.Working
             items += queuedItems
-            return TranscriptListSnapshot(items, queuedItems, rows, props, userRuns(items, rows))
+            return TranscriptListSnapshot(items, queuedItems, rows, props, userRuns(items, rows), parts)
         }
 
         /** Runs of adjacent user messages (iOS `userRuns(in:rows:)`). */
@@ -223,7 +253,7 @@ data class TranscriptListSnapshot(
 }
 
 /** Builds each [TranscriptListSnapshot], keeping row keys stable across queued → sent and server re-keys. */
-internal class TranscriptSnapshotBuilder {
+internal class TranscriptSnapshotBuilder(private val markdown: MarkdownStreamClient? = null) {
     private var entryStableIDs: Map<String, String> = emptyMap()
     private var queuedStableIDs: Map<String, String> = emptyMap()
     private var previousEntries: List<TranscriptEntry> = emptyList()
@@ -277,6 +307,12 @@ internal class TranscriptSnapshotBuilder {
             supersededQueuedIDs = supersededQueuedIDs,
             sessionLinkIDsByStableID = emptyMap(),
             drawsNewDivider = { mark -> TranscriptListSnapshot.drawsNewMessagesDivider(mark, fitGeneration, dividerDecision) },
+            blocksFor = markdown?.let { client ->
+                { item, streaming ->
+                    val shown = if (streaming) OpenCodeMarkdownBlock.holdingPendingMarker(item.text) else item.text
+                    client.blocks(item.id, shown, streaming)
+                }
+            },
         )
         return snapshot
     }
@@ -284,6 +320,14 @@ internal class TranscriptSnapshotBuilder {
     private var supersededQueuedIDs: Set<String> = emptySet()
 
     fun messageItemKey(entryID: String): String = TranscriptItemID.Message(entryStableIDs[entryID] ?: entryID).key
+
+    /** The reply's last lazy row: its last part when split, the message row otherwise. */
+    fun messageTailKey(entryID: String): String {
+        val stableID = entryStableIDs[entryID] ?: entryID
+        val first = TranscriptItemID.Message(stableID)
+        val part = snapshot.parts[first.key] ?: return first.key
+        return if (part.count <= 1) first.key else TranscriptItemID.MessagePart(stableID, part.count - 1).key
+    }
 
     fun isGrowingEntry(entryID: String): Boolean = snapshot.props[entryStableIDs[entryID] ?: entryID]?.isGrowing == true
 }

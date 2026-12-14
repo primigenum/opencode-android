@@ -4,6 +4,7 @@ import ai.opencode.feature.media.SiteIcon
 import ai.opencode.feature.transcript.SessionLinkTarget
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.markdown.InlineText
+import ai.opencode.feature.transcript.markdown.MarkdownChunking
 import ai.opencode.feature.transcript.markdown.MarkdownQuote
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.markdown.SessionLinkText
@@ -396,11 +397,13 @@ class TranscriptSelectionDocument(val leaves: List<TranscriptSelectionLeaf>) {
         private fun separator(first: TranscriptSelectionLeaf, second: TranscriptSelectionLeaf): String {
             val firstRole = first.role
             val secondRole = second.role
-            if (first.blockIndex == second.blockIndex &&
-                firstRole is TranscriptSelectionLeaf.Role.TableCell &&
-                secondRole is TranscriptSelectionLeaf.Role.TableCell
-            ) {
-                return if (firstRole.row == secondRole.row) "\t" else "\n"
+            // Leaves of one block: table cells, or the chunks a long block is split into, which
+            // join back with nothing between them.
+            if (first.blockIndex == second.blockIndex) {
+                if (firstRole is TranscriptSelectionLeaf.Role.TableCell && secondRole is TranscriptSelectionLeaf.Role.TableCell) {
+                    return if (firstRole.row == secondRole.row) "\t" else "\n"
+                }
+                return ""
             }
             if (firstRole is TranscriptSelectionLeaf.Role.ListItem && secondRole is TranscriptSelectionLeaf.Role.ListItem) return "\n"
             return "\n\n"
@@ -457,26 +460,35 @@ class TranscriptSelectionDocument(val leaves: List<TranscriptSelectionLeaf>) {
                 }
                 for ((index, block) in blocks.withIndex()) {
                     val tail = growing && index == blocks.size - 1
-                    val key = TranscriptSelectionLeafKey(row.itemID, block.id)
-                    fun prose(text: InlineText, role: TranscriptSelectionLeaf.Role): TranscriptSelectionLeaf {
-                        val options = PresentationOptions(
-                            foreground = style.bodyColor,
-                            textSize = style.bodySize,
-                            linkStyle = context.linkStyle,
-                            isGrowing = tail,
-                        )
+                    // One leaf per chunk, the same limits the view draws with: the list prefix
+                    // rides the first chunk only, so a full copy still starts once with it.
+                    fun prose(text: InlineText, role: TranscriptSelectionLeaf.Role) {
+                        val chunks = MarkdownChunking.chunks(text)
                         // Only whether there's a store matters to the text (the icon draws in its slot).
                         var siteIcon: ((String) -> SiteIcon?)? = null
                         if (context.decoratesLinks) siteIcon = { null }
-                        val presented = MarkdownPresentation.present(text, options, style, context.sessionTargets, context.density, null, siteIcon)
-                        return TranscriptSelectionText.leaf(key, role, blockIndex, presented)
+                        for ((part, chunk) in chunks.withIndex()) {
+                            val options = PresentationOptions(
+                                foreground = style.bodyColor,
+                                textSize = style.bodySize,
+                                linkStyle = context.linkStyle,
+                                isGrowing = tail && part == chunks.lastIndex,
+                            )
+                            val presented = MarkdownPresentation.present(chunk.text, options, style, context.sessionTargets, context.density, null, siteIcon)
+                            val chunkRole = if (part == 0) role else when (role) {
+                                is TranscriptSelectionLeaf.Role.ListItem -> TranscriptSelectionLeaf.Role.ListItem("")
+                                else -> role
+                            }
+                            leaves += TranscriptSelectionText.leaf(TranscriptSelectionLeafKey(row.itemID, block.id, part), chunkRole, blockIndex, presented)
+                        }
                     }
+                    val key = TranscriptSelectionLeafKey(row.itemID, block.id)
                     when (val kind = block.kind) {
-                        is OpenCodeMarkdownBlock.Kind.Paragraph -> leaves += prose(kind.text, TranscriptSelectionLeaf.Role.Prose)
-                        is OpenCodeMarkdownBlock.Kind.Heading -> leaves += prose(kind.text, TranscriptSelectionLeaf.Role.Heading)
-                        is OpenCodeMarkdownBlock.Kind.Blockquote -> leaves += prose(kind.text, TranscriptSelectionLeaf.Role.Quote)
+                        is OpenCodeMarkdownBlock.Kind.Paragraph -> prose(kind.text, TranscriptSelectionLeaf.Role.Prose)
+                        is OpenCodeMarkdownBlock.Kind.Heading -> prose(kind.text, TranscriptSelectionLeaf.Role.Heading)
+                        is OpenCodeMarkdownBlock.Kind.Blockquote -> prose(kind.text, TranscriptSelectionLeaf.Role.Quote)
                         is OpenCodeMarkdownBlock.Kind.NumberedItem ->
-                            leaves += prose(kind.text, TranscriptSelectionLeaf.Role.ListItem("${kind.marker} "))
+                            prose(kind.text, TranscriptSelectionLeaf.Role.ListItem("${kind.marker} "))
                         is OpenCodeMarkdownBlock.Kind.ListItem -> {
                             val bullet = when (kind.marker) {
                                 OpenCodeMarkdownBlock.doneTask -> "- [x] "
@@ -484,7 +496,7 @@ class TranscriptSelectionDocument(val leaves: List<TranscriptSelectionLeaf>) {
                                 "•" -> "- "
                                 else -> "${kind.marker} "
                             }
-                            leaves += prose(kind.text, TranscriptSelectionLeaf.Role.ListItem("  ".repeat(kind.level) + bullet))
+                            prose(kind.text, TranscriptSelectionLeaf.Role.ListItem("  ".repeat(kind.level) + bullet))
                         }
                         is OpenCodeMarkdownBlock.Kind.Code ->
                             leaves += TranscriptSelectionText.leaf(key, TranscriptSelectionLeaf.Role.Code(kind.code.language), blockIndex, kind.code.source)

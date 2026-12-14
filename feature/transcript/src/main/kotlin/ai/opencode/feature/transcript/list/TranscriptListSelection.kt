@@ -130,7 +130,8 @@ internal class TranscriptListSelection(
         val itemIDs = selection.document?.itemIDs
         if (itemIDs.isNullOrEmpty()) return 0f..0f
         val firstKey = rows.messageItemKey(itemIDs.first())
-        val lastKey = rows.messageItemKey(itemIDs.last())
+        // The reply's last part: a split reply scrolls through all of its rows.
+        val lastKey = rows.messageTailKey(itemIDs.last())
         val info = state.layoutInfo
         val room = ROOM * density.density
         // Reversed list: an item's offset counts up from the composer's edge.
