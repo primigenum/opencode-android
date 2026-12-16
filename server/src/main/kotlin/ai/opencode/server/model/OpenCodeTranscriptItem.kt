@@ -1,5 +1,6 @@
 package ai.opencode.server.model
 
+import ai.opencode.core.sharing.InstantSerializer
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -7,6 +8,7 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import java.time.Instant
 import java.util.Base64
 
 /** Bytes as a base64 string. */
@@ -166,25 +168,50 @@ sealed interface OpenCodeTranscriptItem {
         val source: OpenCodePromptSource? = null,
         /** Quotes from `metadata.comments`; [text] excludes their blocks and may be empty. */
         val quotes: List<OpenCodeQuote> = emptyList(),
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
     ) : OpenCodeTranscriptItem
 
     @Serializable @SerialName("userImages")
-    data class UserImages(override val id: String, val images: List<OpenCodeImageAttachment>) : OpenCodeTranscriptItem
+    data class UserImages(
+        override val id: String,
+        val images: List<OpenCodeImageAttachment>,
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
+    ) : OpenCodeTranscriptItem
 
     /** Path references and inline non-image files; IDs end in `-files`. */
     @Serializable @SerialName("userFiles")
-    data class UserFiles(override val id: String, val files: List<OpenCodeTranscriptFile>) : OpenCodeTranscriptItem
+    data class UserFiles(
+        override val id: String,
+        val files: List<OpenCodeTranscriptFile>,
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
+    ) : OpenCodeTranscriptItem
 
     /** Trimmed, non-empty Markdown of one assistant text part. */
     @Serializable @SerialName("assistantMarkdown")
-    data class AssistantMarkdown(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+    data class AssistantMarkdown(
+        override val id: String,
+        val text: String,
+        val inProgress: Boolean = false,
+        val messageID: String? = null,
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
+    ) : OpenCodeTranscriptItem
 
     /** One thought's trimmed, non-empty text. Decoded only while Show Thinking is on. */
     @Serializable @SerialName("reasoning")
-    data class Reasoning(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+    data class Reasoning(
+        override val id: String,
+        val text: String,
+        val inProgress: Boolean = false,
+        val messageID: String? = null,
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
+    ) : OpenCodeTranscriptItem
 
     @Serializable @SerialName("tool")
-    data class Tool(override val id: String, val call: OpenCodeToolCall) : OpenCodeTranscriptItem
+    data class Tool(
+        override val id: String,
+        val call: OpenCodeToolCall,
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
+    ) : OpenCodeTranscriptItem
 
     @Serializable @SerialName("compaction")
     data class Compaction(override val id: String, val info: OpenCodeCompaction? = null) : OpenCodeTranscriptItem
@@ -218,11 +245,21 @@ sealed interface OpenCodeTranscriptItem {
 
     /** A run that ended early, in the Working line's place. */
     @Serializable @SerialName("runError")
-    data class RunError(override val id: String, val error: OpenCodeRunError) : OpenCodeTranscriptItem
+    data class RunError(
+        override val id: String,
+        val error: OpenCodeRunError,
+        val messageID: String? = null,
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
+    ) : OpenCodeTranscriptItem
 
     /** The server will retry the run's failed step: the Working line counts down to it. */
     @Serializable @SerialName("runRetry")
-    data class RunRetry(override val id: String, val retry: OpenCodeRunRetry) : OpenCodeTranscriptItem
+    data class RunRetry(
+        override val id: String,
+        val retry: OpenCodeRunRetry,
+        val messageID: String? = null,
+        @Serializable(with = InstantSerializer::class) val createdAt: Instant? = null,
+    ) : OpenCodeTranscriptItem
 
     /** Where a staged undo hid the last [messages] prompts, offering Redo. Only the screen makes it. */
     @Serializable @SerialName("undone")

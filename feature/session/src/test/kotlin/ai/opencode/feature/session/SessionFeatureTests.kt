@@ -45,6 +45,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -317,7 +318,7 @@ class SessionFeatureTests {
                 ),
             ),
         )
-        assertEquals(listOf(markdown("msg_reply-text-0", "Hello").copy(inProgress = true)), store.state.items)
+        assertEquals(listOf(markdown("msg_reply-text-0", "Hello").copy(inProgress = true, messageID = "msg_reply")), store.state.items)
         assertEquals("Hello", store.state.liveText["msg_reply-text-0"])
         assertEquals(0, reads.value)
     }
@@ -355,7 +356,7 @@ class SessionFeatureTests {
         for ((batch, expected) in batches.zip(listOf("One two three", "One two three!"))) {
             val events = (batch as OpenCodeServerEvent.ContentBatch).events
             store.send(Action.ContentBatch(sessionID = session.id, events = events))
-            assertEquals(listOf(markdown("m-text-0", expected).copy(inProgress = true)), store.state.items)
+            assertEquals(listOf(markdown("m-text-0", expected).copy(inProgress = true, messageID = "m")), store.state.items)
         }
     }
 
@@ -478,7 +479,7 @@ class SessionFeatureTests {
                 ),
             ),
         )
-        assertEquals(listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-1", "Check the tests.")), store.state.items)
+        assertEquals(listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-1", "Check the tests.", messageID = "msg_reply")), store.state.items)
     }
 
     @Test fun aThoughtStreamsIntoItsRowUntilItEnds() = sessionTest { h ->
@@ -497,14 +498,98 @@ class SessionFeatureTests {
         batch(OpenCodeLiveContentEvent.ReasoningDelta(messageID = "msg_reply", ordinal = 0, delta = "Check "))
         batch(OpenCodeLiveContentEvent.ReasoningDelta(messageID = "msg_reply", ordinal = 0, delta = "the"))
         assertEquals(
-            listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-0", "Check the", inProgress = true)),
+            listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-0", "Check the", inProgress = true, messageID = "msg_reply")),
             store.state.items,
         )
         assertEquals("Check the", store.state.liveText["msg_reply-reasoning-0"])
 
         batch(OpenCodeLiveContentEvent.ReasoningEnded(messageID = "msg_reply", ordinal = 0, text = "Check the tests."))
-        assertEquals(listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-0", "Check the tests.")), store.state.items)
+        assertEquals(listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-0", "Check the tests.", messageID = "msg_reply")), store.state.items)
         assertEquals(emptyMap<String, String>(), store.state.liveText)
+    }
+
+    @Test fun liveTextAndReasoningReplacementsKeepRESTMessageMetadata() = sessionTest { h ->
+        val session = testSession(id = "ses_stream", title = "Stream")
+        val createdAt = Instant.parse("2026-01-02T03:04:05Z")
+        val text = OpenCodeTranscriptItem.AssistantMarkdown(
+            id = "msg_reply-text-0", text = "Hello", messageID = "msg_text_wire", createdAt = createdAt,
+        )
+        val thought = OpenCodeTranscriptItem.Reasoning(
+            id = "msg_reply-reasoning-0", text = "Think", messageID = "msg_reasoning_wire", createdAt = createdAt,
+        )
+        val store = h.store(h.makeState(session = session, cachedItems = listOf(text, thought)))
+        store.exhaustive = false
+
+        store.send(
+            Action.ContentBatch(
+                sessionID = session.id,
+                events = listOf(
+                    OpenCodeLiveContentEvent.TextEnded(messageID = "msg_reply", ordinal = 0, text = "Hello world"),
+                    OpenCodeLiveContentEvent.ReasoningEnded(messageID = "msg_reply", ordinal = 0, text = "Think more"),
+                ),
+            ),
+        )
+        assertEquals(
+            listOf(text.copy(text = "Hello world"), thought.copy(text = "Think more")),
+            store.state.items,
+        )
+    }
+
+    @Test fun newLiveTextAndReasoningDeriveMessageIDWithoutCreatedAt() = sessionTest { h ->
+        val session = testSession(id = "ses_stream", title = "Stream")
+        val store = h.store(h.makeState(session = session, cachedItems = emptyList()))
+        store.exhaustive = false
+
+        store.send(
+            Action.ContentBatch(
+                sessionID = session.id,
+                events = listOf(
+                    OpenCodeLiveContentEvent.TextDelta(messageID = "msg_live", ordinal = 0, delta = "Hello"),
+                    OpenCodeLiveContentEvent.ReasoningDelta(messageID = "msg_live", ordinal = 0, delta = "Think"),
+                ),
+            ),
+        )
+        val byID = store.state.items.associateBy { it.id }
+        val text = byID["msg_live-text-0"] as OpenCodeTranscriptItem.AssistantMarkdown
+        val thought = byID["msg_live-reasoning-0"] as OpenCodeTranscriptItem.Reasoning
+        assertEquals("msg_live", text.messageID)
+        assertNull(text.createdAt)
+        assertEquals("msg_live", thought.messageID)
+        assertNull(thought.createdAt)
+    }
+
+    @Test fun liveToolKeepsRESTCreatedAtAndNewToolStartsUntimed() = sessionTest { h ->
+        val session = testSession(id = "ses_stream", title = "Stream")
+        val createdAt = Instant.parse("2026-01-02T03:04:05Z")
+        val rest = OpenCodeTranscriptItem.Tool(
+            id = "msg_rest-tool-t1",
+            call = OpenCodeToolCall(
+                callID = "t1", messageID = "msg_rest", name = "bash", status = OpenCodeToolCall.Status.Streaming,
+                input = OpenCodeJSONValue.Str(""), output = emptyList(), error = null, metadata = emptyMap(),
+            ),
+            createdAt = createdAt,
+        )
+        val store = h.store(h.makeState(session = session, cachedItems = listOf(rest)))
+        store.exhaustive = false
+
+        store.send(
+            Action.ContentBatch(
+                sessionID = session.id,
+                events = listOf(
+                    OpenCodeLiveContentEvent.ToolInputDelta(messageID = "msg_rest", toolID = "t1", delta = "ls"),
+                    OpenCodeLiveContentEvent.ToolInputStarted(messageID = "msg_live", toolID = "t2", name = "read"),
+                ),
+            ),
+        )
+        val byID = store.state.items.associateBy { it.id }
+        val updated = byID["msg_rest-tool-t1"] as OpenCodeTranscriptItem.Tool
+        assertEquals(createdAt, updated.createdAt)
+        assertEquals("msg_rest", updated.call.messageID)
+        assertEquals(OpenCodeJSONValue.Str("ls"), updated.call.input)
+        val fresh = byID["msg_live-tool-t2"] as OpenCodeTranscriptItem.Tool
+        assertNull(fresh.createdAt)
+        assertEquals("msg_live", fresh.call.messageID)
+        assertEquals("read", fresh.call.name)
     }
 
     @Test fun nearbySettlementsForOneMessageCoalesceIntoOneRead() = sessionTest { h ->
@@ -608,7 +693,7 @@ class SessionFeatureTests {
         val draft = markdown("msg_b-text-0", "Draft")
         val later = OpenCodeTranscriptItem.UserText(id = "msg_c", text = "Later")
         val settled = markdown("msg_b-text-0", "Final")
-        val streaming = markdown("msg_d-text-0", "Streaming").copy(inProgress = true)
+        val streaming = markdown("msg_d-text-0", "Streaming").copy(inProgress = true, messageID = "msg_d")
         val tool = OpenCodeTranscriptItem.Tool(
             id = "msg_d-tool-t1",
             call = OpenCodeToolCall(

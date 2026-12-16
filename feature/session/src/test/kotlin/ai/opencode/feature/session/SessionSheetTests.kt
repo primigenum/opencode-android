@@ -227,22 +227,22 @@ class SessionSheetTests {
             val completedCompaction = OpenCodeCompaction(status = OpenCodeCompaction.Status.Completed, isProvider = false)
             val openItems = listOf(
                 OpenCodeTranscriptItem.UserText(id = "msg_u1", text = "Hello"),
-                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a1-text-0", text = "First reply"),
+                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a1-text-0", text = "First reply", messageID = "msg_a1"),
                 OpenCodeTranscriptItem.Compaction(id = "msg_c_pending", info = runningCompaction),
             )
             val compactedItems = listOf(
                 OpenCodeTranscriptItem.UserText(id = "msg_u1", text = "Hello"),
-                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a1-text-0", text = "First reply"),
+                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a1-text-0", text = "First reply", messageID = "msg_a1"),
                 OpenCodeTranscriptItem.Compaction(id = "msg_c_done", info = completedCompaction),
             )
             val settledItems = listOf(
                 OpenCodeTranscriptItem.UserText(id = "msg_u1", text = "Hello"),
-                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a1-text-0", text = "First reply"),
+                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a1-text-0", text = "First reply", messageID = "msg_a1"),
                 OpenCodeTranscriptItem.Compaction(id = "msg_c_done", info = completedCompaction),
-                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a2-text-0", text = "After compaction"),
+                OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a2-text-0", text = "After compaction", messageID = "msg_a2"),
             )
             val inconclusiveItems = settledItems +
-                listOf(OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a_pos9-text-0", text = "Ninth reply")) +
+                listOf(OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_a_pos9-text-0", text = "Ninth reply", messageID = "msg_a_pos9")) +
                 (8 downTo 1).map { OpenCodeTranscriptItem.UserText(id = "msg_u_$it", text = "User $it") }
 
             // 1. Page refresh derives context usage from the single `initialFetchLimit`

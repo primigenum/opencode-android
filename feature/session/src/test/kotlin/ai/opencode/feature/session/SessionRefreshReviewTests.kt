@@ -47,7 +47,7 @@ class SessionRefreshReviewTests {
     private val server = OpenCodeServer(url = "http://localhost:9", username = "", password = "")
     private val session = OpenCodeSession(id = "ses_review", serverTitle = "Review", projectID = "p", directory = "/project", updatedAt = distantPast)
     private val user = OpenCodeTranscriptItem.UserText(id = "msg_user", text = "Check")
-    private val text = OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_reply-text-0", text = "Unpersisted")
+    private val text = OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_reply-text-0", text = "Unpersisted", messageID = "msg_reply")
 
     private fun Harness.state(session: OpenCodeSession = this@SessionRefreshReviewTests.session, cachedItems: List<OpenCodeTranscriptItem>, server: OpenCodeServer = this@SessionRefreshReviewTests.server): State =
         state { State.session(server, session, cachedItems = cachedItems) }

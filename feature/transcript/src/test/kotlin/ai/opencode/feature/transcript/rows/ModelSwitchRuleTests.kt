@@ -11,6 +11,7 @@ import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Instant
 
 class ModelSwitchRuleTests {
     private val opus = OpenCodeModelRef(id = "claude-opus", providerID = "anthropic")
@@ -42,7 +43,7 @@ class ModelSwitchRuleTests {
             listOf(
                 OpenCodeTranscriptItem.ModelSwitch(id = "msg_first", model = opus),
                 OpenCodeTranscriptItem.ModelSwitch(id = "msg_level", model = ref(opus, "high"), previous = opus),
-                OpenCodeTranscriptItem.UserText(id = "msg_user", text = "Think harder"),
+                OpenCodeTranscriptItem.UserText(id = "msg_user", text = "Think harder", createdAt = Instant.ofEpochMilli(3)),
             ),
             items,
         )

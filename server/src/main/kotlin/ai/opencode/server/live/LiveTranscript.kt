@@ -37,6 +37,7 @@ import ai.opencode.server.model.trimmedWhitespace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonElement
+import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.seconds
 
@@ -208,22 +209,27 @@ private fun runErrorText(error: ErrorPayload): String {
 private fun runError(error: ErrorPayload, beforeReply: Boolean = false) =
     OpenCodeRunError(type = error.type ?: "unknown", message = error.message ?: "", status = error.status, beforeReply = beforeReply)
 
-internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptItem> = when (message.type) {
+internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptItem> =
+    transcriptItems(message, message.time?.created?.let(::instantFromMillis))
+
+private fun transcriptItems(message: MessagePayload, createdAt: Instant?): List<OpenCodeTranscriptItem> = when (message.type) {
     "user" -> {
         val items = mutableListOf<OpenCodeTranscriptItem>()
         val images = FilePayload.attachedImages(message.files ?: emptyList(), message.id)
-        if (images.isNotEmpty()) items += OpenCodeTranscriptItem.UserImages("${message.id}-images", images)
+        if (images.isNotEmpty()) items += OpenCodeTranscriptItem.UserImages("${message.id}-images", images, createdAt = createdAt)
         val references = OpenCodePromptPresentation.files(message.metadata)
         val inlineFiles = FilePayload.attachedFiles(message.files ?: emptyList(), message.id)
         val files = references.mapIndexed { index, file ->
             OpenCodeTranscriptFile(id = "${message.id}-file-$index", name = file.name, mime = file.mime, path = file.path)
         } + inlineFiles
-        if (files.isNotEmpty()) items += OpenCodeTranscriptItem.UserFiles("${message.id}-files", files)
+        if (files.isNotEmpty()) items += OpenCodeTranscriptItem.UserFiles("${message.id}-files", files, createdAt = createdAt)
         val text = OpenCodePromptPresentation.displayText(message.text ?: "", references, message.metadata)
         val quotes = OpenCodePromptPresentation.quotes(message.metadata)
         val shown = text.trimmedWhitespace()
         if (shown.isNotEmpty() || quotes.isNotEmpty()) {
-            items += OpenCodeTranscriptItem.UserText(message.id, shown, OpenCodePromptSource.of(message.text, message.metadata), quotes)
+            items += OpenCodeTranscriptItem.UserText(
+                message.id, shown, OpenCodePromptSource.of(message.text, message.metadata), quotes, createdAt = createdAt,
+            )
         }
         items
     }
@@ -237,13 +243,13 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
                     val partID = "${message.id}-text-$textOrdinal"
                     textOrdinal += 1
                     val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
-                    OpenCodeTranscriptItem.AssistantMarkdown(partID, text)
+                    OpenCodeTranscriptItem.AssistantMarkdown(partID, text, messageID = message.id, createdAt = createdAt)
                 }
                 "reasoning" -> {
                     val partID = "${message.id}-reasoning-$reasoningOrdinal"
                     reasoningOrdinal += 1
                     val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
-                    OpenCodeTranscriptItem.Reasoning(partID, text)
+                    OpenCodeTranscriptItem.Reasoning(partID, text, messageID = message.id, createdAt = createdAt)
                 }
                 "tool" -> {
                     val partID = "${message.id}-tool-${part.id ?: "unknown"}"
@@ -265,6 +271,7 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
                             startedAt = (part.time?.ran ?: part.time?.created)?.let(::instantFromMillis),
                             completedAt = part.time?.completed?.let(::instantFromMillis),
                         ),
+                        createdAt = createdAt,
                     )
                 }
                 else -> null
@@ -273,11 +280,15 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
         val error = message.error
         val retry = message.retry
         if (error != null) {
-            parts += OpenCodeTranscriptItem.RunError("${message.id}-error", runError(error))
+            parts += OpenCodeTranscriptItem.RunError(
+                "${message.id}-error", runError(error), messageID = message.id, createdAt = createdAt,
+            )
         } else if (retry?.error != null) {
             parts += OpenCodeTranscriptItem.RunRetry(
                 "${message.id}-retry",
                 OpenCodeRunRetry(attempt = retry.attempt ?: 1, at = instantFromMillis(retry.at), error = runError(retry.error)),
+                messageID = message.id,
+                createdAt = createdAt,
             )
         }
         parts

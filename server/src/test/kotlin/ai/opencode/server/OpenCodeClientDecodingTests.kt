@@ -1002,11 +1002,70 @@ class OpenCodeClientDecodingTests {
             shared(SharedKeys.showThinking).set(true)
             assertEquals(
                 listOf(
-                    OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first."),
-                    OpenCodeTranscriptItem.AssistantMarkdown("msg_a-text-0", "Done"),
+                    OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first.", messageID = "msg_a"),
+                    OpenCodeTranscriptItem.AssistantMarkdown("msg_a-text-0", "Done", messageID = "msg_a"),
                 ),
                 decode(page),
             )
+        }
+    }
+
+    @Test
+    fun messagesDecodeCreatedAtAndAssistantMessageID() {
+        val userTime = 1_760_000_100_250L
+        val assistantTime = 1_760_000_200_750L
+        val page = """
+            {"data":[
+              {"id":"msg_retry","type":"assistant","time":{"created":$assistantTime},"content":[],"retry":{"attempt":1,"at":1760000030000,"error":{"type":"provider.rate-limit","message":"Rate limited"}}},
+              {"id":"msg_error","type":"assistant","time":{"created":$assistantTime},"content":[],"error":{"type":"provider.transport","message":"Connection lost"}},
+              {"id":"msg_assistant","type":"assistant","time":{"created":$assistantTime},"content":[
+                {"type":"reasoning","text":"Need to check"},
+                {"type":"text","text":"Done"},
+                {"type":"tool","id":"call_1","name":"shell","state":{"status":"completed","input":{"command":"ls"}}}
+              ]},
+              {"id":"msg_user","type":"user","time":{"created":$userTime},"text":"Run checks","files":[
+                {"mime":"image/png","name":"shot.png","data":"iVBORw0KGgo="},
+                {"mime":"text/plain","name":"note.txt","data":"aGVsbG8="}
+              ]},
+              {"id":"msg_empty_time","type":"user","time":{},"text":"No created"},
+              {"id":"msg_untimed","type":"assistant","content":[{"type":"text","text":"No time"}]}
+            ]}
+        """.trimIndent()
+
+        withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+            shared(SharedKeys.showThinking).set(true)
+            val items = decode(page)
+            val userInstant = Instant.ofEpochMilli(userTime)
+            val assistantInstant = Instant.ofEpochMilli(assistantTime)
+
+            val users = items.filterIsInstance<OpenCodeTranscriptItem.UserText>().associateBy { it.id }
+            assertEquals(OpenCodeTranscriptItem.UserText("msg_user", "Run checks", createdAt = userInstant), users["msg_user"])
+            assertEquals(OpenCodeTranscriptItem.UserText("msg_empty_time", "No created"), users["msg_empty_time"])
+            assertEquals(userInstant, items.filterIsInstance<OpenCodeTranscriptItem.UserImages>().single().createdAt)
+            assertEquals(userInstant, items.filterIsInstance<OpenCodeTranscriptItem.UserFiles>().single().createdAt)
+
+            assertEquals(
+                OpenCodeTranscriptItem.Reasoning("msg_assistant-reasoning-0", "Need to check", messageID = "msg_assistant", createdAt = assistantInstant),
+                items.filterIsInstance<OpenCodeTranscriptItem.Reasoning>().single(),
+            )
+            assertEquals(
+                listOf(
+                    OpenCodeTranscriptItem.AssistantMarkdown("msg_untimed-text-0", "No time", messageID = "msg_untimed"),
+                    OpenCodeTranscriptItem.AssistantMarkdown("msg_assistant-text-0", "Done", messageID = "msg_assistant", createdAt = assistantInstant),
+                ),
+                items.filterIsInstance<OpenCodeTranscriptItem.AssistantMarkdown>(),
+            )
+            val tool = items.filterIsInstance<OpenCodeTranscriptItem.Tool>().single()
+            assertEquals("msg_assistant", tool.call.messageID)
+            assertEquals(assistantInstant, tool.createdAt)
+
+            val error = items.filterIsInstance<OpenCodeTranscriptItem.RunError>().single()
+            assertEquals("msg_error", error.messageID)
+            assertEquals(assistantInstant, error.createdAt)
+
+            val retry = items.filterIsInstance<OpenCodeTranscriptItem.RunRetry>().single()
+            assertEquals("msg_retry", retry.messageID)
+            assertEquals(assistantInstant, retry.createdAt)
         }
     }
 

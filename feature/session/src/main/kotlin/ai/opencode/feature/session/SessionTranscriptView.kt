@@ -393,7 +393,7 @@ object SessionTranscriptView {
             locale: Locale = appFormattingLocale(),
             hour24: Boolean? = null,
         ): Pair<List<TranscriptEntry>, NewMessagesPlacement?> {
-            val clock = stampClock(allItems, now)
+            val clock = stampClock(allItems, now, sentNow)
             val prevStructural = structuralInputs
             val prevStamp = stampInputs
             val prevFinal = finalInputs
@@ -423,6 +423,8 @@ object SessionTranscriptView {
                 val structuralLast = ((structuralEntries.last() as? TranscriptEntry.Single)?.item as? OpenCodeTranscriptItem.AssistantMarkdown)
                 val entryLast = ((entries.last() as? TranscriptEntry.Single)?.item as? OpenCodeTranscriptItem.AssistantMarkdown)
                 if (newItem != null && oldItem != null && newItem.id == oldItem.id &&
+                    newItem.createdAt == oldItem.createdAt &&
+                    newItem.messageID == oldItem.messageID &&
                     allItems[aLast].id == prevStructural.allItems[aLast].id &&
                     TranscriptEntry.promptID(allItems[aLast]) == null &&
                     structuralLast?.id == newItem.id &&
@@ -476,14 +478,73 @@ object SessionTranscriptView {
 
         /**
          * `now` as finely as the stamps tell it apart: they show minutes, and Today becomes
-         * Yesterday on a minute, but a last prompt with no time of its own, or from a server clock
-         * ahead of the phone's, reads as now.
+         * Yesterday on a minute, but a last message with no time of its own, or from a server
+         * clock ahead of the phone's, reads as now and can land on any second.
          */
-        private fun stampClock(items: List<OpenCodeTranscriptItem>, now: Instant): Long {
-            val lastPromptID = items.asReversed().firstNotNullOfOrNull(TranscriptEntry::promptID)
-            val time = lastPromptID?.let { TranscriptTimeStamps.date(it, now) }
-            val readsAsNow = lastPromptID != null && (time == null || !time.isBefore(now))
-            return if (readsAsNow) now.epochSecond else now.epochSecond / 60
+        private fun stampClock(
+            items: List<OpenCodeTranscriptItem>,
+            now: Instant,
+            sentNow: Boolean?,
+        ): Long {
+            val lastPromptIndex = items.indexOfLast { TranscriptEntry.promptID(it) != null }
+            val lastAssistantIndex = items.indexOfLast { isAssistantMessage(it) }
+            val promptSeconds = if (lastPromptIndex >= 0) {
+                val prompt = items[lastPromptIndex]
+                val promptID = TranscriptEntry.promptID(prompt)!!
+                if (itemCreatedAt(prompt) != null) {
+                    false
+                } else {
+                    val time = TranscriptTimeStamps.date(promptID, now)
+                    val readsAsNow = time == null || !time.isBefore(now)
+                    val laterResolvable = (lastPromptIndex + 1 until items.size)
+                        .any { resolvableTime(items[it], now) != null }
+                    readsAsNow && !laterResolvable && sentNow != false
+                }
+            } else {
+                false
+            }
+            val assistantSeconds = if (lastAssistantIndex > lastPromptIndex) {
+                val item = items[lastAssistantIndex]
+                if (itemCreatedAt(item) != null) {
+                    false
+                } else {
+                    val time = TranscriptTimeStamps.date(SessionFeature.messageID(item), now)
+                    time != null && !time.isBefore(now)
+                }
+            } else {
+                false
+            }
+            return if (promptSeconds || assistantSeconds) now.epochSecond else now.epochSecond / 60
+        }
+
+        private fun itemCreatedAt(item: OpenCodeTranscriptItem): Instant? = when (item) {
+            is OpenCodeTranscriptItem.UserText -> item.createdAt
+            is OpenCodeTranscriptItem.UserImages -> item.createdAt
+            is OpenCodeTranscriptItem.UserFiles -> item.createdAt
+            is OpenCodeTranscriptItem.AssistantMarkdown -> item.createdAt
+            is OpenCodeTranscriptItem.Reasoning -> item.createdAt
+            is OpenCodeTranscriptItem.Tool -> item.createdAt
+            is OpenCodeTranscriptItem.RunError -> item.createdAt
+            is OpenCodeTranscriptItem.RunRetry -> item.createdAt
+            else -> null
+        }
+
+        private fun isAssistantMessage(item: OpenCodeTranscriptItem): Boolean = when (item) {
+            is OpenCodeTranscriptItem.AssistantMarkdown,
+            is OpenCodeTranscriptItem.Reasoning,
+            is OpenCodeTranscriptItem.RunError,
+            is OpenCodeTranscriptItem.RunRetry,
+            -> true
+            is OpenCodeTranscriptItem.Tool -> item.call.messageID != null
+            else -> false
+        }
+
+        /** A later row's time only pins the stamp when it doesn't itself read as `now`. */
+        private fun resolvableTime(item: OpenCodeTranscriptItem, now: Instant): Instant? {
+            itemCreatedAt(item)?.let { return it }
+            if (!isAssistantMessage(item)) return null
+            val time = TranscriptTimeStamps.date(SessionFeature.messageID(item), now) ?: return null
+            return time.takeIf { it.isBefore(now) }
         }
     }
 

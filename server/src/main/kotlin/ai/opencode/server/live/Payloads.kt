@@ -274,6 +274,10 @@ internal data class MessagesPayload(val data: List<MessagePayload>, val cursor: 
     }
 }
 
+/** A message's `time` block; [created] is epoch milliseconds. */
+@Serializable
+internal data class MessageTimePayload(val created: Double? = null)
+
 /** A message, decoding only the fields its `type` carries. */
 internal data class MessagePayload(
     val id: String,
@@ -300,6 +304,7 @@ internal data class MessagePayload(
     val retry: RetryPayload? = null,
     /** `idle`: how the run ended (`succeeded`, `failed`, `interrupted`). */
     val outcome: String? = null,
+    val time: MessageTimePayload? = null,
 ) {
     companion object {
         private fun metadata(o: JsonObject) = o.opt("metadata") { it.stringMap(OpenCodeJSONValue::of) }
@@ -309,7 +314,8 @@ internal data class MessagePayload(
             val c = element.obj()
             val id = c.req("id") { it.str() }
             val type = c.req("type") { it.str() }
-            val base = MessagePayload(id, type)
+            val time = c.opt("time") { WireJson.decodeFromJsonElement(MessageTimePayload.serializer(), it) }
+            val base = MessagePayload(id, type, time = time)
             return when (type) {
                 "user" -> base.copy(
                     text = c.opt("text") { it.str() },
