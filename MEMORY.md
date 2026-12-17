@@ -27,11 +27,11 @@ Prohibido adb al móvil real; la instalación es por el updater in-app.
 
 - SemVer `vX.Y.Z` calculado por `ci.yml` desde el último tag (no `GITHUB_RUN_NUMBER`); `versionCode = 100000 + X*1000000 + Y*1000 + Z` (contrato desde `v0.3.0`, sin mapeo anterior; `X<=2000`, `Y,Z` en 0..999).
 - El workflow `Release` (Play) está desactivado: la única release es el sideload, firmado con `SIDELOAD_KEYSTORE_BASE64` (mantener la clave: cambiarla rompe las actualizaciones de las apps instaladas).
-- Los 25 tags heredados de upstream se borraron; publicadas v0.3.0 a v0.3.16 (2026-12-17).
+- Los 25 tags heredados de upstream se borraron en origin (el clon local conserva tags heredados; no usarlos para versionar); publicadas v0.3.0 a v0.3.16 (2026-12-17).
 
 ## Upstream sync (`anomalyco/opencode-android`)
 
 - Remote `upstream` = `https://github.com/anomalyco/opencode-android.git`; último commit de `upstream/dev` integrado: `a70067710` (2026-12-09).
-- Sync: rama desde el tip con ancestro upstream (`0554f8938` o la rama de sync vigente), `git merge upstream/dev` y después `git merge origin/dev`; resolver conflictos conservando las features propias (tema Nocturne, dictado Parla, timestamps, grupos de tools, media window, semver/sideload, reconnect).
-- El PR de sync a `dev` se mergea con merge commit (no squash) para conservar la ascendencia upstream y evitar los ~165 conflictos falsos que provoca el squash.
-- Gate completo `scripts/check.sh` antes del PR; merge a `dev` publica la siguiente release sideload `vX.Y.Z` por CI. Tags propios `v0.3.x`; no importar tags `v0.8.x` de upstream.
+- Sync: rama desde `origin/dev` actualizado; si falta la ascendencia upstream, `git merge -s ours <tip upstream ya integrado>` (p. ej. `0554f8938`) y después `git merge upstream/dev`; resolver conflictos conservando las features propias (tema Nocturne, dictado Parla, timestamps, grupos de tools, media window, semver/sideload, reconnect).
+- El PR de sync a `dev` se mergea con merge commit (no squash), como excepción al default de `AGENTS.md`, para conservar la ascendencia upstream y evitar los ~165 conflictos falsos que provoca el squash.
+- Gate completo `scripts/check.sh` antes del PR; con aprobación explícita del usuario, merge a `dev` publica la siguiente release sideload `vX.Y.Z` por CI. Tags propios `v0.3.x`; no importar tags `v0.8.x` de upstream.
