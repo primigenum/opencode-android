@@ -105,7 +105,7 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
             if (quoted == null) {
                 Reduced(state)
             } else {
-                val base = if (state.hasLiveDictation) state.composerWithoutDictation.text else state.draft
+                val base = if (state.hasLiveDictationHere) state.composerWithoutDictation.text else state.draft
                 var next = state.setTyped(MarkdownQuote.append(quoted, base)).applyBarEdit()
                 next = next.copy(composerFocusRequest = next.composerFocusRequest + 1)
                 haptics.play(Haptic.tap)
@@ -212,7 +212,7 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
     }
 
     Action.ComposerSwipedUp -> {
-        if (state.hasLiveDictation || state.dictationHold != null) {
+        if (state.hasLiveDictationHere || state.dictationHold != null) {
             Reduced(state)
         } else {
             haptics.play(Haptic.tap)
@@ -317,7 +317,7 @@ private fun SessionFeature.reduceVoice(state: State, action: PresentationAction<
  * otherwise at once (null).
  */
 private fun SessionFeature.callAfterDictation(state: State, atEar: Boolean): Reduced<State, Action>? {
-    if (state.dictationPhase == DictationFeature.Phase.Idle && !dictation.holdsAudio()) return null
+    if (state.dictation.phase == DictationFeature.Phase.Idle && !dictation.holdsAudio()) return null
     if (!(state.callsFromRoot || state.session != null || state.draftProject != null)) return null
     val yielded = yieldDictation(state)
     return Reduced(yielded.state, Effect.concatenate(yielded.effect, Effect.send(Action.CallAudioYielded(atEar))))
@@ -441,7 +441,7 @@ private fun SessionFeature.draftEdited(state: State): Reduced<State, Action> {
     var next = state
     if (!next.isOnlyReturn(next.draft)) next = next.applyBarEdit()
     next = next.clearEditedUndoDraft()
-    val stop = stopDictation(next)
+    val stop = if (next.dictationIsHere) stopDictation(next) else Reduced(next, Effect.none())
     val autocomplete = applyAutocomplete(
         stop.state,
         ComposerAutocompleteReducer.draftChanged(stop.state.autocomplete, stop.state.autocompleteHost, autocompleteEnvironment()),

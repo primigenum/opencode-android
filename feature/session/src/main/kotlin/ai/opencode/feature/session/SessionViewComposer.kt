@@ -1619,7 +1619,7 @@ private fun SessionComposerEnv.RequestPanelContent(isShown: Boolean, cap: Float?
                 familySessions = state.familySessions,
                 transcripts = listOf(state.items) + state.familyTranscriptCache.values,
                 isVisible = state.isVisible,
-                isDictating = state.hasLiveDictation || state.dictationHold != null,
+                isDictating = state.hasLiveDictationHere || state.dictationHold != null,
             )
         }
     }

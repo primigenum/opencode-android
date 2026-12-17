@@ -267,7 +267,7 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
         }
 
         is Action.NonSendNewlineInserted -> {
-            if (state.hasLiveDictation || state.dictationHold != null) return Reduced(state)
+            if (state.hasLiveDictationHere || state.dictationHold != null) return Reduced(state)
             return Reduced(state.copy(nonSendNewlineDraft = action.text))
         }
 
@@ -285,7 +285,7 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
         }
 
         Action.CommandReturnTapped -> {
-            if (state.hasLiveDictation || state.dictationHold != null) return Reduced(state)
+            if (state.hasLiveDictationHere || state.dictationHold != null) return Reduced(state)
             if (state.isAnsweringRequest) return sendRequestBar(state)
             if (!state.canSendPrompt) return Reduced(state)
             return Reduced(state, Effect.send(Action.SendTapped))
@@ -339,12 +339,12 @@ internal fun SessionFeature.sendComposer(
         playSendSound(next)
     }
     var stopDictating: Effect<Action> = Effect.none()
-    if (!keepsDictation) {
+    if (!keepsDictation && next.dictationIsHere) {
         val stopped = stopDictation(next)
         next = stopped.state
         stopDictating = stopped.effect
     }
-    next = next.withDictationError(null)
+    if (next.dictationIsHere) next = next.withDictationError(null)
     val savedDraft = next.draftState
     val dictated = next.draftFromDictation
     val sentChips = next.autocomplete.chips

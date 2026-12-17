@@ -15,6 +15,8 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.homeTest
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveBounded
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.session.dictationHold
+import ai.opencode.feature.session.hasLiveDictation
 import ai.opencode.feature.session.isDictating
 import ai.opencode.feature.system.liveactivity.DictationActivityAttributes
 import ai.opencode.feature.system.liveactivity.DictationCommand
@@ -55,9 +57,9 @@ class DictationLiveActivityTests {
     }
 
     /**
-     * A held mic shows nothing; locked, the recording gets its activity,
-     * which follows it to another session and ends the moment Stop is
-     * tapped on it. Stop leaves the words in the draft, unsent.
+     * A locked mic's recording shows the first session's activity, which keeps that title
+     * while the second session is on screen. Stop there ends it and leaves the words in the
+     * first session's draft; the second's composer is untouched and nothing is sent.
      */
     @Test
     fun aHandsFreeRecordingShowsItsActivityUntilStop() = homeTest { h ->
@@ -88,28 +90,47 @@ class DictationLiveActivityTests {
         assertTrue("a held mic goes out with its press", pushes.value.isEmpty())
 
         store.send(detail(SessionFeature.Action.micPressLocked))
+        settle(20)
+        val firstActivity = DictationActivityAttributes.ContentState(title = "First", startedAt = t0)
+        assertEquals(listOf<DictationActivityAttributes.ContentState?>(firstActivity), pushes.value)
+
+        // The second session shows no dictation bar or words, and the activity keeps First's title.
         store.send(HomeFeature.Action.SessionTapped(second.id))
+        assertEquals(second, store.state.sessionDetail?.session)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals(listOf<DictationActivityAttributes.ContentState?>(firstActivity), pushes.value)
         feed.trySend("the")
         store.receiveBounded(dictation { it is DictationFeature.Action.Updated }, "dictationUpdated")
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals("the", store.state.sessionDetail?.dictation?.hold?.text)
+        assertEquals(listOf<DictationActivityAttributes.ContentState?>(firstActivity), pushes.value)
 
         store.send(HomeFeature.Action.DictationCommandReceived(DictationCommand.Stop))
         store.receive(detail(SessionFeature.Action.dictationStopRequested))
         store.receiveBounded(dictation { it is DictationFeature.Action.Stopped }, "dictationStopped")
-        repeat(100) { if (pushes.value.size < 3) settle(1) }
-
-        assertEquals(
-            listOf(
-                DictationActivityAttributes.ContentState(title = "First", startedAt = t0),
-                DictationActivityAttributes.ContentState(title = "Second", startedAt = t0),
-                null,
-            ),
-            pushes.value,
+        store.receiveBounded(
+            { action ->
+                val delegate = (action.detailAction as? SessionFeature.Action.Delegate)?.delegate as? SessionFeature.Delegate.KeepDraft
+                delegate?.target == SharedDraftTarget.Session(first.id) && delegate.draft.text == "the words"
+            },
+            "delegate.keepDraft(first)",
         )
+        repeat(100) { if (pushes.value.size < 2) settle(1) }
+
+        assertEquals(listOf(firstActivity, null), pushes.value)
         assertNull(store.state.dictationActivity)
         assertEquals(second, store.state.sessionDetail?.session)
-        assertEquals("the words", store.state.sessionDetail?.draft)
+        assertEquals("the words must not land in the second session", "", store.state.sessionDetail?.draft)
         assertEquals(true, store.state.sessionDetail?.items?.isEmpty())
+        assertEquals("the words", store.withDependencies { store.state.sharedDrafts[SharedDraftTarget.Session(first.id)]?.text })
         assertTrue("Stop on the activity must not send", sent.value.isEmpty())
+
+        // Back in the first session, its words are waiting in its composer.
+        store.send(HomeFeature.Action.SessionTapped(first.id))
+        assertEquals("the words", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
         h.skipInFlightEffects()
     }
 
@@ -131,7 +152,8 @@ class DictationLiveActivityTests {
     /**
      * A message from the first session still finalizing when the screen moves
      * on is never sent into the next one: its words wait in the first
-     * session's composer, and the recording that followed carries on.
+     * session's composer, the recording started there carries on hidden in the
+     * second, and returning to the first brings its words and the recording back.
      */
     @Test
     fun aFinalizingMessageStaysWithItsSessionAcrossASwitch() = homeTest { h ->
@@ -180,9 +202,12 @@ class DictationLiveActivityTests {
             "delegate.keepDraft(first)",
         )
         assertEquals("first message, all of it", store.withDependencies { store.state.sharedDrafts[SharedDraftTarget.Session(first.id)]?.text })
-        assertEquals(true, store.state.sessionDetail?.isDictating)
+        // The second session shows no bar; the recording stays with the first.
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertEquals(true, store.state.sessionDetail?.hasLiveDictation)
+        assertEquals("", store.state.sessionDetail?.draft)
 
-        // Back in the first session, the words are in its composer.
+        // Back in the first session, the words are in its composer and the recording is shown.
         store.send(HomeFeature.Action.SessionTapped(first.id))
         assertEquals("first message, all of it", store.state.sessionDetail?.draft)
         assertEquals(true, store.state.sessionDetail?.isDictating)

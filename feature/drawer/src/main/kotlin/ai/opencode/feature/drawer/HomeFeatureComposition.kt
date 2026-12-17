@@ -439,7 +439,10 @@ private fun Reducer<State, Action>.homeChildrenObservers(feature: HomeFeature): 
         }
         // The recording's ongoing notification follows it across sessions, pushed only when what it
         // shows changes. A call starting stops the recording, and the call's own takes over.
-        .onChange({ liveActivityRecording(it.recordingDetail) }) { _, recording, state ->
+        .onChange({ state ->
+            val detail = state.recordingDetail
+            liveActivityRecording(detail, state.dictationOriginTitle(detail))
+        }) { _, recording, state ->
             val content = DictationLiveActivity.content(recording, state.dictationActivity, dependency(DateClient).now())
             if (content == state.dictationActivity) return@onChange Reduced(state)
             val attributes = recording?.let { DictationActivityAttributes(serverID = it.serverID) }
@@ -473,16 +476,41 @@ internal fun liveActivityCall(voice: VoiceFeature.State): VoiceLiveActivity.Call
     sessionID = voice.target.sessionID ?: "",
 )
 
-/** Only a hands-free recording, outside a call. */
-internal fun liveActivityRecording(detail: SessionFeature.State?): DictationLiveActivity.Recording? =
+/**
+ * Only a hands-free recording, outside a call. Reads the raw recording: one hidden while another
+ * session is on screen keeps its notification, titled with the session it belongs to.
+ */
+internal fun liveActivityRecording(detail: SessionFeature.State?, title: String?): DictationLiveActivity.Recording? =
     DictationLiveActivity.recording(
         hasDetail = detail != null,
         callIsTerminal = detail?.voice?.phase?.isTerminal ?: true,
-        isRecording = detail?.dictationPhase == DictationFeature.Phase.Recording,
-        holdIsLocked = detail?.dictationHold?.isLocked ?: true,
-        sessionTitle = detail?.session?.title,
+        isRecording = detail?.dictation?.phase == DictationFeature.Phase.Recording,
+        holdIsLocked = detail?.dictation?.hold?.isLocked ?: true,
+        sessionTitle = title,
         serverID = detail?.server?.id ?: "",
     )
+
+/** The recording's activity when its detail's own session is the one it belongs to (legacy states without an origin). */
+internal fun liveActivityRecording(detail: SessionFeature.State?): DictationLiveActivity.Recording? =
+    liveActivityRecording(detail, detail?.session?.title)
+
+/** The title of the session a screen's recording belongs to, even while another session is on screen. */
+internal fun State.dictationOriginTitle(detail: SessionFeature.State?): String? {
+    detail ?: return null
+    val origin = detail.dictation.origin ?: return detail.session?.title
+    val sessionID = origin.sessionID ?: return null
+    detail.session?.takeIf { it.id == sessionID }?.let { return it.title }
+    sessions.firstOrNull { it.id == sessionID }?.let { return it.title }
+    sessionSnapshots[sessionID]?.session?.let { return it.title }
+    sessionDetail?.takeIf { it.session?.id == sessionID }?.session?.let { return it.title }
+    sessionDetail?.familySessions?.firstOrNull { it.id == sessionID }?.let { return it.title }
+    detail.familySessions.firstOrNull { it.id == sessionID }?.let { return it.title }
+    for (child in subagentStack) {
+        child.session?.takeIf { it.id == sessionID }?.let { return it.title }
+        child.familySessions.firstOrNull { it.id == sessionID }?.let { return it.title }
+    }
+    return null
+}
 
 /** A page no screen shows any more is let go. */
 internal fun discardPage(id: UUID): Effect<Action> {

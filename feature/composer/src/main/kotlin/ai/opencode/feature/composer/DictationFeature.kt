@@ -71,6 +71,9 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
 
     data class Discarded(val recording: Int, val press: Int)
 
+    /** Which session a recording belongs to; a draft is null. */
+    data class Origin(val sessionID: String?)
+
     data class Carried(
         val phase: Phase,
         val recording: Int,
@@ -81,6 +84,10 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val sending: Sending?,
         /** It was answering a pending request here: it ends with this screen instead of following to the next. */
         val isAnswer: Boolean = false,
+        /** The session the recording belongs to; a draft is null. */
+        val origin: Origin = Origin(sessionID = null),
+        /** The typed text before the recording, spaced for its words. */
+        val base: String = "",
     )
 
     data class State(
@@ -111,7 +118,18 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val sendPending: Boolean = false,
         /** An answer's recording carried from the last screen, to be discarded when this screen's task starts. */
         val discarded: Discarded? = null,
+        /**
+         * The session the recording belongs to; null in the state means whichever screen holds it.
+         * A recording hidden on another session carries its origin so only that session's screen
+         * shows it and its words land there.
+         */
+        val origin: Origin? = null,
+        /** A tap-to-dictate recording's words while hidden from the screen's draft. */
+        val detachedTranscript: String? = null,
     ) {
+        /** Whether this recording is shown on [sessionID]'s screen (a draft is null). */
+        fun visibleOn(sessionID: String?): Boolean = origin == null || origin.sessionID == sessionID
+
         val isDictating: Boolean get() = phase == Phase.Preparing || phase == Phase.Recording
         val isPreparing: Boolean get() = phase == Phase.Preparing
         val isFinishing: Boolean get() = phase is Phase.Finishing
@@ -131,6 +149,7 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
 
         /** The words heard so far, without what was typed before them. */
         fun transcript(draft: String): String {
+            detachedTranscript?.let { return it }
             val text = hold?.text ?: draft
             return if (text.startsWith(base)) text.substring(base.length) else ""
         }
@@ -294,13 +313,20 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
      * Starts a recording after [draft]'s typed text. The mic starts now, from the
      * touch (`DictationClient.begin`); the effect only adopts the press's recording.
      */
-    fun start(state: State, draft: String, dictation: DictationClient): Reduced<State, Action> {
+    fun start(state: State, draft: String, dictation: DictationClient, origin: Origin = Origin(sessionID = null)): Reduced<State, Action> {
         // The engine streams whole-session transcripts; they land after whatever
-        // was already typed. The base lives in state: a session switch moves the
-        // recording to a composer with other text.
+        // was already typed. The base lives in state: the recording keeps it while
+        // hidden on another screen.
         val recording = state.recording
         val press = dictation.begin()
-        val next = state.copy(error = null, phase = Phase.Preparing, base = State.base(after = draft), press = press)
+        val next = state.copy(
+            error = null,
+            phase = Phase.Preparing,
+            base = State.base(after = draft),
+            press = press,
+            origin = origin,
+            detachedTranscript = null,
+        )
         val effect = Effect.run<Action>(
             onError = { error, send ->
                 val message = if (error is CancellationException) null else (error as? DictationError)?.errorDescription ?: error.message
@@ -333,7 +359,7 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
      */
     fun stop(state: State, endedAt: Instant?, dictation: DictationClient): Reduced<State, Action> {
         val phase = state.phase
-        var next = state.copy(phase = Phase.Idle, hold = null)
+        var next = state.copy(phase = Phase.Idle, hold = null, origin = null, detachedTranscript = null)
         if (phase == Phase.Idle) return Reduced(next)
         if (endedAt != null) next = next.copy(endedAt = endedAt)
         val press = state.press

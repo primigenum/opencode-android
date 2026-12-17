@@ -24,9 +24,9 @@ val State.wantsRequestDock: Boolean
         hasPendingRequests = hasPendingRequests,
         dictationSendPending = dictationSendPending,
         isAnsweringRequest = isAnsweringRequest,
-        hasLiveDictation = hasLiveDictation,
+        hasLiveDictation = hasLiveDictationHere,
         hasDictationHold = dictationHold != null,
-        isSendingDictation = sendingDictation != null,
+        isSendingDictation = sendingDictationHere != null,
     )
 
 /** The draft differs from the bar's last answer only by Return's newline. */
