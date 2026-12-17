@@ -173,6 +173,31 @@ internal fun sessionMediaWindowMode(reverted: Boolean, hasWindow: Boolean, loadi
     else -> SessionMediaWindowMode.fallback
 }
 
+/**
+ * Groups the reply cards and window file cards to check under the folder of the source that
+ * produced them; legacy refs fall back to the session's folder.
+ */
+internal fun sessionMediaCheckGroups(
+    rootDirectory: String?,
+    replyFiles: List<AgentFileReference>,
+    windowItems: List<SessionMedia.Item>,
+    fallbackDirectory: String?,
+): Map<String, List<AgentFileReference>> {
+    val groups = LinkedHashMap<String, MutableList<AgentFileReference>>()
+    fun add(directory: String?, files: List<AgentFileReference>) {
+        if (directory == null) return
+        val checkable = files.filter { AgentFileChecks.checks(it, directory) }
+        if (checkable.isNotEmpty()) groups.getOrPut(directory) { mutableListOf() } += checkable
+    }
+    add(rootDirectory, replyFiles)
+    for (item in windowItems) {
+        if (!item.needsCheck) continue
+        val reference = (item.content as? SessionMedia.Content.File)?.reference ?: continue
+        add(item.directoryOr(fallbackDirectory), listOf(reference))
+    }
+    return groups.mapValues { (_, files) -> files.distinctBy { it.path } }
+}
+
 /** What Session Media reads from the session while it's open. */
 @Immutable
 private data class SessionMediaModel(
@@ -304,26 +329,29 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
     val all by remember(model.items, model.server, model.directory, now) {
         derivedStateOf { SessionMedia.collect(model.items, model.directory, now) { checks.shown(model.server, model.directory, it) } }
     }
-    val directory = model.directory
     // The Media tab's window, checked like the transcript's reply cards: a card shows once its
     // file is found, with the resolved reference, and every unchecked one is watched meanwhile.
     val windowItems = model.windowItems.toItems()
     val windowShown = windowItems.mapNotNull { item ->
         if (!item.needsCheck) return@mapNotNull item
         val content = item.content as? SessionMedia.Content.File ?: return@mapNotNull item
-        val found = if (directory == null) content.reference else checks.shown(model.server, directory, content.reference) ?: return@mapNotNull null
+        val itemDirectory = item.directoryOr(model.directory)
+        val found = if (itemDirectory == null) content.reference else checks.shown(model.server, itemDirectory, content.reference) ?: return@mapNotNull null
         item.copy(content = content.copy(reference = found))
     }
-    if (directory != null) {
-        val replyFiles = remember(model.items, windowItems, directory) {
-            (SessionMedia.replyFiles(model.items) + windowItems.filter { it.needsCheck }.mapNotNull { (it.content as? SessionMedia.Content.File)?.reference })
-                .filter { AgentFileChecks.checks(it, directory) }
-                .distinctBy { it.path }
-        }
-        val generation = checks.generation(model.server, directory)
-        DisposableEffect(replyFiles, model.server, directory, generation) {
-            val release = checks.watch(model.server, directory, replyFiles)
-            onDispose { release() }
+    val watchGroups = remember(model.items, windowItems, model.directory) {
+        sessionMediaCheckGroups(
+            rootDirectory = model.directory,
+            replyFiles = SessionMedia.replyFiles(model.items),
+            windowItems = windowItems,
+            fallbackDirectory = model.directory,
+        )
+    }
+    val generations = watchGroups.keys.map { folder -> folder to checks.generation(model.server, folder) }
+    if (watchGroups.isNotEmpty()) {
+        DisposableEffect(model.server, watchGroups, generations) {
+            val releases = watchGroups.map { (folder, files) -> checks.watch(model.server, folder, files) }
+            onDispose { releases.forEach { it() } }
         }
     }
     val mediaShown = when (model.windowMode) {
@@ -643,16 +671,17 @@ private fun SessionMediaMonthLabel(label: String, inset: Dp = 0.dp) {
 private fun SessionMediaTile(
     item: SessionMedia.Item,
     server: OpenCodeServer,
-    directory: String?,
+    sessionDirectory: String?,
     previews: AgentImagePreviews,
     onOpen: () -> Unit,
 ) {
     val content = item.content
+    val directory = item.directoryOr(sessionDirectory)
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(OpenCodeRadius.sm)
     val reference = (content as? SessionMedia.Content.File)?.reference
     val kind = reference?.kind ?: AgentFileReference.Kind.Image
     val title = SessionMedia.title(content)
-    val imageKey = SessionMedia.imageFileKey(content, server, directory)
+    val imageKey = SessionMedia.imageFileKey(item, server, sessionDirectory)
     imageKey?.let { previews.entry(it) }
     val cached = imageKey?.let(previews::image)
     // The file as the viewer opens it, never an older read's pixels while it loads.
@@ -868,11 +897,12 @@ private fun SessionMediaFilters(
 private fun SessionMediaCard(
     item: SessionMedia.Item,
     server: OpenCodeServer,
-    directory: String?,
+    sessionDirectory: String?,
     previews: AgentImagePreviews,
     onOpen: () -> Unit,
 ) {
     val content = item.content
+    val directory = item.directoryOr(sessionDirectory)
     val title = SessionMedia.title(content)
     val detail = SessionMedia.detail(content)
     val origin = when (item.origin) {
@@ -897,7 +927,7 @@ private fun SessionMediaCard(
             contentAlignment = Alignment.Center,
         ) {
             // An image file already read keeps its pixels here; nothing is read for the card.
-            val cached = SessionMedia.imageFileKey(content, server, directory)?.let(previews::image)
+            val cached = SessionMedia.imageFileKey(item, server, sessionDirectory)?.let(previews::image)
             val attachment = SessionMedia.tileAttachment(content, showsFile = cached != null)
             // A video's row shows the poster its tile does.
             val video = (content as? SessionMedia.Content.File)?.reference?.takeIf { it.kind == AgentFileReference.Kind.Video }

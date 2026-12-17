@@ -5,8 +5,26 @@ import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeImageAttachment
+import ai.opencode.server.model.OpenCodeSession
 import java.time.Instant
 import kotlinx.serialization.Serializable
+
+/** One session whose media feeds a window: its identity, folder and stale checks. */
+@Serializable
+data class SessionMediaSource(
+    val sessionID: String,
+    val directory: String? = null,
+    val updatedAtMillis: Long = 0,
+    val revertMessageID: String? = null,
+)
+
+/** The source of a session's media window, as stored beside its refs. */
+fun OpenCodeSession.toMediaSource(): SessionMediaSource = SessionMediaSource(
+    sessionID = id,
+    directory = directory,
+    updatedAtMillis = updatedAt.toEpochMilli(),
+    revertMessageID = revertMessageID,
+)
 
 /**
  * One item of a session's media window, kept without its pixels: an image's [OpenCodeImageAttachment.data]
@@ -16,8 +34,6 @@ import kotlinx.serialization.Serializable
 data class SessionMediaRef(
     val id: String,
     val origin: SessionMedia.Origin,
-    /** The history cursor of the page this item was read from, for "Load more" after the oldest kept. */
-    val pageCursor: String? = null,
     val dateMillis: Long? = null,
     val image: OpenCodeImageAttachment? = null,
     val file: AgentFileReference? = null,
@@ -27,19 +43,56 @@ data class SessionMediaRef(
     val thumbnail: OpenCodeImageAttachment? = null,
     /** A reply's file card, checked before it shows. */
     val needsCheck: Boolean = false,
+    /** The session whose message held this item, and its folder; null on legacy refs. */
+    val sessionID: String? = null,
+    val directory: String? = null,
 )
 
-/** The newest items of a session's Media tab and where the scan that filled them stopped. */
+/** One session source's incremental state: its buffered Media items and where its scan stopped. */
 @Serializable
 data class SessionMediaSnapshot(
-    /** At most [SessionMediaWindows.maximumItems], newest first. */
+    /** This source's buffered Media items, newest first; may exceed the 25-item window tail. */
     val items: List<SessionMediaRef> = emptyList(),
     val updatedAtMillis: Long = 0,
+    /** The newest message read in this source: the anchor a refresh pages back to. */
     val newestMessageID: String? = null,
     /** The scan reached the start of the session's history. */
     val exhausted: Boolean = false,
     val lastAccessedMillis: Long = 0,
-)
+    /** [formatVersion] for source-aware snapshots; older files decode as [legacyVersion]. */
+    val version: Int = legacyVersion,
+    /** The session this window was scanned from; null on legacy snapshots. */
+    val source: SessionMediaSource? = null,
+    /** The next older page to read for this source; null when none is known or [exhausted]. */
+    val nextCursor: String? = null,
+    /** The last attempt on this source failed and must not be retried in a loop. */
+    val failed: Boolean = false,
+    /** Root source only: signature of the family this window was assembled from. */
+    val familySignature: String? = null,
+    /** Whether [source]'s revert boundary was already crossed while scanning its history. */
+    val revertBoundaryReached: Boolean = false,
+    /** Timestamp of the oldest transcript row read for this source, bounding its next page. */
+    val oldestReadMillis: Long? = null,
+) {
+    /** A v2 snapshot whose refs all carry its source's session and folder. */
+    val isSourceAware: Boolean
+        get() {
+            val source = source ?: return false
+            return version == formatVersion &&
+                items.all { it.sessionID == source.sessionID && it.directory == source.directory }
+        }
+
+    companion object {
+        /** The source-aware wire format. */
+        const val formatVersion = 2
+
+        /** Snapshots written before refs carried their source: decoded safely, never served. */
+        const val legacyVersion = 1
+    }
+}
+
+/** The key of one session source's cached window. */
+internal fun sessionMediaWindowKey(serverID: String, sessionID: String): String = "$serverID|$sessionID"
 
 /**
  * Media windows by `serverID|sessionID`, the most recently used [SessionMediaWindows.maximumSessions]
@@ -52,18 +105,30 @@ data class SessionMediaWindows(
 ) {
     operator fun get(key: String): SessionMediaSnapshot? = entries[key]
 
-    /** The kept window for [key], or null once it is older than [maximumAgeMillis]. */
+    /** The kept window for [key], or null once it is older than [maximumAgeMillis] or a legacy snapshot. */
     fun matching(key: String, nowMillis: Long): SessionMediaSnapshot? =
-        entries[key]?.takeIf { it.isFresh(nowMillis) }
+        entries[key]?.takeIf { it.isFresh(nowMillis) && it.isSourceAware }
 
     /**
-     * Stores [snapshot] for [key] as the most recently used window: trims it to [maximumItems],
-     * marks it accessed at [nowMillis], drops expired windows and evicts all but [maximumSessions].
+     * Stores [snapshot] for [key] as the most recently used window without dropping its source
+     * buffer, marks it accessed at [nowMillis], drops expired windows and evicts all but
+     * [maximumSessions].
      */
-    fun setting(snapshot: SessionMediaSnapshot, key: String, nowMillis: Long): SessionMediaWindows {
+    fun setting(snapshot: SessionMediaSnapshot, key: String, nowMillis: Long): SessionMediaWindows =
+        storing(mapOf(key to snapshot), nowMillis)
+
+    /**
+     * Stores every snapshot of one operation in a single pass, in [snapshots] order, touching each
+     * at [nowMillis]; used so a multi-source scan persists once.
+     */
+    fun storing(snapshots: Map<String, SessionMediaSnapshot>, nowMillis: Long): SessionMediaWindows {
         val entries = entries.toMutableMap()
-        entries[key] = snapshot.copy(items = snapshot.items.take(maximumItems), lastAccessedMillis = nowMillis)
-        val order = (order - key + key).toMutableList()
+        val order = order.toMutableList()
+        for ((key, snapshot) in snapshots) {
+            entries[key] = snapshot.copy(lastAccessedMillis = nowMillis)
+            order.remove(key)
+            order.add(key)
+        }
         entries.entries.removeAll { !it.value.isFresh(nowMillis) }
         while (order.size > maximumSessions) entries.remove(order.removeAt(0))
         order.retainAll(entries.keys)
@@ -71,11 +136,11 @@ data class SessionMediaWindows(
     }
 
     companion object {
-        /** The Media tab works on a window this many items deep. */
+        /** The Media tab works on a combined window this many items deep. */
         const val maximumItems = 25
 
         /** Windows kept across sessions, least recently used evicted first. */
-        const val maximumSessions = 32
+        const val maximumSessions = 128
 
         /** A window not accessed for this long is fetched again. */
         const val maximumAgeMillis: Long = 14L * 24 * 60 * 60 * 1000
@@ -98,23 +163,34 @@ private fun OpenCodeImageAttachment.withoutData(): OpenCodeImageAttachment = Ope
 )
 
 /**
- * [items] (newest first) as a persisted window. Keeps only what can be rebuilt without pixels:
- * media images with a hash and files; a link, a paste or an inline-only image comes back on the
- * next scan. [pageCursor] is the history cursor each item was read from.
+ * [items] (newest first) as a persisted source window. Keeps only what can be rebuilt without
+ * pixels: media images with a hash and files; a link, a paste or an inline-only image comes back
+ * on the next scan. The whole source buffer is kept so Load More never re-reads a page.
  */
 fun snapshotOf(
     items: List<SessionMedia.Item>,
-    updatedAtMillis: Long,
+    source: SessionMediaSource,
     newestMessageID: String? = null,
+    nextCursor: String? = null,
     exhausted: Boolean = false,
-    lastAccessedMillis: Long = updatedAtMillis,
-    pageCursor: (SessionMedia.Item) -> String? = { null },
+    failed: Boolean = false,
+    lastAccessedMillis: Long = source.updatedAtMillis,
+    familySignature: String? = null,
+    revertBoundaryReached: Boolean = false,
+    oldestReadMillis: Long? = null,
 ): SessionMediaSnapshot = SessionMediaSnapshot(
-    items = items.mapNotNull { it.asRef(pageCursor(it)) }.take(SessionMediaWindows.maximumItems),
-    updatedAtMillis = updatedAtMillis,
+    items = items.mapNotNull { it.asRef(source) },
+    updatedAtMillis = source.updatedAtMillis,
     newestMessageID = newestMessageID,
     exhausted = exhausted,
     lastAccessedMillis = lastAccessedMillis,
+    version = SessionMediaSnapshot.formatVersion,
+    source = source,
+    nextCursor = nextCursor,
+    failed = failed,
+    familySignature = familySignature,
+    revertBoundaryReached = revertBoundaryReached,
+    oldestReadMillis = oldestReadMillis,
 )
 
 /** The window as Media items, newest first, rows renumbered from the oldest (0). */
@@ -134,31 +210,35 @@ fun List<SessionMediaRef>.toItems(): List<SessionMedia.Item> = mapIndexedNotNull
         row = lastIndex - index,
         date = ref.dateMillis?.let(Instant::ofEpochMilli),
         needsCheck = ref.needsCheck,
+        sessionID = ref.sessionID,
+        directory = ref.directory,
     )
 }
 
-internal fun SessionMedia.Item.asRef(pageCursor: String?): SessionMediaRef? = when (val content = content) {
+internal fun SessionMedia.Item.asRef(source: SessionMediaSource): SessionMediaRef? = when (val content = content) {
     is SessionMedia.Content.Image -> {
         val attachment = content.attachment
         if (attachment.mediaHash == null) null else SessionMediaRef(
             id = id,
             origin = origin,
-            pageCursor = pageCursor,
             dateMillis = date?.toEpochMilli(),
             image = attachment.withoutData(),
             needsCheck = needsCheck,
+            sessionID = source.sessionID,
+            directory = source.directory,
         )
     }
     is SessionMedia.Content.File -> SessionMediaRef(
         id = id,
         origin = origin,
-        pageCursor = pageCursor,
         dateMillis = date?.toEpochMilli(),
         file = content.reference,
         name = content.name,
         mime = content.mime,
         thumbnail = content.thumbnail?.withoutData(),
         needsCheck = needsCheck,
+        sessionID = source.sessionID,
+        directory = source.directory,
     )
     is SessionMedia.Content.PastedText, is SessionMedia.Content.Link -> null
 }

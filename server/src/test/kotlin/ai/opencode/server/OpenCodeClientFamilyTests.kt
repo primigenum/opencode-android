@@ -333,9 +333,10 @@ class OpenCodeClientFamilyTests {
  * own host; this interceptor never answers other traffic. Held responses and request-start
  * signals provide ordering, not sleeps.
  */
-private class FamilyHTTPFixture(
+internal class FamilyHTTPFixture(
     children: Map<String, List<String>>,
     active: List<String> = emptyList(),
+    archived: Set<String> = emptySet(),
     held: Set<String> = emptySet(),
     overrides: Map<String, Response> = emptyMap(),
 ) : AutoCloseable {
@@ -373,7 +374,10 @@ private class FamilyHTTPFixture(
                         put("projectID", "project")
                         put("parentID", id)
                         putJsonObject("location") { put("directory", "/fixture") }
-                        putJsonObject("time") { put("updated", 1_000) }
+                        putJsonObject("time") {
+                            put("updated", 1_000)
+                            if (child in archived) put("archived", 2_000)
+                        }
                         putJsonObject("model") { put("id", "model"); put("providerID", "provider") }
                         put("agent", "explore")
                     })

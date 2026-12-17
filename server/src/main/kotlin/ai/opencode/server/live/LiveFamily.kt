@@ -7,6 +7,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeSessionDescendants
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.instantFromMillis
@@ -227,6 +228,82 @@ internal suspend fun requestSessionFamily(server: OpenCodeServer, root: OpenCode
             val activeIDs = active.await().getOrThrow().data.keys
             val running = activeDescendants(server, sessions, activeIDs)
             OpenCodeSessionFamily(sessions + running, activeIDs)
+        }
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: OpenCodeClientError) {
+        throw error
+    } catch (_: Exception) {
+        throw OpenCodeClientError(localized(R.string.server_error_load_session_family))
+    }
+}
+
+/** Descendants one Session Media family walk may read. */
+internal const val SESSION_DESCENDANT_LIMIT = 32
+
+/** Child-list requests the descendant walk keeps in flight. */
+internal const val SESSION_DESCENDANT_CONCURRENCY = 6
+
+/**
+ * The descendants of [rootSessionID] by `parentID`, breadth-first, including archived and
+ * finished sessions. It never reads the root's parent or siblings: starting from a child returns
+ * only that child's subtree. Stops at [SESSION_DESCENDANT_LIMIT] descendants, keeping the newest
+ * discovered in the walk's order.
+ */
+internal suspend fun requestSessionDescendants(server: OpenCodeServer, rootSessionID: String): OpenCodeSessionDescendants {
+    try {
+        return coroutineScope {
+            val descendants = mutableListOf<OpenCodeSession>()
+            val queue = mutableListOf(rootSessionID)
+            var queueIndex = 0
+            val visited = hashSetOf(rootSessionID)
+            var truncated = false
+            while (queueIndex < queue.size && descendants.size < SESSION_DESCENDANT_LIMIT) {
+                // Bound child discovery in batches and commit responses in queue order, not
+                // completion order.
+                val end = minOf(queueIndex + SESSION_DESCENDANT_CONCURRENCY, queue.size)
+                val parents = queue.subList(queueIndex, end).toList()
+                queueIndex = end
+                coroutineScope {
+                    val pages = parents.map { parentID ->
+                        async {
+                            capturedRequest<DataPayload<List<SessionPayload>>>(
+                                "/api/session",
+                                query = listOf("parentID" to parentID, "order" to "desc", "limit" to "100"),
+                                server = server,
+                            )
+                        }
+                    }
+                    for (page in pages) {
+                        if (descendants.size >= SESSION_DESCENDANT_LIMIT) {
+                            truncated = true
+                            break
+                        }
+                        val result = page.await()
+                        if (result.isFailure) {
+                            // One parent's children could not be read: skip its branch and keep
+                            // walking the healthy siblings; descendants under it may be missing.
+                            truncated = true
+                            continue
+                        }
+                        val payload = result.getOrThrow()
+                        for (child in payload.data.map(::session)) {
+                            if (!visited.add(child.id)) continue
+                            if (descendants.size >= SESSION_DESCENDANT_LIMIT) {
+                                truncated = true
+                                break
+                            }
+                            descendants += child
+                            queue += child.id
+                        }
+                        if (descendants.size >= SESSION_DESCENDANT_LIMIT) break
+                    }
+                    if (descendants.size >= SESSION_DESCENDANT_LIMIT) coroutineContext.cancelChildren()
+                }
+            }
+            if (descendants.size >= SESSION_DESCENDANT_LIMIT && queueIndex < queue.size) truncated = true
+            if (truncated) AppLog.network.notice { "Session descendants truncated for $rootSessionID" }
+            OpenCodeSessionDescendants(descendants, truncated)
         }
     } catch (error: CancellationException) {
         throw error
