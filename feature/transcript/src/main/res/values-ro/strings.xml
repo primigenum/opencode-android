@@ -104,6 +104,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Selectează</string>
+    <string name="transcript_goal_label">Obiectiv</string>
     <string name="transcript_pending_send_now">Trimite acum</string>
     <string name="transcript_pending_move_to_queue">Mută în coadă</string>
     <string name="transcript_message_revert_to_here">Revino la mesaj</string>

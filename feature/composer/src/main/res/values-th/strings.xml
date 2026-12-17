@@ -160,6 +160,7 @@
     <string name="composer_autocomplete_skill">ทักษะ</string>
     <string name="composer_autocomplete_subagent">ตัวแทนย่อย</string>
     <string name="composer_autocomplete_command">คำสั่ง</string>
+    <string name="composer_autocomplete_btw">ถามคำถามเสริม</string>
     <string name="composer_autocomplete_no_matches">ไม่มีผลลัพธ์สำหรับ “%1$s”</string>
     <string name="composer_autocomplete_skill_description">ทักษะ, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ตัวแทนย่อย, %1$s</string>

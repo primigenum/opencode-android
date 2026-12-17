@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Tēmas</string>
+    <string name="settings_themes_search_placeholder">Meklēt tēmas</string>
+    <string name="settings_themes_no_matches">Nav atbilstošu tēmu</string>
     <string name="settings_themes_preview_description">Sarunas pieraksta priekšskatījums</string>
     <string name="settings_themes_preview_user_message">Palīdzi uzlabot sesijas ekrānu. Parādi, ko atradi, un izskaidro izmaiņas.</string>
     <string name="settings_themes_preview_reply">Atradu izkārtojuma problēmu failā %1$s. Sarunas pieraksts un ziņas ievade dala pieejamo augstumu, tāpēc tastatūra labi noder pārbaudei.</string>

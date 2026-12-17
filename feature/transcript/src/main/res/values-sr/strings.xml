@@ -104,6 +104,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Изабери</string>
+    <string name="transcript_goal_label">Циљ</string>
     <string name="transcript_pending_send_now">Пошаљи сада</string>
     <string name="transcript_pending_move_to_queue">Премести у ред чекања</string>
     <string name="transcript_message_revert_to_here">Врати поруку</string>

@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Сессийн дэлгэцийг сайжруулахад туслаач. Олсон зүйлсээ харуулаад өөрчлөлтүүдийг тайлбарлаарай.</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift` дотроос байрлалын алдааг оллоо. Ярианы бичвэр болон мессеж бичих хэсэг боломжит өндрийг хуваан ашигладаг тул гар нээж шалгах нь зай багатай үед хэрхэн ажиллахыг туршихад тустай.</string>
+    <string name="drawer_appearance_preview_changes_heading">Миний өөрчлөх зүйлс</string>
+    <string name="drawer_appearance_preview_change_composer">Бичих хэсгийг гарын дээр байлгах.</string>
+    <string name="drawer_appearance_preview_change_scroll">Текст орж ирэхэд гүйлгэлтийн байрлалыг хадгалах.</string>
+    <string name="drawer_appearance_preview_change_tools">**Хэрэгслийн явцыг** харахад хялбар болгох.</string>
     <string name="drawer_notifications_change_error">Мэдэгдлийг өөрчилж чадсангүй. Дахин оролдоно уу.</string>
 </resources>

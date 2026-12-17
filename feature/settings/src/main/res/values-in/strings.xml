@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Tema</string>
+    <string name="settings_themes_search_placeholder">Cari tema</string>
+    <string name="settings_themes_no_matches">Tidak ada tema yang cocok</string>
     <string name="settings_themes_preview_description">Pratinjau transkrip</string>
     <string name="settings_themes_preview_user_message">Bantu saya memperbaiki layar sesi. Tunjukkan temuan Anda dan jelaskan perubahannya.</string>
     <string name="settings_themes_preview_reply">Saya menemukan masalah tata letak di %1$s. Transkrip dan kolom pesan berbagi ruang vertikal, jadi keyboard cocok untuk menguji batasnya.</string>

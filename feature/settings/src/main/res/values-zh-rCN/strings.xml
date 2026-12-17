@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">主题</string>
+    <string name="settings_themes_search_placeholder">搜索主题</string>
+    <string name="settings_themes_no_matches">没有匹配的主题</string>
     <string name="settings_themes_preview_description">对话记录预览</string>
     <string name="settings_themes_preview_user_message">帮我改进会话界面。告诉我发现了什么，并说明改动。</string>
     <string name="settings_themes_preview_reply">我在 %1$s 中找到了布局问题。对话记录和输入框共用可用高度，所以弹出键盘很适合做压力测试。</string>

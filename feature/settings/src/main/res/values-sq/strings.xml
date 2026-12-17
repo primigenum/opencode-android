@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temat</string>
+    <string name="settings_themes_search_placeholder">Kërko tema</string>
+    <string name="settings_themes_no_matches">Nuk ka tema që përputhen</string>
     <string name="settings_themes_preview_description">Pamja paraprake e transkriptit</string>
     <string name="settings_themes_preview_user_message">Më ndihmo të përmirësoj ekranin e sesionit. Më trego çfarë gjen dhe shpjego ndryshimet.</string>
     <string name="settings_themes_preview_reply">E gjeta problemin e paraqitjes te %1$s. Transkripti dhe fusha e mesazhit ndajnë lartësinë e disponueshme, ndaj tastiera është një provë e mirë për hapësirën e kufizuar.</string>

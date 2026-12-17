@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">विषयवस्तुहरू</string>
+    <string name="settings_themes_search_placeholder">विषयवस्तुहरू खोज्नुहोस्</string>
+    <string name="settings_themes_no_matches">मिल्दो विषयवस्तुहरू छैनन्</string>
     <string name="settings_themes_preview_description">वार्तालापको पाठको पूर्वावलोकन</string>
     <string name="settings_themes_preview_user_message">सत्रको स्क्रिन सुधार्न मद्दत गर्नुहोस्। के भेट्नुभयो देखाउनुहोस् र परिवर्तनहरू बुझाउनुहोस्।</string>
     <string name="settings_themes_preview_reply">%1$s मा लेआउटको समस्या भेटेँ। वार्तालापको पाठ र सन्देश लेखनले उपलब्ध उचाइ बाँड्छन्, त्यसैले किबोर्ड खोलेर यसको सीमा जाँच्न सकिन्छ।</string>

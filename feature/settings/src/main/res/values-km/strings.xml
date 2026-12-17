@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ស្បែក</string>
+    <string name="settings_themes_search_placeholder">ស្វែងរកស្បែក</string>
+    <string name="settings_themes_no_matches">គ្មានស្បែកដែលត្រូវគ្នា</string>
     <string name="settings_themes_preview_description">ការមើលកំណត់ត្រាសន្ទនាជាមុន</string>
     <string name="settings_themes_preview_user_message">ជួយខ្ញុំកែលម្អអេក្រង់សម័យ។ បង្ហាញអ្វីដែលអ្នករកឃើញ និងពន្យល់ពីការផ្លាស់ប្តូរ។</string>
     <string name="settings_themes_preview_reply">ខ្ញុំបានរកឃើញបញ្ហាប្លង់នៅក្នុង %1$s។ កំណត់ត្រាសន្ទនា និងប្រអប់សរសេរចែកគ្នាប្រើកម្ពស់ដែលមាន ដូច្នេះការបើកក្តារចុចជួយសាកល្បងប្លង់ពេលទំហំចង្អៀត។</string>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teme</string>
+    <string name="settings_themes_search_placeholder">Išči teme</string>
+    <string name="settings_themes_no_matches">Ni ustreznih tem</string>
     <string name="settings_themes_preview_description">Predogled prepisa</string>
     <string name="settings_themes_preview_user_message">Pomagaj mi izboljšati zaslon seje. Pokaži, kaj najdeš, in pojasni spremembe.</string>
     <string name="settings_themes_preview_reply">V %1$s sem našel težavo s postavitvijo. Prepis in urejevalnik sporočil si delita razpoložljivo višino, zato je tipkovnica dober preizkus.</string>

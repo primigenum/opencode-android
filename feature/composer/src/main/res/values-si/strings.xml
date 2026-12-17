@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">දක්ෂතාවය</string>
     <string name="composer_autocomplete_subagent">උප නියෝජිතයා</string>
     <string name="composer_autocomplete_command">විධානය</string>
+    <string name="composer_autocomplete_btw">අතුරු ප්‍රශ්නයක් අසන්න</string>
     <string name="composer_autocomplete_no_matches">“%1$s” සඳහා ගැළපීම් නැත</string>
     <string name="composer_autocomplete_skill_description">දක්ෂතාවය, %1$s</string>
     <string name="composer_autocomplete_subagent_description">උප නියෝජිතයා, %1$s</string>

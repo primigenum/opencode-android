@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">Ικανότητα</string>
     <string name="composer_autocomplete_subagent">Υποπράκτορας</string>
     <string name="composer_autocomplete_command">Εντολή</string>
+    <string name="composer_autocomplete_btw">Κάντε μια παράπλευρη ερώτηση</string>
     <string name="composer_autocomplete_no_matches">Δεν βρέθηκαν αντιστοιχίες για «%1$s»</string>
     <string name="composer_autocomplete_skill_description">Ικανότητα, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Υποπράκτορας, %1$s</string>

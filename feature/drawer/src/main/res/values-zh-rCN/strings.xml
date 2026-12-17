@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">帮我改进会话界面。告诉我发现了什么，并解释这些改动。</string>
     <string name="drawer_appearance_preview_assistant_text">我在 `SessionView.swift` 中找到了布局问题。对话记录和输入框共用可用高度，所以弹出键盘很适合用来测试布局。</string>
+    <string name="drawer_appearance_preview_changes_heading">我会做的改动</string>
+    <string name="drawer_appearance_preview_change_composer">让输入框保持在键盘上方。</string>
+    <string name="drawer_appearance_preview_change_scroll">文本输出时保持滚动位置。</string>
+    <string name="drawer_appearance_preview_change_tools">让**工具进度**一目了然。</string>
     <string name="drawer_notifications_change_error">无法更改通知设置，请重试。</string>
 </resources>

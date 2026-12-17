@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Útvíkkað</string>
     <string name="session_background_work_open_subagent_label">Opna setu undirfulltrúans</string>
     <string name="session_background_work_show_shell_label">Sýna úttak skeljarinnar</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Sýna markmiðið</string>
+    <string name="session_goal_following">Fylgir markmiði</string>
+    <string name="session_goal_paused">Markmið í hléi</string>
+    <string name="session_goal_reached">Markmiði náð</string>
+    <string name="session_goal_pause">Gera hlé</string>
+    <string name="session_goal_resume">Halda áfram</string>
+    <string name="session_goal_clear">Hreinsa</string>
+    <string name="session_goal_command_failed">Ekki tókst að uppfæra markmiðið</string>
+    <string name="session_btw_show_label">Sýna hliðarspurningar</string>
+    <string name="session_btw_summary">Hliðarspurningar</string>
+    <string name="session_btw_summary_answering">Svarar hliðarspurningu</string>
+    <string name="session_btw_summary_unread">Nýtt svar við hliðarspurningu</string>
+    <string name="session_btw_summary_failed">Ekki tókst að svara hliðarspurningu</string>
+    <string name="session_btw_show_answer">Sýna svarið</string>
+    <string name="session_btw_answering">Svarar</string>
+    <string name="session_btw_failed">Ekki tókst að svara þeirri spurningu</string>
+    <string name="session_btw_empty">Líkanið svaraði án texta.</string>
+    <string name="session_btw_copy">Afrita svar</string>
+    <string name="session_btw_forget">Gleyma þessari spurningu</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Meðfylgjandi mynd</string>
     <string name="session_visual_tool_image">Mynd úr verkfæri</string>

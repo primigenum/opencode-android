@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ገጽታዎች</string>
+    <string name="settings_themes_search_placeholder">ገጽታዎችን ፈልግ</string>
+    <string name="settings_themes_no_matches">የሚዛመዱ ገጽታዎች የሉም</string>
     <string name="settings_themes_preview_description">የውይይት ጽሑፍ ቅድመ እይታ</string>
     <string name="settings_themes_preview_user_message">የክፍለ ጊዜውን ማያ ገጽ እንዳሻሽል እርዳኝ። ያገኘኸውን አሳየኝና ለውጦቹን አብራራ።</string>
     <string name="settings_themes_preview_reply">የአቀማመጡን ችግር በ%1$s ውስጥ አግኝቻለሁ። የውይይት ጽሑፉና የመልዕክት መጻፊያው ያለውን ቁመት ይጋራሉ፤ ስለዚህ ቦታ ሲጠብ ለመፈተሽ የቁልፍ ሰሌዳው ይጠቅማል።</string>

@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Forespørselsgrensen er nådd</string>
     <string name="server_run_error_quota">Bruksgrensen er nådd</string>
     <string name="server_run_error_auth">Leverandøren avviste API-nøkkelen</string>
-    <string name="server_run_error_context_overflow">Sesjonen er for lang for denne modellen</string>
     <string name="server_run_error_invalid_request">Leverandøren avviste forespørselen</string>
     <string name="server_run_error_overloaded">Modellen er overbelastet</string>
     <string name="server_run_error_internal">Det oppstod et problem hos leverandøren</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Denne modellen er ikke tilgjengelig</string>
     <string name="server_run_error_unsupported_operation">Denne modellen kan ikke gjøre det</string>
     <string name="server_run_error_tool_execution">Et verktøy feilet, og kjøringen stoppet</string>
+    <string name="server_run_error_free_limit">Du har brukt opp dagens gratis meldinger.</string>
+    <string name="server_run_error_free_limit_reset">Du har brukt opp dagens gratis meldinger. De tilbakestilles %1$s.</string>
+    <string name="server_run_error_go_limit">Du har nådd bruksgrensen din for OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Du har nådd bruksgrensen din for OpenCode Go. Den tilbakestilles %1$s.</string>
+    <string name="server_run_error_budget_limit">Arbeidsområdets budsjett er nådd · betalte modeller satt på pause til det tilbakestilles · gratis modeller fungerer fortsatt</string>
+    <string name="server_run_error_budget_limit_reset">Arbeidsområdets budsjett er nådd · betalte modeller satt på pause til %1$s · gratis modeller fungerer fortsatt</string>
+    <string name="server_run_error_model_budget_limit">Modellbudsjettet er nådd · denne modellen er satt på pause til det tilbakestilles</string>
+    <string name="server_run_error_model_budget_limit_reset">Modellbudsjettet er nådd · denne modellen er satt på pause til %1$s</string>
     <string name="server_run_error_other">Kjøringen stoppet med en feil</string>
     <string name="server_run_retry_in_seconds">%1$s · prøver på nytt om %2$d s</string>
     <string name="server_run_retry_now">%1$s · prøver på nytt</string>

@@ -100,6 +100,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Pilih</string>
+    <string name="transcript_goal_label">Tujuan</string>
     <string name="transcript_pending_send_now">Kirim sekarang</string>
     <string name="transcript_pending_move_to_queue">Pindahkan ke antrean</string>
     <string name="transcript_message_revert_to_here">Urungkan pesan</string>

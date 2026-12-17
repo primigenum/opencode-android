@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Aita mul seansikuva paremaks teha. Näita, mida leiad, ja selgita muudatusi.</string>
     <string name="drawer_appearance_preview_assistant_text">Leidsin paigutusvea failist `SessionView.swift`. Vestluse tekst ja sõnumiredaktor jagavad saadaolevat kõrgust, nii et klaviatuur aitab paigutust proovile panna.</string>
+    <string name="drawer_appearance_preview_changes_heading">Mida ma muudaksin</string>
+    <string name="drawer_appearance_preview_change_composer">Hoia sõnumiredaktorit klaviatuuri kohal.</string>
+    <string name="drawer_appearance_preview_change_scroll">Hoia kerimisasendit, kui tekst lisandub.</string>
+    <string name="drawer_appearance_preview_change_tools">Muuda **tööriista edenemine** ülevaatlikuks.</string>
     <string name="drawer_notifications_change_error">Teavituste muutmine ebaõnnestus. Proovi uuesti.</string>
 </resources>

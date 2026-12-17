@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Ügynök kiválasztása</string>
     <string name="core_experiment_hide_models_title">Nem használt modellek elrejtése</string>
+    <string name="core_experiment_auto_accept_permissions_title">Engedélyek automatikus elfogadása</string>
     <string name="core_experiment_background_call_intent_title">Háttérhívás parancsikonja</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode-munkamenetek delegálása</string>
     <string name="core_experiment_share_screen_with_agents_title">Képernyő megosztása ügynökökkel</string>

@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">요청 횟수 한도에 도달했어요</string>
     <string name="server_run_error_quota">사용량 한도에 도달했어요</string>
     <string name="server_run_error_auth">공급자가 API 키를 거부했어요</string>
-    <string name="server_run_error_context_overflow">이 모델이 처리하기에는 세션이 너무 길어요</string>
     <string name="server_run_error_invalid_request">공급자가 요청을 거부했어요</string>
     <string name="server_run_error_overloaded">모델이 과부하 상태예요</string>
     <string name="server_run_error_internal">공급자에 문제가 생겼어요</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">이 모델을 사용할 수 없어요</string>
     <string name="server_run_error_unsupported_operation">이 모델은 이 작업을 지원하지 않아요</string>
     <string name="server_run_error_tool_execution">도구 오류로 실행이 중단됐어요</string>
+    <string name="server_run_error_free_limit">오늘의 무료 메시지를 모두 사용했어요.</string>
+    <string name="server_run_error_free_limit_reset">오늘의 무료 메시지를 모두 사용했어요. %1$s에 초기화돼요.</string>
+    <string name="server_run_error_go_limit">OpenCode Go 사용량 한도에 도달했어요.</string>
+    <string name="server_run_error_go_limit_reset">OpenCode Go 사용량 한도에 도달했어요. %1$s에 초기화돼요.</string>
+    <string name="server_run_error_budget_limit">워크스페이스 예산 소진 · 초기화될 때까지 유료 모델 일시 정지 · 무료 모델은 계속 사용 가능</string>
+    <string name="server_run_error_budget_limit_reset">워크스페이스 예산 소진 · %1$s까지 유료 모델 일시 정지 · 무료 모델은 계속 사용 가능</string>
+    <string name="server_run_error_model_budget_limit">모델 예산 소진 · 초기화될 때까지 이 모델 일시 정지</string>
+    <string name="server_run_error_model_budget_limit_reset">모델 예산 소진 · %1$s까지 이 모델 일시 정지</string>
     <string name="server_run_error_other">오류로 실행이 중단됐어요</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d초 후 재시도</string>
     <string name="server_run_retry_now">%1$s · 재시도 중</string>

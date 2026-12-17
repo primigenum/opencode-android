@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">Умение</string>
     <string name="composer_autocomplete_subagent">Субагент</string>
     <string name="composer_autocomplete_command">Команда</string>
+    <string name="composer_autocomplete_btw">Задайте страничен въпрос</string>
     <string name="composer_autocomplete_no_matches">Няма съвпадения за „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Умение, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>

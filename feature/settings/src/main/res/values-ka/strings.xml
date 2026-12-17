@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">თემები</string>
+    <string name="settings_themes_search_placeholder">თემების ძიება</string>
+    <string name="settings_themes_no_matches">შესაბამისი თემები არ არის</string>
     <string name="settings_themes_preview_description">ტრანსკრიპტის გადახედვა</string>
     <string name="settings_themes_preview_user_message">დამეხმარე სესიის ეკრანის გაუმჯობესებაში. მაჩვენე, რას იპოვი და ამიხსენი ცვლილებები.</string>
     <string name="settings_themes_preview_reply">განლაგების პრობლემა ვიპოვე აქ: %1$s. ტრანსკრიპტი და შეტყობინების რედაქტორი ხელმისაწვდომ სიმაღლეს ინაწილებენ, ამიტომ კლავიატურით ამის შემოწმება მოსახერხებელია.</string>

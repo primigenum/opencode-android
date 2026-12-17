@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Gränsen för antal anrop nådd</string>
     <string name="server_run_error_quota">Användningsgränsen nådd</string>
     <string name="server_run_error_auth">Leverantören nekade API-nyckeln</string>
-    <string name="server_run_error_context_overflow">Sessionen är för lång för den här modellen</string>
     <string name="server_run_error_invalid_request">Leverantören nekade begäran</string>
     <string name="server_run_error_overloaded">Modellen är överbelastad</string>
     <string name="server_run_error_internal">Ett problem uppstod hos leverantören</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Modellen är inte tillgänglig</string>
     <string name="server_run_error_unsupported_operation">Modellen kan inte göra det</string>
     <string name="server_run_error_tool_execution">Ett verktyg misslyckades och körningen stoppades</string>
+    <string name="server_run_error_free_limit">Du har använt dagens gratismeddelanden.</string>
+    <string name="server_run_error_free_limit_reset">Du har använt dagens gratismeddelanden. De återställs %1$s.</string>
+    <string name="server_run_error_go_limit">Du har nått din användningsgräns för OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Du har nått din användningsgräns för OpenCode Go. Den återställs %1$s.</string>
+    <string name="server_run_error_budget_limit">Arbetsytans budget har nåtts · betalmodeller pausade tills den återställs · gratismodeller fungerar fortfarande</string>
+    <string name="server_run_error_budget_limit_reset">Arbetsytans budget har nåtts · betalmodeller pausade till %1$s · gratismodeller fungerar fortfarande</string>
+    <string name="server_run_error_model_budget_limit">Modellbudgeten har nåtts · den här modellen är pausad tills den återställs</string>
+    <string name="server_run_error_model_budget_limit_reset">Modellbudgeten har nåtts · den här modellen är pausad till %1$s</string>
     <string name="server_run_error_other">Körningen stoppades med ett fel</string>
     <string name="server_run_retry_in_seconds">%1$s · försöker igen om %2$d s</string>
     <string name="server_run_retry_now">%1$s · försöker igen</string>

@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Límite de solicitudes alcanzado</string>
     <string name="server_run_error_quota">Límite de uso alcanzado</string>
     <string name="server_run_error_auth">El proveedor rechazó su clave</string>
-    <string name="server_run_error_context_overflow">Sesión demasiado larga para este modelo</string>
     <string name="server_run_error_invalid_request">El proveedor rechazó la solicitud</string>
     <string name="server_run_error_overloaded">El modelo está sobrecargado</string>
     <string name="server_run_error_internal">El proveedor tuvo un problema</string>
@@ -56,6 +55,14 @@
     <string name="server_run_error_unavailable">Este modelo no está disponible</string>
     <string name="server_run_error_unsupported_operation">Este modelo no puede hacer eso</string>
     <string name="server_run_error_tool_execution">Una herramienta falló y la ejecución se detuvo</string>
+    <string name="server_run_error_free_limit">Has agotado los mensajes gratuitos de hoy.</string>
+    <string name="server_run_error_free_limit_reset">Has agotado los mensajes gratuitos de hoy. Se restablecen a las %1$s.</string>
+    <string name="server_run_error_go_limit">Has alcanzado tu límite de uso de OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Has alcanzado tu límite de uso de OpenCode Go. Se restablece a las %1$s.</string>
+    <string name="server_run_error_budget_limit">Presupuesto del espacio de trabajo alcanzado · modelos de pago en pausa hasta que se restablezca · los modelos gratuitos siguen funcionando</string>
+    <string name="server_run_error_budget_limit_reset">Presupuesto del espacio de trabajo alcanzado · modelos de pago en pausa hasta %1$s · los modelos gratuitos siguen funcionando</string>
+    <string name="server_run_error_model_budget_limit">Presupuesto del modelo alcanzado · este modelo está en pausa hasta que se restablezca</string>
+    <string name="server_run_error_model_budget_limit_reset">Presupuesto del modelo alcanzado · este modelo está en pausa hasta %1$s</string>
     <string name="server_run_error_other">La ejecución se detuvo por un error</string>
     <string name="server_run_retry_in_seconds">%1$s · reintentando en %2$d s</string>
     <string name="server_run_retry_now">%1$s · reintentando</string>

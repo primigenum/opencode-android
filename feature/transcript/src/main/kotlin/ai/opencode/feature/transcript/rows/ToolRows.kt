@@ -12,6 +12,7 @@ import ai.opencode.feature.media.DiffPreview
 import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.mcpapp.McpAppView
 import ai.opencode.feature.transcript.InlineRowMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
@@ -64,6 +65,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -280,6 +282,21 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
         if (images.isNotEmpty()) {
             ToolImageMosaic(images, Modifier.padding(top = TranscriptMetrics.clustered)) { id ->
                 TranscriptImagePreview.fromAttachments(images, id, toolImageLabel, context.server)?.let { context.send(TranscriptAction.PreviewImage(it)) }
+            }
+        }
+        val server = context.server
+        val sessionID = context.sessionID
+        if (server != null && sessionID != null) {
+            for (call in entry.toolCalls) {
+                for ((row, app) in call.mcpApps) {
+                    key(call.callID, row) {
+                        McpAppView(
+                            app, server, context.directory, sessionID,
+                            onOpenLink = { context.send(TranscriptAction.LinkTapped(it)) },
+                            Modifier.padding(top = TranscriptMetrics.clustered),
+                        )
+                    }
+                }
             }
         }
         val videos = entry.toolVideoReferences

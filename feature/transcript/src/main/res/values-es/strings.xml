@@ -104,6 +104,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Seleccionar</string>
+    <string name="transcript_goal_label">Objetivo</string>
     <string name="transcript_pending_send_now">Enviar ahora</string>
     <string name="transcript_pending_move_to_queue">Mover a la cola</string>
     <string name="transcript_message_revert_to_here">Restablecer a este punto</string>

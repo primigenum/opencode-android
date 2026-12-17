@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Помози ми да побољшам екран сесије. Покажи шта пронађеш и објасни измене.</string>
     <string name="drawer_appearance_preview_assistant_text">Пронашао сам проблем са распоредом у `SessionView.swift`. Транскрипт и унос поруке деле расположиву висину, па тастатура добро служи за проверу у скученом простору.</string>
+    <string name="drawer_appearance_preview_changes_heading">Шта бих променио</string>
+    <string name="drawer_appearance_preview_change_composer">Држи унос поруке изнад тастатуре.</string>
+    <string name="drawer_appearance_preview_change_scroll">Задржи позицију скроловања док текст стиже.</string>
+    <string name="drawer_appearance_preview_change_tools">Учини **напредак алата** прегледним.</string>
     <string name="drawer_notifications_change_error">Није могуће променити обавештења. Покушајте поново.</string>
 </resources>

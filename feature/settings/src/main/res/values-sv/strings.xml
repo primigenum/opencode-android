@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teman</string>
+    <string name="settings_themes_search_placeholder">Sök efter teman</string>
+    <string name="settings_themes_no_matches">Inga matchande teman</string>
     <string name="settings_themes_preview_description">Förhandsgranskning av transkription</string>
     <string name="settings_themes_preview_user_message">Hjälp mig förbättra sessionsvyn. Visa vad du hittar och förklara ändringarna.</string>
     <string name="settings_themes_preview_reply">Jag hittade layoutproblemet i %1$s. Transkriptionen och meddelandefältet delar på den tillgängliga höjden, så tangentbordet är ett bra stresstest.</string>

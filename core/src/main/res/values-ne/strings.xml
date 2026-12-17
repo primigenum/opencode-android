@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">एजेन्ट चयन</string>
     <string name="core_experiment_hide_models_title">प्रयोग नभएका मोडेलहरू लुकाउनुहोस्</string>
+    <string name="core_experiment_auto_accept_permissions_title">अनुमतिहरू स्वतः स्वीकार गर्नुहोस्</string>
     <string name="core_experiment_background_call_intent_title">पृष्ठभूमि कल सर्टकट</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode सत्र कार्यवितरक</string>
     <string name="core_experiment_share_screen_with_agents_title">एजेन्टहरूसँग स्क्रिन साझा गर्नुहोस्</string>

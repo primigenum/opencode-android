@@ -102,6 +102,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Интихоб кунед</string>
+    <string name="transcript_goal_label">Ҳадаф</string>
     <string name="transcript_pending_send_now">Ҳозир фиристед</string>
     <string name="transcript_pending_move_to_queue">Ба навбат гузаронед</string>
     <string name="transcript_message_revert_to_here">Баргардонидани паём</string>

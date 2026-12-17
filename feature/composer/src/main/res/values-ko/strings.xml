@@ -160,6 +160,7 @@
     <string name="composer_autocomplete_skill">스킬</string>
     <string name="composer_autocomplete_subagent">하위 에이전트</string>
     <string name="composer_autocomplete_command">명령어</string>
+    <string name="composer_autocomplete_btw">따로 질문하기</string>
     <string name="composer_autocomplete_no_matches">“%1$s”에 일치하는 항목 없음</string>
     <string name="composer_autocomplete_skill_description">스킬, %1$s</string>
     <string name="composer_autocomplete_subagent_description">하위 에이전트, %1$s</string>

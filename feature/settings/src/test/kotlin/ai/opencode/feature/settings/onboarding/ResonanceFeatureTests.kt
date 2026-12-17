@@ -76,6 +76,19 @@ class ResonanceFeatureTests {
     }
 
     @Test
+    fun resonanceIgnoresACodeOncePairingBegan() = runTest {
+        val haptics = HapticsRecorder()
+        val clock = TestClock()
+        val store = resonanceStore(haptics, state = State(isFirstRun = true, isShowing = true), clock = clock)
+        store.send(Action.PairingBegan) { it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false)) }
+        store.send(Action.CodeFound(link))
+        store.send(Action.Disappeared) { it.copy(isShowing = false, isFirstRun = false, landing = Landing.None) }
+        clock.advance(10.seconds)
+        store.finish()
+        assertTrue(haptics.value.isEmpty())
+    }
+
+    @Test
     fun resonanceSheetPasteTapsOrSaysWhy() = runTest {
         val emptyHaptics = HapticsRecorder()
         val empty = resonanceStore(emptyHaptics)

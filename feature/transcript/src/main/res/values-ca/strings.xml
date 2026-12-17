@@ -104,6 +104,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Selecciona</string>
+    <string name="transcript_goal_label">Objectiu</string>
     <string name="transcript_pending_send_now">Envia ara</string>
     <string name="transcript_pending_move_to_queue">Mou a la cua</string>
     <string name="transcript_message_revert_to_here">Reverteix el missatge</string>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temas</string>
+    <string name="settings_themes_search_placeholder">Buscar temas</string>
+    <string name="settings_themes_no_matches">No hay temas coincidentes</string>
     <string name="settings_themes_preview_description">Vista previa de la transcripción</string>
     <string name="settings_themes_preview_user_message">Ayúdame a mejorar la pantalla de sesión. Muéstrame lo que encuentres y explica los cambios.</string>
     <string name="settings_themes_preview_reply">Encontré el problema de diseño en %1$s. La transcripción y el redactor comparten la altura disponible, así que el teclado sirve para ponerlos a prueba.</string>

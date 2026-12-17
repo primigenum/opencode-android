@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teemat</string>
+    <string name="settings_themes_search_placeholder">Hae teemoja</string>
+    <string name="settings_themes_no_matches">Ei vastaavia teemoja</string>
     <string name="settings_themes_preview_description">Keskustelulokin esikatselu</string>
     <string name="settings_themes_preview_user_message">Auta parantamaan istuntonäkymää. Näytä, mitä löydät, ja selitä muutokset.</string>
     <string name="settings_themes_preview_reply">Löysin asetteluongelman tiedostosta %1$s. Keskusteluloki ja viestikenttä jakavat käytettävissä olevan korkeuden, joten näppäimistö on hyvä rasitustesti.</string>

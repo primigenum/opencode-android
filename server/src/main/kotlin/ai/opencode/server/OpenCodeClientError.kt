@@ -99,6 +99,13 @@ data class OpenCodeClientError(
             return tag == "LocationNotFoundError"
         }
 
+        /** The message of the server's tagged `CommandExecutionError`: why a command failed, such as its usage. */
+        fun commandFailureMessage(body: ByteArray): String? {
+            val tagged = runCatching { Json.parseToJsonElement(body.decodeToString()) as? JsonObject }.getOrNull() ?: return null
+            if ((tagged["_tag"] as? JsonPrimitive)?.content != "CommandExecutionError") return null
+            return (tagged["message"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+        }
+
         /** A request that got no answer from the server. */
         fun unreachable(transport: TransportFailure) = OpenCodeClientError(UNREACHABLE_MESSAGE, transport = transport)
 

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temi</string>
+    <string name="settings_themes_search_placeholder">Cerca temi</string>
+    <string name="settings_themes_no_matches">Nessun tema corrispondente</string>
     <string name="settings_themes_preview_description">Anteprima della trascrizione</string>
     <string name="settings_themes_preview_user_message">Aiutami a migliorare la schermata della sessione. Mostrami cosa trovi e spiega le modifiche.</string>
     <string name="settings_themes_preview_reply">Ho trovato il problema di impaginazione in %1$s. La trascrizione e l\'area di composizione condividono l\'altezza disponibile, quindi la tastiera è un buon banco di prova.</string>

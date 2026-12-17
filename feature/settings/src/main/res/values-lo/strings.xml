@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ຫົວຂໍ້</string>
+    <string name="settings_themes_search_placeholder">ຄົ້ນຫາຫົວຂໍ້</string>
+    <string name="settings_themes_no_matches">ບໍ່ມີຫົວຂໍ້ທີ່ກົງກັນ</string>
     <string name="settings_themes_preview_description">ຕົວຢ່າງບົດຖອດສຽງ</string>
     <string name="settings_themes_preview_user_message">ຊ່ວຍປັບປຸງໜ້າເຊດຊັນໃຫ້ແດ່. ສະແດງສິ່ງທີ່ພົບ ແລະ ອະທິບາຍການປ່ຽນແປງ.</string>
     <string name="settings_themes_preview_reply">ຂ້ອຍພົບບັນຫາການຈັດວາງໃນ %1$s. ບົດຖອດສຽງ ແລະ ຊ່ອງຂຽນຂໍ້ຄວາມແບ່ງຄວາມສູງທີ່ມີຢູ່ຮ່ວມກັນ, ຈຶ່ງໃຊ້ແປ້ນພິມທົດສອບເວລາພື້ນທີ່ຈຳກັດໄດ້ດີ.</string>

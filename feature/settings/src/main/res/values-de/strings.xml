@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Themen</string>
+    <string name="settings_themes_search_placeholder">Themen durchsuchen</string>
+    <string name="settings_themes_no_matches">Keine passenden Themen</string>
     <string name="settings_themes_preview_description">Transkriptvorschau</string>
     <string name="settings_themes_preview_user_message">Hilf mir, die Sitzungsansicht zu verbessern. Zeig mir, was du findest, und erkläre die Änderungen.</string>
     <string name="settings_themes_preview_reply">Ich habe das Layoutproblem in %1$s gefunden. Transkript und Nachrichteneingabe teilen sich die verfügbare Höhe. Die Tastatur ist daher ein guter Belastungstest.</string>

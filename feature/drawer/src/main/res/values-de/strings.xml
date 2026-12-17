@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Hilf mir, die Sitzungsansicht zu verbessern. Zeig mir, was du findest, und erkläre die Änderungen.</string>
     <string name="drawer_appearance_preview_assistant_text">Ich habe das Layoutproblem in `SessionView.swift` gefunden. Transkript und Nachrichteneingabe teilen sich die verfügbare Höhe. Die Tastatur ist daher ein guter Belastungstest.</string>
+    <string name="drawer_appearance_preview_changes_heading">Was ich ändern würde</string>
+    <string name="drawer_appearance_preview_change_composer">Die Nachrichteneingabe über der Tastatur halten.</string>
+    <string name="drawer_appearance_preview_change_scroll">Die Scrollposition beibehalten, während Text eintrifft.</string>
+    <string name="drawer_appearance_preview_change_tools">Den **Tool-Fortschritt** übersichtlich gestalten.</string>
     <string name="drawer_notifications_change_error">Benachrichtigungen konnten nicht geändert werden. Versuche es erneut.</string>
 </resources>

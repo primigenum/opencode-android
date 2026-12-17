@@ -106,6 +106,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Выбрать</string>
+    <string name="transcript_goal_label">Цель</string>
     <string name="transcript_pending_send_now">Отправить сейчас</string>
     <string name="transcript_pending_move_to_queue">Переместить в очередь</string>
     <string name="transcript_message_revert_to_here">Сбросить до этого момента</string>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mövzular</string>
+    <string name="settings_themes_search_placeholder">Mövzuları axtar</string>
+    <string name="settings_themes_no_matches">Uyğun mövzu yoxdur</string>
     <string name="settings_themes_preview_description">Transkript önbaxışı</string>
     <string name="settings_themes_preview_user_message">Sessiya ekranını yaxşılaşdırmağa kömək et. Tapdıqlarını göstər və dəyişiklikləri izah et.</string>
     <string name="settings_themes_preview_reply">%1$s faylında düzən problemini tapdım. Transkript və mesaj yazma sahəsi mövcud hündürlüyü bölüşür, buna görə klaviatura düzəni sınamaq üçün faydalıdır.</string>

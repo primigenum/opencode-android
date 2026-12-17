@@ -195,5 +195,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomôž mi vylepšiť obrazovku relácie. Ukáž mi, čo nájdeš, a vysvetli zmeny.</string>
     <string name="drawer_appearance_preview_assistant_text">Našiel som problém s rozložením v `SessionView.swift`. Prepis a editor správ si delia dostupnú výšku, takže klávesnica je dobrý záťažový test.</string>
+    <string name="drawer_appearance_preview_changes_heading">Čo by som zmenil</string>
+    <string name="drawer_appearance_preview_change_composer">Udržiavať editor správ nad klávesnicou.</string>
+    <string name="drawer_appearance_preview_change_scroll">Zachovať pozíciu posúvania, kým prichádza text.</string>
+    <string name="drawer_appearance_preview_change_tools">Sprehľadniť **priebeh nástrojov**.</string>
     <string name="drawer_notifications_change_error">Nepodarilo sa zmeniť upozornenia. Skúste znova.</string>
 </resources>

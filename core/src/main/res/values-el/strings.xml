@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Επιλογή πράκτορα</string>
     <string name="core_experiment_hide_models_title">Απόκρυψη αχρησιμοποίητων μοντέλων</string>
+    <string name="core_experiment_auto_accept_permissions_title">Αυτόματη αποδοχή δικαιωμάτων</string>
     <string name="core_experiment_background_call_intent_title">Συντόμευση κλήσης στο παρασκήνιο</string>
     <string name="core_experiment_voice_session_delegator_title">Ανάθεση συνεδριών OpenCode</string>
     <string name="core_experiment_share_screen_with_agents_title">Κοινοποίηση οθόνης σε πράκτορες</string>

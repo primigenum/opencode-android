@@ -661,6 +661,7 @@ private fun SessionFeature.visibilityChanged(state: SessionFeature.State, visibl
                 Effect.cancel(CancelID.FamilyRefresh),
                 Effect.cancel(CancelID.Shells),
                 Effect.cancel(CancelID.Jobs),
+                Effect.cancel(CancelID.Goal),
                 abandoned.effect,
             ),
         )
@@ -727,7 +728,7 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
                 listOf(
                     CancelID.Models, CancelID.Requests, CancelID.Inbox, CancelID.InboxFetch, CancelID.PromptEcho,
                     CancelID.RequestsRetry, CancelID.RequestsChanged, CancelID.Freshness, CancelID.Watchdog,
-                    CancelID.EarlierHistory, CancelID.FamilyRefresh, CancelID.Shells, CancelID.Jobs, CancelID.Revert,
+                    CancelID.EarlierHistory, CancelID.FamilyRefresh, CancelID.Shells, CancelID.Jobs, CancelID.Goal, CancelID.Revert,
                     CancelID.BackgroundHint, CancelID.ViewReceipt, CancelID.ResyncDelay, CancelID.ResyncMinimum,
                     CancelID.AutocompleteCatalog, CancelID.AutocompleteCommands,
                     CancelID.AutocompleteFiles, CancelID.AutocompleteSessions, CancelID.AutocompleteAutoRun,
@@ -746,12 +747,14 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
     val dictation = dictation
     if (s.session == null) {
         val loadModels = loadModelsIfNeeded(s)
+        val commands = loadCommands(loadModels.state)
         return Reduced(
-            loadModels.state,
+            commands.state,
             Effect.merge(
                 stopSessionWork,
                 loadModels.effect,
                 Effect.send(Action.AgentsRequested),
+                commands.effect,
                 outbox.effect,
                 Effect.run<Action> { dictation.prepare() },
             ),
@@ -796,6 +799,8 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
     s = shells.state
     val jobs = refreshJobs(s)
     s = jobs.state
+    val commands = loadCommands(s)
+    s = commands.state
     val dictation = dictation
     return Reduced(
         s,
@@ -804,6 +809,7 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
             family.effect,
             shells.effect,
             jobs.effect,
+            commands.effect,
             backgroundHint.effect,
             loadModels.effect,
             if (s.initialTranscriptIsFresh || s.loadError != null) Effect.none() else Effect.send(Action.RefreshRequested(RefreshReason.Open)),

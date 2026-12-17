@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Išskleista</string>
     <string name="session_background_work_open_subagent_label">Atidaryti subagento seansą</string>
     <string name="session_background_work_show_shell_label">Rodyti apvalkalo išvestį</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Rodyti tikslą</string>
+    <string name="session_goal_following">Siekiama tikslo</string>
+    <string name="session_goal_paused">Tikslas pristabdytas</string>
+    <string name="session_goal_reached">Tikslas pasiektas</string>
+    <string name="session_goal_pause">Pristabdyti</string>
+    <string name="session_goal_resume">Tęsti</string>
+    <string name="session_goal_clear">Išvalyti</string>
+    <string name="session_goal_command_failed">Nepavyko atnaujinti tikslo</string>
+    <string name="session_btw_show_label">Rodyti šalutinius klausimus</string>
+    <string name="session_btw_summary">Šalutiniai klausimai</string>
+    <string name="session_btw_summary_answering">Atsakoma į šalutinį klausimą</string>
+    <string name="session_btw_summary_unread">Naujas atsakymas į šalutinį klausimą</string>
+    <string name="session_btw_summary_failed">Nepavyko atsakyti į šalutinį klausimą</string>
+    <string name="session_btw_show_answer">Rodyti atsakymą</string>
+    <string name="session_btw_answering">Atsakoma</string>
+    <string name="session_btw_failed">Nepavyko atsakyti į šį klausimą</string>
+    <string name="session_btw_empty">Modelis atsakė be teksto.</string>
+    <string name="session_btw_copy">Kopijuoti atsakymą</string>
+    <string name="session_btw_forget">Pamiršti šį klausimą</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Pridėtas vaizdas</string>
     <string name="session_visual_tool_image">Įrankio vaizdas</string>

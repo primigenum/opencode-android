@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">थीम</string>
+    <string name="settings_themes_search_placeholder">थीम खोजें</string>
+    <string name="settings_themes_no_matches">कोई मेल खाती थीम नहीं</string>
     <string name="settings_themes_preview_description">बातचीत के टेक्स्ट का पूर्वावलोकन</string>
     <string name="settings_themes_preview_user_message">सेशन स्क्रीन बेहतर बनाने में मेरी मदद करें। जो मिले, वह दिखाएँ और बदलाव समझाएँ।</string>
     <string name="settings_themes_preview_reply">मुझे %1$s में लेआउट की समस्या मिली। बातचीत का टेक्स्ट और संदेश लेखन उपलब्ध ऊँचाई साझा करते हैं, इसलिए कीबोर्ड खोलकर इसकी अच्छी जाँच हो जाती है।</string>

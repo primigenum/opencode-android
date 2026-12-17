@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ธีม</string>
+    <string name="settings_themes_search_placeholder">ค้นหาธีม</string>
+    <string name="settings_themes_no_matches">ไม่พบธีมที่ตรงกัน</string>
     <string name="settings_themes_preview_description">ตัวอย่างบันทึกการสนทนา</string>
     <string name="settings_themes_preview_user_message">ช่วยปรับปรุงหน้าจอเซสชันให้หน่อย บอกสิ่งที่พบและอธิบายการเปลี่ยนแปลงด้วย</string>
     <string name="settings_themes_preview_reply">พบปัญหาการจัดวางใน %1$s บันทึกการสนทนาและช่องเขียนข้อความใช้พื้นที่แนวตั้งร่วมกัน การเปิดแป้นพิมพ์จึงช่วยทดสอบเมื่อพื้นที่จำกัดได้ดี</string>

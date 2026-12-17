@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Hjálpaðu mér að bæta setuskjáinn. Sýndu mér hvað þú finnur og útskýrðu breytingarnar.</string>
     <string name="drawer_appearance_preview_assistant_text">Ég fann vandann í uppsetningunni í `SessionView.swift`. Samtalsskráin og innslátturinn deila lausu hæðinni, svo lyklaborðið reynir vel á uppsetninguna.</string>
+    <string name="drawer_appearance_preview_changes_heading">Hverju ég myndi breyta</string>
+    <string name="drawer_appearance_preview_change_composer">Halda innslættinum fyrir ofan lyklaborðið.</string>
+    <string name="drawer_appearance_preview_change_scroll">Halda skrunstöðunni á meðan texti berst.</string>
+    <string name="drawer_appearance_preview_change_tools">Gera **framvindu verkfæra** auðvelda yfirferðar.</string>
     <string name="drawer_notifications_change_error">Ekki tókst að breyta tilkynningum. Reyndu aftur.</string>
 </resources>

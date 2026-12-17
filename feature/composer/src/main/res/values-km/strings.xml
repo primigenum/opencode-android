@@ -160,6 +160,7 @@
     <string name="composer_autocomplete_skill">ជំនាញ</string>
     <string name="composer_autocomplete_subagent">ភ្នាក់ងាររង</string>
     <string name="composer_autocomplete_command">ពាក្យបញ្ជា</string>
+    <string name="composer_autocomplete_btw">សួរសំណួរដោយឡែក</string>
     <string name="composer_autocomplete_no_matches">គ្មានលទ្ធផលសម្រាប់ “%1$s”</string>
     <string name="composer_autocomplete_skill_description">ជំនាញ, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ភ្នាក់ងាររង, %1$s</string>

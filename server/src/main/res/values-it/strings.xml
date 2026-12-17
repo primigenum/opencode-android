@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Limite di richieste raggiunto</string>
     <string name="server_run_error_quota">Limite di utilizzo raggiunto</string>
     <string name="server_run_error_auth">Il provider ha rifiutato la chiave</string>
-    <string name="server_run_error_context_overflow">Sessione troppo lunga per questo modello</string>
     <string name="server_run_error_invalid_request">Il provider ha rifiutato la richiesta</string>
     <string name="server_run_error_overloaded">Il modello è sovraccarico</string>
     <string name="server_run_error_internal">Il provider ha riscontrato un problema</string>
@@ -56,6 +55,14 @@
     <string name="server_run_error_unavailable">Questo modello non è disponibile</string>
     <string name="server_run_error_unsupported_operation">Questo modello non può farlo</string>
     <string name="server_run_error_tool_execution">Uno strumento ha riscontrato un errore e l’esecuzione si è fermata</string>
+    <string name="server_run_error_free_limit">Hai esaurito i messaggi gratuiti di oggi.</string>
+    <string name="server_run_error_free_limit_reset">Hai esaurito i messaggi gratuiti di oggi. Si ripristinano alle %1$s.</string>
+    <string name="server_run_error_go_limit">Hai raggiunto il limite di utilizzo di OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Hai raggiunto il limite di utilizzo di OpenCode Go. Si azzera alle %1$s.</string>
+    <string name="server_run_error_budget_limit">Budget dell\'area di lavoro raggiunto · modelli a pagamento in pausa fino al ripristino · i modelli gratuiti funzionano ancora</string>
+    <string name="server_run_error_budget_limit_reset">Budget dell\'area di lavoro raggiunto · modelli a pagamento in pausa fino a %1$s · i modelli gratuiti funzionano ancora</string>
+    <string name="server_run_error_model_budget_limit">Budget del modello raggiunto · questo modello è in pausa fino al ripristino</string>
+    <string name="server_run_error_model_budget_limit_reset">Budget del modello raggiunto · questo modello è in pausa fino a %1$s</string>
     <string name="server_run_error_other">L’esecuzione si è fermata con un errore</string>
     <string name="server_run_retry_in_seconds">%1$s · nuovo tentativo tra %2$d s</string>
     <string name="server_run_retry_now">%1$s · nuovo tentativo in corso</string>

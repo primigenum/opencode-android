@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temalar</string>
+    <string name="settings_themes_search_placeholder">Tema ara</string>
+    <string name="settings_themes_no_matches">Eşleşen tema yok</string>
     <string name="settings_themes_preview_description">Konuşma dökümü önizlemesi</string>
     <string name="settings_themes_preview_user_message">Oturum ekranını iyileştirmeme yardım et. Bulduklarını göster ve değişiklikleri açıkla.</string>
     <string name="settings_themes_preview_reply">%1$s içinde düzen sorununu buldum. Konuşma dökümü ve mesaj yazma alanı mevcut yüksekliği paylaşıyor; bu yüzden klavye iyi bir zorlayıcı test sağlıyor.</string>

@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">დამეხმარე სესიის ეკრანის გაუმჯობესებაში. მაჩვენე, რას იპოვი და ამიხსენი ცვლილებები.</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift`-ში განლაგების პრობლემა ვიპოვე. ტრანსკრიპტი და შეტყობინების რედაქტორი ხელმისაწვდომ სიმაღლეს ინაწილებენ, ამიტომ კლავიატურით კარგად მოწმდება, როგორ მუშაობს განლაგება შეზღუდულ სივრცეში.</string>
+    <string name="drawer_appearance_preview_changes_heading">რას შევცვლიდი</string>
+    <string name="drawer_appearance_preview_change_composer">რედაქტორს კლავიატურის ზემოთ დავტოვებდი.</string>
+    <string name="drawer_appearance_preview_change_scroll">ტექსტის გამოჩენისას გადახვევის პოზიციას შევინარჩუნებდი.</string>
+    <string name="drawer_appearance_preview_change_tools">**ხელსაწყოს პროგრესს** თვალსაჩინოს გავხდიდი.</string>
     <string name="drawer_notifications_change_error">შეტყობინებების შეცვლა ვერ მოხერხდა. ხელახლა სცადეთ.</string>
 </resources>

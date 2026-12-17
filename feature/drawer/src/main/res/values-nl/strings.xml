@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Help me het sessiescherm te verbeteren. Laat zien wat je vindt en leg de wijzigingen uit.</string>
     <string name="drawer_appearance_preview_assistant_text">Ik heb het indelingsprobleem gevonden in `SessionView.swift`. De transcriptie en berichtinvoer delen de beschikbare hoogte, dus het toetsenbord is een goede stresstest.</string>
+    <string name="drawer_appearance_preview_changes_heading">Wat ik zou veranderen</string>
+    <string name="drawer_appearance_preview_change_composer">Houd de berichtinvoer boven het toetsenbord.</string>
+    <string name="drawer_appearance_preview_change_scroll">Behoud de scrollpositie terwijl tekst binnenkomt.</string>
+    <string name="drawer_appearance_preview_change_tools">Maak de **voortgang van hulpmiddelen** overzichtelijk.</string>
     <string name="drawer_notifications_change_error">Meldingen wijzigen mislukt. Probeer het opnieuw.</string>
 </resources>

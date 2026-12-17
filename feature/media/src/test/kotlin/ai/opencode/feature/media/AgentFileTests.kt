@@ -9,6 +9,7 @@ import ai.opencode.server.model.OpenCodeTranscriptFile
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.retry.ServerContact
+import androidx.compose.ui.unit.IntSize
 import androidx.media3.datasource.DataSpec
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -472,6 +473,12 @@ class AgentFileLoadingTests {
             assertNull("leaked custom header to $foreign", request.header("CF-Access-Client-Secret"))
             assertFalse(contact.hasAnsweredHTTPOrigin(url))
         }
+    }
+
+    @Test
+    fun aVeryTallPdfPageRendersWithinTheBitmapLimit() {
+        assertEquals(IntSize(1017, 1316), AgentPdfDocument.bitmapSize(1017, 612f / 792))
+        assertEquals(IntSize(4, 4096), AgentPdfDocument.bitmapSize(1017, 612f / 600_000))
     }
 }
 

@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Elérte a kérésgyakorisági korlátot</string>
     <string name="server_run_error_quota">Elérte a használati korlátot</string>
     <string name="server_run_error_auth">A szolgáltató elutasította az API kulcsot</string>
-    <string name="server_run_error_context_overflow">A munkamenet túl hosszú ehhez a modellhez</string>
     <string name="server_run_error_invalid_request">A szolgáltató elutasította a kérést</string>
     <string name="server_run_error_overloaded">A modell túlterhelt</string>
     <string name="server_run_error_internal">Hiba történt a szolgáltatónál</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Ez a modell nem érhető el</string>
     <string name="server_run_error_unsupported_operation">Ez a modell erre nem képes</string>
     <string name="server_run_error_tool_execution">Egy eszköz hibája miatt leállt a futás</string>
+    <string name="server_run_error_free_limit">Felhasználta a mai ingyenes üzeneteket.</string>
+    <string name="server_run_error_free_limit_reset">Felhasználta a mai ingyenes üzeneteket. A keret ekkor áll vissza: %1$s.</string>
+    <string name="server_run_error_go_limit">Elérte az OpenCode Go használati korlátját.</string>
+    <string name="server_run_error_go_limit_reset">Elérte az OpenCode Go használati korlátját. Ekkor áll vissza: %1$s.</string>
+    <string name="server_run_error_budget_limit">Elérte a munkaterület költségkeretét · a fizetős modellek a visszaállásig szünetelnek · az ingyenes modellek továbbra is működnek</string>
+    <string name="server_run_error_budget_limit_reset">Elérte a munkaterület költségkeretét · a fizetős modellek ekkorig szünetelnek: %1$s · az ingyenes modellek továbbra is működnek</string>
+    <string name="server_run_error_model_budget_limit">Elérte a modell költségkeretét · ez a modell a visszaállásig szünetel</string>
+    <string name="server_run_error_model_budget_limit_reset">Elérte a modell költségkeretét · ez a modell ekkorig szünetel: %1$s</string>
     <string name="server_run_error_other">A futás hibával leállt</string>
     <string name="server_run_retry_in_seconds">%1$s · újrapróbálkozás %2$d s múlva</string>
     <string name="server_run_retry_now">%1$s · újrapróbálkozás</string>

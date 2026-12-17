@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Đã mở rộng</string>
     <string name="session_background_work_open_subagent_label">Mở phiên của tác nhân phụ</string>
     <string name="session_background_work_show_shell_label">Hiện đầu ra của shell</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Hiện mục tiêu</string>
+    <string name="session_goal_following">Đang theo mục tiêu</string>
+    <string name="session_goal_paused">Đã tạm dừng mục tiêu</string>
+    <string name="session_goal_reached">Đã đạt mục tiêu</string>
+    <string name="session_goal_pause">Tạm dừng</string>
+    <string name="session_goal_resume">Tiếp tục</string>
+    <string name="session_goal_clear">Xóa</string>
+    <string name="session_goal_command_failed">Không thể cập nhật mục tiêu</string>
+    <string name="session_btw_show_label">Hiện câu hỏi bên lề</string>
+    <string name="session_btw_summary">Câu hỏi bên lề</string>
+    <string name="session_btw_summary_answering">Đang trả lời câu hỏi bên lề</string>
+    <string name="session_btw_summary_unread">Câu trả lời mới cho câu hỏi bên lề</string>
+    <string name="session_btw_summary_failed">Không thể trả lời câu hỏi bên lề</string>
+    <string name="session_btw_show_answer">Hiện câu trả lời</string>
+    <string name="session_btw_answering">Đang trả lời</string>
+    <string name="session_btw_failed">Không thể trả lời câu hỏi đó</string>
+    <string name="session_btw_empty">Mô hình đã phản hồi nhưng không có văn bản.</string>
+    <string name="session_btw_copy">Sao chép câu trả lời</string>
+    <string name="session_btw_forget">Quên câu hỏi này</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Hình ảnh đính kèm</string>
     <string name="session_visual_tool_image">Hình ảnh từ công cụ</string>

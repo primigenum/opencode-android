@@ -104,6 +104,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Atlasīt</string>
+    <string name="transcript_goal_label">Mērķis</string>
     <string name="transcript_pending_send_now">Sūtīt tagad</string>
     <string name="transcript_pending_move_to_queue">Pārvietot uz rindu</string>
     <string name="transcript_message_revert_to_here">Atjaunot ziņu</string>

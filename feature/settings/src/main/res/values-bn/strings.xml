@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">থিম</string>
+    <string name="settings_themes_search_placeholder">থিম অনুসন্ধান করুন</string>
+    <string name="settings_themes_no_matches">মিলে যাওয়া কোনো থিম নেই</string>
     <string name="settings_themes_preview_description">ট্রান্সক্রিপ্টের পূর্বরূপ</string>
     <string name="settings_themes_preview_user_message">সেশনের পর্দা আরও ভালো করতে সাহায্য করুন। যা খুঁজে পান তা দেখান আর পরিবর্তনগুলো বুঝিয়ে দিন।</string>
     <string name="settings_themes_preview_reply">%1$s-এ লেআউটের সমস্যাটি পেয়েছি। ট্রান্সক্রিপ্ট আর কম্পোজার পর্দার উচ্চতা ভাগ করে নেয়, তাই কীবোর্ড খুলে চাপের মধ্যে লেআউট পরীক্ষা করা যায়।</string>

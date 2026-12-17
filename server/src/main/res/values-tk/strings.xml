@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Talap ýygylygynyň çägine ýetildi</string>
     <string name="server_run_error_quota">Ulanyş çägine ýetildi</string>
     <string name="server_run_error_auth">Üpjün ediji açaryny ret etdi</string>
-    <string name="server_run_error_context_overflow">Sessiýa bu model üçin gaty uzyn</string>
     <string name="server_run_error_invalid_request">Üpjün ediji talaby ret etdi</string>
     <string name="server_run_error_overloaded">Modeliň ýüki aşa köp</string>
     <string name="server_run_error_internal">Üpjün edijide mesele ýüze çykdy</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Bu model elýeterli däl</string>
     <string name="server_run_error_unsupported_operation">Bu model muny edip bilmeýär</string>
     <string name="server_run_error_tool_execution">Gural şowsuz boldy we iş togtady</string>
+    <string name="server_run_error_free_limit">Bu günki mugt habarlaryňyzy ulanyp gutardyňyz.</string>
+    <string name="server_run_error_free_limit_reset">Bu günki mugt habarlaryňyzy ulanyp gutardyňyz. Täzelenýän wagty: %1$s.</string>
+    <string name="server_run_error_go_limit">OpenCode Go ulanyş çägiňize ýetdiňiz.</string>
+    <string name="server_run_error_go_limit_reset">OpenCode Go ulanyş çägiňize ýetdiňiz. Täzelenýän wagty: %1$s.</string>
+    <string name="server_run_error_budget_limit">Workspace býudjetine ýetildi · tölegli modeller täzelenýänçä sägindirildi · mugt modeller henizem işleýär</string>
+    <string name="server_run_error_budget_limit_reset">Workspace býudjetine ýetildi · tölegli modeller täzelenýänçä (%1$s) sägindirildi · mugt modeller henizem işleýär</string>
+    <string name="server_run_error_model_budget_limit">Model býudjetine ýetildi · bu model täzelenýänçä sägindirildi</string>
+    <string name="server_run_error_model_budget_limit_reset">Model býudjetine ýetildi · bu model täzelenýänçä (%1$s) sägindirildi</string>
     <string name="server_run_error_other">Ýalňyşlyk sebäpli iş togtady</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d s soň gaýtadan synanyşylar</string>
     <string name="server_run_retry_now">%1$s · gaýtadan synanyşmak</string>

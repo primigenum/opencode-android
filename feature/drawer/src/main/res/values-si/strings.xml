@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">සැසි තිරය වැඩිදියුණු කරන්න මට උදව් කරන්න. සොයාගත් දේ පෙන්වා වෙනස්කම් පැහැදිලි කරන්න.</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift` තුළ පිරිසැලසුමේ ගැටලුව හමු වුණා. සංවාද පිටපත සහ පණිවිඩ සකසනය තිබෙන උස බෙදාගන්නා නිසා, යතුරුපුවරුව පෙන්වීමෙන් පිරිසැලසුම හොඳින් පරීක්ෂා කළ හැකියි.</string>
+    <string name="drawer_appearance_preview_changes_heading">මම වෙනස් කරන දේ</string>
+    <string name="drawer_appearance_preview_change_composer">පණිවිඩ සකසනය යතුරුපුවරුවට ඉහළින් තබන්න.</string>
+    <string name="drawer_appearance_preview_change_scroll">පෙළ ලැබෙන විට අනුචලන ස්ථානය රඳවා ගන්න.</string>
+    <string name="drawer_appearance_preview_change_tools">**මෙවලම් ප්‍රගතිය** බැලීමට පහසු කරන්න.</string>
     <string name="drawer_notifications_change_error">දැනුම්දීම් වෙනස් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
 </resources>

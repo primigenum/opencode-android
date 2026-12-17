@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temas</string>
+    <string name="settings_themes_search_placeholder">Buscar temas</string>
+    <string name="settings_themes_no_matches">Nenhum tema correspondente</string>
     <string name="settings_themes_preview_description">Prévia da transcrição</string>
     <string name="settings_themes_preview_user_message">Me ajude a melhorar a tela da sessão. Mostre o que encontrar e explique as mudanças.</string>
     <string name="settings_themes_preview_reply">Encontrei o problema de layout em %1$s. A transcrição e o editor de mensagens dividem a altura disponível, então o teclado é um bom teste de limite.</string>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temaer</string>
+    <string name="settings_themes_search_placeholder">Søg efter temaer</string>
+    <string name="settings_themes_no_matches">Ingen matchende temaer</string>
     <string name="settings_themes_preview_description">Forhåndsvisning af transskription</string>
     <string name="settings_themes_preview_user_message">Hjælp mig med at forbedre sessionsskærmen. Vis mig, hvad du finder, og forklar ændringerne.</string>
     <string name="settings_themes_preview_reply">Jeg fandt layoutproblemet i %1$s. Transskriptionen og skrivefeltet deler den ledige højde, så tastaturet er en god stresstest.</string>

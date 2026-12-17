@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teemad</string>
+    <string name="settings_themes_search_placeholder">Otsi teemasid</string>
+    <string name="settings_themes_no_matches">Sobivaid teemasid pole</string>
     <string name="settings_themes_preview_description">Vestluse teksti eelvaade</string>
     <string name="settings_themes_preview_user_message">Aita mul seansikuva paremaks teha. Näita, mida leiad, ja selgita muudatusi.</string>
     <string name="settings_themes_preview_reply">Leidsin paigutusvea failis %1$s. Vestluse tekst ja sõnumiredaktor jagavad vaba kõrgust, nii et klaviatuuriga saab paigutust hästi proovile panna.</string>

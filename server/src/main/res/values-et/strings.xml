@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Päringusageduse piirang on täis</string>
     <string name="server_run_error_quota">Kasutuslimiit on täis</string>
     <string name="server_run_error_auth">Pakkuja lükkas võtme tagasi</string>
-    <string name="server_run_error_context_overflow">Seanss on selle mudeli jaoks liiga pikk</string>
     <string name="server_run_error_invalid_request">Pakkuja lükkas päringu tagasi</string>
     <string name="server_run_error_overloaded">Mudel on ülekoormatud</string>
     <string name="server_run_error_internal">Pakkujal tekkis probleem</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">See mudel pole saadaval</string>
     <string name="server_run_error_unsupported_operation">See mudel ei saa seda teha</string>
     <string name="server_run_error_tool_execution">Tööriista viga peatas töö</string>
+    <string name="server_run_error_free_limit">Oled tänased tasuta sõnumid ära kasutanud.</string>
+    <string name="server_run_error_free_limit_reset">Oled tänased tasuta sõnumid ära kasutanud. Need lähtestuvad kell %1$s.</string>
+    <string name="server_run_error_go_limit">Sinu OpenCode Go kasutuslimiit on täis.</string>
+    <string name="server_run_error_go_limit_reset">Sinu OpenCode Go kasutuslimiit on täis. See lähtestub kell %1$s.</string>
+    <string name="server_run_error_budget_limit">Tööruumi eelarve on täis · tasulised mudelid on lähtestumiseni peatatud · tasuta mudelid töötavad endiselt</string>
+    <string name="server_run_error_budget_limit_reset">Tööruumi eelarve on täis · tasulised mudelid on peatatud kuni %1$s · tasuta mudelid töötavad endiselt</string>
+    <string name="server_run_error_model_budget_limit">Mudeli eelarve on täis · see mudel on lähtestumiseni peatatud</string>
+    <string name="server_run_error_model_budget_limit_reset">Mudeli eelarve on täis · see mudel on peatatud kuni %1$s</string>
     <string name="server_run_error_other">Töö peatus vea tõttu</string>
     <string name="server_run_retry_in_seconds">%1$s · uus katse %2$d s pärast</string>
     <string name="server_run_retry_now">%1$s · uuesti proovimine</string>

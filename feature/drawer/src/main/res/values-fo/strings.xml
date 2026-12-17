@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Hjálp mær at bøta um setuvísingina. Vís mær, hvat tú finnur, og greið frá broytingunum.</string>
     <string name="drawer_appearance_preview_assistant_text">Eg fann uppsetingarfeilin í `SessionView.swift`. Samrøðuteksturin og skriviteigurin deilast um tøku hæddina, so knappaborðið er ein góð roynd undir trýsti.</string>
+    <string name="drawer_appearance_preview_changes_heading">Hvat eg hevði broytt</string>
+    <string name="drawer_appearance_preview_change_composer">Halt skriviteigin oman fyri knappaborðið.</string>
+    <string name="drawer_appearance_preview_change_scroll">Varðveit rullustøðuna, meðan tekstur kemur.</string>
+    <string name="drawer_appearance_preview_change_tools">Ger **framgongd hjá tólum** lætta at yvirskoða.</string>
     <string name="drawer_notifications_change_error">Kundi ikki broyta fráboðanir. Royn aftur.</string>
 </resources>

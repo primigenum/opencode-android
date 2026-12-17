@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomozi mi poboljšati zaslon sesije. Pokaži mi što pronađeš i objasni promjene.</string>
     <string name="drawer_appearance_preview_assistant_text">Pronašao sam problem s rasporedom u datoteci `SessionView.swift`. Transkript i unos poruke dijele dostupnu visinu, pa je tipkovnica dobar test za provjeru rasporeda.</string>
+    <string name="drawer_appearance_preview_changes_heading">Što bih promijenio</string>
+    <string name="drawer_appearance_preview_change_composer">Drži unos poruke iznad tipkovnice.</string>
+    <string name="drawer_appearance_preview_change_scroll">Zadrži položaj pomicanja dok tekst pristiže.</string>
+    <string name="drawer_appearance_preview_change_tools">Neka **napredak alata** bude pregledan.</string>
     <string name="drawer_notifications_change_error">Nije moguće promijeniti obavijesti. Pokušaj ponovno.</string>
 </resources>

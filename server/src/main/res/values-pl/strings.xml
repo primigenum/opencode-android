@@ -52,7 +52,6 @@
     <string name="server_run_error_rate_limit">Osiągnięto limit żądań</string>
     <string name="server_run_error_quota">Osiągnięto limit użycia</string>
     <string name="server_run_error_auth">Dostawca odrzucił klucz API</string>
-    <string name="server_run_error_context_overflow">Sesja jest za długa dla tego modelu</string>
     <string name="server_run_error_invalid_request">Dostawca odrzucił żądanie</string>
     <string name="server_run_error_overloaded">Model jest przeciążony</string>
     <string name="server_run_error_internal">Wystąpił problem u dostawcy</string>
@@ -62,6 +61,14 @@
     <string name="server_run_error_unavailable">Ten model jest niedostępny</string>
     <string name="server_run_error_unsupported_operation">Ten model tego nie obsługuje</string>
     <string name="server_run_error_tool_execution">Błąd narzędzia zatrzymał działanie</string>
+    <string name="server_run_error_free_limit">Wykorzystano dzisiejsze darmowe wiadomości.</string>
+    <string name="server_run_error_free_limit_reset">Wykorzystano dzisiejsze darmowe wiadomości. Reset o %1$s.</string>
+    <string name="server_run_error_go_limit">Osiągnięto limit użycia OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Osiągnięto limit użycia OpenCode Go. Reset o %1$s.</string>
+    <string name="server_run_error_budget_limit">Osiągnięto budżet obszaru roboczego · płatne modele wstrzymane do resetu · darmowe modele nadal działają</string>
+    <string name="server_run_error_budget_limit_reset">Osiągnięto budżet obszaru roboczego · płatne modele wstrzymane do %1$s · darmowe modele nadal działają</string>
+    <string name="server_run_error_model_budget_limit">Osiągnięto budżet modelu · ten model jest wstrzymany do resetu</string>
+    <string name="server_run_error_model_budget_limit_reset">Osiągnięto budżet modelu · ten model jest wstrzymany do %1$s</string>
     <string name="server_run_error_other">Działanie przerwano z powodu błędu</string>
     <string name="server_run_retry_in_seconds">%1$s · ponawianie za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponawianie</string>

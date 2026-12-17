@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill">Umiejętność</string>
     <string name="composer_autocomplete_subagent">Podagent</string>
     <string name="composer_autocomplete_command">Polecenie</string>
+    <string name="composer_autocomplete_btw">Zadaj poboczne pytanie</string>
     <string name="composer_autocomplete_no_matches">Brak dopasowań dla „%1$s”</string>
     <string name="composer_autocomplete_skill_description">Umiejętność, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Podagent, %1$s</string>

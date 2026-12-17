@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Chủ đề</string>
+    <string name="settings_themes_search_placeholder">Tìm kiếm chủ đề</string>
+    <string name="settings_themes_no_matches">Không có chủ đề phù hợp</string>
     <string name="settings_themes_preview_description">Xem trước bản chép lời</string>
     <string name="settings_themes_preview_user_message">Giúp tôi cải thiện màn hình phiên. Cho tôi xem những gì bạn tìm thấy và giải thích các thay đổi.</string>
     <string name="settings_themes_preview_reply">Tôi tìm thấy lỗi bố cục trong %1$s. Bản chép lời và phần soạn thảo dùng chung chiều cao có sẵn, nên bật bàn phím là cách hữu ích để kiểm tra khi không gian bị thu hẹp.</string>

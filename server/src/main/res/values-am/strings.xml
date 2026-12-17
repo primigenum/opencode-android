@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">የጥያቄዎች ፍጥነት ገደብ ላይ ደርሷል</string>
     <string name="server_run_error_quota">የአጠቃቀም ገደብ ላይ ደርሷል</string>
     <string name="server_run_error_auth">አቅራቢው ቁልፉን አልተቀበለም</string>
-    <string name="server_run_error_context_overflow">ክፍለ ጊዜው ለዚህ ሞዴል በጣም ረጅም ነው</string>
     <string name="server_run_error_invalid_request">አቅራቢው ጥያቄውን አልተቀበለም</string>
     <string name="server_run_error_overloaded">በሞዴሉ ላይ ከፍተኛ ጫና አለ</string>
     <string name="server_run_error_internal">በአቅራቢው በኩል ችግር ተፈጥሯል</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">ይህ ሞዴል አይገኝም</string>
     <string name="server_run_error_unsupported_operation">ይህ ሞዴል ያንን ማድረግ አይችልም</string>
     <string name="server_run_error_tool_execution">መሳሪያ ስላልተሳካ ሂደቱ ቆሟል</string>
+    <string name="server_run_error_free_limit">የዛሬን ነጻ መልእክቶች ተጠቅመው ጨርሰዋል።</string>
+    <string name="server_run_error_free_limit_reset">የዛሬን ነጻ መልእክቶች ተጠቅመው ጨርሰዋል። %1$s ላይ ዳግም ይጀምራሉ።</string>
+    <string name="server_run_error_go_limit">የOpenCode Go አጠቃቀም ገደብዎ ላይ ደርሰዋል።</string>
+    <string name="server_run_error_go_limit_reset">የOpenCode Go አጠቃቀም ገደብዎ ላይ ደርሰዋል። %1$s ላይ ዳግም ይጀምራል።</string>
+    <string name="server_run_error_budget_limit">የworkspace በጀት ላይ ደርሷል · የክፍያ ሞዴሎች ዳግም እስኪጀምር ድረስ ለአፍታ ቆመዋል · ነጻ ሞዴሎች አሁንም ይሰራሉ</string>
+    <string name="server_run_error_budget_limit_reset">የworkspace በጀት ላይ ደርሷል · የክፍያ ሞዴሎች እስከ %1$s ድረስ ለአፍታ ቆመዋል · ነጻ ሞዴሎች አሁንም ይሰራሉ</string>
+    <string name="server_run_error_model_budget_limit">የሞዴል በጀት ላይ ደርሷል · ይህ ሞዴል ዳግም እስኪጀምር ድረስ ለአፍታ ቆሟል</string>
+    <string name="server_run_error_model_budget_limit_reset">የሞዴል በጀት ላይ ደርሷል · ይህ ሞዴል እስከ %1$s ድረስ ለአፍታ ቆሟል</string>
     <string name="server_run_error_other">ሂደቱ በስህተት ቆሟል</string>
     <string name="server_run_retry_in_seconds">%1$s · ከ%2$d ሰከንድ በኋላ እንደገና ይሞክራል</string>
     <string name="server_run_retry_now">%1$s · እንደገና በመሞከር ላይ</string>

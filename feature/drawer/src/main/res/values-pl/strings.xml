@@ -195,5 +195,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomóż mi ulepszyć ekran sesji. Pokaż, co znajdziesz, i wyjaśnij zmiany.</string>
     <string name="drawer_appearance_preview_assistant_text">Problem z układem jest w `SessionView.swift`. Transkrypcja i pole wiadomości dzielą dostępną wysokość, więc klawiatura dobrze sprawdza, jak układ radzi sobie z brakiem miejsca.</string>
+    <string name="drawer_appearance_preview_changes_heading">Co bym zmienił</string>
+    <string name="drawer_appearance_preview_change_composer">Utrzymywać pole wiadomości nad klawiaturą.</string>
+    <string name="drawer_appearance_preview_change_scroll">Zachowywać pozycję przewijania, gdy napływa tekst.</string>
+    <string name="drawer_appearance_preview_change_tools">Zadbać o czytelny **postęp narzędzi**.</string>
     <string name="drawer_notifications_change_error">Nie udało się zmienić powiadomień. Spróbuj ponownie.</string>
 </resources>

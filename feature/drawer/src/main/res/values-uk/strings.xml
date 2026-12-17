@@ -195,5 +195,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Допоможи покращити екран сесії. Покажи, що знайдеш, і поясни зміни.</string>
     <string name="drawer_appearance_preview_assistant_text">Проблема з компонуванням знайшлася в `SessionView.swift`. Розшифровка й редактор повідомлень ділять доступну висоту, тож клавіатура добре допомагає перевірити поведінку за браку місця.</string>
+    <string name="drawer_appearance_preview_changes_heading">Що б я змінив</string>
+    <string name="drawer_appearance_preview_change_composer">Тримати редактор над клавіатурою.</string>
+    <string name="drawer_appearance_preview_change_scroll">Зберігати позицію прокрутки, поки надходить текст.</string>
+    <string name="drawer_appearance_preview_change_tools">Зробити **перебіг роботи інструментів** зручним для перегляду.</string>
     <string name="drawer_notifications_change_error">Не вдалося змінити налаштування сповіщень. Спробуйте ще раз.</string>
 </resources>

@@ -100,6 +100,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">ជ្រើសរើស</string>
+    <string name="transcript_goal_label">គោលដៅ</string>
     <string name="transcript_pending_send_now">ផ្ញើឥឡូវនេះ</string>
     <string name="transcript_pending_move_to_queue">ផ្លាស់ទីទៅក្នុងជួរ</string>
     <string name="transcript_message_revert_to_here">ត្រឡប់សារ</string>

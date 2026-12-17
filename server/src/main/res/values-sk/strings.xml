@@ -52,7 +52,6 @@
     <string name="server_run_error_rate_limit">Dosiahnutý limit frekvencie požiadaviek</string>
     <string name="server_run_error_quota">Dosiahnutý limit používania</string>
     <string name="server_run_error_auth">Poskytovateľ odmietol API kľúč</string>
-    <string name="server_run_error_context_overflow">Relácia je pre tento model príliš dlhá</string>
     <string name="server_run_error_invalid_request">Poskytovateľ odmietol požiadavku</string>
     <string name="server_run_error_overloaded">Model je preťažený</string>
     <string name="server_run_error_internal">U poskytovateľa nastal problém</string>
@@ -62,6 +61,14 @@
     <string name="server_run_error_unavailable">Tento model nie je dostupný</string>
     <string name="server_run_error_unsupported_operation">Tento model to nedokáže</string>
     <string name="server_run_error_tool_execution">Nástroj zlyhal a beh sa zastavil</string>
+    <string name="server_run_error_free_limit">Vyčerpali ste dnešné bezplatné správy.</string>
+    <string name="server_run_error_free_limit_reset">Vyčerpali ste dnešné bezplatné správy. Obnovia sa o %1$s.</string>
+    <string name="server_run_error_go_limit">Dosiahli ste limit používania OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Dosiahli ste limit používania OpenCode Go. Obnoví sa o %1$s.</string>
+    <string name="server_run_error_budget_limit">Rozpočet pracovného priestoru vyčerpaný · platené modely pozastavené do obnovenia · bezplatné modely stále fungujú</string>
+    <string name="server_run_error_budget_limit_reset">Rozpočet pracovného priestoru vyčerpaný · platené modely pozastavené do %1$s · bezplatné modely stále fungujú</string>
+    <string name="server_run_error_model_budget_limit">Rozpočet modelu vyčerpaný · tento model je pozastavený do obnovenia</string>
+    <string name="server_run_error_model_budget_limit_reset">Rozpočet modelu vyčerpaný · tento model je pozastavený do %1$s</string>
     <string name="server_run_error_other">Beh sa zastavil s chybou</string>
     <string name="server_run_retry_in_seconds">%1$s · opakuje sa o %2$d s</string>
     <string name="server_run_retry_now">%1$s · opakuje sa</string>

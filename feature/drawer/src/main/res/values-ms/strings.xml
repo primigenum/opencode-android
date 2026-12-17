@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Bantu saya menambah baik skrin sesi. Tunjukkan apa yang anda temui dan jelaskan perubahannya.</string>
     <string name="drawer_appearance_preview_assistant_text">Saya menemui masalah susun atur dalam `SessionView.swift`. Transkrip dan ruang karang berkongsi ketinggian yang tersedia, jadi papan kekunci berguna untuk menguji had susun atur ini.</string>
+    <string name="drawer_appearance_preview_changes_heading">Apa yang akan saya ubah</string>
+    <string name="drawer_appearance_preview_change_composer">Kekalkan ruang karang di atas papan kekunci.</string>
+    <string name="drawer_appearance_preview_change_scroll">Kekalkan kedudukan tatalan semasa teks masuk.</string>
+    <string name="drawer_appearance_preview_change_tools">Jadikan **kemajuan alat** mudah diimbas.</string>
     <string name="drawer_notifications_change_error">Tidak dapat mengubah notifikasi. Cuba lagi.</string>
 </resources>

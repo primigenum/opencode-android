@@ -100,6 +100,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Chọn</string>
+    <string name="transcript_goal_label">Mục tiêu</string>
     <string name="transcript_pending_send_now">Gửi ngay</string>
     <string name="transcript_pending_move_to_queue">Chuyển vào hàng đợi</string>
     <string name="transcript_message_revert_to_here">Hoàn nguyên tin nhắn</string>

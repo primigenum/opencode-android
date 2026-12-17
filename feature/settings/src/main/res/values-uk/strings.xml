@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Теми</string>
+    <string name="settings_themes_search_placeholder">Пошук тем</string>
+    <string name="settings_themes_no_matches">Відповідних тем немає</string>
     <string name="settings_themes_preview_description">Попередній перегляд розшифровки</string>
     <string name="settings_themes_preview_user_message">Допоможи покращити екран сесії. Покажи, що знайдеш, і поясни зміни.</string>
     <string name="settings_themes_preview_reply">Знайшов проблему з компонуванням у %1$s. Розшифровка й редактор повідомлень ділять доступну висоту, тож клавіатура добре допомагає перевірити компонування.</string>

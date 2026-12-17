@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill">Навичка</string>
     <string name="composer_autocomplete_subagent">Субагент</string>
     <string name="composer_autocomplete_command">Команда</string>
+    <string name="composer_autocomplete_btw">Поставити окреме запитання</string>
     <string name="composer_autocomplete_no_matches">Немає збігів для «%1$s»</string>
     <string name="composer_autocomplete_skill_description">Навичка, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>

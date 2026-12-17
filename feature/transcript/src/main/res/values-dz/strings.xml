@@ -100,6 +100,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">སེལ་འཐུ་འབད།</string>
+    <string name="transcript_goal_label">དམིགས་ཡུལ།</string>
     <string name="transcript_pending_send_now">ད་ལྟོ་གཏང་།</string>
     <string name="transcript_pending_move_to_queue">བསྒུག་ཐོ་ནང་སྤོ།</string>
     <string name="transcript_message_revert_to_here">འཕྲིན་དོན་ཕྱིར་ལོག་འབད།</string>

@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Барои беҳтар кардани экрани сессия кӯмак кун. Он чизеро, ки ёфтӣ, нишон деҳ ва тағйиротро шарҳ деҳ.</string>
     <string name="drawer_appearance_preview_assistant_text">Мушкили тарҳбандиро дар `SessionView.swift` ёфтам. Матни суҳбат ва майдони паём баландии дастрасро тақсим мекунанд, бинобар ин клавиатура барои санҷиши тарҳ дар фазои маҳдуд муфид аст.</string>
+    <string name="drawer_appearance_preview_changes_heading">Ман чиро тағйир медодам</string>
+    <string name="drawer_appearance_preview_change_composer">Майдони паёмро болои клавиатура нигоҳ доштан.</string>
+    <string name="drawer_appearance_preview_change_scroll">Ҳангоми омадани матн мавқеи саҳифаро нигоҳ доштан.</string>
+    <string name="drawer_appearance_preview_change_tools">**Раванди кори абзорро** барои зуд дидан осон кардан.</string>
     <string name="drawer_notifications_change_error">Огоҳиҳоро тағйир додан нашуд. Аз нав кӯшиш кунед.</string>
 </resources>

@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Palīdzi uzlabot sesijas ekrānu. Parādi, ko atradi, un paskaidro izmaiņas.</string>
     <string name="drawer_appearance_preview_assistant_text">Atradu izkārtojuma problēmu failā `SessionView.swift`. Sarunas pieraksts un ziņas ievade dala pieejamo augstumu, tāpēc tastatūra labi palīdz pārbaudīt izkārtojumu.</string>
+    <string name="drawer_appearance_preview_changes_heading">Ko es mainītu</string>
+    <string name="drawer_appearance_preview_change_composer">Turēt ziņas ievadi virs tastatūras.</string>
+    <string name="drawer_appearance_preview_change_scroll">Saglabāt ritināšanas pozīciju, ienākot tekstam.</string>
+    <string name="drawer_appearance_preview_change_tools">Padarīt **instrumentu progresu** viegli pārskatāmu.</string>
     <string name="drawer_notifications_change_error">Neizdevās mainīt paziņojumus. Mēģini vēlreiz.</string>
 </resources>

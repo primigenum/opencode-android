@@ -102,6 +102,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">არჩევა</string>
+    <string name="transcript_goal_label">მიზანი</string>
     <string name="transcript_pending_send_now">ახლავე გაგზავნა</string>
     <string name="transcript_pending_move_to_queue">რიგში გადატანა</string>
     <string name="transcript_message_revert_to_here">წერილის დაბრუნება</string>

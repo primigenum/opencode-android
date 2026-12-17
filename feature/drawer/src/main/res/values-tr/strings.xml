@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Oturum ekranını iyileştirmeme yardım et. Bulduklarını göster ve değişiklikleri açıkla.</string>
     <string name="drawer_appearance_preview_assistant_text">Yerleşim sorununu `SessionView.swift` dosyasında buldum. Konuşma dökümü ve mesaj yazma alanı mevcut yüksekliği paylaşıyor, bu yüzden klavye iyi bir zorlayıcı test oluyor.</string>
+    <string name="drawer_appearance_preview_changes_heading">Neleri değiştirirdim</string>
+    <string name="drawer_appearance_preview_change_composer">Mesaj yazma alanını klavyenin üzerinde tut.</string>
+    <string name="drawer_appearance_preview_change_scroll">Metin geldikçe kaydırma konumunu koru.</string>
+    <string name="drawer_appearance_preview_change_tools">**Araç ilerlemesini** kolayca taranabilir yap.</string>
     <string name="drawer_notifications_change_error">Bildirimler değiştirilemedi. Tekrar deneyin.</string>
 </resources>

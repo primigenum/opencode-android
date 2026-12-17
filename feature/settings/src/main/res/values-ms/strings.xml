@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Tema</string>
+    <string name="settings_themes_search_placeholder">Cari tema</string>
+    <string name="settings_themes_no_matches">Tiada tema sepadan</string>
     <string name="settings_themes_preview_description">Pratonton transkrip</string>
     <string name="settings_themes_preview_user_message">Bantu saya menambah baik skrin sesi. Tunjukkan apa yang anda temui dan jelaskan perubahannya.</string>
     <string name="settings_themes_preview_reply">Saya menemui isu susun atur dalam %1$s. Transkrip dan ruang karang berkongsi ketinggian yang tersedia, jadi papan kekunci berguna untuk menguji had susun atur.</string>

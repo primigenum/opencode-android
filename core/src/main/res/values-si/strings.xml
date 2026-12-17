@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">නියෝජිතයා තේරීම</string>
     <string name="core_experiment_hide_models_title">භාවිත නොකරන ආකෘති සඟවන්න</string>
+    <string name="core_experiment_auto_accept_permissions_title">අවසර ස්වයංක්‍රීයව පිළිගන්න</string>
     <string name="core_experiment_background_call_intent_title">පසුබිම් ඇමතුම් කෙටිමඟ</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode සැසි පවරන්නා</string>
     <string name="core_experiment_share_screen_with_agents_title">නියෝජිතයන් සමඟ තිරය බෙදාගන්න</string>

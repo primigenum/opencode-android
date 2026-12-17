@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Ajută-mă să îmbunătățesc ecranul sesiunii. Arată-mi ce găsești și explică modificările.</string>
     <string name="drawer_appearance_preview_assistant_text">Am găsit problema de aranjare în `SessionView.swift`. Transcrierea și editorul de mesaje împart înălțimea disponibilă, așa că tastatura e utilă pentru a testa limitele.</string>
+    <string name="drawer_appearance_preview_changes_heading">Ce aș schimba</string>
+    <string name="drawer_appearance_preview_change_composer">Păstrează editorul de mesaje deasupra tastaturii.</string>
+    <string name="drawer_appearance_preview_change_scroll">Menține poziția de derulare pe măsură ce apare textul.</string>
+    <string name="drawer_appearance_preview_change_tools">Fă **progresul instrumentelor** ușor de urmărit.</string>
     <string name="drawer_notifications_change_error">Nu s-au putut modifica notificările. Încearcă din nou.</string>
 </resources>

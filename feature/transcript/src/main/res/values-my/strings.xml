@@ -100,6 +100,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">ရွေးပါ</string>
+    <string name="transcript_goal_label">ရည်မှန်းချက်</string>
     <string name="transcript_pending_send_now">အခုပို့ပါ</string>
     <string name="transcript_pending_move_to_queue">တန်းစီရန် ရွှေ့ပါ</string>
     <string name="transcript_message_revert_to_here">မက်ဆေ့ဂျ်ကို ပြန်ပြောင်းပါ။</string>

@@ -10,6 +10,26 @@
     <string name="session_background_work_expanded_description">Expanded</string>
     <string name="session_background_work_open_subagent_label">Open the subagent’s session</string>
     <string name="session_background_work_show_shell_label">Show the shell’s output</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Show the goal</string>
+    <string name="session_goal_following">Following goal</string>
+    <string name="session_goal_paused">Goal paused</string>
+    <string name="session_goal_reached">Goal reached</string>
+    <string name="session_goal_pause">Pause</string>
+    <string name="session_goal_resume">Resume</string>
+    <string name="session_goal_clear">Clear</string>
+    <string name="session_goal_command_failed">Couldn’t update the goal</string>
+    <string name="session_btw_show_label">Show side questions</string>
+    <string name="session_btw_summary">Side questions</string>
+    <string name="session_btw_summary_answering">Answering a side question</string>
+    <string name="session_btw_summary_unread">New answer to a side question</string>
+    <string name="session_btw_summary_failed">Couldn’t answer a side question</string>
+    <string name="session_btw_show_answer">Show the answer</string>
+    <string name="session_btw_answering">Answering</string>
+    <string name="session_btw_failed">Couldn’t answer that question</string>
+    <string name="session_btw_empty">The model replied without any text.</string>
+    <string name="session_btw_copy">Copy answer</string>
+    <string name="session_btw_forget">Forget this question</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Attached image</string>
     <string name="session_visual_tool_image">Tool image</string>

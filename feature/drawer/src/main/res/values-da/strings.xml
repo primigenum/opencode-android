@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Hjælp mig med at forbedre sessionsskærmen. Vis mig, hvad du finder, og forklar ændringerne.</string>
     <string name="drawer_appearance_preview_assistant_text">Jeg fandt layoutproblemet i `SessionView.swift`. Transskriptionen og skrivefeltet deler den tilgængelige højde, så tastaturet er en god stresstest.</string>
+    <string name="drawer_appearance_preview_changes_heading">Hvad jeg ville ændre</string>
+    <string name="drawer_appearance_preview_change_composer">Hold skrivefeltet over tastaturet.</string>
+    <string name="drawer_appearance_preview_change_scroll">Bevar rullepositionen, mens der kommer tekst.</string>
+    <string name="drawer_appearance_preview_change_tools">Gør **værktøjets fremdrift** let at overskue.</string>
     <string name="drawer_notifications_change_error">Kunne ikke ændre meddelelser. Prøv igen.</string>
 </resources>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Сэдвүүд</string>
+    <string name="settings_themes_search_placeholder">Сэдэв хайх</string>
+    <string name="settings_themes_no_matches">Тохирох сэдэв алга</string>
     <string name="settings_themes_preview_description">Ярианы бичвэрийг урьдчилан харах</string>
     <string name="settings_themes_preview_user_message">Сессийн дэлгэцийг сайжруулахад туслаач. Олсон зүйлээ харуулж, өөрчлөлтүүдийг тайлбарлаарай.</string>
     <string name="settings_themes_preview_reply">%1$s дотроос байрлалын алдааг оллоо. Ярианы бичвэр, мессеж бичих хэсэг хоёр дэлгэцийн өндрийг хувааж ашигладаг тул гар нээж шалгах нь үр дүнтэй.</string>

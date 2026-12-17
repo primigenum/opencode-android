@@ -8,6 +8,7 @@ import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.Gate
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.LockIsolated
@@ -27,7 +28,9 @@ import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.SessionTimers
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.settings.HomeSettingsFeature
+import ai.opencode.feature.settings.ModelVisibilityFeature
 import ai.opencode.feature.settings.SettingsFeature
+import ai.opencode.feature.settings.SettingsPage
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
 import ai.opencode.feature.system.notifications.PushSetting
@@ -42,6 +45,8 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeModel
+import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
@@ -155,6 +160,31 @@ class HomeFeatureTests {
         assertTrue(store.state.isSettingsShown)
         store.send(Action.SettingsShownChanged(false)) { it.copy(settings = null).syncingTranscriptCover() }
         assertFalse(store.state.isSettingsShown)
+    }
+
+    @Test
+    fun modelsPageReadsAgainWhenTheServerChangesItsModels() = homeTest { h ->
+        val empty = OpenCodeModelCatalog(emptyList(), null)
+        val full = OpenCodeModelCatalog(listOf(OpenCodeModel(modelID = "claude", providerID = "anthropic", name = "Claude")), null)
+        var pluginsLoaded = false
+        val settings = SettingsFeature.State(server = savedServer, path = listOf(SettingsPage.Models), modelVisibility = ModelVisibilityFeature.State(savedServer))
+        val state = h.state { HomeFeature.State(savedServer, snapshot(emptyList())).presentingSettings(settings) }
+        val store = h.store(state) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(modelCatalog = { _, _ -> if (pluginsLoaded) full else empty })
+        }
+        store.exhaustive = false
+        fun page(action: ModelVisibilityFeature.Action) =
+            Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.ModelVisibility(action)))
+
+        store.send(page(ModelVisibilityFeature.Action.Task))
+        store.receive(page(ModelVisibilityFeature.Action.ModelsLoaded(Result.success(empty))))
+        assertEquals(empty.models, store.state.settings?.modelVisibility?.models)
+
+        pluginsLoaded = true
+        store.send(Action.ServerEvent(OpenCodeServerEvent.ModelsChanged))
+        store.receive(page(ModelVisibilityFeature.Action.ModelsLoaded(Result.success(full))))
+        assertEquals(full.models, store.state.settings?.modelVisibility?.models)
+        h.skipInFlightEffects()
     }
 
     @Test

@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Rate limit reached</string>
     <string name="server_run_error_quota">Usage limit reached</string>
     <string name="server_run_error_auth">The provider rejected its key</string>
-    <string name="server_run_error_context_overflow">Session too long for this model</string>
     <string name="server_run_error_invalid_request">The provider rejected the request</string>
     <string name="server_run_error_overloaded">The model is overloaded</string>
     <string name="server_run_error_internal">The provider had a problem</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">This model isn’t available</string>
     <string name="server_run_error_unsupported_operation">This model can’t do that</string>
     <string name="server_run_error_tool_execution">A tool failed and the run stopped</string>
+    <string name="server_run_error_free_limit">You’ve used today’s free messages.</string>
+    <string name="server_run_error_free_limit_reset">You’ve used today’s free messages. They reset at %1$s.</string>
+    <string name="server_run_error_go_limit">You’ve reached your OpenCode Go usage limit.</string>
+    <string name="server_run_error_go_limit_reset">You’ve reached your OpenCode Go usage limit. It resets at %1$s.</string>
+    <string name="server_run_error_budget_limit">Workspace budget reached · paid models paused until it resets · free models still work</string>
+    <string name="server_run_error_budget_limit_reset">Workspace budget reached · paid models paused until %1$s · free models still work</string>
+    <string name="server_run_error_model_budget_limit">Model budget reached · this model is paused until it resets</string>
+    <string name="server_run_error_model_budget_limit_reset">Model budget reached · this model is paused until %1$s</string>
     <string name="server_run_error_other">The run stopped with an error</string>
     <string name="server_run_retry_in_seconds">%1$s · retrying in %2$d s</string>
     <string name="server_run_retry_now">%1$s · retrying</string>
