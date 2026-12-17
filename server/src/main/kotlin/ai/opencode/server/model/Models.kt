@@ -275,6 +275,13 @@ enum class OpenCodeExportFormat(val rawValue: String, val fileExtension: String)
 data class OpenCodeSessionFamily(val sessions: List<OpenCodeSession>, val activeSessionIDs: Set<String>)
 
 /**
+ * Descendants found by the bounded `parentID` walk, breadth-first with each parent's children in
+ * the server's newest-first order. [truncated] when the walk stopped at the cap before exhausting
+ * the tree, so older descendants may remain unread.
+ */
+data class OpenCodeSessionDescendants(val sessions: List<OpenCodeSession>, val truncated: Boolean = false)
+
+/**
  * A background job (`Job.Info`, experimental). A subagent job's work runs in [childSessionID];
  * every other kind's runs in [sessionID].
  */

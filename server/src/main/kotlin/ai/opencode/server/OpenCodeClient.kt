@@ -66,6 +66,7 @@ import ai.opencode.server.live.requestSendDeliveredPrompt
 import ai.opencode.server.live.requestSendPrompt
 import ai.opencode.server.live.requestServerCapabilities
 import ai.opencode.server.live.requestSessionFamily
+import ai.opencode.server.live.requestSessionDescendants
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
 import ai.opencode.server.live.requestSetPushSessionMuted
@@ -115,6 +116,7 @@ import ai.opencode.server.model.OpenCodePtySession
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeSessionDescendants
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
@@ -185,6 +187,8 @@ data class OpenCodeClient(
     val createSession: suspend (server: OpenCodeServer, directory: String, id: String?) -> OpenCodeSession,
     val deleteSession: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
     val sessionFamily: suspend (server: OpenCodeServer, root: OpenCodeSession) -> OpenCodeSessionFamily,
+    /** Descendants of [rootSessionID] by `parentID`, bounded and breadth-first (`GET /api/session?parentID=`). */
+    val sessionDescendants: suspend (server: OpenCodeServer, rootSessionID: String) -> OpenCodeSessionDescendants,
     val modelCatalog: suspend (server: OpenCodeServer, directory: String?) -> OpenCodeModelCatalog,
     /** The folders in one directory on the server (its default folder when `path` is null). Never location-scoped. */
     val listDirectory: suspend (server: OpenCodeServer, path: String?) -> OpenCodeDirectoryListing,
@@ -361,6 +365,7 @@ data class OpenCodeClient(
             createSession = ::requestCreateSession,
             deleteSession = ::requestDeleteSession,
             sessionFamily = ::requestSessionFamily,
+            sessionDescendants = ::requestSessionDescendants,
             modelCatalog = ::requestModelCatalog,
             listDirectory = ::requestListDirectory,
             switchModel = ::requestSwitchModel,
@@ -456,6 +461,7 @@ data class OpenCodeClient(
                     createSession = { _, _, _ -> unimplemented("createSession") },
                     deleteSession = { _, _ -> unimplemented("deleteSession") },
                     sessionFamily = { _, _ -> unimplemented("sessionFamily") },
+                    sessionDescendants = { _, _ -> OpenCodeSessionDescendants(emptyList()) },
                     modelCatalog = { _, _ -> unimplemented("modelCatalog") },
                     listDirectory = { _, _ -> unimplemented("listDirectory") },
                     switchModel = { _, _, _ -> unimplemented("switchModel") },

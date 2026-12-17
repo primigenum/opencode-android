@@ -1049,9 +1049,16 @@ class SessionFeatureTestsLoading {
                 "media:seed-$index",
                 SessionMedia.Origin.user,
                 image = OpenCodeImageAttachment("seed-$index", mediaHash = "seed-$index#".padEnd(64, '0')),
+                sessionID = session.id,
+                directory = session.directory,
             )
         }
-        val snapshot = SessionMediaSnapshot(items = refs, updatedAtMillis = 200_000)
+        val snapshot = SessionMediaSnapshot(
+            items = refs,
+            updatedAtMillis = 200_000,
+            version = SessionMediaSnapshot.formatVersion,
+            source = SessionMediaSource(session.id, session.directory, 200_000),
+        )
         h.state {
             shared(SharedKeys.sessionMediaWindows).set(
                 SessionMediaWindows()

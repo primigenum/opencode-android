@@ -1,0 +1,734 @@
+package ai.opencode.feature.session
+
+import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.model.OpenCodeImageAttachment
+import ai.opencode.server.model.OpenCodeJSONValue
+import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeSessionDescendants
+import ai.opencode.server.model.OpenCodeToolCall
+import ai.opencode.server.model.OpenCodeTranscriptFile
+import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.OpenCodeTranscriptPage
+import java.time.Instant
+import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Multi-source Media history: Media-only counting, k-way fusion, budgets and per-source cache. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SessionMediaFamilyTests {
+    @get:Rule val isolation = TestIsolationRule()
+    private val server = OpenCodeServer("https://fixture.invalid", "", "")
+    private val now = Instant.EPOCH
+
+    private fun session(
+        id: String = "ses_root",
+        directory: String = "/root",
+        updatedAtMillis: Long = 1_000,
+        revertMessageID: String? = null,
+    ) = OpenCodeSession(
+        id = id,
+        serverTitle = id,
+        projectID = "prj",
+        directory = directory,
+        updatedAt = Instant.ofEpochMilli(updatedAtMillis),
+        revertMessageID = revertMessageID,
+    )
+
+    private fun mediaHash(id: String) = "$id#".padEnd(64, '0')
+    private fun mediaID(id: String) = "media:${mediaHash(id)}"
+
+    private fun userImage(itemID: String, attachmentID: String, hashID: String = attachmentID, at: Long? = null) =
+        OpenCodeTranscriptItem.UserImages(
+            itemID,
+            listOf(OpenCodeImageAttachment(attachmentID, mediaHash = mediaHash(hashID))),
+            createdAt = at?.let(Instant::ofEpochMilli),
+        )
+
+    private fun media(id: String, at: Long? = null) = userImage("$id-images", id, at = at)
+
+    private fun tool(
+        id: String,
+        path: String,
+        images: List<OpenCodeImageAttachment> = emptyList(),
+        videos: List<OpenCodeTranscriptFile> = emptyList(),
+    ) = OpenCodeTranscriptItem.Tool(
+        id,
+        OpenCodeToolCall(
+            callID = "call-$id",
+            name = "read",
+            status = OpenCodeToolCall.Status.Completed,
+            input = OpenCodeJSONValue.Object(mapOf("path" to OpenCodeJSONValue.Str(path))),
+            output = emptyList(),
+            metadata = emptyMap(),
+            images = images,
+            videos = videos,
+        ),
+    )
+
+    private fun descendantsOf(children: List<OpenCodeSession>): suspend (OpenCodeServer, String) -> OpenCodeSessionDescendants =
+        { _, _ -> OpenCodeSessionDescendants(children) }
+
+    private fun pagesBySession(
+        pages: Map<String, List<List<OpenCodeTranscriptItem>>>,
+        onCall: (String, String?) -> Unit = { _, _ -> },
+    ): suspend (OpenCodeServer, String, String?) -> OpenCodeTranscriptPage = { _, sessionID, cursor ->
+        onCall(sessionID, cursor)
+        val sessionPages = pages.getValue(sessionID)
+        val index = cursor?.removePrefix("c")?.toInt() ?: 0
+        OpenCodeTranscriptPage(sessionPages[index], next = "c${index + 1}".takeIf { index + 1 < sessionPages.size })
+    }
+
+    private fun windowsOf(scan: SessionMediaScan): SessionMediaWindows {
+        val keyed = LinkedHashMap<String, SessionMediaSnapshot>()
+        for ((sessionID, snapshot) in scan.snapshots) keyed[sessionMediaWindowKey(server.persistenceID, sessionID)] = snapshot
+        return SessionMediaWindows().storing(keyed, 0)
+    }
+
+    private fun ConcurrentHashMap<String, AtomicInteger>.hit(sessionID: String) {
+        getOrPut(sessionID) { AtomicInteger(0) }.incrementAndGet()
+    }
+
+    private fun ConcurrentHashMap<String, AtomicInteger>.count(sessionID: String): Int = this[sessionID]?.get() ?: 0
+
+    private fun ConcurrentHashMap<String, AtomicInteger>.total(): Int = values.sumOf { it.get() }
+
+    @Test fun familySignatureCoversIdentityUpdatedRevertAndIsOrderStable() {
+        val root = session("ses_root", "/root", 1_000).toMediaSource()
+        val childA = session("ses_a", "/a", 2_000).toMediaSource()
+        val childB = session("ses_b", "/b", 3_000, revertMessageID = "msg_2").toMediaSource()
+        val family = SessionMediaFamily(root, listOf(childA, childB))
+        assertEquals(family.signature, SessionMediaFamily(root, listOf(childB, childA)).signature)
+        assertNotEquals(family.signature, SessionMediaFamily(root, listOf(childA)).signature)
+        assertNotEquals(family.signature, family.copy(descendants = listOf(childA.copy(updatedAtMillis = 2_001), childB)).signature)
+        assertNotEquals(family.signature, family.copy(descendants = listOf(childA, childB.copy(revertMessageID = "msg_3"))).signature)
+        assertNotEquals(family.signature, family.copy(root = root.copy(updatedAtMillis = 1_001)).signature)
+        assertNotEquals(family.signature, family.copy(root = root.copy(revertMessageID = "msg_1")).signature)
+        assertEquals(64, family.signature.length)
+    }
+
+    @Test fun rootCountsOnlyVisibleMediaAndKeepsVideoAndAudio() = runBlocking {
+        val root = session()
+        val items = (1..25).map { media("img-$it") } + listOf(
+            OpenCodeTranscriptItem.UserFiles(
+                "sounds",
+                listOf(
+                    OpenCodeTranscriptFile("clip", "clip.mp4", "video/mp4", "/root/media/clip.mp4"),
+                    OpenCodeTranscriptFile("memo", "memo.m4a", "audio/mp4", "/root/media/memo.m4a"),
+                ),
+            ),
+            OpenCodeTranscriptItem.UserText("links", "https://example.com/one https://example.com/two"),
+            OpenCodeTranscriptItem.UserFiles(
+                "docs",
+                listOf(
+                    OpenCodeTranscriptFile("doc1", "brief.pdf", "application/pdf", "/root/brief.pdf"),
+                    OpenCodeTranscriptFile("paste", "Pasted Text", "text/plain", text = "line\n"),
+                ),
+            ),
+        )
+        val scan = SessionMediaHistory(pagesBySession(mapOf(root.id to listOf(items))))
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(25, scan.items.size)
+        assertEquals(27, scan.snapshot.items.size)
+        assertTrue(scan.items.any { it.id == "file:/root/media/clip.mp4" })
+        assertTrue(scan.items.any { it.id == "file:/root/media/memo.m4a" })
+        // Documents, links and pastes never consume the 25 slots, and are not persisted either.
+        assertTrue(scan.items.none { it.id.startsWith("link:") || it.id.startsWith("pasted:") || it.id == "file:/root/brief.pdf" })
+        assertTrue(scan.snapshot.items.none { it.id.startsWith("link:") || it.id.startsWith("pasted:") || it.id == "file:/root/brief.pdf" })
+        assertTrue(scan.snapshot.exhausted)
+        assertNull(scan.snapshot.nextCursor)
+        assertTrue(scan.canLoadMore)
+    }
+
+    @Test fun descendantsContributeOnlyImagesWithTheirOwnDirectory() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child-dir", 2_000)
+        val childPage = listOf(
+            OpenCodeTranscriptItem.UserText("secret-text", "https://example.com/secret"),
+            OpenCodeTranscriptItem.UserFiles(
+                "secret-files",
+                listOf(
+                    OpenCodeTranscriptFile("pdf", "secret.pdf", "application/pdf", "secret.pdf"),
+                    OpenCodeTranscriptFile("paste", "Pasted Text", "text/plain", text = "a\nb"),
+                ),
+            ),
+            OpenCodeTranscriptItem.AssistantMarkdown("secret-reply", "`secret.pdf`\n\n![shot](secret.png) https://example.com/secret"),
+            OpenCodeTranscriptItem.UserImages(
+                "child-user-images",
+                listOf(OpenCodeImageAttachment("user-img", mediaHash = mediaHash("user-img"))),
+            ),
+            tool(
+                "read",
+                "secret.pdf",
+                images = listOf(OpenCodeImageAttachment("tool-img", mediaHash = mediaHash("tool-img"))),
+                videos = listOf(OpenCodeTranscriptFile("v", "clip.mp4", "video/mp4", "/child-dir/clip.mp4")),
+            ),
+        )
+        val pages = mapOf(
+            root.id to listOf(listOf(media("root-img"))),
+            child.id to listOf(childPage),
+        )
+        val scan = SessionMediaHistory(pagesBySession(pages), descendantsOf(listOf(child)))
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(setOf(mediaID("root-img"), mediaID("user-img"), mediaID("tool-img")), scan.items.map { it.id }.toSet())
+        assertTrue(scan.items.none { it.id.startsWith("file:") || it.id.startsWith("link:") || it.id.startsWith("pasted:") })
+        val childSnapshot = scan.snapshots.getValue("ses_child")
+        assertEquals(child.toMediaSource(), childSnapshot.source)
+        assertEquals(setOf(mediaID("user-img"), mediaID("tool-img")), childSnapshot.items.map { it.id }.toSet())
+        assertTrue(childSnapshot.items.all { it.sessionID == "ses_child" && it.directory == "/child-dir" })
+        val rootSnapshot = scan.snapshots.getValue("ses_root")
+        assertEquals(root.toMediaSource(), rootSnapshot.source)
+        assertTrue(rootSnapshot.items.all { it.sessionID == "ses_root" && it.directory == "/root" })
+    }
+
+    @Test fun crossSourceDedupeKeepsTheMostRecentOccurrence() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child", 2_000)
+        val pages = mapOf(
+            root.id to listOf(
+                listOf(
+                    userImage("root-shared-images", "shared-root", "shared", at = 1_000),
+                    media("root-only", 2_000),
+                ),
+            ),
+            child.id to listOf(
+                listOf(
+                    userImage("child-shared-images", "shared-child", "shared", at = 3_000),
+                    media("child-new", 4_000),
+                ),
+            ),
+        )
+        val scan = SessionMediaHistory(pagesBySession(pages), descendantsOf(listOf(child)))
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(listOf(mediaID("child-new"), mediaID("shared"), mediaID("root-only")), scan.items.map { it.id })
+        val shared = scan.items.single { it.id == mediaID("shared") }
+        assertEquals("shared-child", shared.image?.id)
+        assertEquals("ses_child", shared.sessionID)
+        assertEquals("/child", shared.directory)
+        assertEquals(3_000L, shared.dateMillis)
+        assertEquals("ses_child", scan.items.first { it.id == mediaID("child-new") }.sessionID)
+        assertEquals("/root", scan.items.first { it.id == mediaID("root-only") }.directory)
+    }
+
+    @Test fun samePageReshareKeepsItsFirstChronologicalOccurrence() = runBlocking {
+        val root = session()
+        val page = listOf(
+            userImage("first-images", "old-share", "same", at = 1_000),
+            userImage("second-images", "new-share", "same", at = 2_000),
+        )
+        val scan = SessionMediaHistory(pagesBySession(mapOf(root.id to listOf(page))))
+            .refresh(server, root.toMediaSource(), now = now)
+        val item = scan.items.single()
+        assertEquals(mediaID("same"), item.id)
+        assertEquals("old-share", item.image?.id)
+        assertEquals(1_000L, item.dateMillis)
+    }
+
+    @Test fun acrossPagesReshareKeepsItsFirstChronologicalOccurrence() = runBlocking {
+        val root = session()
+        val pages = listOf(
+            listOf(
+                userImage("p0-images", "dup-new", "dup", at = 2_500),
+                media("newer", 3_000),
+            ),
+            listOf(
+                media("older", 1_000),
+                userImage("p1-images", "dup-old", "dup", at = 1_500),
+            ),
+        )
+        val scan = SessionMediaHistory(pagesBySession(mapOf(root.id to pages)))
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(listOf(mediaID("newer"), mediaID("dup"), mediaID("older")), scan.items.map { it.id })
+        val duplicate = scan.items.single { it.id == mediaID("dup") }
+        assertEquals("dup-old", duplicate.image?.id)
+        assertEquals(1_500L, duplicate.dateMillis)
+    }
+
+    @Test fun undatedMessagesSortAfterDatedOnes() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child", 2_000)
+        val pages = mapOf(
+            root.id to listOf(listOf(media("undated"))),
+            child.id to listOf(listOf(media("dated", 1_000))),
+        )
+        val scan = SessionMediaHistory(pagesBySession(pages), descendantsOf(listOf(child)))
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(listOf(mediaID("dated"), mediaID("undated")), scan.items.map { it.id })
+        assertNull(scan.items.last().dateMillis)
+    }
+
+    @Test fun loadMoreAdvancesEachSourceCursorWithoutReReadingPages() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child", 2_000)
+        fun page(prefix: String, start: Long) = (0 until 15).map { media("$prefix-$it", start + it * 10L) }
+        val pages = mapOf(
+            root.id to listOf(page("r0", 1_000), page("r1", 800)),
+            child.id to listOf(page("c0", 2_000), page("c1", 1_600), page("c2", 1_350)),
+        )
+        val calls = Collections.synchronizedList(mutableListOf<Pair<String, String?>>())
+        val history = SessionMediaHistory(
+            pagesBySession(pages) { sessionID, cursor -> calls.add(sessionID to cursor) },
+            descendantsOf(listOf(child)),
+        )
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(25, first.items.size)
+        assertEquals(mediaID("c1-5"), first.items.last().id)
+        assertTrue(first.canLoadMore)
+        assertEquals(15, first.snapshots.getValue("ses_root").items.size)
+        assertEquals(30, first.snapshots.getValue("ses_child").items.size)
+        assertEquals("c1", first.snapshots.getValue("ses_root").nextCursor)
+        assertEquals("c2", first.snapshots.getValue("ses_child").nextCursor)
+        assertEquals(1, calls.count { it.first == "ses_root" })
+        assertEquals(2, calls.count { it.first == "ses_child" })
+        assertTrue(calls.contains("ses_child" to "c1"))
+
+        calls.clear()
+        val second = history.loadMore(server, root.toMediaSource(), windowsOf(first), shown = first.items, now = now)
+        // Only the next older page of each source is requested: the first pages are not re-read.
+        assertEquals(2, calls.size)
+        assertTrue(calls.contains("ses_root" to "c1"))
+        assertTrue(calls.contains("ses_child" to "c2"))
+        assertEquals(50, second.items.size)
+        assertEquals(first.items.map { it.id }, second.items.take(25).map { it.id })
+        assertEquals(mediaID("r0-10"), second.items.last().id)
+        assertTrue(second.canLoadMore)
+        assertEquals(30, second.snapshots.getValue("ses_root").items.size)
+        assertEquals(45, second.snapshots.getValue("ses_child").items.size)
+        assertNull(second.snapshots.getValue("ses_root").nextCursor)
+        assertTrue(second.snapshots.getValue("ses_root").exhausted)
+        assertNull(second.snapshots.getValue("ses_child").nextCursor)
+        assertTrue(second.snapshots.getValue("ses_child").exhausted)
+
+        calls.clear()
+        val third = history.loadMore(server, root.toMediaSource(), windowsOf(second), shown = second.items, now = now)
+        // The buffered tail feeds the next 25 with no requests at all.
+        assertTrue(calls.isEmpty())
+        assertEquals(75, third.items.size)
+        assertEquals(second.items.map { it.id }, third.items.take(50).map { it.id })
+        assertFalse(third.canLoadMore)
+    }
+
+    @Test fun thresholdStopsWhenTheNextPageIsOlderThanTheCurrentTwentyFifth() = runBlocking {
+        val root = session()
+        val page0 = (0 until 30).map { media("m-$it", 1_000 + it * 10L) }
+        val calls = AtomicInteger(0)
+        val pages = mapOf(root.id to listOf(page0, listOf(media("older", 500))))
+        val scan = SessionMediaHistory(pagesBySession(pages) { _, _ -> calls.incrementAndGet() })
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(1, calls.get())
+        assertEquals(25, scan.items.size)
+        assertEquals(mediaID("m-5"), scan.items.last().id)
+        assertEquals(30, scan.snapshot.items.size)
+        assertEquals("c1", scan.snapshot.nextCursor)
+        assertTrue(scan.items.none { it.id == mediaID("older") })
+        assertTrue(scan.canLoadMore)
+    }
+
+    @Test fun thresholdKeepsReadingWhileTheNextPageCouldEnterTheTopTwentyFive() = runBlocking {
+        val root = session()
+        val page0 = (0 until 25).map { media("k-$it", 1_000 + it * 10L) }
+        val pages = listOf(page0, listOf(media("older", 900)), listOf(media("much-older", 800)))
+        val calls = AtomicInteger(0)
+        val scan = SessionMediaHistory(pagesBySession(mapOf(root.id to pages)) { _, _ -> calls.incrementAndGet() })
+            .refresh(server, root.toMediaSource(), now = now)
+        // The 25th candidate equals the oldest row read, so the next page is not proven older yet.
+        assertEquals(2, calls.get())
+        assertEquals(25, scan.items.size)
+        assertEquals(mediaID("k-0"), scan.items.last().id)
+        assertEquals(26, scan.snapshot.items.size)
+        assertEquals("c2", scan.snapshot.nextCursor)
+        assertTrue(scan.items.none { it.id == mediaID("older") })
+        assertTrue(scan.canLoadMore)
+    }
+
+    @Test fun operationBudgetIsFortyPagesEightPerSourceAndResetsPerOperation() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val children = (1..4).map { session("ses_child_$it", "/c$it", 2_000L + it) }
+        val ids = listOf(root.id) + children.map { it.id }
+        // Equal timestamps keep the threshold from pruning, so only the page budgets stop the scan.
+        val pages = ids.associateWith { id -> (0 until 10).map { page -> listOf(media("$id-$page", 1_000)) } }
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val history = SessionMediaHistory(
+            pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) },
+            descendantsOf(children),
+        )
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(40, counts.total())
+        ids.forEach { id ->
+            assertEquals(8, counts.count(id))
+            val snapshot = first.snapshots.getValue(id)
+            assertEquals(8, snapshot.items.size)
+            assertEquals("c8", snapshot.nextCursor)
+            assertFalse(snapshot.exhausted)
+        }
+        assertEquals(25, first.items.size)
+        assertTrue(first.canLoadMore)
+
+        counts.clear()
+        val second = history.loadMore(server, root.toMediaSource(), windowsOf(first), shown = first.items, now = now)
+        // A new operation gets a fresh budget: it reads the next two pages of every source.
+        assertEquals(10, counts.total())
+        ids.forEach { id ->
+            assertEquals(2, counts.count(id))
+            val snapshot = second.snapshots.getValue(id)
+            assertEquals(10, snapshot.items.size)
+            assertTrue(snapshot.exhausted)
+            assertNull(snapshot.nextCursor)
+        }
+        assertEquals(50, second.items.size)
+        assertFalse(second.canLoadMore)
+    }
+
+    @Test fun thirtyThreeSourcesGetAFirstPageAndDescendantsAreCappedAtThirtyTwo() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val children = (1..33).map { session("ses_child_$it", "/c$it", 2_000L + it) }
+        val ids = listOf(root.id) + children.map { it.id }
+        val pages = ids.associateWith { id -> listOf(listOf(media("$id-img"))) }
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val history = SessionMediaHistory(
+            pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) },
+            descendantsOf(children),
+        )
+        val scan = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(33, counts.total())
+        ids.take(33).forEach { assertEquals(1, counts.count(it)) }
+        assertEquals(0, counts.count("ses_child_33"))
+        val family = checkNotNull(scan.family)
+        assertEquals(32, family.descendants.size)
+        assertTrue(family.truncated)
+        assertEquals(33, scan.snapshots.size)
+        assertEquals(25, scan.items.size)
+        assertTrue(scan.canLoadMore)
+    }
+
+    @Test fun pageRequestsStayWithinTheConcurrencyWindow() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val children = (1..7).map { session("ses_child_$it", "/c$it", 2_000L + it) }
+        val ids = listOf(root.id) + children.map { it.id }
+        val pages = ids.associateWith { id -> listOf(listOf(media("$id-img"))) }
+        val base = pagesBySession(pages)
+        val active = AtomicInteger(0)
+        val peak = AtomicInteger(0)
+        val history = SessionMediaHistory(
+            { server, sessionID, cursor ->
+                val current = active.incrementAndGet()
+                synchronized(peak) { if (current > peak.get()) peak.set(current) }
+                try {
+                    repeat(5) { yield() }
+                    base(server, sessionID, cursor)
+                } finally {
+                    active.decrementAndGet()
+                }
+            },
+            descendantsOf(children),
+        )
+        val scan = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(8, scan.snapshots.size)
+        assertTrue("peak ${peak.get()}", peak.get() in 4..SessionMediaHistory.concurrency)
+        assertTrue(peak.get() <= SessionMediaHistory.concurrency)
+    }
+
+    @Test fun cancellationStopsTheScanAndPropagates() = runBlocking {
+        val root = session()
+        val gate = CompletableDeferred<Unit>()
+        val calls = AtomicInteger(0)
+        val history = SessionMediaHistory({ _, _, cursor ->
+            calls.incrementAndGet()
+            if (cursor == null) {
+                OpenCodeTranscriptPage(listOf(media("first")), next = "c1")
+            } else {
+                gate.await()
+                OpenCodeTranscriptPage(listOf(media("never")), next = null)
+            }
+        })
+        val job = async { history.refresh(server, root.toMediaSource(), now = now) }
+        SessionTestSupport.settle()
+        assertEquals(2, calls.get())
+        job.cancel()
+        try {
+            job.await()
+            fail("the scan should be cancelled")
+        } catch (_: CancellationException) {
+            // Expected cooperation: the cancellation is propagated, never swallowed.
+        }
+        gate.complete(Unit)
+        yield()
+        assertEquals(2, calls.get())
+    }
+
+    @Test fun failingChildrenAreIsolatedAndNotRetriedOnReopen() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val good = session("ses_good", "/good", 2_000)
+        val missing = session("ses_missing", "/missing", 3_000)
+        val forbidden = session("ses_forbidden", "/forbidden", 4_000)
+        val pages = mapOf(
+            "ses_root" to listOf(listOf(media("root-img", 1_000))),
+            "ses_good" to listOf(listOf(media("good-img", 2_000))),
+        )
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val base = pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) }
+        val history = SessionMediaHistory(
+            { server, sessionID, cursor ->
+                when (sessionID) {
+                    "ses_missing" -> {
+                        counts.hit(sessionID)
+                        throw OpenCodeClientError(message = "The server returned HTTP 404.", statusCode = 404)
+                    }
+                    "ses_forbidden" -> {
+                        counts.hit(sessionID)
+                        throw OpenCodeClientError(message = "The server returned HTTP 403.", statusCode = 403)
+                    }
+                    else -> base(server, sessionID, cursor)
+                }
+            },
+            descendantsOf(listOf(good, missing, forbidden)),
+        )
+        val scan = history.refresh(server, root.toMediaSource(), now = now)
+        assertFalse(scan.failed)
+        assertEquals(setOf(mediaID("good-img"), mediaID("root-img")), scan.items.map { it.id }.toSet())
+        assertEquals(1, counts.count("ses_root"))
+        assertEquals(1, counts.count("ses_good"))
+        assertEquals(1, counts.count("ses_missing"))
+        assertEquals(1, counts.count("ses_forbidden"))
+        assertTrue(scan.snapshots.getValue("ses_missing").failed)
+        assertTrue(scan.snapshots.getValue("ses_forbidden").failed)
+        assertTrue(scan.snapshots.getValue("ses_missing").items.isEmpty())
+        assertFalse(scan.snapshots.getValue("ses_good").failed)
+        assertFalse(scan.canLoadMore)
+
+        val reopened = history.refresh(server, root.toMediaSource(), windowsOf(scan), now = now)
+        // The failed children stay marked and are not retried by reopening with the same family.
+        assertEquals(4, counts.total())
+        assertEquals(1, counts.count("ses_missing"))
+        assertEquals(1, counts.count("ses_forbidden"))
+        assertEquals(setOf(mediaID("good-img"), mediaID("root-img")), reopened.items.map { it.id }.toSet())
+        assertTrue(reopened.snapshots.getValue("ses_missing").failed)
+        assertTrue(reopened.snapshots.getValue("ses_forbidden").failed)
+    }
+
+    @Test fun familyCacheHitReadsNoPagesAndChangedChildIsRescannedAlone() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val childA = session("ses_child_a", "/a", 2_000)
+        val childB = session("ses_child_b", "/b", 3_000)
+        val pages = mutableMapOf(
+            "ses_root" to listOf(listOf(media("root-img", 1_000))),
+            "ses_child_a" to listOf(listOf(media("a-1", 2_000), media("a-2", 2_100))),
+            "ses_child_b" to listOf(listOf(media("b-1", 3_000))),
+        )
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val base = pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) }
+        var familyOrder = listOf(childA, childB)
+        val history = SessionMediaHistory(base, { _, _ -> OpenCodeSessionDescendants(familyOrder) })
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(3, counts.total())
+        assertEquals(1, counts.count("ses_root"))
+        assertEquals(1, counts.count("ses_child_a"))
+        assertEquals(1, counts.count("ses_child_b"))
+        val firstIDs = listOf(mediaID("b-1"), mediaID("a-2"), mediaID("a-1"), mediaID("root-img"))
+        assertEquals(firstIDs, first.items.map { it.id })
+
+        familyOrder = listOf(childB, childA)
+        val cached = history.refresh(server, root.toMediaSource(), windowsOf(first), now = now)
+        assertEquals(3, counts.total())
+        assertEquals(firstIDs, cached.items.map { it.id })
+
+        val updatedA = childA.copy(updatedAt = Instant.ofEpochMilli(4_000))
+        familyOrder = listOf(updatedA, childB)
+        pages["ses_child_a"] = listOf(listOf(media("a-1", 2_000), media("a-2", 2_100), media("a-3", 4_000)))
+        val refreshed = history.refresh(server, root.toMediaSource(), windowsOf(first), now = now)
+        assertEquals(4, counts.total())
+        assertEquals(1, counts.count("ses_root"))
+        assertEquals(2, counts.count("ses_child_a"))
+        assertEquals(1, counts.count("ses_child_b"))
+        assertEquals(
+            listOf(mediaID("a-3"), mediaID("b-1"), mediaID("a-2"), mediaID("a-1"), mediaID("root-img")),
+            refreshed.items.map { it.id },
+        )
+        val snapshotA = refreshed.snapshots.getValue("ses_child_a")
+        assertEquals(updatedA.toMediaSource(), snapshotA.source)
+        assertEquals(listOf(mediaID("a-3"), mediaID("a-2"), mediaID("a-1")), snapshotA.items.map { it.id })
+        assertTrue(snapshotA.exhausted)
+        assertEquals(1, refreshed.snapshots.getValue("ses_child_b").items.size)
+        assertEquals(1, refreshed.snapshots.getValue("ses_root").items.size)
+        assertNotEquals(first.snapshot.familySignature, refreshed.snapshot.familySignature)
+        assertEquals(
+            SessionMediaFamily(root.toMediaSource(), listOf(updatedA.toMediaSource(), childB.toMediaSource())).signature,
+            refreshed.snapshot.familySignature,
+        )
+    }
+
+    @Test fun deletingAChildDropsItsSnapshotWithoutMessageRequests() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child", 2_000)
+        val pages = mapOf(
+            "ses_root" to listOf((0 until 30).map { media("root-$it") }),
+            "ses_child" to listOf(listOf(media("child-1"))),
+        )
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val base = pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) }
+        var children = listOf(child)
+        val history = SessionMediaHistory(base, { _, _ -> OpenCodeSessionDescendants(children) })
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(2, counts.total())
+        assertEquals(30, first.snapshots.getValue("ses_root").items.size)
+        assertEquals(1, first.snapshots.getValue("ses_child").items.size)
+
+        children = emptyList()
+        val after = history.refresh(server, root.toMediaSource(), windowsOf(first), now = now)
+        assertEquals(2, counts.total())
+        assertEquals(setOf("ses_root"), after.snapshots.keys)
+        assertNull(after.snapshots["ses_child"])
+        assertEquals(30, after.snapshot.items.size)
+        assertEquals(25, after.items.size)
+        assertTrue(after.items.none { it.id == mediaID("child-1") })
+        assertNotEquals(first.snapshot.familySignature, after.snapshot.familySignature)
+    }
+
+    @Test fun aNewChildIsScannedWhileCachedSourcesStayUntouched() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val childA = session("ses_child_a", "/a", 2_000)
+        val childB = session("ses_child_b", "/b", 3_000)
+        val pages = mutableMapOf(
+            "ses_root" to listOf(listOf(media("root-img", 1_000))),
+            "ses_child_a" to listOf(listOf(media("a-img", 2_000))),
+        )
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val base = pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) }
+        var children = listOf(childA)
+        val history = SessionMediaHistory(base, { _, _ -> OpenCodeSessionDescendants(children) })
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(2, counts.total())
+
+        children = listOf(childA, childB)
+        pages["ses_child_b"] = listOf(listOf(media("b-img", 3_000)))
+        val second = history.refresh(server, root.toMediaSource(), windowsOf(first), now = now)
+        assertEquals(3, counts.total())
+        assertEquals(1, counts.count("ses_root"))
+        assertEquals(1, counts.count("ses_child_a"))
+        assertEquals(1, counts.count("ses_child_b"))
+        assertNotNull(second.snapshots["ses_child_b"])
+        assertEquals(setOf("ses_root", "ses_child_a", "ses_child_b"), second.snapshots.keys)
+        assertEquals(listOf(mediaID("b-img"), mediaID("a-img"), mediaID("root-img")), second.items.map { it.id })
+        assertNotEquals(first.snapshot.familySignature, second.snapshot.familySignature)
+    }
+
+    @Test fun aChildRevertHidesItsUndoneImagesAndRecordsTheBoundary() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child", 2_000, revertMessageID = "msg_revert")
+        val pages = mapOf(
+            "ses_root" to listOf(listOf(media("root-img", 1_000))),
+            "ses_child" to listOf(
+                listOf(media("hidden", 3_000)),
+                listOf(
+                    media("visible", 1_000),
+                    OpenCodeTranscriptItem.UserText("msg_revert", "undo", createdAt = Instant.ofEpochMilli(2_000)),
+                ),
+            ),
+        )
+        val scan = SessionMediaHistory(pagesBySession(pages), descendantsOf(listOf(child)))
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(setOf(mediaID("root-img"), mediaID("visible")), scan.items.map { it.id }.toSet())
+        assertTrue(scan.items.none { it.id == mediaID("hidden") })
+        val childSnapshot = scan.snapshots.getValue("ses_child")
+        assertEquals("msg_revert", childSnapshot.source?.revertMessageID)
+        assertTrue(childSnapshot.revertBoundaryReached)
+        assertEquals(listOf(mediaID("visible")), childSnapshot.items.map { it.id })
+        assertTrue(childSnapshot.exhausted)
+    }
+
+    @Test fun openingAChildSessionScansOnlyItsSubtree() = runBlocking {
+        val parent = session("ses_parent", "/parent", 1_000)
+        val child = session("ses_child", "/child", 2_000)
+        val sibling = session("ses_sibling", "/sibling", 3_000)
+        val grandchild = session("ses_grandchild", "/grand", 4_000)
+        val pages = mapOf(
+            "ses_parent" to listOf(listOf(media("parent-img", 1_000))),
+            "ses_sibling" to listOf(listOf(media("sibling-img", 3_000))),
+            "ses_child" to listOf(listOf(media("child-img", 2_000))),
+            "ses_grandchild" to listOf(listOf(media("grand-img", 4_000))),
+        )
+        val requested = ConcurrentHashMap<String, AtomicInteger>()
+        val history = SessionMediaHistory(
+            pagesBySession(pages) { sessionID, _ -> requested.hit(sessionID) },
+            descendantsOf(listOf(grandchild)),
+        )
+        val scan = history.refresh(server, child.toMediaSource(), now = now)
+        assertEquals(setOf(mediaID("child-img"), mediaID("grand-img")), scan.items.map { it.id }.toSet())
+        assertEquals(setOf("ses_child", "ses_grandchild"), requested.keys)
+        assertEquals(1, requested.count("ses_child"))
+        assertEquals(1, requested.count("ses_grandchild"))
+        assertEquals(setOf("ses_child", "ses_grandchild"), scan.snapshots.keys)
+        assertEquals(listOf(grandchild.toMediaSource()), scan.family!!.descendants)
+    }
+
+    @Test fun nestedDescendantsMergeWithTheirOwnSessionAndDirectory() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child", 2_000)
+        val grandchild = session("ses_grandchild", "/grand", 3_000)
+        val pages = mapOf(
+            "ses_root" to listOf(listOf(media("root-img", 1_000))),
+            "ses_child" to listOf(listOf(media("child-img", 2_000))),
+            "ses_grandchild" to listOf(listOf(media("grand-img", 3_000))),
+        )
+        val scan = SessionMediaHistory(pagesBySession(pages), descendantsOf(listOf(child, grandchild)))
+            .refresh(server, root.toMediaSource(), now = now)
+        assertEquals(listOf(mediaID("grand-img"), mediaID("child-img"), mediaID("root-img")), scan.items.map { it.id })
+        assertEquals(
+            listOf("/grand" to "ses_grandchild", "/child" to "ses_child", "/root" to "ses_root"),
+            scan.items.map { it.directory to it.sessionID },
+        )
+        assertEquals(listOf("/root", "/child", "/grand"), scan.snapshots.values.map { it.source?.directory })
+        assertEquals(setOf("ses_root", "ses_child", "ses_grandchild"), scan.snapshots.keys)
+    }
+
+    @Test fun aFailedDescendantListingFallsBackToTheRootAndRescansWhenItRecovers() = runBlocking {
+        val root = session("ses_root", "/root", 1_000)
+        val child = session("ses_child", "/child", 2_000)
+        val pages = mapOf(
+            "ses_root" to listOf(listOf(media("root-img", 1_000))),
+            "ses_child" to listOf(listOf(media("child-img", 2_000))),
+        )
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val base = pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) }
+        var failing = true
+        val history = SessionMediaHistory(base, { _, _ ->
+            if (failing) throw OpenCodeClientError(message = "The server returned HTTP 500.", statusCode = 500)
+            OpenCodeSessionDescendants(listOf(child))
+        })
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        assertFalse(first.failed)
+        assertEquals(listOf(mediaID("root-img")), first.items.map { it.id })
+        val family = checkNotNull(first.family)
+        assertTrue(family.truncated)
+        assertTrue(family.descendants.isEmpty())
+        assertEquals(1, counts.count("ses_root"))
+
+        failing = false
+        val second = history.refresh(server, root.toMediaSource(), windowsOf(first), now = now)
+        assertEquals(1, counts.count("ses_root"))
+        assertEquals(1, counts.count("ses_child"))
+        assertEquals(listOf(mediaID("child-img"), mediaID("root-img")), second.items.map { it.id })
+        assertEquals(1, second.family!!.descendants.size)
+        assertNotEquals(first.snapshot.familySignature, second.snapshot.familySignature)
+    }
+}

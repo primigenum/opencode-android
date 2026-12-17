@@ -87,9 +87,15 @@ object SessionMedia {
         val date: Instant? = null,
         /** A reply's file card, checked before it shows. */
         val needsCheck: Boolean = false,
+        /** The session and folder this item came from; null on the transcript's own rows. */
+        val sessionID: String? = null,
+        val directory: String? = null,
     ) {
         val isLink: Boolean get() = content is Content.Link
         val filter: Filter get() = filter(content)
+
+        /** The folder this item's files resolve against: its source's, or the current session's. */
+        fun directoryOr(fallback: String?): String? = directory ?: fallback
     }
 
     @Immutable
@@ -120,6 +126,7 @@ object SessionMedia {
         items: List<OpenCodeTranscriptItem>,
         directory: String?,
         now: Instant = Instant.now(),
+        includeRow: (Int) -> Boolean = { true },
         shownFile: (AgentFileReference) -> AgentFileReference? = { it },
     ): List<Item> {
         var date: Instant? = null
@@ -129,7 +136,8 @@ object SessionMedia {
         // Each item where it was first shared, by whoever shared it; the newest row first.
         for ((index, item) in items.withIndex()) {
             // The app's own `msg_<UUID>` rows carry no time: they take the last one seen.
-            TranscriptTimeStamps.date(item.id, now)?.let { date = it }
+            item.timestamp(now)?.let { date = it }
+            if (!includeRow(index)) continue
             val row = mutableListOf<Item>()
             fun add(key: String, content: Content, origin: Origin) {
                 if (seen.add(key)) row += Item(key, content, origin, index, date)
@@ -195,6 +203,37 @@ object SessionMedia {
             result += if (content is Content.Link) item.copy(content = content.copy(label = linkLabels[item.id])) else item
         }
         return result
+    }
+
+    /**
+     * Images only, as a descendant subagent contributes to Media: user attachments and tool
+     * `imageAttachments`. Text, files, links and pastes stay out; [includeRow] can hide undone rows.
+     */
+    internal fun collectImages(
+        items: List<OpenCodeTranscriptItem>,
+        now: Instant = Instant.now(),
+        includeRow: (Int) -> Boolean = { true },
+    ): List<Item> {
+        var date: Instant? = null
+        val rows = mutableListOf<List<Item>>()
+        val seen = HashSet<String>()
+        for ((index, item) in items.withIndex()) {
+            item.timestamp(now)?.let { date = it }
+            if (!includeRow(index)) continue
+            val row = mutableListOf<Item>()
+            fun image(attachment: OpenCodeImageAttachment, origin: Origin) {
+                if (attachment.isUnavailable || (attachment.mediaHash == null && attachment.data.isEmpty())) return
+                val key = attachment.mediaHash?.let { "media:$it" } ?: "image:${attachment.id}"
+                if (seen.add(key)) row += Item(key, Content.Image(attachment), origin, index, date)
+            }
+            when (item) {
+                is OpenCodeTranscriptItem.UserImages -> item.images.forEach { image(it, Origin.user) }
+                is OpenCodeTranscriptItem.Tool -> item.call.imageAttachments.forEach { image(it, Origin.agent) }
+                else -> Unit
+            }
+            if (row.isNotEmpty()) rows += row
+        }
+        return rows.asReversed().flatten()
     }
 
     /** The files replies name as cards, which are checked before their cards show. */
@@ -270,7 +309,7 @@ object SessionMedia {
      */
     fun gallery(items: List<Item>, opening: Item, server: OpenCodeServer, directory: String?): TranscriptImagePreview? {
         if (opening.filter != Filter.media) return null
-        val pages = filtered(items, Filter.media).mapNotNull { page(it, directory) }.distinctBy { it.id }
+        val pages = filtered(items, Filter.media).mapNotNull { page(it, it.directoryOr(directory)) }.distinctBy { it.id }
         val id = zoomSourceID(opening)
         if (pages.none { it.id == id }) return null
         return TranscriptImagePreview(id, pages, server)
@@ -307,6 +346,10 @@ object SessionMedia {
         val target = file.reference.target(directory) ?: return null
         return AgentImageKey(server.persistenceID, target.absolutePath)
     }
+
+    /** The tile key for [item], resolving its file against its own source's folder first. */
+    fun imageFileKey(item: Item, server: OpenCodeServer, fallbackDirectory: String?): AgentImageKey? =
+        imageFileKey(item.content, server, item.directoryOr(fallbackDirectory))
 
     /**
      * A tile's read: Session Media is a screen the person opened, so its tiles on screen load on
@@ -348,3 +391,23 @@ object SessionMedia {
         is Content.Link -> "globe"
     }
 }
+
+/** The row's real timestamp when the server sent one. */
+internal fun OpenCodeTranscriptItem.createdAtOrNull(): Instant? = when (this) {
+    is OpenCodeTranscriptItem.UserText -> createdAt
+    is OpenCodeTranscriptItem.UserImages -> createdAt
+    is OpenCodeTranscriptItem.UserFiles -> createdAt
+    is OpenCodeTranscriptItem.AssistantMarkdown -> createdAt
+    is OpenCodeTranscriptItem.Reasoning -> createdAt
+    is OpenCodeTranscriptItem.Tool -> createdAt
+    is OpenCodeTranscriptItem.RunError -> createdAt
+    is OpenCodeTranscriptItem.RunRetry -> createdAt
+    else -> null
+}
+
+/**
+ * The real message time when available, else the time carried by an OpenCode ID; app-made IDs
+ * (`msg_<UUID>`) have no time of their own.
+ */
+internal fun OpenCodeTranscriptItem.timestamp(now: Instant): Instant? =
+    createdAtOrNull() ?: TranscriptTimeStamps.date(id, now)

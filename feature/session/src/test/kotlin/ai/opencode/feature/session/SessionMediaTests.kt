@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.withDependencies
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.media.AgentImageKey
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.DecodedImageCache
 import ai.opencode.feature.session.SessionFeature.Action
@@ -11,6 +12,7 @@ import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.SessionMedia.Content
 import ai.opencode.feature.session.SessionMedia.Filter
 import ai.opencode.feature.session.SessionMedia.Origin
+import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
@@ -20,6 +22,7 @@ import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeSessionDescendants
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptFile
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -524,20 +527,58 @@ class SessionMediaTests {
         needsCheck = needsCheck,
     )
 
-    private fun windowRef(id: String) = SessionMediaRef(
+    private fun windowRef(id: String, sessionID: String = "ses_media", directory: String? = dir) = SessionMediaRef(
         id = id,
         origin = Origin.agent,
         image = OpenCodeImageAttachment(id, mediaHash = hash, name = "$id.png", mime = "image/png"),
+        sessionID = sessionID,
+        directory = directory,
     )
 
-    private fun windowSnapshot(vararg ids: String) =
-        SessionMediaSnapshot(items = ids.map(::windowRef), lastAccessedMillis = 1_000)
+    private fun windowSource(
+        sessionID: String = "ses_media",
+        directory: String? = dir,
+        updatedAtMillis: Long = 1_000,
+        revertMessageID: String? = null,
+    ) = SessionMediaSource(sessionID, directory, updatedAtMillis, revertMessageID)
+
+    private fun windowSnapshot(vararg ids: String) = SessionMediaSnapshot(
+        items = ids.map(::windowRef),
+        lastAccessedMillis = 1_000,
+        version = SessionMediaSnapshot.formatVersion,
+        source = windowSource(updatedAtMillis = 0),
+    )
+
+    private fun legacyWindowJSON(key: String = windowKey()): String = """
+        {
+          "entries": {
+            "$key": {
+              "items": [
+                {"id":"img","origin":"agent","image":{"id":"img","mediaHash":"$hash","name":"img.png","mime":"image/png"}}
+              ],
+              "updatedAtMillis": 5000,
+              "newestMessageID": "msg_1",
+              "exhausted": true,
+              "lastAccessedMillis": 1000
+            }
+          },
+          "order": ["$key"]
+        }
+    """.trimIndent()
 
     @Test fun aTwentyFiveItemWindowRoundTripsThroughStorageWithItsIdsAndOrder() = sessionTest { h ->
         val items = (0 until 25).map { index ->
             if (index % 2 == 0) windowImage("img-$index", at = 1_000L + index) else windowFile("file-$index", at = 1_000L + index)
         }
-        val snapshot = snapshotOf(items, updatedAtMillis = 5_000, newestMessageID = "msg_9", exhausted = true, pageCursor = { "cursor-${it.id}" })
+        val snapshot = snapshotOf(
+            items,
+            source = windowSource(updatedAtMillis = 5_000),
+            newestMessageID = "msg_9",
+            nextCursor = "cursor-24",
+            exhausted = false,
+            familySignature = "family-signature",
+            oldestReadMillis = 4_000L,
+        )
         h.state { shared(SharedKeys.sessionMediaWindows).set(SessionMediaWindows().setting(snapshot, windowKey(), nowMillis = 6_000)) }
         assertTrue(h.sharedStore.contains(SharedKeys.sessionMediaWindows))
         // A cold launch decodes the saved JSON.
@@ -549,16 +590,68 @@ class SessionMediaTests {
         assertEquals(items.map { it.id }, window.items.map { it.id })
         assertEquals(5_000L, window.updatedAtMillis)
         assertEquals("msg_9", window.newestMessageID)
-        assertTrue(window.exhausted)
-        assertEquals("cursor-img-24", window.items.last().pageCursor)
+        assertFalse(window.exhausted)
+        assertEquals("cursor-24", window.nextCursor)
+        assertFalse(window.failed)
+        assertEquals("family-signature", window.familySignature)
+        assertEquals(4_000L, window.oldestReadMillis)
+        assertEquals(6_000L, window.lastAccessedMillis)
+        assertEquals(SessionMediaSnapshot.formatVersion, window.version)
+        assertEquals(windowSource(updatedAtMillis = 5_000), window.source)
     }
 
-    @Test fun aTwentySixthItemTrimsTheOldest() {
+    @Test fun aSessionExposesItsMediaSource() {
+        val reverted = SessionMediaSource("ses_media", dir, 100_000, "msg_2")
+        assertEquals(reverted, session(revert = "msg_2").toMediaSource())
+        assertEquals(SessionMediaSource("ses_media", dir, 100_000), session().toMediaSource())
+    }
+
+    @Test fun aSourceSnapshotKeepsSessionDirectoryAndRevertMetadataThroughStorage() {
+        val source = SessionMediaSource("ses_child", "/other", updatedAtMillis = 7_000, revertMessageID = "msg_4")
+        val snapshot = snapshotOf(
+            listOf(windowImage("one", at = 2_000), windowFile("two", at = 1_000)),
+            source = source,
+            newestMessageID = "msg_9",
+            exhausted = true,
+        )
+        assertEquals(SessionMediaSnapshot.formatVersion, snapshot.version)
+        assertEquals(source, snapshot.source)
+        assertEquals(7_000L, snapshot.updatedAtMillis)
+        assertTrue(snapshot.isSourceAware)
+        assertTrue(snapshot.items.all { it.sessionID == "ses_child" && it.directory == "/other" })
+        val windows = SessionMediaWindows().setting(snapshot, windowKey("server-a", "ses_child"), nowMillis = 8_000)
+        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
+        val read = json.decodeFromString(SessionMediaWindows.serializer(), json.encodeToString(SessionMediaWindows.serializer(), windows))
+        val restored = read.matching(windowKey("server-a", "ses_child"), 8_001)
+        assertEquals(snapshot.version, restored?.version)
+        assertEquals(source, restored?.source)
+        assertTrue(restored!!.items.all { it.sessionID == "ses_child" && it.directory == "/other" })
+    }
+
+    @Test fun aLegacyWindowDecodesSafelyButIsNotServed() {
+        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
+        val windows = json.decodeFromString(SessionMediaWindows.serializer(), legacyWindowJSON())
+        assertEquals(listOf(windowKey()), windows.order)
+        assertEquals(SessionMediaSnapshot.legacyVersion, windows[windowKey()]?.version)
+        assertNull(windows[windowKey()]?.source)
+        assertNull(windows.matching(windowKey(), 2_000))
+        val upgraded = windows.setting(
+            snapshotOf(listOf(windowImage("fresh")), source = windowSource(updatedAtMillis = 6_000)),
+            windowKey(),
+            nowMillis = 6_000,
+        )
+        assertNotNull(upgraded.matching(windowKey(), 6_001))
+        assertEquals(SessionMediaSnapshot.formatVersion, upgraded[windowKey()]?.version)
+    }
+
+    @Test fun aSourceBufferKeepsMoreThanTwentyFiveItemsForLoadMore() {
         val ids = (0 until 26).map { "img-$it" }
         val window = SessionMediaWindows().setting(windowSnapshot(*ids.toTypedArray()), windowKey(), nowMillis = 1_000)[windowKey()]!!
-        assertEquals(25, window.items.size)
+        assertEquals(26, window.items.size)
         assertEquals("img-0", window.items.first().id)
-        assertEquals("img-24", window.items.last().id)
+        assertEquals("img-25", window.items.last().id)
+        val items = (0 until 30).map { windowImage("buffered-$it", at = it.toLong()) }
+        assertEquals(30, snapshotOf(items, source = windowSource()).items.size)
     }
 
     @Test fun theSameSessionIDOnTwoServersKeepsTwoWindows() {
@@ -582,15 +675,17 @@ class SessionMediaTests {
         assertEquals(listOf(windowKey("server-b")), next.order)
     }
 
-    @Test fun aThirtyThirdSessionEvictsTheLeastRecentlyUsed() {
+    @Test fun theLeastRecentlyUsedWindowIsEvictedPastOneHundredTwentyEight() {
+        assertEquals(128, SessionMediaWindows.maximumSessions)
         var windows = SessionMediaWindows()
-        for (index in 0 until 32) windows = windows.setting(windowSnapshot("s$index"), "server|ses_$index", 1_000)
+        for (index in 0 until 128) windows = windows.setting(windowSnapshot("s$index"), "server|ses_$index", 1_000)
         windows = windows.setting(windowSnapshot("s0"), "server|ses_0", 1_001)
-        windows = windows.setting(windowSnapshot("s32"), "server|ses_32", 1_002)
-        assertEquals(32, windows.entries.size)
+        windows = windows.setting(windowSnapshot("s128"), "server|ses_128", 1_002)
+        assertEquals(128, windows.entries.size)
         assertNotNull(windows["server|ses_0"])
         assertNull(windows["server|ses_1"])
-        assertEquals("server|ses_32", windows.order.last())
+        assertEquals("server|ses_128", windows.order.last())
+        assertTrue(windows.order.first() == "server|ses_2")
     }
 
     @Test fun aSnapshotRebuildsItemsOldestFirstRowsAndKeepsNeedsCheck() {
@@ -599,7 +694,7 @@ class SessionMediaTests {
             windowImage("middle", at = 2_000),
             windowFile("oldest", path = "media/a.m4a", at = 1_000),
         )
-        val rebuilt = snapshotOf(items, updatedAtMillis = 4_000).toItems()
+        val rebuilt = snapshotOf(items, source = windowSource(updatedAtMillis = 4_000)).toItems()
         assertEquals(listOf("newest", "middle", "oldest"), rebuilt.map { it.id })
         assertEquals(listOf(2, 1, 0), rebuilt.map { it.row })
         assertEquals(listOf(Instant.ofEpochMilli(3_000), Instant.ofEpochMilli(2_000), Instant.ofEpochMilli(1_000)), rebuilt.map { it.date })
@@ -617,9 +712,105 @@ class SessionMediaTests {
             SessionMedia.Item("inline", Content.Image(OpenCodeImageAttachment("inline", byteArrayOf(1))), Origin.user),
             windowImage("hashed"),
         )
-        val snapshot = snapshotOf(items, updatedAtMillis = 1_000)
+        val snapshot = snapshotOf(items, source = windowSource(updatedAtMillis = 1_000))
         assertEquals(listOf("hashed"), snapshot.items.map { it.id })
         assertEquals(listOf("hashed"), snapshot.toItems().map { it.id })
+    }
+
+    @Test fun windowItemsKeepTheirSourceSessionAndDirectoryAndLegacyFallsBack() {
+        val rootItem = listOf(windowRef("root", sessionID = "ses_root", directory = "/root")).toItems().single()
+        val childItem = listOf(windowRef("child", sessionID = "ses_child", directory = "/child")).toItems().single()
+        val legacyItem = listOf(
+            SessionMediaRef(
+                id = "legacy",
+                origin = Origin.agent,
+                image = OpenCodeImageAttachment("legacy", mediaHash = hash),
+            ),
+        ).toItems().single()
+        assertEquals("ses_root", rootItem.sessionID)
+        assertEquals("/root", rootItem.directory)
+        assertEquals("/root", rootItem.directoryOr(dir))
+        assertEquals("ses_child", childItem.sessionID)
+        assertEquals("/child", childItem.directory)
+        assertEquals("/child", childItem.directoryOr(dir))
+        assertNull(legacyItem.sessionID)
+        assertNull(legacyItem.directory)
+        assertEquals(dir, legacyItem.directoryOr(dir))
+    }
+
+    @Test fun galleryAndImageKeysResolveEachItemsOwnDirectory() {
+        fun fileRef(id: String, path: String, mime: String, sessionID: String, directory: String) = SessionMediaRef(
+            id = id,
+            origin = Origin.agent,
+            file = AgentFileReference(path),
+            name = path.substringAfterLast('/'),
+            mime = mime,
+            sessionID = sessionID,
+            directory = directory,
+        )
+        val rootVideo = fileRef("file:/root/media/root.mp4", "media/root.mp4", "video/mp4", "ses_root", "/root")
+        val childVideo = fileRef("file:/child/media/child.mp4", "media/child.mp4", "video/mp4", "ses_child", "/child")
+        val childImageFile = SessionMediaRef(
+            id = "file:/child/shots/exit.png",
+            origin = Origin.agent,
+            file = AgentFileReference("shots/exit.png"),
+            name = "exit.png",
+            mime = "image/png",
+            sessionID = "ses_child",
+            directory = "/child",
+        )
+        val legacyImageFile = SessionMediaRef(
+            id = "file:/project/shots/legacy.png",
+            origin = Origin.agent,
+            file = AgentFileReference("shots/legacy.png"),
+            name = "legacy.png",
+            mime = "image/png",
+        )
+        val items = listOf(rootVideo, childVideo, childImageFile, legacyImageFile).toItems()
+        val opening = items.first { it.id == "file:/root/media/root.mp4" }
+        val gallery = SessionMedia.gallery(items, opening, server, dir)!!
+        val pages = gallery.pages.associateBy { it.id }
+        assertEquals("/root", pages.getValue("file:media/root.mp4").file?.directory)
+        assertEquals("/child", pages.getValue("file:media/child.mp4").file?.directory)
+        val childFile = items.first { it.id == "file:/child/shots/exit.png" }
+        assertEquals(AgentImageKey(server.persistenceID, "/child/shots/exit.png"), SessionMedia.imageFileKey(childFile, server, dir))
+        val legacyFile = items.first { it.id == "file:/project/shots/legacy.png" }
+        assertEquals(AgentImageKey(server.persistenceID, "/project/shots/legacy.png"), SessionMedia.imageFileKey(legacyFile, server, dir))
+    }
+
+    @Test fun fileChecksAreGroupedByEachItemsDirectory() {
+        val rootReply = AgentFileReference("docs/root.pdf")
+        val childCard = SessionMedia.Item(
+            id = "child-card",
+            content = Content.File(AgentFileReference("secret/child.pdf"), "child.pdf", "application/pdf"),
+            origin = Origin.agent,
+            needsCheck = true,
+            sessionID = "ses_child",
+            directory = "/child",
+        )
+        val legacyCard = SessionMedia.Item(
+            id = "legacy-card",
+            content = Content.File(AgentFileReference("docs/legacy.pdf"), "legacy.pdf", "application/pdf"),
+            origin = Origin.agent,
+            needsCheck = true,
+        )
+        val unchecked = SessionMedia.Item(
+            id = "child-no-check",
+            content = Content.File(AgentFileReference("secret/no.pdf"), "no.pdf", "application/pdf"),
+            origin = Origin.agent,
+            needsCheck = false,
+            sessionID = "ses_child",
+            directory = "/child",
+        )
+        val groups = sessionMediaCheckGroups(
+            rootDirectory = dir,
+            replyFiles = listOf(rootReply),
+            windowItems = listOf(childCard, legacyCard, unchecked),
+            fallbackDirectory = dir,
+        )
+        assertEquals(listOf("docs/root.pdf", "docs/legacy.pdf"), groups[dir]?.map { it.path })
+        assertEquals(listOf("secret/child.pdf"), groups["/child"]?.map { it.path })
+        assertEquals(2, groups.size)
     }
 
     // Media History
@@ -627,6 +818,12 @@ class SessionMediaTests {
     private fun mediaHash(id: String) = "$id#".padEnd(64, '0')
 
     private fun media(id: String) = OpenCodeTranscriptItem.UserImages("$id-images", listOf(OpenCodeImageAttachment(id, mediaHash = mediaHash(id))))
+
+    private fun mediaAt(id: String, createdAtMillis: Long) = OpenCodeTranscriptItem.UserImages(
+        "$id-images",
+        listOf(OpenCodeImageAttachment(id, mediaHash = mediaHash(id))),
+        createdAt = Instant.ofEpochMilli(createdAtMillis),
+    )
 
     private fun mediaID(id: String) = "media:${mediaHash(id)}"
 
@@ -637,22 +834,52 @@ class SessionMediaTests {
     }
 
     /** A persisted window of [ids], newest last, as a finished scan would leave it. */
-    private fun cached(vararg ids: String): SessionMediaSnapshot {
+    private fun cached(
+        vararg ids: String,
+        nextCursor: String? = null,
+        exhausted: Boolean = false,
+    ): SessionMediaSnapshot {
         val items = SessionMedia.collect(ids.map(::media), dir)
-        return snapshotOf(items, updatedAtMillis = 100, newestMessageID = ids.lastOrNull()?.plus("-images"))
+        return snapshotOf(
+            items,
+            source = windowSource(updatedAtMillis = 100),
+            newestMessageID = ids.lastOrNull()?.plus("-images"),
+            nextCursor = nextCursor,
+            exhausted = exhausted,
+        )
     }
 
-    private fun history(vararg pages: List<OpenCodeTranscriptItem>) = SessionMediaHistory(paged(*pages), dir)
+    private fun history(vararg pages: List<OpenCodeTranscriptItem>) = SessionMediaHistory(paged(*pages))
+
+    private fun rootSource(updatedAtMillis: Long = 100_000) =
+        windowSource(sessionID = "ses_media", updatedAtMillis = updatedAtMillis)
+
+    private fun windowsFor(vararg snapshots: Pair<String, SessionMediaSnapshot>): SessionMediaWindows {
+        val keyed = LinkedHashMap<String, SessionMediaSnapshot>()
+        for ((sessionID, snapshot) in snapshots) keyed[sessionMediaWindowKey(server.persistenceID, sessionID)] = snapshot
+        return SessionMediaWindows().storing(keyed, windowNow.toEpochMilli())
+    }
+
+    private fun windowsOf(scan: SessionMediaScan): SessionMediaWindows {
+        val keyed = LinkedHashMap<String, SessionMediaSnapshot>()
+        for ((sessionID, snapshot) in scan.snapshots) keyed[sessionMediaWindowKey(server.persistenceID, sessionID)] = snapshot
+        return SessionMediaWindows().storing(keyed, windowNow.toEpochMilli())
+    }
 
     private val windowNow = Instant.EPOCH
 
     @Test fun aFirstScanReadsTheNewestPagesUntilTwentyFive() = runBlocking {
         val pages = (0 until 5).map { page -> (1..10).map { media("p$page-$it") } }
-        val scan = history(*pages.toTypedArray()).refresh(server, "ses_media", now = windowNow)
+        val scan = history(*pages.toTypedArray()).refresh(server, rootSource(), now = windowNow)
         assertEquals(25, scan.items.size)
-        assertEquals(25, scan.snapshot.items.size)
+        // The source buffer keeps every ref read so Load More never re-reads a page.
+        assertEquals(30, scan.snapshot.items.size)
         assertEquals(mediaID("p0-10"), scan.items.first().id)
         assertEquals(mediaID("p2-6"), scan.items.last().id)
+        assertEquals(mediaID("p2-1"), scan.snapshot.items.last().id)
+        assertEquals("p0-10-images", scan.snapshot.newestMessageID)
+        assertEquals("c3", scan.snapshot.nextCursor)
+        assertEquals(1, scan.snapshots.size)
         assertTrue(scan.canLoadMore)
         assertFalse(scan.failed)
         assertFalse(scan.snapshot.exhausted)
@@ -662,8 +889,10 @@ class SessionMediaTests {
         val pages = (0 until 6).map { page ->
             texts("p$page", 80) + if (page % 2 == 0) (1..3).map { media("s$page-$it") } else emptyList()
         }
-        val scan = history(*pages.toTypedArray()).refresh(server, "ses_media", now = windowNow)
+        val scan = history(*pages.toTypedArray()).refresh(server, rootSource(), now = windowNow)
         assertEquals((0..4 step 2).flatMap { page -> (3 downTo 1).map { mediaID("s$page-$it") } }, scan.items.map { it.id })
+        assertEquals(9, scan.snapshot.items.size)
+        assertNull(scan.snapshot.nextCursor)
         assertTrue(scan.snapshot.exhausted)
         assertFalse(scan.canLoadMore)
     }
@@ -672,7 +901,7 @@ class SessionMediaTests {
         val previous = cached(*Array(16) { "c-${it + 1}" })
         assertEquals("c-16-images", previous.newestMessageID)
         val page = texts("older", 10) + listOf(media("c-16")) + (1..9).map { media("new-$it") }
-        val scan = history(page).refresh(server, "ses_media", previous, now = windowNow)
+        val scan = history(page).refresh(server, rootSource(), windowsFor("ses_media" to previous), now = windowNow)
         val expected = (9 downTo 1).map { mediaID("new-$it") } + (16 downTo 1).map { mediaID("c-$it") }
         assertEquals(expected, scan.items.map { it.id })
         assertEquals(25, scan.snapshot.items.size)
@@ -682,7 +911,8 @@ class SessionMediaTests {
 
     @Test fun aMissingAnchorRebuildsTheWindow() = runBlocking {
         val previous = cached(*Array(16) { "c-${it + 1}" })
-        val scan = history((1..10).map { media("new-$it") }, texts("gone", 80)).refresh(server, "ses_media", previous, now = windowNow)
+        val scan = history((1..10).map { media("new-$it") }, texts("gone", 80))
+            .refresh(server, rootSource(), windowsFor("ses_media" to previous), now = windowNow)
         assertEquals((10 downTo 1).map { mediaID("new-$it") }, scan.items.map { it.id })
         assertTrue(scan.snapshot.exhausted)
     }
@@ -694,28 +924,45 @@ class SessionMediaTests {
             calls++
             pages(s, id, cursor)
         }
-        val scan = SessionMediaHistory(counted, dir).refresh(server, "ses_media", now = windowNow)
-        assertEquals(SessionMediaHistory.maximumPages, calls)
-        assertEquals(SessionMediaHistory.maximumPages, scan.items.size)
+        val scan = SessionMediaHistory(counted).refresh(server, rootSource(), now = windowNow)
+        assertEquals(SessionMediaHistory.maximumPagesPerSource, calls)
+        assertEquals(SessionMediaHistory.maximumPagesPerSource, scan.items.size)
+        assertEquals(8, scan.items.size)
+        assertEquals("c8", scan.snapshot.nextCursor)
         assertTrue(scan.canLoadMore)
+        assertFalse(scan.failed)
         assertFalse(scan.snapshot.exhausted)
     }
 
-    @Test fun loadMoreWidensToFiftyKeepingTheTailAndPersistingTwentyFive() = runBlocking {
+    @Test fun loadMoreWidensToFiftyKeepingTheBufferWithoutReReadingPages() = runBlocking {
         val pages = (0 until 3).map { page -> (1..40).map { media("m$page-$it") } }
-        val scanner = history(*pages.toTypedArray())
-        val first = scanner.refresh(server, "ses_media", now = windowNow)
-        val more = scanner.loadMore(server, "ses_media", first.snapshot, first.items, now = windowNow)
+        val cursors = mutableListOf<String?>()
+        val pagesFn = paged(*pages.toTypedArray())
+        val scanner = SessionMediaHistory({ s, id, cursor ->
+            cursors += cursor
+            pagesFn(s, id, cursor)
+        })
+        val first = scanner.refresh(server, rootSource(), now = windowNow)
+        assertEquals(listOf<String?>(null), cursors)
+        assertEquals(40, first.snapshot.items.size)
+        assertEquals("c1", first.snapshot.nextCursor)
+        val more = scanner.loadMore(server, rootSource(), windowsOf(first), shown = first.items, now = windowNow)
+        // Only the next older page was requested: the page already buffered is not read again.
+        assertEquals(listOf(null, "c1"), cursors)
         assertEquals(50, more.items.size)
         assertEquals(50, more.items.map { it.id }.toSet().size)
         assertEquals(first.items.map { it.id }, more.items.take(25).map { it.id })
-        assertEquals(25, more.snapshot.items.size)
-        assertEquals(first.snapshot.items.map { it.id }, more.snapshot.items.map { it.id })
-        // The tail past the 25 persisted stays on screen, with the cursor of its page.
         assertEquals(mediaID("m1-31"), more.items.last().id)
-        assertEquals("c1", more.items.first { it.id == mediaID("m1-40") }.pageCursor)
+        assertEquals(80, more.snapshot.items.size)
+        assertEquals("c2", more.snapshot.nextCursor)
         assertTrue(more.canLoadMore)
         assertFalse(more.failed)
+        // The buffered tail feeds the next page of the window without another request.
+        val tail = scanner.loadMore(server, rootSource(), windowsOf(more), shown = more.items, now = windowNow)
+        assertEquals(listOf(null, "c1"), cursors)
+        assertEquals(75, tail.items.size)
+        assertEquals(first.items.map { it.id }, tail.items.take(25).map { it.id })
+        assertTrue(tail.canLoadMore)
     }
 
     @Test fun aRepeatedCursorFailsWithoutLooping() = runBlocking {
@@ -724,7 +971,7 @@ class SessionMediaTests {
             calls++
             OpenCodeTranscriptPage(listOf(media("loop-$calls")), next = cursor ?: "c1")
         }
-        val scan = SessionMediaHistory(looping, dir).refresh(server, "ses_media", now = windowNow)
+        val scan = SessionMediaHistory(looping).refresh(server, rootSource(), now = windowNow)
         assertEquals(2, calls)
         assertTrue(scan.failed)
         assertEquals(listOf(mediaID("loop-1")), scan.items.map { it.id })
@@ -738,7 +985,7 @@ class SessionMediaTests {
             if (calls == 2) throw ai.opencode.server.OpenCodeClientError(message = "The server returned HTTP 503.", statusCode = 503)
             OpenCodeTranscriptPage(listOf(media("only")), next = "c1")
         }
-        val scan = SessionMediaHistory(failing, dir).refresh(server, "ses_media", now = windowNow)
+        val scan = SessionMediaHistory(failing).refresh(server, rootSource(), now = windowNow)
         assertTrue(scan.failed)
         assertEquals(listOf(mediaID("only")), scan.items.map { it.id })
         assertEquals(2, calls)
@@ -752,13 +999,14 @@ class SessionMediaTests {
             if (calls == 2) throw ai.opencode.server.OpenCodeClientError(message = "The server returned HTTP 503.", statusCode = 503)
             OpenCodeTranscriptPage(listOf(media("only")), next = "c1")
         }
-        val scan = SessionMediaHistory(failing, dir).refresh(server, "ses_media", previous, now = windowNow)
+        val scan = SessionMediaHistory(failing)
+            .refresh(server, rootSource(), windowsFor("ses_media" to previous), now = windowNow)
         assertTrue(scan.failed)
         assertFalse(scan.canLoadMore)
         assertEquals(previous.items.map { it.id }, scan.items.map { it.id })
     }
 
-    @Test fun aResharedNewestItemDoesNotHideTheMediaInBetween() = runBlocking {
+    @Test fun aResharedNewestItemKeepsItsFirstChronologicalOccurrence() = runBlocking {
         val previous = cached(*Array(16) { "c-${it + 1}" })
         // The newest page: Y, then the newest cached item shared again under another message.
         val page = listOf(
@@ -766,27 +1014,32 @@ class SessionMediaTests {
             OpenCodeTranscriptItem.UserImages("reshared-images", listOf(OpenCodeImageAttachment("reshared", mediaHash = mediaHash("c-16")))),
         )
         val older = texts("older", 5) + listOf(media("c-16"))
-        val scan = history(page, older).refresh(server, "ses_media", previous, now = windowNow)
+        val scan = history(page, older)
+            .refresh(server, rootSource(), windowsFor("ses_media" to previous), now = windowNow)
         assertTrue(scan.items.any { it.id == mediaID("y") })
+        // Within one session the first chronological occurrence wins over the newer re-share.
         assertEquals(1, scan.items.count { it.id == mediaID("c-16") })
-        assertEquals(listOf(mediaID("c-16"), mediaID("y")), scan.items.take(2).map { it.id })
+        assertEquals(listOf(mediaID("y"), mediaID("c-16")), scan.items.take(2).map { it.id })
+        assertEquals("c-16", scan.items.first { it.id == mediaID("c-16") }.image?.id)
+        assertEquals("reshared-images", scan.snapshot.newestMessageID)
     }
 
     @Test fun replyFileCardsAreMarkedAndKeptForChecking() = runBlocking {
         val page = listOf(
-            OpenCodeTranscriptItem.UserFiles("u1", listOf(OpenCodeTranscriptFile("sent", "notes.pdf", "application/pdf", "/project/notes.pdf"))),
-            OpenCodeTranscriptItem.AssistantMarkdown("a1", "`docs/spec.pdf`\n\n![shot](media/shot.png)"),
+            OpenCodeTranscriptItem.UserFiles("u1", listOf(OpenCodeTranscriptFile("sent", "memo.m4a", "audio/mp4", "/project/media/memo.m4a"))),
+            OpenCodeTranscriptItem.AssistantMarkdown("a1", "`media/clip.mp4`\n\n![shot](media/shot.png)"),
         )
-        val scan = history(page).refresh(server, "ses_media", now = windowNow)
+        val scan = history(page).refresh(server, rootSource(), now = windowNow)
         val byID = scan.items.associateBy { it.id }
-        assertTrue(byID.getValue("file:/project/docs/spec.pdf").needsCheck)
+        assertTrue(byID.getValue("file:/project/media/clip.mp4").needsCheck)
         assertTrue(byID.getValue("file:/project/media/shot.png").needsCheck)
-        assertFalse(byID.getValue("file:/project/notes.pdf").needsCheck)
+        assertFalse(byID.getValue("file:/project/media/memo.m4a").needsCheck)
         // Kept, not filtered: the window still shows them, and the flag survives persistence.
         assertEquals(3, scan.items.size)
         val rebuilt = scan.snapshot.toItems().associateBy { it.id }
-        assertTrue(rebuilt.getValue("file:/project/docs/spec.pdf").needsCheck)
-        assertFalse(rebuilt.getValue("file:/project/notes.pdf").needsCheck)
+        assertTrue(rebuilt.getValue("file:/project/media/clip.mp4").needsCheck)
+        assertTrue(rebuilt.getValue("file:/project/media/shot.png").needsCheck)
+        assertFalse(rebuilt.getValue("file:/project/media/memo.m4a").needsCheck)
     }
 
     // Media Window in the session
@@ -798,8 +1051,14 @@ class SessionMediaTests {
         items: Int = 25,
         exhausted: Boolean = false,
     ) {
-        val refs = (1..items).map { windowRef("seed-$it") }
-        val snapshot = SessionMediaSnapshot(items = refs, updatedAtMillis = updatedAtMillis, exhausted = exhausted)
+        val refs = (1..items).map { windowRef("seed-$it", sessionID = session.id, directory = session.directory) }
+        val snapshot = SessionMediaSnapshot(
+            items = refs,
+            updatedAtMillis = updatedAtMillis,
+            exhausted = exhausted,
+            version = SessionMediaSnapshot.formatVersion,
+            source = SessionMediaSource(session.id, session.directory, updatedAtMillis),
+        )
         state { shared(SharedKeys.sessionMediaWindows).set(SessionMediaWindows().setting(snapshot, "${server.persistenceID}|${session.id}", 0)) }
     }
 
@@ -810,8 +1069,33 @@ class SessionMediaTests {
         this[OpenCodeClient] = this[OpenCodeClient].copy(historyPage = { _, _, cursor -> historyPage(cursor) })
     }.also { it.exhaustive = false }
 
-    private fun storedWindow(h: SessionTestSupport.Harness, server: OpenCodeServer = this.server): SessionMediaSnapshot? =
-        h.state { shared(SharedKeys.sessionMediaWindows).value["${server.persistenceID}|ses_media"] }
+    private fun SessionTestSupport.Harness.familyWindowStore(
+        state: State,
+        descendants: suspend (OpenCodeServer, String) -> OpenCodeSessionDescendants,
+        historyPage: suspend (sessionID: String, cursor: String?) -> OpenCodeTranscriptPage,
+    ) = store(state) {
+        this[OpenCodeClient] = this[OpenCodeClient].copy(
+            historyPage = { _, sessionID, cursor -> historyPage(sessionID, cursor) },
+            sessionDescendants = { server, rootID -> descendants(server, rootID) },
+        )
+    }.also { it.exhaustive = false }
+
+    private fun storedWindow(
+        h: SessionTestSupport.Harness,
+        server: OpenCodeServer = this.server,
+        sessionID: String = "ses_media",
+    ): SessionMediaSnapshot? =
+        h.state { shared(SharedKeys.sessionMediaWindows).value["${server.persistenceID}|$sessionID"] }
+
+    private fun familyPages(
+        pages: Map<String, List<List<OpenCodeTranscriptItem>>>,
+        onCall: (String, String?) -> Unit = { _, _ -> },
+    ): suspend (OpenCodeServer, String, String?) -> OpenCodeTranscriptPage = { _, sessionID, cursor ->
+        onCall(sessionID, cursor)
+        val sessionPages = pages.getValue(sessionID)
+        val index = cursor?.removePrefix("c")?.toInt() ?: 0
+        OpenCodeTranscriptPage(sessionPages[index], next = "c${index + 1}".takeIf { index + 1 < sessionPages.size })
+    }
 
     @Test fun openingWithAFreshCompleteWindowReadsNoHistory() = sessionTest { h ->
         h.seedWindow(session())
@@ -842,9 +1126,39 @@ class SessionMediaTests {
         assertEquals(itemsBefore, store.state.items)
         assertEquals(limitBefore, store.state.visibleLimit)
         val saved = storedWindow(h)!!
-        assertEquals(25, saved.items.size)
+        // The source buffer keeps all 30 refs read; the visible window shows 25.
+        assertEquals(30, saved.items.size)
+        assertNull(saved.nextCursor)
+        assertTrue(saved.exhausted)
         assertEquals(session().updatedAt.toEpochMilli(), saved.updatedAtMillis)
         assertEquals("p0-10-images", saved.newestMessageID)
+        assertEquals(SessionMediaSnapshot.formatVersion, saved.version)
+        assertEquals(SessionMediaSource("ses_media", dir, session().updatedAt.toEpochMilli()), saved.source)
+        assertEquals(SessionMediaFamily(session().toMediaSource()).signature, saved.familySignature)
+        assertTrue(saved.items.all { it.sessionID == "ses_media" && it.directory == dir })
+        store.finish()
+    }
+
+    @Test fun aLegacyWindowForcesAScanAndIsUpgradedToV2() = sessionTest { h ->
+        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
+        val legacy = json.decodeFromString(SessionMediaWindows.serializer(), legacyWindowJSON("${server.persistenceID}|ses_media"))
+        h.state { shared(SharedKeys.sessionMediaWindows).set(legacy) }
+        val reads = SessionTestSupport.LockIsolated(0)
+        val store = h.windowStore(h.state { State.session(server, session()) }) { _ ->
+            reads.increment()
+            OpenCodeTranscriptPage(listOf(media("fresh")), null)
+        }
+        store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(1, reads.value)
+        assertEquals(listOf(mediaID("fresh")), store.state.sessionMediaWindow?.items?.map { it.id })
+        val saved = storedWindow(h)!!
+        assertEquals(SessionMediaSnapshot.formatVersion, saved.version)
+        assertEquals(SessionMediaSource("ses_media", dir, session().updatedAt.toEpochMilli()), saved.source)
+        assertEquals(SessionMediaFamily(session().toMediaSource()).signature, saved.familySignature)
+        assertTrue(saved.exhausted)
+        assertNull(saved.nextCursor)
+        assertTrue(saved.items.all { it.sessionID == "ses_media" && it.directory == dir })
         store.finish()
     }
 
@@ -919,21 +1233,29 @@ class SessionMediaTests {
         store.finish()
     }
 
-    @Test fun loadMoreAddsTwentyFiveAndPersistsOnlyTheNewestTwentyFive() = sessionTest { h ->
+    @Test fun loadMoreAddsTwentyFiveAndPersistsTheWidenedSourceBuffer() = sessionTest { h ->
         val pages = (0 until 3).map { page -> (1..40).map { media("m$page-$it") } }
         val history = paged(*pages.toTypedArray())
-        val store = h.windowStore(h.state { State.session(server, session()) }) { cursor -> history(server, "ses_media", cursor) }
+        val cursors = SessionTestSupport.LockIsolated<List<String?>>(emptyList())
+        val store = h.windowStore(h.state { State.session(server, session()) }) { cursor ->
+            cursors.append(cursor)
+            history(server, "ses_media", cursor)
+        }
         store.send(Action.SessionMediaTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
         val first = store.state.sessionMediaWindow!!.snapshot
+        assertEquals(listOf<String?>(null), cursors.value)
+        assertEquals(40, first.items.size)
         store.send(Action.SessionMediaLoadMoreTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf(null, "c1"), cursors.value)
         assertEquals(50, store.state.sessionMediaWindow?.items?.size)
         assertEquals(50, store.state.sessionMediaWindow?.items?.map { it.id }?.toSet()?.size)
-        assertEquals(25, store.state.sessionMediaWindow?.snapshot?.items?.size)
-        assertEquals(25, storedWindow(h)?.items?.size)
-        // Reopening must neither rescan nor skip media: freshness and anchor survive the widening.
-        assertEquals(first.items.map { it.id }, storedWindow(h)?.items?.map { it.id })
+        assertEquals(80, store.state.sessionMediaWindow?.snapshot?.items?.size)
+        assertEquals(80, storedWindow(h)?.items?.size)
+        assertEquals("c2", storedWindow(h)?.nextCursor)
+        // Reopening must neither rescan nor skip media: freshness, anchor and the buffer survive.
+        assertEquals(first.items.map { it.id }, storedWindow(h)?.items?.take(40)?.map { it.id })
         assertEquals(first.updatedAtMillis, storedWindow(h)?.updatedAtMillis)
         assertEquals(first.newestMessageID, storedWindow(h)?.newestMessageID)
         assertEquals(first.updatedAtMillis, store.state.sessionMediaWindow?.snapshot?.updatedAtMillis)
@@ -995,6 +1317,358 @@ class SessionMediaTests {
         store.send(Action.SessionMediaLoadMoreTapped)
         assertEquals(read, reads.value)
         assertEquals(window, store.state.sessionMediaWindow)
+        store.finish()
+    }
+
+    @Test fun aMultiSourceScanMergesChildImagesAndPersistsEverySource() = sessionTest { h ->
+        val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
+        val calls = SessionTestSupport.LockIsolated<List<Pair<String, String?>>>(emptyList())
+        val pages = mapOf(
+            "ses_media" to listOf(listOf(mediaAt("root", 1_000))),
+            "ses_child" to listOf(
+                listOf(
+                    mediaAt("child", 2_000),
+                    OpenCodeTranscriptItem.UserText("child-text", "https://example.com/secret"),
+                    OpenCodeTranscriptItem.UserFiles(
+                        "child-files",
+                        listOf(OpenCodeTranscriptFile("doc", "brief.pdf", "application/pdf", "/child/brief.pdf")),
+                    ),
+                ),
+            ),
+        )
+        val history = familyPages(pages) { sessionID, cursor -> calls.append(sessionID to cursor) }
+        val store = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor -> history(server, sessionID, cursor) }
+        store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf(mediaID("child"), mediaID("root")), store.state.sessionMediaWindow?.items?.map { it.id })
+        assertEquals(setOf("ses_media" to null, "ses_child" to null), calls.value.toSet())
+        assertEquals(2, calls.value.size)
+        // Each source persists its own Media-only buffer under its key; the root carries the family signature.
+        val savedRoot = storedWindow(h)!!
+        val savedChild = storedWindow(h, sessionID = "ses_child")!!
+        assertEquals(listOf(mediaID("root")), savedRoot.items.map { it.id })
+        assertEquals(listOf(mediaID("child")), savedChild.items.map { it.id })
+        assertEquals(SessionMediaFamily(session().toMediaSource(), listOf(child.toMediaSource())).signature, savedRoot.familySignature)
+        assertEquals(child.toMediaSource(), savedChild.source)
+        assertEquals("ses_child", savedChild.items.single().sessionID)
+        assertEquals("/child", savedChild.items.single().directory)
+        assertTrue(savedChild.items.none { it.id.startsWith("link:") || it.id.startsWith("file:") })
+        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id.startsWith("link:") || it.id.startsWith("file:") } == true)
+        val shown = store.state.sessionMediaWindow!!.items.toItems()
+        assertTrue(shown.all { it.content is Content.Image })
+        assertEquals(setOf("ses_media", "ses_child"), shown.map { it.sessionID }.toSet())
+        store.finish()
+    }
+
+    @Test fun reopeningAMultiSourceWindowServesTheFamilyCacheWithNoHistoryReads() = sessionTest { h ->
+        val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
+        val pages = mapOf(
+            "ses_media" to listOf(listOf(mediaAt("root", 1_000))),
+            "ses_child" to listOf(listOf(mediaAt("child", 2_000))),
+        )
+        val history = familyPages(pages)
+        val first = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor -> history(server, sessionID, cursor) }
+        first.send(Action.SessionMediaTapped)
+        first.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf(mediaID("child"), mediaID("root")), first.state.sessionMediaWindow?.items?.map { it.id })
+        first.finish()
+        val reads = SessionTestSupport.LockIsolated(0)
+        val second = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor ->
+            reads.increment()
+            history(server, sessionID, cursor)
+        }
+        second.send(Action.SessionMediaTapped)
+        second.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(0, reads.value)
+        assertEquals(listOf(mediaID("child"), mediaID("root")), second.state.sessionMediaWindow?.items?.map { it.id })
+        assertEquals(false, second.state.sessionMediaWindow?.failed)
+        assertEquals(false, second.state.sessionMediaWindow?.canLoadMore)
+        assertNotNull(storedWindow(h, sessionID = "ses_child"))
+        assertEquals(listOf(mediaID("root")), storedWindow(h)?.items?.map { it.id })
+        second.finish()
+    }
+
+    @Test fun reopeningAfterAChildUpdateRescansOnlyThatChildAndUpdatesTheAggregate() = sessionTest { h ->
+        val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
+        val pages = mutableMapOf(
+            "ses_media" to listOf(listOf(mediaAt("root", 1_000))),
+            "ses_child" to listOf(listOf(mediaAt("a-1", 2_000), mediaAt("a-2", 2_100))),
+        )
+        val history = familyPages(pages)
+        val firstCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val first = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor ->
+            firstCalls.append(sessionID)
+            history(server, sessionID, cursor)
+        }
+        first.send(Action.SessionMediaTapped)
+        first.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf(mediaID("a-2"), mediaID("a-1"), mediaID("root")), first.state.sessionMediaWindow?.items?.map { it.id })
+        val firstSignature = storedWindow(h)?.familySignature
+        assertEquals(setOf("ses_media", "ses_child"), firstCalls.value.toSet())
+        assertEquals(2, firstCalls.value.size)
+        first.finish()
+
+        val updated = child.copy(updatedAt = Instant.ofEpochMilli(300_000))
+        pages["ses_child"] = listOf(listOf(mediaAt("a-1", 2_000), mediaAt("a-2", 2_100), mediaAt("a-3", 4_000)))
+        val secondCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val second = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(updated)) },
+        ) { sessionID, cursor ->
+            secondCalls.append(sessionID)
+            history(server, sessionID, cursor)
+        }
+        second.send(Action.SessionMediaTapped)
+        second.receive(Action.SessionMediaWindowResponse::class)
+        // The root stays cached: only the changed child is read again.
+        assertEquals(listOf("ses_child"), secondCalls.value)
+        assertEquals(
+            listOf(mediaID("a-3"), mediaID("a-2"), mediaID("a-1"), mediaID("root")),
+            second.state.sessionMediaWindow?.items?.map { it.id },
+        )
+        val savedRoot = storedWindow(h)!!
+        val savedChild = storedWindow(h, sessionID = "ses_child")!!
+        assertEquals(updated.toMediaSource(), savedChild.source)
+        assertEquals(listOf(mediaID("a-3"), mediaID("a-2"), mediaID("a-1")), savedChild.items.map { it.id })
+        assertEquals(SessionMediaFamily(session().toMediaSource(), listOf(updated.toMediaSource())).signature, savedRoot.familySignature)
+        assertFalse(savedRoot.familySignature == firstSignature)
+        second.finish()
+    }
+
+    @Test fun aNewChildIsScannedAndADeletedChildDropsFromTheAggregateOnReopen() = sessionTest { h ->
+        val childA = session().copy(id = "ses_child_a", directory = "/a", updatedAt = Instant.ofEpochMilli(200_000))
+        val childB = session().copy(id = "ses_child_b", directory = "/b", updatedAt = Instant.ofEpochMilli(300_000))
+        val pages = mutableMapOf(
+            "ses_media" to listOf(listOf(mediaAt("root", 1_000))),
+            "ses_child_a" to listOf(listOf(mediaAt("a-img", 2_000))),
+        )
+        val history = familyPages(pages)
+        val first = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(childA)) },
+        ) { sessionID, cursor -> history(server, sessionID, cursor) }
+        first.send(Action.SessionMediaTapped)
+        first.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf(mediaID("a-img"), mediaID("root")), first.state.sessionMediaWindow?.items?.map { it.id })
+        first.finish()
+
+        pages["ses_child_b"] = listOf(listOf(mediaAt("b-img", 3_000)))
+        val addingCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val second = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(childA, childB)) },
+        ) { sessionID, cursor ->
+            addingCalls.append(sessionID)
+            history(server, sessionID, cursor)
+        }
+        second.send(Action.SessionMediaTapped)
+        second.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf("ses_child_b"), addingCalls.value)
+        assertEquals(listOf(mediaID("b-img"), mediaID("a-img"), mediaID("root")), second.state.sessionMediaWindow?.items?.map { it.id })
+        assertNotNull(storedWindow(h, sessionID = "ses_child_b"))
+        second.finish()
+
+        val deletingCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val third = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(childA)) },
+        ) { sessionID, cursor ->
+            deletingCalls.append(sessionID)
+            history(server, sessionID, cursor)
+        }
+        third.send(Action.SessionMediaTapped)
+        third.receive(Action.SessionMediaWindowResponse::class)
+        // The family signature changed, but both remaining sources are cached: no history read.
+        assertTrue(deletingCalls.value.isEmpty())
+        assertEquals(listOf(mediaID("a-img"), mediaID("root")), third.state.sessionMediaWindow?.items?.map { it.id })
+        assertEquals(
+            SessionMediaFamily(session().toMediaSource(), listOf(childA.toMediaSource())).signature,
+            storedWindow(h)?.familySignature,
+        )
+        third.finish()
+    }
+
+    @Test fun aRevertedChildHidesItsUndoneImagesWithoutRevertingTheParentWindow() = sessionTest { h ->
+        val child = session().copy(
+            id = "ses_child",
+            directory = "/child",
+            updatedAt = Instant.ofEpochMilli(200_000),
+            revertMessageID = "msg_revert",
+        )
+        val pages = mapOf(
+            "ses_media" to listOf(listOf(mediaAt("root", 1_000))),
+            "ses_child" to listOf(
+                listOf(mediaAt("hidden", 3_000)),
+                listOf(
+                    mediaAt("visible", 1_000),
+                    OpenCodeTranscriptItem.UserText("msg_revert", "undo", createdAt = Instant.ofEpochMilli(2_000)),
+                ),
+            ),
+        )
+        val history = familyPages(pages)
+        val store = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor -> history(server, sessionID, cursor) }
+        store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(setOf(mediaID("root"), mediaID("visible")), store.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
+        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id == mediaID("hidden") } == true)
+        assertEquals(
+            SessionMediaWindowMode.window,
+            sessionMediaWindowMode(
+                reverted = store.state.session?.revertMessageID != null,
+                hasWindow = store.state.sessionMediaWindow != null,
+                loading = store.state.sessionMediaWindowLoading,
+            ),
+        )
+        val savedChild = storedWindow(h, sessionID = "ses_child")!!
+        assertEquals("msg_revert", savedChild.source?.revertMessageID)
+        assertTrue(savedChild.revertBoundaryReached)
+        assertTrue(savedChild.items.none { it.id == mediaID("hidden") })
+        store.finish()
+    }
+
+    @Test fun openingAChildSessionScansOnlyItsSubtreeThroughTheReducer() = sessionTest { h ->
+        val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
+        val grandchild = session().copy(id = "ses_grandchild", directory = "/grand", updatedAt = Instant.ofEpochMilli(300_000))
+        val pages = mapOf(
+            "ses_media" to listOf(listOf(mediaAt("parent-img", 1_000))),
+            "ses_sibling" to listOf(listOf(mediaAt("sibling-img", 2_000))),
+            "ses_child" to listOf(listOf(mediaAt("child-img", 2_500))),
+            "ses_grandchild" to listOf(listOf(mediaAt("grand-img", 3_000))),
+        )
+        val history = familyPages(pages)
+        val descendantsRoots = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val calls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val store = h.familyWindowStore(
+            h.state { State.session(server, child) },
+            descendants = { _, rootID ->
+                descendantsRoots.append(rootID)
+                OpenCodeSessionDescendants(listOf(grandchild))
+            },
+        ) { sessionID, cursor ->
+            calls.append(sessionID)
+            history(server, sessionID, cursor)
+        }
+        store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf("ses_child"), descendantsRoots.value)
+        assertEquals(setOf("ses_child", "ses_grandchild"), calls.value.toSet())
+        assertEquals(2, calls.value.size)
+        assertEquals(setOf(mediaID("child-img"), mediaID("grand-img")), store.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
+        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id == mediaID("parent-img") || it.id == mediaID("sibling-img") } == true)
+        store.finish()
+    }
+
+    @Test fun nestedGrandchildImagesAppearInTheParentWindowThroughTheReducer() = sessionTest { h ->
+        val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
+        val grandchild = session().copy(id = "ses_grandchild", directory = "/grand", updatedAt = Instant.ofEpochMilli(300_000))
+        val pages = mapOf(
+            "ses_media" to listOf(listOf(mediaAt("root-img", 1_000))),
+            "ses_child" to listOf(listOf(mediaAt("child-img", 2_000))),
+            "ses_grandchild" to listOf(listOf(mediaAt("grand-img", 3_000))),
+        )
+        val history = familyPages(pages)
+        val store = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child, grandchild)) },
+        ) { sessionID, cursor -> history(server, sessionID, cursor) }
+        store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(
+            listOf(mediaID("grand-img"), mediaID("child-img"), mediaID("root-img")),
+            store.state.sessionMediaWindow?.items?.map { it.id },
+        )
+        val first = store.state.sessionMediaWindow!!.items.toItems().first()
+        assertEquals("ses_grandchild" to "/grand", first.sessionID to first.directory)
+        store.finish()
+    }
+
+    @Test fun filesLinksAndLoadEarlierKeepReadingTheTranscriptWhileTheAggregateWindowIsOpen() = sessionTest { h ->
+        val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
+        val transcript = buildList {
+            add(OpenCodeTranscriptItem.UserText("root-links", "https://example.com/root"))
+            add(
+                OpenCodeTranscriptItem.UserFiles(
+                    "root-files",
+                    listOf(OpenCodeTranscriptFile("doc", "brief.pdf", "application/pdf", "/project/brief.pdf")),
+                ),
+            )
+            addAll(texts("loaded", 120))
+        }
+        val pages = mapOf(
+            "ses_media" to listOf(listOf(mediaAt("root-img", 1_000))),
+            "ses_child" to listOf(
+                listOf(
+                    mediaAt("child-img", 2_000),
+                    OpenCodeTranscriptItem.UserText("child-text", "https://example.com/secret"),
+                    OpenCodeTranscriptItem.UserFiles(
+                        "child-files",
+                        listOf(OpenCodeTranscriptFile("secret", "secret.pdf", "application/pdf", "/child/secret.pdf")),
+                    ),
+                ),
+            ),
+        )
+        val history = familyPages(pages)
+        val earlierRequests = SessionTestSupport.LockIsolated(0)
+        val earlier = java.util.concurrent.atomic.AtomicBoolean(false)
+        val store = h.familyWindowStore(
+            h.state { State.session(server, session(), cachedItems = transcript) },
+            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor ->
+            if (earlier.get()) {
+                earlierRequests.increment()
+                OpenCodeTranscriptPage(
+                    listOf(
+                        OpenCodeTranscriptItem.UserFiles(
+                            "older-files",
+                            listOf(OpenCodeTranscriptFile("older-doc", "older.pdf", "application/pdf", "/project/older.pdf")),
+                        ),
+                    ) + texts("loaded", 120),
+                    next = null,
+                )
+            } else {
+                history(server, sessionID, cursor)
+            }
+        }
+        store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(listOf(mediaID("child-img"), mediaID("root-img")), store.state.sessionMediaWindow?.items?.map { it.id })
+        val windowBefore = store.state.sessionMediaWindow
+        val savedBefore = storedWindow(h)!!
+        assertEquals(1, SessionMedia.count(store.state, Filter.files))
+        assertEquals(1, SessionMedia.count(store.state, Filter.links))
+
+        store.send(Action.SessionMediaFilterPicked(Filter.files))
+        assertEquals(Filter.files, store.state.sessionMediaFilter)
+        store.send(Action.SessionMediaLoadMoreTapped)
+        assertEquals(windowBefore, store.state.sessionMediaWindow)
+        earlier.set(true)
+        store.send(Action.SessionMediaLoadEarlierTapped)
+        store.receive(Action.EarlierHistoryResponse::class)
+        SessionTestSupport.settle()
+        assertEquals(1, earlierRequests.value)
+        assertEquals(2, SessionMedia.count(store.state, Filter.files))
+        assertEquals(1, SessionMedia.count(store.state, Filter.links))
+        assertEquals(windowBefore, store.state.sessionMediaWindow)
+        assertEquals(savedBefore, storedWindow(h))
+        store.send(Action.SessionMediaFilterPicked(Filter.links))
+        assertEquals(1, SessionMedia.count(store.state, Filter.links))
+        store.send(Action.SessionMediaFilterPicked(Filter.media))
+        assertEquals(windowBefore, store.state.sessionMediaWindow)
         store.finish()
     }
 
