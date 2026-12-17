@@ -972,11 +972,28 @@ internal fun SessionFeature.upsertLiveTextChange(
 ): LiveUpsert {
     val shown = if (streaming) OpenCodeMarkdownBlock.holdingPendingMarker(text) else text
     if (shown.isBlank()) return LiveUpsert.Unchanged
+    val reasoning = "-reasoning-" in id
+    val derivedMessageID = liveMessageID(id, reasoning)
     val index = items.indexOfLast { it.id == id }
-    val item = if ("-reasoning-" in id) {
-        OpenCodeTranscriptItem.Reasoning(id, shown.trim(), inProgress = streaming)
+    val existing = items.getOrNull(index)
+    val item: OpenCodeTranscriptItem = if (reasoning) {
+        val previous = existing as? OpenCodeTranscriptItem.Reasoning
+        OpenCodeTranscriptItem.Reasoning(
+            id = id,
+            text = shown.trim(),
+            inProgress = streaming,
+            messageID = previous?.messageID ?: derivedMessageID,
+            createdAt = previous?.createdAt,
+        )
     } else {
-        OpenCodeTranscriptItem.AssistantMarkdown(id = id, text = shown, inProgress = streaming)
+        val previous = existing as? OpenCodeTranscriptItem.AssistantMarkdown
+        OpenCodeTranscriptItem.AssistantMarkdown(
+            id = id,
+            text = shown,
+            inProgress = streaming,
+            messageID = previous?.messageID ?: derivedMessageID,
+            createdAt = previous?.createdAt,
+        )
     }
     if (index >= 0) {
         if (items[index] == item) return LiveUpsert.Unchanged
@@ -985,6 +1002,12 @@ internal fun SessionFeature.upsertLiveTextChange(
     }
     items.add(liveInsertionIndex(SessionFeature.messageID(item), items), item)
     return LiveUpsert.Inserted
+}
+
+/** The server message a live text or reasoning row belongs to, from its event ID. */
+private fun liveMessageID(id: String, reasoning: Boolean): String {
+    val marker = if (reasoning) "-reasoning-" else "-text-"
+    return id.lastIndexOf(marker).takeIf { it >= 0 }?.let { id.substring(0, it) } ?: id
 }
 
 /**
@@ -1019,7 +1042,8 @@ private fun upsertLiveTool(
     val items = projection.items
     val id = "$messageID-tool-$toolID"
     val index = items.indexOfLast { it.id == id }
-    val existing = (items.getOrNull(index) as? OpenCodeTranscriptItem.Tool)?.call
+    val existingTool = items.getOrNull(index) as? OpenCodeTranscriptItem.Tool
+    val existing = existingTool?.call
     val call = update(
         existing ?: OpenCodeToolCall(
             callID = toolID,
@@ -1032,7 +1056,7 @@ private fun upsertLiveTool(
             metadata = emptyMap(),
         ),
     )
-    val item = OpenCodeTranscriptItem.Tool(id = id, call = call)
+    val item = OpenCodeTranscriptItem.Tool(id = id, call = call, createdAt = existingTool?.createdAt)
     if (index >= 0) {
         if (items[index] != item) {
             items[index] = item

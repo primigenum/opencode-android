@@ -4,6 +4,8 @@ import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.rows.TranscriptTimeStamps
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -133,7 +135,7 @@ class TranscriptStreamWorkTests {
     @Test
     fun stampsRebuildOnTheMinuteNotTheSecond() {
         val start = Instant.ofEpochSecond(1_760_000_040)
-        val stream = Stream(history(start.minusSeconds(3600)), id(start.minusSeconds(1), 9998), id(start, 9999) + "-text-0", sentNow = null)
+        val stream = Stream(history(start.minusSeconds(3600)), id(start.minusSeconds(1), 9998), id(start.minusSeconds(1), 9999) + "-text-0", sentNow = null)
         assertEquals(listOf(60L), rebuilds(stream, start, 1L..70L))
     }
 
@@ -147,18 +149,87 @@ class TranscriptStreamWorkTests {
         assertEquals(emptyList<Long>(), rebuilds(stream, start, 7L..20L))
     }
 
-    /** A prompt from a server clock ahead of the phone's reads as now, so its pause stamp lands on the second. */
+    /** An untimed last assistant reply from a server clock ahead of the phone's reads as now, so stamps follow the second. */
+    @Test
+    fun anUntimedAssistantFromAServerAheadRebuildsStampsEachSecond() {
+        val start = Instant.ofEpochSecond(1_760_000_040)
+        val prompt = id(start.minusSeconds(60), 9998)
+        val reply = id(start.plusSeconds(30), 9999) + "-text-0"
+        val stream = Stream(history(start.minusSeconds(3600)), prompt, reply, sentNow = null)
+        assertEquals((1L..5L).toList(), rebuilds(stream, start, 1L..5L))
+    }
+
+    /** A local untimed reply behind a timed prompt does not read as now: stamps stay on the minute. */
+    @Test
+    fun anUntimedLocalAssistantDoesNotRebuildStampsEachSecond() {
+        val start = Instant.ofEpochSecond(1_760_000_040)
+        val prompt = id(start.minusSeconds(60), 9998)
+        val stream = Stream(history(start.minusSeconds(3600)), prompt, "msg_local-text-0", sentNow = null)
+        assertEquals(emptyList<Long>(), rebuilds(stream, start, 1L..5L))
+    }
+
+    /** A reply whose createdAt is known does not read as now, even if its server ID is ahead. */
+    @Test
+    fun anAssistantWithCreatedAtDoesNotRebuildStampsEachSecond() {
+        val start = Instant.ofEpochSecond(1_760_000_040)
+        val history = history(start.minusSeconds(3600))
+        val prompt = OpenCodeTranscriptItem.UserText(id = id(start.minusSeconds(60), 9998), text = "Prompt")
+        val serverReply = id(start.plusSeconds(30), 9999)
+        val cache = SessionTranscriptView.ProjectionCache()
+        var previous: List<TranscriptEntry>? = null
+        val rebuilt = ArrayList<Long>()
+        for (second in 1L..5L) {
+            val items = history + prompt + OpenCodeTranscriptItem.AssistantMarkdown(
+                id = "$serverReply-text-0",
+                text = "Hello $second",
+                messageID = serverReply,
+                createdAt = start.minusSeconds(30),
+            )
+            val entries = cache.resolveEntries(
+                visibleItems = items, allItems = items, showsWorking = true, failedFinale = false, models = emptyList(),
+                sentNow = null, mark = null, now = start.plusSeconds(second), zone = ZoneOffset.UTC, locale = Locale.US,
+            ).first
+            previous?.let { if (entries.first() !== it.first()) rebuilt += second }
+            previous = entries
+        }
+        assertEquals(emptyList<Long>(), rebuilt)
+    }
+
+    /** Tail metadata changes must leave the streaming fast path and rebuild the stamps. */
+    @Test
+    fun projectionCacheRebuildsStampsWhenTailAssistantMetadataChanges() {
+        val start = Instant.ofEpochSecond(1_760_000_040)
+        val history = history(start.minusSeconds(3600))
+        val prompt = OpenCodeTranscriptItem.UserText(id = id(start.minusSeconds(60), 9998), text = "Prompt")
+        fun items(text: String, createdAt: Instant? = null, messageID: String? = "msg_tail") =
+            history + prompt + OpenCodeTranscriptItem.AssistantMarkdown(
+                id = "msg_tail-text-0", text = text, messageID = messageID, createdAt = createdAt,
+            )
+        val cache = SessionTranscriptView.ProjectionCache()
+        fun entries(items: List<OpenCodeTranscriptItem>) = cache.resolveEntries(
+            visibleItems = items, allItems = items, showsWorking = true, failedFinale = false, models = emptyList(),
+            sentNow = null, mark = null, now = start, zone = ZoneOffset.UTC, locale = Locale.US,
+        ).first
+
+        val first = entries(items("Hello"))
+        assertTrue(TranscriptTimeStamps.isStamp(first.first()))
+        val textOnly = entries(items("Hello world"))
+        assertSame("text-only streaming keeps the fast path", first.first(), textOnly.first())
+        val stamped = entries(items("Hello world", createdAt = start.minusSeconds(30)))
+        assertNotSame("a new createdAt must rebuild the stamps", first.first(), stamped.first())
+        val renamed = entries(items("Hello world", createdAt = start.minusSeconds(30), messageID = "msg_changed"))
+        assertNotSame("a changed messageID must rebuild the stamps", stamped.first(), renamed.first())
+    }
+
+    /** A prompt from a server clock ahead of the phone's reads as now, so its stamp follows the second. */
     @Test
     fun aPromptFromAServerAheadGetsItsPauseStampOnTheSecond() {
         val minute = Instant.ofEpochSecond(1_760_000_040)
         val lastReply = minute.plusSeconds(30)
         val prompt = id(minute.plusSeconds(3660), 9998)
         val stream = Stream(history(lastReply), prompt, id(minute.plusSeconds(3665), 9999) + "-text-0", sentNow = null)
-        fun stamped(second: Long): Boolean = stream.entries(minute.plusSeconds(3600 + second)).any {
-            TranscriptTimeStamps.isStamp(it) && it.id.endsWith(prompt)
-        }
-        assertEquals(false, stamped(25))
-        assertEquals(false, stamped(29))
-        assertEquals(true, stamped(31))
+        val entries = stream.entries(minute.plusSeconds(3600 + 25))
+        assertTrue(entries.any { TranscriptTimeStamps.isStamp(it) && it.id.endsWith(prompt) })
+        assertEquals((1L..5L).toList(), rebuilds(stream, minute.plusSeconds(3600), 1L..5L))
     }
 }

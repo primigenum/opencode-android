@@ -136,8 +136,8 @@ class SessionFeatureTestsResume {
     fun reconnectMidReplyKeepsTheRowUntilItsTextEnds() = sessionTest { h ->
         val session = testSession(id = "ses_gap", title = "Gap")
         val id = "msg_reply-text-0"
-        val shown = assistant(id, "The first half of a long")
-        val whole = assistant(id, "The first half of a long reply, and its end.")
+        val shown = assistant(id, "The first half of a long").copy(messageID = "msg_reply")
+        val whole = assistant(id, "The first half of a long reply, and its end.").copy(messageID = "msg_reply")
         val ended = OpenCodeLiveContentEvent.TextEnded(messageID = "msg_reply", ordinal = 0, text = "The first half of a long reply, and its end.")
         val state = h.makeState(session = session, cachedItems = listOf(shown)).copy(
             streamIsHealthy = true,
