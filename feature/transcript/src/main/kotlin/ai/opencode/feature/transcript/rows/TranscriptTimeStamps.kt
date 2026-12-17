@@ -217,7 +217,11 @@ object TranscriptTimeStamps {
     private fun messageKey(item: OpenCodeTranscriptItem): String? =
         TranscriptEntry.promptID(item) ?: assistantMessageID(item)
 
-    /** Puts each stamp just above the message it dates, splitting tool groups at stamped messages. */
+    /**
+     * Puts each stamp just above the message it dates. A tool group stays whole: at most the
+     * stamp of its first stamped message goes above it, and stamps of later messages inside it
+     * are not split out.
+     */
     fun inserting(stamps: Map<String, String>, entries: List<TranscriptEntry>): List<TranscriptEntry> {
         if (stamps.isEmpty()) return entries
         val result = ArrayList<TranscriptEntry>(entries.size + stamps.size)
@@ -238,55 +242,16 @@ object TranscriptTimeStamps {
                     messageKey(entry.item)?.let { emitStamp(it) }
                     result += entry
                 }
-                is TranscriptEntry.ToolGroup -> appendToolGroup(entry, stamps, { emitStamp(it) }, result)
+                is TranscriptEntry.ToolGroup -> {
+                    entry.tools.firstNotNullOfOrNull { item ->
+                        messageKey(item)?.takeIf { it in stamps }
+                    }?.let { emitStamp(it) }
+                    result += entry
+                }
                 is TranscriptEntry.ReplyEnd -> result += entry
             }
         }
         return result
-    }
-
-    private fun appendToolGroup(
-        entry: TranscriptEntry.ToolGroup,
-        stamps: Map<String, String>,
-        emitStamp: (String) -> Boolean,
-        result: MutableList<TranscriptEntry>,
-    ) {
-        if (entry.tools.none { item -> messageKey(item)?.let { it in stamps } == true }) {
-            result += entry
-            return
-        }
-        var segment = mutableListOf<OpenCodeTranscriptItem>()
-        var segmentKey: String? = null
-        var segmentIsFirst = true
-        fun flushSegment() {
-            if (segment.isEmpty()) return
-            val groupID = if (segmentIsFirst) entry.groupID else segment.first().id
-            result += TranscriptEntry.ToolGroup(groupID, segment.toList())
-            segment = mutableListOf()
-            segmentIsFirst = false
-        }
-        for (item in entry.tools) {
-            val key = messageKey(item)?.takeIf { it in stamps }
-            if (key == null) {
-                segment += item
-                continue
-            }
-            if (segmentKey == null) {
-                // A Notice/shell prefix stays in its own group before the stamped message.
-                if (segment.isNotEmpty()) flushSegment()
-                emitStamp(key)
-                segmentKey = key
-                segment += item
-            } else if (key == segmentKey) {
-                segment += item
-            } else {
-                flushSegment()
-                emitStamp(key)
-                segmentKey = key
-                segment += item
-            }
-        }
-        flushSegment()
     }
 
     fun isStamp(entry: TranscriptEntry): Boolean {
