@@ -524,7 +524,7 @@ class TranscriptTimeStampsTests {
     }
 
     @Test
-    fun insertingSplitsToolGroupsAtStampedMessages() {
+    fun insertingKeepsToolGroupsWholeAcrossStampedMessages() {
         val first = id(at(10, 12, 8, 0))
         val second = id(at(10, 12, 8, 0).plusSeconds(30), counter = 2)
         val items = listOf(
@@ -540,25 +540,18 @@ class TranscriptTimeStampsTests {
             listOf(
                 TranscriptTimeStamps.PREFIX + first,
                 "group-$first-tool-1",
-                TranscriptTimeStamps.PREFIX + second,
-                "group-$second-tool-1",
             ),
             entries.map { it.id },
         )
-        val groups = entries.filterIsInstance<TranscriptEntry.ToolGroup>()
-        assertEquals(2, groups.size)
+        val group = entries.filterIsInstance<TranscriptEntry.ToolGroup>().single()
         assertEquals(
-            listOf("$first-tool-1", "notice-1", "$first-tool-2"),
-            groups[0].tools.map { it.id },
-        )
-        assertEquals(
-            listOf("$second-tool-1", "$second-tool-2"),
-            groups[1].tools.map { it.id },
+            listOf("$first-tool-1", "notice-1", "$first-tool-2", "$second-tool-1", "$second-tool-2"),
+            group.tools.map { it.id },
         )
     }
 
     @Test
-    fun insertingKeepsKeylessToolPrefixBeforeStampedMessages() {
+    fun insertingKeepsKeylessToolPrefixInTheSameGroup() {
         val first = id(at(10, 12, 8, 0))
         val second = id(at(10, 12, 8, 0).plusSeconds(30), counter = 2)
         val items = listOf(
@@ -572,22 +565,21 @@ class TranscriptTimeStampsTests {
         val entries = TranscriptTimeStamps.inserting(map, TranscriptEntry.build(items))
         assertEquals(
             listOf(
-                "group-msg_live-tool-prefix",
                 TranscriptTimeStamps.PREFIX + first,
-                "group-$first-tool-1",
-                TranscriptTimeStamps.PREFIX + second,
-                "group-$second-tool-1",
+                "group-msg_live-tool-prefix",
             ),
             entries.map { it.id },
         )
-        val groups = entries.filterIsInstance<TranscriptEntry.ToolGroup>()
+        val group = entries.filterIsInstance<TranscriptEntry.ToolGroup>().single()
         assertEquals(
             listOf(
-                listOf("msg_live-tool-prefix", "notice-prefix", "msg_unstamped-tool-3"),
-                listOf("$first-tool-1"),
-                listOf("$second-tool-1"),
+                "msg_live-tool-prefix",
+                "notice-prefix",
+                "msg_unstamped-tool-3",
+                "$first-tool-1",
+                "$second-tool-1",
             ),
-            groups.map { group -> group.tools.map { it.id } },
+            group.tools.map { it.id },
         )
     }
 
@@ -627,6 +619,37 @@ class TranscriptTimeStampsTests {
             ),
             entries.map { it.id },
         )
+    }
+
+    @Test
+    fun insertingKeepsAGroupUnstampedWhenItsFirstStampedKeyAlreadyEmitted() {
+        val prompt = id(at(10, 12, 8, 0))
+        val replyA = id(at(10, 12, 8, 0).plusSeconds(30), counter = 2)
+        val replyB = id(at(10, 12, 8, 1), counter = 3)
+        val items = listOf(
+            user(prompt),
+            OpenCodeTranscriptItem.AssistantMarkdown("$replyA-text-0", "Answer", messageID = replyA),
+            tool("$replyA-tool-1", messageID = replyA),
+            tool("$replyB-tool-1", messageID = replyB),
+            OpenCodeTranscriptItem.AssistantMarkdown("$replyB-text-0", "Answer", messageID = replyB),
+        )
+        val map = mapOf(prompt to "Today\t8:00 AM", replyA to "8:00 AM", replyB to "8:01 AM")
+        val entries = TranscriptTimeStamps.inserting(map, TranscriptEntry.build(items))
+        assertEquals(
+            listOf(
+                TranscriptTimeStamps.PREFIX + prompt,
+                "user-$prompt",
+                TranscriptTimeStamps.PREFIX + replyA,
+                "$replyA-text-0",
+                "group-$replyA-tool-1",
+                TranscriptTimeStamps.PREFIX + replyB,
+                "$replyB-text-0",
+                "reply-end-$replyB-text-0",
+            ),
+            entries.map { it.id },
+        )
+        val group = entries.filterIsInstance<TranscriptEntry.ToolGroup>().single()
+        assertEquals(listOf("$replyA-tool-1", "$replyB-tool-1"), group.tools.map { it.id })
     }
 
     @Test
@@ -704,7 +727,7 @@ class TranscriptTimeStampsTests {
     }
 
     @Test
-    fun insertingKeepsKeylessToolRowsWithTheSegmentTheyFollow() {
+    fun insertingKeepsKeylessToolRowsInOneGroup() {
         val first = id(at(10, 12, 8, 0), counter = 2)
         val second = id(at(10, 12, 8, 30), counter = 3)
         val items = listOf(
@@ -719,18 +742,13 @@ class TranscriptTimeStampsTests {
             listOf(
                 TranscriptTimeStamps.PREFIX + first,
                 "group-$first-tool-1",
-                TranscriptTimeStamps.PREFIX + second,
-                "group-$second-tool-1",
             ),
             entries.map { it.id },
         )
-        val groups = entries.filterIsInstance<TranscriptEntry.ToolGroup>()
+        val group = entries.filterIsInstance<TranscriptEntry.ToolGroup>().single()
         assertEquals(
-            listOf(
-                listOf("$first-tool-1", "msg_live-tool-shell", "notice-between"),
-                listOf("$second-tool-1"),
-            ),
-            groups.map { group -> group.tools.map { it.id } },
+            listOf("$first-tool-1", "msg_live-tool-shell", "notice-between", "$second-tool-1"),
+            group.tools.map { it.id },
         )
     }
 

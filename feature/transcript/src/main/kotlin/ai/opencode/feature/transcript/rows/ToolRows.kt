@@ -62,6 +62,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -323,6 +324,11 @@ private fun ThoughtBody(id: String, thought: InlineToolRow.Kind.Thought, modifie
     }
 }
 
+/**
+ * One inline row's disclosure. Tool and read rows follow their call while it runs: a row opened
+ * by tap during execution closes when the run ends and fixes that closed choice. Rows opened
+ * after finishing keep the reader's choice; thoughts do not track a run.
+ */
 @Composable
 private fun InlineRowDisclosure(
     entry: TranscriptEntry,
@@ -333,8 +339,15 @@ private fun InlineRowDisclosure(
 ) {
     val disclosure = LocalTranscriptRowContext.current.disclosure
     val startsOpen = row.startsOpen(disclosure.verbosity)
-    val expanded = disclosure.isOpen(Kind, row.id, startsOpen)
-    val toggle = { disclosure.toggle(Kind, row.id, entry.id, crossFades = true, startsOpen = startsOpen) }
+    val tracksRunning = row.kind is InlineToolRow.Kind.Tool || row.kind is InlineToolRow.Kind.Reads
+    val running = if (tracksRunning) row.isRunning else null
+    val expanded = disclosure.isOpen(Kind, row.id, startsOpen, running)
+    val toggle = { disclosure.toggle(Kind, row.id, entry.id, crossFades = true, startsOpen = startsOpen, running = running) }
+    if (tracksRunning) {
+        LaunchedEffect(row.id, row.isRunning) {
+            if (!row.isRunning) disclosure.finishTool(Kind, row.id)
+        }
+    }
     val failedLabel = stringResource(R.string.transcript_tool_failed)
     val runningLabel = stringResource(R.string.transcript_tool_running)
     val expandedLabel = stringResource(R.string.transcript_expanded)

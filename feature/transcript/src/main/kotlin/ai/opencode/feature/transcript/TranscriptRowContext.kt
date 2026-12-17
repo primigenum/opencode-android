@@ -30,6 +30,10 @@ data class RowProps(
  * View-local row state (tool, compaction, Show More, link-list disclosure) owned by the list, never
  * by a row: a row leaving the screen and coming back (LazyColumn disposes it) keeps what the reader
  * opened. Snapshot-backed maps, so only rows reading an ID recompose when it toggles.
+ *
+ * A tool or read row tapped open while its call runs is recorded as opened while running: it reads
+ * closed once the run ends, and [finishTool] fixes that closed choice so a verbosity that starts
+ * open does not reopen it. Thoughts and notices pass no run state and keep only [choices].
  */
 @Stable
 class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbosity.Low) {
@@ -39,6 +43,9 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
     /** What the reader opened (true) or closed (false), by ID. A row they never touched isn't here. */
     private val choices = Kind.entries.map { mutableStateMapOf<String, Boolean>() }
 
+    /** Tool row IDs opened by a tap while running; they close implicitly when the run ends. */
+    private val openedWhileRunning = mutableStateMapOf<String, Unit>()
+
     /**
      * Set by the list: runs a toggle in a row as one motion. Without it the change lands at once.
      * Arguments: row ID, opening, cross-fades, the toggle itself.
@@ -47,18 +54,46 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
 
     enum class Kind { ToolGroups, Tools, Compactions, UserMessages, LinkLists }
 
-    /** The reader's choice for [id], or how the row starts until they make one. */
-    fun isOpen(kind: Kind, id: String, startsOpen: Boolean = false): Boolean = choices[kind.ordinal][id] ?: startsOpen
+    /**
+     * The reader's choice for [id], or how the row starts until they make one. With [running]
+     * false, a tool row opened while running reads closed until [finishTool] fixes the choice.
+     */
+    fun isOpen(kind: Kind, id: String, startsOpen: Boolean = false, running: Boolean? = null): Boolean {
+        if (kind == Kind.Tools && running == false && id in openedWhileRunning) return false
+        return choices[kind.ordinal][id] ?: startsOpen
+    }
 
     fun setOpen(kind: Kind, id: String, open: Boolean) {
         choices[kind.ordinal][id] = open
     }
 
-    /** Opens or closes [id] in the row for [entryID]. */
-    fun toggle(kind: Kind, id: String, entryID: String, crossFades: Boolean = false, startsOpen: Boolean = false) {
-        val opening = !isOpen(kind, id, startsOpen)
-        val toggle = { setOpen(kind, id, opening) }
+    /**
+     * Opens or closes [id] in the row for [entryID]. Opening a tool row with [running] true marks
+     * it to close when the run ends; any other toggle clears that mark.
+     */
+    fun toggle(
+        kind: Kind,
+        id: String,
+        entryID: String,
+        crossFades: Boolean = false,
+        startsOpen: Boolean = false,
+        running: Boolean? = null,
+    ) {
+        val opening = !isOpen(kind, id, startsOpen, running)
+        val toggle = {
+            setOpen(kind, id, opening)
+            if (kind == Kind.Tools) {
+                if (opening && running == true) openedWhileRunning[id] = Unit else openedWhileRunning.remove(id)
+            }
+        }
         animateToggle?.invoke(entryID, opening, crossFades, toggle) ?: toggle()
+    }
+
+    /** Fixes the closed choice for a tool row opened while running, once its run ends. */
+    fun finishTool(kind: Kind, id: String) {
+        if (kind != Kind.Tools || id !in openedWhileRunning) return
+        openedWhileRunning.remove(id)
+        setOpen(kind, id, false)
     }
 
     /** A new level shows every tool the way that level starts it. */
@@ -67,6 +102,7 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
         verbosity = level
         choices[Kind.ToolGroups.ordinal].clear()
         choices[Kind.Tools.ordinal].clear()
+        openedWhileRunning.clear()
     }
 
     companion object {
@@ -88,6 +124,7 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
                     saved.add(opened)
                     saved.add(closed)
                 }
+                saved.add(ArrayList(state.openedWhileRunning.keys))
                 saved
             },
             restore = { saved ->
@@ -96,6 +133,10 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
                 for (kind in Kind.entries) {
                     for (id in saved[1 + kind.ordinal * 2]) state.setOpen(kind, id, true)
                     for (id in saved[2 + kind.ordinal * 2]) state.setOpen(kind, id, false)
+                }
+                val pendingIndex = 1 + Kind.entries.size * 2
+                if (saved.size > pendingIndex) {
+                    for (id in saved[pendingIndex]) state.openedWhileRunning[id] = Unit
                 }
                 state
             },

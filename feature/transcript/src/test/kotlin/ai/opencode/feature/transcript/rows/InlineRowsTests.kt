@@ -8,8 +8,10 @@ import ai.opencode.server.model.OpenCodeQuestion
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.TranscriptNoticeKind
+import androidx.compose.runtime.saveable.SaverScope
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -330,16 +332,82 @@ class InlineRowsTests {
         assertTrue(state.isOpen(kind, "t1", startsOpen = true))
     }
 
-    @Test fun aTappedRowKeepsTheReadersChoiceWhenItsOutputArrives() {
+    @Test fun aTappedRowOpenedWhileRunningClosesWhenItFinishes() {
         val kind = TranscriptDisclosureState.Kind.Tools
         val state = TranscriptDisclosureState(TranscriptVerbosity.High)
-        state.toggle(kind, "running", entryID = "e", startsOpen = false)
-        assertTrue("Opened while it ran, it stays open once its output starts it open", state.isOpen(kind, "running", startsOpen = true))
+        state.toggle(kind, "running", entryID = "e", startsOpen = false, running = true)
+        assertTrue("Open while it runs", state.isOpen(kind, "running", startsOpen = true, running = true))
+        assertFalse("Reads closed as soon as the run ends", state.isOpen(kind, "running", startsOpen = true, running = false))
+        state.finishTool(kind, "running")
+        assertFalse("The closed choice is fixed", state.isOpen(kind, "running", startsOpen = true))
+        assertFalse("High verbosity does not reopen it", state.isOpen(kind, "running", startsOpen = true, running = false))
+        assertTrue("An untouched row opens with its output", state.isOpen(kind, "other", startsOpen = true, running = false))
+    }
 
-        state.toggle(kind, "shown", entryID = "e", startsOpen = true)
-        assertFalse(state.isOpen(kind, "shown", startsOpen = true))
-        assertFalse("Closed, it stays closed", state.isOpen(kind, "shown", startsOpen = false))
-        assertTrue("An untouched row opens with its output", state.isOpen(kind, "other", startsOpen = true))
+    @Test fun aRowOpenedAfterFinishingStaysOpen() {
+        val kind = TranscriptDisclosureState.Kind.Tools
+        val state = TranscriptDisclosureState(TranscriptVerbosity.High)
+        state.toggle(kind, "done", entryID = "e", startsOpen = false, running = false)
+        assertTrue(state.isOpen(kind, "done", startsOpen = false, running = false))
+        state.finishTool(kind, "done")
+        assertTrue("finishTool leaves a row not opened while running", state.isOpen(kind, "done", startsOpen = false, running = false))
+    }
+
+    @Test fun aRowClosedWhileRunningStaysClosedAfterFinishing() {
+        val kind = TranscriptDisclosureState.Kind.Tools
+        val state = TranscriptDisclosureState(TranscriptVerbosity.High)
+        state.toggle(kind, "closed", entryID = "e", startsOpen = true, running = true)
+        assertFalse(state.isOpen(kind, "closed", startsOpen = true, running = true))
+        state.finishTool(kind, "closed")
+        assertFalse(state.isOpen(kind, "closed", startsOpen = true, running = false))
+        assertFalse(state.isOpen(kind, "closed", startsOpen = true))
+    }
+
+    @Test fun aThoughtWithoutRunTrackingIsNotAutoClosed() {
+        val kind = TranscriptDisclosureState.Kind.Tools
+        val state = TranscriptDisclosureState(TranscriptVerbosity.High)
+        state.toggle(kind, "thought", entryID = "e", startsOpen = true, running = null)
+        state.toggle(kind, "thought", entryID = "e", startsOpen = true, running = null)
+        assertTrue(state.isOpen(kind, "thought", startsOpen = true, running = null))
+        state.finishTool(kind, "thought")
+        assertTrue("Thought choices stay as tapped", state.isOpen(kind, "thought", startsOpen = true, running = null))
+    }
+
+    @Test fun aNewVerbosityClearsPendingAutoCloses() {
+        val kind = TranscriptDisclosureState.Kind.Tools
+        val state = TranscriptDisclosureState(TranscriptVerbosity.Low)
+        state.toggle(kind, "running", entryID = "e", startsOpen = false, running = true)
+        assertFalse(state.isOpen(kind, "running", running = false))
+        state.changeVerbosity(TranscriptVerbosity.High)
+        assertTrue("changeVerbosity drops the pending auto-close", state.isOpen(kind, "running", startsOpen = true, running = false))
+    }
+
+    @Test fun theSaverRestoresPendingToolRowsAndToleratesTheOldFormat() {
+        val kind = TranscriptDisclosureState.Kind.Tools
+        val state = TranscriptDisclosureState(TranscriptVerbosity.High)
+        state.toggle(kind, "pending", entryID = "e", startsOpen = false, running = true)
+        assertTrue(state.isOpen(kind, "pending", startsOpen = false, running = true))
+        assertFalse(state.isOpen(kind, "pending", startsOpen = false, running = false))
+
+        val scope = object : SaverScope {
+            override fun canBeSaved(value: Any): Boolean = true
+        }
+        val saved = TranscriptDisclosureState.Saver.run { scope.save(state) } ?: error("state was not saved")
+        val restored = TranscriptDisclosureState.Saver.restore(saved) ?: error("state was not restored")
+        assertTrue(restored.isOpen(kind, "pending", startsOpen = false, running = true))
+        assertFalse(restored.isOpen(kind, "pending", startsOpen = false, running = false))
+        restored.finishTool(kind, "pending")
+        assertFalse("finishTool still fixes the closed choice after restore", restored.isOpen(kind, "pending", startsOpen = true))
+
+        val old = ArrayList<ArrayList<String>>()
+        old.add(arrayListOf(TranscriptVerbosity.High.name))
+        for (savedKind in TranscriptDisclosureState.Kind.entries) {
+            old.add(arrayListOf())
+            old.add(arrayListOf())
+        }
+        val oldRestored = TranscriptDisclosureState.Saver.restore(old) ?: error("old format was not restored")
+        assertEquals(TranscriptVerbosity.High, oldRestored.verbosity)
+        assertTrue("Old format has no pending auto-closes", oldRestored.isOpen(kind, "pending", startsOpen = true, running = false))
     }
 
     @Test fun aNewVerbosityResetsToolsAndKeepsTheRest() {
