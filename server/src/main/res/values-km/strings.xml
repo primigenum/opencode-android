@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">បានដល់ដែនកំណត់ប្រេកង់សំណើ</string>
     <string name="server_run_error_quota">បានដល់ដែនកំណត់ការប្រើប្រាស់</string>
     <string name="server_run_error_auth">អ្នកផ្តល់សេវាបានបដិសេធសោ API</string>
-    <string name="server_run_error_context_overflow">សម័យវែងពេកសម្រាប់ម៉ូដែលនេះ</string>
     <string name="server_run_error_invalid_request">អ្នកផ្តល់សេវាបានបដិសេធសំណើ</string>
     <string name="server_run_error_overloaded">ម៉ូដែលកំពុងផ្ទុកលើសទម្ងន់</string>
     <string name="server_run_error_internal">អ្នកផ្តល់សេវាមានបញ្ហា</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">មិនមានម៉ូដែលនេះទេ</string>
     <string name="server_run_error_unsupported_operation">ម៉ូដែលនេះមិនអាចធ្វើបែបនោះបានទេ</string>
     <string name="server_run_error_tool_execution">ឧបករណ៍មួយបានបរាជ័យ ហើយការដំណើរការបានឈប់</string>
+    <string name="server_run_error_free_limit">អ្នកបានប្រើសារឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។</string>
+    <string name="server_run_error_free_limit_reset">អ្នកបានប្រើសារឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ វានឹងកំណត់ឡើងវិញនៅ %1$s។</string>
+    <string name="server_run_error_go_limit">អ្នកបានដល់ដែនកំណត់ការប្រើប្រាស់ OpenCode Go របស់អ្នកហើយ។</string>
+    <string name="server_run_error_go_limit_reset">អ្នកបានដល់ដែនកំណត់ការប្រើប្រាស់ OpenCode Go របស់អ្នកហើយ។ វានឹងកំណត់ឡើងវិញនៅ %1$s។</string>
+    <string name="server_run_error_budget_limit">បានដល់ថវិកាកន្លែងធ្វើការ · ម៉ូដែលបង់ប្រាក់ត្រូវបានផ្អាករហូតដល់កំណត់ឡើងវិញ · ម៉ូដែលឥតគិតថ្លៃនៅតែដំណើរការ</string>
+    <string name="server_run_error_budget_limit_reset">បានដល់ថវិកាកន្លែងធ្វើការ · ម៉ូដែលបង់ប្រាក់ត្រូវបានផ្អាករហូតដល់ %1$s · ម៉ូដែលឥតគិតថ្លៃនៅតែដំណើរការ</string>
+    <string name="server_run_error_model_budget_limit">បានដល់ថវិកាម៉ូដែល · ម៉ូដែលនេះត្រូវបានផ្អាករហូតដល់កំណត់ឡើងវិញ</string>
+    <string name="server_run_error_model_budget_limit_reset">បានដល់ថវិកាម៉ូដែល · ម៉ូដែលនេះត្រូវបានផ្អាករហូតដល់ %1$s</string>
     <string name="server_run_error_other">ការដំណើរការបានឈប់ដោយសារកំហុស</string>
     <string name="server_run_retry_in_seconds">%1$s · នឹងព្យាយាមម្តងទៀតក្នុង %2$d វិនាទី</string>
     <string name="server_run_retry_now">%1$s · កំពុងព្យាយាមម្តងទៀត</string>

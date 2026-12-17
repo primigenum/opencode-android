@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Motywy</string>
+    <string name="settings_themes_search_placeholder">Szukaj motywów</string>
+    <string name="settings_themes_no_matches">Brak pasujących motywów</string>
     <string name="settings_themes_preview_description">Podgląd transkrypcji</string>
     <string name="settings_themes_preview_user_message">Pomóż mi ulepszyć ekran sesji. Pokaż, co znajdziesz, i wyjaśnij zmiany.</string>
     <string name="settings_themes_preview_reply">Udało mi się znaleźć problem z układem w %1$s. Transkrypcja i pole wiadomości dzielą dostępną wysokość, więc klawiatura dobrze sprawdza ich zachowanie w ciasnym widoku.</string>

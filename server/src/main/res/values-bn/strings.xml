@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">অনুরোধের হারের সীমায় পৌঁছেছে</string>
     <string name="server_run_error_quota">ব্যবহারের সীমায় পৌঁছেছে</string>
     <string name="server_run_error_auth">প্রদানকারী তার কী প্রত্যাখ্যান করেছে</string>
-    <string name="server_run_error_context_overflow">এই মডেলের জন্য সেশনটি খুব দীর্ঘ</string>
     <string name="server_run_error_invalid_request">প্রদানকারী অনুরোধটি প্রত্যাখ্যান করেছে</string>
     <string name="server_run_error_overloaded">মডেলে অতিরিক্ত চাপ রয়েছে</string>
     <string name="server_run_error_internal">প্রদানকারীর দিকে সমস্যা হয়েছে</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">এই মডেলটি উপলব্ধ নয়</string>
     <string name="server_run_error_unsupported_operation">এই মডেলটি তা করতে পারে না</string>
     <string name="server_run_error_tool_execution">একটি টুল ব্যর্থ হওয়ায় কাজ থেমে গেছে</string>
+    <string name="server_run_error_free_limit">আপনি আজকের বিনামূল্যের সব বার্তা ব্যবহার করেছেন।</string>
+    <string name="server_run_error_free_limit_reset">আপনি আজকের বিনামূল্যের সব বার্তা ব্যবহার করেছেন। এগুলো %1$s-এ রিসেট হবে।</string>
+    <string name="server_run_error_go_limit">আপনি আপনার OpenCode Go ব্যবহারের সীমায় পৌঁছেছেন।</string>
+    <string name="server_run_error_go_limit_reset">আপনি আপনার OpenCode Go ব্যবহারের সীমায় পৌঁছেছেন। এটি %1$s-এ রিসেট হবে।</string>
+    <string name="server_run_error_budget_limit">ওয়ার্কস্পেস বাজেট শেষ · রিসেট না হওয়া পর্যন্ত পেইড মডেল বিরতিতে · বিনামূল্যের মডেল এখনো কাজ করে</string>
+    <string name="server_run_error_budget_limit_reset">ওয়ার্কস্পেস বাজেট শেষ · %1$s পর্যন্ত পেইড মডেল বিরতিতে · বিনামূল্যের মডেল এখনো কাজ করে</string>
+    <string name="server_run_error_model_budget_limit">মডেল বাজেট শেষ · রিসেট না হওয়া পর্যন্ত এই মডেলটি বিরতিতে আছে</string>
+    <string name="server_run_error_model_budget_limit_reset">মডেল বাজেট শেষ · %1$s পর্যন্ত এই মডেলটি বিরতিতে আছে</string>
     <string name="server_run_error_other">ত্রুটির কারণে কাজ থেমে গেছে</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d সেকেন্ড পর আবার চেষ্টা করা হবে</string>
     <string name="server_run_retry_now">%1$s · পুনরায় চেষ্টা করা হচ্ছে</string>

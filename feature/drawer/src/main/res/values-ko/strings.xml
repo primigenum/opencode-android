@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">세션 화면을 개선해 주세요. 발견한 문제를 보여 주고 변경 사항을 설명해 주세요.</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift`에서 레이아웃 문제를 찾았어요. 대화 기록과 입력창이 사용 가능한 높이를 나눠 쓰기 때문에 키보드를 띄워 보면 레이아웃을 점검하기 좋아요.</string>
+    <string name="drawer_appearance_preview_changes_heading">바꾸고 싶은 점</string>
+    <string name="drawer_appearance_preview_change_composer">입력창을 키보드 위에 유지해요.</string>
+    <string name="drawer_appearance_preview_change_scroll">텍스트가 들어와도 스크롤 위치를 고정해요.</string>
+    <string name="drawer_appearance_preview_change_tools">**도구 진행 상황**을 한눈에 보기 쉽게 만들어요.</string>
     <string name="drawer_notifications_change_error">알림 설정을 변경할 수 없어요. 다시 시도해 주세요.</string>
 </resources>

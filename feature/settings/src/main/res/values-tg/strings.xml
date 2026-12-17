@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Мавзӯъҳо</string>
+    <string name="settings_themes_search_placeholder">Ҷустуҷӯи мавзӯъҳо</string>
+    <string name="settings_themes_no_matches">Мавзӯи мувофиқ нест</string>
     <string name="settings_themes_preview_description">Пешнамоиши матни суҳбат</string>
     <string name="settings_themes_preview_user_message">Барои беҳтар кардани экрани сессия кӯмак кунед. Чизи ёфтаатонро нишон диҳед ва тағйиротро шарҳ диҳед.</string>
     <string name="settings_themes_preview_reply">Мушкили ҷойгиршавиро дар %1$s ёфтам. Матни суҳбат ва майдони паём баландии дастрасро байни худ тақсим мекунанд, бинобар ин клавиатура барои санҷидани маҳдудиятҳо муфид аст.</string>

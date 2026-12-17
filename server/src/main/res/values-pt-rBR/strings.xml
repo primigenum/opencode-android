@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Limite de requisições atingido</string>
     <string name="server_run_error_quota">Limite de uso atingido</string>
     <string name="server_run_error_auth">O provedor rejeitou a chave de API</string>
-    <string name="server_run_error_context_overflow">Sessão longa demais para este modelo</string>
     <string name="server_run_error_invalid_request">O provedor rejeitou a requisição</string>
     <string name="server_run_error_overloaded">O modelo está sobrecarregado</string>
     <string name="server_run_error_internal">O provedor teve um problema</string>
@@ -56,6 +55,14 @@
     <string name="server_run_error_unavailable">Este modelo não está disponível</string>
     <string name="server_run_error_unsupported_operation">Este modelo não pode fazer isso</string>
     <string name="server_run_error_tool_execution">Uma ferramenta falhou e a execução parou</string>
+    <string name="server_run_error_free_limit">Você já usou as mensagens gratuitas de hoje.</string>
+    <string name="server_run_error_free_limit_reset">Você já usou as mensagens gratuitas de hoje. Elas serão redefinidas às %1$s.</string>
+    <string name="server_run_error_go_limit">Você atingiu seu limite de uso do OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Você atingiu seu limite de uso do OpenCode Go. Ele será redefinido às %1$s.</string>
+    <string name="server_run_error_budget_limit">Orçamento do espaço de trabalho atingido · modelos pagos pausados até a redefinição · modelos gratuitos continuam funcionando</string>
+    <string name="server_run_error_budget_limit_reset">Orçamento do espaço de trabalho atingido · modelos pagos pausados até %1$s · modelos gratuitos continuam funcionando</string>
+    <string name="server_run_error_model_budget_limit">Orçamento do modelo atingido · este modelo está pausado até a redefinição</string>
+    <string name="server_run_error_model_budget_limit_reset">Orçamento do modelo atingido · este modelo está pausado até %1$s</string>
     <string name="server_run_error_other">A execução parou com um erro</string>
     <string name="server_run_retry_in_seconds">%1$s · tentando novamente em %2$d s</string>
     <string name="server_run_retry_now">%1$s · tentando novamente</string>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Témata</string>
+    <string name="settings_themes_search_placeholder">Hledat témata</string>
+    <string name="settings_themes_no_matches">Žádná odpovídající témata</string>
     <string name="settings_themes_preview_description">Náhled přepisu</string>
     <string name="settings_themes_preview_user_message">Pomoz mi vylepšit obrazovku relace. Ukaž mi, co najdeš, a vysvětli změny.</string>
     <string name="settings_themes_preview_reply">Našel jsem problém s rozložením v %1$s. Přepis a editor zpráv sdílejí dostupnou výšku, takže klávesnice dobře prověří, jak rozložení funguje.</string>

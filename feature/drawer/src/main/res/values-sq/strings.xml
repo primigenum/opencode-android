@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Më ndihmo të përmirësoj ekranin e sesionit. Më trego çfarë gjen dhe shpjego ndryshimet.</string>
     <string name="drawer_appearance_preview_assistant_text">E gjeta problemin e paraqitjes në `SessionView.swift`. Transkripti dhe zona e shkrimit të mesazheve ndajnë lartësinë e disponueshme, ndaj tastiera është një provë e mirë për këtë.</string>
+    <string name="drawer_appearance_preview_changes_heading">Çfarë do të ndryshoja</string>
+    <string name="drawer_appearance_preview_change_composer">Mbaje fushën e shkrimit mbi tastierë.</string>
+    <string name="drawer_appearance_preview_change_scroll">Ruaje pozicionin e lëvizjes ndërsa vjen teksti.</string>
+    <string name="drawer_appearance_preview_change_tools">Bëje **ecurinë e mjeteve** të lehtë për t’u lexuar.</string>
     <string name="drawer_notifications_change_error">Nuk u ndryshuan dot njoftimet. Provo sërish.</string>
 </resources>

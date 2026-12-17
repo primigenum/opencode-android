@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Sessiýa ekranyny gowulandyrmaga kömek et. Tapan zatlaryňy görkez we üýtgeşmeleri düşündir.</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift` faýlynda ýerleşiş meselesini tapdym. Ýazgy we habar ýazmak meýdany elýeterli beýikligi paýlaşýar, şonuň üçin klawiatura munuň oňat synagydyr.</string>
+    <string name="drawer_appearance_preview_changes_heading">Nämeleri üýtgederdim</string>
+    <string name="drawer_appearance_preview_change_composer">Habar ýazmak panelini klawiaturanyň ýokarsynda saklaň.</string>
+    <string name="drawer_appearance_preview_change_scroll">Tekst geldikçe süýşüriş ýerini saklaň.</string>
+    <string name="drawer_appearance_preview_change_tools">**Guralyň gidişine** göz gezdirmegi aňsatlaşdyryň.</string>
     <string name="drawer_notifications_change_error">Bildirişleri üýtgedip bolmady. Täzeden synanyş.</string>
 </resources>

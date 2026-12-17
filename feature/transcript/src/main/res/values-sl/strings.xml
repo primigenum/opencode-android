@@ -106,6 +106,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Izberi</string>
+    <string name="transcript_goal_label">Cilj</string>
     <string name="transcript_pending_send_now">Pošlji zdaj</string>
     <string name="transcript_pending_move_to_queue">Premakni v čakalno vrsto</string>
     <string name="transcript_message_revert_to_here">Razveljavi sporočilo</string>

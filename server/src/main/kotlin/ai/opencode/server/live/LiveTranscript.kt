@@ -38,6 +38,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonElement
 import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.format.DateTimeParseException
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.seconds
 
@@ -206,8 +208,38 @@ private fun runErrorText(error: ErrorPayload): String {
     return if (human.isEmpty()) "Run failed: $kind" else "Run failed: $kind — $human"
 }
 
-private fun runError(error: ErrorPayload, beforeReply: Boolean = false) =
-    OpenCodeRunError(type = error.type ?: "unknown", message = error.message ?: "", status = error.status, beforeReply = beforeReply)
+private fun runError(error: ErrorPayload, time: MessageTimePayload?, beforeReply: Boolean = false) =
+    OpenCodeRunError(
+        type = error.type ?: "unknown",
+        message = error.message ?: "",
+        status = error.status,
+        beforeReply = beforeReply,
+        resetAt = limitResetAt(error, time),
+    )
+
+private const val MAX_RETRY_AFTER_MS = 45 * 86_400_000.0
+private val resetsAtField = Regex("\"resetsAt\"\\s*:\\s*\"([^\"]+)\"")
+
+/** When a usage limit comes back: the retry delay from when the step failed, or the `resetsAt` Console names for a budget. */
+private fun limitResetAt(error: ErrorPayload, time: MessageTimePayload?): Instant? {
+    when (error.type) {
+        "provider.free-limit", "provider.go-limit" -> {
+            val delay = error.retryAfterMs ?: return null
+            val base = time?.completed ?: time?.created ?: return null
+            if (delay < 0 || delay > MAX_RETRY_AFTER_MS) return null
+            return instantFromMillis(base + delay)
+        }
+        "provider.budget-limit", "provider.model-budget-limit" -> {
+            val stated = resetsAtField.find(error.response?.body ?: "")?.groupValues?.get(1) ?: return null
+            return try {
+                OffsetDateTime.parse(stated).toInstant()
+            } catch (_: DateTimeParseException) {
+                null
+            }
+        }
+        else -> return null
+    }
+}
 
 internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptItem> =
     transcriptItems(message, message.time?.created?.let(::instantFromMillis))
@@ -281,12 +313,12 @@ private fun transcriptItems(message: MessagePayload, createdAt: Instant?): List<
         val retry = message.retry
         if (error != null) {
             parts += OpenCodeTranscriptItem.RunError(
-                "${message.id}-error", runError(error), messageID = message.id, createdAt = createdAt,
+                "${message.id}-error", runError(error, message.time), messageID = message.id, createdAt = createdAt,
             )
         } else if (retry?.error != null) {
             parts += OpenCodeTranscriptItem.RunRetry(
                 "${message.id}-retry",
-                OpenCodeRunRetry(attempt = retry.attempt ?: 1, at = instantFromMillis(retry.at), error = runError(retry.error)),
+                OpenCodeRunRetry(attempt = retry.attempt ?: 1, at = instantFromMillis(retry.at), error = runError(retry.error, message.time)),
                 messageID = message.id,
                 createdAt = createdAt,
             )
@@ -338,7 +370,7 @@ private fun transcriptItems(message: MessagePayload, createdAt: Instant?): List<
     // only a run that failed before any step is new here.
     "idle" -> {
         val error = message.error
-        if (message.outcome == "failed" && error != null) listOf(OpenCodeTranscriptItem.RunError(message.id, runError(error, beforeReply = true)))
+        if (message.outcome == "failed" && error != null) listOf(OpenCodeTranscriptItem.RunError(message.id, runError(error, message.time, beforeReply = true)))
         else emptyList()
     }
 
@@ -639,5 +671,7 @@ internal fun syntheticNotice(
     val label = kind?.heading(metadata?.get("agent")?.string) ?: localized(R.string.server_notice_session_update)
     val body = cleanSyntheticBody(rawText)
     val childID = metadata?.get("childID")?.string?.trimmedWhitespace()?.nonEmpty
-    return OpenCodeTranscriptItem.Notice(id, "$label · $text", isError = failed, kind = kind, body = body, childID = childID)
+    // The server describes a goal's kickoff as "Goal: <objective>".
+    val goal = if (source == "goal") text.removePrefix("Goal: ") else null
+    return OpenCodeTranscriptItem.Notice(id, "$label · $text", isError = failed, kind = kind, body = body, childID = childID, goal = goal)
 }

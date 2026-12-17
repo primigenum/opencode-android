@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Thema\'s</string>
+    <string name="settings_themes_search_placeholder">Zoek thema\'s</string>
+    <string name="settings_themes_no_matches">Geen overeenkomende thema\'s</string>
     <string name="settings_themes_preview_description">Transcriptievoorbeeld</string>
     <string name="settings_themes_preview_user_message">Help me het sessiescherm te verbeteren. Laat zien wat je vindt en leg de wijzigingen uit.</string>
     <string name="settings_themes_preview_reply">Ik heb het lay-outprobleem in %1$s gevonden. De transcriptie en berichtinvoer delen de beschikbare hoogte, dus het toetsenbord is een goede stresstest.</string>

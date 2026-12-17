@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomozi mi poboljšati ekran sesije. Pokaži mi šta pronađeš i objasni promjene.</string>
     <string name="drawer_appearance_preview_assistant_text">Pronašao sam problem s rasporedom u `SessionView.swift`. Transkript i polje za poruku dijele dostupnu visinu, pa je tastatura dobar test za ograničen prostor.</string>
+    <string name="drawer_appearance_preview_changes_heading">Šta bih promijenio</string>
+    <string name="drawer_appearance_preview_change_composer">Drži polje za poruku iznad tastature.</string>
+    <string name="drawer_appearance_preview_change_scroll">Zadrži poziciju skrolovanja dok tekst pristiže.</string>
+    <string name="drawer_appearance_preview_change_tools">Učini **napredak alata** lako preglednim.</string>
     <string name="drawer_notifications_change_error">Nije moguće promijeniti obavještenja. Pokušaj ponovo.</string>
 </resources>

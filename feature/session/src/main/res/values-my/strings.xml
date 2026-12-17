@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">ချဲ့ထားသည်</string>
     <string name="session_background_work_open_subagent_label">အေးဂျင့်ခွဲ၏ စက်ရှင်ကို ဖွင့်ပါ</string>
     <string name="session_background_work_show_shell_label">shell ၏ ရလဒ်ကို ပြပါ</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">ရည်မှန်းချက်ကို ပြပါ</string>
+    <string name="session_goal_following">ရည်မှန်းချက်အတိုင်း လုပ်နေသည်</string>
+    <string name="session_goal_paused">ရည်မှန်းချက် ခဏရပ်ထားသည်</string>
+    <string name="session_goal_reached">ရည်မှန်းချက် ပြည့်မီပြီ</string>
+    <string name="session_goal_pause">ခဏရပ်ပါ</string>
+    <string name="session_goal_resume">ဆက်လုပ်ပါ</string>
+    <string name="session_goal_clear">ရှင်းလင်းပါ</string>
+    <string name="session_goal_command_failed">ရည်မှန်းချက်ကို အပ်ဒိတ်မလုပ်နိုင်ပါ</string>
+    <string name="session_btw_show_label">သီးခြားမေးခွန်းများကို ပြပါ</string>
+    <string name="session_btw_summary">သီးခြားမေးခွန်းများ</string>
+    <string name="session_btw_summary_answering">သီးခြားမေးခွန်း ဖြေနေသည်</string>
+    <string name="session_btw_summary_unread">သီးခြားမေးခွန်းအတွက် အဖြေအသစ်</string>
+    <string name="session_btw_summary_failed">သီးခြားမေးခွန်းကို မဖြေနိုင်ပါ</string>
+    <string name="session_btw_show_answer">အဖြေကို ပြပါ</string>
+    <string name="session_btw_answering">ဖြေနေသည်</string>
+    <string name="session_btw_failed">ထိုမေးခွန်းကို မဖြေနိုင်ပါ</string>
+    <string name="session_btw_empty">မော်ဒယ်က စာသားမပါဘဲ ပြန်ဖြေခဲ့သည်။</string>
+    <string name="session_btw_copy">အဖြေကို ကူးယူပါ</string>
+    <string name="session_btw_forget">ဒီမေးခွန်းကို မေ့လိုက်ပါ</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">ပူးတွဲပုံ</string>
     <string name="session_visual_tool_image">ကိရိယာမှ ပုံ</string>

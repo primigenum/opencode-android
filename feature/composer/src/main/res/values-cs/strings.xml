@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill">Dovednost</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Příkaz</string>
+    <string name="composer_autocomplete_btw">Položit vedlejší otázku</string>
     <string name="composer_autocomplete_no_matches">Žádné shody pro „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Dovednost, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>

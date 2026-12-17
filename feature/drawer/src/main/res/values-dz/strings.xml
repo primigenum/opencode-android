@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">ལཱ་ཡུན་གྱི་གསལ་གཞི་ལེགས་བཅོས་འབད་ནི་ལུ་ཆ་རོགས་འབད། འཚོལ་ཐོབ་མི་ཚུ་སྟོན་ཏེ་ བསྒྱུར་བཅོས་ཚུ་འགྲེལ་བཤད་འབད།</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift` ནང་བཀོད་རིས་ཀྱི་དཀའ་ངལ་འཚོལ་ཐོབ་ཅི། ཁ་སླབ་ཡིག་འབེབས་དང་འཕྲིན་དོན་འབྲི་ས་གཉིས་ཀྱིས་ ཡོད་པའི་མཐོ་ཚད་བགོ་སྟེ་ལག་ལེན་འཐབ་དོ། དེ་འབདཝ་ལས་ ལྡེ་སྒྲོམ་ཁ་ཕྱེ་སྟེ་ས་སྟོང་ཉུངམ་ད་ཚོད་ལྟ་འབད་བཏུབ།</string>
+    <string name="drawer_appearance_preview_changes_heading">ང་གིས་བསྒྱུར་བཅོས་འབད་ནི་ཨིན་མི།</string>
+    <string name="drawer_appearance_preview_change_composer">འཕྲིན་དོན་འབྲི་ས་འདི་ལྡེ་སྒྲོམ་གྱི་ལྟག་ལུ་བཞག</string>
+    <string name="drawer_appearance_preview_change_scroll">ཡིག་གུ་ལྷོད་སྐབས་བཤུད་པའི་གནས་ས་བཟུང་བཞག</string>
+    <string name="drawer_appearance_preview_change_tools">**ལག་ཆའི་འགྲོ་རིམ** བལྟ་སྟེ་ཧ་གོ་སླ་བ་སྦེ་བཟོ།</string>
     <string name="drawer_notifications_change_error">བརྡ་བསྐུལ་ཚུ་བསྒྱུར་བཅོས་འབད་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད།</string>
 </resources>

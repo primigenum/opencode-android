@@ -102,6 +102,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Zgjidh</string>
+    <string name="transcript_goal_label">Objektivi</string>
     <string name="transcript_pending_send_now">Dërgo tani</string>
     <string name="transcript_pending_move_to_queue">Vendos në radhë</string>
     <string name="transcript_message_revert_to_here">Rikthe mesazhin</string>

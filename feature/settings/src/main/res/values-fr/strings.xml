@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Thèmes</string>
+    <string name="settings_themes_search_placeholder">Rechercher des thèmes</string>
+    <string name="settings_themes_no_matches">Aucun thème correspondant</string>
     <string name="settings_themes_preview_description">Aperçu de la transcription</string>
     <string name="settings_themes_preview_user_message">Aidez-moi à améliorer l’écran de session. Montrez-moi ce que vous trouvez et expliquez les changements.</string>
     <string name="settings_themes_preview_reply">J’ai trouvé le problème de mise en page dans %1$s. La transcription et la zone de saisie se partagent la hauteur disponible. Le clavier permet donc de bien tester les limites.</string>

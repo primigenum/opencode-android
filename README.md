@@ -1,5 +1,13 @@
 # OpenCode for Android
 
+> [!IMPORTANT]
+> **OpenCode for Android has moved to
+> [anomalyco/opencode-mobile](https://github.com/anomalyco/opencode-mobile/tree/dev/android).**
+> Development, issues and releases continue there, and v0.8.30 is the last release in this
+> repo. Newer APKs are on
+> [opencode-mobile's releases](https://github.com/anomalyco/opencode-mobile/releases/latest)
+> and install over the one from here.
+
 The OpenCode app for Android, in Kotlin with Jetpack Compose and Material 3
 Expressive. The iOS app is the spec: same features, flows, copy and server contract, with
 Android-native visuals. Contributor and agent rules are in [AGENTS.md](AGENTS.md); parity with
@@ -8,7 +16,7 @@ iOS is tracked file by file in [docs/parity](docs/parity/README.md).
 ## Contributing
 
 We don't accept pull requests from outside contributors. Open an
-[issue](https://github.com/anomalyco/opencode-android/issues) instead: our agent triages every
+[issue](https://github.com/anomalyco/opencode-mobile/issues) instead: our agent triages every
 issue automatically and the team picks up the work.
 
 ## Try it on Android
@@ -41,7 +49,7 @@ first.
 To install from a computer instead: `adb install -r opencode-android.apk`.
 
 Every push to `dev` also publishes a debug build as the rolling
-[`dev-latest` pre-release](https://github.com/anomalyco/opencode-android/releases/tag/dev-latest).
+[`android/dev-latest` pre-release](https://github.com/anomalyco/opencode-mobile/releases/tag/android/dev-latest).
 It installs beside the release app, and its version (Settings, at the bottom) ends with the
 commit it was built from (for example `0.1.0-6be3053`). Each one is signed with a new debug key,
 so uninstall the previous debug build before installing the next.

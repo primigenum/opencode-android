@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill">Įgūdis</string>
     <string name="composer_autocomplete_subagent">Subagentas</string>
     <string name="composer_autocomplete_command">Komanda</string>
+    <string name="composer_autocomplete_btw">Užduoti šalutinį klausimą</string>
     <string name="composer_autocomplete_no_matches">Jokių atitikmenų pagal „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Įgūdis, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagentas, %1$s</string>

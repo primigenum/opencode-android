@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Теми</string>
+    <string name="settings_themes_search_placeholder">Търсене на теми</string>
+    <string name="settings_themes_no_matches">Няма съответстващи теми</string>
     <string name="settings_themes_preview_description">Преглед на преписа</string>
     <string name="settings_themes_preview_user_message">Помогни ми да подобря екрана на сесията. Покажи какво откри и обясни промените.</string>
     <string name="settings_themes_preview_reply">Открих проблема с оформлението в %1$s. Преписът и редакторът на съобщения си поделят наличната височина, затова клавиатурата е добър тест за това.</string>

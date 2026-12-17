@@ -10,8 +10,10 @@ import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
 import ai.opencode.server.model.FileReadTarget
+import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
@@ -77,6 +79,24 @@ class WireRequestTests {
         assertFalse(OpenCodeClientError.isLocationMissing(status = 404, body = ByteArray(0)))
         assertFalse(OpenCodeClientError.isLocationMissing(status = 404, body = """{"_tag":"NotFoundError"}""".encodeToByteArray()))
         assertFalse(OpenCodeClientError.isLocationMissing(status = 400, body = """{"_tag":"LocationNotFoundError"}""".encodeToByteArray()))
+    }
+
+    @Test
+    fun aCommandTheServerRejectsShowsTheServersReason() = runTest {
+        val body = """{"_tag":"CommandExecutionError","command":"goal","message":"A goal objective is limited to 4000 characters (got 4001)."}"""
+        withFixture(WireFixture { Reply.Json(500, body) }) { fixture ->
+            val error = expectClientError {
+                OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "x".repeat(4001), OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
+            }
+            assertEquals(500, error.statusCode)
+            assertEquals("A goal objective is limited to 4000 characters (got 4001).", error.message)
+        }
+        withFixture(WireFixture { Reply.Json(500, """{"_tag":"UnknownError","message":"boom"}""") }) { fixture ->
+            val error = expectClientError {
+                OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "ship it", OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
+            }
+            assertEquals("The server returned HTTP 500.", error.message)
+        }
     }
 
     @Test
@@ -272,6 +292,37 @@ class WireRequestTests {
             assertEquals(listOf("GET /api/experimental/job", "POST /api/experimental/job/cm_1/cancel"), requests.map { it.route })
             assertEquals(listOf("sessionID" to "ses_1", "descendants" to "true", "status" to "running"), requests[0].queryItems)
             assertTrue(requests[1].queryItems.isEmpty())
+        }
+    }
+
+    @Test
+    fun goalReadPostsTheSessionToTheGoalRPC() = runTest {
+        var reply = """{"output":{"id":"g","objective":"Ship it","status":"complete","reason":"Done","rounds":0,"maxRounds":50,"boot":"b","updatedAt":7}}"""
+        val fixture = WireFixture { Reply.Json(200, reply) }
+        withFixture(fixture) {
+            assertEquals(
+                OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Complete, reason = "Done"),
+                OpenCodeClient.liveValue.goal(fixture.server, "/work/repo", "ses_1"),
+            )
+            reply = """{"output":null}"""
+            assertNull(OpenCodeClient.liveValue.goal(fixture.server, "/work/repo", "ses_1"))
+
+            val request = fixture.requests.first()
+            assertEquals("POST /api/rpc/opencode.goal/get", request.route)
+            assertEquals(listOf("location[directory]" to "/work/repo"), request.queryItems)
+            assertEquals(json("""{"input":{"sessionID":"ses_1"}}"""), request.json())
+        }
+    }
+
+    @Test
+    fun generatePostsThePromptToTheSession() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"Because the mock was stale.","tokens":{"input":9,"output":5},"cost":0.001}}""") }
+        withFixture(fixture) {
+            assertEquals("Because the mock was stale.", OpenCodeClient.liveValue.generate(fixture.server, "ses_1", "Why did it fail?"))
+
+            val request = fixture.requests.single()
+            assertEquals("POST /api/session/ses_1/generate", request.route)
+            assertEquals(json("""{"prompt":"Why did it fail?"}"""), request.json())
         }
     }
 

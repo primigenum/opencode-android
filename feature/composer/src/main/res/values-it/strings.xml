@@ -166,6 +166,7 @@
     <string name="composer_autocomplete_skill">Competenza</string>
     <string name="composer_autocomplete_subagent">Subagente</string>
     <string name="composer_autocomplete_command">Comando</string>
+    <string name="composer_autocomplete_btw">Fai una domanda a parte</string>
     <string name="composer_autocomplete_no_matches">Nessuna corrispondenza per “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Competenza, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagente, %1$s</string>

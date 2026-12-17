@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">幫我改善工作階段畫面。讓我看看你發現了什麼，並說明修改內容。</string>
     <string name="drawer_appearance_preview_assistant_text">我在 `SessionView.swift` 找到了版面配置問題。對話紀錄和輸入區共用可用高度，所以可以用鍵盤來測試版面能否正常運作。</string>
+    <string name="drawer_appearance_preview_changes_heading">我會調整的地方</string>
+    <string name="drawer_appearance_preview_change_composer">讓輸入區保持在鍵盤上方。</string>
+    <string name="drawer_appearance_preview_change_scroll">新文字出現時固定捲動位置。</string>
+    <string name="drawer_appearance_preview_change_tools">讓**工具進度**一目了然。</string>
     <string name="drawer_notifications_change_error">無法變更通知設定，請再試一次。</string>
 </resources>

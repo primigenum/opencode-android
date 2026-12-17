@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">Đã đạt giới hạn tần suất</string>
     <string name="server_run_error_quota">Đã đạt giới hạn sử dụng</string>
     <string name="server_run_error_auth">Nhà cung cấp đã từ chối khóa API</string>
-    <string name="server_run_error_context_overflow">Phiên quá dài với mô hình này</string>
     <string name="server_run_error_invalid_request">Nhà cung cấp đã từ chối yêu cầu</string>
     <string name="server_run_error_overloaded">Mô hình đang quá tải</string>
     <string name="server_run_error_internal">Nhà cung cấp gặp sự cố</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">Mô hình này không có sẵn</string>
     <string name="server_run_error_unsupported_operation">Mô hình này không làm được việc đó</string>
     <string name="server_run_error_tool_execution">Một công cụ bị lỗi khiến lượt chạy dừng lại</string>
+    <string name="server_run_error_free_limit">Bạn đã dùng hết tin nhắn miễn phí hôm nay.</string>
+    <string name="server_run_error_free_limit_reset">Bạn đã dùng hết tin nhắn miễn phí hôm nay. Đặt lại vào %1$s.</string>
+    <string name="server_run_error_go_limit">Bạn đã đạt giới hạn sử dụng OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Bạn đã đạt giới hạn sử dụng OpenCode Go. Đặt lại vào %1$s.</string>
+    <string name="server_run_error_budget_limit">Đã đạt ngân sách không gian làm việc · mô hình trả phí tạm dừng đến khi được đặt lại · mô hình miễn phí vẫn hoạt động</string>
+    <string name="server_run_error_budget_limit_reset">Đã đạt ngân sách không gian làm việc · mô hình trả phí tạm dừng đến %1$s · mô hình miễn phí vẫn hoạt động</string>
+    <string name="server_run_error_model_budget_limit">Đã đạt ngân sách mô hình · mô hình này tạm dừng đến khi được đặt lại</string>
+    <string name="server_run_error_model_budget_limit_reset">Đã đạt ngân sách mô hình · mô hình này tạm dừng đến %1$s</string>
     <string name="server_run_error_other">Lượt chạy đã dừng do lỗi</string>
     <string name="server_run_retry_in_seconds">%1$s · thử lại sau %2$d giây</string>
     <string name="server_run_retry_now">%1$s · thử lại</string>

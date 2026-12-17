@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">U arrit kufiri i shpeshtësisë së kërkesave</string>
     <string name="server_run_error_quota">U arrit kufiri i përdorimit</string>
     <string name="server_run_error_auth">Ofruesi refuzoi tastin API</string>
-    <string name="server_run_error_context_overflow">Sesioni është tepër i gjatë për këtë model</string>
     <string name="server_run_error_invalid_request">Ofruesi refuzoi kërkesën</string>
     <string name="server_run_error_overloaded">Modeli është i mbingarkuar</string>
     <string name="server_run_error_internal">Ofruesi pati një problem</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Ky model nuk është i disponueshëm</string>
     <string name="server_run_error_unsupported_operation">Ky model nuk mund ta bëjë këtë</string>
     <string name="server_run_error_tool_execution">Një mjet dështoi dhe ekzekutimi u ndal</string>
+    <string name="server_run_error_free_limit">I ke përdorur mesazhet falas të sotme.</string>
+    <string name="server_run_error_free_limit_reset">I ke përdorur mesazhet falas të sotme. Rivendosen në %1$s.</string>
+    <string name="server_run_error_go_limit">Ke arritur kufirin e përdorimit të OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Ke arritur kufirin e përdorimit të OpenCode Go. Rivendoset në %1$s.</string>
+    <string name="server_run_error_budget_limit">U arrit buxheti i hapësirës së punës · modelet me pagesë në pauzë derisa të rivendoset · modelet falas punojnë ende</string>
+    <string name="server_run_error_budget_limit_reset">U arrit buxheti i hapësirës së punës · modelet me pagesë në pauzë deri në %1$s · modelet falas punojnë ende</string>
+    <string name="server_run_error_model_budget_limit">U arrit buxheti i modelit · ky model është në pauzë derisa të rivendoset</string>
+    <string name="server_run_error_model_budget_limit_reset">U arrit buxheti i modelit · ky model është në pauzë deri në %1$s</string>
     <string name="server_run_error_other">Ekzekutimi u ndal me një gabim</string>
     <string name="server_run_retry_in_seconds">%1$s · duke u përpjekur përsëri pas %2$d s</string>
     <string name="server_run_retry_now">%1$s · duke u përpjekur përsëri</string>

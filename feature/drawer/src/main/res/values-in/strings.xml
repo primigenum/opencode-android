@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Bantu saya memperbaiki layar sesi. Tunjukkan temuan Anda dan jelaskan perubahannya.</string>
     <string name="drawer_appearance_preview_assistant_text">Saya menemukan masalah tata letak di `SessionView.swift`. Transkrip dan kolom pesan berbagi ruang vertikal yang tersedia, jadi keyboard berguna untuk menguji batas tata letaknya.</string>
+    <string name="drawer_appearance_preview_changes_heading">Yang akan saya ubah</string>
+    <string name="drawer_appearance_preview_change_composer">Jaga kolom pesan tetap di atas keyboard.</string>
+    <string name="drawer_appearance_preview_change_scroll">Tahan posisi gulir saat teks masuk.</string>
+    <string name="drawer_appearance_preview_change_tools">Buat **progres alat** mudah dibaca.</string>
     <string name="drawer_notifications_change_error">Gagal mengubah notifikasi. Coba lagi.</string>
 </resources>

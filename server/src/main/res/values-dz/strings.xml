@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">ཞུ་བའི་མགྱོགས་ཚད་ཀྱི་ཚད་ལུ་ལྷོད་ཡོདཔ།</string>
     <string name="server_run_error_quota">ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ།</string>
     <string name="server_run_error_auth">བྱིན་མི་གིས་ APIལྡེ་མིག་ངོས་ལེན་མ་འབད་བས།</string>
-    <string name="server_run_error_context_overflow">དཔེ་ཚད་འདི་གི་དོན་ལུ་ལཱ་ཡུན་རིང་དྲགས་པས།</string>
     <string name="server_run_error_invalid_request">བྱིན་མི་གིས་ཞུ་བ་ངོས་ལེན་མ་འབད་བས།</string>
     <string name="server_run_error_overloaded">དཔེ་ཚད་ལུ་ལཱ་མང་དྲགས་པས།</string>
     <string name="server_run_error_internal">བྱིན་མི་ལུ་དཀའ་ངལ་བྱུང་ཡོདཔ།</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">དཔེ་ཚད་འདི་འཐོབ་མི་ཚུགས།</string>
     <string name="server_run_error_unsupported_operation">དཔེ་ཚད་འདི་གིས་དེ་འབད་མི་ཚུགས།</string>
     <string name="server_run_error_tool_execution">ལག་ཆ་ཅིག་མཐར་མ་འཁྱོལཝ་ལས་ལཱ་བཀག་ཡོདཔ།</string>
+    <string name="server_run_error_free_limit">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན།</string>
+    <string name="server_run_error_free_limit_reset">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན། དེ་ཚུ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_go_limit">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན།</string>
+    <string name="server_run_error_go_limit_reset">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན། དེ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_budget_limit">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_budget_limit_reset">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་ %1$s ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_model_budget_limit">དཔེ་ཚད་ཀྱི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · དཔེ་ཚད་འདི་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ་ཨིན།</string>
+    <string name="server_run_error_model_budget_limit_reset">དཔེ་ཚད་ཀྱི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · དཔེ་ཚད་འདི་ %1$s ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ་ཨིན།</string>
     <string name="server_run_error_other">འཛོལ་བ་ཅིག་ལས་ལཱ་བཀག་ཡོདཔ།</string>
     <string name="server_run_retry_in_seconds">%1$s · སྐར་ཆ་ %2$d གི་ཤུལ་ལས་ལོག་འབད་རྩོལ་བསྐྱེད་ནི།</string>
     <string name="server_run_retry_now">%1$s · ལོག་འབད་རྩོལ་བསྐྱེད་དོ།</string>

@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">Ур чадвар</string>
     <string name="composer_autocomplete_subagent">Дэд агент</string>
     <string name="composer_autocomplete_command">Тушаал</string>
+    <string name="composer_autocomplete_btw">Тусдаа асуулт асуух</string>
     <string name="composer_autocomplete_no_matches">“%1$s”-д тохирох зүйл алга</string>
     <string name="composer_autocomplete_skill_description">Ур чадвар, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Дэд агент, %1$s</string>

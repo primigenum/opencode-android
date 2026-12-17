@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">Dugnaskapur</string>
     <string name="composer_autocomplete_subagent">Undirumboð</string>
     <string name="composer_autocomplete_command">Skipan</string>
+    <string name="composer_autocomplete_btw">Set ein síðuspurning</string>
     <string name="composer_autocomplete_no_matches">Einki samsvar fyri „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Dugnaskapur, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Undirumboð, %1$s</string>

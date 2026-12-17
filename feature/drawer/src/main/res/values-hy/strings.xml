@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Օգնիր բարելավել նիստի էկրանը։ Ցույց տուր՝ ինչ ես գտել, և բացատրիր փոփոխությունները։</string>
     <string name="drawer_appearance_preview_assistant_text">Դասավորության խնդիրը գտա `SessionView.swift`-ում։ Սղագրությունն ու հաղորդագրության խմբագրիչը կիսում են հասանելի բարձրությունը, ուստի ստեղնաշարը լավ միջոց է դասավորությունը փորձարկելու համար։</string>
+    <string name="drawer_appearance_preview_changes_heading">Ինչ կփոխեի</string>
+    <string name="drawer_appearance_preview_change_composer">Պահել խմբագրիչը ստեղնաշարից վերև։</string>
+    <string name="drawer_appearance_preview_change_scroll">Պահպանել ոլորման դիրքը տեքստի ավելանալիս։</string>
+    <string name="drawer_appearance_preview_change_tools">**Գործիքների ընթացքը** դարձնել հեշտ ընթեռնելի։</string>
     <string name="drawer_notifications_change_error">Չհաջողվեց փոխել ծանուցումները։ Կրկին փորձեք։</string>
 </resources>

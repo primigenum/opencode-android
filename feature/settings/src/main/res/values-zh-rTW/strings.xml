@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">主題</string>
+    <string name="settings_themes_search_placeholder">搜尋主題</string>
+    <string name="settings_themes_no_matches">沒有符合的主題</string>
     <string name="settings_themes_preview_description">對話紀錄預覽</string>
     <string name="settings_themes_preview_user_message">幫我改善工作階段畫面。告訴我你發現了什麼，並說明變更。</string>
     <string name="settings_themes_preview_reply">我在 %1$s 找到了版面配置問題。對話紀錄和輸入區共用可用高度，因此可以用鍵盤來測試版面的極限。</string>

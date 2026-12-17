@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">已达到请求频率上限</string>
     <string name="server_run_error_quota">使用额度已用完</string>
     <string name="server_run_error_auth">提供商拒绝了 API 密钥</string>
-    <string name="server_run_error_context_overflow">会话过长，超出此模型的限制</string>
     <string name="server_run_error_invalid_request">提供商拒绝了请求</string>
     <string name="server_run_error_overloaded">模型负载过高</string>
     <string name="server_run_error_internal">提供商出现问题</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">此模型不可用</string>
     <string name="server_run_error_unsupported_operation">此模型不支持此操作</string>
     <string name="server_run_error_tool_execution">工具执行失败，运行已停止</string>
+    <string name="server_run_error_free_limit">今天的免费消息已用完。</string>
+    <string name="server_run_error_free_limit_reset">今天的免费消息已用完，将于 %1$s 重置。</string>
+    <string name="server_run_error_go_limit">你的 OpenCode Go 用量已达上限。</string>
+    <string name="server_run_error_go_limit_reset">你的 OpenCode Go 用量已达上限，将于 %1$s 重置。</string>
+    <string name="server_run_error_budget_limit">已达工作区预算上限 · 付费模型已暂停，重置后恢复 · 免费模型仍可使用</string>
+    <string name="server_run_error_budget_limit_reset">已达工作区预算上限 · 付费模型已暂停至 %1$s · 免费模型仍可使用</string>
+    <string name="server_run_error_model_budget_limit">已达模型预算上限 · 此模型已暂停，重置后恢复</string>
+    <string name="server_run_error_model_budget_limit_reset">已达模型预算上限 · 此模型已暂停至 %1$s</string>
     <string name="server_run_error_other">运行因错误而停止</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d 秒后重试</string>
     <string name="server_run_retry_now">%1$s · 重试中</string>

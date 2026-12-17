@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Me ajude a melhorar a tela da sessão. Mostre o que encontrar e explique as alterações.</string>
     <string name="drawer_appearance_preview_assistant_text">Encontrei o problema de layout em `SessionView.swift`. A transcrição e o editor de mensagens dividem a altura disponível, então o teclado é um bom teste para esse limite.</string>
+    <string name="drawer_appearance_preview_changes_heading">O que eu mudaria</string>
+    <string name="drawer_appearance_preview_change_composer">Manter o editor acima do teclado.</string>
+    <string name="drawer_appearance_preview_change_scroll">Preservar a posição da rolagem conforme o texto chega.</string>
+    <string name="drawer_appearance_preview_change_tools">Deixar o **progresso das ferramentas** fácil de ler.</string>
     <string name="drawer_notifications_change_error">Não foi possível alterar as notificações. Tente novamente.</string>
 </resources>

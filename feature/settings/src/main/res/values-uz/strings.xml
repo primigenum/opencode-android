@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mavzular</string>
+    <string name="settings_themes_search_placeholder">Mavzularni qidirish</string>
+    <string name="settings_themes_no_matches">Mos mavzular yo‘q</string>
     <string name="settings_themes_preview_description">Suhbat matnini oldindan ko‘rish</string>
     <string name="settings_themes_preview_user_message">Sessiya ekranini yaxshilashga yordam bering. Topganlaringizni ko‘rsating va o‘zgarishlarni tushuntiring.</string>
     <string name="settings_themes_preview_reply">%1$s ichida joylashuv muammosini topdim. Suhbat matni va xabar yozish maydoni mavjud balandlikni bo‘lishadi, shuning uchun klaviatura bilan sinash foydali.</string>

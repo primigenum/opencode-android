@@ -65,4 +65,12 @@ class ThemePaletteTests {
         assertEquals(TranscriptVerbosity.High, shared.get(SharedKeys.transcriptVerbosity))
         store.finish()
     }
+
+    @Test fun themesMatchingFindsAThemeByNameOrId() {
+        assertEquals(AppTheme.entries, themesMatching(" "))
+        assertEquals(listOf(AppTheme.Gruvbox), themesMatching("GRUV"))
+        assertEquals(listOf(AppTheme.RosePine), themesMatching("rose"))
+        assertEquals(listOf(AppTheme.TokyoNight), themesMatching("tokyonight"))
+        assertEquals(emptyList<AppTheme>(), themesMatching("no such theme"))
+    }
 }

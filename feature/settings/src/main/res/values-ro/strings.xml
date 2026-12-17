@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teme</string>
+    <string name="settings_themes_search_placeholder">Caută teme</string>
+    <string name="settings_themes_no_matches">Nicio temă potrivită</string>
     <string name="settings_themes_preview_description">Previzualizare transcriere</string>
     <string name="settings_themes_preview_user_message">Ajută-mă să îmbunătățesc ecranul sesiunii. Arată-mi ce găsești și explică modificările.</string>
     <string name="settings_themes_preview_reply">Am găsit problema de aranjare în %1$s. Transcrierea și editorul de mesaje împart înălțimea disponibilă, așa că tastatura e un bun test de rezistență.</string>

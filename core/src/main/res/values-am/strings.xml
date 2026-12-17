@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">የወኪል ምርጫ</string>
     <string name="core_experiment_hide_models_title">የማይጠቀሙባቸውን ሞዴሎች ደብቅ</string>
+    <string name="core_experiment_auto_accept_permissions_title">ፍቃዶችን በራስ-ሰር ተቀበል</string>
     <string name="core_experiment_background_call_intent_title">የዳራ ጥሪ አቋራጭ</string>
     <string name="core_experiment_voice_session_delegator_title">የOpenCode ክፍለ ጊዜ አስተላላፊ</string>
     <string name="core_experiment_share_screen_with_agents_title">ማያ ገጹን ለወኪሎች አጋራ</string>

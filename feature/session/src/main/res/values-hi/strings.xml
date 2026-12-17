@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">विस्तृत</string>
     <string name="session_background_work_open_subagent_label">सबएजेंट का सेशन खोलें</string>
     <string name="session_background_work_show_shell_label">शेल का आउटपुट दिखाएँ</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">लक्ष्य दिखाएँ</string>
+    <string name="session_goal_following">लक्ष्य पर काम जारी</string>
+    <string name="session_goal_paused">लक्ष्य रुका हुआ है</string>
+    <string name="session_goal_reached">लक्ष्य पूरा हुआ</string>
+    <string name="session_goal_pause">रोकें</string>
+    <string name="session_goal_resume">जारी रखें</string>
+    <string name="session_goal_clear">साफ़ करें</string>
+    <string name="session_goal_command_failed">लक्ष्य अपडेट नहीं किया जा सका</string>
+    <string name="session_btw_show_label">अलग प्रश्न दिखाएँ</string>
+    <string name="session_btw_summary">अलग प्रश्न</string>
+    <string name="session_btw_summary_answering">अलग प्रश्न का उत्तर दिया जा रहा है</string>
+    <string name="session_btw_summary_unread">अलग प्रश्न का नया उत्तर</string>
+    <string name="session_btw_summary_failed">अलग प्रश्न का उत्तर नहीं दिया जा सका</string>
+    <string name="session_btw_show_answer">उत्तर दिखाएँ</string>
+    <string name="session_btw_answering">उत्तर दिया जा रहा है</string>
+    <string name="session_btw_failed">उस प्रश्न का उत्तर नहीं दिया जा सका</string>
+    <string name="session_btw_empty">मॉडल ने बिना किसी टेक्स्ट के जवाब दिया।</string>
+    <string name="session_btw_copy">उत्तर कॉपी करें</string>
+    <string name="session_btw_forget">यह प्रश्न भूल जाएँ</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">संलग्न छवि</string>
     <string name="session_visual_tool_image">टूल की छवि</string>

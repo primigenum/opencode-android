@@ -298,6 +298,22 @@ data class OpenCodeJob(
     val ownerSessionID: String get() = if (kind == Kind.Subagent) childSessionID ?: sessionID else sessionID
 }
 
+/** A session's goal (`Goal.State`): what `/goal` set, and where the server's loop stands on it. */
+data class OpenCodeGoal(
+    val objective: String,
+    val status: Status,
+    /** Why it last changed: the reviewer's words, or what paused it. */
+    val reason: String? = null,
+) {
+    enum class Status(val rawValue: String) {
+        Active("active"), Paused("paused"), Complete("complete");
+
+        companion object {
+            fun of(raw: String): Status? = entries.firstOrNull { it.rawValue == raw }
+        }
+    }
+}
+
 /** A running server shell (`Shell.Info`). `metadata.sessionID` names the owner. */
 data class OpenCodeShell(
     val id: String,

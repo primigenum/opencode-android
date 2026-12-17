@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Συμπληρώθηκε το όριο αιτημάτων</string>
     <string name="server_run_error_quota">Συμπληρώθηκε το όριο χρήσης</string>
     <string name="server_run_error_auth">Ο πάροχος απέρριψε το κλειδί του</string>
-    <string name="server_run_error_context_overflow">Η συνεδρία είναι πολύ μεγάλη για αυτό το μοντέλο</string>
     <string name="server_run_error_invalid_request">Ο πάροχος απέρριψε το αίτημα</string>
     <string name="server_run_error_overloaded">Το μοντέλο είναι υπερφορτωμένο</string>
     <string name="server_run_error_internal">Παρουσιάστηκε πρόβλημα στον πάροχο</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Αυτό το μοντέλο δεν είναι διαθέσιμο</string>
     <string name="server_run_error_unsupported_operation">Αυτό το μοντέλο δεν μπορεί να το κάνει</string>
     <string name="server_run_error_tool_execution">Ένα εργαλείο απέτυχε και η εκτέλεση σταμάτησε</string>
+    <string name="server_run_error_free_limit">Χρησιμοποιήσατε όλα τα σημερινά δωρεάν μηνύματα.</string>
+    <string name="server_run_error_free_limit_reset">Χρησιμοποιήσατε όλα τα σημερινά δωρεάν μηνύματα. Επαναφορά στις %1$s.</string>
+    <string name="server_run_error_go_limit">Συμπληρώσατε το όριο χρήσης σας στο OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Συμπληρώσατε το όριο χρήσης σας στο OpenCode Go. Επαναφορά στις %1$s.</string>
+    <string name="server_run_error_budget_limit">Συμπληρώθηκε ο προϋπολογισμός του χώρου εργασίας · τα μοντέλα επί πληρωμή είναι σε παύση έως την επαναφορά · τα δωρεάν μοντέλα λειτουργούν κανονικά</string>
+    <string name="server_run_error_budget_limit_reset">Συμπληρώθηκε ο προϋπολογισμός του χώρου εργασίας · τα μοντέλα επί πληρωμή είναι σε παύση έως %1$s · τα δωρεάν μοντέλα λειτουργούν κανονικά</string>
+    <string name="server_run_error_model_budget_limit">Συμπληρώθηκε ο προϋπολογισμός του μοντέλου · αυτό το μοντέλο είναι σε παύση έως την επαναφορά</string>
+    <string name="server_run_error_model_budget_limit_reset">Συμπληρώθηκε ο προϋπολογισμός του μοντέλου · αυτό το μοντέλο είναι σε παύση έως %1$s</string>
     <string name="server_run_error_other">Η εκτέλεση σταμάτησε λόγω σφάλματος</string>
     <string name="server_run_retry_in_seconds">%1$s · επαναπροσπαθώ σε %2$d δευτ.</string>
     <string name="server_run_retry_now">%1$s · επαναπροσπαθώ</string>

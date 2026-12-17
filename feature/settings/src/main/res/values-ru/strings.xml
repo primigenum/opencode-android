@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Темы</string>
+    <string name="settings_themes_search_placeholder">Поиск тем</string>
+    <string name="settings_themes_no_matches">Подходящих тем нет</string>
     <string name="settings_themes_preview_description">Предпросмотр переписки</string>
     <string name="settings_themes_preview_user_message">Помоги улучшить экран сессии. Покажи, что найдёшь, и объясни изменения.</string>
     <string name="settings_themes_preview_reply">Проблема с вёрсткой нашлась в %1$s. Переписка и поле ввода делят доступную высоту, поэтому клавиатура помогает проверить вёрстку под нагрузкой.</string>

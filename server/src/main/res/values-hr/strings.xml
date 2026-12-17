@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Dosegnuto je ograničenje učestalosti zahtjeva</string>
     <string name="server_run_error_quota">Dosegnuto je ograničenje upotrebe</string>
     <string name="server_run_error_auth">Pružatelj usluga odbio je svoj ključ</string>
-    <string name="server_run_error_context_overflow">Sesija je preduga za ovaj model</string>
     <string name="server_run_error_invalid_request">Pružatelj usluga odbio je zahtjev</string>
     <string name="server_run_error_overloaded">Model je preopterećen</string>
     <string name="server_run_error_internal">Došlo je do problema kod pružatelja usluga</string>
@@ -56,6 +55,14 @@
     <string name="server_run_error_unavailable">Ovaj model nije dostupan</string>
     <string name="server_run_error_unsupported_operation">Ovaj model to ne može</string>
     <string name="server_run_error_tool_execution">Alat nije uspio pa je izvođenje zaustavljeno</string>
+    <string name="server_run_error_free_limit">Iskoristili ste današnje besplatne poruke.</string>
+    <string name="server_run_error_free_limit_reset">Iskoristili ste današnje besplatne poruke. Resetiraju se u %1$s.</string>
+    <string name="server_run_error_go_limit">Dosegnuli ste ograničenje upotrebe za OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Dosegnuli ste ograničenje upotrebe za OpenCode Go. Resetira se u %1$s.</string>
+    <string name="server_run_error_budget_limit">Budžet radnog prostora je dosegnut · plaćeni modeli pauzirani do resetiranja · besplatni modeli i dalje rade</string>
+    <string name="server_run_error_budget_limit_reset">Budžet radnog prostora je dosegnut · plaćeni modeli pauzirani do %1$s · besplatni modeli i dalje rade</string>
+    <string name="server_run_error_model_budget_limit">Budžet modela je dosegnut · ovaj model je pauziran do resetiranja</string>
+    <string name="server_run_error_model_budget_limit_reset">Budžet modela je dosegnut · ovaj model je pauziran do %1$s</string>
     <string name="server_run_error_other">Izvođenje je zaustavljeno zbog greške</string>
     <string name="server_run_retry_in_seconds">%1$s · ponovni pokušaj za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponovni pokušaj</string>

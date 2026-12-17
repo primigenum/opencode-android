@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">İstek sınırına ulaşıldı</string>
     <string name="server_run_error_quota">Kullanım sınırına ulaşıldı</string>
     <string name="server_run_error_auth">Sağlayıcı API anahtarını reddetti</string>
-    <string name="server_run_error_context_overflow">Oturum bu model için çok uzun</string>
     <string name="server_run_error_invalid_request">Sağlayıcı isteği reddetti</string>
     <string name="server_run_error_overloaded">Model aşırı yoğun</string>
     <string name="server_run_error_internal">Sağlayıcıda bir sorun oluştu</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Bu model mevcut değil</string>
     <string name="server_run_error_unsupported_operation">Bu model bunu yapamıyor</string>
     <string name="server_run_error_tool_execution">Bir araç hata verdi ve çalışma durdu</string>
+    <string name="server_run_error_free_limit">Bugünkü ücretsiz mesaj hakkınızı kullandınız.</string>
+    <string name="server_run_error_free_limit_reset">Bugünkü ücretsiz mesaj hakkınızı kullandınız. %1$s itibarıyla sıfırlanır.</string>
+    <string name="server_run_error_go_limit">OpenCode Go kullanım sınırınıza ulaştınız.</string>
+    <string name="server_run_error_go_limit_reset">OpenCode Go kullanım sınırınıza ulaştınız. %1$s itibarıyla sıfırlanır.</string>
+    <string name="server_run_error_budget_limit">Çalışma alanı bütçesine ulaşıldı · ücretli modeller sıfırlanana kadar duraklatıldı · ücretsiz modeller çalışmaya devam ediyor</string>
+    <string name="server_run_error_budget_limit_reset">Çalışma alanı bütçesine ulaşıldı · ücretli modeller duraklatıldı (sıfırlanma: %1$s) · ücretsiz modeller çalışmaya devam ediyor</string>
+    <string name="server_run_error_model_budget_limit">Model bütçesine ulaşıldı · bu model sıfırlanana kadar duraklatıldı</string>
+    <string name="server_run_error_model_budget_limit_reset">Model bütçesine ulaşıldı · bu model duraklatıldı (sıfırlanma: %1$s)</string>
     <string name="server_run_error_other">Çalışma bir hata nedeniyle durdu</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d sn sonra yeniden denenecek</string>
     <string name="server_run_retry_now">%1$s · yeniden deneniyor</string>

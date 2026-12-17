@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teme</string>
+    <string name="settings_themes_search_placeholder">Pretraži teme</string>
+    <string name="settings_themes_no_matches">Nema odgovarajućih tema</string>
     <string name="settings_themes_preview_description">Pregled transkripta</string>
     <string name="settings_themes_preview_user_message">Pomozi mi poboljšati ekran sesije. Pokaži mi šta pronađeš i objasni promjene.</string>
     <string name="settings_themes_preview_reply">Pronašao sam problem s rasporedom u %1$s. Transkript i polje za poruku dijele dostupnu visinu, pa je tastatura dobar test za skučen prostor.</string>

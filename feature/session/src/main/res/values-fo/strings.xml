@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Víðkað</string>
     <string name="session_background_work_open_subagent_label">Opna setuna hjá undirumboðinum</string>
     <string name="session_background_work_show_shell_label">Vís úttakið frá shellinum</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Vís málið</string>
+    <string name="session_goal_following">Fylgir málinum</string>
+    <string name="session_goal_paused">Málið er steðgað fyribils</string>
+    <string name="session_goal_reached">Málið er nátt</string>
+    <string name="session_goal_pause">Steðga fyribils</string>
+    <string name="session_goal_resume">Halt fram</string>
+    <string name="session_goal_clear">Rudda</string>
+    <string name="session_goal_command_failed">Kundi ikki dagføra málið</string>
+    <string name="session_btw_show_label">Vís síðuspurningar</string>
+    <string name="session_btw_summary">Síðuspurningar</string>
+    <string name="session_btw_summary_answering">Svarar einum síðuspurningi</string>
+    <string name="session_btw_summary_unread">Nýtt svar upp á ein síðuspurning</string>
+    <string name="session_btw_summary_failed">Kundi ikki svara einum síðuspurningi</string>
+    <string name="session_btw_show_answer">Vís svarið</string>
+    <string name="session_btw_answering">Svarar</string>
+    <string name="session_btw_failed">Kundi ikki svara tí spurninginum</string>
+    <string name="session_btw_empty">Modellið svaraði uttan nakran tekst.</string>
+    <string name="session_btw_copy">Avrita svar</string>
+    <string name="session_btw_forget">Gloym hendan spurningin</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Viðfest mynd</string>
     <string name="session_visual_tool_image">Mynd frá tóli</string>

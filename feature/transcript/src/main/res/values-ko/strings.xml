@@ -100,6 +100,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">선택</string>
+    <string name="transcript_goal_label">목표</string>
     <string name="transcript_pending_send_now">지금 보내기</string>
     <string name="transcript_pending_move_to_queue">대기열로 이동</string>
     <string name="transcript_message_revert_to_here">메시지 되돌리기</string>

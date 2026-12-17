@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">ඉල්ලීම් වේග සීමාවට ළඟා වුණා</string>
     <string name="server_run_error_quota">භාවිත සීමාවට ළඟා වුණා</string>
     <string name="server_run_error_auth">සපයන්නා API යතුර ප්‍රතික්ෂේප කළා</string>
-    <string name="server_run_error_context_overflow">මෙම ආකෘතියට සැසිය දිග වැඩියි</string>
     <string name="server_run_error_invalid_request">සපයන්නා ඉල්ලීම ප්‍රතික්ෂේප කළා</string>
     <string name="server_run_error_overloaded">ආකෘතියට වැඩ බර වැඩියි</string>
     <string name="server_run_error_internal">සපයන්නාගේ ගැටලුවක් ඇති වුණා</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">මෙම ආකෘතිය ලබාගත නොහැකියි</string>
     <string name="server_run_error_unsupported_operation">මෙම ආකෘතියට එය කළ නොහැකියි</string>
     <string name="server_run_error_tool_execution">මෙවලමක් අසාර්ථක වී ධාවනය නැවතුණා</string>
+    <string name="server_run_error_free_limit">ඔබ අද නොමිලේ පණිවිඩ භාවිත කර අවසන්.</string>
+    <string name="server_run_error_free_limit_reset">ඔබ අද නොමිලේ පණිවිඩ භාවිත කර අවසන්. ඒවා %1$s ට යළි පිහිටුවේ.</string>
+    <string name="server_run_error_go_limit">ඔබේ OpenCode Go භාවිත සීමාවට ළඟා වුණා.</string>
+    <string name="server_run_error_go_limit_reset">ඔබේ OpenCode Go භාවිත සීමාවට ළඟා වුණා. එය %1$s ට යළි පිහිටුවේ.</string>
+    <string name="server_run_error_budget_limit">වැඩබිම් අයවැයට ළඟා විය · යළි පිහිටුවන තෙක් ගෙවන ආකෘති විරාම කර ඇත · නොමිලේ ආකෘති තවමත් වැඩ කරයි</string>
+    <string name="server_run_error_budget_limit_reset">වැඩබිම් අයවැයට ළඟා විය · %1$s තෙක් ගෙවන ආකෘති විරාම කර ඇත · නොමිලේ ආකෘති තවමත් වැඩ කරයි</string>
+    <string name="server_run_error_model_budget_limit">ආකෘති අයවැයට ළඟා විය · යළි පිහිටුවන තෙක් මෙම ආකෘතිය විරාම කර ඇත</string>
+    <string name="server_run_error_model_budget_limit_reset">ආකෘති අයවැයට ළඟා විය · %1$s තෙක් මෙම ආකෘතිය විරාම කර ඇත</string>
     <string name="server_run_error_other">දෝෂයක් නිසා ධාවනය නැවතුණා</string>
     <string name="server_run_retry_in_seconds">%1$s · තත්පර %2$dකින් නැවත උත්සාහ කරනවා</string>
     <string name="server_run_retry_now">%1$s · නැවත උත්සාහ කරනවා</string>

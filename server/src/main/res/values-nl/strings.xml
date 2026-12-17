@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Verzoeklimiet bereikt</string>
     <string name="server_run_error_quota">Gebruikslimiet bereikt</string>
     <string name="server_run_error_auth">De aanbieder heeft de API-sleutel geweigerd</string>
-    <string name="server_run_error_context_overflow">Sessie te lang voor dit model</string>
     <string name="server_run_error_invalid_request">De aanbieder heeft het verzoek geweigerd</string>
     <string name="server_run_error_overloaded">Het model is overbelast</string>
     <string name="server_run_error_internal">Er was een probleem bij de aanbieder</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Dit model is niet beschikbaar</string>
     <string name="server_run_error_unsupported_operation">Dit model kan dat niet</string>
     <string name="server_run_error_tool_execution">Een hulpmiddel is mislukt en de uitvoering is gestopt</string>
+    <string name="server_run_error_free_limit">Je gratis berichten voor vandaag zijn op.</string>
+    <string name="server_run_error_free_limit_reset">Je gratis berichten voor vandaag zijn op. Ze worden om %1$s gereset.</string>
+    <string name="server_run_error_go_limit">Je hebt je gebruikslimiet voor OpenCode Go bereikt.</string>
+    <string name="server_run_error_go_limit_reset">Je hebt je gebruikslimiet voor OpenCode Go bereikt. Deze wordt om %1$s gereset.</string>
+    <string name="server_run_error_budget_limit">Werkruimtebudget bereikt · betaalde modellen gepauzeerd tot de reset · gratis modellen werken nog</string>
+    <string name="server_run_error_budget_limit_reset">Werkruimtebudget bereikt · betaalde modellen gepauzeerd tot %1$s · gratis modellen werken nog</string>
+    <string name="server_run_error_model_budget_limit">Modelbudget bereikt · dit model is gepauzeerd tot de reset</string>
+    <string name="server_run_error_model_budget_limit_reset">Modelbudget bereikt · dit model is gepauzeerd tot %1$s</string>
     <string name="server_run_error_other">De uitvoering is gestopt door een fout</string>
     <string name="server_run_retry_in_seconds">%1$s · opnieuw proberen over %2$d s</string>
     <string name="server_run_retry_now">%1$s · opnieuw proberen</string>

@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">अनुरोधों की दर की सीमा पूरी हो गई</string>
     <string name="server_run_error_quota">उपयोग की सीमा पूरी हो गई</string>
     <string name="server_run_error_auth">प्रोवाइडर ने अपनी कुंजी अस्वीकार कर दी</string>
-    <string name="server_run_error_context_overflow">सेशन इस मॉडल के लिए बहुत लंबा है</string>
     <string name="server_run_error_invalid_request">प्रोवाइडर ने अनुरोध अस्वीकार कर दिया</string>
     <string name="server_run_error_overloaded">मॉडल पर बहुत ज़्यादा लोड है</string>
     <string name="server_run_error_internal">प्रोवाइडर में समस्या आई</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">यह मॉडल उपलब्ध नहीं है</string>
     <string name="server_run_error_unsupported_operation">यह मॉडल ऐसा नहीं कर सकता</string>
     <string name="server_run_error_tool_execution">टूल असफल होने से काम रुक गया</string>
+    <string name="server_run_error_free_limit">आपने आज के मुफ़्त संदेश इस्तेमाल कर लिए हैं।</string>
+    <string name="server_run_error_free_limit_reset">आपने आज के मुफ़्त संदेश इस्तेमाल कर लिए हैं। ये %1$s पर रीसेट होंगे।</string>
+    <string name="server_run_error_go_limit">आपकी OpenCode Go उपयोग सीमा पूरी हो गई है।</string>
+    <string name="server_run_error_go_limit_reset">आपकी OpenCode Go उपयोग सीमा पूरी हो गई है। यह %1$s पर रीसेट होगी।</string>
+    <string name="server_run_error_budget_limit">वर्कस्पेस बजट पूरा हो गया · पेड मॉडल रीसेट होने तक रुके हुए हैं · मुफ़्त मॉडल अभी भी काम करते हैं</string>
+    <string name="server_run_error_budget_limit_reset">वर्कस्पेस बजट पूरा हो गया · पेड मॉडल %1$s तक रुके हुए हैं · मुफ़्त मॉडल अभी भी काम करते हैं</string>
+    <string name="server_run_error_model_budget_limit">मॉडल बजट पूरा हो गया · यह मॉडल रीसेट होने तक रुका हुआ है</string>
+    <string name="server_run_error_model_budget_limit_reset">मॉडल बजट पूरा हो गया · यह मॉडल %1$s तक रुका हुआ है</string>
     <string name="server_run_error_other">त्रुटि के कारण काम रुक गया</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d सेकंड में दोबारा प्रयास होगा</string>
     <string name="server_run_retry_now">%1$s · दोबारा प्रयास हो रहा है</string>

@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">Вештина</string>
     <string name="composer_autocomplete_subagent">Субагенс</string>
     <string name="composer_autocomplete_command">Наредба</string>
+    <string name="composer_autocomplete_btw">Постави споредно прашање</string>
     <string name="composer_autocomplete_no_matches">Нема совпаѓања за „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Вештина, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагенс, %1$s</string>

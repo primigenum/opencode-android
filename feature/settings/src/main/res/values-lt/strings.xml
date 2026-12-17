@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temos</string>
+    <string name="settings_themes_search_placeholder">Ieškoti temų</string>
+    <string name="settings_themes_no_matches">Nėra atitinkančių temų</string>
     <string name="settings_themes_preview_description">Pokalbio išrašo peržiūra</string>
     <string name="settings_themes_preview_user_message">Padėk patobulinti seanso ekraną. Parodyk, ką rasi, ir paaiškink pakeitimus.</string>
     <string name="settings_themes_preview_reply">Radau išdėstymo problemą faile %1$s. Pokalbio išrašas ir rašymo laukas dalijasi turimu aukščiu, tad klaviatūra padeda patikrinti, kaip viskas veikia ankštoje erdvėje.</string>

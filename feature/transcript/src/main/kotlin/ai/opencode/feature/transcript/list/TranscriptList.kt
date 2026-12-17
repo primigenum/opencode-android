@@ -107,7 +107,6 @@ import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -335,13 +334,8 @@ private fun TranscriptListContent(
         }
     }
 
-    // Not following: the top row holds still (the reversed list would hold the bottom one). Read without observing.
     scroller.keys = { currentItems(builder).map { it.key } }
     scroller.reduceMotion = reduceMotion
-    if (!scroller.isFollowing && !listState.isScrollInProgress && position.anchor == null) {
-        val keys = items.map { it.key }
-        Snapshot.withoutReadObservation { scroller.holdTopRow(keys) }
-    }
 
     var lastSendGeneration by remember { mutableIntStateOf(configuration.sendGeneration) }
     var sentWhileBrowsing by remember { mutableIntStateOf(0) }
@@ -349,7 +343,7 @@ private fun TranscriptListContent(
         lastSendGeneration = configuration.sendGeneration
         if (replySelection.isSelected) replySelection.clear()
         if (scroller.isAtEnd) {
-            listState.requestScrollToItem(0)
+            scroller.followEnd()
         } else {
             sentWhileBrowsing = configuration.sendGeneration
         }
@@ -673,6 +667,7 @@ private fun TranscriptListContent(
                             }
                         }
                         .onGloballyPositioned {
+                            scroller.onListPositioned(restoring = position.anchor != null)
                             imageViewport.bounds = it.boundsInWindow()
                             imageVisibility.setNeedsUpdate()
                         },
@@ -752,7 +747,7 @@ private fun TranscriptListContent(
                                             .onSizeChanged { size ->
                                                 val old = lastHeight[0]
                                                 lastHeight[0] = size.height
-                                                if (old != 0 && old != size.height) scroller.rowResizing(item.key, size.height, jumpThreshold)
+                                                if (old != 0 && old != size.height) scroller.rowResizing(item.key, size.height)
                                             },
                                     ) {
                                         CompositionLocalProvider(

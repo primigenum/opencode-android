@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Tíðnimörkum náð</string>
     <string name="server_run_error_quota">Notkunarhámarki náð</string>
     <string name="server_run_error_auth">Þjónustuveitan hafnaði lyklinum</string>
-    <string name="server_run_error_context_overflow">Setan er of löng fyrir þetta líkan</string>
     <string name="server_run_error_invalid_request">Þjónustuveitan hafnaði beiðninni</string>
     <string name="server_run_error_overloaded">Of mikið álag er á líkaninu</string>
     <string name="server_run_error_internal">Vandamál kom upp hjá þjónustuveitunni</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Þetta líkan er ekki tiltækt</string>
     <string name="server_run_error_unsupported_operation">Þetta líkan getur ekki gert það</string>
     <string name="server_run_error_tool_execution">Verkfæri brást og keyrslan stöðvaðist</string>
+    <string name="server_run_error_free_limit">Þú hefur notað ókeypis skilaboð dagsins.</string>
+    <string name="server_run_error_free_limit_reset">Þú hefur notað ókeypis skilaboð dagsins. Þau endurstillast %1$s.</string>
+    <string name="server_run_error_go_limit">Þú hefur náð notkunarhámarkinu þínu í OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Þú hefur náð notkunarhámarkinu þínu í OpenCode Go. Það endurstillist %1$s.</string>
+    <string name="server_run_error_budget_limit">Fjárhagsáætlun vinnusvæðis náð · greidd líkön í hléi þar til hún endurstillist · ókeypis líkön virka enn</string>
+    <string name="server_run_error_budget_limit_reset">Fjárhagsáætlun vinnusvæðis náð · greidd líkön í hléi til %1$s · ókeypis líkön virka enn</string>
+    <string name="server_run_error_model_budget_limit">Fjárhagsáætlun líkans náð · þetta líkan er í hléi þar til hún endurstillist</string>
+    <string name="server_run_error_model_budget_limit_reset">Fjárhagsáætlun líkans náð · þetta líkan er í hléi til %1$s</string>
     <string name="server_run_error_other">Keyrslan stöðvaðist vegna villu</string>
     <string name="server_run_retry_in_seconds">%1$s · reynir aftur eftir %2$d s</string>
     <string name="server_run_retry_now">%1$s · reynir aftur</string>

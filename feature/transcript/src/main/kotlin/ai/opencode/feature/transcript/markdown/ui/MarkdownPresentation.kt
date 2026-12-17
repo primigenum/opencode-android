@@ -146,6 +146,7 @@ data class PresentationOptions(
 object MarkdownPresentation {
     private val plainRun = InlineRun("")
     private const val wordJoiner = "\u2060"
+    private const val maxStyledRuns = 200
     /** No-break padding in the surrounding font: the glyph sits in a figure space. */
     const val chipLeadingPad = SessionLinkText.leadingPad
     const val chipTrailingPad = SessionLinkText.trailingPad
@@ -161,7 +162,7 @@ object MarkdownPresentation {
         links: LinkInteractionListener?,
         siteIcon: ((String) -> SiteIcon?)?,
     ): PresentedText {
-        val shaped = breakJoinerRuns(inline)
+        val shaped = capStyledRuns(breakJoinerRuns(inline))
         // Plain prose has no links, chips or math to present. Keep it span-free rather than
         // building groups and an empty SpanStyle over every run; Text supplies its base style.
         if (shaped.runs.all { it.sameAttributes(plainRun) }) {
@@ -295,6 +296,19 @@ object MarkdownPresentation {
             runs += run.copy(text = String(chars))
         }
         return InlineText(runs)
+    }
+
+    /** Android's span lookups are quadratic in a text's span count; runs past the cap show as plain text. */
+    private fun capStyledRuns(inline: InlineText): InlineText {
+        if (inline.runs.size <= maxStyledRuns) return inline
+        var styled = 0
+        val runs = ArrayList<InlineRun>(inline.runs.size)
+        for (run in inline.runs) {
+            if (!run.sameAttributes(plainRun)) styled++
+            runs += if (styled > maxStyledRuns) InlineRun(run.text) else run
+        }
+        if (styled <= maxStyledRuns) return inline
+        return InlineText.coalesced(runs)
     }
 
     private fun breakJoinerRuns(text: String): String {

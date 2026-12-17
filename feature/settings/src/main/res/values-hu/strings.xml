@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Témák</string>
+    <string name="settings_themes_search_placeholder">Témák keresése</string>
+    <string name="settings_themes_no_matches">Nincs megfelelő téma</string>
     <string name="settings_themes_preview_description">Átirat előnézete</string>
     <string name="settings_themes_preview_user_message">Segíts javítani a munkamenet képernyőjén. Mutasd meg, mit találsz, és magyarázd el a módosításokat.</string>
     <string name="settings_themes_preview_reply">Megtaláltam az elrendezési hibát itt: %1$s. Az átirat és az üzenetszerkesztő osztozik a rendelkezésre álló magasságon, így a billentyűzettel jól tesztelhető a szűkös hely.</string>

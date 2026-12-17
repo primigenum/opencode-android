@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">Shkathtësi</string>
     <string name="composer_autocomplete_subagent">Nënagjenti</string>
     <string name="composer_autocomplete_command">Komanda</string>
+    <string name="composer_autocomplete_btw">Bëj një pyetje anësore</string>
     <string name="composer_autocomplete_no_matches">Nuk ka përputhje për “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Shkathtësi, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Nënagjenti, %1$s</string>

@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Auta minua parantamaan istuntonäkymää. Näytä, mitä löydät, ja selitä muutokset.</string>
     <string name="drawer_appearance_preview_assistant_text">Löysin asetteluongelman tiedostosta `SessionView.swift`. Keskusteluloki ja viestikenttä jakavat käytettävissä olevan korkeuden, joten näppäimistö on hyvä rasitustesti.</string>
+    <string name="drawer_appearance_preview_changes_heading">Mitä muuttaisin</string>
+    <string name="drawer_appearance_preview_change_composer">Pidä viestikenttä näppäimistön yläpuolella.</string>
+    <string name="drawer_appearance_preview_change_scroll">Säilytä vierityskohta tekstin saapuessa.</string>
+    <string name="drawer_appearance_preview_change_tools">Tee **työkalujen etenemisestä** helposti silmäiltävää.</string>
     <string name="drawer_notifications_change_error">Ilmoitusasetusten muuttaminen epäonnistui. Yritä uudelleen.</string>
 </resources>

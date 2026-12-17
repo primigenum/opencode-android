@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Хүсэлтийн давтамжийн хязгаарт хүрлээ</string>
     <string name="server_run_error_quota">Хэрэглээний хязгаарт хүрлээ</string>
     <string name="server_run_error_auth">Үйлчилгээ үзүүлэгч түлхүүрийг зөвшөөрсөнгүй</string>
-    <string name="server_run_error_context_overflow">Сесс энэ загварт хэт урт байна</string>
     <string name="server_run_error_invalid_request">Үйлчилгээ үзүүлэгч хүсэлтийг зөвшөөрсөнгүй</string>
     <string name="server_run_error_overloaded">Загвар хэт ачаалалтай байна</string>
     <string name="server_run_error_internal">Үйлчилгээ үзүүлэгчид алдаа гарлаа</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Энэ загвар ашиглах боломжгүй байна</string>
     <string name="server_run_error_unsupported_operation">Энэ загвар үүнийг хийж чадахгүй</string>
     <string name="server_run_error_tool_execution">Хэрэгсэлд алдаа гарч, ажиллагаа зогслоо</string>
+    <string name="server_run_error_free_limit">Та өнөөдрийн үнэгүй мессежүүдээ ашиглаж дууслаа.</string>
+    <string name="server_run_error_free_limit_reset">Та өнөөдрийн үнэгүй мессежүүдээ ашиглаж дууслаа. %1$s цагт шинэчлэгдэнэ.</string>
+    <string name="server_run_error_go_limit">Та OpenCode Go хэрэглээний хязгаартаа хүрлээ.</string>
+    <string name="server_run_error_go_limit_reset">Та OpenCode Go хэрэглээний хязгаартаа хүрлээ. %1$s цагт шинэчлэгдэнэ.</string>
+    <string name="server_run_error_budget_limit">Ажлын талбарын төсөвт хүрлээ · төлбөртэй загварууд шинэчлэгдэх хүртэл түр зогссон · үнэгүй загварууд ажилласаар байна</string>
+    <string name="server_run_error_budget_limit_reset">Ажлын талбарын төсөвт хүрлээ · төлбөртэй загварууд %1$s хүртэл түр зогссон · үнэгүй загварууд ажилласаар байна</string>
+    <string name="server_run_error_model_budget_limit">Загварын төсөвт хүрлээ · энэ загвар шинэчлэгдэх хүртэл түр зогссон</string>
+    <string name="server_run_error_model_budget_limit_reset">Загварын төсөвт хүрлээ · энэ загвар %1$s хүртэл түр зогссон</string>
     <string name="server_run_error_other">Алдаа гарч, ажиллагаа зогслоо</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d сек дараа дахин оролдоно</string>
     <string name="server_run_retry_now">%1$s · дахин оролдож байна</string>

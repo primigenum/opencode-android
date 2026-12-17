@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Sasniegts pieprasījumu biežuma limits</string>
     <string name="server_run_error_quota">Sasniegts lietošanas limits</string>
     <string name="server_run_error_auth">Nodrošinātājs noraidīja API atslēgu</string>
-    <string name="server_run_error_context_overflow">Sesija ir pārāk gara šim modelim</string>
     <string name="server_run_error_invalid_request">Nodrošinātājs noraidīja pieprasījumu</string>
     <string name="server_run_error_overloaded">Modelis ir pārslogots</string>
     <string name="server_run_error_internal">Nodrošinātāja pusē radās problēma</string>
@@ -56,6 +55,14 @@
     <string name="server_run_error_unavailable">Šis modelis nav pieejams</string>
     <string name="server_run_error_unsupported_operation">Šis modelis to nevar izdarīt</string>
     <string name="server_run_error_tool_execution">Rīka kļūdas dēļ izpilde apstājās</string>
+    <string name="server_run_error_free_limit">Šodienas bezmaksas ziņas ir izmantotas.</string>
+    <string name="server_run_error_free_limit_reset">Šodienas bezmaksas ziņas ir izmantotas. Tās atjaunosies %1$s.</string>
+    <string name="server_run_error_go_limit">Sasniegts tavs OpenCode Go lietošanas limits.</string>
+    <string name="server_run_error_go_limit_reset">Sasniegts tavs OpenCode Go lietošanas limits. Tas atiestatīsies %1$s.</string>
+    <string name="server_run_error_budget_limit">Sasniegts darbvietas budžets · maksas modeļi pauzēti līdz atiestatīšanai · bezmaksas modeļi joprojām darbojas</string>
+    <string name="server_run_error_budget_limit_reset">Sasniegts darbvietas budžets · maksas modeļi pauzēti līdz %1$s · bezmaksas modeļi joprojām darbojas</string>
+    <string name="server_run_error_model_budget_limit">Sasniegts modeļa budžets · šis modelis ir pauzēts līdz atiestatīšanai</string>
+    <string name="server_run_error_model_budget_limit_reset">Sasniegts modeļa budžets · šis modelis ir pauzēts līdz %1$s</string>
     <string name="server_run_error_other">Izpilde apstājās kļūdas dēļ</string>
     <string name="server_run_retry_in_seconds">%1$s · atkārtos pēc %2$d s</string>
     <string name="server_run_retry_now">%1$s · atkārto</string>

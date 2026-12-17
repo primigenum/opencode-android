@@ -228,7 +228,7 @@ sealed interface OpenCodeTranscriptItem {
         val name: String? = null,
     ) : OpenCodeTranscriptItem
 
-    /** [kind] is set for a shell's or subagent's notice; [body] is what the child reported and [childID] its session. */
+    /** [kind] is set for a shell's or subagent's notice; [body] is what the child reported, [childID] its session, and [goal] the objective a goal was set with, which reads as the user's message. */
     @Serializable @SerialName("notice")
     data class Notice(
         override val id: String,
@@ -237,6 +237,7 @@ sealed interface OpenCodeTranscriptItem {
         val kind: TranscriptNoticeKind? = null,
         val body: String? = null,
         val childID: String? = null,
+        val goal: String? = null,
     ) : OpenCodeTranscriptItem
 
     /** Kept so the item set matches. Nothing makes it. */

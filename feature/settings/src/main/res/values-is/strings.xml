@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Þemu</string>
+    <string name="settings_themes_search_placeholder">Leita að þemum</string>
+    <string name="settings_themes_no_matches">Engin samsvarandi þemu</string>
     <string name="settings_themes_preview_description">Forskoðun samtalsskrár</string>
     <string name="settings_themes_preview_user_message">Hjálpaðu mér að bæta setuskjáinn. Sýndu mér hvað þú finnur og útskýrðu breytingarnar.</string>
     <string name="settings_themes_preview_reply">Ég fann vandann í uppsetningunni í %1$s. Samtalsskráin og innslátturinn deila tiltækri hæð, svo lyklaborðið er góð leið til að reyna á uppsetninguna.</string>

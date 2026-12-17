@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Թեմաներ</string>
+    <string name="settings_themes_search_placeholder">Որոնել թեմաներ</string>
+    <string name="settings_themes_no_matches">Համապատասխան թեմաներ չկան</string>
     <string name="settings_themes_preview_description">Սղագրության նախադիտում</string>
     <string name="settings_themes_preview_user_message">Օգնիր բարելավել նիստի էկրանը։ Ցույց տուր՝ ինչ ես գտել, և բացատրիր փոփոխությունները։</string>
     <string name="settings_themes_preview_reply">Դասավորության խնդիրը գտա %1$s-ում։ Սղագրությունն ու հաղորդագրության խմբագրիչը կիսում են հասանելի բարձրությունը, ուստի ստեղնաշարով կարելի է ստուգել՝ ինչպես է դասավորությունը դիմանում սահմանափակումներին։</string>

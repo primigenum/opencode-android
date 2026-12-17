@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Sessiya ekranini yaxshilashga yordam bering. Topganlaringizni ko‘rsating va o‘zgarishlarni tushuntiring.</string>
     <string name="drawer_appearance_preview_assistant_text">Joylashuvdagi muammoni `SessionView.swift` faylida topdim. Suhbat matni va xabar yozish maydoni mavjud balandlikni bo‘lishadi, shuning uchun klaviatura bilan sinash foydali.</string>
+    <string name="drawer_appearance_preview_changes_heading">Nimalarni o‘zgartirardim</string>
+    <string name="drawer_appearance_preview_change_composer">Xabar yozish maydonini klaviatura ustida ushlab turish.</string>
+    <string name="drawer_appearance_preview_change_scroll">Matn kelayotganda aylantirish o‘rnini saqlab qolish.</string>
+    <string name="drawer_appearance_preview_change_tools">**Vosita jarayonini** ko‘zdan kechirishni osonlashtirish.</string>
     <string name="drawer_notifications_change_error">Bildirishnomalarni o‘zgartirib bo‘lmadi. Qayta urinib ko‘ring.</string>
 </resources>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temaer</string>
+    <string name="settings_themes_search_placeholder">Søk etter temaer</string>
+    <string name="settings_themes_no_matches">Ingen temaer funnet</string>
     <string name="settings_themes_preview_description">Forhåndsvisning av samtalelogg</string>
     <string name="settings_themes_preview_user_message">Hjelp meg å forbedre sesjonsskjermen. Vis meg hva du finner, og forklar endringene.</string>
     <string name="settings_themes_preview_reply">Jeg fant layoutproblemet i %1$s. Samtaleloggen og skrivefeltet deler den tilgjengelige høyden, så tastaturet er en nyttig stresstest.</string>

@@ -12,12 +12,15 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
+import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testServer
+import ai.opencode.feature.session.agentactivity.SideQuestionMark
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeModelCatalog
@@ -989,6 +992,69 @@ class BackgroundWorkTests {
                 items = it.items + OpenCodeTranscriptItem.Info(id = "info-00000000-0000-0000-0000-000000000000", text = "Couldn’t stop script"),
             )
         }
+    }
+
+    @Test fun goalEventsSetTheGoalAndItsButtonsSendTheGoalCommand() = sessionTest { h ->
+        val goal = OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Active)
+        val sent = LockIsolated(listOf<String>())
+        val store = h.store(h.state()) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(sendCommand = { _, sessionID, name, text, _, _ -> sent.update { it + "$sessionID /$name $text" } })
+        }
+        store.send(Action.GoalChanged(session.id, goal)) { it.copy(goal = goal) }
+        store.send(Action.GoalChanged("ses_elsewhere", null))
+        store.send(Action.GoalCommandTapped(GoalCommand.Pause)) { it.copy(isSendingGoalCommand = true) }
+        store.receive(Action.GoalCommandFinished(session.id, failed = false)) { it.copy(isSendingGoalCommand = false) }
+        assertEquals(listOf("${session.id} /goal pause"), sent.value)
+    }
+
+    /** A server that just restarted fails the goal read until its plugins load. */
+    @Test fun aGoalReadThatFailsRightAfterARestartIsTriedAgain() = sessionTest { h ->
+        val paused = OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Paused)
+        val tries = LockIsolated(0)
+        val store = h.store(reconnecting(h)) {
+            this[Clock] = ImmediateClock()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                runningShells = { _, _ -> emptyList() },
+                runningJobs = { _, _ -> emptyList() },
+                goal = { _, _, _ -> if (tries.increment() == 1) throw OpenCodeClientError("RPC is unavailable") else paused },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.EventStreamConnected(server))
+        store.receive(Action.GoalChanged(session.id, paused)) { it.copy(goal = paused) }
+        assertEquals(2, tries.value)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aFailedGoalCommandSaysSo() = sessionTest { h ->
+        val store = h.store(h.state()) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(sendCommand = { _, _, _, _, _, _ -> throw OpenCodeClientError("Down") })
+        }
+        store.send(Action.GoalCommandTapped(GoalCommand.Clear)) { it.copy(isSendingGoalCommand = true) }
+        store.receive(Action.GoalCommandFinished(session.id, failed = true)) {
+            it.copy(
+                isSendingGoalCommand = false,
+                items = it.items + OpenCodeTranscriptItem.Info(id = "info-00000000-0000-0000-0000-000000000000", text = "Couldn’t update the goal"),
+            )
+        }
+    }
+
+    @Test fun aSideQuestionThatFailsCanBeAskedAgain() = sessionTest { h ->
+        val asked = SideQuestion(id = "q", question = "Why?", askedAt = 0.seconds)
+        val failed = asked.copy(isFailed = true, failure = "Down", isUnread = true)
+        val store = h.store(h.state().copy(sideQuestions = listOf(asked))) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, _ -> "The port." })
+        }
+        store.send(Action.SideQuestionFinished("q", answer = null, failure = "Down")) { it.copy(sideQuestions = listOf(failed)) }
+        assertEquals(SideQuestionMark.Shape.failed, store.state.sideQuestions.summary?.look?.shape)
+        store.send(Action.SideQuestionRetryTapped("q")) { it.copy(sideQuestions = listOf(failed.copy(isFailed = false, isUnread = false))) }
+        store.receive(Action.SideQuestionFinished("q", answer = "The port.", failure = null)) {
+            it.copy(sideQuestions = listOf(asked.copy(answer = "The port.", isUnread = true)))
+        }
+        store.send(Action.SideQuestionRead("q")) { it.copy(sideQuestions = listOf(asked.copy(answer = "The port."))) }
+        store.send(Action.SideQuestionForgetTapped("q")) { it.copy(sideQuestions = emptyList()) }
     }
 
     @Test fun jobUpdatesDuringAListOutliveIt() = sessionTest { h ->

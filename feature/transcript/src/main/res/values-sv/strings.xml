@@ -102,6 +102,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Välj</string>
+    <string name="transcript_goal_label">Mål</string>
     <string name="transcript_pending_send_now">Skicka nu</string>
     <string name="transcript_pending_move_to_queue">Flytta till kön</string>
     <string name="transcript_message_revert_to_here">Återställ meddelandet</string>

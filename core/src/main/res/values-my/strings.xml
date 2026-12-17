@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">အေးဂျင့် ရွေးချယ်မှု</string>
     <string name="core_experiment_hide_models_title">မသုံးသော မော်ဒယ်များကို ဖျောက်ရန်</string>
+    <string name="core_experiment_auto_accept_permissions_title">ခွင့်ပြုချက်များကို အလိုအလျောက် လက်ခံခြင်း</string>
     <string name="core_experiment_background_call_intent_title">နောက်ခံခေါ်ဆိုမှု ဖြတ်လမ်း</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode စက်ရှင် လွှဲအပ်ကိရိယာ</string>
     <string name="core_experiment_share_screen_with_agents_title">အေးဂျင့်များနှင့် မျက်နှာပြင် မျှဝေပါ</string>

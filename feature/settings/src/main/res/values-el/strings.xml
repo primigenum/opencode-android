@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Θέματα</string>
+    <string name="settings_themes_search_placeholder">Αναζήτηση θεμάτων</string>
+    <string name="settings_themes_no_matches">Δεν βρέθηκαν αντίστοιχα θέματα</string>
     <string name="settings_themes_preview_description">Προεπισκόπηση καταγραφής συνομιλίας</string>
     <string name="settings_themes_preview_user_message">Βοήθησέ με να βελτιώσω την οθόνη της συνεδρίας. Δείξε μου τι βρίσκεις και εξήγησε τις αλλαγές.</string>
     <string name="settings_themes_preview_reply">Βρήκα το πρόβλημα διάταξης στο %1$s. Η καταγραφή συνομιλίας και η σύνταξη μοιράζονται το διαθέσιμο ύψος, οπότε το πληκτρολόγιο είναι μια καλή δοκιμή αντοχής.</string>

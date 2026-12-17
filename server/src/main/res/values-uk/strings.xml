@@ -52,7 +52,6 @@
     <string name="server_run_error_rate_limit">Досягнуто ліміту частоти запитів</string>
     <string name="server_run_error_quota">Досягнуто ліміту використання</string>
     <string name="server_run_error_auth">Провайдер відхилив ключ</string>
-    <string name="server_run_error_context_overflow">Сесія задовга для цієї моделі</string>
     <string name="server_run_error_invalid_request">Провайдер відхилив запит</string>
     <string name="server_run_error_overloaded">Модель перевантажена</string>
     <string name="server_run_error_internal">У провайдера виникла проблема</string>
@@ -62,6 +61,14 @@
     <string name="server_run_error_unavailable">Ця модель недоступна</string>
     <string name="server_run_error_unsupported_operation">Ця модель цього не підтримує</string>
     <string name="server_run_error_tool_execution">Помилка інструмента зупинила виконання</string>
+    <string name="server_run_error_free_limit">Ви використали сьогоднішні безкоштовні повідомлення.</string>
+    <string name="server_run_error_free_limit_reset">Ви використали сьогоднішні безкоштовні повідомлення. Вони оновляться о %1$s.</string>
+    <string name="server_run_error_go_limit">Ви досягли ліміту використання OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Ви досягли ліміту використання OpenCode Go. Він оновиться о %1$s.</string>
+    <string name="server_run_error_budget_limit">Бюджет робочого простору вичерпано · платні моделі на паузі до оновлення · безкоштовні моделі й далі працюють</string>
+    <string name="server_run_error_budget_limit_reset">Бюджет робочого простору вичерпано · платні моделі на паузі до %1$s · безкоштовні моделі й далі працюють</string>
+    <string name="server_run_error_model_budget_limit">Бюджет моделі вичерпано · ця модель на паузі до оновлення</string>
+    <string name="server_run_error_model_budget_limit_reset">Бюджет моделі вичерпано · ця модель на паузі до %1$s</string>
     <string name="server_run_error_other">Виконання зупинено через помилку</string>
     <string name="server_run_retry_in_seconds">%1$s · повторна спроба через %2$d с</string>
     <string name="server_run_retry_now">%1$s · повторна спроба</string>

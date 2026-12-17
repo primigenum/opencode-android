@@ -102,6 +102,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">Сонгох</string>
+    <string name="transcript_goal_label">Зорилго</string>
     <string name="transcript_pending_send_now">Одоо илгээх</string>
     <string name="transcript_pending_move_to_queue">Дараалалд шилжүүлэх</string>
     <string name="transcript_message_revert_to_here">Мессежийг буцаах</string>

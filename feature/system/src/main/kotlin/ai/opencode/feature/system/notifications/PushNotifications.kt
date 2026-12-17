@@ -1,5 +1,8 @@
 package ai.opencode.feature.system.notifications
 
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
@@ -8,6 +11,9 @@ import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.intents.SystemActionActivity
 import ai.opencode.feature.system.widgets.home.HomeWidgetData
 import ai.opencode.feature.system.widgets.home.HomeWidgetStore
+import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.model.OpenCodePermissionReply
 import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -19,7 +25,10 @@ import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.RemoteInput
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Shows the server's push messages (`specs/v2/push.md` in the opencode repo) as notifications: a
@@ -71,6 +80,24 @@ internal object PushNotifications {
         if (!updateLedger(context) { it.message(key, message.time, now) }) {
             AppLog.app.info { "Push type=${message.type} dropped as stale" }
             return
+        }
+        val permission = message.permission
+        val replyTo = SessionNotifications.shared.server(ref)
+        if (permission != null && replyTo != null && dependency(ExperimentalFeatures)(ExperimentalFeature.autoAcceptPermissions)) {
+            val client = dependency(OpenCodeClient)
+            // Blocks FCM's thread, which is what keeps the process alive until the reply is sent.
+            val accepted = runBlocking {
+                withTimeoutOrNull(9.seconds) {
+                    try {
+                        client.replyPermission(replyTo, permission.replySessionID, permission.requestID, OpenCodePermissionReply.Once, null)
+                        true
+                    } catch (error: OpenCodeClientError) {
+                        error.statusCode == 404 || error.statusCode == 409
+                    }
+                }
+            }
+            AppLog.app.info { "Push permission auto-accepted=$accepted" }
+            if (accepted == true) return
         }
         SessionNotifications.shared.server(ref)?.let { server ->
             val request = HomeWidgetData.Request(key, ref, message)

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">བརྗོད་དོན་ཚུ།</string>
+    <string name="settings_themes_search_placeholder">བརྗོད་དོན་འཚོལ་ཞིབ་འབད།</string>
+    <string name="settings_themes_no_matches">མཐུན་པའི་བརྗོད་དོན་མེད།</string>
     <string name="settings_themes_preview_description">ཁ་སླབ་ཡིག་འབེབས་ཀྱི་སྔོན་ལྟ།</string>
     <string name="settings_themes_preview_user_message">ལཱ་ཡུན་གྱི་གསལ་གཞི་ལེགས་བཅོས་འབད་ནི་ལུ་ཆ་རོགས་འབད། ག་ཅི་འཚོལ་ཐོབ་ཅི་ག་སྟོན་ཏེ་ བསྒྱུར་བཅོས་ཚུ་འགྲེལ་བཤད་རྐྱབས།</string>
     <string name="settings_themes_preview_reply">%1$s ནང་བཀོད་རིས་ཀྱི་དཀའ་ངལ་འཚོལ་ཐོབ་ཅི། ཁ་སླབ་ཡིག་འབེབས་དང་འཕྲིན་དོན་འབྲི་ས་གཉིས་ཀྱིས་ཡོད་པའི་མཐོ་ཚད་བགོ་ལེན་འབདཝ་ལས་ ལྡེ་སྒྲོམ་ཁ་ཕྱེ་སྟེ་བརྟག་ཞིབ་འབད་བ་ཅིན་ཕན་ཐོགས་འོང་།</string>

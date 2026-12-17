@@ -100,6 +100,7 @@
 
     <!-- Message menus -->
     <string name="transcript_message_select">ເລືອກ</string>
+    <string name="transcript_goal_label">ເປົ້າໝາຍ</string>
     <string name="transcript_pending_send_now">ສົ່ງຕອນນີ້</string>
     <string name="transcript_pending_move_to_queue">ຍ້າຍເຂົ້າຄິວ</string>
     <string name="transcript_message_revert_to_here">ກັບຄືນຂໍ້ຄວາມ</string>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">테마</string>
+    <string name="settings_themes_search_placeholder">테마 검색</string>
+    <string name="settings_themes_no_matches">일치하는 테마 없음</string>
     <string name="settings_themes_preview_description">대화 기록 미리보기</string>
     <string name="settings_themes_preview_user_message">세션 화면을 개선해 줘. 발견한 문제와 변경 사항을 설명해 줘.</string>
     <string name="settings_themes_preview_reply">%1$s에서 레이아웃 문제를 찾았어요. 대화 기록과 입력창이 화면 높이를 나눠 쓰므로, 키보드를 띄워 보면 문제를 확인하기 좋아요.</string>

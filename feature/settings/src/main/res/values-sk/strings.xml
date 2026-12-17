@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Témy</string>
+    <string name="settings_themes_search_placeholder">Hľadať témy</string>
+    <string name="settings_themes_no_matches">Žiadne zodpovedajúce témy</string>
     <string name="settings_themes_preview_description">Náhľad prepisu</string>
     <string name="settings_themes_preview_user_message">Pomôž mi vylepšiť obrazovku relácie. Ukáž mi, čo nájdeš, a vysvetli zmeny.</string>
     <string name="settings_themes_preview_reply">Našiel som problém s rozložením v %1$s. Prepis a editor správ sa delia o dostupnú výšku, takže klávesnica je dobrým záťažovým testom.</string>

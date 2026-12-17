@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">ช่วยปรับปรุงหน้าจอเซสชันให้หน่อย บอกสิ่งที่พบและอธิบายการเปลี่ยนแปลงด้วย</string>
     <string name="drawer_appearance_preview_assistant_text">พบปัญหาการจัดวางใน `SessionView.swift` บันทึกการสนทนาและช่องเขียนข้อความแบ่งพื้นที่แนวตั้งที่มีอยู่ การเปิดแป้นพิมพ์จึงช่วยทดสอบเมื่อพื้นที่จำกัดได้ดี</string>
+    <string name="drawer_appearance_preview_changes_heading">สิ่งที่จะปรับเปลี่ยน</string>
+    <string name="drawer_appearance_preview_change_composer">ให้ช่องเขียนข้อความอยู่เหนือแป้นพิมพ์</string>
+    <string name="drawer_appearance_preview_change_scroll">คงตำแหน่งการเลื่อนไว้ขณะมีข้อความเข้ามา</string>
+    <string name="drawer_appearance_preview_change_tools">ทำให้**ความคืบหน้าของเครื่องมือ**ดูได้ง่าย</string>
     <string name="drawer_notifications_change_error">เปลี่ยนการแจ้งเตือนไม่ได้ ลองอีกครั้ง</string>
 </resources>

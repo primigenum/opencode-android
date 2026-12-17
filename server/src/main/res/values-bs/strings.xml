@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Dostignuto ograničenje učestalosti zahtjeva</string>
     <string name="server_run_error_quota">Dostignut limit korištenja</string>
     <string name="server_run_error_auth">Provajder je odbio API ključ</string>
-    <string name="server_run_error_context_overflow">Sesija je preduga za ovaj model</string>
     <string name="server_run_error_invalid_request">Provajder je odbio zahtjev</string>
     <string name="server_run_error_overloaded">Model je preopterećen</string>
     <string name="server_run_error_internal">Došlo je do problema kod provajdera</string>
@@ -56,6 +55,14 @@
     <string name="server_run_error_unavailable">Ovaj model nije dostupan</string>
     <string name="server_run_error_unsupported_operation">Ovaj model to ne može uraditi</string>
     <string name="server_run_error_tool_execution">Alat nije uspio pa je izvršavanje zaustavljeno</string>
+    <string name="server_run_error_free_limit">Današnje besplatne poruke su iskorištene.</string>
+    <string name="server_run_error_free_limit_reset">Današnje besplatne poruke su iskorištene. Resetuju se u %1$s.</string>
+    <string name="server_run_error_go_limit">Dostignut je tvoj limit korištenja za OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Dostignut je tvoj limit korištenja za OpenCode Go. Resetuje se u %1$s.</string>
+    <string name="server_run_error_budget_limit">Budžet radnog prostora je dostignut · plaćeni modeli su pauzirani dok se ne resetuje · besplatni modeli i dalje rade</string>
+    <string name="server_run_error_budget_limit_reset">Budžet radnog prostora je dostignut · plaćeni modeli su pauzirani do %1$s · besplatni modeli i dalje rade</string>
+    <string name="server_run_error_model_budget_limit">Budžet modela je dostignut · ovaj model je pauziran dok se ne resetuje</string>
+    <string name="server_run_error_model_budget_limit_reset">Budžet modela je dostignut · ovaj model je pauziran do %1$s</string>
     <string name="server_run_error_other">Izvršavanje je zaustavljeno zbog greške</string>
     <string name="server_run_retry_in_seconds">%1$s · ponovni pokušaj za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponovni pokušaj u toku</string>

@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">Képesség</string>
     <string name="composer_autocomplete_subagent">Alügynök</string>
     <string name="composer_autocomplete_command">Parancs</string>
+    <string name="composer_autocomplete_btw">Mellékkérdés feltevése</string>
     <string name="composer_autocomplete_no_matches">Nincs egyezés erre: „%1$s”</string>
     <string name="composer_autocomplete_skill_description">Képesség, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alügynök, %1$s</string>

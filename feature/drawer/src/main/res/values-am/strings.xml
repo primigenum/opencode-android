@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">የክፍለ ጊዜውን ማያ ገጽ ለማሻሻል እርዳኝ። ያገኘኸውን አሳየኝና ለውጦቹን አብራራ።</string>
     <string name="drawer_appearance_preview_assistant_text">የአቀማመጡን ችግር በ`SessionView.swift` ውስጥ አግኝቻለሁ። የውይይት ጽሑፉና የመልዕክት መጻፊያው ያለውን ቁመት ስለሚጋሩ፣ የቁልፍ ሰሌዳውን መክፈት አቀማመጡን ለመፈተሽ ይጠቅማል።</string>
+    <string name="drawer_appearance_preview_changes_heading">የምቀይራቸው ነገሮች</string>
+    <string name="drawer_appearance_preview_change_composer">መጻፊያውን ከቁልፍ ሰሌዳው በላይ ማቆየት።</string>
+    <string name="drawer_appearance_preview_change_scroll">ጽሑፍ ሲመጣ የማሸብለያ ቦታውን መጠበቅ።</string>
+    <string name="drawer_appearance_preview_change_tools">**የመሳሪያ ሂደትን** ለማየት ቀላል ማድረግ።</string>
     <string name="drawer_notifications_change_error">ማሳወቂያዎችን መቀየር አልተቻለም። እንደገና ሞክር።</string>
 </resources>

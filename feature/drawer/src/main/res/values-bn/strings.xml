@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">সেশন স্ক্রিন আরও ভালো করতে সাহায্য করুন। কী পেলেন দেখান আর পরিবর্তনগুলো বুঝিয়ে দিন।</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift`-এ লেআউটের সমস্যাটি পেয়েছি। ট্রান্সক্রিপ্ট আর কম্পোজার উপলব্ধ উচ্চতা ভাগ করে নেয়, তাই কীবোর্ড দিয়ে লেআউটটি ভালোভাবে পরীক্ষা করা যায়।</string>
+    <string name="drawer_appearance_preview_changes_heading">আমি যা পরিবর্তন করতাম</string>
+    <string name="drawer_appearance_preview_change_composer">কম্পোজার কীবোর্ডের ওপরে রাখুন।</string>
+    <string name="drawer_appearance_preview_change_scroll">পাঠ্য আসার সময় স্ক্রলের অবস্থান ধরে রাখুন।</string>
+    <string name="drawer_appearance_preview_change_tools">**টুলের অগ্রগতি** এক নজরে বোঝা সহজ করুন।</string>
     <string name="drawer_notifications_change_error">বিজ্ঞপ্তি পরিবর্তন করা যায়নি। আবার চেষ্টা করুন।</string>
 </resources>

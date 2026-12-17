@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Aiutami a migliorare la schermata della sessione. Mostrami cosa trovi e spiega le modifiche.</string>
     <string name="drawer_appearance_preview_assistant_text">Ho trovato il problema di impaginazione in `SessionView.swift`. La trascrizione e il campo di composizione condividono l\'altezza disponibile, quindi la tastiera è un buon banco di prova.</string>
+    <string name="drawer_appearance_preview_changes_heading">Cosa cambierei</string>
+    <string name="drawer_appearance_preview_change_composer">Tenere la composizione sopra la tastiera.</string>
+    <string name="drawer_appearance_preview_change_scroll">Mantenere la posizione di scorrimento mentre arriva il testo.</string>
+    <string name="drawer_appearance_preview_change_tools">Rendere **l\'avanzamento degli strumenti** facile da leggere.</string>
     <string name="drawer_notifications_change_error">Impossibile modificare le notifiche. Riprova.</string>
 </resources>

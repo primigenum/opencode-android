@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Теми</string>
+    <string name="settings_themes_search_placeholder">Пребарајте теми</string>
+    <string name="settings_themes_no_matches">Нема соодветни теми</string>
     <string name="settings_themes_preview_description">Преглед на транскриптот</string>
     <string name="settings_themes_preview_user_message">Помогни ми да го подобрам екранот на сесијата. Покажи ми што ќе најдеш и објасни ги промените.</string>
     <string name="settings_themes_preview_reply">Го најдов проблемот со распоредот во %1$s. Транскриптот и полето за пораки ја делат достапната висина, па тастатурата е добар тест за ограничен простор.</string>

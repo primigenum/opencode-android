@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Themes</string>
+    <string name="settings_themes_search_placeholder">Search Themes</string>
+    <string name="settings_themes_no_matches">No Matching Themes</string>
     <string name="settings_themes_preview_description">Transcript preview</string>
     <string name="settings_themes_preview_user_message">Help me improve the session screen. Show me what you find and explain the changes.</string>
     <string name="settings_themes_preview_reply">I found the layout issue in %1$s. The transcript and composer share the available height, so the keyboard is a useful stress test.</string>

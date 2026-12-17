@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">ถึงขีดจำกัดอัตราคำขอแล้ว</string>
     <string name="server_run_error_quota">ถึงขีดจำกัดการใช้งานแล้ว</string>
     <string name="server_run_error_auth">ผู้ให้บริการปฏิเสธคีย์ API</string>
-    <string name="server_run_error_context_overflow">เซสชันยาวเกินไปสำหรับโมเดลนี้</string>
     <string name="server_run_error_invalid_request">ผู้ให้บริการปฏิเสธคำขอ</string>
     <string name="server_run_error_overloaded">โมเดลมีภาระงานมากเกินไป</string>
     <string name="server_run_error_internal">ผู้ให้บริการมีปัญหา</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">โมเดลนี้ไม่พร้อมใช้งาน</string>
     <string name="server_run_error_unsupported_operation">โมเดลนี้ทำแบบนั้นไม่ได้</string>
     <string name="server_run_error_tool_execution">เครื่องมือล้มเหลวและการทำงานหยุดลง</string>
+    <string name="server_run_error_free_limit">คุณใช้ข้อความฟรีของวันนี้หมดแล้ว</string>
+    <string name="server_run_error_free_limit_reset">คุณใช้ข้อความฟรีของวันนี้หมดแล้ว จะรีเซ็ตตอน %1$s</string>
+    <string name="server_run_error_go_limit">คุณใช้งาน OpenCode Go ถึงขีดจำกัดแล้ว</string>
+    <string name="server_run_error_go_limit_reset">คุณใช้งาน OpenCode Go ถึงขีดจำกัดแล้ว จะรีเซ็ตตอน %1$s</string>
+    <string name="server_run_error_budget_limit">ถึงงบประมาณพื้นที่ทำงานแล้ว · หยุดใช้โมเดลแบบเสียเงินชั่วคราวจนกว่าจะรีเซ็ต · โมเดลฟรียังใช้งานได้</string>
+    <string name="server_run_error_budget_limit_reset">ถึงงบประมาณพื้นที่ทำงานแล้ว · หยุดใช้โมเดลแบบเสียเงินชั่วคราวจนถึง %1$s · โมเดลฟรียังใช้งานได้</string>
+    <string name="server_run_error_model_budget_limit">ถึงงบประมาณโมเดลแล้ว · หยุดใช้โมเดลนี้ชั่วคราวจนกว่าจะรีเซ็ต</string>
+    <string name="server_run_error_model_budget_limit_reset">ถึงงบประมาณโมเดลแล้ว · หยุดใช้โมเดลนี้ชั่วคราวจนถึง %1$s</string>
     <string name="server_run_error_other">การทำงานหยุดลงเนื่องจากข้อผิดพลาด</string>
     <string name="server_run_retry_in_seconds">%1$s · จะลองใหม่ใน %2$d วินาที</string>
     <string name="server_run_retry_now">%1$s · กำลังลองใหม่</string>

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">အပြင်အဆင်များ</string>
+    <string name="settings_themes_search_placeholder">အပြင်အဆင်များကို ရှာဖွေပါ</string>
+    <string name="settings_themes_no_matches">ကိုက်ညီသော အပြင်အဆင် မရှိပါ</string>
     <string name="settings_themes_preview_description">စကားပြောမှတ်တမ်း အစမ်းကြည့်ရန်</string>
     <string name="settings_themes_preview_user_message">စက်ရှင်မျက်နှာပြင် ပိုကောင်းအောင် ကူညီပေးပါ။ တွေ့ရှိချက်တွေကို ပြပြီး အပြောင်းအလဲတွေကို ရှင်းပြပါ။</string>
     <string name="settings_themes_preview_reply">%1$s မှာ အပြင်အဆင်ပြဿနာကို တွေ့ပါပြီ။ စကားပြောမှတ်တမ်းနဲ့ စာရေးကွက်က ရနိုင်တဲ့အမြင့်ကို မျှသုံးထားလို့ ကီးဘုတ်ဖွင့်ပြီး စမ်းကြည့်တာက အဆင်ပြေမပြေ စစ်ဖို့ အသုံးဝင်ပါတယ်။</string>

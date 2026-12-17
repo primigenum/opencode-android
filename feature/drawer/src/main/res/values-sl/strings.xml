@@ -195,5 +195,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomagaj mi izboljšati zaslon seje. Pokaži mi, kaj najdeš, in pojasni spremembe.</string>
     <string name="drawer_appearance_preview_assistant_text">V datoteki `SessionView.swift` sem našel težavo s postavitvijo. Prepis in urejevalnik sporočil si delita razpoložljivo višino, zato je tipkovnica dober preizkus postavitve.</string>
+    <string name="drawer_appearance_preview_changes_heading">Kaj bi spremenil</string>
+    <string name="drawer_appearance_preview_change_composer">Ohrani urejevalnik sporočil nad tipkovnico.</string>
+    <string name="drawer_appearance_preview_change_scroll">Zadrži položaj drsenja, ko prihaja besedilo.</string>
+    <string name="drawer_appearance_preview_change_tools">Naj bo **napredek orodij** hitro pregleden.</string>
     <string name="drawer_notifications_change_error">Obvestil ni bilo mogoče spremeniti. Poskusi znova.</string>
 </resources>

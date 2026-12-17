@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mowzuklar</string>
+    <string name="settings_themes_search_placeholder">Mowzuklary gözläň</string>
+    <string name="settings_themes_no_matches">Gabat gelýän mowzuk ýok</string>
     <string name="settings_themes_preview_description">Ýazgynyň deslapky syny</string>
     <string name="settings_themes_preview_user_message">Sessiýa ekranyny gowulandyrmaga kömek et. Tapan zatlaryňy görkez we üýtgeşmeleri düşündir.</string>
     <string name="settings_themes_preview_reply">%1$s içinde ýerleşiş meselesini tapdym. Ýazgy bilen habar ýazylýan ýer elýeterli beýikligi paýlaşýar, şonuň üçin klawiatura muny barlamak üçin peýdaly.</string>

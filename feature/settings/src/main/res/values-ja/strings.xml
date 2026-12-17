@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">テーマ</string>
+    <string name="settings_themes_search_placeholder">テーマを検索</string>
+    <string name="settings_themes_no_matches">一致するテーマがありません</string>
     <string name="settings_themes_preview_description">会話履歴のプレビュー</string>
     <string name="settings_themes_preview_user_message">セッション画面を改善したいです。気づいた点を教えて、変更内容を説明してください。</string>
     <string name="settings_themes_preview_reply">%1$sにレイアウトの問題が見つかりました。会話履歴と入力欄が表示領域の高さを分け合うので、キーボードを表示すると動作を確認しやすくなります。</string>

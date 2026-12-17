@@ -160,6 +160,7 @@
     <string name="composer_autocomplete_skill">རིག་རྩལ</string>
     <string name="composer_autocomplete_subagent">ཡན་ལག་ལས་ཚབ།</string>
     <string name="composer_autocomplete_command">བརྡ་བཀོད།</string>
+    <string name="composer_autocomplete_btw">ཟུར་ཁའི་དྲི་བ་ཅིག་འདྲི།</string>
     <string name="composer_autocomplete_no_matches">“%1$s” དང་མཐུན་མི་མེད།</string>
     <string name="composer_autocomplete_skill_description">རིག་རྩལ་, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ཡན་ལག་ལས་ཚབ་, %1$s</string>

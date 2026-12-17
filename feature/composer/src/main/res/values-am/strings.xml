@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_skill">ክህሎት</string>
     <string name="composer_autocomplete_subagent">ንዑስ ወኪል</string>
     <string name="composer_autocomplete_command">ትዕዛዝ</string>
+    <string name="composer_autocomplete_btw">የጎን ጥያቄ ጠይቅ</string>
     <string name="composer_autocomplete_no_matches">ለ“%1$s” ምንም ተዛማጅ የለም</string>
     <string name="composer_autocomplete_skill_description">ክህሎት፣ %1$s</string>
     <string name="composer_autocomplete_subagent_description">ንዑስ ወኪል፣ %1$s</string>

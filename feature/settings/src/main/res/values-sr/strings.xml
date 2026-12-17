@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Теме</string>
+    <string name="settings_themes_search_placeholder">Претражи теме</string>
+    <string name="settings_themes_no_matches">Нема одговарајућих тема</string>
     <string name="settings_themes_preview_description">Преглед транскрипта</string>
     <string name="settings_themes_preview_user_message">Помози ми да побољшам екран сесије. Покажи шта пронађеш и објасни промене.</string>
     <string name="settings_themes_preview_reply">Пронашао сам проблем са распоредом у %1$s. Транскрипт и унос поруке деле доступну висину, па је тастатура добар тест за скучен простор.</string>

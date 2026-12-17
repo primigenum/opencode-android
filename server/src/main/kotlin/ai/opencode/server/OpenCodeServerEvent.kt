@@ -3,6 +3,7 @@ package ai.opencode.server
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodeProject
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 
@@ -58,6 +59,9 @@ sealed interface OpenCodeServerEvent {
     /** `experimental.job.updated`: a job started, moved to the background, or ended. Ephemeral; reconnects re-list running jobs. */
     data class JobUpdated(val job: OpenCodeJob) : OpenCodeServerEvent
 
+    /** `rpc.opencode.goal.changed`: the session's goal was set, changed, or cleared (null). Ephemeral; reconnects read it again. */
+    data class GoalChanged(val sessionID: String, val goal: OpenCodeGoal?) : OpenCodeServerEvent
+
     /** A project's name, repository, or icon metadata changed on the server. */
     data class ProjectUpdated(val project: OpenCodeProject) : OpenCodeServerEvent
 
@@ -66,6 +70,15 @@ sealed interface OpenCodeServerEvent {
 
     /** `agent.updated`: the server's agents changed. */
     data object AgentsChanged : OpenCodeServerEvent
+
+    /** `command.updated`: the server's slash commands changed. */
+    data object CommandsChanged : OpenCodeServerEvent
+
+    /** `skill.updated`: the server's skills changed. */
+    data object SkillsChanged : OpenCodeServerEvent
+
+    /** `mcp.status.changed` or `integration.updated`: an MCP server's status or the server's sign-ins changed. */
+    data object CapabilitiesChanged : OpenCodeServerEvent
 
     /** The single session this event is scoped to, when its ordering depends only on that session's pending deltas. */
     val targetSessionID: String?
@@ -84,7 +97,9 @@ sealed interface OpenCodeServerEvent {
             is MessageInvalidated -> sessionID
             is RevertChanged -> sessionID
             is ShellStarted -> shell.sessionID
-            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, ModelsChanged, AgentsChanged -> null
+            is GoalChanged -> sessionID
+            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated,
+            ModelsChanged, AgentsChanged, CommandsChanged, SkillsChanged, CapabilitiesChanged -> null
         }
 }
 

@@ -422,6 +422,14 @@ class MarkdownBlockTests {
         assertEquals("\u0915\u200D" + "\u2060".repeat(3) + "\u0937 \u200C\u2060\u2060", shown)
     }
 
+    @Test fun runsPastTheStyledRunCapShowAsPlainText() {
+        val blocks = OpenCodeMarkdownBlock.blocks("| Name |\n|---|\n| " + "`x` ".repeat(2_000) + "|")
+        val table = blocks.single().kind as? Kind.Table ?: return fail("expected table")
+        val shown = present(table.rows[0][0], markdownStyle(standardColors))
+        assertEquals("x ".repeat(2_000).trim(), shown.text)
+        assertEquals(200, codeSpans(shown).size)
+    }
+
     @Test fun breakTagsOutsideTablesStayLiteral() {
         val blocks = OpenCodeMarkdownBlock.blocks("one<br>two")
         val paragraph = blocks.single().kind as? Kind.Paragraph ?: return fail("expected paragraph")

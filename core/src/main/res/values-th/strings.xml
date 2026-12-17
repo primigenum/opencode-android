@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">การเลือกเอเจนต์</string>
     <string name="core_experiment_hide_models_title">ซ่อนโมเดลที่ไม่ใช้</string>
+    <string name="core_experiment_auto_accept_permissions_title">ยอมรับสิทธิ์โดยอัตโนมัติ</string>
     <string name="core_experiment_background_call_intent_title">ทางลัดโทรเบื้องหลัง</string>
     <string name="core_experiment_voice_session_delegator_title">ตัวมอบหมายเซสชัน OpenCode</string>
     <string name="core_experiment_share_screen_with_agents_title">แชร์หน้าจอกับเอเจนต์</string>

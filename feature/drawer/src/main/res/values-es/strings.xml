@@ -185,5 +185,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Ayúdame a mejorar la pantalla de sesión. Muéstrame lo que encuentres y explica los cambios.</string>
     <string name="drawer_appearance_preview_assistant_text">Encontré el problema de diseño en `SessionView.swift`. La transcripción y el redactor comparten la altura disponible, así que el teclado es una buena prueba de estrés.</string>
+    <string name="drawer_appearance_preview_changes_heading">Lo que cambiaría</string>
+    <string name="drawer_appearance_preview_change_composer">Mantener el redactor sobre el teclado.</string>
+    <string name="drawer_appearance_preview_change_scroll">Mantener la posición de desplazamiento mientras llega el texto.</string>
+    <string name="drawer_appearance_preview_change_tools">Hacer que el **progreso de las herramientas** sea fácil de leer.</string>
     <string name="drawer_notifications_change_error">No se pudieron cambiar las notificaciones. Vuelve a intentarlo.</string>
 </resources>

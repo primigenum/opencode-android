@@ -212,7 +212,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
 
         // One code per scan: a QR in frame reports itself many times a second.
         is Action.CodeFound ->
-            if (state.lockedCode != null || action.text.isBlank()) {
+            if (state.lockedCode != null || state.landing != Landing.None || action.text.isBlank()) {
                 Reduced(state)
             } else {
                 dependency(HapticsClient).play(Haptic.confirm)

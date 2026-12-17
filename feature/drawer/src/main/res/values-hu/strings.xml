@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Segítsen javítani a munkamenet képernyőjén. Mutassa meg, mit talál, és magyarázza el a változtatásokat.</string>
     <string name="drawer_appearance_preview_assistant_text">Megtaláltam az elrendezési hibát a `SessionView.swift` fájlban. Az átirat és az üzenetszerkesztő osztozik a rendelkezésre álló magasságon, így a billentyűzettel jól tesztelhető az elrendezés.</string>
+    <string name="drawer_appearance_preview_changes_heading">Amin változtatnék</string>
+    <string name="drawer_appearance_preview_change_composer">Az üzenetszerkesztő maradjon a billentyűzet fölött.</string>
+    <string name="drawer_appearance_preview_change_scroll">A görgetési pozíció maradjon meg a szöveg érkezésekor.</string>
+    <string name="drawer_appearance_preview_change_tools">Az **eszközök előrehaladása** legyen könnyen áttekinthető.</string>
     <string name="drawer_notifications_change_error">Nem sikerült módosítani az értesítéseket. Próbálja újra.</string>
 </resources>

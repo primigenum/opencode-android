@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">තේමා</string>
+    <string name="settings_themes_search_placeholder">තේමා සොයන්න</string>
+    <string name="settings_themes_no_matches">ගැළපෙන තේමා නැත</string>
     <string name="settings_themes_preview_description">සංවාද පිටපතේ පෙරදසුන</string>
     <string name="settings_themes_preview_user_message">සැසි තිරය වැඩිදියුණු කරන්න මට උදව් කරන්න. හමු වන දේ පෙන්වා වෙනස්කම් පැහැදිලි කරන්න.</string>
     <string name="settings_themes_preview_reply">%1$s තුළ පිරිසැලසුමේ ගැටලුව හමු වුණා. සංවාද පිටපත සහ පණිවිඩ සකසනය තිබෙන උස බෙදාගන්නා නිසා, යතුරුපුවරුවෙන් එහි සීමා පරීක්ෂා කළ හැකියි.</string>

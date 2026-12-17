@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Giúp tôi cải thiện màn hình phiên. Cho tôi xem những gì bạn tìm thấy và giải thích các thay đổi.</string>
     <string name="drawer_appearance_preview_assistant_text">Tôi tìm thấy lỗi bố cục trong `SessionView.swift`. Bản chép lời và ô soạn thảo chia sẻ chiều cao khả dụng, nên có thể dùng bàn phím để kiểm tra khi không gian bị thu hẹp.</string>
+    <string name="drawer_appearance_preview_changes_heading">Những gì tôi sẽ thay đổi</string>
+    <string name="drawer_appearance_preview_change_composer">Giữ ô soạn thảo phía trên bàn phím.</string>
+    <string name="drawer_appearance_preview_change_scroll">Giữ nguyên vị trí cuộn khi văn bản xuất hiện.</string>
+    <string name="drawer_appearance_preview_change_tools">Giúp **tiến trình công cụ** dễ theo dõi.</string>
     <string name="drawer_notifications_change_error">Không thể thay đổi thông báo. Hãy thử lại.</string>
 </resources>

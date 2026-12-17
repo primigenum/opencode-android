@@ -158,10 +158,16 @@ internal fun requestBody(method: String, body: ByteArray?): RequestBody? = when 
 }
 
 /** The status error copy shared by every route. */
-internal fun statusError(status: Int, retryAfterHeader: String?, locationMissing: Boolean = false): OpenCodeClientError = OpenCodeClientError(
+internal fun statusError(
+    status: Int,
+    retryAfterHeader: String?,
+    locationMissing: Boolean = false,
+    commandFailure: String? = null,
+): OpenCodeClientError = OpenCodeClientError(
     message = when {
         status == 401 -> localized(R.string.server_error_credentials_rejected)
         locationMissing -> OpenCodeClientError.FOLDER_GONE_MESSAGE
+        commandFailure != null -> commandFailure
         else -> localized(R.string.server_error_http_status, status)
     },
     statusCode = status,
@@ -331,7 +337,8 @@ private suspend fun performOnce(
         AppLog.network.notice {
             "$method ${loggablePath(path)}: HTTP ${response.code}${if (locationMissing) " (location missing)" else ""} after ${(clock.now() - started).logSummary}"
         }
-        throw statusError(response.code, response.headers["Retry-After"], locationMissing)
+        val commandFailure = OpenCodeClientError.commandFailureMessage(response.body)
+        throw statusError(response.code, response.headers["Retry-After"], locationMissing, commandFailure)
     }
     ServerContact.shared.heard(server.persistenceID, response.url)
     link.noteAnswer(if (isConnectionProbe) null else server.persistenceID)

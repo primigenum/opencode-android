@@ -165,5 +165,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">セッション画面の改善を手伝って。気づいた点を教えて、変更内容を説明して。</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift`にレイアウトの問題が見つかりました。会話履歴と入力欄が画面の高さを分け合うため、キーボードを表示するとレイアウトの崩れを確認しやすくなります。</string>
+    <string name="drawer_appearance_preview_changes_heading">変更したい点</string>
+    <string name="drawer_appearance_preview_change_composer">入力欄をキーボードの上に保つ。</string>
+    <string name="drawer_appearance_preview_change_scroll">テキストが届いてもスクロール位置を維持する。</string>
+    <string name="drawer_appearance_preview_change_tools">**ツールの進行状況**を見やすくする。</string>
     <string name="drawer_notifications_change_error">通知設定を変更できませんでした。もう一度試してください。</string>
 </resources>

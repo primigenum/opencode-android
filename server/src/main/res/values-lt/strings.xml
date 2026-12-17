@@ -52,7 +52,6 @@
     <string name="server_run_error_rate_limit">Pasiektas užklausų dažnio limitas</string>
     <string name="server_run_error_quota">Pasiektas naudojimo limitas</string>
     <string name="server_run_error_auth">Teikėjas atmetė API raktą</string>
-    <string name="server_run_error_context_overflow">Seansas per ilgas šiam modeliui</string>
     <string name="server_run_error_invalid_request">Teikėjas atmetė užklausą</string>
     <string name="server_run_error_overloaded">Modelis perkrautas</string>
     <string name="server_run_error_internal">Teikėjo pusėje įvyko klaida</string>
@@ -62,6 +61,14 @@
     <string name="server_run_error_unavailable">Šis modelis nepasiekiamas</string>
     <string name="server_run_error_unsupported_operation">Šis modelis to negali atlikti</string>
     <string name="server_run_error_tool_execution">Įrankio klaida sustabdė vykdymą</string>
+    <string name="server_run_error_free_limit">Išnaudojote šios dienos nemokamas žinutes.</string>
+    <string name="server_run_error_free_limit_reset">Išnaudojote šios dienos nemokamas žinutes. Jos atsinaujins %1$s.</string>
+    <string name="server_run_error_go_limit">Pasiekėte savo OpenCode Go naudojimo limitą.</string>
+    <string name="server_run_error_go_limit_reset">Pasiekėte savo OpenCode Go naudojimo limitą. Jis atsinaujins %1$s.</string>
+    <string name="server_run_error_budget_limit">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti, kol jis atsinaujins · nemokami modeliai vis dar veikia</string>
+    <string name="server_run_error_budget_limit_reset">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti iki %1$s · nemokami modeliai vis dar veikia</string>
+    <string name="server_run_error_model_budget_limit">Modelio biudžetas išnaudotas · šis modelis pristabdytas, kol biudžetas atsinaujins</string>
+    <string name="server_run_error_model_budget_limit_reset">Modelio biudžetas išnaudotas · šis modelis pristabdytas iki %1$s</string>
     <string name="server_run_error_other">Vykdymas sustojo dėl klaidos</string>
     <string name="server_run_retry_in_seconds">%1$s · bus bandoma dar kartą po %2$d s</string>
     <string name="server_run_retry_now">%1$s · bandoma dar kartą</string>

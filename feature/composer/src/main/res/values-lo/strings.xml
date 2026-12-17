@@ -160,6 +160,7 @@
     <string name="composer_autocomplete_skill">ທັກສະ</string>
     <string name="composer_autocomplete_subagent">ຕົວແທນຍ່ອຍ</string>
     <string name="composer_autocomplete_command">ຄໍາສັ່ງ</string>
+    <string name="composer_autocomplete_btw">ຖາມຄຳຖາມເສີມ</string>
     <string name="composer_autocomplete_no_matches">ບໍ່ມີຂໍ້ມູນທີ່ກົງກັບ “%1$s”</string>
     <string name="composer_autocomplete_skill_description">ທັກສະ, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ຕົວແທນຍ່ອຍ, %1$s</string>

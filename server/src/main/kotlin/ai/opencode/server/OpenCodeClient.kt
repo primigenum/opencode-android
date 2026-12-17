@@ -11,6 +11,7 @@ import ai.opencode.server.live.requestAgents
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
 import ai.opencode.server.live.requestAssistantReply
+import ai.opencode.server.live.requestCallMCPAppTool
 import ai.opencode.server.live.requestCancelForm
 import ai.opencode.server.live.requestCancelIntegrationOAuth
 import ai.opencode.server.live.requestCancelPendingInput
@@ -35,6 +36,7 @@ import ai.opencode.server.live.requestIntegrationOAuthStatus
 import ai.opencode.server.live.requestInterrupt
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
+import ai.opencode.server.live.requestMCPAppResource
 import ai.opencode.server.live.requestMarkdownImage
 import ai.opencode.server.live.requestMentionSessions
 import ai.opencode.server.live.requestMessage
@@ -76,6 +78,8 @@ import ai.opencode.server.live.requestStartShell
 import ai.opencode.server.live.requestStopShell
 import ai.opencode.server.live.requestRunningJobs
 import ai.opencode.server.live.requestCancelJob
+import ai.opencode.server.live.requestGenerate
+import ai.opencode.server.live.requestGoal
 import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
@@ -115,12 +119,14 @@ import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeShell
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
 import ai.opencode.server.model.OpenCodeUploadEvent
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.json.JsonObject
 import java.io.File
 
 /**
@@ -202,6 +208,10 @@ data class OpenCodeClient(
     val runningJobs: suspend (server: OpenCodeServer, sessionID: String) -> List<OpenCodeJob>,
     /** Cancels a running job and the work it started; one already finished is a no-op. */
     val cancelJob: suspend (server: OpenCodeServer, jobID: String) -> Unit,
+    /** The session's goal, or null without one (`POST /api/rpc/opencode.goal/get`). Location-scoped: pass the session's directory. */
+    val goal: suspend (server: OpenCodeServer, directory: String, sessionID: String) -> OpenCodeGoal?,
+    /** A model's answer to [prompt] from what the session holds, which it leaves as it was (`POST /api/session/:id/generate`). */
+    val generate: suspend (server: OpenCodeServer, sessionID: String, prompt: String) -> String,
     /** One shell's status, including exited ones the server still retains. */
     val shell: suspend (server: OpenCodeServer, directory: String, shellID: String) -> OpenCodeShell,
     val shellOutput: suspend (server: OpenCodeServer, directory: String, shellID: String, cursor: Int, limit: Int) -> OpenCodeShellOutputPage,
@@ -235,6 +245,10 @@ data class OpenCodeClient(
     /** Settings › Developer › Server Details: MCP servers, skills, and sign-ins for the server's own location. */
     val serverCapabilities: suspend (server: OpenCodeServer) -> OpenCodeServerCapabilities,
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
+    /** A resource an MCP App's view reads in a session, such as the view's own HTML: its contents. */
+    val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> List<JsonObject>,
+    /** A tool call from an MCP App's view, which asks permission as the model's call would: the tool's result. */
+    val callMCPAppTool: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, name: String, arguments: JsonObject) -> JsonObject,
     val startIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String) -> OpenCodeOAuthAttempt,
     val integrationOAuthStatus: suspend (server: OpenCodeServer, integrationID: String, attemptID: String) -> OpenCodeOAuthStatus,
     val completeIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String, attemptID: String, code: String) -> Unit,
@@ -362,6 +376,8 @@ data class OpenCodeClient(
             runningShells = ::requestRunningShells,
             runningJobs = ::requestRunningJobs,
             cancelJob = ::requestCancelJob,
+            goal = ::requestGoal,
+            generate = ::requestGenerate,
             shell = ::requestShell,
             shellOutput = ::requestShellOutput,
             stopShell = ::requestStopShell,
@@ -381,6 +397,8 @@ data class OpenCodeClient(
             historyPage = ::requestHistoryPage,
             serverCapabilities = ::requestServerCapabilities,
             setMCPConnected = ::requestSetMCPConnected,
+            mcpAppResource = ::requestMCPAppResource,
+            callMCPAppTool = ::requestCallMCPAppTool,
             startIntegrationOAuth = ::requestStartIntegrationOAuth,
             integrationOAuthStatus = ::requestIntegrationOAuthStatus,
             completeIntegrationOAuth = ::requestCompleteIntegrationOAuth,
@@ -453,6 +471,8 @@ data class OpenCodeClient(
                     runningShells = { _, _ -> unimplemented("runningShells") },
                     runningJobs = { _, _ -> emptyList() },
                     cancelJob = { _, _ -> },
+                    goal = { _, _, _ -> null },
+                    generate = { _, _, _ -> unimplemented("generate") },
                     shell = { _, _, _ -> unimplemented("shell") },
                     shellOutput = { _, _, _, _, _ -> unimplemented("shellOutput") },
                     stopShell = { _, _, _ -> unimplemented("stopShell") },
@@ -472,6 +492,8 @@ data class OpenCodeClient(
                     historyPage = { _, _, _ -> unimplemented("historyPage") },
                     serverCapabilities = { OpenCodeServerCapabilities.empty },
                     setMCPConnected = { _, _, _ -> },
+                    mcpAppResource = { _, _, _, _, _ -> unimplemented("mcpAppResource") },
+                    callMCPAppTool = { _, _, _, _, _, _ -> unimplemented("callMCPAppTool") },
                     startIntegrationOAuth = { _, _ -> throw OpenCodeClientError("Unstubbed") },
                     integrationOAuthStatus = { _, _, _ -> OpenCodeOAuthStatus.Pending },
                     completeIntegrationOAuth = { _, _, _, _ -> },

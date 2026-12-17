@@ -175,5 +175,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Hjälp mig förbättra sessionsvyn. Visa vad du hittar och förklara ändringarna.</string>
     <string name="drawer_appearance_preview_assistant_text">Jag hittade layoutproblemet i `SessionView.swift`. Transkriptionen och meddelandefältet delar på den tillgängliga höjden, så tangentbordet är ett bra stresstest.</string>
+    <string name="drawer_appearance_preview_changes_heading">Vad jag skulle ändra</string>
+    <string name="drawer_appearance_preview_change_composer">Håll meddelandefältet ovanför tangentbordet.</string>
+    <string name="drawer_appearance_preview_change_scroll">Behåll rullningspositionen när text kommer in.</string>
+    <string name="drawer_appearance_preview_change_tools">Gör **verktygsförloppet** lätt att överblicka.</string>
     <string name="drawer_notifications_change_error">Kunde inte ändra aviseringar. Försök igen.</string>
 </resources>

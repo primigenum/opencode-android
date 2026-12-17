@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer
 
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.store.TestStore
+import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.system.liveactivity.DictationActivityAttributes
@@ -11,6 +12,7 @@ import ai.opencode.feature.session.DraftProjectOrder
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.currentLevelScale
 import ai.opencode.feature.session.currentModelName
+import ai.opencode.feature.session.effectiveDirectory
 import ai.opencode.feature.session.recentProjects
 import ai.opencode.feature.session.setTyped
 import ai.opencode.feature.session.taskIdentity
@@ -112,7 +114,15 @@ class NewSessionDraftTests {
         }
         fun HomeFeature.State.detail(update: (SessionFeature.State) -> SessionFeature.State) = copy(sessionDetail = update(sessionDetail!!))
         suspend fun runTaskAndLoadModels() {
-            store.send(HomeFeature.Action.detail(SessionFeature.Action.Task)) { it.detail { d -> d.copy(isLoadingModels = true) } }
+            val directory = store.state.sessionDetail?.effectiveDirectory ?: ""
+            store.send(HomeFeature.Action.detail(SessionFeature.Action.Task)) {
+                it.detail { d ->
+                    d.copy(
+                        isLoadingModels = true,
+                        autocomplete = d.autocomplete.copy(isLoadingCommands = true, loadingCommandsDirectoryKey = directory),
+                    )
+                }
+            }
             store.receive(HomeFeature.Action.detail(SessionFeature.Action.AgentsRequested))
             store.receive(
                 { it == HomeFeature.Action.detail(SessionFeature.Action.ModelsResponse(Result.success(catalog))) },
@@ -120,6 +130,17 @@ class NewSessionDraftTests {
             ) {
                 it.detail { d ->
                     d.copy(isLoadingModels = false, models = listOf(model), currentModel = model.ref, agentSelection = d.agentSelection.copy(defaultModel = model))
+                }
+            }
+            store.receive(
+                HomeFeature.Action.detail(SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CommandsLoaded(directory, emptyList()))),
+            ) {
+                it.detail { d ->
+                    d.copy(
+                        autocomplete = d.autocomplete.copy(
+                            isLoadingCommands = false, loadingCommandsDirectoryKey = null, loadedCommandsDirectoryKey = directory,
+                        ),
+                    )
                 }
             }
             store.receive(HomeFeature.Action.detail(SessionFeature.Action.AgentsResponse(Result.success(emptyList()))))

@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent seçimi</string>
     <string name="core_experiment_hide_models_title">İstifadə olunmayan modelləri gizlət</string>
+    <string name="core_experiment_auto_accept_permissions_title">İcazələri avtomatik qəbul et</string>
     <string name="core_experiment_background_call_intent_title">Arxa plan zəngi üçün qısa yol</string>
     <string name="core_experiment_voice_session_delegator_title">OpenCode sessiya yönləndiricisi</string>
     <string name="core_experiment_share_screen_with_agents_title">Ekranı agentlərlə paylaş</string>

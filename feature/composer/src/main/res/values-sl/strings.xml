@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill">Spretnost</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Ukaz</string>
+    <string name="composer_autocomplete_btw">Postavi stransko vprašanje</string>
     <string name="composer_autocomplete_no_matches">Ni zadetkov za »%1$s«</string>
     <string name="composer_autocomplete_skill_description">Spretnost, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>

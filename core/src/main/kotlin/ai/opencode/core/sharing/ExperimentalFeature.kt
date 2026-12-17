@@ -41,6 +41,11 @@ enum class ExperimentalFeature(
 ) {
     // Composer
     hideModels("hide-models", R.string.core_experiment_hide_models_title, ExperimentalGroup.composer, "eye.slash"),
+    autoAcceptPermissions(
+        "auto-accept-permissions", R.string.core_experiment_auto_accept_permissions_title, ExperimentalGroup.composer, "checkmark.circle",
+        // Approves what an agent asks to do without showing it.
+        joinsAll = false,
+    ),
 
     // Calls
     backgroundCallIntent(

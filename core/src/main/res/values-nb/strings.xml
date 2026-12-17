@@ -16,6 +16,7 @@
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agentvalg</string>
     <string name="core_experiment_hide_models_title">Skjul ubrukte modeller</string>
+    <string name="core_experiment_auto_accept_permissions_title">Aksepter tillatelser automatisk</string>
     <string name="core_experiment_background_call_intent_title">Snarvei til bakgrunnssamtale</string>
     <string name="core_experiment_voice_session_delegator_title">Sesjonsdelegering i OpenCode</string>
     <string name="core_experiment_share_screen_with_agents_title">Del skjerm med agenter</string>
