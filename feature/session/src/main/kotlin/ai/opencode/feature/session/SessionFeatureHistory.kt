@@ -147,37 +147,12 @@ private fun SessionFeature.followSessionMediaEarlier(reduced: Reduced<SessionFea
 }
 
 /**
- * Opens Media from a cached window when the session did not change since it was saved and it is
- * whole; otherwise scans history from the newest page, cutting the overlap at the cached window's
- * newest message.
+ * Opens Media through the engine: it resolves the session's family, serves a fresh cached window
+ * when the family signature did not change and rescans only the sources that did.
  */
 internal fun SessionFeature.openingSessionMedia(state: SessionFeature.State, now: Instant): Reduced<SessionFeature.State, Action> {
     val session = state.session ?: return Reduced(state)
-    val key = "${state.server.persistenceID}|${session.id}"
-    val cached = state.sessionMediaWindows.value.matching(key, now.toEpochMilli())
-    // Aggregates with a family signature are resolved by the engine: it serves the combined
-    // sources from cache and only rescans a child whose signature changed.
-    val nothingNew = cached != null && cached.familySignature == null && !cached.failed &&
-        session.updatedAt.toEpochMilli() <= cached.updatedAtMillis &&
-        (cached.items.size >= SessionMediaWindows.maximumItems || cached.exhausted)
-    if (nothingNew) {
-        // Opening it is a use: LRU order and expiry count from here.
-        val touched = cached.copy(lastAccessedMillis = now.toEpochMilli())
-        state.sessionMediaWindows.update { it.setting(touched, key, touched.lastAccessedMillis) }
-        AppLog.app.debug { "Session Media: window from cache (${touched.items.size} items, exhausted ${touched.exhausted})" }
-        val shown = touched.items.take(SessionMediaWindows.maximumItems)
-        return Reduced(
-            state.copy(
-                sessionMediaWindow = SessionMediaScan(
-                    items = shown,
-                    snapshot = touched,
-                    canLoadMore = touched.items.size > shown.size || !touched.exhausted,
-                    failed = false,
-                ),
-                sessionMediaWindowLoading = false,
-            ),
-        )
-    }
+    val cached = state.sessionMediaWindows.value.matching("${state.server.persistenceID}|${session.id}", now.toEpochMilli())
     AppLog.app.debug { "Session Media: scanning (cached ${cached?.items?.size ?: 0}, updated ${session.updatedAt})" }
     return scanningSessionMedia(state, cached, now)
 }

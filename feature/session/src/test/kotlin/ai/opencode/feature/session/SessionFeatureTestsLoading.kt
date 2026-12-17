@@ -1053,11 +1053,14 @@ class SessionFeatureTestsLoading {
                 directory = session.directory,
             )
         }
+        val source = SessionMediaSource(session.id, session.directory, session.updatedAt.toEpochMilli())
         val snapshot = SessionMediaSnapshot(
             items = refs,
-            updatedAtMillis = 200_000,
+            updatedAtMillis = session.updatedAt.toEpochMilli(),
             version = SessionMediaSnapshot.formatVersion,
-            source = SessionMediaSource(session.id, session.directory, 200_000),
+            source = source,
+            nextCursor = "c1",
+            familySignature = SessionMediaFamily(source).signature,
         )
         h.state {
             shared(SharedKeys.sessionMediaWindows).set(
@@ -1077,6 +1080,7 @@ class SessionFeatureTestsLoading {
         }
         store.exhaustive = false
         store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
         assertEquals(0, reads.value)
         assertEquals(25, store.state.sessionMediaWindow?.items?.size)
         assertEquals(true, store.state.sessionMediaWindow?.canLoadMore)

@@ -335,8 +335,11 @@ class SessionMediaHistory(
     ): SourceWork {
         val key = sessionMediaWindowKey(serverID, source.sessionID)
         val matched = windows.matching(key, nowMillis)
+        // A snapshot without a family signature was written as a child source (images only) or
+        // predates family windows: it cannot stand in for a root window, which must include the
+        // root's own Media and its subtree.
         val exact = matched?.takeIf { it.source == source }
-        if (exact != null && !(isRoot && exact.failed)) {
+        if (exact != null && !(isRoot && (exact.failed || exact.familySignature == null))) {
             return SourceWork(source, isRoot, SourceMode.Cached, exact).apply {
                 items += exact.items
                 newestMessageID = exact.newestMessageID
@@ -355,7 +358,8 @@ class SessionMediaHistory(
                 candidate.source.sessionID == source.sessionID &&
                 candidate.source.directory == source.directory &&
                 candidate.source.revertMessageID == source.revertMessageID &&
-                candidate.newestMessageID != null
+                candidate.newestMessageID != null &&
+                (!isRoot || candidate.familySignature != null)
         }
         if (sameIdentity != null) {
             return SourceWork(source, isRoot, SourceMode.Incremental, sameIdentity).apply {
@@ -545,7 +549,9 @@ class SessionMediaHistory(
     }
 
     private fun canPruneByThreshold(work: SourceWork, candidateDate: Long?): Boolean {
-        if (candidateDate == null) return true
+        // Undated items sort after dated ones: an undated 25th candidate can still be pushed
+        // out by older dated pages, so it never proves the source is past the window.
+        if (candidateDate == null) return false
         val bound = work.oldestReadMillis ?: work.items.lastOrNull()?.dateMillis ?: return false
         return bound < candidateDate
     }

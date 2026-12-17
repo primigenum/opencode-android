@@ -279,7 +279,14 @@ internal suspend fun requestSessionDescendants(server: OpenCodeServer, rootSessi
                             truncated = true
                             break
                         }
-                        val payload = page.await().getOrThrow()
+                        val result = page.await()
+                        if (result.isFailure) {
+                            // One parent's children could not be read: skip its branch and keep
+                            // walking the healthy siblings; descendants under it may be missing.
+                            truncated = true
+                            continue
+                        }
+                        val payload = result.getOrThrow()
                         for (child in payload.data.map(::session)) {
                             if (!visited.add(child.id)) continue
                             if (descendants.size >= SESSION_DESCENDANT_LIMIT) {
@@ -289,13 +296,13 @@ internal suspend fun requestSessionDescendants(server: OpenCodeServer, rootSessi
                             descendants += child
                             queue += child.id
                         }
-                        if (truncated) break
+                        if (descendants.size >= SESSION_DESCENDANT_LIMIT) break
                     }
                     if (descendants.size >= SESSION_DESCENDANT_LIMIT) coroutineContext.cancelChildren()
                 }
             }
             if (descendants.size >= SESSION_DESCENDANT_LIMIT && queueIndex < queue.size) truncated = true
-            if (truncated) AppLog.network.notice { "Session descendants capped at $SESSION_DESCENDANT_LIMIT for $rootSessionID" }
+            if (truncated) AppLog.network.notice { "Session descendants truncated for $rootSessionID" }
             OpenCodeSessionDescendants(descendants, truncated)
         }
     } catch (error: CancellationException) {

@@ -8,7 +8,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 
@@ -162,24 +161,39 @@ class OpenCodeClientDescendantsTests {
             FamilyHTTPFixture.Response(status = 503, body = ""),
             FamilyHTTPFixture.Response(body = """{"data":[{"id":"broken"}]}"""),
         )) {
-            val fixture = FamilyHTTPFixture(
+            // A failed root listing yields no descendants and marks the walk truncated.
+            val rootFailure = FamilyHTTPFixture(
                 children = mapOf("root" to listOf("a")),
                 overrides = mapOf("root" to override),
             )
             try {
-                try {
-                    OpenCodeClient.liveValue.sessionDescendants(fixture.server, "root")
-                    fail("Expected the walk to fail")
-                } catch (error: OpenCodeClientError) {
-                    val expected = if (override.status == 503) {
-                        "The server returned HTTP 503."
-                    } else {
-                        "The server response does not match the current OpenCode V2 contract."
-                    }
-                    assertEquals(expected, error.message)
-                }
+                val descendants = OpenCodeClient.liveValue.sessionDescendants(rootFailure.server, "root")
+                assertTrue(descendants.sessions.isEmpty())
+                assertTrue(descendants.truncated)
             } finally {
-                fixture.close()
+                rootFailure.close()
+            }
+            // A failed branch is skipped without hiding its healthy siblings, in BFS order.
+            val branchFailure = FamilyHTTPFixture(
+                children = mapOf(
+                    "root" to listOf("a", "failed", "b"),
+                    "a" to listOf("a-child"),
+                    "b" to listOf("b-child"),
+                ),
+                overrides = mapOf("failed" to override),
+            )
+            try {
+                val descendants = OpenCodeClient.liveValue.sessionDescendants(branchFailure.server, "root")
+                assertEquals(
+                    listOf("a", "failed", "b", "a-child", "b-child"),
+                    descendants.sessions.map { it.id },
+                )
+                assertTrue(descendants.truncated)
+                assertTrue(branchFailure.requests.any { FamilyHTTPFixture.key(it.url) == "failed" })
+                assertTrue(branchFailure.requests.any { FamilyHTTPFixture.key(it.url) == "a-child" })
+                assertTrue(branchFailure.requests.any { FamilyHTTPFixture.key(it.url) == "b-child" })
+            } finally {
+                branchFailure.close()
             }
         }
     }
