@@ -28,6 +28,7 @@ import ai.opencode.server.retry.RetryVerdict
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.yield
 import java.time.Duration as JavaDuration
 import java.time.Instant
 import java.util.UUID
@@ -413,98 +414,131 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             // Every fresh start races the addresses: the one that answered last may be on a
             // network the phone just left. An overflow reconnects to the same address.
             var races = server.candidateURLs.size > 1
-            var target = link.resolve(server)
+            var target = server
             // Read only after an overflow, so a clean stream never reads the clock.
             var overflowReconnectedAt: Duration? = null
             val operationID = UUID.randomUUID().toString().uppercase()
             val log = AppLog.stream
             while (currentCoroutineContext().isActive) {
-                if (races) target = link.resolve(server)
                 var connected = false
                 var overflowed = false
                 var raceFailed = false
-                if (races) {
-                    try {
-                        target = link.probe(server)
-                    } catch (error: OpenCodeClientError) {
-                        if (!currentCoroutineContext().isActive) return@run
-                        if (error.statusCode == 401) {
-                            log.error("Stopped: the server rejected the credentials")
-                            send(Action.EventStreamFailed(error))
-                            return@run
+                try {
+                    if (races) {
+                        target = link.resolve(server)
+                        try {
+                            target = link.probe(server)
+                        } catch (cancellation: CancellationException) {
+                            throw cancellation
+                        } catch (error: OpenCodeClientError) {
+                            if (!currentCoroutineContext().isActive) return@run
+                            if (error.statusCode == 401) {
+                                log.error("Stopped: the server rejected the credentials")
+                                send(Action.EventStreamFailed(error))
+                                return@run
+                            }
+                            log.notice { "No address answered: ${error.logSummary}" }
+                            raceFailed = true
+                        } catch (error: Throwable) {
+                            if (!currentCoroutineContext().isActive) return@run
+                            log.notice { "No address answered: ${logDescription(error)}" }
+                            raceFailed = true
                         }
-                        log.notice { "No address answered: ${error.logSummary}" }
-                        raceFailed = true
                     }
-                }
-                if (!raceFailed) {
-                    val opened = clock.now()
-                    val candidate = target
-                    try {
-                        NetworkRetry.streamOperationID.withValue(operationID) {
-                            events(candidate).collect { event ->
-                                if (event == OpenCodeServerEvent.Connected) {
-                                    connected = true
-                                    schedule.reset()
-                                    link.adopt(candidate)
-                                    log.info { "Connected over ${ConnectionRoute.of(candidate.url).rawValue}" }
-                                    send(Action.ServerConnected(candidate))
-                                } else {
-                                    send(Action.ServerEvent(event))
+                    if (!raceFailed) {
+                        val opened = clock.now()
+                        val candidate = target
+                        try {
+                            NetworkRetry.streamOperationID.withValue(operationID) {
+                                events(candidate).collect { event ->
+                                    if (event == OpenCodeServerEvent.Connected) {
+                                        connected = true
+                                        schedule.reset()
+                                        link.adopt(candidate)
+                                        log.info { "Connected over ${ConnectionRoute.of(candidate.url).rawValue}" }
+                                        send(Action.ServerConnected(candidate))
+                                    } else {
+                                        send(Action.ServerEvent(event))
+                                    }
                                 }
                             }
-                        }
-                    } catch (cancellation: CancellationException) {
-                        throw cancellation
-                    } catch (error: Throwable) {
-                        if (!currentCoroutineContext().isActive) return@run
-                        overflowed = error is EventStreamOverflow
-                        val lasted = (clock.now() - opened).logSummary
-                        val outcome = if (connected) "dropped after $lasted" else "failed"
-                        if (error is OpenCodeClientError) {
-                            val reason = error.statusCode?.let { "HTTP $it" } ?: error.transport?.rawValue ?: "stream ended"
-                            log.notice { "Stream $outcome: $reason" }
-                        } else {
-                            log.notice { "Stream $outcome: ${logDescription(error)}" }
-                        }
-                        if (error is OpenCodeClientError && error.statusCode == 401) {
-                            log.error("Stopped: the server rejected the credentials")
-                            send(Action.EventStreamFailed(error))
-                            return@run
+                        } catch (cancellation: CancellationException) {
+                            throw cancellation
+                        } catch (error: Throwable) {
+                            if (!currentCoroutineContext().isActive) return@run
+                            overflowed = error is EventStreamOverflow
+                            val lasted = (clock.now() - opened).logSummary
+                            val outcome = if (connected) "dropped after $lasted" else "failed"
+                            if (error is OpenCodeClientError) {
+                                val reason = error.statusCode?.let { "HTTP $it" } ?: error.transport?.rawValue ?: "stream ended"
+                                log.notice { "Stream $outcome: $reason" }
+                            } else {
+                                log.notice { "Stream $outcome: ${logDescription(error)}" }
+                            }
+                            if (error is OpenCodeClientError && error.statusCode == 401) {
+                                log.error("Stopped: the server rejected the credentials")
+                                send(Action.EventStreamFailed(error))
+                                return@run
+                            }
                         }
                     }
+                    if (!currentCoroutineContext().isActive) return@run
+                    // A connection that ends without local data loss can clear the overload history,
+                    // as can one that kept up for a quiet stretch before it fell behind: that overflow
+                    // is a new burst, not the last one still draining. Merely receiving `.connected`
+                    // cannot.
+                    val sinceOverflowReconnect = overflowReconnectedAt?.let { clock.now() - it } ?: Duration.ZERO
+                    if (connected && (!overflowed || sinceOverflowReconnect >= overflowQuietStretch)) overflowSchedule.reset()
+                    // Requests meanwhile race again rather than follow the stream's address into the
+                    // same failure (an overflow is local: keep it).
+                    if (!overflowed && !raceFailed) link.invalidate(server, target.url)
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Throwable) {
+                    if (!currentCoroutineContext().isActive) return@run
+                    // Any other unexpected failure (resolve, invalidate, the clock) is a failed
+                    // attempt too: it must reach ConnectionLost and the backoff, never kill the effect.
+                    log.notice { "Stream attempt failed: ${logDescription(error)}" }
+                    raceFailed = true
                 }
-                if (!currentCoroutineContext().isActive) return@run
-                // A connection that ends without local data loss can clear the overload history,
-                // as can one that kept up for a quiet stretch before it fell behind: that overflow
-                // is a new burst, not the last one still draining. Merely receiving `.connected`
-                // cannot.
-                val sinceOverflowReconnect = overflowReconnectedAt?.let { clock.now() - it } ?: Duration.ZERO
-                if (connected && (!overflowed || sinceOverflowReconnect >= overflowQuietStretch)) overflowSchedule.reset()
-                // Requests meanwhile race again rather than follow the stream's address into the
-                // same failure (an overflow is local: keep it).
-                if (!overflowed && !raceFailed) link.invalidate(server, target.url)
-                send(Action.ConnectionLost)
-                if (overflowed) {
-                    races = false
-                    val pause = overflowSchedule.next(RetryVerdict.Transient(retryAfter = null)) ?: return@run
-                    log.notice { "Reconnecting after overflow: ${pause.kind.logSummary}" }
-                    if (!pause.run()) return@run
-                    overflowReconnectedAt = clock.now()
-                    continue
+                try {
+                    send(Action.ConnectionLost)
+                    if (overflowed) {
+                        races = false
+                        val pause = overflowSchedule.next(RetryVerdict.Transient(retryAfter = null)) ?: return@run
+                        log.notice { "Reconnecting after overflow: ${pause.kind.logSummary}" }
+                        if (!pause.run()) return@run
+                        overflowReconnectedAt = clock.now()
+                        continue
+                    }
+                    races = server.candidateURLs.size > 1
+                    val pause = schedule.next(RetryVerdict.Transient(retryAfter = null)) ?: return@run
+                    log.notice { "Reconnecting: ${pause.kind.logSummary}, sooner if the route changes or the server answers" }
+                    val cued = AtomicBoolean(false)
+                    val resumed = pause.run(wake = {
+                        networkPath.nextReconnectCue(server.persistenceID)
+                        if (currentCoroutineContext().isActive) cued.set(true)
+                    })
+                    if (!resumed) return@run
+                    // The route changed, the network came back, or the server answered: whatever kept
+                    // it away is gone, so the backoff starts over.
+                    if (cued.get() || pause.kind.waitsForNetwork) schedule.reset()
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Throwable) {
+                    if (!currentCoroutineContext().isActive) return@run
+                    // A broken clock or path dependency can't end the loop either: wait the
+                    // shortest retry pause before trying again.
+                    log.notice { "Reconnect wait failed: ${logDescription(error)}" }
+                    try {
+                        clock.sleep(RetryPolicy.stream.baseDelay)
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (waitError: Throwable) {
+                        if (!currentCoroutineContext().isActive) return@run
+                        yield()
+                    }
                 }
-                races = server.candidateURLs.size > 1
-                val pause = schedule.next(RetryVerdict.Transient(retryAfter = null)) ?: return@run
-                log.notice { "Reconnecting: ${pause.kind.logSummary}, sooner if the route changes or the server answers" }
-                val cued = AtomicBoolean(false)
-                val resumed = pause.run(wake = {
-                    networkPath.nextReconnectCue(server.persistenceID)
-                    if (currentCoroutineContext().isActive) cued.set(true)
-                })
-                if (!resumed) return@run
-                // The route changed, the network came back, or the server answered: whatever kept
-                // it away is gone, so the backoff starts over.
-                if (cued.get() || pause.kind.waitsForNetwork) schedule.reset()
             }
         }.cancellable(HomeFeature.CancelID.Events, cancelInFlight = true)
     }

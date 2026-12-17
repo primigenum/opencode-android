@@ -34,6 +34,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -364,6 +365,23 @@ class ServerLinkTests {
         assertEquals("The next request races instead of trusting the old address", 2, calls.size)
     }
 
+    /** An unexpected health failure on one address is a failed candidate, never the whole race. */
+    @Test fun anUnexpectedHealthFailureIsContainedByTheRace() = runTest {
+        val store = ServerLinkStore(health = { server ->
+            if (server.url == lan) throw IllegalStateException("boom")
+            delay(20.milliseconds)
+        })
+        assertEquals(tailnet, store.probe(saved).url)
+    }
+
+    @Test fun anUnexpectedHealthFailureFailsTheProbeAsAClientError() = runTest {
+        val single = OpenCodeServer(url = lan, username = "opencode", password = "pw")
+        val store = ServerLinkStore(health = { throw IllegalStateException("boom") })
+        val failure = runCatching { store.probe(single) }.exceptionOrNull()
+        assertNotNull(failure)
+        assertTrue("Expected OpenCodeClientError, got $failure", failure is OpenCodeClientError)
+    }
+
     /** A request on the warm LAN address fails; its retry races and lands on the tailnet address. */
     @Test fun aRequestThatFailsOnTheAddressInUseRetriesOnTheOneThatAnswers() = runTest {
         val lanFixture = WireFixture { Reply.Failure(UrlErrorCode.CANNOT_CONNECT_TO_HOST) }
@@ -618,13 +636,33 @@ class ServerLinkTests {
         assertEquals(EventStreamWatchdog.Expiry.Connect, watchdog.expiry)
     }
 
+    /** Heartbeats before `server.connected` don't satisfy the connect deadline. */
+    @Test fun linesBeforeServerConnectedDoNotDisarmTheConnectDeadline() = runTest {
+        val clock = TestClock()
+        val watchdog = EventStreamWatchdog(clock)
+        val fired = AtomicInteger(0)
+        watchdog.start(backgroundScope) { fired.incrementAndGet() }
+        settle()
+        repeat(4) {
+            clock.advance(1.seconds)
+            watchdog.noteLine()
+        }
+        clock.advance(EventStreamWatchdog.CONNECT_DEADLINE - 4.seconds - 1.milliseconds)
+        settle()
+        assertEquals(0, fired.get())
+        clock.advance(1.milliseconds)
+        settle(fired)
+        assertEquals(1, fired.get())
+        assertEquals(EventStreamWatchdog.Expiry.Connect, watchdog.expiry)
+    }
+
     @Test fun heartbeatsKeepAStreamAliveAndSilenceEndsIt() = runTest {
         val clock = TestClock()
         val watchdog = EventStreamWatchdog(clock)
         val fired = AtomicInteger(0)
         watchdog.start(backgroundScope) { fired.incrementAndGet() }
         settle()
-        watchdog.noteLine()
+        watchdog.noteConnected()
         clock.advance(EventStreamWatchdog.CONNECT_DEADLINE)
         // A heartbeat every 15 s for two minutes.
         repeat(8) {
@@ -647,7 +685,7 @@ class ServerLinkTests {
         val fired = AtomicInteger(0)
         watchdog.start(backgroundScope) { fired.incrementAndGet() }
         settle()
-        watchdog.noteLine()
+        watchdog.noteConnected()
         clock.advance(EventStreamWatchdog.CONNECT_DEADLINE)
         clock.advance(1.seconds)
         watchdog.noteLine()
@@ -703,7 +741,21 @@ class ServerLinkTests {
         }
     }
 
-    private fun expectTimeout(fixture: WireFixture, deadline: Duration, sendsALine: Boolean) = runBlocking {
+    /**
+     * A tunnel answering 200 with only `: heartbeat` comments and no `server.connected` is not a
+     * live stream: it ends at the connect deadline, not the 45 s idle deadline.
+     */
+    @Test fun aStreamWithOnlyHeartbeatsAndNoServerConnectedEndsAtTheConnectDeadline() {
+        val fixture = WireFixture { Reply.Open(200, ": heartbeat\n\n") }
+        try {
+            // Ten seconds of steps past the deadline is well short of the 45 s idle one.
+            expectTimeout(fixture, EventStreamWatchdog.CONNECT_DEADLINE, sendsALine = false, graceSteps = 20)
+        } finally {
+            fixture.close()
+        }
+    }
+
+    private fun expectTimeout(fixture: WireFixture, deadline: Duration, sendsALine: Boolean, graceSteps: Int = 200) = runBlocking {
         val clock = TestClock()
         val outcome = AtomicReference<OpenCodeClientError?>(null)
         val done = AtomicBoolean(false)
@@ -740,8 +792,8 @@ class ServerLinkTests {
         assertFalse("Not before the deadline", done.get())
         // The watchdog wakes on another thread: under load it can read the clock before the jump
         // and register its next sleep after it, landing that sleep up to a deadline later. Keep
-        // stepping (up to 100 s) until the stream ends rather than a fixed 20 s.
-        for (attempt in 0 until 200) {
+        // stepping until the stream ends rather than a fixed 20 s.
+        for (attempt in 0 until graceSteps) {
             if (done.get()) break
             clock.advance(500.milliseconds)
             delay(10)
