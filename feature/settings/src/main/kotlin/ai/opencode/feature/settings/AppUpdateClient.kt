@@ -159,12 +159,6 @@ internal fun updateBadge(release: AppUpdateRelease?, installedCode: Long): Strin
     release?.takeIf { it.isNewerThan(installedCode) }?.version
 
 /**
- * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
- * `cacheDir/updates/`, and installs it through a `PackageInstaller` session.
- * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
- * polled.
- */
-/**
  * Resolves the latest release of `primigenum/opencode-android`: the GitHub API first, and when the
  * API is rate-limited, failing or unreachable, the web `releases/latest` redirect with the direct
  * asset URL for the tag it points to.
@@ -228,6 +222,12 @@ private fun fetchWebRelease(http: OkHttpClient): AppUpdateRelease {
     }
 }
 
+/**
+ * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
+ * `cacheDir/updates/`, and installs it through a `PackageInstaller` session.
+ * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
+ * polled.
+ */
 class AppUpdateClient(private val context: Context) {
     /** The latest release this app can install, or null when there is none (yet) for it. */
     suspend fun latestRelease(): AppUpdateRelease? = latestGitHubRelease(http)
