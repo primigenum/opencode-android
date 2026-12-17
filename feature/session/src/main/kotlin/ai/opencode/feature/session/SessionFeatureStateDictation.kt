@@ -10,20 +10,38 @@ import java.time.Instant
 
 // The composer's dictation. `raiseToTalkGrace` stays in `State`'s companion (`SessionFeature.kt`).
 
-val State.isDictating: Boolean get() = dictation.isDictating
-val State.isPreparingDictation: Boolean get() = dictation.isPreparing
-val State.isFinishingDictation: Boolean get() = dictation.isFinishing
+/** Whether this screen's composer and bar show the recording (a draft is its own screen). */
+val State.dictationIsHere: Boolean get() = dictation.visibleOn(session?.id)
 
-/** Recording, or finalizing its last words. */
+val State.isDictating: Boolean get() = dictationIsHere && dictation.isDictating
+val State.isPreparingDictation: Boolean get() = dictationIsHere && dictation.isPreparing
+val State.isFinishingDictation: Boolean get() = dictationIsHere && dictation.isFinishing
+
+/** Recording, or finalizing its last words, on this screen or another. */
 val State.hasLiveDictation: Boolean get() = dictation.hasLive
+
+/** Recording, or finalizing its last words, in this screen's composer. */
+val State.hasLiveDictationHere: Boolean get() = dictationIsHere && dictation.hasLive
+
+/** A send from another recording whose session is this screen's. */
+val State.sendingDictationHere: DictationFeature.Sending?
+    get() = sendingDictation?.takeIf { dictationIsHere && it.sessionID == session?.id }
 
 /** Raise to Talk never starts a call while the mic records or finalizes a message, nor within the grace after one ends. */
 fun State.dictationBlocksRaise(now: () -> Instant = { dependency(DateClient).now() }): Boolean = dictation.blocksRaise(now)
 
 /** Shows the words after what was typed: in the hold while the mic is held or locked, otherwise in the draft. */
 fun State.showDictation(transcript: String): State {
-    val (dictation, text) = dictation.show(transcript)
-    val next = copy(dictation = dictation)
+    if (!dictationIsHere) {
+        val hold = dictation.hold
+        return if (hold != null) {
+            updateDictation { it.copy(hold = hold.copy(text = it.base + transcript)) }
+        } else {
+            withDictationDetachedTranscript(transcript)
+        }
+    }
+    val (updated, text) = dictation.show(transcript)
+    val next = copy(dictation = updated.copy(detachedTranscript = null))
     if (text == null || text == draft) return next
     // The words land at the end: the caret the reader left mid-draft goes.
     // Only real words make the draft dictated; an empty result just re-shows the typed base.
@@ -35,7 +53,7 @@ fun State.showDictation(transcript: String): State {
 val State.composerWithoutDictation: DraftState
     get() {
         val composer = draftState
-        if (hasLiveDictation && dictationHold == null) {
+        if (hasLiveDictationHere && dictationHold == null) {
             return composer.copy(text = if (dictationBase.endsWith(" ")) dictationBase.dropLast(1) else dictationBase)
         }
         return composer
@@ -43,6 +61,7 @@ val State.composerWithoutDictation: DraftState
 
 /** The typed text changed under a running recording: its words follow the new text. */
 fun State.rebaseDictation(typed: String): State {
+    if (!dictationIsHere) return withDraft(typed)
     val (dictation, text) = dictation.rebase(typed, draft)
     val next = copy(dictation = dictation)
     // Typing over live words rewrites them, so the draft keeps the origin it had.
@@ -51,27 +70,29 @@ fun State.rebaseDictation(typed: String): State {
 
 val State.carriedDictation: DictationFeature.Carried?
     get() {
-        if (!hasLiveDictation && sendingDictation == null) return null
+        if (!dictation.hasLive && sendingDictation == null) return null
         return DictationFeature.Carried(
-            phase = dictationPhase,
+            phase = dictation.phase,
             recording = dictationRecording,
             press = dictationPress,
-            hold = dictationHold,
+            hold = dictation.hold,
             transcript = dictation.transcript(draft),
             sending = sendingDictation,
-            isAnswer = isAnsweringRequest && hasLiveDictation,
+            isAnswer = isAnsweringRequest && hasLiveDictationHere,
+            origin = dictation.origin ?: DictationFeature.Origin(session?.id),
+            base = dictation.base,
         )
     }
 
 /** Text typed into the composer by the app: a running recording's words follow it. */
-fun State.setTyped(text: String): State = if (hasLiveDictation) rebaseDictation(text) else withDraft(text)
+fun State.setTyped(text: String): State = if (hasLiveDictationHere) rebaseDictation(text) else withDraft(text)
 
 /** Text the app adds below what's already typed, never over it, and once. */
 fun State.typeBelow(text: String): State {
     val added = text.trim()
     return when {
         draft.isEmpty() -> setTyped(text)
-        !hasLiveDictation && added.isNotEmpty() && !draft.contains(added) -> withDraft(SharedComposerDraft.joined(draft, text))
+        !hasLiveDictationHere && added.isNotEmpty() && !draft.contains(added) -> withDraft(SharedComposerDraft.joined(draft, text))
         else -> this
     }
 }
@@ -88,23 +109,37 @@ fun State.adoptDictation(carried: DictationFeature.Carried): State {
     if (carried.phase == DictationFeature.Phase.Idle) return next
     if (carried.isAnswer) {
         // An answer's words never land in another session: the mic stops when this screen's task starts.
-        return next.withDiscardedDictation(DictationFeature.Discarded(carried.recording, carried.press))
+        return next.withDictationPhase(DictationFeature.Phase.Idle)
+            .withDictationHold(null)
+            .withDictationOrigin(null)
+            .withDictationDetachedTranscript(null)
+            .withDiscardedDictation(DictationFeature.Discarded(carried.recording, carried.press))
             .withDictationRecording(next.dictationRecording + 1)
+    }
+    val origin = carried.origin
+    val phase = carried.phase.let { if (it is DictationFeature.Phase.Finishing && it.send != null) DictationFeature.Phase.Finishing(send = null) else it }
+    if (origin.sessionID != next.session?.id) {
+        // The recording belongs to another session: it stays alive out of this composer.
+        next = next.withDictationOrigin(origin)
+            .withDictationPhase(phase)
+            .withDictationBase(carried.base)
+        val carriedHold = carried.hold
+        if (carriedHold != null) {
+            val hold = if (carriedHold.isLocked) carriedHold else carriedHold.copy(isLocked = true, armed = null)
+            return next.withDictationHold(hold).withDictationDetachedTranscript(null)
+        }
+        return next.withDictationHold(null).withDictationDetachedTranscript(carried.transcript)
     }
     // A message's recording is never an answer: the request waits for it.
     if (next.isAnsweringRequest) next = next.endAnswering()
-    val phase = carried.phase
-    next = if (phase is DictationFeature.Phase.Finishing && phase.send != null) {
-        next.withDictationPhase(DictationFeature.Phase.Finishing(send = null))
-    } else {
-        next.withDictationPhase(phase)
-    }
-    next = next.withDictationBase(DictationFeature.State.base(next.draft))
+    next = next.withDictationOrigin(origin)
+        .withDictationPhase(phase)
+        .withDictationBase(carried.base)
+        .withDictationDetachedTranscript(null)
     carried.hold?.let { carriedHold ->
-        var hold = carriedHold
-        if (!hold.isLocked) hold = hold.copy(isLocked = true, armed = null)
+        val hold = if (carriedHold.isLocked) carriedHold else carriedHold.copy(isLocked = true, armed = null)
         next = next.withDictationHold(hold.copy(text = next.draft))
-    }
+    } ?: run { next = next.withDictationHold(null) }
     return next.showDictation(carried.transcript)
 }
 

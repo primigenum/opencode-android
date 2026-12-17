@@ -199,9 +199,9 @@ val State.effectiveDirectory: String? get() = session?.directory ?: draftProject
 
 fun State.updateDictation(transform: (DictationFeature.State) -> DictationFeature.State): State = copy(dictation = transform(dictation))
 
-val State.dictationPhase: DictationFeature.Phase get() = dictation.phase
+val State.dictationPhase: DictationFeature.Phase get() = if (dictationIsHere) dictation.phase else DictationFeature.Phase.Idle
 fun State.withDictationPhase(value: DictationFeature.Phase): State = updateDictation { it.copy(phase = value) }
-val State.dictationError: String? get() = dictation.error
+val State.dictationError: String? get() = if (dictationIsHere) dictation.error else null
 fun State.withDictationError(value: String?): State = updateDictation { it.copy(error = value) }
 val State.dictationBase: String get() = dictation.base
 fun State.withDictationBase(value: String): State = updateDictation { it.copy(base = value) }
@@ -213,8 +213,12 @@ val State.sendingDictation: DictationFeature.Sending? get() = dictation.sending
 fun State.withSendingDictation(value: DictationFeature.Sending?): State = updateDictation { it.copy(sending = value) }
 val State.dictationEndedAt: Instant? get() = dictation.endedAt
 fun State.withDictationEndedAt(value: Instant?): State = updateDictation { it.copy(endedAt = value) }
-val State.dictationHold: DictationFeature.Hold? get() = dictation.hold
+val State.dictationHold: DictationFeature.Hold? get() = if (dictationIsHere) dictation.hold else null
 fun State.withDictationHold(value: DictationFeature.Hold?): State = updateDictation { it.copy(hold = value) }
+val State.dictationOrigin: DictationFeature.Origin? get() = dictation.origin
+fun State.withDictationOrigin(value: DictationFeature.Origin?): State = updateDictation { it.copy(origin = value) }
+val State.dictationDetachedTranscript: String? get() = dictation.detachedTranscript
+fun State.withDictationDetachedTranscript(value: String?): State = updateDictation { it.copy(detachedTranscript = value) }
 
 // endregion
 
@@ -746,7 +750,7 @@ fun State.restoreDraft(saved: DraftState): State {
             },
         )
     }
-    if (next.parkedComposer == null && next.hasLiveDictation) next = next.clearEditedUndoDraft()
+    if (next.parkedComposer == null && next.hasLiveDictationHere) next = next.clearEditedUndoDraft()
     return next
 }
 

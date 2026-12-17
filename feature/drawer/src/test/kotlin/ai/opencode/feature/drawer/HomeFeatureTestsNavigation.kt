@@ -23,18 +23,27 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveDetail
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.snapshot
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.session.beginAnswering
 import ai.opencode.feature.session.dictationHold
+import ai.opencode.feature.session.dictationPhase
+import ai.opencode.feature.session.hasLiveDictation
+import ai.opencode.feature.session.isAnsweringRequest
 import ai.opencode.feature.session.isDictating
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.session.withDraft
+import ai.opencode.feature.session.withFormAnswers
+import ai.opencode.feature.session.withFormRequests
 import ai.opencode.feature.session.withRequestFailureAwaitingReconnect
 import ai.opencode.feature.session.withRequestsConnectionIsAvailable
+import ai.opencode.feature.system.liveactivity.DictationCommand
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeProject
@@ -44,6 +53,7 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -56,7 +66,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Opening sessions and drafts, the recording that follows the screen, server events and the
+ * Opening sessions and drafts, the recording that stays with its session, server events and the
  * connection.
  */
 class HomeFeatureTestsNavigation {
@@ -170,13 +180,20 @@ class HomeFeatureTestsNavigation {
         updated?.transcript == transcript
     }
 
+    private fun dictation(match: (DictationFeature.Action) -> Boolean): (Action) -> Boolean = { action ->
+        val presented = (action as? Action.SessionDetail)?.action as? PresentationAction.Presented
+        val dictation = (presented?.action as? SessionFeature.Action.Dictation)?.action
+        dictation != null && match(dictation)
+    }
+
     /**
-     * A recording follows the screen. Switching sessions mid-hold keeps it running, locked (so
-     * the finger lifting later sends nothing), with the same words; Send sends it into the session
-     * now on screen. What was typed beside it stays in the first session's composer.
+     * A recording belongs to the session it started in. Switching sessions mid-hold leaves it
+     * running there, hidden: the new session shows no bar and keeps its composer, lifting the
+     * finger sends nothing, and the words keep landing in the first session's hold. Returning
+     * shows its typed text and the words, and Send delivers them into the first session.
      */
     @Test
-    fun switchingSessionsCarriesTheRecordingAndSendsItThere() = homeTest { h ->
+    fun switchingSessionsKeepsTheRecordingOnItsOrigin() = homeTest { h ->
         val first = OpenCodeSession(id = "ses_first", serverTitle = "First", projectID = "p", directory = "/work", updatedAt = date(2_000))
         val second = OpenCodeSession(id = "ses_second", serverTitle = "Second", projectID = "p", directory = "/work", updatedAt = date(1_000))
         val state = h.state {
@@ -222,20 +239,38 @@ class HomeFeatureTestsNavigation {
         assertEquals("Typed in first first words", store.state.sessionDetail?.dictationHold?.text)
         val navigationID = store.state.sessionDetail?.navigationID
 
-        // Still holding: the drawer, Catch Up, or the voice agent moves the screen.
+        // The screen moves to the second session: no bar there, its composer untouched, and the
+        // recording lives on hidden, locked, with the first session's words.
         store.send(Action.SessionTapped(second.id))
         assertEquals(second, store.state.sessionDetail?.session)
         assertEquals("the recording's effect lives on", navigationID, store.state.sessionDetail?.navigationID)
-        assertEquals(true, store.state.sessionDetail?.isDictating)
-        assertEquals(true, store.state.sessionDetail?.dictationHold?.isLocked)
-        assertEquals("first words", store.state.sessionDetail?.dictationHold?.text)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals(DictationFeature.Phase.Idle, store.state.sessionDetail?.dictationPhase)
+        assertEquals("", store.state.sessionDetail?.draft)
         assertEquals("Typed in first", store.withDependencies { store.state.sharedDrafts[SharedDraftTarget.Session(first.id)]?.text })
+        assertEquals(DictationFeature.Phase.Recording, store.state.sessionDetail?.dictation?.phase)
+        assertEquals(DictationFeature.Origin(first.id), store.state.sessionDetail?.dictation?.origin)
+        assertEquals("Typed in first ", store.state.sessionDetail?.dictation?.base)
+        assertEquals(true, store.state.sessionDetail?.dictation?.hold?.isLocked)
+        assertEquals("Typed in first first words", store.state.sessionDetail?.dictation?.hold?.text)
 
         feed.trySend("first words and more")
         store.receiveBounded(dictationUpdated("first words and more"), "dictationUpdated(first words and more)")
-        assertEquals("first words and more", store.state.sessionDetail?.dictationHold?.text)
+        assertEquals("Typed in first first words and more", store.state.sessionDetail?.dictation?.hold?.text)
+        assertEquals("", store.state.sessionDetail?.draft)
         store.send(detail(SessionFeature.Action.micPressReleased))
         assertTrue("the finger lifting after the switch sends nothing", sent.value.isEmpty())
+        assertEquals(DictationFeature.Phase.Recording, store.state.sessionDetail?.dictation?.phase)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+
+        // Back in the first session, its composer and bar show the typed text and the words.
+        store.send(Action.SessionTapped(first.id))
+        assertEquals(first, store.state.sessionDetail?.session)
+        assertEquals("Typed in first", store.state.sessionDetail?.draft)
+        assertEquals(true, store.state.sessionDetail?.isDictating)
+        assertEquals(true, store.state.sessionDetail?.dictationHold?.isLocked)
+        assertEquals("Typed in first first words and more", store.state.sessionDetail?.dictationHold?.text)
 
         store.send(detail(SessionFeature.Action.dictationSendTapped))
         // The send runs on the effects' own threads, so wait real time for it (up to 5 s): a
@@ -247,11 +282,364 @@ class HomeFeatureTestsNavigation {
             settle(1)
             withContext(Dispatchers.IO) { Thread.sleep(5) }
         }
-        assertEquals(listOf(Sent(second.id, "first words and more, sent")), sent.value)
+        assertEquals(listOf(Sent(first.id, "Typed in first first words and more, sent")), sent.value)
 
-        // The first session's typed text is waiting in its composer.
+        // The second session's composer stayed empty.
+        store.send(Action.SessionTapped(second.id))
+        assertEquals(second, store.state.sessionDetail?.session)
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * Stop from the recording's notification while the second session is on screen ends the
+     * recording and leaves its words in the first session's draft, after the text typed there,
+     * without duplicating that text; the second's composer is untouched and nothing is sent.
+     */
+    @Test
+    fun stopNotificationWhileOnAnotherSessionLeavesTheWordsInTheOriginDraft() = homeTest { h ->
+        val first = OpenCodeSession(id = "ses_first", serverTitle = "First", projectID = "p", directory = "/work", updatedAt = date(2_000))
+        val second = OpenCodeSession(id = "ses_second", serverTitle = "Second", projectID = "p", directory = "/work", updatedAt = date(1_000))
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(listOf(first, second)))
+                .copy(transcriptCache = mapOf(first.id to emptyList(), second.id to emptyList()))
+                .openingDetail(first, cachedItems = emptyList())
+                .updatingDetail { it.withDraft("Typed in first") }
+        }
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val sent = LockIsolated<List<Sent>>(emptyList())
+        val store = h.store(state) {
+            this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(date(3_000))
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeAttention = { _, _, _ -> emptySet() },
+                message = { _, _, _ -> throw OpenCodeClientError("Missing", statusCode = 404) },
+                sendPrompt = { _, sessionID, text, _, _, _, _ -> sent.append(Sent(sessionID, text)) },
+                waitForIdle = { _, _ -> },
+                getSession = { _, id -> if (id == first.id) first else second },
+                sessionFamily = { _, root -> OpenCodeSessionFamily(listOf(root), emptySet()) },
+                runningShells = { _, _ -> emptyList() },
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
+                familyPendingRequests = { _, _, _ -> throw OpenCodeClientError("Offline") },
+                viewSession = { _, _, _ -> },
+                pendingInputs = { _, _ -> emptyList() },
+                transcript = { _, _, _ -> emptyList() },
+            )
+            this[DictationClient] = DictationClient(
+                start = { feed },
+                stop = {
+                    feed.trySend("the words")
+                    feed.close()
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(detail(SessionFeature.Action.micPressBegan))
+        store.receive(detail(SessionFeature.Action.dictationReady))
+        store.send(detail(SessionFeature.Action.micPressLocked))
+        feed.trySend("first words")
+        store.receiveBounded(dictationUpdated("first words"), "dictationUpdated(first words)")
+        store.send(Action.SessionTapped(second.id))
+        assertEquals(second, store.state.sessionDetail?.session)
+        assertEquals("", store.state.sessionDetail?.draft)
+
+        store.send(HomeFeature.Action.DictationCommandReceived(DictationCommand.Stop))
+        store.receive(detail(SessionFeature.Action.dictationStopRequested))
+        store.receiveBounded(dictation { it is DictationFeature.Action.Stopped }, "dictationStopped")
+        store.receiveBounded(
+            { action ->
+                val delegate = (action.detailAction as? SessionFeature.Action.Delegate)?.delegate as? SessionFeature.Delegate.KeepDraft
+                delegate?.target == SharedDraftTarget.Session(first.id) && delegate.draft.text == "the words"
+            },
+            "delegate.keepDraft(first)",
+        )
+
+        assertEquals(
+            "the words append after the typed text once",
+            "Typed in first\n\nthe words",
+            store.withDependencies { store.state.sharedDrafts[SharedDraftTarget.Session(first.id)]?.text },
+        )
+        assertEquals("the second session's draft stays untouched", "", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals(DictationFeature.Phase.Idle, store.state.sessionDetail?.dictation?.phase)
+        assertTrue("Stop on the notification must not send", sent.value.isEmpty())
+
         store.send(Action.SessionTapped(first.id))
-        assertEquals("Typed in first", store.state.sessionDetail?.draft)
+        assertEquals("Typed in first\n\nthe words", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * TalkBack's tap-to-dictate writes into the first session's composer; hidden on another
+     * session its streamed words wait in the dictation state instead of that session's draft,
+     * and returning puts the typed text back with the words at the end.
+     */
+    @Test
+    fun tapToDictateHiddenOnAnotherSessionKeepsItsWordsForTheOrigin() = homeTest { h ->
+        val first = OpenCodeSession(id = "ses_first", serverTitle = "First", projectID = "p", directory = "/work", updatedAt = date(2_000))
+        val second = OpenCodeSession(id = "ses_second", serverTitle = "Second", projectID = "p", directory = "/work", updatedAt = date(1_000))
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(listOf(first, second)))
+                .copy(transcriptCache = mapOf(first.id to emptyList(), second.id to emptyList()))
+                .openingDetail(first, cachedItems = emptyList())
+                .updatingDetail { it.withDraft("Typed in first") }
+        }
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(state) {
+            this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(date(3_000))
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeAttention = { _, _, _ -> emptySet() },
+                message = { _, _, _ -> throw OpenCodeClientError("Missing", statusCode = 404) },
+                waitForIdle = { _, _ -> },
+                getSession = { _, id -> if (id == first.id) first else second },
+                sessionFamily = { _, root -> OpenCodeSessionFamily(listOf(root), emptySet()) },
+                runningShells = { _, _ -> emptyList() },
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
+                familyPendingRequests = { _, _, _ -> throw OpenCodeClientError("Offline") },
+                viewSession = { _, _, _ -> },
+                pendingInputs = { _, _ -> emptyList() },
+                transcript = { _, _, _ -> emptyList() },
+            )
+            this[DictationClient] = DictationClient(start = { feed }, stop = {})
+        }
+        store.exhaustive = false
+
+        store.send(detail(SessionFeature.Action.micTapped))
+        store.receive(detail(SessionFeature.Action.dictationReady))
+        feed.trySend("first words")
+        store.receiveBounded(dictationUpdated("first words"), "dictationUpdated(first words)")
+        assertEquals("Typed in first first words", store.state.sessionDetail?.draft)
+        assertEquals(true, store.state.sessionDetail?.draftFromDictation)
+
+        store.send(Action.SessionTapped(second.id))
+        assertEquals(second, store.state.sessionDetail?.session)
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals(DictationFeature.Phase.Recording, store.state.sessionDetail?.dictation?.phase)
+        assertEquals(DictationFeature.Origin(first.id), store.state.sessionDetail?.dictation?.origin)
+        assertEquals("first words", store.state.sessionDetail?.dictation?.detachedTranscript)
+
+        feed.trySend("first words and more")
+        store.receiveBounded(dictationUpdated("first words and more"), "dictationUpdated(first words and more)")
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals("first words and more", store.state.sessionDetail?.dictation?.detachedTranscript)
+
+        store.send(Action.SessionTapped(first.id))
+        assertEquals(first, store.state.sessionDetail?.session)
+        assertEquals("Typed in first first words and more", store.state.sessionDetail?.draft)
+        assertEquals(true, store.state.sessionDetail?.draftFromDictation)
+        assertEquals(true, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A recording started in a new session draft belongs to the draft: opening a session hides
+     * it there, and starting a new session again brings the draft's text and words back.
+     */
+    @Test
+    fun recordingStartedInADraftHidesOnSessionsAndReturnsToTheDraft() = homeTest { h ->
+        val first = OpenCodeSession(id = "ses_first", serverTitle = "First", projectID = "p", directory = "/work", updatedAt = date(2_000))
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(listOf(first)))
+                .copy(transcriptCache = mapOf(first.id to emptyList()))
+                .openingDraft()
+                .updatingDetail { it.withDraft("Draft text") }
+        }
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(state) {
+            this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(date(3_000))
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeAttention = { _, _, _ -> emptySet() },
+                waitForIdle = { _, _ -> },
+                getSession = { _, _ -> first },
+                sessionFamily = { _, root -> OpenCodeSessionFamily(listOf(root), emptySet()) },
+                runningShells = { _, _ -> emptyList() },
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
+                familyPendingRequests = { _, _, _ -> throw OpenCodeClientError("Offline") },
+                viewSession = { _, _, _ -> },
+                pendingInputs = { _, _ -> emptyList() },
+                transcript = { _, _, _ -> emptyList() },
+            )
+            this[DictationClient] = DictationClient(start = { feed }, stop = {})
+        }
+        store.exhaustive = false
+
+        store.send(detail(SessionFeature.Action.micPressBegan))
+        store.receive(detail(SessionFeature.Action.dictationReady))
+        feed.trySend("draft words")
+        store.receiveBounded(dictationUpdated("draft words"), "dictationUpdated(draft words)")
+        assertEquals("Draft text draft words", store.state.sessionDetail?.dictationHold?.text)
+
+        store.send(Action.SessionTapped(first.id))
+        assertEquals(first, store.state.sessionDetail?.session)
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals(DictationFeature.Origin(null), store.state.sessionDetail?.dictation?.origin)
+        assertEquals(true, store.state.sessionDetail?.dictation?.hold?.isLocked)
+        assertEquals("Draft text draft words", store.state.sessionDetail?.dictation?.hold?.text)
+
+        store.send(Action.NewSessionTapped)
+        assertEquals(true, store.state.sessionDetail?.isDraft)
+        assertEquals("Draft text", store.state.sessionDetail?.draft)
+        assertEquals(true, store.state.sessionDetail?.isDictating)
+        assertEquals("Draft text draft words", store.state.sessionDetail?.dictationHold?.text)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A recording started while answering a request belongs to that answer: moving to another
+     * session discards it there instead of carrying its words into the new session.
+     */
+    @Test
+    fun anAnswersRecordingNeverLeaksIntoAnotherSession() = homeTest { h ->
+        val first = OpenCodeSession(id = "ses_first", serverTitle = "First", projectID = "p", directory = "/work", updatedAt = date(2_000))
+        val second = OpenCodeSession(id = "ses_second", serverTitle = "Second", projectID = "p", directory = "/work", updatedAt = date(1_000))
+        val question = Json { ignoreUnknownKeys = true }.decodeFromString(
+            OpenCodeFormRequest.serializer(),
+            """{"id":"frm_first","sessionID":"ses_first","title":"Questions","metadata":{"kind":"question"},"fields":[{"key":"q0","type":"string","title":"Send in Slack","options":[{"value":"Bring Slack forward","label":"Bring Slack forward"}],"custom":true}]}""",
+        )
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(listOf(first, second)))
+                .copy(transcriptCache = mapOf(first.id to emptyList(), second.id to emptyList()))
+                .openingDetail(first, cachedItems = emptyList())
+                .updatingDetail { detail ->
+                    detail.withFormRequests(listOf(question))
+                        .withFormAnswers(mapOf(question.id to question.defaultAnswers))
+                        .beginAnswering()
+                }
+        }
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val sent = LockIsolated<List<Sent>>(emptyList())
+        val store = h.store(state) {
+            this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(date(3_000))
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeAttention = { _, _, _ -> emptySet() },
+                sendPrompt = { _, sessionID, text, _, _, _, _ -> sent.append(Sent(sessionID, text)) },
+                waitForIdle = { _, _ -> },
+                getSession = { _, id -> if (id == first.id) first else second },
+                sessionFamily = { _, root -> OpenCodeSessionFamily(listOf(root), emptySet()) },
+                runningShells = { _, _ -> emptyList() },
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
+                familyPendingRequests = { _, _, _ -> throw OpenCodeClientError("Offline") },
+                viewSession = { _, _, _ -> },
+                pendingInputs = { _, _ -> emptyList() },
+                transcript = { _, _, _ -> emptyList() },
+            )
+            this[DictationClient] = DictationClient(start = { feed }, stop = {})
+        }
+        store.exhaustive = false
+
+        assertEquals(true, store.state.sessionDetail?.isAnsweringRequest)
+        store.send(detail(SessionFeature.Action.micPressBegan))
+        store.receive(detail(SessionFeature.Action.dictationReady))
+        feed.trySend("my answer")
+        store.receiveBounded(dictationUpdated("my answer"), "dictationUpdated(my answer)")
+        assertEquals("my answer", store.state.sessionDetail?.dictationHold?.text)
+
+        store.send(Action.SessionTapped(second.id))
+        assertEquals(second, store.state.sessionDetail?.session)
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals(DictationFeature.Phase.Idle, store.state.sessionDetail?.dictation?.phase)
+        assertNull(store.state.sessionDetail?.dictation?.hold)
+        assertNull("The answer's origin is cleared with the recording", store.state.sessionDetail?.dictation?.origin)
+        assertEquals(false, store.state.sessionDetail?.hasLiveDictation)
+
+        feed.trySend("my answer, all of it")
+        feed.close()
+        store.receiveBounded(dictation { it is DictationFeature.Action.Stopped }, "dictationStopped")
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertTrue("An answer must never be sent from another session", sent.value.isEmpty())
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A recording let go to send in the first session that is still finalizing when the screen
+     * moves on turns into a draft in the first session: it never sends to the next session and
+     * keeps its words in the first's draft.
+     */
+    @Test
+    fun aMessageFinishingToSendWhenLeavingKeepsItsWordsInTheOriginDraft() = homeTest { h ->
+        val first = OpenCodeSession(id = "ses_first", serverTitle = "First", projectID = "p", directory = "/work", updatedAt = date(2_000))
+        val second = OpenCodeSession(id = "ses_second", serverTitle = "Second", projectID = "p", directory = "/work", updatedAt = date(1_000))
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(listOf(first, second)))
+                .copy(transcriptCache = mapOf(first.id to emptyList(), second.id to emptyList()))
+                .openingDetail(first, cachedItems = emptyList())
+                .updatingDetail { it.withDraft("Typed in first") }
+        }
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val sent = LockIsolated<List<Sent>>(emptyList())
+        val store = h.store(state) {
+            this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(date(3_000))
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeAttention = { _, _, _ -> emptySet() },
+                message = { _, _, _ -> throw OpenCodeClientError("Missing", statusCode = 404) },
+                sendPrompt = { _, sessionID, text, _, _, _, _ -> sent.append(Sent(sessionID, text)) },
+                waitForIdle = { _, _ -> },
+                getSession = { _, id -> if (id == first.id) first else second },
+                sessionFamily = { _, root -> OpenCodeSessionFamily(listOf(root), emptySet()) },
+                runningShells = { _, _ -> emptyList() },
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
+                familyPendingRequests = { _, _, _ -> throw OpenCodeClientError("Offline") },
+                viewSession = { _, _, _ -> },
+                pendingInputs = { _, _ -> emptyList() },
+                transcript = { _, _, _ -> emptyList() },
+            )
+            this[DictationClient] = DictationClient(start = { feed }, stop = {})
+        }
+        store.exhaustive = false
+
+        store.send(detail(SessionFeature.Action.micPressBegan))
+        store.receive(detail(SessionFeature.Action.dictationReady))
+        feed.trySend("first words")
+        store.receiveBounded(dictationUpdated("first words"), "dictationUpdated(first words)")
+        store.send(detail(SessionFeature.Action.micPressReleased))
+        assertEquals(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer), store.state.sessionDetail?.dictationPhase)
+
+        store.send(Action.SessionTapped(second.id))
+        assertEquals(second, store.state.sessionDetail?.session)
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals(false, store.state.sessionDetail?.isDictating)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.sessionDetail?.dictation?.phase)
+
+        feed.trySend("first words, all of it")
+        feed.close()
+        store.receiveBounded(dictation { it is DictationFeature.Action.Stopped }, "dictationStopped")
+        store.receiveBounded(
+            { action ->
+                val delegate = (action.detailAction as? SessionFeature.Action.Delegate)?.delegate as? SessionFeature.Delegate.KeepDraft
+                delegate?.target == SharedDraftTarget.Session(first.id) && delegate.draft.text == "first words, all of it"
+            },
+            "delegate.keepDraft(first)",
+        )
+        assertEquals(
+            "Typed in first\n\nfirst words, all of it",
+            store.withDependencies { store.state.sharedDrafts[SharedDraftTarget.Session(first.id)]?.text },
+        )
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertTrue("A message finishing to send must not go out to the next session", sent.value.isEmpty())
+
+        store.send(Action.SessionTapped(first.id))
+        assertEquals("Typed in first\n\nfirst words, all of it", store.state.sessionDetail?.draft)
         h.skipInFlightEffects()
     }
 

@@ -17,7 +17,7 @@ import ai.opencode.feature.session.SessionFeature.State
 fun State.absorb(shared: SharedComposerDraft): State {
     // Send Later sends only what it brought: a composer already holding words, files or a
     // recording keeps the share as a draft beside them.
-    val composerWasEmpty = !hasPromptContent && !hasLiveDictation && parkedComposer == null
+    val composerWasEmpty = !hasPromptContent && !hasLiveDictationHere && parkedComposer == null
     val newFiles = shared.parkedFiles.map { file ->
         if (!file.isUploading) file else file.copy(status = ComposerFileAttachment.Status.Failed(localized(R.string.session_attachment_upload_failed)))
     } + shared.files.map { ComposerFileAttachment(it) }
@@ -33,7 +33,7 @@ fun State.absorb(shared: SharedComposerDraft): State {
             ),
         )
     } else {
-        val typed = if (hasLiveDictation) {
+        val typed = if (hasLiveDictationHere) {
             rebaseDictation(SharedComposerDraft.joined(composerWithoutDictation.text, shared.text))
         } else {
             withDraft(SharedComposerDraft.joined(draft, shared.text))

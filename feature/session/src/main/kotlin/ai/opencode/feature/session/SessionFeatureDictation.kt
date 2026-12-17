@@ -1,6 +1,8 @@
 package ai.opencode.feature.session
 
 import ai.opencode.feature.composer.DraftState
+import ai.opencode.feature.composer.SharedComposerDraft
+import ai.opencode.feature.composer.SharedDraftTarget
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -22,7 +24,9 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
     val dictationAction = (action as? Action.Dictation)?.action ?: return null
     return when (dictationAction) {
         DictationFeature.Action.MicTapped -> {
-            if (state.isDictating) {
+            if (!state.dictationIsHere && (state.hasLiveDictation || state.sendingDictation != null)) {
+                Reduced(state)
+            } else if (state.isDictating) {
                 haptics.play(Haptic.tap)
                 finishDictation(state, send = null)
             } else if (state.isFinishingDictation || state.callOwnsAudio) {
@@ -40,7 +44,14 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
         DictationFeature.Action.MicPressReleased -> micPressReleased(state)
 
         DictationFeature.Action.MicPressCancelled -> {
-            if (state.dictationHold == null || !(state.isDictating || state.isFinishingDictation)) {
+            if (!state.dictationIsHere) {
+                if (!state.hasLiveDictation) {
+                    Reduced(state)
+                } else {
+                    haptics.play(Haptic.cancel)
+                    stopDictation(state)
+                }
+            } else if (state.dictationHold == null || !(state.isDictating || state.isFinishingDictation)) {
                 Reduced(state)
             } else {
                 haptics.play(Haptic.cancel)
@@ -66,7 +77,7 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
                 var next = state.showDictation(dictationAction.transcript)
                 // A held mic's words stay in its bar until it stops, so a cancel leaves the answer
                 // exactly as it was.
-                if (next.dictationHold == null) next = next.applyBarEdit()
+                if (next.hasLiveDictationHere && next.dictationHold == null) next = next.applyBarEdit()
                 Reduced(next)
             }
         }
@@ -83,6 +94,7 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
 private fun SessionFeature.micPressBegan(state: State): Reduced<State, Action> {
     // A call owns the audio session while it lasts.
     if (state.isDictating || state.callOwnsAudio) return Reduced(state)
+    if (!state.dictationIsHere && (state.hasLiveDictation || state.sendingDictation != null)) return Reduced(state)
     var next = state
     val phase = next.dictationPhase
     if (phase is DictationFeature.Phase.Finishing) {
@@ -114,6 +126,7 @@ private fun SessionFeature.micPressBegan(state: State): Reduced<State, Action> {
 }
 
 private fun SessionFeature.micPressReleased(state: State): Reduced<State, Action> {
+    if (!state.dictationIsHere) return Reduced(state)
     val hold = state.dictationHold
     if (hold == null || hold.isLocked) return Reduced(state)
     if (!state.isSceneActive) {
@@ -195,7 +208,20 @@ private fun SessionFeature.sendingDictationStopped(errorMessage: String?, record
 
 /** The live recording ended: its words land, and a send waiting on them goes. */
 private fun SessionFeature.dictationStopped(errorMessage: String?, state: State): Reduced<State, Action> {
-    if (!(state.isDictating || state.isFinishingDictation)) return Reduced(state)
+    if (!state.dictation.hasLive) return Reduced(state)
+    if (!state.dictationIsHere) {
+        // The recording belongs to another session: its words wait there, never in this composer.
+        val transcript = state.dictation.transcript(state.draft)
+        val target = SharedDraftTarget(state.dictation.origin?.sessionID)
+        val stop = stopDictation(state.withDictationError(null))
+        if (transcript.isEmpty()) return stop
+        val keep = Effect.send(
+            Action.Delegate(
+                SessionFeature.Delegate.KeepDraft(target, SharedComposerDraft(composer = DraftState(text = transcript))),
+            ),
+        )
+        return Reduced(stop.state, Effect.merge(stop.effect, keep))
+    }
     val phase = state.dictationPhase
     val delivery = (phase as? DictationFeature.Phase.Finishing)?.send
     var next = state.withDictationError(errorMessage)
@@ -220,7 +246,12 @@ private fun SessionFeature.dictationStopped(errorMessage: String?, state: State)
 }
 
 private fun SessionFeature.startDictation(state: State): Reduced<State, Action> {
-    val started = DictationFeature.start(state.dictation, draft = state.draft, dictation = dictation)
+    val started = DictationFeature.start(
+        state.dictation,
+        draft = state.draft,
+        dictation = dictation,
+        origin = DictationFeature.Origin(state.session?.id),
+    )
     return Reduced(state.copy(dictation = started.state), started.effect.map(Action::Dictation))
 }
 
@@ -231,7 +262,7 @@ private fun SessionFeature.startDictation(state: State): Reduced<State, Action> 
  * unless dictation is active.
  */
 internal fun SessionFeature.stopDictation(state: State): Reduced<State, Action> {
-    val endedAt = if (state.dictationPhase != DictationFeature.Phase.Idle && state.isVoiceAvailable) date.now() else null
+    val endedAt = if (state.dictation.phase != DictationFeature.Phase.Idle && state.isVoiceAvailable) date.now() else null
     val stopped = DictationFeature.stop(state.dictation, endedAt = endedAt, dictation = dictation)
     return Reduced(state.copy(dictation = stopped.state), stopped.effect.map(Action::Dictation))
 }
@@ -242,6 +273,21 @@ internal fun SessionFeature.stopDictation(state: State): Reduced<State, Action> 
  * of the audio session.
  */
 internal fun SessionFeature.yieldDictation(state: State): Reduced<State, Action> {
+    if (!state.dictationIsHere && state.hasLiveDictation) {
+        val transcript = state.dictation.transcript(state.draft)
+        val target = SharedDraftTarget(state.dictation.origin?.sessionID)
+        val stop = stopDictation(state.withDictationError(null))
+        val keep = if (transcript.isEmpty()) {
+            Effect.none()
+        } else {
+            Effect.send(
+                Action.Delegate(
+                    SessionFeature.Delegate.KeepDraft(target, SharedComposerDraft(composer = DraftState(text = transcript))),
+                ),
+            )
+        }
+        return Reduced(stop.state, Effect.merge(stop.effect, keep, releaseDictationHold(DictationHoldRelease.Call)))
+    }
     val hold = state.dictationHold
     val kept = if (hold != null) state.withHeldDictation(hold) else state
     val stop = stopDictation(kept)

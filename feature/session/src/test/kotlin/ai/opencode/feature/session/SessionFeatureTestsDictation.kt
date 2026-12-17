@@ -20,6 +20,7 @@ import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.LiveDictation
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.PromptOutbox
+import ai.opencode.feature.composer.SharedDraftTarget
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
@@ -635,10 +636,12 @@ class SessionFeatureTestsDictation {
     }
 
     /**
-     * A switch to a subagent or back to the main session carries a running
-     * recording like Home's switches do: a held mic goes on locked (lifting
-     * sends nothing), a send waiting on its last words lands as a draft
-     * there, and what was typed stays with the session it was typed in.
+     * A switch to a subagent or back to the main session leaves a running
+     * recording with the session it started in: that session's composer keeps
+     * its typed text and the recording (a held mic stays alive, locked when
+     * released on the way out), the screen now on shows neither its bar nor
+     * its words, and when the engine stops the words land in the first
+     * session's draft without touching the one on screen.
      */
     @Test fun aFamilySwitchCarriesTheRecordingWithoutSending() {
         for (released in listOf(false, true)) aFamilySwitchCarriesTheRecordingWithoutSending(released)
@@ -679,20 +682,36 @@ class SessionFeatureTestsDictation {
         store.send(Action.FamilyPicked(child.id))
         assertEquals(child, store.state.session)
         assertEquals("Root typed", store.withDependencies { store.state.familyDrafts[root.id]?.text })
-        assertEquals(true, store.state.dictationHold?.isLocked)
-        assertEquals("Child typed the failing", store.state.dictationHold?.text)
+        // The child's composer and bar know nothing of the recording.
+        assertEquals("Child typed", store.state.draft)
+        assertFalse(store.state.isDictating)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertNull(store.state.dictationHold)
+        // The recording carries on for the root.
+        assertEquals(true, store.state.dictation.hold?.isLocked)
+        assertEquals("Root typed the failing", store.state.dictation.hold?.text)
         if (released) {
-            assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.dictationPhase)
+            assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.dictation.phase)
         } else {
+            assertEquals(DictationFeature.Phase.Recording, store.state.dictation.phase)
             store.send(Action.micPressReleased)
-            assertEquals("lifting after the switch sends nothing", DictationFeature.Phase.Recording, store.state.dictationPhase)
+            assertEquals("lifting after the switch sends nothing", DictationFeature.Phase.Recording, store.state.dictation.phase)
             store.send(Action.dictationInsertTapped)
+            assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.dictation.phase)
         }
         feed.trySend("the failing test")
         feed.close()
         store.receive({ it is Action.Dictation && it.action is DictationFeature.Action.Stopped }, "dictationStopped")
-        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
-        assertEquals("released=$released", "Child typed the failing test", store.state.draft)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictation.phase)
+        assertNull(store.state.dictation.hold)
+        assertEquals("released=$released", "Child typed", store.state.draft)
+        store.receive(
+            { action ->
+                val delegate = (action as? Action.Delegate)?.delegate as? SessionFeature.Delegate.KeepDraft
+                delegate?.target == SharedDraftTarget.Session(root.id) && delegate.draft.text == "the failing test"
+            },
+            "the root's draft keeps the words",
+        )
         h.skipInFlightEffects()
     }
 

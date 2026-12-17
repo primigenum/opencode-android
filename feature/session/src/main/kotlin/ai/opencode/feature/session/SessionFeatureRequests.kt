@@ -234,7 +234,7 @@ private fun SessionFeature.dismissRequest(state: State): Reduced<State, Action> 
     val reason = if (state.isAnsweringRequest) state.dictationHold?.text ?: state.draft else null
     var next = state
     var stop: Effect<Action> = Effect.none()
-    if (next.isAnsweringRequest && next.hasLiveDictation) {
+    if (next.isAnsweringRequest && next.hasLiveDictationHere) {
         val stopped = stopDictation(next)
         next = stopped.state
         stop = stopped.effect
@@ -264,7 +264,7 @@ internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State)
     if (!new.wants) {
         var next = state
         var stop: Effect<Action> = Effect.none()
-        if (next.hasLiveDictation) {
+        if (next.hasLiveDictationHere) {
             val stopped = stopDictation(next)
             next = stopped.state
             stop = stopped.effect
@@ -281,7 +281,7 @@ internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State)
     val hold = next.dictationHold
     if (hold != null && hold.isLocked) next = next.withHeldDictation(hold)
     var stop: Effect<Action> = Effect.none()
-    if (next.hasLiveDictation) {
+    if (next.hasLiveDictationHere) {
         val stopped = stopDictation(next)
         next = stopped.state
         stop = stopped.effect
