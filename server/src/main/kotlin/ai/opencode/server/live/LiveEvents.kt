@@ -141,10 +141,13 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
                 // The server frames one `data: {json}` line per event (no event:/id: fields, no
                 // multi-line data) plus `: heartbeat` comment lines.
                 val source = response.body.source()
+                var streamConnected = false
                 while (true) {
                     val line = source.readUtf8Line() ?: break
                     watchdog.noteLine()
-                    link.noteStreamActivity(server)
+                    // A proxy can answer 200 and send only heartbeats; that isn't a live stream
+                    // until `server.connected` arrives, so neither deadline nor activity counts it.
+                    if (streamConnected) link.noteStreamActivity(server)
                     stream.line(line)
                     if (!line.startsWith("data:")) continue
                     if (line.length - 5 > MAX_FRAME_BYTES ||
@@ -154,6 +157,13 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
                     }
                     // JSON tolerates the whitespace after `data:`.
                     val event = decodeStreamFrame(line.substring(5)) ?: continue
+                    if (event == OpenCodeServerEvent.Connected) {
+                        watchdog.noteConnected()
+                        if (!streamConnected) {
+                            streamConnected = true
+                            link.noteStreamActivity(server)
+                        }
+                    }
                     if (event is OpenCodeServerEvent.SessionViewChanged &&
                         selfViewReceipts.consumeEcho(server.persistenceID, event.sessionID, event.idle)
                     ) {
@@ -231,7 +241,8 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
  * stream opens and a `: heartbeat` every 15 s, so a stream that hasn't opened in
  * [CONNECT_DEADLINE], or has been silent for [IDLE_DEADLINE] (three missed heartbeats), is
  * stranded on a dead route: a tunnel or NAT binding that went away without closing the socket
- * leaves a read waiting a minute or more otherwise.
+ * leaves a read waiting a minute or more otherwise. Only `server.connected` satisfies the connect
+ * deadline: a 200 carrying only heartbeats is not a live stream.
  */
 internal class EventStreamWatchdog(private val clock: Clock) {
     enum class Expiry(val rawValue: String) { Connect("connect"), Idle("idle") }
@@ -239,7 +250,7 @@ internal class EventStreamWatchdog(private val clock: Clock) {
     private val lock = Any()
     private val origin = clock.now()
 
-    /** When the last line arrived, as time since the watchdog was made. */
+    /** When the stream connected or its last line arrived after that, as time since the watchdog was made. */
     private var lastLine: Duration? = null
     private var expiryValue: Expiry? = null
     private var timer: Job? = null
@@ -275,10 +286,16 @@ internal class EventStreamWatchdog(private val clock: Clock) {
         if (stopped) job.cancel()
     }
 
-    /** A line arrived: a frame or a heartbeat. */
-    fun noteLine() {
+    /** The stream opened: `server.connected` decoded. Only now do lines extend the idle deadline. */
+    fun noteConnected() {
         val now = clock.now() - origin
         synchronized(lock) { lastLine = now }
+    }
+
+    /** A line arrived: a frame or a heartbeat, ignored until the stream has connected. */
+    fun noteLine() {
+        val now = clock.now() - origin
+        synchronized(lock) { if (lastLine != null) lastLine = now }
     }
 
     fun stop() {

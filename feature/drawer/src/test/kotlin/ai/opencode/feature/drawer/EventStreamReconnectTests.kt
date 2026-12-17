@@ -10,6 +10,7 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
+import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.retry.TransportFailure
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.retry.NetworkPathClient
@@ -293,6 +294,59 @@ class EventStreamReconnectTests {
         clock.advance(1.seconds)
         store.receive(snapshotRefreshed)
         assertTrue(snapshots.get() >= 1)
+    }
+
+    /**
+     * An unexpected non-`OpenCodeClientError` failure from the address race is a failed attempt:
+     * it reports `ConnectionLost`, starts recovery and retries on the backoff instead of escaping
+     * the effect and leaving `recoveryFailures` at zero.
+     */
+    @Test
+    fun anUnexpectedProbeFailureReportsConnectionLostAndRetries() = runTest {
+        val clock = TestClock()
+        val multi = OpenCodeServer(
+            url = "https://primary.example", username = "", password = "",
+            alternateURLs = listOf("https://alternate.example"),
+        )
+        val probes = AtomicInteger(0)
+        val subscriptions = AtomicInteger(0)
+        val state = HomeFeature.State(multi, empty).streaming()
+        val effects = effectScope()
+        val store = TestStore(state, HomeFeature(), effects) {
+            this[Clock] = clock
+            this[ServerLinkClient] = this[ServerLinkClient].copy(
+                probe = { candidate ->
+                    if (probes.incrementAndGet() == 1) throw IllegalStateException("unexpected race failure")
+                    candidate
+                },
+            )
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = { _ ->
+                    subscriptions.incrementAndGet()
+                    flow {
+                        emit(OpenCodeServerEvent.Connected)
+                        kotlinx.coroutines.awaitCancellation()
+                    }
+                },
+                homeSnapshot = { empty },
+                homeAttention = { _, _, _ -> emptySet() },
+            )
+        }
+        store.exhaustive = false
+        store.send(HomeFeature.Action.NetworkRerouted)
+        store.receive(connectionLost)
+        assertEquals("The failed probe subscribed no stream", 0, subscriptions.get())
+        assertEquals(1, store.state.connection.recoveryFailures)
+        assertTrue(store.state.connection.isRecovering)
+        for (attempt in 0 until 30) {
+            if (subscriptions.get() > 0) break
+            clock.advance(100.milliseconds)
+        }
+        assertTrue("The retry after the backoff races again", probes.get() >= 2)
+        store.receive(serverConnected)
+        assertEquals(1, subscriptions.get())
+        effects.cancel()
+        store.finish()
     }
 
     @Test

@@ -5,16 +5,20 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.log.AppLog
+import ai.opencode.server.live.logDescription
 import ai.opencode.server.live.requestHealth
+import ai.opencode.server.live.transportError
 import ai.opencode.server.retry.AppPhase
 import ai.opencode.server.retry.AppPhases
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
+import ai.opencode.server.retry.TransportFailure
 import java.util.UUID
 import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -452,8 +456,14 @@ class ServerLinkStore(
                         val outcome = try {
                             NetworkRetry.policy.withValue(RetryPolicy.once) { health(candidate) }
                             Result.success(candidate)
+                        } catch (cancellation: CancellationException) {
+                            throw cancellation
                         } catch (error: OpenCodeClientError) {
                             Result.failure(error)
+                        } catch (error: Throwable) {
+                            // One address's unexpected failure must not cancel the other candidates.
+                            AppLog.network.notice { "Address probe failed: ${logDescription(error)}" }
+                            Result.failure(transportError(error, TransportFailure.of(error)))
                         }
                         outcomes.send(outcome)
                     }
