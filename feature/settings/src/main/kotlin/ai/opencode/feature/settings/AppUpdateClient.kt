@@ -35,6 +35,8 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.IOException
+import java.net.URI
+import java.net.URISyntaxException
 import java.util.concurrent.TimeUnit
 
 /** The release the in-app updater offers: a SemVer tag `vX.Y.Z` and its mapped `versionCode`. */
@@ -87,6 +89,56 @@ internal fun appUpdateRelease(
     )
 }
 
+private const val UPDATE_REPO = "primigenum/opencode-android"
+private const val UPDATE_API_URL = "https://api.github.com/repos/$UPDATE_REPO/releases/latest"
+private const val UPDATE_WEB_URL = "https://github.com/$UPDATE_REPO/releases/latest"
+private const val UPDATE_DOWNLOAD_BASE = "https://github.com/$UPDATE_REPO/releases/download"
+private const val GITHUB_HOST = "github.com"
+
+private val UPDATE_JSON = Json { ignoreUnknownKeys = true }
+private val REDIRECT_CODES = setOf(301, 302, 303, 307, 308)
+
+/**
+ * Extracts the release tag from the web `releases/latest` redirect `Location`.
+ * Only a `github.com` URL to this repository's `/releases/tag/<tag>` path with a valid SemVer tag
+ * is accepted; relative locations resolve against `https://github.com`.
+ */
+internal fun webReleaseTag(location: String?): String? {
+    val value = location?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val parsed = try {
+        URI("https://$GITHUB_HOST").resolve(URI(value))
+    } catch (_: URISyntaxException) {
+        return null
+    } catch (_: IllegalArgumentException) {
+        return null
+    }
+    if (parsed.scheme != "https" || parsed.host != GITHUB_HOST) return null
+    if (parsed.port != -1 && parsed.port != 443) return null
+    val prefix = "/$UPDATE_REPO/releases/tag/"
+    val path = parsed.rawPath.orEmpty()
+    if (!path.startsWith(prefix)) return null
+    val tag = path.removePrefix(prefix).removeSuffix("/")
+    if (tag.isEmpty() || '/' in tag) return null
+    return tag.takeIf { expectedVersionCode(it) != null }
+}
+
+/** The release the updater offers when only the web redirect is available: no notes, direct asset URL. */
+internal fun webFallbackRelease(tag: String): AppUpdateRelease? {
+    val code = expectedVersionCode(tag) ?: return null
+    return AppUpdateRelease(
+        tag = tag,
+        version = tag.removePrefix("v"),
+        versionCode = code,
+        notes = "",
+        downloadUrl = "$UPDATE_DOWNLOAD_BASE/$tag/$UPDATE_ASSET_NAME",
+    )
+}
+
+private class GitHubApiHttpException(val code: Int, cause: Throwable? = null) :
+    IOException("GitHub answered $code", cause)
+
+private class WebFallbackException(message: String) : IOException(message)
+
 /** Whether the downloaded APK is this app at the version the release advertises. */
 internal fun isValidUpdateApk(
     packageName: String?,
@@ -112,28 +164,73 @@ internal fun updateBadge(release: AppUpdateRelease?, installedCode: Long): Strin
  * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
  * polled.
  */
-class AppUpdateClient(private val context: Context) {
-    private val json = Json { ignoreUnknownKeys = true }
-
-    /** The latest release this app can install, or null when there is none (yet) for it. */
-    suspend fun latestRelease(): AppUpdateRelease? = withContext(Dispatchers.IO) {
-        val request = Request.Builder()
-            .url("https://api.github.com/repos/primigenum/opencode-android/releases/latest")
-            .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "opencode-android")
-            .build()
-        http.newCall(request).execute().use { response ->
-            // No release on the fork yet: nothing to offer, not an error.
-            if (response.code == 404) return@withContext null
-            if (!response.isSuccessful) throw IOException("GitHub answered ${response.code}")
-            val release = json.decodeFromString(GitHubRelease.serializer(), response.body.string())
-            appUpdateRelease(
-                tag = release.tagName,
-                notes = release.body,
-                assets = release.assets.associate { it.name to it.downloadUrl },
-            )
+/**
+ * Resolves the latest release of `primigenum/opencode-android`: the GitHub API first, and when the
+ * API is rate-limited, failing or unreachable, the web `releases/latest` redirect with the direct
+ * asset URL for the tag it points to.
+ */
+internal suspend fun latestGitHubRelease(http: OkHttpClient): AppUpdateRelease? = withContext(Dispatchers.IO) {
+    try {
+        fetchApiRelease(http)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (apiError: IOException) {
+        try {
+            fetchWebRelease(http)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (webError: IOException) {
+            throw when {
+                apiError is GitHubApiHttpException -> GitHubApiHttpException(apiError.code, webError)
+                webError is WebFallbackException -> apiError.apply { addSuppressed(webError) }
+                else -> webError
+            }
         }
     }
+}
+
+private fun fetchApiRelease(http: OkHttpClient): AppUpdateRelease? {
+    val request = Request.Builder()
+        .url(UPDATE_API_URL)
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "opencode-android")
+        .build()
+    http.newCall(request).execute().use { response ->
+        // No release on the fork yet: nothing to offer, not an error.
+        if (response.code == 404) return null
+        if (!response.isSuccessful) throw GitHubApiHttpException(response.code)
+        val release = UPDATE_JSON.decodeFromString(GitHubRelease.serializer(), response.body.string())
+        return appUpdateRelease(
+            tag = release.tagName,
+            notes = release.body,
+            assets = release.assets.associate { it.name to it.downloadUrl },
+        )
+    }
+}
+
+private fun fetchWebRelease(http: OkHttpClient): AppUpdateRelease {
+    val noRedirects = http.newBuilder()
+        .followRedirects(false)
+        .followSslRedirects(false)
+        .build()
+    val request = Request.Builder()
+        .url(UPDATE_WEB_URL)
+        .header("User-Agent", "opencode-android")
+        .build()
+    noRedirects.newCall(request).execute().use { response ->
+        if (response.code !in REDIRECT_CODES) {
+            throw WebFallbackException("GitHub web release answered ${response.code}")
+        }
+        val tag = webReleaseTag(response.header("Location"))
+            ?: throw WebFallbackException("GitHub web release redirected to an invalid location")
+        return webFallbackRelease(tag)
+            ?: throw WebFallbackException("GitHub web release has an invalid tag")
+    }
+}
+
+class AppUpdateClient(private val context: Context) {
+    /** The latest release this app can install, or null when there is none (yet) for it. */
+    suspend fun latestRelease(): AppUpdateRelease? = latestGitHubRelease(http)
 
     /** Downloads [release]'s APK, replacing any earlier one, and reports `bytesRead / contentLength`. */
     suspend fun download(release: AppUpdateRelease, onProgress: (Float) -> Unit): File =
