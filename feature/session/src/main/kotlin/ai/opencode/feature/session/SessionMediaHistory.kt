@@ -104,7 +104,7 @@ private class SourceWork(
     }
 
     fun toSnapshot(signature: String, nowMillis: Long): SessionMediaSnapshot = SessionMediaSnapshot(
-        items = items.toList(),
+        items = if (isRoot) items.toList() else items.imagesOnly(),
         updatedAtMillis = source.updatedAtMillis,
         newestMessageID = newestMessageID,
         exhausted = exhausted,
@@ -335,13 +335,18 @@ class SessionMediaHistory(
     ): SourceWork {
         val key = sessionMediaWindowKey(serverID, source.sessionID)
         val matched = windows.matching(key, nowMillis)
-        // A snapshot without a family signature was written as a child source (images only) or
-        // predates family windows: it cannot stand in for a root window, which must include the
-        // root's own Media and its subtree.
+        // Snapshots are shaped by the role that wrote them: a root window carries a family
+        // signature and its own video/audio/files; a descendant window is images only and has no
+        // signature. A snapshot of the other kind cannot serve as this role's cache.
         val exact = matched?.takeIf { it.source == source }
-        if (exact != null && !(isRoot && (exact.failed || exact.familySignature == null))) {
+        val exactReusable = exact != null && if (isRoot) {
+            !exact.failed && exact.familySignature != null
+        } else {
+            exact.familySignature == null
+        }
+        if (exact != null && exactReusable) {
             return SourceWork(source, isRoot, SourceMode.Cached, exact).apply {
-                items += exact.items
+                items += if (isRoot) exact.items else exact.items.imagesOnly()
                 newestMessageID = exact.newestMessageID
                 nextCursor = exact.nextCursor
                 exhausted = exact.exhausted
@@ -359,7 +364,7 @@ class SessionMediaHistory(
                 candidate.source.directory == source.directory &&
                 candidate.source.revertMessageID == source.revertMessageID &&
                 candidate.newestMessageID != null &&
-                (!isRoot || candidate.familySignature != null)
+                if (isRoot) candidate.familySignature != null else candidate.familySignature == null
         }
         if (sameIdentity != null) {
             return SourceWork(source, isRoot, SourceMode.Incremental, sameIdentity).apply {
@@ -445,7 +450,7 @@ class SessionMediaHistory(
         if (anchored) {
             val previous = work.previous!!
             work.items.clear()
-            work.items += mergeSourceRefs(work.headRefs.toList(), previous.items)
+            work.items += mergeSourceRefs(work.headRefs.toList(), previous.retainedItems(work.isRoot))
             work.newestMessageID = work.headNewest
             work.nextCursor = previous.nextCursor
             work.exhausted = previous.exhausted
@@ -499,7 +504,7 @@ class SessionMediaHistory(
         val previous = work.previous
         if (previous != null) {
             work.items.clear()
-            work.items += previous.items
+            work.items += previous.retainedItems(work.isRoot)
             work.newestMessageID = previous.newestMessageID
             work.nextCursor = previous.nextCursor
             work.exhausted = previous.exhausted
@@ -518,7 +523,7 @@ class SessionMediaHistory(
             if (!work.headFirstPage) {
                 val previous = work.previous!!
                 work.items.clear()
-                work.items += previous.items
+                work.items += previous.retainedItems(work.isRoot)
                 work.newestMessageID = previous.newestMessageID
                 work.nextCursor = previous.nextCursor
                 work.exhausted = previous.exhausted
@@ -531,7 +536,7 @@ class SessionMediaHistory(
             }
             val previous = work.previous
             val retained = if (previous != null) {
-                mergeSourceRefs(work.headRefs.toList(), previous.items)
+                mergeSourceRefs(work.headRefs.toList(), previous.retainedItems(work.isRoot))
             } else {
                 work.headRefs.toMutableList()
             }
@@ -583,6 +588,7 @@ class SessionMediaHistory(
         val chosen = LinkedHashMap<String, SessionMediaRef>()
         for (work in works) {
             for (ref in work.items) {
+                if (!work.isRoot && ref.image == null) continue
                 val existing = chosen[ref.id]
                 if (existing == null || isMoreRecent(ref, existing)) chosen[ref.id] = ref
             }
@@ -652,6 +658,12 @@ class SessionMediaHistory(
         const val concurrency = 6
     }
 }
+
+/** Descendant sources only ever contribute images; anything else in their cache is dropped. */
+private fun List<SessionMediaRef>.imagesOnly(): List<SessionMediaRef> = filter { it.image != null }
+
+private fun SessionMediaSnapshot.retainedItems(isRoot: Boolean): List<SessionMediaRef> =
+    if (isRoot) items else items.imagesOnly()
 
 /** The paths of files a reply names as cards: Files blocks and showable Image ones. */
 private fun replyPaths(items: List<OpenCodeTranscriptItem>): Set<String> = buildSet {
