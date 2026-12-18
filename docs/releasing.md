@@ -17,6 +17,8 @@ its `opencode-android.apk.sha256`. The app's **Settings › Update** reads `rele
 the GitHub API and installs it; when that call fails (rate limit, server or network error), it
 resolves the tag from the web `releases/latest` redirect and downloads
 `https://github.com/primigenum/opencode-android/releases/download/<tag>/opencode-android.apk`.
+The automatic check on app launch runs at most once every 15 minutes (the last attempt is
+persisted on device); the manual check in Settings › Update runs immediately.
 
 The version is the latest `vX.Y.Z` tag bumped by a patch by default; `workflow_dispatch` on `dev`
 takes a `bump` of patch, minor or major. A push whose commit already has a tag reuses that tag

@@ -349,9 +349,10 @@ private fun SettingsRootPage(store: SettingsStore) {
 }
 
 /**
- * The app window's side of the updater: checks once per process as the app opens, downloads and
- * installs a newer release on its own, and resumes a waiting install when the user comes back from
- * granting Android's install permission. Settings › Update reads the same releases on demand.
+ * The app window's side of the updater: checks at most once every 15 minutes across app launches
+ * (once per process, last attempt persisted), downloads and installs a newer release on its own,
+ * and resumes a waiting install when the user comes back from granting Android's install
+ * permission. Settings › Update checks immediately on demand.
  */
 @Composable
 fun AppAutoUpdateLaunchEffect(controller: AppUpdateController) {

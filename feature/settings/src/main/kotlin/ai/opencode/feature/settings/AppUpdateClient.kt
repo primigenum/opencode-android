@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -94,6 +95,59 @@ private const val UPDATE_API_URL = "https://api.github.com/repos/$UPDATE_REPO/re
 private const val UPDATE_WEB_URL = "https://github.com/$UPDATE_REPO/releases/latest"
 private const val UPDATE_DOWNLOAD_BASE = "https://github.com/$UPDATE_REPO/releases/download"
 private const val GITHUB_HOST = "github.com"
+
+internal const val UPDATE_CHECK_INTERVAL_MILLIS = 15 * 60 * 1000L
+private const val UPDATE_PREFERENCES_NAME = "app_update"
+private const val LAST_CHECK_AT_MILLIS_KEY = "last_check_at_millis"
+
+/** Whether an automatic check is due: no valid record or at least the interval since the last attempt. */
+internal fun isUpdateCheckDue(
+    now: Long,
+    lastCheckAtMillis: Long?,
+    intervalMillis: Long = UPDATE_CHECK_INTERVAL_MILLIS,
+): Boolean = lastCheckAtMillis == null ||
+    lastCheckAtMillis <= 0L ||
+    now < lastCheckAtMillis ||
+    now - lastCheckAtMillis >= intervalMillis
+
+/**
+ * Throttles automatic update checks. [claimAutomaticCheck] records the attempt before returning
+ * true, so a failed request still counts and the next launch waits the interval; [recordManualCheck]
+ * records a manual attempt without consulting the gate.
+ */
+internal class UpdateCheckGate(
+    private val now: () -> Long,
+    private val lastCheck: () -> Long?,
+    private val recordCheck: (Long) -> Unit,
+) {
+    fun claimAutomaticCheck(): Boolean {
+        val instant = now()
+        if (!isUpdateCheckDue(instant, lastCheck())) return false
+        recordCheck(instant)
+        return true
+    }
+
+    fun recordManualCheck() {
+        recordCheck(now())
+    }
+}
+
+/** Persists the last update-check attempt across launches in the dedicated `app_update` prefs. */
+internal class UpdateCheckStore(context: Context) {
+    private val preferences: SharedPreferences =
+        context.getSharedPreferences(UPDATE_PREFERENCES_NAME, Context.MODE_PRIVATE)
+
+    fun lastCheckAtMillis(): Long? =
+        if (preferences.contains(LAST_CHECK_AT_MILLIS_KEY)) {
+            preferences.getLong(LAST_CHECK_AT_MILLIS_KEY, 0L)
+        } else {
+            null
+        }
+
+    fun recordCheckAtMillis(instant: Long) {
+        preferences.edit().putLong(LAST_CHECK_AT_MILLIS_KEY, instant).apply()
+    }
+}
 
 private val UPDATE_JSON = Json { ignoreUnknownKeys = true }
 private val REDIRECT_CODES = setOf(301, 302, 303, 307, 308)
@@ -225,10 +279,26 @@ private fun fetchWebRelease(http: OkHttpClient): AppUpdateRelease {
 /**
  * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
  * `cacheDir/updates/`, and installs it through a `PackageInstaller` session.
- * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
+ * Unauthenticated GitHub calls: the automatic launch check is throttled to once every 15 minutes
+ * across app launches (the last attempt is persisted), the manual check is immediate; never
  * polled.
  */
 class AppUpdateClient(private val context: Context) {
+    private val checkGate: UpdateCheckGate by lazy {
+        val store = UpdateCheckStore(context)
+        UpdateCheckGate(
+            now = System::currentTimeMillis,
+            lastCheck = store::lastCheckAtMillis,
+            recordCheck = store::recordCheckAtMillis,
+        )
+    }
+
+    /** Whether an automatic launch check is due, recording the attempt before the request goes out. */
+    internal fun claimAutomaticUpdateCheck(): Boolean = checkGate.claimAutomaticCheck()
+
+    /** Records a manual check attempt so the following automatic launch check waits the interval. */
+    internal fun recordUpdateCheck() = checkGate.recordManualCheck()
+
     /** The latest release this app can install, or null when there is none (yet) for it. */
     suspend fun latestRelease(): AppUpdateRelease? = latestGitHubRelease(http)
 
@@ -449,9 +519,11 @@ class AppUpdateController(
         active = this
     }
 
+    /** Manual check: always queries GitHub immediately and records the attempt for the throttle. */
     fun check() {
         job?.cancel()
         state = AppUpdateState.Checking
+        client.recordUpdateCheck()
         job = scope.launch {
             val installed = AppVersion.current.build.toLongOrNull() ?: 0L
             state = try {
@@ -484,8 +556,10 @@ class AppUpdateController(
     }
 
     /**
-     * Runs once per process, as the app opens: a newer release downloads and hands itself to the
-     * installer without a tap, and with nothing to install (or no network) nothing is shown.
+     * Runs once per process, as the app opens: at most once every 15 minutes since the last
+     * persisted attempt, a newer release downloads and hands itself to the installer without a tap,
+     * and with nothing to install (or no network) nothing is shown. The attempt is recorded before
+     * the request so a failure still waits the same interval.
      */
     fun checkAutomaticallyOnLaunch() {
         if (checkedOnLaunch) return
@@ -494,6 +568,10 @@ class AppUpdateController(
         job = scope.launch {
             val installed = AppVersion.current.build.toLongOrNull() ?: 0L
             if (!shouldAutoUpdateInstalledCode(installed)) {
+                state = AppUpdateState.Idle
+                return@launch
+            }
+            if (!client.claimAutomaticUpdateCheck()) {
                 state = AppUpdateState.Idle
                 return@launch
             }

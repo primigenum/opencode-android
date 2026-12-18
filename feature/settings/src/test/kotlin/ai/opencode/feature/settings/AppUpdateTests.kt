@@ -372,6 +372,119 @@ class AppUpdateTests {
         assertEquals(expectedFallbackRelease(), webFallbackRelease("v0.3.18"))
         assertNull(webFallbackRelease("v0.2.9"))
     }
+
+    @Test fun automaticCheckIsDueWithoutARecordAndRecordsBeforeTheRequest() {
+        val now = 1_700_000_000_000L
+        var stored: Long? = null
+        val gate = UpdateCheckGate(
+            now = { now },
+            lastCheck = { stored },
+            recordCheck = { stored = it },
+        )
+
+        assertTrue(gate.claimAutomaticCheck())
+        assertEquals(now, stored)
+    }
+
+    @Test fun automaticCheckIsSkippedWithinFifteenMinutesWithoutTouchingTheRecord() {
+        val now = 1_700_000_000_000L
+        for (elapsed in listOf(60_000L, UPDATE_CHECK_INTERVAL_MILLIS - 1L)) {
+            val last = now - elapsed
+            var stored: Long? = last
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertFalse("elapsed=$elapsed", gate.claimAutomaticCheck())
+            assertEquals("elapsed=$elapsed", last, stored)
+        }
+    }
+
+    @Test fun automaticCheckIsDueAtOrAfterFifteenMinutes() {
+        val now = 1_700_000_000_000L
+        for (elapsed in listOf(UPDATE_CHECK_INTERVAL_MILLIS, UPDATE_CHECK_INTERVAL_MILLIS + 1L)) {
+            var stored: Long? = now - elapsed
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertTrue("elapsed=$elapsed", gate.claimAutomaticCheck())
+            assertEquals("elapsed=$elapsed", now, stored)
+        }
+    }
+
+    @Test fun automaticCheckTreatsZeroNegativeOrFutureRecordsAsDue() {
+        val now = 1_700_000_000_000L
+        for (last in listOf(0L, -1L, now + 1L)) {
+            var stored: Long? = last
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertTrue("last=$last", gate.claimAutomaticCheck())
+            assertEquals("last=$last", now, stored)
+        }
+    }
+
+    @Test fun aFailedOrCancelledRequestAfterTheAttemptKeepsTheRecord() {
+        val now = 1_700_000_000_000L
+        for (failure in listOf(IOException("GitHub answered 403"), CancellationException("cancelled"))) {
+            var stored: Long? = null
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertTrue(gate.claimAutomaticCheck())
+            val result = runCatching { throw failure }
+            assertTrue(result.isFailure)
+            assertEquals(now, stored)
+            assertFalse(gate.claimAutomaticCheck())
+        }
+    }
+
+    @Test fun manualCheckAlwaysRecordsAndThrottlesTheNextAutomaticCheck() {
+        val now = 1_700_000_000_000L
+        for (initial in listOf<Long?>(null, now - 60_000L)) {
+            var stored: Long? = initial
+            val manual = UpdateCheckGate(
+                now = { now },
+                lastCheck = { throw AssertionError("manual check must not consult the gate") },
+                recordCheck = { stored = it },
+            )
+            manual.recordManualCheck()
+            assertEquals(now, stored)
+
+            val automatic = UpdateCheckGate(
+                now = { now + 60_000L },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+            assertFalse(automatic.claimAutomaticCheck())
+            assertEquals(now, stored)
+        }
+    }
+
+    @Test fun theUpdateCheckDueRuleCoversTheIntervalBoundaries() {
+        assertEquals(15 * 60 * 1000L, UPDATE_CHECK_INTERVAL_MILLIS)
+        val now = 1_700_000_000_000L
+        assertTrue(isUpdateCheckDue(now, null))
+        assertTrue(isUpdateCheckDue(now, 0L))
+        assertTrue(isUpdateCheckDue(now, -5L))
+        assertTrue(isUpdateCheckDue(now, now + 1L))
+        assertFalse(isUpdateCheckDue(now, now))
+        assertFalse(isUpdateCheckDue(now, now - 1L))
+        assertFalse(isUpdateCheckDue(now, now - UPDATE_CHECK_INTERVAL_MILLIS + 1L))
+        assertTrue(isUpdateCheckDue(now, now - UPDATE_CHECK_INTERVAL_MILLIS))
+        assertTrue(isUpdateCheckDue(now, now - UPDATE_CHECK_INTERVAL_MILLIS - 1L))
+    }
 }
 
 private const val API_RELEASE_URL = "https://api.github.com/repos/primigenum/opencode-android/releases/latest"
