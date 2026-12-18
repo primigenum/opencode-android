@@ -1,11 +1,21 @@
 package ai.opencode.feature.settings
 
 import android.content.pm.PackageInstaller
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.runBlocking
+import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.IOException
 
 /** The tag is the updater's whole contract: SemVer `vX.Y.Z` → versionCode `100000 + X*1000000 + Y*1000 + Z`, from v0.3.0. */
 class AppUpdateTests {
@@ -156,4 +166,377 @@ class AppUpdateTests {
             resolvePackageInstallerStatus(PackageInstaller.STATUS_FAILURE, null, false),
         )
     }
+
+    @Test fun apiReleaseIsUsedWithoutTheWebFallback() = runBlocking {
+        val requests = mutableListOf<Request>()
+        val client = routingClient { request ->
+            requests += request
+            when (request.url.toString()) {
+                API_RELEASE_URL -> jsonResponse(
+                    request,
+                    200,
+                    """{"tag_name":"v0.3.18","body":"Release notes","assets":[{"name":"opencode-android.apk","browser_download_url":"https://github.com/primigenum/opencode-android/releases/download/v0.3.18/opencode-android.apk"}]}""",
+                )
+                else -> throw AssertionError("Unexpected request ${request.url}")
+            }
+        }
+
+        val release = latestGitHubRelease(client)
+
+        assertEquals(
+            AppUpdateRelease(
+                tag = "v0.3.18",
+                version = "0.3.18",
+                versionCode = 103_018L,
+                notes = "Release notes",
+                downloadUrl = "https://github.com/primigenum/opencode-android/releases/download/v0.3.18/opencode-android.apk",
+            ),
+            release,
+        )
+        assertEquals(1, requests.size)
+        assertEquals("application/vnd.github+json", requests.single().header("Accept"))
+        assertEquals("opencode-android", requests.single().header("User-Agent"))
+    }
+
+    @Test fun missingApiReleaseReturnsNullWithoutTheWebFallback() = runBlocking {
+        val requests = mutableListOf<Request>()
+        val client = routingClient { request ->
+            requests += request
+            when (request.url.toString()) {
+                API_RELEASE_URL -> statusResponse(request, 404)
+                else -> throw AssertionError("Unexpected request ${request.url}")
+            }
+        }
+
+        assertNull(latestGitHubRelease(client))
+        assertEquals(1, requests.size)
+    }
+
+    @Test fun rateLimitedOrFailedApiFallsBackToTheWebRelease() = runBlocking {
+        for (apiCode in listOf(403, 429, 500, 503)) {
+            val requests = mutableListOf<Request>()
+            val client = routingClient { request ->
+                requests += request
+                when (request.url.toString()) {
+                    API_RELEASE_URL -> statusResponse(request, apiCode)
+                    WEB_RELEASE_URL -> redirectResponse(request, ABSOLUTE_TAG_LOCATION)
+                    else -> throw AssertionError("Unexpected request ${request.url}")
+                }
+            }
+
+            assertEquals("API $apiCode", expectedFallbackRelease(), latestGitHubRelease(client))
+            assertEquals(
+                "API $apiCode",
+                listOf(API_RELEASE_URL, WEB_RELEASE_URL),
+                requests.map { it.url.toString() },
+            )
+            assertEquals("opencode-android", requests[1].header("User-Agent"))
+            assertEquals("GET", requests[1].method)
+        }
+    }
+
+    @Test fun relativeRedirectLocationsResolveToTheSameRelease() = runBlocking {
+        val locations = listOf(
+            "/primigenum/opencode-android/releases/tag/v0.3.18",
+            "/primigenum/opencode-android/releases/tag/v0.3.18/",
+            "https://github.com/primigenum/opencode-android/releases/tag/v0.3.18/",
+        )
+        for (location in locations) {
+            val client = routingClient { request ->
+                when (request.url.toString()) {
+                    API_RELEASE_URL -> statusResponse(request, 403)
+                    WEB_RELEASE_URL -> redirectResponse(request, location)
+                    else -> throw AssertionError("Unexpected request ${request.url}")
+                }
+            }
+            assertEquals(location, expectedFallbackRelease(), latestGitHubRelease(client))
+        }
+    }
+
+    @Test fun invalidWebFallbackThrowsInsteadOfReturningARelease() {
+        val cases: List<Pair<String, (Request) -> Response>> = listOf(
+            "200 web page" to { statusResponse(it, 200) },
+            "404 web page" to { statusResponse(it, 404) },
+            "500 web page" to { statusResponse(it, 500) },
+            "missing Location" to { redirectResponse(it, null) },
+            "foreign host" to { redirectResponse(it, "https://evil.example/primigenum/opencode-android/releases/tag/v0.3.18") },
+            "protocol relative foreign host" to { redirectResponse(it, "//evil.example/primigenum/opencode-android/releases/tag/v0.3.18") },
+            "other repo path" to { redirectResponse(it, "https://github.com/primigenum/other/releases/tag/v0.3.18") },
+            "download path" to { redirectResponse(it, "https://github.com/primigenum/opencode-android/releases/download/v0.3.18/opencode-android.apk") },
+            "legacy tag" to { redirectResponse(it, "https://github.com/primigenum/opencode-android/releases/tag/v0.2.9") },
+            "malformed tag" to { redirectResponse(it, "https://github.com/primigenum/opencode-android/releases/tag/nightly") },
+            "partial tag" to { redirectResponse(it, "https://github.com/primigenum/opencode-android/releases/tag/v0.3") },
+        )
+        for ((name, response) in cases) {
+            val client = routingClient { request ->
+                when (request.url.toString()) {
+                    API_RELEASE_URL -> statusResponse(request, 403)
+                    WEB_RELEASE_URL -> response(request)
+                    else -> throw AssertionError("Unexpected request ${request.url}")
+                }
+            }
+            val error = failureOf<IOException> { runBlocking { latestGitHubRelease(client) } }
+            assertEquals(name, "GitHub answered 403", error.message)
+        }
+    }
+
+    @Test fun transportFailureOnApiFallsBackToTheWebRelease() = runBlocking {
+        val requests = mutableListOf<Request>()
+        val client = routingClient { request ->
+            requests += request
+            when (request.url.toString()) {
+                API_RELEASE_URL -> throw IOException("API unreachable")
+                WEB_RELEASE_URL -> redirectResponse(request, ABSOLUTE_TAG_LOCATION)
+                else -> throw AssertionError("Unexpected request ${request.url}")
+            }
+        }
+
+        assertEquals(expectedFallbackRelease(), latestGitHubRelease(client))
+        assertEquals(listOf(API_RELEASE_URL, WEB_RELEASE_URL), requests.map { it.url.toString() })
+    }
+
+    @Test fun transportFailureOnBothKeepsTheWebError() {
+        val client = routingClient { request ->
+            when (request.url.toString()) {
+                API_RELEASE_URL -> throw IOException("API unreachable")
+                WEB_RELEASE_URL -> throw IOException("Web unreachable")
+                else -> throw AssertionError("Unexpected request ${request.url}")
+            }
+        }
+
+        val error = failureOf<IOException> { runBlocking { latestGitHubRelease(client) } }
+        assertEquals("Web unreachable", error.message)
+    }
+
+    @Test fun transportFailureOnApiWithInvalidWebResponseKeepsTheApiError() {
+        val client = routingClient { request ->
+            when (request.url.toString()) {
+                API_RELEASE_URL -> throw IOException("API unreachable")
+                WEB_RELEASE_URL -> statusResponse(request, 200)
+                else -> throw AssertionError("Unexpected request ${request.url}")
+            }
+        }
+
+        val error = failureOf<IOException> { runBlocking { latestGitHubRelease(client) } }
+        assertEquals("API unreachable", error.message)
+    }
+
+    @Test fun apiCancellationIsPropagatedWithoutFallback() {
+        val requests = mutableListOf<Request>()
+        val client = routingClient { request ->
+            requests += request
+            when (request.url.toString()) {
+                API_RELEASE_URL -> throw CancellationException("cancelled")
+                else -> throw AssertionError("Unexpected request ${request.url}")
+            }
+        }
+
+        val error = failureOf<CancellationException> { runBlocking { latestGitHubRelease(client) } }
+        assertEquals("cancelled", error.message)
+        assertEquals(1, requests.size)
+    }
+
+    @Test fun webCancellationIsPropagated() {
+        val requests = mutableListOf<Request>()
+        val client = routingClient { request ->
+            requests += request
+            when (request.url.toString()) {
+                API_RELEASE_URL -> statusResponse(request, 403)
+                WEB_RELEASE_URL -> throw CancellationException("web cancelled")
+                else -> throw AssertionError("Unexpected request ${request.url}")
+            }
+        }
+
+        val error = failureOf<CancellationException> { runBlocking { latestGitHubRelease(client) } }
+        assertEquals("web cancelled", error.message)
+        assertEquals(listOf(API_RELEASE_URL, WEB_RELEASE_URL), requests.map { it.url.toString() })
+    }
+
+    @Test fun webRedirectTagsAreValidatedBeforeBuildingTheFallbackRelease() {
+        assertEquals(
+            "v0.3.18",
+            webReleaseTag("https://github.com/primigenum/opencode-android/releases/tag/v0.3.18"),
+        )
+        assertEquals("v0.3.18", webReleaseTag("/primigenum/opencode-android/releases/tag/v0.3.18"))
+        assertEquals("v0.3.18", webReleaseTag("/primigenum/opencode-android/releases/tag/v0.3.18/"))
+        assertNull(webReleaseTag(null))
+        assertNull(webReleaseTag(""))
+        assertNull(webReleaseTag("not a url"))
+        assertNull(webReleaseTag("https://evil.example/primigenum/opencode-android/releases/tag/v0.3.18"))
+        assertNull(webReleaseTag("https://github.com:8443/primigenum/opencode-android/releases/tag/v0.3.18"))
+        assertNull(webReleaseTag("http://github.com/primigenum/opencode-android/releases/tag/v0.3.18"))
+        assertNull(webReleaseTag("https://github.com/primigenum/other/releases/tag/v0.3.18"))
+        assertNull(webReleaseTag("https://github.com/primigenum/opencode-android/releases/tag/v0.3.18/other"))
+        assertNull(webReleaseTag("https://github.com/primigenum/opencode-android/releases/tag/v0.2.9"))
+        assertNull(webReleaseTag("https://github.com/primigenum/opencode-android/releases/tag/nightly"))
+        assertEquals(expectedFallbackRelease(), webFallbackRelease("v0.3.18"))
+        assertNull(webFallbackRelease("v0.2.9"))
+    }
+
+    @Test fun automaticCheckIsDueWithoutARecordAndRecordsBeforeTheRequest() {
+        val now = 1_700_000_000_000L
+        var stored: Long? = null
+        val gate = UpdateCheckGate(
+            now = { now },
+            lastCheck = { stored },
+            recordCheck = { stored = it },
+        )
+
+        assertTrue(gate.claimAutomaticCheck())
+        assertEquals(now, stored)
+    }
+
+    @Test fun automaticCheckIsSkippedWithinFifteenMinutesWithoutTouchingTheRecord() {
+        val now = 1_700_000_000_000L
+        for (elapsed in listOf(60_000L, UPDATE_CHECK_INTERVAL_MILLIS - 1L)) {
+            val last = now - elapsed
+            var stored: Long? = last
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertFalse("elapsed=$elapsed", gate.claimAutomaticCheck())
+            assertEquals("elapsed=$elapsed", last, stored)
+        }
+    }
+
+    @Test fun automaticCheckIsDueAtOrAfterFifteenMinutes() {
+        val now = 1_700_000_000_000L
+        for (elapsed in listOf(UPDATE_CHECK_INTERVAL_MILLIS, UPDATE_CHECK_INTERVAL_MILLIS + 1L)) {
+            var stored: Long? = now - elapsed
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertTrue("elapsed=$elapsed", gate.claimAutomaticCheck())
+            assertEquals("elapsed=$elapsed", now, stored)
+        }
+    }
+
+    @Test fun automaticCheckTreatsZeroNegativeOrFutureRecordsAsDue() {
+        val now = 1_700_000_000_000L
+        for (last in listOf(0L, -1L, now + 1L)) {
+            var stored: Long? = last
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertTrue("last=$last", gate.claimAutomaticCheck())
+            assertEquals("last=$last", now, stored)
+        }
+    }
+
+    @Test fun aFailedOrCancelledRequestAfterTheAttemptKeepsTheRecord() {
+        val now = 1_700_000_000_000L
+        for (failure in listOf(IOException("GitHub answered 403"), CancellationException("cancelled"))) {
+            var stored: Long? = null
+            val gate = UpdateCheckGate(
+                now = { now },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+
+            assertTrue(gate.claimAutomaticCheck())
+            val result = runCatching { throw failure }
+            assertTrue(result.isFailure)
+            assertEquals(now, stored)
+            assertFalse(gate.claimAutomaticCheck())
+        }
+    }
+
+    @Test fun manualCheckAlwaysRecordsAndThrottlesTheNextAutomaticCheck() {
+        val now = 1_700_000_000_000L
+        for (initial in listOf<Long?>(null, now - 60_000L)) {
+            var stored: Long? = initial
+            val manual = UpdateCheckGate(
+                now = { now },
+                lastCheck = { throw AssertionError("manual check must not consult the gate") },
+                recordCheck = { stored = it },
+            )
+            manual.recordManualCheck()
+            assertEquals(now, stored)
+
+            val automatic = UpdateCheckGate(
+                now = { now + 60_000L },
+                lastCheck = { stored },
+                recordCheck = { stored = it },
+            )
+            assertFalse(automatic.claimAutomaticCheck())
+            assertEquals(now, stored)
+        }
+    }
+
+    @Test fun theUpdateCheckDueRuleCoversTheIntervalBoundaries() {
+        assertEquals(15 * 60 * 1000L, UPDATE_CHECK_INTERVAL_MILLIS)
+        val now = 1_700_000_000_000L
+        assertTrue(isUpdateCheckDue(now, null))
+        assertTrue(isUpdateCheckDue(now, 0L))
+        assertTrue(isUpdateCheckDue(now, -5L))
+        assertTrue(isUpdateCheckDue(now, now + 1L))
+        assertFalse(isUpdateCheckDue(now, now))
+        assertFalse(isUpdateCheckDue(now, now - 1L))
+        assertFalse(isUpdateCheckDue(now, now - UPDATE_CHECK_INTERVAL_MILLIS + 1L))
+        assertTrue(isUpdateCheckDue(now, now - UPDATE_CHECK_INTERVAL_MILLIS))
+        assertTrue(isUpdateCheckDue(now, now - UPDATE_CHECK_INTERVAL_MILLIS - 1L))
+    }
+}
+
+private const val API_RELEASE_URL = "https://api.github.com/repos/primigenum/opencode-android/releases/latest"
+private const val WEB_RELEASE_URL = "https://github.com/primigenum/opencode-android/releases/latest"
+private const val ABSOLUTE_TAG_LOCATION = "https://github.com/primigenum/opencode-android/releases/tag/v0.3.18"
+
+private fun expectedFallbackRelease() = AppUpdateRelease(
+    tag = "v0.3.18",
+    version = "0.3.18",
+    versionCode = 103_018L,
+    notes = "",
+    downloadUrl = "https://github.com/primigenum/opencode-android/releases/download/v0.3.18/opencode-android.apk",
+)
+
+private fun routingClient(handler: (Request) -> Response): OkHttpClient =
+    OkHttpClient.Builder().addInterceptor(Interceptor { chain -> handler(chain.request()) }).build()
+
+private fun jsonResponse(request: Request, status: Int, body: String): Response =
+    Response.Builder()
+        .request(request)
+        .protocol(Protocol.HTTP_1_1)
+        .code(status)
+        .message("")
+        .body(body.toResponseBody("application/json".toMediaType()))
+        .build()
+
+private fun statusResponse(request: Request, status: Int): Response =
+    Response.Builder()
+        .request(request)
+        .protocol(Protocol.HTTP_1_1)
+        .code(status)
+        .message("")
+        .body("".toResponseBody(null))
+        .build()
+
+private fun redirectResponse(request: Request, location: String?): Response {
+    val builder = Response.Builder()
+        .request(request)
+        .protocol(Protocol.HTTP_1_1)
+        .code(302)
+        .message("Found")
+        .body("".toResponseBody(null))
+    if (location != null) builder.header("Location", location)
+    return builder.build()
+}
+
+private inline fun <reified E : Throwable> failureOf(block: () -> Unit): E {
+    try {
+        block()
+    } catch (error: Throwable) {
+        if (error is E) return error
+        throw AssertionError("Expected ${E::class.java.simpleName} but got $error", error)
+    }
+    throw AssertionError("Expected ${E::class.java.simpleName} but nothing was thrown")
 }

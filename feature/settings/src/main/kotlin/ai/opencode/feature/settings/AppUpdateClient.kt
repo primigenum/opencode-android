@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -35,6 +36,8 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.IOException
+import java.net.URI
+import java.net.URISyntaxException
 import java.util.concurrent.TimeUnit
 
 /** The release the in-app updater offers: a SemVer tag `vX.Y.Z` and its mapped `versionCode`. */
@@ -87,6 +90,109 @@ internal fun appUpdateRelease(
     )
 }
 
+private const val UPDATE_REPO = "primigenum/opencode-android"
+private const val UPDATE_API_URL = "https://api.github.com/repos/$UPDATE_REPO/releases/latest"
+private const val UPDATE_WEB_URL = "https://github.com/$UPDATE_REPO/releases/latest"
+private const val UPDATE_DOWNLOAD_BASE = "https://github.com/$UPDATE_REPO/releases/download"
+private const val GITHUB_HOST = "github.com"
+
+internal const val UPDATE_CHECK_INTERVAL_MILLIS = 15 * 60 * 1000L
+private const val UPDATE_PREFERENCES_NAME = "app_update"
+private const val LAST_CHECK_AT_MILLIS_KEY = "last_check_at_millis"
+
+/** Whether an automatic check is due: no valid record or at least the interval since the last attempt. */
+internal fun isUpdateCheckDue(
+    now: Long,
+    lastCheckAtMillis: Long?,
+    intervalMillis: Long = UPDATE_CHECK_INTERVAL_MILLIS,
+): Boolean = lastCheckAtMillis == null ||
+    lastCheckAtMillis <= 0L ||
+    now < lastCheckAtMillis ||
+    now - lastCheckAtMillis >= intervalMillis
+
+/**
+ * Throttles automatic update checks. [claimAutomaticCheck] records the attempt before returning
+ * true, so a failed request still counts and the next launch waits the interval; [recordManualCheck]
+ * records a manual attempt without consulting the gate.
+ */
+internal class UpdateCheckGate(
+    private val now: () -> Long,
+    private val lastCheck: () -> Long?,
+    private val recordCheck: (Long) -> Unit,
+) {
+    fun claimAutomaticCheck(): Boolean {
+        val instant = now()
+        if (!isUpdateCheckDue(instant, lastCheck())) return false
+        recordCheck(instant)
+        return true
+    }
+
+    fun recordManualCheck() {
+        recordCheck(now())
+    }
+}
+
+/** Persists the last update-check attempt across launches in the dedicated `app_update` prefs. */
+internal class UpdateCheckStore(context: Context) {
+    private val preferences: SharedPreferences =
+        context.getSharedPreferences(UPDATE_PREFERENCES_NAME, Context.MODE_PRIVATE)
+
+    fun lastCheckAtMillis(): Long? =
+        if (preferences.contains(LAST_CHECK_AT_MILLIS_KEY)) {
+            preferences.getLong(LAST_CHECK_AT_MILLIS_KEY, 0L)
+        } else {
+            null
+        }
+
+    fun recordCheckAtMillis(instant: Long) {
+        preferences.edit().putLong(LAST_CHECK_AT_MILLIS_KEY, instant).apply()
+    }
+}
+
+private val UPDATE_JSON = Json { ignoreUnknownKeys = true }
+private val REDIRECT_CODES = setOf(301, 302, 303, 307, 308)
+
+/**
+ * Extracts the release tag from the web `releases/latest` redirect `Location`.
+ * Only a `github.com` URL to this repository's `/releases/tag/<tag>` path with a valid SemVer tag
+ * is accepted; relative locations resolve against `https://github.com`.
+ */
+internal fun webReleaseTag(location: String?): String? {
+    val value = location?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val parsed = try {
+        URI("https://$GITHUB_HOST").resolve(URI(value))
+    } catch (_: URISyntaxException) {
+        return null
+    } catch (_: IllegalArgumentException) {
+        return null
+    }
+    if (parsed.scheme != "https" || parsed.host != GITHUB_HOST) return null
+    if (parsed.port != -1 && parsed.port != 443) return null
+    val prefix = "/$UPDATE_REPO/releases/tag/"
+    val path = parsed.rawPath.orEmpty()
+    if (!path.startsWith(prefix)) return null
+    val tag = path.removePrefix(prefix).removeSuffix("/")
+    if (tag.isEmpty() || '/' in tag) return null
+    return tag.takeIf { expectedVersionCode(it) != null }
+}
+
+/** The release the updater offers when only the web redirect is available: no notes, direct asset URL. */
+internal fun webFallbackRelease(tag: String): AppUpdateRelease? {
+    val code = expectedVersionCode(tag) ?: return null
+    return AppUpdateRelease(
+        tag = tag,
+        version = tag.removePrefix("v"),
+        versionCode = code,
+        notes = "",
+        downloadUrl = "$UPDATE_DOWNLOAD_BASE/$tag/$UPDATE_ASSET_NAME",
+    )
+}
+
+private class GitHubApiHttpException(val code: Int, cause: Throwable? = null) :
+    IOException("GitHub answered $code", cause)
+
+private class WebFallbackException(message: String) : IOException(message)
+
 /** Whether the downloaded APK is this app at the version the release advertises. */
 internal fun isValidUpdateApk(
     packageName: String?,
@@ -107,33 +213,94 @@ internal fun updateBadge(release: AppUpdateRelease?, installedCode: Long): Strin
     release?.takeIf { it.isNewerThan(installedCode) }?.version
 
 /**
+ * Resolves the latest release of `primigenum/opencode-android`: the GitHub API first, and when the
+ * API is rate-limited, failing or unreachable, the web `releases/latest` redirect with the direct
+ * asset URL for the tag it points to.
+ */
+internal suspend fun latestGitHubRelease(http: OkHttpClient): AppUpdateRelease? = withContext(Dispatchers.IO) {
+    try {
+        fetchApiRelease(http)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (apiError: IOException) {
+        try {
+            fetchWebRelease(http)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (webError: IOException) {
+            throw when {
+                apiError is GitHubApiHttpException -> GitHubApiHttpException(apiError.code, webError)
+                webError is WebFallbackException -> apiError.apply { addSuppressed(webError) }
+                else -> webError
+            }
+        }
+    }
+}
+
+private fun fetchApiRelease(http: OkHttpClient): AppUpdateRelease? {
+    val request = Request.Builder()
+        .url(UPDATE_API_URL)
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "opencode-android")
+        .build()
+    http.newCall(request).execute().use { response ->
+        // No release on the fork yet: nothing to offer, not an error.
+        if (response.code == 404) return null
+        if (!response.isSuccessful) throw GitHubApiHttpException(response.code)
+        val release = UPDATE_JSON.decodeFromString(GitHubRelease.serializer(), response.body.string())
+        return appUpdateRelease(
+            tag = release.tagName,
+            notes = release.body,
+            assets = release.assets.associate { it.name to it.downloadUrl },
+        )
+    }
+}
+
+private fun fetchWebRelease(http: OkHttpClient): AppUpdateRelease {
+    val noRedirects = http.newBuilder()
+        .followRedirects(false)
+        .followSslRedirects(false)
+        .build()
+    val request = Request.Builder()
+        .url(UPDATE_WEB_URL)
+        .header("User-Agent", "opencode-android")
+        .build()
+    noRedirects.newCall(request).execute().use { response ->
+        if (response.code !in REDIRECT_CODES) {
+            throw WebFallbackException("GitHub web release answered ${response.code}")
+        }
+        val tag = webReleaseTag(response.header("Location"))
+            ?: throw WebFallbackException("GitHub web release redirected to an invalid location")
+        return webFallbackRelease(tag)
+            ?: throw WebFallbackException("GitHub web release has an invalid tag")
+    }
+}
+
+/**
  * Reads `primigenum/opencode-android`'s latest GitHub release, downloads its APK to
  * `cacheDir/updates/`, and installs it through a `PackageInstaller` session.
- * Unauthenticated GitHub calls: once per process as the app opens, and when the user asks; never
+ * Unauthenticated GitHub calls: the automatic launch check is throttled to once every 15 minutes
+ * across app launches (the last attempt is persisted), the manual check is immediate; never
  * polled.
  */
 class AppUpdateClient(private val context: Context) {
-    private val json = Json { ignoreUnknownKeys = true }
+    private val checkGate: UpdateCheckGate by lazy {
+        val store = UpdateCheckStore(context)
+        UpdateCheckGate(
+            now = System::currentTimeMillis,
+            lastCheck = store::lastCheckAtMillis,
+            recordCheck = store::recordCheckAtMillis,
+        )
+    }
+
+    /** Whether an automatic launch check is due, recording the attempt before the request goes out. */
+    internal fun claimAutomaticUpdateCheck(): Boolean = checkGate.claimAutomaticCheck()
+
+    /** Records a manual check attempt so the following automatic launch check waits the interval. */
+    internal fun recordUpdateCheck() = checkGate.recordManualCheck()
 
     /** The latest release this app can install, or null when there is none (yet) for it. */
-    suspend fun latestRelease(): AppUpdateRelease? = withContext(Dispatchers.IO) {
-        val request = Request.Builder()
-            .url("https://api.github.com/repos/primigenum/opencode-android/releases/latest")
-            .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "opencode-android")
-            .build()
-        http.newCall(request).execute().use { response ->
-            // No release on the fork yet: nothing to offer, not an error.
-            if (response.code == 404) return@withContext null
-            if (!response.isSuccessful) throw IOException("GitHub answered ${response.code}")
-            val release = json.decodeFromString(GitHubRelease.serializer(), response.body.string())
-            appUpdateRelease(
-                tag = release.tagName,
-                notes = release.body,
-                assets = release.assets.associate { it.name to it.downloadUrl },
-            )
-        }
-    }
+    suspend fun latestRelease(): AppUpdateRelease? = latestGitHubRelease(http)
 
     /** Downloads [release]'s APK, replacing any earlier one, and reports `bytesRead / contentLength`. */
     suspend fun download(release: AppUpdateRelease, onProgress: (Float) -> Unit): File =
@@ -352,9 +519,11 @@ class AppUpdateController(
         active = this
     }
 
+    /** Manual check: always queries GitHub immediately and records the attempt for the throttle. */
     fun check() {
         job?.cancel()
         state = AppUpdateState.Checking
+        client.recordUpdateCheck()
         job = scope.launch {
             val installed = AppVersion.current.build.toLongOrNull() ?: 0L
             state = try {
@@ -387,8 +556,10 @@ class AppUpdateController(
     }
 
     /**
-     * Runs once per process, as the app opens: a newer release downloads and hands itself to the
-     * installer without a tap, and with nothing to install (or no network) nothing is shown.
+     * Runs once per process, as the app opens: at most once every 15 minutes since the last
+     * persisted attempt, a newer release downloads and hands itself to the installer without a tap,
+     * and with nothing to install (or no network) nothing is shown. The attempt is recorded before
+     * the request so a failure still waits the same interval.
      */
     fun checkAutomaticallyOnLaunch() {
         if (checkedOnLaunch) return
@@ -397,6 +568,10 @@ class AppUpdateController(
         job = scope.launch {
             val installed = AppVersion.current.build.toLongOrNull() ?: 0L
             if (!shouldAutoUpdateInstalledCode(installed)) {
+                state = AppUpdateState.Idle
+                return@launch
+            }
+            if (!client.claimAutomaticUpdateCheck()) {
                 state = AppUpdateState.Idle
                 return@launch
             }
