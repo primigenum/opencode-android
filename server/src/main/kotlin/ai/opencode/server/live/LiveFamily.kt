@@ -238,72 +238,28 @@ internal suspend fun requestSessionFamily(server: OpenCodeServer, root: OpenCode
     }
 }
 
-/** Descendants one Session Media family walk may read. */
-internal const val SESSION_DESCENDANT_LIMIT = 32
-
-/** Child-list requests the descendant walk keeps in flight. */
-internal const val SESSION_DESCENDANT_CONCURRENCY = 6
+/** Sessions each descendant listing page asks for. */
+private const val SESSION_DESCENDANT_PAGE_LIMIT = 100
 
 /**
  * The descendants of [rootSessionID] by `parentID`, breadth-first, including archived and
- * finished sessions. It never reads the root's parent or siblings: starting from a child returns
- * only that child's subtree. Stops at [SESSION_DESCENDANT_LIMIT] descendants, keeping the newest
- * discovered in the walk's order.
+ * finished sessions, with no cap. With a [projectID] the project's sessions are read in cursor
+ * pages (`GET /api/session?project=`) and walked as a tree from the root; without one, each
+ * parent's children are listed in cursor pages (`GET /api/session?parentID=`). Neither reads the
+ * root's parent or siblings: starting from a child returns only that child's subtree. A failed
+ * page, a repeated cursor or a malformed page keeps what was already found and sets `truncated`;
+ * a failed first page yields no descendants.
  */
-internal suspend fun requestSessionDescendants(server: OpenCodeServer, rootSessionID: String): OpenCodeSessionDescendants {
+internal suspend fun requestSessionDescendants(
+    server: OpenCodeServer,
+    rootSessionID: String,
+    projectID: String?,
+): OpenCodeSessionDescendants {
     try {
-        return coroutineScope {
-            val descendants = mutableListOf<OpenCodeSession>()
-            val queue = mutableListOf(rootSessionID)
-            var queueIndex = 0
-            val visited = hashSetOf(rootSessionID)
-            var truncated = false
-            while (queueIndex < queue.size && descendants.size < SESSION_DESCENDANT_LIMIT) {
-                // Bound child discovery in batches and commit responses in queue order, not
-                // completion order.
-                val end = minOf(queueIndex + SESSION_DESCENDANT_CONCURRENCY, queue.size)
-                val parents = queue.subList(queueIndex, end).toList()
-                queueIndex = end
-                coroutineScope {
-                    val pages = parents.map { parentID ->
-                        async {
-                            capturedRequest<DataPayload<List<SessionPayload>>>(
-                                "/api/session",
-                                query = listOf("parentID" to parentID, "order" to "desc", "limit" to "100"),
-                                server = server,
-                            )
-                        }
-                    }
-                    for (page in pages) {
-                        if (descendants.size >= SESSION_DESCENDANT_LIMIT) {
-                            truncated = true
-                            break
-                        }
-                        val result = page.await()
-                        if (result.isFailure) {
-                            // One parent's children could not be read: skip its branch and keep
-                            // walking the healthy siblings; descendants under it may be missing.
-                            truncated = true
-                            continue
-                        }
-                        val payload = result.getOrThrow()
-                        for (child in payload.data.map(::session)) {
-                            if (!visited.add(child.id)) continue
-                            if (descendants.size >= SESSION_DESCENDANT_LIMIT) {
-                                truncated = true
-                                break
-                            }
-                            descendants += child
-                            queue += child.id
-                        }
-                        if (descendants.size >= SESSION_DESCENDANT_LIMIT) break
-                    }
-                    if (descendants.size >= SESSION_DESCENDANT_LIMIT) coroutineContext.cancelChildren()
-                }
-            }
-            if (descendants.size >= SESSION_DESCENDANT_LIMIT && queueIndex < queue.size) truncated = true
-            if (truncated) AppLog.network.notice { "Session descendants truncated for $rootSessionID" }
-            OpenCodeSessionDescendants(descendants, truncated)
+        return if (projectID != null) {
+            descendantsOfProject(server, rootSessionID, projectID)
+        } else {
+            descendantsByParent(server, rootSessionID)
         }
     } catch (error: CancellationException) {
         throw error
@@ -312,6 +268,104 @@ internal suspend fun requestSessionDescendants(server: OpenCodeServer, rootSessi
     } catch (_: Exception) {
         throw OpenCodeClientError(localized(R.string.server_error_load_session_family))
     }
+}
+
+private suspend fun descendantsOfProject(
+    server: OpenCodeServer,
+    rootSessionID: String,
+    projectID: String,
+): OpenCodeSessionDescendants {
+    val children = HashMap<String, MutableList<OpenCodeSession>>()
+    val listed = hashSetOf<String>()
+    val cursors = hashSetOf<String>()
+    var cursor: String? = null
+    var truncated = false
+    while (true) {
+        val query = if (cursor == null) {
+            listOf(
+                "project" to projectID,
+                "order" to "desc",
+                "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString(),
+            )
+        } else {
+            listOf("cursor" to cursor, "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString())
+        }
+        val result = capturedRequest<SessionsPayload>("/api/session", query = query, server = server)
+        val payload = result.getOrElse {
+            truncated = true
+            break
+        }
+        for (raw in payload.data) {
+            val session = session(raw)
+            if (!listed.add(session.id)) continue
+            val parentID = session.parentID ?: continue
+            children.getOrPut(parentID) { mutableListOf() } += session
+        }
+        val next = payload.cursor?.next?.takeIf { it.isNotEmpty() }
+        if (payload.data.isEmpty() || next == null) break
+        if (!cursors.add(next)) {
+            truncated = true
+            break
+        }
+        cursor = next
+    }
+    val descendants = mutableListOf<OpenCodeSession>()
+    val queue = mutableListOf(rootSessionID)
+    var index = 0
+    val visited = hashSetOf(rootSessionID)
+    while (index < queue.size) {
+        val parentID = queue[index++]
+        for (child in children[parentID].orEmpty()) {
+            if (!visited.add(child.id)) continue
+            descendants += child
+            queue += child.id
+        }
+    }
+    if (truncated) AppLog.network.notice { "Session descendants truncated for $rootSessionID" }
+    return OpenCodeSessionDescendants(descendants, truncated)
+}
+
+private suspend fun descendantsByParent(server: OpenCodeServer, rootSessionID: String): OpenCodeSessionDescendants {
+    val descendants = mutableListOf<OpenCodeSession>()
+    val queue = mutableListOf(rootSessionID)
+    var index = 0
+    val visited = hashSetOf(rootSessionID)
+    var truncated = false
+    while (index < queue.size) {
+        val parentID = queue[index++]
+        val cursors = hashSetOf<String>()
+        var cursor: String? = null
+        while (true) {
+            val query = if (cursor == null) {
+                listOf(
+                    "parentID" to parentID,
+                    "order" to "desc",
+                    "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString(),
+                )
+            } else {
+                listOf("cursor" to cursor, "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString())
+            }
+            val result = capturedRequest<SessionsPayload>("/api/session", query = query, server = server)
+            val payload = result.getOrElse {
+                truncated = true
+                break
+            }
+            for (child in payload.data.map(::session)) {
+                if (!visited.add(child.id)) continue
+                descendants += child
+                queue += child.id
+            }
+            val next = payload.cursor?.next?.takeIf { it.isNotEmpty() }
+            if (payload.data.isEmpty() || next == null) break
+            if (!cursors.add(next)) {
+                truncated = true
+                break
+            }
+            cursor = next
+        }
+    }
+    if (truncated) AppLog.network.notice { "Session descendants truncated for $rootSessionID" }
+    return OpenCodeSessionDescendants(descendants, truncated)
 }
 
 /**

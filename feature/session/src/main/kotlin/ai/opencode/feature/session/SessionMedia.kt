@@ -205,37 +205,6 @@ object SessionMedia {
         return result
     }
 
-    /**
-     * Images only, as a descendant subagent contributes to Media: user attachments and tool
-     * `imageAttachments`. Text, files, links and pastes stay out; [includeRow] can hide undone rows.
-     */
-    internal fun collectImages(
-        items: List<OpenCodeTranscriptItem>,
-        now: Instant = Instant.now(),
-        includeRow: (Int) -> Boolean = { true },
-    ): List<Item> {
-        var date: Instant? = null
-        val rows = mutableListOf<List<Item>>()
-        val seen = HashSet<String>()
-        for ((index, item) in items.withIndex()) {
-            item.timestamp(now)?.let { date = it }
-            if (!includeRow(index)) continue
-            val row = mutableListOf<Item>()
-            fun image(attachment: OpenCodeImageAttachment, origin: Origin) {
-                if (attachment.isUnavailable || (attachment.mediaHash == null && attachment.data.isEmpty())) return
-                val key = attachment.mediaHash?.let { "media:$it" } ?: "image:${attachment.id}"
-                if (seen.add(key)) row += Item(key, Content.Image(attachment), origin, index, date)
-            }
-            when (item) {
-                is OpenCodeTranscriptItem.UserImages -> item.images.forEach { image(it, Origin.user) }
-                is OpenCodeTranscriptItem.Tool -> item.call.imageAttachments.forEach { image(it, Origin.agent) }
-                else -> Unit
-            }
-            if (row.isNotEmpty()) rows += row
-        }
-        return rows.asReversed().flatten()
-    }
-
     /** The files replies name as cards, which are checked before their cards show. */
     fun replyFiles(items: List<OpenCodeTranscriptItem>): List<AgentFileReference> = buildList {
         for (item in items) {

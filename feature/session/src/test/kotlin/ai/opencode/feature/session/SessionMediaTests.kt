@@ -601,13 +601,13 @@ class SessionMediaTests {
     }
 
     @Test fun aSessionExposesItsMediaSource() {
-        val reverted = SessionMediaSource("ses_media", dir, 100_000, "msg_2")
+        val reverted = SessionMediaSource("ses_media", dir, 100_000, "msg_2", projectID = "prj")
         assertEquals(reverted, session(revert = "msg_2").toMediaSource())
-        assertEquals(SessionMediaSource("ses_media", dir, 100_000), session().toMediaSource())
+        assertEquals(SessionMediaSource("ses_media", dir, 100_000, projectID = "prj"), session().toMediaSource())
     }
 
     @Test fun aSourceSnapshotKeepsSessionDirectoryAndRevertMetadataThroughStorage() {
-        val source = SessionMediaSource("ses_child", "/other", updatedAtMillis = 7_000, revertMessageID = "msg_4")
+        val source = SessionMediaSource("ses_child", "/other", updatedAtMillis = 7_000, revertMessageID = "msg_4", projectID = "project")
         val snapshot = snapshotOf(
             listOf(windowImage("one", at = 2_000), windowFile("two", at = 1_000)),
             source = source,
@@ -675,17 +675,18 @@ class SessionMediaTests {
         assertEquals(listOf(windowKey("server-b")), next.order)
     }
 
-    @Test fun theLeastRecentlyUsedWindowIsEvictedPastOneHundredTwentyEight() {
-        assertEquals(128, SessionMediaWindows.maximumSessions)
+    @Test fun theLeastRecentlyUsedWindowIsEvictedPastMaximumSessions() {
+        assertEquals(2048, SessionMediaWindows.maximumSessions)
+        val max = SessionMediaWindows.maximumSessions
         var windows = SessionMediaWindows()
-        for (index in 0 until 128) windows = windows.setting(windowSnapshot("s$index"), "server|ses_$index", 1_000)
+        for (index in 0 until max) windows = windows.setting(windowSnapshot("s$index"), "server|ses_$index", 1_000)
         windows = windows.setting(windowSnapshot("s0"), "server|ses_0", 1_001)
-        windows = windows.setting(windowSnapshot("s128"), "server|ses_128", 1_002)
-        assertEquals(128, windows.entries.size)
+        windows = windows.setting(windowSnapshot("s$max"), "server|ses_$max", 1_002)
+        assertEquals(max, windows.entries.size)
         assertNotNull(windows["server|ses_0"])
         assertNull(windows["server|ses_1"])
-        assertEquals("server|ses_128", windows.order.last())
-        assertTrue(windows.order.first() == "server|ses_2")
+        assertEquals("server|ses_$max", windows.order.last())
+        assertEquals("server|ses_2", windows.order.first())
     }
 
     @Test fun aSnapshotRebuildsItemsOldestFirstRowsAndKeepsNeedsCheck() {
@@ -1056,7 +1057,9 @@ class SessionMediaTests {
         updatedAtMillis: Long = session.updatedAt.toEpochMilli(),
         items: Int = 25,
         exhausted: Boolean = false,
-        familySignature: String? = SessionMediaFamily(SessionMediaSource(session.id, session.directory, updatedAtMillis)).signature,
+        familySignature: String? = SessionMediaFamily(
+            SessionMediaSource(session.id, session.directory, updatedAtMillis, projectID = session.projectID),
+        ).signature,
     ) {
         val refs = (1..items).map { windowRef("seed-$it", sessionID = session.id, directory = session.directory) }
         val snapshot = SessionMediaSnapshot(
@@ -1064,7 +1067,7 @@ class SessionMediaTests {
             updatedAtMillis = updatedAtMillis,
             exhausted = exhausted,
             version = SessionMediaSnapshot.formatVersion,
-            source = SessionMediaSource(session.id, session.directory, updatedAtMillis),
+            source = SessionMediaSource(session.id, session.directory, updatedAtMillis, projectID = session.projectID),
             familySignature = familySignature,
         )
         state { shared(SharedKeys.sessionMediaWindows).set(SessionMediaWindows().setting(snapshot, "${server.persistenceID}|${session.id}", 0)) }
@@ -1079,12 +1082,12 @@ class SessionMediaTests {
 
     private fun SessionTestSupport.Harness.familyWindowStore(
         state: State,
-        descendants: suspend (OpenCodeServer, String) -> OpenCodeSessionDescendants,
+        descendants: suspend (OpenCodeServer, String, String?) -> OpenCodeSessionDescendants,
         historyPage: suspend (sessionID: String, cursor: String?) -> OpenCodeTranscriptPage,
     ) = store(state) {
         this[OpenCodeClient] = this[OpenCodeClient].copy(
             historyPage = { _, sessionID, cursor -> historyPage(sessionID, cursor) },
-            sessionDescendants = { server, rootID -> descendants(server, rootID) },
+            sessionDescendants = { server, rootID, projectID -> descendants(server, rootID, projectID) },
         )
     }.also { it.exhaustive = false }
 
@@ -1142,13 +1145,13 @@ class SessionMediaTests {
         assertEquals(session().updatedAt.toEpochMilli(), saved.updatedAtMillis)
         assertEquals("p0-10-images", saved.newestMessageID)
         assertEquals(SessionMediaSnapshot.formatVersion, saved.version)
-        assertEquals(SessionMediaSource("ses_media", dir, session().updatedAt.toEpochMilli()), saved.source)
+        assertEquals(SessionMediaSource("ses_media", dir, session().updatedAt.toEpochMilli(), projectID = "prj"), saved.source)
         assertEquals(SessionMediaFamily(session().toMediaSource()).signature, saved.familySignature)
         assertTrue(saved.items.all { it.sessionID == "ses_media" && it.directory == dir })
         store.finish()
     }
 
-    @Test fun aLegacyWindowForcesAScanAndIsUpgradedToV2() = sessionTest { h ->
+    @Test fun aLegacyWindowForcesAScanAndIsUpgradedToTheCurrentFormat() = sessionTest { h ->
         val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
         val legacy = json.decodeFromString(SessionMediaWindows.serializer(), legacyWindowJSON("${server.persistenceID}|ses_media"))
         h.state { shared(SharedKeys.sessionMediaWindows).set(legacy) }
@@ -1163,12 +1166,115 @@ class SessionMediaTests {
         assertEquals(listOf(mediaID("fresh")), store.state.sessionMediaWindow?.items?.map { it.id })
         val saved = storedWindow(h)!!
         assertEquals(SessionMediaSnapshot.formatVersion, saved.version)
-        assertEquals(SessionMediaSource("ses_media", dir, session().updatedAt.toEpochMilli()), saved.source)
+        assertEquals(SessionMediaSource("ses_media", dir, session().updatedAt.toEpochMilli(), projectID = "prj"), saved.source)
         assertEquals(SessionMediaFamily(session().toMediaSource()).signature, saved.familySignature)
         assertTrue(saved.exhausted)
         assertNull(saved.nextCursor)
         assertTrue(saved.items.all { it.sessionID == "ses_media" && it.directory == dir })
         store.finish()
+    }
+
+    @Test fun aVersionTwoRootSnapshotIsInvalidatedAndRescannedAsTheCurrentFormat() = sessionTest { h ->
+        assertEquals(3, SessionMediaSnapshot.formatVersion)
+        assertEquals(1, SessionMediaSnapshot.legacyVersion)
+        val previous = cached(*Array(16) { "c-${it + 1}" })
+        val v2 = previous.copy(version = 2)
+        assertFalse(v2.isSourceAware)
+        val key = "${server.persistenceID}|ses_media"
+        val windows = SessionMediaWindows().setting(v2, key, 0)
+        assertNull(windows.matching(key, 0))
+        h.state { shared(SharedKeys.sessionMediaWindows).set(windows) }
+        val reads = SessionTestSupport.LockIsolated(0)
+        val store = h.windowStore(h.state { State.session(server, session()) }) { _ ->
+            reads.increment()
+            OpenCodeTranscriptPage(listOf(media("fresh")), null)
+        }
+        store.send(Action.SessionMediaTapped)
+        store.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(1, reads.value)
+        val saved = storedWindow(h)!!
+        assertEquals(SessionMediaSnapshot.formatVersion, saved.version)
+        assertTrue(saved.isSourceAware)
+        assertEquals(listOf(mediaID("fresh")), saved.items.map { it.id })
+        store.finish()
+    }
+
+    @Test fun aChildWithVideoAndAudioPersistsReopensFromCacheAndRebuildsMediaFiles() = sessionTest { h ->
+        val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
+        val pages = mapOf(
+            "ses_media" to listOf(listOf(mediaAt("root", 1_000))),
+            "ses_child" to listOf(
+                listOf(
+                    mediaAt("child-img", 2_000),
+                    OpenCodeTranscriptItem.UserFiles(
+                        "child-media",
+                        listOf(
+                            OpenCodeTranscriptFile("clip", "clip.mp4", "video/mp4", "/child/media/clip.mp4"),
+                            OpenCodeTranscriptFile("memo", "memo.m4a", "audio/mp4", "/child/media/memo.m4a"),
+                        ),
+                    ),
+                    OpenCodeTranscriptItem.UserFiles(
+                        "child-docs",
+                        listOf(OpenCodeTranscriptFile("doc", "secret.pdf", "application/pdf", "/child/secret.pdf")),
+                    ),
+                ),
+            ),
+        )
+        val history = familyPages(pages)
+        val first = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor -> history(server, sessionID, cursor) }
+        first.send(Action.SessionMediaTapped)
+        first.receive(Action.SessionMediaWindowResponse::class)
+        val expected = setOf(
+            mediaID("root"),
+            mediaID("child-img"),
+            "file:/child/media/clip.mp4",
+            "file:/child/media/memo.m4a",
+        )
+        assertEquals(expected, first.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
+        assertTrue(first.state.sessionMediaWindow!!.items.none { it.id == "file:/child/secret.pdf" })
+        val savedChild = storedWindow(h, sessionID = "ses_child")!!
+        assertEquals(SessionMediaSnapshot.formatVersion, savedChild.version)
+        assertEquals(child.toMediaSource(), savedChild.source)
+        assertTrue(savedChild.isSourceAware)
+        assertEquals(
+            setOf(mediaID("child-img"), "file:/child/media/clip.mp4", "file:/child/media/memo.m4a"),
+            savedChild.items.map { it.id }.toSet(),
+        )
+        assertTrue(savedChild.items.all { it.sessionID == "ses_child" && it.directory == "/child" })
+        first.finish()
+
+        val reads = SessionTestSupport.LockIsolated(0)
+        val second = h.familyWindowStore(
+            h.state { State.session(server, session()) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+        ) { sessionID, cursor ->
+            reads.increment()
+            history(server, sessionID, cursor)
+        }
+        second.send(Action.SessionMediaTapped)
+        second.receive(Action.SessionMediaWindowResponse::class)
+        assertEquals(0, reads.value)
+        val shown = second.state.sessionMediaWindow!!.items.toItems().associateBy { it.id }
+        assertEquals(expected, shown.keys)
+        val clip = shown.getValue("file:/child/media/clip.mp4")
+        assertEquals("ses_child", clip.sessionID)
+        assertEquals("/child", clip.directory)
+        assertEquals(Filter.media, clip.filter)
+        val clipContent = clip.content as Content.File
+        assertEquals(AgentFileReference.Kind.Video, clipContent.reference.kind)
+        assertEquals("clip.mp4", clipContent.name)
+        assertEquals("video/mp4", clipContent.mime)
+        val memo = shown.getValue("file:/child/media/memo.m4a")
+        val memoContent = memo.content as Content.File
+        assertEquals(AgentFileReference.Kind.Audio, memoContent.reference.kind)
+        assertEquals("audio/mp4", memoContent.mime)
+        assertEquals(Filter.media, memo.filter)
+        assertTrue(shown.values.none { it.id == "file:/child/secret.pdf" })
+        assertFalse(second.state.sessionMediaWindow?.failed == true)
+        second.finish()
     }
 
     @Test fun reopeningMergesNineNewWithSixteenCached() = sessionTest { h ->
@@ -1333,7 +1439,7 @@ class SessionMediaTests {
         store.finish()
     }
 
-    @Test fun aMultiSourceScanMergesChildImagesAndPersistsEverySource() = sessionTest { h ->
+    @Test fun aMultiSourceScanMergesChildMediaAndPersistsEverySource() = sessionTest { h ->
         val child = session().copy(id = "ses_child", directory = "/child", updatedAt = Instant.ofEpochMilli(200_000))
         val calls = SessionTestSupport.LockIsolated<List<Pair<String, String?>>>(emptyList())
         val pages = mapOf(
@@ -1342,6 +1448,13 @@ class SessionMediaTests {
                 listOf(
                     mediaAt("child", 2_000),
                     OpenCodeTranscriptItem.UserText("child-text", "https://example.com/secret"),
+                    OpenCodeTranscriptItem.UserFiles(
+                        "child-media",
+                        listOf(
+                            OpenCodeTranscriptFile("clip", "clip.mp4", "video/mp4", "/child/media/clip.mp4"),
+                            OpenCodeTranscriptFile("memo", "memo.m4a", "audio/mp4", "/child/media/memo.m4a"),
+                        ),
+                    ),
                     OpenCodeTranscriptItem.UserFiles(
                         "child-files",
                         listOf(OpenCodeTranscriptFile("doc", "brief.pdf", "application/pdf", "/child/brief.pdf")),
@@ -1352,26 +1465,37 @@ class SessionMediaTests {
         val history = familyPages(pages) { sessionID, cursor -> calls.append(sessionID to cursor) }
         val store = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         store.send(Action.SessionMediaTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
-        assertEquals(listOf(mediaID("child"), mediaID("root")), store.state.sessionMediaWindow?.items?.map { it.id })
+        val expected = setOf(
+            mediaID("root"),
+            mediaID("child"),
+            "file:/child/media/clip.mp4",
+            "file:/child/media/memo.m4a",
+        )
+        assertEquals(expected, store.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
         assertEquals(setOf("ses_media" to null, "ses_child" to null), calls.value.toSet())
         assertEquals(2, calls.value.size)
         // Each source persists its own Media-only buffer under its key; the root carries the family signature.
         val savedRoot = storedWindow(h)!!
         val savedChild = storedWindow(h, sessionID = "ses_child")!!
         assertEquals(listOf(mediaID("root")), savedRoot.items.map { it.id })
-        assertEquals(listOf(mediaID("child")), savedChild.items.map { it.id })
+        assertEquals(
+            setOf(mediaID("child"), "file:/child/media/clip.mp4", "file:/child/media/memo.m4a"),
+            savedChild.items.map { it.id }.toSet(),
+        )
         assertEquals(SessionMediaFamily(session().toMediaSource(), listOf(child.toMediaSource())).signature, savedRoot.familySignature)
         assertEquals(child.toMediaSource(), savedChild.source)
-        assertEquals("ses_child", savedChild.items.single().sessionID)
-        assertEquals("/child", savedChild.items.single().directory)
-        assertTrue(savedChild.items.none { it.id.startsWith("link:") || it.id.startsWith("file:") })
-        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id.startsWith("link:") || it.id.startsWith("file:") } == true)
+        assertTrue(savedChild.items.all { it.sessionID == "ses_child" && it.directory == "/child" })
+        assertTrue(savedChild.items.none { it.id.startsWith("link:") || it.id == "file:/child/brief.pdf" })
+        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id.startsWith("link:") || it.id == "file:/child/brief.pdf" } == true)
         val shown = store.state.sessionMediaWindow!!.items.toItems()
-        assertTrue(shown.all { it.content is Content.Image })
+        assertTrue(shown.all { it.content is Content.Image || it.content is Content.File })
+        assertTrue(shown.all { it.filter == Filter.media })
+        assertTrue(shown.any { (it.content as? Content.File)?.mime == "video/mp4" })
+        assertTrue(shown.any { (it.content as? Content.File)?.mime == "audio/mp4" })
         assertEquals(setOf("ses_media", "ses_child"), shown.map { it.sessionID }.toSet())
         store.finish()
     }
@@ -1385,7 +1509,7 @@ class SessionMediaTests {
         val history = familyPages(pages)
         val first = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         first.send(Action.SessionMediaTapped)
         first.receive(Action.SessionMediaWindowResponse::class)
@@ -1394,7 +1518,7 @@ class SessionMediaTests {
         val reads = SessionTestSupport.LockIsolated(0)
         val second = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
         ) { sessionID, cursor ->
             reads.increment()
             history(server, sessionID, cursor)
@@ -1420,7 +1544,7 @@ class SessionMediaTests {
         val firstCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
         val first = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
         ) { sessionID, cursor ->
             firstCalls.append(sessionID)
             history(server, sessionID, cursor)
@@ -1438,7 +1562,7 @@ class SessionMediaTests {
         val secondCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
         val second = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(updated)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(updated)) },
         ) { sessionID, cursor ->
             secondCalls.append(sessionID)
             history(server, sessionID, cursor)
@@ -1470,7 +1594,7 @@ class SessionMediaTests {
         val history = familyPages(pages)
         val first = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(childA)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(childA)) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         first.send(Action.SessionMediaTapped)
         first.receive(Action.SessionMediaWindowResponse::class)
@@ -1481,7 +1605,7 @@ class SessionMediaTests {
         val addingCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
         val second = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(childA, childB)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(childA, childB)) },
         ) { sessionID, cursor ->
             addingCalls.append(sessionID)
             history(server, sessionID, cursor)
@@ -1496,7 +1620,7 @@ class SessionMediaTests {
         val deletingCalls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
         val third = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(childA)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(childA)) },
         ) { sessionID, cursor ->
             deletingCalls.append(sessionID)
             history(server, sessionID, cursor)
@@ -1513,7 +1637,7 @@ class SessionMediaTests {
         third.finish()
     }
 
-    @Test fun aRevertedChildHidesItsUndoneImagesWithoutRevertingTheParentWindow() = sessionTest { h ->
+    @Test fun aRevertedChildHidesItsUndoneMediaWithoutRevertingTheParentWindow() = sessionTest { h ->
         val child = session().copy(
             id = "ses_child",
             directory = "/child",
@@ -1523,9 +1647,25 @@ class SessionMediaTests {
         val pages = mapOf(
             "ses_media" to listOf(listOf(mediaAt("root", 1_000))),
             "ses_child" to listOf(
-                listOf(mediaAt("hidden", 3_000)),
+                listOf(
+                    mediaAt("hidden", 3_000),
+                    OpenCodeTranscriptItem.UserFiles(
+                        "hidden-media",
+                        listOf(
+                            OpenCodeTranscriptFile("hidden-video", "hidden.mp4", "video/mp4", "/child/hidden.mp4"),
+                            OpenCodeTranscriptFile("hidden-audio", "hidden.m4a", "audio/mp4", "/child/hidden.m4a"),
+                        ),
+                    ),
+                ),
                 listOf(
                     mediaAt("visible", 1_000),
+                    OpenCodeTranscriptItem.UserFiles(
+                        "visible-media",
+                        listOf(
+                            OpenCodeTranscriptFile("visible-video", "visible.mp4", "video/mp4", "/child/visible.mp4"),
+                            OpenCodeTranscriptFile("visible-audio", "visible.m4a", "audio/mp4", "/child/visible.m4a"),
+                        ),
+                    ),
                     OpenCodeTranscriptItem.UserText("msg_revert", "undo", createdAt = Instant.ofEpochMilli(2_000)),
                 ),
             ),
@@ -1533,12 +1673,18 @@ class SessionMediaTests {
         val history = familyPages(pages)
         val store = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         store.send(Action.SessionMediaTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
-        assertEquals(setOf(mediaID("root"), mediaID("visible")), store.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
-        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id == mediaID("hidden") } == true)
+        val visible = setOf(
+            mediaID("root"),
+            mediaID("visible"),
+            "file:/child/visible.mp4",
+            "file:/child/visible.m4a",
+        )
+        assertEquals(visible, store.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
+        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id == mediaID("hidden") || it.id.contains("hidden") } == true)
         assertEquals(
             SessionMediaWindowMode.window,
             sessionMediaWindowMode(
@@ -1550,7 +1696,11 @@ class SessionMediaTests {
         val savedChild = storedWindow(h, sessionID = "ses_child")!!
         assertEquals("msg_revert", savedChild.source?.revertMessageID)
         assertTrue(savedChild.revertBoundaryReached)
-        assertTrue(savedChild.items.none { it.id == mediaID("hidden") })
+        assertEquals(
+            setOf(mediaID("visible"), "file:/child/visible.mp4", "file:/child/visible.m4a"),
+            savedChild.items.map { it.id }.toSet(),
+        )
+        assertTrue(savedChild.items.none { it.id == mediaID("hidden") || it.id.contains("hidden") })
         store.finish()
     }
 
@@ -1564,12 +1714,12 @@ class SessionMediaTests {
             "ses_grandchild" to listOf(listOf(mediaAt("grand-img", 3_000))),
         )
         val history = familyPages(pages)
-        val descendantsRoots = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val descendantsRoots = SessionTestSupport.LockIsolated<List<Pair<String, String?>>>(emptyList())
         val calls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
         val store = h.familyWindowStore(
             h.state { State.session(server, child) },
-            descendants = { _, rootID ->
-                descendantsRoots.append(rootID)
+            descendants = { _, rootID, projectID ->
+                descendantsRoots.append(rootID to projectID)
                 OpenCodeSessionDescendants(listOf(grandchild))
             },
         ) { sessionID, cursor ->
@@ -1578,7 +1728,7 @@ class SessionMediaTests {
         }
         store.send(Action.SessionMediaTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
-        assertEquals(listOf("ses_child"), descendantsRoots.value)
+        assertEquals(listOf("ses_child" to "prj"), descendantsRoots.value)
         assertEquals(setOf("ses_child", "ses_grandchild"), calls.value.toSet())
         assertEquals(2, calls.value.size)
         assertEquals(setOf(mediaID("child-img"), mediaID("grand-img")), store.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
@@ -1597,7 +1747,7 @@ class SessionMediaTests {
         val history = familyPages(pages)
         val first = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child, grandchild)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child, grandchild)) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         first.send(Action.SessionMediaTapped)
         first.receive(Action.SessionMediaWindowResponse::class)
@@ -1610,12 +1760,12 @@ class SessionMediaTests {
         assertEquals(listOf(mediaID("child-img")), childSnapshot.items.map { it.id })
         first.finish()
 
-        val roots = SessionTestSupport.LockIsolated<List<String>>(emptyList())
+        val roots = SessionTestSupport.LockIsolated<List<Pair<String, String?>>>(emptyList())
         val calls = SessionTestSupport.LockIsolated<List<String>>(emptyList())
         val second = h.familyWindowStore(
             h.state { State.session(server, child) },
-            descendants = { _, rootID ->
-                roots.append(rootID)
+            descendants = { _, rootID, projectID ->
+                roots.append(rootID to projectID)
                 OpenCodeSessionDescendants(listOf(grandchild))
             },
         ) { sessionID, cursor ->
@@ -1624,7 +1774,7 @@ class SessionMediaTests {
         }
         second.send(Action.SessionMediaTapped)
         second.receive(Action.SessionMediaWindowResponse::class)
-        assertEquals(listOf("ses_child"), roots.value)
+        assertEquals(listOf("ses_child" to "prj"), roots.value)
         // The grandchild snapshot was cached as a descendant source; only the child root is read.
         assertEquals(listOf("ses_child"), calls.value)
         assertEquals(
@@ -1663,22 +1813,28 @@ class SessionMediaTests {
         val history = familyPages(pages)
         val first = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         first.send(Action.SessionMediaTapped)
         first.receive(Action.SessionMediaWindowResponse::class)
-        assertEquals(
-            listOf(mediaID("child-img"), mediaID("parent-img")),
-            first.state.sessionMediaWindow?.items?.map { it.id },
+        val parentExpected = setOf(
+            mediaID("child-img"),
+            mediaID("parent-img"),
+            "file:/child/media/clip.mp4",
+            "file:/child/media/memo.m4a",
         )
-        val imagesOnly = storedWindow(h, sessionID = "ses_child")!!
-        assertNull(imagesOnly.familySignature)
-        assertEquals(listOf(mediaID("child-img")), imagesOnly.items.map { it.id })
+        assertEquals(parentExpected, first.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
+        val descendantSnapshot = storedWindow(h, sessionID = "ses_child")!!
+        assertNull(descendantSnapshot.familySignature)
+        assertEquals(
+            setOf(mediaID("child-img"), "file:/child/media/clip.mp4", "file:/child/media/memo.m4a"),
+            descendantSnapshot.items.map { it.id }.toSet(),
+        )
         first.finish()
 
         val second = h.familyWindowStore(
             h.state { State.session(server, child) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(emptyList()) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(emptyList()) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         second.send(Action.SessionMediaTapped)
         second.receive(Action.SessionMediaWindowResponse::class)
@@ -1709,7 +1865,7 @@ class SessionMediaTests {
         val history = familyPages(pages)
         val store = h.familyWindowStore(
             h.state { State.session(server, session()) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child, grandchild)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child, grandchild)) },
         ) { sessionID, cursor -> history(server, sessionID, cursor) }
         store.send(Action.SessionMediaTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
@@ -1741,6 +1897,13 @@ class SessionMediaTests {
                     mediaAt("child-img", 2_000),
                     OpenCodeTranscriptItem.UserText("child-text", "https://example.com/secret"),
                     OpenCodeTranscriptItem.UserFiles(
+                        "child-media",
+                        listOf(
+                            OpenCodeTranscriptFile("clip", "clip.mp4", "video/mp4", "/child/media/clip.mp4"),
+                            OpenCodeTranscriptFile("memo", "memo.m4a", "audio/mp4", "/child/media/memo.m4a"),
+                        ),
+                    ),
+                    OpenCodeTranscriptItem.UserFiles(
                         "child-files",
                         listOf(OpenCodeTranscriptFile("secret", "secret.pdf", "application/pdf", "/child/secret.pdf")),
                     ),
@@ -1752,7 +1915,7 @@ class SessionMediaTests {
         val earlier = java.util.concurrent.atomic.AtomicBoolean(false)
         val store = h.familyWindowStore(
             h.state { State.session(server, session(), cachedItems = transcript) },
-            descendants = { _, _ -> OpenCodeSessionDescendants(listOf(child)) },
+            descendants = { _, _, _ -> OpenCodeSessionDescendants(listOf(child)) },
         ) { sessionID, cursor ->
             if (earlier.get()) {
                 earlierRequests.increment()
@@ -1771,7 +1934,14 @@ class SessionMediaTests {
         }
         store.send(Action.SessionMediaTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
-        assertEquals(listOf(mediaID("child-img"), mediaID("root-img")), store.state.sessionMediaWindow?.items?.map { it.id })
+        val aggregate = setOf(
+            mediaID("child-img"),
+            mediaID("root-img"),
+            "file:/child/media/clip.mp4",
+            "file:/child/media/memo.m4a",
+        )
+        assertEquals(aggregate, store.state.sessionMediaWindow?.items?.map { it.id }?.toSet())
+        assertTrue(store.state.sessionMediaWindow?.items?.none { it.id == "file:/child/secret.pdf" } == true)
         val windowBefore = store.state.sessionMediaWindow
         val savedBefore = storedWindow(h)!!
         assertEquals(1, SessionMedia.count(store.state, Filter.files))

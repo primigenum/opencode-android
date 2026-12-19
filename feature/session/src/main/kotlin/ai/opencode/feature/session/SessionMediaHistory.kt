@@ -104,7 +104,7 @@ private class SourceWork(
     }
 
     fun toSnapshot(signature: String, nowMillis: Long): SessionMediaSnapshot = SessionMediaSnapshot(
-        items = if (isRoot) items.toList() else items.imagesOnly(),
+        items = items.filter { it.isMedia() },
         updatedAtMillis = source.updatedAtMillis,
         newestMessageID = newestMessageID,
         exhausted = exhausted,
@@ -127,27 +127,26 @@ private sealed interface PageResult {
 }
 
 /**
- * Fills and widens Session Media from the root session and its descendants. Each source keeps an
- * incremental cache (anchor, next older cursor, Media-only buffer); operations fuse their items
- * by real message time, bound pages and concurrency, isolate a failing child and cancel
- * cooperatively.
+ * Fills and widens Session Media from the root session and every descendant, collecting images,
+ * video and audio from each source. Each source keeps an incremental cache (anchor, next older
+ * cursor, Media-only buffer); operations fuse their items by real message time, bound pages with
+ * a family-sized budget and concurrency, isolate a failing child and cancel cooperatively.
  */
 class SessionMediaHistory(
     private val historyPage: suspend (OpenCodeServer, String, String?) -> OpenCodeTranscriptPage,
-    private val descendants: suspend (OpenCodeServer, String) -> OpenCodeSessionDescendants =
-        { _, _ -> OpenCodeSessionDescendants(emptyList()) },
+    private val descendants: suspend (OpenCodeServer, String, String?) -> OpenCodeSessionDescendants =
+        { _, _, _ -> OpenCodeSessionDescendants(emptyList()) },
 ) {
-    /** Discovers the root and its descendants by `parentID`, root first, capped at 32 descendants. */
+    /** Discovers the root and all its transitive descendants, root first, with no cap. */
     suspend fun family(server: OpenCodeServer, root: SessionMediaSource): SessionMediaFamily {
-        val found = descendants(server, root.sessionID)
+        val found = descendants(server, root.sessionID, root.projectID)
         val seen = hashSetOf(root.sessionID)
         val all = mutableListOf<SessionMediaSource>()
         for (session in found.sessions) {
             if (!seen.add(session.id)) continue
             all += session.toMediaSource()
         }
-        val children = all.take(maximumDescendants)
-        return SessionMediaFamily(root, children, found.truncated || children.size < all.size)
+        return SessionMediaFamily(root, all, found.truncated)
     }
 
     /**
@@ -225,6 +224,7 @@ class SessionMediaHistory(
 
         var totalPages = 0
         var rootFailed = rootWork.failed
+        val pageBudget = pagesPerOperation(works.size)
 
         suspend fun fetch(requests: List<Pair<SourceWork, PageRequest>>) {
             if (requests.isEmpty()) return
@@ -258,9 +258,9 @@ class SessionMediaHistory(
             }
         }
 
-        // Every new or changed source gets its first page before any source goes deeper: with at
-        // most 33 sources and a 40-page budget that guarantee always fits.
-        while (totalPages < maximumPagesPerOperation && !rootFailed) {
+        // Every new or changed source gets its first page before any source goes deeper: the
+        // budget always covers one page per source, however large the family is.
+        while (totalPages < pageBudget && !rootFailed) {
             currentCoroutineContext().ensureActive()
             val remaining = works.filter { work ->
                 work.mode != SourceMode.Cached &&
@@ -269,13 +269,13 @@ class SessionMediaHistory(
                     work.pagesRead < maximumPagesPerSource
             }
             if (remaining.isEmpty()) break
-            val batchSize = minOf(concurrency, maximumPagesPerOperation - totalPages, remaining.size)
+            val batchSize = minOf(concurrency, pageBudget - totalPages, remaining.size)
             val batch = remaining.take(batchSize).map { work -> work to work.nextRequest()!! }
             fetch(batch)
         }
 
         // Deeper pages: only what the target still needs, stopping at the threshold or the budgets.
-        while (totalPages < maximumPagesPerOperation && !rootFailed) {
+        while (totalPages < pageBudget && !rootFailed) {
             currentCoroutineContext().ensureActive()
             val target = if (loadMore) {
                 maxOf(SessionMediaWindows.maximumItems, shown.size + SessionMediaWindows.maximumItems)
@@ -296,7 +296,7 @@ class SessionMediaHistory(
                     .thenBy { it.first.pagesRead },
             )
             if (eligible.isEmpty()) break
-            val batchSize = minOf(concurrency, maximumPagesPerOperation - totalPages, eligible.size)
+            val batchSize = minOf(concurrency, pageBudget - totalPages, eligible.size)
             fetch(eligible.take(batchSize))
         }
 
@@ -336,8 +336,8 @@ class SessionMediaHistory(
         val key = sessionMediaWindowKey(serverID, source.sessionID)
         val matched = windows.matching(key, nowMillis)
         // Snapshots are shaped by the role that wrote them: a root window carries a family
-        // signature and its own video/audio/files; a descendant window is images only and has no
-        // signature. A snapshot of the other kind cannot serve as this role's cache.
+        // signature; a descendant window has none. Both hold every Media kind of their source. A
+        // snapshot of the other role cannot serve as this role's cache.
         val exact = matched?.takeIf { it.source == source }
         val exactReusable = exact != null && if (isRoot) {
             !exact.failed && exact.familySignature != null
@@ -346,7 +346,7 @@ class SessionMediaHistory(
         }
         if (exact != null && exactReusable) {
             return SourceWork(source, isRoot, SourceMode.Cached, exact).apply {
-                items += if (isRoot) exact.items else exact.items.imagesOnly()
+                items += exact.retainedItems()
                 newestMessageID = exact.newestMessageID
                 nextCursor = exact.nextCursor
                 exhausted = exact.exhausted
@@ -444,13 +444,13 @@ class SessionMediaHistory(
             val anchorVisible = if (anchored) row > anchorRow else true
             revertVisible && anchorVisible
         }
-        val refs = refsOf(page, work.source, work.isRoot, now, includeRow)
+        val refs = refsOf(page, work.source, now, includeRow)
         work.headRefs = mergeSourceRefs(work.headRefs.toList(), refs)
         oldestRowMillis(page.items, now)?.let { work.headOldestReadMillis = it }
         if (anchored) {
             val previous = work.previous!!
             work.items.clear()
-            work.items += mergeSourceRefs(work.headRefs.toList(), previous.retainedItems(work.isRoot))
+            work.items += mergeSourceRefs(work.headRefs.toList(), previous.retainedItems())
             work.newestMessageID = work.headNewest
             work.nextCursor = previous.nextCursor
             work.exhausted = previous.exhausted
@@ -490,7 +490,7 @@ class SessionMediaHistory(
             else -> { _ -> false }
         }
         if (boundaryRow >= 0) work.revertBoundaryReached = true
-        val refs = refsOf(page, work.source, work.isRoot, now, includeRow)
+        val refs = refsOf(page, work.source, now, includeRow)
         val merged = mergeSourceRefs(work.items.toList(), refs)
         work.items.clear()
         work.items += merged
@@ -504,7 +504,7 @@ class SessionMediaHistory(
         val previous = work.previous
         if (previous != null) {
             work.items.clear()
-            work.items += previous.retainedItems(work.isRoot)
+            work.items += previous.retainedItems()
             work.newestMessageID = previous.newestMessageID
             work.nextCursor = previous.nextCursor
             work.exhausted = previous.exhausted
@@ -523,7 +523,7 @@ class SessionMediaHistory(
             if (!work.headFirstPage) {
                 val previous = work.previous!!
                 work.items.clear()
-                work.items += previous.retainedItems(work.isRoot)
+                work.items += previous.retainedItems()
                 work.newestMessageID = previous.newestMessageID
                 work.nextCursor = previous.nextCursor
                 work.exhausted = previous.exhausted
@@ -536,7 +536,7 @@ class SessionMediaHistory(
             }
             val previous = work.previous
             val retained = if (previous != null) {
-                mergeSourceRefs(work.headRefs.toList(), previous.retainedItems(work.isRoot))
+                mergeSourceRefs(work.headRefs.toList(), previous.retainedItems())
             } else {
                 work.headRefs.toMutableList()
             }
@@ -588,7 +588,7 @@ class SessionMediaHistory(
         val chosen = LinkedHashMap<String, SessionMediaRef>()
         for (work in works) {
             for (ref in work.items) {
-                if (!work.isRoot && ref.image == null) continue
+                if (!ref.isMedia()) continue
                 val existing = chosen[ref.id]
                 if (existing == null || isMoreRecent(ref, existing)) chosen[ref.id] = ref
             }
@@ -618,26 +618,24 @@ class SessionMediaHistory(
     private fun oldestRowMillis(items: List<OpenCodeTranscriptItem>, now: Instant): Long? =
         items.firstNotNullOfOrNull { item -> item.timestamp(now)?.toEpochMilli() }
 
-    /** One page's Media refs allowed by [includeRow], newest first, with the source's folder. */
+    /**
+     * One page's Media refs allowed by [includeRow], newest first, with the source's folder:
+     * images, video and audio only, so documents, pastes, links and text stay out for every source.
+     */
     private fun refsOf(
         page: OpenCodeTranscriptPage,
         source: SessionMediaSource,
-        isRoot: Boolean,
         now: Instant,
         includeRow: (Int) -> Boolean,
     ): List<SessionMediaRef> {
         val replies = replyPaths(page.items)
-        val items = if (isRoot) {
-            SessionMedia.collect(
-                items = page.items,
-                directory = source.directory,
-                now = now,
-                includeRow = includeRow,
-                shownFile = { it },
-            ).filter { it.filter == SessionMedia.Filter.media }
-        } else {
-            SessionMedia.collectImages(page.items, now, includeRow)
-        }
+        val items = SessionMedia.collect(
+            items = page.items,
+            directory = source.directory,
+            now = now,
+            includeRow = includeRow,
+            shownFile = { it },
+        ).filter { it.filter == SessionMedia.Filter.media }
         return items.mapNotNull { item ->
             val ref = item.asRef(source) ?: return@mapNotNull null
             if (item.isReplyFileCard(replies)) ref.copy(needsCheck = true) else ref
@@ -645,25 +643,27 @@ class SessionMediaHistory(
     }
 
     companion object {
-        /** Pages one operation may read across the whole family. */
-        const val maximumPagesPerOperation = 40
+        /** Floor for the pages one operation may read across the whole family. */
+        const val minimumPagesPerOperation = 40
+
+        /**
+         * Pages one operation may read across the whole family: always enough for the first page
+         * of every source plus the floor, so a large family is never skipped for lack of budget.
+         */
+        fun pagesPerOperation(sourceCount: Int): Int = maxOf(minimumPagesPerOperation, sourceCount + 40)
 
         /** Pages one operation may read from one source. */
         const val maximumPagesPerSource = 8
-
-        /** Descendants one family may include; the rest of the walk is truncated. */
-        const val maximumDescendants = 32
 
         /** Page requests kept in flight; at most this many, and enough to use the 4–6 window. */
         const val concurrency = 6
     }
 }
 
-/** Descendant sources only ever contribute images; anything else in their cache is dropped. */
-private fun List<SessionMediaRef>.imagesOnly(): List<SessionMediaRef> = filter { it.image != null }
+/** A ref the Media tab can show and persist: an image or a video/audio file. */
+private fun SessionMediaRef.isMedia(): Boolean = image != null || file?.kind?.isMedia == true
 
-private fun SessionMediaSnapshot.retainedItems(isRoot: Boolean): List<SessionMediaRef> =
-    if (isRoot) items else items.imagesOnly()
+private fun SessionMediaSnapshot.retainedItems(): List<SessionMediaRef> = items.filter { it.isMedia() }
 
 /** The paths of files a reply names as cards: Files blocks and showable Image ones. */
 private fun replyPaths(items: List<OpenCodeTranscriptItem>): Set<String> = buildSet {

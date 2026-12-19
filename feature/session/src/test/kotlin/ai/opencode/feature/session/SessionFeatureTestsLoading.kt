@@ -1053,7 +1053,7 @@ class SessionFeatureTestsLoading {
                 directory = session.directory,
             )
         }
-        val source = SessionMediaSource(session.id, session.directory, session.updatedAt.toEpochMilli())
+        val source = SessionMediaSource(session.id, session.directory, session.updatedAt.toEpochMilli(), projectID = session.projectID)
         val snapshot = SessionMediaSnapshot(
             items = refs,
             updatedAtMillis = session.updatedAt.toEpochMilli(),
