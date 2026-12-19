@@ -187,8 +187,12 @@ data class OpenCodeClient(
     val createSession: suspend (server: OpenCodeServer, directory: String, id: String?) -> OpenCodeSession,
     val deleteSession: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
     val sessionFamily: suspend (server: OpenCodeServer, root: OpenCodeSession) -> OpenCodeSessionFamily,
-    /** Descendants of [rootSessionID] by `parentID`, bounded and breadth-first (`GET /api/session?parentID=`). */
-    val sessionDescendants: suspend (server: OpenCodeServer, rootSessionID: String) -> OpenCodeSessionDescendants,
+    /**
+     * Descendants of [rootSessionID] by `parentID`, breadth-first and unbounded: the project's
+     * sessions in cursor pages (`GET /api/session?project=`) when [projectID] is known, else each
+     * parent's children (`GET /api/session?parentID=`).
+     */
+    val sessionDescendants: suspend (server: OpenCodeServer, rootSessionID: String, projectID: String?) -> OpenCodeSessionDescendants,
     val modelCatalog: suspend (server: OpenCodeServer, directory: String?) -> OpenCodeModelCatalog,
     /** The folders in one directory on the server (its default folder when `path` is null). Never location-scoped. */
     val listDirectory: suspend (server: OpenCodeServer, path: String?) -> OpenCodeDirectoryListing,
@@ -461,7 +465,7 @@ data class OpenCodeClient(
                     createSession = { _, _, _ -> unimplemented("createSession") },
                     deleteSession = { _, _ -> unimplemented("deleteSession") },
                     sessionFamily = { _, _ -> unimplemented("sessionFamily") },
-                    sessionDescendants = { _, _ -> OpenCodeSessionDescendants(emptyList()) },
+                    sessionDescendants = { _, _, _ -> OpenCodeSessionDescendants(emptyList()) },
                     modelCatalog = { _, _ -> unimplemented("modelCatalog") },
                     listDirectory = { _, _ -> unimplemented("listDirectory") },
                     switchModel = { _, _, _ -> unimplemented("switchModel") },

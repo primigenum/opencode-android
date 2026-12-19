@@ -491,7 +491,7 @@ private fun SessionMediaWindowLoading(modifier: Modifier = Modifier) {
 }
 
 /**
- * Media's window footer: a quiet note while a scan runs, "Load more images" when history remains,
+ * Media's window footer: a quiet note while a scan runs, "Load more media" when history remains,
  * or the failure with a retry. The retry reopens Media (a load more is a no-op once the window
  * failed). An undone turn shows nothing: the tab is the transcript's.
  */

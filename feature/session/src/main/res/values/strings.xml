@@ -326,7 +326,7 @@
     <string name="session_media_open_click_label">Open</string>
     <string name="session_media_open_link_click_label">Open link</string>
     <string name="session_media_empty_media_title">No Media</string>
-    <string name="session_media_empty_media_message">Images, videos and audio shared in this session show up here.</string>
+    <string name="session_media_empty_media_message">Images, videos and audio shared in this session and its subagents show up here.</string>
     <string name="session_media_empty_files_title">No Files</string>
     <string name="session_media_empty_files_message">Documents and pasted text from this session show up here.</string>
     <string name="session_media_empty_links_title">No Links</string>
@@ -336,7 +336,7 @@
     <string name="session_media_loading_earlier">Loading…</string>
     <string name="session_media_earlier_failed">Couldn’t load earlier messages. Check your connection and try again.</string>
     <string name="session_media_earlier_nothing_new">Nothing new here in the messages just loaded. Earlier ones may have more.</string>
-    <string name="session_media_load_more_images">Load more images</string>
-    <string name="session_media_looking_for_images">Looking for images…</string>
-    <string name="session_media_window_failed">Couldn’t load images. Check your connection and try again.</string>
+    <string name="session_media_load_more_images">Load more media</string>
+    <string name="session_media_looking_for_images">Looking for media…</string>
+    <string name="session_media_window_failed">Couldn’t load media. Check your connection and try again.</string>
 </resources>

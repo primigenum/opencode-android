@@ -821,7 +821,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class SessionMediaFilterPicked(val filter: SessionMedia.Filter) : Action
         /** Session Media's Load Earlier Messages: always an older page, never just the transcript's window. */
         data object SessionMediaLoadEarlierTapped : Action
-        /** Media's "Load more images": widens the window past what it shows. */
+        /** Media's "Load more media": widens the window past what it shows. */
         data object SessionMediaLoadMoreTapped : Action
         /** A window scan's outcome; older generations are dropped. */
         data class SessionMediaWindowResponse(

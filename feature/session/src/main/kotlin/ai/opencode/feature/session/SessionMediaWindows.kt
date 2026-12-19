@@ -16,6 +16,7 @@ data class SessionMediaSource(
     val directory: String? = null,
     val updatedAtMillis: Long = 0,
     val revertMessageID: String? = null,
+    val projectID: String? = null,
 )
 
 /** The source of a session's media window, as stored beside its refs. */
@@ -24,6 +25,7 @@ fun OpenCodeSession.toMediaSource(): SessionMediaSource = SessionMediaSource(
     directory = directory,
     updatedAtMillis = updatedAt.toEpochMilli(),
     revertMessageID = revertMessageID,
+    projectID = projectID,
 )
 
 /**
@@ -59,7 +61,7 @@ data class SessionMediaSnapshot(
     /** The scan reached the start of the session's history. */
     val exhausted: Boolean = false,
     val lastAccessedMillis: Long = 0,
-    /** [formatVersion] for source-aware snapshots; older files decode as [legacyVersion]. */
+    /** [formatVersion] for current source-aware snapshots; v2 and older decode but are not served. */
     val version: Int = legacyVersion,
     /** The session this window was scanned from; null on legacy snapshots. */
     val source: SessionMediaSource? = null,
@@ -74,7 +76,7 @@ data class SessionMediaSnapshot(
     /** Timestamp of the oldest transcript row read for this source, bounding its next page. */
     val oldestReadMillis: Long? = null,
 ) {
-    /** A v2 snapshot whose refs all carry its source's session and folder. */
+    /** A current-format snapshot whose refs all carry its source's session and folder. */
     val isSourceAware: Boolean
         get() {
             val source = source ?: return false
@@ -83,8 +85,11 @@ data class SessionMediaSnapshot(
         }
 
     companion object {
-        /** The source-aware wire format. */
-        const val formatVersion = 2
+        /**
+         * The family-Media wire format: refs carry their source and every Media kind. Bumped from
+         * 2 so descendant snapshots that held images only are rescanned for video and audio.
+         */
+        const val formatVersion = 3
 
         /** Snapshots written before refs carried their source: decoded safely, never served. */
         const val legacyVersion = 1
@@ -139,8 +144,11 @@ data class SessionMediaWindows(
         /** The Media tab works on a combined window this many items deep. */
         const val maximumItems = 25
 
-        /** Windows kept across sessions, least recently used evicted first. */
-        const val maximumSessions = 128
+        /**
+         * Windows kept across sessions, least recently used evicted first. Sized so a family of
+         * hundreds of sources keeps its root and every descendant cached without eviction.
+         */
+        const val maximumSessions = 2048
 
         /** A window not accessed for this long is fetched again. */
         const val maximumAgeMillis: Long = 14L * 24 * 60 * 60 * 1000
