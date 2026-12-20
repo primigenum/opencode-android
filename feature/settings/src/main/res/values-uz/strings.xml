@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Ovozli kiritish</string>
     <string name="settings_sessions_dictation_server_header">Ovozli kiritish serveri</string>
     <string name="settings_sessions_dictation_server_hint">Tizimning nutqni tanish vositasidan foydalanish uchun bo‘sh qoldiring.</string>
+    <string name="settings_sessions_dictation_server_invalid">Yaroqli server URL ni kiriting yoki tizim tanigichidan foydalanish uchun bo‘sh qoldiring.</string>
     <string name="settings_sessions_transcript_header">Suhbat matni</string>
     <string name="settings_sessions_verbosity">Batafsillik</string>
     <string name="settings_sessions_verbosity_low">Past</string>

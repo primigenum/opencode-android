@@ -187,10 +187,15 @@
     <string name="composer_dictation_locale_unsupported">La dettatura non è ancora disponibile per la tua lingua.</string>
     <string name="composer_dictation_audio_unavailable">Impossibile avviare una sessione audio per la dettatura.</string>
     <string name="composer_dictation_recognizer_failed">Impossibile trascrivere la dettatura (errore %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">L\'URL del server di dettatura non è valido. Controllalo nelle impostazioni.</string>
+    <string name="composer_dictation_server_unreachable">Impossibile raggiungere il server di dettatura.</string>
+    <string name="composer_dictation_server_error">Il server di dettatura ha risposto con un errore (%1$d).</string>
+    <string name="composer_dictation_timeout">Il server di dettatura ha impiegato troppo tempo a rispondere.</string>
+    <string name="composer_dictation_capture_failed">Impossibile acquisire l\'audio per la dettatura.</string>
+    <string name="composer_dictation_no_speech">Nessun parlato rilevato</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Caricamento, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Impossibile ignorare la richiesta</string>
     <string name="composer_request_answer_failed">Impossibile inviare la risposta</string>

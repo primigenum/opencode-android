@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Диктуване</string>
     <string name="settings_sessions_dictation_server_header">Сървър за диктуване</string>
     <string name="settings_sessions_dictation_server_hint">Оставете празно, за да използвате системния разпознавател на реч.</string>
+    <string name="settings_sessions_dictation_server_invalid">Въведете валиден URL на сървъра или оставете полето празно, за да използвате системния разпознавател.</string>
     <string name="settings_sessions_transcript_header">Препис</string>
     <string name="settings_sessions_verbosity">Подробност</string>
     <string name="settings_sessions_verbosity_low">Ниска</string>

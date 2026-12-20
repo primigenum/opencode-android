@@ -856,8 +856,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             val dictationReady: Action get() = Dictation(DictationFeature.Action.Ready)
             fun dictationUpdated(transcript: String, recording: Int = 0): Action =
                 Dictation(DictationFeature.Action.Updated(transcript, recording))
-            fun dictationStopped(errorMessage: String?, recording: Int = 0): Action =
-                Dictation(DictationFeature.Action.Stopped(errorMessage, recording))
+            fun dictationStopped(
+                errorMessage: String?,
+                recording: Int = 0,
+                notice: DictationFeature.Notice? = null,
+            ): Action = Dictation(DictationFeature.Action.Stopped(errorMessage, recording, notice))
 
             fun permissionReplyTapped(id: String, reply: OpenCodePermissionReply, message: String? = null): Action =
                 RequestDock(RequestDockFeature.Action.PermissionReplyTapped(id, reply, message))
@@ -1038,6 +1041,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object AutocompleteCommandWait : CancelID
         data object Agents : CancelID
         data object WindowReset : CancelID
+        data object DictationNotice : CancelID
     }
 
     companion object {
@@ -1052,6 +1056,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         const val settledWindowCap = 120
         /** How long after a browsing reader returns to the end the window lets go of the rows above: after Jump to latest's glide, however far it went. */
         val windowResetDelay = 2.seconds
+        /** How long a quiet dictation notice (no speech) stays over the composer. */
+        val dictationNoticeDuration = 4.seconds
         /** What Try Again sends after a run error: V2 has no retry of its own. */
         const val tryAgainPrompt = "Continue"
 

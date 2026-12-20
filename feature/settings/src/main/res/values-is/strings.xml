@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Raddinnsláttur</string>
     <string name="settings_sessions_dictation_server_header">Raddinnsláttarþjónn</string>
     <string name="settings_sessions_dictation_server_hint">Skildu autt til að nota talgreiningu kerfisins.</string>
+    <string name="settings_sessions_dictation_server_invalid">Sláðu inn gilt URL netþjóns, eða skildu eftir autt til að nota kerfisskynjarann.</string>
     <string name="settings_sessions_transcript_header">Samtalsskrá</string>
     <string name="settings_sessions_verbosity">Ítarleiki</string>
     <string name="settings_sessions_verbosity_low">Lítill</string>

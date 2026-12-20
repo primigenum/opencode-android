@@ -69,6 +69,7 @@
     <string name="settings_sessions_dictation">Диктовка</string>
     <string name="settings_sessions_dictation_server_header">Сервер диктовки</string>
     <string name="settings_sessions_dictation_server_hint">Оставьте пустым, чтобы использовать системное распознавание речи.</string>
+    <string name="settings_sessions_dictation_server_invalid">Введите корректный URL сервера или оставьте поле пустым, чтобы использовать системный распознаватель.</string>
     <string name="settings_sessions_transcript_header">Переписка</string>
     <string name="settings_sessions_verbosity">Подробность</string>
     <string name="settings_sessions_verbosity_low">Низкая</string>

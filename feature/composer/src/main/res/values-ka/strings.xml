@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">თქვენს ენაზე კარნახი ჯერ მიუწვდომელია.</string>
     <string name="composer_dictation_audio_unavailable">კარნახისთვის აუდიოსესია ვერ დაიწყო.</string>
     <string name="composer_dictation_recognizer_failed">ნაკარნახევი ტექსტი ვერ ამოიცნო (შეცდომა %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">კარნახის სერვერის URL არასწორია. შეამოწმეთ პარამეტრებში.</string>
+    <string name="composer_dictation_server_unreachable">კარნახის სერვერთან დაკავშირება ვერ მოხერხდა.</string>
+    <string name="composer_dictation_server_error">კარნახის სერვერმა შეცდომით უპასუხა (%1$d).</string>
+    <string name="composer_dictation_timeout">კარნახის სერვერმა ძალიან გვიან უპასუხა.</string>
+    <string name="composer_dictation_capture_failed">კარნახისთვის აუდიოს ჩაწერა ვერ მოხერხდა.</string>
+    <string name="composer_dictation_no_speech">მეტყველება არ დაფიქსირდა</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">იტვირთება, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">მოთხოვნის დატოვება ვერ მოხერხდა</string>
     <string name="composer_request_answer_failed">პასუხი ვერ გაიგზავნა</string>

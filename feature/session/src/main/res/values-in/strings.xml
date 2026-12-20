@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Berjalan</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Tampilkan subagen, skrip, dan shell yang berjalan</string>
     <string name="session_background_work_collapsed_description">Diciutkan</string>

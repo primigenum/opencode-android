@@ -5,6 +5,8 @@ import ai.opencode.server.TransportSecurity
 import android.os.SystemClock
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.io.InterruptedIOException
+import java.net.SocketTimeoutException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Locale
@@ -12,6 +14,7 @@ import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPOutputStream
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -24,7 +27,6 @@ import kotlinx.serialization.json.Json
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
@@ -75,10 +77,12 @@ internal class ParlaSttClient(
     private val language: String = dictationLanguage(),
     private val httpClient: OkHttpClient = parlaHTTPClient,
 ) {
-    private val url: HttpUrl = (baseURL.trim().trimEnd('/') + "/api/stt")
-        .toHttpUrlOrNull()
-        ?.takeIf { it.isHttps || TransportSecurity.allowsInsecureHTTP(it.host) }
-        ?: throw DictationError.AudioFormatUnavailable()
+    private val url: HttpUrl = TransportSecurity.dictationBaseURL(baseURL)
+        ?.newBuilder()
+        ?.addPathSegment("api")
+        ?.addPathSegment("stt")
+        ?.build()
+        ?: throw DictationError.InvalidServerURL()
 
     /**
      * [wav]'s transcript, or null when the server heard no speech. [onCall] hands the request out
@@ -104,12 +108,13 @@ internal class ParlaSttClient(
             call.enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
                     if (!continuation.isActive) return
+                    val failure = transportFailure(e)
                     if (!call.isCanceled()) {
                         AppLog.voice.error(
-                            "dictation_upload status=0 ms=${SystemClock.elapsedRealtime() - started} kind=error error=${e.javaClass.simpleName}",
+                            "dictation_upload status=0 ms=${SystemClock.elapsedRealtime() - started} kind=error error=${failure.javaClass.simpleName}",
                         )
                     }
-                    continuation.resumeWithException(DictationError.AudioFormatUnavailable())
+                    continuation.resumeWithException(failure)
                 }
 
                 override fun onResponse(call: Call, response: Response) {
@@ -124,9 +129,11 @@ internal class ParlaSttClient(
                             )
                         },
                         onFailure = { error ->
-                            val code = (error as? DictationError.Recognizer)?.code
+                            val detail = (error as? DictationError.ServerError)?.code
+                                ?: (error as? DictationError.Recognizer)?.code
+                                ?: error.javaClass.simpleName
                             AppLog.voice.error(
-                                "dictation_upload status=$status ms=$elapsed kind=error error=${code ?: error.javaClass.simpleName}",
+                                "dictation_upload status=$status ms=$elapsed kind=error error=$detail",
                             )
                         },
                     )
@@ -140,18 +147,28 @@ internal class ParlaSttClient(
         response.use {
             when {
                 response.code == HTTP_NO_SPEECH -> null
-                !response.isSuccessful -> throw DictationError.Recognizer(response.code)
-                else -> sttJson.decodeFromString<SttResponse>(response.body.string()).text.trim().ifEmpty { null }
+                response.code == HTTP_GATEWAY_TIMEOUT -> throw DictationError.Timeout()
+                !response.isSuccessful -> throw DictationError.ServerError(response.code)
+                else -> {
+                    val body = response.body.string()
+                    if (body.isBlank()) throw DictationError.ServerError(response.code)
+                    sttJson.decodeFromString<SttResponse>(body).text.trim().ifEmpty { null }
+                }
             }
         }
-    } catch (_: IOException) {
-        throw DictationError.AudioFormatUnavailable()
+    } catch (error: IOException) {
+        throw transportFailure(error)
     } catch (_: SerializationException) {
-        throw DictationError.Recognizer(response.code)
+        throw DictationError.ServerError(response.code)
     }
+
+    private fun transportFailure(error: IOException): DictationError =
+        if (error is SocketTimeoutException || error is InterruptedIOException) DictationError.Timeout()
+        else DictationError.ServerUnreachable()
 
     private companion object {
         const val HTTP_NO_SPEECH = 422
+        const val HTTP_GATEWAY_TIMEOUT = 504
         val WAV_MEDIA_TYPE = "audio/wav".toMediaType()
     }
 }
@@ -174,7 +191,7 @@ internal class ParlaDictationModel private constructor(
     start = { input, format -> recording.start(input, format) },
     finish = { recording.finish() },
     cancel = { recording.cancel() },
-    finishTimeout = 60.seconds,
+    finishTimeout = PARLA_FINISH_TIMEOUT,
 ) {
     constructor(client: ParlaSttClient) : this(ParlaRecording(client))
 
@@ -207,14 +224,18 @@ internal class ParlaDictationModel private constructor(
         suspend fun finish() {
             val audio = finished.await()
             if (audio.isEmpty()) {
-                results.close()
+                results.close(DictationNoSpeech())
                 return
             }
             AppLog.voice.info("dictation_audio audio_ms=${audio.size / 32} bytes=${audio.size + WAV_HEADER_BYTES}")
             try {
                 val text = client.transcribe(encodePcm16MonoWav(audio)) { call -> upload = call }
-                if (text != null) results.send(DictationResult(text, isFinal = true))
-                results.close()
+                if (text != null) {
+                    results.send(DictationResult(text, isFinal = true))
+                    results.close()
+                } else {
+                    results.close(DictationNoSpeech())
+                }
             } catch (cancellation: CancellationException) {
                 results.close(cancellation)
                 throw cancellation
@@ -272,10 +293,19 @@ private data class SttResponse(val text: String)
 
 private val sttJson = Json { ignoreUnknownKeys = true }
 
-private val parlaHTTPClient: OkHttpClient by lazy {
+/** Parla's 10 s STT deadline plus 5 s of slack; finish waits for the same budget. */
+internal val PARLA_FINISH_TIMEOUT: Duration = 15.seconds
+
+private const val PARLA_TIMEOUT_MILLIS = 15_000L
+private const val PARLA_CONNECT_TIMEOUT_MILLIS = 5_000L
+
+internal val parlaHTTPClient: OkHttpClient by lazy {
     OkHttpClient.Builder()
-        .connectTimeout(5, TimeUnit.SECONDS)
-        .readTimeout(60, TimeUnit.SECONDS)
-        .callTimeout(60, TimeUnit.SECONDS)
+        .connectTimeout(PARLA_CONNECT_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)
+        .readTimeout(PARLA_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)
+        .callTimeout(PARLA_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)
+        // Dictation audio never follows a redirect to another host.
+        .followRedirects(false)
+        .followSslRedirects(false)
         .build()
 }

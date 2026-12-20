@@ -22,7 +22,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Recording, one press at a time. The mic goes live first, so its first words are never clipped;
@@ -292,6 +291,7 @@ class LiveDictation(
                 // Finalizing what was heard ends the stream, so the reducer leaves
                 // the dictating state with the words in the draft, unsent.
                 DictationCaptureEvent.Interrupted -> scope.launch { interrupt(recording) }
+                DictationCaptureEvent.Failed -> scope.launch { failCapture(recording) }
             }
         }
         current = recording
@@ -376,11 +376,20 @@ class LiveDictation(
         recording.delivered = true
         val error = when {
             recording.input.isDiscarded -> null
+            // No speech is a quiet notice, never a failure and never a lost locale.
+            failure is DictationNoSpeech -> failure.takeUnless { recording.hasWords }
             !recording.hasWords && recording.model?.isInstallFallback == true &&
                 (failure == null || failure is DictationError.Recognizer) -> DictationError.LocaleUnsupported()
             else -> failure
         }
-        if (error != null) recording.failed = true
+        // With words the stream closes cleanly, so the failure never reaches the reducer's
+        // onError; log it here. Wordless failures propagate and are logged there, once.
+        if (recording.hasWords && failure != null && !recording.input.isDiscarded) {
+            dictationErrorLog(failure)?.let { line ->
+                if (failure is DictationNoSpeech) AppLog.voice.notice(line) else AppLog.voice.error(line)
+            }
+        }
+        if (error != null && error !is DictationNoSpeech) recording.failed = true
         recording.output.close(error.takeUnless { recording.hasWords })
     }
 
@@ -388,6 +397,21 @@ class LiveDictation(
     private suspend fun interrupt(recording: Recording) {
         if (!recording.input.isDiscarded) recording.failed = true
         finishIfCurrent(recording)
+    }
+
+    /** The microphone's read loop failed: drop the recording as failed, keeping any words already heard. */
+    private suspend fun failCapture(recording: Recording) {
+        if (recording.input.isDiscarded || current !== recording) return
+        current = null
+        recording.failed = true
+        recording.stopCapture()
+        deliver(recording, DictationError.CaptureFailed())
+        recording.load?.cancel()
+        recording.load = null
+        recording.recognition?.cancel()
+        recording.results?.cancel()
+        recording.model?.cancel?.invoke()
+        release(recording)
     }
 
     /** Stops capture and finalizes: the last words arrive on the stream, which then closes. */
@@ -436,8 +460,9 @@ class LiveDictation(
         finishing[recording.press] = recording
         try {
             // Android's speech service can hang during install as well as during
-            // recognition. Both share one deadline starting at Stop.
-            val finished = withTimeoutOrNull(recording.model?.finishTimeout ?: FINISH_TIMEOUT) {
+            // recognition, and Parla's upload has its own budget. Both share one
+            // deadline starting at Stop, even before a model has loaded.
+            val finished = withTimeoutOrNull(recording.model?.finishTimeout ?: engine.finishTimeout()) {
                 recording.stopCapture()
                 // A model still loading gets everything heard so far.
                 recording.input.end()
@@ -447,7 +472,7 @@ class LiveDictation(
                 true
             }
             if (finished == null && !recording.isReleased) {
-                deliver(recording, DictationError.LocaleUnsupported())
+                deliver(recording, DictationError.Timeout())
                 recording.load?.cancel()
                 recording.load = null // Don't hand the timed-out load to another press.
                 recording.recognition?.cancel()
@@ -491,9 +516,5 @@ class LiveDictation(
         // The next press starts warm. A load this press took and never used goes
         // back at once, so a press now joins it rather than preparing a second model.
         if (recording.load != null) handBack(recording) else warmModel(install = false)
-    }
-
-    private companion object {
-        val FINISH_TIMEOUT = 10.seconds
     }
 }

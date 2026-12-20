@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">세션</string>
     <string name="system_share_pinned_header">고정됨</string>
     <string name="system_share_recents_header">최근</string>
-
-    <!-- Widget configuration -->
 </resources>

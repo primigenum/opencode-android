@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">በቋንቋዎ በድምፅ መጻፍ እስካሁን አይገኝም።</string>
     <string name="composer_dictation_audio_unavailable">በድምፅ ለመጻፍ የድምጽ ክፍለ ጊዜ መጀመር አልተቻለም።</string>
     <string name="composer_dictation_recognizer_failed">ድምፁን ወደ ጽሑፍ መቀየር አልተቻለም (ስህተት %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">የድምፅ መጻፍ አገልጋዩ URL ትክክል አይደለም። በቅንብሮች ውስጥ ያረጋግጡ።</string>
+    <string name="composer_dictation_server_unreachable">የድምፅ መጻፍ አገልጋዩ ላይ መድረስ አልተቻለም።</string>
+    <string name="composer_dictation_server_error">የድምፅ መጻፍ አገልጋዩ በስህተት (%1$d) መልሷል።</string>
+    <string name="composer_dictation_timeout">የድምፅ መጻፍ አገልጋዩ ምላሽ ለመስጠት በጣም ዘግይቷል።</string>
+    <string name="composer_dictation_capture_failed">ለድምፅ መጻፍ ድምጽ መቅዳት አልተቻለም።</string>
+    <string name="composer_dictation_no_speech">ንግግር አልተገኘም</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">በመስቀል ላይ፣ %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ጥያቄውን ማሰናበት አልተቻለም</string>
     <string name="composer_request_answer_failed">መልሱን መላክ አልተቻለም</string>

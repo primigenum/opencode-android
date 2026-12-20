@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">အသံဖြင့် စာရိုက်ခြင်း</string>
     <string name="settings_sessions_dictation_server_header">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာ</string>
     <string name="settings_sessions_dictation_server_hint">စနစ်၏ အသံအသိအမှတ်ပြုစနစ်ကို အသုံးပြုရန် ကွက်လပ်ထားပါ။</string>
+    <string name="settings_sessions_dictation_server_invalid">မှန်ကန်သော ဆာဗာ URL ရိုက်ထည့်ပါ၊ သို့မဟုတ် စနစ်၏ အသိအမှတ်ပြုစနစ်ကို သုံးရန် ကွက်လပ်ထားပါ။</string>
     <string name="settings_sessions_transcript_header">စကားပြောမှတ်တမ်း</string>
     <string name="settings_sessions_verbosity">အသေးစိတ်အဆင့်</string>
     <string name="settings_sessions_verbosity_low">နိမ့်</string>

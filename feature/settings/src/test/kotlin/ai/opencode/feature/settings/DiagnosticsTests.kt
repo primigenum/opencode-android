@@ -233,6 +233,23 @@ class DiagnosticsTests {
         assertFalse(text.contains("stt.example"))
     }
 
+    @Test fun voiceDictationErrorsStayInTheListingAndCopyWithoutLeakingTheServerURL() {
+        val shared = SettingsTestShared()
+        shared.set(SharedKeys.dictation, true)
+        shared.set(SharedKeys.dictationServerURL, "https://stt.example/private-path")
+        val noSpeechLine = "2026-12-03T10:15:30Z notice voice: dictation_error kind=no_speech"
+        val networkLine = "2026-12-03T10:15:31Z error voice: dictation_error kind=network"
+        val listed = diagnosticsLogLines(listOf(sendLine, streamLine, noSpeechLine, networkLine))
+        assertTrue(listed.contains(noSpeechLine))
+        assertTrue(listed.contains(networkLine))
+        val state = DiagnosticsPageState(loaded = true, appLog = listed, engine = shared.read { currentDictationEngine() })
+        val text = shared.read { state.copyText() }
+        assertTrue(text.contains(noSpeechLine))
+        assertTrue(text.contains(networkLine))
+        assertFalse("The diagnostics copy never carries the dictation server URL", text.contains("stt.example"))
+        assertFalse("The diagnostics copy never carries the dictation server path", text.contains("private-path"))
+    }
+
     @Test fun theCopiedTextCarriesTheAppVersion() {
         val state = DiagnosticsPageState(loaded = true, appLog = listOf(sendLine), engine = DictationEngine.system)
         val version = AppVersion.current.displayLabel

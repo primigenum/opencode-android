@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">तपाईंको भाषामा बोलेर लेख्ने सुविधा अझै उपलब्ध छैन।</string>
     <string name="composer_dictation_audio_unavailable">बोलेर लेख्न अडियो सत्र सुरु गर्न सकिएन।</string>
     <string name="composer_dictation_recognizer_failed">बोलेको कुरा लेख्न सकिएन (त्रुटि %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">बोलेर लेख्ने सर्भरको URL मान्य छैन। यसलाई सेटिङहरूमा जाँच्नुहोस्।</string>
+    <string name="composer_dictation_server_unreachable">बोलेर लेख्ने सर्भरमा जडान हुन सकेन।</string>
+    <string name="composer_dictation_server_error">बोलेर लेख्ने सर्भरले त्रुटि (%1$d) सहित जवाफ दियो।</string>
+    <string name="composer_dictation_timeout">बोलेर लेख्ने सर्भरले जवाफ दिन धेरै समय लियो।</string>
+    <string name="composer_dictation_capture_failed">बोलेर लेख्नका लागि अडियो रेकर्ड गर्न सकिएन।</string>
+    <string name="composer_dictation_no_speech">कुनै बोली पहिचान भएन</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">अपलोड गर्दै, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">अनुरोध खारेज गर्न सकिएन</string>
     <string name="composer_request_answer_failed">उत्तर पठाउन सकिएन</string>

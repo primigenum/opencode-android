@@ -205,6 +205,4 @@
     <string name="system_share_sessions_title">Sessioni</string>
     <string name="system_share_pinned_header">Fissate</string>
     <string name="system_share_recents_header">Recenti</string>
-
-    <!-- Widget configuration -->
 </resources>

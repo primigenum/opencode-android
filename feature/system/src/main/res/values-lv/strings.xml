@@ -205,6 +205,4 @@
     <string name="system_share_sessions_title">Sesijas</string>
     <string name="system_share_pinned_header">Piespraustās</string>
     <string name="system_share_recents_header">Nesen lietotie</string>
-
-    <!-- Widget configuration -->
 </resources>

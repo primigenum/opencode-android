@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Диктирањето сè уште не е достапно на твојот јазик.</string>
     <string name="composer_dictation_audio_unavailable">Диктирањето не можеше да започне аудио сесија.</string>
     <string name="composer_dictation_recognizer_failed">Не успеа претворањето на диктатот во текст (грешка %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL-адресата на серверот за диктирање не е важечка. Проверете ја во Поставки.</string>
+    <string name="composer_dictation_server_unreachable">Не успеа поврзувањето со серверот за диктирање.</string>
+    <string name="composer_dictation_server_error">Серверот за диктирање врати грешка (%1$d).</string>
+    <string name="composer_dictation_timeout">Серверот за диктирање не одговори навреме.</string>
+    <string name="composer_dictation_capture_failed">Не успеа снимањето на аудио за диктирање.</string>
+    <string name="composer_dictation_no_speech">Не е откриен говор</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Се поставува, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Не успеа отфрлањето на барањето</string>
     <string name="composer_request_answer_failed">Не успеа испраќањето на одговорот</string>

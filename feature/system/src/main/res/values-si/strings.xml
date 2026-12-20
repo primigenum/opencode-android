@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">සැසි</string>
     <string name="system_share_pinned_header">ඉහළ රඳවා ඇති</string>
     <string name="system_share_recents_header">මෑත</string>
-
-    <!-- Widget configuration -->
 </resources>

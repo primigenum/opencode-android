@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">음성 입력</string>
     <string name="settings_sessions_dictation_server_header">음성 입력 서버</string>
     <string name="settings_sessions_dictation_server_hint">시스템 음성 인식기를 사용하려면 비워 두세요.</string>
+    <string name="settings_sessions_dictation_server_invalid">올바른 서버 URL을 입력하거나, 비워 두면 시스템 인식기를 사용해요.</string>
     <string name="settings_sessions_transcript_header">대화 기록</string>
     <string name="settings_sessions_verbosity">상세 수준</string>
     <string name="settings_sessions_verbosity_low">낮음</string>

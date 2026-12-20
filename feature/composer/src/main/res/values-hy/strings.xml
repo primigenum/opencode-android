@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Ձեր լեզվով թելադրումը դեռ հասանելի չէ։</string>
     <string name="composer_dictation_audio_unavailable">Չհաջողվեց սկսել թելադրման ձայնային նիստը։</string>
     <string name="composer_dictation_recognizer_failed">Չհաջողվեց թելադրումը տեքստի վերածել (սխալ՝ %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Թելադրման սերվերի URL-ը վավեր չէ։ Ստուգեք այն կարգավորումներում։</string>
+    <string name="composer_dictation_server_unreachable">Չհաջողվեց կապվել թելադրման սերվերին։</string>
+    <string name="composer_dictation_server_error">Թելադրման սերվերը սխալով պատասխանեց (%1$d)։</string>
+    <string name="composer_dictation_timeout">Թելադրման սերվերի պատասխանը չափազանց երկար սպասեցրեց։</string>
+    <string name="composer_dictation_capture_failed">Չհաջողվեց ձայնագրել ձայնը թելադրման համար։</string>
+    <string name="composer_dictation_no_speech">Խոսք չի հայտնաբերվել</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Վերբեռնվում է, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Չհաջողվեց փակել հարցումը</string>
     <string name="composer_request_answer_failed">Չհաջողվեց ուղարկել պատասխանը</string>

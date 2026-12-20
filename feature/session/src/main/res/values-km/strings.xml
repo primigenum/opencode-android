@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">កំពុងដំណើរការ</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">បង្ហាញភ្នាក់ងាររង ស្គ្រីប និងសែលដែលកំពុងដំណើរការ</string>
     <string name="session_background_work_collapsed_description">បានបង្រួម</string>

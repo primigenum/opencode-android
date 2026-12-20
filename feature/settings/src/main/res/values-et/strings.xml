@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Dikteerimine</string>
     <string name="settings_sessions_dictation_server_header">Dikteerimisserver</string>
     <string name="settings_sessions_dictation_server_hint">Jäta tühjaks, et kasutada süsteemi kõnetuvastajat.</string>
+    <string name="settings_sessions_dictation_server_invalid">Sisesta kehtiv serveri URL või jäta see tühjaks, et kasutada süsteemi tuvastajat.</string>
     <string name="settings_sessions_transcript_header">Vestluse tekst</string>
     <string name="settings_sessions_verbosity">Detailsus</string>
     <string name="settings_sessions_verbosity_low">Madal</string>

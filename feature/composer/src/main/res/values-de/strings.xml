@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Die Diktierfunktion ist für deine Sprache noch nicht verfügbar.</string>
     <string name="composer_dictation_audio_unavailable">Die Diktierfunktion konnte keine Audiositzung starten.</string>
     <string name="composer_dictation_recognizer_failed">Diktat konnte nicht transkribiert werden (Fehler %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Die URL des Diktat-Servers ist ungültig. Prüfe sie in den Einstellungen.</string>
+    <string name="composer_dictation_server_unreachable">Der Diktat-Server ist nicht erreichbar.</string>
+    <string name="composer_dictation_server_error">Der Diktat-Server hat einen Fehler (%1$d) gemeldet.</string>
+    <string name="composer_dictation_timeout">Die Antwort des Diktat-Servers hat zu lange gedauert.</string>
+    <string name="composer_dictation_capture_failed">Audio für das Diktieren konnte nicht aufgenommen werden.</string>
+    <string name="composer_dictation_no_speech">Keine Sprache erkannt</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Wird hochgeladen, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Anfrage konnte nicht verworfen werden</string>
     <string name="composer_request_answer_failed">Antwort konnte nicht gesendet werden</string>

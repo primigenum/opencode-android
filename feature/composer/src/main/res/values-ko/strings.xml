@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">사용 중인 언어는 아직 음성 입력을 지원하지 않아요.</string>
     <string name="composer_dictation_audio_unavailable">음성 입력을 위한 오디오 세션을 시작할 수 없어요.</string>
     <string name="composer_dictation_recognizer_failed">음성을 텍스트로 변환할 수 없어요 (오류 %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">음성 입력 서버 URL이 올바르지 않아요. 설정에서 확인해 주세요.</string>
+    <string name="composer_dictation_server_unreachable">음성 입력 서버에 연결할 수 없어요.</string>
+    <string name="composer_dictation_server_error">음성 입력 서버가 오류로 응답했어요 (%1$d).</string>
+    <string name="composer_dictation_timeout">음성 입력 서버 응답이 너무 오래 걸려요.</string>
+    <string name="composer_dictation_capture_failed">음성 입력용 오디오를 캡처할 수 없어요.</string>
+    <string name="composer_dictation_no_speech">음성이 감지되지 않았어요</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">업로드 중, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">요청을 닫을 수 없어요</string>
     <string name="composer_request_answer_failed">답변을 보낼 수 없어요</string>

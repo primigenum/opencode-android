@@ -68,6 +68,7 @@
     <string name="settings_sessions_dictation">Dictée</string>
     <string name="settings_sessions_dictation_server_header">Serveur de dictée</string>
     <string name="settings_sessions_dictation_server_hint">Laissez vide pour utiliser le moteur de reconnaissance vocale du système.</string>
+    <string name="settings_sessions_dictation_server_invalid">Entrez une URL de serveur valide, ou laissez vide pour utiliser la reconnaissance vocale du système.</string>
     <string name="settings_sessions_transcript_header">Transcription</string>
     <string name="settings_sessions_verbosity">Niveau de détail</string>
     <string name="settings_sessions_verbosity_low">Faible</string>

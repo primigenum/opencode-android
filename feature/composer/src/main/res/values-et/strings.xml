@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Dikteerimine pole sinu keeles veel saadaval.</string>
     <string name="composer_dictation_audio_unavailable">Dikteerimise heliseansi käivitamine ebaõnnestus.</string>
     <string name="composer_dictation_recognizer_failed">Dikteeritud teksti tuvastamine ebaõnnestus (viga %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Dikteerimisserveri URL ei ole kehtiv. Kontrolli seda seadetes.</string>
+    <string name="composer_dictation_server_unreachable">Dikteerimisserver pole kättesaadav.</string>
+    <string name="composer_dictation_server_error">Dikteerimisserver vastas veaga (%1$d).</string>
+    <string name="composer_dictation_timeout">Dikteerimisserveril kulus vastamiseks liiga kaua aega.</string>
+    <string name="composer_dictation_capture_failed">Heli ei õnnestunud dikteerimiseks salvestada.</string>
+    <string name="composer_dictation_no_speech">Kõnet ei tuvastatud</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Üleslaadimine, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Taotlusest loobumine ebaõnnestus</string>
     <string name="composer_request_answer_failed">Vastuse saatmine ebaõnnestus</string>

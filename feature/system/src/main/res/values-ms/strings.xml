@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">Sesi</string>
     <string name="system_share_pinned_header">Disematkan</string>
     <string name="system_share_recents_header">Terkini</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Υπαγόρευση</string>
     <string name="settings_sessions_dictation_server_header">Διακομιστής υπαγόρευσης</string>
     <string name="settings_sessions_dictation_server_hint">Αφήστε το κενό για να χρησιμοποιηθεί ο αναγνωριστής ομιλίας του συστήματος.</string>
+    <string name="settings_sessions_dictation_server_invalid">Εισαγάγετε έγκυρο URL διακομιστή ή αφήστε το κενό για χρήση του αναγνωριστή συστήματος.</string>
     <string name="settings_sessions_transcript_header">Καταγραφή συνομιλίας</string>
     <string name="settings_sessions_verbosity">Επίπεδο λεπτομέρειας</string>
     <string name="settings_sessions_verbosity_low">Χαμηλό</string>

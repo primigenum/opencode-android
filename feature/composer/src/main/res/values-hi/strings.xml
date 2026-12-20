@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">आपकी भाषा में डिक्टेशन अभी उपलब्ध नहीं है।</string>
     <string name="composer_dictation_audio_unavailable">डिक्टेशन के लिए ऑडियो सेशन शुरू नहीं हो सका।</string>
     <string name="composer_dictation_recognizer_failed">डिक्टेशन को टेक्स्ट में नहीं बदला जा सका (त्रुटि %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">डिक्टेशन सर्वर का URL मान्य नहीं है। इसे सेटिंग्स में जाँचें।</string>
+    <string name="composer_dictation_server_unreachable">डिक्टेशन सर्वर से संपर्क नहीं हो सका।</string>
+    <string name="composer_dictation_server_error">डिक्टेशन सर्वर ने त्रुटि (%1$d) के साथ जवाब दिया।</string>
+    <string name="composer_dictation_timeout">डिक्टेशन सर्वर ने जवाब देने में बहुत समय लिया।</string>
+    <string name="composer_dictation_capture_failed">डिक्टेशन के लिए ऑडियो कैप्चर नहीं हो सका।</string>
+    <string name="composer_dictation_no_speech">कोई बोली नहीं मिली</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">अपलोड हो रहा है, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">अनुरोध नहीं हटाया जा सका</string>
     <string name="composer_request_answer_failed">उत्तर नहीं भेजा जा सका</string>

@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">သင့်ဘာသာစကားအတွက် အသံဖြင့် စာရိုက်ခြင်း မရရှိသေးပါ။</string>
     <string name="composer_dictation_audio_unavailable">အသံဖြင့် စာရိုက်ရန် အသံဖမ်းခြင်းကို မစတင်နိုင်ပါ။</string>
     <string name="composer_dictation_recognizer_failed">အသံကို စာသားအဖြစ် မပြောင်းနိုင်ပါ (အမှား %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာ URL မမှန်ကန်ပါ။ ဆက်တင်များတွင် စစ်ဆေးပါ။</string>
+    <string name="composer_dictation_server_unreachable">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာကို မချိတ်ဆက်နိုင်ပါ။</string>
+    <string name="composer_dictation_server_error">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာက အမှား (%1$d) ဖြင့် တုံ့ပြန်ခဲ့သည်။</string>
+    <string name="composer_dictation_timeout">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာ တုံ့ပြန်ရန် ကြာလွန်းသည်။</string>
+    <string name="composer_dictation_capture_failed">အသံဖြင့် စာရိုက်ရန် အသံကို မဖမ်းယူနိုင်ပါ။</string>
+    <string name="composer_dictation_no_speech">စကားပြောသံ မတွေ့ပါ</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">အပ်လုဒ်လုပ်နေသည်၊ %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">တောင်းဆိုမှုကို မပယ်နိုင်ပါ</string>
     <string name="composer_request_answer_failed">အဖြေ မပို့နိုင်ပါ</string>

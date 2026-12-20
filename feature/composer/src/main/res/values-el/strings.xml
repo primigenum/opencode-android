@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Η υπαγόρευση δεν είναι ακόμη διαθέσιμη στη γλώσσα σας.</string>
     <string name="composer_dictation_audio_unavailable">Η υπαγόρευση δεν μπόρεσε να ξεκινήσει συνεδρία ήχου.</string>
     <string name="composer_dictation_recognizer_failed">Αδυναμία μεταγραφής υπαγόρευσης (σφάλμα %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Η διεύθυνση URL του διακομιστή υπαγόρευσης δεν είναι έγκυρη. Ελέγξτε την στις Ρυθμίσεις.</string>
+    <string name="composer_dictation_server_unreachable">Αδυναμία σύνδεσης με τον διακομιστή υπαγόρευσης.</string>
+    <string name="composer_dictation_server_error">Ο διακομιστής υπαγόρευσης απάντησε με σφάλμα (%1$d).</string>
+    <string name="composer_dictation_timeout">Ο διακομιστής υπαγόρευσης άργησε πολύ να απαντήσει.</string>
+    <string name="composer_dictation_capture_failed">Αδυναμία καταγραφής ήχου για υπαγόρευση.</string>
+    <string name="composer_dictation_no_speech">Δεν εντοπίστηκε ομιλία</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Μεταφόρτωση, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Αδυναμία παράβλεψης αιτήματος</string>
     <string name="composer_request_answer_failed">Αδυναμία αποστολής απάντησης</string>

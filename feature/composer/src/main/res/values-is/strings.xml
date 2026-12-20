@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Talinnsláttur er ekki enn í boði á þínu tungumáli.</string>
     <string name="composer_dictation_audio_unavailable">Ekki tókst að hefja hljóðupptöku fyrir talinnslátt.</string>
     <string name="composer_dictation_recognizer_failed">Ekki tókst að breyta tali í texta (villa %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL raddinnsláttarþjónsins er ekki gilt. Athugaðu það í Stillingum.</string>
+    <string name="composer_dictation_server_unreachable">Ekki náðist samband við raddinnsláttarþjóninn.</string>
+    <string name="composer_dictation_server_error">Raddinnsláttarþjónninn svaraði með villu (%1$d).</string>
+    <string name="composer_dictation_timeout">Raddinnsláttarþjónninn tók of langan tíma að svara.</string>
+    <string name="composer_dictation_capture_failed">Ekki tókst að taka upp hljóð fyrir raddinnslátt.</string>
+    <string name="composer_dictation_no_speech">Ekkert tal greindist</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Hleður upp, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Ekki tókst að loka beiðni</string>
     <string name="composer_request_answer_failed">Ekki tókst að senda svar</string>

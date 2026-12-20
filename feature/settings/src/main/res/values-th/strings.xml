@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">การพิมพ์ด้วยเสียง</string>
     <string name="settings_sessions_dictation_server_header">เซิร์ฟเวอร์การพิมพ์ด้วยเสียง</string>
     <string name="settings_sessions_dictation_server_hint">เว้นว่างไว้เพื่อใช้ตัวรู้จำเสียงของระบบ</string>
+    <string name="settings_sessions_dictation_server_invalid">ป้อน URL เซิร์ฟเวอร์ที่ถูกต้อง หรือเว้นว่างไว้เพื่อใช้ตัวรู้จำของระบบ</string>
     <string name="settings_sessions_transcript_header">บันทึกการสนทนา</string>
     <string name="settings_sessions_verbosity">ระดับรายละเอียด</string>
     <string name="settings_sessions_verbosity_low">ต่ำ</string>

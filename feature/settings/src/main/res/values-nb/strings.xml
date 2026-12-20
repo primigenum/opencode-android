@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Diktering</string>
     <string name="settings_sessions_dictation_server_header">Dikteringsserver</string>
     <string name="settings_sessions_dictation_server_hint">La det stå tomt for å bruke systemets talegjenkjenner.</string>
+    <string name="settings_sessions_dictation_server_invalid">Skriv inn en gyldig server-URL, eller la feltet stå tomt for å bruke systemets gjenkjenner.</string>
     <string name="settings_sessions_transcript_header">Samtalelogg</string>
     <string name="settings_sessions_verbosity">Detaljnivå</string>
     <string name="settings_sessions_verbosity_low">Lavt</string>

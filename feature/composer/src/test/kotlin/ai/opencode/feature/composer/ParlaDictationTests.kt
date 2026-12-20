@@ -11,8 +11,11 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
+import kotlin.time.Duration.Companion.seconds
+import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -129,7 +132,7 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun parlaModelTreats422NoSpeechAsSilence() = runBlocking {
+    fun parlaModelClosesWithNoSpeechOn422() = runBlocking {
         val server = MockWebServer()
         server.enqueue(MockResponse().setResponseCode(422).setBody("""{"error":{"code":"NO_SPEECH"}}"""))
         server.start()
@@ -144,12 +147,60 @@ class ParlaDictationTests {
             model.finish()
 
             val end = stream.receiveCatching()
-            assertTrue(end.isClosed)
-            assertNull(end.exceptionOrNull())
+            assertTrue(end.exceptionOrNull() is DictationNoSpeech)
             assertEquals(1, server.requestCount)
         } finally {
             server.close()
         }
+    }
+
+    @Test
+    fun parlaModelClosesWithNoSpeechOnEmptyTextBlankTextAndEmptyCapture() = runBlocking {
+        for (body in listOf("""{"text":""}""", """{"text":"   "}""")) {
+            val server = MockWebServer()
+            server.enqueue(MockResponse().setHeader("Content-Type", "application/json").setBody(body))
+            server.start()
+            try {
+                val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+                val client = ParlaSttClient(baseURL = server.url("/").toString(), language = "auto")
+                val model = ParlaDictationModel(client)
+                val input = DictationInput()
+                val stream = model.start(input, format)
+                input.append(DictationBuffer(ShortArray(1_600), format))
+                input.end()
+                model.finish()
+                assertTrue(body, stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
+            } finally {
+                server.close()
+            }
+        }
+
+        val server = MockWebServer()
+        server.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = server.url("/").toString(), language = "auto")
+            val model = ParlaDictationModel(client)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.end()
+            model.finish()
+            assertTrue(stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
+            assertEquals("empty capture never uploads", 0, server.requestCount)
+        } finally {
+            server.close()
+        }
+    }
+
+    @Test
+    fun parlaClientUsesTheDictationBudget() {
+        assertEquals(PARLA_FINISH_TIMEOUT, ParlaDictationModel(ParlaSttClient(baseURL = "https://fedora.tail53af1a.ts.net/parla")).finishTimeout)
+        assertEquals(15.seconds, PARLA_FINISH_TIMEOUT)
+        assertEquals(15_000, parlaHTTPClient.readTimeoutMillis)
+        assertEquals(15_000, parlaHTTPClient.callTimeoutMillis)
+        assertEquals(5_000, parlaHTTPClient.connectTimeoutMillis)
+        assertTrue(!parlaHTTPClient.followRedirects)
+        assertTrue(!parlaHTTPClient.followSslRedirects)
     }
 
     @Test
@@ -174,14 +225,120 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun parlaClientRejectsCleartextHTTPToAPublicHost() {
-        try {
-            ParlaSttClient(baseURL = "http://example.com/parla")
-            fail("A public host over cleartext must be refused")
-        } catch (_: DictationError.AudioFormatUnavailable) {
+    fun parlaClientRejectsInvalidServerURLs() {
+        val invalid = listOf(
+            "",
+            "   ",
+            "not a url",
+            "ftp://100.64.0.1:8096",
+            "http://example.com/parla",
+            "http://user:pass@100.64.0.1:8096",
+            "http://100.64.0.1:8096?token=1",
+            "http://100.64.0.1:8096/#section",
+            "http://100.64.0.1:99999",
+        )
+        for (url in invalid) {
+            try {
+                ParlaSttClient(baseURL = url)
+                fail("Expected InvalidServerURL for $url")
+            } catch (_: DictationError.InvalidServerURL) {
+            }
         }
         ParlaSttClient(baseURL = "http://100.64.0.1:8096")
         ParlaSttClient(baseURL = "https://fedora.tail53af1a.ts.net/parla")
+        ParlaSttClient(baseURL = "  http://100.64.0.1:8096/  ")
+    }
+
+    @Test
+    fun parlaClientDoesNotFollowRedirectsToAnotherServer() = runBlocking {
+        val second = MockWebServer()
+        second.start()
+        val first = MockWebServer()
+        first.enqueue(
+            MockResponse().setResponseCode(302).setHeader("Location", second.url("/api/stt").toString()),
+        )
+        first.start()
+        try {
+            val client = ParlaSttClient(baseURL = first.url("/").toString(), language = "auto")
+            val failure = failureOf { client.transcribe(encodePcm16MonoWav(ByteArray(256))) }
+            assertTrue(failure is DictationError.ServerError)
+            assertEquals(302, (failure as DictationError.ServerError).code)
+            assertEquals(1, first.requestCount)
+            assertEquals("redirect target must stay untouched", 0, second.requestCount)
+        } finally {
+            first.close()
+            second.close()
+        }
+    }
+
+    @Test
+    fun parlaClientMapsNetworkAndTimeoutFailures() = runBlocking {
+        val closed = MockWebServer()
+        closed.start()
+        val url = closed.url("/").toString()
+        closed.shutdown()
+        val unreachable = failureOf { ParlaSttClient(baseURL = url, language = "auto").transcribe(encodePcm16MonoWav(ByteArray(256))) }
+        assertTrue("connection refused is network: $unreachable", unreachable is DictationError.ServerUnreachable)
+
+        val slow = MockWebServer()
+        slow.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+        slow.start()
+        try {
+            val shortClient = OkHttpClient.Builder()
+                .connectTimeout(50, TimeUnit.MILLISECONDS)
+                .readTimeout(50, TimeUnit.MILLISECONDS)
+                .callTimeout(200, TimeUnit.MILLISECONDS)
+                .build()
+            val client = ParlaSttClient(baseURL = slow.url("/").toString(), language = "auto", httpClient = shortClient)
+            val timedOut = failureOf { client.transcribe(encodePcm16MonoWav(ByteArray(256))) }
+            assertTrue("timeout maps to Timeout: $timedOut", timedOut is DictationError.Timeout)
+        } finally {
+            slow.close()
+        }
+
+        val body = MockWebServer()
+        body.enqueue(
+            MockResponse().setHeader("Content-Type", "application/json").setBody("""{"text":"hola"}""")
+                .setBodyDelay(300, TimeUnit.MILLISECONDS),
+        )
+        body.start()
+        try {
+            val shortClient = OkHttpClient.Builder()
+                .readTimeout(50, TimeUnit.MILLISECONDS)
+                .callTimeout(2_000, TimeUnit.MILLISECONDS)
+                .build()
+            val client = ParlaSttClient(baseURL = body.url("/").toString(), language = "auto", httpClient = shortClient)
+            val timedOut = failureOf { client.transcribe(encodePcm16MonoWav(ByteArray(256))) }
+            assertTrue("body read timeout maps to Timeout: $timedOut", timedOut is DictationError.Timeout)
+        } finally {
+            body.close()
+        }
+    }
+
+    @Test
+    fun parlaClientMapsHTTPAndBodyFailures() = runBlocking {
+        data class Case(val response: MockResponse, val check: (Throwable?) -> Unit)
+        val server = MockWebServer()
+        val cases = listOf(
+            Case(MockResponse().setResponseCode(500).setBody("{}")) { assertTrue(it is DictationError.ServerError && it.code == 500) },
+            Case(MockResponse().setResponseCode(504).setBody("{}")) { assertTrue(it is DictationError.Timeout) },
+            Case(MockResponse().setResponseCode(200).setBody("")) { assertTrue(it is DictationError.ServerError && it.code == 200) },
+            Case(MockResponse().setResponseCode(200).setBody("not json")) { assertTrue(it is DictationError.ServerError && it.code == 200) },
+            Case(MockResponse().setResponseCode(200).setBody("{}")) { assertTrue(it is DictationError.ServerError && it.code == 200) },
+            Case(MockResponse().setResponseCode(200).setBody("""{"engine":"x"}""")) { assertTrue(it is DictationError.ServerError && it.code == 200) },
+            Case(MockResponse().setResponseCode(200).setBody("""{"text":42}""")) { assertTrue(it is DictationError.ServerError && it.code == 200) },
+        )
+        cases.forEach { server.enqueue(it.response) }
+        server.start()
+        try {
+            val client = ParlaSttClient(baseURL = server.url("/").toString(), language = "auto")
+            for (case in cases) {
+                val failure = failureOf { client.transcribe(encodePcm16MonoWav(ByteArray(256))) }
+                case.check(failure)
+            }
+        } finally {
+            server.close()
+        }
     }
 
     @Test
@@ -208,6 +365,13 @@ class ParlaDictationTests {
         while (synchronized(started) { started.isEmpty() } && attempts++ < 500) delay(2)
         assertEquals(listOf(2), synchronized(started) { started.toList() })
         dictation.cancel(press)
+    }
+
+    private suspend fun failureOf(block: suspend () -> Unit): Throwable? = try {
+        block()
+        null
+    } catch (error: Throwable) {
+        error
     }
 
     private fun pcm(samples: Int, sample: (Int) -> Short): ByteArray {

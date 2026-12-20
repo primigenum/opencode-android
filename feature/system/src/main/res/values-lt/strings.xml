@@ -218,6 +218,4 @@
     <string name="system_share_sessions_title">Sesijos</string>
     <string name="system_share_pinned_header">Prisegti</string>
     <string name="system_share_recents_header">Naujausi</string>
-
-    <!-- Widget configuration -->
 </resources>

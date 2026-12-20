@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">听写</string>
     <string name="settings_sessions_dictation_server_header">听写服务器</string>
     <string name="settings_sessions_dictation_server_hint">留空则使用系统语音识别器。</string>
+    <string name="settings_sessions_dictation_server_invalid">请输入有效的服务器 URL，或留空以使用系统识别器。</string>
     <string name="settings_sessions_transcript_header">对话记录</string>
     <string name="settings_sessions_verbosity">详细程度</string>
     <string name="settings_sessions_verbosity_low">低</string>

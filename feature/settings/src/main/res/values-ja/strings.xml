@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">音声入力</string>
     <string name="settings_sessions_dictation_server_header">音声入力サーバー</string>
     <string name="settings_sessions_dictation_server_hint">空欄のままにすると、システムの音声認識エンジンが使われます。</string>
+    <string name="settings_sessions_dictation_server_invalid">有効なサーバー URL を入力するか、空欄のままにするとシステムの音声認識エンジンが使われます。</string>
     <string name="settings_sessions_transcript_header">会話履歴</string>
     <string name="settings_sessions_verbosity">詳細度</string>
     <string name="settings_sessions_verbosity_low">低</string>

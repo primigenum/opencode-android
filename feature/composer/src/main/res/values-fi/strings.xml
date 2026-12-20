@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Sanelu ei ole vielä käytettävissä kielelläsi.</string>
     <string name="composer_dictation_audio_unavailable">Sanelun ääni-istunnon aloitus epäonnistui.</string>
     <string name="composer_dictation_recognizer_failed">Sanelun muuttaminen tekstiksi epäonnistui (virhe %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Sanelupalvelimen URL ei ole kelvollinen. Tarkista se asetuksista.</string>
+    <string name="composer_dictation_server_unreachable">Sanelupalvelimeen ei saatu yhteyttä.</string>
+    <string name="composer_dictation_server_error">Sanelupalvelin palautti virheen (%1$d).</string>
+    <string name="composer_dictation_timeout">Sanelupalvelimen vastaus kesti liian kauan.</string>
+    <string name="composer_dictation_capture_failed">Sanelua varten ei saatu tallennettua ääntä.</string>
+    <string name="composer_dictation_no_speech">Puhetta ei havaittu</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Lähetetään, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Pyynnön hylkääminen epäonnistui</string>
     <string name="composer_request_answer_failed">Vastauksen lähetys epäonnistui</string>

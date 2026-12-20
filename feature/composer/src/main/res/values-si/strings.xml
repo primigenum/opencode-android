@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">ඔබේ භාෂාව සඳහා හඬින් ලිවීම තවම ලබාගත නොහැකියි.</string>
     <string name="composer_dictation_audio_unavailable">හඬින් ලිවීම සඳහා ශ්රව්ය සැසියක් ආරම්භ කිරීමට නොහැකි විය.</string>
     <string name="composer_dictation_recognizer_failed">කී දේ පෙළට හැරවීමට නොහැකි විය (දෝෂය %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">හඬින් ලිවීමේ සේවාදායකයේ URL එක වලංගු නොවේ. එය සැකසීම් තුළ පරීක්ෂා කරන්න.</string>
+    <string name="composer_dictation_server_unreachable">හඬින් ලිවීමේ සේවාදායකය වෙත සම්බන්ධ වීමට නොහැකි විය.</string>
+    <string name="composer_dictation_server_error">හඬින් ලිවීමේ සේවාදායකය දෝෂයකින් (%1$d) ප්‍රතිචාර දැක්වීය.</string>
+    <string name="composer_dictation_timeout">හඬින් ලිවීමේ සේවාදායකය ප්‍රතිචාර දැක්වීමට වැඩි කාලයක් ගත්තා.</string>
+    <string name="composer_dictation_capture_failed">හඬින් ලිවීම සඳහා ශ්‍රව්‍ය ග්‍රහණය කිරීමට නොහැකි විය.</string>
+    <string name="composer_dictation_no_speech">කථනයක් හඳුනාගත්තේ නැත</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">උඩුගත කරමින්, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ඉල්ලීම අස් කිරීමට නොහැකි විය</string>
     <string name="composer_request_answer_failed">පිළිතුර යැවීමට නොහැකි විය</string>

@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">聽寫尚不支援你的語言。</string>
     <string name="composer_dictation_audio_unavailable">聽寫無法啟動音訊工作階段。</string>
     <string name="composer_dictation_recognizer_failed">無法將聽寫轉為文字（錯誤 %1$d）</string>
+    <string name="composer_dictation_invalid_server_url">聽寫伺服器 URL 無效。請在設定中檢查。</string>
+    <string name="composer_dictation_server_unreachable">無法連線到聽寫伺服器。</string>
+    <string name="composer_dictation_server_error">聽寫伺服器回應了錯誤（%1$d）。</string>
+    <string name="composer_dictation_timeout">聽寫伺服器回應時間過長。</string>
+    <string name="composer_dictation_capture_failed">無法擷取聽寫音訊。</string>
+    <string name="composer_dictation_no_speech">未偵測到語音</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">正在上傳，%1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">無法忽略要求</string>
     <string name="composer_request_answer_failed">無法傳送答案</string>

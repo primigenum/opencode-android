@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Ses bilen ýazmak</string>
     <string name="settings_sessions_dictation_server_header">Ses bilen ýazmak serweri</string>
     <string name="settings_sessions_dictation_server_hint">Ulgamyň ses tanasyny ulanmak üçin boş goýuň.</string>
+    <string name="settings_sessions_dictation_server_invalid">Dogry serwer URL-sini giriziň ýa-da ulgam tanadyjysyny ulanmak üçin boş galdyryň.</string>
     <string name="settings_sessions_transcript_header">Ýazgy</string>
     <string name="settings_sessions_verbosity">Jikme-jiklik derejesi</string>
     <string name="settings_sessions_verbosity_low">Pes</string>

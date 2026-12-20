@@ -10,6 +10,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.TransportSecurity
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.AgentDisplayName
 import androidx.compose.foundation.layout.Arrangement
@@ -83,6 +84,8 @@ fun SessionsSettingsView(store: SettingsStore) {
             )
         }
         if (dictation) {
+            val serverURLIsInvalid = dictationServerURL.trim().isNotEmpty() &&
+                TransportSecurity.dictationBaseURL(dictationServerURL) == null
             settingsSection(
                 key = "dictation-server",
                 header = dictationServerHeader,
@@ -94,6 +97,12 @@ fun SessionsSettingsView(store: SettingsStore) {
                         onValueChange = { send(HomeSettingsFeature.Action.DictationServerChanged(it)) },
                         modifier = Modifier.fillMaxWidth(),
                         placeholder = "https://…",
+                        isError = serverURLIsInvalid,
+                        supportingText = if (serverURLIsInvalid) {
+                            stringResource(R.string.settings_sessions_dictation_server_invalid)
+                        } else {
+                            null
+                        },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
                     )

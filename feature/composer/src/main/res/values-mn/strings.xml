@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Таны хэлээр дуугаар бичих боломж хараахан алга.</string>
     <string name="composer_dictation_audio_unavailable">Дуугаар бичих аудио сессийг эхлүүлж чадсангүй.</string>
     <string name="composer_dictation_recognizer_failed">Яриаг бичвэр болгож чадсангүй (алдаа %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Дуугаар бичих серверийн URL хүчинтэй биш байна. Тохиргооноос шалгана уу.</string>
+    <string name="composer_dictation_server_unreachable">Дуугаар бичих сервер рүү холбогдож чадсангүй.</string>
+    <string name="composer_dictation_server_error">Дуугаар бичих сервер алдаатай хариу өгсөн (%1$d).</string>
+    <string name="composer_dictation_timeout">Дуугаар бичих сервер хариу өгөхөд хэт удлаа.</string>
+    <string name="composer_dictation_capture_failed">Дуугаар бичихэд аудио бичиж авч чадсангүй.</string>
+    <string name="composer_dictation_no_speech">Яриа илрээгүй</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Байршуулж байна, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Хүсэлтийг хааж чадсангүй</string>
     <string name="composer_request_answer_failed">Хариулт илгээж чадсангүй</string>

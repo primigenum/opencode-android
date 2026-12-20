@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Diktering er ikke tilgjengelig på språket ditt ennå.</string>
     <string name="composer_dictation_audio_unavailable">Diktering kunne ikke starte en lydøkt.</string>
     <string name="composer_dictation_recognizer_failed">Kunne ikke transkribere dikteringen (feil %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL-en til dikteringsserveren er ikke gyldig. Sjekk den i Innstillinger.</string>
+    <string name="composer_dictation_server_unreachable">Kunne ikke nå dikteringsserveren.</string>
+    <string name="composer_dictation_server_error">Dikteringsserveren svarte med en feil (%1$d).</string>
+    <string name="composer_dictation_timeout">Dikteringsserveren brukte for lang tid på å svare.</string>
+    <string name="composer_dictation_capture_failed">Kunne ikke ta opp lyd til dikteringen.</string>
+    <string name="composer_dictation_no_speech">Fant ingen tale</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Laster opp, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Kunne ikke avvise forespørselen</string>
     <string name="composer_request_answer_failed">Kunne ikke sende svaret</string>

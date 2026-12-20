@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Сеансхо</string>
     <string name="system_share_pinned_header">Собитшуда</string>
     <string name="system_share_recents_header">Охиринҳо</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">Imlak belum tersedia untuk bahasa anda.</string>
     <string name="composer_dictation_audio_unavailable">Imlak tidak dapat memulakan sesi audio.</string>
     <string name="composer_dictation_recognizer_failed">Tidak dapat mentranskripsikan imlak (ralat %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL pelayan imlak tidak sah. Semak dalam Tetapan.</string>
+    <string name="composer_dictation_server_unreachable">Tidak dapat menghubungi pelayan imlak.</string>
+    <string name="composer_dictation_server_error">Pelayan imlak membalas dengan ralat (%1$d).</string>
+    <string name="composer_dictation_timeout">Pelayan imlak mengambil masa terlalu lama untuk membalas.</string>
+    <string name="composer_dictation_capture_failed">Tidak dapat merakam audio untuk imlak.</string>
+    <string name="composer_dictation_no_speech">Tiada pertuturan dikesan</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Memuat naik, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Tidak dapat mengabaikan permintaan</string>
     <string name="composer_request_answer_failed">Tidak dapat menghantar jawapan</string>

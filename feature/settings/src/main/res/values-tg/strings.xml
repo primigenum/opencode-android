@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Дикта</string>
     <string name="settings_sessions_dictation_server_header">Сервери дикта</string>
     <string name="settings_sessions_dictation_server_hint">Барои истифодаи шиносаи нутқи система холӣ гузоред.</string>
+    <string name="settings_sessions_dictation_server_invalid">Суроғаи дурусти серверро ворид кунед ё холӣ гузоред, то эътирофкунандаи система истифода шавад.</string>
     <string name="settings_sessions_transcript_header">Матни суҳбат</string>
     <string name="settings_sessions_verbosity">Сатҳи тафсилот</string>
     <string name="settings_sessions_verbosity_low">Паст</string>

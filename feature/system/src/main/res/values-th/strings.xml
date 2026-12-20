@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">เซสชัน</string>
     <string name="system_share_pinned_header">ปักหมุดแล้ว</string>
     <string name="system_share_recents_header">ล่าสุด</string>
-
-    <!-- Widget configuration -->
 </resources>

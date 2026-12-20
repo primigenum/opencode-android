@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Seanslar</string>
     <string name="system_share_pinned_header">Mahkamlangan</string>
     <string name="system_share_recents_header">Oxirgilar</string>
-
-    <!-- Widget configuration -->
 </resources>

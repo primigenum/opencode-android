@@ -1,7 +1,11 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyValues
+import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.haptics.Haptic
+import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.TestStore
 import ai.opencode.feature.composer.BufferConverter
 import ai.opencode.feature.composer.ComposerPersistence
@@ -23,6 +27,7 @@ import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.feature.composer.SharedDraftTarget
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
+import ai.opencode.feature.session.SessionTestSupport.HapticsRecorder
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.distantPast
@@ -59,6 +64,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Parameterized tests loop over their arguments. `PressMic` drives the real `LiveDictation` against
@@ -840,6 +846,345 @@ class SessionFeatureTestsDictation {
         assertEquals("Check the failing test", store.state.draft)
         h.skipInFlightEffects()
     }
+
+    // region Dictation notice
+
+    @Test fun aNoSpeechStopShowsANoticeWithoutAnErrorOrErrorHaptic() = sessionTest { h ->
+        val clock = TestClock()
+        val haptics = HapticsRecorder()
+        val store = h.store(h.makeState().withDictationPhase(DictationFeature.Phase.Recording)) {
+            this[Clock] = clock
+            this[HapticsClient] = haptics.client
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        assertNull(store.state.dictationError)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertFalse("A quiet notice never plays the error haptic", haptics.log.contains(Haptic.error))
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aHoldWithNoSpeechShowsTheQuietNotice() = sessionTest { h ->
+        val clock = TestClock()
+        val haptics = HapticsRecorder()
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState()) {
+            this[Clock] = clock
+            this[HapticsClient] = haptics.client
+            this[DictationClient] = DictationClient(start = { feed })
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("No speech must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan)
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        assertNull(store.state.dictationError)
+        assertNull(store.state.dictationHold)
+        assertFalse("A no-speech hold never plays the error haptic", haptics.log.contains(Haptic.error))
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aNoSpeechNoticeAutoDismissesAfterFourSeconds() = sessionTest { h ->
+        val clock = TestClock()
+        val store = h.store(h.makeState().withDictationPhase(DictationFeature.Phase.Recording)) {
+            this[Clock] = clock
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        clock.advance(3.seconds)
+        assertEquals("The notice stays for the full quiet period", DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        clock.advance(1.seconds)
+        store.receive(Action.Dictation(DictationFeature.Action.NoticeExpired(recording = 0)))
+        assertNull(store.state.dictationNotice)
+        store.finish()
+    }
+
+    @Test fun startingDictationClearsTheNotice() = sessionTest { h ->
+        val clock = TestClock()
+        val store = h.store(h.makeState().withDictationPhase(DictationFeature.Phase.Recording)) {
+            this[Clock] = clock
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        store.send(Action.micTapped)
+
+        assertNull(store.state.dictationNotice)
+        assertNull(store.state.dictation.notice)
+        assertEquals(DictationFeature.Phase.Preparing, store.state.dictationPhase)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun editingTheDraftClearsTheNotice() = sessionTest { h ->
+        val clock = TestClock()
+        val store = h.store(h.makeState().withDictationPhase(DictationFeature.Phase.Recording)) {
+            this[Clock] = clock
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        store.send(Action.Binding(BindingAction.Draft("Typed")))
+
+        assertNull(store.state.dictationNotice)
+        assertEquals("Typed", store.state.draft)
+        store.finish()
+    }
+
+    @Test fun dismissingTheNoticeClearsItAndCancelsTheTimer() = sessionTest { h ->
+        val clock = TestClock()
+        val store = h.store(h.makeState().withDictationPhase(DictationFeature.Phase.Recording)) {
+            this[Clock] = clock
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        store.send(Action.Dictation(DictationFeature.Action.ErrorDismissed))
+
+        assertNull(store.state.dictationNotice)
+        assertNull(store.state.dictation.notice)
+        store.finish()
+    }
+
+    @Test fun sendingClearsTheDictationNotice() = sessionTest { h ->
+        val session = testSession()
+        val outbox = PromptOutbox()
+        val store = h.store(
+            h.makeState(session = session, draft = "Hola").withDictationPhase(DictationFeature.Phase.Recording),
+        ) {
+            this[PromptOutbox] = outbox
+            this[Clock] = TestClock()
+            sendClient(session, "Hola")
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        store.send(Action.SendTapped)
+
+        assertNull(store.state.dictationNotice)
+        assertEquals("Hola", outbox.capturedPrompt(testServer.persistenceID, session.id).text)
+        store.finish()
+    }
+
+    @Test fun switchingSessionsClearsTheDictationNotice() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val child = testSession(id = "ses_child", title = "Child", updatedAt = distantPast, parentID = root.id)
+        val persistence = ComposerPersistence.inMemory()
+        val state = h.makeState(session = root)
+            .copy(familySessions = listOf(root, child))
+            .withDictationPhase(DictationFeature.Phase.Recording)
+        val store = h.store(state) {
+            this[ComposerPersistence] = persistence
+            this[Clock] = TestClock()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A session switch must not send") },
+                getSession = { _, id -> if (id == child.id) child else root },
+                transcript = { _, _, _ -> emptyList() },
+                runningShells = { _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        store.send(Action.FamilyPicked(child.id))
+
+        assertEquals(child, store.state.session)
+        assertNull("A session switch drops the previous session's notice", store.state.dictationNotice)
+        assertNull("It no longer lives in dictation state either", store.state.dictation.notice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aStaleNoticeExpiredNeverClearsANewerRecordingNotice() = sessionTest { h ->
+        val store = h.store(
+            h.makeState().withDictationPhase(DictationFeature.Phase.Recording).withDictationRecording(1),
+        ) {
+            this[Clock] = TestClock()
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, recording = 1, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        store.send(Action.Dictation(DictationFeature.Action.NoticeExpired(recording = 0)))
+        assertEquals("An expired timer from an older recording leaves the notice", DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        store.send(Action.dictationStopped(errorMessage = null, recording = 0))
+        assertEquals("A late stop from an older recording leaves the notice", DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        assertNull(store.state.dictationError)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aLateSendingStoppedLeavesTheCurrentNoticeAndItsTimer() = sessionTest { h ->
+        val session = testSession()
+        val outbox = PromptOutbox()
+        val clock = TestClock()
+        val state = h.makeState(session = session)
+            .withDictationPhase(DictationFeature.Phase.Recording)
+            .withSendingDictation(
+                DictationFeature.Sending(
+                    recording = 0,
+                    draft = DraftState(text = "First message"),
+                    delivery = OpenCodeDelivery.Steer,
+                    base = "",
+                    sessionID = session.id,
+                ),
+            )
+            .withDictationRecording(1)
+        val store = h.store(state) {
+            this[PromptOutbox] = outbox
+            this[Clock] = clock
+            sendClient(session, "First message")
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, recording = 1, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        // A was sent in an earlier recording; its late stop must not touch B's notice or timer.
+        store.send(Action.Dictation(DictationFeature.Action.Stopped(errorMessage = null, recording = 0)))
+
+        assertEquals("First message", outbox.capturedPrompt(testServer.persistenceID, session.id).text)
+        assertNull(store.state.sendingDictation)
+        assertEquals("B's notice survives A's late stop", DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        assertNull(store.state.dictationError)
+
+        clock.advance(3.seconds)
+        assertEquals("B's notice stays for the full quiet period", DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        clock.advance(1.seconds)
+        store.receive(Action.Dictation(DictationFeature.Action.NoticeExpired(recording = 1)))
+        assertNull("B's timer still expires the notice at four seconds", store.state.dictationNotice)
+        store.finish()
+    }
+
+    @Test fun aLateSendingStoppedLeavesTheCurrentError() = sessionTest { h ->
+        val session = testSession()
+        val outbox = PromptOutbox()
+        val haptics = HapticsRecorder()
+        val state = h.makeState(session = session)
+            .withDictationPhase(DictationFeature.Phase.Recording)
+            .withSendingDictation(
+                DictationFeature.Sending(
+                    recording = 0,
+                    draft = DraftState(text = "First message"),
+                    delivery = OpenCodeDelivery.Steer,
+                    base = "",
+                    sessionID = session.id,
+                ),
+            )
+            .withDictationRecording(1)
+        val store = h.store(state) {
+            this[PromptOutbox] = outbox
+            this[Clock] = TestClock()
+            this[HapticsClient] = haptics.client
+            sendClient(session, "First message")
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = "Couldn’t reach the dictation server.", recording = 1))
+        assertEquals("Couldn’t reach the dictation server.", store.state.dictationError)
+        assertNull(store.state.dictationNotice)
+
+        store.send(Action.Dictation(DictationFeature.Action.Stopped(errorMessage = null, recording = 0)))
+
+        assertEquals("First message", outbox.capturedPrompt(testServer.persistenceID, session.id).text)
+        assertNull(store.state.sendingDictation)
+        assertEquals("B's error survives A's late stop", "Couldn’t reach the dictation server.", store.state.dictationError)
+        assertNull(store.state.dictationNotice)
+        assertEquals("Only B's error plays the error haptic", 1, haptics.log.count { it == Haptic.error })
+        store.finish()
+    }
+
+    @Test fun startingANewNoticeCancelsTheEarlierNoticeTimer() = sessionTest { h ->
+        val clock = TestClock()
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState().withDictationPhase(DictationFeature.Phase.Recording)) {
+            this[Clock] = clock
+            this[DictationClient] = DictationClient(start = { feed })
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        clock.advance(1.seconds)
+        store.send(Action.Dictation(DictationFeature.Action.ErrorDismissed))
+        assertNull(store.state.dictationNotice)
+        store.send(Action.micTapped)
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+
+        // The old timer was due 4 s after the first notice; the new one is due at 5 s.
+        clock.advance(3.seconds)
+        assertEquals("The earlier timer never dismisses a newer notice", DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        clock.advance(1.seconds)
+        store.receive(Action.Dictation(DictationFeature.Action.NoticeExpired(recording = 0)))
+        assertNull(store.state.dictationNotice)
+        store.finish()
+    }
+
+    @Test fun aHiddenRecordingNeverShowsItsNoticeInAnotherSession() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val child = testSession(id = "ses_child", title = "Child", updatedAt = distantPast, parentID = root.id)
+        val hidden = DictationFeature.State(
+            phase = DictationFeature.Phase.Recording,
+            notice = DictationFeature.Notice.NoSpeech,
+            origin = DictationFeature.Origin(root.id),
+        )
+        val state = h.makeState(session = child).copy(dictation = hidden)
+        assertFalse(state.dictationIsHere)
+        assertNull("Another session's notice is never visible here", state.dictationNotice)
+        val store = h.store(state) { this[Clock] = TestClock() }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = null, recording = 0, notice = DictationFeature.Notice.NoSpeech))
+
+        assertNull(store.state.dictation.notice)
+        assertNull(store.state.dictationError)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        store.finish()
+    }
+
+    @Test fun aDictationErrorAndANoticeNeverCoexist() = sessionTest { h ->
+        val haptics = HapticsRecorder()
+        val store = h.store(h.makeState().withDictationPhase(DictationFeature.Phase.Recording)) {
+            this[Clock] = TestClock()
+            this[HapticsClient] = haptics.client
+        }
+        store.exhaustive = false
+        store.send(Action.dictationStopped(errorMessage = "Couldn’t reach the dictation server."))
+        assertEquals("Couldn’t reach the dictation server.", store.state.dictationError)
+        assertNull(store.state.dictationNotice)
+        assertTrue("An error still plays the error haptic", haptics.log.contains(Haptic.error))
+
+        val state = store.state
+        val both = state.copy(dictation = state.dictation.copy(error = "Boom", notice = DictationFeature.Notice.NoSpeech))
+        assertNull("The error wins defensively in presentation", both.dictationNotice)
+
+        val notice = both.withDictationNotice(DictationFeature.Notice.NoSpeech)
+        assertNull("A notice clears the error", notice.dictationError)
+        assertEquals(DictationFeature.Notice.NoSpeech, notice.dictationNotice)
+
+        val error = notice.withDictationError("Boom")
+        assertEquals("Boom", error.dictationError)
+        assertNull("An error clears the notice", error.dictationNotice)
+        assertNull(error.dictation.notice)
+        store.finish()
+    }
+
+    // endregion
 
     // region Dictation origin
 

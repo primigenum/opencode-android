@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">ການປ້ອນດ້ວຍສຽງ</string>
     <string name="settings_sessions_dictation_server_header">ເຊີບເວີການປ້ອນດ້ວຍສຽງ</string>
     <string name="settings_sessions_dictation_server_hint">ປະໄວ້ຫວ່າງເພື່ອໃຊ້ຕົວຮັບຮູ້ສຽງຂອງລະບົບ.</string>
+    <string name="settings_sessions_dictation_server_invalid">ປ້ອນ URL ເຊີບເວີທີ່ຖືກຕ້ອງ, ຫຼືປະໄວ້ຫວ່າງເພື່ອໃຊ້ຕົວຮັບຮູ້ຂອງລະບົບ.</string>
     <string name="settings_sessions_transcript_header">ບົດຖອດສຽງ</string>
     <string name="settings_sessions_verbosity">ລະດັບລາຍລະອຽດ</string>
     <string name="settings_sessions_verbosity_low">ຕ່ຳ</string>

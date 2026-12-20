@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Fundir</string>
     <string name="system_share_pinned_header">Festar</string>
     <string name="system_share_recents_header">Nýlegt</string>
-
-    <!-- Widget configuration -->
 </resources>

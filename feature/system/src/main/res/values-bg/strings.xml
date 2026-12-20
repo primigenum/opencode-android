@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Сесии</string>
     <string name="system_share_pinned_header">Закачени</string>
     <string name="system_share_recents_header">Последни</string>
-
-    <!-- Widget configuration -->
 </resources>

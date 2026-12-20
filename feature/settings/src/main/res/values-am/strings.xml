@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">በድምፅ መጻፍ</string>
     <string name="settings_sessions_dictation_server_header">የድምፅ መጻፍ አገልጋይ</string>
     <string name="settings_sessions_dictation_server_hint">የስርዓቱን የንግግር ማወቂያ ለመጠቀም ባዶ ይተዉት።</string>
+    <string name="settings_sessions_dictation_server_invalid">ትክክለኛ የአገልጋይ URL አስገባ፣ ወይም የስርዓቱን አዳኝ ለመጠቀም ባዶ ተወው።</string>
     <string name="settings_sessions_transcript_header">የውይይት ጽሑፍ</string>
     <string name="settings_sessions_verbosity">የዝርዝር መጠን</string>
     <string name="settings_sessions_verbosity_low">ዝቅተኛ</string>

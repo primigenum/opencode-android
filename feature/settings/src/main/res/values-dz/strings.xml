@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">སྐད་ལས་ཡིག་འབེབས</string>
     <string name="settings_sessions_dictation_server_header">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར།</string>
     <string name="settings_sessions_dictation_server_hint">སྟོངམ་བཞག་ན་ ལམ་ལུགས་ཀྱི་སྐད་ངོས་འཛིན་ལག་ལེན་འཐབ་འོང་།</string>
+    <string name="settings_sessions_dictation_server_invalid">ནུས་ཅན་གྱི་སར་བར་ URL ཅིག་བཙུགས། ཡང་ན་ལམ་ལུགས་ཀྱི་ངོས་འཛིན་མཁན་ལག་ལེན་འཐབ་ནིའི་དོན་ལུ་སྟོངམ་བཞག།</string>
     <string name="settings_sessions_transcript_header">ཁ་སླབ་ཡིག་འབེབས།</string>
     <string name="settings_sessions_verbosity">ཁ་གསལ་ཚད།</string>
     <string name="settings_sessions_verbosity_low">དམའ་བ།</string>

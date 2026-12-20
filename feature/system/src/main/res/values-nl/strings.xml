@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sessies</string>
     <string name="system_share_pinned_header">Vastgezet</string>
     <string name="system_share_recents_header">Recent</string>
-
-    <!-- Widget configuration -->
 </resources>

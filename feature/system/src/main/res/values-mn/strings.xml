@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Хурал</string>
     <string name="system_share_pinned_header">Бэхэлсэн</string>
     <string name="system_share_recents_header">Сүүлийн</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -68,6 +68,7 @@
     <string name="settings_sessions_dictation">Dictare</string>
     <string name="settings_sessions_dictation_server_header">Server de dictare</string>
     <string name="settings_sessions_dictation_server_hint">Lasă gol pentru a folosi recunoașterea vocală a sistemului.</string>
+    <string name="settings_sessions_dictation_server_invalid">Introdu un URL valid de server sau lasă gol pentru a folosi recunoscătorul sistemului.</string>
     <string name="settings_sessions_transcript_header">Transcriere</string>
     <string name="settings_sessions_verbosity">Nivel de detalii</string>
     <string name="settings_sessions_verbosity_low">Scăzut</string>

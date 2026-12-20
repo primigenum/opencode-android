@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sessiyalar</string>
     <string name="system_share_pinned_header">Bərkidilmiş</string>
     <string name="system_share_recents_header">Son istifadə olunanlar</string>
-
-    <!-- Widget configuration -->
 </resources>

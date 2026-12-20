@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">ཁྱོད་ཀྱི་སྐད་ཡིག་ནང་སྐད་ལས་ཡིག་འབེབས་ད་ལྟོ་འབད་མི་ཚུགས།</string>
     <string name="composer_dictation_audio_unavailable">སྐད་ལས་ཡིག་འབེབས་ཀྱིས་སྒྲའི་ལཱ་ཡུན་འགོ་བཙུགས་མ་ཚུགས།</string>
     <string name="composer_dictation_recognizer_failed">སྐད་ལས་ཡིག་འབེབས་འབད་མ་ཚུགས་ (འཛོལ་བ་ %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར་གྱི་ URL ནུས་ཅན་མེན། སྒྲིག་སྟངས་ཚུ་ནང་ཞིབ་དཔྱད་འབད།</string>
+    <string name="composer_dictation_server_unreachable">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར་ལུ་མཐུད་མ་ཚུགས།</string>
+    <string name="composer_dictation_server_error">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར་གྱིས་འཛོལ་བ་ (%1$d) དང་ལན་སྤྲོད་བྱུང་།</string>
+    <string name="composer_dictation_timeout">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར་ལན་སྤྲོད་པར་དུས་ཚོད་རིང་དྲགས།</string>
+    <string name="composer_dictation_capture_failed">སྐད་ལས་ཡིག་འབེབས་ཀྱི་དོན་ལུ་སྒྲ་བཟུང་མ་ཚུགས།</string>
+    <string name="composer_dictation_no_speech">སྐད་ཆ་རྟོགས་མ་བྱུང་།</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">སྐྱེལ་བཙུགས་འབད་དོ་, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ཞུ་བ་ཁུངས་མེད་བརྩི་མ་ཚུགས།</string>
     <string name="composer_request_answer_failed">ལན་གཏང་མ་ཚུགས།</string>

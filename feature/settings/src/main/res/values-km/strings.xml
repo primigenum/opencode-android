@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">ការបញ្ចូលដោយសំឡេង</string>
     <string name="settings_sessions_dictation_server_header">ម៉ាស៊ីនមេសម្រាប់ការបញ្ចូលសំឡេង</string>
     <string name="settings_sessions_dictation_server_hint">ទុកទទេ ដើម្បីប្រើកម្មវិធីសម្គាល់សំឡេងរបស់ប្រព័ន្ធ។</string>
+    <string name="settings_sessions_dictation_server_invalid">បញ្ចូល URL ម៉ាស៊ីនមេដែលត្រឹមត្រូវ ឬទុកឱ្យទទេ ដើម្បីប្រើកម្មវិធីសម្គាល់សំឡេងរបស់ប្រព័ន្ធ។</string>
     <string name="settings_sessions_transcript_header">កំណត់ត្រាសន្ទនា</string>
     <string name="settings_sessions_verbosity">កម្រិតលម្អិត</string>
     <string name="settings_sessions_verbosity_low">ទាប</string>

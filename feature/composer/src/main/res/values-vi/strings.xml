@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">Chưa hỗ trợ nhập bằng giọng nói cho ngôn ngữ của bạn.</string>
     <string name="composer_dictation_audio_unavailable">Không thể bắt đầu phiên âm thanh để nhập bằng giọng nói.</string>
     <string name="composer_dictation_recognizer_failed">Không thể chuyển giọng nói thành văn bản (lỗi %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL máy chủ nhập giọng nói không hợp lệ. Hãy kiểm tra trong Cài đặt.</string>
+    <string name="composer_dictation_server_unreachable">Không thể kết nối với máy chủ nhập giọng nói.</string>
+    <string name="composer_dictation_server_error">Máy chủ nhập giọng nói đã trả về lỗi (%1$d).</string>
+    <string name="composer_dictation_timeout">Máy chủ nhập giọng nói phản hồi quá lâu.</string>
+    <string name="composer_dictation_capture_failed">Không thể ghi âm để nhập bằng giọng nói.</string>
+    <string name="composer_dictation_no_speech">Không nhận diện được giọng nói</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Đang tải lên, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Không thể bỏ qua yêu cầu</string>
     <string name="composer_request_answer_failed">Không thể gửi câu trả lời</string>

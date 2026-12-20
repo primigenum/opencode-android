@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Diktálás</string>
     <string name="settings_sessions_dictation_server_header">Diktálási kiszolgáló</string>
     <string name="settings_sessions_dictation_server_hint">Hagyja üresen, ha a rendszer beszédfelismerőjét szeretné használni.</string>
+    <string name="settings_sessions_dictation_server_invalid">Adjon meg egy érvényes kiszolgáló URL-t, vagy hagyja üresen a rendszerfelismerő használatához.</string>
     <string name="settings_sessions_transcript_header">Átirat</string>
     <string name="settings_sessions_verbosity">Részletesség</string>
     <string name="settings_sessions_verbosity_low">Alacsony</string>

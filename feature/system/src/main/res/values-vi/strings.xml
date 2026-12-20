@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">Phiên</string>
     <string name="system_share_pinned_header">Đã ghim</string>
     <string name="system_share_recents_header">Gần đây</string>
-
-    <!-- Widget configuration -->
 </resources>

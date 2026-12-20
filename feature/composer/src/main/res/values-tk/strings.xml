@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Diliňiz üçin ses bilen ýazmak entek elýeterli däl.</string>
     <string name="composer_dictation_audio_unavailable">Ses bilen ýazmak üçin ses sessiýasyny başladyp bolmady.</string>
     <string name="composer_dictation_recognizer_failed">Sesi tekste öwrüp bolmady (ýalňyşlyk %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Ses bilen ýazmak serweriniň URL-i dogry däl. Ony Sazlamalarda barlaň.</string>
+    <string name="composer_dictation_server_unreachable">Ses bilen ýazmak serweri bilen birigip bolmady.</string>
+    <string name="composer_dictation_server_error">Ses bilen ýazmak serweri ýalňyşlyk bilen jogap berdi (%1$d).</string>
+    <string name="composer_dictation_timeout">Ses bilen ýazmak serweri jogap bermäge gaty uzak wagt sarp etdi.</string>
+    <string name="composer_dictation_capture_failed">Ses bilen ýazmak üçin sesi ýazyp bolmady.</string>
+    <string name="composer_dictation_no_speech">Gepleşik tapylmady</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Ýüklenýär, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Talaby aýryp bolmady</string>
     <string name="composer_request_answer_failed">Jogaby iberip bolmady</string>

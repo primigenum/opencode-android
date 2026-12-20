@@ -190,10 +190,15 @@
     <string name="composer_dictation_locale_unsupported">Diktavimas jūsų kalba dar negalimas.</string>
     <string name="composer_dictation_audio_unavailable">Nepavyko pradėti diktavimo garso seanso.</string>
     <string name="composer_dictation_recognizer_failed">Nepavyko atpažinti diktuojamo teksto (klaida %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Diktavimo serverio URL netinkamas. Patikrinkite jį nustatymuose.</string>
+    <string name="composer_dictation_server_unreachable">Nepavyko pasiekti diktavimo serverio.</string>
+    <string name="composer_dictation_server_error">Diktavimo serveris grąžino klaidą (%1$d).</string>
+    <string name="composer_dictation_timeout">Diktavimo serveris neatsakė laiku.</string>
+    <string name="composer_dictation_capture_failed">Nepavyko įrašyti garso diktavimui.</string>
+    <string name="composer_dictation_no_speech">Neaptikta kalbos</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Įkeliama, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepavyko atsisakyti užklausos</string>
     <string name="composer_request_answer_failed">Nepavyko išsiųsti atsakymo</string>

@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sesionet</string>
     <string name="system_share_pinned_header">Të fiksuara</string>
     <string name="system_share_recents_header">Të fundit</string>
-
-    <!-- Widget configuration -->
 </resources>

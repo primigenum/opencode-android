@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">बोलेर लेख्ने</string>
     <string name="settings_sessions_dictation_server_header">बोलेर लेख्ने सर्भर</string>
     <string name="settings_sessions_dictation_server_hint">प्रणालीको आवाज पहिचान प्रयोग गर्न खाली छोड्नुहोस्।</string>
+    <string name="settings_sessions_dictation_server_invalid">मान्य सर्भर URL प्रविष्ट गर्नुहोस्, वा प्रणालीको पहिचानकर्ता प्रयोग गर्न खाली छोड्नुहोस्।</string>
     <string name="settings_sessions_transcript_header">वार्तालापको पाठ</string>
     <string name="settings_sessions_verbosity">विवरण स्तर</string>
     <string name="settings_sessions_verbosity_low">कम</string>

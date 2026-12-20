@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Munkamenetek</string>
     <string name="system_share_pinned_header">Rögzített</string>
     <string name="system_share_recents_header">Legutóbbiak</string>
-
-    <!-- Widget configuration -->
 </resources>

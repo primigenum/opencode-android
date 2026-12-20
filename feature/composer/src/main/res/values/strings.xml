@@ -184,6 +184,12 @@
     <string name="composer_dictation_locale_unsupported">Dictation isn’t available for your language yet.</string>
     <string name="composer_dictation_audio_unavailable">Dictation couldn’t start an audio session.</string>
     <string name="composer_dictation_recognizer_failed">Couldn’t transcribe dictation (error %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">The dictation server URL isn’t valid. Check it in Settings.</string>
+    <string name="composer_dictation_server_unreachable">Couldn’t reach the dictation server.</string>
+    <string name="composer_dictation_server_error">The dictation server responded with an error (%1$d).</string>
+    <string name="composer_dictation_timeout">The dictation server took too long to respond.</string>
+    <string name="composer_dictation_capture_failed">Couldn’t capture audio for dictation.</string>
+    <string name="composer_dictation_no_speech">No speech detected</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Uploading, %1$s</string>

@@ -440,13 +440,16 @@ internal fun applyAutocomplete(state: State, outcome: ComposerAutocompleteOutcom
 private fun SessionFeature.draftEdited(state: State): Reduced<State, Action> {
     var next = state
     if (!next.isOnlyReturn(next.draft)) next = next.applyBarEdit()
-    next = next.clearEditedUndoDraft().withDictationError(null)
+    next = next.clearEditedUndoDraft().withDictationError(null).withDictationNotice(null)
     val stop = if (next.dictationIsHere) stopDictation(next) else Reduced(next, Effect.none())
     val autocomplete = applyAutocomplete(
         stop.state,
         ComposerAutocompleteReducer.draftChanged(stop.state.autocomplete, stop.state.autocompleteHost, autocompleteEnvironment()),
     )
-    return Reduced(autocomplete.state, Effect.merge(stop.effect, autocomplete.effect))
+    return Reduced(
+        autocomplete.state,
+        Effect.merge(stop.effect, autocomplete.effect, Effect.cancel(SessionFeature.CancelID.DictationNotice)),
+    )
 }
 
 /** A command typed by hand is only known once the list is here, so it is read when the screen opens. */

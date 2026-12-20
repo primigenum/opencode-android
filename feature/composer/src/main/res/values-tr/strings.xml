@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Dikte henüz dilinizde kullanılamıyor.</string>
     <string name="composer_dictation_audio_unavailable">Dikte için ses oturumu başlatılamadı.</string>
     <string name="composer_dictation_recognizer_failed">Dikte metne dönüştürülemedi (hata %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Dikte sunucusu URL\'si geçerli değil. Ayarlar\'dan kontrol edin.</string>
+    <string name="composer_dictation_server_unreachable">Dikte sunucusuyla bağlantı kurulamadı.</string>
+    <string name="composer_dictation_server_error">Dikte sunucusu bir hatayla yanıt verdi (%1$d).</string>
+    <string name="composer_dictation_timeout">Dikte sunucusu yanıt vermekte çok gecikti.</string>
+    <string name="composer_dictation_capture_failed">Dikte için ses kaydedilemedi.</string>
+    <string name="composer_dictation_no_speech">Konuşma algılanamadı</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yükleniyor, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">İstek kapatılamadı</string>
     <string name="composer_request_answer_failed">Yanıt gönderilemedi</string>

@@ -218,6 +218,4 @@
     <string name="system_share_sessions_title">Сесії</string>
     <string name="system_share_pinned_header">Закріплені</string>
     <string name="system_share_recents_header">Нещодавні</string>
-
-    <!-- Widget configuration -->
 </resources>

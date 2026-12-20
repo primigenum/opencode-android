@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Дуугаар бичих</string>
     <string name="settings_sessions_dictation_server_header">Дуугаар бичих сервер</string>
     <string name="settings_sessions_dictation_server_hint">Системийн яриа таних хэрэгслийг ашиглах бол хоосон орхино уу.</string>
+    <string name="settings_sessions_dictation_server_invalid">Зөв серверийн URL оруулна уу, эсвэл системийн танигчийг ашиглахын тулд хоосон орхино уу.</string>
     <string name="settings_sessions_transcript_header">Ярианы бичвэр</string>
     <string name="settings_sessions_verbosity">Дэлгэрэнгүйн түвшин</string>
     <string name="settings_sessions_verbosity_low">Бага</string>
