@@ -380,10 +380,10 @@ class SessionMediaFamilyTests {
         assertEquals(2, calls.size)
         assertTrue(calls.contains("ses_root" to "c1"))
         assertTrue(calls.contains("ses_child" to "c2"))
-        assertEquals(50, second.items.size)
+        assertEquals(75, second.items.size)
         assertEquals(first.items.map { it.id }, second.items.take(25).map { it.id })
-        assertEquals(mediaID("r0-10"), second.items.last().id)
-        assertTrue(second.canLoadMore)
+        assertEquals(mediaID("r1-0"), second.items.last().id)
+        assertFalse(second.canLoadMore)
         assertEquals(30, second.snapshots.getValue("ses_root").items.size)
         assertEquals(45, second.snapshots.getValue("ses_child").items.size)
         assertNull(second.snapshots.getValue("ses_root").nextCursor)
@@ -393,10 +393,10 @@ class SessionMediaFamilyTests {
 
         calls.clear()
         val third = history.loadMore(server, root.toMediaSource(), windowsOf(second), shown = second.items, now = now)
-        // The buffered tail feeds the next 25 with no requests at all.
+        // With every source exhausted there is nothing left to read: the window keeps all 75.
         assertTrue(calls.isEmpty())
         assertEquals(75, third.items.size)
-        assertEquals(second.items.map { it.id }, third.items.take(50).map { it.id })
+        assertEquals(second.items.map { it.id }, third.items.map { it.id })
         assertFalse(third.canLoadMore)
     }
 
@@ -448,6 +448,124 @@ class SessionMediaFamilyTests {
         assertTrue(scan.items.none { it.id == mediaID("undated") })
         assertTrue(scan.snapshot.exhausted)
         assertEquals(26, scan.snapshot.items.size)
+    }
+
+    @Test fun bestFirstRefreshPrunesOldChildAndLoadMoreReadsIt() = runBlocking {
+        val root = session("ses_root", "/root", 500)
+        val recent = session("ses_child_recent", "/recent", 100_000)
+        val fillers = (1..5).map { index -> session("ses_filler_$index", "/filler$index", 3_000L + index) }
+        val old = session("ses_child_old", "/old", 2_000)
+        val recentPage = (0 until 30).map { index -> media("recent-$index", 10_000L + index * 10) }
+        val oldPages = listOf(
+            (0 until 5).map { index -> media("old-0-$index", 1_000L + index * 10) },
+            (0 until 5).map { index -> media("old-1-$index", 900L + index * 10) },
+        )
+        val fillerPages = fillers.associate { child ->
+            val ordinal = child.id.removePrefix("ses_filler_").toInt()
+            child.id to listOf(listOf(media("${child.id}-img", 2_500L + ordinal)))
+        }
+        val pages = mapOf(
+            root.id to listOf(listOf(media("root-img", 400))),
+            recent.id to listOf(recentPage),
+            old.id to oldPages,
+        ) + fillerPages
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val history = SessionMediaHistory(
+            pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) },
+            descendantsOf(listOf(recent, old) + fillers),
+        )
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        // The recent child and five recent siblings fill the first concurrency batch, so the old
+        // child isn't requested before 25 dated items are merged and its bound proves it older.
+        // The root is read after them even with a lower bound: it anchors the family snapshot.
+        assertEquals(0, counts.count(old.id))
+        assertEquals(1, counts.count(recent.id))
+        assertEquals(1, counts.count(root.id))
+        fillers.forEach { assertEquals(1, counts.count(it.id)) }
+        val expectedTop = (29 downTo 5).map { mediaID("recent-$it") }
+        assertEquals(expectedTop, first.items.map { it.id })
+        assertTrue(first.canLoadMore)
+        assertNull(first.snapshots[old.id])
+        assertEquals(setOf(root.id, recent.id) + fillers.map { it.id }, first.snapshots.keys)
+
+        counts.clear()
+        val more = history.loadMore(server, root.toMediaSource(), windowsOf(first), shown = first.items, now = now)
+        assertTrue(counts.count(old.id) >= 1)
+        val oldSnapshot = more.snapshots.getValue(old.id)
+        assertEquals(10, oldSnapshot.items.size)
+        assertTrue(oldSnapshot.items.all { it.sessionID == old.id && it.directory == "/old" })
+        val oldIDs = ((0 until 5).map { "old-0-$it" } + (0 until 5).map { "old-1-$it" }).map(::mediaID)
+        assertEquals(46, more.items.size)
+        assertEquals(first.items.map { it.id }, more.items.take(25).map { it.id })
+        assertTrue(more.items.map { it.id }.containsAll(oldIDs))
+        assertFalse(more.canLoadMore)
+    }
+
+    @Test fun incrementalChildHeadIsAlwaysReadEvenWithALowBound() = runBlocking {
+        val root = session("ses_root", "/root", 500)
+        val recent = session("ses_child_recent", "/recent", 100_000)
+        val childAtTwo = session("ses_child_inc", "/inc", 2_000)
+        val childAtTwelve = session("ses_child_inc", "/inc", 12_000)
+        val pages = mutableMapOf(
+            root.id to listOf(listOf(media("root-img", 400))),
+            recent.id to listOf((0 until 30).map { index -> media("recent-$index", 10_000L + index * 10) }),
+            childAtTwo.id to listOf(listOf(media("inc-old-1", 600), media("inc-old-2", 700))),
+        )
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        var children = listOf(recent, childAtTwo)
+        val history = SessionMediaHistory(
+            pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) },
+            { _, _, _ -> OpenCodeSessionDescendants(children) },
+        )
+        val first = history.refresh(server, root.toMediaSource(), now = now)
+        assertEquals(1, counts.count(childAtTwo.id))
+        counts.clear()
+
+        pages[childAtTwo.id] = listOf(
+            listOf(media("inc-old-1", 600), media("inc-old-2", 700), media("inc-new", 11_000)),
+        )
+        children = listOf(recent, childAtTwelve)
+        val second = history.refresh(server, root.toMediaSource(), windowsOf(first), now = now)
+        // The incremental child's Head runs first although its cached oldest bound (600) is older
+        // than the window's 25th item: skipping it would lose the session's new media.
+        assertEquals(1, counts.count(childAtTwelve.id))
+        assertEquals(1, counts.total())
+        val expectedTop = listOf(mediaID("inc-new")) + (29 downTo 6).map { mediaID("recent-$it") }
+        assertEquals(expectedTop, second.items.map { it.id })
+        val childSnapshot = second.snapshots.getValue(childAtTwelve.id)
+        assertEquals(childAtTwelve.toMediaSource(), childSnapshot.source)
+        assertEquals(
+            setOf(mediaID("inc-new"), mediaID("inc-old-1"), mediaID("inc-old-2")),
+            childSnapshot.items.map { it.id }.toSet(),
+        )
+    }
+
+    @Test fun unstartedChildWithUnknownUpdatedAtIsNeverPruned() = runBlocking {
+        val root = session("ses_root", "/root", 5_000)
+        val recent = session("ses_child_recent", "/recent", 100_000)
+        val fillers = (1..4).map { index -> session("ses_filler_$index", "/filler$index", 3_000L + index) }
+        val unknown = session("ses_child_unknown", "/unknown", 0)
+        val pages = mapOf(
+            root.id to listOf(listOf(media("root-img", 2_400))),
+            recent.id to listOf((0 until 30).map { index -> media("recent-$index", 10_000L + index * 10) }),
+            unknown.id to listOf(listOf(media("unknown-1", 11_000), media("unknown-2", 11_010))),
+        ) + fillers.associate { child ->
+            val ordinal = child.id.removePrefix("ses_filler_").toInt()
+            child.id to listOf(listOf(media("${child.id}-img", 2_500L + ordinal)))
+        }
+        val counts = ConcurrentHashMap<String, AtomicInteger>()
+        val scan = SessionMediaHistory(
+            pagesBySession(pages) { sessionID, _ -> counts.hit(sessionID) },
+            descendantsOf(listOf(recent, unknown) + fillers),
+        ).refresh(server, root.toMediaSource(), now = now)
+        // updatedAt 0 means unknown: the child sorts last but is never pruned, so it is read after
+        // the first batch and its newer media enters the window.
+        assertEquals(1, counts.count(unknown.id))
+        assertEquals(listOf(mediaID("unknown-2"), mediaID("unknown-1")), scan.items.take(2).map { it.id })
+        assertEquals(
+            setOf(mediaID("unknown-1"), mediaID("unknown-2")),
+            scan.snapshots.getValue(unknown.id).items.map { it.id }.toSet(),
+        )
     }
 
     @Test fun operationBudgetReadsEightPagesPerSourceAndResetsPerOperation() = runBlocking {
@@ -542,25 +660,32 @@ class SessionMediaFamilyTests {
             descendantsOf(children),
         )
         val first = history.refresh(server, root.toMediaSource(), now = now)
-        assertEquals(301, counts.total())
-        (listOf(root) + children).forEach { assertEquals(1, counts.count(it.id)) }
+        // Five batches of the most recent children reach the 25 dated items; the older children
+        // are then pruned, while the root is still read as the family snapshot anchor.
+        val readChildren = children.takeLast(30)
+        val expectedSources = setOf(root.id) + readChildren.map { it.id }
+        assertEquals(31, counts.total())
+        assertEquals(1, counts.count(root.id))
+        readChildren.forEach { assertEquals(1, counts.count(it.id)) }
+        assertEquals(0, counts.count(children.first().id))
         val family = checkNotNull(first.family)
         assertEquals(300, family.descendants.size)
         assertFalse(family.truncated)
-        val expectedSources = setOf(root.id) + children.map { it.id }
         assertEquals(expectedSources, first.snapshots.keys)
         assertEquals(25, first.items.size)
         assertTrue(first.canLoadMore)
         assertTrue(first.snapshots.values.all { it.version == SessionMediaSnapshot.formatVersion })
         val windows = windowsOf(first)
-        assertEquals(301, windows.entries.size)
+        assertEquals(expectedSources.size, windows.entries.size)
         val rootKey = sessionMediaWindowKey(server.persistenceID, root.id)
         assertNotNull(windows[rootKey])
-        assertTrue(children.all { windows[sessionMediaWindowKey(server.persistenceID, it.id)] != null })
+        assertTrue(readChildren.all { windows[sessionMediaWindowKey(server.persistenceID, it.id)] != null })
+        assertNull(windows[sessionMediaWindowKey(server.persistenceID, children.first().id)])
 
         counts.clear()
         val reopened = history.refresh(server, root.toMediaSource(), windows, now = now)
-        // Every source was cached: reopening serves the family window with no /message pages.
+        // Read sources are cached and older children stay pruned: reopening serves the family
+        // window with no /message pages.
         assertEquals(0, counts.total())
         assertEquals(first.items.map { it.id }, reopened.items.map { it.id })
         assertEquals(first.snapshot.familySignature, reopened.snapshot.familySignature)

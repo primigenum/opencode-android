@@ -5,6 +5,7 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.media.AgentImageKey
+import ai.opencode.feature.media.AgentImagePreviews
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.DecodedImageCache
 import ai.opencode.feature.session.SessionFeature.Action
@@ -334,6 +335,37 @@ class SessionMediaTests {
         val held = SessionMedia.collect(listOf(picture("att")), dir).single().content
         assertNull(SessionMedia.imageFileKey(held, server, dir))
         assertEquals("att", SessionMedia.tileAttachment(held, showsFile = true)?.id)
+    }
+
+    @Test fun imageFileStatesMapEveryPhaseAndPixelsToANamedState() {
+        assertEquals(SessionMedia.ImageFileState.Loaded, SessionMedia.imageFileState(AgentImagePreviews.Phase.Loaded, hasPixels = true))
+        assertEquals(SessionMedia.ImageFileState.Loading, SessionMedia.imageFileState(AgentImagePreviews.Phase.Loaded, hasPixels = false))
+        assertEquals(SessionMedia.ImageFileState.Loading, SessionMedia.imageFileState(AgentImagePreviews.Phase.Waiting, hasPixels = false))
+        assertEquals(SessionMedia.ImageFileState.Loading, SessionMedia.imageFileState(AgentImagePreviews.Phase.Loading, hasPixels = false))
+        assertEquals(SessionMedia.ImageFileState.Loading, SessionMedia.imageFileState(null, hasPixels = false))
+        assertEquals(SessionMedia.ImageFileState.Missing, SessionMedia.imageFileState(AgentImagePreviews.Phase.Missing, hasPixels = false))
+        assertEquals(SessionMedia.ImageFileState.Unavailable, SessionMedia.imageFileState(AgentImagePreviews.Phase.Unavailable, hasPixels = false))
+    }
+
+    @Test fun autoLoadFiresOnlyPastTheMarginOnWiderWindows() {
+        assertFalse(sessionMediaAutoLoadDue(shownCount = 25, lastVisibleIndex = 24))
+        assertTrue(sessionMediaAutoLoadDue(shownCount = 26, lastVisibleIndex = 0))
+        assertFalse(sessionMediaAutoLoadDue(shownCount = 75, lastVisibleIndex = 48))
+        assertTrue(sessionMediaAutoLoadDue(shownCount = 75, lastVisibleIndex = 49))
+        assertTrue(sessionMediaAutoLoadDue(shownCount = 75, lastVisibleIndex = 74))
+        assertFalse(sessionMediaAutoLoadDue(shownCount = 125, lastVisibleIndex = 98))
+        assertTrue(sessionMediaAutoLoadDue(shownCount = 125, lastVisibleIndex = 99))
+        assertFalse(sessionMediaAutoLoadDue(shownCount = 0, lastVisibleIndex = -1))
+    }
+
+    @Test fun lastVisibleIndexIgnoresHeadersFooterAndNonItemKeys() {
+        val shown = SessionMedia.collect(listOf(media("a"), media("b"), media("c")), dir)
+        val ids = shown.map { it.id }
+        assertEquals(0, sessionMediaLastVisibleIndex(shown, listOf("month-0-2026", "window-footer", ids[0], 42)))
+        assertEquals(1, sessionMediaLastVisibleIndex(shown, listOf(ids[0], ids[1])))
+        assertEquals(2, sessionMediaLastVisibleIndex(shown, listOf("month-x", ids[2], ids[0])))
+        assertEquals(-1, sessionMediaLastVisibleIndex(shown, listOf("month-0", "window-footer", 7)))
+        assertEquals(-1, sessionMediaLastVisibleIndex(emptyList(), listOf("window-footer")))
     }
 
     @Test fun mediaLayoutDefaultsToTilesAndIsKeptAcrossTabsAndReopening() = sessionTest { h ->
@@ -939,7 +971,7 @@ class SessionMediaTests {
         assertFalse(scan.snapshot.exhausted)
     }
 
-    @Test fun loadMoreWidensToFiftyKeepingTheBufferWithoutReReadingPages() = runBlocking {
+    @Test fun loadMoreWidensToSeventyFiveKeepingTheBufferWithoutReReadingPages() = runBlocking {
         val pages = (0 until 3).map { page ->
             (1..40).map { index -> mediaAt("m$page-$index", 100_000L - page * 10_000 - (40 - index) * 10) }
         }
@@ -956,20 +988,20 @@ class SessionMediaTests {
         val more = scanner.loadMore(server, rootSource(), windowsOf(first), shown = first.items, now = windowNow)
         // Only the next older page was requested: the page already buffered is not read again.
         assertEquals(listOf(null, "c1"), cursors)
-        assertEquals(50, more.items.size)
-        assertEquals(50, more.items.map { it.id }.toSet().size)
+        assertEquals(75, more.items.size)
+        assertEquals(75, more.items.map { it.id }.toSet().size)
         assertEquals(first.items.map { it.id }, more.items.take(25).map { it.id })
-        assertEquals(mediaID("m1-31"), more.items.last().id)
+        assertEquals(mediaID("m1-6"), more.items.last().id)
         assertEquals(80, more.snapshot.items.size)
         assertEquals("c2", more.snapshot.nextCursor)
         assertTrue(more.canLoadMore)
         assertFalse(more.failed)
-        // The buffered tail feeds the next page of the window without another request.
+        // The next widening reads the remaining page: the window takes all 120 items.
         val tail = scanner.loadMore(server, rootSource(), windowsOf(more), shown = more.items, now = windowNow)
-        assertEquals(listOf(null, "c1"), cursors)
-        assertEquals(75, tail.items.size)
+        assertEquals(listOf(null, "c1", "c2"), cursors)
+        assertEquals(120, tail.items.size)
         assertEquals(first.items.map { it.id }, tail.items.take(25).map { it.id })
-        assertTrue(tail.canLoadMore)
+        assertFalse(tail.canLoadMore)
     }
 
     @Test fun aRepeatedCursorFailsWithoutLooping() = runBlocking {
@@ -1350,7 +1382,7 @@ class SessionMediaTests {
         store.finish()
     }
 
-    @Test fun loadMoreAddsTwentyFiveAndPersistsTheWidenedSourceBuffer() = sessionTest { h ->
+    @Test fun loadMoreAddsFiftyAndPersistsTheWidenedSourceBuffer() = sessionTest { h ->
         val pages = (0 until 3).map { page ->
             (1..40).map { index -> mediaAt("m$page-$index", 100_000L - page * 10_000 - (40 - index) * 10) }
         }
@@ -1368,8 +1400,8 @@ class SessionMediaTests {
         store.send(Action.SessionMediaLoadMoreTapped)
         store.receive(Action.SessionMediaWindowResponse::class)
         assertEquals(listOf(null, "c1"), cursors.value)
-        assertEquals(50, store.state.sessionMediaWindow?.items?.size)
-        assertEquals(50, store.state.sessionMediaWindow?.items?.map { it.id }?.toSet()?.size)
+        assertEquals(75, store.state.sessionMediaWindow?.items?.size)
+        assertEquals(75, store.state.sessionMediaWindow?.items?.map { it.id }?.toSet()?.size)
         assertEquals(80, store.state.sessionMediaWindow?.snapshot?.items?.size)
         assertEquals(80, storedWindow(h)?.items?.size)
         assertEquals("c2", storedWindow(h)?.nextCursor)

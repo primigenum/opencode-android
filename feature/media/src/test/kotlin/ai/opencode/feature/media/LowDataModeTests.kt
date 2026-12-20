@@ -295,6 +295,48 @@ class LowDataModeTests {
     }
 
     @Test
+    fun marginPrefetchRespectsConstrainedNetworkAccess() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val loads = Locked(listOf<AgentImageRequest>())
+        val previews = AgentImagePreviews(
+            sizes = AgentImageSizeCache.inMemory,
+            loader = { request, _, _ ->
+                loads.update { it + request }
+                AgentImageResponse.File(AgentImageFixtures.red, AgentImageValidators(entityTag = "\"v1\""))
+            },
+            decoder = AgentImageFixtures.decoder,
+            sleep = {},
+            shouldDeferPrefetch = { true },
+            pathUpdates = { emptyFlow() },
+            dispatcher = dispatcher,
+        )
+        fun request(name: String) = Request.Builder().url("http://lab/api/fs/read/$name").build()
+
+        // A background request without constrained access stays deferred: no loader call, no read.
+        val deferredKey = AgentImageKey(server = "s", path = "/game/margin-1.png")
+        val deferredSighting = AgentImageSighting(deferredKey, "session-media")
+        previews.prefetch(deferredSighting, AgentImageRequest(request("margin-1.png")))
+        delay(20)
+        assertTrue(loads.current.isEmpty())
+        assertEquals(AgentImagePreviews.Phase.Waiting, previews.entry(deferredKey).phase)
+        assertFalse(previews.isFresh(deferredSighting))
+
+        // Session Media's tiles allow constrained access: the prefetch proceeds and its pixels land.
+        val allowedKey = AgentImageKey(server = "s", path = "/game/margin-2.png")
+        val allowedSighting = AgentImageSighting(allowedKey, "session-media")
+        previews.prefetch(allowedSighting, AgentImageRequest(request("margin-2.png"), allowsConstrainedNetworkAccess = true))
+        for (i in 0 until 100) {
+            if (previews.entry(allowedKey).phase == AgentImagePreviews.Phase.Loaded) break
+            delay(5)
+        }
+        assertEquals(1, loads.current.size)
+        assertTrue(loads.current.single().allowsConstrainedNetworkAccess)
+        assertEquals(AgentImagePreviews.Phase.Loaded, previews.entry(allowedKey).phase)
+        assertTrue(previews.isFresh(allowedSighting))
+        previews.close()
+    }
+
+    @Test
     fun mediaPostersReadOnlyADiskCopyWhileLargePrefetchesAreDeferred() = runTest {
         val directory = java.nio.file.Files.createTempDirectory("posters").toFile()
         try {

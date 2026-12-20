@@ -4,6 +4,7 @@ import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.media.AgentFileDestination
 import ai.opencode.feature.media.AgentImageKey
+import ai.opencode.feature.media.AgentImagePreviews
 import ai.opencode.feature.media.AgentImageRequest
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.LinkPreview
@@ -320,6 +321,30 @@ object SessionMedia {
     fun imageFileKey(item: Item, server: OpenCodeServer, fallbackDirectory: String?): AgentImageKey? =
         imageFileKey(item.content, server, item.directoryOr(fallbackDirectory))
 
+    /** What a file image's tile or card shows while its own pixels aren't in memory. */
+    enum class ImageFileState {
+        /** Waiting for its read or decoding it; also a loaded phase without pixels yet. */
+        Loading,
+        /** Its pixels are ready and shown. */
+        Loaded,
+        /** The server says the file is gone. */
+        Missing,
+        /** The server couldn't read it or it isn't a decodable image. */
+        Unavailable,
+    }
+
+    /**
+     * The state a file image shows from its [phase] in the image previews and whether its pixels
+     * are already in memory ([hasPixels]). Only a loaded entry with pixels shows them; every
+     * other phase maps to an explicit placeholder state, never a generic icon.
+     */
+    fun imageFileState(phase: AgentImagePreviews.Phase?, hasPixels: Boolean): ImageFileState = when (phase) {
+        AgentImagePreviews.Phase.Loaded -> if (hasPixels) ImageFileState.Loaded else ImageFileState.Loading
+        AgentImagePreviews.Phase.Missing -> ImageFileState.Missing
+        AgentImagePreviews.Phase.Unavailable -> ImageFileState.Unavailable
+        AgentImagePreviews.Phase.Waiting, AgentImagePreviews.Phase.Loading, null -> ImageFileState.Loading
+    }
+
     /**
      * A tile's read: Session Media is a screen the person opened, so its tiles on screen load on
      * demand even under Data Saver, which restricts only background data.
@@ -359,6 +384,24 @@ object SessionMedia {
         is Content.PastedText -> "doc.plaintext"
         is Content.Link -> "globe"
     }
+}
+
+/**
+ * Whether the Media tab's scroll position asks for the next widening: only once the window is
+ * wider than its first page, when the last visible item is within [SessionMediaWindows.scrollMargin]
+ * of the end.
+ */
+internal fun sessionMediaAutoLoadDue(shownCount: Int, lastVisibleIndex: Int): Boolean =
+    shownCount > SessionMediaWindows.maximumItems &&
+        lastVisibleIndex >= shownCount - SessionMediaWindows.scrollMargin - 1
+
+/** The index in [shown] of the lowest visible item key, ignoring headers and the footer; -1 if none. */
+internal fun sessionMediaLastVisibleIndex(shown: List<SessionMedia.Item>, visibleKeys: List<Any>): Int {
+    val positions = shown.withIndex().associate { (index, item) -> item.id to index }
+    return visibleKeys.mapNotNull { key ->
+        val id = key as? String ?: return@mapNotNull null
+        positions[id]
+    }.maxOrNull() ?: -1
 }
 
 /** The row's real timestamp when the server sent one. */

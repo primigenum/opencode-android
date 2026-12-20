@@ -141,8 +141,17 @@ data class SessionMediaWindows(
     }
 
     companion object {
-        /** The Media tab works on a combined window this many items deep. */
+        /** The Media tab's first window and cached scans: 25 items. */
         const val maximumItems = 25
+
+        /** How many items each widening adds to the combined window: 50. */
+        const val loadMoreItems = 50
+
+        /** How deep the window grows in the background once the first 25 settle: 75. */
+        const val backgroundTarget = maximumItems + loadMoreItems
+
+        /** Items left below the reader that trigger the next widening: 25. */
+        const val scrollMargin = 25
 
         /**
          * Windows kept across sessions, least recently used evicted first. Sized so a family of
