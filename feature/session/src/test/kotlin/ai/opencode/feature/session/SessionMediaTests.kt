@@ -846,6 +846,74 @@ class SessionMediaTests {
         assertEquals(2, groups.size)
     }
 
+    @Test fun filesInTemporaryFoldersAreMarkedForChecking() {
+        fun ref(id: String, path: String, directory: String? = dir, needsCheck: Boolean = false) = SessionMediaRef(
+            id = id,
+            origin = Origin.agent,
+            file = AgentFileReference(path),
+            name = path.substringAfterLast('/'),
+            mime = "image/png",
+            needsCheck = needsCheck,
+            sessionID = "ses_media",
+            directory = directory,
+        )
+        val marked = listOf(
+            ref("tmp-root", "/tmp/x.png"),
+            ref("tmp-nested", "/tmp/opencode/glb-review/smooth_00002/front.png"),
+            ref("cache-tmp", "/home/u/.cache/tmp/opencode/y.png"),
+            ref("project-tmp", "tmp/z.png"),
+            ref("upper-tmp", "/project/TMP/z.png"),
+            ref("no-directory", "/tmp/x.png", directory = null),
+        ).toItems()
+        assertTrue(marked.all { it.needsCheck })
+        val unchecked = listOf(
+            ref("renders", "/project/renders/a.png"),
+            ref("tmpfile", "/project/tmpfile.png"),
+            ref("tmp-name", "/project/renders/tmp.png"),
+            ref("relative", "renders/a.png"),
+            ref("relative-no-directory", "renders/a.png", directory = null),
+        ).toItems()
+        assertTrue(unchecked.none { it.needsCheck })
+        val prechecked = listOf(ref("reply", "/project/renders/prechecked.png", needsCheck = true)).toItems().single()
+        assertTrue(prechecked.needsCheck)
+    }
+
+    @Test fun temporaryFileKeepsNeedsCheckThroughPersistence() {
+        val ref = SessionMediaRef(
+            id = "file:/tmp/x.png",
+            origin = Origin.agent,
+            file = AgentFileReference("/tmp/x.png"),
+            name = "x.png",
+            mime = "image/png",
+            sessionID = "ses_media",
+            directory = dir,
+        )
+        val item = listOf(ref).toItems().single()
+        assertTrue(item.needsCheck)
+        val persisted = item.asRef(windowSource())!!
+        assertTrue(persisted.needsCheck)
+        assertTrue(listOf(persisted).toItems().single().needsCheck)
+    }
+
+    @Test fun temporaryFileChecksAreGroupedUnderItsItemsDirectory() {
+        val temporary = SessionMedia.Item(
+            id = "file:/tmp/x.png",
+            content = Content.File(AgentFileReference("/tmp/x.png"), "x.png", "image/png"),
+            origin = Origin.agent,
+            needsCheck = true,
+            sessionID = "ses_child",
+            directory = "/child",
+        )
+        val groups = sessionMediaCheckGroups(
+            rootDirectory = dir,
+            replyFiles = emptyList(),
+            windowItems = listOf(temporary),
+            fallbackDirectory = dir,
+        )
+        assertEquals(listOf("/tmp/x.png"), groups["/child"]?.map { it.path })
+        assertEquals(1, groups.size)
+    }
+
     // Media History
 
     private fun mediaHash(id: String) = "$id#".padEnd(64, '0')

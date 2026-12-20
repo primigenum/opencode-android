@@ -597,6 +597,19 @@ class AgentFileCheckTests {
     }
 
     @Test
+    fun temporaryFileOutsideTheFolderIsCheckedInItsTmpListing() = runTest {
+        val listing = """{"location":{"directory":"/tmp"},"data":[{"path":"x.png","type":"file"}]}"""
+        WireFixture { WireFixture.Reply.Json(200, listing) }.use { wire ->
+            assertEquals(AgentFileChecks.Result.Found(file("/tmp/x.png")), AgentFileChecks.check(wire.server, directory, file("/tmp/x.png")))
+            assertEquals(AgentFileChecks.Result.Missing, AgentFileChecks.check(wire.server, directory, file("/tmp/y.png")))
+            val request = wire.requests.first()
+            assertEquals("/api/fs/list", request.path)
+            assertEquals(directory, request.queryValue("location[directory]"))
+            assertEquals("/tmp", request.queryValue("path"))
+        }
+    }
+
+    @Test
     fun everyFileWithAPathIsChecked() {
         assertTrue(AgentFileChecks.checks(file("clip.mp4"), directory))
         assertTrue(AgentFileChecks.checks(file("/elsewhere/clip.mp4"), directory))
