@@ -1,6 +1,5 @@
 package ai.opencode.feature.voice
 
-import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.testing.TestIsolationRule
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -117,7 +116,7 @@ class VoiceCallCueTests {
             override fun endCall() {}
             override suspend fun finish() {}
         }
-        val sounds = VoiceCallSounds(clock = Clock.liveValue, haptics = quiet, scope = backgroundScope)
+        val sounds = VoiceCallSounds(clock = virtualClock(), haptics = quiet, scope = backgroundScope)
         val played = mutableListOf<Int>()
         val loop = mutableListOf<Boolean>()
         val id = UUID.randomUUID()
@@ -163,7 +162,7 @@ class VoiceCallCueTests {
             override fun endCall() {}
             override suspend fun finish() {}
         }
-        val sounds = VoiceCallSounds(clock = Clock.liveValue, haptics = quiet, scope = backgroundScope)
+        val sounds = VoiceCallSounds(clock = virtualClock(), haptics = quiet, scope = backgroundScope)
         assertFalse("No call: the app’s UI sound plays it", sounds.shutter())
 
         val played = mutableListOf<Int>()

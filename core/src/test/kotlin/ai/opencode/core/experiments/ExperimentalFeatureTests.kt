@@ -1,6 +1,7 @@
 package ai.opencode.core.experiments
 
 import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.dependencies.withDependencies
@@ -13,6 +14,7 @@ import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.sharing.experimental
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
+import android.os.SystemClock
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.serializer
@@ -26,6 +28,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.nanoseconds
 
 class ExperimentalFeatureTests {
     @get:Rule val isolation = TestIsolationRule()
@@ -184,5 +188,21 @@ class LiveSharedStorageTests {
         store.flush()
         assertEquals(0, encodes)
         assertEquals(listOf("a", "b"), store.reference(key).value)
+    }
+}
+
+/** The live clock's Android base, under Robolectric for [SystemClock]. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class LiveClockTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test
+    fun theLiveClockCountsElapsedRealtimeMillisecondsNotNanoTime() {
+        val before = SystemClock.elapsedRealtime().milliseconds
+        val now = Clock.liveValue.now()
+        val after = SystemClock.elapsedRealtime().milliseconds
+        assertTrue("Live clock $now is not elapsedRealtime in [$before, $after]", now in before..after)
+        assertTrue("Live clock must not use System.nanoTime()", now != System.nanoTime().nanoseconds)
     }
 }

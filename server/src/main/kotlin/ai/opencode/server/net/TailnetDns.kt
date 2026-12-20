@@ -77,8 +77,8 @@ internal class TailnetDns(
         /** The live value: the VPN network's resolver, else the system one, both bounded by a timeout. */
         val liveValue: Dns by lazy {
             TailnetDns(
-                tailnet = Resolver { hostname -> resolveOnVpn(hostname) },
-                system = Resolver(Dns.SYSTEM::lookup),
+                tailnet = bounded { hostname -> resolveOnVpn(hostname) },
+                system = bounded { hostname -> Dns.SYSTEM.lookup(hostname) },
                 clockMillis = SystemClock::elapsedRealtime,
             )
         }
@@ -89,15 +89,23 @@ internal class TailnetDns(
             }
         }
 
+        /**
+         * Wraps [lookup] so every call runs on [on] and gives up after [timeoutMillis] as
+         * [UnknownHostException] with a [TimeoutException] cause.
+         */
+        fun bounded(
+            timeoutMillis: Long = RESOLVE_TIMEOUT_MILLIS,
+            on: ExecutorService = executor,
+            lookup: (String) -> List<InetAddress>,
+        ): Resolver = Resolver { hostname -> resolveWithin(on, timeoutMillis, hostname, lookup) }
+
         private fun resolveOnVpn(hostname: String): List<InetAddress> {
             val context = runCatching { dependency(AppContext).applicationContext }.getOrNull()
                 ?: throw UnknownHostException(hostname)
             val manager = context.getSystemService(ConnectivityManager::class.java)
                 ?: throw UnknownHostException(hostname)
             val network = vpnNetwork(manager) ?: throw UnknownHostException(hostname)
-            return resolveWithin(executor, RESOLVE_TIMEOUT_MILLIS, hostname) { host ->
-                network.getAllByName(host).toList()
-            }
+            return network.getAllByName(hostname).toList()
         }
 
         /**

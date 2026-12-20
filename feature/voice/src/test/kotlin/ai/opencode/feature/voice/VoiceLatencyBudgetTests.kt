@@ -114,7 +114,7 @@ class VoiceLatencyBudgetTests {
 
     /** A test container on real time, with the client's transport. */
     private suspend fun <R> real(transport: OpenCodeTransport? = null, block: suspend () -> R): R = withTestDependencies({
-        this[Clock] = Clock.liveValue
+        this[Clock] = realTimeClock()
         this[DateClient] = DateClient.liveValue
         transport?.let { this[OpenCodeTransport] = it }
     }, block)

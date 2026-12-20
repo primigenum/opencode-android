@@ -192,9 +192,10 @@ class VoiceResumeTests {
     private companion object {
         /** The coordinator's world: real time. */
         fun coordinatorDependencies(): DependencyValues = DependencyValues.testing().update {
-            this[Clock] = Clock.liveValue
+            val clock = realTimeClock()
+            this[Clock] = clock
             this[DateClient] = DateClient.liveValue
-            this[VoiceCallSounds] = VoiceCallSounds(clock = Clock.liveValue, haptics = quietEngine)
+            this[VoiceCallSounds] = VoiceCallSounds(clock = clock, haptics = quietEngine)
         }
 
         /** Plays every pattern: keeps the Android fallback haptics out of these tests. */
