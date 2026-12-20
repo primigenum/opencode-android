@@ -86,7 +86,7 @@ object SessionMedia {
         val row: Int = 0,
         /** When it was shared: its row's time, or the nearest earlier row's; null before any. */
         val date: Instant? = null,
-        /** A reply's file card, checked before it shows. */
+        /** A reply's file card or a file in a temporary folder, checked before it shows. */
         val needsCheck: Boolean = false,
         /** The session and folder this item came from; null on the transcript's own rows. */
         val sessionID: String? = null,
@@ -229,6 +229,17 @@ object SessionMedia {
     }
 
     fun filtered(items: List<Item>, filter: Filter): List<Item> = items.filter { it.filter == filter }
+
+    /**
+     * Whether [reference] resolves inside a directory named `tmp`, whatever the case: work files
+     * kept there are deleted when cleaned up, so their cards must be checked before they show.
+     * Only directory segments count, so a file merely named `tmp.png` is not temporary.
+     */
+    fun isTemporary(reference: AgentFileReference, directory: String?): Boolean {
+        val target = reference.target(directory) ?: return false
+        val directories = target.absolutePath.replace('\\', '/').split('/').dropLast(1)
+        return directories.any { it.equals("tmp", ignoreCase = true) }
+    }
 
     /** A tile's length: "0:42", "12:05", "1:02:09". */
     fun durationText(ms: Long): String {

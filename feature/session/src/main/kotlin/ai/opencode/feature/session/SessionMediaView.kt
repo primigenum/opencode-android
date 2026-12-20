@@ -179,8 +179,8 @@ internal fun sessionMediaWindowMode(reverted: Boolean, hasWindow: Boolean, loadi
 }
 
 /**
- * Groups the reply cards and window file cards to check under the folder of the source that
- * produced them; legacy refs fall back to the session's folder.
+ * Groups the reply cards, window file cards and temporary-file cards to check under the folder
+ * of the source that produced them; legacy refs fall back to the session's folder.
  */
 internal fun sessionMediaCheckGroups(
     rootDirectory: String?,

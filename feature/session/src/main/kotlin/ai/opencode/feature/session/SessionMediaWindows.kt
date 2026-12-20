@@ -43,7 +43,7 @@ data class SessionMediaRef(
     val name: String? = null,
     val mime: String? = null,
     val thumbnail: OpenCodeImageAttachment? = null,
-    /** A reply's file card, checked before it shows. */
+    /** A reply's file card or a file in a temporary folder, checked before it shows. */
     val needsCheck: Boolean = false,
     /** The session whose message held this item, and its folder; null on legacy refs. */
     val sessionID: String? = null,
@@ -226,7 +226,7 @@ fun List<SessionMediaRef>.toItems(): List<SessionMedia.Item> = mapIndexedNotNull
         origin = ref.origin,
         row = lastIndex - index,
         date = ref.dateMillis?.let(Instant::ofEpochMilli),
-        needsCheck = ref.needsCheck,
+        needsCheck = ref.needsCheck || (ref.file?.let { SessionMedia.isTemporary(it, ref.directory) } == true),
         sessionID = ref.sessionID,
         directory = ref.directory,
     )
