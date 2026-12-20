@@ -190,10 +190,15 @@
     <string name="composer_dictation_locale_unsupported">Diktování zatím není dostupné pro váš jazyk.</string>
     <string name="composer_dictation_audio_unavailable">Nepodařilo se spustit nahrávání pro diktování.</string>
     <string name="composer_dictation_recognizer_failed">Nepodařilo se přepsat diktování (chyba %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL serveru diktování není platná. Zkontrolujte ji v Nastavení.</string>
+    <string name="composer_dictation_server_unreachable">Nepodařilo se připojit k serveru diktování.</string>
+    <string name="composer_dictation_server_error">Server diktování odpověděl chybou (%1$d).</string>
+    <string name="composer_dictation_timeout">Server diktování odpovídal příliš dlouho.</string>
+    <string name="composer_dictation_capture_failed">Nepodařilo se zachytit zvuk pro diktování.</string>
+    <string name="composer_dictation_no_speech">Nebyla rozpoznána řeč</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Nahrávání, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepodařilo se odmítnout požadavek</string>
     <string name="composer_request_answer_failed">Nepodařilo se odeslat odpověď</string>

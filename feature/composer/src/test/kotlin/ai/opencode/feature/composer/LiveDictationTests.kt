@@ -1,5 +1,8 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.log.AppLog
+import ai.opencode.core.store.Reducer
+import ai.opencode.core.store.TestStore
 import android.speech.ModelDownloadListener
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -16,11 +19,15 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
+import java.time.Instant
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Presses, stops and cancels against a fake microphone and model: each only
@@ -49,6 +56,9 @@ class LiveDictationTests {
     class Fake(
         loads: Boolean = true, finishes: Boolean = true, permits: Boolean = true,
         private val isInstallFallback: Boolean = false,
+        private val finishError: Throwable? = null,
+        private val modelFinishTimeout: Duration = 10.seconds,
+        private val engineFinishTimeout: () -> Duration = { 10.seconds },
         private val load: suspend (Boolean) -> Unit = {},
     ) {
         /** The shared session's owner: dictation's claims and a call's both bump it. */
@@ -106,6 +116,7 @@ class LiveDictationTests {
                     load(install)
                     model(id)
                 },
+                finishTimeout = engineFinishTimeout,
             )
 
         private fun model(id: Int) = DictationModel(
@@ -119,9 +130,10 @@ class LiveDictationTests {
             finish = {
                 finishGate.await()
                 finished.append(id)
-                synchronized(results) { results[id] }?.close()
+                synchronized(results) { results[id] }?.close(finishError)
             },
             cancel = { synchronized(results) { results[id] }?.close() },
+            finishTimeout = modelFinishTimeout,
         )
 
         fun say(text: String, model: Int, isFinal: Boolean = true) {
@@ -175,6 +187,15 @@ class LiveDictationTests {
         }
     }
 
+    private fun assertDictationLog(since: Instant, level: String, code: String, transcript: String? = null) {
+        val lines = AppLog.recentLines(since).filter { "dictation_error" in it }
+        assertEquals("exactly one $code log expected: $lines", 1, lines.size)
+        val line = lines.single()
+        assertTrue("$level $code expected in $line", line.contains(" $level voice: $code"))
+        assertFalse("URL leaked into $line", line.contains("://"))
+        if (transcript != null) assertFalse("transcript leaked into $line", line.contains(transcript))
+    }
+
     @Test fun aStoppedInstallTimesOutAndIgnoresLateDownloadCallbacks() = runTest {
         val listeners = mutableListOf<ModelDownloadListener>()
         var activeInstalls = 0
@@ -193,7 +214,9 @@ class LiveDictationTests {
         testScheduler.advanceTimeBy(1)
         testScheduler.runCurrent()
         assertTrue(stopping.isCompleted)
-        assertEquals("Dictation isn’t available for your language yet.", stream.receiveCatching().exceptionOrNull()?.message)
+        val timedOut = stream.receiveCatching().exceptionOrNull()
+        assertTrue("the stopped install must time out as Timeout: $timedOut", timedOut is DictationError.Timeout)
+        assertEquals("The dictation server took too long to respond.", timedOut?.message)
         assertEquals(0, activeInstalls)
         assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
 
@@ -541,5 +564,367 @@ class LiveDictationTests {
         adopting.join()
         settle()
         assertFalse("the mic outlived its cancelled press", fake.micIsOn)
+    }
+
+    @Test fun aHangingModelFinishTimesOutAsTimeout() = runTest {
+        val fake = Fake(finishes = false)
+        val dictation = LiveDictation(fake.engine, StandardTestDispatcher(testScheduler))
+        val (press, stream) = press(dictation)
+        testScheduler.runCurrent()
+        assertEquals(listOf(1), fake.started.value)
+        val stopping = launch { dictation.stop(press) }
+        testScheduler.advanceTimeBy(9_999)
+        assertFalse(stopping.isCompleted)
+        testScheduler.advanceTimeBy(1)
+        testScheduler.runCurrent()
+        assertTrue(stopping.isCompleted)
+        val failure = stream.receiveCatching().exceptionOrNull()
+        assertTrue("a hanging finish must time out as Timeout: $failure", failure is DictationError.Timeout)
+        assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+    }
+
+    @Test fun stoppingBeforeAModelLoadsUsesTheEngineFinishTimeout() {
+        for ((timeout, beforeDeadline) in listOf(15.seconds to 14_999L, 10.seconds to 9_999L)) {
+            runTest {
+                val fake = Fake(loads = false, engineFinishTimeout = { timeout })
+                val dictation = LiveDictation(fake.engine, StandardTestDispatcher(testScheduler))
+                val (press, stream) = press(dictation)
+                testScheduler.runCurrent()
+                assertEquals(1, fake.loadsStarted.get())
+                val stopping = launch { dictation.stop(press) }
+                testScheduler.advanceTimeBy(beforeDeadline)
+                assertFalse("$timeout finished before its deadline", stopping.isCompleted)
+                testScheduler.advanceTimeBy(1)
+                testScheduler.runCurrent()
+                assertTrue("$timeout did not finish at its deadline", stopping.isCompleted)
+                val failure = stream.receiveCatching().exceptionOrNull()
+                assertTrue("$timeout: $failure", failure is DictationError.Timeout)
+                assertFalse("$timeout: $failure", failure is DictationError.LocaleUnsupported)
+                assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+            }
+        }
+    }
+
+    @Test fun theModelLessFinishDeadlineFollowsTheCurrentDictationServer() {
+        val cases = listOf(
+            Triple("", "https://parla.example/parla", 10.seconds to 15.seconds),
+            Triple("https://parla.example/parla", "", 15.seconds to 10.seconds),
+        )
+        for ((initialURL, nextURL, deadlines) in cases) {
+            val (initialDeadline, nextDeadline) = deadlines
+            runTest {
+                var serverURL = initialURL
+                val timeout = dictationFinishTimeout { serverURL.trim().isNotEmpty() }
+                val fake = Fake(loads = false, engineFinishTimeout = timeout)
+                val dictation = LiveDictation(fake.engine, StandardTestDispatcher(testScheduler))
+                val (press, stream) = press(dictation)
+                testScheduler.runCurrent()
+                assertEquals(1, fake.loadsStarted.get())
+                assertEquals(initialDeadline, timeout())
+                serverURL = nextURL
+                assertEquals(nextDeadline, timeout())
+                val stopping = launch { dictation.stop(press) }
+                testScheduler.advanceTimeBy(nextDeadline.inWholeMilliseconds - 1)
+                assertFalse("$initialURL -> $nextURL finished before its deadline", stopping.isCompleted)
+                testScheduler.advanceTimeBy(1)
+                testScheduler.runCurrent()
+                assertTrue("$initialURL -> $nextURL did not finish at its deadline", stopping.isCompleted)
+                val failure = stream.receiveCatching().exceptionOrNull()
+                assertTrue("$initialURL -> $nextURL: $failure", failure is DictationError.Timeout)
+                assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+            }
+        }
+    }
+
+    @Test fun noSpeechWithoutWordsEndsQuietlyWithoutFailingTheSession() = runBlocking {
+        for (isInstallFallback in listOf(false, true)) {
+            val fake = Fake(isInstallFallback = isInstallFallback, finishError = DictationNoSpeech())
+            val dictation = LiveDictation(fake.engine)
+            val (press, stream) = press(dictation)
+            until { fake.started.value.isNotEmpty() }
+            dictation.stop(press)
+            val failure = stream.receiveCatching().exceptionOrNull()
+            assertTrue("fallback=$isInstallFallback: $failure", failure is DictationNoSpeech)
+            assertFalse("fallback=$isInstallFallback: $failure", failure is DictationError.LocaleUnsupported)
+            assertEquals(listOf(DictationEnd.Insert), fake.releasedEnds.value)
+        }
+    }
+
+    @Test fun noSpeechAfterWordsKeepsTheWordsAndEndsNormally() = runBlocking {
+        val fake = Fake(finishError = DictationNoSpeech())
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        fake.say("hola", model = fake.started.value.single())
+        assertEquals("hola", stream.receive())
+        val since = Instant.now()
+        dictation.stop(press)
+        val end = stream.receiveCatching()
+        assertTrue(end.isClosed)
+        assertNull(end.exceptionOrNull())
+        assertEquals(listOf(DictationEnd.Insert), fake.releasedEnds.value)
+        assertDictationLog(since, "notice", "dictation_error kind=no_speech", transcript = "hola")
+    }
+
+    @Test fun aRealFailureWithoutWordsIsReportedAndFailsTheEnd() = runBlocking {
+        val fake = Fake(finishError = DictationError.ServerError(500))
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        val since = Instant.now()
+        dictation.stop(press)
+        val failure = stream.receiveCatching().exceptionOrNull()
+        assertTrue("$failure", failure is DictationError.ServerError && failure.code == 500)
+        assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+        val lines = AppLog.recentLines(since).filter { "dictation_error" in it }
+        assertTrue("wordless failures propagate to the reducer for its single log: $lines", lines.isEmpty())
+    }
+
+    @Test fun aRealFailureAfterWordsKeepsTheWordsAndFailsTheEnd() = runBlocking {
+        val fake = Fake(finishError = DictationError.ServerError(500))
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        fake.say("hola", model = fake.started.value.single())
+        assertEquals("hola", stream.receive())
+        val since = Instant.now()
+        dictation.stop(press)
+        val end = stream.receiveCatching()
+        assertTrue(end.isClosed)
+        assertNull(end.exceptionOrNull())
+        assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+        assertDictationLog(since, "error", "dictation_error kind=server_http code=500", transcript = "hola")
+    }
+
+    @Test fun aRecognizerFailureAfterWordsLogsTheStableCode() = runBlocking {
+        val fake = Fake(finishError = DictationError.Recognizer(7))
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        fake.say("hola", model = fake.started.value.single())
+        assertEquals("hola", stream.receive())
+        val since = Instant.now()
+        dictation.stop(press)
+        val end = stream.receiveCatching()
+        assertTrue(end.isClosed)
+        assertNull(end.exceptionOrNull())
+        assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+        assertDictationLog(since, "error", "dictation_error kind=recognizer code=7", transcript = "hola")
+    }
+
+    @Test fun aFinishTimeoutAfterWordsLogsTheTimeoutAndKeepsTheWords() = runTest {
+        val fake = Fake(finishes = false)
+        val dictation = LiveDictation(fake.engine, StandardTestDispatcher(testScheduler))
+        val (press, stream) = press(dictation)
+        testScheduler.runCurrent()
+        fake.say("hola", model = fake.started.value.single())
+        testScheduler.runCurrent()
+        assertEquals("hola", stream.receive())
+        val since = Instant.now()
+        val stopping = launch { dictation.stop(press) }
+        testScheduler.advanceTimeBy(9_999)
+        assertFalse(stopping.isCompleted)
+        testScheduler.advanceTimeBy(1)
+        testScheduler.runCurrent()
+        assertTrue(stopping.isCompleted)
+        val end = stream.receiveCatching()
+        assertTrue(end.isClosed)
+        assertNull(end.exceptionOrNull())
+        assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+        assertDictationLog(since, "error", "dictation_error kind=timeout", transcript = "hola")
+    }
+
+    @Test fun cancelAndDiscardNeverProduceANoSpeechNotice() = runBlocking {
+        val cancelledFake = Fake(finishError = DictationNoSpeech())
+        val cancelledDictation = LiveDictation(cancelledFake.engine)
+        val (cancelledPress, cancelledStream) = press(cancelledDictation)
+        until { cancelledFake.started.value.isNotEmpty() }
+        cancelledDictation.cancel(cancelledPress)
+        val cancelled = cancelledStream.receiveCatching()
+        assertTrue(cancelled.isClosed)
+        assertNull(cancelled.exceptionOrNull())
+        assertEquals(listOf(DictationEnd.Cancel), cancelledFake.releasedEnds.value)
+
+        val discardedFake = Fake(finishes = false, finishError = DictationNoSpeech())
+        val discardedDictation = LiveDictation(discardedFake.engine)
+        val (discardedPress, discardedStream) = press(discardedDictation)
+        until { discardedFake.started.value.isNotEmpty() }
+        val stopping = background.launch { discardedDictation.stop(discardedPress) }
+        until { discardedFake.micsStopped.get() == 1 }
+        discardedDictation.cancel(discardedPress)
+        discardedFake.finishGate.open()
+        stopping.join()
+        val discarded = discardedStream.receiveCatching()
+        assertTrue(discarded.isClosed)
+        assertNull(discarded.exceptionOrNull())
+        assertEquals(listOf(DictationEnd.Cancel), discardedFake.releasedEnds.value)
+    }
+
+    @Test fun aCaptureFailureEndsTheRecordingAsFailed() = runBlocking {
+        val fake = Fake()
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        val since = Instant.now()
+        fake.events.value.single().invoke(DictationCaptureEvent.Failed)
+        val failure = stream.receiveCatching().exceptionOrNull()
+        assertTrue("a capture failure must surface: $failure", failure is DictationError.CaptureFailed)
+        until { fake.releasedEnds.value.isNotEmpty() }
+        assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+        assertTrue("the mic must be stopped", fake.micsStopped.get() >= 1)
+        val wordlessLines = AppLog.recentLines(since).filter { "dictation_error" in it }
+        assertTrue("wordless capture failures propagate for the reducer to log: $wordlessLines", wordlessLines.isEmpty())
+
+        val worded = Fake()
+        val wordedDictation = LiveDictation(worded.engine)
+        val (wordedPress, wordedStream) = press(wordedDictation)
+        until { worded.started.value.isNotEmpty() }
+        worded.say("hola", model = worded.started.value.single())
+        assertEquals("hola", wordedStream.receive())
+        val wordedSince = Instant.now()
+        worded.events.value.single().invoke(DictationCaptureEvent.Failed)
+        val end = wordedStream.receiveCatching()
+        assertTrue(end.isClosed)
+        assertNull(end.exceptionOrNull())
+        until { worded.releasedEnds.value.isNotEmpty() }
+        assertEquals(listOf(DictationEnd.Failed), worded.releasedEnds.value)
+        assertDictationLog(wordedSince, "error", "dictation_error kind=capture", transcript = "hola")
+    }
+
+    private fun startReducer(dictation: DictationClient) =
+        Reducer<DictationFeature.State, DictationFeature.Action> { state, action ->
+            when (action) {
+                DictationFeature.Action.MicTapped -> DictationFeature.start(state, draft = "", dictation = dictation)
+                DictationFeature.Action.MicPressCancelled -> DictationFeature.stop(state, endedAt = null, dictation = dictation)
+                else -> DictationFeature.reduce(state, action)
+            }
+        }
+
+    @Test fun dictationFeatureMapsNoSpeechToAQuietNoticeAndRealErrorsToErrors() = runTest {
+        val noSpeech = DictationClient(begin = { 1 }, start = { throw DictationNoSpeech() })
+        val noSpeechStore = TestStore(DictationFeature.State(), startReducer(noSpeech), this)
+        val noSpeechSince = Instant.now()
+        noSpeechStore.send(DictationFeature.Action.MicTapped) {
+            it.copy(phase = DictationFeature.Phase.Preparing, press = 1, origin = DictationFeature.Origin(sessionID = null))
+        }
+        noSpeechStore.receive(
+            DictationFeature.Action.Stopped(errorMessage = null, recording = 0, notice = DictationFeature.Notice.NoSpeech),
+        ) {
+            it.copy(notice = DictationFeature.Notice.NoSpeech)
+        }
+        noSpeechStore.finish()
+        assertEquals(DictationFeature.Notice.NoSpeech, noSpeechStore.state.notice)
+        assertNull(noSpeechStore.state.error)
+        assertDictationLog(noSpeechSince, "notice", "dictation_error kind=no_speech")
+
+        val serverError = DictationClient(begin = { 2 }, start = { throw DictationError.ServerError(500) })
+        val errorStore = TestStore(DictationFeature.State(), startReducer(serverError), this)
+        val errorSince = Instant.now()
+        errorStore.send(DictationFeature.Action.MicTapped) {
+            it.copy(phase = DictationFeature.Phase.Preparing, press = 2, origin = DictationFeature.Origin(sessionID = null))
+        }
+        errorStore.receive(
+            DictationFeature.Action.Stopped(errorMessage = "The dictation server responded with an error (500).", recording = 0),
+        ) { it }
+        errorStore.finish()
+        assertNull(errorStore.state.notice)
+        assertDictationLog(errorSince, "error", "dictation_error kind=server_http code=500")
+    }
+
+    @Test fun dictationFeatureCancellationBranchesSendNoNotice() = runTest {
+        val yielded = DictationClient(begin = { 3 }, start = { throw CancellationException("yielded") })
+        val yieldedStore = TestStore(DictationFeature.State(), startReducer(yielded), this)
+        yieldedStore.send(DictationFeature.Action.MicTapped) {
+            it.copy(phase = DictationFeature.Phase.Preparing, press = 3, origin = DictationFeature.Origin(sessionID = null))
+        }
+        yieldedStore.receive(DictationFeature.Action.Stopped(errorMessage = null, recording = 0)) { it }
+        yieldedStore.finish()
+        assertNull(yieldedStore.state.notice)
+        assertNull(yieldedStore.state.error)
+
+        var cancelledPress: Int? = null
+        val gate = CompletableDeferred<Unit>()
+        val hanging = DictationClient(
+            begin = { 4 },
+            start = { gate.await(); Channel<String>() },
+            cancel = { press -> cancelledPress = press },
+        )
+        val cancelledStore = TestStore(DictationFeature.State(), startReducer(hanging), this)
+        cancelledStore.send(DictationFeature.Action.MicTapped) {
+            it.copy(phase = DictationFeature.Phase.Preparing, press = 4, origin = DictationFeature.Origin(sessionID = null))
+        }
+        cancelledStore.send(DictationFeature.Action.MicPressCancelled) {
+            it.copy(phase = DictationFeature.Phase.Idle, origin = null)
+        }
+        cancelledStore.finish()
+        assertEquals(4, cancelledPress)
+        assertNull(cancelledStore.state.notice)
+        assertNull(cancelledStore.state.error)
+    }
+
+    @Test fun dictationFeatureNoticeActionsAreScopedToTheirRecording() = runTest {
+        val store = TestStore(
+            DictationFeature.State(
+                error = "old error",
+                notice = DictationFeature.Notice.NoSpeech,
+                recording = 5,
+            ),
+            DictationFeature,
+            this,
+        )
+        store.send(DictationFeature.Action.NoticeExpired(recording = 4)) { it }
+        store.send(DictationFeature.Action.NoticeExpired(recording = 5)) { it.copy(notice = null) }
+        store.send(
+            DictationFeature.Action.Stopped(errorMessage = null, recording = 5, notice = DictationFeature.Notice.NoSpeech),
+        ) {
+            it.copy(notice = DictationFeature.Notice.NoSpeech)
+        }
+        store.send(DictationFeature.Action.Stopped(errorMessage = null, recording = 4, notice = null)) { it }
+        store.send(DictationFeature.Action.Stopped(errorMessage = null, recording = 5, notice = null)) {
+            it.copy(notice = null)
+        }
+        store.send(
+            DictationFeature.Action.Stopped(errorMessage = null, recording = 5, notice = DictationFeature.Notice.NoSpeech),
+        ) {
+            it.copy(notice = DictationFeature.Notice.NoSpeech)
+        }
+        store.send(DictationFeature.Action.ErrorDismissed) { it.copy(error = null, notice = null) }
+        store.finish()
+    }
+
+    @Test fun systemRecognizerErrorsMapToNoSpeechCancellationAndFailures() {
+        assertTrue(recognitionError(android.speech.SpeechRecognizer.ERROR_NO_MATCH, cancelled = false) is DictationNoSpeech)
+        assertTrue(recognitionError(android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT, cancelled = false) is DictationNoSpeech)
+        assertNull(recognitionError(android.speech.SpeechRecognizer.ERROR_CLIENT, cancelled = true))
+        val unexpectedClient = recognitionError(android.speech.SpeechRecognizer.ERROR_CLIENT, cancelled = false)
+        assertTrue(
+            "$unexpectedClient",
+            unexpectedClient is DictationError.Recognizer && unexpectedClient.code == android.speech.SpeechRecognizer.ERROR_CLIENT,
+        )
+        assertTrue(recognitionError(android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS, cancelled = false) is DictationError.MicrophoneDenied)
+        assertTrue(recognitionError(android.speech.SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE, cancelled = false) is DictationError.LocaleUnsupported)
+        assertTrue(recognitionError(android.speech.SpeechRecognizer.ERROR_NETWORK, cancelled = false) is DictationError.Recognizer)
+        val noSpeech: Any = DictationNoSpeech()
+        assertFalse(noSpeech is DictationError)
+    }
+
+    @Test fun dictationErrorLogUsesStableContentFreeCodes() {
+        assertEquals("dictation_error kind=no_speech", dictationErrorLog(DictationNoSpeech()))
+        assertEquals("dictation_error kind=invalid_url", dictationErrorLog(DictationError.InvalidServerURL()))
+        assertEquals("dictation_error kind=network", dictationErrorLog(DictationError.ServerUnreachable()))
+        assertEquals("dictation_error kind=timeout", dictationErrorLog(DictationError.Timeout()))
+        assertEquals("dictation_error kind=server_http code=502", dictationErrorLog(DictationError.ServerError(502)))
+        assertEquals("dictation_error kind=capture", dictationErrorLog(DictationError.CaptureFailed()))
+        assertEquals("dictation_error kind=capture", dictationErrorLog(DictationError.AudioFormatUnavailable()))
+        assertEquals("dictation_error kind=locale", dictationErrorLog(DictationError.LocaleUnsupported()))
+        assertEquals("dictation_error kind=permission", dictationErrorLog(DictationError.MicrophoneDenied()))
+        assertEquals("dictation_error kind=recognizer code=7", dictationErrorLog(DictationError.Recognizer(7)))
+        assertEquals("dictation_error kind=unknown", dictationErrorLog(IllegalStateException("x")))
+        assertNull(dictationErrorLog(CancellationException("cancelled")))
+        assertEquals("The dictation server URL isn’t valid. Check it in Settings.", DictationError.InvalidServerURL().errorDescription)
+        assertEquals("Couldn’t reach the dictation server.", DictationError.ServerUnreachable().errorDescription)
+        assertEquals("The dictation server responded with an error (502).", DictationError.ServerError(502).errorDescription)
+        assertEquals("The dictation server took too long to respond.", DictationError.Timeout().errorDescription)
+        assertEquals("Couldn’t capture audio for dictation.", DictationError.CaptureFailed().errorDescription)
     }
 }

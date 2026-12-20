@@ -3,6 +3,7 @@ package ai.opencode.feature.composer
 import ai.opencode.core.dependencies.Dependency
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
+import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
@@ -74,6 +75,9 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
     /** Which session a recording belongs to; a draft is null. */
     data class Origin(val sessionID: String?)
 
+    /** A quiet, non-error outcome of a finished recording; the UI resolves the text. */
+    enum class Notice { NoSpeech }
+
     data class Carried(
         val phase: Phase,
         val recording: Int,
@@ -93,6 +97,8 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
     data class State(
         val phase: Phase = Phase.Idle,
         val error: String? = null,
+        /** A quiet notice after the last recording (e.g. no speech detected); cleared like the error. */
+        val notice: Notice? = null,
         /** What was typed before the recording, spaced for its words to follow. */
         val base: String = "",
         /**
@@ -229,11 +235,14 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         /** Stop on the dictation notification: finish into the draft, never send. */
         data object StopRequested : Action
 
-        /** Tapped × on the composer's error. */
+        /** Tapped × on the composer's error or notice. */
         data object ErrorDismissed : Action
+
+        /** A quiet notice's timer ran out; a stale timer never clears a newer recording's notice. */
+        data class NoticeExpired(val recording: Int = 0) : Action
         data object Ready : Action
         data class Updated(val transcript: String, val recording: Int = 0) : Action
-        data class Stopped(val errorMessage: String?, val recording: Int = 0) : Action
+        data class Stopped(val errorMessage: String?, val recording: Int = 0, val notice: Notice? = null) : Action
     }
 
     data class CancelID(val recording: Int)
@@ -291,7 +300,11 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
                 return finish(state, send = delivery, dictation = dictation)
             }
 
-            Action.ErrorDismissed -> return Reduced(state.copy(error = null))
+            Action.ErrorDismissed -> return Reduced(state.copy(error = null, notice = null))
+
+            is Action.NoticeExpired -> return Reduced(
+                if (action.recording == state.recording) state.copy(notice = null) else state,
+            )
 
             Action.Ready -> {
                 if (state.phase != Phase.Preparing) return Reduced(state)
@@ -309,7 +322,12 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
                 return Reduced(state)
             }
 
-            Action.MicTapped, Action.MicPressBegan, Action.MicPressReleased, Action.MicPressCancelled, is Action.Stopped ->
+            is Action.Stopped -> {
+                if (action.recording != state.recording) return Reduced(state)
+                return Reduced(state.copy(notice = action.notice))
+            }
+
+            Action.MicTapped, Action.MicPressBegan, Action.MicPressReleased, Action.MicPressCancelled ->
                 return Reduced(state)
         }
     }
@@ -326,6 +344,7 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val press = dictation.begin()
         val next = state.copy(
             error = null,
+            notice = null,
             phase = Phase.Preparing,
             base = State.base(after = draft),
             press = press,
@@ -334,8 +353,19 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         )
         val effect = Effect.run<Action>(
             onError = { error, send ->
-                val message = if (error is CancellationException) null else (error as? DictationError)?.errorDescription ?: error.message
-                send(Action.Stopped(errorMessage = message, recording = recording))
+                dictationErrorLog(error)?.let { line ->
+                    if (error is DictationNoSpeech) AppLog.voice.notice(line) else AppLog.voice.error(line)
+                }
+                val stopped = when {
+                    error is CancellationException -> Action.Stopped(errorMessage = null, recording = recording)
+                    error is DictationNoSpeech ->
+                        Action.Stopped(errorMessage = null, recording = recording, notice = Notice.NoSpeech)
+                    else -> Action.Stopped(
+                        errorMessage = (error as? DictationError)?.errorDescription ?: error.message,
+                        recording = recording,
+                    )
+                }
+                send(stopped)
             },
         ) { send ->
             DictationLatency.mark("effect_start")

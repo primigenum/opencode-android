@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Diktimi</string>
     <string name="settings_sessions_dictation_server_header">Serveri i diktimit</string>
     <string name="settings_sessions_dictation_server_hint">Lëre bosh për të përdorur njohësin e zërit të sistemit.</string>
+    <string name="settings_sessions_dictation_server_invalid">Fut një URL të vlefshme serveri, ose lëre bosh për të përdorur njohësin e sistemit.</string>
     <string name="settings_sessions_transcript_header">Transkripti</string>
     <string name="settings_sessions_verbosity">Niveli i detajeve</string>
     <string name="settings_sessions_verbosity_low">I ulët</string>

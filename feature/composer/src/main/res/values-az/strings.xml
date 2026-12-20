@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Diliniz üçün diktə hələ əlçatan deyil.</string>
     <string name="composer_dictation_audio_unavailable">Diktə üçün səs sessiyası başladıla bilmədi.</string>
     <string name="composer_dictation_recognizer_failed">Diktəni mətnə çevirmək mümkün olmadı (xəta %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Diktə serverinin URL-i düzgün deyil. Onu Tənzimləmələrdə yoxlayın.</string>
+    <string name="composer_dictation_server_unreachable">Diktə serveri ilə əlaqə qurmaq mümkün olmadı.</string>
+    <string name="composer_dictation_server_error">Diktə serveri xəta ilə cavab verdi (%1$d).</string>
+    <string name="composer_dictation_timeout">Diktə serveri cavab verməkdə çox gecikdi.</string>
+    <string name="composer_dictation_capture_failed">Diktə üçün səs yazmaq mümkün olmadı.</string>
+    <string name="composer_dictation_no_speech">Nitq aşkar edilmədi</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yüklənir, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Sorğu bağlana bilmədi</string>
     <string name="composer_request_answer_failed">Cavab göndərilə bilmədi</string>

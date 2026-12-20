@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">ဆက်ရှင်များ</string>
     <string name="system_share_pinned_header">ထိပ်တွင် ချိတ်ထားသည်များ</string>
     <string name="system_share_recents_header">လတ်တလော</string>
-
-    <!-- Widget configuration -->
 </resources>

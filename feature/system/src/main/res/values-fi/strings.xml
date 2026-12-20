@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Istunnot</string>
     <string name="system_share_pinned_header">Kiinnitetyt</string>
     <string name="system_share_recents_header">Viimeaikaiset</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">ལཱ་ཡུན་ཚུ།</string>
     <string name="system_share_pinned_header">གཏན་བཟུང་འབད་ཡོདཔ།</string>
     <string name="system_share_recents_header">འཕྲལ་གྱི།</string>
-
-    <!-- Widget configuration -->
 </resources>

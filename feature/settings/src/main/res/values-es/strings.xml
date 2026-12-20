@@ -68,6 +68,7 @@
     <string name="settings_sessions_dictation">Dictado</string>
     <string name="settings_sessions_dictation_server_header">Servidor de dictado</string>
     <string name="settings_sessions_dictation_server_hint">Déjalo vacío para usar el reconocedor de voz del sistema.</string>
+    <string name="settings_sessions_dictation_server_invalid">Introduce una URL del servidor válida o déjala vacía para usar el reconocedor del sistema.</string>
     <string name="settings_sessions_transcript_header">Transcripción</string>
     <string name="settings_sessions_verbosity">Nivel de detalle</string>
     <string name="settings_sessions_verbosity_low">Bajo</string>

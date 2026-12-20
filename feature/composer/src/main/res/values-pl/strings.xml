@@ -190,10 +190,15 @@
     <string name="composer_dictation_locale_unsupported">Dyktowanie nie jest jeszcze dostępne w twoim języku.</string>
     <string name="composer_dictation_audio_unavailable">Nie udało się rozpocząć sesji audio do dyktowania.</string>
     <string name="composer_dictation_recognizer_failed">Nie udało się zapisać dyktowanego tekstu (błąd %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Adres URL serwera dyktowania jest nieprawidłowy. Sprawdź go w ustawieniach.</string>
+    <string name="composer_dictation_server_unreachable">Nie udało się połączyć z serwerem dyktowania.</string>
+    <string name="composer_dictation_server_error">Serwer dyktowania zwrócił błąd (%1$d).</string>
+    <string name="composer_dictation_timeout">Serwer dyktowania zbyt długo nie odpowiadał.</string>
+    <string name="composer_dictation_capture_failed">Nie udało się przechwycić dźwięku do dyktowania.</string>
+    <string name="composer_dictation_no_speech">Nie wykryto mowy</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Przesyłanie, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nie udało się odrzucić prośby</string>
     <string name="composer_request_answer_failed">Nie udało się wysłać odpowiedzi</string>

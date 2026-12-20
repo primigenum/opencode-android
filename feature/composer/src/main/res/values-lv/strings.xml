@@ -187,10 +187,15 @@
     <string name="composer_dictation_locale_unsupported">Diktēšana tavā valodā vēl nav pieejama.</string>
     <string name="composer_dictation_audio_unavailable">Neizdevās sākt audio sesiju diktēšanai.</string>
     <string name="composer_dictation_recognizer_failed">Neizdevās pārvērst diktēto tekstā (kļūda %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Diktēšanas servera URL nav derīgs. Pārbaudi to iestatījumos.</string>
+    <string name="composer_dictation_server_unreachable">Neizdevās sasniegt diktēšanas serveri.</string>
+    <string name="composer_dictation_server_error">Diktēšanas serveris atbildēja ar kļūdu (%1$d).</string>
+    <string name="composer_dictation_timeout">Diktēšanas serveris pārāk ilgi neatbildēja.</string>
+    <string name="composer_dictation_capture_failed">Neizdevās ierakstīt audio diktēšanai.</string>
+    <string name="composer_dictation_no_speech">Nav atklāta runa</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Augšupielādē, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Neizdevās aizvērt pieprasījumu</string>
     <string name="composer_request_answer_failed">Neizdevās nosūtīt atbildi</string>

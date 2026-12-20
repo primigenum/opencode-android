@@ -69,6 +69,7 @@
     <string name="settings_sessions_dictation">Narekovanje</string>
     <string name="settings_sessions_dictation_server_header">Strežnik za narekovanje</string>
     <string name="settings_sessions_dictation_server_hint">Pustite prazno za uporabo sistemskega razpoznavalnika govora.</string>
+    <string name="settings_sessions_dictation_server_invalid">Vnesite veljaven URL strežnika ali pustite prazno, da uporabite sistemski prepoznavalnik.</string>
     <string name="settings_sessions_transcript_header">Prepis</string>
     <string name="settings_sessions_verbosity">Podrobnost</string>
     <string name="settings_sessions_verbosity_low">Nizka</string>

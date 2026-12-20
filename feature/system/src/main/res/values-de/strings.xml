@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sitzungen</string>
     <string name="system_share_pinned_header">Angeheftet</string>
     <string name="system_share_recents_header">Zuletzt verwendet</string>
-
-    <!-- Widget configuration -->
 </resources>

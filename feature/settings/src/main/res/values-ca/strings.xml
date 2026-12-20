@@ -68,6 +68,7 @@
     <string name="settings_sessions_dictation">Dictat</string>
     <string name="settings_sessions_dictation_server_header">Servidor de dictat</string>
     <string name="settings_sessions_dictation_server_hint">Deixa-ho buit per fer servir el reconeixedor de veu del sistema.</string>
+    <string name="settings_sessions_dictation_server_invalid">Introdueix un URL de servidor vàlid, o deixa-ho buit per fer servir el reconeixedor del sistema.</string>
     <string name="settings_sessions_transcript_header">Transcripció</string>
     <string name="settings_sessions_verbosity">Nivell de detall</string>
     <string name="settings_sessions_verbosity_low">Baix</string>

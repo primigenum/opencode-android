@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Dicteren is nog niet beschikbaar voor je taal.</string>
     <string name="composer_dictation_audio_unavailable">Dicteren kon geen audiosessie starten.</string>
     <string name="composer_dictation_recognizer_failed">Dicteren omzetten naar tekst mislukt (fout %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">De URL van de dicteerserver is ongeldig. Controleer deze in Instellingen.</string>
+    <string name="composer_dictation_server_unreachable">Dicteerserver niet bereikbaar.</string>
+    <string name="composer_dictation_server_error">De dicteerserver reageerde met een fout (%1$d).</string>
+    <string name="composer_dictation_timeout">De dicteerserver deed er te lang over om te reageren.</string>
+    <string name="composer_dictation_capture_failed">Audio opnemen voor dicteren mislukt.</string>
+    <string name="composer_dictation_no_speech">Geen spraak gedetecteerd</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Uploaden, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Verzoek negeren mislukt</string>
     <string name="composer_request_answer_failed">Antwoord verzenden mislukt</string>

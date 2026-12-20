@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Taluinnsláttur er ikki tøkur á tínum máli enn.</string>
     <string name="composer_dictation_audio_unavailable">Taluinnslátturin kundi ikki byrja eina ljóðsetu.</string>
     <string name="composer_dictation_recognizer_failed">Kundi ikki skriva taluna niður (feilur %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Taluinnsláttarambætarans URL er ikki gild. Kanna hana í Innstillingum.</string>
+    <string name="composer_dictation_server_unreachable">Fekk ikki samband við taluinnsláttarambætaran.</string>
+    <string name="composer_dictation_server_error">Taluinnsláttarambætarin svaraði við feili (%1$d).</string>
+    <string name="composer_dictation_timeout">Taluinnsláttarambætarin tók ov longa tíð at svara.</string>
+    <string name="composer_dictation_capture_failed">Kundi ikki taka ljóð upp til taluinnslátt.</string>
+    <string name="composer_dictation_no_speech">Eingin tala funnin</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Sendir upp, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Kundi ikki lata umbønina aftur</string>
     <string name="composer_request_answer_failed">Kundi ikki senda svar</string>

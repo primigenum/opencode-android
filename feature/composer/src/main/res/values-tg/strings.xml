@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Дикта ҳанӯз барои забони шумо дастрас нест.</string>
     <string name="composer_dictation_audio_unavailable">Дикта сессияи аудиоиро оғоз карда натавонист.</string>
     <string name="composer_dictation_recognizer_failed">Ба матн табдил додани дикта нашуд (хатогии %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL-и сервери дикта дуруст нест. Онро дар Танзимотҳо санҷед.</string>
+    <string name="composer_dictation_server_unreachable">Ба сервери дикта пайваст шудан нашуд.</string>
+    <string name="composer_dictation_server_error">Сервери дикта бо хатогӣ посух дод (%1$d).</string>
+    <string name="composer_dictation_timeout">Сервери дикта хеле дер посух дод.</string>
+    <string name="composer_dictation_capture_failed">Барои дикта сабти аудио нашуд.</string>
+    <string name="composer_dictation_no_speech">Нутқ муайян нашуд</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Бор карда мешавад, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Рад кардани дархост нашуд</string>
     <string name="composer_request_answer_failed">Фиристодани ҷавоб нашуд</string>

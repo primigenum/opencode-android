@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Sanelu</string>
     <string name="settings_sessions_dictation_server_header">Sanelupalvelin</string>
     <string name="settings_sessions_dictation_server_hint">Jätä tyhjäksi, jos haluat käyttää järjestelmän puheentunnistinta.</string>
+    <string name="settings_sessions_dictation_server_invalid">Anna kelvollinen palvelimen URL-osoite tai jätä tyhjäksi käyttääksesi järjestelmän tunnistinta.</string>
     <string name="settings_sessions_transcript_header">Keskusteluloki</string>
     <string name="settings_sessions_verbosity">Yksityiskohtaisuus</string>
     <string name="settings_sessions_verbosity_low">Matala</string>

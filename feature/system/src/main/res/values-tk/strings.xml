@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sessiýalar</string>
     <string name="system_share_pinned_header">Berkidilen</string>
     <string name="system_share_recents_header">Soňky</string>
-
-    <!-- Widget configuration -->
 </resources>

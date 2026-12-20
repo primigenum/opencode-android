@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">শ্রুতিলিখন</string>
     <string name="settings_sessions_dictation_server_header">শ্রুতিলিখন সার্ভার</string>
     <string name="settings_sessions_dictation_server_hint">সিস্টেমের স্পিচ রিকগনাইজার ব্যবহার করতে খালি রাখুন।</string>
+    <string name="settings_sessions_dictation_server_invalid">একটি বৈধ সার্ভার URL লিখুন, অথবা সিস্টেমের রিকগনাইজার ব্যবহার করতে ফাঁকা রাখুন।</string>
     <string name="settings_sessions_transcript_header">ট্রান্সক্রিপ্ট</string>
     <string name="settings_sessions_verbosity">বিবরণের মাত্রা</string>
     <string name="settings_sessions_verbosity_low">কম</string>

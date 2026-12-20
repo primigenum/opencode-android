@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">সেশন</string>
     <string name="system_share_pinned_header">পিন করা</string>
     <string name="system_share_recents_header">সাম্প্রতিক</string>
-
-    <!-- Widget configuration -->
 </resources>

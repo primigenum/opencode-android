@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Kjører</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Vis kjørende underagenter, skript og skall</string>
     <string name="session_background_work_collapsed_description">Sammenfoldet</string>

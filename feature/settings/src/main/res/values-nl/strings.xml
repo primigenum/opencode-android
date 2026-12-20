@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Dicteren</string>
     <string name="settings_sessions_dictation_server_header">Dicteerserver</string>
     <string name="settings_sessions_dictation_server_hint">Laat dit leeg om de spraakherkenning van het systeem te gebruiken.</string>
+    <string name="settings_sessions_dictation_server_invalid">Voer een geldige server-URL in of laat dit leeg om de systeemherkenning te gebruiken.</string>
     <string name="settings_sessions_transcript_header">Transcriptie</string>
     <string name="settings_sessions_verbosity">Detailniveau</string>
     <string name="settings_sessions_verbosity_low">Laag</string>

@@ -214,6 +214,7 @@ object DictationLatency {
     val marks: Map<String, Int> get() = synchronized(lock) { press?.marks?.toMap() ?: emptyMap() }
 }
 
+/** A failed dictation attempt: each variant maps to its own user-facing explanation. */
 sealed class DictationError(val errorDescription: String) : Exception(errorDescription) {
     class MicrophoneDenied : DictationError(localized(R.string.composer_dictation_microphone_denied))
     class LocaleUnsupported : DictationError(localized(R.string.composer_dictation_locale_unsupported))
@@ -221,10 +222,48 @@ sealed class DictationError(val errorDescription: String) : Exception(errorDescr
 
     /** The recognizer failed. */
     class Recognizer(val code: Int) : DictationError(localized(R.string.composer_dictation_recognizer_failed, code))
+
+    /** The configured Parla URL is malformed or would send cleartext to a public host. */
+    class InvalidServerURL : DictationError(localized(R.string.composer_dictation_invalid_server_url))
+
+    /** The connection failed before the server answered (DNS, refused, reset, broken body read). */
+    class ServerUnreachable : DictationError(localized(R.string.composer_dictation_server_unreachable))
+
+    /** A connect, read, call or finish timeout, or Parla's own 504. */
+    class Timeout : DictationError(localized(R.string.composer_dictation_timeout))
+
+    /** The server answered, but not with a usable transcript. */
+    class ServerError(val code: Int) : DictationError(localized(R.string.composer_dictation_server_error, code))
+
+    /** The microphone's capture loop failed before the recording could finish. */
+    class CaptureFailed : DictationError(localized(R.string.composer_dictation_capture_failed))
+}
+
+/** Dictation ended with nothing said: not an error, shown as a quiet notice instead. */
+class DictationNoSpeech : Exception("No speech detected")
+
+/** Content-free diagnostics code for each dictation failure or empty result; never carries a URL or text. */
+internal fun dictationErrorLog(error: Throwable): String? = when (error) {
+    is kotlinx.coroutines.CancellationException -> null
+    is DictationNoSpeech -> "dictation_error kind=no_speech"
+    is DictationError.InvalidServerURL -> "dictation_error kind=invalid_url"
+    is DictationError.ServerUnreachable -> "dictation_error kind=network"
+    is DictationError.Timeout -> "dictation_error kind=timeout"
+    is DictationError.ServerError -> "dictation_error kind=server_http code=${error.code}"
+    is DictationError.CaptureFailed, is DictationError.AudioFormatUnavailable -> "dictation_error kind=capture"
+    is DictationError.LocaleUnsupported -> "dictation_error kind=locale"
+    is DictationError.MicrophoneDenied -> "dictation_error kind=permission"
+    is DictationError.Recognizer -> "dictation_error kind=recognizer code=${error.code}"
+    else -> "dictation_error kind=unknown"
 }
 
 /** A warm-up load found the on-device language not installed: the first press installs it. */
 class DictationModelNotInstalled : Exception("The dictation language isn’t installed yet")
+
+/** Parla's budget is 10 s plus 5 s of slack; the system recognizer keeps 10 s. */
+internal fun dictationFinishTimeout(usesParla: () -> Boolean): () -> Duration = {
+    if (usesParla()) PARLA_FINISH_TIMEOUT else 10.seconds
+}
 
 /**
  * What [LiveDictation] drives: the shared audio, the microphone and the speech
@@ -254,6 +293,11 @@ class DictationEngine(
     val loadModel: suspend (install: Boolean) -> DictationModel,
     /** Whether presses transcribe through the configured Parla server rather than Android's recognizer. */
     val usesParla: () -> Boolean = { false },
+    /**
+     * How long [LiveDictation] may finalize when no model has loaded yet to carry its own
+     * timeout; read at finish so a server change applies without rebuilding the engine.
+     */
+    val finishTimeout: () -> Duration = { 10.seconds },
 ) {
     companion object {
         /** [serverURL] is the configured dictation server: empty keeps Android's recognizer. */
@@ -264,6 +308,7 @@ class DictationEngine(
             serverURL: () -> String = { shared(SharedKeys.dictationServerURL).value },
         ): DictationEngine {
             val speech = SpeechSetup(context.applicationContext)
+            val usesParlaServer = { serverURL().trim().isNotEmpty() }
             return DictationEngine(
                 isPermissionGranted = {
                     context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -286,7 +331,8 @@ class DictationEngine(
                         speech.loadedModel(install).model()
                     }
                 },
-                usesParla = { serverURL().trim().isNotEmpty() },
+                usesParla = usesParlaServer,
+                finishTimeout = dictationFinishTimeout(usesParlaServer),
             )
         }
     }
@@ -295,6 +341,9 @@ class DictationEngine(
 enum class DictationCaptureEvent {
     /** A phone call, a voice call taking the mic, or a route change stalled or changed it. */
     Interrupted,
+
+    /** The microphone's read loop failed: no more audio will arrive. */
+    Failed,
 }
 
 /** 16-bit signed integer PCM, interleaved. */
@@ -595,6 +644,17 @@ internal suspend fun awaitModelDownload(trigger: (ModelDownloadListener) -> Unit
     }
 }
 
+/** Maps a system recognizer error to a quiet end (null), a no-speech marker, or a failure. */
+internal fun recognitionError(error: Int, cancelled: Boolean): Throwable? = when (error) {
+    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> DictationNoSpeech()
+    // A cancel makes the service report ERROR_CLIENT; only an unexpected one is an error.
+    SpeechRecognizer.ERROR_CLIENT -> if (cancelled) null else DictationError.Recognizer(error)
+    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> DictationError.MicrophoneDenied()
+    SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
+        DictationError.LocaleUnsupported()
+    else -> DictationError.Recognizer(error)
+}
+
 /** A recognizer ready for one recording. Touched only on the main thread. */
 private class LoadedSpeech(
     private val recognizer: SpeechRecognizer,
@@ -607,6 +667,7 @@ private class LoadedSpeech(
     private var readEnd: ParcelFileDescriptor? = null
     private var writer: PipeWriter? = null
     private var destroyed = false
+    private var cancelRequested = false
 
     fun model(): DictationModel = DictationModel(
         start = { input, format -> withContext(Dispatchers.Main) { start(input, format) } },
@@ -614,6 +675,7 @@ private class LoadedSpeech(
         isInstallFallback = isInstallFallback,
         cancel = {
             withContext(Dispatchers.Main) {
+                cancelRequested = true
                 writer?.close()
                 if (!destroyed) recognizer.cancel()
                 end(null)
@@ -679,25 +741,22 @@ private class LoadedSpeech(
         override fun onEndOfSegmentedSession() = end(null)
 
         override fun onResults(results: Bundle?) {
-            text(results)?.takeIf { it.isNotBlank() }?.let {
-                channel.trySend(DictationResult(spaced(it), isFinal = true))
+            val spoken = text(results)?.takeIf { it.isNotBlank() }
+            if (spoken != null) {
+                channel.trySend(DictationResult(spaced(spoken), isFinal = true))
                 hasFinal = true
+                end(null)
+            } else {
+                end(DictationNoSpeech())
             }
-            end(null)
         }
 
         override fun onError(error: Int) {
-            when (error) {
-                // Nothing (more) was said: the recording simply ends.
-                SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT, SpeechRecognizer.ERROR_CLIENT -> end(null)
-                SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> end(DictationError.MicrophoneDenied())
-                SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
-                    end(DictationError.LocaleUnsupported())
-                else -> {
-                    AppLog.voice.error("Dictation recognizer failed ($error, onDevice=${if (onDevice) 1 else 0})")
-                    end(DictationError.Recognizer(error))
-                }
+            val failure = recognitionError(error, cancelled = cancelRequested || destroyed)
+            if (failure is DictationError.Recognizer) {
+                AppLog.voice.error("Dictation recognizer failed ($error, onDevice=${if (onDevice) 1 else 0})")
             }
+            end(failure)
         }
 
         override fun onReadyForSpeech(params: Bundle?) = Unit

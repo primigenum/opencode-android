@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">ยังไม่รองรับการพิมพ์ด้วยเสียงในภาษาของคุณ</string>
     <string name="composer_dictation_audio_unavailable">การพิมพ์ด้วยเสียงเริ่มเซสชันเสียงไม่ได้</string>
     <string name="composer_dictation_recognizer_failed">ถอดเสียงเป็นข้อความไม่ได้ (ข้อผิดพลาด %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL ของเซิร์ฟเวอร์การพิมพ์ด้วยเสียงไม่ถูกต้อง ตรวจสอบได้ในการตั้งค่า</string>
+    <string name="composer_dictation_server_unreachable">เชื่อมต่อกับเซิร์ฟเวอร์การพิมพ์ด้วยเสียงไม่ได้</string>
+    <string name="composer_dictation_server_error">เซิร์ฟเวอร์การพิมพ์ด้วยเสียงตอบกลับด้วยข้อผิดพลาด (%1$d)</string>
+    <string name="composer_dictation_timeout">เซิร์ฟเวอร์การพิมพ์ด้วยเสียงใช้เวลาตอบกลับนานเกินไป</string>
+    <string name="composer_dictation_capture_failed">บันทึกเสียงสำหรับการพิมพ์ด้วยเสียงไม่ได้</string>
+    <string name="composer_dictation_no_speech">ไม่พบเสียงพูด</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">กำลังอัปโหลด, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ปิดคำขอไม่ได้</string>
     <string name="composer_request_answer_failed">ส่งคำตอบไม่ได้</string>

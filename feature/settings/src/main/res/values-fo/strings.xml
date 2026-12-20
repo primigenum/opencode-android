@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Taluinnsláttur</string>
     <string name="settings_sessions_dictation_server_header">Taluinnsláttarambætari</string>
     <string name="settings_sessions_dictation_server_hint">Lat tað vera tómt fyri at brúka taluinnsláttin hjá skipanini.</string>
+    <string name="settings_sessions_dictation_server_invalid">Skriva eina gilda ambætara-URL, ella lat tað vera tómt fyri at brúka kennaran hjá skipanini.</string>
     <string name="settings_sessions_transcript_header">Samrøðutekstur</string>
     <string name="settings_sessions_verbosity">Smálutastig</string>
     <string name="settings_sessions_verbosity_low">Lágt</string>

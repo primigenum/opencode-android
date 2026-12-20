@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Tilingiz uchun ovozli kiritish hali mavjud emas.</string>
     <string name="composer_dictation_audio_unavailable">Ovozli kiritish audio sessiyani boshlay olmadi.</string>
     <string name="composer_dictation_recognizer_failed">Ovozni matnga aylantirib bo‘lmadi (xato %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">Ovozli kiritish serveri URL manzili yaroqli emas. Uni Sozlamalarda tekshiring.</string>
+    <string name="composer_dictation_server_unreachable">Ovozli kiritish serveriga bog‘lanib bo‘lmadi.</string>
+    <string name="composer_dictation_server_error">Ovozli kiritish serveri xato bilan javob qaytardi (%1$d).</string>
+    <string name="composer_dictation_timeout">Ovozli kiritish serveri juda uzoq javob qaytardi.</string>
+    <string name="composer_dictation_capture_failed">Ovozli kiritish uchun audioni yozib bo‘lmadi.</string>
+    <string name="composer_dictation_no_speech">Nutq aniqlanmadi</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yuklanmoqda, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">So‘rovni rad etib bo‘lmadi</string>
     <string name="composer_request_answer_failed">Javobni yuborib bo‘lmadi</string>

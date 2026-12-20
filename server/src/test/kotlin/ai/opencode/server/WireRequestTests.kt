@@ -732,6 +732,44 @@ class WireRequestTests {
     }
 
     @Test
+    fun dictationBaseUrlValidatesAndNormalizesTheBase() {
+        assertEquals(
+            "https://fedora.tail53af1a.ts.net/parla",
+            TransportSecurity.dictationBaseURL("  https://fedora.tail53af1a.ts.net/parla/  ").toString(),
+        )
+        assertEquals(
+            "http://100.64.0.1:8096/",
+            TransportSecurity.dictationBaseURL("http://100.64.0.1:8096").toString(),
+        )
+        assertEquals(
+            "http://127.0.0.1:8096/parla",
+            TransportSecurity.dictationBaseURL("http://127.0.0.1:8096/parla//").toString(),
+        )
+        assertEquals(
+            "https://example.com/parla",
+            TransportSecurity.dictationBaseURL("https://example.com/parla").toString(),
+        )
+        assertEquals(
+            "http://my-mac.local:8096/",
+            TransportSecurity.dictationBaseURL("http://my-mac.local:8096/").toString(),
+        )
+
+        val invalid = listOf(
+            "",
+            "   ",
+            "not a url",
+            "ftp://100.64.0.1:8096",
+            "http://example.com/parla",
+            "http://user:pass@100.64.0.1:8096",
+            "https://user@example.com/parla",
+            "http://100.64.0.1:8096?token=1",
+            "http://100.64.0.1:8096/#section",
+            "http://100.64.0.1:99999",
+        )
+        for (raw in invalid) assertNull("should reject $raw", TransportSecurity.dictationBaseURL(raw))
+    }
+
+    @Test
     fun aResponseTooLargeToHoldIsAnError() = runBlocking {
         fun call(body: okhttp3.ResponseBody): okhttp3.Call {
             val client = okhttp3.OkHttpClient.Builder()

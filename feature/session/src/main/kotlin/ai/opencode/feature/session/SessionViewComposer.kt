@@ -445,6 +445,7 @@ internal data class ComposerSnapshot(
     val isFinishingDictation: Boolean,
     val isPreparingDictation: Boolean,
     val dictationError: String?,
+    val dictationNotice: DictationFeature.Notice?,
     val isAnsweringRequest: Boolean,
     val requestBar: RequestBar?,
     /** The docked request's last send didn't reach the server: Send reads Retry. */
@@ -503,6 +504,7 @@ internal data class ComposerSnapshot(
                 isFinishingDictation = state.isFinishingDictation,
                 isPreparingDictation = state.isPreparingDictation,
                 dictationError = state.dictationError,
+                dictationNotice = state.dictationNotice,
                 isAnsweringRequest = state.isAnsweringRequest,
                 requestBar = state.requestBar,
                 requestRetries = state.requestDock.dockReplyFailed,
@@ -813,7 +815,7 @@ internal class SessionComposerEnv(
             // row showing, so the model is at hand.
             val expanded = !s.isAnsweringRequest && (
                 s.isDraft || messageFieldFocused || dictationActive || !s.draftShape.isEmpty ||
-                    hasComposerAttachments || s.dictationError != null || panelsHoldExpanded
+                    hasComposerAttachments || s.dictationError != null || s.dictationNotice != null || panelsHoldExpanded
                 )
             var controls = ComposerControls.make(
                 isDictating = s.isDictating && !holding,
@@ -856,7 +858,7 @@ internal class SessionComposerEnv(
             if (s.dictationHold != null && held != null) return held.expanded
             return !s.isAnsweringRequest && (
                 s.isDraft || !s.draftShape.isEmpty || hasComposerAttachments || s.isDictating ||
-                    s.isFinishingDictation || s.dictationError != null || panelsHoldExpanded
+                    s.isFinishingDictation || s.dictationError != null || s.dictationNotice != null || panelsHoldExpanded
                 )
         }
 
@@ -2019,9 +2021,18 @@ private fun SessionComposerEnv.Composer() {
     ) {
         ComposerFoldLayout(foldProgress = fold, attachmentRevealProgress = attachmentReveal) {
             val error = s.dictationError
+            val notice = s.dictationNotice
             if (error != null) {
-                ComposerErrorBanner(
+                ComposerBanner(
                     text = error,
+                    isError = true,
+                    onDismiss = { store.send(Action.Dictation(DictationFeature.Action.ErrorDismissed)) },
+                    modifier = Modifier.composerFolds(),
+                )
+            } else if (notice != null) {
+                ComposerBanner(
+                    text = stringResource(ComposerR.string.composer_dictation_no_speech),
+                    isError = false,
                     onDismiss = { store.send(Action.Dictation(DictationFeature.Action.ErrorDismissed)) },
                     modifier = Modifier.composerFolds(),
                 )
@@ -2137,9 +2148,9 @@ private fun SessionComposerEnv.Composer() {
     }
 }
 
-/** What went wrong with the last send or dictation, over the draft it left. */
+/** What went wrong with the last send or dictation, or a quiet outcome, over the draft it left. */
 @Composable
-private fun ComposerErrorBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+private fun ComposerBanner(text: String, isError: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     val dismiss = stringResource(CoreR.string.common_dismiss)
     val divider = OpenCodeTheme.colors.rowDivider
     // The close target is 48 dp; the row is that much shorter, so the target reaches into the card's insets.
@@ -2162,16 +2173,16 @@ private fun ComposerErrorBanner(text: String, onDismiss: () -> Unit, modifier: M
             .padding(start = 14.dp),
     ) {
         OpenCodeIcon(
-            SFSymbol.ExclamationmarkCircleFill,
+            if (isError) SFSymbol.ExclamationmarkCircleFill else SFSymbol.InfoCircle,
             contentDescription = null,
             size = 16.dp,
-            tint = OpenCodeTheme.colors.danger,
+            tint = if (isError) OpenCodeTheme.colors.danger else OpenCodeTheme.colors.secondaryText,
             modifier = Modifier.padding(top = reach + 10.dp, end = 8.dp),
         )
         Text(
             text,
             style = OpenCodeTextStyles.footnote,
-            color = OpenCodeTheme.colors.text,
+            color = if (isError) OpenCodeTheme.colors.text else OpenCodeTheme.colors.secondaryText,
             maxLines = if (isOpen) 8 else 1,
             overflow = TextOverflow.Ellipsis,
             onTextLayout = { if (!isOpen) isCut = it.hasVisualOverflow },

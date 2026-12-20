@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Συνεδρίες</string>
     <string name="system_share_pinned_header">Καρφιτσωμένες</string>
     <string name="system_share_recents_header">Πρόσφατα</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -371,7 +371,12 @@ internal fun SessionFeature.sendComposer(
         next = stopped.state
         stopDictating = stopped.effect
     }
-    if (next.dictationIsHere) next = next.withDictationError(null)
+    // A deferred send of an earlier recording must not touch the current recording's error,
+    // notice or its auto-dismiss timer.
+    if (!keepsDictation && next.dictationIsHere) {
+        next = next.withDictationError(null).withDictationNotice(null)
+        stopDictating = Effect.merge(stopDictating, Effect.cancel(SessionFeature.CancelID.DictationNotice))
+    }
     val savedDraft = next.draftState
     val dictated = next.draftFromDictation
     if (sideQuestion != null && sideQuestionSession != null) return askSideQuestion(next, sideQuestionSession, sideQuestion, stopDictating)

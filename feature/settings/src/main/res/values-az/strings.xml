@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Diktə</string>
     <string name="settings_sessions_dictation_server_header">Diktə serveri</string>
     <string name="settings_sessions_dictation_server_hint">Sistemin nitq tanıyıcısından istifadə etmək üçün boş buraxın.</string>
+    <string name="settings_sessions_dictation_server_invalid">Düzgün server URL-i daxil edin və ya sistem tanıyıcısından istifadə etmək üçün boş buraxın.</string>
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_verbosity">Təfərrüat səviyyəsi</string>
     <string name="settings_sessions_verbosity_low">Aşağı</string>

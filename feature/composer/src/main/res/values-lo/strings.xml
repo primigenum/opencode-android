@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">ຍັງບໍ່ຮອງຮັບການປ້ອນດ້ວຍສຽງໃນພາສາຂອງເຈົ້າ.</string>
     <string name="composer_dictation_audio_unavailable">ການປ້ອນດ້ວຍສຽງເລີ່ມເຊດຊັນສຽງບໍ່ໄດ້.</string>
     <string name="composer_dictation_recognizer_failed">ປ່ຽນສຽງເປັນຂໍ້ຄວາມບໍ່ໄດ້ (ຜິດພາດ %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL ຂອງເຊີບເວີການປ້ອນດ້ວຍສຽງບໍ່ຖືກຕ້ອງ. ກວດເບິ່ງໃນການຕັ້ງຄ່າ.</string>
+    <string name="composer_dictation_server_unreachable">ເຊື່ອມຕໍ່ຫາເຊີບເວີການປ້ອນດ້ວຍສຽງບໍ່ໄດ້</string>
+    <string name="composer_dictation_server_error">ເຊີບເວີການປ້ອນດ້ວຍສຽງຕອບກັບດ້ວຍຄວາມຜິດພາດ (%1$d).</string>
+    <string name="composer_dictation_timeout">ເຊີບເວີການປ້ອນດ້ວຍສຽງຕອບກັບຊ້າເກີນໄປ.</string>
+    <string name="composer_dictation_capture_failed">ບັນທຶກສຽງສຳລັບການປ້ອນດ້ວຍສຽງບໍ່ໄດ້</string>
+    <string name="composer_dictation_no_speech">ບໍ່ພົບສຽງເວົ້າ</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">ກຳລັງອັບໂຫຼດ, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ປິດຄຳຮ້ອງຂໍບໍ່ໄດ້</string>
     <string name="composer_request_answer_failed">ສົ່ງຄຳຕອບບໍ່ໄດ້</string>

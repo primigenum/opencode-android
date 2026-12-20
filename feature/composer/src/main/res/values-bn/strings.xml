@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">আপনার ভাষায় শ্রুতিলিখন এখনও উপলব্ধ নয়।</string>
     <string name="composer_dictation_audio_unavailable">শ্রুতিলিখনের জন্য অডিও সেশন শুরু করা যায়নি।</string>
     <string name="composer_dictation_recognizer_failed">শ্রুতিলিখনকে লেখায় রূপান্তর করা যায়নি (ত্রুটি %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">শ্রুতিলিখন সার্ভারের URL বৈধ নয়। সেটিংসে এটি পরীক্ষা করুন।</string>
+    <string name="composer_dictation_server_unreachable">শ্রুতিলিখন সার্ভারের সঙ্গে সংযোগ করা যায়নি।</string>
+    <string name="composer_dictation_server_error">শ্রুতিলিখন সার্ভার একটি ত্রুটি জানিয়েছে (%1$d)।</string>
+    <string name="composer_dictation_timeout">শ্রুতিলিখন সার্ভার উত্তর দিতে খুব বেশি সময় নিয়েছে।</string>
+    <string name="composer_dictation_capture_failed">শ্রুতিলিখনের জন্য অডিও ধারণ করা যায়নি।</string>
+    <string name="composer_dictation_no_speech">কোনো কথা শোনা যায়নি</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">আপলোড হচ্ছে, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">অনুরোধ খারিজ করা যায়নি</string>
     <string name="composer_request_answer_failed">উত্তর পাঠানো যায়নি</string>

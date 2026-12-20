@@ -218,6 +218,4 @@
     <string name="system_share_sessions_title">Relace</string>
     <string name="system_share_pinned_header">Připnuté</string>
     <string name="system_share_recents_header">Nedávné</string>
-
-    <!-- Widget configuration -->
 </resources>

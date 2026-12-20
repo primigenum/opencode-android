@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">お使いの言語では、まだ音声入力を利用できません。</string>
     <string name="composer_dictation_audio_unavailable">音声入力の音声セッションを開始できませんでした。</string>
     <string name="composer_dictation_recognizer_failed">音声を文字に変換できませんでした（エラー %1$d）</string>
+    <string name="composer_dictation_invalid_server_url">音声入力サーバーのURLが無効です。設定で確認してください。</string>
+    <string name="composer_dictation_server_unreachable">音声入力サーバーに接続できませんでした。</string>
+    <string name="composer_dictation_server_error">音声入力サーバーがエラーを返しました (%1$d)。</string>
+    <string name="composer_dictation_timeout">音声入力サーバーの応答がタイムアウトしました。</string>
+    <string name="composer_dictation_capture_failed">音声入力用の音声を取得できませんでした。</string>
+    <string name="composer_dictation_no_speech">音声が検出されませんでした</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">アップロード中、%1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">リクエストを閉じられませんでした</string>
     <string name="composer_request_answer_failed">回答を送信できませんでした</string>

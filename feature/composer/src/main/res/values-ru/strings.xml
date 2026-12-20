@@ -190,10 +190,15 @@
     <string name="composer_dictation_locale_unsupported">Диктовка пока недоступна для вашего языка.</string>
     <string name="composer_dictation_audio_unavailable">Не удалось начать запись для диктовки.</string>
     <string name="composer_dictation_recognizer_failed">Не удалось распознать диктовку (ошибка %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL сервера диктовки некорректен. Проверьте его в настройках.</string>
+    <string name="composer_dictation_server_unreachable">Не удалось подключиться к серверу диктовки.</string>
+    <string name="composer_dictation_server_error">Сервер диктовки вернул ошибку (%1$d).</string>
+    <string name="composer_dictation_timeout">Сервер диктовки отвечал слишком долго.</string>
+    <string name="composer_dictation_capture_failed">Не удалось записать аудио для диктовки.</string>
+    <string name="composer_dictation_no_speech">Речь не обнаружена</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Загрузка, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Не удалось закрыть запрос</string>
     <string name="composer_request_answer_failed">Не удалось отправить ответ</string>

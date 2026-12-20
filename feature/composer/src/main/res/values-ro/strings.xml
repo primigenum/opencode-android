@@ -187,10 +187,15 @@
     <string name="composer_dictation_locale_unsupported">Dictarea nu este încă disponibilă în limba ta.</string>
     <string name="composer_dictation_audio_unavailable">Dictarea nu a putut porni o sesiune audio.</string>
     <string name="composer_dictation_recognizer_failed">Nu s-a putut transcrie dictarea (eroare %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL-ul serverului de dictare nu este valid. Verifică-l în Setări.</string>
+    <string name="composer_dictation_server_unreachable">Conectarea la serverul de dictare nu a reușit.</string>
+    <string name="composer_dictation_server_error">Serverul de dictare a răspuns cu o eroare (%1$d).</string>
+    <string name="composer_dictation_timeout">Serverul de dictare nu a răspuns la timp.</string>
+    <string name="composer_dictation_capture_failed">Nu s-a putut capta audio pentru dictare.</string>
+    <string name="composer_dictation_no_speech">Nu s-a detectat nicio voce.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Se încarcă, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nu s-a putut închide solicitarea</string>
     <string name="composer_request_answer_failed">Nu s-a putut trimite răspunsul</string>

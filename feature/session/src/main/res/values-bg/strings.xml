@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Изпълнява се</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показване на работещите субагенти, скриптове и shell процеси</string>
     <string name="session_background_work_collapsed_description">Свито</string>

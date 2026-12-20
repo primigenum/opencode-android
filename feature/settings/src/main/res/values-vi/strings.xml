@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">Nhập bằng giọng nói</string>
     <string name="settings_sessions_dictation_server_header">Máy chủ nhập giọng nói</string>
     <string name="settings_sessions_dictation_server_hint">Để trống để dùng trình nhận dạng giọng nói của hệ thống.</string>
+    <string name="settings_sessions_dictation_server_invalid">Nhập URL máy chủ hợp lệ, hoặc để trống để dùng trình nhận dạng của hệ thống.</string>
     <string name="settings_sessions_transcript_header">Bản chép lời</string>
     <string name="settings_sessions_verbosity">Mức độ chi tiết</string>
     <string name="settings_sessions_verbosity_low">Thấp</string>

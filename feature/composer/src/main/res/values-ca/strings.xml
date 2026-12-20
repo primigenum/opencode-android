@@ -187,10 +187,15 @@
     <string name="composer_dictation_locale_unsupported">El dictat encara no està disponible en la teva llengua.</string>
     <string name="composer_dictation_audio_unavailable">El dictat no ha pogut iniciar una sessió d\'àudio.</string>
     <string name="composer_dictation_recognizer_failed">No s\'ha pogut transcriure el dictat (error %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">L\'URL del servidor de dictat no és vàlid. Comprova\'l a la configuració.</string>
+    <string name="composer_dictation_server_unreachable">No s\'ha pogut connectar amb el servidor de dictat.</string>
+    <string name="composer_dictation_server_error">El servidor de dictat ha respost amb un error (%1$d).</string>
+    <string name="composer_dictation_timeout">El servidor de dictat ha trigat massa a respondre.</string>
+    <string name="composer_dictation_capture_failed">No s\'ha pogut capturar l\'àudio per al dictat.</string>
+    <string name="composer_dictation_no_speech">No s\'ha detectat veu</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">S\'està pujant, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">No s\'ha pogut descartar la sol·licitud</string>
     <string name="composer_request_answer_failed">No s\'ha pogut enviar la resposta</string>

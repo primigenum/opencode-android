@@ -845,35 +845,35 @@ object LiveCapture {
         }
         val format = DictationAudioFormat(sampleRate = rate, channelCount = 1)
         val minimum = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        val record = try {
-            AudioRecord.Builder()
-                .setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
-                .setAudioFormat(
-                    AudioFormat.Builder()
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setSampleRate(rate)
-                        .setChannelMask(AudioFormat.CHANNEL_IN_MONO)
-                        .build(),
-                )
-                .setBufferSizeInBytes(maxOf(minimum * 2, BUFFER_FRAMES * 2 * 4))
-                .build()
-        } catch (error: Exception) {
-            audio.deactivate()
-            throw if (error is SecurityException) DictationError.MicrophoneDenied() else DictationError.AudioFormatUnavailable()
-        }
+        val record = openAudioRecorder(
+            rate = rate,
+            bufferBytes = maxOf(minimum * 2, BUFFER_FRAMES * 2 * 4),
+            build = { sampleRate, bufferBytes ->
+                AudioRecord.Builder()
+                    .setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
+                    .setAudioFormat(
+                        AudioFormat.Builder()
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setSampleRate(sampleRate)
+                            .setChannelMask(AudioFormat.CHANNEL_IN_MONO)
+                            .build(),
+                    )
+                    .setBufferSizeInBytes(bufferBytes)
+                    .build()
+            },
+            deactivate = audio::deactivate,
+        )
         if (record.state != AudioRecord.STATE_INITIALIZED) {
             record.release()
             audio.deactivate()
             throw DictationError.AudioFormatUnavailable()
         }
         audio.preferredInputDevice()?.let(record::setPreferredDevice)
-        try {
-            record.startRecording()
-        } catch (error: Exception) {
-            record.release()
-            audio.deactivate()
-            throw DictationError.AudioFormatUnavailable()
-        }
+        startAudioRecorder(
+            start = record::startRecording,
+            release = record::release,
+            deactivate = audio::deactivate,
+        )
         if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) {
             record.release()
             audio.deactivate()
@@ -920,11 +920,17 @@ object LiveCapture {
                 audioManager.unregisterAudioRecordingCallback(recordings)
             },
         )
-        running.startReading(BUFFER_FRAMES, format, input) {
-            // The audio server died: this recorder will never deliver again.
-            audio.handle(DictationAudioEvent.MediaServicesReset)
-            onEvent(DictationCaptureEvent.Interrupted)
-        }
+        running.startReading(
+            frames = BUFFER_FRAMES,
+            format = format,
+            input = input,
+            onDead = {
+                // The audio server died: this recorder will never deliver again.
+                audio.handle(DictationAudioEvent.MediaServicesReset)
+                onEvent(DictationCaptureEvent.Interrupted)
+            },
+            onFailed = { onEvent(DictationCaptureEvent.Failed) },
+        )
         return DictationCapture(format = format, stop = running::stop)
     }
 
@@ -938,27 +944,23 @@ object LiveCapture {
         private var stopped = false
         private var thread: Thread? = null
 
-        fun startReading(frames: Int, format: DictationAudioFormat, input: DictationInput, onDead: () -> Unit) {
+        fun startReading(
+            frames: Int,
+            format: DictationAudioFormat,
+            input: DictationInput,
+            onDead: () -> Unit,
+            onFailed: () -> Unit,
+        ) {
             thread = Thread({
-                val buffer = ShortArray(frames * format.channelCount)
-                var firstAudio = true
-                while (!synchronized(lock) { stopped }) {
-                    val read = record.read(buffer, 0, buffer.size, AudioRecord.READ_BLOCKING)
-                    if (read > 0) {
-                        val samples = buffer.copyOf(read)
-                        DictationLevels.update(samples)
-                        input.append(DictationBuffer(samples, format))
-                        if (firstAudio) {
-                            firstAudio = false
-                            DictationLatency.mark("first_audio")
-                        }
-                    } else if (read == AudioRecord.ERROR_DEAD_OBJECT) {
-                        if (!synchronized(lock) { stopped }) onDead()
-                        break
-                    } else if (read < 0) {
-                        break
-                    }
-                }
+                readCaptureLoop(
+                    frames = frames,
+                    format = format,
+                    input = input,
+                    isStopped = { synchronized(lock) { stopped } },
+                    read = { buffer -> record.read(buffer, 0, buffer.size, AudioRecord.READ_BLOCKING) },
+                    onDead = onDead,
+                    onFailed = onFailed,
+                )
             }, "ai.opencode.dictation-capture").apply {
                 priority = Thread.MAX_PRIORITY
                 start()
@@ -977,6 +979,67 @@ object LiveCapture {
             DictationAudioSession.isRecording = false
             onStop()
             DictationLevels.set(0f)
+        }
+    }
+}
+
+private fun recorderError(error: Exception): DictationError =
+    if (error is SecurityException) DictationError.MicrophoneDenied() else DictationError.AudioFormatUnavailable()
+
+internal fun openAudioRecorder(
+    rate: Int,
+    bufferBytes: Int,
+    build: (sampleRate: Int, bufferBytes: Int) -> AudioRecord,
+    deactivate: () -> Unit,
+): AudioRecord = try {
+    build(rate, bufferBytes)
+} catch (error: Exception) {
+    deactivate()
+    throw recorderError(error)
+}
+
+internal fun startAudioRecorder(
+    start: () -> Unit,
+    release: () -> Unit,
+    deactivate: () -> Unit,
+) {
+    try {
+        start()
+    } catch (error: Exception) {
+        release()
+        deactivate()
+        throw recorderError(error)
+    }
+}
+
+/** Reads [input] until the capture stops or the recorder fails, reporting why the loop ended. */
+internal fun readCaptureLoop(
+    frames: Int,
+    format: DictationAudioFormat,
+    input: DictationInput,
+    isStopped: () -> Boolean,
+    read: (ShortArray) -> Int,
+    onDead: () -> Unit,
+    onFailed: () -> Unit,
+) {
+    val buffer = ShortArray(frames * format.channelCount)
+    var firstAudio = true
+    while (!isStopped()) {
+        val read = read(buffer)
+        if (read > 0) {
+            val samples = buffer.copyOf(read)
+            DictationLevels.update(samples)
+            input.append(DictationBuffer(samples, format))
+            if (firstAudio) {
+                firstAudio = false
+                DictationLatency.mark("first_audio")
+            }
+        } else if (read == AudioRecord.ERROR_DEAD_OBJECT) {
+            if (!isStopped()) onDead()
+            break
+        } else if (read < 0) {
+            if (!isStopped()) onFailed()
+            break
         }
     }
 }

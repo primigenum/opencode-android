@@ -187,10 +187,15 @@
     <string name="composer_dictation_locale_unsupported">El dictado aún no está disponible en tu idioma.</string>
     <string name="composer_dictation_audio_unavailable">El dictado no pudo iniciar una sesión de audio.</string>
     <string name="composer_dictation_recognizer_failed">No se pudo transcribir el dictado (error %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">La URL del servidor de dictado no es válida. Compruébala en Ajustes.</string>
+    <string name="composer_dictation_server_unreachable">No se pudo conectar con el servidor de dictado.</string>
+    <string name="composer_dictation_server_error">El servidor de dictado respondió con un error (%1$d).</string>
+    <string name="composer_dictation_timeout">El servidor de dictado tardó demasiado en responder.</string>
+    <string name="composer_dictation_capture_failed">No se pudo capturar audio para el dictado.</string>
+    <string name="composer_dictation_no_speech">No se detectó voz</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Cargando, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">No se pudo descartar la solicitud</string>
     <string name="composer_request_answer_failed">No se pudo enviar la respuesta</string>

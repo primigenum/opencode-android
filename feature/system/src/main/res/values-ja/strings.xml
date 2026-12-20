@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">セッション</string>
     <string name="system_share_pinned_header">ピン留め済み</string>
     <string name="system_share_recents_header">最近使用</string>
-
-    <!-- Widget configuration -->
 </resources>

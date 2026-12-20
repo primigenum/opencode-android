@@ -69,6 +69,7 @@
     <string name="settings_sessions_dictation">Диктування</string>
     <string name="settings_sessions_dictation_server_header">Сервер диктування</string>
     <string name="settings_sessions_dictation_server_hint">Залиште поле порожнім, щоб використовувати системний розпізнавач мовлення.</string>
+    <string name="settings_sessions_dictation_server_invalid">Введіть коректний URL сервера або залиште поле порожнім, щоб використовувати системний розпізнавач.</string>
     <string name="settings_sessions_transcript_header">Розшифровка</string>
     <string name="settings_sessions_verbosity">Детальність</string>
     <string name="settings_sessions_verbosity_low">Низька</string>

@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">មិនទាន់អាចបញ្ចូលអត្ថបទដោយសំឡេងជាភាសារបស់អ្នកបានទេ។</string>
     <string name="composer_dictation_audio_unavailable">ការបញ្ចូលអត្ថបទដោយសំឡេងមិនអាចចាប់ផ្តើមសម័យសំឡេងបានទេ។</string>
     <string name="composer_dictation_recognizer_failed">មិនអាចបម្លែងសំឡេងទៅជាអត្ថបទបាន (កំហុស %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL ម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងមិនត្រឹមត្រូវទេ។ ពិនិត្យវាក្នុងការកំណត់។</string>
+    <string name="composer_dictation_server_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងបានទេ។</string>
+    <string name="composer_dictation_server_error">ម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងបានឆ្លើយតបដោយមានកំហុស (%1$d)។</string>
+    <string name="composer_dictation_timeout">ម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងបានចំណាយពេលយូរពេកដើម្បីឆ្លើយតប។</string>
+    <string name="composer_dictation_capture_failed">មិនអាចថតសំឡេងសម្រាប់ការបញ្ចូលដោយសំឡេងបានទេ។</string>
+    <string name="composer_dictation_no_speech">រកមិនឃើញសំឡេងនិយាយទេ</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">កំពុងផ្ទុកឡើង, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">មិនអាចច្រានចោលសំណើបាន</string>
     <string name="composer_request_answer_failed">មិនអាចផ្ញើចម្លើយបាន</string>

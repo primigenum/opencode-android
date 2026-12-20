@@ -218,6 +218,4 @@
     <string name="system_share_sessions_title">Sesje</string>
     <string name="system_share_pinned_header">Przypięte</string>
     <string name="system_share_recents_header">Ostatnie</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -218,6 +218,4 @@
     <string name="system_share_sessions_title">Seje</string>
     <string name="system_share_pinned_header">Pripete</string>
     <string name="system_share_recents_header">Nedavne</string>
-
-    <!-- Widget configuration -->
 </resources>

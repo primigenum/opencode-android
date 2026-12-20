@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">听写暂不支持你的语言。</string>
     <string name="composer_dictation_audio_unavailable">听写无法启动音频会话。</string>
     <string name="composer_dictation_recognizer_failed">无法将听写转换为文字（错误 %1$d）</string>
+    <string name="composer_dictation_invalid_server_url">听写服务器的 URL 无效。请在设置中检查。</string>
+    <string name="composer_dictation_server_unreachable">无法连接到听写服务器。</string>
+    <string name="composer_dictation_server_error">听写服务器返回了错误（%1$d）。</string>
+    <string name="composer_dictation_timeout">听写服务器响应时间过长。</string>
+    <string name="composer_dictation_capture_failed">无法采集听写所需的音频。</string>
+    <string name="composer_dictation_no_speech">未检测到语音</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">正在上传，%1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">无法忽略请求</string>
     <string name="composer_request_answer_failed">无法发送答案</string>

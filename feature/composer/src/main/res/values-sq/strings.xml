@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Diktimi nuk është ende i disponueshëm për gjuhën tënde.</string>
     <string name="composer_dictation_audio_unavailable">Diktimi nuk nisi dot një sesion audio.</string>
     <string name="composer_dictation_recognizer_failed">Nuk u transkriptua dot diktimi (gabim %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL-ja e serverit të diktimit nuk është e vlefshme. Kontrolloje te Cilësimet.</string>
+    <string name="composer_dictation_server_unreachable">Nuk u lidh dot me serverin e diktimit.</string>
+    <string name="composer_dictation_server_error">Serveri i diktimit u përgjigj me një gabim (%1$d).</string>
+    <string name="composer_dictation_timeout">Serveri i diktimit vonoi shumë për t’u përgjigjur.</string>
+    <string name="composer_dictation_capture_failed">Nuk u regjistrua dot audio për diktimin.</string>
+    <string name="composer_dictation_no_speech">Nuk u zbulua zë</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Po ngarkohet, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nuk u largua dot kërkesa</string>
     <string name="composer_request_answer_failed">Nuk u dërgua dot përgjigjja</string>

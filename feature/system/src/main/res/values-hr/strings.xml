@@ -205,6 +205,4 @@
     <string name="system_share_sessions_title">Sesije</string>
     <string name="system_share_pinned_header">Prikvačeno</string>
     <string name="system_share_recents_header">Nedavni</string>
-
-    <!-- Widget configuration -->
 </resources>

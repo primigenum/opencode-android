@@ -181,10 +181,15 @@
     <string name="composer_dictation_locale_unsupported">Dikte belum tersedia untuk bahasa Anda.</string>
     <string name="composer_dictation_audio_unavailable">Dikte gagal memulai sesi audio.</string>
     <string name="composer_dictation_recognizer_failed">Gagal mentranskripsikan dikte (kesalahan %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL server dikte tidak valid. Periksa di Pengaturan.</string>
+    <string name="composer_dictation_server_unreachable">Tidak dapat terhubung ke server dikte.</string>
+    <string name="composer_dictation_server_error">Server dikte merespons dengan kesalahan (%1$d).</string>
+    <string name="composer_dictation_timeout">Server dikte terlalu lama merespons.</string>
+    <string name="composer_dictation_capture_failed">Gagal menangkap audio untuk dikte.</string>
+    <string name="composer_dictation_no_speech">Tidak ada ucapan terdeteksi</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Mengunggah, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Gagal menutup permintaan</string>
     <string name="composer_request_answer_failed">Gagal mengirim jawaban</string>

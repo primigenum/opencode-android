@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">Диктуването все още не е налично за вашия език.</string>
     <string name="composer_dictation_audio_unavailable">Неуспешно стартиране на аудиосесия за диктуване.</string>
     <string name="composer_dictation_recognizer_failed">Неуспешно разпознаване на диктувания текст (грешка %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">URL адресът на сървъра за диктуване не е валиден. Проверете го в настройките.</string>
+    <string name="composer_dictation_server_unreachable">Неуспешно свързване със сървъра за диктуване.</string>
+    <string name="composer_dictation_server_error">Сървърът за диктуване върна грешка (%1$d).</string>
+    <string name="composer_dictation_timeout">Сървърът за диктуване не отговори навреме.</string>
+    <string name="composer_dictation_capture_failed">Неуспешно записване на аудио за диктуване.</string>
+    <string name="composer_dictation_no_speech">Не е засечена реч</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Качване, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Неуспешно отхвърляне на заявката</string>
     <string name="composer_request_answer_failed">Неуспешно изпращане на отговора</string>

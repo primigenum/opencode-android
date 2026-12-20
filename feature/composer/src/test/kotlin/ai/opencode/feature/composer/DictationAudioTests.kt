@@ -5,6 +5,7 @@ import ai.opencode.core.testing.eventually
 import ai.opencode.feature.voice.AudioSessionOwner
 import ai.opencode.server.model.OpenCodeDelivery
 import android.media.AudioDeviceInfo
+import android.media.AudioRecord
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -633,6 +634,135 @@ class DictationAudioTests {
         fake.finishGate.open()
         stopping.join()
         assertEquals(listOf(DictationEnd.Cancel), fake.releasedEnds.value)
+    }
+
+    @Test fun recorderConstructionFailureMapsSecurityAndFormatErrors() {
+        var deactivated = 0
+        val denied = try {
+            openAudioRecorder(16_000, 8_192, build = { _, _ -> throw SecurityException("mic") }, deactivate = { deactivated++ })
+            null
+        } catch (error: DictationError) {
+            error
+        }
+        assertTrue("constructor security failure is MicrophoneDenied: $denied", denied is DictationError.MicrophoneDenied)
+        assertEquals(1, deactivated)
+
+        deactivated = 0
+        val unavailable = try {
+            openAudioRecorder(16_000, 8_192, build = { _, _ -> throw IllegalArgumentException("bad") }, deactivate = { deactivated++ })
+            null
+        } catch (error: DictationError) {
+            error
+        }
+        assertTrue("constructor failure is AudioFormatUnavailable: $unavailable", unavailable is DictationError.AudioFormatUnavailable)
+        assertEquals(1, deactivated)
+    }
+
+    @Test fun startRecordingSecurityAndFormatFailuresMapAndReleaseTheRecorder() {
+        var released = 0
+        var deactivated = 0
+        val denied = try {
+            startAudioRecorder(
+                start = { throw SecurityException("mic") },
+                release = { released++ },
+                deactivate = { deactivated++ },
+            )
+            null
+        } catch (error: DictationError) {
+            error
+        }
+        assertTrue("startRecording security failure is MicrophoneDenied: $denied", denied is DictationError.MicrophoneDenied)
+        assertEquals(1, released)
+        assertEquals(1, deactivated)
+
+        released = 0
+        deactivated = 0
+        val unavailable = try {
+            startAudioRecorder(
+                start = { throw IllegalStateException("bad") },
+                release = { released++ },
+                deactivate = { deactivated++ },
+            )
+            null
+        } catch (error: DictationError) {
+            error
+        }
+        assertTrue("startRecording failure is AudioFormatUnavailable: $unavailable", unavailable is DictationError.AudioFormatUnavailable)
+        assertEquals(1, released)
+        assertEquals(1, deactivated)
+
+        released = 0
+        deactivated = 0
+        startAudioRecorder(start = {}, release = { released++ }, deactivate = { deactivated++ })
+        assertEquals(0, released)
+        assertEquals(0, deactivated)
+    }
+
+    @Test fun theCaptureLoopReportsReadErrorsAndHonorsTheStopFlag() {
+        val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+        val input = DictationInput()
+        val received = mutableListOf<ShortArray>()
+        input.connect(BufferConverter(format, format), object : DictationInputSink {
+            override fun yield(samples: ShortArray) {
+                received += samples
+            }
+
+            override fun finish() = Unit
+        })
+        val reads = ArrayDeque(listOf(4, AudioRecord.ERROR_BAD_VALUE))
+        var dead = 0
+        var failed = 0
+        var stopped = false
+        readCaptureLoop(
+            frames = 4,
+            format = format,
+            input = input,
+            isStopped = { stopped },
+            read = { buffer ->
+                val result = reads.removeFirst()
+                if (result > 0) buffer.fill(7)
+                result
+            },
+            onDead = { dead++ },
+            onFailed = { failed++ },
+        )
+        assertEquals(1, failed)
+        assertEquals(0, dead)
+        assertEquals(1, received.size)
+        assertTrue(received.single().all { it == 7.toShort() })
+
+        val deadReads = ArrayDeque(listOf(AudioRecord.ERROR_DEAD_OBJECT))
+        dead = 0
+        failed = 0
+        readCaptureLoop(
+            frames = 4,
+            format = format,
+            input = DictationInput(),
+            isStopped = { stopped },
+            read = { _ -> deadReads.removeFirst() },
+            onDead = { dead++ },
+            onFailed = { failed++ },
+        )
+        assertEquals(1, dead)
+        assertEquals(0, failed)
+
+        // The stop flag set during a read suppresses both callbacks.
+        dead = 0
+        failed = 0
+        readCaptureLoop(
+            frames = 4,
+            format = format,
+            input = DictationInput(),
+            isStopped = { stopped },
+            read = { _ ->
+                stopped = true
+                AudioRecord.ERROR_BAD_VALUE
+            },
+            onDead = { dead++ },
+            onFailed = { failed++ },
+        )
+        assertEquals(0, dead)
+        assertEquals(0, failed)
     }
 
     private val background = CoroutineScope(Dispatchers.Default)

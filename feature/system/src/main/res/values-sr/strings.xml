@@ -205,6 +205,4 @@
     <string name="system_share_sessions_title">Сесије</string>
     <string name="system_share_pinned_header">Закачене</string>
     <string name="system_share_recents_header">Недавне</string>
-
-    <!-- Widget configuration -->
 </resources>

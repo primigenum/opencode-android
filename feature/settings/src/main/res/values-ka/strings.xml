@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">კარნახი</string>
     <string name="settings_sessions_dictation_server_header">კარნახის სერვერი</string>
     <string name="settings_sessions_dictation_server_hint">დატოვეთ ცარიელი, რომ გამოიყენოთ სისტემის მეტყველების ამომცნობი.</string>
+    <string name="settings_sessions_dictation_server_invalid">შეიყვანეთ სერვერის სწორი URL ან დატოვეთ ცარიელი სისტემის ამომცნობის გამოსაყენებლად.</string>
     <string name="settings_sessions_transcript_header">ტრანსკრიპტი</string>
     <string name="settings_sessions_verbosity">დეტალურობა</string>
     <string name="settings_sessions_verbosity_low">დაბალი</string>

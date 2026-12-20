@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">सत्रहरू</string>
     <string name="system_share_pinned_header">पिन गरिएका</string>
     <string name="system_share_recents_header">भर्खरका</string>
-
-    <!-- Widget configuration -->
 </resources>

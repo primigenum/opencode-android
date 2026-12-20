@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">හඬින් ලිවීම</string>
     <string name="settings_sessions_dictation_server_header">හඬින් ලිවීමේ සේවාදායකය</string>
     <string name="settings_sessions_dictation_server_hint">පද්ධති කථන හඳුනාගැනීම භාවිත කිරීමට හිස්ව තබන්න.</string>
+    <string name="settings_sessions_dictation_server_invalid">වලංගු සේවාදායක URL එකක් ඇතුළත් කරන්න, නැතහොත් පද්ධති හඳුනාගැනීම්කරු භාවිත කිරීමට හිස්ව තබන්න.</string>
     <string name="settings_sessions_transcript_header">සංවාද පිටපත</string>
     <string name="settings_sessions_verbosity">විස්තර මට්ටම</string>
     <string name="settings_sessions_verbosity_low">අඩු</string>

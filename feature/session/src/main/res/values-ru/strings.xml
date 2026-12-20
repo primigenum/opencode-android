@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Выполняется</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показать работающие субагенты, скрипты и оболочки</string>
     <string name="session_background_work_collapsed_description">Свёрнуто</string>

@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Dikte</string>
     <string name="settings_sessions_dictation_server_header">Dikte sunucusu</string>
     <string name="settings_sessions_dictation_server_hint">Sistem konuşma tanıyıcısını kullanmak için boş bırakın.</string>
+    <string name="settings_sessions_dictation_server_invalid">Geçerli bir sunucu URL\'si girin veya sistem tanıyıcısını kullanmak için boş bırakın.</string>
     <string name="settings_sessions_transcript_header">Konuşma dökümü</string>
     <string name="settings_sessions_verbosity">Ayrıntı düzeyi</string>
     <string name="settings_sessions_verbosity_low">Düşük</string>

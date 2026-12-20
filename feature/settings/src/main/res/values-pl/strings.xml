@@ -69,6 +69,7 @@
     <string name="settings_sessions_dictation">Dyktowanie</string>
     <string name="settings_sessions_dictation_server_header">Serwer dyktowania</string>
     <string name="settings_sessions_dictation_server_hint">Pozostaw puste, aby użyć systemowego rozpoznawania mowy.</string>
+    <string name="settings_sessions_dictation_server_invalid">Wpisz prawidłowy adres URL serwera lub zostaw puste pole, aby użyć systemowego modułu rozpoznawania mowy.</string>
     <string name="settings_sessions_transcript_header">Transkrypcja</string>
     <string name="settings_sessions_verbosity">Szczegółowość</string>
     <string name="settings_sessions_verbosity_low">Niska</string>

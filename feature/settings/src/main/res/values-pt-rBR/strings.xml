@@ -68,6 +68,7 @@
     <string name="settings_sessions_dictation">Ditado</string>
     <string name="settings_sessions_dictation_server_header">Servidor de ditado</string>
     <string name="settings_sessions_dictation_server_hint">Deixe vazio para usar o reconhecedor de fala do sistema.</string>
+    <string name="settings_sessions_dictation_server_invalid">Digite uma URL de servidor válida ou deixe em branco para usar o reconhecedor do sistema.</string>
     <string name="settings_sessions_transcript_header">Transcrição</string>
     <string name="settings_sessions_verbosity">Detalhamento</string>
     <string name="settings_sessions_verbosity_low">Baixo</string>

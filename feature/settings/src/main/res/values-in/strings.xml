@@ -66,6 +66,7 @@
     <string name="settings_sessions_dictation">Dikte</string>
     <string name="settings_sessions_dictation_server_header">Server Dikte</string>
     <string name="settings_sessions_dictation_server_hint">Biarkan kosong untuk menggunakan pengenal suara sistem.</string>
+    <string name="settings_sessions_dictation_server_invalid">Masukkan URL server yang valid, atau kosongkan untuk menggunakan pengenal suara sistem.</string>
     <string name="settings_sessions_transcript_header">Transkrip</string>
     <string name="settings_sessions_verbosity">Tingkat detail</string>
     <string name="settings_sessions_verbosity_low">Rendah</string>

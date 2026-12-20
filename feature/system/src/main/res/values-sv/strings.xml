@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sessioner</string>
     <string name="system_share_pinned_header">Fästa</string>
     <string name="system_share_recents_header">Senaste</string>
-
-    <!-- Widget configuration -->
 </resources>

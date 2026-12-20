@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">सेशन</string>
     <string name="system_share_pinned_header">पिन किए गए</string>
     <string name="system_share_recents_header">हाल के</string>
-
-    <!-- Widget configuration -->
 </resources>

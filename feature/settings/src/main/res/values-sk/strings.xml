@@ -69,6 +69,7 @@
     <string name="settings_sessions_dictation">Diktovanie</string>
     <string name="settings_sessions_dictation_server_header">Server pre diktovanie</string>
     <string name="settings_sessions_dictation_server_hint">Nechajte prázdne, použije sa systémový rozpoznávač reči.</string>
+    <string name="settings_sessions_dictation_server_invalid">Zadajte platnú URL servera alebo nechajte prázdne na použitie systémového rozpoznávača.</string>
     <string name="settings_sessions_transcript_header">Prepis</string>
     <string name="settings_sessions_verbosity">Podrobnosť</string>
     <string name="settings_sessions_verbosity_low">Nízka</string>

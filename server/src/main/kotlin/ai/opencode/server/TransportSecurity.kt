@@ -1,5 +1,7 @@
 package ai.opencode.server
 
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import java.net.UnknownServiceException
 
@@ -36,6 +38,22 @@ object TransportSecurity {
                     exceptionDomains.any { name == it || name.endsWith(".$it") }
             }
         }
+    }
+
+    /**
+     * The configured dictation server's base URL, or null when it is empty (use the system
+     * recognizer) or invalid. Only clean http(s) bases without credentials, query or fragment;
+     * plain HTTP only to hosts [allowsInsecureHTTP] allows.
+     */
+    fun dictationBaseURL(raw: String): HttpUrl? {
+        val trimmed = raw.trim().trimEnd('/')
+        if (trimmed.isEmpty()) return null
+        val url = trimmed.toHttpUrlOrNull() ?: return null
+        if (url.scheme != "http" && url.scheme != "https") return null
+        if (url.username.isNotEmpty() || url.password.isNotEmpty()) return null
+        if (url.query != null || url.fragment != null) return null
+        if (!url.isHttps && !allowsInsecureHTTP(url.host)) return null
+        return url
     }
 
     /** Refuses plain HTTP to hosts [allowsInsecureHTTP] rejects, before anything is sent. */

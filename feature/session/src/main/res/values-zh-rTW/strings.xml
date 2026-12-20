@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">執行中</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <!-- Background work panel -->
     <string name="session_background_work_show_label">顯示執行中的子代理、腳本與 Shell</string>
     <string name="session_background_work_collapsed_description">已摺疊</string>

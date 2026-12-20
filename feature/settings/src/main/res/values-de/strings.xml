@@ -67,6 +67,7 @@
     <string name="settings_sessions_dictation">Diktieren</string>
     <string name="settings_sessions_dictation_server_header">Diktat-Server</string>
     <string name="settings_sessions_dictation_server_hint">Leer lassen, um die systemeigene Spracherkennung zu verwenden.</string>
+    <string name="settings_sessions_dictation_server_invalid">Gib eine gültige Server-URL ein oder lass das Feld leer, um die System-Spracherkennung zu verwenden.</string>
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_verbosity">Detailgrad</string>
     <string name="settings_sessions_verbosity_low">Niedrig</string>

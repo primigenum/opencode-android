@@ -184,10 +184,15 @@
     <string name="composer_dictation_locale_unsupported">A diktálás még nem érhető el az Ön nyelvén.</string>
     <string name="composer_dictation_audio_unavailable">Nem sikerült elindítani a hangrögzítést a diktáláshoz.</string>
     <string name="composer_dictation_recognizer_failed">Nem sikerült átírni a diktálást (hibakód: %1$d)</string>
+    <string name="composer_dictation_invalid_server_url">A diktálási kiszolgáló URL-je érvénytelen. Ellenőrizze a Beállításokban.</string>
+    <string name="composer_dictation_server_unreachable">A diktálási kiszolgáló nem érhető el.</string>
+    <string name="composer_dictation_server_error">A diktálási kiszolgáló hibával válaszolt (%1$d).</string>
+    <string name="composer_dictation_timeout">A diktálási kiszolgáló túl lassan válaszolt.</string>
+    <string name="composer_dictation_capture_failed">Nem sikerült hangot rögzíteni a diktáláshoz.</string>
+    <string name="composer_dictation_no_speech">Nem észlelhető beszéd</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Feltöltés, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nem sikerült elvetni a kérést</string>
     <string name="composer_request_answer_failed">Nem sikerült elküldeni a választ</string>

@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">សម័យ</string>
     <string name="system_share_pinned_header">បានខ្ទាស់</string>
     <string name="system_share_recents_header">ថ្មីៗ</string>
-
-    <!-- Widget configuration -->
 </resources>

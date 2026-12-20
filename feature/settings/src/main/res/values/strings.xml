@@ -69,6 +69,7 @@
     <string name="settings_sessions_dictation">Dictation</string>
     <string name="settings_sessions_dictation_server_header">Dictation Server</string>
     <string name="settings_sessions_dictation_server_hint">Leave empty to use the system speech recognizer.</string>
+    <string name="settings_sessions_dictation_server_invalid">Enter a valid server URL, or leave empty to use the system recognizer.</string>
     <string name="settings_sessions_transcript_header">Transcript</string>
     <string name="settings_sessions_verbosity">Verbosity</string>
     <string name="settings_sessions_verbosity_low">Low</string>
