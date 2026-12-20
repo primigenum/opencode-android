@@ -519,7 +519,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                         networkPath.nextReconnectCue(server.persistenceID)
                         if (currentCoroutineContext().isActive) cued.set(true)
                     })
-                    if (!resumed) return@run
+                    // A network wait that ran out isn't cancellation: only a cancelled effect stops the loop.
+                    if (!resumed && !currentCoroutineContext().isActive) return@run
                     // The route changed, the network came back, or the server answered: whatever kept
                     // it away is gone, so the backoff starts over.
                     if (cued.get() || pause.kind.waitsForNetwork) schedule.reset()

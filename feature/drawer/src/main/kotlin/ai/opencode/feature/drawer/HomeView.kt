@@ -686,35 +686,82 @@ internal fun HomeLifecycle(store: StoreOf<HomeFeature.State, HomeFeature.Action>
     val changingConfigurations = { activity?.isChangingConfigurations == true }
     val currentStore by rememberUpdatedState(store)
     val currentView by rememberUpdatedState(view)
-    val leftActive = retain { booleanArrayOf(false) }
+    val lifecycleTracker = retain { HomeLifecycleTracker() }
     DisposableEffect(lifecycle) {
         currentView.isSceneActive = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-        var catchingUp = true
+        // An observer added during a lifecycle dispatch gets its replay events after addObserver
+        // returns, so count them rather than relying on a block-local flag.
+        var replayEvents = when {
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) -> 3
+            lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) -> 2
+            lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED) -> 1
+            else -> 0
+        }
+        fun apply(outcome: HomeLifecycleTracker.Outcome) {
+            if (outcome.flushOnPause) {
+                currentView.cancelPinDrag()
+                currentStore.send(HomeFeature.Action.TranscriptCacheFlushRequested)
+            }
+            if (outcome.enteredBackground) currentStore.send(HomeFeature.Action.SceneEnteredBackground)
+            if (outcome.becameActive) {
+                currentStore.send(HomeFeature.Action.SceneBecameActive)
+                currentStore.send(HomeFeature.Action.Notifications(HomeNotificationsFeature.Action.SettingsRequested))
+            }
+        }
         val observer = LifecycleEventObserver { _, event ->
             currentView.isSceneActive = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (catchingUp || changingConfigurations()) return@LifecycleEventObserver
+            if (replayEvents > 0) {
+                replayEvents -= 1
+                return@LifecycleEventObserver
+            }
             when (event) {
-                Lifecycle.Event.ON_RESUME -> {
-                    if (!leftActive[0]) return@LifecycleEventObserver
-                    leftActive[0] = false
-                    currentStore.send(HomeFeature.Action.SceneBecameActive)
-                    currentStore.send(HomeFeature.Action.Notifications(HomeNotificationsFeature.Action.SettingsRequested))
-                }
-                Lifecycle.Event.ON_PAUSE -> {
-                    leftActive[0] = true
-                    currentView.cancelPinDrag()
-                    currentStore.send(HomeFeature.Action.TranscriptCacheFlushRequested)
-                }
-                Lifecycle.Event.ON_STOP -> {
-                    leftActive[0] = true
-                    currentStore.send(HomeFeature.Action.SceneEnteredBackground)
-                }
+                Lifecycle.Event.ON_RESUME -> apply(lifecycleTracker.onResume())
+                Lifecycle.Event.ON_PAUSE -> apply(lifecycleTracker.onPause(changingConfigurations()))
+                Lifecycle.Event.ON_STOP -> apply(lifecycleTracker.onStop(changingConfigurations()))
                 else -> Unit
             }
         }
         lifecycle.addObserver(observer)
-        catchingUp = false
+        apply(lifecycleTracker.onRegistered(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)))
         onDispose { lifecycle.removeObserver(observer) }
+    }
+}
+
+/**
+ * The scene's active/background decision for [HomeLifecycle], retained across activity
+ * recreation. A configuration change keeps the return pending without entering the background,
+ * and an observer registered on an already `RESUMED` lifecycle still delivers that return.
+ */
+internal class HomeLifecycleTracker {
+    /** Whether the scene left `RESUMED` and hasn't been told it became active again. */
+    var leftActive: Boolean = false
+        private set
+
+    data class Outcome(
+        val becameActive: Boolean = false,
+        val enteredBackground: Boolean = false,
+        val flushOnPause: Boolean = false,
+    )
+
+    /** After `addObserver` replayed its events while catching up. */
+    fun onRegistered(resumed: Boolean): Outcome = if (resumed) onResume() else Outcome()
+
+    fun onResume(): Outcome =
+        if (!leftActive) {
+            Outcome()
+        } else {
+            leftActive = false
+            Outcome(becameActive = true)
+        }
+
+    fun onPause(changingConfigurations: Boolean): Outcome {
+        leftActive = true
+        return if (changingConfigurations) Outcome() else Outcome(flushOnPause = true)
+    }
+
+    fun onStop(changingConfigurations: Boolean): Outcome {
+        leftActive = true
+        return if (changingConfigurations) Outcome() else Outcome(enteredBackground = true)
     }
 }
 

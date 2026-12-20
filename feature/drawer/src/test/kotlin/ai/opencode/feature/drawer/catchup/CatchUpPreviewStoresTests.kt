@@ -22,6 +22,7 @@ import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.store.Store
 import ai.opencode.core.store.TestStore
 import ai.opencode.feature.drawer.HomeLifecycle
+import ai.opencode.feature.drawer.HomeLifecycleTracker
 import ai.opencode.feature.drawer.HomeSnapshotDate
 import ai.opencode.feature.drawer.makeDetail
 import ai.opencode.feature.drawer.rememberHomeViewState
@@ -50,6 +51,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 
 /**
@@ -296,6 +298,203 @@ class CatchUpPreviewStoresTests {
             assertEquals("Returning from the background reconnects the stream", 2, subscriptions)
         } finally {
             app.unregisterActivityLifecycleCallbacks(callbacks)
+            controller.pause().stop().destroy()
+            store.close()
+            scope.cancel()
+            stream.close()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    @Test
+    fun backgroundRecreationReturnsToForegroundAndReconnects() {
+        val h = LifecycleHarness().setup()
+        try {
+            h.stream.trySend(OpenCodeServerEvent.Connected)
+            h.pump()
+            h.controller.pause().stop()
+            h.pump()
+            // A real background recreation doesn't compose the new activity until the return;
+            // mounting then sees an already RESUMED lifecycle with the pending return retained.
+            h.deferNextContent()
+            h.controller.recreate()
+            h.controller.start().resume()
+            h.mountDeferredContent()
+            h.pump()
+            assertEquals("Returning from the background after recreation reconnects the stream", 2, h.subscriptions)
+        } finally {
+            h.close()
+        }
+    }
+
+    @Test
+    fun lifecycleMountedAlreadyResumedDeliversThePendingReturn() {
+        val h = LifecycleHarness().setup()
+        try {
+            // Recreation while resumed mounts the observer on an already RESUMED lifecycle; the
+            // not-yet-live stream makes that pending return observable as a second subscription.
+            h.controller.recreate()
+            h.pump()
+            assertEquals("An observer mounted already RESUMED emits the pending return", 2, h.subscriptions)
+        } finally {
+            h.close()
+        }
+    }
+
+    @Test
+    fun configurationChangeInBackgroundKeepsThePendingReturn() {
+        val h = LifecycleHarness().setup()
+        try {
+            h.controller.pause().stop()
+            h.pump()
+            // Robolectric applies changing=true pause/stop to an already stopped activity on
+            // configurationChange; a real background configuration recreation destroys it
+            // without those events, and the recreated observer mounts already RESUMED. Deferring
+            // composition reproduces that and requires the registration catch-up to recover.
+            h.deferNextContent()
+            h.controller.recreate()
+            h.controller.start().resume()
+            h.mountDeferredContent()
+            h.pump()
+            assertEquals("A configuration change in the background must not drop the return", 2, h.subscriptions)
+        } finally {
+            h.close()
+        }
+    }
+
+    @Test
+    fun aResumedRegistrationDeliversABackgroundPendingReturnOnce() {
+        val tracker = HomeLifecycleTracker()
+        assertEquals(HomeLifecycleTracker.Outcome(flushOnPause = true), tracker.onPause(changingConfigurations = false))
+        assertEquals(HomeLifecycleTracker.Outcome(enteredBackground = true), tracker.onStop(changingConfigurations = false))
+        assertTrue(tracker.leftActive)
+
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onRegistered(resumed = false))
+        assertTrue("A non-resumed registration leaves the return pending", tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(becameActive = true), tracker.onRegistered(resumed = true))
+        assertFalse(tracker.leftActive)
+        assertEquals("A later resume does not duplicate the recovered return", HomeLifecycleTracker.Outcome(), tracker.onResume())
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onRegistered(resumed = true))
+    }
+
+    @Test
+    fun lifecycleTrackerKeepsTheReturnThroughConfigurationChanges() {
+        val tracker = HomeLifecycleTracker()
+        assertFalse(tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onRegistered(resumed = true))
+        assertFalse(tracker.leftActive)
+
+        // A foreground configuration change leaves no background side effect, but the return waits.
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onPause(changingConfigurations = true))
+        assertTrue(tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onStop(changingConfigurations = true))
+        assertTrue("A configuration change keeps the return pending", tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onRegistered(resumed = false))
+        assertTrue(tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(becameActive = true), tracker.onRegistered(resumed = true))
+        assertFalse(tracker.leftActive)
+        assertEquals("The recovered return is not emitted again on resume", HomeLifecycleTracker.Outcome(), tracker.onResume())
+
+        // In the background, a configuration change doesn't emit a second SceneEnteredBackground.
+        assertEquals(HomeLifecycleTracker.Outcome(flushOnPause = true), tracker.onPause(changingConfigurations = false))
+        assertEquals(HomeLifecycleTracker.Outcome(enteredBackground = true), tracker.onStop(changingConfigurations = false))
+        assertTrue(tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onPause(changingConfigurations = true))
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onStop(changingConfigurations = true))
+        assertTrue("A background configuration change preserves leftActive", tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(becameActive = true), tracker.onResume())
+        assertFalse(tracker.leftActive)
+        assertEquals(HomeLifecycleTracker.Outcome(), tracker.onResume())
+    }
+
+    private inner class LifecycleHarness {
+        val now = Instant.ofEpochSecond(100)
+        val streaming = session("ses_stream", 20)
+        val snapshot = OpenCodeHomeSnapshot(
+            projects = emptyList(),
+            sessions = listOf(streaming),
+            activeSessionIDs = setOf(streaming.id),
+        )
+        var subscriptions = 0
+        val stream = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        val deps = DependencyValues.testing().let { base ->
+            DependencyValues.withValues(base) {
+                DependencyValues.current
+                    .with(Clock, ImmediateClock())
+                    .with(DateClient, DateClient.constant(now))
+                    .with(HomeSnapshotDate, DateClient.constant(now))
+                    .with(
+                        OpenCodeClient,
+                        DependencyValues.current[OpenCodeClient].copy(
+                            homeSnapshot = { snapshot },
+                            getSession = { _, _ -> streaming },
+                            transcript = { _, _, _ -> emptyList() },
+                            events = {
+                                subscriptions += 1
+                                stream.receiveAsFlow()
+                            },
+                        ),
+                    )
+            }
+        }
+        val store: Store<HomeFeature.State, HomeFeature.Action> = DependencyValues.withValues(deps) {
+            val base = HomeFeature.State(server, snapshot)
+            val (next, detail) = base.makeDetail(streaming, cachedItems = emptyList())
+            Store(next.copy(sessionDetail = detail), HomeFeature(), dependencies = deps, scope = scope)
+        }
+        val app: Application = RuntimeEnvironment.getApplication()
+        private var deferNextContent = false
+        private var deferredContentActivity: ComponentActivity? = null
+        private fun mountHome(activity: ComponentActivity) {
+            activity.setContent {
+                val view = rememberHomeViewState(store, initiallyOpenDrawer = false)
+                HomeLifecycle(store, view)
+            }
+        }
+        private val callbacks: Application.ActivityLifecycleCallbacks = object : Application.ActivityLifecycleCallbacks {
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+                val component = activity as? ComponentActivity ?: return
+                if (deferNextContent) deferredContentActivity = component else mountHome(component)
+            }
+            override fun onActivityStarted(activity: Activity) = Unit
+            override fun onActivityResumed(activity: Activity) = Unit
+            override fun onActivityPaused(activity: Activity) = Unit
+            override fun onActivityStopped(activity: Activity) = Unit
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+            override fun onActivityDestroyed(activity: Activity) = Unit
+        }
+        val controller: ActivityController<ComponentActivity>
+
+        init {
+            app.registerActivityLifecycleCallbacks(callbacks)
+            controller = Robolectric.buildActivity(ComponentActivity::class.java)
+        }
+
+        fun deferNextContent() {
+            deferNextContent = true
+        }
+
+        fun mountDeferredContent() {
+            val activity = checkNotNull(deferredContentActivity) { "No activity awaited deferred content" }
+            deferredContentActivity = null
+            deferNextContent = false
+            mountHome(activity)
+        }
+
+        fun setup(): LifecycleHarness {
+            controller.setup()
+            pump()
+            assertEquals("Initial launch opens exactly one event stream", 1, subscriptions)
+            return this
+        }
+
+        fun pump() = repeat(4) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(20)) }
+
+        fun close() {
+            app.unregisterActivityLifecycleCallbacks(callbacks)
+            deferredContentActivity = null
+            deferNextContent = false
             controller.pause().stop().destroy()
             store.close()
             scope.cancel()

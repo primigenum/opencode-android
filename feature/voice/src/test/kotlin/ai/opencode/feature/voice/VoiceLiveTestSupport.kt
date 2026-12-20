@@ -31,6 +31,7 @@ import java.io.IOException
 import java.time.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -43,6 +44,15 @@ val TestScope.now: Duration get() = testScheduler.currentTime.milliseconds
 /** A [Clock] on the test's virtual time. */
 fun TestScope.virtualClock(): Clock = object : Clock {
     override fun now(): Duration = testScheduler.currentTime.milliseconds
+    override suspend fun sleep(duration: Duration) = delay(duration)
+}
+
+/**
+ * A [Clock] on real time for tests that wait on real delays. The live clock counts Android's
+ * `SystemClock.elapsedRealtime()`, which the JVM test runtime leaves at 0.
+ */
+fun realTimeClock(): Clock = object : Clock {
+    override fun now(): Duration = System.nanoTime().nanoseconds
     override suspend fun sleep(duration: Duration) = delay(duration)
 }
 

@@ -117,6 +117,56 @@ class TailnetDnsTests {
         assertNotNull(failed { dns.lookup("fedora.tail53af1a.ts.net") })
     }
 
+    @Test fun aBlockedBoundedLookupTimesOutWithATimeoutCause() {
+        val executor = Executors.newSingleThreadExecutor()
+        val release = CountDownLatch(1)
+        try {
+            val resolver = TailnetDns.bounded(timeoutMillis = 100, on = executor) {
+                release.await()
+                listOf(tailnetAddress)
+            }
+            val started = System.nanoTime()
+            val error = failed { resolver.lookup("slow.invalid") }
+            assertNotNull(error)
+            assertTrue(error!!.cause is TimeoutException)
+            assertTrue("Gave up at the bound, not at the blocked lookup", System.nanoTime() - started < 2_000_000_000L)
+        } finally {
+            release.countDown()
+            executor.shutdownNow()
+        }
+    }
+
+    @Test fun aBlockedSystemResolverStillFallsBackToTheLastGoodTailnetAddress() {
+        val executor = Executors.newSingleThreadExecutor()
+        val release = CountDownLatch(1)
+        try {
+            var tailnetFailing = false
+            val dns = TailnetDns(
+                tailnet = TailnetDns.Resolver { hostname ->
+                    tailnetCalls.incrementAndGet()
+                    if (tailnetFailing) throw UnknownHostException(hostname)
+                    listOf(tailnetAddress)
+                },
+                system = TailnetDns.bounded(timeoutMillis = 100, on = executor) { hostname ->
+                    systemCalls.incrementAndGet()
+                    release.await()
+                    throw UnknownHostException(hostname)
+                },
+                clockMillis = { now },
+            )
+            dns.lookup("fedora.tail53af1a.ts.net")
+            now = 30_000
+            tailnetFailing = true
+            val started = System.nanoTime()
+            assertEquals(listOf(tailnetAddress), dns.lookup("fedora.tail53af1a.ts.net"))
+            assertTrue("Fell back without waiting on the blocked system resolver", System.nanoTime() - started < 2_000_000_000L)
+            assertEquals(1, systemCalls.get())
+        } finally {
+            release.countDown()
+            executor.shutdownNow()
+        }
+    }
+
     @Test fun aSlowResolutionTimesOut() {
         val executor = Executors.newSingleThreadExecutor()
         val release = CountDownLatch(1)

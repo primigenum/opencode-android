@@ -1,6 +1,7 @@
 package ai.opencode.core.dependencies
 
 import android.content.Context
+import android.os.SystemClock
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -9,7 +10,7 @@ import java.time.Instant
 import java.util.UUID
 import kotlin.coroutines.resume
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.nanoseconds
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * The application [Context], installed once by `OpenCodeApplication.onCreate`. Reducers never read
@@ -30,7 +31,7 @@ interface Clock {
 
     companion object Key : DependencyKey<Clock> {
         override val liveValue: Clock = object : Clock {
-            override fun now(): Duration = System.nanoTime().nanoseconds
+            override fun now(): Duration = SystemClock.elapsedRealtime().milliseconds
             override suspend fun sleep(duration: Duration) = delay(duration)
         }
         /** Tests must override with [TestClock] or [ImmediateClock]; the default never fires. */

@@ -17,9 +17,15 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
+import ai.opencode.server.retry.NetworkPathClient
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -168,6 +174,116 @@ class HomeChildFeatureTests {
         clock.advance(120.seconds)
         store.finish()
         assertEquals(1, subscriptions)
+    }
+
+    @Test fun anOfflineStreamKeepsRetryingPastTheNetworkWaitLimit() = runTest {
+        val clock = TestClock()
+        val now = Instant.ofEpochSecond(100)
+        var subscriptions = 0
+        val effects = CoroutineScope(coroutineContext + Job())
+        val store = TestStore(
+            HomeConnectionFeature.State(server = server, isStreaming = true),
+            HomeConnectionFeature(),
+            effects,
+        ) {
+            this[Clock] = clock
+            this[HomeSnapshotDate] = DateClient.constant(now)
+            this[NetworkPathClient] = NetworkPathClient.testValue.copy(
+                isOffline = { true },
+                available = { awaitCancellation() },
+            )
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = {
+                    subscriptions += 1
+                    flow { throw IOException("The network connection was lost") }
+                },
+            )
+        }
+        store.exhaustive = false
+        try {
+            store.send(HomeConnectionFeature.Action.NetworkRerouted)
+            runCurrent()
+            assertEquals("The stream subscribes once at the start", 1, subscriptions)
+            store.receive(HomeConnectionFeature.Action.ConnectionLost)
+            assertEquals(HomeConnectionFeature.State.ConnectionStatus.reconnecting, store.state.connectionStatus)
+            assertEquals(1, store.state.recoveryFailures)
+            assertEquals(
+                now.plusMillis(HomeFeature.lastKnownActivityLifetime.inWholeMilliseconds),
+                store.state.lastKnownActivityDeadline,
+            )
+
+            clock.advance(2.seconds)
+            store.receive(HomeConnectionFeature.Action.ReconnectingGraceElapsed)
+            assertTrue(store.state.showsRecovery)
+            clock.advance(2.seconds)
+            store.receive(HomeConnectionFeature.Action.OfflineGraceElapsed(pathDown = true))
+            assertEquals(
+                "Offline leaves the connection disconnected",
+                HomeConnectionFeature.State.ConnectionStatus.disconnected,
+                store.state.connectionStatus,
+            )
+
+            clock.advance(55.seconds)
+            assertEquals("No retry before the 60 s network wait limit", 1, subscriptions)
+            clock.advance(1.seconds)
+            assertEquals("The loop retries after the network wait limit", 2, subscriptions)
+            store.receive(HomeConnectionFeature.Action.ConnectionLost)
+            assertEquals(HomeConnectionFeature.State.ConnectionStatus.disconnected, store.state.connectionStatus)
+
+            clock.advance(1.seconds)
+            assertEquals("The retry waits for the next limit instead of busy-looping", 2, subscriptions)
+
+            store.send(HomeConnectionFeature.Action.SceneEnteredBackground)
+            assertTrue(store.state.isInBackground)
+            clock.advance(120.seconds)
+            store.receive(HomeConnectionFeature.Action.LastKnownActivityExpired)
+            store.skipReceivedActions()
+            assertEquals("Cancelling CancelID.Events stops the offline loop", 2, subscriptions)
+            assertTrue(store.state.lastKnownActivityDeadline == null)
+        } finally {
+            effects.cancel()
+            store.finish()
+        }
+    }
+
+    @Test fun cancellingTheStreamScopeStopsTheOfflineLoop() = runTest {
+        val clock = TestClock()
+        var subscriptions = 0
+        val effects = CoroutineScope(coroutineContext + Job())
+        val state = HomeConnectionFeature.State(
+            server = server,
+            isStreaming = true,
+            connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected,
+        )
+        val store = TestStore(state, HomeConnectionFeature(), effects) {
+            this[Clock] = clock
+            this[NetworkPathClient] = NetworkPathClient.testValue.copy(
+                isOffline = { true },
+                available = { awaitCancellation() },
+            )
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = {
+                    subscriptions += 1
+                    flow { throw IOException("The network connection was lost") }
+                },
+            )
+        }
+        store.exhaustive = false
+        try {
+            store.send(HomeConnectionFeature.Action.NetworkRerouted)
+            runCurrent()
+            store.receive(HomeConnectionFeature.Action.ConnectionLost)
+            assertEquals(1, subscriptions)
+            clock.advance(60.seconds)
+            assertEquals("The stream retries once after the wait limit", 2, subscriptions)
+            store.receive(HomeConnectionFeature.Action.ConnectionLost)
+            effects.cancel()
+            clock.advance(120.seconds)
+            store.skipReceivedActions()
+            assertEquals("Cancelling the effect scope stops the loop", 2, subscriptions)
+        } finally {
+            store.finish()
+        }
     }
 
     @Test fun rejectedCredentialsDoNotRestartTheChildStream() = runTest {

@@ -12,6 +12,7 @@ import ai.opencode.server.live.DataPayload
 import ai.opencode.server.live.EventStreamWatchdog
 import ai.opencode.server.live.ServerInfoPayload
 import ai.opencode.server.live.request
+import ai.opencode.server.retry.AppPhase
 import ai.opencode.server.retry.NetworkPathMonitor
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RetryEnvironment
@@ -45,6 +46,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -214,6 +216,107 @@ class ServerLinkTests {
         val winners = (0 until 5).map { async { store.probe(saved).url } }.awaitAll()
         assertEquals(1, winners.toSet().size)
         assertEquals("One request per address, not one per caller", listOf(tailnet, lan).sorted(), calls.sorted())
+    }
+
+    @Test fun aHungRaceTimesOutAndTheNextProbeStartsANewOne() = runTest {
+        val calls = AtomicInteger(0)
+        var hang = true
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            if (hang) awaitCancellation()
+        })
+        val started = testScheduler.currentTime
+        val error = runCatching { store.probe(saved) }.exceptionOrNull()
+        assertTrue("Expected OpenCodeClientError, got $error", error is OpenCodeClientError)
+        assertEquals(TransportFailure.TimedOut, (error as OpenCodeClientError).transport)
+        assertEquals("Both addresses were tried once", 2, calls.get())
+        assertTrue("Gave up at the race deadline", testScheduler.currentTime - started <= 8_000)
+        hang = false
+        val winner = store.probe(saved)
+        assertTrue(winner.url in saved.candidateURLs)
+        assertTrue("The next probe runs a fresh race", calls.get() > 2)
+    }
+
+    @Test fun aResetCancelsARaceInFlightAndTheNextProbeStartsANewOne() = runTest {
+        val calls = AtomicInteger(0)
+        val cancelled = AtomicInteger(0)
+        var hang = true
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            if (hang) {
+                try {
+                    awaitCancellation()
+                } catch (exception: CancellationException) {
+                    cancelled.incrementAndGet()
+                    throw exception
+                }
+            }
+        })
+        val probe = async { runCatching { store.probe(saved) } }
+        for (attempt in 0 until 100) {
+            if (calls.get() >= 2) break
+            yield()
+        }
+        assertEquals(2, calls.get())
+        store.reset(ServerLinkReset.Reroute)
+        val failure = probe.await().exceptionOrNull()
+        assertTrue("Expected OpenCodeClientError, got $failure", failure is OpenCodeClientError)
+        assertEquals(TransportFailure.Interrupted, (failure as OpenCodeClientError).transport)
+        assertEquals("Both in-flight attempts were cancelled", 2, cancelled.get())
+        hang = false
+        val winner = store.probe(saved)
+        assertTrue(winner.url in saved.candidateURLs)
+        assertTrue("The next probe runs a fresh race", calls.get() > 2)
+    }
+
+    @Test fun invalidatingWithNoActiveAddressCancelsARaceInFlight() = runTest {
+        val calls = AtomicInteger(0)
+        var hang = true
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            if (hang) awaitCancellation()
+        })
+        val probe = async { runCatching { store.probe(saved) } }
+        for (attempt in 0 until 100) {
+            if (calls.get() >= 2) break
+            yield()
+        }
+        assertEquals(2, calls.get())
+        store.invalidate(saved, null)
+        val failure = probe.await().exceptionOrNull()
+        assertTrue("Expected OpenCodeClientError, got $failure", failure is OpenCodeClientError)
+        assertEquals(TransportFailure.Interrupted, (failure as OpenCodeClientError).transport)
+        hang = false
+        val winner = store.probe(saved)
+        assertTrue(winner.url in saved.candidateURLs)
+        assertTrue("The next probe runs a fresh race", calls.get() > 2)
+    }
+
+    @Test fun invalidatingTheActiveAddressCancelsARaceInFlight() = runTest {
+        val calls = AtomicInteger(0)
+        var hang = true
+        val store = ServerLinkStore(health = {
+            calls.incrementAndGet()
+            if (hang) awaitCancellation()
+        })
+        store.adopt(saved)
+        val probe = async { runCatching { store.probe(saved) } }
+        for (attempt in 0 until 100) {
+            if (calls.get() >= 2) break
+            yield()
+        }
+        assertEquals(2, calls.get())
+        store.invalidate(saved, tailnet)
+        yield()
+        assertFalse("Another address failing leaves the race alone", probe.isCompleted)
+        store.invalidate(saved, lan)
+        val failure = probe.await().exceptionOrNull()
+        assertTrue("Expected OpenCodeClientError, got $failure", failure is OpenCodeClientError)
+        assertEquals(TransportFailure.Interrupted, (failure as OpenCodeClientError).transport)
+        hang = false
+        val winner = store.probe(saved)
+        assertTrue(winner.url in saved.candidateURLs)
+        assertTrue("The next probe runs a fresh race", calls.get() > 2)
     }
 
     @Test fun aRequestWaitsForTheRaceInFlightAndASingleAddressSkipsIt() = runTest {
@@ -441,6 +544,23 @@ class ServerLinkTests {
         assertNull(store.streamSilence(server.persistenceID))
         store.noteStreamActivity(server)
         assertTrue((store.streamSilence(server.persistenceID) ?: 99.seconds) < 1.seconds)
+    }
+
+    /** Deep sleep advances the monotonic clock: a long trip away still resets and silences the stream. */
+    @Test fun aDeepSleepCountsAsTimeAwayAndAsStreamSilence() {
+        val resets = AtomicInteger(0)
+        val offset = AtomicReference(100.seconds)
+        val store = ServerLinkStore(health = {}, resetPools = { resets.incrementAndGet() }, now = { offset.get() })
+        store.adopt(saved)
+        store.noteStreamActivity(saved)
+        store.note(AppPhase.Background)
+        offset.set(offset.get() + 2.hours)
+        assertEquals(2.hours, store.streamSilence(saved.persistenceID))
+        store.note(AppPhase.Active)
+        assertEquals("Not reset before the return", 0, resets.get())
+        store.reset(ServerLinkReset.Foreground)
+        assertEquals("A deep sleep away resets the pools", 1, resets.get())
+        assertEquals(ServerLinkEpoch(pools = 1, changes = 1), store.epoch)
     }
 
     // Identity

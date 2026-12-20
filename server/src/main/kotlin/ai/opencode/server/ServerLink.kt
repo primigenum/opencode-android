@@ -30,6 +30,7 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
@@ -230,6 +231,7 @@ class ServerLinkStore(
 
     fun reset(reason: ServerLinkReset) {
         val now = now()
+        var cancelled: List<Deferred<Result<String>>> = emptyList()
         synchronized(lock) {
             if (reason == ServerLinkReset.Foreground) {
                 // Still marked away when Home's resume beats the app's own activation.
@@ -246,9 +248,12 @@ class ServerLinkStore(
             // Whichever address answered before may be on the network just left.
             active.clear()
             failures.clear()
+            cancelled = races.values.map { it.result }
+            races.clear()
             val current = epochs.value
             epochs.value = current.copy(pools = current.pools + 1, changes = current.changes + 1)
         }
+        cancelled.forEach { it.cancel() }
         resetPools()
         AppLog.network.info { "Connections reset: ${reason.rawValue}" }
         DiagnosticsRecorder.shared.recordLink("pool_reset", reason.rawValue)
@@ -319,16 +324,29 @@ class ServerLinkStore(
                 } else {
                     val id = UUID.randomUUID()
                     val task = scope.async {
-                        val (outcome, _) = race(server, health)
-                        val winner = outcome.map { it.url }
-                        settle(key, id, winner)
-                        winner
+                        try {
+                            val (outcome, _) = race(server, health)
+                            val winner = outcome.map { it.url }
+                            settle(key, id, winner)
+                            winner
+                        } finally {
+                            synchronized(lock) {
+                                if (races[key]?.id == id) races.remove(key)
+                            }
+                        }
                     }
                     races[key] = Race(id, credentials, task)
                     task
                 }
             }
-            val winner = result.await().getOrThrow()
+            val outcome = try {
+                result.await()
+            } catch (cancelled: CancellationException) {
+                // Cancellation of the caller propagates; a race cancelled under it is a transport failure.
+                currentCoroutineContext().ensureActive()
+                Result.failure(OpenCodeClientError.unreachable(TransportFailure.Interrupted))
+            }
+            val winner = outcome.getOrThrow()
             server.at(winner)
         }
 
@@ -342,13 +360,17 @@ class ServerLinkStore(
     }
 
     fun invalidate(server: OpenCodeServer, failingURL: String?) {
+        var cancelled: Deferred<Result<String>>? = null
         synchronized(lock) {
             val key = server.persistenceID
-            val address = active[key] ?: return
-            if (failingURL != null && failingURL != address) return
-            failures.remove(key)
-            active.remove(key)
+            val address = active[key]
+            if (failingURL == null || failingURL == address) {
+                failures.remove(key)
+                active.remove(key)
+                cancelled = races.remove(key)?.result
+            }
         }
+        cancelled?.cancel()
     }
 
     fun requestFailed(server: OpenCodeServer, failingURL: String, sentAt: Duration) {
@@ -436,6 +458,9 @@ class ServerLinkStore(
         /** How long [OpenCodeServer.firstAttemptURLs] have to answer before the other addresses are tried too. */
         val preferredHeadStart: Duration = 1.5.seconds
 
+        /** Whole race deadline: the head start, a probe timeout and a margin. */
+        private val raceTimeout: Duration = 8.seconds
+
         /**
          * Every address at once, except that those outside [OpenCodeServer.firstAttemptURLs] wait
          * until those have all failed or had [preferredHeadStart]. The first that answers as this
@@ -446,46 +471,48 @@ class ServerLinkStore(
             val candidates = server.candidateURLs
             val first = server.firstAttemptURLs
             val started = Clock.liveValue.now()
-            val result: Result<OpenCodeServer> = coroutineScope {
-                val outcomes = Channel<Result<OpenCodeServer>>(Channel.UNLIMITED)
-                val firstAllFailed = CompletableDeferred<Unit>()
-                for (url in candidates) {
-                    val candidate = server.at(url)
-                    launch {
-                        if (url !in first) withTimeoutOrNull(preferredHeadStart) { firstAllFailed.await() }
-                        val outcome = try {
-                            NetworkRetry.policy.withValue(RetryPolicy.once) { health(candidate) }
-                            Result.success(candidate)
-                        } catch (cancellation: CancellationException) {
-                            throw cancellation
-                        } catch (error: OpenCodeClientError) {
-                            Result.failure(error)
-                        } catch (error: Throwable) {
-                            // One address's unexpected failure must not cancel the other candidates.
-                            AppLog.network.notice { "Address probe failed: ${logDescription(error)}" }
-                            Result.failure(transportError(error, TransportFailure.of(error)))
+            val result: Result<OpenCodeServer> = withTimeoutOrNull(raceTimeout) {
+                coroutineScope {
+                    val outcomes = Channel<Result<OpenCodeServer>>(Channel.UNLIMITED)
+                    val firstAllFailed = CompletableDeferred<Unit>()
+                    for (url in candidates) {
+                        val candidate = server.at(url)
+                        launch {
+                            if (url !in first) withTimeoutOrNull(preferredHeadStart) { firstAllFailed.await() }
+                            val outcome = try {
+                                NetworkRetry.policy.withValue(RetryPolicy.once) { health(candidate) }
+                                Result.success(candidate)
+                            } catch (cancellation: CancellationException) {
+                                throw cancellation
+                            } catch (error: OpenCodeClientError) {
+                                Result.failure(error)
+                            } catch (error: Throwable) {
+                                // One address's unexpected failure must not cancel the other candidates.
+                                AppLog.network.notice { "Address probe failed: ${logDescription(error)}" }
+                                Result.failure(transportError(error, TransportFailure.of(error)))
+                            }
+                            outcomes.send(outcome)
                         }
-                        outcomes.send(outcome)
                     }
-                }
-                val failures = mutableListOf<OpenCodeClientError>()
-                repeat(candidates.size) {
-                    val outcome = outcomes.receive()
-                    if (outcome.isSuccess) {
-                        coroutineContext.cancelChildren()
-                        return@coroutineScope outcome
+                    val failures = mutableListOf<OpenCodeClientError>()
+                    repeat(candidates.size) {
+                        val outcome = outcomes.receive()
+                        if (outcome.isSuccess) {
+                            coroutineContext.cancelChildren()
+                            return@coroutineScope outcome
+                        }
+                        failures += outcome.exceptionOrNull() as OpenCodeClientError
+                        // The other addresses wait, so the first failures are all the first addresses'.
+                        if (failures.size == first.size) firstAllFailed.complete(Unit)
                     }
-                    failures += outcome.exceptionOrNull() as OpenCodeClientError
-                    // The other addresses wait, so the first failures are all the first addresses'.
-                    if (failures.size == first.size) firstAllFailed.complete(Unit)
+                    val details = mutableListOf<ConnectionFailureDetail>()
+                    for (failure in failures) details += failure.connectionFailures
+                    val failure = failures.firstOrNull { it.statusCode == 401 }
+                        ?: failures.lastOrNull()
+                        ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+                    Result.failure(failure.copy(connectionFailures = details))
                 }
-                val details = mutableListOf<ConnectionFailureDetail>()
-                for (failure in failures) details += failure.connectionFailures
-                val failure = failures.firstOrNull { it.statusCode == 401 }
-                    ?: failures.lastOrNull()
-                    ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
-                Result.failure(failure.copy(connectionFailures = details))
-            }
+            } ?: Result.failure(OpenCodeClientError.unreachable(TransportFailure.TimedOut))
             val milliseconds = (Clock.liveValue.now() - started).inWholeMicroseconds.toDouble() / 1000.0
             val winner = result.getOrNull()
             val route = if (winner != null) ConnectionRoute.of(winner.url).rawValue else null
