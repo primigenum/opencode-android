@@ -61,7 +61,9 @@ internal fun agentImageNow(): Double = System.nanoTime() / 1e9
  * ([AgentImageVisibility]), a few at a time, and lets go of a read nobody is waiting on. Each new
  * place an image is named rechecks it (with the server's validators when it sent any) while the
  * pixels already read stay up; a missing or unreadable image is tried again there too, and a
- * read that failed on the way is retried with backoff while it's on screen.
+ * read that failed on the way is retried with backoff while it's on screen. Off-screen margin
+ * images may be read ahead at low priority ([prefetch]) only when no normal read waits, without
+ * pinning pixels or retrying.
  *
  * Main-thread only (iOS `@MainActor`). Observable state is Compose snapshot state; the rest is
  * plain (iOS `@ObservationIgnored`).
@@ -134,6 +136,12 @@ class AgentImagePreviews(
         var cancelled: Boolean = false,
     )
 
+    private class PrefetchRead(
+        val id: Int,
+        val job: Job,
+        var cancelled: Boolean = false,
+    )
+
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
 
     private val entriesState = mutableStateMapOf<AgentImageKey, Entry>()
@@ -174,6 +182,13 @@ class AgentImagePreviews(
     private val inView = HashMap<AgentImageKey, Int>()
     private val reads = HashMap<AgentImageKey, Read>()
     private var nextReadID = 0
+    /** Margin keys read ahead of the screen, in the order asked. */
+    private val prefetchQueue = ArrayList<AgentImageKey>()
+    private val prefetchRequests = HashMap<AgentImageKey, AgentImageRequest>()
+    private val prefetchSightings = HashMap<AgentImageKey, MutableSet<AgentImageSighting>>()
+    /** Prefetch reads in flight, at most [PREFETCH_READS]. */
+    private val prefetching = HashMap<AgentImageKey, PrefetchRead>()
+    private var nextPrefetchID = 0
     /** Sightings a read has answered: they don't read again. */
     private val fresh = HashSet<AgentImageSighting>()
     /** Sightings waiting for a read that starts after they were seen. */
@@ -460,8 +475,8 @@ class AgentImagePreviews(
         images.evictAll()
     }
 
-    /** Reads under way, for diagnostics: never more than [CONCURRENT_READS]. */
-    internal val activeReads: Int get() = reads.size
+    /** Reads under way, normal or prefetch, for diagnostics: never more than [CONCURRENT_READS]. */
+    internal val activeReads: Int get() = reads.size + prefetching.size
 
     /** Stores [entry], telling the list first when it changes the layout. */
     private fun set(key: AgentImageKey, entry: Entry) {
@@ -593,6 +608,8 @@ class AgentImagePreviews(
             return
         }
         if (sighting in fresh) return
+        // A visible sighting takes the key: its normal read replaces any read ahead.
+        removePrefetch(key)
         // Already asked for: by the read under way, or the retry waiting.
         reads[key]?.let { if (!it.cancelled && sighting in it.sightings) return }
         if (retrying[key]?.contains(sighting) == true && retries[key] != null) return
@@ -629,6 +646,167 @@ class AgentImagePreviews(
             pinned.remove(key)
             queue.removeAll { it == key }
             cancelRead(key)
+            if (removePrefetch(key)) pump()
+        }
+    }
+
+    /**
+     * Reads [sighting] ahead of the screen at low priority: only when no normal read is queued
+     * or running, and at most [PREFETCH_READS] at once so visible reads keep their slots. It
+     * never shows or pins the pixels, and a transient failure is dropped without retries;
+     * success caches the pixels and marks [sighting] fresh so showing it later doesn't read again.
+     */
+    fun prefetch(sighting: AgentImageSighting, request: AgentImageRequest) {
+        val key = sighting.key
+        if (sighting in fresh) return
+        if (entry(key).phase == Phase.Loaded && image(key) != null) return
+        if (reads[key]?.cancelled == false || key in queue) return
+        if (!request.allowsConstrainedNetworkAccess && prefetchDeferred(key)) return
+        val sightings = prefetchSightings.getOrPut(key) { HashSet() }
+        if (!sightings.add(sighting)) {
+            prefetchRequests[key] = request
+            return
+        }
+        prefetchRequests[key] = request
+        if (prefetching[key] == null && key !in prefetchQueue) prefetchQueue.add(key)
+        pump()
+    }
+
+    /** Drops the read ahead for [sighting]: a queued one never starts and an in-flight one is cancelled. */
+    fun cancelPrefetch(sighting: AgentImageSighting) {
+        val key = sighting.key
+        val sightings = prefetchSightings[key] ?: return
+        if (!sightings.remove(sighting)) return
+        if (sightings.isNotEmpty()) return
+        prefetchSightings.remove(key)
+        if (removePrefetch(key)) pump()
+    }
+
+    private fun prefetchDeferred(key: AgentImageKey): Boolean =
+        isNetworkConstrained || isDeferredByNetwork(key) || shouldDeferPrefetch()
+
+    /** Cleans up any read ahead of [key]; true when some prefetch state was dropped. */
+    private fun removePrefetch(key: AgentImageKey): Boolean {
+        var removed = false
+        if (prefetchQueue.removeAll { it == key }) removed = true
+        if (prefetchRequests.remove(key) != null) removed = true
+        if (prefetchSightings.remove(key) != null) removed = true
+        val read = prefetching.remove(key)
+        if (read != null) {
+            removed = true
+            read.cancelled = true
+            read.job.cancel()
+            if (reads[key] == null) {
+                mutate(key) { entry ->
+                    if (entry.phase == Phase.Loading) entry.copy(phase = Phase.Waiting) else entry
+                }
+            }
+        }
+        return removed
+    }
+
+    private fun pumpPrefetch() {
+        if (reads.isNotEmpty() || queue.isNotEmpty()) return
+        while (prefetching.size < PREFETCH_READS && prefetchQueue.isNotEmpty()) {
+            val key = prefetchQueue.removeAt(0)
+            val request = prefetchRequests[key] ?: continue
+            val sightings = prefetchSightings[key] ?: continue
+            if (sightings.isEmpty()) continue
+            if (reads[key] != null || key in queue || (entry(key).phase == Phase.Loaded && image(key) != null) || sightings.all { it in fresh }) {
+                removePrefetch(key)
+                continue
+            }
+            if (!request.allowsConstrainedNetworkAccess && prefetchDeferred(key)) {
+                removePrefetch(key)
+                continue
+            }
+            startPrefetch(key, request)
+        }
+    }
+
+    private fun startPrefetch(key: AgentImageKey, request: AgentImageRequest) {
+        nextPrefetchID += 1
+        val id = nextPrefetchID
+        mutate(key) { entry ->
+            if (entry.phase == Phase.Waiting) entry.copy(phase = Phase.Loading) else entry
+        }
+        val sentRequest = request.copy(
+            allowsConstrainedNetworkAccess = request.allowsConstrainedNetworkAccess || isAllowed(key) || isOnDemand(key),
+        )
+        val job = scope.launch(start = CoroutineStart.LAZY) {
+            prefetchRead(key, id, sentRequest)
+        }
+        prefetching[key] = PrefetchRead(id, job)
+        job.start()
+    }
+
+    private fun isCurrentPrefetch(key: AgentImageKey, id: Int): Boolean =
+        prefetching[key]?.let { it.id == id && !it.cancelled } ?: false
+
+    private suspend fun prefetchRead(key: AgentImageKey, id: Int, request: AgentImageRequest) {
+        try {
+            val response = loader(request, null) { }
+            if (!isCurrentPrefetch(key, id)) return
+            when (response) {
+                // No validators were sent, so a 304 confirms nothing to cache: drop it like a failure.
+                AgentImageResponse.NotModified -> revertPrefetchLoad(key)
+                is AgentImageResponse.File -> {
+                    val image = decoder(response.data)
+                    if (!isCurrentPrefetch(key, id)) return
+                    if (image == null) {
+                        forget(key)
+                        settle(key, Phase.Unavailable)
+                        fresh.addAll(prefetchSightings[key]?.toSet().orEmpty())
+                    } else {
+                        val size = AgentImageHeader.size(response.data, final = true)
+                            ?: AgentImageSize(image.width.toDouble(), image.height.toDouble())
+                        noteRead(key)
+                        shared?.read(key, response.data, response.validators)
+                        store(image, key)
+                        validators[key] = response.validators
+                        sizes.storeEntityTag(response.validators.entityTag, key)
+                        set(key, Entry(phase = Phase.Loaded, size = size, loadedAt = now()))
+                        sizes.store(size, key)
+                        fresh.addAll(prefetchSightings[key]?.toSet().orEmpty())
+                    }
+                }
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: AgentImageDownload.FailureException) {
+            if (!isCurrentPrefetch(key, id)) return
+            when (error.failure) {
+                AgentImageDownload.Failure.NotFound -> {
+                    noteRead(key)
+                    forget(key)
+                    settle(key, Phase.Missing)
+                    fresh.addAll(prefetchSightings[key]?.toSet().orEmpty())
+                }
+                AgentImageDownload.Failure.TooLarge, AgentImageDownload.Failure.NotImage -> {
+                    forget(key)
+                    settle(key, Phase.Unavailable)
+                    fresh.addAll(prefetchSightings[key]?.toSet().orEmpty())
+                }
+                AgentImageDownload.Failure.Constrained, AgentImageDownload.Failure.Failed -> revertPrefetchLoad(key)
+            }
+        } catch (error: Exception) {
+            if (!isCurrentPrefetch(key, id)) return
+            revertPrefetchLoad(key)
+        } finally {
+            if (prefetching[key]?.id == id) {
+                prefetching.remove(key)
+                prefetchRequests.remove(key)
+                prefetchSightings.remove(key)
+                pump()
+            }
+        }
+    }
+
+    /** A prefetch that didn't answer leaves a loading entry waiting again; no retries are scheduled. */
+    private fun revertPrefetchLoad(key: AgentImageKey) {
+        if (reads[key] != null) return
+        mutate(key) { entry ->
+            if (entry.phase == Phase.Loading) entry.copy(phase = Phase.Waiting) else entry
         }
     }
 
@@ -650,8 +828,8 @@ class AgentImagePreviews(
     }
 
     private fun pump() {
-        // What's in view first, then the margin, each in the order asked.
-        while (reads.size < CONCURRENT_READS) {
+        // What's in view first, then the margin, each in the order asked; a read ahead never takes a slot from the visible reads.
+        while (reads.size + prefetching.size < CONCURRENT_READS) {
             var index = queue.indexOfFirst { reads[it] == null && inView[it] != null }
             if (index < 0) index = queue.indexOfFirst { reads[it] == null }
             if (index < 0) break
@@ -660,9 +838,11 @@ class AgentImagePreviews(
             if ((interest[key] ?: 0) <= 0) continue
             start(key, request)
         }
+        pumpPrefetch()
     }
 
     private fun start(key: AgentImageKey, request: AgentImageRequest) {
+        removePrefetch(key)
         nextReadID += 1
         val id = nextReadID
         val sightings = unanswered.remove(key)?.toSet() ?: emptySet()
@@ -875,6 +1055,8 @@ class AgentImagePreviews(
         const val MAX_BYTES = 25 * 1024 * 1024
         /** Reads at once; the rest wait their turn. */
         const val CONCURRENT_READS = 3
+        /** Low-priority margin prefetches at once; the rest of the slots stay free for visible reads. */
+        const val PREFETCH_READS = 1
         /** Decoded at most this many pixels on the long side: sharp full screen. */
         const val MAX_PIXEL_SIZE = 2048
         /** A read nobody waits on stops this long after, so a row recomposed mid-scroll doesn't restart it. */

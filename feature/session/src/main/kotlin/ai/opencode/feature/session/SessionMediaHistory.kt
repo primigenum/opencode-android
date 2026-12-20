@@ -48,7 +48,7 @@ internal fun sessionMediaFamilySignature(sources: List<SessionMediaSource>): Str
 
 /** What one operation on a Media window produced. */
 data class SessionMediaScan(
-    /** The combined window, newest first (25 by default, 25 more after Load More). */
+    /** The combined window, newest first (25 initially, 50 more per Load More by default). */
     val items: List<SessionMediaRef>,
     /** The root source's snapshot, with the family signature set. */
     val snapshot: SessionMediaSnapshot,
@@ -129,8 +129,10 @@ private sealed interface PageResult {
 /**
  * Fills and widens Session Media from the root session and every descendant, collecting images,
  * video and audio from each source. Each source keeps an incremental cache (anchor, next older
- * cursor, Media-only buffer); operations fuse their items by real message time, bound pages with
- * a family-sized budget and concurrency, isolate a failing child and cancel cooperatively.
+ * cursor, Media-only buffer); operations walk one best-first frontier (incremental Heads first,
+ * then sources by their newest known bound, using a session's updatedAt for unstarted sources),
+ * prune sources that can't reach the target window, fuse items by real message time, bound pages
+ * with a family-sized budget and concurrency, isolate a failing child and cancel cooperatively.
  */
 class SessionMediaHistory(
     private val historyPage: suspend (OpenCodeServer, String, String?) -> OpenCodeTranscriptPage,
@@ -169,7 +171,7 @@ class SessionMediaHistory(
         }
     }
 
-    /** Opens or refreshes the combined Media window (top 25 by default). */
+    /** Opens or refreshes the combined Media window (top 25). */
     suspend fun refresh(
         server: OpenCodeServer,
         root: SessionMediaSource,
@@ -183,9 +185,10 @@ class SessionMediaHistory(
         now = now,
         shown = emptyList(),
         loadMore = false,
+        addItems = SessionMediaWindows.loadMoreItems,
     )
 
-    /** Widens the combined window by the next 25 items, advancing only needed cursors. */
+    /** Widens the combined window by the next 50 items by default, advancing only needed cursors. */
     suspend fun loadMore(
         server: OpenCodeServer,
         root: SessionMediaSource,
@@ -193,6 +196,7 @@ class SessionMediaHistory(
         shown: List<SessionMediaRef> = emptyList(),
         now: Instant = Instant.now(),
         family: SessionMediaFamily? = null,
+        addItems: Int = SessionMediaWindows.loadMoreItems,
     ): SessionMediaScan = scan(
         server = server,
         family = resolveFamily(server, root, family),
@@ -200,8 +204,15 @@ class SessionMediaHistory(
         now = now,
         shown = shown,
         loadMore = true,
+        addItems = addItems,
     )
 
+    /**
+     * Runs one best-first frontier: incremental Heads go first and are never pruned, the rest are
+     * ordered by their newest known bound; once [target] dated items are merged, Depth requests
+     * whose bound is strictly older than the target's last dated item are skipped. Pruned Full
+     * sources never started keep no snapshot and stay pending for a later load more.
+     */
     private suspend fun scan(
         server: OpenCodeServer,
         family: SessionMediaFamily,
@@ -209,6 +220,7 @@ class SessionMediaHistory(
         now: Instant,
         shown: List<SessionMediaRef>,
         loadMore: Boolean,
+        addItems: Int,
     ): SessionMediaScan {
         val nowMillis = now.toEpochMilli()
         val signature = family.signature
@@ -225,6 +237,11 @@ class SessionMediaHistory(
         var totalPages = 0
         var rootFailed = rootWork.failed
         val pageBudget = pagesPerOperation(works.size)
+        val target = if (loadMore) {
+            maxOf(SessionMediaWindows.maximumItems, shown.size + addItems)
+        } else {
+            SessionMediaWindows.maximumItems
+        }
 
         suspend fun fetch(requests: List<Pair<SourceWork, PageRequest>>) {
             if (requests.isEmpty()) return
@@ -258,42 +275,23 @@ class SessionMediaHistory(
             }
         }
 
-        // Every new or changed source gets its first page before any source goes deeper: the
-        // budget always covers one page per source, however large the family is.
+        // Best-first frontier: Heads first, then sources by their newest known bound. Once the
+        // target has dated items, sources that can only add older ones are pruned until loadMore.
         while (totalPages < pageBudget && !rootFailed) {
             currentCoroutineContext().ensureActive()
-            val remaining = works.filter { work ->
-                work.mode != SourceMode.Cached &&
-                    !work.firstPageDone &&
-                    work.nextRequest() != null &&
-                    work.pagesRead < maximumPagesPerSource
-            }
-            if (remaining.isEmpty()) break
-            val batchSize = minOf(concurrency, pageBudget - totalPages, remaining.size)
-            val batch = remaining.take(batchSize).map { work -> work to work.nextRequest()!! }
-            fetch(batch)
-        }
-
-        // Deeper pages: only what the target still needs, stopping at the threshold or the budgets.
-        while (totalPages < pageBudget && !rootFailed) {
-            currentCoroutineContext().ensureActive()
-            val target = if (loadMore) {
-                maxOf(SessionMediaWindows.maximumItems, shown.size + SessionMediaWindows.maximumItems)
-            } else {
-                SessionMediaWindows.maximumItems
-            }
             val merged = mergeSources(works)
-            val candidateDate = merged.getOrNull(target - 1)?.dateMillis
             val eligible = works.mapNotNull { work ->
                 val request = work.nextRequest() ?: return@mapNotNull null
                 if (work.pagesRead >= maximumPagesPerSource) return@mapNotNull null
-                if (request.kind == RequestKind.Depth && merged.size >= target && canPruneByThreshold(work, candidateDate)) {
-                    return@mapNotNull null
-                }
+                if (canPruneFrontier(work, request, merged, target)) return@mapNotNull null
                 work to request
             }.sortedWith(
                 compareBy<Pair<SourceWork, PageRequest>> { if (it.second.kind == RequestKind.Head) 0 else 1 }
-                    .thenBy { it.first.pagesRead },
+                    .thenByDescending { (work, request) ->
+                        if (request.kind == RequestKind.Head) 0L else frontierBound(work) ?: Long.MIN_VALUE
+                    }
+                    .thenByDescending { (work, _) -> if (work.isRoot) 1 else 0 }
+                    .thenBy { (work, _) -> work.pagesRead },
             )
             if (eligible.isEmpty()) break
             val batchSize = minOf(concurrency, pageBudget - totalPages, eligible.size)
@@ -309,11 +307,6 @@ class SessionMediaHistory(
         }
         val rootSnapshot = snapshots.getValue(rootSource.sessionID)
         val merged = mergeSources(works)
-        val target = if (loadMore) {
-            maxOf(SessionMediaWindows.maximumItems, shown.size + SessionMediaWindows.maximumItems)
-        } else {
-            SessionMediaWindows.maximumItems
-        }
         val items = merged.take(target)
         val failed = rootWork.failed
         return SessionMediaScan(
@@ -553,11 +546,36 @@ class SessionMediaHistory(
         }
     }
 
-    private fun canPruneByThreshold(work: SourceWork, candidateDate: Long?): Boolean {
-        // Undated items sort after dated ones: an undated 25th candidate can still be pushed
-        // out by older dated pages, so it never proves the source is past the window.
-        if (candidateDate == null) return false
-        val bound = work.oldestReadMillis ?: work.items.lastOrNull()?.dateMillis ?: return false
+    /**
+     * The newest date [work] can still contribute: a Full source not yet started can only hold
+     * rows at or before its session's updatedAt (unknown when 0 or less); a started or cached
+     * source is bounded by its oldest read row, or the last buffered ref when no row time was
+     * recorded. Null means unknown and never prunes.
+     */
+    private fun frontierBound(work: SourceWork): Long? = when {
+        work.mode == SourceMode.Full && !work.started -> work.source.updatedAtMillis.takeIf { it > 0 }
+        else -> work.oldestReadMillis ?: work.items.lastOrNull()?.dateMillis
+    }
+
+    /**
+     * Whether [work]'s Depth request can't reach the current window: once [merged] holds [target]
+     * items and the target's last one is dated, a known bound strictly older than that date can
+     * only add items past the window. Heads are never pruned (they carry a session's new media);
+     * the root Full source not yet started is never pruned (its snapshot anchors the family);
+     * unknown bounds never prune. Undated items sort after dated ones, so an undated target
+     * candidate never proves a source is past the window either.
+     */
+    private fun canPruneFrontier(
+        work: SourceWork,
+        request: PageRequest,
+        merged: List<SessionMediaRef>,
+        target: Int,
+    ): Boolean {
+        if (request.kind != RequestKind.Depth) return false
+        if (work.mode == SourceMode.Full && !work.started && work.isRoot) return false
+        if (merged.size < target) return false
+        val candidateDate = merged[target - 1].dateMillis ?: return false
+        val bound = frontierBound(work) ?: return false
         return bound < candidateDate
     }
 

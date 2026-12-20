@@ -734,6 +734,208 @@ class AgentImagePreviewReadTests {
     }
 
     @Test
+    fun prefetchWaitsBehindVisibleReadsAtOneInFlightAndKeepsASlotForThem() = runTest {
+        with(harness()) {
+            for (name in listOf("x.png", "y.png", "z.png")) show(name)
+            settle { loader.count == 3 }
+            val p = sighting("p.png")
+            val q = sighting("q.png")
+            previews.prefetch(p, request("p.png"))
+            previews.prefetch(q, request("q.png"))
+            settle()
+            assertEquals("no prefetch starts while normal reads run", 3, loader.count)
+            assertEquals(AgentImagePreviews.Phase.Waiting, previews.entry(p.key).phase)
+            assertEquals(AgentImagePreviews.Phase.Waiting, previews.entry(q.key).phase)
+
+            // The normal reads finish: only one prefetch starts (PREFETCH_READS = 1).
+            answer("x.png", file(AgentImageFixtures.red))
+            answer("y.png", file(AgentImageFixtures.blue))
+            answer("z.png", file(AgentImageFixtures.red))
+            settle { loader.count == 4 }
+            settle()
+            assertEquals(AgentImagePreviews.PREFETCH_READS, 1)
+            assertEquals(4, loader.count)
+            assertTrue(loader.waiting.any { it.request.request.url.encodedPath.endsWith("p.png") })
+            assertFalse(loader.waiting.any { it.request.request.url.encodedPath.endsWith("q.png") })
+            assertTrue(previews.activeReads <= AgentImagePreviews.CONCURRENT_READS)
+
+            // A new visible read still gets a slot while one prefetch is in flight.
+            show("v.png")
+            settle { loader.count == 5 }
+            assertTrue(loader.waiting.any { it.request.request.url.encodedPath.endsWith("v.png") })
+            assertFalse(loader.waiting.any { it.request.request.url.encodedPath.endsWith("q.png") })
+            assertTrue(previews.activeReads <= AgentImagePreviews.CONCURRENT_READS)
+
+            // Finishing the prefetch leaves the next one waiting behind the visible read.
+            answer("p.png", file(AgentImageFixtures.red))
+            settle()
+            assertTrue(loader.waiting.any { it.request.request.url.encodedPath.endsWith("v.png") })
+            assertFalse(loader.waiting.any { it.request.request.url.encodedPath.endsWith("q.png") })
+            answer("v.png", file(AgentImageFixtures.red))
+            settle { loader.count == 6 }
+            assertTrue(loader.waiting.any { it.request.request.url.encodedPath.endsWith("q.png") })
+            answer("q.png", file(AgentImageFixtures.red))
+            previews.close()
+        }
+    }
+
+    @Test
+    fun prefetchCachesFreshPixelsWithoutShowingOrPinningThem() = runTest {
+        with(harness()) {
+            val p = sighting("prefetch.png")
+            assertTrue(previews.visible.isEmpty())
+            previews.prefetch(p, request("prefetch.png"))
+            assertFalse(previews.isVisible(p))
+            assertTrue(previews.visible.isEmpty())
+            settle { loader.count == 1 }
+            assertEquals(AgentImagePreviews.Phase.Loading, previews.entry(p.key).phase)
+            val call = loader.take("prefetch.png")!!
+            assertNull("a prefetch sends no validators", call.validators)
+            call.resume(file(AgentImageFixtures.red))
+            settle { previews.entry(p.key).phase == AgentImagePreviews.Phase.Loaded }
+            assertTrue(previews.image(p.key) === red)
+            assertTrue(previews.isFresh(p))
+            assertFalse(previews.isVisible(p))
+            assertTrue(previews.visible.isEmpty())
+
+            // Showing the prefetched sighting keeps the pixels and doesn't read again.
+            previews.show(p, request("prefetch.png"))
+            settle()
+            assertEquals(1, loader.count)
+            assertTrue(previews.image(p.key) === red)
+
+            // An unshown prefetched key isn't pinned: memory pressure lets its bitmap go.
+            val q = sighting("unshown.png")
+            previews.prefetch(q, request("unshown.png"))
+            settle { loader.count == 2 }
+            loader.take("unshown.png")!!.resume(file(AgentImageFixtures.blue))
+            settle { previews.entry(q.key).phase == AgentImagePreviews.Phase.Loaded }
+            assertTrue(previews.image(q.key) === blue)
+            assertTrue(previews.isFresh(q))
+            previews.trimMemory()
+            assertNull("prefetch never pins pixels", previews.image(q.key))
+            assertNotNull("shown pixels stay pinned", previews.image(p.key))
+            previews.close()
+        }
+    }
+
+    @Test
+    fun showingASightingCancelsItsPrefetchAndReadsNormally() = runTest {
+        with(harness()) {
+            val p = sighting("race.png")
+            previews.prefetch(p, request("race.png"))
+            settle { loader.count == 1 }
+            val prefetched = loader.take("race.png")!!
+            previews.show(p, request("race.png"))
+            settle { loader.count == 2 }
+            assertTrue(previews.isVisible(p))
+            prefetched.fail(CancellationException())
+            settle()
+            assertEquals(AgentImagePreviews.Phase.Loading, previews.entry(p.key).phase)
+            val normal = loader.take("race.png")!!
+            normal.resume(file(AgentImageFixtures.red))
+            settle { previews.entry(p.key).phase == AgentImagePreviews.Phase.Loaded }
+            assertTrue(previews.image(p.key) === red)
+            assertTrue(previews.isFresh(p))
+            previews.close()
+        }
+    }
+
+    @Test
+    fun aPrefetchedNotFoundFileSettlesMissingAndFreshWithoutRetrying() = runTest {
+        with(harness()) {
+            val p = sighting("gone.png")
+            previews.prefetch(p, request("gone.png"))
+            settle { loader.count == 1 }
+            loader.take("gone.png")!!.fail(AgentImageDownload.Failure.NotFound)
+            settle { previews.entry(p.key).phase == AgentImagePreviews.Phase.Missing }
+            assertTrue(previews.isFresh(p))
+            settle()
+            assertEquals(1, loader.count)
+            previews.show(p, request("gone.png"))
+            settle()
+            assertEquals(1, loader.count)
+            assertEquals(AgentImagePreviews.Phase.Missing, previews.entry(p.key).phase)
+            previews.close()
+        }
+    }
+
+    @Test
+    fun aPrefetchThatFailsOnTheWayWaitsWithoutRetryingUntilShown() = runTest {
+        with(harness()) {
+            val p = sighting("flaky.png")
+            previews.prefetch(p, request("flaky.png"))
+            settle { loader.count == 1 }
+            loader.take("flaky.png")!!.fail(AgentImageDownload.Failure.Failed)
+            settle { previews.entry(p.key).phase == AgentImagePreviews.Phase.Waiting }
+            assertFalse(previews.isFresh(p))
+            settle()
+            assertEquals("no retry or backoff was scheduled", 1, loader.count)
+            assertEquals(AgentImagePreviews.Phase.Waiting, previews.entry(p.key).phase)
+            previews.show(p, request("flaky.png"))
+            settle { loader.count == 2 }
+            loader.take("flaky.png")!!.resume(file(AgentImageFixtures.red))
+            settle { previews.entry(p.key).phase == AgentImagePreviews.Phase.Loaded }
+            previews.close()
+        }
+    }
+
+    @Test
+    fun aPrefetchedNotModifiedAnswerWaitsWithoutBeingFresh() = runTest {
+        with(harness()) {
+            val p = sighting("same.png")
+            previews.prefetch(p, request("same.png"))
+            settle { loader.count == 1 }
+            loader.take("same.png")!!.resume(AgentImageResponse.NotModified)
+            settle { previews.entry(p.key).phase == AgentImagePreviews.Phase.Waiting }
+            assertFalse(previews.isFresh(p))
+            settle()
+            assertEquals(1, loader.count)
+            previews.close()
+        }
+    }
+
+    @Test
+    fun cancellingAQueuedPrefetchNeverStartsIt() = runTest {
+        with(harness()) {
+            for (name in listOf("x.png", "y.png", "z.png")) show(name)
+            settle { loader.count == 3 }
+            val p = sighting("queued.png")
+            previews.prefetch(p, request("queued.png"))
+            settle()
+            assertEquals(3, loader.count)
+            previews.cancelPrefetch(p)
+            answer("x.png", file(AgentImageFixtures.red))
+            answer("y.png", file(AgentImageFixtures.blue))
+            answer("z.png", file(AgentImageFixtures.red))
+            settle()
+            assertEquals(3, loader.count)
+            previews.close()
+        }
+    }
+
+    @Test
+    fun cancellingAnInFlightPrefetchReturnsItToWaiting() = runTest {
+        with(harness()) {
+            val p = sighting("inflight.png")
+            previews.prefetch(p, request("inflight.png"))
+            settle { loader.count == 1 }
+            assertEquals(AgentImagePreviews.Phase.Loading, previews.entry(p.key).phase)
+            assertEquals(1, previews.activeReads)
+            val call = loader.take("inflight.png")!!
+            previews.cancelPrefetch(p)
+            settle { previews.entry(p.key).phase == AgentImagePreviews.Phase.Waiting }
+            assertEquals(0, previews.activeReads)
+            call.fail(CancellationException())
+            settle()
+            assertEquals(AgentImagePreviews.Phase.Waiting, previews.entry(p.key).phase)
+            assertFalse(previews.isFresh(p))
+            assertEquals(1, loader.count)
+            previews.close()
+        }
+    }
+
+    @Test
     fun onlyVisibleSightingsHoldPixels() = runTest {
         with(harness()) {
             val one = sighting("v.png")

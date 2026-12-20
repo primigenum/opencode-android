@@ -16,6 +16,7 @@ import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImagePreviews
+import ai.opencode.feature.media.AgentImageRequest
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.LocalMediaPresenter
 import ai.opencode.feature.media.MermaidTheme
@@ -29,6 +30,7 @@ import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import androidx.compose.foundation.Image
 import ai.opencode.core.R as CoreR
+import ai.opencode.feature.media.R as MediaR
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
@@ -115,6 +117,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ai.opencode.core.motion.Motion
+import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.PageTransitions
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
@@ -141,6 +144,8 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import ai.opencode.core.ui.drawerPanHorizontalScroller
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -377,6 +382,60 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
         val page = tabs.indexOf(picked)
         scope.launch { pager.scrollToPage(page) }
     }
+    // Once per opening, the first 25 settle and the window widens in the background to 75.
+    var mediaToppedUp by remember { mutableStateOf(false) }
+    val windowCanTopUp = filter == SessionMedia.Filter.media &&
+        model.windowMode == SessionMediaWindowMode.window &&
+        !model.windowLoading && !model.windowFailed && model.windowCanLoadMore &&
+        model.windowItems.size < SessionMediaWindows.backgroundTarget
+    LaunchedEffect(windowCanTopUp) {
+        if (windowCanTopUp && !mediaToppedUp) {
+            mediaToppedUp = true
+            store.send(Action.SessionMediaLoadMoreTapped)
+        }
+    }
+    // Once the window is wider than its first page, the margin is read ahead at low priority in
+    // list order (newest first), so tiles entering the screen find their pixels already cached.
+    val prefetchTargets = remember(
+        filter,
+        model.windowMode,
+        model.windowItems.size,
+        model.server,
+        model.directory,
+        windowShown,
+    ) {
+        if (filter != SessionMedia.Filter.media ||
+            model.windowMode != SessionMediaWindowMode.window ||
+            model.windowItems.size <= SessionMediaWindows.maximumItems
+        ) {
+            emptyList<Pair<AgentImageSighting, AgentImageRequest>>()
+        } else {
+            windowShown.mapNotNull { item ->
+                val reference = (item.content as? SessionMedia.Content.File)?.reference ?: return@mapNotNull null
+                if (reference.kind != AgentFileReference.Kind.Image) return@mapNotNull null
+                val imageKey = SessionMedia.imageFileKey(item, model.server, model.directory) ?: return@mapNotNull null
+                val target = reference.target(item.directoryOr(model.directory)) ?: return@mapNotNull null
+                val request = model.server.fileReadRequest(target) ?: return@mapNotNull null
+                AgentImageSighting(imageKey, "session-media") to SessionMedia.tileImageRequest(request)
+            }
+        }
+    }
+    val prefetchActive = remember(previews) { linkedSetOf<AgentImageSighting>() }
+    LaunchedEffect(previews, prefetchTargets) {
+        val wanted = prefetchTargets.mapTo(HashSet()) { it.first }
+        val leaving = prefetchActive.filter { it !in wanted }
+        leaving.forEach { previews.cancelPrefetch(it) }
+        prefetchActive.removeAll(leaving.toSet())
+        prefetchTargets.forEach { (sighting, request) ->
+            if (prefetchActive.add(sighting)) previews.prefetch(sighting, request)
+        }
+    }
+    DisposableEffect(previews) {
+        onDispose {
+            prefetchActive.forEach { previews.cancelPrefetch(it) }
+            prefetchActive.clear()
+        }
+    }
 
     Column(
         Modifier
@@ -430,20 +489,60 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
                     // One list of months for both layouts: the same items in the same order.
                     val months = remember(shown, now) { SessionMedia.months(shown, now) }
                     when (layout) {
-                        SessionMedia.Layout.tiles -> SessionMediaGrid(months, model, previews, side, bottom, gridState, open, footer = windowFooter)
-                        SessionMedia.Layout.list -> LazyColumn(
-                            Modifier.fillMaxSize().testTag("session-media-media-list"),
-                            state = mediaListState,
-                            contentPadding = PaddingValues(start = side, end = side, bottom = bottom + 24.dp),
-                        ) {
-                            for ((index, month) in months.withIndex()) {
-                                month.label?.let { label -> stickyHeader(key = "month-$index-$label", contentType = "month") { SessionMediaMonthLabel(label) } }
-                                items(month.items, key = { it.id }, contentType = { "card" }) { item ->
-                                    SessionMediaCard(item, model.server, model.directory, previews, onOpen = { open(item) })
+                        SessionMedia.Layout.tiles -> SessionMediaGrid(
+                            months, model, previews, side, bottom, gridState, shown, open,
+                            onLoadMore = { store.send(Action.SessionMediaLoadMoreTapped) },
+                            footer = windowFooter,
+                        )
+                        SessionMedia.Layout.list -> {
+                            // The list's cards read image files as their rows come on screen, as the grid's tiles are.
+                            val viewport = remember { SessionMediaImageViewport() }
+                            val visibility = remember { dependency(AgentImageVisibility) }
+                            DisposableEffect(viewport) {
+                                visibility.register(viewport)
+                                onDispose { visibility.unregister(viewport) }
+                            }
+                            LaunchedEffect(mediaListState) {
+                                snapshotFlow { mediaListState.firstVisibleItemIndex to mediaListState.firstVisibleItemScrollOffset }.collect { visibility.setNeedsUpdate() }
+                            }
+                            val currentShown by rememberUpdatedState(shown)
+                            val canAutoLoad = model.windowMode == SessionMediaWindowMode.window &&
+                                !model.windowLoading && !model.windowFailed && model.windowCanLoadMore
+                            val currentCanAutoLoad by rememberUpdatedState(canAutoLoad)
+                            LaunchedEffect(mediaListState) {
+                                snapshotFlow {
+                                    Triple(
+                                        sessionMediaLastVisibleIndex(currentShown, mediaListState.layoutInfo.visibleItemsInfo.map { it.key }),
+                                        currentShown.size,
+                                        currentCanAutoLoad,
+                                    )
+                                }
+                                    .distinctUntilChanged()
+                                    .collect { (lastVisibleIndex, shownCount, canAutoLoad) ->
+                                        if (canAutoLoad && sessionMediaAutoLoadDue(shownCount, lastVisibleIndex)) {
+                                            store.send(Action.SessionMediaLoadMoreTapped)
+                                        }
+                                    }
+                            }
+                            CompositionLocalProvider(LocalAgentImageViewport provides viewport) {
+                                LazyColumn(
+                                    Modifier.fillMaxSize().testTag("session-media-media-list").onGloballyPositioned {
+                                        viewport.bounds = it.boundsInWindow()
+                                        visibility.setNeedsUpdate()
+                                    },
+                                    state = mediaListState,
+                                    contentPadding = PaddingValues(start = side, end = side, bottom = bottom + 24.dp),
+                                ) {
+                                    for ((index, month) in months.withIndex()) {
+                                        month.label?.let { label -> stickyHeader(key = "month-$index-$label", contentType = "month") { SessionMediaMonthLabel(label) } }
+                                        items(month.items, key = { it.id }, contentType = { "card" }) { item ->
+                                            SessionMediaCard(item, model.server, model.directory, previews, onOpen = { open(item) })
+                                        }
+                                    }
+                                    if (pageFilter == SessionMedia.Filter.media) item(key = "window-footer") { windowFooter() }
+                                    else if (model.hasEarlier) item(key = "earlier") { SessionMediaEarlier(store, model) }
                                 }
                             }
-                            if (pageFilter == SessionMedia.Filter.media) item(key = "window-footer") { windowFooter() }
-                            else if (model.hasEarlier) item(key = "earlier") { SessionMediaEarlier(store, model) }
                         }
                     }
                 } else {
@@ -491,56 +590,66 @@ private fun SessionMediaWindowLoading(modifier: Modifier = Modifier) {
 }
 
 /**
- * Media's window footer: a quiet note while a scan runs, "Load more media" when history remains,
- * or the failure with a retry. The retry reopens Media (a load more is a no-op once the window
- * failed). An undone turn shows nothing: the tab is the transcript's.
+ * Media's window footer: a quiet note while a scan runs, a retry after a failure, or "Load more
+ * media" as a fallback while the window is still its first page. A wider window widens itself by
+ * scrolling, so it shows no button. An undone turn shows nothing: the tab is the transcript's.
  */
 @Composable
 private fun SessionMediaWindowFooter(store: StoreOf<State, Action>, model: SessionMediaModel) {
-    if (model.windowReverted || (!model.windowCanLoadMore && !model.windowFailed && !model.windowLoading)) return
+    if (model.windowReverted) return
     val loading = model.windowLoading
     val failed = model.windowFailed
-    val reducedMotion = rememberReduceMotion()
+    val canManualLoadMore = !loading && !failed && model.windowCanLoadMore &&
+        model.windowItems.size <= SessionMediaWindows.maximumItems
+    if (!loading && !failed && !canManualLoadMore) return
     Column(
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (loading || failed) {
+        if (loading) {
             Text(
-                stringResource(if (loading) R.string.session_media_looking_for_images else R.string.session_media_window_failed),
+                stringResource(R.string.session_media_looking_for_images),
                 style = OpenCodeTextStyles.footnote,
-                color = if (failed && !loading) OpenCodeTheme.colors.destructive else OpenCodeTheme.colors.secondaryText,
+                color = OpenCodeTheme.colors.secondaryText,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("session-media-window-note"),
             )
+        } else if (failed) {
+            Text(
+                stringResource(R.string.session_media_window_failed),
+                style = OpenCodeTextStyles.footnote,
+                color = OpenCodeTheme.colors.destructive,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("session-media-window-note"),
+            )
+            SessionMediaFooterButton(
+                label = stringResource(CoreR.string.common_try_again),
+                symbol = "arrow.clockwise",
+                onClick = { store.send(Action.SessionMediaTapped) },
+            )
+        } else if (canManualLoadMore) {
+            SessionMediaFooterButton(
+                label = stringResource(R.string.session_media_load_more_images),
+                symbol = "photo.on.rectangle",
+                onClick = { store.send(Action.SessionMediaLoadMoreTapped) },
+            )
         }
-        // With nothing older to read (or after a failure) only the note shows: a load more would do nothing.
-        if (model.windowCanLoadMore || model.windowFailed) {
-            // Busy, it keeps its label and width: a spinner takes the icon's place, and it takes no taps.
-            val loadingDescription = stringResource(R.string.session_media_loading_earlier)
-            OpenCodeSecondaryButton(
-                onClick = { store.send(if (failed) Action.SessionMediaTapped else Action.SessionMediaLoadMoreTapped) },
-                enabled = !loading,
-                modifier = Modifier
-                    .semantics { if (loading) stateDescription = loadingDescription }
-                    .testTag("session-media-load-more"),
-            ) {
-                Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
-                    if (loading && !reducedMotion) {
-                        CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = OpenCodeTheme.colors.secondaryText)
-                    } else {
-                        OpenCodeIcon(if (failed) "arrow.clockwise" else "photo.on.rectangle", contentDescription = null, size = 16.dp)
-                    }
-                }
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    if (failed) stringResource(CoreR.string.common_try_again) else stringResource(R.string.session_media_load_more_images),
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                )
-            }
+    }
+}
+
+/** A footer action with its icon, shared by the retry and the first-page fallback button. */
+@Composable
+private fun SessionMediaFooterButton(label: String, symbol: String, onClick: () -> Unit) {
+    OpenCodeSecondaryButton(
+        onClick = onClick,
+        modifier = Modifier.testTag("session-media-load-more"),
+    ) {
+        Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
+            OpenCodeIcon(symbol, contentDescription = null, size = 16.dp)
         }
+        Spacer(Modifier.width(8.dp))
+        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
     }
 }
 
@@ -597,7 +706,9 @@ private fun SessionMediaGrid(
     side: Dp,
     bottom: Dp,
     grid: LazyGridState,
+    shown: List<SessionMedia.Item>,
     open: (SessionMedia.Item) -> Unit,
+    onLoadMore: () -> Unit,
     footer: @Composable () -> Unit,
 ) {
     // Image files are read as their tiles come on screen, as the transcript's previews are.
@@ -609,6 +720,24 @@ private fun SessionMediaGrid(
     }
     LaunchedEffect(grid) {
         snapshotFlow { grid.firstVisibleItemIndex to grid.firstVisibleItemScrollOffset }.collect { visibility.setNeedsUpdate() }
+    }
+    val currentShown by rememberUpdatedState(shown)
+    val canAutoLoad = model.windowMode == SessionMediaWindowMode.window &&
+        !model.windowLoading && !model.windowFailed && model.windowCanLoadMore
+    val currentCanAutoLoad by rememberUpdatedState(canAutoLoad)
+    val currentOnLoadMore by rememberUpdatedState(onLoadMore)
+    LaunchedEffect(grid) {
+        snapshotFlow {
+            Triple(
+                sessionMediaLastVisibleIndex(currentShown, grid.layoutInfo.visibleItemsInfo.map { it.key }),
+                currentShown.size,
+                currentCanAutoLoad,
+            )
+        }
+            .distinctUntilChanged()
+            .collect { (lastVisibleIndex, shownCount, canAutoLoad) ->
+                if (canAutoLoad && sessionMediaAutoLoadDue(shownCount, lastVisibleIndex)) currentOnLoadMore()
+            }
     }
     CompositionLocalProvider(LocalAgentImageViewport provides viewport) {
     LazyVerticalGrid(
@@ -682,7 +811,7 @@ private fun SessionMediaTile(
     val kind = reference?.kind ?: AgentFileReference.Kind.Image
     val title = SessionMedia.title(content)
     val imageKey = SessionMedia.imageFileKey(item, server, sessionDirectory)
-    imageKey?.let { previews.entry(it) }
+    val entry = imageKey?.let { previews.entry(it) }
     val cached = imageKey?.let(previews::image)
     // The file as the viewer opens it, never an older read's pixels while it loads.
     val attachment = SessionMedia.tileAttachment(content, showsFile = cached != null || (imageKey != null && directory != null))
@@ -693,7 +822,19 @@ private fun SessionMediaTile(
     val frame = poster?.frame
     val showsMedia = attachment != null || cached != null || frame != null
     val duration = poster?.durationMs?.let(SessionMedia::durationText)
-    val description = listOfNotNull(title, SessionMedia.detail(content), duration).joinToString(", ")
+    // An image file without its own pixels or a read's thumbnail shows its named state, never a generic icon.
+    val imageFileState = if (content is SessionMedia.Content.File && kind == AgentFileReference.Kind.Image && attachment == null && cached == null) {
+        if (imageKey == null) SessionMedia.ImageFileState.Unavailable else SessionMedia.imageFileState(entry?.phase, hasPixels = false)
+    } else {
+        null
+    }
+    val stateLabel = when (imageFileState) {
+        SessionMedia.ImageFileState.Loading -> stringResource(MediaR.string.media_image_loading_state)
+        SessionMedia.ImageFileState.Missing -> stringResource(MediaR.string.media_image_not_found)
+        SessionMedia.ImageFileState.Unavailable -> stringResource(MediaR.string.media_image_load_failed)
+        SessionMedia.ImageFileState.Loaded, null -> null
+    }
+    val description = listOfNotNull(title, SessionMedia.detail(content), duration, stateLabel).joinToString(", ")
     val openLabel = stringResource(R.string.session_media_open_click_label)
     val audio = kind == AgentFileReference.Kind.Audio
     Box(
@@ -722,6 +863,7 @@ private fun SessionMediaTile(
             )
             cached != null -> Image(remember(cached) { cached.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             frame != null -> Image(remember(frame) { frame.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            imageFileState != null -> SessionMediaImageFilePlaceholder(imageFileState, Modifier.align(Alignment.Center))
             audio -> Column(
                 Modifier.fillMaxSize().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 26.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -740,6 +882,57 @@ private fun SessionMediaTile(
             kind == AgentFileReference.Kind.Video -> SessionMediaBadge("play.fill", duration, Modifier.align(Alignment.BottomStart))
         }
     }
+}
+
+/**
+ * An image file's named state while its own pixels aren't in memory: a small spinner while it
+ * loads, a marked photo when the file is missing, a warning when it couldn't be read. Never the
+ * generic photo symbol, which says nothing about why no pixels are shown.
+ */
+@Composable
+private fun SessionMediaImageFilePlaceholder(
+    state: SessionMedia.ImageFileState,
+    modifier: Modifier = Modifier,
+    statusDescription: String? = null,
+) {
+    when (state) {
+        SessionMedia.ImageFileState.Loading -> SessionMediaImageSpinner(modifier, statusDescription)
+        SessionMedia.ImageFileState.Missing -> OpenCodeIcon(
+            "photo.badge.exclamationmark", contentDescription = statusDescription, size = OpenCodeIconSize.medium,
+            tint = OpenCodeTheme.colors.tertiaryText, modifier = modifier,
+        )
+        SessionMedia.ImageFileState.Unavailable -> OpenCodeIcon(
+            "exclamationmark.triangle", contentDescription = statusDescription, size = OpenCodeIconSize.medium,
+            tint = OpenCodeTheme.colors.tertiaryText, modifier = modifier,
+        )
+        SessionMedia.ImageFileState.Loaded -> Unit
+    }
+}
+
+/**
+ * Nothing at first, so a quick read never flashes a spinner; a slow one shows a small one, faded
+ * in (iOS `AgentImageWaiting`). [contentDescription] names the loading state where the caller
+ * doesn't carry it elsewhere (the card); null keeps the spinner silent, as the transcript's is.
+ */
+@Composable
+private fun SessionMediaImageSpinner(modifier: Modifier = Modifier, contentDescription: String? = null) {
+    val reduceMotion = rememberReduceMotion()
+    val opacity = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(900)
+        opacity.animateTo(1f, MotionRole.Swap.animation(reduceMotion = reduceMotion))
+    }
+    CircularProgressIndicator(
+        modifier = modifier
+            .size(20.dp)
+            .graphicsLayer { alpha = opacity.value }
+            .then(
+                if (contentDescription == null) Modifier.clearAndSetSemantics {}
+                else Modifier.semantics { this.contentDescription = contentDescription },
+            ),
+        color = OpenCodeTheme.colors.secondaryText,
+        strokeWidth = 2.dp,
+    )
 }
 
 @Composable
@@ -922,15 +1115,34 @@ private fun SessionMediaCard(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val thumbShape = androidx.compose.foundation.shape.RoundedCornerShape(OpenCodeRadius.sm)
+        val reference = (content as? SessionMedia.Content.File)?.reference
+        val imageKey = SessionMedia.imageFileKey(item, server, sessionDirectory)
+        val entry = imageKey?.let { previews.entry(it) }
+        val cached = imageKey?.let(previews::image)
+        val attachment = SessionMedia.tileAttachment(content, showsFile = cached != null || (imageKey != null && directory != null))
+        // An image file without its own pixels or a read's thumbnail shows its named state, never a generic icon.
+        val imageFileState = if (reference?.kind == AgentFileReference.Kind.Image && attachment == null && cached == null) {
+            if (imageKey == null) SessionMedia.ImageFileState.Unavailable else SessionMedia.imageFileState(entry?.phase, hasPixels = false)
+        } else {
+            null
+        }
+        val statusDescription = when (imageFileState) {
+            SessionMedia.ImageFileState.Loading -> stringResource(MediaR.string.media_image_loading_state)
+            SessionMedia.ImageFileState.Missing -> stringResource(MediaR.string.media_image_not_found)
+            SessionMedia.ImageFileState.Unavailable -> stringResource(MediaR.string.media_image_load_failed)
+            else -> null
+        }
         Box(
             Modifier.size(48.dp).clip(thumbShape).background(OpenCodeTheme.colors.inlineCodeFill, thumbShape),
             contentAlignment = Alignment.Center,
         ) {
-            // An image file already read keeps its pixels here; nothing is read for the card.
-            val cached = SessionMedia.imageFileKey(item, server, sessionDirectory)?.let(previews::image)
-            val attachment = SessionMedia.tileAttachment(content, showsFile = cached != null)
+            if (imageKey != null && cached == null && directory != null) {
+                reference?.target(directory)?.let { server.fileReadRequest(it) }?.let { request ->
+                    AgentImageMarker(AgentImageSighting(imageKey, "session-media"), SessionMedia.tileImageRequest(request), Modifier.fillMaxSize())
+                }
+            }
             // A video's row shows the poster its tile does.
-            val video = (content as? SessionMedia.Content.File)?.reference?.takeIf { it.kind == AgentFileReference.Kind.Video }
+            val video = reference?.takeIf { it.kind == AgentFileReference.Kind.Video }
             var poster by remember(item.id) { mutableStateOf<MediaPoster?>(null) }
             if (video != null) LaunchedEffect(item.id) { poster = dependency(MediaPosterClient).poster(server, video, directory) }
             val frame = poster?.frame
@@ -944,6 +1156,7 @@ private fun SessionMediaCard(
                     contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize(),
                 )
                 frame != null -> Image(remember(frame) { frame.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                imageFileState != null -> SessionMediaImageFilePlaceholder(imageFileState, statusDescription = statusDescription)
                 else -> OpenCodeIcon(SessionMedia.symbolName(content), contentDescription = null, size = OpenCodeIconSize.medium, tint = OpenCodeTheme.colors.secondaryText)
             }
         }
