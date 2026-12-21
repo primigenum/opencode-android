@@ -134,9 +134,17 @@ internal suspend fun requestModelCatalog(server: OpenCodeServer, directory: Stri
                 request<DataPayload<ModelInfoPayload?>>("/api/model/default", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)
             } catch (_: OpenCodeClientError) { null }
         }
+        val providers = async {
+            try {
+                request<DataPayload<List<ProviderInfoPayload>>>(
+                    "/api/provider", query = query, timeout = LOCATION_BOOT_TIMEOUT, retry = RetryPolicy.once, server = server,
+                ).data.associate { it.id to it.displayName }
+            } catch (_: OpenCodeClientError) { emptyMap() }
+        }
         val payload = request<DataPayload<List<ModelInfoPayload>>>("/api/model", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)
-        val models = payload.data.filter { it.enabled && it.status == "active" }.map { it.model }
-        OpenCodeModelCatalog(models, defaultPayload.await()?.data?.model)
+        val active = payload.data.filter { it.enabled && it.status == "active" }
+        val names = providers.await()
+        OpenCodeModelCatalog(active.map { it.model(names) }, defaultPayload.await()?.data?.model(names))
     }
     OpenCodeReadCache.shared.storeModelCatalog(catalog, key)
     return catalog

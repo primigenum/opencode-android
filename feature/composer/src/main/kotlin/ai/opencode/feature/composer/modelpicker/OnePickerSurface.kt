@@ -16,7 +16,6 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.excludedFromDrawerPan
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.R
-import ai.opencode.server.model.ModelProviderGroup
 import ai.opencode.server.model.ModelSearch
 import ai.opencode.server.model.OpenCodeModel
 import androidx.compose.foundation.background
@@ -511,7 +510,7 @@ internal fun ModelPickerState.onePickerSnapshotSections(sections: List<ModelPick
             val scale = ModelLevelScale(model.variants)
             val parsed = OnePickerCatalog.parsedSearchLevel(query, model)
             val shown = if (parsed.matched) parsed.level else rememberedLevel(model)
-            val providerTitle = ModelProviderGroup.title(model.providerID)
+            val providerTitle = model.providerTitle
             val needsSubtitle = mixesProviders || model.shortName in duplicateShortNames
             val isPrimaryCurrent = model.id == currentID && !highlightedCurrentYet
             if (isPrimaryCurrent) highlightedCurrentYet = true

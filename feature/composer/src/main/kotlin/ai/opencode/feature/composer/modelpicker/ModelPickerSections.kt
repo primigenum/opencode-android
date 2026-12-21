@@ -41,7 +41,7 @@ data class ModelPickerSection(val kind: Kind, val models: List<OpenCodeModel>) {
             Kind.Recent -> localized(R.string.composer_model_section_recent)
             Kind.AllModels -> localized(R.string.composer_model_section_all_models)
             Kind.SearchResults -> ""
-            is Kind.Provider -> ModelProviderGroup.title(kind.id)
+            is Kind.Provider -> models.firstOrNull()?.providerTitle ?: ModelProviderGroup.title(kind.id)
         }
 
     companion object {

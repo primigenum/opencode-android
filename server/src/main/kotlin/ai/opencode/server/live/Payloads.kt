@@ -219,6 +219,12 @@ internal data class SessionPayload(
 internal data class RevertPayload(val messageID: String)
 
 @Serializable
+internal data class ProviderInfoPayload(val id: String, val name: String? = null) {
+    val displayName: String?
+        get() = name?.trim()?.takeUnless { it.isEmpty() || it == id || (id == "opencode" && it == "OpenCode Zen") }
+}
+
+@Serializable
 internal data class ModelInfoPayload(
     val id: String? = null,
     val modelID: String,
@@ -235,8 +241,8 @@ internal data class ModelInfoPayload(
     @Serializable data class Limit(val context: Int? = null)
     @Serializable data class Variant(val id: String)
 
-    val model: OpenCodeModel
-        get() = OpenCodeModel(
+    fun model(providerNames: Map<String, String?> = emptyMap()): OpenCodeModel =
+        OpenCodeModel(
             modelID = modelID,
             providerID = providerID,
             name = name,
@@ -245,6 +251,7 @@ internal data class ModelInfoPayload(
             catalogID = id?.takeIf { it != modelID },
             variants = (variants ?: emptyList()).map { it.id }.filter { it != "default" },
             canonicalProviderID = canonical,
+            providerName = providerNames[providerID],
         )
 }
 

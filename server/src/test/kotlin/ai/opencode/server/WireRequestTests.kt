@@ -553,6 +553,26 @@ class WireRequestTests {
         }
     }
 
+    @Test fun modelCatalogUsesServerProviderNames() = runTest {
+        val model = """{"modelID":"gemini-4-neon","providerID":"opencode","name":"Gemini 4 Neon","enabled":true,"status":"active"}"""
+        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode", "opencode" to "OpenCode")) {
+            val fixture = WireFixture { request ->
+                when (request.route) {
+                    "GET /api/model" -> Reply.Json(200, """{"data":[$model]}""")
+                    "GET /api/model/default" -> Reply.Json(200, """{"data":$model}""")
+                    "GET /api/provider" -> Reply.Json(200, """{"data":[{"id":"google","name":"Google"},{"id":"opencode","name":"$name"}]}""")
+                    else -> Reply.Json(404, "{}")
+                }
+            }
+            withFixture(fixture) {
+                val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
+                assertEquals(listOf(expected), catalog.models.map { it.providerTitle })
+                assertEquals(expected, catalog.defaultModel?.providerTitle)
+                assertEquals("opencode/gemini-4-neon", catalog.models.single().id)
+            }
+        }
+    }
+
     @Test
     fun theAgentListIsReadOnceForTheAutocompleteAndTheChip() = runTest {
         val fixture = WireFixture {
@@ -639,7 +659,7 @@ class WireRequestTests {
             val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/cold-boot")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
             assertEquals("gpt-5.4", catalog.defaultModel?.modelID)
-            assertEquals(listOf("GET /api/model", "GET /api/model/default"), fixture.requests.map { it.route }.sorted())
+            assertEquals(listOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.sorted())
             assertTrue(fixture.requests.all { it.queryValue("location[directory]") == "/work/cold-boot" })
             assertTrue(fixture.requests.all { it.timeoutInterval == LOCATION_BOOT_TIMEOUT.inWholeMilliseconds / 1000.0 })
         }
@@ -671,11 +691,11 @@ class WireRequestTests {
         withFixture(fixture) {
             val held = launch(Dispatchers.Default) { OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/held") }
             for (attempt in 0 until 500) {
-                if (fixture.requests.size >= 2) break
+                if (fixture.requests.size >= 3) break
                 delay(10)
             }
             held.cancel()
-            assertEquals(setOf("GET /api/model", "GET /api/model/default"), fixture.requests.map { it.route }.toSet())
+            assertEquals(setOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.toSet())
         }
 
         val failing = WireFixture { request ->
@@ -688,6 +708,7 @@ class WireRequestTests {
         withFixture(failing) {
             val catalog = OpenCodeClient.liveValue.modelCatalog(failing.server, "/work/no-default")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
+            assertEquals("OpenAI", catalog.models.single().providerTitle)
             assertNull(catalog.defaultModel)
         }
     }

@@ -91,7 +91,7 @@ class ModelVisibilityFeature : Reducer<ModelVisibilityFeature.State, ModelVisibi
     }
 
     data class Provider(val id: String, val models: List<OpenCodeModel>) {
-        val title: String get() = ModelProviderGroup.title(id)
+        val title: String get() = models.firstOrNull()?.providerTitle ?: ModelProviderGroup.title(id)
         val canonicalID: String? get() = models.firstOrNull()?.canonicalProviderID
     }
 

@@ -140,7 +140,7 @@ object ModelSearch {
         data class Field(val text: String, val weight: Double, val fuzzy: Boolean)
         val fields = listOf(
             Field(normalize(model.name), 1.0, true),
-            Field(normalize(ModelProviderGroup.title(model.providerID)), 0.95, false),
+            Field(normalize(model.providerTitle), 0.95, false),
             Field(normalize(model.providerID), 0.95, false),
             Field(normalize(model.key), 0.8, false),
             Field(normalize(model.modelID), 0.8, false),
