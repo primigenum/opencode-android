@@ -3,12 +3,14 @@ package ai.opencode.core.ui
 import ai.opencode.core.motion.OpenCodeMotionScheme
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.UiModeManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.database.ContentObserver
 import android.os.Build
+import android.os.DeadSystemException
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -29,6 +31,10 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.AndroidClipboard
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.Clipboard
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -65,7 +71,9 @@ fun OpenCodeTheme(
     }
     val colorScheme = remember(colors, dynamicScheme) { dynamicScheme ?: colors.toColorScheme() }
     val motionScheme = remember(reduceMotion) { OpenCodeMotionScheme(reduceMotion) }
-    CompositionLocalProvider(LocalOpenCodeColors provides colors) {
+    val platformClipboard = LocalClipboard.current
+    val clipboard = remember(platformClipboard) { serviceSafeClipboard(platformClipboard) }
+    CompositionLocalProvider(LocalOpenCodeColors provides colors, LocalClipboard provides clipboard) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = motionScheme,
@@ -74,6 +82,22 @@ fun OpenCodeTheme(
             content = content,
         )
     }
+}
+
+/** The system clipboard, read as empty while its service is dead, so Paste does nothing then. */
+@SuppressLint("VisibleForTests") // Compose's text fields only paste from an AndroidClipboard.
+private fun serviceSafeClipboard(clipboard: Clipboard): Clipboard =
+    if (clipboard is AndroidClipboard) ServiceSafeClipboard(clipboard) else clipboard
+
+@SuppressLint("VisibleForTests")
+private class ServiceSafeClipboard(private val platform: AndroidClipboard) : AndroidClipboard by platform {
+    override suspend fun getClipEntry(): ClipEntry? =
+        try {
+            platform.getClipEntry()
+        } catch (e: RuntimeException) {
+            if (e.cause !is DeadSystemException) throw e
+            null
+        }
 }
 
 /**
