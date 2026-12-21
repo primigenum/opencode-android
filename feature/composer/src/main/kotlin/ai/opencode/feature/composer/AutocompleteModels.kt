@@ -211,9 +211,15 @@ data class AutocompleteItem(
 /** `/btw`: the app answers it itself, so the server doesn't list it. */
 const val sideQuestionCommand = "btw"
 
-/** The app's own `/btw`, then the server's commands. */
+/** `/compact` uses the session's Compact action. */
+const val compactCommand = "compact"
+
+/** The app's own `/btw` and `/compact`, then the server's commands. */
 fun List<OpenCodeAutocompleteCommand>.withSideQuestion(): List<OpenCodeAutocompleteCommand> =
-    listOf(OpenCodeAutocompleteCommand(sideQuestionCommand, localized(R.string.composer_autocomplete_btw))) + filter { it.name != sideQuestionCommand }
+    listOf(
+        OpenCodeAutocompleteCommand(sideQuestionCommand, localized(R.string.composer_autocomplete_btw)),
+        firstOrNull { it.name == compactCommand } ?: OpenCodeAutocompleteCommand(compactCommand),
+    ) + filter { it.name != sideQuestionCommand && it.name != compactCommand }
 
 /** An inline chip chosen from Composer Autocomplete. */
 @Serializable

@@ -34,6 +34,7 @@ import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.server.model.PageShareRequest
 import ai.opencode.feature.transcript.SessionLinkTarget
 import ai.opencode.feature.composer.SharedComposerDraft
+import ai.opencode.feature.composer.compactCommand
 import ai.opencode.feature.composer.sideQuestionCommand
 import ai.opencode.feature.composer.withSideQuestion
 import ai.opencode.feature.composer.SharedDraftTarget
@@ -341,10 +342,14 @@ internal fun SessionFeature.sendComposer(
     } else {
         null
     }
-    val sideQuestion = (autocompleteResolution as? ComposerAutocompleteDraftResolution.Command)?.execution
-        ?.takeIf { it.name == sideQuestionCommand }?.argumentsText?.trim()
+    val command = (autocompleteResolution as? ComposerAutocompleteDraftResolution.Command)?.execution
+    val sideQuestion = command?.takeIf { it.name == sideQuestionCommand }?.argumentsText?.trim()
     if (!next.hasPromptContent) return Reduced(forgetSharedSend(next))
     if (next.session == null && next.draftProject == null) return Reduced(forgetSharedSend(next).openProjectPicker())
+    if (command?.name == compactCommand && next.session == null) {
+        haptics.play(Haptic.error)
+        return Reduced(next)
+    }
     val sideQuestionSession = next.session?.id
     if (sideQuestion != null && (sideQuestion.isEmpty() || sideQuestionSession == null)) {
         haptics.play(Haptic.error)
@@ -381,8 +386,11 @@ internal fun SessionFeature.sendComposer(
     val dictated = next.draftFromDictation
     if (sideQuestion != null && sideQuestionSession != null) return askSideQuestion(next, sideQuestionSession, sideQuestion, stopDictating)
     next = next.copy(autocomplete = next.autocomplete.clearForSend()).withDraftState(DraftState())
-    if (autocompleteResolution is ComposerAutocompleteDraftResolution.Command) {
-        val command = autocompleteResolution.execution
+    if (command?.name == compactCommand) {
+        val compact = Action.SessionMenu(SessionSheetFeature.Action.CompactTapped)
+        return Reduced(forgetSharedSend(next), Effect.merge(stopDictating, Effect.send(compact)))
+    }
+    if (command != null) {
         next = next.copy(sharedMessageID = null)
         val existingSessionID = next.session?.id
         val draftDirectory = next.draftProject?.directory
