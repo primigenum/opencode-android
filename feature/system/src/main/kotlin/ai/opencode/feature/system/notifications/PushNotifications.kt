@@ -173,7 +173,8 @@ internal object PushNotifications {
         val saved = preferences.getString(LEDGER, null)
         val ledger = saved?.let { runCatching { json.decodeFromString(PushLedger.serializer(), it) }.getOrNull() } ?: PushLedger()
         val (next, result) = change(ledger)
-        if (next != ledger) preferences.edit().putString(LEDGER, json.encodeToString(PushLedger.serializer(), next)).apply()
+        // commit(), not apply(): this runs on FCM's thread, and the main thread finishes pending apply() writes when FCM's service starts.
+        if (next != ledger) preferences.edit().putString(LEDGER, json.encodeToString(PushLedger.serializer(), next)).commit()
         result
     }
 

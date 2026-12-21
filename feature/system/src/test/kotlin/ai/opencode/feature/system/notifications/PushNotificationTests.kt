@@ -1,12 +1,18 @@
 package ai.opencode.feature.system.notifications
 
 import ai.opencode.core.testing.TestIsolationRule
+import android.content.ContextWrapper
+import android.content.SharedPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 /** The server's push messages (`specs/v2/push.md` in the opencode repo) as the notifications they become. */
 class PushNotificationTests {
@@ -209,5 +215,41 @@ class PushNotificationTests {
         val (later, shows) = cleared.message("ref:per_1", time = 200, now = PushLedger.KEEP_MILLISECONDS + 1)
         assertTrue(shows)
         assertTrue(later.cleared.isEmpty())
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class PushLedgerStorageTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test fun pushSavesItsLedgerWithoutLeavingAWriteForTheMainThread() {
+        val applied = mutableListOf<String>()
+        val app = RuntimeEnvironment.getApplication()
+        val context = object : ContextWrapper(app) {
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                val real = app.getSharedPreferences(name, mode)
+                return object : SharedPreferences by real {
+                    override fun edit(): SharedPreferences.Editor {
+                        val editor = real.edit()
+                        return object : SharedPreferences.Editor by editor {
+                            override fun putString(key: String, value: String?): SharedPreferences.Editor {
+                                editor.putString(key, value)
+                                return this
+                            }
+
+                            override fun apply() {
+                                applied.add(name)
+                                editor.apply()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        val clear = PushMessage.parse("""{"v":1,"type":"clear","ids":["per_1"],"time":300}""")!!
+        PushNotifications.handle(context, "ref", clear)
+        assertTrue(app.getSharedPreferences("push-notifications", 0).getString("ledger", null)!!.contains("ref:per_1"))
+        assertEquals(emptyList<String>(), applied)
     }
 }
