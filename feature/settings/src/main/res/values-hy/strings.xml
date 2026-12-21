@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
     <string name="settings_sessions_default_agent">Լռելյայն գործակալ</string>
+    <string name="settings_sessions_start_in">Որտեղ սկսել</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Նոր նիստերը սկսվում են %1$s-ում, որտեղ գործարկվել է սերվերը։</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Նոր նիստերը սկսվում են այն թղթապանակում, որտեղ գործարկվել է սերվերը։</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Նոր նիստերը սկսվում են ձեր վերջին օգտագործած նախագծում։</string>
     <string name="settings_sessions_list_header">Նիստերի ցուցակ</string>
     <string name="settings_sessions_group_by">Խմբավորել ըստ</string>
     <string name="settings_sessions_open_sessions">Բաց նիստեր</string>

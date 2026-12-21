@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>
+    <string name="settings_sessions_start_in">Başlaýan ýeri</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Täze sessiýalar serweriň işledilen ýeri bolan %1$s papkasynda başlaýar.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Täze sessiýalar serweriň işledilen papkasynda başlaýar.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Täze sessiýalar iň soňky ulanan taslamaňyzda başlaýar.</string>
     <string name="settings_sessions_list_header">Sessiýa sanawy</string>
     <string name="settings_sessions_group_by">Toparlamak</string>
     <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>

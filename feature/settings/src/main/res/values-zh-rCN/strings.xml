@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">新建会话</string>
     <string name="settings_sessions_server_default">服务器默认</string>
     <string name="settings_sessions_default_agent">默认智能体</string>
+    <string name="settings_sessions_start_in">起始位置</string>
+    <string name="settings_sessions_start_in_default_directory_footer">新会话将在 %1$s 中打开，即服务器启动的位置。</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">新会话将在服务器启动时所在的文件夹中打开。</string>
+    <string name="settings_sessions_start_in_recent_project_footer">新会话将在你最近使用的项目中打开。</string>
     <string name="settings_sessions_list_header">会话列表</string>
     <string name="settings_sessions_group_by">分组方式</string>
     <string name="settings_sessions_open_sessions">已打开的会话</string>

@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">নতুন সেশন</string>
     <string name="settings_sessions_server_default">সার্ভারের ডিফল্ট</string>
     <string name="settings_sessions_default_agent">ডিফল্ট এজেন্ট</string>
+    <string name="settings_sessions_start_in">যেখানে শুরু হবে</string>
+    <string name="settings_sessions_start_in_default_directory_footer">নতুন সেশন %1$s-এ শুরু হয়, যেখানে সার্ভার চালু করা হয়েছিল।</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">নতুন সেশন সেই ফোল্ডারে শুরু হয় যেখানে সার্ভার চালু করা হয়েছিল।</string>
+    <string name="settings_sessions_start_in_recent_project_footer">নতুন সেশন আপনার সর্বশেষ ব্যবহৃত প্রকল্পে শুরু হয়।</string>
     <string name="settings_sessions_list_header">সেশন তালিকা</string>
     <string name="settings_sessions_group_by">গোষ্ঠীবদ্ধ করুন</string>
     <string name="settings_sessions_open_sessions">খোলা সেশন</string>

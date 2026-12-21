@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>
+    <string name="settings_sessions_start_in">Alusta asukohas</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Uued seansid algavad kaustas %1$s, kus server käivitati.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Uued seansid algavad kaustas, kus server käivitati.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Uued seansid algavad viimati kasutatud projektis.</string>
     <string name="settings_sessions_list_header">Seansiloend</string>
     <string name="settings_sessions_group_by">Rühmita</string>
     <string name="settings_sessions_open_sessions">Avatud seansid</string>

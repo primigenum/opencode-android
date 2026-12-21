@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Шинэ сессүүд</string>
     <string name="settings_sessions_server_default">Серверийн өгөгдмөл</string>
     <string name="settings_sessions_default_agent">Өгөгдмөл агент</string>
+    <string name="settings_sessions_start_in">Эхлэх байршил</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Шинэ сессүүд серверийг эхлүүлсэн %1$s дотор эхэлнэ.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Шинэ сессүүд серверийг эхлүүлсэн фолдерт эхэлнэ.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Шинэ сессүүд таны хамгийн сүүлд ашигласан төсөлд эхэлнэ.</string>
     <string name="settings_sessions_list_header">Сессийн жагсаалт</string>
     <string name="settings_sessions_group_by">Бүлэглэх</string>
     <string name="settings_sessions_open_sessions">Нээлттэй сессүүд</string>

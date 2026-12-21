@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>
     <string name="settings_sessions_default_agent">Varsayılan ajan</string>
+    <string name="settings_sessions_start_in">Şurada başlat</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Yeni oturumlar, sunucunun başlatıldığı %1$s klasöründe başlar.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Yeni oturumlar, sunucunun başlatıldığı klasörde başlar.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Yeni oturumlar, en son kullandığınız projede başlar.</string>
     <string name="settings_sessions_list_header">Oturum listesi</string>
     <string name="settings_sessions_group_by">Gruplama</string>
     <string name="settings_sessions_open_sessions">Açık oturumlar</string>

@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">Sesi baru</string>
     <string name="settings_sessions_server_default">Bawaan server</string>
     <string name="settings_sessions_default_agent">Agen bawaan</string>
+    <string name="settings_sessions_start_in">Mulai di</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Sesi baru dimulai di %1$s, tempat server dijalankan.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Sesi baru dimulai di folder tempat server dijalankan.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Sesi baru dimulai di proyek yang terakhir Anda gunakan.</string>
     <string name="settings_sessions_list_header">Daftar sesi</string>
     <string name="settings_sessions_group_by">Kelompokkan menurut</string>
     <string name="settings_sessions_open_sessions">Sesi terbuka</string>

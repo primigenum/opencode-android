@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>
     <string name="settings_sessions_default_agent">เอเจนต์เริ่มต้น</string>
+    <string name="settings_sessions_start_in">เริ่มต้นใน</string>
+    <string name="settings_sessions_start_in_default_directory_footer">เซสชันใหม่จะเริ่มต้นใน %1$s ซึ่งเป็นตำแหน่งที่เริ่มเซิร์ฟเวอร์</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">เซสชันใหม่จะเริ่มต้นในโฟลเดอร์ที่เริ่มเซิร์ฟเวอร์</string>
+    <string name="settings_sessions_start_in_recent_project_footer">เซสชันใหม่จะเริ่มต้นในโปรเจกต์ที่คุณใช้ล่าสุด</string>
     <string name="settings_sessions_list_header">รายการเซสชัน</string>
     <string name="settings_sessions_group_by">จัดกลุ่มตาม</string>
     <string name="settings_sessions_open_sessions">เซสชันที่เปิดอยู่</string>

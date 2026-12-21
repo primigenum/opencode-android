@@ -82,6 +82,10 @@
     <string name="settings_sessions_new_sessions_header">Nove seje</string>
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>
     <string name="settings_sessions_default_agent">Privzeti agent</string>
+    <string name="settings_sessions_start_in">Začni v</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nove seje se začnejo v %1$s, kjer je bil zagnan strežnik.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nove seje se začnejo v mapi, v kateri je bil zagnan strežnik.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nove seje se začnejo v projektu, ki ste ga nazadnje uporabili.</string>
     <string name="settings_sessions_list_header">Seznam sej</string>
     <string name="settings_sessions_group_by">Združi po</string>
     <string name="settings_sessions_open_sessions">Odprte seje</string>

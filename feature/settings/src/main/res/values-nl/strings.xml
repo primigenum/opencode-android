@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>
+    <string name="settings_sessions_start_in">Starten in</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nieuwe sessies starten in %1$s, waar de server is gestart.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nieuwe sessies starten in de map waarin de server is gestart.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nieuwe sessies starten in het project dat je het laatst hebt gebruikt.</string>
     <string name="settings_sessions_list_header">Sessielijst</string>
     <string name="settings_sessions_group_by">Groeperen op</string>
     <string name="settings_sessions_open_sessions">Open sessies</string>

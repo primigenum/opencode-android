@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>
+    <string name="settings_sessions_start_in">අරඹන තැන</string>
+    <string name="settings_sessions_start_in_default_directory_footer">නව සැසි ඇරඹෙන්නේ සේවාදායකය ආරම්භ කළ %1$s තුළයි.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">නව සැසි ඇරඹෙන්නේ සේවාදායකය ආරම්භ කළ ෆෝල්ඩරය තුළයි.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">නව සැසි ඇරඹෙන්නේ ඔබ අවසන් වරට භාවිත කළ ව්‍යාපෘතිය තුළයි.</string>
     <string name="settings_sessions_list_header">සැසි ලැයිස්තුව</string>
     <string name="settings_sessions_group_by">සමූහගත කරන්න</string>
     <string name="settings_sessions_open_sessions">විවෘත සැසි</string>

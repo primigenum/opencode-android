@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
     <string name="settings_sessions_default_agent">Sjálfgefinn fulltrúi</string>
+    <string name="settings_sessions_start_in">Byrja í</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nýjar setur hefjast í %1$s, þar sem netþjónninn var ræstur.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nýjar setur hefjast í möppunni þar sem netþjónninn var ræstur.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nýjar setur hefjast í verkefninu sem þú notaðir síðast.</string>
     <string name="settings_sessions_list_header">Setulisti</string>
     <string name="settings_sessions_group_by">Flokka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>

@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Νέες συνεδρίες</string>
     <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
     <string name="settings_sessions_default_agent">Προεπιλεγμένος πράκτορας</string>
+    <string name="settings_sessions_start_in">Έναρξη σε</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Οι νέες συνεδρίες ξεκινούν στο %1$s, όπου ξεκίνησε ο διακομιστής.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Οι νέες συνεδρίες ξεκινούν στον φάκελο όπου ξεκίνησε ο διακομιστής.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Οι νέες συνεδρίες ξεκινούν στο έργο που χρησιμοποιήσατε πιο πρόσφατα.</string>
     <string name="settings_sessions_list_header">Λίστα συνεδριών</string>
     <string name="settings_sessions_group_by">Ομαδοποίηση κατά</string>
     <string name="settings_sessions_open_sessions">Ανοιχτές συνεδρίες</string>

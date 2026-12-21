@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">សម័យថ្មី។</string>
     <string name="settings_sessions_server_default">លំនាំដើមរបស់ម៉ាស៊ីនមេ</string>
     <string name="settings_sessions_default_agent">ភ្នាក់ងារលំនាំដើម</string>
+    <string name="settings_sessions_start_in">ចាប់ផ្ដើមក្នុង</string>
+    <string name="settings_sessions_start_in_default_directory_footer">សម័យថ្មីចាប់ផ្ដើមក្នុង %1$s ដែលជាកន្លែងម៉ាស៊ីនមេត្រូវបានចាប់ផ្ដើម។</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">សម័យថ្មីចាប់ផ្ដើមក្នុងថតដែលម៉ាស៊ីនមេត្រូវបានចាប់ផ្ដើម។</string>
+    <string name="settings_sessions_start_in_recent_project_footer">សម័យថ្មីចាប់ផ្ដើមក្នុងគម្រោងដែលអ្នកបានប្រើចុងក្រោយបំផុត។</string>
     <string name="settings_sessions_list_header">បញ្ជីសម័យ</string>
     <string name="settings_sessions_group_by">ដាក់ជាក្រុមតាម</string>
     <string name="settings_sessions_open_sessions">សម័យដែលបើក</string>

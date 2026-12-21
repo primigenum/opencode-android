@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">ምንም</string>
     <string name="core_session_list_grouping_date_title">ቀን</string>
     <string name="core_session_list_grouping_project_title">ፕሮጀክት</string>
+    <string name="core_new_session_start_default_directory_title">ነባሪ ማውጫ</string>
+    <string name="core_new_session_start_recent_project_title">የቅርብ ጊዜ ፕሮጀክት</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">የወኪል ምርጫ</string>
     <string name="core_experiment_hide_models_title">የማይጠቀሙባቸውን ሞዴሎች ደብቅ</string>

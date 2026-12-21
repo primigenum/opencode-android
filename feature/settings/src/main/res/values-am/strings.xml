@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
     <string name="settings_sessions_default_agent">ነባሪ ወኪል</string>
+    <string name="settings_sessions_start_in">የሚጀምርበት ቦታ</string>
+    <string name="settings_sessions_start_in_default_directory_footer">አዲስ ክፍለ ጊዜዎች አገልጋዩ በተጀመረበት፣ በ%1$s ውስጥ ይጀምራሉ።</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">አዲስ ክፍለ ጊዜዎች አገልጋዩ በተጀመረበት አቃፊ ውስጥ ይጀምራሉ።</string>
+    <string name="settings_sessions_start_in_recent_project_footer">አዲስ ክፍለ ጊዜዎች ለመጨረሻ ጊዜ በተጠቀሙበት ፕሮጀክት ውስጥ ይጀምራሉ።</string>
     <string name="settings_sessions_list_header">የክፍለ ጊዜ ዝርዝር</string>
     <string name="settings_sessions_group_by">በቡድን አደራጅ</string>
     <string name="settings_sessions_open_sessions">ክፍት ክፍለ ጊዜዎች</string>

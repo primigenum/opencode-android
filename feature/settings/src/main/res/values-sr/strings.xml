@@ -81,6 +81,10 @@
     <string name="settings_sessions_new_sessions_header">Нове сесије</string>
     <string name="settings_sessions_server_default">Подразумевано на серверу</string>
     <string name="settings_sessions_default_agent">Подразумевани агент</string>
+    <string name="settings_sessions_start_in">Покрени у</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Нове сесије почињу у %1$s, где је сервер покренут.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Нове сесије почињу у фасцикли у којој је сервер покренут.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Нове сесије почињу у пројекту који сте последњи користили.</string>
     <string name="settings_sessions_list_header">Листа сесија</string>
     <string name="settings_sessions_group_by">Групиши по</string>
     <string name="settings_sessions_open_sessions">Отворене сесије</string>

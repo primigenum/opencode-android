@@ -26,8 +26,10 @@ import ai.opencode.feature.voice.VoiceSessionBoard
 import ai.opencode.feature.voice.VoiceSessionBoardClient
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServerEvent
+import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.TranscriptCachePersistence
+import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.SessionActivity
 import ai.opencode.server.model.keepingFirstPrompts
@@ -114,6 +116,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
             s,
             Effect.merge(
                 Effect.send(Action.ServerEvent(OpenCodeServerEvent.Connected)),
+                readingDefaultDirectory(server),
                 sendToDetail(s, SessionFeature.Action.EventStreamConnected(server)),
                 forwardToSubagents(s, SessionFeature.Action.EventStreamConnected(server)),
                 registerForPush(server),
@@ -174,6 +177,9 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
     Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed -> Reduced(state)
 
     is Action.SnapshotRefreshed -> snapshotRefreshed(state, action)
+
+    is Action.DefaultDirectoryLoaded ->
+        Reduced(if (state.defaultDirectory == action.directory) state else state.copy(defaultDirectory = action.directory))
 
     is Action.ActiveAncestryResolved -> activeAncestryResolved(state, action.parents)
 
@@ -306,7 +312,10 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
         // offer; refresh its choices as the list arrives so the Project picker is never empty on a
         // live server.
         val recents = s.projectsByRecency
-        s = s.updatingDetail { it.copy(projects = recents, draftProject = it.draftProject ?: recents.firstOrNull()) }
+        val start = s.newSessionDirectory
+        s = s.updatingDetail {
+            it.copy(projects = recents, draftProject = it.draftProject ?: start?.let { dir -> OpenCodeProject.folder(dir, recents) } ?: recents.firstOrNull())
+        }
     } else if (s.sessionDetail != null && s.sessionDetail?.projects != s.projects) {
         // A session finds its project's folder here (Move to).
         val projects = s.projects
@@ -622,4 +631,12 @@ internal fun State.forgettingAppLeft(): State {
     val appLeftAt = shared(SharedKeys.appLeftAt)
     if (appLeftAt.value != null) appLeftAt.set(null)
     return if (detailGenerationWhenLeft == null) this else copy(detailGenerationWhenLeft = null)
+}
+
+private fun readingDefaultDirectory(server: OpenCodeServer): Effect<Action> {
+    val client = dependency(OpenCodeClient)
+    return Effect.run { send ->
+        val directory = client.defaultDirectory(server)
+        if (directory != null) send(Action.DefaultDirectoryLoaded(directory))
+    }
 }

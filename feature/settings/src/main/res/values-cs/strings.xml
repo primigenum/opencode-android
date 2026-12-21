@@ -82,6 +82,10 @@
     <string name="settings_sessions_new_sessions_header">Nové relace</string>
     <string name="settings_sessions_server_default">Výchozí na serveru</string>
     <string name="settings_sessions_default_agent">Výchozí agent</string>
+    <string name="settings_sessions_start_in">Spouštět v</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nové relace se spouštějí ve složce %1$s, kde byl server spuštěn.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nové relace se spouštějí ve složce, kde byl server spuštěn.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nové relace se spouštějí v naposledy použitém projektu.</string>
     <string name="settings_sessions_list_header">Seznam relací</string>
     <string name="settings_sessions_group_by">Seskupit podle</string>
     <string name="settings_sessions_open_sessions">Otevřené relace</string>

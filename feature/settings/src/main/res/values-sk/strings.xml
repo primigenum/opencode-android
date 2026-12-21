@@ -82,6 +82,10 @@
     <string name="settings_sessions_new_sessions_header">Nové relácie</string>
     <string name="settings_sessions_server_default">Predvolené zo servera</string>
     <string name="settings_sessions_default_agent">Predvolený agent</string>
+    <string name="settings_sessions_start_in">Začať v</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nové relácie sa začínajú v %1$s, kde bol spustený server.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nové relácie sa začínajú v priečinku, v ktorom bol spustený server.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nové relácie sa začínajú v projekte, ktorý ste použili naposledy.</string>
     <string name="settings_sessions_list_header">Zoznam relácií</string>
     <string name="settings_sessions_group_by">Zoskupiť podľa</string>
     <string name="settings_sessions_open_sessions">Otvorené relácie</string>

@@ -376,6 +376,8 @@ data class OpenCodeHomeSnapshot(
     val activeSessionParents: Map<String, String>? = null,
     /** The cursor of the page after `sessions`; null at the end of the list. */
     val nextCursor: String? = null,
+    /** The folder the server was started in, where Start In's Default Directory starts. */
+    val defaultDirectory: String? = null,
 )
 
 /** One page of root, unarchived sessions, newest first (`GET /api/session`). */

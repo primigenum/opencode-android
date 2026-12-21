@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Yeni sessiyalar</string>
     <string name="settings_sessions_server_default">Serverin standartı</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
+    <string name="settings_sessions_start_in">Başlanğıc yeri</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Yeni sessiyalar serverin işə salındığı %1$s qovluğunda başlayır.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Yeni sessiyalar serverin işə salındığı qovluqda başlayır.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Yeni sessiyalar ən son istifadə etdiyiniz layihədə başlayır.</string>
     <string name="settings_sessions_list_header">Sessiya siyahısı</string>
     <string name="settings_sessions_group_by">Qruplaşdır</string>
     <string name="settings_sessions_open_sessions">Açıq sessiyalar</string>

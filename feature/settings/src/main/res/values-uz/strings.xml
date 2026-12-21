@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Yangi sessiyalar</string>
     <string name="settings_sessions_server_default">Server standarti</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
+    <string name="settings_sessions_start_in">Boshlash joyi</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Yangi sessiyalar server ishga tushirilgan %1$s jildida boshlanadi.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Yangi sessiyalar server ishga tushirilgan jildda boshlanadi.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Yangi sessiyalar oxirgi foydalangan loyihangizda boshlanadi.</string>
     <string name="settings_sessions_list_header">Sessiyalar ro‘yxati</string>
     <string name="settings_sessions_group_by">Guruhlash</string>
     <string name="settings_sessions_open_sessions">Ochiq sessiyalar</string>

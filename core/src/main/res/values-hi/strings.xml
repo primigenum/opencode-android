@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">कोई नहीं</string>
     <string name="core_session_list_grouping_date_title">तारीख</string>
     <string name="core_session_list_grouping_project_title">प्रोजेक्ट</string>
+    <string name="core_new_session_start_default_directory_title">डिफ़ॉल्ट डायरेक्टरी</string>
+    <string name="core_new_session_start_recent_project_title">हाल का प्रोजेक्ट</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">एजेंट का चयन</string>
     <string name="core_experiment_hide_models_title">इस्तेमाल न होने वाले मॉडल छिपाएँ</string>

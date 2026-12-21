@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>
     <string name="settings_sessions_default_agent">Alapértelmezett ügynök</string>
+    <string name="settings_sessions_start_in">Indítás helye</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Az új munkamenetek itt indulnak: %1$s, ahol a kiszolgáló elindult.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Az új munkamenetek abban a mappában indulnak, ahol a kiszolgáló elindult.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Az új munkamenetek a legutóbb használt projektben indulnak.</string>
     <string name="settings_sessions_list_header">Munkamenetlista</string>
     <string name="settings_sessions_group_by">Csoportosítás</string>
     <string name="settings_sessions_open_sessions">Nyitott munkamenetek</string>

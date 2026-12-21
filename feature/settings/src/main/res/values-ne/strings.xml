@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">नयाँ सत्रहरू</string>
     <string name="settings_sessions_server_default">सर्भरको पूर्वनिर्धारित</string>
     <string name="settings_sessions_default_agent">पूर्वनिर्धारित एजेन्ट</string>
+    <string name="settings_sessions_start_in">सुरु हुने स्थान</string>
+    <string name="settings_sessions_start_in_default_directory_footer">नयाँ सत्रहरू %1$s मा सुरु हुन्छन्, जहाँ सर्भर सुरु गरिएको थियो।</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">नयाँ सत्रहरू सर्भर सुरु गरिएको फोल्डरमा सुरु हुन्छन्।</string>
+    <string name="settings_sessions_start_in_recent_project_footer">नयाँ सत्रहरू तपाईंले पछिल्लो पटक प्रयोग गर्नुभएको परियोजनामा सुरु हुन्छन्।</string>
     <string name="settings_sessions_list_header">सत्र सूची</string>
     <string name="settings_sessions_group_by">समूहबद्ध गर्ने आधार</string>
     <string name="settings_sessions_open_sessions">खुला सत्रहरू</string>

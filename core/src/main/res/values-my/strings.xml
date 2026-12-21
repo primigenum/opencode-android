@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">မရှိ</string>
     <string name="core_session_list_grouping_date_title">ရက်စွဲ</string>
     <string name="core_session_list_grouping_project_title">ပရောဂျက်</string>
+    <string name="core_new_session_start_default_directory_title">မူရင်း ဒါရိုက်ထရီ</string>
+    <string name="core_new_session_start_recent_project_title">လတ်တလော ပရောဂျက်</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">အေးဂျင့် ရွေးချယ်မှု</string>
     <string name="core_experiment_hide_models_title">မသုံးသော မော်ဒယ်များကို ဖျောက်ရန်</string>

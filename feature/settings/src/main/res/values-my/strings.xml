@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">စက်ရှင်အသစ်များ</string>
     <string name="settings_sessions_server_default">ဆာဗာ မူရင်း</string>
     <string name="settings_sessions_default_agent">မူရင်း အေးဂျင့်</string>
+    <string name="settings_sessions_start_in">စတင်မည့်နေရာ</string>
+    <string name="settings_sessions_start_in_default_directory_footer">စက်ရှင်အသစ်များသည် ဆာဗာ စတင်ခဲ့သည့် %1$s တွင် စတင်သည်။</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">စက်ရှင်အသစ်များသည် ဆာဗာ စတင်ခဲ့သည့် ဖိုင်တွဲတွင် စတင်သည်။</string>
+    <string name="settings_sessions_start_in_recent_project_footer">စက်ရှင်အသစ်များသည် သင် နောက်ဆုံးအသုံးပြုခဲ့သည့် ပရောဂျက်တွင် စတင်သည်။</string>
     <string name="settings_sessions_list_header">စက်ရှင်စာရင်း</string>
     <string name="settings_sessions_group_by">အုပ်စုဖွဲ့ရန်</string>
     <string name="settings_sessions_open_sessions">ဖွင့်ထားသော စက်ရှင်များ</string>

@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">ახალი სესიები</string>
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>
     <string name="settings_sessions_default_agent">ნაგულისხმევი აგენტი</string>
+    <string name="settings_sessions_start_in">დაწყების ადგილი</string>
+    <string name="settings_sessions_start_in_default_directory_footer">ახალი სესიები იწყება საქაღალდეში %1$s, სადაც სერვერი გაეშვა.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">ახალი სესიები იწყება იმ საქაღალდეში, სადაც სერვერი გაეშვა.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">ახალი სესიები იწყება იმ პროექტში, რომელიც ბოლოს გამოიყენეთ.</string>
     <string name="settings_sessions_list_header">სესიების სია</string>
     <string name="settings_sessions_group_by">დაჯგუფება</string>
     <string name="settings_sessions_open_sessions">გახსნილი სესიები</string>

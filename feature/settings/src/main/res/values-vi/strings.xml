@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">Phiên mới</string>
     <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
     <string name="settings_sessions_default_agent">Tác nhân mặc định</string>
+    <string name="settings_sessions_start_in">Bắt đầu trong</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Phiên mới bắt đầu trong %1$s, nơi máy chủ được khởi chạy.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Phiên mới bắt đầu trong thư mục nơi máy chủ được khởi chạy.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Phiên mới bắt đầu trong dự án bạn dùng gần đây nhất.</string>
     <string name="settings_sessions_list_header">Danh sách phiên</string>
     <string name="settings_sessions_group_by">Nhóm theo</string>
     <string name="settings_sessions_open_sessions">Phiên đang mở</string>

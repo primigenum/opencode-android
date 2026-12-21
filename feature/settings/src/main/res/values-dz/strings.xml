@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>
+    <string name="settings_sessions_start_in">འགོ་བཙུགས་ས།</string>
+    <string name="settings_sessions_start_in_default_directory_footer">ལཱ་ཡུན་གསརཔ་ཚུ་ སར་བར་འགོ་བཙུགས་ཡོད་ས་ %1$s ནང་འགོ་བཙུགསཔ་ཨིན།</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">ལཱ་ཡུན་གསརཔ་ཚུ་ སར་བར་འགོ་བཙུགས་སའི་སྣོད་འཛིན་ནང་འགོ་བཙུགསཔ་ཨིན།</string>
+    <string name="settings_sessions_start_in_recent_project_footer">ལཱ་ཡུན་གསརཔ་ཚུ་ ཁྱོད་ཀྱིས་མཇུག་ཤོས་ལག་ལེན་འཐབ་ཡོད་པའི་ལས་འགུལ་ནང་འགོ་བཙུགསཔ་ཨིན།</string>
     <string name="settings_sessions_list_header">ལཱ་ཡུན་ཐོ།</string>
     <string name="settings_sessions_group_by">སྡེ་ཚན་བཟོ་ཐངས།</string>
     <string name="settings_sessions_open_sessions">ཁ་ཕྱེ་ཡོད་པའི་ལཱ་ཡུན་ཚུ།</string>

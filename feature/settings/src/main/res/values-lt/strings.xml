@@ -82,6 +82,10 @@
     <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
     <string name="settings_sessions_server_default">Serverio numatytasis</string>
     <string name="settings_sessions_default_agent">Numatytasis agentas</string>
+    <string name="settings_sessions_start_in">Kur pradėti</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nauji seansai pradedami aplanke %1$s, kuriame buvo paleistas serveris.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nauji seansai pradedami aplanke, kuriame buvo paleistas serveris.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nauji seansai pradedami projekte, kurį naudojote paskutinį kartą.</string>
     <string name="settings_sessions_list_header">Seansų sąrašas</string>
     <string name="settings_sessions_group_by">Grupuoti pagal</string>
     <string name="settings_sessions_open_sessions">Atidaryti seansai</string>

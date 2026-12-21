@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">Ninguno</string>
     <string name="core_session_list_grouping_date_title">Fecha</string>
     <string name="core_session_list_grouping_project_title">Proyecto</string>
+    <string name="core_new_session_start_default_directory_title">Directorio predeterminado</string>
+    <string name="core_new_session_start_recent_project_title">Proyecto reciente</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Selección de agente</string>
     <string name="core_experiment_hide_models_title">Ocultar modelos sin usar</string>

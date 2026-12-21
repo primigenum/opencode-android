@@ -81,6 +81,10 @@
     <string name="settings_sessions_new_sessions_header">Jaunas sesijas</string>
     <string name="settings_sessions_server_default">Servera noklusējums</string>
     <string name="settings_sessions_default_agent">Noklusējuma aģents</string>
+    <string name="settings_sessions_start_in">Sākuma vieta</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Jaunas sesijas sākas mapē %1$s, kurā tika palaists serveris.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Jaunas sesijas sākas mapē, kurā tika palaists serveris.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Jaunas sesijas sākas projektā, kuru pēdējoreiz izmantoji.</string>
     <string name="settings_sessions_list_header">Sesiju saraksts</string>
     <string name="settings_sessions_group_by">Grupēt pēc</string>
     <string name="settings_sessions_open_sessions">Atvērtās sesijas</string>

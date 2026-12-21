@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
     <string name="settings_sessions_default_agent">Agjenti i paracaktuar</string>
+    <string name="settings_sessions_start_in">Nis në</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Sesionet e reja nisin në %1$s, ku u nis serveri.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Sesionet e reja nisin në dosjen ku u nis serveri.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Sesionet e reja nisin në projektin që përdore së fundi.</string>
     <string name="settings_sessions_list_header">Lista e sesioneve</string>
     <string name="settings_sessions_group_by">Grupo sipas</string>
     <string name="settings_sessions_open_sessions">Sesionet e hapura</string>

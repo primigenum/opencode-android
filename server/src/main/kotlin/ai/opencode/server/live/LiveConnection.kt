@@ -8,6 +8,7 @@ import ai.opencode.server.R
 import ai.opencode.server.ServerLinkStore
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -200,4 +201,16 @@ internal suspend fun requestSetPushSessionMuted(server: OpenCodeServer, deviceID
         followsRedirects = false,
         server = server,
     )
+}
+
+@Serializable
+private data class DefaultDirectoryPayload(val directory: String)
+
+internal suspend fun requestDefaultDirectory(server: OpenCodeServer): String? = try {
+    // No location: the server answers with the folder it was started in.
+    request<DefaultDirectoryPayload>("/api/location", retry = RetryPolicy.once, server = server).directory.ifEmpty { null }
+} catch (error: CancellationException) {
+    throw error
+} catch (error: Exception) {
+    null
 }

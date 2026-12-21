@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">Nėra</string>
     <string name="core_session_list_grouping_date_title">Data</string>
     <string name="core_session_list_grouping_project_title">Projektas</string>
+    <string name="core_new_session_start_default_directory_title">Numatytasis katalogas</string>
+    <string name="core_new_session_start_recent_project_title">Naujausias projektas</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agento pasirinkimas</string>
     <string name="core_experiment_hide_models_title">Slėpti nenaudojamus modelius</string>

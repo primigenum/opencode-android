@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">新しいセッション</string>
     <string name="settings_sessions_server_default">サーバーのデフォルト</string>
     <string name="settings_sessions_default_agent">デフォルトのエージェント</string>
+    <string name="settings_sessions_start_in">開始場所</string>
+    <string name="settings_sessions_start_in_default_directory_footer">新しいセッションは、サーバーを起動した場所（%1$s）で開始します。</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">新しいセッションは、サーバーを起動したフォルダで開始します。</string>
+    <string name="settings_sessions_start_in_recent_project_footer">新しいセッションは、最後に使ったプロジェクトで開始します。</string>
     <string name="settings_sessions_list_header">セッション一覧</string>
     <string name="settings_sessions_group_by">グループ化</string>
     <string name="settings_sessions_open_sessions">開いているセッション</string>

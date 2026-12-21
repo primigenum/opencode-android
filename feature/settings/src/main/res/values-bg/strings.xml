@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>
     <string name="settings_sessions_default_agent">Агент по подразбиране</string>
+    <string name="settings_sessions_start_in">Стартиране в</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Новите сесии започват в %1$s, където е стартиран сървърът.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Новите сесии започват в папката, в която е стартиран сървърът.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Новите сесии започват в проекта, който сте използвали последно.</string>
     <string name="settings_sessions_list_header">Списък със сесии</string>
     <string name="settings_sessions_group_by">Групиране по</string>
     <string name="settings_sessions_open_sessions">Отворени сесии</string>

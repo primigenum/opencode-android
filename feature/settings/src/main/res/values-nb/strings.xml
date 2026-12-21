@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Nye sesjoner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
+    <string name="settings_sessions_start_in">Start i</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nye sesjoner starter i %1$s, der serveren ble startet.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nye sesjoner starter i mappen der serveren ble startet.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nye sesjoner starter i prosjektet du brukte sist.</string>
     <string name="settings_sessions_list_header">Sesjonsliste</string>
     <string name="settings_sessions_group_by">Grupper etter</string>
     <string name="settings_sessions_open_sessions">Åpne sesjoner</string>

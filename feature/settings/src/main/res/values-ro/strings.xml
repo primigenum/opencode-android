@@ -81,6 +81,10 @@
     <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
     <string name="settings_sessions_server_default">Implicit pe server</string>
     <string name="settings_sessions_default_agent">Agent implicit</string>
+    <string name="settings_sessions_start_in">Pornește în</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Sesiunile noi pornesc în %1$s, unde a fost pornit serverul.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Sesiunile noi pornesc în folderul în care a fost pornit serverul.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Sesiunile noi pornesc în proiectul folosit cel mai recent.</string>
     <string name="settings_sessions_list_header">Listă de sesiuni</string>
     <string name="settings_sessions_group_by">Grupează după</string>
     <string name="settings_sessions_open_sessions">Sesiuni deschise</string>

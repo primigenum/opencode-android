@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">Geen</string>
     <string name="core_session_list_grouping_date_title">Datum</string>
     <string name="core_session_list_grouping_project_title">Project</string>
+    <string name="core_new_session_start_default_directory_title">Standaardmap</string>
+    <string name="core_new_session_start_recent_project_title">Recent project</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent kiezen</string>
     <string name="core_experiment_hide_models_title">Ongebruikte modellen verbergen</string>

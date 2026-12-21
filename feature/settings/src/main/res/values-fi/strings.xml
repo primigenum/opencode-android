@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>
     <string name="settings_sessions_default_agent">Oletusagentti</string>
+    <string name="settings_sessions_start_in">Aloitussijainti</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Uudet istunnot alkavat kansiossa %1$s, jossa palvelin käynnistettiin.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Uudet istunnot alkavat kansiossa, jossa palvelin käynnistettiin.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Uudet istunnot alkavat viimeksi käyttämässäsi projektissa.</string>
     <string name="settings_sessions_list_header">Istuntoluettelo</string>
     <string name="settings_sessions_group_by">Ryhmittele</string>
     <string name="settings_sessions_open_sessions">Avoimet istunnot</string>

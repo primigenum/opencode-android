@@ -82,6 +82,10 @@
     <string name="settings_sessions_new_sessions_header">New Sessions</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
+    <string name="settings_sessions_start_in">Start In</string>
+    <string name="settings_sessions_start_in_default_directory_footer">New sessions start in %1$s, where the server was started.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">New sessions start in the folder the server was started in.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">New sessions start in the project you used most recently.</string>
     <string name="settings_sessions_list_header">Session List</string>
     <string name="settings_sessions_group_by">Group By</string>
     <string name="settings_sessions_open_sessions">Open Sessions</string>

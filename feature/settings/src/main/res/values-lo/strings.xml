@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">ເຊດຊັນໃໝ່</string>
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>
     <string name="settings_sessions_default_agent">ຕົວແທນເລີ່ມຕົ້ນ</string>
+    <string name="settings_sessions_start_in">ເລີ່ມໃນ</string>
+    <string name="settings_sessions_start_in_default_directory_footer">ເຊດຊັນໃໝ່ຈະເລີ່ມໃນ %1$s ເຊິ່ງເປັນບ່ອນທີ່ເລີ່ມເຊີບເວີ.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">ເຊດຊັນໃໝ່ຈະເລີ່ມໃນໂຟນເດີທີ່ເລີ່ມເຊີບເວີ.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">ເຊດຊັນໃໝ່ຈະເລີ່ມໃນໂຄງການທີ່ເຈົ້າໃຊ້ງານຫຼ້າສຸດ.</string>
     <string name="settings_sessions_list_header">ລາຍການເຊດຊັນ</string>
     <string name="settings_sessions_group_by">ຈັດກຸ່ມຕາມ</string>
     <string name="settings_sessions_open_sessions">ເຊດຊັນທີ່ເປີດຢູ່</string>

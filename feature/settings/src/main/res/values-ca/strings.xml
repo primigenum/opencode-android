@@ -81,6 +81,10 @@
     <string name="settings_sessions_new_sessions_header">Noves sessions</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>
     <string name="settings_sessions_default_agent">Agent per defecte</string>
+    <string name="settings_sessions_start_in">Inicia a</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Les sessions noves s\'inicien a %1$s, on es va iniciar el servidor.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Les sessions noves s\'inicien a la carpeta on es va iniciar el servidor.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Les sessions noves s\'inicien a l\'últim projecte que has fet servir.</string>
     <string name="settings_sessions_list_header">Llista de sessions</string>
     <string name="settings_sessions_group_by">Agrupa per</string>
     <string name="settings_sessions_open_sessions">Sessions obertes</string>

@@ -81,6 +81,10 @@
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Zadano na poslužitelju</string>
     <string name="settings_sessions_default_agent">Zadani agent</string>
+    <string name="settings_sessions_start_in">Pokreni u</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nove sesije pokreću se u mapi %1$s, gdje je poslužitelj pokrenut.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nove sesije pokreću se u mapi u kojoj je poslužitelj pokrenut.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nove sesije pokreću se u projektu koji ste zadnje koristili.</string>
     <string name="settings_sessions_list_header">Popis sesija</string>
     <string name="settings_sessions_group_by">Grupiraj po</string>
     <string name="settings_sessions_open_sessions">Otvorene sesije</string>

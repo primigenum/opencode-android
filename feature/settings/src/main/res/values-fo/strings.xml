@@ -80,6 +80,10 @@
     <string name="settings_sessions_new_sessions_header">Nýggjar setur</string>
     <string name="settings_sessions_server_default">Forsett hjá ambætara</string>
     <string name="settings_sessions_default_agent">Forsettur agentur</string>
+    <string name="settings_sessions_start_in">Byrja í</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Nýggjar setur byrja í %1$s, har ambætarin varð byrjaður.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Nýggjar setur byrja í mappuni, har ambætarin varð byrjaður.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Nýggjar setur byrja í verkætlanini, sum tú brúkti seinast.</string>
     <string name="settings_sessions_list_header">Setulisti</string>
     <string name="settings_sessions_group_by">Bólka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>

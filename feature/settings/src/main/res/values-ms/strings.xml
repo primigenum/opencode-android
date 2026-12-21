@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">Sesi baharu</string>
     <string name="settings_sessions_server_default">Lalai pelayan</string>
     <string name="settings_sessions_default_agent">Ejen lalai</string>
+    <string name="settings_sessions_start_in">Mula dalam</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Sesi baharu bermula dalam %1$s, tempat pelayan dimulakan.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Sesi baharu bermula dalam folder tempat pelayan dimulakan.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Sesi baharu bermula dalam projek terakhir yang anda gunakan.</string>
     <string name="settings_sessions_list_header">Senarai sesi</string>
     <string name="settings_sessions_group_by">Kumpulkan mengikut</string>
     <string name="settings_sessions_open_sessions">Sesi terbuka</string>

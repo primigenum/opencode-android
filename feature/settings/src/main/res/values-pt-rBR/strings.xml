@@ -81,6 +81,10 @@
     <string name="settings_sessions_new_sessions_header">Novas sessões</string>
     <string name="settings_sessions_server_default">Padrão do servidor</string>
     <string name="settings_sessions_default_agent">Agente padrão</string>
+    <string name="settings_sessions_start_in">Iniciar em</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Novas sessões começam em %1$s, onde o servidor foi iniciado.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Novas sessões começam na pasta onde o servidor foi iniciado.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Novas sessões começam no projeto que você usou por último.</string>
     <string name="settings_sessions_list_header">Lista de sessões</string>
     <string name="settings_sessions_group_by">Agrupar por</string>
     <string name="settings_sessions_open_sessions">Sessões abertas</string>

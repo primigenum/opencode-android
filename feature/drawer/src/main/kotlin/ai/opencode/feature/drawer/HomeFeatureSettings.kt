@@ -49,6 +49,7 @@ internal fun State.presentingSettings(settings: SettingsFeature.State): State {
             switchingTo = home.switchingTo,
             connectionErrorMessage = home.connectionErrorMessage,
             credentialsRejected = home.credentialsRejected,
+            defaultDirectory = home.defaultDirectory,
             notifications = notificationState,
         ),
     )
@@ -65,6 +66,7 @@ private val State.settingsHome: SettingsFeature.Action.HomeChanged
         switchingTo = switchingTo,
         connectionErrorMessage = connectionErrorMessage,
         credentialsRejected = credentialsRejected,
+        defaultDirectory = defaultDirectory,
     )
 
 /** What Settings shows of Home's connection while it's up (null while it isn't). */

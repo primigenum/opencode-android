@@ -82,6 +82,10 @@
     <string name="settings_sessions_new_sessions_header">Нові сесії</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>
+    <string name="settings_sessions_start_in">Починати в</string>
+    <string name="settings_sessions_start_in_default_directory_footer">Нові сесії починаються в %1$s, де було запущено сервер.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">Нові сесії починаються в папці, де було запущено сервер.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">Нові сесії починаються в проєкті, який ви використовували останнім.</string>
     <string name="settings_sessions_list_header">Список сесій</string>
     <string name="settings_sessions_group_by">Групувати за</string>
     <string name="settings_sessions_open_sessions">Відкриті сесії</string>

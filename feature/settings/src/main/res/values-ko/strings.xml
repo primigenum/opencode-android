@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">새 세션</string>
     <string name="settings_sessions_server_default">서버 기본값</string>
     <string name="settings_sessions_default_agent">기본 에이전트</string>
+    <string name="settings_sessions_start_in">시작 위치</string>
+    <string name="settings_sessions_start_in_default_directory_footer">새 세션은 서버가 시작된 %1$s에서 시작돼요.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">새 세션은 서버가 시작된 폴더에서 시작돼요.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">새 세션은 가장 최근에 사용한 프로젝트에서 시작돼요.</string>
     <string name="settings_sessions_list_header">세션 목록</string>
     <string name="settings_sessions_group_by">그룹화 기준</string>
     <string name="settings_sessions_open_sessions">열린 세션</string>

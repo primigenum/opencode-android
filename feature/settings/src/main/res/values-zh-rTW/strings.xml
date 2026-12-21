@@ -79,6 +79,10 @@
     <string name="settings_sessions_new_sessions_header">新增工作階段</string>
     <string name="settings_sessions_server_default">伺服器預設</string>
     <string name="settings_sessions_default_agent">預設代理程式</string>
+    <string name="settings_sessions_start_in">起始位置</string>
+    <string name="settings_sessions_start_in_default_directory_footer">新工作階段會在 %1$s 開始，也就是伺服器的啟動位置。</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">新工作階段會在啟動伺服器的資料夾中開始。</string>
+    <string name="settings_sessions_start_in_recent_project_footer">新工作階段會在你最近使用的專案中開始。</string>
     <string name="settings_sessions_list_header">工作階段清單</string>
     <string name="settings_sessions_group_by">分組依據</string>
     <string name="settings_sessions_open_sessions">已開啟的工作階段</string>

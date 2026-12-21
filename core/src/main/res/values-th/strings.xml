@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">ไม่มี</string>
     <string name="core_session_list_grouping_date_title">วันที่</string>
     <string name="core_session_list_grouping_project_title">โปรเจกต์</string>
+    <string name="core_new_session_start_default_directory_title">ไดเรกทอรีเริ่มต้น</string>
+    <string name="core_new_session_start_recent_project_title">โปรเจกต์ล่าสุด</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">การเลือกเอเจนต์</string>
     <string name="core_experiment_hide_models_title">ซ่อนโมเดลที่ไม่ใช้</string>

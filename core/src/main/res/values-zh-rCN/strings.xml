@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">无</string>
     <string name="core_session_list_grouping_date_title">日期</string>
     <string name="core_session_list_grouping_project_title">项目</string>
+    <string name="core_new_session_start_default_directory_title">默认目录</string>
+    <string name="core_new_session_start_recent_project_title">最近项目</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">智能体选择</string>
     <string name="core_experiment_hide_models_title">隐藏未使用的模型</string>

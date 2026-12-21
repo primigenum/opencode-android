@@ -220,6 +220,7 @@ object TestIsolationGuard {
         sharedProbe("Shared.voiceModeEnabled", SharedKeys.voiceModeEnabled, "false"),
         sharedProbe("Shared.raiseToTalk", SharedKeys.raiseToTalk, "false"),
         sharedProbe("Shared.defaultAgentID", SharedKeys.defaultAgentID, ""),
+        sharedProbe("Shared.newSessionStart", SharedKeys.newSessionStart, "DefaultDirectory"),
     )
 }
 
