@@ -6,6 +6,7 @@ import ai.opencode.core.store.collectState
 import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.ProviderIcon
@@ -14,16 +15,24 @@ import ai.opencode.feature.settings.serverdetails.methodTitle
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeAccount
 import ai.opencode.server.model.OpenCodeIntegration
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -36,10 +45,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.widthIn
 
 private typealias ConnectionsStore = StoreOf<ConnectionsFeature.State?, ConnectionsFeature.Action>
 
@@ -168,15 +184,15 @@ fun AddProviderSettingsView(store: SettingsStore) {
         if (query.isBlank()) {
             val connected = state.connectedIntegrations
             if (connected.isNotEmpty()) {
-                settingsSection(key = "connected", header = connectedHeader) { ProviderRows(connected, pick) }
+                providerSection("connected", connectedHeader, connected, pick)
             }
             val popular = state.popularIntegrations
             if (popular.isNotEmpty()) {
-                settingsSection(key = "popular", header = popularHeader) { ProviderRows(popular, pick) }
+                providerSection("popular", popularHeader, popular, pick)
             }
             val others = state.otherIntegrations
             if (others.isNotEmpty()) {
-                settingsSection(key = "all", header = allHeader) { ProviderRows(others, pick) }
+                providerSection("all", allHeader, others, pick)
             }
             return@SettingsPageScaffold
         }
@@ -186,7 +202,7 @@ fun AddProviderSettingsView(store: SettingsStore) {
                 OpenCodeContentUnavailable(SFSymbol.Magnifyingglass, stringResource(R.string.settings_connections_no_results), Modifier.fillMaxWidth().padding(top = 48.dp))
             }
         } else {
-            settingsSection(key = "results") { ProviderRows(results, pick) }
+            providerSection("results", null, results, pick)
         }
     }
     stateOrNull?.let { ConnectProviderSheet(it, send) }
@@ -224,30 +240,87 @@ private fun ConnectedProviderRow(integration: OpenCodeIntegration, onClick: () -
     }
 }
 
+/**
+ * A section whose rows are list items of their own, so a long list only builds the rows on screen.
+ * Each row draws its own slice of the section card.
+ */
+private fun LazyListScope.providerSection(
+    key: String,
+    header: String?,
+    integrations: List<OpenCodeIntegration>,
+    pick: (OpenCodeIntegration) -> Unit,
+) {
+    if (header != null) {
+        item(key = "$key-header", contentType = "provider-header") {
+            Text(
+                header,
+                style = SettingsText.header,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 16.dp, bottom = 8.dp).semantics { heading() },
+            )
+        }
+    }
+    itemsIndexed(integrations, key = { _, integration -> "$key-${integration.id}" }, contentType = { _, _ -> "provider-row" }) { index, integration ->
+        val isFirst = index == 0
+        val isLast = index == integrations.lastIndex
+        Column(
+            Modifier
+                .padding(start = 16.dp, end = 16.dp, top = if (isFirst && header == null) 8.dp else 0.dp, bottom = if (isLast) 8.dp else 0.dp)
+                .cardSlice(isFirst, isLast),
+        ) {
+            if (!isFirst) SettingsDivider(inset = true)
+            ProviderRow(integration, pick)
+        }
+    }
+}
+
+/** One row's slice of a section card: the card's fill and border, with the card's corners only on its first and last rows. */
 @Composable
-private fun ProviderRows(integrations: List<OpenCodeIntegration>, pick: (OpenCodeIntegration) -> Unit) {
-    integrations.forEachIndexed { index, integration ->
-        if (index > 0) SettingsDivider(inset = true)
-        SettingsRowFrame(onClick = { pick(integration) }) {
-            ProviderMark(integration)
-            SettingsRowText(integration.name, null, Modifier.weight(1f))
-            val active = integration.accounts.firstOrNull()
-            when {
-                active != null -> {
-                    if (active.label.isNotEmpty() && !active.label.equals(integration.name, ignoreCase = true)) {
-                        SettingsBadge(active.label, Modifier.widthIn(max = 120.dp))
-                    }
-                    OpenCodeIcon(
-                        SFSymbol.CheckmarkCircleFill,
-                        contentDescription = stringResource(R.string.settings_connections_status_connected),
-                        size = 20.dp,
-                        tint = SettingsTint.Green.color(),
-                    )
+private fun Modifier.cardSlice(isFirst: Boolean, isLast: Boolean): Modifier {
+    val fill = OpenCodeTheme.colors.groupedCard
+    val border = OpenCodeTheme.colors.border
+    val top = if (isFirst) OpenCodeRadius.card else 0.dp
+    val bottom = if (isLast) OpenCodeRadius.card else 0.dp
+    return clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
+        .background(fill)
+        .drawWithContent {
+            drawContent()
+            // The whole card's outline, drawn past the edges this row shares with its neighbours, where the clip cuts it off.
+            val stroke = 1.dp.toPx()
+            val radius = OpenCodeRadius.card.toPx()
+            val above = if (isFirst) 0f else radius * 2
+            val below = if (isLast) 0f else radius * 2
+            drawRoundRect(
+                color = border,
+                topLeft = Offset(stroke / 2, stroke / 2 - above),
+                size = Size(size.width - stroke, size.height - stroke + above + below),
+                cornerRadius = CornerRadius(radius),
+                style = Stroke(stroke),
+            )
+        }
+}
+
+@Composable
+private fun ProviderRow(integration: OpenCodeIntegration, pick: (OpenCodeIntegration) -> Unit) {
+    SettingsRowFrame(onClick = { pick(integration) }) {
+        ProviderMark(integration)
+        SettingsRowText(integration.name, null, Modifier.weight(1f))
+        val active = integration.accounts.firstOrNull()
+        when {
+            active != null -> {
+                if (active.label.isNotEmpty() && !active.label.equals(integration.name, ignoreCase = true)) {
+                    SettingsBadge(active.label, Modifier.widthIn(max = 120.dp))
                 }
-                else -> {
-                    if (integration.id == "opencode") SettingsBadge(stringResource(R.string.settings_connections_recommended))
-                    OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
-                }
+                OpenCodeIcon(
+                    SFSymbol.CheckmarkCircleFill,
+                    contentDescription = stringResource(R.string.settings_connections_status_connected),
+                    size = 20.dp,
+                    tint = SettingsTint.Green.color(),
+                )
+            }
+            else -> {
+                if (integration.id == "opencode") SettingsBadge(stringResource(R.string.settings_connections_recommended))
+                OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
             }
         }
     }
