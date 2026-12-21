@@ -42,6 +42,8 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeFileMention
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeProject
@@ -317,18 +319,22 @@ internal fun SessionFeature.sendComposer(
     // Both delivery modes are admitted to the inbox. Steering promotes at the next step; an explicit
     // queue waits until the response completes.
     val typed = next.draft.trim()
-    val rawDraft = next.draft
+    val typedHead = typed.takeWhile { !it.isWhitespace() }
+    val isSideQuestion = typedHead == "/$sideQuestionCommand"
+    val rawDraft = if (isSideQuestion) typed.drop(typedHead.length).trimStart() else next.draft
+    val content = rawDraft.trim()
     // A shared location rides at the top of the text, where the agent reads it and the transcript
     // turns it into a card.
-    val text = next.pendingLocation?.prompt(typed) ?: typed
+    val text = next.pendingLocation?.prompt(content) ?: content
     val attachments = next.pendingAttachments
     val files = next.pendingFiles
     val quotes = next.pendingQuotes
     val sentChips = next.autocomplete.chips
     // A typed command resolves like one picked from the list.
     var resolvedChips = sentChips
-    val typedHead = typed.takeWhile { !it.isWhitespace() }
-    if (typedHead.startsWith("/")) {
+    if (isSideQuestion) {
+        resolvedChips = sentChips.filterNot { it.item.payload is AutocompleteItem.Payload.Command }
+    } else if (typedHead.startsWith("/")) {
         for (command in next.autocomplete.commands.withSideQuestion()) {
             val item = AutocompleteItem.command(command)
             if (item.draftToken == typedHead) {
@@ -337,21 +343,28 @@ internal fun SessionFeature.sendComposer(
             }
         }
     }
+    val promptText = if (isSideQuestion) sideQuestionInstructions + "\n\n" + text else text
     val autocompleteResolution = if (resolvedChips.isNotEmpty()) {
-        ComposerAutocompleteDraftResolution.resolve(draft = rawDraft, sentPromptText = text, chips = resolvedChips)
+        ComposerAutocompleteDraftResolution.resolve(draft = rawDraft, sentPromptText = promptText, chips = resolvedChips)
     } else {
         null
     }
     val command = (autocompleteResolution as? ComposerAutocompleteDraftResolution.Command)?.execution
-    val sideQuestion = command?.takeIf { it.name == sideQuestionCommand }?.argumentsText?.trim()
-    if (!next.hasPromptContent) return Reduced(forgetSharedSend(next))
+    if (isSideQuestion) {
+        if (text.isEmpty() && attachments.isEmpty() && files.isEmpty() && quotes.isEmpty()) {
+            haptics.play(Haptic.error)
+            return Reduced(forgetSharedSend(next))
+        }
+    } else if (!next.hasPromptContent) {
+        return Reduced(forgetSharedSend(next))
+    }
     if (next.session == null && next.draftProject == null) return Reduced(forgetSharedSend(next).openProjectPicker())
     if (command?.name == compactCommand && next.session == null) {
         haptics.play(Haptic.error)
         return Reduced(next)
     }
     val sideQuestionSession = next.session?.id
-    if (sideQuestion != null && (sideQuestion.isEmpty() || sideQuestionSession == null)) {
+    if (isSideQuestion && sideQuestionSession == null) {
         haptics.play(Haptic.error)
         return Reduced(next)
     }
@@ -384,7 +397,6 @@ internal fun SessionFeature.sendComposer(
     }
     val savedDraft = next.draftState
     val dictated = next.draftFromDictation
-    if (sideQuestion != null && sideQuestionSession != null) return askSideQuestion(next, sideQuestionSession, sideQuestion, stopDictating)
     next = next.copy(autocomplete = next.autocomplete.clearForSend()).withDraftState(DraftState())
     if (command?.name == compactCommand) {
         val compact = Action.SessionMenu(SessionSheetFeature.Action.CompactTapped)
@@ -430,16 +442,31 @@ internal fun SessionFeature.sendComposer(
             ),
         )
     }
-    val messageID = next.sharedMessageID ?: serverID.messageID()
-    next = next.copy(sharedMessageID = null)
     var mentions: OpenCodeAutocompleteMentions? = null
-    var sentText = text
+    var sentText = promptText
     if (autocompleteResolution is ComposerAutocompleteDraftResolution.Prompt) {
         val augmentation = autocompleteResolution.augmentation
         if (!augmentation.mentions.isEmpty) mentions = augmentation.mentions
         // Session chips go as `@session:<id>`, as desktop sends them.
         augmentation.text?.let { sentText = it }
     }
+    if (isSideQuestion && sideQuestionSession != null) {
+        // A one-shot answer can't call a tool to open uploaded paths. Send them as file inputs.
+        val uploaded = files.mapNotNull { it.reference }.map {
+            OpenCodeFileMention(ComposerAutocompleteDraftResolution.fileURI(it.path), it.name)
+        }
+        val context = mentions ?: OpenCodeAutocompleteMentions()
+        val prompt = OpenCodeGeneration(
+            text = sentText,
+            attachments = attachments,
+            mentions = context.copy(files = uploaded + context.files),
+            quotes = quotes.map { it.quote },
+        )
+        val title = content.ifEmpty { attachments.firstOrNull()?.name ?: files.firstOrNull()?.name ?: typedHead }
+        return askSideQuestion(forgetSharedSend(next), sideQuestionSession, title, prompt, stopDictating)
+    }
+    val messageID = next.sharedMessageID ?: serverID.messageID()
+    next = next.copy(sharedMessageID = null)
     // Their titles are known: the sent bubble's chips show them at once.
     for (chip in sentChips) {
         val session = (chip.item.payload as? AutocompleteItem.Payload.Session)?.session ?: continue

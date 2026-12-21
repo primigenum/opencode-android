@@ -7,6 +7,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
 import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodePendingRequests
@@ -15,6 +16,7 @@ import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeSkillMention
 import ai.opencode.server.model.PromptContext
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.retry.RequestIdempotency
@@ -262,20 +264,30 @@ internal suspend fun requestGoal(server: OpenCodeServer, directory: String, sess
         server = server,
     ).output?.goal()
 
-@Serializable private data class GenerateBody(val prompt: String)
+@Serializable
+private data class GenerateBody(
+    val prompt: String,
+    val files: List<PromptBody.File>? = null,
+    val skills: List<OpenCodeSkillMention>? = null,
+)
 
 @Serializable private data class GeneratePayload(val text: String)
 
 /** The model answers in one reply, so this waits as long as a long answer takes. Sent once: a retry is another model call. */
-internal suspend fun requestGenerate(server: OpenCodeServer, sessionID: String, prompt: String): String =
-    request<DataPayload<GeneratePayload>>(
+internal suspend fun requestGenerate(server: OpenCodeServer, sessionID: String, prompt: OpenCodeGeneration): String {
+    val input = promptBody(
+        messageID = null, text = prompt.text, attachments = prompt.attachments, files = emptyList(),
+        delivery = null, mentions = prompt.mentions, quotes = prompt.quotes,
+    )
+    return request<DataPayload<GeneratePayload>>(
         "/api/session/$sessionID/generate",
         method = "POST",
-        body = encodedBody(GenerateBody(prompt)),
+        body = encodedBody(GenerateBody(input.text, input.files, input.skills)),
         timeout = 120.seconds,
         retry = RetryPolicy.once,
         server = server,
     ).data.text
+}
 
 // Shells.
 

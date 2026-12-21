@@ -18,8 +18,10 @@ import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testServer
 import ai.opencode.feature.session.agentactivity.SideQuestionMark
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeJob
@@ -1043,9 +1045,11 @@ class BackgroundWorkTests {
 
     @Test fun aSideQuestionThatFailsCanBeAskedAgain() = sessionTest { h ->
         val asked = SideQuestion(id = "q", question = "Why?", askedAt = 0.seconds)
-        val failed = asked.copy(isFailed = true, failure = "Down", isUnread = true)
-        val store = h.store(h.state().copy(sideQuestions = listOf(asked))) {
-            this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, _ -> "The port." })
+        val prompt = OpenCodeGeneration("Why?", listOf(OpenCodeOutgoingAttachment(data = byteArrayOf(1), mime = "image/png")))
+        val pending = asked.copy(prompt = prompt)
+        val failed = pending.copy(isFailed = true, failure = "Down", isUnread = true)
+        val store = h.store(h.state().copy(sideQuestions = listOf(pending))) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, retry -> assertEquals(prompt, retry); "The port." })
         }
         store.send(Action.SideQuestionFinished("q", answer = null, failure = "Down")) { it.copy(sideQuestions = listOf(failed)) }
         assertEquals(SideQuestionMark.Shape.failed, store.state.sideQuestions.summary?.look?.shape)

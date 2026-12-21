@@ -457,6 +457,14 @@ data class OpenCodeAutocompleteMentions(
     val isEmpty: Boolean get() = files.isEmpty() && agents.isEmpty() && skills.isEmpty()
 }
 
+/** A one-shot question, kept for retry until it has an answer. */
+data class OpenCodeGeneration(
+    val text: String,
+    val attachments: List<OpenCodeOutgoingAttachment> = emptyList(),
+    val mentions: OpenCodeAutocompleteMentions = OpenCodeAutocompleteMentions(),
+    val quotes: List<OpenCodeQuote> = emptyList(),
+)
+
 /** Per-send context the prompt body folds in without changing every client signature. */
 object PromptContext {
     val page = TaskLocal<OpenCodePageContext?> { null }

@@ -101,6 +101,7 @@ import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
@@ -218,8 +219,8 @@ data class OpenCodeClient(
     val cancelJob: suspend (server: OpenCodeServer, jobID: String) -> Unit,
     /** The session's goal, or null without one (`POST /api/rpc/opencode.goal/get`). Location-scoped: pass the session's directory. */
     val goal: suspend (server: OpenCodeServer, directory: String, sessionID: String) -> OpenCodeGoal?,
-    /** A model's answer to [prompt] from what the session holds, which it leaves as it was (`POST /api/session/:id/generate`). */
-    val generate: suspend (server: OpenCodeServer, sessionID: String, prompt: String) -> String,
+    /** A model's answer to [prompt] from what the session holds, which it leaves as it was. */
+    val generate: suspend (server: OpenCodeServer, sessionID: String, prompt: OpenCodeGeneration) -> String,
     /** One shell's status, including exited ones the server still retains. */
     val shell: suspend (server: OpenCodeServer, directory: String, shellID: String) -> OpenCodeShell,
     val shellOutput: suspend (server: OpenCodeServer, directory: String, shellID: String, cursor: Int, limit: Int) -> OpenCodeShellOutputPage,

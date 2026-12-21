@@ -620,7 +620,7 @@ sealed interface ComposerAutocompleteDraftResolution {
         private val windowsDrivePath = Regex("^[A-Za-z]:[\\\\/]")
 
         /** `file://` and the percent-encoded absolute path; a Windows drive path becomes `file:///C:/…`. */
-        internal fun fileURI(path: String): String {
+        fun fileURI(path: String): String {
             val absolute = when {
                 windowsDrivePath.containsMatchIn(path) -> "/" + path.replace('\\', '/')
                 path.startsWith("/") -> path

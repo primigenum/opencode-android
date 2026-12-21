@@ -9,6 +9,8 @@ import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.AutocompleteTrigger
 import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompleteState
+import ai.opencode.feature.composer.ComposerFileAttachment
+import ai.opencode.feature.composer.ComposerQuote
 import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.feature.composer.SharedLocation
 import ai.opencode.feature.session.ComposerAutocompleteTestSupport.chip
@@ -30,6 +32,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeFileMention
 import ai.opencode.server.model.OpenCodeFileReference
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeMention
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
@@ -355,7 +358,7 @@ class ComposerAutocompleteTests {
     }
 
     @Test fun sendingBtwAsksASideQuestionInsteadOfSendingAMessage() = sessionTest { h ->
-        val prompts = LockIsolated(listOf<String>())
+        val prompts = LockIsolated(listOf<OpenCodeGeneration>())
         val read = SideQuestion(id = "read", question = "One", askedAt = 0.seconds, answer = "First")
         val kept = listOf(read.copy(id = "unread", isUnread = true), read, read.copy(id = "newer"))
         val attachment = OpenCodeOutgoingAttachment(id = "00000000-0000-0000-0000-000000000604", data = byteArrayOf(1), mime = "image/png", name = "shot.png")
@@ -367,7 +370,7 @@ class ComposerAutocompleteTests {
             },
         )
 
-        store.send(Action.SendTapped) { it.withDraft("") }
+        store.send(Action.SendTapped) { it.withDraft("").withPendingAttachments(emptyList()) }
         store.receive({ it is Action.SideQuestionFinished }, "sideQuestionFinished")
 
         // The oldest one already read made room.
@@ -375,10 +378,38 @@ class ComposerAutocompleteTests {
         val asked = store.state.sideQuestions.last()
         assertEquals("why did it fail?" to "A flaky port.", asked.question to asked.answer)
         assertTrue(asked.isUnread)
-        assertTrue(prompts.value.single().endsWith("\n\nwhy did it fail?"))
+        assertEquals(listOf(attachment), prompts.value.single().attachments)
+        assertEquals(null, asked.prompt)
+        assertTrue(prompts.value.single().text.endsWith("\n\nwhy did it fail?"))
         assertEquals(listOf("msg_existing"), store.state.items.map { it.id })
-        // What was attached waits for a message.
-        assertEquals(listOf(attachment), store.state.pendingAttachments)
+        assertTrue(store.state.pendingAttachments.isEmpty())
+    }
+
+    @Test fun btwSendsUploadsQuotesAndMentionsTogether() = sessionTest { h ->
+        val upload = ComposerFileAttachment(OpenCodeFileReference("my log.txt", "text/plain", "/tmp/my log.txt"))
+        val quote = ComposerQuote(id = UUID(0, 0).toString(), text = "Staged note")
+        val file = chip(502, AutocompleteItem.file(sampleFiles[0]))
+        val captured = LockIsolated<OpenCodeGeneration?>(null)
+        val store = h.makeStore(
+            exhaustive = false,
+            configureState = {
+                it.withDraft(" /btw   Compare @SessionView.swift ").withPendingFiles(listOf(upload))
+                    .withPendingQuotes(listOf(quote)).ac { a -> a.copy(chips = listOf(file)) }
+            },
+            configureDependencies = {
+                this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, prompt -> captured.setValue(prompt); "Done." })
+            },
+        )
+
+        store.send(Action.SendTapped)
+        store.receive({ it is Action.SideQuestionFinished }, "sideQuestionFinished")
+
+        val prompt = requireNotNull(captured.value)
+        assertEquals("file:///tmp/my%20log.txt", prompt.mentions.files.first().uri)
+        val span = requireNotNull(prompt.mentions.files.last().mention)
+        assertEquals("@SessionView.swift", prompt.text.substring(span.start, span.end))
+        assertEquals(listOf(quote.quote), prompt.quotes)
+        assertTrue(store.state.pendingFiles.isEmpty() && store.state.pendingQuotes.isEmpty())
     }
 
     @Test fun sendingBtwWithoutAQuestionKeepsTheDraft() = sessionTest { h ->

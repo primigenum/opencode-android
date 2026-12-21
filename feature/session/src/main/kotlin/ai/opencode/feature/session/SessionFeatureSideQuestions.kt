@@ -11,6 +11,7 @@ import ai.opencode.feature.session.SessionFeature.CancelID
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.agentactivity.SideQuestionMark
 import ai.opencode.feature.session.sheet.clientError
+import ai.opencode.server.model.OpenCodeGeneration
 import kotlin.time.Duration
 
 // `/btw`: a question the model answers once from what the session holds, without adding to it. The
@@ -29,6 +30,8 @@ data class SideQuestion(
     val failure: String? = null,
     /** Its answer or failure hasn't been shown yet. */
     val isUnread: Boolean = false,
+    /** Retain attachments for retry only until the question is answered. */
+    val prompt: OpenCodeGeneration? = null,
 ) {
     val isAnswering: Boolean get() = answer == null && !isFailed
 
@@ -65,13 +68,18 @@ val List<SideQuestion>.summary: SideQuestionSummary?
 internal const val sideQuestionLimit = 3
 
 /** Goes ahead of the question. */
-private const val sideQuestionInstructions =
+internal const val sideQuestionInstructions =
     "The user is asking a quick side question about the conversation so far. Answer directly and concisely in markdown " +
-        "from what you already know. Do not call any tools and do not take any actions."
+        "using the conversation and any attachments. Do not call any tools and do not take any actions."
 
-/** Sends `/btw`'s [question] to [sessionID]. Only the text leaves the composer: what is attached waits for a message. */
-internal fun SessionFeature.askSideQuestion(state: State, sessionID: String, question: String, alongside: Effect<Action>): Reduced<State, Action> {
-    val added = SideQuestion(id = uuid.next().toString(), question = question, askedAt = clock.now())
+internal fun SessionFeature.askSideQuestion(
+    state: State,
+    sessionID: String,
+    question: String,
+    prompt: OpenCodeGeneration,
+    alongside: Effect<Action>,
+): Reduced<State, Action> {
+    val added = SideQuestion(id = uuid.next().toString(), question = question, askedAt = clock.now(), prompt = prompt)
     var questions = state.sideQuestions + added
     var forget: Effect<Action> = Effect.none()
     if (questions.size > sideQuestionLimit) {
@@ -80,14 +88,14 @@ internal fun SessionFeature.askSideQuestion(state: State, sessionID: String, que
         questions = questions - dropped
         forget = Effect.cancel(CancelID.SideQuestion(dropped.id))
     }
-    val next = state.copy(autocomplete = state.autocomplete.clearForSend(), sideQuestions = questions).withDraft("")
+    val next = state.copy(sideQuestions = questions)
     return Reduced(next, Effect.merge(alongside, forget, answerSideQuestion(next, sessionID, added)))
 }
 
 private fun SessionFeature.answerSideQuestion(state: State, sessionID: String, question: SideQuestion): Effect<Action> {
     val server = state.server
     val client = openCodeClient
-    val prompt = sideQuestionInstructions + "\n\n" + question.question
+    val prompt = requireNotNull(question.prompt)
     return Effect.run<Action> { send ->
         var answer: String? = null
         val error = clientError { answer = client.generate(server, sessionID, prompt) }
@@ -109,7 +117,7 @@ internal fun SessionFeature.reduceSideQuestions(state: State, action: Action): R
         } else {
             val answer = action.answer?.trim().orEmpty()
             val settled = if (action.failure == null && answer.isNotEmpty()) {
-                question.copy(answer = answer, failure = null, seconds = (clock.now() - question.askedAt).inWholeSeconds, isUnread = true)
+                question.copy(answer = answer, prompt = null, failure = null, seconds = (clock.now() - question.askedAt).inWholeSeconds, isUnread = true)
             } else {
                 haptics.play(Haptic.error)
                 question.copy(isFailed = true, failure = action.failure ?: localized(R.string.session_btw_empty), isUnread = true)
