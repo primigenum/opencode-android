@@ -18,8 +18,10 @@ import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testServer
 import ai.opencode.feature.session.agentactivity.SideQuestionMark
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeJob
@@ -47,6 +49,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -748,6 +751,24 @@ class BackgroundWorkTests {
         assertEquals(output, store.state.output)
     }
 
+    @Test fun aLongLineIsLaidOutInRows() {
+        val rows = OutputLines()
+        val size = OutputLines.rowCharacters
+        val long = "a".repeat(size * 2 + 10)
+        val first = rows.update("$ cmd\n$long", startCursor = 100)
+        assertEquals(listOf(100L, 106L, 106L + size, 106L + size * 2), first.map { it.offset })
+        assertEquals(long, first.drop(1).joinToString("") { it.text })
+        // More of the long line re-reads only its last row.
+        val grown = rows.update("$ cmd\n$long" + "aaa\nnext", startCursor = 100)
+        for (i in 0..2) assertSame(first[i], grown[i])
+        assertEquals(OutputLine(106L + size * 2, "a".repeat(13)), grown[3])
+        assertEquals(OutputLine(106L + size * 2 + 14, "next"), grown[4])
+        // A row never ends between the two halves of an emoji.
+        val emoji = OutputLines().update("a" + "\uD83D\uDE00".repeat(size), startCursor = 0)
+        assertTrue(emoji.all { it.text.length <= size && !Character.isHighSurrogate(it.text.last()) })
+        assertEquals(1L + 4 * (emoji[0].text.length - 1) / 2, emoji[1].offset)
+    }
+
     @Test fun loadEarlierPrependsTheBytesBeforeTheWindow() = sessionTest { h ->
         val capture = Capture()
         capture.append("e".repeat(300_000))
@@ -1043,9 +1064,11 @@ class BackgroundWorkTests {
 
     @Test fun aSideQuestionThatFailsCanBeAskedAgain() = sessionTest { h ->
         val asked = SideQuestion(id = "q", question = "Why?", askedAt = 0.seconds)
-        val failed = asked.copy(isFailed = true, failure = "Down", isUnread = true)
-        val store = h.store(h.state().copy(sideQuestions = listOf(asked))) {
-            this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, _ -> "The port." })
+        val prompt = OpenCodeGeneration("Why?", listOf(OpenCodeOutgoingAttachment(data = byteArrayOf(1), mime = "image/png")))
+        val pending = asked.copy(prompt = prompt)
+        val failed = pending.copy(isFailed = true, failure = "Down", isUnread = true)
+        val store = h.store(h.state().copy(sideQuestions = listOf(pending))) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, retry -> assertEquals(prompt, retry); "The port." })
         }
         store.send(Action.SideQuestionFinished("q", answer = null, failure = "Down")) { it.copy(sideQuestions = listOf(failed)) }
         assertEquals(SideQuestionMark.Shape.failed, store.state.sideQuestions.summary?.look?.shape)

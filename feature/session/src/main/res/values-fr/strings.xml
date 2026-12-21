@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Ouvrir la photo en plein écran</string>
     <string name="session_attachment_image_description">Image jointe %1$d</string>
     <string name="session_attachment_video_description">Vidéo jointe %1$d</string>
+    <string name="session_attachment_video_file_description">Vidéo jointe %1$s</string>
+    <string name="session_attachment_open_video_label">Lire la vidéo en plein écran</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Votre propre réponse</string>
     <string name="session_answer_own_type_label">Tapez ou dictez votre propre réponse</string>
@@ -141,6 +143,7 @@
     <string name="session_message_placeholder">Message</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Revenir à la session principale</string>
+    <string name="session_subagent_main_session">Session principale</string>
     <string name="session_header_open_from_catch_up_label">Ouvrir la session et quitter « Faire le point »</string>
     <string name="session_header_show_details_label">Afficher les détails de la session</string>
     <string name="session_header_idle_description">Inactif</string>

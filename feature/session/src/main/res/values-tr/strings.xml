@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Fotoğrafı tam ekran aç</string>
     <string name="session_attachment_image_description">Görsel eki %1$d</string>
     <string name="session_attachment_video_description">Video eki %1$d</string>
+    <string name="session_attachment_video_file_description">Video eki: %1$s</string>
+    <string name="session_attachment_open_video_label">Videoyu tam ekran oynat</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Kendi yanıtınız</string>
     <string name="session_answer_own_type_label">Kendi yanıtınızı yazın veya söyleyin</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Mesaj</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Ana oturuma dön</string>
+    <string name="session_subagent_main_session">Ana oturum</string>
     <string name="session_header_open_from_catch_up_label">Oturumu aç ve gözden geçirmeyi kapat</string>
     <string name="session_header_show_details_label">Oturum ayrıntılarını göster</string>
     <string name="session_header_idle_description">Boşta</string>

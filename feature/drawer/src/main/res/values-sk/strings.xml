@@ -24,6 +24,12 @@
     <string name="drawer_new_session">Nová relácia</string>
     <string name="drawer_start_voice_call_description">Začať hlasový hovor</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Relácie</string>
+    <string name="drawer_shortcut_search">Hľadať relácie</string>
+    <string name="drawer_shortcut_previous">Predchádzajúca relácia</string>
+    <string name="drawer_shortcut_next">Ďalšia relácia</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Archivované</string>
     <string name="drawer_archived_search_placeholder">Hľadať v archivovaných</string>

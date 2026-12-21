@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">Yoxdur</string>
     <string name="core_session_list_grouping_date_title">Tarix</string>
     <string name="core_session_list_grouping_project_title">Layihə</string>
+    <string name="core_new_session_start_default_directory_title">Standart qovluq</string>
+    <string name="core_new_session_start_recent_project_title">Son layihə</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent seçimi</string>
     <string name="core_experiment_hide_models_title">İstifadə olunmayan modelləri gizlət</string>

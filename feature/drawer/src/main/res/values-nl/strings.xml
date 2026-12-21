@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Nieuwe sessie</string>
     <string name="drawer_start_voice_call_description">Spraakoproep starten</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sessies</string>
+    <string name="drawer_shortcut_search">Zoek sessies</string>
+    <string name="drawer_shortcut_previous">Vorige sessie</string>
+    <string name="drawer_shortcut_next">Volgende sessie</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Gearchiveerd</string>
     <string name="drawer_archived_search_placeholder">Zoek in archief</string>

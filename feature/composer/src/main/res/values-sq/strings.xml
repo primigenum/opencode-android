@@ -164,10 +164,12 @@
     <string name="composer_autocomplete_subagent">Nënagjenti</string>
     <string name="composer_autocomplete_command">Komanda</string>
     <string name="composer_autocomplete_btw">Bëj një pyetje anësore</string>
+    <string name="composer_autocomplete_connect">Lidh një ofrues</string>
     <string name="composer_autocomplete_no_matches">Nuk ka përputhje për “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Shkathtësi, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Nënagjenti, %1$s</string>
     <string name="composer_autocomplete_file_description">Skedari, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Dosja, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesioni, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komanda, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komanda, %1$s, %2$s</string>

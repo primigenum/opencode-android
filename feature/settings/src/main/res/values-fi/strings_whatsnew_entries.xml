@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Uudet pariliitosnäkymät</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Uuden puhelimen käyttöönotto alkaa nyt näkymästä Muodosta laitepari tietokoneesi kanssa: vaiheet työpöytäsovellukselle tai CLI:lle, minkä jälkeen voit skannata koodin, liittää linkin tai lisätä palvelimen käsin – sormeesi reagoivan kentän päällä.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Yhdistä palveluntarjoajia</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Kohdassa Asetukset › Yhteydet voit yhdistää mallien palveluntarjoajia OpenCode-palvelimellesi laitteeltasi (%1$s), ja /connect viestikentässä avaa näkymän.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Etsi ja lisää palveluntarjoaja luettelosta vaihe kerrallaan.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Kirjaudu selaimessa, tallenna API-avain tai käytä kirjautumista, joka on jo OpenCode-palvelimellasi.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Aloita komennolla /connect ja valitse jokin uusista malleista heti yhdistämisen jälkeen. Vaihda, nimeä uudelleen tai poista tilejä milloin tahansa.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Kirjoita /connect viestikenttään ja valitse palveluntarjoaja</string>
 </resources>

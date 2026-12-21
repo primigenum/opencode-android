@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Ny session</string>
     <string name="drawer_start_voice_call_description">Starta röstsamtal</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sessioner</string>
+    <string name="drawer_shortcut_search">Sök sessioner</string>
+    <string name="drawer_shortcut_previous">Föregående session</string>
+    <string name="drawer_shortcut_next">Nästa session</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arkiverade</string>
     <string name="drawer_archived_search_placeholder">Sök bland arkiverade</string>

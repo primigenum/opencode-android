@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Բացել լուսանկարն ամբողջ էկրանով</string>
     <string name="session_attachment_image_description">Կցված պատկեր %1$d</string>
     <string name="session_attachment_video_description">Կցված տեսանյութ %1$d</string>
+    <string name="session_attachment_video_file_description">Կցված տեսանյութ՝ %1$s</string>
+    <string name="session_attachment_open_video_label">Նվագարկել տեսանյութն ամբողջ էկրանով</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ձեր սեփական պատասխանը</string>
     <string name="session_answer_own_type_label">Գրեք կամ թելադրեք ձեր պատասխանը</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Հաղորդագրություն</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Վերադառնալ հիմնական նիստին</string>
+    <string name="session_subagent_main_session">Հիմնական նիստ</string>
     <string name="session_header_open_from_catch_up_label">Բացել նիստը և դուրս գալ նորի դիտումից</string>
     <string name="session_header_show_details_label">Ցույց տալ նիստի մանրամասները</string>
     <string name="session_header_idle_description">Պարապ է</string>

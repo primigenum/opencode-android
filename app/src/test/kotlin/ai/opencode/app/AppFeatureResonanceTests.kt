@@ -497,4 +497,204 @@ class AppFeatureResonanceTests {
         assertFalse(isServerAddress("not a link"))
         assertFalse(isServerAddress("ftp://studio.local"))
     }
+
+    @Test
+    fun addServerWithExistingServersOpensDismissibleResonanceAndPreservesHomeOnCancel() = runTest {
+        val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a", name = "Laptop")
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(laptop)
+            shared(ServerSharedKeys.savedServers).set(listOf(laptop))
+        }
+        val homeState = shared.run { HomeFeature.State(laptop, emptySnapshot).showingSettings() }
+        val initial = shared.appState().copy(
+            connection = AppFeature.State.Connection.Connected,
+            home = homeState,
+        ).load(laptop)
+        val store = resonanceStore(initial)
+        store.exhaustive = false
+
+        // First run has canDismiss = false; adding with saved servers has canDismiss = true.
+        store.send(AppFeature.Action.Home(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.AddServerRequested)))
+        store.send(resonance(ResonanceFeature.Action.Appeared))
+        assertTrue(store.state.showsResonance)
+        assertTrue(screen(store.state).canDismiss)
+        assertEquals(laptop, store.state.home?.server)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+
+        // Opening and cancelling Scan keeps Home and Connected intact.
+        store.send(resonance(ResonanceFeature.Action.ScanTapped))
+        store.receive(request(Request.Scan))
+        assertEquals(ResonanceScreen.Page.Scan, screen(store.state).page)
+        assertEquals(laptop, store.state.home?.server)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        store.send(resonance(ResonanceFeature.Action.CancelScanTapped))
+        store.receive(request(Request.CancelScan))
+        assertEquals(ResonanceScreen.Page.Onboarding, screen(store.state).page)
+
+        // Dismissing returns to existing Home, Settings and saved servers.
+        store.send(resonance(ResonanceFeature.Action.DismissTapped))
+        store.receive(request(Request.Dismiss))
+        assertFalse(store.state.showsResonance)
+        assertEquals(laptop, store.state.home?.server)
+        assertEquals(true, store.state.home?.isSettingsShown)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        assertEquals(listOf(laptop), shared.run { shared(ServerSharedKeys.savedServers).value })
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun addServerFailureAndCancelPreserveExistingServerAndConnection() = runTest {
+        val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a", name = "Laptop")
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(laptop)
+            shared(ServerSharedKeys.savedServers).set(listOf(laptop))
+        }
+        val initial = shared.appState().copy(
+            connection = AppFeature.State.Connection.Connected,
+            home = shared.run { HomeFeature.State(laptop, emptySnapshot) },
+        ).load(laptop)
+        val clock = TestClock()
+        val store = resonanceStore(
+            initial,
+            clock = clock,
+            openCode = client(redeem = { throw OpenCodeClientError("Expired") }),
+        )
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.Home(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.AddServerRequested)))
+        store.send(resonance(ResonanceFeature.Action.Appeared))
+        store.send(request(Request.Scanned(link)))
+        store.receiveCase<AppFeature.Action.PairingRedeemed>()
+        clock.advance(ResonanceTunables.failureMinimum.value.seconds)
+        store.receive(resonance(ResonanceFeature.Action.FailureBeatElapsed))
+        assertEquals(ResonanceScreen.Page.Failure, screen(store.state).page)
+        assertEquals("Home stays alive underneath on failure", laptop, store.state.home?.server)
+
+        // Back to onboarding then Dismiss restores Connected on the original server.
+        store.send(resonance(ResonanceFeature.Action.FailureCancelTapped))
+        store.receive(request(Request.BackToOnboarding))
+        assertEquals(ResonanceScreen.Page.Onboarding, screen(store.state).page)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        store.send(resonance(ResonanceFeature.Action.DismissTapped))
+        store.receive(request(Request.Dismiss))
+        assertFalse(store.state.showsResonance)
+        assertEquals(laptop, store.state.home?.server)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        assertEquals(listOf(laptop), shared.run { shared(ServerSharedKeys.savedServers).value })
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun addServerSuccessfulPairingLandsNewComputerAndDismissesResonance() = runTest {
+        val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a", name = "Laptop")
+        val studio = OpenCodeServer(url = "http://10.0.10.26:4196", username = "opencode", password = "new", name = "Studio")
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(laptop)
+            shared(ServerSharedKeys.savedServers).set(listOf(laptop))
+        }
+        val initial = shared.appState().copy(
+            connection = AppFeature.State.Connection.Connected,
+            home = shared.run { HomeFeature.State(laptop, emptySnapshot) },
+        ).load(laptop)
+        val clock = TestClock()
+        val store = resonanceStore(
+            initial,
+            clock = clock,
+            openCode = client(redeem = { studio }),
+        )
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.Home(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.AddServerRequested)))
+        store.send(resonance(ResonanceFeature.Action.Appeared))
+        assertTrue(store.state.showsResonance)
+        assertTrue(screen(store.state).canDismiss)
+
+        store.send(resonance(ResonanceFeature.Action.CodeFound(link)))
+        clock.advance(ResonanceTunables.lockHold.value.seconds)
+        store.receive(resonance(ResonanceFeature.Action.PairingBegan))
+        store.receive(resonance(ResonanceFeature.Action.HomeLanded(studio.friendlyName)))
+        assertEquals(studio.persistenceID, store.state.home?.server?.persistenceID)
+        assertTrue(store.state.showsResonance)
+
+        clock.advance(ResonanceTunables.pairingMinimum.value.seconds)
+        store.receive(resonance(ResonanceFeature.Action.PairingMinimumElapsed))
+        assertEquals(ResonanceScreen.Page.Connected, screen(store.state).page)
+        assertEquals("Studio", screen(store.state).computerName)
+
+        clock.advance(ResonanceTunables.connectedHold.value.seconds)
+        store.receive(resonance(ResonanceFeature.Action.LandingFinished))
+        assertFalse(store.state.showsResonance)
+        assertEquals(studio.persistenceID, store.state.home?.server?.persistenceID)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        val saved = shared.run { shared(ServerSharedKeys.savedServers).value }
+        assertTrue(saved.any { it.persistenceID == laptop.persistenceID })
+        assertTrue(saved.any { it.persistenceID == studio.persistenceID })
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun connectionViewAddServerFlowOpensDismissibleResonanceOverPicker() = runTest {
+        val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a", name = "Laptop")
+        shared.run { shared(ServerSharedKeys.savedServers).set(listOf(laptop)) }
+        val initial = shared.appState().copy(connection = AppFeature.State.Connection.Picking)
+        val store = resonanceStore(initial)
+        store.exhaustive = false
+
+        assertFalse(store.state.showsResonance)
+        store.send(AppFeature.Action.AddServerFlowTapped)
+        assertTrue(store.state.showsResonance)
+        assertTrue(screen(store.state).canDismiss)
+        store.send(resonance(ResonanceFeature.Action.DismissTapped))
+        store.receive(request(Request.Dismiss))
+        assertFalse(store.state.showsResonance)
+        assertEquals(listOf(laptop), shared.run { shared(ServerSharedKeys.savedServers).value })
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun cancelPairingAfterNewHomeArrivedDuringBeatRestoresPreviousHomeAndSettings() = runTest {
+        val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a", name = "Laptop")
+        val studio = OpenCodeServer(url = "http://10.0.10.26:4196", username = "opencode", password = "new", name = "Studio")
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(laptop)
+            shared(ServerSharedKeys.savedServers).set(listOf(laptop))
+        }
+        val initial = shared.appState().copy(
+            connection = AppFeature.State.Connection.Connected,
+            home = shared.run { HomeFeature.State(laptop, emptySnapshot).showingSettings() },
+        ).load(laptop)
+        val clock = TestClock()
+        val store = resonanceStore(
+            initial,
+            clock = clock,
+            openCode = client(redeem = { studio }),
+        )
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.Home(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.AddServerRequested)))
+        store.send(resonance(ResonanceFeature.Action.Appeared))
+        store.send(resonance(ResonanceFeature.Action.CodeFound(link)))
+        clock.advance(ResonanceTunables.lockHold.value.seconds)
+        store.receive(resonance(ResonanceFeature.Action.PairingBegan))
+        // The new server's Home loads before Pairing's minimum beat finishes.
+        store.receive(resonance(ResonanceFeature.Action.HomeLanded(studio.friendlyName)))
+        assertEquals(ResonanceScreen.Page.Pairing(ResonanceScreen.PairingStep.loadingSessions), screen(store.state).page)
+
+        // Cancel before Connected arrives: restores the prior server's Home, Settings and savedServer.
+        store.send(resonance(ResonanceFeature.Action.CancelPairingTapped))
+        store.receive(resonance(ResonanceFeature.Action.PairingEnded))
+        assertEquals(Landing.None, store.state.resonance.landing)
+        assertEquals(ResonanceScreen.Page.Onboarding, screen(store.state).page)
+        assertEquals(laptop, store.state.home?.server)
+        assertEquals(true, store.state.home?.isSettingsShown)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        assertEquals(laptop, shared.run { shared(ServerSharedKeys.savedServer).value })
+
+        store.send(resonance(ResonanceFeature.Action.DismissTapped))
+        assertFalse(store.state.showsResonance)
+        assertEquals(laptop, store.state.home?.server)
+        assertEquals(true, store.state.home?.isSettingsShown)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        effects.skipInFlightEffects()
+    }
 }

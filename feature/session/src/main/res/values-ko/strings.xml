@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">전체 화면으로 사진 열기</string>
     <string name="session_attachment_image_description">이미지 첨부 파일 %1$d</string>
     <string name="session_attachment_video_description">비디오 첨부 파일 %1$d</string>
+    <string name="session_attachment_video_file_description">비디오 첨부 파일 %1$s</string>
+    <string name="session_attachment_open_video_label">전체 화면으로 비디오 재생</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">직접 쓴 답변</string>
     <string name="session_answer_own_type_label">답변을 직접 입력하거나 말하기</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">메시지</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">메인 세션으로 돌아가기</string>
+    <string name="session_subagent_main_session">메인 세션</string>
     <string name="session_header_open_from_catch_up_label">세션을 열고 밀린 소식 나가기</string>
     <string name="session_header_show_details_label">세션 세부 정보 보기</string>
     <string name="session_header_idle_description">대기 중</string>

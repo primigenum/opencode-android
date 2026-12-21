@@ -139,6 +139,8 @@ data class AutocompleteItem(
         @Serializable @SerialName("empty") data class Empty(val query: String) : Payload
     }
 
+    val isFolder: Boolean get() = payload is Payload.File && payload.file.isFolder
+
     val isSelectable: Boolean get() = kind != Kind.Empty
 
     /** The text token placed in `draft` when this item is chosen as an inline chip. */
@@ -154,7 +156,11 @@ data class AutocompleteItem(
         get() = when (kind) {
             Kind.Skill -> localized(R.string.composer_autocomplete_skill_description, title)
             Kind.Agent -> localized(R.string.composer_autocomplete_subagent_description, title)
-            Kind.File -> localized(R.string.composer_autocomplete_file_description, title, label)
+            Kind.File -> if (isFolder) {
+                localized(R.string.composer_autocomplete_folder_description, title)
+            } else {
+                localized(R.string.composer_autocomplete_file_description, title, label)
+            }
             Kind.Session -> localized(R.string.composer_autocomplete_session_description, title, label)
             Kind.Command -> {
                 // A command without a description shows the word “Command” as its label; it isn't read twice.
@@ -183,7 +189,9 @@ data class AutocompleteItem(
         }
 
         fun file(file: OpenCodeAutocompleteFile) = AutocompleteItem(
-            id = "file:${file.relativePath}", kind = Kind.File, title = file.name, label = file.folder,
+            id = "file:${file.relativePath}", kind = Kind.File,
+            title = if (file.isFolder) file.relativePath else file.name,
+            label = if (file.isFolder) "" else file.folder,
             searchText = file.relativePath, payload = Payload.File(file),
         )
 
@@ -211,9 +219,23 @@ data class AutocompleteItem(
 /** `/btw`: the app answers it itself, so the server doesn't list it. */
 const val sideQuestionCommand = "btw"
 
-/** The app's own `/btw`, then the server's commands. */
-fun List<OpenCodeAutocompleteCommand>.withSideQuestion(): List<OpenCodeAutocompleteCommand> =
-    listOf(OpenCodeAutocompleteCommand(sideQuestionCommand, localized(R.string.composer_autocomplete_btw))) + filter { it.name != sideQuestionCommand }
+/** `/connect`: the app opens Settings › Connections itself, so it is never sent. */
+const val connectCommand = "connect"
+
+/** `/compact` uses the session's Compact action. */
+const val compactCommand = "compact"
+
+/** The app's own `/btw`, `/connect` and `/compact`, then the server's commands. */
+fun List<OpenCodeAutocompleteCommand>.withAppCommands(): List<OpenCodeAutocompleteCommand> =
+    listOf(
+        OpenCodeAutocompleteCommand(sideQuestionCommand, localized(R.string.composer_autocomplete_btw)),
+        OpenCodeAutocompleteCommand(connectCommand, localized(R.string.composer_autocomplete_connect)),
+        firstOrNull { it.name == compactCommand } ?: OpenCodeAutocompleteCommand(compactCommand),
+    ) + filter { it.name != sideQuestionCommand && !it.name.equals(connectCommand, ignoreCase = true) && it.name != compactCommand }
+
+/** Whether [text] starts with `/connect`: alone, or followed by whitespace. */
+fun isConnectText(text: String): Boolean =
+    text.trim().takeWhile { !it.isWhitespace() }.equals("/$connectCommand", ignoreCase = true)
 
 /** An inline chip chosen from Composer Autocomplete. */
 @Serializable
@@ -290,7 +312,6 @@ data class AutocompleteTrigger(
                 if (body.none { it.isWhitespace() || it == '/' }) {
                     return AutocompleteTrigger(Mode.Command, body, "slash:0", 0, limit)
                 }
-                return null
             }
 
             // 2. `@` at a word start with no whitespace or second `@` after it. An open mention
@@ -468,7 +489,7 @@ object AutocompleteFuzzy {
     ): List<AutocompleteItem> {
         val pool: List<AutocompleteItem> = when (mode) {
             // Still loading: the list opens once, with every command.
-            AutocompleteTrigger.Mode.Command -> (if (commands.isEmpty()) commands else commands.withSideQuestion()).map(AutocompleteItem::command)
+            AutocompleteTrigger.Mode.Command -> (if (commands.isEmpty()) commands else commands.withAppCommands()).map(AutocompleteItem::command)
             AutocompleteTrigger.Mode.Mention ->
                 skills.map(AutocompleteItem::skill) +
                     agents.filter { !it.hidden && it.mode != "primary" }.map(AutocompleteItem::agent) +
@@ -614,7 +635,7 @@ sealed interface ComposerAutocompleteDraftResolution {
         private val windowsDrivePath = Regex("^[A-Za-z]:[\\\\/]")
 
         /** `file://` and the percent-encoded absolute path; a Windows drive path becomes `file:///C:/…`. */
-        internal fun fileURI(path: String): String {
+        fun fileURI(path: String): String {
             val absolute = when {
                 windowsDrivePath.containsMatchIn(path) -> "/" + path.replace('\\', '/')
                 path.startsWith("/") -> path

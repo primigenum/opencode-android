@@ -764,7 +764,10 @@ fun State.restoreDraft(saved: DraftState): State {
 
 /** A failed upload blocks sending until it is retried or removed. */
 val State.canSendPrompt: Boolean
-    get() = !isWaitingForUploads && hasPromptContent && pendingFiles.none { it.isFailed }
+    get() = !isSubagentSession && !isWaitingForUploads && hasPromptContent && pendingFiles.none { it.isFailed }
+
+/** A subagent's session: its parent prompts it, never the person. */
+val State.isSubagentSession: Boolean get() = session?.parentID != null
 
 /** Whether the selected model reads [input] ("pdf", "image") natively. */
 fun State.currentModelReads(input: String): Boolean {

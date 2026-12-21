@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Neue Sitzung</string>
     <string name="drawer_start_voice_call_description">Sprachanruf starten</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sitzungen</string>
+    <string name="drawer_shortcut_search">Sitzungen durchsuchen</string>
+    <string name="drawer_shortcut_previous">Vorherige Sitzung</string>
+    <string name="drawer_shortcut_next">Nächste Sitzung</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Archiviert</string>
     <string name="drawer_archived_search_placeholder">Archiv durchsuchen</string>

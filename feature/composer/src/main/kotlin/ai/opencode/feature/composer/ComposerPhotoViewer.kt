@@ -90,9 +90,20 @@ object ComposerPhotoViewer {
      * aside. They're drawn into bitmaps with the same metrics as [RemoveBadge] and
      * `VideoDurationBadge`.
      */
-    fun flightAccessories(mediaID: String, attachments: List<OpenCodeOutgoingAttachment>, context: Context): List<MediaFlightAccessory> {
+    fun flightAccessories(
+        mediaID: String,
+        attachments: List<OpenCodeOutgoingAttachment>,
+        context: Context,
+        files: List<ComposerFileAttachment> = emptyList(),
+    ): List<MediaFlightAccessory> {
         val id = attachmentID(mediaID) ?: return emptyList()
-        val attachment = attachments.firstOrNull { it.id == id } ?: return emptyList()
+        val attachment = attachments.firstOrNull { it.id == id }
+        val file = files.firstOrNull { it.id.toString() == id && it.poster != null }
+        val videoDuration = when {
+            attachment != null -> attachment.videoDuration
+            file != null -> file.videoDuration
+            else -> return emptyList()
+        }
         val metrics = context.resources.displayMetrics
         val density = metrics.density
         val accessories = mutableListOf<MediaFlightAccessory>()
@@ -103,7 +114,7 @@ object ComposerPhotoViewer {
                 offset = Offset(removeBadgeOffset.x.value * density, removeBadgeOffset.y.value * density),
             )
         }
-        attachment.videoDuration?.let { duration ->
+        videoDuration?.let { duration ->
             val fontScale = context.resources.configuration.fontScale
             renderVideoDurationBadge(context, formatVideoDuration(duration), density, fontScale)?.let { image ->
                 accessories += MediaFlightAccessory(image = image, corner = MediaFlightAccessory.Corner.BottomLeading)
@@ -215,8 +226,11 @@ object ComposerPhotoViewer {
             // in the staging root, outside its per-upload folder; never copy the movie.
             val lease = if (destination == null) leaseMovie(File(file.localPath)) ?: continue else null
             lease?.let(leases::add)
-            pages += TranscriptImagePreview.Page(mediaID(file.id.toString()), null, file.name, name = file.name,
-                file = destination, isVideo = true, videoURL = lease?.let(Uri::fromFile))
+            // A picked video's frame shows until its movie is ready to play.
+            val poster = file.poster?.takeIf { lease != null }
+            val image = if (poster != null && file.id.toString() == selected) runCatching { BitmapFactory.decodeByteArray(poster, 0, poster.size) }.getOrNull() else null
+            pages += TranscriptImagePreview.Page(mediaID(file.id.toString()), image, file.name, name = file.name,
+                file = destination, isVideo = true, videoURL = lease?.let(Uri::fromFile), original = poster, hasDecodedOriginal = image != null)
         }
         val id = mediaID(selected)
         if (pages.none { it.id == id }) {

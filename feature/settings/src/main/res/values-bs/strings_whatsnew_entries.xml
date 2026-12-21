@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Novi ekrani za uparivanje</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Podešavanje novog telefona sada počinje ekranom Upari sa svojim računarom: koraci za desktop aplikaciju ili CLI, zatim skeniraj kod, zalijepi link ili ručno dodaj server, iznad polja koje reaguje na tvoj prst.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Poveži provajdere</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Postavke › Veze ti omogućavaju da povežeš provajdere modela na svom OpenCode serveru koristeći svoj %1$s, a /connect u polju za poruku otvara taj ekran.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Dodaj provajdera iz liste s pretragom, korak po korak.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Prijavi se u pregledniku, sačuvaj API ključ ili koristi prijavu koja je već na tvom OpenCode serveru.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Počni od /connect da odmah nakon povezivanja odabereš jedan od novih modela. Promijeni, preimenuj ili ukloni račune u bilo kojem trenutku.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Upiši /connect u polje za poruku i odaberi provajdera</string>
 </resources>

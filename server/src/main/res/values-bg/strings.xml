@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сървър</string>
     <string name="server_friendly_name_numbered">Сървър %1$s</string>
+    <string name="server_friendly_name_opentunnel">Сървър на OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Връзката прекъсна след изпращането на съобщението, така че то може да е получено.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">Потокът от събития върна HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Потокът от събития изпрати твърде голям кадър.</string>
     <string name="server_error_response_too_large">Отговорът от сървъра е твърде голям за това устройство.</string>
+    <string name="server_error_message_too_large">Това съобщение е твърде голямо за изпращане от това устройство.</string>
     <string name="server_error_event_stream_ended">Потокът от събития приключи.</string>
     <string name="server_error_event_stream_server_failure">Потокът от събития съобщи за грешка в сървъра.</string>
     <string name="server_tool_failed">Неуспешно изпълнение на инструмента</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Показване само на избраните</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Изключено</string>
+    <string name="server_model_variant_minimal">Минимално</string>
+    <string name="server_model_variant_low">Ниско</string>
+    <string name="server_model_variant_medium">Средно</string>
+    <string name="server_model_variant_high">Високо</string>
     <string name="server_model_variant_extra_high">Много високо</string>
     <string name="server_model_variant_max">Максимално</string>
+    <string name="server_model_variant_ultra">Ултра</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Мислене</string>
     <string name="server_delivery_steering">Насочване</string>
     <string name="server_delivery_queued">На опашка</string>
 </resources>

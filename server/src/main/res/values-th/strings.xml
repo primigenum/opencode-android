@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">เซิร์ฟเวอร์</string>
     <string name="server_friendly_name_numbered">เซิร์ฟเวอร์ %1$s</string>
+    <string name="server_friendly_name_opentunnel">เซิร์ฟเวอร์ OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">การเชื่อมต่อหลุดหลังส่งข้อความ ข้อความจึงอาจส่งถึงแล้ว</string>
@@ -116,6 +117,7 @@
     <string name="server_error_event_stream_http">สตรีมเหตุการณ์ส่งรหัส HTTP %1$d กลับมา</string>
     <string name="server_error_event_stream_oversized_frame">สตรีมเหตุการณ์ส่งเฟรมที่ใหญ่เกินไป</string>
     <string name="server_error_response_too_large">การตอบกลับจากเซิร์ฟเวอร์ใหญ่เกินไปสำหรับอุปกรณ์นี้</string>
+    <string name="server_error_message_too_large">ข้อความนี้ใหญ่เกินกว่าจะส่งจากอุปกรณ์นี้</string>
     <string name="server_error_event_stream_ended">สตรีมเหตุการณ์สิ้นสุดแล้ว</string>
     <string name="server_error_event_stream_server_failure">สตรีมเหตุการณ์รายงานว่าเซิร์ฟเวอร์ล้มเหลว</string>
     <string name="server_tool_failed">เครื่องมือทำงานล้มเหลว</string>
@@ -186,9 +188,17 @@
     <string name="server_model_visibility_only_show">แสดงเฉพาะที่เลือก</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ปิด</string>
+    <string name="server_model_variant_minimal">ต่ำสุด</string>
+    <string name="server_model_variant_low">ต่ำ</string>
+    <string name="server_model_variant_medium">ปานกลาง</string>
+    <string name="server_model_variant_high">สูง</string>
     <string name="server_model_variant_extra_high">สูงเป็นพิเศษ</string>
     <string name="server_model_variant_max">สูงสุด</string>
+    <string name="server_model_variant_ultra">สูงสุด</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">เปิดการคิด</string>
     <string name="server_delivery_steering">ปรับทิศทาง</string>
     <string name="server_delivery_queued">อยู่ในคิว</string>
 </resources>

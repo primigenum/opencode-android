@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Màn hình ghép cặp mới</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Thiết lập điện thoại mới giờ bắt đầu bằng Ghép cặp với máy tính của bạn: các bước cho ứng dụng desktop hoặc CLI, sau đó quét mã, dán liên kết hoặc thêm máy chủ thủ công, trên lớp nền phản hồi theo ngón tay bạn.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Kết nối nhà cung cấp</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Cài đặt › Kết nối cho phép bạn kết nối nhà cung cấp mô hình trên máy chủ OpenCode từ %1$s của bạn, và /connect trong khung soạn thảo sẽ mở mục này.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Thêm nhà cung cấp từ danh sách có thể tìm kiếm, từng bước một.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Đăng nhập trong trình duyệt, lưu khóa API hoặc dùng thông tin đăng nhập đã có trên máy chủ OpenCode của bạn.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Bắt đầu từ /connect để chọn một trong các mô hình mới ngay sau khi kết nối. Chuyển, đổi tên hoặc xóa tài khoản bất cứ lúc nào.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Nhập /connect trong khung soạn thảo và chọn nhà cung cấp</string>
 </resources>

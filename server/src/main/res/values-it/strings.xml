@@ -108,6 +108,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">Server OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">La connessione si è interrotta dopo l’invio del messaggio, che potrebbe quindi essere arrivato.</string>
@@ -128,6 +129,7 @@
     <string name="server_error_event_stream_http">Il flusso di eventi ha restituito HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Il flusso di eventi ha inviato un frame troppo grande.</string>
     <string name="server_error_response_too_large">La risposta del server è troppo grande per questo dispositivo.</string>
+    <string name="server_error_message_too_large">Questo messaggio è troppo grande per essere inviato da questo dispositivo.</string>
     <string name="server_error_event_stream_ended">Il flusso di eventi è terminato.</string>
     <string name="server_error_event_stream_server_failure">Il flusso di eventi ha segnalato un errore del server.</string>
     <string name="server_tool_failed">Strumento: operazione non riuscita</string>
@@ -212,9 +214,17 @@
     <string name="server_model_visibility_only_show">Mostra solo selezionati</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Disattivato</string>
+    <string name="server_model_variant_minimal">Minimo</string>
+    <string name="server_model_variant_low">Basso</string>
+    <string name="server_model_variant_medium">Medio</string>
+    <string name="server_model_variant_high">Alto</string>
     <string name="server_model_variant_extra_high">Molto alto</string>
     <string name="server_model_variant_max">Massimo</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Ragionamento</string>
     <string name="server_delivery_steering">Guida</string>
     <string name="server_delivery_queued">In coda</string>
 </resources>

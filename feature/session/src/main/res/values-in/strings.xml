@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Buka foto dalam layar penuh</string>
     <string name="session_attachment_image_description">Lampiran gambar %1$d</string>
     <string name="session_attachment_video_description">Lampiran video %1$d</string>
+    <string name="session_attachment_video_file_description">Lampiran video %1$s</string>
+    <string name="session_attachment_open_video_label">Putar video layar penuh</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Jawaban Anda sendiri</string>
     <string name="session_answer_own_type_label">Ketik atau diktekan jawaban Anda sendiri</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">Pesan</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Kembali ke sesi utama</string>
+    <string name="session_subagent_main_session">Sesi utama</string>
     <string name="session_header_open_from_catch_up_label">Buka sesi dan keluar dari tinjauan pembaruan</string>
     <string name="session_header_show_details_label">Tampilkan detail sesi</string>
     <string name="session_header_idle_description">Siaga</string>

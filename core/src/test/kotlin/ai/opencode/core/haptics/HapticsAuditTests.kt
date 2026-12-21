@@ -1,6 +1,9 @@
 package ai.opencode.core.haptics
 
+import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.testing.TestIsolationRule
+import android.media.AudioManager
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.VibratorManager
 import androidx.lifecycle.Lifecycle
@@ -9,6 +12,8 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -17,8 +22,13 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.shadows.ShadowAudioManager
 import org.robolectric.shadows.ShadowVibrator
 import java.io.File
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
 
 /**
  * `aRequestArrivingInTheBackgroundPlaysNothing` reads Android's foreground gate
@@ -75,7 +85,7 @@ class LiveHapticsTests {
 
 /** [LiveHapticsTests]' foreground gate under Robolectric. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], shadows = [LiveHapticsFrameworkTests.MusicReadingAudioManager::class])
 class LiveHapticsFrameworkTests {
     @get:Rule val isolation = TestIsolationRule()
 
@@ -107,5 +117,34 @@ class LiveHapticsFrameworkTests {
             listOf(ShadowVibrator.PrimitiveEffect(VibrationEffect.Composition.PRIMITIVE_TICK, 0.7f, 0)),
             shadowOf(vibrator).primitiveSegmentsInPrimitiveEffects,
         )
+    }
+
+    @Test
+    fun aTracedHapticReadsTheAudioServiceOffTheMainThread() {
+        MusicReadingAudioManager.readers.clear()
+        val haptics = LiveHaptics(app)
+        DiagnosticsRecorder.shared.setEnabled(true)
+        try {
+            haptics.play(Haptic.tap)
+            val reader = MusicReadingAudioManager.readers.poll(5, TimeUnit.SECONDS)
+            assertNotNull(reader)
+            assertNotSame(Looper.getMainLooper().thread, reader)
+        } finally {
+            DiagnosticsRecorder.shared.setEnabled(false)
+            DiagnosticsRecorder.shared.clear()
+        }
+    }
+
+    @Implements(AudioManager::class)
+    class MusicReadingAudioManager : ShadowAudioManager() {
+        @Implementation
+        override fun isMusicActive(): Boolean {
+            readers.add(Thread.currentThread())
+            return super.isMusicActive()
+        }
+
+        companion object {
+            val readers = LinkedBlockingQueue<Thread>()
+        }
     }
 }

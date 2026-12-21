@@ -164,10 +164,12 @@
     <string name="composer_autocomplete_subagent">Unteragent</string>
     <string name="composer_autocomplete_command">Befehl</string>
     <string name="composer_autocomplete_btw">Zwischenfrage stellen</string>
+    <string name="composer_autocomplete_connect">Anbieter verbinden</string>
     <string name="composer_autocomplete_no_matches">Keine Treffer für „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Fähigkeit, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Unteragent, %1$s</string>
     <string name="composer_autocomplete_file_description">Datei, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Ordner, %1$s</string>
     <string name="composer_autocomplete_session_description">Sitzung, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Befehl, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Befehl, %1$s, %2$s</string>

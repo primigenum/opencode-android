@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ඡායාරූපය සම්පූර්ණ තිරයේ විවෘත කරන්න</string>
     <string name="session_attachment_image_description">රූප ඇමුණුම %1$d</string>
     <string name="session_attachment_video_description">වීඩියෝ ඇමුණුම %1$d</string>
+    <string name="session_attachment_video_file_description">වීඩියෝ ඇමුණුම %1$s</string>
+    <string name="session_attachment_open_video_label">වීඩියෝව පූර්ණ තිරයෙන් වාදනය කරන්න</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ඔබේම පිළිතුර</string>
     <string name="session_answer_own_type_label">ඔබේම පිළිතුර ටයිප් කරන්න හෝ හඬින් කියන්න</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">පණිවිඩය</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ප්‍රධාන සැසිය වෙත ආපසු</string>
+    <string name="session_subagent_main_session">ප්‍රධාන සැසිය</string>
     <string name="session_header_open_from_catch_up_label">සැසිය විවෘත කර අලුත් දේ බැලීමෙන් ඉවත් වන්න</string>
     <string name="session_header_show_details_label">සැසි විස්තර පෙන්වන්න</string>
     <string name="session_header_idle_description">නිෂ්ක්‍රීයයි</string>

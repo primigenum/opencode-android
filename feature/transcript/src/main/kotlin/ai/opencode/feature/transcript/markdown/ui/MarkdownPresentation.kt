@@ -213,10 +213,13 @@ object MarkdownPresentation {
                         if (chipURL !in menuLinks) menuLinks += chipURL
                     }
                     url != null -> {
-                        // Every link the hold menu offers (web, and a shareable pairing link);
-                        // session links are chips above.
-                        val slotted = MarkdownLinks.offersMenu(url)
+                        val offersMenu = MarkdownLinks.offersMenu(url)
+                        val slotted = !group.codeAutolink && offersMenu
                         val linkStyles = TextLinkStyles(SpanStyle(color = colors.link))
+                        if (decoratesLinks && offersMenu) {
+                            val host = slotHost(url)
+                            if (host !in hosts) hosts += host
+                        }
                         withLink(clickable(url, linkStyles, links)) {
                             if (decoratesLinks && slotted) {
                                 val isOpen = options.isGrowing && originalOffset + groupLength >= totalLength
@@ -227,8 +230,6 @@ object MarkdownPresentation {
                                 inlineContent[id] = linkIcon(url, domain, isOpen, options.textSize, colors, siteIcon!!)
                                 edits += TextEdit(originalOffset, 0, 1)
                                 if (!isOpen && domain != null) fetchable += url
-                                val host = slotHost(url)
-                                if (host !in hosts) hosts += host
                                 val written = group.runs.joinToString("") { it.text }
                                 val shown = if (written == url && !isOpen) displayed(url, options.linkStyle) else null
                                 if (shown != null) {
@@ -391,22 +392,24 @@ object MarkdownPresentation {
         return if (host.startsWith("www.")) host.drop(4) else host
     }
 
-    private class Group(val link: String?, val runs: List<InlineRun>)
+    private class Group(val link: String?, val codeAutolink: Boolean, val runs: List<InlineRun>)
 
     private fun group(runs: List<InlineRun>): List<Group> {
         val groups = mutableListOf<Group>()
         var current = mutableListOf<InlineRun>()
         var link: String? = null
+        var codeAutolink = false
         for (run in runs) {
             if (run.text.isEmpty()) continue
-            if (current.isNotEmpty() && run.link != link) {
-                groups += Group(link, current)
+            if (current.isNotEmpty() && (run.link != link || run.codeAutolink != codeAutolink)) {
+                groups += Group(link, codeAutolink, current)
                 current = mutableListOf()
             }
             link = run.link
+            codeAutolink = run.codeAutolink
             current += run
         }
-        if (current.isNotEmpty()) groups += Group(link, current)
+        if (current.isNotEmpty()) groups += Group(link, codeAutolink, current)
         return groups
     }
 

@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Kiszolgáló</string>
     <string name="server_friendly_name_numbered">Kiszolgáló %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-kiszolgáló</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Az üzenet elküldése után megszakadt a kapcsolat, így az üzenet megérkezhetett.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">Az eseményfolyam HTTP %1$d kódot adott vissza.</string>
     <string name="server_error_event_stream_oversized_frame">Az eseményfolyam túl nagy keretet küldött.</string>
     <string name="server_error_response_too_large">A kiszolgáló válasza túl nagy ehhez az eszközhöz.</string>
+    <string name="server_error_message_too_large">Ez az üzenet túl nagy, nem küldhető el erről az eszközről.</string>
     <string name="server_error_event_stream_ended">Az eseményfolyam véget ért.</string>
     <string name="server_error_event_stream_server_failure">Az eseményfolyam kiszolgálóhibát jelzett.</string>
     <string name="server_tool_failed">Az eszköz futtatása sikertelen</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Csak a kijelöltek megjelenítése</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Kikapcsolva</string>
+    <string name="server_model_variant_minimal">Minimális</string>
+    <string name="server_model_variant_low">Alacsony</string>
+    <string name="server_model_variant_medium">Közepes</string>
+    <string name="server_model_variant_high">Magas</string>
     <string name="server_model_variant_extra_high">Nagyon magas</string>
     <string name="server_model_variant_max">Max</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Gondolkodás</string>
     <string name="server_delivery_steering">Irányítás</string>
     <string name="server_delivery_queued">Sorban</string>
 </resources>

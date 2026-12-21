@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Mở ảnh toàn màn hình</string>
     <string name="session_attachment_image_description">Hình ảnh đính kèm %1$d</string>
     <string name="session_attachment_video_description">Video đính kèm %1$d</string>
+    <string name="session_attachment_video_file_description">Video đính kèm %1$s</string>
+    <string name="session_attachment_open_video_label">Phát video toàn màn hình</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Câu trả lời riêng của bạn</string>
     <string name="session_answer_own_type_label">Nhập hoặc đọc câu trả lời riêng của bạn</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">Tin nhắn</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Quay lại phiên chính</string>
+    <string name="session_subagent_main_session">Phiên chính</string>
     <string name="session_header_open_from_catch_up_label">Mở phiên và thoát xem cập nhật</string>
     <string name="session_header_show_details_label">Hiện chi tiết phiên</string>
     <string name="session_header_idle_description">Đang rảnh</string>

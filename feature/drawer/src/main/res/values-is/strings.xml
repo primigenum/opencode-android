@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Ný seta</string>
     <string name="drawer_start_voice_call_description">Hefja símtal</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Setur</string>
+    <string name="drawer_shortcut_search">Leita að setum</string>
+    <string name="drawer_shortcut_previous">Fyrri seta</string>
+    <string name="drawer_shortcut_next">Næsta seta</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Í skjalasafni</string>
     <string name="drawer_archived_search_placeholder">Leita í skjalasafni</string>

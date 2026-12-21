@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">បើករូបថតពេញអេក្រង់</string>
     <string name="session_attachment_image_description">រូបភាពភ្ជាប់ %1$d</string>
     <string name="session_attachment_video_description">វីដេអូភ្ជាប់ %1$d</string>
+    <string name="session_attachment_video_file_description">វីដេអូភ្ជាប់ %1$s</string>
+    <string name="session_attachment_open_video_label">ចាក់វីដេអូពេញអេក្រង់</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ចម្លើយផ្ទាល់ខ្លួនរបស់អ្នក</string>
     <string name="session_answer_own_type_label">វាយ ឬនិយាយបញ្ចូលចម្លើយផ្ទាល់ខ្លួន</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">សារ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ត្រឡប់ទៅសម័យមេ។</string>
+    <string name="session_subagent_main_session">សម័យមេ</string>
     <string name="session_header_open_from_catch_up_label">បើកសម័យ ហើយចាកចេញពីការមើលព័ត៌មានថ្មីៗ</string>
     <string name="session_header_show_details_label">បង្ហាញព័ត៌មានលម្អិតសម័យ</string>
     <string name="session_header_idle_description">ទំនេរ</string>

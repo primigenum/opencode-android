@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Άνοιγμα φωτογραφίας σε πλήρη οθόνη</string>
     <string name="session_attachment_image_description">Συνημμένη εικόνα %1$d</string>
     <string name="session_attachment_video_description">Συνημμένο βίντεο %1$d</string>
+    <string name="session_attachment_video_file_description">Συνημμένο βίντεο %1$s</string>
+    <string name="session_attachment_open_video_label">Αναπαραγωγή βίντεο σε πλήρη οθόνη</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Η δική σας απάντηση</string>
     <string name="session_answer_own_type_label">Γράψτε ή υπαγορεύστε τη δική σας απάντηση</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Μήνυμα</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Επιστροφή στην κύρια συνεδρία</string>
+    <string name="session_subagent_main_session">Κύρια συνεδρία</string>
     <string name="session_header_open_from_catch_up_label">Άνοιγμα συνεδρίας και έξοδος από την ενημέρωση</string>
     <string name="session_header_show_details_label">Εμφάνιση λεπτομερειών συνεδρίας</string>
     <string name="session_header_idle_description">Σε αδράνεια</string>

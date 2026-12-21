@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ဓာတ်ပုံကို မျက်နှာပြင်အပြည့် ဖွင့်ပါ</string>
     <string name="session_attachment_image_description">ပူးတွဲပုံ %1$d</string>
     <string name="session_attachment_video_description">ပူးတွဲဗီဒီယို %1$d</string>
+    <string name="session_attachment_video_file_description">ပူးတွဲဗီဒီယို %1$s</string>
+    <string name="session_attachment_open_video_label">ဗီဒီယိုကို မျက်နှာပြင်အပြည့် ဖွင့်ပါ</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">သင့်ကိုယ်ပိုင်အဖြေ</string>
     <string name="session_answer_own_type_label">ကိုယ်ပိုင်အဖြေကို ရိုက်ထည့်ပါ သို့မဟုတ် အသံဖြင့် ပြောပါ</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">မက်ဆေ့ဂျ်</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ပင်မစက်ရှင်သို့ ပြန်သွားရန်</string>
+    <string name="session_subagent_main_session">ပင်မစက်ရှင်</string>
     <string name="session_header_open_from_catch_up_label">စက်ရှင်ကို ဖွင့်ပြီး အမီလိုက်ကြည့်ခြင်းမှ ထွက်ပါ</string>
     <string name="session_header_show_details_label">စက်ရှင် အသေးစိတ်ကို ပြပါ</string>
     <string name="session_header_idle_description">အားနေသည်</string>

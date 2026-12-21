@@ -78,7 +78,10 @@ data class OpenCodeModel(
     val variants: List<String> = emptyList(),
     /** `canonical`: the provider this one stands for, for its icon. */
     val canonicalProviderID: String? = null,
+    val providerName: String? = null,
 ) {
+    val providerTitle: String get() = providerName ?: ModelProviderGroup.title(providerID)
+
     /** The catalog key: unique per provider, unlike [modelID]. */
     val key: String get() = catalogID ?: modelID
     val id: String get() = "$providerID/$key"
@@ -180,8 +183,14 @@ object ModelVariant {
 
     fun label(id: String): String = when (id) {
         "none" -> localized(R.string.server_model_variant_off)
+        "minimal" -> localized(R.string.server_model_variant_minimal)
+        "low" -> localized(R.string.server_model_variant_low)
+        "medium" -> localized(R.string.server_model_variant_medium)
+        "high" -> localized(R.string.server_model_variant_high)
         "xhigh" -> localized(R.string.server_model_variant_extra_high)
         "max" -> localized(R.string.server_model_variant_max)
+        "ultra" -> localized(R.string.server_model_variant_ultra)
+        "thinking" -> localized(R.string.server_model_variant_thinking)
         else -> id.take(1).uppercase() + id.drop(1)
     }
 
@@ -246,6 +255,7 @@ data class OpenCodeSession(
     val firstPrompt: String? = null,
     /** When the session was archived (`time.archived`); null while it isn't. */
     val archivedMilliseconds: Long? = null,
+    val busyMilliseconds: Long? = null,
 ) {
     /** What every surface calls this session: the server's title, else its first prompt ([SessionTitle.display]). */
     val title: String get() = SessionTitle.display(serverTitle, firstPrompt)
@@ -366,6 +376,8 @@ data class OpenCodeHomeSnapshot(
     val activeSessionParents: Map<String, String>? = null,
     /** The cursor of the page after `sessions`; null at the end of the list. */
     val nextCursor: String? = null,
+    /** The folder the server was started in, where Start In's Default Directory starts. */
+    val defaultDirectory: String? = null,
 )
 
 /** One page of root, unarchived sessions, newest first (`GET /api/session`). */

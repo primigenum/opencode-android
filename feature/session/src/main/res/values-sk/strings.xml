@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Otvoriť fotografiu na celú obrazovku</string>
     <string name="session_attachment_image_description">Obrázková príloha %1$d</string>
     <string name="session_attachment_video_description">Videopríloha %1$d</string>
+    <string name="session_attachment_video_file_description">Videopríloha %1$s</string>
+    <string name="session_attachment_open_video_label">Prehrať video na celú obrazovku</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Vaša vlastná odpoveď</string>
     <string name="session_answer_own_type_label">Napíšte alebo nadiktujte vlastnú odpoveď</string>
@@ -143,6 +145,7 @@
     <string name="session_message_placeholder">Správa</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Späť na hlavnú reláciu</string>
+    <string name="session_subagent_main_session">Hlavná relácia</string>
     <string name="session_header_open_from_catch_up_label">Otvoriť reláciu a zavrieť prehľad noviniek</string>
     <string name="session_header_show_details_label">Zobraziť podrobnosti relácie</string>
     <string name="session_header_idle_description">Nečinná</string>

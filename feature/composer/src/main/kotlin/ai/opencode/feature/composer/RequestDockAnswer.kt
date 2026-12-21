@@ -55,6 +55,9 @@ object RequestDockAnswer {
         return field.title?.ifEmpty { null } ?: field.description?.ifEmpty { null } ?: form.title
     }
 
+    /** The form's message, unless the prompt under it already says it. */
+    fun message(field: OpenCodeFormField, form: OpenCodeFormRequest): String? = form.message?.takeIf { it != prompt(field, form) }
+
     fun values(value: OpenCodeFormValue?): List<String> = (value as? OpenCodeFormValue.Strings)?.values ?: emptyList()
 
     fun knownValues(value: OpenCodeFormValue?, field: OpenCodeFormField): List<String> {

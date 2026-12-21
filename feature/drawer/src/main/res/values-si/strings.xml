@@ -22,6 +22,12 @@
     <string name="drawer_new_session">නව සැසිය</string>
     <string name="drawer_start_voice_call_description">හඬ ඇමතුමක් අරඹන්න</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">සැසි</string>
+    <string name="drawer_shortcut_search">සැසි සොයන්න</string>
+    <string name="drawer_shortcut_previous">පෙර සැසිය</string>
+    <string name="drawer_shortcut_next">ඊළඟ සැසිය</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">සංරක්ෂිත</string>
     <string name="drawer_archived_search_placeholder">සංරක්ෂිත සැසි සොයන්න</string>

@@ -477,7 +477,7 @@ fun SessionView(
                         .then(if (!isCovered) Modifier.floatingCallComposerColumn() else Modifier),
                 ) {
                     SessionCallCards(callStore)
-                    SessionComposer(store, Modifier.modelPanelsComposer(composerHost), callStore = callStore)
+                    SessionComposer(store, Modifier.modelPanelsComposer(composerHost), callStore = callStore, onMainSession = onBack)
                 }
                 if (!isInertPreview) {
                     RequestPanelRoomProbe(composerHost, Modifier.matchParentSize())
@@ -952,7 +952,7 @@ private fun presentComposerPhoto(
         sourceID = preview.id,
         isMedia = true,
         reducesMotion = reducedMotion,
-        flightAccessories = { mediaID -> ComposerPhotoViewer.flightAccessories(mediaID, store.state.pendingAttachments, context) },
+        flightAccessories = { mediaID -> ComposerPhotoViewer.flightAccessories(mediaID, store.state.pendingAttachments, context, store.state.pendingFiles) },
         onDismiss = {
             viewerStore.close()
             ComposerPhotoViewer.release(preview)

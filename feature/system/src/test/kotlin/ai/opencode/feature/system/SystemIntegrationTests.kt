@@ -15,6 +15,8 @@ import ai.opencode.feature.system.intents.projectEntities
 import ai.opencode.feature.system.intents.sessionEntities
 import ai.opencode.feature.system.intents.suggestedSessionEntities
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.feature.system.widgets.OpenSessionTileService
+import android.app.Application
 import android.content.Intent
 import android.net.Uri
 import android.os.Process
@@ -214,6 +216,20 @@ class SystemCallerTests {
         assertFalse(AppActionActivity.isVerifiedAssistant(assistant, Process.INVALID_UID, packages))
         assertFalse(AppActionActivity.isVerifiedAssistant("com.example.other", 10_123, packages))
         assertFalse(AppActionActivity.isVerifiedAssistant(assistant, 10_123, packages))
+    }
+}
+
+/** Android only: a process started for a backup or restore runs a plain [Application]. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
+class SystemBackupProcessTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test
+    fun aTileReadsNothingInABackupProcess() {
+        val tile = Robolectric.buildService(OpenSessionTileService::class.java).create().get()
+        tile.onStartListening()
+        assertNull(tile.qsTile.label)
     }
 }
 

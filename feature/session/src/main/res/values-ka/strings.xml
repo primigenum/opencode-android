@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ფოტოს სრულ ეკრანზე გახსნა</string>
     <string name="session_attachment_image_description">სურათის დანართი %1$d</string>
     <string name="session_attachment_video_description">ვიდეოს დანართი %1$d</string>
+    <string name="session_attachment_video_file_description">ვიდეოს დანართი %1$s</string>
+    <string name="session_attachment_open_video_label">ვიდეოს დაკვრა სრულ ეკრანზე</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">თქვენი პასუხი</string>
     <string name="session_answer_own_type_label">აკრიფეთ ან უკარნახეთ თქვენი პასუხი</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">შეტყობინება</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">მთავარ სესიაზე დაბრუნება</string>
+    <string name="session_subagent_main_session">მთავარი სესია</string>
     <string name="session_header_open_from_catch_up_label">სესიის გახსნა და სიახლეების გაცნობიდან გასვლა</string>
     <string name="session_header_show_details_label">სესიის დეტალების ჩვენება</string>
     <string name="session_header_idle_description">უმოქმედოა</string>

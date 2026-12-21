@@ -4,6 +4,7 @@
     <string name="session_activity_running_description">Running</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <string name="session_terminal_title" translatable="false">Terminal</string>
+    <string name="session_subagent_main_session">Main session</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Show running subagents, scripts and shells</string>
     <string name="session_background_work_collapsed_description">Collapsed</string>
@@ -111,6 +112,8 @@
     <string name="session_attachment_open_photo_label">Open the photo full screen</string>
     <string name="session_attachment_image_description">Image attachment %1$d</string>
     <string name="session_attachment_video_description">Video attachment %1$d</string>
+    <string name="session_attachment_video_file_description">Video attachment %1$s</string>
+    <string name="session_attachment_open_video_label">Play the video full screen</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Your own answer</string>
     <string name="session_answer_own_type_label">Type or dictate your own answer</string>

@@ -7,7 +7,9 @@ import ai.opencode.core.motion.MotionTunables
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeColors
+import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.SFSymbol
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
@@ -537,7 +539,11 @@ private fun AutocompleteRowContent(item: AutocompleteItem, isDark: Boolean) {
         Modifier.fillMaxSize().padding(horizontal = ComposerAutocompleteTunables.rowInset.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AutocompleteKindIcon(item.kind, ComposerAutocompleteTunables.iconSize, iconColor)
+        if (item.isFolder) {
+            OpenCodeIcon(SFSymbol.Folder, contentDescription = null, size = ComposerAutocompleteTunables.iconSize.dp, tint = colors.syntaxNumber)
+        } else {
+            AutocompleteKindIcon(item.kind, ComposerAutocompleteTunables.iconSize, iconColor)
+        }
         Spacer(Modifier.width(10.dp))
         // Offers the room to the least flexible text first, an equal share each, so a short command
         // name stays whole and a long description truncates.

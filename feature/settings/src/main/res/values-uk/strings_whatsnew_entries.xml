@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Нові екрани сполучення</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Налаштування нового телефона тепер починається з екрана «Сполучити з комп’ютером»: кроки для десктопного застосунку або CLI, а далі відскануйте код, вставте посилання або додайте сервер вручну — на тлі поля, що відгукується на дотик.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Підключення провайдерів</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">У «Налаштування › Підключення» можна підключати провайдерів моделей на вашому сервері OpenCode через %1$s, а /connect у редакторі повідомлень відкриває цей розділ.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Додайте провайдера зі списку з пошуком, крок за кроком.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Увійдіть у браузері, збережіть ключ API або використайте дані входу, які вже є на вашому сервері OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Почніть із /connect, щоб вибрати одну з нових моделей одразу після підключення. Перемикайте, перейменовуйте або видаляйте облікові записи будь-коли.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Введіть /connect у редакторі повідомлень і виберіть провайдера</string>
 </resources>

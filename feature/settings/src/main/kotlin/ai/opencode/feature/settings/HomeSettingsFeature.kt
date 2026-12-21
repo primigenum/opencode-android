@@ -6,6 +6,7 @@ import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.AllExperiments
+import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
@@ -94,6 +95,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class DictationServerChanged(val url: String) : Action
         /** Agent Selection: the agent new sessions start with ("" is the server's). */
         data class DefaultAgentChanged(val id: String) : Action
+        data class NewSessionStartChanged(val start: NewSessionStart) : Action
         data class SessionListShowsOpenChanged(val on: Boolean) : Action
         data class SessionListGroupingChanged(val grouping: SessionListGrouping) : Action
         data class SessionListServerShownChanged(val serverID: String, val on: Boolean) : Action
@@ -231,6 +233,8 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.DictationChanged -> setShared(SharedKeys.dictation, action.on)
             is Action.DictationServerChanged -> setShared(SharedKeys.dictationServerURL, action.url)
             is Action.DefaultAgentChanged -> setShared(SharedKeys.defaultAgentID, action.id)
+            is Action.NewSessionStartChanged ->
+                if (setShared(SharedKeys.newSessionStart, action.start)) haptics.play(Haptic.selection)
             is Action.SessionListShowsOpenChanged -> setShared(SharedKeys.sessionListShowsOpen, action.on)
             is Action.SessionListGroupingChanged ->
                 if (setShared(SharedKeys.sessionListGrouping, action.grouping)) haptics.play(Haptic.selection)

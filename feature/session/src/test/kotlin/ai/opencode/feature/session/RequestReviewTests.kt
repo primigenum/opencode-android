@@ -262,6 +262,11 @@ class RequestReviewTests {
         )
         assertEquals("context7", RequestDockAnswer.origin(mcpForm, currentSessionID = session.id, familySessions = family))
         assertNull(RequestDockAnswer.origin(plainGlobal, currentSessionID = session.id, familySessions = family))
+        assertNull(RequestDockAnswer.message(mcpForm.fields[0], mcpForm))
+        val guarded = decodeForm(
+            """{"id":"frm_ssh","sessionID":"global","title":"ssh-mcp is requesting input","metadata":{"kind":"mcp-elicitation","server":"ssh-mcp","message":"Confirm command:\n\nrm -rf build"},"fields":[{"key":"confirm","type":"boolean","title":"Approve this command?"}]}""",
+        )
+        assertEquals("Confirm command:\n\nrm -rf build", RequestDockAnswer.message(guarded.fields[0], guarded))
 
         val initial = h.dockState().updateRequestDock {
             it.copy(

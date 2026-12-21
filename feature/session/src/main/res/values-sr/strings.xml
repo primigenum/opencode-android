@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Отвори фотографију преко целог екрана</string>
     <string name="session_attachment_image_description">Приложена слика %1$d</string>
     <string name="session_attachment_video_description">Приложени видео %1$d</string>
+    <string name="session_attachment_video_file_description">Приложени видео %1$s</string>
+    <string name="session_attachment_open_video_label">Пусти видео преко целог екрана</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ваш одговор</string>
     <string name="session_answer_own_type_label">Упишите или издиктирајте свој одговор</string>
@@ -141,6 +143,7 @@
     <string name="session_message_placeholder">Порука</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад на главну сесију</string>
+    <string name="session_subagent_main_session">Главна сесија</string>
     <string name="session_header_open_from_catch_up_label">Отвори сесију и изађи из прегледа новости</string>
     <string name="session_header_show_details_label">Прикажи детаље сесије</string>
     <string name="session_header_idle_description">Мирује</string>

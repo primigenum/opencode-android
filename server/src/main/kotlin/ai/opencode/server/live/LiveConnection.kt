@@ -8,6 +8,7 @@ import ai.opencode.server.R
 import ai.opencode.server.ServerLinkStore
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -70,12 +71,15 @@ internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeSe
     val server = outcome.getOrElse { throw it }
     // Other reachable addresses (LAN, tailnet) let the phone reconnect when it changes
     // networks. The server's own list is optional: an older server without it still pairs.
-    val reported = try { request<InfoPayload>("/api/info", server = server).urls ?: emptyList() } catch (_: OpenCodeClientError) { emptyList() }
+    val info = try { request<InfoPayload>("/api/info", server = server) } catch (_: OpenCodeClientError) { null }
+    val reported = info?.urls ?: emptyList()
     // The code's own addresses are preferred: one `opencode pair --url` named is used whenever
     // it answers, even when the tunnel the server also reports answers sooner.
     val preferred = usableAddresses(candidates)
     val alternates = usableAddresses(candidates + reported).filter { it != server.url }
-    return server.copy(alternateURLs = alternates, preferredURLs = preferred)
+    // The machine's own name, for an unnamed server; a name the link or user gave still wins.
+    val hostname = info?.hostname?.let { OpenCodeServer.displayName(fromHostname = it) }
+    return server.copy(alternateURLs = alternates, preferredURLs = preferred, reportedHostname = hostname)
 }
 
 /** Addresses without a trailing slash, loopback or anything that isn't an HTTP(S) address, deduplicated. */
@@ -197,4 +201,16 @@ internal suspend fun requestSetPushSessionMuted(server: OpenCodeServer, deviceID
         followsRedirects = false,
         server = server,
     )
+}
+
+@Serializable
+private data class DefaultDirectoryPayload(val directory: String)
+
+internal suspend fun requestDefaultDirectory(server: OpenCodeServer): String? = try {
+    // No location: the server answers with the folder it was started in.
+    request<DefaultDirectoryPayload>("/api/location", retry = RetryPolicy.once, server = server).directory.ifEmpty { null }
+} catch (error: CancellationException) {
+    throw error
+} catch (error: Exception) {
+    null
 }

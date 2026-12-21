@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">নতুন পেয়ারিং স্ক্রিন</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">নতুন ফোন সেট আপ করা এখন “আপনার কম্পিউটারের সাথে পেয়ার করুন” দিয়ে শুরু হয়: ডেস্কটপ অ্যাপ বা CLI-এর ধাপ, তারপর কোড স্ক্যান করুন, লিঙ্ক পেস্ট করুন বা নিজে হাতে সার্ভার যোগ করুন—এমন এক পটভূমির ওপর, যা আপনার আঙুলের স্পর্শে সাড়া দেয়।</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">প্রদানকারী সংযুক্ত করুন</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">সেটিংস › সংযোগ থেকে আপনার %1$s দিয়ে আপনার OpenCode সার্ভারে মডেল প্রদানকারী সংযুক্ত করতে পারবেন, আর কম্পোজারে /connect লিখলে এটি খুলবে।</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">অনুসন্ধানযোগ্য তালিকা থেকে ধাপে ধাপে একটি প্রদানকারী যোগ করুন।</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">ব্রাউজারে সাইন ইন করুন, API কী সংরক্ষণ করুন, অথবা আপনার OpenCode সার্ভারে আগে থেকে থাকা লগইন ব্যবহার করুন।</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">সংযোগ করার পরপরই নতুন মডেলগুলোর একটি বেছে নিতে /connect থেকে শুরু করুন। যেকোনো সময় অ্যাকাউন্ট বদলান, নাম পরিবর্তন করুন বা সরান।</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">কম্পোজারে /connect লিখুন এবং একটি প্রদানকারী বেছে নিন</string>
 </resources>

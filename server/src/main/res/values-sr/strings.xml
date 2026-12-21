@@ -108,6 +108,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode сервер</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Веза је прекинута након слања поруке, па је порука можда стигла.</string>
@@ -128,6 +129,7 @@
     <string name="server_error_event_stream_http">Ток догађаја је вратио HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Ток догађаја је послао превелик оквир.</string>
     <string name="server_error_response_too_large">Одговор сервера је превелик за овај уређај.</string>
+    <string name="server_error_message_too_large">Ова порука је превелика за слање са овог уређаја.</string>
     <string name="server_error_event_stream_ended">Ток догађаја је завршен.</string>
     <string name="server_error_event_stream_server_failure">Ток догађаја је пријавио грешку сервера.</string>
     <string name="server_tool_failed">Алат није успео</string>
@@ -212,9 +214,17 @@
     <string name="server_model_visibility_only_show">Прикажи само изабране</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Искључено</string>
+    <string name="server_model_variant_minimal">Минимално</string>
+    <string name="server_model_variant_low">Ниско</string>
+    <string name="server_model_variant_medium">Средње</string>
+    <string name="server_model_variant_high">Високо</string>
     <string name="server_model_variant_extra_high">Изузетно високо</string>
     <string name="server_model_variant_max">Максимално</string>
+    <string name="server_model_variant_ultra">Ултра</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Размишљање</string>
     <string name="server_delivery_steering">Усмеравање</string>
     <string name="server_delivery_queued">У реду чекања</string>
 </resources>

@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">サーバー</string>
     <string name="server_friendly_name_numbered">サーバー %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCodeサーバー</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">メッセージの送信後に接続が切れたため、届いている可能性があります。</string>
@@ -116,6 +117,7 @@
     <string name="server_error_event_stream_http">イベントストリームがHTTP %1$dを返しました。</string>
     <string name="server_error_event_stream_oversized_frame">イベントストリームが大きすぎるフレームを送信しました。</string>
     <string name="server_error_response_too_large">サーバーからの応答がこのデバイスには大きすぎます。</string>
+    <string name="server_error_message_too_large">このメッセージは大きすぎるため、このデバイスから送信できません。</string>
     <string name="server_error_event_stream_ended">イベントストリームが終了しました。</string>
     <string name="server_error_event_stream_server_failure">イベントストリームがサーバーの障害を報告しました。</string>
     <string name="server_tool_failed">ツールが失敗しました</string>
@@ -186,9 +188,17 @@
     <string name="server_model_visibility_only_show">選択したモデルのみ表示</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">オフ</string>
+    <string name="server_model_variant_minimal">最小</string>
+    <string name="server_model_variant_low">低</string>
+    <string name="server_model_variant_medium">中</string>
+    <string name="server_model_variant_high">高</string>
     <string name="server_model_variant_extra_high">非常に高い</string>
     <string name="server_model_variant_max">最大</string>
+    <string name="server_model_variant_ultra">ウルトラ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">思考オン</string>
     <string name="server_delivery_steering">方向修正</string>
     <string name="server_delivery_queued">待機中</string>
 </resources>

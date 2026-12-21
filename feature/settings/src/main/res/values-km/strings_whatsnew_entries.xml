@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">អេក្រង់ផ្គូផ្គងថ្មី</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">ការរៀបចំទូរសព្ទថ្មីឥឡូវនេះចាប់ផ្ដើមដោយ “ផ្គូផ្គងជាមួយកុំព្យូទ័ររបស់អ្នក”៖ មានជំហានសម្រាប់កម្មវិធីដេស្កតុប ឬ CLI បន្ទាប់មកស្កេនកូដ បិទភ្ជាប់តំណ ឬបន្ថែមម៉ាស៊ីនមេដោយដៃ នៅលើផ្ទៃដែលឆ្លើយតបនឹងម្រាមដៃរបស់អ្នក។</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">ភ្ជាប់អ្នកផ្តល់សេវា</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">ការកំណត់ › ការតភ្ជាប់ អនុញ្ញាតឱ្យអ្នកភ្ជាប់អ្នកផ្តល់សេវាម៉ូដែលលើម៉ាស៊ីនមេ OpenCode របស់អ្នក ពី %1$s របស់អ្នក ហើយ /connect ក្នុងប្រអប់សរសេរនឹងបើកទំព័រនេះ។</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">បន្ថែមអ្នកផ្តល់សេវាពីបញ្ជីដែលអាចស្វែងរកបាន ម្តងមួយជំហាន។</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">ចូលគណនីក្នុងកម្មវិធីរុករករបស់អ្នក រក្សាទុកសោ API ឬប្រើការចូលគណនីដែលមានស្រាប់នៅលើម៉ាស៊ីនមេ OpenCode របស់អ្នក។</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">ចាប់ផ្ដើមពី /connect ដើម្បីជ្រើសរើសម៉ូដែលថ្មីណាមួយភ្លាមៗបន្ទាប់ពីភ្ជាប់។ ប្តូរ ប្តូរឈ្មោះ ឬដកគណនីចេញបានគ្រប់ពេល។</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">វាយ /connect ក្នុងប្រអប់សរសេរ ហើយជ្រើសរើសអ្នកផ្តល់សេវា</string>
 </resources>

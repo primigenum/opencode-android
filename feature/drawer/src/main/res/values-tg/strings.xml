@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Сеанси нав</string>
     <string name="drawer_start_voice_call_description">Занги овозиро оғоз кунед</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Сессияҳо</string>
+    <string name="drawer_shortcut_search">Ҷустуҷӯи сессияҳо</string>
+    <string name="drawer_shortcut_previous">Сессияи қаблӣ</string>
+    <string name="drawer_shortcut_next">Сессияи баъдӣ</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Архившуда</string>
     <string name="drawer_archived_search_placeholder">Ҷустуҷӯ дар архив</string>

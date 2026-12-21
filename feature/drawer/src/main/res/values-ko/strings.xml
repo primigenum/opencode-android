@@ -21,6 +21,12 @@
     <string name="drawer_new_session">새 세션</string>
     <string name="drawer_start_voice_call_description">음성 통화 시작</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">세션</string>
+    <string name="drawer_shortcut_search">세션 검색</string>
+    <string name="drawer_shortcut_previous">이전 세션</string>
+    <string name="drawer_shortcut_next">다음 세션</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">보관됨</string>
     <string name="drawer_archived_search_placeholder">보관된 세션 검색</string>

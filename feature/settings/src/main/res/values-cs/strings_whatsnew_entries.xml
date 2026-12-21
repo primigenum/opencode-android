@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nové obrazovky párování</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Nastavení nového telefonu teď začíná obrazovkou „Spárovat s počítačem“: kroky pro desktopovou aplikaci nebo CLI, pak stačí naskenovat kód, vložit odkaz nebo přidat server ručně – nad polem, které reaguje na váš prst.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Připojit poskytovatele</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">V Nastavení › Připojení můžete přes %1$s připojit poskytovatele modelů na svém serveru OpenCode a příkaz /connect v editoru zpráv tuto sekci otevře.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Přidejte poskytovatele ze seznamu s vyhledáváním, krok za krokem.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Přihlaste se v prohlížeči, uložte API klíč nebo použijte přihlášení, které už je na vašem serveru OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Začněte příkazem /connect a hned po připojení si vyberte jeden z nových modelů. Účty můžete kdykoli přepnout, přejmenovat nebo odebrat.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Napište /connect do editoru zpráv a vyberte poskytovatele</string>
 </resources>

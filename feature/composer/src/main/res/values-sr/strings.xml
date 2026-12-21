@@ -167,10 +167,12 @@
     <string name="composer_autocomplete_subagent">Субагент</string>
     <string name="composer_autocomplete_command">Команда</string>
     <string name="composer_autocomplete_btw">Постави успутно питање</string>
+    <string name="composer_autocomplete_connect">Повежи добављача</string>
     <string name="composer_autocomplete_no_matches">Нема подударања за „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Вештина, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>
     <string name="composer_autocomplete_file_description">Датотека, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Фасцикла, %1$s</string>
     <string name="composer_autocomplete_session_description">Сесија, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Команда, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Команда, %1$s, %2$s</string>

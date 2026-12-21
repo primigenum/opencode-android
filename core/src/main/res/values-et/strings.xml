@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">Puudub</string>
     <string name="core_session_list_grouping_date_title">Kuupäev</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_new_session_start_default_directory_title">Vaikekataloog</string>
+    <string name="core_new_session_start_recent_project_title">Hiljutine projekt</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agendi valik</string>
     <string name="core_experiment_hide_models_title">Peida kasutamata mudelid</string>

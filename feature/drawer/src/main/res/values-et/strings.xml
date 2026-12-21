@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Uus seanss</string>
     <string name="drawer_start_voice_call_description">Alusta häälkõnet</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Seansid</string>
+    <string name="drawer_shortcut_search">Otsi seansse</string>
+    <string name="drawer_shortcut_previous">Eelmine seanss</string>
+    <string name="drawer_shortcut_next">Järgmine seanss</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arhiveeritud</string>
     <string name="drawer_archived_search_placeholder">Otsi arhiivist</string>

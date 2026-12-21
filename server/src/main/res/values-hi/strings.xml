@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">सर्वर</string>
     <string name="server_friendly_name_numbered">सर्वर %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode सर्वर</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">संदेश भेजने के बाद संबंध टूट गया, इसलिए हो सकता है कि वह पहुँच गया हो।</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">इवेंट स्ट्रीम ने HTTP %1$d लौटाया।</string>
     <string name="server_error_event_stream_oversized_frame">इवेंट स्ट्रीम ने बहुत बड़ा फ़्रेम भेजा।</string>
     <string name="server_error_response_too_large">सर्वर की प्रतिक्रिया इस डिवाइस के लिए बहुत बड़ी है।</string>
+    <string name="server_error_message_too_large">यह संदेश इस डिवाइस से भेजने के लिए बहुत बड़ा है।</string>
     <string name="server_error_event_stream_ended">इवेंट स्ट्रीम समाप्त हो गई।</string>
     <string name="server_error_event_stream_server_failure">इवेंट स्ट्रीम ने सर्वर की विफलता की सूचना दी।</string>
     <string name="server_tool_failed">टूल असफल</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">केवल चुने हुए दिखाएँ</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">बंद</string>
+    <string name="server_model_variant_minimal">न्यूनतम</string>
+    <string name="server_model_variant_low">कम</string>
+    <string name="server_model_variant_medium">मध्यम</string>
+    <string name="server_model_variant_high">उच्च</string>
     <string name="server_model_variant_extra_high">बहुत उच्च</string>
     <string name="server_model_variant_max">अधिकतम</string>
+    <string name="server_model_variant_ultra">अल्ट्रा</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">सोचना चालू</string>
     <string name="server_delivery_steering">दिशा देना</string>
     <string name="server_delivery_queued">कतारबद्ध</string>
 </resources>

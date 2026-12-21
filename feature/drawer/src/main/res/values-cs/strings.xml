@@ -24,6 +24,12 @@
     <string name="drawer_new_session">Nová relace</string>
     <string name="drawer_start_voice_call_description">Zahájit hlasový hovor</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Relace</string>
+    <string name="drawer_shortcut_search">Vyhledávání relací</string>
+    <string name="drawer_shortcut_previous">Předchozí relace</string>
+    <string name="drawer_shortcut_next">Další relace</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Archivované</string>
     <string name="drawer_archived_search_placeholder">Hledat v archivu</string>

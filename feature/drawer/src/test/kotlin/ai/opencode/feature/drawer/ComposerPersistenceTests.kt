@@ -277,8 +277,9 @@ class ComposerPersistenceTests {
         assertEquals("parkDraft preserves staged files", listOf(uploadedFile), homeState.subagentStack[0].pendingFiles)
         assertEquals("parkDraft preserves shared location", location, homeState.subagentStack[0].pendingLocation)
 
-        // 2. Family switch in SessionFeature: sending a draft in childSession clears it in ComposerPersistence
-        // so switching back to root and then back to childSession never resurrects the sent draft.
+        // 2. Family switch in SessionFeature: a subagent's draft survives the switch, but Send there posts
+        // nothing. Sending the root's draft clears it in ComposerPersistence, so switching away and back
+        // never resurrects the sent draft.
         val familyState = world.state {
             SessionFeature.State.session(server, session, cachedItems = emptyList(), initialTranscriptRequestIsExternal = true).copy(
                 familySessions = listOf(session, childSession),
@@ -317,16 +318,26 @@ class ComposerPersistenceTests {
         assertComposer(childSession.id, "Subagent draft", listOf(uploadedFile), location)
 
         familyStore.send(SessionFeature.Action.SendTapped)
-        assertComposer(childSession.id, "", emptyList(), null)
-        assertTrue(familyStore.state.isAwaitingReply)
-        familyStore.receiveBounded({ it is SessionFeature.Action.PromptAdmitted && it.sessionID == childSession.id }, "promptAdmitted")
-        assertNull("Sending clears the family draft from persistence", persistence.loadDraft(server.persistenceID, childSession.id))
+        assertComposer(childSession.id, "Subagent draft", listOf(uploadedFile), location)
+        assertFalse("A subagent's session takes no prompts", familyStore.state.isAwaitingReply)
 
         familyStore.send(SessionFeature.Action.FamilyPicked(session.id))
-        assertEquals(session.id, familyStore.state.session?.id)
+        familyStore.send(setDraft("Root draft"))
+        familyStore.send(SessionFeature.Action.FamilyPicked(childSession.id))
+        familyStore.send(SessionFeature.Action.FamilyPicked(session.id))
+        assertComposer(session.id, "Root draft", emptyList(), null)
+
+        familyStore.send(SessionFeature.Action.SendTapped)
+        assertComposer(session.id, "", emptyList(), null)
+        assertTrue(familyStore.state.isAwaitingReply)
+        familyStore.receiveBounded({ it is SessionFeature.Action.PromptAdmitted && it.sessionID == session.id }, "promptAdmitted")
+        assertNull("Sending clears the family draft from persistence", persistence.loadDraft(server.persistenceID, session.id))
 
         familyStore.send(SessionFeature.Action.FamilyPicked(childSession.id))
-        assertComposer(childSession.id, "", emptyList(), null)
+        assertEquals(childSession.id, familyStore.state.session?.id)
+
+        familyStore.send(SessionFeature.Action.FamilyPicked(session.id))
+        assertComposer(session.id, "", emptyList(), null)
         assertEquals("Sent draft never comes back from familyDrafts", "", familyStore.state.draft)
 
         // 3. Catch Up card with `readsOnView == false` does not restore persisted draft on `.task`,

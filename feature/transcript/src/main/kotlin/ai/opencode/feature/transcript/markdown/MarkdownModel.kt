@@ -57,13 +57,15 @@ data class InlineRun(
     val languageIdentifier: String? = null,
     val secondary: Boolean = false,
     val sessionChip: SessionChip? = null,
+    /** True for an HTTP(S) URL autolinked inside an inline code span (not an explicit Markdown link). */
+    val codeAutolink: Boolean = false,
 ) {
     /** Same attributes (everything but the text): adjacent runs that are can merge. */
     fun sameAttributes(other: InlineRun): Boolean =
         emphasized == other.emphasized && strong == other.strong && code == other.code &&
             strikethrough == other.strikethrough && link == other.link &&
             languageIdentifier == other.languageIdentifier && secondary == other.secondary &&
-            sessionChip == other.sessionChip
+            sessionChip == other.sessionChip && codeAutolink == other.codeAutolink
 }
 
 /**

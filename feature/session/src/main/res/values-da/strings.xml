@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Åbn fotoet i fuld skærm</string>
     <string name="session_attachment_image_description">Vedhæftet billede %1$d</string>
     <string name="session_attachment_video_description">Vedhæftet video %1$d</string>
+    <string name="session_attachment_video_file_description">Vedhæftet video %1$s</string>
+    <string name="session_attachment_open_video_label">Afspil videoen i fuld skærm</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Dit eget svar</string>
     <string name="session_answer_own_type_label">Skriv eller diktér dit eget svar</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Besked</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tilbage til hovedsessionen</string>
+    <string name="session_subagent_main_session">Hovedsession</string>
     <string name="session_header_open_from_catch_up_label">Åbn sessionen, og afslut gennemgang</string>
     <string name="session_header_show_details_label">Vis sessionsdetaljer</string>
     <string name="session_header_idle_description">Inaktiv</string>

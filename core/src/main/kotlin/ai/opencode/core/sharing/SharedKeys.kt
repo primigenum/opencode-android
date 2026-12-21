@@ -139,6 +139,22 @@ object SharedKeys {
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
+
+    /** Settings › Sessions › Start In: where a new session that names no folder starts. */
+    val newSessionStart = SharedKey.appStorage("new-session-start", NewSessionStart.DefaultDirectory)
+}
+
+/** Settings › Sessions › Start In. */
+@Serializable
+enum class NewSessionStart(@StringRes private val titleRes: Int) {
+    /** The folder the server was started in. */
+    @SerialName("default-directory") DefaultDirectory(R.string.core_new_session_start_default_directory_title),
+
+    /** The project with the newest session. */
+    @SerialName("recent-project") RecentProject(R.string.core_new_session_start_recent_project_title),
+    ;
+
+    val title: String get() = localized(titleRes)
 }
 
 /** How the drawer groups the sessions under Pinned and Open. */

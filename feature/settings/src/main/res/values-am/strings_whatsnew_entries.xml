@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">አዲስ የማጣመሪያ ማያዎች</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">አዲስ ስልክ ማዋቀር አሁን “ከኮምፒውተርዎ ጋር አጣምር” በሚለው ይጀምራል፦ ለዴስክቶፕ መተግበሪያው ወይም ለCLI የሚሆኑ ደረጃዎች፣ ከዚያም ለጣትዎ ምላሽ በሚሰጥ መስክ ላይ ኮዱን መቃኘት፣ አገናኙን መለጠፍ ወይም አገልጋዩን በእጅ ማከል።</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">አቅራቢዎችን አገናኝ</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">ቅንብሮች › ግንኙነቶች ከእርስዎ %1$s ሆነው በOpenCode አገልጋይዎ ላይ የሞዴል አቅራቢዎችን እንዲያገናኙ ያስችልዎታል፤ በመልዕክት መጻፊያው ውስጥ /connect መጻፍም ይከፍተዋል።</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">ፍለጋ ካለው ዝርዝር ውስጥ አቅራቢን ደረጃ በደረጃ ያክሉ።</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">በአሳሽዎ ይግቡ፣ API ቁልፍ ያስቀምጡ ወይም በOpenCode አገልጋይዎ ላይ ቀድሞ ያለውን መግቢያ ይጠቀሙ።</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">ከተገናኙ በኋላ ወዲያውኑ ከአዲሶቹ ሞዴሎች አንዱን ለመምረጥ ከ/connect ይጀምሩ። መለያዎችን በማንኛውም ጊዜ ይቀይሩ፣ ዳግም ይሰይሙ ወይም ያስወግዱ።</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">በመልዕክት መጻፊያው ውስጥ /connect ይጻፉ እና አቅራቢ ይምረጡ</string>
 </resources>

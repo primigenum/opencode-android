@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">全螢幕開啟照片</string>
     <string name="session_attachment_image_description">圖片附件 %1$d</string>
     <string name="session_attachment_video_description">影片附件 %1$d</string>
+    <string name="session_attachment_video_file_description">影片附件 %1$s</string>
+    <string name="session_attachment_open_video_label">全螢幕播放影片</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">你自己的答案</string>
     <string name="session_answer_own_type_label">輸入或口述你自己的答案</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">訊息</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">返回主要工作階段</string>
+    <string name="session_subagent_main_session">主要工作階段</string>
     <string name="session_header_open_from_catch_up_label">開啟工作階段並離開補看動態</string>
     <string name="session_header_show_details_label">顯示工作階段詳細資訊</string>
     <string name="session_header_idle_description">閒置</string>

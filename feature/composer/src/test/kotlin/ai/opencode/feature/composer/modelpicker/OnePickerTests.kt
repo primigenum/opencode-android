@@ -41,7 +41,7 @@ class OnePickerTests {
             showsAllModels = true,
         )
         assertEquals(
-            listOf("Favorites", "Recent", "OpenCode Zen", "Anthropic", "OpenAI", "Console Google", "Halcyon"),
+            listOf("Favorites", "Recent", "OpenCode", "Anthropic", "OpenAI", "Console Google", "Halcyon"),
             sections.map { it.title },
         )
         assertEquals(listOf(sonnetAnthropic), sections[0].models)

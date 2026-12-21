@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">Server OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Koneksi terputus setelah pesan dikirim, jadi pesan mungkin sudah diterima.</string>
@@ -116,6 +117,7 @@
     <string name="server_error_event_stream_http">Aliran event mengembalikan HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Aliran event mengirim bingkai yang terlalu besar.</string>
     <string name="server_error_response_too_large">Respons server terlalu besar untuk perangkat ini.</string>
+    <string name="server_error_message_too_large">Pesan ini terlalu besar untuk dikirim dari perangkat ini.</string>
     <string name="server_error_event_stream_ended">Aliran event berakhir.</string>
     <string name="server_error_event_stream_server_failure">Aliran event melaporkan kegagalan server.</string>
     <string name="server_tool_failed">Alat gagal</string>
@@ -186,9 +188,17 @@
     <string name="server_model_visibility_only_show">Tampilkan hanya yang dipilih</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Nonaktif</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Rendah</string>
+    <string name="server_model_variant_medium">Sedang</string>
+    <string name="server_model_variant_high">Tinggi</string>
     <string name="server_model_variant_extra_high">Ekstra tinggi</string>
     <string name="server_model_variant_max">Maksimal</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Berpikir</string>
     <string name="server_delivery_steering">Mengarahkan</string>
     <string name="server_delivery_queued">Dalam antrean</string>
 </resources>

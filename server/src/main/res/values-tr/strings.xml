@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Sunucu</string>
     <string name="server_friendly_name_numbered">Sunucu %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode sunucusu</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Mesaj gönderildikten sonra bağlantı koptu. Mesaj ulaşmış olabilir.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">Olay akışı HTTP %1$d döndürdü.</string>
     <string name="server_error_event_stream_oversized_frame">Olay akışı çok büyük bir çerçeve gönderdi.</string>
     <string name="server_error_response_too_large">Sunucu yanıtı bu cihaz için çok büyük.</string>
+    <string name="server_error_message_too_large">Bu mesaj bu cihazdan gönderilemeyecek kadar büyük.</string>
     <string name="server_error_event_stream_ended">Olay akışı sona erdi.</string>
     <string name="server_error_event_stream_server_failure">Olay akışı bir sunucu hatası bildirdi.</string>
     <string name="server_tool_failed">Araç başarısız oldu</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Yalnızca seçilenleri göster</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Kapalı</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Düşük</string>
+    <string name="server_model_variant_medium">Orta</string>
+    <string name="server_model_variant_high">Yüksek</string>
     <string name="server_model_variant_extra_high">Çok yüksek</string>
     <string name="server_model_variant_max">En yüksek</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Düşünme</string>
     <string name="server_delivery_steering">Yönlendirme</string>
     <string name="server_delivery_queued">Sırada</string>
 </resources>

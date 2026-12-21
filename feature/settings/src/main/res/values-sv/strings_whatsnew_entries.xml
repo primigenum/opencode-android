@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nya parkopplingsskärmar</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Att ställa in en ny telefon börjar nu med Para ihop med din dator: steg för datorappen eller CLI, följt av att skanna koden, klistra in länken eller lägga till servern manuellt, ovanpå ett fält som reagerar på ditt finger.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Anslut leverantörer</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Under Inställningar › Anslutningar kan du ansluta modelleverantörer på din OpenCode-server från din %1$s, och /connect i meddelandefältet öppnar sidan.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Lägg till en leverantör från en sökbar lista, ett steg i taget.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Logga in i webbläsaren, spara en API-nyckel eller använd en inloggning som redan finns på din OpenCode-server.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Börja med /connect för att välja en av de nya modellerna direkt efter anslutning. Växla mellan, byt namn på eller ta bort konton när som helst.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Skriv /connect i meddelandefältet och välj en leverantör</string>
 </resources>

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Öppna fotot i helskärm</string>
     <string name="session_attachment_image_description">Bildbilaga %1$d</string>
     <string name="session_attachment_video_description">Videobilaga %1$d</string>
+    <string name="session_attachment_video_file_description">Videobilaga %1$s</string>
+    <string name="session_attachment_open_video_label">Spela upp videon i helskärm</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ditt eget svar</string>
     <string name="session_answer_own_type_label">Skriv eller diktera ditt eget svar</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Meddelande</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tillbaka till huvudsessionen</string>
+    <string name="session_subagent_main_session">Huvudsession</string>
     <string name="session_header_open_from_catch_up_label">Öppna sessionen och avsluta Läs ikapp</string>
     <string name="session_header_show_details_label">Visa sessionsdetaljer</string>
     <string name="session_header_idle_description">Inaktiv</string>

@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Jauni savienošanas pārī ekrāni</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Jauna tālruņa iestatīšana tagad sākas ar “Savienot pārī ar savu datoru”: soļi datora lietotnei vai CLI, tad noskenē kodu, ielīmē saiti vai pievieno serveri manuāli — virs lauka, kas atsaucas uz tavu pirkstu.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Pievienot pakalpojumu sniedzējus</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Sadaļā Iestatījumi › Savienojumi vari pievienot modeļu pakalpojumu sniedzējus savā OpenCode serverī no %1$s, un /connect ziņas ievadē atver šo sadaļu.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Pievieno pakalpojumu sniedzēju soli pa solim no saraksta ar meklēšanu.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Pieraksties pārlūkprogrammā, saglabā API atslēgu vai izmanto pierakstīšanās datus, kas jau ir tavā OpenCode serverī.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Sāc ar /connect, lai uzreiz pēc pievienošanas izvēlētos kādu no jaunajiem modeļiem. Pārslēdz, pārdēvē vai noņem kontus jebkurā laikā.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Ieraksti /connect ziņas ievadē un izvēlies pakalpojumu sniedzēju</string>
 </resources>

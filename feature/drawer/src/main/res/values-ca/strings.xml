@@ -23,6 +23,12 @@
     <string name="drawer_new_session">Nova sessió</string>
     <string name="drawer_start_voice_call_description">Inicia una trucada de veu</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sessions</string>
+    <string name="drawer_shortcut_search">Cerca sessions</string>
+    <string name="drawer_shortcut_previous">Sessió anterior</string>
+    <string name="drawer_shortcut_next">Sessió següent</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arxivades</string>
     <string name="drawer_archived_search_placeholder">Cerca sessions arxivades</string>

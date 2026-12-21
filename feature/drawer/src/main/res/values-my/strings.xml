@@ -21,6 +21,12 @@
     <string name="drawer_new_session">စက်ရှင်အသစ်</string>
     <string name="drawer_start_voice_call_description">အသံခေါ်ဆိုမှု စတင်ပါ</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">စက်ရှင်များ</string>
+    <string name="drawer_shortcut_search">စက်ရှင်များကို ရှာရန်</string>
+    <string name="drawer_shortcut_previous">ယခင်စက်ရှင်</string>
+    <string name="drawer_shortcut_next">နောက်စက်ရှင်</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">မှတ်တမ်းတင်ထားသည်များ</string>
     <string name="drawer_archived_search_placeholder">မှတ်တမ်းများကို ရှာရန်</string>

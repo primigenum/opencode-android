@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">አገልጋይ</string>
     <string name="server_friendly_name_numbered">አገልጋይ %1$s</string>
+    <string name="server_friendly_name_opentunnel">የOpenCode አገልጋይ</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">መልእክቱ ከተላከ በኋላ ግንኙነቱ ተቋርጧል፣ ስለዚህ መልእክቱ ደርሶ ሊሆን ይችላል።</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">የክስተት ፍሰቱ HTTP %1$d መልሷል።</string>
     <string name="server_error_event_stream_oversized_frame">የክስተት ፍሰቱ ከመጠን በላይ ትልቅ የውሂብ ክፍል ልኳል።</string>
     <string name="server_error_response_too_large">የአገልጋዩ ምላሽ ለዚህ መሣሪያ በጣም ትልቅ ነው።</string>
+    <string name="server_error_message_too_large">ይህ መልእክት ከዚህ መሣሪያ ለመላክ በጣም ትልቅ ነው።</string>
     <string name="server_error_event_stream_ended">የክስተት ፍሰቱ ተጠናቋል።</string>
     <string name="server_error_event_stream_server_failure">የክስተት ፍሰቱ የአገልጋይ ብልሽት እንዳለ አሳውቋል።</string>
     <string name="server_tool_failed">መሳሪያው አልተሳካም</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">የተመረጡትን ብቻ አሳይ</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ጠፍቷል</string>
+    <string name="server_model_variant_minimal">አነስተኛ</string>
+    <string name="server_model_variant_low">ዝቅተኛ</string>
+    <string name="server_model_variant_medium">መካከለኛ</string>
+    <string name="server_model_variant_high">ከፍተኛ</string>
     <string name="server_model_variant_extra_high">እጅግ ከፍተኛ</string>
     <string name="server_model_variant_max">ከፍተኛው</string>
+    <string name="server_model_variant_ultra">እጅግ ከፍተኛ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">ማሰብ</string>
     <string name="server_delivery_steering">አቅጣጫ መስጠት</string>
     <string name="server_delivery_queued">ወረፋ ላይ</string>
 </resources>

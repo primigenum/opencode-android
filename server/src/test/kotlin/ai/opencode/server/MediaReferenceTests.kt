@@ -354,4 +354,23 @@ class MediaReferenceTests {
             assertEquals("GET /api/experimental/media/$hashB", requests[1].route)
         }
     }
+
+    @Test
+    fun imageEqualityReadsEachImagesBytesOnce() {
+        val bytes = ByteArray(4096) { (it * 31).toByte() }
+        val first = OpenCodeImageAttachment(id = "msg-img-0", data = bytes.copyOf())
+        val secondBytes = bytes.copyOf()
+        val second = OpenCodeImageAttachment(id = "msg-img-0", data = secondBytes)
+        assertEquals(first, second)
+
+        val changed = bytes.copyOf()
+        changed[2048] = (changed[2048] + 1).toByte()
+        assertFalse(first == OpenCodeImageAttachment(id = "msg-img-0", data = changed))
+        assertFalse(first == OpenCodeImageAttachment(id = "msg-img-0", data = bytes.copyOf(4095)))
+        assertFalse(first == OpenCodeImageAttachment(id = "msg-img-1", data = bytes.copyOf()))
+
+        // Later compares use the digest from the first one instead of walking the bytes again.
+        secondBytes[100] = (secondBytes[100] + 1).toByte()
+        assertEquals(first, second)
+    }
 }

@@ -28,7 +28,9 @@ import ai.opencode.feature.system.notifications.PushLevel
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.model.OpenCodeOAuthStatus
 import ai.opencode.server.friendlyName
+import ai.opencode.server.model.OpenCodeModel
 
 /**
  * Home's connection, as Settings shows it. Home owns the stream and passes the status in
@@ -47,6 +49,10 @@ sealed interface SettingsPage {
     data object Language : SettingsPage
     /** Settings › Sessions: the transcript and composer preferences. */
     data object Sessions : SettingsPage
+    /** Settings › Connections: the server's providers and their connections. */
+    data object Connections : SettingsPage
+    /** Settings › Connections › Add Provider. */
+    data object AddProvider : SettingsPage
     /** Settings › Models (experimental `hideModels`). */
     data object Models : SettingsPage
     /** Settings › Models › one provider (`ModelVisibilityProviderView`). */
@@ -102,6 +108,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val switchingTo: OpenCodeServer? = null,
         val connectionErrorMessage: String? = null,
         val credentialsRejected: Boolean = false,
+        /** The folder the server was started in, once it has said; Sessions › Start In's footer names it. */
+        val defaultDirectory: String? = null,
         val notifications: NotificationsStatus = NotificationsStatus(),
         /** What the push shows, fixed as it opens: Settings, or What's New from the drawer's row. */
         val root: Root = Root.settings,
@@ -109,6 +117,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val path: List<SettingsPage> = emptyList(),
         val whatsNew: WhatsNewFeature.State = WhatsNewFeature.State(),
         val serverDetails: ServerDetailsFeature.State? = null,
+        val connections: ConnectionsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val diagnostics: DiagnosticsPageState = DiagnosticsPageState(),
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
@@ -122,6 +131,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
              * Opened from the drawer's Manage Servers…: Settings arrives showing the server page.
              */
             fun focusingServers(server: OpenCodeServer?) = State(server = server, path = listOf(SettingsPage.Server))
+
+            /** Opened by the composer's `/connect`: Settings arrives showing Connections. */
+            fun connections(server: OpenCodeServer) =
+                State(server = server, path = listOf(SettingsPage.Connections), connections = ConnectionsFeature.State(server, picksModel = true))
 
             /** What's New opened from the drawer's row, pushed the same way as Settings. */
             fun whatsNew(server: OpenCodeServer?) = State(server = server, root = Root.whatsNew)
@@ -141,6 +154,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val switchingTo: OpenCodeServer?,
             val connectionErrorMessage: String?,
             val credentialsRejected: Boolean,
+            val defaultDirectory: String? = null,
         ) : Action
 
         /** Home's notification state changed. */
@@ -159,6 +173,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class Settings(val action: HomeSettingsFeature.Action) : Action
         data class WhatsNew(val action: WhatsNewFeature.Action) : Action
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
+        data class Connections(val action: ConnectionsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
 
@@ -187,6 +202,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class NotificationsToggled(val isOn: Boolean) : SettingsDelegate
         data class NotifyAboutPicked(val level: PushLevel) : SettingsDelegate
         data object AndroidNotificationSettingsTapped : SettingsDelegate
+        /** A provider connected: the server's models changed. */
+        data object ConnectionsChanged : SettingsDelegate
+        /** A model picked in Connections after `/connect`: Home gives it to the session and closes Settings. */
+        data class ModelChosen(val model: OpenCodeModel) : SettingsDelegate
         /** What's New's action that leaves Settings for a session (`HomeFeature.tryWhatsNew`). */
         data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
     }
@@ -217,12 +236,20 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         ),
         ifLet(
             parent = ifLet(
-                parent = core,
-                state = { it.serverDetails },
-                setState = { s, c -> s.copy(serverDetails = c) },
-                action = { (it as? Action.ServerDetails)?.action },
-                embed = { Action.ServerDetails(it) },
-                child = ServerDetailsFeature(),
+                parent = ifLet(
+                    parent = core,
+                    state = { it.serverDetails },
+                    setState = { s, c -> s.copy(serverDetails = c) },
+                    action = { (it as? Action.ServerDetails)?.action },
+                    embed = { Action.ServerDetails(it) },
+                    child = ServerDetailsFeature(),
+                    childID = { it.server.persistenceID },
+                ),
+                state = { it.connections },
+                setState = { s, c -> s.copy(connections = c) },
+                action = { (it as? Action.Connections)?.action },
+                embed = { Action.Connections(it) },
+                child = ConnectionsFeature(),
                 childID = { it.server.persistenceID },
             ),
             state = { it.modelVisibility },
@@ -251,6 +278,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 switchingTo = action.switchingTo,
                 connectionErrorMessage = action.connectionErrorMessage,
                 credentialsRejected = action.credentialsRejected,
+                defaultDirectory = action.defaultDirectory,
                 voice = state.voice.copy(server = action.server),
             )
             // Server Details is keyed by the server: a switch opens a fresh page.
@@ -260,12 +288,16 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged && next.modelVisibility != null) {
                 next = next.copy(modelVisibility = action.server?.let { ModelVisibilityFeature.State(it) })
             }
+            if (serverChanged && next.connections != null) {
+                next = next.copy(connections = action.server?.let { ConnectionsFeature.State(it) })
+            }
             Reduced(
                 next,
                 if (serverChanged) {
                     Effect.merge(
                         leaveServerDetails(state.serverDetails),
                         if (next.modelVisibility != null) Effect.send(Action.ModelVisibility(ModelVisibilityFeature.Action.Task)) else Effect.none(),
+                        if (next.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.Task)) else Effect.none(),
                     )
                 } else {
                     Effect.none()
@@ -302,6 +334,16 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 ),
             ),
         )
+        is Action.Connections -> {
+            val child = action.action
+            val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
+            val accountChanged = child is ConnectionsFeature.Action.AccountChanged && child.error == null
+            when {
+                child is ConnectionsFeature.Action.ModelPicked -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ModelChosen(child.model))))
+                connected || accountChanged -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)))
+                else -> Reduced(state)
+            }
+        }
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
         }
@@ -327,6 +369,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             SettingsPage.ServerDetails ->
                 if (server != null && next.serverDetails?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverDetails = ServerDetailsFeature.State(server))
+                }
+            SettingsPage.Connections ->
+                if (server != null && next.connections?.server?.persistenceID != server.persistenceID) {
+                    next = next.copy(connections = ConnectionsFeature.State(server))
                 }
             SettingsPage.Models ->
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
@@ -395,6 +441,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     private fun setPath(state: State, path: List<SettingsPage>): Reduced<State, Action> {
         var next = state.copy(path = path)
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
+        if (SettingsPage.Connections !in path) next = next.copy(connections = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
         var effect: Effect<Action> = Effect.none()
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
@@ -439,6 +486,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 fun WhatsNewEntry.SettingsDestination.settingsPage(): SettingsPage = when (this) {
     WhatsNewEntry.SettingsDestination.Themes -> SettingsPage.Themes
     WhatsNewEntry.SettingsDestination.Sessions -> SettingsPage.Sessions
+    WhatsNewEntry.SettingsDestination.Connections -> SettingsPage.Connections
     WhatsNewEntry.SettingsDestination.Voice -> SettingsPage.Voice
     WhatsNewEntry.SettingsDestination.Notifications -> SettingsPage.Notifications
     WhatsNewEntry.SettingsDestination.Servers -> SettingsPage.Server

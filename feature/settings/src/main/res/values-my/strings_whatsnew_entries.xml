@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">တွဲချိတ်မှု မျက်နှာပြင်အသစ်များ</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">ဖုန်းအသစ် သတ်မှတ်ခြင်းသည် ယခုအခါ “သင့်ကွန်ပျူတာနှင့် တွဲချိတ်ပါ” ဖြင့် စတင်သည်: ဒက်စ်တော့အက်ပ် သို့မဟုတ် CLI အတွက် အဆင့်များ ပါဝင်ပြီး ထို့နောက် သင့်လက်ချောင်းကို တုံ့ပြန်သည့် နောက်ခံပြင်ပေါ်တွင် ကုဒ်စကင်ဖတ်ခြင်း၊ လင့်ခ်ကူးထည့်ခြင်း သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင်ထည့်ခြင်းတို့ လုပ်ဆောင်နိုင်သည်။</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">ဝန်ဆောင်မှုပေးသူများ ချိတ်ဆက်ပါ</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">ဆက်တင်များ › ချိတ်ဆက်မှုများ တွင် သင့် OpenCode ဆာဗာရှိ မော်ဒယ်ဝန်ဆောင်မှုပေးသူများကို သင့် %1$s မှ ချိတ်ဆက်နိုင်ပြီး စာရေးကွက်တွင် /connect ဖြင့် ၎င်းကို ဖွင့်နိုင်သည်။</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">ရှာဖွေနိုင်သော စာရင်းမှ ဝန်ဆောင်မှုပေးသူကို တစ်ဆင့်ချင်း ထည့်ပါ။</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">သင့်ဘရောက်ဇာတွင် အကောင့်ဝင်ပါ၊ API သော့ သိမ်းဆည်းပါ၊ သို့မဟုတ် သင့် OpenCode ဆာဗာတွင် ရှိပြီးသား အကောင့်ကို သုံးပါ။</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">ချိတ်ဆက်ပြီးသည်နှင့် မော်ဒယ်အသစ်များထဲမှ တစ်ခုကို ချက်ချင်းရွေးရန် /connect မှ စတင်ပါ။ အကောင့်များကို အချိန်မရွေး ပြောင်းလဲ၊ အမည်ပြောင်း သို့မဟုတ် ဖယ်ရှားနိုင်ပါသည်။</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">စာရေးကွက်တွင် /connect ရိုက်ထည့်ပြီး ဝန်ဆောင်မှုပေးသူတစ်ခု ရွေးပါ</string>
 </resources>

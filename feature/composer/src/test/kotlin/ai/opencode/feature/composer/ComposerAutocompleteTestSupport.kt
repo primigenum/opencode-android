@@ -45,6 +45,7 @@ class ComposerAutocompleteTestHost :
         data object SendTapped : Action
         data object RefreshRequestedOpen : Action
         data class ReplyCompleted(val sessionID: String) : Action
+        data object OpenConnections : Action
     }
 
     private enum class CancelID { Catalog, Commands, Files, Sessions, AutoRun, CommandWait }
@@ -55,7 +56,7 @@ class ComposerAutocompleteTestHost :
             apply(next, ComposerAutocompleteReducer.draftChanged(next.autocomplete, next.host, environment()))
         }
         is Action.Autocomplete -> apply(state, ComposerAutocompleteReducer.reduce(action.action, state.autocomplete, state.host, environment()))
-        Action.SendTapped, Action.RefreshRequestedOpen, is Action.ReplyCompleted -> Reduced(state)
+        Action.SendTapped, Action.RefreshRequestedOpen, is Action.ReplyCompleted, Action.OpenConnections -> Reduced(state)
     }
 
     private fun apply(state: State, outcome: ComposerAutocompleteOutcome<Action>): Reduced<State, Action> =
@@ -76,6 +77,7 @@ class ComposerAutocompleteTestHost :
         sendTapped = { Action.SendTapped },
         refreshRequestedOpen = { Action.RefreshRequestedOpen },
         replyCompleted = { Action.ReplyCompleted(it) },
+        openConnections = { Action.OpenConnections },
     )
 }
 

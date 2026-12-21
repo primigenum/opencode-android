@@ -21,4 +21,4 @@ fun OpenCodeMarkdownBlock.linkTextBlock(): LinkTextBlock = when (val kind = kind
 
 fun List<OpenCodeMarkdownBlock>.linkTextBlocks(): List<LinkTextBlock> = map { it.linkTextBlock() }
 
-private fun InlineText.linkTextRuns(): List<LinkTextRun> = runs.map { LinkTextRun(it.text, it.link, it.code) }
+private fun InlineText.linkTextRuns(): List<LinkTextRun> = runs.map { LinkTextRun(it.text, it.link.takeUnless { _ -> it.codeAutolink }, it.code) }

@@ -1,5 +1,6 @@
 package ai.opencode.server.live
 
+import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
@@ -179,7 +180,7 @@ internal data class PairingSessionPayload(val token: String, val deviceName: Str
 }
 
 @Serializable
-internal data class InfoPayload(val urls: List<String>? = null, val paths: Paths? = null) {
+internal data class InfoPayload(val urls: List<String>? = null, val paths: Paths? = null, val hostname: String? = null) {
     @Serializable
     data class Paths(val tmp: String)
 }
@@ -219,6 +220,12 @@ internal data class SessionPayload(
 internal data class RevertPayload(val messageID: String)
 
 @Serializable
+internal data class ProviderInfoPayload(val id: String, val name: String? = null) {
+    val displayName: String?
+        get() = name?.trim()?.takeUnless { it.isEmpty() || it == id || (id == "opencode" && it == "OpenCode Zen") }
+}
+
+@Serializable
 internal data class ModelInfoPayload(
     val id: String? = null,
     val modelID: String,
@@ -235,8 +242,8 @@ internal data class ModelInfoPayload(
     @Serializable data class Limit(val context: Int? = null)
     @Serializable data class Variant(val id: String)
 
-    val model: OpenCodeModel
-        get() = OpenCodeModel(
+    fun model(providerNames: Map<String, String?> = emptyMap()): OpenCodeModel =
+        OpenCodeModel(
             modelID = modelID,
             providerID = providerID,
             name = name,
@@ -245,12 +252,14 @@ internal data class ModelInfoPayload(
             catalogID = id?.takeIf { it != modelID },
             variants = (variants ?: emptyList()).map { it.id }.filter { it != "default" },
             canonicalProviderID = canonical,
+            providerName = providerNames[providerID],
         )
 }
 
 @Serializable
 internal data class TimePayload(
     val updated: Double,
+    val busy: Long? = null,
     val idle: Long? = null,
     val viewed: Long? = null,
     /** Set (epoch milliseconds) while the session is archived. */
@@ -653,9 +662,38 @@ internal data class MCPServerPayload(val name: String, val status: Status, val i
 }
 
 @Serializable
-internal data class IntegrationPayload(val id: String, val name: String, val connections: List<Connection>) {
+internal data class IntegrationPayload(
+    val id: String,
+    val name: String,
+    val metadata: Map<String, JsonElement>? = null,
+    val methods: List<Method> = emptyList(),
+    val connections: List<Connection>,
+) {
     @Serializable
-    data class Connection(val type: String, val label: String? = null, val method: String? = null, val name: String? = null)
+    data class Connection(
+        val type: String,
+        val id: String? = null,
+        val label: String? = null,
+        val method: String? = null,
+        val name: String? = null,
+        val status: Status? = null,
+        val experimental: Experimental? = null,
+    )
+
+    @Serializable
+    data class Status(val message: String? = null)
+
+    @Serializable
+    data class Experimental(val identity: String? = null)
+
+    @Serializable
+    data class Method(
+        val type: String,
+        val id: String? = null,
+        val label: String? = null,
+        val form: List<OpenCodeFormField>? = null,
+        val command: List<String>? = null,
+    )
 }
 
 @Serializable
@@ -665,7 +703,10 @@ internal data class OAuthMethodPayload(val id: String? = null, val type: String)
 internal data class IntegrationMethodsPayload(val methods: List<OAuthMethodPayload>)
 
 @Serializable
-internal data class OAuthAttemptPayload(val attemptID: String, val url: String, val instructions: String, val mode: String)
+internal data class OAuthAttemptPayload(val attemptID: String, val url: String, val instructions: String, val mode: String, val paste: Boolean? = null, val notice: String? = null)
+
+@Serializable
+internal data class CommandAttemptPayload(val attemptID: String)
 
 @Serializable
 internal data class OAuthStatusPayload(val status: String, val message: String? = null)

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Suraty doly ekranda açyň</string>
     <string name="session_attachment_image_description">Surat goşundysy %1$d</string>
     <string name="session_attachment_video_description">Wideo goşundysy %1$d</string>
+    <string name="session_attachment_video_file_description">Wideo goşundysy: %1$s</string>
+    <string name="session_attachment_open_video_label">Wideony doly ekranda aýtdyryň</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Öz jogabyňyz</string>
     <string name="session_answer_own_type_label">Öz jogabyňyzy ýazyň ýa-da aýdyp ýazdyryň</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Habar</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Esasy sessiýa dolan</string>
+    <string name="session_subagent_main_session">Esasy sessiýa</string>
     <string name="session_header_open_from_catch_up_label">Sessiýany açyň we «Habarly bol» bölüminden çykyň</string>
     <string name="session_header_show_details_label">Sessiýanyň maglumatlaryny görkez</string>
     <string name="session_header_idle_description">Boş</string>

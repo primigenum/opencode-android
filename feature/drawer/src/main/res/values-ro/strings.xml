@@ -23,6 +23,12 @@
     <string name="drawer_new_session">Sesiune nouă</string>
     <string name="drawer_start_voice_call_description">Pornește un apel vocal</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sesiuni</string>
+    <string name="drawer_shortcut_search">Caută sesiuni</string>
+    <string name="drawer_shortcut_previous">Sesiunea anterioară</string>
+    <string name="drawer_shortcut_next">Sesiunea următoare</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arhivate</string>
     <string name="drawer_archived_search_placeholder">Caută în arhivate</string>

@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Нови екрани за сдвояване</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Настройването на нов телефон вече започва със „Сдвояване с вашия компютър“: стъпки за настолното приложение или CLI, а после сканирате кода, поставяте връзката или добавяте сървъра ръчно, върху поле, което реагира на пръста ви.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Свързване на доставчици</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">В Настройки › Връзки можете да свързвате доставчици на модели на вашия OpenCode сървър от %1$s, а /connect в редактора на съобщения отваря раздела.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Добавете доставчик от списък с търсене, стъпка по стъпка.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Влезте през браузъра, запазете API ключ или използвайте данни за вход, които вече са на вашия OpenCode сървър.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Започнете от /connect, за да изберете един от новите модели веднага след свързването. Сменяйте, преименувайте или премахвайте акаунти по всяко време.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Напишете /connect в редактора на съобщения и изберете доставчик</string>
 </resources>

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">写真を全画面で開く</string>
     <string name="session_attachment_image_description">添付画像%1$d</string>
     <string name="session_attachment_video_description">添付動画%1$d</string>
+    <string name="session_attachment_video_file_description">添付動画 %1$s</string>
+    <string name="session_attachment_open_video_label">動画を全画面で再生</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">自分の言葉での回答</string>
     <string name="session_answer_own_type_label">自分の回答を入力または音声入力</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">メッセージ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">メインセッションに戻る</string>
+    <string name="session_subagent_main_session">メインセッション</string>
     <string name="session_header_open_from_catch_up_label">セッションを開いて未読の確認を終了</string>
     <string name="session_header_show_details_label">セッションの詳細を表示</string>
     <string name="session_header_idle_description">待機中</string>

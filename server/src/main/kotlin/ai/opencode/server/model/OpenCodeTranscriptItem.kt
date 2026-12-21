@@ -8,6 +8,7 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import java.security.MessageDigest
 import java.time.Instant
 import java.util.Base64
 
@@ -85,10 +86,19 @@ class OpenCodeImageAttachment(
             return width.toDouble() / height.toDouble()
         }
 
-    override fun equals(other: Any?): Boolean = other is OpenCodeImageAttachment && other.id == id &&
-        other.data.contentEquals(data) && other.mediaHash == mediaHash && other.name == name && other.mime == mime &&
-        other.byteCount == byteCount && other.pixelWidth == pixelWidth && other.pixelHeight == pixelHeight &&
-        other.isUnavailable == isUnavailable
+    private val dataDigest: ByteArray by lazy { MessageDigest.getInstance("SHA-256").digest(data) }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is OpenCodeImageAttachment) return false
+        if (other.id != id || other.isUnavailable != isUnavailable || other.mediaHash != mediaHash) return false
+        if (other.byteCount != byteCount || other.pixelWidth != pixelWidth || other.pixelHeight != pixelHeight) return false
+        if (other.name != name || other.mime != mime) return false
+        if (other.data === data) return true
+        if (other.data.size != data.size) return false
+        if (data.size < 512) return other.data.contentEquals(data)
+        return other.dataDigest.contentEquals(dataDigest)
+    }
 
     override fun hashCode(): Int = 31 * id.hashCode() + data.contentHashCode()
     override fun toString(): String = "OpenCodeImageAttachment(id=$id, ${data.size} bytes" +

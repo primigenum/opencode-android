@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">Server OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Spojenie sa prerušilo po odoslaní správy, takže správa mohla byť doručená.</string>
@@ -134,6 +135,7 @@
     <string name="server_error_event_stream_http">Prúd udalostí vrátil HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Prúd udalostí odoslal príliš veľký rámec.</string>
     <string name="server_error_response_too_large">Odpoveď servera je pre toto zariadenie príliš veľká.</string>
+    <string name="server_error_message_too_large">Táto správa je príliš veľká na odoslanie z tohto zariadenia.</string>
     <string name="server_error_event_stream_ended">Prúd udalostí sa skončil.</string>
     <string name="server_error_event_stream_server_failure">Prúd udalostí nahlásil zlyhanie servera.</string>
     <string name="server_tool_failed">Nástroj zlyhal</string>
@@ -225,9 +227,17 @@
     <string name="server_model_visibility_only_show">Zobraziť len vybrané</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Vypnuté</string>
+    <string name="server_model_variant_minimal">Minimálna</string>
+    <string name="server_model_variant_low">Nízka</string>
+    <string name="server_model_variant_medium">Stredná</string>
+    <string name="server_model_variant_high">Vysoká</string>
     <string name="server_model_variant_extra_high">Mimoriadne vysoké</string>
     <string name="server_model_variant_max">Maximum</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Premýšľanie</string>
     <string name="server_delivery_steering">Usmerňovanie</string>
     <string name="server_delivery_queued">Zaradené do fronty</string>
 </resources>

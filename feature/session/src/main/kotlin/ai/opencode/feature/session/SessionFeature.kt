@@ -931,6 +931,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** A recording's words for another session's composer, unsent. */
         data class KeepDraft(val target: SharedDraftTarget, val draft: SharedComposerDraft) : Delegate
         data object ReportProblem : Delegate
+        /** The composer's `/connect`: Home opens Settings › Connections. */
+        data object OpenConnections : Delegate
     }
 
     /** One authoritative read's result. */

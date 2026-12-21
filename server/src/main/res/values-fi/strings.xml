@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Palvelin</string>
     <string name="server_friendly_name_numbered">Palvelin %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-palvelin</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Yhteys katkesi viestin lähettämisen jälkeen, joten viesti saattoi mennä perille.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">Tapahtumavirta palautti HTTP-tilakoodin %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Tapahtumavirta lähetti liian suuren kehyksen.</string>
     <string name="server_error_response_too_large">Palvelimen vastaus on liian suuri tälle laitteelle.</string>
+    <string name="server_error_message_too_large">Tämä viesti on liian suuri lähetettäväksi tältä laitteelta.</string>
     <string name="server_error_event_stream_ended">Tapahtumavirta päättyi.</string>
     <string name="server_error_event_stream_server_failure">Tapahtumavirta ilmoitti palvelinvirheestä.</string>
     <string name="server_tool_failed">Työkalu epäonnistui</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Näytä vain valitut</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Pois käytöstä</string>
+    <string name="server_model_variant_minimal">Minimaalinen</string>
+    <string name="server_model_variant_low">Matala</string>
+    <string name="server_model_variant_medium">Keskitaso</string>
+    <string name="server_model_variant_high">Korkea</string>
     <string name="server_model_variant_extra_high">Erittäin korkea</string>
     <string name="server_model_variant_max">Suurin</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Pohdinta</string>
     <string name="server_delivery_steering">Ohjaus</string>
     <string name="server_delivery_queued">Jonossa</string>
 </resources>

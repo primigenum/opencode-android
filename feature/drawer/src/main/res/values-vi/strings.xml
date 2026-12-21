@@ -21,6 +21,12 @@
     <string name="drawer_new_session">Phiên mới</string>
     <string name="drawer_start_voice_call_description">Bắt đầu cuộc gọi thoại</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Phiên</string>
+    <string name="drawer_shortcut_search">Tìm kiếm phiên</string>
+    <string name="drawer_shortcut_previous">Phiên trước</string>
+    <string name="drawer_shortcut_next">Phiên tiếp theo</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Đã lưu trữ</string>
     <string name="drawer_archived_search_placeholder">Tìm phiên đã lưu trữ</string>

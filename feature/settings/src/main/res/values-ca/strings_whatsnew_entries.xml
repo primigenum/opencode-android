@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Noves pantalles d\'aparellament</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar un mòbil nou ara comença amb Aparella amb el teu ordinador: passos per a l\'aplicació d\'escriptori o la CLI, i després escaneja el codi, enganxa l\'enllaç o afegeix el servidor manualment, sobre un camp que respon al dit.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Connecta proveïdors</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">A Configuració › Connexions pots connectar proveïdors de models al teu servidor d\'OpenCode des del teu %1$s, i /connect al redactor ho obre.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Afegeix un proveïdor des d\'una llista amb cerca, pas a pas.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Inicia la sessió al navegador, desa una tecla API o fes servir un inici de sessió que ja tinguis al teu servidor OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Comença des de /connect per triar un dels models nous just després de connectar-te. Canvia de compte, canvia\'n el nom o elimina\'n en qualsevol moment.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Escriu /connect al redactor i tria un proveïdor</string>
 </resources>

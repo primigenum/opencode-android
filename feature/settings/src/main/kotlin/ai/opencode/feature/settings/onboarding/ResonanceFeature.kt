@@ -31,6 +31,8 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
          * and the connected beat has shown over the app.
          */
         val isFirstRun: Boolean = false,
+        /** Opened explicitly to add another server when saved servers already exist. */
+        val isPresented: Boolean = false,
         /** The view is on screen. */
         val isShowing: Boolean = false,
         val mode: Mode = Mode.desktop,
@@ -106,6 +108,9 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
 
         /** The failure's Cancel: back to the onboarding. */
         data object BackToOnboarding : Request
+
+        /** Dismisses the Add Server flow back to existing servers or Home. */
+        data object Dismiss : Request
     }
 
     sealed interface Action {
@@ -130,6 +135,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         data object CancelPairingTapped : Action
         data object TryAgainTapped : Action
         data object FailureCancelTapped : Action
+        data object DismissTapped : Action
 
         /** From `AppFeature`: a pairing or connection started while the onboarding shows. */
         data object PairingBegan : Action
@@ -158,6 +164,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             state.copy(
                 isShowing = false,
                 isFirstRun = false,
+                isPresented = false,
                 lockedCode = null,
                 isManualOpen = false,
                 landing = Landing.None,
@@ -288,6 +295,23 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
 
         Action.FailureCancelTapped -> Reduced(state, Effect.send(Action.Delegate(Request.BackToOnboarding)))
 
+        Action.DismissTapped -> Reduced(
+            state.copy(
+                isPresented = false,
+                isManualOpen = false,
+                manualProblem = null,
+                manualAttempt = false,
+                lockedCode = null,
+                retryLink = null,
+                landing = Landing.None,
+                landedName = null,
+            ),
+            Effect.merge(
+                Effect.cancel(listOf(CancelID.Lock, CancelID.Pasted, CancelID.Camera, CancelID.Landing)),
+                Effect.send(Action.Delegate(Request.Dismiss)),
+            ),
+        )
+
         // A deep link can start it over the sheet or a code's lock: Pairing replaces both.
         Action.PairingBegan -> Reduced(
             state.copy(
@@ -347,6 +371,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
                 landing = Landing.None,
                 landedName = null,
                 isFirstRun = false,
+                isPresented = false,
                 retryLink = null,
                 manualAttempt = false,
             ),

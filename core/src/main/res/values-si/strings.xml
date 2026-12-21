@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">කිසිවක් නැත</string>
     <string name="core_session_list_grouping_date_title">දිනය</string>
     <string name="core_session_list_grouping_project_title">ව්‍යාපෘතිය</string>
+    <string name="core_new_session_start_default_directory_title">පෙරනිමි නාමාවලිය</string>
+    <string name="core_new_session_start_recent_project_title">මෑත ව්‍යාපෘතිය</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">නියෝජිතයා තේරීම</string>
     <string name="core_experiment_hide_models_title">භාවිත නොකරන ආකෘති සඟවන්න</string>

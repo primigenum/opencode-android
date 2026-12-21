@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Opna myndina á fullum skíggja</string>
     <string name="session_attachment_image_description">Viðheft mynd %1$d</string>
     <string name="session_attachment_video_description">Viðheft sjónband %1$d</string>
+    <string name="session_attachment_video_file_description">Viðheft sjónband %1$s</string>
+    <string name="session_attachment_open_video_label">Spæl sjónbandið á heilum skíggja</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Títt egna svar</string>
     <string name="session_answer_own_type_label">Skriva ella tala títt egna svar inn</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Boð</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Aftur til høvuðssetuna</string>
+    <string name="session_subagent_main_session">Høvuðsseta</string>
     <string name="session_header_open_from_catch_up_label">Opna setuna og far úr yvirlitinum</string>
     <string name="session_header_show_details_label">Vís smálutir um setuna</string>
     <string name="session_header_idle_description">Óvirkin</string>

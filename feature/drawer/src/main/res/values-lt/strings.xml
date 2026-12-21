@@ -24,6 +24,12 @@
     <string name="drawer_new_session">Naujas seansas</string>
     <string name="drawer_start_voice_call_description">Pradėti balso skambutį</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Seansai</string>
+    <string name="drawer_shortcut_search">Ieškoti seansų</string>
+    <string name="drawer_shortcut_previous">Ankstesnis seansas</string>
+    <string name="drawer_shortcut_next">Kitas seansas</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Suarchyvuoti</string>
     <string name="drawer_archived_search_placeholder">Ieškoti archyve</string>

@@ -108,6 +108,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveur</string>
     <string name="server_friendly_name_numbered">Serveur %1$s</string>
+    <string name="server_friendly_name_opentunnel">Serveur OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">La connexion a été interrompue après l’envoi du message. Il a peut-être été reçu.</string>
@@ -128,6 +129,7 @@
     <string name="server_error_event_stream_http">Le flux d’événements a renvoyé le code HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Le flux d’événements a envoyé une trame trop volumineuse.</string>
     <string name="server_error_response_too_large">La réponse du serveur est trop volumineuse pour cet appareil.</string>
+    <string name="server_error_message_too_large">Ce message est trop volumineux pour être envoyé depuis cet appareil.</string>
     <string name="server_error_event_stream_ended">Le flux d’événements s’est terminé.</string>
     <string name="server_error_event_stream_server_failure">Le flux d’événements a signalé une défaillance du serveur.</string>
     <string name="server_tool_failed">Échec de l’outil</string>
@@ -212,9 +214,17 @@
     <string name="server_model_visibility_only_show">Afficher uniquement la sélection</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Désactivé</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Faible</string>
+    <string name="server_model_variant_medium">Moyen</string>
+    <string name="server_model_variant_high">Élevé</string>
     <string name="server_model_variant_extra_high">Très élevé</string>
     <string name="server_model_variant_max">Max</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Réflexion</string>
     <string name="server_delivery_steering">Orientation</string>
     <string name="server_delivery_queued">En file d’attente</string>
 </resources>

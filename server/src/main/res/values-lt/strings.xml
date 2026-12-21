@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveris</string>
     <string name="server_friendly_name_numbered">Serveris %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode serveris</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Ryšys nutrūko išsiuntus pranešimą, tad jis galėjo būti gautas.</string>
@@ -134,6 +135,7 @@
     <string name="server_error_event_stream_http">Įvykių srautas grąžino HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Įvykių srautas atsiuntė per didelį kadrą.</string>
     <string name="server_error_response_too_large">Serverio atsakymas per didelis šiam įrenginiui.</string>
+    <string name="server_error_message_too_large">Ši žinutė per didelė, kad ją būtų galima išsiųsti iš šio įrenginio.</string>
     <string name="server_error_event_stream_ended">Įvykių srautas baigėsi.</string>
     <string name="server_error_event_stream_server_failure">Įvykių srautas pranešė apie serverio triktį.</string>
     <string name="server_tool_failed">Įrankio vykdymas nepavyko</string>
@@ -225,9 +227,17 @@
     <string name="server_model_visibility_only_show">Rodyti tik pasirinktus</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Išjungta</string>
+    <string name="server_model_variant_minimal">Minimalus</string>
+    <string name="server_model_variant_low">Žemas</string>
+    <string name="server_model_variant_medium">Vidutinis</string>
+    <string name="server_model_variant_high">Aukštas</string>
     <string name="server_model_variant_extra_high">Ypač aukštas</string>
     <string name="server_model_variant_max">Maksimalus</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Mąstymas</string>
     <string name="server_delivery_steering">Nukreipimas</string>
     <string name="server_delivery_queued">Eilėje</string>
 </resources>

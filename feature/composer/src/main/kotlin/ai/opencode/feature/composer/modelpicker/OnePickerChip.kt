@@ -20,6 +20,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
@@ -44,6 +45,7 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -51,13 +53,14 @@ import kotlin.math.roundToInt
 
 /**
  * One Picker's composer chip, the provider's mark, the short model name and the level word dimmed
- * ([OnePickerTunables.LEVEL_ALPHA]). A tap opens One Picker. The name rolls (a few dp of travel, a
- * slight scale and blur) only when [ModelKey] changes, so a level change rolls the word alone, and
+ * ([OnePickerTunables.LEVEL_ALPHA]), left off at the model's default level and whenever the name and
+ * the model's longest level word don't fit together, so the name is never cut off for it. A tap
+ * opens One Picker. The name rolls (a few dp of travel, a slight scale and blur) only when [ModelKey] changes, so a level change rolls the word alone, and
  * the chip's width eases with them; neither animates while the picker is shown. Its root-dp frame
  * goes to [OnePickerController.chipFrame].
  *
- * TalkBack: one "Choose model" button whose value is the name and level; on an adjustable model it
- * is also a slider whose steps send [ModelPickerEvent.ModelRowLevelChanged]. Material 3 Expressive:
+ * TalkBack: one "Choose model" button whose value is the name and level, shown or not; on an
+ * adjustable model it is also a slider whose steps send [ModelPickerEvent.ModelRowLevelChanged]. Material 3 Expressive:
  * no button chrome of its own, as the composer's other chips.
  *
  * [targetDrop]: how far its target sits below its ink (the composer's `pickerTargetDrop`).
@@ -83,9 +86,10 @@ fun OnePickerChip(
     val animates = !controller.isShown
     val model = state.currentModelInfo
     val level = state.currentLevel
-    val value = listOfNotNull(key.shortName, levelLabel).joinToString(", ")
+    val value = listOfNotNull(key.shortName, scale?.let { ModelLevelScale.label(level) }).joinToString(", ")
+    val textMeasurer = rememberTextMeasurer()
 
-    Row(
+    BoxWithConstraints(
         modifier
             .excludedFromDrawerPan()
             .onGloballyPositioned { coordinates ->
@@ -124,52 +128,67 @@ fun OnePickerChip(
             }
             .testTag("composer-model")
             .offset(y = -targetDrop),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        contentAlignment = Alignment.CenterStart,
     ) {
-        // Only the name gives way when the chip runs out of room: weighted, it's measured after
-        // them and ellipsizes into what's left.
-        OnePickerChipRoll(key, animates, reduceMotion, label = "onePickerName", modifier = Modifier.weight(1f, fill = false)) { rolled ->
-            Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (OnePickerTunables.CHIP_SHOWS_LOGO && (state.currentModel != null || model != null)) {
-                    OnePickerProviderMark(
-                        providerID = state.currentModel?.providerID ?: "opencode",
-                        canonical = model?.canonicalProviderID,
-                        size = 15.dp,
-                        tint = OpenCodeTheme.colors.secondaryText,
-                    )
-                }
-                Text(
-                    rolled.shortName,
-                    style = ChipTextStyle,
-                    color = OpenCodeTheme.colors.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
+        // iOS `LevelWordFit`: the word shows only if the model's longest level word fits beside the
+        // whole name, so stepping through the levels keeps it shown or dropped for all of them.
+        var showsLevelWord = OnePickerTunables.CHIP_SHOWS_LEVEL_WORD && scale != null && levelLabel != null && !besideAgent
+        if (showsLevelWord && scale != null) {
+            var widestWord = 0
+            for (variant in scale.variants) {
+                val width = textMeasurer.measure(ModelLevelScale.label(variant), ChipTextStyle, maxLines = 1, softWrap = false).size.width
+                if (width > widestWord) widestWord = width
             }
+            val nameWidth = textMeasurer.measure(key.shortName, ChipTextStyle, maxLines = 1, softWrap = false).size.width
+            var needed = nameWidth + with(density) { ChipGap.roundToPx() } + widestWord
+            if (OnePickerTunables.CHIP_SHOWS_CHEVRON) needed += with(density) { (ChipGap + ChevronSize).roundToPx() }
+            showsLevelWord = needed <= constraints.maxWidth
         }
-        if (scale != null && !besideAgent) {
-            if (OnePickerTunables.CHIP_SHOWS_ARC) {
-                AnimatedLevelArc(scale, level, size = 14.5.dp, color = OpenCodeTheme.colors.text.copy(alpha = 0.78f))
-            }
-            if (OnePickerTunables.CHIP_SHOWS_LEVEL_WORD && levelLabel != null) {
-                // Measured last: a short row ellipsizes the quieter level word before the name, not
-                // a hard clip at the row's edge.
-                OnePickerChipRoll(levelLabel, animates, reduceMotion, label = "onePickerLevel", modifier = Modifier.weight(1f, fill = false)) { word ->
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(ChipGap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // When the name alone doesn't fit, it's measured after the chevron and ellipsizes into
+            // what's left.
+            OnePickerChipRoll(key, animates, reduceMotion, label = "onePickerName", modifier = Modifier.weight(1f, fill = false)) { rolled ->
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (OnePickerTunables.CHIP_SHOWS_LOGO && (state.currentModel != null || model != null)) {
+                        OnePickerProviderMark(
+                            providerID = state.currentModel?.providerID ?: "opencode",
+                            canonical = model?.canonicalProviderID,
+                            size = 15.dp,
+                            tint = OpenCodeTheme.colors.secondaryText,
+                        )
+                    }
                     Text(
-                        word,
+                        rolled.shortName,
                         style = ChipTextStyle,
-                        color = OpenCodeTheme.colors.text.copy(alpha = OnePickerTunables.LEVEL_ALPHA.toFloat()),
+                        color = OpenCodeTheme.colors.text,
                         maxLines = 1,
-                        softWrap = false,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                 }
             }
-        }
-        if (OnePickerTunables.CHIP_SHOWS_CHEVRON) {
-            OpenCodeIcon(SFSymbol.ChevronDown, null, size = 11.dp, tint = OpenCodeTheme.colors.secondaryText)
+            if (scale != null && !besideAgent) {
+                if (OnePickerTunables.CHIP_SHOWS_ARC) {
+                    AnimatedLevelArc(scale, level, size = 14.5.dp, color = OpenCodeTheme.colors.text.copy(alpha = 0.78f))
+                }
+                if (showsLevelWord && levelLabel != null) {
+                    OnePickerChipRoll(levelLabel, animates, reduceMotion, label = "onePickerLevel") { word ->
+                        Text(
+                            word,
+                            style = ChipTextStyle,
+                            color = OpenCodeTheme.colors.text.copy(alpha = OnePickerTunables.LEVEL_ALPHA.toFloat()),
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                }
+            }
+            if (OnePickerTunables.CHIP_SHOWS_CHEVRON) {
+                OpenCodeIcon(SFSymbol.ChevronDown, null, size = ChevronSize, tint = OpenCodeTheme.colors.secondaryText)
+            }
         }
     }
 }
@@ -193,6 +212,8 @@ object OnePickerChip {
 }
 
 private val ChipTextStyle: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
+private val ChipGap = 6.dp
+private val ChevronSize = 11.dp
 
 /**
  * The incoming label rolls up from below on the frame the outgoing one rolls away

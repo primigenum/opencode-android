@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ເປີດຮູບຖ່າຍເຕັມຈໍ</string>
     <string name="session_attachment_image_description">ຮູບພາບແນບ %1$d</string>
     <string name="session_attachment_video_description">ວິດີໂອແນບ %1$d</string>
+    <string name="session_attachment_video_file_description">ວິດີໂອແນບ %1$s</string>
+    <string name="session_attachment_open_video_label">ຫຼິ້ນວິດີໂອເຕັມຈໍ</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ຄຳຕອບຂອງເຈົ້າເອງ</string>
     <string name="session_answer_own_type_label">ພິມ ຫຼື ເວົ້າຄຳຕອບຂອງເຈົ້າ</string>
@@ -137,6 +139,7 @@
     <string name="session_message_placeholder">ຂໍ້ຄວາມ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ກັບໄປທີ່ເຊດຊັນຫຼັກ</string>
+    <string name="session_subagent_main_session">ເຊດຊັນຫຼັກ</string>
     <string name="session_header_open_from_catch_up_label">ເປີດເຊດຊັນແລະອອກຈາກການຕິດຕາມອັບເດດ</string>
     <string name="session_header_show_details_label">ສະແດງລາຍລະອຽດເຊດຊັນ</string>
     <string name="session_header_idle_description">ວ່າງ</string>

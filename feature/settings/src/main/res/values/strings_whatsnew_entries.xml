@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">New Pairing Screens</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Setting up a new phone now starts with Pair with your computer: steps for the desktop app or the CLI, then scan the code, paste the link or add the server by hand, over a field that answers your finger.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Connect Providers</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Settings › Connections lets you connect model providers on your OpenCode server from your %1$s, and /connect in the composer opens it.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Add a provider from a searchable list, one step at a time.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Sign in in your browser, save an API key, or use a login that is already on your OpenCode server.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Start from /connect to pick one of the new models right after connecting. Switch, rename or remove accounts at any time.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Type /connect in the composer and pick a provider</string>
 </resources>

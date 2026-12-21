@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">སར་བར།</string>
     <string name="server_friendly_name_numbered">སར་བར་ %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode སར་བར།</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">འཕྲིན་དོན་བཏང་བའི་ཤུལ་ལས་མཐུད་ལམ་ཆད་སོངམ་ལས་ འཕྲིན་དོན་ལྷོད་ཡོདཔ་འོང་།</string>
@@ -116,6 +117,7 @@
     <string name="server_error_event_stream_http">བྱུང་ལས་རྒྱུན་གྱིས་ HTTP %1$d ལོག་བཏང་ནུག།</string>
     <string name="server_error_event_stream_oversized_frame">བྱུང་ལས་རྒྱུན་གྱིས་གནས་སྡུད་ཆ་ཚན་སྦོམ་དྲགས་ཅིག་བཏང་ནུག།</string>
     <string name="server_error_response_too_large">སར་བར་གྱི་ལན་གསལ་འདི་ཐབས་འཕྲུལ་འདིའི་དོན་ལུ་སྦོམ་དྲགས་པས།</string>
+    <string name="server_error_message_too_large">འཕྲིན་དོན་འདི་ཐབས་འཕྲུལ་འདི་ལས་གཏང་ནི་ལུ་སྦོམ་དྲགས་པས།</string>
     <string name="server_error_event_stream_ended">བྱུང་ལས་རྒྱུན་མཇུག་བསྡུ་ནུག།</string>
     <string name="server_error_event_stream_server_failure">བྱུང་ལས་རྒྱུན་གྱིས་སར་བར་མཐར་མ་འཁྱོལ་བའི་སྙན་ཞུ་འབད་ནུག།</string>
     <string name="server_tool_failed">ལག་ཆ་མཐར་མ་འཁྱོལ་བ།</string>
@@ -186,9 +188,17 @@
     <string name="server_model_visibility_only_show">སེལ་འཐུ་འབད་མི་ཚུ་རྐྱངམ་ཅིག་སྟོན།</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ཨོཕ།</string>
+    <string name="server_model_variant_minimal">དམའ་ཤོས།</string>
+    <string name="server_model_variant_low">དམའ་བ།</string>
+    <string name="server_model_variant_medium">བར་མ།</string>
+    <string name="server_model_variant_high">མཐོ་བ།</string>
     <string name="server_model_variant_extra_high">ཧ་ཅང་མཐོ་བ།</string>
     <string name="server_model_variant_max">མཐོ་ཤོས།</string>
+    <string name="server_model_variant_ultra">མཐོ་ཤོས།</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">བསམ་ཤེས།</string>
     <string name="server_delivery_steering">ཁ་ཕྱོགས་སྟོན་དོ།</string>
     <string name="server_delivery_queued">གྱལ་བསྒྲིགས།</string>
 </resources>

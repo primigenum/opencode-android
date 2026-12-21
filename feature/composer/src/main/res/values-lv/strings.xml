@@ -167,10 +167,12 @@
     <string name="composer_autocomplete_subagent">Apakšaģents</string>
     <string name="composer_autocomplete_command">Komanda</string>
     <string name="composer_autocomplete_btw">Uzdot blakus jautājumu</string>
+    <string name="composer_autocomplete_connect">Pievienot pakalpojumu sniedzēju</string>
     <string name="composer_autocomplete_no_matches">Nav atbilstību vaicājumam “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Prasme, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Apakšaģents, %1$s</string>
     <string name="composer_autocomplete_file_description">Fails, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Mape, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesija, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komanda, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komanda, %1$s, %2$s</string>

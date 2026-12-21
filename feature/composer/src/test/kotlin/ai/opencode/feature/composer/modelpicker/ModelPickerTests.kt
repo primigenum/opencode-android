@@ -43,7 +43,7 @@ class ModelPickerTests {
 
     @Test fun favoritesThenOneSectionPerProviderInTheServersOrder() {
         val sections = ModelPickerSection.sections(listOf(cirrusZen, cirrusRouter, mini, basalt), setOf(basalt.id, cirrusRouter.id))
-        assertEquals(listOf("Favorites", "OpenCode Zen", "OpenRouter", "Halcyon"), sections.map { it.title })
+        assertEquals(listOf("Favorites", "OpenCode", "OpenRouter", "Halcyon"), sections.map { it.title })
         assertEquals(listOf(cirrusRouter, basalt), sections[0].models)
         assertEquals(listOf(cirrusZen, mini), sections[1].models)
         assertEquals("A favorite stays in its provider's section too", listOf(cirrusRouter), sections[2].models)
@@ -51,8 +51,15 @@ class ModelPickerTests {
 
     @Test fun aModelSeveralProvidersOfferIsListedUnderEach() {
         val sections = ModelPickerSection.sections(listOf(cirrusZen, cirrusRouter), emptySet())
-        assertEquals(listOf("OpenCode Zen", "OpenRouter"), sections.map { it.title })
+        assertEquals(listOf("OpenCode", "OpenRouter"), sections.map { it.title })
         assertEquals(listOf("Cirrus 4", "Cirrus 4"), sections.flatMap { it.models }.map { it.name })
+    }
+
+    @Test fun workspaceProviderNamesLabelSectionsAndMatchSearches() {
+        val model = cirrusZen.copy(providerName = "Anomaly / OpenCode")
+        val section = ModelPickerSection(ModelPickerSection.Kind.Provider(model.providerID), listOf(model))
+        assertEquals("Anomaly / OpenCode", section.title)
+        assertEquals(listOf(model), ModelSearch.rank(listOf(model, cirrusRouter), "anomaly cirrus", emptySet()))
     }
 
     @Test fun searchDropsFavoritesAndMatchesNamesAndProviders() {
@@ -83,8 +90,8 @@ class ModelPickerTests {
         ModelSearch.rank(catalog, query, favorites)
 
     @Test fun aProvidersNameListsItsModels() {
-        assertEquals("OpenCode Zen and OpenCode Go, in the server's order", listOf(zenSonnet, zenMini, kimi), search("opencode"))
-        assertEquals(listOf(zenSonnet, zenMini), search("OpenCode Zen"))
+        assertEquals("OpenCode and OpenCode Go, in the server's order", listOf(zenSonnet, zenMini, kimi), search("opencode"))
+        assertEquals(listOf(kimi), search("OpenCode Go"))
         assertEquals("OpenRouter's Anthropic models by their IDs, last", listOf(sonnet45, sonnet4, opus, routerOpus), search("anthropic"))
     }
 
@@ -94,7 +101,7 @@ class ModelPickerTests {
         assertEquals(listOf(zenMini, openAIMini), search("gpt mini"))
         assertEquals(listOf(opus, routerOpus), search("anthropic opus"))
         assertEquals(listOf(opus, routerOpus), search("opus anthropic"))
-        assertEquals(listOf(zenSonnet), search("zen sonnet"))
+        assertEquals(listOf(zenSonnet), search("opencode sonnet"))
         assertEquals(listOf(zenMini), search("opencode gpt"))
     }
 

@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-server</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Anslutningen bröts efter att meddelandet skickades, så det kan ha kommit fram.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">Händelseströmmen returnerade HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Händelseströmmen skickade en för stor ram.</string>
     <string name="server_error_response_too_large">Serverns svar är för stort för den här enheten.</string>
+    <string name="server_error_message_too_large">Det här meddelandet är för stort för att skickas från den här enheten.</string>
     <string name="server_error_event_stream_ended">Händelseströmmen avslutades.</string>
     <string name="server_error_event_stream_server_failure">Händelseströmmen rapporterade ett serverfel.</string>
     <string name="server_tool_failed">Verktyget misslyckades</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Visa endast valda</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Av</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Låg</string>
+    <string name="server_model_variant_medium">Medel</string>
+    <string name="server_model_variant_high">Hög</string>
     <string name="server_model_variant_extra_high">Extra hög</string>
     <string name="server_model_variant_max">Max</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Tänkande</string>
     <string name="server_delivery_steering">Styrning</string>
     <string name="server_delivery_queued">I kö</string>
 </resources>

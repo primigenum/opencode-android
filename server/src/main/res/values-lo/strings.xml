@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">ເຊີບເວີ</string>
     <string name="server_friendly_name_numbered">ເຊີບເວີ %1$s</string>
+    <string name="server_friendly_name_opentunnel">ເຊີບເວີ OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">ການເຊື່ອມຕໍ່ຂາດຫຼັງຈາກສົ່ງຂໍ້ຄວາມ, ດັ່ງນັ້ນຂໍ້ຄວາມອາດໄປຮອດແລ້ວ.</string>
@@ -116,6 +117,7 @@
     <string name="server_error_event_stream_http">ສາຍຂໍ້ມູນເຫດການສົ່ງຄືນ HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">ສາຍຂໍ້ມູນເຫດການສົ່ງເຟຣມທີ່ໃຫຍ່ເກີນໄປ.</string>
     <string name="server_error_response_too_large">ການຕອບສະໜອງຂອງເຊີບເວີໃຫຍ່ເກີນໄປສຳລັບອຸປະກອນນີ້.</string>
+    <string name="server_error_message_too_large">ຂໍ້ຄວາມນີ້ໃຫຍ່ເກີນໄປທີ່ຈະສົ່ງຈາກອຸປະກອນນີ້.</string>
     <string name="server_error_event_stream_ended">ສາຍຂໍ້ມູນເຫດການສິ້ນສຸດແລ້ວ.</string>
     <string name="server_error_event_stream_server_failure">ສາຍຂໍ້ມູນເຫດການລາຍງານວ່າເຊີບເວີລົ້ມເຫລວ.</string>
     <string name="server_tool_failed">ເຄື່ອງມືລົ້ມເຫລວ</string>
@@ -186,9 +188,17 @@
     <string name="server_model_visibility_only_show">ສະແດງສະເພາະທີ່ເລືອກ</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ປິດ</string>
+    <string name="server_model_variant_minimal">ຕ່ຳສຸດ</string>
+    <string name="server_model_variant_low">ຕ່ຳ</string>
+    <string name="server_model_variant_medium">ປານກາງ</string>
+    <string name="server_model_variant_high">ສູງ</string>
     <string name="server_model_variant_extra_high">ສູງພິເສດ</string>
     <string name="server_model_variant_max">ສູງສຸດ</string>
+    <string name="server_model_variant_ultra">ສູງສຸດ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">ຄິດ</string>
     <string name="server_delivery_steering">ປັບທິດທາງ</string>
     <string name="server_delivery_queued">ຄິວ</string>
 </resources>

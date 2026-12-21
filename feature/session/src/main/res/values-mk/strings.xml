@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Отвори ја фотографијата на цел екран</string>
     <string name="session_attachment_image_description">Прилог со слика %1$d</string>
     <string name="session_attachment_video_description">Прилог со видео %1$d</string>
+    <string name="session_attachment_video_file_description">Прилог со видео %1$s</string>
+    <string name="session_attachment_open_video_label">Пушти го видеото на цел екран</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Твој одговор</string>
     <string name="session_answer_own_type_label">Напиши или издиктирај свој одговор</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Порака</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад на главната сесија</string>
+    <string name="session_subagent_main_session">Главна сесија</string>
     <string name="session_header_open_from_catch_up_label">Отвори ја сесијата и излези од „Биди во тек“</string>
     <string name="session_header_show_details_label">Прикажи детали за сесијата</string>
     <string name="session_header_idle_description">Во мирување</string>

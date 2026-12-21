@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
+    <string name="server_friendly_name_opentunnel">Сервер OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Соединение прервалось после отправки сообщения. Возможно, оно уже доставлено.</string>
@@ -134,6 +135,7 @@
     <string name="server_error_event_stream_http">Поток событий вернул HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Поток событий отправил слишком большой кадр.</string>
     <string name="server_error_response_too_large">Ответ сервера слишком большой для этого устройства.</string>
+    <string name="server_error_message_too_large">Это сообщение слишком большое для отправки с этого устройства.</string>
     <string name="server_error_event_stream_ended">Поток событий завершён.</string>
     <string name="server_error_event_stream_server_failure">Поток событий сообщил об ошибке сервера.</string>
     <string name="server_tool_failed">Ошибка инструмента</string>
@@ -225,9 +227,17 @@
     <string name="server_model_visibility_only_show">Показать только выбранные</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Выключено</string>
+    <string name="server_model_variant_minimal">Минимальный</string>
+    <string name="server_model_variant_low">Низкий</string>
+    <string name="server_model_variant_medium">Средний</string>
+    <string name="server_model_variant_high">Высокий</string>
     <string name="server_model_variant_extra_high">Очень высокий</string>
     <string name="server_model_variant_max">Максимальный</string>
+    <string name="server_model_variant_ultra">Ультра</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Размышление</string>
     <string name="server_delivery_steering">Корректировка</string>
     <string name="server_delivery_queued">В очереди</string>
 </resources>

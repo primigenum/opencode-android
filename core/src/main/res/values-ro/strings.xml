@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">Fără</string>
     <string name="core_session_list_grouping_date_title">Dată</string>
     <string name="core_session_list_grouping_project_title">Proiect</string>
+    <string name="core_new_session_start_default_directory_title">Director implicit</string>
+    <string name="core_new_session_start_recent_project_title">Proiect recent</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Selectarea agentului</string>
     <string name="core_experiment_hide_models_title">Ascunde modelele nefolosite</string>

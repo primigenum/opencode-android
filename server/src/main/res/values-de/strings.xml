@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-Server</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Die Verbindung wurde nach dem Senden unterbrochen. Die Nachricht ist möglicherweise angekommen.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">Der Ereignisstream hat HTTP %1$d zurückgegeben.</string>
     <string name="server_error_event_stream_oversized_frame">Der Ereignisstream hat einen zu großen Datenblock gesendet.</string>
     <string name="server_error_response_too_large">Die Antwort des Servers ist zu groß für dieses Gerät.</string>
+    <string name="server_error_message_too_large">Diese Nachricht ist zu groß, um von diesem Gerät gesendet zu werden.</string>
     <string name="server_error_event_stream_ended">Der Ereignisstream wurde beendet.</string>
     <string name="server_error_event_stream_server_failure">Der Ereignisstream hat einen Serverfehler gemeldet.</string>
     <string name="server_tool_failed">Tool fehlgeschlagen</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Nur ausgewählte anzeigen</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Aus</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Niedrig</string>
+    <string name="server_model_variant_medium">Mittel</string>
+    <string name="server_model_variant_high">Hoch</string>
     <string name="server_model_variant_extra_high">Extra hoch</string>
     <string name="server_model_variant_max">Max</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Nachdenken</string>
     <string name="server_delivery_steering">Nachsteuern</string>
     <string name="server_delivery_queued">In der Warteschlange</string>
 </resources>

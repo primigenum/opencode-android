@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Отворете снимката на цял екран</string>
     <string name="session_attachment_image_description">Прикачено изображение %1$d</string>
     <string name="session_attachment_video_description">Прикачено видео %1$d</string>
+    <string name="session_attachment_video_file_description">Прикачено видео %1$s</string>
+    <string name="session_attachment_open_video_label">Възпроизвеждане на видеото на цял екран</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ваш собствен отговор</string>
     <string name="session_answer_own_type_label">Напишете или продиктувайте свой отговор</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Съобщение</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад към основната сесия</string>
+    <string name="session_subagent_main_session">Основна сесия</string>
     <string name="session_header_open_from_catch_up_label">Отворете сесията и излезте от наваксването</string>
     <string name="session_header_show_details_label">Показване на подробности за сесията</string>
     <string name="session_header_idle_description">В покой</string>

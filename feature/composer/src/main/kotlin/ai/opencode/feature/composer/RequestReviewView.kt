@@ -142,6 +142,7 @@ fun RequestReviewView(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (form != null) {
+                form.message?.let { Text(it, style = OpenCodeTextStyles.body, color = colors.text) }
                 for (field in fields) {
                     FormField(field, form, dock, responding, numberDrafts, send, onOpenURL)
                 }

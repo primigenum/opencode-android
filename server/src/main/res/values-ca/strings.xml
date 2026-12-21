@@ -108,6 +108,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Servidor</string>
     <string name="server_friendly_name_numbered">Servidor %1$s</string>
+    <string name="server_friendly_name_opentunnel">Servidor d\'OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">S\'ha perdut la connexió després d\'enviar el missatge, així que pot haver arribat.</string>
@@ -128,6 +129,7 @@
     <string name="server_error_event_stream_http">El flux d\'esdeveniments ha retornat HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">El flux d\'esdeveniments ha enviat una trama massa gran.</string>
     <string name="server_error_response_too_large">La resposta del servidor és massa gran per a aquest dispositiu.</string>
+    <string name="server_error_message_too_large">Aquest missatge és massa gran per enviar-lo des d\'aquest dispositiu.</string>
     <string name="server_error_event_stream_ended">El flux d\'esdeveniments ha finalitzat.</string>
     <string name="server_error_event_stream_server_failure">El flux d\'esdeveniments ha informat d\'un error del servidor.</string>
     <string name="server_tool_failed">L\'eina ha fallat</string>
@@ -212,9 +214,17 @@
     <string name="server_model_visibility_only_show">Mostra només els seleccionats</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Desactivat</string>
+    <string name="server_model_variant_minimal">Mínim</string>
+    <string name="server_model_variant_low">Baix</string>
+    <string name="server_model_variant_medium">Mitjà</string>
+    <string name="server_model_variant_high">Alt</string>
     <string name="server_model_variant_extra_high">Molt alt</string>
     <string name="server_model_variant_max">Màxim</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Pensament</string>
     <string name="server_delivery_steering">Redirecció</string>
     <string name="server_delivery_queued">En cua</string>
 </resources>

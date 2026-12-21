@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Foto op volledig scherm openen</string>
     <string name="session_attachment_image_description">Afbeeldingsbijlage %1$d</string>
     <string name="session_attachment_video_description">Videobijlage %1$d</string>
+    <string name="session_attachment_video_file_description">Videobijlage %1$s</string>
+    <string name="session_attachment_open_video_label">Video op volledig scherm afspelen</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Je eigen antwoord</string>
     <string name="session_answer_own_type_label">Typ of dicteer je eigen antwoord</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Bericht</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Terug naar de hoofdsessie</string>
+    <string name="session_subagent_main_session">Hoofdsessie</string>
     <string name="session_header_open_from_catch_up_label">Sessie openen en Bijlezen verlaten</string>
     <string name="session_header_show_details_label">Sessiedetails tonen</string>
     <string name="session_header_idle_description">Inactief</string>

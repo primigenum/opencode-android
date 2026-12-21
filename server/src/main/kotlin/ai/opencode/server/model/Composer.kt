@@ -409,10 +409,11 @@ data class OpenCodeAutocompleteCommand(val name: String, val description: String
     val id: String get() = name
 }
 
-/** A file returned by `GET /api/fs/find`. */
+/** A file or folder returned by `GET /api/fs/find`. */
 @Serializable
 data class OpenCodeAutocompleteFile(val relativePath: String, val absolutePath: String, val directory: String) {
     val id: String get() = relativePath
+    val isFolder: Boolean get() = relativePath.endsWith('/')
     val name: String get() = relativePath.trimEnd('/').substringAfterLast('/')
     val folder: String
         get() {
@@ -456,6 +457,14 @@ data class OpenCodeAutocompleteMentions(
 ) {
     val isEmpty: Boolean get() = files.isEmpty() && agents.isEmpty() && skills.isEmpty()
 }
+
+/** A one-shot question, kept for retry until it has an answer. */
+data class OpenCodeGeneration(
+    val text: String,
+    val attachments: List<OpenCodeOutgoingAttachment> = emptyList(),
+    val mentions: OpenCodeAutocompleteMentions = OpenCodeAutocompleteMentions(),
+    val quotes: List<OpenCodeQuote> = emptyList(),
+)
 
 /** Per-send context the prompt body folds in without changing every client signature. */
 object PromptContext {

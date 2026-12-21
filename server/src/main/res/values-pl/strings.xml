@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serwer</string>
     <string name="server_friendly_name_numbered">Serwer %1$s</string>
+    <string name="server_friendly_name_opentunnel">Serwer OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Połączenie zerwano po wysłaniu wiadomości, więc mogła dotrzeć.</string>
@@ -134,6 +135,7 @@
     <string name="server_error_event_stream_http">Strumień zdarzeń zwrócił kod HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Strumień zdarzeń wysłał zbyt dużą ramkę.</string>
     <string name="server_error_response_too_large">Odpowiedź serwera jest za duża dla tego urządzenia.</string>
+    <string name="server_error_message_too_large">Ta wiadomość jest za duża, aby wysłać ją z tego urządzenia.</string>
     <string name="server_error_event_stream_ended">Strumień zdarzeń został zakończony.</string>
     <string name="server_error_event_stream_server_failure">Strumień zdarzeń zgłosił błąd serwera.</string>
     <string name="server_tool_failed">Błąd narzędzia</string>
@@ -225,9 +227,17 @@
     <string name="server_model_visibility_only_show">Pokaż tylko wybrane</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Wyłączone</string>
+    <string name="server_model_variant_minimal">Minimalny</string>
+    <string name="server_model_variant_low">Niski</string>
+    <string name="server_model_variant_medium">Średni</string>
+    <string name="server_model_variant_high">Wysoki</string>
     <string name="server_model_variant_extra_high">Bardzo wysoki</string>
     <string name="server_model_variant_max">Maksymalny</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Myślenie</string>
     <string name="server_delivery_steering">Sterowanie</string>
     <string name="server_delivery_queued">W kolejce</string>
 </resources>

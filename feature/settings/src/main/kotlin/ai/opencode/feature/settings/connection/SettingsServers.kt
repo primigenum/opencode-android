@@ -263,32 +263,11 @@ private fun SettingsServerRow(
     }
 }
 
-/** Add Server: a menu of Scan Pairing Code and Enter Address. */
+/** Add Server: opens the shared Resonance pairing flow. */
 @Composable
 private fun AddServerRow(send: (SettingsDelegate) -> Unit) {
-    var menuShown by remember { mutableStateOf(false) }
-    Box {
-        SettingsRowFrame(onClick = { menuShown = true }) {
-            Text(stringResource(R.string.settings_servers_add_server), style = SettingsText.title, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
-        }
-        DropdownMenu(expanded = menuShown, onDismissRequest = { menuShown = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.settings_servers_scan_pairing_code)) },
-                leadingIcon = { OpenCodeIcon(SFSymbol.QrcodeViewfinder, contentDescription = null) },
-                onClick = {
-                    menuShown = false
-                    send(SettingsDelegate.PairServer)
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.settings_servers_enter_address)) },
-                leadingIcon = { OpenCodeIcon(SFSymbol.Keyboard, contentDescription = null) },
-                onClick = {
-                    menuShown = false
-                    send(SettingsDelegate.AddServer)
-                },
-            )
-        }
+    SettingsRowFrame(onClick = { send(SettingsDelegate.AddServer) }) {
+        Text(stringResource(R.string.settings_servers_add_server), style = SettingsText.title, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
     }
 }
 

@@ -637,7 +637,7 @@ object InlineMarkdownParser {
             while (child != null) {
                 when (child.type) {
                     TEXT -> out.add(InlineRun(child.text, style.emphasized, style.strong, false, style.strikethrough, style.link))
-                    CODE -> out.add(InlineRun(child.text, style.emphasized, style.strong, true, style.strikethrough, style.link ?: standaloneHttpUrl(child.text)))
+                    CODE -> out.add(InlineRun(child.text, style.emphasized, style.strong, true, style.strikethrough, style.link))
                     EMPH -> flatten(child, style.copy(emphasized = true), out)
                     STRONG -> flatten(child, style.copy(strong = true), out)
                     STRIKE -> flatten(child, style.copy(strikethrough = true), out)
@@ -724,33 +724,13 @@ object InlineMarkdownParser {
         return out.toString()
     }
 
-    /**
-     * The text of a code span that is one `http(s)` URL: an authority follows the scheme and
-     * nothing in it is whitespace or control. A command (`curl https://…`) is not a URL.
-     */
-    private fun standaloneHttpUrl(text: String): String? {
-        val schemeLength = when {
-            text.startsWith("https://", ignoreCase = true) -> 8
-            text.startsWith("http://", ignoreCase = true) -> 7
-            else -> return null
-        }
-        if (text.length == schemeLength) return null
-        val host = text[schemeLength]
-        if (!host.isLetterOrDigit() && host != '[') return null
-        for (i in schemeLength until text.length) {
-            val c = text[i]
-            if (c.isWhitespace() || c.code <= 0x20 || c == '<' || c == '>') return null
-        }
-        return text
-    }
-
     private const val URL_ALLOWED = "-._~:/?#[]@!$&'()*+,;=%"
 
     /**
      * The destination as `URL(string:)` keeps it, then `absoluteString`: characters a URL can't
      * hold are percent-encoded. Null when empty (no URL, so no link).
      */
-    private fun urlString(destination: String): String? {
+    internal fun urlString(destination: String): String? {
         if (destination.isEmpty()) return null
         var clean = true
         for (i in destination.indices) {

@@ -64,6 +64,9 @@ internal object OpenCodeFormValueSerializer : ElementSerializer<OpenCodeFormValu
     },
 )
 
+/** A form's answers by field key. */
+typealias OpenCodeFormAnswer = Map<String, OpenCodeFormValue>
+
 @Serializable
 data class OpenCodeFormOption(val value: String, val label: String, val description: String? = null) {
     val id: String get() = value
@@ -92,6 +95,9 @@ data class OpenCodeFormField(
     val title: String? = null,
     val description: String? = null,
     val required: Boolean? = null,
+    /** Never asked: its default is the answer (a connect method's form). */
+    val hidden: Boolean? = null,
+    val placeholder: String? = null,
     val `when`: List<OpenCodeFormCondition>? = null,
     val format: String? = null,
     val minLength: Int? = null,
@@ -168,6 +174,8 @@ data class OpenCodeFormRequest(
     val isQuestion: Boolean get() = metadata?.get("kind")?.string == "question"
     val isGlobal: Boolean get() = sessionID == "global"
     val mcpServer: String? get() = metadata?.get("server")?.string?.trimmedWhitespace()?.nonEmpty
+    /** What an MCP server says it is asking for. */
+    val message: String? get() = metadata?.get("message")?.string?.trimmedWhitespace()?.nonEmpty
 
     val defaultAnswers: Map<String, OpenCodeFormValue>
         get() = fields.mapNotNull { field ->

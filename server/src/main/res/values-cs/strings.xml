@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">Server OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Spojení se po odeslání zprávy přerušilo, takže zpráva možná dorazila.</string>
@@ -134,6 +135,7 @@
     <string name="server_error_event_stream_http">Proud událostí vrátil HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Proud událostí odeslal příliš velký rámec.</string>
     <string name="server_error_response_too_large">Odpověď serveru je pro toto zařízení příliš velká.</string>
+    <string name="server_error_message_too_large">Tato zpráva je příliš velká na odeslání z tohoto zařízení.</string>
     <string name="server_error_event_stream_ended">Proud událostí byl ukončen.</string>
     <string name="server_error_event_stream_server_failure">Proud událostí nahlásil chybu serveru.</string>
     <string name="server_tool_failed">Nástroj selhal</string>
@@ -225,9 +227,17 @@
     <string name="server_model_visibility_only_show">Zobrazit jen vybrané</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Vypnuto</string>
+    <string name="server_model_variant_minimal">Minimální</string>
+    <string name="server_model_variant_low">Nízká</string>
+    <string name="server_model_variant_medium">Střední</string>
+    <string name="server_model_variant_high">Vysoká</string>
     <string name="server_model_variant_extra_high">Velmi vysoká</string>
     <string name="server_model_variant_max">Maximum</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Myšlení</string>
     <string name="server_delivery_steering">Usměrnění</string>
     <string name="server_delivery_queued">Ve frontě</string>
 </resources>

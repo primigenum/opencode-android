@@ -133,7 +133,8 @@ object ProjectMark {
 /** Readable display names for model provider IDs. */
 object ModelProviderGroup {
     fun title(providerID: String): String = when (providerID) {
-        "opencode" -> "OpenCode Zen"
+        "opencode" -> "OpenCode"
+        "opencode-go" -> "OpenCode Go"
         "openai" -> "OpenAI"
         "anthropic" -> "Anthropic"
         "google" -> "Google"

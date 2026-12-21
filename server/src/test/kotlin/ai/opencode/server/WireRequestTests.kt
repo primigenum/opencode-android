@@ -9,15 +9,19 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
+import ai.opencode.server.live.encodedPrompt
 import ai.opencode.server.model.FileReadTarget
+import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeSkillMention
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.Dispatchers
@@ -96,6 +100,11 @@ class WireRequestTests {
                 OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "ship it", OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
             }
             assertEquals("The server returned HTTP 500.", error.message)
+        }
+        val refused = """{"_tag":"InvalidRequestError","message":"Missing required form field: region","kind":"integration_authorization"}"""
+        withFixture(WireFixture { Reply.Json(400, refused) }) { fixture ->
+            val error = expectClientError { OpenCodeClient.liveValue.connectIntegrationKey(fixture.server, "azure", "sk-1", emptyMap()) }
+            assertEquals("Missing required form field: region", error.message)
         }
     }
 
@@ -315,14 +324,47 @@ class WireRequestTests {
     }
 
     @Test
+    fun mentionsSearchFilesAndFoldersTogether() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":[{"path":"src/ui\\","type":"directory"},"src/ui/main.kt"]}""") }
+        withFixture(fixture) {
+            val paths = OpenCodeClient.liveValue.findMentionPaths(fixture.server, "C:/repo", "src", 10)
+            assertEquals(listOf("C:/repo/src/ui/", "C:/repo/src/ui/main.kt"), paths.map { it.absolutePath })
+            val request = fixture.requests.single()
+            assertEquals("GET /api/fs/find", request.route)
+            assertEquals(listOf("location[directory]" to "C:/repo", "query" to "src", "limit" to "10"), request.queryItems)
+
+            OpenCodeClient.liveValue.findFiles(fixture.server, "/repo", "main.kt", 10)
+            assertTrue(("type" to "file") in fixture.requests.last().queryItems)
+        }
+    }
+
+    @Test
     fun generatePostsThePromptToTheSession() = runTest {
         val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"Because the mock was stale.","tokens":{"input":9,"output":5},"cost":0.001}}""") }
         withFixture(fixture) {
-            assertEquals("Because the mock was stale.", OpenCodeClient.liveValue.generate(fixture.server, "ses_1", "Why did it fail?"))
+            assertEquals("Because the mock was stale.", OpenCodeClient.liveValue.generate(fixture.server, "ses_1", OpenCodeGeneration("Why did it fail?")))
 
             val request = fixture.requests.single()
             assertEquals("POST /api/session/ses_1/generate", request.route)
             assertEquals(json("""{"prompt":"Why did it fail?"}"""), request.json())
+        }
+    }
+
+    @Test
+    fun generateSendsFilesAndSkillsAndKeepsAgentNamesInText() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"A typo."}}""") }
+        withFixture(fixture) {
+            val image = OpenCodeOutgoingAttachment(data = byteArrayOf(1), mime = "image/png", name = "shot.png")
+            val mentions = OpenCodeAutocompleteMentions(
+                agents = listOf(OpenCodeAgentMention("explore")),
+                skills = listOf(OpenCodeSkillMention("review")),
+            )
+            val prompt = OpenCodeGeneration("@review What did @explore miss?", listOf(image), mentions = mentions)
+            assertEquals("A typo.", OpenCodeClient.liveValue.generate(fixture.server, "ses_1", prompt))
+
+            val request = fixture.requests.single()
+            assertEquals("POST /api/session/ses_1/generate", request.route)
+            assertEquals(json("""{"prompt":"@review What did @explore miss?","files":[{"uri":"data:image/png;base64,AQ==","name":"shot.png"}],"skills":[{"id":"review"}]}"""), request.json())
         }
     }
 
@@ -553,6 +595,26 @@ class WireRequestTests {
         }
     }
 
+    @Test fun modelCatalogUsesServerProviderNames() = runTest {
+        val model = """{"modelID":"gemini-4-neon","providerID":"opencode","name":"Gemini 4 Neon","enabled":true,"status":"active"}"""
+        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode", "opencode" to "OpenCode")) {
+            val fixture = WireFixture { request ->
+                when (request.route) {
+                    "GET /api/model" -> Reply.Json(200, """{"data":[$model]}""")
+                    "GET /api/model/default" -> Reply.Json(200, """{"data":$model}""")
+                    "GET /api/provider" -> Reply.Json(200, """{"data":[{"id":"google","name":"Google"},{"id":"opencode","name":"$name"}]}""")
+                    else -> Reply.Json(404, "{}")
+                }
+            }
+            withFixture(fixture) {
+                val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
+                assertEquals(listOf(expected), catalog.models.map { it.providerTitle })
+                assertEquals(expected, catalog.defaultModel?.providerTitle)
+                assertEquals("opencode/gemini-4-neon", catalog.models.single().id)
+            }
+        }
+    }
+
     @Test
     fun theAgentListIsReadOnceForTheAutocompleteAndTheChip() = runTest {
         val fixture = WireFixture {
@@ -639,7 +701,7 @@ class WireRequestTests {
             val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/cold-boot")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
             assertEquals("gpt-5.4", catalog.defaultModel?.modelID)
-            assertEquals(listOf("GET /api/model", "GET /api/model/default"), fixture.requests.map { it.route }.sorted())
+            assertEquals(listOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.sorted())
             assertTrue(fixture.requests.all { it.queryValue("location[directory]") == "/work/cold-boot" })
             assertTrue(fixture.requests.all { it.timeoutInterval == LOCATION_BOOT_TIMEOUT.inWholeMilliseconds / 1000.0 })
         }
@@ -671,11 +733,11 @@ class WireRequestTests {
         withFixture(fixture) {
             val held = launch(Dispatchers.Default) { OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/held") }
             for (attempt in 0 until 500) {
-                if (fixture.requests.size >= 2) break
+                if (fixture.requests.size >= 3) break
                 delay(10)
             }
             held.cancel()
-            assertEquals(setOf("GET /api/model", "GET /api/model/default"), fixture.requests.map { it.route }.toSet())
+            assertEquals(setOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.toSet())
         }
 
         val failing = WireFixture { request ->
@@ -688,6 +750,7 @@ class WireRequestTests {
         withFixture(failing) {
             val catalog = OpenCodeClient.liveValue.modelCatalog(failing.server, "/work/no-default")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
+            assertEquals("OpenAI", catalog.models.single().providerTitle)
             assertNull(catalog.defaultModel)
         }
     }
@@ -785,5 +848,15 @@ class WireRequestTests {
         val streamed = okio.Buffer().write(ByteArray(17)).asResponseBody(contentLength = -1)
         assertEquals(tooLarge, expectClientError { call(streamed).awaitResponse(maxBytes = 16) }.message)
         assertEquals(16, call(ByteArray(16).toResponseBody()).awaitResponse(maxBytes = 16).body.size)
+    }
+
+    @Test
+    fun aMessageTooLargeToEncodeIsAnError() = runTest {
+        val tooLarge = "This message is too large to send from this device."
+        val pdf = OpenCodeOutgoingAttachment(data = ByteArray(17), mime = "application/pdf", name = "Big.pdf")
+        val reference = OpenCodeOutgoingAttachment(data = ByteArray(17), mime = "image/jpeg", mediaHash = "abc")
+        assertEquals(tooLarge, expectClientError { encodedPrompt(listOf(pdf), maxBytes = 16) { fail("encoded"); ByteArray(0) } }.message)
+        assertEquals(tooLarge, expectClientError { encodedPrompt(emptyList(), maxBytes = 16) { throw OutOfMemoryError() } }.message)
+        assertEquals(1, encodedPrompt(listOf(reference), maxBytes = 16) { ByteArray(1) }.size)
     }
 }

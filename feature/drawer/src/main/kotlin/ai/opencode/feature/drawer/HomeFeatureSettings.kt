@@ -49,6 +49,7 @@ internal fun State.presentingSettings(settings: SettingsFeature.State): State {
             switchingTo = home.switchingTo,
             connectionErrorMessage = home.connectionErrorMessage,
             credentialsRejected = home.credentialsRejected,
+            defaultDirectory = home.defaultDirectory,
             notifications = notificationState,
         ),
     )
@@ -65,6 +66,7 @@ private val State.settingsHome: SettingsFeature.Action.HomeChanged
         switchingTo = switchingTo,
         connectionErrorMessage = connectionErrorMessage,
         credentialsRejected = credentialsRejected,
+        defaultDirectory = defaultDirectory,
     )
 
 /** What Settings shows of Home's connection while it's up (null while it isn't). */
@@ -159,6 +161,11 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
             is SettingsDelegate.NotifyAboutPicked -> Reduced(state, Effect.send(Action.Notifications(HomeNotificationsFeature.Action.LevelPicked(delegate.level))))
             SettingsDelegate.AndroidNotificationSettingsTapped ->
                 Reduced(state, Effect.send(Action.Notifications(HomeNotificationsFeature.Action.AndroidSettingsTapped)))
+            SettingsDelegate.ConnectionsChanged -> Reduced(state, forwardToScreens(state, SessionFeature.Action.ModelsChanged))
+            is SettingsDelegate.ModelChosen -> Reduced(
+                state.copy(settings = null),
+                if (state.sessionDetail == null) Effect.none() else Effect.send(Action.detail(SessionFeature.Action.ModelPicked(delegate.model))),
+            )
             is SettingsDelegate.TryWhatsNew -> tryWhatsNew(delegate.destination, delegate.entryID, state)
         }
         else -> Reduced(state)

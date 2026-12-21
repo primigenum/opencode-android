@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Yangi juftlash ekranlari</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Yangi telefonni sozlash endi “Kompyuteringiz bilan juftlash” ekranidan boshlanadi: desktop ilovasi yoki CLI uchun qadamlar, so‘ng kodni skanerlash, havolani joylashtirish yoki serverni qo‘lda qo‘shish — barchasi barmog‘ingizga javob beradigan maydon ustida.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Provayderlarni ulash</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Sozlamalar › Ulanishlar bo‘limida %1$s orqali OpenCode serveringizga model provayderlarini ulashingiz mumkin, xabar yozish maydonidagi /connect esa uni ochadi.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Qidirish mumkin bo‘lgan ro‘yxatdan provayderni bosqichma-bosqich qo‘shing.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Brauzer orqali kiring, API kalitini saqlang yoki OpenCode serveringizda allaqachon mavjud kirish ma’lumotlaridan foydalaning.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Ulangach darhol yangi modellardan birini tanlash uchun /connect buyrug‘idan boshlang. Hisoblarni istalgan vaqtda almashtiring, nomini o‘zgartiring yoki olib tashlang.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Xabar yozish maydonida /connect deb yozing va provayderni tanlang</string>
 </resources>

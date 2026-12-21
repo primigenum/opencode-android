@@ -86,7 +86,7 @@ class SystemPublication(
         val sameServer = server == other.server
         // A rename in place keeps the ID but changes the name the directory lists
         // (the name, else one of the ID's addresses).
-        return (sameServer || (serverID == other.serverID && server.name == other.server.name && server.url == other.server.url)) &&
+        return (sameServer || (serverID == other.serverID && server.name == other.server.name && server.reportedHostname == other.server.reportedHostname && server.url == other.server.url)) &&
             loaded == other.loaded &&
             ((sameServer && lastViewedSessionIDs == other.lastViewedSessionIDs) || lastViewedSessionID == other.lastViewedSessionID) &&
             voiceAvailable == other.voiceAvailable &&

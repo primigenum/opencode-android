@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
+    <string name="server_friendly_name_opentunnel">Сервер OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">З’єднання обірвалося після надсилання повідомлення, тож воно могло надійти.</string>
@@ -134,6 +135,7 @@
     <string name="server_error_event_stream_http">Потік подій повернув HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Потік подій надіслав завеликий кадр.</string>
     <string name="server_error_response_too_large">Відповідь сервера завелика для цього пристрою.</string>
+    <string name="server_error_message_too_large">Це повідомлення завелике для надсилання з цього пристрою.</string>
     <string name="server_error_event_stream_ended">Потік подій завершився.</string>
     <string name="server_error_event_stream_server_failure">Потік подій повідомив про збій сервера.</string>
     <string name="server_tool_failed">Помилка інструмента</string>
@@ -225,9 +227,17 @@
     <string name="server_model_visibility_only_show">Показувати лише вибрані</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Вимкнено</string>
+    <string name="server_model_variant_minimal">Мінімальний</string>
+    <string name="server_model_variant_low">Низький</string>
+    <string name="server_model_variant_medium">Середній</string>
+    <string name="server_model_variant_high">Високий</string>
     <string name="server_model_variant_extra_high">Дуже високий</string>
     <string name="server_model_variant_max">Максимальний</string>
+    <string name="server_model_variant_ultra">Ультра</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Міркування</string>
     <string name="server_delivery_steering">Спрямування</string>
     <string name="server_delivery_queued">У черзі</string>
 </resources>

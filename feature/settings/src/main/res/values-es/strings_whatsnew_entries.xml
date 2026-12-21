@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nuevas pantallas de emparejamiento</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar un teléfono nuevo ahora empieza con Emparejar con tu equipo: pasos para la aplicación de escritorio o la CLI, y luego escanea el código, pega el enlace o añade el servidor a mano, sobre un campo que responde a tu dedo.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Conectar proveedores</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">En Ajustes › Conexiones puedes conectar proveedores de modelos en tu servidor de OpenCode desde tu %1$s, y /connect en el redactor abre esa sección.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Añade un proveedor desde una lista con búsqueda, paso a paso.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Inicia sesión en tu navegador, guarda una clave API o usa un inicio de sesión que ya esté en tu servidor de OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Empieza desde /connect para elegir uno de los nuevos modelos justo después de conectar. Cambia, renombra o quita cuentas en cualquier momento.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Escribe /connect en el redactor y elige un proveedor</string>
 </resources>

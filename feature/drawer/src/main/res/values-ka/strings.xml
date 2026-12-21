@@ -22,6 +22,12 @@
     <string name="drawer_new_session">ახალი სესია</string>
     <string name="drawer_start_voice_call_description">ხმოვანი ზარის დაწყება</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">სესიები</string>
+    <string name="drawer_shortcut_search">სესიების ძიება</string>
+    <string name="drawer_shortcut_previous">წინა სესია</string>
+    <string name="drawer_shortcut_next">შემდეგი სესია</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">დაარქივებული</string>
     <string name="drawer_archived_search_placeholder">არქივში ძებნა</string>

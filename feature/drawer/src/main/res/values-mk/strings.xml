@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Нова сесија</string>
     <string name="drawer_start_voice_call_description">Започни гласовен повик</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Сесии</string>
+    <string name="drawer_shortcut_search">Пребарувајте сесии</string>
+    <string name="drawer_shortcut_previous">Претходна сесија</string>
+    <string name="drawer_shortcut_next">Следна сесија</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Архивирани</string>
     <string name="drawer_archived_search_placeholder">Пребарај архивирани</string>

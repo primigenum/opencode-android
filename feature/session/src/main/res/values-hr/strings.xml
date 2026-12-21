@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Otvori fotografiju preko cijelog zaslona</string>
     <string name="session_attachment_image_description">Slikovni privitak %1$d</string>
     <string name="session_attachment_video_description">Videoprivitak %1$d</string>
+    <string name="session_attachment_video_file_description">Videoprivitak %1$s</string>
+    <string name="session_attachment_open_video_label">Reproduciraj videozapis preko cijelog zaslona</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Vaš vlastiti odgovor</string>
     <string name="session_answer_own_type_label">Upišite ili izdiktirajte svoj odgovor</string>
@@ -141,6 +143,7 @@
     <string name="session_message_placeholder">Poruka</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Povratak na glavnu sesiju</string>
+    <string name="session_subagent_main_session">Glavna sesija</string>
     <string name="session_header_open_from_catch_up_label">Otvori sesiju i napusti pregled novosti</string>
     <string name="session_header_show_details_label">Prikaži pojedinosti sesije</string>
     <string name="session_header_idle_description">U mirovanju</string>

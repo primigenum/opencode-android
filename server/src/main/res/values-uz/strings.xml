@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode serveri</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Xabar yuborilgach ulanish uzildi, shuning uchun xabar yetib borgan bo‘lishi mumkin.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">Hodisalar oqimi HTTP %1$d javobini qaytardi.</string>
     <string name="server_error_event_stream_oversized_frame">Hodisalar oqimi juda katta kadr yubordi.</string>
     <string name="server_error_response_too_large">Server javobi bu qurilma uchun juda katta.</string>
+    <string name="server_error_message_too_large">Bu xabar ushbu qurilmadan yuborish uchun juda katta.</string>
     <string name="server_error_event_stream_ended">Hodisalar oqimi tugadi.</string>
     <string name="server_error_event_stream_server_failure">Hodisalar oqimi serverdagi xato haqida xabar berdi.</string>
     <string name="server_tool_failed">Vosita ishi muvaffaqiyatsiz tugadi</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Faqat tanlanganlarni ko‘rsatish</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">O‘chirilgan</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Past</string>
+    <string name="server_model_variant_medium">O‘rtacha</string>
+    <string name="server_model_variant_high">Yuqori</string>
     <string name="server_model_variant_extra_high">Juda yuqori</string>
     <string name="server_model_variant_max">Maksimal</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Fikrlash</string>
     <string name="server_delivery_steering">Yo‘naltirish</string>
     <string name="server_delivery_queued">Navbatda</string>
 </resources>

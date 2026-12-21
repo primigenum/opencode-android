@@ -164,10 +164,12 @@
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Opdracht</string>
     <string name="composer_autocomplete_btw">Stel een vraag tussendoor</string>
+    <string name="composer_autocomplete_connect">Aanbieder verbinden</string>
     <string name="composer_autocomplete_no_matches">Geen overeenkomsten voor “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Vaardigheid, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Bestand, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Map, %1$s</string>
     <string name="composer_autocomplete_session_description">Sessie, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Opdracht, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Opdracht, %1$s, %2$s</string>

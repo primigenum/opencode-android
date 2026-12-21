@@ -234,7 +234,8 @@ private fun UserBubbleFace(
                 )
                 if (isSelecting) {
                     UserBubbleSelectableText(
-                        text = SessionMentions.shown(text, LocalSessionLinks.current),
+                        // The same characters the open fold shows, without its ellipsis; Copy has them all.
+                        text = SessionMentions.shown(text.take(UserBubbleFold.openCharacters), LocalSessionLinks.current),
                         isPending = isPending,
                         onCopy = onCopy,
                         onEndSelection = onEndSelection,
@@ -256,8 +257,9 @@ private fun UserBubbleFace(
 /**
  * A long user message folds: past [overLines] lines its bubble shows [showLines], fading out over
  * its last two into Show More, which opens it in place on the list's disclosure motion (Show Less
- * closes it). Whatever sent it, typed, dictated, or another client's paste. TalkBack reads the
- * whole message either way (iOS `UserBubbleFold`).
+ * closes it). Whatever sent it, typed, dictated, or another client's paste. TalkBack reads what
+ * the fold lays out: at most [closedCharacters] closed and [openCharacters] open (iOS
+ * `UserBubbleFold`).
  */
 object UserBubbleFold {
     const val overLines = 12
@@ -266,6 +268,8 @@ object UserBubbleFold {
     const val closedLines = overLines + 3
     /** Characters a closed fold lays out, and TalkBack reads: far more than [closedLines] hold. */
     const val closedCharacters = 10_000
+    /** Characters an open fold lays out, TalkBack reads and Select covers; Copy has them all. */
+    const val openCharacters = 50_000
     const val lineSpacing = 2f
     val fade: Dp = 44.dp
     /** Show More's row, under the text inside the bubble. */
@@ -306,13 +310,20 @@ object UserBubbleFold {
 
     /** Whether text this tall folds. */
     fun folds(height: Float, metrics: Metrics): Boolean = height > metrics.limit
+
+    /** The text a fold lays out; an open one ends in an ellipsis where it cuts a longer message. */
+    fun shown(text: String, isClosed: Boolean): String {
+        if (isClosed) return text.take(closedCharacters)
+        if (text.length <= openCharacters) return text
+        return text.take(openCharacters) + "…"
+    }
 }
 
 /**
  * Lays the text out whole when it fits the limit, otherwise folded with its control: one
  * measurement, so the row's first layout is already its height (iOS `UserBubbleFoldView`).
  * Closed, it lays out only [UserBubbleFold.closedLines], ending in an ellipsis below the cut, so its
- * last shown lines fade out mid-sentence; open or opening, it lays out the whole text.
+ * last shown lines fade out mid-sentence; open or opening, it lays out [UserBubbleFold.openCharacters].
  */
 @Composable
 private fun UserBubbleFoldView(
@@ -427,7 +438,8 @@ private fun UserBubbleFoldView(
 private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
     val colors = OpenCodeTheme.colors
     // An ellipsized last line runs to the end of the text, and Android measures and draws all of it.
-    val shown = if (maxLines == Int.MAX_VALUE) text else text.take(UserBubbleFold.closedCharacters)
+    val isClosed = maxLines != Int.MAX_VALUE
+    val shown = remember(text, isClosed) { UserBubbleFold.shown(text, isClosed) }
     val marked = remember(shown) { SessionLink.marked(shown) }
     // Android lays out every line past maxLines unless it ellipsizes; the ellipsis sits under the fold.
     val overflow = if (maxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis

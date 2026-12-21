@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-server</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">De verbinding viel weg nadat het bericht was verstuurd. Het is mogelijk wel aangekomen.</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">De gebeurtenisstroom gaf HTTP %1$d terug.</string>
     <string name="server_error_event_stream_oversized_frame">De gebeurtenisstroom heeft een te groot frame verstuurd.</string>
     <string name="server_error_response_too_large">Het antwoord van de server is te groot voor dit apparaat.</string>
+    <string name="server_error_message_too_large">Dit bericht is te groot om vanaf dit apparaat te verzenden.</string>
     <string name="server_error_event_stream_ended">De gebeurtenisstroom is beëindigd.</string>
     <string name="server_error_event_stream_server_failure">De gebeurtenisstroom heeft een serverfout gemeld.</string>
     <string name="server_tool_failed">Hulpmiddel mislukt</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">Alleen selectie tonen</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Uit</string>
+    <string name="server_model_variant_minimal">Minimaal</string>
+    <string name="server_model_variant_low">Laag</string>
+    <string name="server_model_variant_medium">Gemiddeld</string>
+    <string name="server_model_variant_high">Hoog</string>
     <string name="server_model_variant_extra_high">Extra hoog</string>
     <string name="server_model_variant_max">Maximaal</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Denken</string>
     <string name="server_delivery_steering">Bijsturen</string>
     <string name="server_delivery_queued">In de wachtrij</string>
 </resources>

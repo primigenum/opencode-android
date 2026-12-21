@@ -3,6 +3,7 @@ package ai.opencode.feature.settings
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.experiments.key
 import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.TranscriptVerbosity
@@ -32,8 +33,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /**
- * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking) and
- * the default agent, and Session List (Group By, Open Sessions) and Show Sessions From (a switch per saved
+ * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking),
+ * New Sessions (Start In and the default agent), and Session List (Group By, Open Sessions) and Show Sessions From (a switch per saved
  * server, the first five until Show All) while Session List Options is on. Replaces Settings › Composer.
  */
 @Composable
@@ -45,6 +46,8 @@ fun SessionsSettingsView(store: SettingsStore) {
     val showThinking by remember { shared(SharedKeys.showThinking).flow }.collectAsState()
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
+    val newSessionStart by remember { shared(SharedKeys.newSessionStart).flow }.collectAsState()
+    val defaultDirectory by store.observe { it.defaultDirectory }
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
     val sessionList by remember { shared(ExperimentalFeature.sessionList.key).flow }.collectAsState()
     val showsOpen by remember { shared(SharedKeys.sessionListShowsOpen).flow }.collectAsState()
@@ -64,6 +67,17 @@ fun SessionsSettingsView(store: SettingsStore) {
     val serversHeader = stringResource(R.string.settings_sessions_servers_header)
     val serversFooter = stringResource(R.string.settings_sessions_servers_footer)
     var showsAllServers by rememberSaveable { mutableStateOf(false) }
+    val startFooter = when (newSessionStart) {
+        NewSessionStart.DefaultDirectory -> {
+            val directory = defaultDirectory
+            if (directory != null) {
+                stringResource(R.string.settings_sessions_start_in_default_directory_footer, directory)
+            } else {
+                stringResource(R.string.settings_sessions_start_in_default_directory_unknown_footer)
+            }
+        }
+        NewSessionStart.RecentProject -> stringResource(R.string.settings_sessions_start_in_recent_project_footer)
+    }
 
     SettingsPageScaffold(title = stringResource(R.string.settings_sessions_title), store = store) {
         settingsSection(key = "return", header = composerHeader) {
@@ -154,11 +168,15 @@ fun SessionsSettingsView(store: SettingsStore) {
                 }
             }
         }
-        if (agentSelection) {
-            settingsSection(
-                key = "default-agent",
-                header = newSessionsHeader,
-            ) {
+        settingsSection(key = "new-sessions", header = newSessionsHeader, footer = footerText(startFooter)) {
+            SettingsMenuRow(
+                title = stringResource(R.string.settings_sessions_start_in),
+                value = newSessionStart.title,
+                selection = newSessionStart,
+                options = NewSessionStart.entries.map { SettingsMenuOption(it, it.title) },
+                onSelect = { send(HomeSettingsFeature.Action.NewSessionStartChanged(it)) },
+            )
+            if (agentSelection) {
                 val options = buildList {
                     add(SettingsMenuOption("", serverDefault))
                     agents.forEach { add(SettingsMenuOption(it.id, it.displayName)) }

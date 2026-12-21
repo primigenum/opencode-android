@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ፎቶውን በሙሉ ማያ ገጽ ክፈት</string>
     <string name="session_attachment_image_description">የምስል አባሪ %1$d</string>
     <string name="session_attachment_video_description">የቪዲዮ አባሪ %1$d</string>
+    <string name="session_attachment_video_file_description">የቪዲዮ አባሪ %1$s</string>
+    <string name="session_attachment_open_video_label">ቪዲዮውን በሙሉ ማያ ገጽ አጫውት</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">የራስዎ መልስ</string>
     <string name="session_answer_own_type_label">የራስዎን መልስ ይጻፉ ወይም በድምፅ ያስገቡ</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">መልእክት</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ወደ ዋናው ክፍለ ጊዜ ተመለስ</string>
+    <string name="session_subagent_main_session">ዋና ክፍለ ጊዜ</string>
     <string name="session_header_open_from_catch_up_label">ክፍለ ጊዜውን ክፈትና ከ Catch Up ውጣ</string>
     <string name="session_header_show_details_label">የክፍለ ጊዜውን ዝርዝሮች አሳይ</string>
     <string name="session_header_idle_description">በመጠባበቅ ላይ</string>

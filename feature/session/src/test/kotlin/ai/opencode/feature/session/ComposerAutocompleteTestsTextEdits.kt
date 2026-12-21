@@ -2,14 +2,25 @@ package ai.opencode.feature.session
 
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.TestClock
+import ai.opencode.core.haptics.Haptic
+import ai.opencode.core.haptics.HapticsClient
+import ai.opencode.feature.composer.AutocompleteFuzzy
+import ai.opencode.feature.composer.AutocompleteTrigger
 import ai.opencode.feature.composer.ComposerAutocompleteAction
+import ai.opencode.feature.composer.isConnectText
 import ai.opencode.feature.session.ComposerAutocompleteTestSupport.makeStore
+import ai.opencode.feature.session.ComposerAutocompleteTestSupport.sampleCommands
 import ai.opencode.feature.session.ComposerAutocompleteTestSupport.sampleSkills
+import ai.opencode.feature.session.ComposerAutocompleteTestSupport.server
 import ai.opencode.feature.session.ComposerAutocompleteTestSupport.session
 import ai.opencode.feature.session.SessionFeature.Action
+import ai.opencode.feature.session.SessionTestSupport.HapticsRecorder
 import ai.opencode.feature.session.SessionTestSupport.Harness
+import ai.opencode.feature.session.SessionTestSupport.LockIsolated
+import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -24,7 +35,7 @@ class ComposerAutocompleteTestsTextEdits {
         },
         configureDependencies = {
             this[Clock] = TestClock()
-            this[OpenCodeClient] = this[OpenCodeClient].copy(findFiles = { _, _, _, _ -> emptyList() })
+            this[OpenCodeClient] = this[OpenCodeClient].copy(findMentionPaths = { _, _, _, _ -> emptyList() })
         },
     )
 
@@ -64,5 +75,93 @@ class ComposerAutocompleteTestsTextEdits {
         assertTrue(DraftShape("a").hasText)
         assertTrue(DraftShape("\u00A0x\u2003").hasText)
         assertFalse("Like trimming whitespace and newlines", DraftShape("\u00A0\u2003").hasText)
+    }
+
+    @Test fun typedCompactUsesTheSessionActionWhenOnlyReviewIsListed() = sessionTest { h ->
+        val commands = listOf(OpenCodeAutocompleteCommand("review"))
+        val store = h.makeStore(exhaustive = false) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                commands = { _, _ -> commands },
+                compactSession = { _, id -> assertEquals(session.id, id) },
+            )
+        }
+
+        store.send(Action.Binding(BindingAction.Draft("/compact")))
+        store.receive(Action.Autocomplete(ComposerAutocompleteAction.CommandsLoaded(session.directory, commands)))
+        assertEquals(listOf("command:compact"), store.state.autocomplete.rows.map { it.id })
+
+        store.send(Action.SendTapped)
+        store.receive(Action.SessionSheet(SessionSheetFeature.Action.CompactFinished(error = null, model = null)))
+        assertEquals("", store.state.draft)
+        assertFalse(store.state.isAwaitingReply)
+    }
+
+    @Test fun builtInConnectAppearsInSlashPickerAndOpensConnectionsWithoutSending() = sessionTest { h ->
+        val haptics = HapticsRecorder()
+        val sent = LockIsolated(listOf<String>())
+        val store = h.makeStore(
+            configureState = {
+                it.copy(autocomplete = it.autocomplete.copy(loadedCommandsDirectoryKey = session.directory, commands = sampleCommands))
+            },
+            configureDependencies = {
+                this[HapticsClient] = haptics.client
+                this[OpenCodeClient] = this[OpenCodeClient].copy(
+                    sendPrompt = { _, _, text, _, _, _, _ -> sent.append(text) },
+                    sendCommand = { _, _, name, _, _, _ -> sent.append(name) },
+                )
+            },
+        )
+
+        val trigger = AutocompleteTrigger(mode = AutocompleteTrigger.Mode.Command, query = "con", key = "slash:0", utf16Start = 0, utf16End = 4)
+        store.send(Action.Binding(BindingAction.Draft("/con"))) {
+            it.withDraft("/con").copy(autocomplete = it.autocomplete.copy(activeTrigger = trigger).recomputeRows())
+        }
+        assertEquals(listOf("command:connect"), store.state.autocomplete.rows.map { it.id })
+
+        store.send(Action.Autocomplete(ComposerAutocompleteAction.RowChosen("command:connect"))) {
+            it.withDraft("").copy(autocomplete = it.autocomplete.closePopover(dismissed = false))
+        }
+        store.receive(Action.Delegate(SessionFeature.Delegate.OpenConnections))
+        store.finish()
+        assertEquals(listOf(Haptic.tap), haptics.log)
+        assertTrue(sent.value.isEmpty())
+        assertTrue(store.state.autocomplete.chips.isEmpty())
+    }
+
+    @Test fun sendingTypedConnectOpensConnectionsAndNeverSendsChatMessage() = sessionTest { h ->
+        val haptics = HapticsRecorder()
+        val sent = LockIsolated(listOf<String>())
+        val store = h.makeStore(
+            state = h.state { SessionFeature.State.draft(server = server, draftProject = null, projects = emptyList()).withDraft("/Connect\nmore") },
+            configureDependencies = {
+                this[HapticsClient] = haptics.client
+                this[OpenCodeClient] = this[OpenCodeClient].copy(
+                    sendPrompt = { _, _, text, _, _, _, _ -> sent.append(text) },
+                    sendCommand = { _, _, name, _, _, _ -> sent.append(name) },
+                )
+            },
+        )
+
+        store.send(Action.SendTapped) { it.withDraft("") }
+        store.receive(Action.Delegate(SessionFeature.Delegate.OpenConnections))
+        store.finish()
+        assertEquals(listOf(Haptic.tap), haptics.log)
+        assertTrue(sent.value.isEmpty())
+        assertTrue(isConnectText("/connect\nmore"))
+        assertFalse(isConnectText("/connected"))
+    }
+
+    @Test fun bareSlashIncludesConnectEvenWithMoreThanEightServerCommands() {
+        val many = (1..10).map { OpenCodeAutocompleteCommand(name = "cmd$it", description = "Server command $it") }
+        val rows = AutocompleteFuzzy.displayRows(
+            mode = AutocompleteTrigger.Mode.Command,
+            query = "",
+            skills = emptyList(),
+            agents = emptyList(),
+            files = emptyList(),
+            commands = many,
+        )
+        assertEquals(8, rows.size)
+        assertTrue(rows.any { it.id == "command:connect" })
     }
 }

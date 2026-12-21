@@ -44,6 +44,11 @@ data class OpenCodeServer(
      * before this was kept: every address is equal, as before.
      */
     val preferredURLs: List<String> = emptyList(),
+    /**
+     * The machine's name from `GET /api/info`'s `hostname` at pairing, cleaned
+     * ([displayName]). Kept apart from [name] so it never passes for one the user chose.
+     */
+    val reportedHostname: String? = null,
 ) {
     @Serializable
     data class Header(val name: String, val value: String) {
@@ -122,16 +127,30 @@ data class OpenCodeServer(
         }
 
     /**
-     * The machine's name when an address carries one: the first label of a tailnet
-     * (`basebook.tail1234.ts.net`) or Bonjour (`basebook.local`) name. Otherwise the
-     * address in use, shortened the same way.
+     * The machine's name: [reportedHostname] when the server reported one, else the first label of
+     * a tailnet (`basebook.tail1234.ts.net`) or Bonjour (`basebook.local`) name, else of another
+     * readable name among the addresses ([preferredHostname]). Otherwise the address in use,
+     * shortened the same way.
      */
     val defaultName: String
         get() {
-            val named = candidateURLs.asSequence()
-                .mapNotNull { UrlParts.parse(it)?.host?.lowercase() }
-                .firstOrNull { it.endsWith(".ts.net") || it.endsWith(".local") }
-            return machineName(named ?: host)
+            val reported = reportedHostname?.trim().orEmpty()
+            if (reported.isNotEmpty()) return reported
+            return machineName(preferredHostname ?: host)
+        }
+
+    /**
+     * The most readable host among the addresses: a tailnet or Bonjour name, then `.exe.xyz`, then
+     * any other name that isn't `localhost` or an OpenTunnel address. Null when every one is an IP.
+     */
+    val preferredHostname: String?
+        get() {
+            val hosts = candidateURLs.mapNotNull { UrlParts.parse(it)?.host?.lowercase()?.ifEmpty { null } }
+            hosts.firstOrNull { it.endsWith(".ts.net") || it.endsWith(".local") }?.let { return it }
+            hosts.firstOrNull { it.endsWith(".exe.xyz") }?.let { return it }
+            return hosts.firstOrNull { host ->
+                !isOpenTunnelHost(host) && host != "localhost" && HostAddress.of(host)?.isIP != true
+            }
         }
 
     /** Adds this server's custom headers, then its credentials: the password always supplies `Authorization`. */
@@ -178,7 +197,8 @@ data class OpenCodeServer(
     fun keepingLocalSettings(saved: List<OpenCodeServer>): OpenCodeServer {
         val old = saved.firstOrNull(::supersedes) ?: return this
         // A name the user gave wins over the one the computer reports.
-        return copy(name = old.name ?: name, headers = headers.ifEmpty { old.headers })
+        // A freshly reported hostname replaces an older one.
+        return copy(name = old.name ?: name, headers = headers.ifEmpty { old.headers }, reportedHostname = reportedHostname ?: old.reportedHostname)
     }
 
     /** No saved entry is this server or shares one of its addresses: pairing it adds a computer. */
@@ -296,12 +316,52 @@ data class OpenCodeServer(
             return "$scheme://$host:$port"
         }
 
-        /** A host name's first label ("basebook" of basebook.tail1234.ts.net:4443), or the whole address for an IP. */
+        /**
+         * A host name's first label ("basebook" of basebook.tail1234.ts.net:4443), "OpenCode Server"
+         * for an OpenTunnel address, or the whole address for an IP.
+         */
         fun machineName(host: String): String {
-            val address = host.split(":", limit = 2).firstOrNull() ?: host
+            val address = if (host.startsWith("[")) host else host.split(":", limit = 2).firstOrNull() ?: host
+            if (isOpenTunnelHost(address)) return localized(R.string.server_friendly_name_opentunnel)
             val labels = address.split(".").filter { it.isNotEmpty() }
             if (labels.size <= 1 || address.all { it.isDigit() || it == '.' }) return host
             return labels.first()
+        }
+
+        /** An OpenTunnel address (`*.opentunnel.xyz`, with or without a port): its random subdomain isn't a name. */
+        fun isOpenTunnelHost(host: String): Boolean {
+            val trimmed = host.trim()
+            val withoutPort = if (trimmed.startsWith("[")) trimmed else trimmed.split(":", limit = 2).first()
+            val lower = withoutPort.lowercase().trim('.')
+            return lower == "opentunnel.xyz" || lower.endsWith(".opentunnel.xyz")
+        }
+
+        /**
+         * A name to show from `GET /api/info`'s `hostname` ("olive-box" → "Olive Box", "my-mac.local"
+         * → "My Mac"). Null for a blank value, an IP, `localhost`, a cloud default `ip-10-0-0-5` or
+         * an OpenTunnel address.
+         */
+        fun displayName(fromHostname: String): String? {
+            val trimmed = fromHostname.trim().trim('.')
+            if (trimmed.isEmpty() || isOpenTunnelHost(trimmed)) return null
+            if (trimmed.contains(":") || HostAddress.of(trimmed)?.isIP == true) return null
+            val first = trimmed.split(".").first()
+            if (first.isEmpty() || first.lowercase() == "localhost" || isCloudDefaultIPHostname(first)) return null
+            // The server's own text: no control or direction characters, and short enough for a row.
+            val clean = first.filter { char ->
+                val type = Character.getType(char)
+                type != Character.CONTROL.toInt() && type != Character.FORMAT.toInt()
+            }.take(64)
+            val words = clean.split('-', '_').filter { it.isNotEmpty() }
+            val label = words.joinToString(" ") { word -> word.substring(0, 1).uppercase() + word.substring(1) }
+            return label.ifEmpty { null }
+        }
+
+        /** A cloud machine's default name from its IP: `ip-10-0-0-5`, `ip-172-31-42-9`. */
+        private fun isCloudDefaultIPHostname(label: String): Boolean {
+            val parts = label.split("-")
+            if (parts.size != 5 || parts[0].lowercase() != "ip") return false
+            return parts.drop(1).all { part -> part.isNotEmpty() && part.all(Char::isDigit) }
         }
 
         /** A server only reachable from the machine running it: the phone can never connect. */

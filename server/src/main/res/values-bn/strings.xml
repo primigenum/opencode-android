@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">সার্ভার</string>
     <string name="server_friendly_name_numbered">সার্ভার %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode সার্ভার</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">বার্তা পাঠানোর পর সংযোগ বিচ্ছিন্ন হয়েছে, তাই বার্তাটি পৌঁছে থাকতে পারে।</string>
@@ -122,6 +123,7 @@
     <string name="server_error_event_stream_http">ইভেন্ট স্ট্রিম HTTP %1$d ফেরত দিয়েছে।</string>
     <string name="server_error_event_stream_oversized_frame">ইভেন্ট স্ট্রিম অতিরিক্ত বড় একটি ফ্রেম পাঠিয়েছে।</string>
     <string name="server_error_response_too_large">সার্ভারের প্রতিক্রিয়া এই ডিভাইসের জন্য খুব বড়।</string>
+    <string name="server_error_message_too_large">এই বার্তাটি এই ডিভাইস থেকে পাঠানোর জন্য খুব বড়।</string>
     <string name="server_error_event_stream_ended">ইভেন্ট স্ট্রিম শেষ হয়েছে।</string>
     <string name="server_error_event_stream_server_failure">ইভেন্ট স্ট্রিম সার্ভারের ব্যর্থতার কথা জানিয়েছে।</string>
     <string name="server_tool_failed">টুল ব্যর্থ হয়েছে</string>
@@ -199,9 +201,17 @@
     <string name="server_model_visibility_only_show">শুধু নির্বাচিতগুলো দেখান</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">বন্ধ</string>
+    <string name="server_model_variant_minimal">ন্যূনতম</string>
+    <string name="server_model_variant_low">কম</string>
+    <string name="server_model_variant_medium">মাঝারি</string>
+    <string name="server_model_variant_high">বেশি</string>
     <string name="server_model_variant_extra_high">অতিরিক্ত উচ্চ</string>
     <string name="server_model_variant_max">সর্বোচ্চ</string>
+    <string name="server_model_variant_ultra">আল্ট্রা</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">চিন্তা চালু</string>
     <string name="server_delivery_steering">দিকনির্দেশ</string>
     <string name="server_delivery_queued">সারিবদ্ধ</string>
 </resources>

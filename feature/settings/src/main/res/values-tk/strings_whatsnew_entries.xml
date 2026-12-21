@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Täze jübütleşdiriş ekranlary</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Täze telefony sazlamak indi “Kompýuteriňiz bilen jübütleşdir” bilen başlaýar: desktop programmasy ýa-da CLI üçin ädimler, soňra kody skanirlemek, baglanyşygy goýmak ýa-da serweri el bilen goşmak — ählisi barmagyňyza jogap berýän meýdanyň üstünde.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Üpjün edijileri birikdiriň</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Sazlamalar › Baglanyşyklar bölüminde %1$s arkaly OpenCode serweriňizde model üpjün edijilerini birikdirip bilersiňiz, habar ýazmak meýdançasyndaky /connect bolsa ony açýar.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Gözlegli sanawdan ädimme-ädim üpjün ediji goşuň.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Brauzeriňiz arkaly giriň, API açaryny saklaň ýa-da OpenCode serweriňizde eýýäm bar bolan giriş maglumatyny ulanyň.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Birikdireniňizden soň derrew täze modelleriň birini saýlamak üçin /connect arkaly başlaň. Hasaplary islendik wagt çalyşyň, adyny üýtgediň ýa-da aýyryň.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Habar ýazmak meýdanynda /connect ýazyň we üpjün ediji saýlaň</string>
 </resources>

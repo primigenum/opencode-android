@@ -110,7 +110,7 @@ internal object SystemSearchIndex {
                 continuation.resume(result)
             }
         }
-        val opened = created.resultValue.takeIf { created.isSuccess } ?: run {
+        val opened = created.takeIf { it.isSuccess }?.resultValue ?: run {
             AppLog.app.debug { "System search unavailable code=${created.resultCode}" }
             return null
         }

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Аксро дар тамоми экран кушоед</string>
     <string name="session_attachment_image_description">Замимаи тасвирӣ %1$d</string>
     <string name="session_attachment_video_description">Замимаи видеоӣ %1$d</string>
+    <string name="session_attachment_video_file_description">Замимаи видеоӣ %1$s</string>
+    <string name="session_attachment_open_video_label">Видеоро дар экрани пурра пахш кунед</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ҷавоби худи шумо</string>
     <string name="session_answer_own_type_label">Ҷавоби худро нависед ё дикта кунед</string>
@@ -139,6 +141,7 @@
     <string name="session_message_placeholder">Паём</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Бозгашт ба ҷаласаи асосӣ.</string>
+    <string name="session_subagent_main_session">Ҷаласаи асосӣ</string>
     <string name="session_header_open_from_catch_up_label">Сессияро кушоед ва аз бохабаршавӣ бароед</string>
     <string name="session_header_show_details_label">Тафсилоти сессияро нишон диҳед</string>
     <string name="session_header_idle_description">Бекор</string>

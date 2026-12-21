@@ -13,6 +13,8 @@
     <string name="core_session_list_grouping_none_title">Ништо</string>
     <string name="core_session_list_grouping_date_title">Датум</string>
     <string name="core_session_list_grouping_project_title">Проект</string>
+    <string name="core_new_session_start_default_directory_title">Стандарден директориум</string>
+    <string name="core_new_session_start_recent_project_title">Неодамнешен проект</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Избор на агент</string>
     <string name="core_experiment_hide_models_title">Сокриј некористени модели</string>

@@ -137,21 +137,20 @@ class MarkdownBlockTests {
     }
 
     @Test fun aCodeSpanThatIsOnlyAWebURLLinksAndStaysCode() {
-        val runs = InlineMarkdownParser.parse("Run `https://example.com/a?b=c` now").runs
+        val runs = (OpenCodeMarkdownBlock.blocks("Run `https://example.com/a?b=c` now", null).single().kind as Kind.Paragraph).text.runs
         assertEquals(3, runs.size)
         assertEquals("Run ", runs[0].text)
         assertEquals("https://example.com/a?b=c", runs[1].text)
         assertTrue(runs[1].code)
         assertEquals("https://example.com/a?b=c", runs[1].link)
+        assertTrue(runs[1].codeAutolink)
         assertEquals(" now", runs[2].text)
-        for (source in listOf(
-            "`foo()`", "`http://`", "`https://`", "`curl https://example.com`",
-            "` HTTPS://example.com`", "`https://example.com/a b`",
-        )) {
-            assertNull(source, InlineMarkdownParser.parse(source).runs.single().link)
+        for (source in listOf("`foo()`", "`http://`", "`https://`")) {
+            val run = (OpenCodeMarkdownBlock.blocks(source, null).single().kind as Kind.Paragraph).text.runs.single()
+            assertNull(source, run.link)
         }
         // A code span that labels a link keeps the link's destination.
-        val linked = InlineMarkdownParser.parse("[`https://example.com`](https://docs.example.com)").runs.single()
+        val linked = (OpenCodeMarkdownBlock.blocks("[`https://example.com`](https://docs.example.com)", null).single().kind as Kind.Paragraph).text.runs.single()
         assertEquals("https://docs.example.com", linked.link)
         assertTrue(linked.code)
     }

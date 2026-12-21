@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Atidaryti nuotrauką visame ekrane</string>
     <string name="session_attachment_image_description">Vaizdo priedas %1$d</string>
     <string name="session_attachment_video_description">Vaizdo įrašo priedas %1$d</string>
+    <string name="session_attachment_video_file_description">Vaizdo įrašo priedas %1$s</string>
+    <string name="session_attachment_open_video_label">Leisti vaizdo įrašą per visą ekraną</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Jūsų atsakymas</string>
     <string name="session_answer_own_type_label">Įveskite arba padiktuokite savo atsakymą</string>
@@ -143,6 +145,7 @@
     <string name="session_message_placeholder">Žinutė</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Grįžti į pagrindinį seansą</string>
+    <string name="session_subagent_main_session">Pagrindinis seansas</string>
     <string name="session_header_open_from_catch_up_label">Atidaryti seansą ir baigti naujienų peržiūrą</string>
     <string name="session_header_show_details_label">Rodyti seanso informaciją</string>
     <string name="session_header_idle_description">Neaktyvus</string>
