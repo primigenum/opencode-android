@@ -106,6 +106,16 @@ class PastedTextTests {
     }
 
     @Test
+    fun anOpenFoldCutsAHugeMessage() {
+        val huge = "word ".repeat(1_000_000)
+        assertEquals(UserBubbleFold.closedCharacters, UserBubbleFold.shown(huge, isClosed = true).length)
+        val open = UserBubbleFold.shown(huge, isClosed = false)
+        assertEquals(UserBubbleFold.openCharacters + 1, open.length)
+        assertTrue(open.endsWith("…"))
+        assertEquals(lines(30), UserBubbleFold.shown(lines(30), isClosed = false))
+    }
+
+    @Test
     fun copyingASentUserMessageCopiesItsFullText() {
         val foldedText = lines(30)
         val entries = TranscriptEntry.build(
