@@ -164,6 +164,7 @@
     <string name="composer_attachment_menu_files">Soubory</string>
     <string name="composer_attachment_menu_location">Poloha</string>
     <string name="composer_attachment_menu_paste">Vložit</string>
+    <string name="composer_attachment_menu_correct_by_voice">Opravit hlasem</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nová relace</string>
     <string name="composer_autocomplete_skill">Dovednost</string>
@@ -198,6 +199,13 @@
     <string name="composer_dictation_timeout">Server diktování odpovídal příliš dlouho.</string>
     <string name="composer_dictation_capture_failed">Nepodařilo se zachytit zvuk pro diktování.</string>
     <string name="composer_dictation_no_speech">Nebyla rozpoznána řeč</string>
+    <string name="composer_dictation_correction_applied">Oprava použita</string>
+    <string name="composer_dictation_correction_undone">Oprava vrácena</string>
+    <string name="composer_dictation_correction_ambiguous">Nepodařilo se zjistit, co změnit. Nic se nezměnilo.</string>
+    <string name="composer_dictation_correction_no_target">Nejprve vyberte text nebo něco nadiktujte.</string>
+    <string name="composer_dictation_correction_empty">Žádná oprava nezazněla. Nic se nezměnilo.</string>
+    <string name="composer_dictation_correction_no_undo">Není co vrátit.</string>
+    <string name="composer_dictation_correction_unchanged">Není co změnit.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Nahrávání, %1$s</string>

@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Виконується</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Основна сесія</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показати активні субагенти, скрипти й команди</string>
     <string name="session_background_work_collapsed_description">Згорнуто</string>
@@ -142,10 +143,15 @@
         <item quantity="other">%1$d повідомлення в черзі</item>
     </plurals>
     <string name="session_dictation_preparing">Підготовка до диктування…</string>
+    <string name="session_voice_correction_preparing">Підготовка до голосового виправлення…</string>
+    <string name="session_voice_correction_listening">Продиктуйте виправлення</string>
+    <string name="session_voice_correction_applying">Застосування виправлення…</string>
+    <string name="session_voice_correction_stop_description">Зупинити й застосувати виправлення</string>
+    <string name="session_voice_correction_cancel_description">Скасувати виправлення</string>
+    <string name="session_voice_correction_undo">Скасувати</string>
     <string name="session_message_placeholder">Повідомлення</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад до основної сесії</string>
-    <string name="session_subagent_main_session">Основна сесія</string>
     <string name="session_header_open_from_catch_up_label">Відкрити сесію й вийти з перегляду нового</string>
     <string name="session_header_show_details_label">Показати деталі сесії</string>
     <string name="session_header_idle_description">Неактивна</string>

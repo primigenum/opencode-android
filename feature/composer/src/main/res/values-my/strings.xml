@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ဖိုင်များ</string>
     <string name="composer_attachment_menu_location">တည်နေရာ</string>
     <string name="composer_attachment_menu_paste">ကူးထည့်ပါ</string>
+    <string name="composer_attachment_menu_correct_by_voice">အသံဖြင့် ပြင်ဆင်ပါ</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">စက်ရှင်အသစ်</string>
     <string name="composer_autocomplete_skill">ကျွမ်းကျင်မှု</string>
@@ -189,6 +190,13 @@
     <string name="composer_dictation_timeout">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာ တုံ့ပြန်ရန် ကြာလွန်းသည်။</string>
     <string name="composer_dictation_capture_failed">အသံဖြင့် စာရိုက်ရန် အသံကို မဖမ်းယူနိုင်ပါ။</string>
     <string name="composer_dictation_no_speech">စကားပြောသံ မတွေ့ပါ</string>
+    <string name="composer_dictation_correction_applied">ပြင်ဆင်မှု သက်ရောက်ပါပြီ။</string>
+    <string name="composer_dictation_correction_undone">ပြင်ဆင်မှုကို နောက်ပြန်လိုက်ပါပြီ။</string>
+    <string name="composer_dictation_correction_ambiguous">ဘာပြင်ရမလဲ မသိနိုင်ပါ။ ဘာမှ မပြောင်းလဲပါ။</string>
+    <string name="composer_dictation_correction_no_target">စာသားကို ရွေးပါ သို့မဟုတ် အရင်ဆုံး တစ်ခုခုကို အသံဖြင့် ရေးပါ။</string>
+    <string name="composer_dictation_correction_empty">ပြင်ဆင်မှု မကြားရပါ။ ဘာမှ မပြောင်းလဲပါ။</string>
+    <string name="composer_dictation_correction_no_undo">နောက်ပြန်စရာ မရှိပါ။</string>
+    <string name="composer_dictation_correction_unchanged">ပြင်စရာ မရှိပါ။</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">အပ်လုဒ်လုပ်နေသည်၊ %1$s</string>

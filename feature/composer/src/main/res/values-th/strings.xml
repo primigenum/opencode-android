@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ไฟล์</string>
     <string name="composer_attachment_menu_location">ตำแหน่ง</string>
     <string name="composer_attachment_menu_paste">วาง</string>
+    <string name="composer_attachment_menu_correct_by_voice">แก้ไขด้วยเสียง</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">เซสชันใหม่</string>
     <string name="composer_autocomplete_skill">ทักษะ</string>
@@ -189,6 +190,13 @@
     <string name="composer_dictation_timeout">เซิร์ฟเวอร์การพิมพ์ด้วยเสียงใช้เวลาตอบกลับนานเกินไป</string>
     <string name="composer_dictation_capture_failed">บันทึกเสียงสำหรับการพิมพ์ด้วยเสียงไม่ได้</string>
     <string name="composer_dictation_no_speech">ไม่พบเสียงพูด</string>
+    <string name="composer_dictation_correction_applied">ใช้การแก้ไขแล้ว</string>
+    <string name="composer_dictation_correction_undone">ยกเลิกการแก้ไขแล้ว</string>
+    <string name="composer_dictation_correction_ambiguous">ไม่รู้ว่าต้องแก้ตรงไหน ยังไม่มีการเปลี่ยนแปลง</string>
+    <string name="composer_dictation_correction_no_target">เลือกข้อความหรือพูดเพื่อพิมพ์ข้อความก่อน</string>
+    <string name="composer_dictation_correction_empty">ไม่ได้ยินคำแก้ไข ยังไม่มีการเปลี่ยนแปลง</string>
+    <string name="composer_dictation_correction_no_undo">ไม่มีอะไรให้เลิกทำ</string>
+    <string name="composer_dictation_correction_unchanged">ไม่มีอะไรให้แก้ไข</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">กำลังอัปโหลด, %1$s</string>

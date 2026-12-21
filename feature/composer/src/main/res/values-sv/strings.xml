@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Filer</string>
     <string name="composer_attachment_menu_location">Plats</string>
     <string name="composer_attachment_menu_paste">Klistra in</string>
+    <string name="composer_attachment_menu_correct_by_voice">Rätta med rösten</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Ny session</string>
     <string name="composer_autocomplete_skill">Färdighet</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Dikteringsservern tog för lång tid att svara.</string>
     <string name="composer_dictation_capture_failed">Kunde inte spela in ljud för diktering.</string>
     <string name="composer_dictation_no_speech">Inget tal upptäcktes</string>
+    <string name="composer_dictation_correction_applied">Rättelse tillämpad</string>
+    <string name="composer_dictation_correction_undone">Rättelse ångrad</string>
+    <string name="composer_dictation_correction_ambiguous">Kunde inte avgöra vad som skulle ändras. Inget ändrades.</string>
+    <string name="composer_dictation_correction_no_target">Markera text eller diktera något först.</string>
+    <string name="composer_dictation_correction_empty">Ingen rättelse hördes. Inget ändrades.</string>
+    <string name="composer_dictation_correction_no_undo">Inget att ångra.</string>
+    <string name="composer_dictation_correction_unchanged">Inget att ändra.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Laddar upp, %1$s</string>

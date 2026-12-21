@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">File</string>
     <string name="composer_attachment_menu_location">Posizione</string>
     <string name="composer_attachment_menu_paste">Incolla</string>
+    <string name="composer_attachment_menu_correct_by_voice">Correggi a voce</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nuova sessione</string>
     <string name="composer_autocomplete_skill">Competenza</string>
@@ -195,6 +196,13 @@
     <string name="composer_dictation_timeout">Il server di dettatura ha impiegato troppo tempo a rispondere.</string>
     <string name="composer_dictation_capture_failed">Impossibile acquisire l\'audio per la dettatura.</string>
     <string name="composer_dictation_no_speech">Nessun parlato rilevato</string>
+    <string name="composer_dictation_correction_applied">Correzione applicata</string>
+    <string name="composer_dictation_correction_undone">Correzione annullata</string>
+    <string name="composer_dictation_correction_ambiguous">Impossibile capire cosa cambiare. Non è cambiato nulla.</string>
+    <string name="composer_dictation_correction_no_target">Seleziona il testo o detta prima qualcosa.</string>
+    <string name="composer_dictation_correction_empty">Nessuna correzione rilevata. Non è cambiato nulla.</string>
+    <string name="composer_dictation_correction_no_undo">Niente da annullare.</string>
+    <string name="composer_dictation_correction_unchanged">Niente da cambiare.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Caricamento, %1$s</string>

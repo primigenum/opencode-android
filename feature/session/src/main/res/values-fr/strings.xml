@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">En cours</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Session principale</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Afficher les sous-agents, scripts et shells en cours</string>
     <string name="session_background_work_collapsed_description">Réduit</string>
@@ -140,10 +141,15 @@
         <item quantity="other">%1$d messages en file d’attente</item>
     </plurals>
     <string name="session_dictation_preparing">Préparation de la dictée…</string>
+    <string name="session_voice_correction_preparing">Préparation de la correction vocale…</string>
+    <string name="session_voice_correction_listening">Dites votre correction</string>
+    <string name="session_voice_correction_applying">Application de la correction…</string>
+    <string name="session_voice_correction_stop_description">Arrêter et appliquer la correction</string>
+    <string name="session_voice_correction_cancel_description">Annuler la correction</string>
+    <string name="session_voice_correction_undo">Annuler</string>
     <string name="session_message_placeholder">Message</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Revenir à la session principale</string>
-    <string name="session_subagent_main_session">Session principale</string>
     <string name="session_header_open_from_catch_up_label">Ouvrir la session et quitter « Faire le point »</string>
     <string name="session_header_show_details_label">Afficher les détails de la session</string>
     <string name="session_header_idle_description">Inactif</string>

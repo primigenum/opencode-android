@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">Fail</string>
     <string name="composer_attachment_menu_location">Lokasi</string>
     <string name="composer_attachment_menu_paste">Tampal</string>
+    <string name="composer_attachment_menu_correct_by_voice">Betulkan melalui suara</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Sesi baharu</string>
     <string name="composer_autocomplete_skill">Kemahiran</string>
@@ -189,6 +190,13 @@
     <string name="composer_dictation_timeout">Pelayan imlak mengambil masa terlalu lama untuk membalas.</string>
     <string name="composer_dictation_capture_failed">Tidak dapat merakam audio untuk imlak.</string>
     <string name="composer_dictation_no_speech">Tiada pertuturan dikesan</string>
+    <string name="composer_dictation_correction_applied">Pembetulan digunakan</string>
+    <string name="composer_dictation_correction_undone">Pembetulan diundur</string>
+    <string name="composer_dictation_correction_ambiguous">Tidak dapat menentukan apa yang perlu diubah. Tiada apa yang berubah.</string>
+    <string name="composer_dictation_correction_no_target">Pilih teks atau imlakkan sesuatu dahulu.</string>
+    <string name="composer_dictation_correction_empty">Tiada pembetulan didengar. Tiada apa yang berubah.</string>
+    <string name="composer_dictation_correction_no_undo">Tiada apa untuk diundur.</string>
+    <string name="composer_dictation_correction_unchanged">Tiada apa untuk diubah.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Memuat naik, %1$s</string>

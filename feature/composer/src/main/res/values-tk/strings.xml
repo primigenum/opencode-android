@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Faýllar</string>
     <string name="composer_attachment_menu_location">Ýerleşiş</string>
     <string name="composer_attachment_menu_paste">Goý</string>
+    <string name="composer_attachment_menu_correct_by_voice">Ses bilen düzet</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Täze sessiýa</string>
     <string name="composer_autocomplete_skill">Ussatlyk</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Ses bilen ýazmak serweri jogap bermäge gaty uzak wagt sarp etdi.</string>
     <string name="composer_dictation_capture_failed">Ses bilen ýazmak üçin sesi ýazyp bolmady.</string>
     <string name="composer_dictation_no_speech">Gepleşik tapylmady</string>
+    <string name="composer_dictation_correction_applied">Düzediş ulanyldy</string>
+    <string name="composer_dictation_correction_undone">Düzediş yza gaýtaryldy</string>
+    <string name="composer_dictation_correction_ambiguous">Nämäni üýtgetmelidigini anyklap bolmady. Hiç zat üýtgemändir.</string>
+    <string name="composer_dictation_correction_no_target">Ilki teksti saýlaň ýa-da bir zat aýdyp ýazdyryň.</string>
+    <string name="composer_dictation_correction_empty">Düzediş eşidilmedi. Hiç zat üýtgemändir.</string>
+    <string name="composer_dictation_correction_no_undo">Yza gaýtarmaga zat ýok.</string>
+    <string name="composer_dictation_correction_unchanged">Üýtgetmäge zat ýok.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Ýüklenýär, %1$s</string>

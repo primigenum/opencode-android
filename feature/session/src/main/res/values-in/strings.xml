@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Berjalan</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Sesi utama</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Tampilkan subagen, skrip, dan shell yang berjalan</string>
     <string name="session_background_work_collapsed_description">Diciutkan</string>
@@ -136,10 +137,15 @@
         <item quantity="other">%1$d pesan dalam antrean</item>
     </plurals>
     <string name="session_dictation_preparing">Menyiapkan dikte…</string>
+    <string name="session_voice_correction_preparing">Menyiapkan koreksi suara…</string>
+    <string name="session_voice_correction_listening">Ucapkan koreksi Anda</string>
+    <string name="session_voice_correction_applying">Menerapkan koreksi…</string>
+    <string name="session_voice_correction_stop_description">Hentikan dan terapkan koreksi</string>
+    <string name="session_voice_correction_cancel_description">Batalkan koreksi</string>
+    <string name="session_voice_correction_undo">Urungkan</string>
     <string name="session_message_placeholder">Pesan</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Kembali ke sesi utama</string>
-    <string name="session_subagent_main_session">Sesi utama</string>
     <string name="session_header_open_from_catch_up_label">Buka sesi dan keluar dari tinjauan pembaruan</string>
     <string name="session_header_show_details_label">Tampilkan detail sesi</string>
     <string name="session_header_idle_description">Siaga</string>

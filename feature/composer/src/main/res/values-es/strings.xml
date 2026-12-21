@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Archivos</string>
     <string name="composer_attachment_menu_location">Ubicación</string>
     <string name="composer_attachment_menu_paste">Pegar</string>
+    <string name="composer_attachment_menu_correct_by_voice">Corregir por voz</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nueva sesión</string>
     <string name="composer_autocomplete_skill">Habilidad</string>
@@ -195,6 +196,13 @@
     <string name="composer_dictation_timeout">El servidor de dictado tardó demasiado en responder.</string>
     <string name="composer_dictation_capture_failed">No se pudo capturar audio para el dictado.</string>
     <string name="composer_dictation_no_speech">No se detectó voz</string>
+    <string name="composer_dictation_correction_applied">Corrección aplicada</string>
+    <string name="composer_dictation_correction_undone">Corrección deshecha</string>
+    <string name="composer_dictation_correction_ambiguous">No se pudo determinar qué cambiar. No se cambió nada.</string>
+    <string name="composer_dictation_correction_no_target">Selecciona texto o dicta algo primero.</string>
+    <string name="composer_dictation_correction_empty">No se oyó ninguna corrección. No se cambió nada.</string>
+    <string name="composer_dictation_correction_no_undo">No hay nada que deshacer.</string>
+    <string name="composer_dictation_correction_unchanged">No hay nada que cambiar.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Cargando, %1$s</string>

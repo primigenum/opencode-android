@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Wird ausgeführt</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Hauptsitzung</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Laufende Unteragenten, Skripte und Shells anzeigen</string>
     <string name="session_background_work_collapsed_description">Eingeklappt</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d Nachrichten in der Warteschlange</item>
     </plurals>
     <string name="session_dictation_preparing">Diktieren wird vorbereitet…</string>
+    <string name="session_voice_correction_preparing">Sprachkorrektur wird vorbereitet…</string>
+    <string name="session_voice_correction_listening">Korrektur sprechen</string>
+    <string name="session_voice_correction_applying">Korrektur wird angewendet…</string>
+    <string name="session_voice_correction_stop_description">Stoppen und Korrektur anwenden</string>
+    <string name="session_voice_correction_cancel_description">Korrektur abbrechen</string>
+    <string name="session_voice_correction_undo">Rückgängig</string>
     <string name="session_message_placeholder">Nachricht</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Zurück zur Hauptsitzung</string>
-    <string name="session_subagent_main_session">Hauptsitzung</string>
     <string name="session_header_open_from_catch_up_label">Sitzung öffnen und Nachlesen beenden</string>
     <string name="session_header_show_details_label">Sitzungsdetails anzeigen</string>
     <string name="session_header_idle_description">Inaktiv</string>

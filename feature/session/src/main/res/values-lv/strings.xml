@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Darbojas</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Galvenā sesija</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Rādīt aktīvos apakšaģentus, skriptus un čaulas</string>
     <string name="session_background_work_collapsed_description">Sakļauts</string>
@@ -140,10 +141,15 @@
         <item quantity="other">%1$d ziņas rindā</item>
     </plurals>
     <string name="session_dictation_preparing">Sagatavo diktēšanu…</string>
+    <string name="session_voice_correction_preparing">Sagatavo balss labojumu…</string>
+    <string name="session_voice_correction_listening">Saki savu labojumu</string>
+    <string name="session_voice_correction_applying">Piemēro labojumu…</string>
+    <string name="session_voice_correction_stop_description">Apturēt un piemērot labojumu</string>
+    <string name="session_voice_correction_cancel_description">Atcelt labojumu</string>
+    <string name="session_voice_correction_undo">Atsaukt</string>
     <string name="session_message_placeholder">Ziņa</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Atpakaļ uz galveno sesiju</string>
-    <string name="session_subagent_main_session">Galvenā sesija</string>
     <string name="session_header_open_from_catch_up_label">Atvērt sesiju un aizvērt jaunumu pārskatu</string>
     <string name="session_header_show_details_label">Rādīt sesijas informāciju</string>
     <string name="session_header_idle_description">Dīkstāvē</string>

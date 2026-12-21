@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Probíhá</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Hlavní relace</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Zobrazit běžící subagenty, skripty a shelly</string>
     <string name="session_background_work_collapsed_description">Sbaleno</string>
@@ -142,10 +143,15 @@
         <item quantity="other">%1$d zpráv ve frontě</item>
     </plurals>
     <string name="session_dictation_preparing">Příprava diktování…</string>
+    <string name="session_voice_correction_preparing">Příprava hlasové opravy…</string>
+    <string name="session_voice_correction_listening">Řekněte opravu</string>
+    <string name="session_voice_correction_applying">Aplikuje se oprava…</string>
+    <string name="session_voice_correction_stop_description">Zastavit a použít opravu</string>
+    <string name="session_voice_correction_cancel_description">Zrušit opravu</string>
+    <string name="session_voice_correction_undo">Vrátit zpět</string>
     <string name="session_message_placeholder">Zpráva</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Zpět k hlavní relaci</string>
-    <string name="session_subagent_main_session">Hlavní relace</string>
     <string name="session_header_open_from_catch_up_label">Otevřít relaci a opustit přehled novinek</string>
     <string name="session_header_show_details_label">Zobrazit podrobnosti relace</string>
     <string name="session_header_idle_description">Nečinná</string>

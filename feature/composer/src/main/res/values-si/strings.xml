@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">ගොනු</string>
     <string name="composer_attachment_menu_location">ස්ථානය</string>
     <string name="composer_attachment_menu_paste">අලවන්න</string>
+    <string name="composer_attachment_menu_correct_by_voice">හඬින් නිවැරදි කරන්න</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">නව සැසිය</string>
     <string name="composer_autocomplete_skill">දක්ෂතාවය</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">හඬින් ලිවීමේ සේවාදායකය ප්‍රතිචාර දැක්වීමට වැඩි කාලයක් ගත්තා.</string>
     <string name="composer_dictation_capture_failed">හඬින් ලිවීම සඳහා ශ්‍රව්‍ය ග්‍රහණය කිරීමට නොහැකි විය.</string>
     <string name="composer_dictation_no_speech">කථනයක් හඳුනාගත්තේ නැත</string>
+    <string name="composer_dictation_correction_applied">නිවැරදි කිරීම යෙදුණි</string>
+    <string name="composer_dictation_correction_undone">නිවැරදි කිරීම අහෝසි විය</string>
+    <string name="composer_dictation_correction_ambiguous">මොනවා වෙනස් කළ යුතුදැයි තේරුම් ගත නොහැකි විය. කිසිවක් වෙනස් වී නැත.</string>
+    <string name="composer_dictation_correction_no_target">පළමුව පෙළ තෝරන්න හෝ යමක් හඬින් කියන්න.</string>
+    <string name="composer_dictation_correction_empty">කිසිදු නිවැරදි කිරීමක් ඇසුණේ නැත. කිසිවක් වෙනස් වී නැත.</string>
+    <string name="composer_dictation_correction_no_undo">අහෝසි කිරීමට කිසිවක් නැත.</string>
+    <string name="composer_dictation_correction_unchanged">වෙනස් කිරීමට කිසිවක් නැත.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">උඩුගත කරමින්, %1$s</string>

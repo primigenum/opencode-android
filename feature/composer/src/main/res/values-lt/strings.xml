@@ -164,6 +164,7 @@
     <string name="composer_attachment_menu_files">Failai</string>
     <string name="composer_attachment_menu_location">Vieta</string>
     <string name="composer_attachment_menu_paste">Įklijuoti</string>
+    <string name="composer_attachment_menu_correct_by_voice">Taisyti balsu</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Naujas seansas</string>
     <string name="composer_autocomplete_skill">Įgūdis</string>
@@ -198,6 +199,13 @@
     <string name="composer_dictation_timeout">Diktavimo serveris neatsakė laiku.</string>
     <string name="composer_dictation_capture_failed">Nepavyko įrašyti garso diktavimui.</string>
     <string name="composer_dictation_no_speech">Neaptikta kalbos</string>
+    <string name="composer_dictation_correction_applied">Pataisa pritaikyta</string>
+    <string name="composer_dictation_correction_undone">Pataisa atšaukta</string>
+    <string name="composer_dictation_correction_ambiguous">Nepavyko nustatyti, ką keisti. Niekas nepakeista.</string>
+    <string name="composer_dictation_correction_no_target">Pirmiausia pasirinkite tekstą arba ką nors padiktuokite.</string>
+    <string name="composer_dictation_correction_empty">Negirdėti jokios pataisos. Niekas nepakeista.</string>
+    <string name="composer_dictation_correction_no_undo">Nėra ką atšaukti.</string>
+    <string name="composer_dictation_correction_unchanged">Nėra ką keisti.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Įkeliama, %1$s</string>

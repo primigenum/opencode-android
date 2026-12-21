@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Datoteke</string>
     <string name="composer_attachment_menu_location">Lokacija</string>
     <string name="composer_attachment_menu_paste">Zalijepi</string>
+    <string name="composer_attachment_menu_correct_by_voice">Ispravi glasom</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nova sesija</string>
     <string name="composer_autocomplete_skill">Vještina</string>
@@ -195,6 +196,13 @@
     <string name="composer_dictation_timeout">Serveru za diktiranje je trebalo previše vremena da odgovori.</string>
     <string name="composer_dictation_capture_failed">Nije moguće snimiti zvuk za diktiranje.</string>
     <string name="composer_dictation_no_speech">Nije prepoznat govor</string>
+    <string name="composer_dictation_correction_applied">Ispravka primijenjena</string>
+    <string name="composer_dictation_correction_undone">Ispravka poništena</string>
+    <string name="composer_dictation_correction_ambiguous">Nije jasno šta promijeniti. Ništa nije promijenjeno.</string>
+    <string name="composer_dictation_correction_no_target">Prvo odaberi tekst ili diktiraj nešto.</string>
+    <string name="composer_dictation_correction_empty">Nije prepoznata ispravka. Ništa nije promijenjeno.</string>
+    <string name="composer_dictation_correction_no_undo">Nema šta poništiti.</string>
+    <string name="composer_dictation_correction_unchanged">Nema šta promijeniti.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Otpremanje, %1$s</string>

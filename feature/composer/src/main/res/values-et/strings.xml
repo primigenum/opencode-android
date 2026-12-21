@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Failid</string>
     <string name="composer_attachment_menu_location">Asukoht</string>
     <string name="composer_attachment_menu_paste">Kleebi</string>
+    <string name="composer_attachment_menu_correct_by_voice">Paranda häälega</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Uus seanss</string>
     <string name="composer_autocomplete_skill">Oskus</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Dikteerimisserveril kulus vastamiseks liiga kaua aega.</string>
     <string name="composer_dictation_capture_failed">Heli ei õnnestunud dikteerimiseks salvestada.</string>
     <string name="composer_dictation_no_speech">Kõnet ei tuvastatud</string>
+    <string name="composer_dictation_correction_applied">Parandus rakendatud</string>
+    <string name="composer_dictation_correction_undone">Parandus tühistatud</string>
+    <string name="composer_dictation_correction_ambiguous">Ei saanud aru, mida muuta. Midagi ei muutunud.</string>
+    <string name="composer_dictation_correction_no_target">Vali tekst või dikteeri esmalt midagi.</string>
+    <string name="composer_dictation_correction_empty">Parandust ei kuuldud. Midagi ei muutunud.</string>
+    <string name="composer_dictation_correction_no_undo">Pole midagi tagasi võtta.</string>
+    <string name="composer_dictation_correction_unchanged">Pole midagi muuta.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Üleslaadimine, %1$s</string>

@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Աշխատում է</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Հիմնական նիստ</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Ցույց տալ աշխատող ենթագործակալները, սկրիպտներն ու Shell-երը</string>
     <string name="session_background_work_collapsed_description">Ծալված</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d հաղորդագրություն հերթում</item>
     </plurals>
     <string name="session_dictation_preparing">Թելադրումը նախապատրաստվում է…</string>
+    <string name="session_voice_correction_preparing">Ձայնային ուղղումը նախապատրաստվում է…</string>
+    <string name="session_voice_correction_listening">Ասեք ձեր ուղղումը</string>
+    <string name="session_voice_correction_applying">Ուղղումը կիրառվում է…</string>
+    <string name="session_voice_correction_stop_description">Կանգնեցնել և կիրառել ուղղումը</string>
+    <string name="session_voice_correction_cancel_description">Չեղարկել ուղղումը</string>
+    <string name="session_voice_correction_undo">Հետարկել</string>
     <string name="session_message_placeholder">Հաղորդագրություն</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Վերադառնալ հիմնական նիստին</string>
-    <string name="session_subagent_main_session">Հիմնական նիստ</string>
     <string name="session_header_open_from_catch_up_label">Բացել նիստը և դուրս գալ նորի դիտումից</string>
     <string name="session_header_show_details_label">Ցույց տալ նիստի մանրամասները</string>
     <string name="session_header_idle_description">Պարապ է</string>

@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Fílur</string>
     <string name="composer_attachment_menu_location">Staðseting</string>
     <string name="composer_attachment_menu_paste">Set inn</string>
+    <string name="composer_attachment_menu_correct_by_voice">Rætta við røddini</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nýggj setan</string>
     <string name="composer_autocomplete_skill">Dugnaskapur</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Taluinnsláttarambætarin tók ov longa tíð at svara.</string>
     <string name="composer_dictation_capture_failed">Kundi ikki taka ljóð upp til taluinnslátt.</string>
     <string name="composer_dictation_no_speech">Eingin tala funnin</string>
+    <string name="composer_dictation_correction_applied">Rættingin er gjørd</string>
+    <string name="composer_dictation_correction_undone">Rættingin er angrað</string>
+    <string name="composer_dictation_correction_ambiguous">Kundi ikki skilja hvat skuldi broytast. Einki varð broytt.</string>
+    <string name="composer_dictation_correction_no_target">Vel tekst ella tala okkurt inn fyrst.</string>
+    <string name="composer_dictation_correction_empty">Ongin rætting hoyrdist. Einki varð broytt.</string>
+    <string name="composer_dictation_correction_no_undo">Einki at angra.</string>
+    <string name="composer_dictation_correction_unchanged">Einki at broyta.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Sendir upp, %1$s</string>

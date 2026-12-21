@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Käynnissä</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Pääistunto</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Näytä käynnissä olevat aliagentit, skriptit ja komentotulkit</string>
     <string name="session_background_work_collapsed_description">Kutistettu</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d viestiä jonossa</item>
     </plurals>
     <string name="session_dictation_preparing">Valmistellaan sanelua…</string>
+    <string name="session_voice_correction_preparing">Valmistellaan äänikorjausta…</string>
+    <string name="session_voice_correction_listening">Sano korjaus ääneen</string>
+    <string name="session_voice_correction_applying">Tehdään korjaus…</string>
+    <string name="session_voice_correction_stop_description">Pysäytä ja tee korjaus</string>
+    <string name="session_voice_correction_cancel_description">Peruuta korjaus</string>
+    <string name="session_voice_correction_undo">Kumoa</string>
     <string name="session_message_placeholder">Viesti</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Takaisin pääistuntoon</string>
-    <string name="session_subagent_main_session">Pääistunto</string>
     <string name="session_header_open_from_catch_up_label">Avaa istunto ja lopeta läpikäynti</string>
     <string name="session_header_show_details_label">Näytä istunnon tiedot</string>
     <string name="session_header_idle_description">Toimeton</string>

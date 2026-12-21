@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Skedarët</string>
     <string name="composer_attachment_menu_location">Vendndodhja</string>
     <string name="composer_attachment_menu_paste">Ngjit</string>
+    <string name="composer_attachment_menu_correct_by_voice">Korrigjo me zë</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Sesion i ri</string>
     <string name="composer_autocomplete_skill">Shkathtësi</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Serveri i diktimit vonoi shumë për t’u përgjigjur.</string>
     <string name="composer_dictation_capture_failed">Nuk u regjistrua dot audio për diktimin.</string>
     <string name="composer_dictation_no_speech">Nuk u zbulua zë</string>
+    <string name="composer_dictation_correction_applied">Korrigjimi u zbatua</string>
+    <string name="composer_dictation_correction_undone">Korrigjimi u zhbë</string>
+    <string name="composer_dictation_correction_ambiguous">Nuk u kuptua dot çfarë duhej ndryshuar. Asgjë nuk ndryshoi.</string>
+    <string name="composer_dictation_correction_no_target">Zgjidh tekstin ose dikto diçka më parë.</string>
+    <string name="composer_dictation_correction_empty">Nuk u dëgjua asnjë korrigjim. Asgjë nuk ndryshoi.</string>
+    <string name="composer_dictation_correction_no_undo">Asgjë për të zhbërë.</string>
+    <string name="composer_dictation_correction_unchanged">Asgjë për të ndryshuar.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Po ngarkohet, %1$s</string>

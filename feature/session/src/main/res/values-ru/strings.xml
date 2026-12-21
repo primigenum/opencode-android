@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Выполняется</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Основная сессия</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показать работающие субагенты, скрипты и оболочки</string>
     <string name="session_background_work_collapsed_description">Свёрнуто</string>
@@ -142,10 +143,15 @@
         <item quantity="other">%1$d сообщения в очереди</item>
     </plurals>
     <string name="session_dictation_preparing">Подготовка к диктовке…</string>
+    <string name="session_voice_correction_preparing">Подготовка к исправлению голосом…</string>
+    <string name="session_voice_correction_listening">Продиктуйте исправление</string>
+    <string name="session_voice_correction_applying">Применение исправления…</string>
+    <string name="session_voice_correction_stop_description">Остановить и применить исправление</string>
+    <string name="session_voice_correction_cancel_description">Отменить исправление</string>
+    <string name="session_voice_correction_undo">Отменить</string>
     <string name="session_message_placeholder">Сообщение</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Вернуться к основной сессии</string>
-    <string name="session_subagent_main_session">Основная сессия</string>
     <string name="session_header_open_from_catch_up_label">Открыть сессию и выйти из обзора обновлений</string>
     <string name="session_header_show_details_label">Показать сведения о сессии</string>
     <string name="session_header_idle_description">Бездействует</string>

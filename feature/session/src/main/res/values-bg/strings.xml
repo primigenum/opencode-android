@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Изпълнява се</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Основна сесия</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Показване на работещите субагенти, скриптове и shell процеси</string>
     <string name="session_background_work_collapsed_description">Свито</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d съобщения на опашка</item>
     </plurals>
     <string name="session_dictation_preparing">Подготовка за диктуване…</string>
+    <string name="session_voice_correction_preparing">Подготовка за гласова корекция…</string>
+    <string name="session_voice_correction_listening">Кажете корекцията си</string>
+    <string name="session_voice_correction_applying">Прилагане на корекцията…</string>
+    <string name="session_voice_correction_stop_description">Спиране и прилагане на корекцията</string>
+    <string name="session_voice_correction_cancel_description">Отказ от корекцията</string>
+    <string name="session_voice_correction_undo">Отмяна</string>
     <string name="session_message_placeholder">Съобщение</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад към основната сесия</string>
-    <string name="session_subagent_main_session">Основна сесия</string>
     <string name="session_header_open_from_catch_up_label">Отворете сесията и излезте от наваксването</string>
     <string name="session_header_show_details_label">Показване на подробности за сесията</string>
     <string name="session_header_idle_description">В покой</string>

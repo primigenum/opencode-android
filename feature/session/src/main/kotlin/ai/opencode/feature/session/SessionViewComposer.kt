@@ -18,6 +18,7 @@ import ai.opencode.core.ui.OpenCodeNoticePresence
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.AttachmentMenuAnchors
 import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompletePanel
@@ -444,6 +445,7 @@ internal data class ComposerSnapshot(
     val isDictating: Boolean,
     val isFinishingDictation: Boolean,
     val isPreparingDictation: Boolean,
+    val isVoiceCorrection: Boolean,
     val dictationError: String?,
     val dictationNotice: DictationFeature.Notice?,
     val isAnsweringRequest: Boolean,
@@ -505,6 +507,7 @@ internal data class ComposerSnapshot(
                 isDictating = state.isDictating,
                 isFinishingDictation = state.isFinishingDictation,
                 isPreparingDictation = state.isPreparingDictation,
+                isVoiceCorrection = state.isVoiceCorrecting,
                 dictationError = state.dictationError,
                 dictationNotice = state.dictationNotice,
                 isAnsweringRequest = state.isAnsweringRequest,
@@ -835,6 +838,7 @@ internal class SessionComposerEnv(
                 canCall = showsVoiceControl && !s.hasPromptContent,
                 keepsSendVisible = attachmentMenu != null,
                 isInCall = attachmentMenu != null && callOwnsAudio,
+                isCorrection = s.isVoiceCorrection,
             )
             // Dictation is off, or a floating call holds the mic: the composer offers only typing.
             val holdsMic = !showsMic || callOwnsAudio || callLanding
@@ -2051,11 +2055,25 @@ private fun SessionComposerEnv.Composer() {
                     modifier = Modifier.composerFolds(),
                 )
             } else if (notice != null) {
+                val noticeText = when (notice) {
+                    DictationFeature.Notice.NoSpeech -> stringResource(ComposerR.string.composer_dictation_no_speech)
+                    DictationFeature.Notice.CorrectionApplied -> stringResource(ComposerR.string.composer_dictation_correction_applied)
+                    DictationFeature.Notice.CorrectionUndone -> stringResource(ComposerR.string.composer_dictation_correction_undone)
+                    DictationFeature.Notice.CorrectionAmbiguous -> stringResource(ComposerR.string.composer_dictation_correction_ambiguous)
+                    DictationFeature.Notice.CorrectionNoTarget -> stringResource(ComposerR.string.composer_dictation_correction_no_target)
+                    DictationFeature.Notice.CorrectionEmpty -> stringResource(ComposerR.string.composer_dictation_correction_empty)
+                    DictationFeature.Notice.CorrectionNoUndo -> stringResource(ComposerR.string.composer_dictation_correction_no_undo)
+                    DictationFeature.Notice.CorrectionUnchanged -> stringResource(ComposerR.string.composer_dictation_correction_unchanged)
+                }
+                val canUndo = notice == DictationFeature.Notice.CorrectionApplied
+                val undoLabel = stringResource(R.string.session_voice_correction_undo)
                 ComposerBanner(
-                    text = stringResource(ComposerR.string.composer_dictation_no_speech),
+                    text = noticeText,
                     isError = false,
                     onDismiss = { store.send(Action.Dictation(DictationFeature.Action.ErrorDismissed)) },
                     modifier = Modifier.composerFolds(),
+                    actionLabel = if (canUndo) undoLabel else null,
+                    onAction = if (canUndo) ({ store.send(Action.VoiceCorrectionUndoTapped) }) else null,
                 )
             }
             val row = host.pendingAttachmentsRow
@@ -2135,11 +2153,13 @@ private fun SessionComposerEnv.Composer() {
                         } else {
                             Offset((mic.center.x - barOrigin.x) / density.density, (mic.center.y - barOrigin.y) / density.density)
                         }
+                        val transcript by store.observe { it.dictationBarTranscript }
                         DictationScopeBar(
                             pose = dictationPose(hold),
                             // The bar's ↑ answers the request; it never steers.
                             isRunning = s.isRunning && bar == null,
                             micCenter = micCenter,
+                            transcript = transcript,
                             // The words land in the draft; the keyboard stays as it was.
                             onStop = { store.send(Action.dictationInsertTapped) },
                             onSend = { store.send(if (it == ai.opencode.server.model.OpenCodeDelivery.Queue) Action.dictationQueueTapped else Action.dictationSendTapped) },
@@ -2155,7 +2175,35 @@ private fun SessionComposerEnv.Composer() {
                     }
                 }
             }
-            if (s.isPreparingDictation && !recording) {
+            if (!recording && s.isVoiceCorrection) {
+                val phase = s.dictationPhase
+                Row(
+                    Modifier.composerFolds().padding(horizontal = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (phase is DictationFeature.Phase.Recording) {
+                        OpenCodeIcon(SFSymbol.Mic, contentDescription = null, size = 14.dp, tint = OpenCodeTheme.colors.secondaryText)
+                        Text(
+                            stringResource(R.string.session_voice_correction_listening),
+                            style = OpenCodeTextStyles.footnote,
+                            color = OpenCodeTheme.colors.secondaryText,
+                        )
+                    } else {
+                        CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
+                        val label = if (phase is DictationFeature.Phase.Finishing) {
+                            R.string.session_voice_correction_applying
+                        } else {
+                            R.string.session_voice_correction_preparing
+                        }
+                        Text(
+                            stringResource(label),
+                            style = OpenCodeTextStyles.footnote,
+                            color = OpenCodeTheme.colors.secondaryText,
+                        )
+                    }
+                }
+            } else if (s.isPreparingDictation && !recording) {
                 Row(
                     Modifier.composerFolds().padding(horizontal = 14.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -2171,7 +2219,14 @@ private fun SessionComposerEnv.Composer() {
 
 /** What went wrong with the last send or dictation, or a quiet outcome, over the draft it left. */
 @Composable
-private fun ComposerBanner(text: String, isError: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+private fun ComposerBanner(
+    text: String,
+    isError: Boolean,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
+) {
     val dismiss = stringResource(CoreR.string.common_dismiss)
     val divider = OpenCodeTheme.colors.rowDivider
     // The close target is 48 dp; the row is that much shorter, so the target reaches into the card's insets.
@@ -2218,6 +2273,22 @@ private fun ComposerBanner(text: String, isError: Boolean, onDismiss: () -> Unit
                 .padding(vertical = reach + 9.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
         )
+        if (actionLabel != null && onAction != null) {
+            Box(
+                Modifier
+                    .align(Alignment.CenterVertically)
+                    .clickable(role = Role.Button, onClick = onAction)
+                    .openCodeTapTarget(),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    actionLabel,
+                    style = OpenCodeTextStyles.footnote,
+                    color = OpenCodeTheme.colors.accent,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                )
+            }
+        }
         Box(
             Modifier
                 .align(Alignment.CenterVertically)

@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Fájlok</string>
     <string name="composer_attachment_menu_location">Helyszín</string>
     <string name="composer_attachment_menu_paste">Beillesztés</string>
+    <string name="composer_attachment_menu_correct_by_voice">Javítás hanggal</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Új munkamenet</string>
     <string name="composer_autocomplete_skill">Képesség</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">A diktálási kiszolgáló túl lassan válaszolt.</string>
     <string name="composer_dictation_capture_failed">Nem sikerült hangot rögzíteni a diktáláshoz.</string>
     <string name="composer_dictation_no_speech">Nem észlelhető beszéd</string>
+    <string name="composer_dictation_correction_applied">Javítás alkalmazva</string>
+    <string name="composer_dictation_correction_undone">Javítás visszavonva</string>
+    <string name="composer_dictation_correction_ambiguous">Nem derült ki, mit kell módosítani. Semmi sem változott.</string>
+    <string name="composer_dictation_correction_no_target">Előbb jelöljön ki szöveget, vagy diktáljon valamit.</string>
+    <string name="composer_dictation_correction_empty">Nem érkezett javítás. Semmi sem változott.</string>
+    <string name="composer_dictation_correction_no_undo">Nincs mit visszavonni.</string>
+    <string name="composer_dictation_correction_unchanged">Nincs mit módosítani.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Feltöltés, %1$s</string>

@@ -560,6 +560,51 @@ internal fun SessionComposerEnv.TrailingButton(control: ComposerTrailingControl)
 /** iOS `dictationTrailingControls(_:)`: dictating into the draft (not held): Stop and Send. */
 @Composable
 internal fun SessionComposerEnv.DictationTrailingControls(controls: ComposerControls.DictationControls) {
+    if (controls.isCorrection) {
+        val cancelDescription = stringResource(R.string.session_voice_correction_cancel_description)
+        val stopDescription = stringResource(R.string.session_voice_correction_stop_description)
+        val applyingLabel = stringResource(R.string.session_voice_correction_applying)
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .clickable(role = Role.Button) { store.send(Action.micPressCancelled) }
+                    .openCodeTapTarget(accessibility = false)
+                    .semantics(mergeDescendants = true) { contentDescription = cancelDescription },
+                contentAlignment = Alignment.Center,
+            ) {
+                ComposerControlLabel(
+                    systemImage = "xmark",
+                    showsProgress = false,
+                    foreground = OpenCodeTheme.colors.text,
+                    background = OpenCodeTheme.colors.variant.surfaceStrong.color,
+                    faceDiameter = ComposerTunables.faceDiameter,
+                    glyphSize = 20.dp,
+                )
+            }
+            Box(
+                Modifier
+                    .clickable(enabled = !controls.isFinishing, role = Role.Button) {
+                        focus()
+                        store.send(Action.micTapped)
+                    }
+                    .openCodeTapTarget(accessibility = false)
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = if (controls.isFinishing) applyingLabel else stopDescription
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                ComposerControlLabel(
+                    systemImage = "stop.fill",
+                    showsProgress = controls.isFinishing,
+                    foreground = OpenCodeTheme.colors.text,
+                    background = OpenCodeTheme.colors.variant.surfaceStrong.color,
+                    faceDiameter = ComposerTunables.faceDiameter,
+                    glyphSize = 24.dp,
+                )
+            }
+        }
+        return
+    }
     val finishingDescription = stringResource(R.string.session_dictation_finishing_description)
     val stopDictationDescription = stringResource(R.string.session_dictation_stop_description)
     val sendLabel = stringResource(CoreR.string.common_send)

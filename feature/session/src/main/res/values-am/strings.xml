@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">እየሠራ ነው</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">ዋና ክፍለ ጊዜ</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">እየሠሩ ያሉ ንዑስ ወኪሎችን፣ ስክሪፕቶችንና ሼሎችን አሳይ</string>
     <string name="session_background_work_collapsed_description">ተሰብስቧል</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d መልእክቶች ወረፋ ላይ</item>
     </plurals>
     <string name="session_dictation_preparing">በድምፅ ለማስገባት በመዘጋጀት ላይ…</string>
+    <string name="session_voice_correction_preparing">የድምፅ ማስተካከያ በማዘጋጀት ላይ…</string>
+    <string name="session_voice_correction_listening">ማስተካከያዎን ይናገሩ</string>
+    <string name="session_voice_correction_applying">ማስተካከያውን በመተግበር ላይ…</string>
+    <string name="session_voice_correction_stop_description">አቁምና ማስተካከያውን ተግብር</string>
+    <string name="session_voice_correction_cancel_description">ማስተካከያውን ሰርዝ</string>
+    <string name="session_voice_correction_undo">ቀልብስ</string>
     <string name="session_message_placeholder">መልእክት</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ወደ ዋናው ክፍለ ጊዜ ተመለስ</string>
-    <string name="session_subagent_main_session">ዋና ክፍለ ጊዜ</string>
     <string name="session_header_open_from_catch_up_label">ክፍለ ጊዜውን ክፈትና ከ Catch Up ውጣ</string>
     <string name="session_header_show_details_label">የክፍለ ጊዜውን ዝርዝሮች አሳይ</string>
     <string name="session_header_idle_description">በመጠባበቅ ላይ</string>

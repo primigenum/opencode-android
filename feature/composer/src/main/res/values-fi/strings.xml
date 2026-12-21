@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Tiedostot</string>
     <string name="composer_attachment_menu_location">Sijainti</string>
     <string name="composer_attachment_menu_paste">Liitä</string>
+    <string name="composer_attachment_menu_correct_by_voice">Korjaa äänellä</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Uusi istunto</string>
     <string name="composer_autocomplete_skill">Taito</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Sanelupalvelimen vastaus kesti liian kauan.</string>
     <string name="composer_dictation_capture_failed">Sanelua varten ei saatu tallennettua ääntä.</string>
     <string name="composer_dictation_no_speech">Puhetta ei havaittu</string>
+    <string name="composer_dictation_correction_applied">Korjaus tehty</string>
+    <string name="composer_dictation_correction_undone">Korjaus kumottu</string>
+    <string name="composer_dictation_correction_ambiguous">Ei saatu selvää, mitä muuttaa. Mitään ei muutettu.</string>
+    <string name="composer_dictation_correction_no_target">Valitse teksti tai sanele ensin jotain.</string>
+    <string name="composer_dictation_correction_empty">Korjausta ei kuultu. Mitään ei muutettu.</string>
+    <string name="composer_dictation_correction_no_undo">Ei kumottavaa.</string>
+    <string name="composer_dictation_correction_unchanged">Ei muutettavaa.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Lähetetään, %1$s</string>

@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Işleýär</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Esasy sessiýa</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Işleýän kiçi agentleri, skriptleri we shell-leri görkez</string>
     <string name="session_background_work_collapsed_description">Ýygnalan</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d habar nobatda</item>
     </plurals>
     <string name="session_dictation_preparing">Aýdyp ýazdyrmak taýýarlanýar…</string>
+    <string name="session_voice_correction_preparing">Ses düzedişi taýýarlanýar…</string>
+    <string name="session_voice_correction_listening">Düzedişiňizi aýdyň</string>
+    <string name="session_voice_correction_applying">Düzediş ulanylýar…</string>
+    <string name="session_voice_correction_stop_description">Duruz we düzedişi ulanyň</string>
+    <string name="session_voice_correction_cancel_description">Düzedişi ýatyr</string>
+    <string name="session_voice_correction_undo">Yza gaýtar</string>
     <string name="session_message_placeholder">Habar</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Esasy sessiýa dolan</string>
-    <string name="session_subagent_main_session">Esasy sessiýa</string>
     <string name="session_header_open_from_catch_up_label">Sessiýany açyň we «Habarly bol» bölüminden çykyň</string>
     <string name="session_header_show_details_label">Sessiýanyň maglumatlaryny görkez</string>
     <string name="session_header_idle_description">Boş</string>

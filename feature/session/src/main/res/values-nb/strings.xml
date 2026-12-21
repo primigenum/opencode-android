@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Kjører</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Hovedsesjon</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Vis kjørende underagenter, skript og skall</string>
     <string name="session_background_work_collapsed_description">Sammenfoldet</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d meldinger i kø</item>
     </plurals>
     <string name="session_dictation_preparing">Forbereder diktering…</string>
+    <string name="session_voice_correction_preparing">Forbereder talekorreksjon…</string>
+    <string name="session_voice_correction_listening">Si rettelsen din</string>
+    <string name="session_voice_correction_applying">Bruker rettelsen…</string>
+    <string name="session_voice_correction_stop_description">Stopp og bruk rettelsen</string>
+    <string name="session_voice_correction_cancel_description">Avbryt rettelsen</string>
+    <string name="session_voice_correction_undo">Angre</string>
     <string name="session_message_placeholder">Melding</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tilbake til hovedsesjonen</string>
-    <string name="session_subagent_main_session">Hovedsesjon</string>
     <string name="session_header_open_from_catch_up_label">Åpne sesjonen og avslutt oppdateringen</string>
     <string name="session_header_show_details_label">Vis sesjonsdetaljer</string>
     <string name="session_header_idle_description">Inaktiv</string>

@@ -12,6 +12,9 @@ interface ComposerSwipeInput {
     /** Whether a control's tap is the second half of a double tap on the text, which then selects a word. */
     fun takesDoubleTap(): Boolean = false
 
+    /** The field's current selection, or null when it is collapsed. */
+    fun selectedSpan(): TextSpan? = null
+
     /** Before a send reads the draft: reports text the keyboard hasn't committed yet. */
     fun flushEdits() {}
 

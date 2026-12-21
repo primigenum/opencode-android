@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Filer</string>
     <string name="composer_attachment_menu_location">Beliggenhed</string>
     <string name="composer_attachment_menu_paste">Indsæt</string>
+    <string name="composer_attachment_menu_correct_by_voice">Ret med stemmen</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Ny session</string>
     <string name="composer_autocomplete_skill">Færdighed</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Dikteringsserveren tog for lang tid om at svare.</string>
     <string name="composer_dictation_capture_failed">Kunne ikke optage lyd til diktering.</string>
     <string name="composer_dictation_no_speech">Ingen tale registreret</string>
+    <string name="composer_dictation_correction_applied">Rettelse anvendt</string>
+    <string name="composer_dictation_correction_undone">Rettelse fortrudt</string>
+    <string name="composer_dictation_correction_ambiguous">Kunne ikke se, hvad der skulle ændres. Intet blev ændret.</string>
+    <string name="composer_dictation_correction_no_target">Vælg tekst, eller diktér noget først.</string>
+    <string name="composer_dictation_correction_empty">Ingen rettelse hørt. Intet blev ændret.</string>
+    <string name="composer_dictation_correction_no_undo">Intet at fortryde.</string>
+    <string name="composer_dictation_correction_unchanged">Intet at ændre.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Uploader, %1$s</string>

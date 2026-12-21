@@ -15,6 +15,7 @@ import ai.opencode.core.haptics.HapticEffect
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Store
@@ -742,6 +743,11 @@ private fun SessionAttachmentMenu(
                 menu.closeAttachmentMenu()
             }
             AttachmentMenuItem.Paste -> Unit
+            AttachmentMenuItem.CorrectByVoice -> {
+                val selection = host.fieldLink.input?.selectedSpan()
+                store.send(Action.voiceCorrectionTapped(selection))
+                menu.closeAttachmentMenu()
+            }
         }
     }
 
@@ -770,6 +776,8 @@ private fun SessionAttachmentDropdown(
     val expanded = menu.plusMenuIsOpen
     val supportsFileUploads by store.observe { it.supportsFileUploads }
     val wantsLocation by store.observe { it.pendingLocation != null || it.isLocating }
+    val dictationIdle by store.observe { !it.hasLiveDictation && it.sendingDictation == null && !it.callOwnsAudio }
+    val showsMic by remember { shared(SharedKeys.dictation).flow }.collectAsState(shared(SharedKeys.dictation).value)
     val packageManager = LocalContext.current.packageManager
     val hasCamera = remember(packageManager) { packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
     val items = sessionAttachmentMenuItems(
@@ -778,6 +786,7 @@ private fun SessionAttachmentDropdown(
         wantsLocationAttachment = wantsLocation,
         keepingLocationRowWhileMenuCloses = menu.keepingLocationRow,
         clipboardHasImages = menu.clipboardHasImages,
+        canCorrectByVoice = showsMic && dictationIdle,
     )
     val hostView = LocalView.current
     val firstRow = remember { AccessibilityFocusTarget() }

@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">In esecuzione</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Sessione principale</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Mostra subagenti, script e shell in esecuzione</string>
     <string name="session_background_work_collapsed_description">Compresso</string>
@@ -140,10 +141,15 @@
         <item quantity="other">%1$d messaggi in coda</item>
     </plurals>
     <string name="session_dictation_preparing">Preparazione dettatura…</string>
+    <string name="session_voice_correction_preparing">Preparazione correzione vocale…</string>
+    <string name="session_voice_correction_listening">Detta la correzione</string>
+    <string name="session_voice_correction_applying">Applicazione correzione…</string>
+    <string name="session_voice_correction_stop_description">Interrompi e applica la correzione</string>
+    <string name="session_voice_correction_cancel_description">Annulla correzione</string>
+    <string name="session_voice_correction_undo">Annulla</string>
     <string name="session_message_placeholder">Messaggio</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Torna alla sessione principale</string>
-    <string name="session_subagent_main_session">Sessione principale</string>
     <string name="session_header_open_from_catch_up_label">Apri la sessione ed esci da Mettiti in pari</string>
     <string name="session_header_show_details_label">Mostra dettagli della sessione</string>
     <string name="session_header_idle_description">In attesa</string>

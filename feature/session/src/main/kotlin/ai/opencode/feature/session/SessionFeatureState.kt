@@ -46,12 +46,13 @@ import ai.opencode.core.sharing.shared
 
 // region Draft
 
-/** An edit drops [State.nonSendNewlineDraft] and the words' dictated origin. */
+/** An edit drops [State.nonSendNewlineDraft], the words' dictated origin and voice correction's anchors. */
 fun State.withDraft(text: String): State =
     copy(
         draft = text,
         draftFromDictation = false,
         nonSendNewlineDraft = if (nonSendNewlineDraft != text) null else nonSendNewlineDraft,
+        voiceCorrection = if (text == draft) voiceCorrection else VoiceCorrection(),
     )
 
 /** Words the engine transcribed land in the draft: it stays marked as dictated until an edit. */
@@ -227,6 +228,10 @@ val State.dictationOrigin: DictationFeature.Origin? get() = dictation.origin
 fun State.withDictationOrigin(value: DictationFeature.Origin?): State = updateDictation { it.copy(origin = value) }
 val State.dictationDetachedTranscript: String? get() = dictation.detachedTranscript
 fun State.withDictationDetachedTranscript(value: String?): State = updateDictation { it.copy(detachedTranscript = value) }
+val State.dictationIsCorrection: Boolean get() = dictation.isCorrection
+fun State.withDictationIsCorrection(value: Boolean): State = updateDictation { it.copy(isCorrection = value) }
+val State.dictationCorrectionTranscript: String get() = dictation.correctionTranscript
+fun State.withDictationCorrectionTranscript(value: String): State = updateDictation { it.copy(correctionTranscript = value) }
 
 // endregion
 
@@ -736,7 +741,11 @@ fun State.withDraftState(value: DraftState, dictated: Boolean = false): State =
 /** Applies [change] to the session's composer (the parked one while a request holds the bar). */
 fun State.applySessionComposer(change: (DraftState) -> DraftState): State {
     val composer = change(sessionComposer)
-    if (parkedComposer != null) return withParkedComposer(composer)
+    val parked = parkedComposer
+    if (parked != null) {
+        val next = withParkedComposer(composer)
+        return if (composer.text == parked.text) next else next.copy(voiceCorrection = VoiceCorrection())
+    }
     return setTyped(composer.text).copy(
         autocomplete = autocomplete.copy(chips = composer.chips),
         composerAttachments = composerAttachments.copy(

@@ -465,8 +465,9 @@ fun SessionAttachmentAlerts(importer: SessionAttachmentImporter) {
 
 /**
  * iOS `attachmentMenuItems`: Camera (when there is one), Photos, Files (when the server takes
- * uploads), Location (one at a time; kept while the menu closes after choosing it), and Paste
- * (when the clipboard has an image).
+ * uploads), Location (one at a time; kept while the menu closes after choosing it), Paste
+ * (when the clipboard has an image) and Correct by Voice (while dictation is available and
+ * idle).
  */
 fun sessionAttachmentMenuItems(
     hasCamera: Boolean,
@@ -474,12 +475,14 @@ fun sessionAttachmentMenuItems(
     wantsLocationAttachment: Boolean,
     keepingLocationRowWhileMenuCloses: Boolean,
     clipboardHasImages: Boolean,
+    canCorrectByVoice: Boolean = false,
 ): List<AttachmentMenuItem> = buildList {
     if (hasCamera) add(AttachmentMenuItem.Camera)
     add(AttachmentMenuItem.Photos)
     if (supportsFileUploads) add(AttachmentMenuItem.Files)
     if (!wantsLocationAttachment || keepingLocationRowWhileMenuCloses) add(AttachmentMenuItem.Location)
     if (clipboardHasImages) add(AttachmentMenuItem.Paste)
+    if (canCorrectByVoice) add(AttachmentMenuItem.CorrectByVoice)
 }
 
 /**

@@ -361,7 +361,8 @@ class DictationCapture(
     val stop: () -> Unit,
 )
 
-data class DictationResult(val text: String, val isFinal: Boolean)
+/** [cumulative]: the text is the whole transcript so far and replaces earlier results. */
+data class DictationResult(val text: String, val isFinal: Boolean, val cumulative: Boolean = false)
 
 /** One loaded speech model, used for one recording. */
 open class DictationModel(

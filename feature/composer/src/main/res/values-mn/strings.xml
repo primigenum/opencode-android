@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Файлууд</string>
     <string name="composer_attachment_menu_location">Байршил</string>
     <string name="composer_attachment_menu_paste">Буулгах</string>
+    <string name="composer_attachment_menu_correct_by_voice">Дуугаар засах</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Шинэ сесс</string>
     <string name="composer_autocomplete_skill">Ур чадвар</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Дуугаар бичих сервер хариу өгөхөд хэт удлаа.</string>
     <string name="composer_dictation_capture_failed">Дуугаар бичихэд аудио бичиж авч чадсангүй.</string>
     <string name="composer_dictation_no_speech">Яриа илрээгүй</string>
+    <string name="composer_dictation_correction_applied">Засвар хийгдлээ</string>
+    <string name="composer_dictation_correction_undone">Засвар буцаагдлаа</string>
+    <string name="composer_dictation_correction_ambiguous">Юуг өөрчлөхийг тодорхойлж чадсангүй. Юу ч өөрчлөгдсөнгүй.</string>
+    <string name="composer_dictation_correction_no_target">Эхлээд текст сонгох эсвэл хэлж бичүүлнэ үү.</string>
+    <string name="composer_dictation_correction_empty">Засвар сонсогдсонгүй. Юу ч өөрчлөгдсөнгүй.</string>
+    <string name="composer_dictation_correction_no_undo">Буцаах зүйл алга.</string>
+    <string name="composer_dictation_correction_unchanged">Өөрчлөх зүйл алга.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Байршуулж байна, %1$s</string>

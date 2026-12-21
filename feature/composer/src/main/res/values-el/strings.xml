@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Αρχεία</string>
     <string name="composer_attachment_menu_location">Τοποθεσία</string>
     <string name="composer_attachment_menu_paste">Επικόλληση</string>
+    <string name="composer_attachment_menu_correct_by_voice">Διόρθωση με φωνή</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Νέα συνεδρία</string>
     <string name="composer_autocomplete_skill">Ικανότητα</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Ο διακομιστής υπαγόρευσης άργησε πολύ να απαντήσει.</string>
     <string name="composer_dictation_capture_failed">Αδυναμία καταγραφής ήχου για υπαγόρευση.</string>
     <string name="composer_dictation_no_speech">Δεν εντοπίστηκε ομιλία</string>
+    <string name="composer_dictation_correction_applied">Εφαρμόστηκε διόρθωση</string>
+    <string name="composer_dictation_correction_undone">Η διόρθωση αναιρέθηκε</string>
+    <string name="composer_dictation_correction_ambiguous">Δεν καταλάβαμε τι να αλλάξουμε. Δεν άλλαξε τίποτα.</string>
+    <string name="composer_dictation_correction_no_target">Επιλέξτε πρώτα κείμενο ή υπαγορεύστε κάτι.</string>
+    <string name="composer_dictation_correction_empty">Δεν ακούστηκε διόρθωση. Δεν άλλαξε τίποτα.</string>
+    <string name="composer_dictation_correction_no_undo">Δεν υπάρχει κάτι για αναίρεση.</string>
+    <string name="composer_dictation_correction_unchanged">Δεν υπάρχει κάτι για αλλαγή.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Μεταφόρτωση, %1$s</string>

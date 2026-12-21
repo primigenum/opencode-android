@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Đang chạy</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Phiên chính</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Hiện tác nhân phụ, script và shell đang chạy</string>
     <string name="session_background_work_collapsed_description">Đã thu gọn</string>
@@ -136,10 +137,15 @@
         <item quantity="other">%1$d tin nhắn đã xếp hàng</item>
     </plurals>
     <string name="session_dictation_preparing">Đang chuẩn bị nhập bằng giọng nói…</string>
+    <string name="session_voice_correction_preparing">Đang chuẩn bị sửa bằng giọng nói…</string>
+    <string name="session_voice_correction_listening">Nói chỉnh sửa của bạn</string>
+    <string name="session_voice_correction_applying">Đang áp dụng chỉnh sửa…</string>
+    <string name="session_voice_correction_stop_description">Dừng và áp dụng chỉnh sửa</string>
+    <string name="session_voice_correction_cancel_description">Hủy chỉnh sửa</string>
+    <string name="session_voice_correction_undo">Hoàn tác</string>
     <string name="session_message_placeholder">Tin nhắn</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Quay lại phiên chính</string>
-    <string name="session_subagent_main_session">Phiên chính</string>
     <string name="session_header_open_from_catch_up_label">Mở phiên và thoát xem cập nhật</string>
     <string name="session_header_show_details_label">Hiện chi tiết phiên</string>
     <string name="session_header_idle_description">Đang rảnh</string>

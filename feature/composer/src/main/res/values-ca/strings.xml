@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Fitxers</string>
     <string name="composer_attachment_menu_location">Ubicació</string>
     <string name="composer_attachment_menu_paste">Enganxa</string>
+    <string name="composer_attachment_menu_correct_by_voice">Corregeix amb la veu</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nova sessió</string>
     <string name="composer_autocomplete_skill">Habilitat</string>
@@ -195,6 +196,13 @@
     <string name="composer_dictation_timeout">El servidor de dictat ha trigat massa a respondre.</string>
     <string name="composer_dictation_capture_failed">No s\'ha pogut capturar l\'àudio per al dictat.</string>
     <string name="composer_dictation_no_speech">No s\'ha detectat veu</string>
+    <string name="composer_dictation_correction_applied">Correcció aplicada</string>
+    <string name="composer_dictation_correction_undone">Correcció desfeta</string>
+    <string name="composer_dictation_correction_ambiguous">No s\'ha pogut determinar què cal canviar. No s\'ha canviat res.</string>
+    <string name="composer_dictation_correction_no_target">Selecciona text o dicta alguna cosa primer.</string>
+    <string name="composer_dictation_correction_empty">No s\'ha sentit cap correcció. No s\'ha canviat res.</string>
+    <string name="composer_dictation_correction_no_undo">No hi ha res per desfer.</string>
+    <string name="composer_dictation_correction_unchanged">No hi ha res per canviar.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">S\'està pujant, %1$s</string>

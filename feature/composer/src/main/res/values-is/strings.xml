@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Skrár</string>
     <string name="composer_attachment_menu_location">Staðsetning</string>
     <string name="composer_attachment_menu_paste">Líma</string>
+    <string name="composer_attachment_menu_correct_by_voice">Leiðrétta með rödd</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Ný seta</string>
     <string name="composer_autocomplete_skill">Færni</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Raddinnsláttarþjónninn tók of langan tíma að svara.</string>
     <string name="composer_dictation_capture_failed">Ekki tókst að taka upp hljóð fyrir raddinnslátt.</string>
     <string name="composer_dictation_no_speech">Ekkert tal greindist</string>
+    <string name="composer_dictation_correction_applied">Leiðrétting framkvæmd</string>
+    <string name="composer_dictation_correction_undone">Leiðrétting afturkölluð</string>
+    <string name="composer_dictation_correction_ambiguous">Ekki tókst að greina hvað átti að breyta. Engu var breytt.</string>
+    <string name="composer_dictation_correction_no_target">Veldu texta eða lestu inn eitthvað fyrst.</string>
+    <string name="composer_dictation_correction_empty">Engin leiðrétting heyrðist. Engu var breytt.</string>
+    <string name="composer_dictation_correction_no_undo">Ekkert til að afturkalla.</string>
+    <string name="composer_dictation_correction_unchanged">Ekkert til að breyta.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Hleður upp, %1$s</string>
