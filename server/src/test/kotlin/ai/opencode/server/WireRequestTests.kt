@@ -9,6 +9,7 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
+import ai.opencode.server.live.encodedPrompt
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
@@ -827,5 +828,15 @@ class WireRequestTests {
         val streamed = okio.Buffer().write(ByteArray(17)).asResponseBody(contentLength = -1)
         assertEquals(tooLarge, expectClientError { call(streamed).awaitResponse(maxBytes = 16) }.message)
         assertEquals(16, call(ByteArray(16).toResponseBody()).awaitResponse(maxBytes = 16).body.size)
+    }
+
+    @Test
+    fun aMessageTooLargeToEncodeIsAnError() = runTest {
+        val tooLarge = "This message is too large to send from this device."
+        val pdf = OpenCodeOutgoingAttachment(data = ByteArray(17), mime = "application/pdf", name = "Big.pdf")
+        val reference = OpenCodeOutgoingAttachment(data = ByteArray(17), mime = "image/jpeg", mediaHash = "abc")
+        assertEquals(tooLarge, expectClientError { encodedPrompt(listOf(pdf), maxBytes = 16) { fail("encoded"); ByteArray(0) } }.message)
+        assertEquals(tooLarge, expectClientError { encodedPrompt(emptyList(), maxBytes = 16) { throw OutOfMemoryError() } }.message)
+        assertEquals(1, encodedPrompt(listOf(reference), maxBytes = 16) { ByteArray(1) }.size)
     }
 }

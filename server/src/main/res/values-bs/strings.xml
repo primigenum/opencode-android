@@ -128,6 +128,7 @@
     <string name="server_error_event_stream_http">Tok događaja je vratio HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Tok događaja je poslao prevelik okvir.</string>
     <string name="server_error_response_too_large">Odgovor servera je prevelik za ovaj uređaj.</string>
+    <string name="server_error_message_too_large">Ova poruka je prevelika za slanje s ovog uređaja.</string>
     <string name="server_error_event_stream_ended">Tok događaja je završen.</string>
     <string name="server_error_event_stream_server_failure">Tok događaja je prijavio grešku servera.</string>
     <string name="server_tool_failed">Alat nije uspio</string>

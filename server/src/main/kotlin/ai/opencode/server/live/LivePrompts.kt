@@ -1,7 +1,9 @@
 package ai.opencode.server.live
 
+import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.R
 import ai.opencode.server.ServerIDClient
 import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
@@ -37,6 +39,31 @@ internal suspend fun requestSendDeliveredPrompt(server: OpenCodeServer, sessionI
     return messageID
 }
 
+/** A sixteenth of the heap: Base64 and JSON encoding hold about ten times the inline attachments' size at once. */
+internal val MAX_INLINE_ATTACHMENT_BYTES = Runtime.getRuntime().maxMemory() / 16
+
+/**
+ * Runs [encode] for a prompt carrying [attachments]. Inline bytes past [maxBytes], or the heap
+ * running out anyway, fail as too large to send instead of crashing the app.
+ */
+internal suspend fun encodedPrompt(
+    attachments: List<OpenCodeOutgoingAttachment>,
+    maxBytes: Long = MAX_INLINE_ATTACHMENT_BYTES,
+    encode: suspend () -> ByteArray,
+): ByteArray {
+    // A `media:<hash>` reference sends no bytes.
+    var inlineBytes = 0L
+    for (attachment in attachments) {
+        if (attachment.mediaHash == null) inlineBytes += attachment.data.size
+    }
+    if (inlineBytes > maxBytes) throw OpenCodeClientError(localized(R.string.server_error_message_too_large))
+    try {
+        return encode()
+    } catch (_: OutOfMemoryError) {
+        throw OpenCodeClientError(localized(R.string.server_error_message_too_large))
+    }
+}
+
 private suspend fun postPrompt(
     server: OpenCodeServer,
     sessionID: String,
@@ -46,16 +73,18 @@ private suspend fun postPrompt(
     files: List<OpenCodeFileReference> = emptyList(),
     delivery: OpenCodeDelivery?,
 ) {
-    val body = encodedBody(
-        promptBody(
-            messageID, text, attachments, files, delivery,
-            page = PromptContext.page.current(),
-            mentions = PromptContext.mentions.current(),
-            quotes = PromptContext.quotes.current(),
-            dictated = PromptContext.dictated.current(),
-        ),
-        "message",
-    )
+    val body = encodedPrompt(attachments) {
+        encodedBody(
+            promptBody(
+                messageID, text, attachments, files, delivery,
+                page = PromptContext.page.current(),
+                mentions = PromptContext.mentions.current(),
+                quotes = PromptContext.quotes.current(),
+                dictated = PromptContext.dictated.current(),
+            ),
+            "message",
+        )
+    }
     // The server admits a message ID once (first admission wins), so a retry after a lost
     // response can't make a second copy.
     perform(

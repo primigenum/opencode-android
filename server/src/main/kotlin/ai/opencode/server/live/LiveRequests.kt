@@ -275,14 +275,17 @@ private data class GenerateBody(
 
 /** The model answers in one reply, so this waits as long as a long answer takes. Sent once: a retry is another model call. */
 internal suspend fun requestGenerate(server: OpenCodeServer, sessionID: String, prompt: OpenCodeGeneration): String {
-    val input = promptBody(
-        messageID = null, text = prompt.text, attachments = prompt.attachments, files = emptyList(),
-        delivery = null, mentions = prompt.mentions, quotes = prompt.quotes,
-    )
+    val body = encodedPrompt(prompt.attachments) {
+        val input = promptBody(
+            messageID = null, text = prompt.text, attachments = prompt.attachments, files = emptyList(),
+            delivery = null, mentions = prompt.mentions, quotes = prompt.quotes,
+        )
+        encodedBody(GenerateBody(input.text, input.files, input.skills))
+    }
     return request<DataPayload<GeneratePayload>>(
         "/api/session/$sessionID/generate",
         method = "POST",
-        body = encodedBody(GenerateBody(input.text, input.files, input.skills)),
+        body = body,
         timeout = 120.seconds,
         retry = RetryPolicy.once,
         server = server,
