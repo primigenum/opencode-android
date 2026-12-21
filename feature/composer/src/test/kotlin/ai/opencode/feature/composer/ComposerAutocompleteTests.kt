@@ -81,6 +81,15 @@ class ComposerAutocompleteTests {
             AutocompleteTrigger.detect("/rev"),
         )
         assertNull("Slash after words is not a command trigger", AutocompleteTrigger.detect("Check /rev"))
+        assertEquals(
+            AutocompleteTrigger(AutocompleteTrigger.Mode.Mention, query = "kit", key = "at:9", utf16Start = 9, utf16End = 13),
+            AutocompleteTrigger.detect("/btw see @kit"),
+        )
+        assertNull(AutocompleteTrigger.detect("/btw /rev"))
+        assertEquals(
+            AutocompleteTrigger(AutocompleteTrigger.Mode.Mention, query = "kit", key = "at:6", utf16Start = 6, utf16End = 10),
+            AutocompleteTrigger.detect("/goal @kit"),
+        )
         assertNull("Space after a token with no matches dismisses trigger detection", AutocompleteTrigger.detect("@zzzznotamatch "))
     }
 

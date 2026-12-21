@@ -296,7 +296,6 @@ data class AutocompleteTrigger(
                 if (body.none { it.isWhitespace() || it == '/' }) {
                     return AutocompleteTrigger(Mode.Command, body, "slash:0", 0, limit)
                 }
-                return null
             }
 
             // 2. `@` at a word start with no whitespace or second `@` after it. An open mention
