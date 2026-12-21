@@ -874,16 +874,17 @@ private class DockScope(
             identifier = "request-question",
             modifier = entrance,
         ) {
-            Text(
-                RequestDockAnswer.prompt(field, form),
-                style = OpenCodeTextStyles.body,
-                color = colors.text,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = if (options.isEmpty()) 10.dp else 4.dp)
-                    .padding(horizontal = RequestDockMetrics.edge)
-                    .semantics { heading() },
-            )
+            Column(Modifier.fillMaxWidth().padding(bottom = if (options.isEmpty()) 10.dp else 4.dp).padding(horizontal = RequestDockMetrics.edge)) {
+                RequestDockAnswer.message(field, form)?.let {
+                    Text(it, style = OpenCodeTextStyles.body, color = colors.text, modifier = Modifier.padding(bottom = 12.dp))
+                }
+                Text(
+                    RequestDockAnswer.prompt(field, form),
+                    style = OpenCodeTextStyles.body,
+                    color = colors.text,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
         }
         if (options.isNotEmpty()) {
             FadingScroll(

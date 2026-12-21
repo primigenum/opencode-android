@@ -168,6 +168,8 @@ data class OpenCodeFormRequest(
     val isQuestion: Boolean get() = metadata?.get("kind")?.string == "question"
     val isGlobal: Boolean get() = sessionID == "global"
     val mcpServer: String? get() = metadata?.get("server")?.string?.trimmedWhitespace()?.nonEmpty
+    /** What an MCP server says it is asking for. */
+    val message: String? get() = metadata?.get("message")?.string?.trimmedWhitespace()?.nonEmpty
 
     val defaultAnswers: Map<String, OpenCodeFormValue>
         get() = fields.mapNotNull { field ->
