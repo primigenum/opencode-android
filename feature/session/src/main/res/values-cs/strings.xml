@@ -145,6 +145,7 @@
     <string name="session_message_placeholder">Zpráva</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Zpět k hlavní relaci</string>
+    <string name="session_subagent_main_session">Hlavní relace</string>
     <string name="session_header_open_from_catch_up_label">Otevřít relaci a opustit přehled novinek</string>
     <string name="session_header_show_details_label">Zobrazit podrobnosti relace</string>
     <string name="session_header_idle_description">Nečinná</string>

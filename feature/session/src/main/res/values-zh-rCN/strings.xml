@@ -139,6 +139,7 @@
     <string name="session_message_placeholder">消息</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">返回主会话</string>
+    <string name="session_subagent_main_session">主会话</string>
     <string name="session_header_open_from_catch_up_label">打开会话并退出动态浏览</string>
     <string name="session_header_show_details_label">显示会话详情</string>
     <string name="session_header_idle_description">空闲</string>

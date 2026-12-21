@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Bericht</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Terug naar de hoofdsessie</string>
+    <string name="session_subagent_main_session">Hoofdsessie</string>
     <string name="session_header_open_from_catch_up_label">Sessie openen en Bijlezen verlaten</string>
     <string name="session_header_show_details_label">Sessiedetails tonen</string>
     <string name="session_header_idle_description">Inactief</string>

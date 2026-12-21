@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Meddelande</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tillbaka till huvudsessionen</string>
+    <string name="session_subagent_main_session">Huvudsession</string>
     <string name="session_header_open_from_catch_up_label">Öppna sessionen och avsluta Läs ikapp</string>
     <string name="session_header_show_details_label">Visa sessionsdetaljer</string>
     <string name="session_header_idle_description">Inaktiv</string>

@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Порака</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад на главната сесија</string>
+    <string name="session_subagent_main_session">Главна сесија</string>
     <string name="session_header_open_from_catch_up_label">Отвори ја сесијата и излези од „Биди во тек“</string>
     <string name="session_header_show_details_label">Прикажи детали за сесијата</string>
     <string name="session_header_idle_description">Во мирување</string>

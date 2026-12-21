@@ -197,12 +197,13 @@ class OpenCodeClientDecodingTests {
     fun viewedProtocolUsesExactIdleWatermark() = runTest {
         val fixture = WireFixture { request ->
             if (request.method == "POST") Reply.status(204)
-            else Reply.Json(200, """{"data":{"id":"ses_view","projectID":"p","title":"Viewed","location":{"directory":"/project"},"time":{"updated":1789440123999,"idle":1789440123456,"viewed":1789440000000}}}""")
+            else Reply.Json(200, """{"data":{"id":"ses_view","projectID":"p","title":"Viewed","location":{"directory":"/project"},"time":{"updated":1789440123999,"busy":1789440081456,"idle":1789440123456,"viewed":1789440000000}}}""")
         }
         withFixture(fixture) {
             val client = OpenCodeClient.liveValue
 
             val session = client.getSession(fixture.server, "ses_view")
+            assertEquals(1789440081456L, session.busyMilliseconds)
             assertEquals(1789440123456L, session.idleMilliseconds)
             assertEquals(1789440000000L, session.viewedMilliseconds)
             client.viewSession(fixture.server, session.id, session.idleMilliseconds!!)

@@ -145,6 +145,7 @@
     <string name="session_message_placeholder">Wiadomość</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Wróć do głównej sesji</string>
+    <string name="session_subagent_main_session">Główna sesja</string>
     <string name="session_header_open_from_catch_up_label">Otwórz sesję i wyjdź z nadrabiania zaległości</string>
     <string name="session_header_show_details_label">Pokaż szczegóły sesji</string>
     <string name="session_header_idle_description">Bezczynny</string>

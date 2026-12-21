@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Мессеж</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Үндсэн сесс рүү буцах</string>
+    <string name="session_subagent_main_session">Үндсэн сесс</string>
     <string name="session_header_open_from_catch_up_label">Сессийг нээж, шинэ зүйлсийг үзэхээс гарах</string>
     <string name="session_header_show_details_label">Сессийн дэлгэрэнгүйг харуулах</string>
     <string name="session_header_idle_description">Сул байна</string>

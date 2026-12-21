@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Mesaj</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Ana oturuma dön</string>
+    <string name="session_subagent_main_session">Ana oturum</string>
     <string name="session_header_open_from_catch_up_label">Oturumu aç ve gözden geçirmeyi kapat</string>
     <string name="session_header_show_details_label">Oturum ayrıntılarını göster</string>
     <string name="session_header_idle_description">Boşta</string>

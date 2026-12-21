@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Skilaboð</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Til baka í aðalsetu</string>
+    <string name="session_subagent_main_session">Aðalseta</string>
     <string name="session_header_open_from_catch_up_label">Opna setuna og loka yfirferð</string>
     <string name="session_header_show_details_label">Sýna upplýsingar um setu</string>
     <string name="session_header_idle_description">Aðgerðalaus</string>

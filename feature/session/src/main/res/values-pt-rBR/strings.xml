@@ -143,6 +143,7 @@
     <string name="session_message_placeholder">Mensagem</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Voltar à sessão principal</string>
+    <string name="session_subagent_main_session">Sessão principal</string>
     <string name="session_header_open_from_catch_up_label">Abrir a sessão e sair do modo Fique em dia</string>
     <string name="session_header_show_details_label">Mostrar detalhes da sessão</string>
     <string name="session_header_idle_description">Em espera</string>

@@ -145,6 +145,7 @@
     <string name="session_message_placeholder">Повідомлення</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад до основної сесії</string>
+    <string name="session_subagent_main_session">Основна сесія</string>
     <string name="session_header_open_from_catch_up_label">Відкрити сесію й вийти з перегляду нового</string>
     <string name="session_header_show_details_label">Показати деталі сесії</string>
     <string name="session_header_idle_description">Неактивна</string>

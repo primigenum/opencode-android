@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">መልእክት</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ወደ ዋናው ክፍለ ጊዜ ተመለስ</string>
+    <string name="session_subagent_main_session">ዋና ክፍለ ጊዜ</string>
     <string name="session_header_open_from_catch_up_label">ክፍለ ጊዜውን ክፈትና ከ Catch Up ውጣ</string>
     <string name="session_header_show_details_label">የክፍለ ጊዜውን ዝርዝሮች አሳይ</string>
     <string name="session_header_idle_description">በመጠባበቅ ላይ</string>

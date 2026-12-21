@@ -143,6 +143,7 @@
     <string name="session_message_placeholder">Mensaje</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Volver a la sesión principal</string>
+    <string name="session_subagent_main_session">Sesión principal</string>
     <string name="session_header_open_from_catch_up_label">Abrir la sesión y salir de «Ponerse al día»</string>
     <string name="session_header_show_details_label">Mostrar detalles de la sesión</string>
     <string name="session_header_idle_description">En reposo</string>

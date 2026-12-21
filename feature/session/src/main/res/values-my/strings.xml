@@ -139,6 +139,7 @@
     <string name="session_message_placeholder">မက်ဆေ့ဂျ်</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ပင်မစက်ရှင်သို့ ပြန်သွားရန်</string>
+    <string name="session_subagent_main_session">ပင်မစက်ရှင်</string>
     <string name="session_header_open_from_catch_up_label">စက်ရှင်ကို ဖွင့်ပြီး အမီလိုက်ကြည့်ခြင်းမှ ထွက်ပါ</string>
     <string name="session_header_show_details_label">စက်ရှင် အသေးစိတ်ကို ပြပါ</string>
     <string name="session_header_idle_description">အားနေသည်</string>

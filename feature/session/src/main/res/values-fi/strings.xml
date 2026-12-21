@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Viesti</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Takaisin pääistuntoon</string>
+    <string name="session_subagent_main_session">Pääistunto</string>
     <string name="session_header_open_from_catch_up_label">Avaa istunto ja lopeta läpikäynti</string>
     <string name="session_header_show_details_label">Näytä istunnon tiedot</string>
     <string name="session_header_idle_description">Toimeton</string>

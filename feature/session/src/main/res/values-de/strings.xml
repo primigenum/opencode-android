@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Nachricht</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Zurück zur Hauptsitzung</string>
+    <string name="session_subagent_main_session">Hauptsitzung</string>
     <string name="session_header_open_from_catch_up_label">Sitzung öffnen und Nachlesen beenden</string>
     <string name="session_header_show_details_label">Sitzungsdetails anzeigen</string>
     <string name="session_header_idle_description">Inaktiv</string>

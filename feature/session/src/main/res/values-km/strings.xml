@@ -139,6 +139,7 @@
     <string name="session_message_placeholder">សារ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ត្រឡប់ទៅសម័យមេ។</string>
+    <string name="session_subagent_main_session">សម័យមេ</string>
     <string name="session_header_open_from_catch_up_label">បើកសម័យ ហើយចាកចេញពីការមើលព័ត៌មានថ្មីៗ</string>
     <string name="session_header_show_details_label">បង្ហាញព័ត៌មានលម្អិតសម័យ</string>
     <string name="session_header_idle_description">ទំនេរ</string>

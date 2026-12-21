@@ -143,6 +143,7 @@
     <string name="session_message_placeholder">Poruka</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Nazad na glavnu sesiju</string>
+    <string name="session_subagent_main_session">Glavna sesija</string>
     <string name="session_header_open_from_catch_up_label">Otvori sesiju i napusti pregled novosti</string>
     <string name="session_header_show_details_label">Prikaži detalje sesije</string>
     <string name="session_header_idle_description">U mirovanju</string>

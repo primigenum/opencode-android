@@ -640,7 +640,9 @@ object SessionTranscriptView {
             newMessages = newMessages,
             snapshotRevision = state.perfSnapshotRevision,
         )
-        return Projection(configuration, working)
+        val footerShowsProgress = state.isSubagentSession && working?.phase == WorkingActivity.Phase.running &&
+            !working.needsInput && working.retry == null
+        return Projection(configuration, if (footerShowsProgress) null else working)
     }
 
     /**

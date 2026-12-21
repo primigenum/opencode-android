@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Μήνυμα</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Επιστροφή στην κύρια συνεδρία</string>
+    <string name="session_subagent_main_session">Κύρια συνεδρία</string>
     <string name="session_header_open_from_catch_up_label">Άνοιγμα συνεδρίας και έξοδος από την ενημέρωση</string>
     <string name="session_header_show_details_label">Εμφάνιση λεπτομερειών συνεδρίας</string>
     <string name="session_header_idle_description">Σε αδράνεια</string>

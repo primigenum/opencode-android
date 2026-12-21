@@ -139,6 +139,7 @@
     <string name="session_message_placeholder">ข้อความ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">กลับไปยังเซสชันหลัก</string>
+    <string name="session_subagent_main_session">เซสชันหลัก</string>
     <string name="session_header_open_from_catch_up_label">เปิดเซสชันและออกจากการติดตามอัปเดต</string>
     <string name="session_header_show_details_label">แสดงรายละเอียดเซสชัน</string>
     <string name="session_header_idle_description">ว่าง</string>

@@ -145,6 +145,7 @@
     <string name="session_message_placeholder">Сообщение</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Вернуться к основной сессии</string>
+    <string name="session_subagent_main_session">Основная сессия</string>
     <string name="session_header_open_from_catch_up_label">Открыть сессию и выйти из обзора обновлений</string>
     <string name="session_header_show_details_label">Показать сведения о сессии</string>
     <string name="session_header_idle_description">Бездействует</string>

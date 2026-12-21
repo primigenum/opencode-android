@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">বার্তা</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">মূল সেশনে ফিরে যান</string>
+    <string name="session_subagent_main_session">মূল সেশন</string>
     <string name="session_header_open_from_catch_up_label">সেশন খুলে আপডেট দেখা থেকে বের হন</string>
     <string name="session_header_show_details_label">সেশনের বিস্তারিত দেখান</string>
     <string name="session_header_idle_description">নিষ্ক্রিয়</string>

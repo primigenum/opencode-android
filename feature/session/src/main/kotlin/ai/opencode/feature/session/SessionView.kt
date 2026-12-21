@@ -477,7 +477,7 @@ fun SessionView(
                         .then(if (!isCovered) Modifier.floatingCallComposerColumn() else Modifier),
                 ) {
                     SessionCallCards(callStore)
-                    SessionComposer(store, Modifier.modelPanelsComposer(composerHost), callStore = callStore)
+                    SessionComposer(store, Modifier.modelPanelsComposer(composerHost), callStore = callStore, onMainSession = onBack)
                 }
                 if (!isInertPreview) {
                     RequestPanelRoomProbe(composerHost, Modifier.matchParentSize())

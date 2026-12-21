@@ -315,6 +315,7 @@ internal fun SessionFeature.sendComposer(
     // A recorded message finalizing on its own (`sendingDictation`) was sent before the request
     // arrived: it goes as the message it was.
     if (next.hasPendingRequests && !keepsDictation) return Reduced(next)
+    if (next.isSubagentSession) return Reduced(next)
     LabMarks.mark("send_tap", sessionID = next.session?.id)
     // Both delivery modes are admitted to the inbox. Steering promotes at the next step; an explicit
     // queue waits until the response completes.

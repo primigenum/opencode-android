@@ -438,6 +438,7 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     projectID = payload.projectID,
     directory = payload.location.directory,
     updatedAt = instantFromMillis(payload.time.updated),
+    busyMilliseconds = payload.time.busy,
     idleMilliseconds = payload.time.idle,
     viewedMilliseconds = payload.time.viewed,
     model = payload.model,

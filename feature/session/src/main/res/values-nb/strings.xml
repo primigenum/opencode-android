@@ -141,6 +141,7 @@
     <string name="session_message_placeholder">Melding</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tilbake til hovedsesjonen</string>
+    <string name="session_subagent_main_session">Hovedsesjon</string>
     <string name="session_header_open_from_catch_up_label">Åpne sesjonen og avslutt oppdateringen</string>
     <string name="session_header_show_details_label">Vis sesjonsdetaljer</string>
     <string name="session_header_idle_description">Inaktiv</string>
