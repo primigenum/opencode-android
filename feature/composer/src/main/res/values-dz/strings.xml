@@ -166,6 +166,7 @@
     <string name="composer_autocomplete_skill_description">རིག་རྩལ་, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ཡན་ལག་ལས་ཚབ་, %1$s</string>
     <string name="composer_autocomplete_file_description">ཡིག༌སྣོད་, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">སྣོད་འཛིན།, %1$s</string>
     <string name="composer_autocomplete_session_description">ལཱ་ཡུན་, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">བརྡ་བཀོད་, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">བརྡ་བཀོད་, %1$s, %2$s</string>

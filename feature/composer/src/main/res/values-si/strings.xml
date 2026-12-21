@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">දක්ෂතාවය, %1$s</string>
     <string name="composer_autocomplete_subagent_description">උප නියෝජිතයා, %1$s</string>
     <string name="composer_autocomplete_file_description">ගොනුව, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">ෆෝල්ඩරය, %1$s</string>
     <string name="composer_autocomplete_session_description">සැසිය, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">විධානය, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">විධානය, %1$s, %2$s</string>

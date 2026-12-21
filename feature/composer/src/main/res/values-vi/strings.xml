@@ -166,6 +166,7 @@
     <string name="composer_autocomplete_skill_description">Kỹ năng, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Tác nhân phụ, %1$s</string>
     <string name="composer_autocomplete_file_description">Tệp, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Thư mục, %1$s</string>
     <string name="composer_autocomplete_session_description">Phiên, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Lệnh, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Lệnh, %1$s, %2$s</string>

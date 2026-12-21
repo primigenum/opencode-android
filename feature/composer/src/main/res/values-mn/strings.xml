@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">Ур чадвар, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Дэд агент, %1$s</string>
     <string name="composer_autocomplete_file_description">Файл, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Фолдер, %1$s</string>
     <string name="composer_autocomplete_session_description">Сесс, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Тушаал, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Тушаал, %1$s, %2$s</string>

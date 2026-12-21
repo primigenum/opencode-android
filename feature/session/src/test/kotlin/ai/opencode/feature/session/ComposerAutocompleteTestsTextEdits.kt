@@ -35,7 +35,7 @@ class ComposerAutocompleteTestsTextEdits {
         },
         configureDependencies = {
             this[Clock] = TestClock()
-            this[OpenCodeClient] = this[OpenCodeClient].copy(findFiles = { _, _, _, _ -> emptyList() })
+            this[OpenCodeClient] = this[OpenCodeClient].copy(findMentionPaths = { _, _, _, _ -> emptyList() })
         },
     )
 

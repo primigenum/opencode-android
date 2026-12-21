@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">Skill, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">File, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Folder, %1$s</string>
     <string name="composer_autocomplete_session_description">Session, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Command, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Command, %1$s, %2$s</string>

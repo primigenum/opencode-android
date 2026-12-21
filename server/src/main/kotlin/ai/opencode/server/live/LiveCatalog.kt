@@ -8,6 +8,7 @@ import ai.opencode.server.internal.list
 import ai.opencode.server.internal.obj
 import ai.opencode.server.internal.req
 import ai.opencode.server.internal.percentEncodePath
+import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeAccount
 import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
@@ -77,12 +78,24 @@ internal suspend fun requestCommands(server: OpenCodeServer, directory: String?)
         request<DataPayload<List<OpenCodeAutocompleteCommand>>>("/api/command", query = locationQuery(directory), timeout = 20.seconds, server = server).data
     }
 
-internal suspend fun requestFindFiles(server: OpenCodeServer, directory: String, query: String, limit: Int): List<OpenCodeAutocompleteFile> {
-    val items = locationQuery(directory) + listOf("query" to query, "type" to "file", "limit" to limit.toString())
+internal suspend fun requestFindFiles(
+    server: OpenCodeServer,
+    directory: String,
+    query: String,
+    limit: Int,
+    filesOnly: Boolean,
+): List<OpenCodeAutocompleteFile> {
+    val items = locationQuery(directory) + buildList {
+        add("query" to query)
+        if (filesOnly) add("type" to "file")
+        add("limit" to limit.toString())
+    }
     val response = perform("/api/fs/find", query = items, timeout = 15.seconds, server = server)
     val entries = decoded(response.data) { it.obj().req("data") { d -> d.list(::decodeFindEntry) } }
+    val windows = AgentFileReference.isWindowsAbsolute(directory)
     val base = directory.removeSuffix("/")
-    return entries.map { path ->
+    return entries.map { entry ->
+        val path = if (windows) entry.replace('\\', '/') else entry
         val relative = path.removePrefix("/")
         val absolute = if (path.startsWith("/")) path else "$base/$relative"
         OpenCodeAutocompleteFile(relativePath = relative, absolutePath = absolute, directory = directory)

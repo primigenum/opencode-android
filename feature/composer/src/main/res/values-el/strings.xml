@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">Ικανότητα, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Υποπράκτορας, %1$s</string>
     <string name="composer_autocomplete_file_description">Αρχείο, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Φάκελος, %1$s</string>
     <string name="composer_autocomplete_session_description">Συνεδρία, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Εντολή, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Εντολή, %1$s, %2$s</string>

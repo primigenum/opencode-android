@@ -166,6 +166,7 @@
     <string name="composer_autocomplete_skill_description">ທັກສະ, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ຕົວແທນຍ່ອຍ, %1$s</string>
     <string name="composer_autocomplete_file_description">ໄຟລ໌, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">ໂຟນເດີ, %1$s</string>
     <string name="composer_autocomplete_session_description">ເຊດຊັນ, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">ຄໍາສັ່ງ, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">ຄໍາສັ່ງ, %1$s, %2$s</string>

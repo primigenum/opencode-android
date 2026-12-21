@@ -14,6 +14,7 @@ import ai.opencode.feature.composer.ComposerAutocompleteFixtures.state
 import ai.opencode.feature.composer.ComposerAutocompleteTestHost.Action
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.model.OpenCodeAgentMention
+import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.OpenCodeFileMention
 import ai.opencode.server.model.OpenCodeMention
 import ai.opencode.server.model.OpenCodeSkillMention
@@ -111,7 +112,7 @@ class ComposerAutocompleteTests {
                 skills = { _, _ -> sampleSkills },
                 agents = { _, _ -> sampleAgents },
                 commands = { _, _ -> sampleCommands },
-                findFiles = { _, _, query, _ ->
+                findMentionPaths = { _, _, query, _ ->
                     findQueries += query
                     if (query == "k") staleGate.await()
                     sampleFiles
@@ -159,7 +160,7 @@ class ComposerAutocompleteTests {
         assertTrue(store.state.autocomplete.isOpen)
         assertFalse(store.state.autocomplete.rows.any { it.id == "agent:compaction" })
 
-        // Type "@k", let the debounce fire so findFiles("k") is in flight, then type "@kit" before "k" completes.
+        // Type "@k", let the debounce fire so findMentionPaths("k") is in flight, then type "@kit" before "k" completes.
         val triggerK = AutocompleteTrigger(AutocompleteTrigger.Mode.Mention, query = "k", key = "at:0", utf16Start = 0, utf16End = 2)
         store.send(Action.Draft("@k")) {
             it.copy(draft = "@k").autocomplete {
@@ -275,6 +276,17 @@ class ComposerAutocompleteTests {
         store.finish()
     }
 
+    @Test fun choosingAFolderKeepsTheSlashAndSendsItsPath() {
+        val folder = AutocompleteItem.file(OpenCodeAutocompleteFile("src/ui/", "/repo/src/ui/", "/repo"))
+        assertEquals("@src/ui/", folder.draftToken)
+        assertEquals("Folder, src/ui/", folder.accessibilityLabel)
+        val result = ComposerAutocompleteDraftResolution.resolve("Check @src/ui/", chips = listOf(chip(101, folder)))
+        val prompt = result as ComposerAutocompleteDraftResolution.Prompt
+        val file = prompt.augmentation.mentions.files.single()
+        assertEquals("file:///repo/src/ui/", file.uri)
+        assertEquals(OpenCodeMention("@src/ui/", 6, 14), file.mention)
+    }
+
     @Test fun fileMentionOnAWindowsServerUsesADriveLetterURI() {
         assertEquals(
             "file:///C:/Users/kit/my%20code/src/main.ts",
@@ -347,7 +359,7 @@ class ComposerAutocompleteTests {
                     sampleAgents
                 },
                 commands = { _, _ -> sampleCommands },
-                findFiles = { _, _, _, _ -> emptyList() },
+                findMentionPaths = { _, _, _, _ -> emptyList() },
                 mentionSessions = { _, _, _ -> awaitCancellation() },
             )
         }
@@ -415,7 +427,7 @@ class ComposerAutocompleteTests {
         val store = makeStore(
             initial = state { autocomplete { copy(loadedCatalogDirectoryKey = directory, skills = sampleSkills, loadedCommandsDirectoryKey = directory, commands = sampleCommands) } },
         ) {
-            copy(findFiles = { _, _, _, _ -> emptyList() })
+            copy(findMentionPaths = { _, _, _, _ -> emptyList() })
         }
 
         // 1. Caret in the middle of "hello @kit world" (at offset 10) detects "@kit" and replaces only [6, 10).
@@ -508,7 +520,7 @@ class ComposerAutocompleteTests {
         val store = makeStore(
             initial = state { autocomplete { copy(loadedCatalogDirectoryKey = directory, skills = sampleSkills) } },
         ) {
-            copy(findFiles = { _, _, _, _ -> emptyList() })
+            copy(findMentionPaths = { _, _, _, _ -> emptyList() })
         }
 
         // 1. Type mid-draft at offset 10 ("hello @kit| world") and confirm "@kit-motion".

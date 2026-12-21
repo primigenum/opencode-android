@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">Ussatlyk, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Kiçi agent, %1$s</string>
     <string name="composer_autocomplete_file_description">Faýl, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Papka, %1$s</string>
     <string name="composer_autocomplete_session_description">Sessiýa, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Buýruk, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Buýruk, %1$s, %2$s</string>

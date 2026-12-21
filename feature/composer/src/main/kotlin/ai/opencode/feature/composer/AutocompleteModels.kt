@@ -139,6 +139,8 @@ data class AutocompleteItem(
         @Serializable @SerialName("empty") data class Empty(val query: String) : Payload
     }
 
+    val isFolder: Boolean get() = payload is Payload.File && payload.file.isFolder
+
     val isSelectable: Boolean get() = kind != Kind.Empty
 
     /** The text token placed in `draft` when this item is chosen as an inline chip. */
@@ -154,7 +156,11 @@ data class AutocompleteItem(
         get() = when (kind) {
             Kind.Skill -> localized(R.string.composer_autocomplete_skill_description, title)
             Kind.Agent -> localized(R.string.composer_autocomplete_subagent_description, title)
-            Kind.File -> localized(R.string.composer_autocomplete_file_description, title, label)
+            Kind.File -> if (isFolder) {
+                localized(R.string.composer_autocomplete_folder_description, title)
+            } else {
+                localized(R.string.composer_autocomplete_file_description, title, label)
+            }
             Kind.Session -> localized(R.string.composer_autocomplete_session_description, title, label)
             Kind.Command -> {
                 // A command without a description shows the word “Command” as its label; it isn't read twice.
@@ -183,7 +189,9 @@ data class AutocompleteItem(
         }
 
         fun file(file: OpenCodeAutocompleteFile) = AutocompleteItem(
-            id = "file:${file.relativePath}", kind = Kind.File, title = file.name, label = file.folder,
+            id = "file:${file.relativePath}", kind = Kind.File,
+            title = if (file.isFolder) file.relativePath else file.name,
+            label = if (file.isFolder) "" else file.folder,
             searchText = file.relativePath, payload = Payload.File(file),
         )
 

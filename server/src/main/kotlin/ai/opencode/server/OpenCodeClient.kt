@@ -299,6 +299,8 @@ data class OpenCodeClient(
     val switchAgent: suspend (server: OpenCodeServer, sessionID: String, agent: String) -> Unit,
     /** Slash commands available in `directory` (`GET /api/command`). */
     val commands: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeAutocompleteCommand>,
+    /** Files and folders for the composer's @ picker. */
+    val findMentionPaths: suspend (server: OpenCodeServer, directory: String, query: String, limit: Int) -> List<OpenCodeAutocompleteFile>,
     /** Files matching `query` in `directory` (`GET /api/fs/find`). */
     val findFiles: suspend (server: OpenCodeServer, directory: String, query: String, limit: Int) -> List<OpenCodeAutocompleteFile>,
     /** Root, unarchived sessions to @-mention, newest first. */
@@ -455,7 +457,8 @@ data class OpenCodeClient(
             primaryAgents = ::requestPrimaryAgents,
             switchAgent = ::requestSwitchAgent,
             commands = ::requestCommands,
-            findFiles = ::requestFindFiles,
+            findMentionPaths = { server, directory, query, limit -> requestFindFiles(server, directory, query, limit, filesOnly = false) },
+            findFiles = { server, directory, query, limit -> requestFindFiles(server, directory, query, limit, filesOnly = true) },
             mentionSessions = ::requestMentionSessions,
             sendCommand = ::requestSendCommand,
             cachedMarkdownImage = { dependency(MarkdownImageCache).image("markdown:$it") },
@@ -561,6 +564,7 @@ data class OpenCodeClient(
                     primaryAgents = { _, _ -> emptyList() },
                     switchAgent = { _, _, _ -> },
                     commands = { _, _ -> emptyList() },
+                    findMentionPaths = { _, _, _, _ -> emptyList() },
                     findFiles = { _, _, _, _ -> emptyList() },
                     mentionSessions = { _, _, _ -> emptyList() },
                     sendCommand = { _, _, _, _, _, _ -> },

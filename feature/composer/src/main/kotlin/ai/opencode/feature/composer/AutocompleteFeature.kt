@@ -418,7 +418,7 @@ object ComposerAutocompleteReducer {
                             clock.sleep(fileSearchDebounce)
                             if (!stillActive()) return@run
                             try {
-                                val files = client.findFiles(server, directory, query, limit)
+                                val files = client.findMentionPaths(server, directory, query, limit)
                                 if (!stillActive()) return@run
                                 send(env.embed(ComposerAutocompleteAction.FilesLoaded(generation, directory, query, files)))
                             } catch (cancellation: CancellationException) {

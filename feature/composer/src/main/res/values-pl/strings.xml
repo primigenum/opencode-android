@@ -175,6 +175,7 @@
     <string name="composer_autocomplete_skill_description">Umiejętność, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Podagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Plik, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Folder, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesja, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Polecenie, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Polecenie, %1$s, %2$s</string>

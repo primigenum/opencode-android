@@ -88,7 +88,7 @@ class ComposerAutocompleteTests {
                     skills = { _, _ -> sampleSkills },
                     agents = { _, _ -> sampleAgents },
                     commands = { _, _ -> sampleCommands },
-                    findFiles = { _, _, query, _ ->
+                    findMentionPaths = { _, _, query, _ ->
                         findQueries.append(query)
                         if (query == "k") staleGate.await()
                         sampleFiles
@@ -136,7 +136,7 @@ class ComposerAutocompleteTests {
         assertTrue(store.state.autocomplete.isOpen)
         assertFalse(store.state.autocomplete.rows.any { it.id == "agent:compaction" })
 
-        // Type "@k", let the debounce fire so findFiles("k") is in flight, then type "@kit" before "k" completes.
+        // Type "@k", let the debounce fire so findMentionPaths("k") is in flight, then type "@kit" before "k" completes.
         val triggerK = AutocompleteTrigger(mode = AutocompleteTrigger.Mode.Mention, query = "k", key = "at:0", utf16Start = 0, utf16End = 2)
         store.send(draft("@k")) {
             it.withDraft("@k").ac { a ->
@@ -523,7 +523,7 @@ class ComposerAutocompleteTests {
                     skills = { _, _ -> catalogGate.await(); sampleSkills },
                     agents = { _, _ -> catalogGate.await(); sampleAgents },
                     commands = { _, _ -> sampleCommands },
-                    findFiles = { _, _, _, _ -> emptyList() },
+                    findMentionPaths = { _, _, _, _ -> emptyList() },
                     mentionSessions = { _, _, _ -> awaitCancellation() },
                 )
             },
@@ -687,7 +687,7 @@ class ComposerAutocompleteTests {
             },
             configureDependencies = {
                 this[Clock] = clock
-                this[OpenCodeClient] = this[OpenCodeClient].copy(findFiles = { _, _, _, _ -> emptyList() })
+                this[OpenCodeClient] = this[OpenCodeClient].copy(findMentionPaths = { _, _, _, _ -> emptyList() })
             },
         )
 
@@ -758,7 +758,7 @@ class ComposerAutocompleteTests {
             configureState = { it.ac { a -> a.copy(loadedCatalogDirectoryKey = session.directory, skills = sampleSkills) } },
             configureDependencies = {
                 this[Clock] = clock
-                this[OpenCodeClient] = this[OpenCodeClient].copy(findFiles = { _, _, _, _ -> emptyList() })
+                this[OpenCodeClient] = this[OpenCodeClient].copy(findMentionPaths = { _, _, _, _ -> emptyList() })
             },
         )
 

@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">Հմտություն, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Ենթագործակալ, %1$s</string>
     <string name="composer_autocomplete_file_description">Ֆայլ, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Թղթապանակ, %1$s</string>
     <string name="composer_autocomplete_session_description">Նիստ, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Հրաման, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Հրաման, %1$s, %2$s</string>

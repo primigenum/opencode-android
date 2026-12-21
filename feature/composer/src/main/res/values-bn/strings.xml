@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">দক্ষতা, %1$s</string>
     <string name="composer_autocomplete_subagent_description">সাবএজেন্ট, %1$s</string>
     <string name="composer_autocomplete_file_description">ফাইল, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">ফোল্ডার, %1$s</string>
     <string name="composer_autocomplete_session_description">সেশন, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">কমান্ড, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">কমান্ড, %1$s, %2$s</string>

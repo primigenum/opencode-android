@@ -95,7 +95,7 @@ class ComposerSessionMentionTests {
             configureDependencies = {
                 this[Clock] = clock
                 this[OpenCodeClient] = this[OpenCodeClient].copy(
-                    findFiles = { _, _, query, _ -> if (query.isEmpty()) sampleFiles else emptyList() },
+                    findMentionPaths = { _, _, query, _ -> if (query.isEmpty()) sampleFiles else emptyList() },
                     mentionSessions = { _, search, limit ->
                         if (limit != 50) issues.append("limit $limit")
                         searches.append(search)

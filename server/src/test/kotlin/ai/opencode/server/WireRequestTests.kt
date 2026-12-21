@@ -324,6 +324,21 @@ class WireRequestTests {
     }
 
     @Test
+    fun mentionsSearchFilesAndFoldersTogether() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":[{"path":"src/ui\\","type":"directory"},"src/ui/main.kt"]}""") }
+        withFixture(fixture) {
+            val paths = OpenCodeClient.liveValue.findMentionPaths(fixture.server, "C:/repo", "src", 10)
+            assertEquals(listOf("C:/repo/src/ui/", "C:/repo/src/ui/main.kt"), paths.map { it.absolutePath })
+            val request = fixture.requests.single()
+            assertEquals("GET /api/fs/find", request.route)
+            assertEquals(listOf("location[directory]" to "C:/repo", "query" to "src", "limit" to "10"), request.queryItems)
+
+            OpenCodeClient.liveValue.findFiles(fixture.server, "/repo", "main.kt", 10)
+            assertTrue(("type" to "file") in fixture.requests.last().queryItems)
+        }
+    }
+
+    @Test
     fun generatePostsThePromptToTheSession() = runTest {
         val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"Because the mock was stale.","tokens":{"input":9,"output":5},"cost":0.001}}""") }
         withFixture(fixture) {

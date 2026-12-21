@@ -150,7 +150,7 @@ class ComposerSessionMentionTests {
             this[UuidClient] = UuidClient.incrementing()
             this[Clock] = clock
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
-                findFiles = { _, _, query, _ -> if (query.isEmpty()) sampleFiles else emptyList() },
+                findMentionPaths = { _, _, query, _ -> if (query.isEmpty()) sampleFiles else emptyList() },
                 mentionSessions = { _, search, limit ->
                     assertEquals(50, limit)
                     searches += search

@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">सीप, %1$s</string>
     <string name="composer_autocomplete_subagent_description">उप-एजेन्ट, %1$s</string>
     <string name="composer_autocomplete_file_description">फाइल, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">फोल्डर, %1$s</string>
     <string name="composer_autocomplete_session_description">सत्र, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">आदेश, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">आदेश, %1$s, %2$s</string>

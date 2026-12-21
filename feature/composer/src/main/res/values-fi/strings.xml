@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">Taito, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Aliagentti, %1$s</string>
     <string name="composer_autocomplete_file_description">Tiedosto, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Kansio, %1$s</string>
     <string name="composer_autocomplete_session_description">Istunto, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komento, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komento, %1$s, %2$s</string>

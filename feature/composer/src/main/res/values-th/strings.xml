@@ -166,6 +166,7 @@
     <string name="composer_autocomplete_skill_description">ทักษะ, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ตัวแทนย่อย, %1$s</string>
     <string name="composer_autocomplete_file_description">ไฟล์, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">โฟลเดอร์, %1$s</string>
     <string name="composer_autocomplete_session_description">เซสชัน, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">คำสั่ง, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">คำสั่ง, %1$s, %2$s</string>

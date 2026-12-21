@@ -172,6 +172,7 @@
     <string name="composer_autocomplete_skill_description">Abilitate, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fișier, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Folder, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesiune, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Comandă, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Comandă, %1$s, %2$s</string>

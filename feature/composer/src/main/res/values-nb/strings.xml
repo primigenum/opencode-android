@@ -169,6 +169,7 @@
     <string name="composer_autocomplete_skill_description">Ferdighet, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Underagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fil, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Mappe, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesjon, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Kommando, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Kommando, %1$s, %2$s</string>
