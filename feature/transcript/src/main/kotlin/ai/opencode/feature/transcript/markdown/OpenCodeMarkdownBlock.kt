@@ -216,21 +216,58 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
         /** Inline formatting back as Markdown: bold, italic, code, and links. */
         fun markdown(inline: InlineText): String {
             val result = StringBuilder()
-            for (run in inline.runs) {
-                var piece = run.text
+            var i = 0
+            while (i < inline.runs.size) {
+                val run = inline.runs[i]
                 val math = MathSyntax.Delimiter.from(run.languageIdentifier)
+                if (run.code && math == null && (run.link == null || run.codeAutolink)) {
+                    val span = StringBuilder(run.text)
+                    i++
+                    while (i < inline.runs.size) {
+                        val next = inline.runs[i]
+                        if (!next.code || MathSyntax.Delimiter.from(next.languageIdentifier) != null ||
+                            (next.link != null && !next.codeAutolink) ||
+                            next.emphasized != run.emphasized || next.strong != run.strong || next.strikethrough != run.strikethrough
+                        ) break
+                        span.append(next.text)
+                        i++
+                    }
+                    result.append(codeSpanMarkdown(span.toString()))
+                    continue
+                }
+                var piece = run.text
                 if (math != null) piece = math.open + piece + math.close
                 if (run.code && math == null) {
-                    piece = "`$piece`"
+                    piece = codeSpanMarkdown(piece)
                 } else {
                     if (run.emphasized) piece = "*$piece*"
                     if (run.strong) piece = "**$piece**"
                 }
                 val link = run.link
-                if (link != null && AgentFileReference.fromLinkURL(link) == null && SessionLink.id(link) == null) piece = "[$piece]($link)"
+                if (link != null && AgentFileReference.fromLinkURL(link) == null && SessionLink.id(link) == null) {
+                    piece = "[$piece]($link)"
+                }
                 result.append(piece)
+                i++
             }
             return result.toString()
+        }
+
+        private fun codeSpanMarkdown(text: String): String {
+            var maxRun = 0
+            var current = 0
+            for (c in text) {
+                if (c == '`') {
+                    current++
+                    if (current > maxRun) maxRun = current
+                } else {
+                    current = 0
+                }
+            }
+            if (maxRun == 0) return "`$text`"
+            val fence = "`".repeat(maxRun + 1)
+            val pad = if (text.startsWith('`') || text.endsWith('`') || (text.startsWith(' ') && text.endsWith(' ') && text.any { it != ' ' })) " " else ""
+            return "$fence$pad$text$pad$fence"
         }
 
         /**
@@ -603,20 +640,39 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
 
             // Inline code: monospaced, one text style smaller (mono reads optically larger),
             // dimmed instead of boxed — it should read as text, not a chip.
+            var expanded: ArrayList<InlineRun>? = null
             var offset = 0
             for (i in runs.indices) {
                 val run = runs[i]
                 if (run.code) {
-                    // A file path opens in the viewer; it takes the link tint instead.
                     val file = if (run.link == null) AgentFileReference.fromInlineCode(run.text) else null
-                    if (file != null) {
-                        runs[i] = run.copy(link = file.linkURL)
-                        if (file.kind.showsCard) cardCandidates.add(offset to file)
-                    } else {
-                        runs[i] = run.copy(secondary = true)
+                    val split = if (file == null && run.link == null && run.text.contains("://")) CodeUrlAutolink.splitOrNull(run) else null
+                    when {
+                        file != null -> {
+                            val linked = run.copy(link = file.linkURL)
+                            if (expanded != null) expanded.add(linked) else runs[i] = linked
+                            if (file.kind.showsCard) cardCandidates.add(offset to file)
+                        }
+                        split != null -> {
+                            val list = expanded ?: ArrayList<InlineRun>(runs.size + split.size).also { out ->
+                                for (k in 0 until i) out.add(runs[k])
+                                expanded = out
+                            }
+                            list.addAll(split)
+                        }
+                        else -> {
+                            val dimmed = run.copy(secondary = true)
+                            if (expanded != null) expanded.add(dimmed) else runs[i] = dimmed
+                        }
                     }
+                } else {
+                    expanded?.add(run)
                 }
                 offset += run.text.length
+            }
+            if (expanded != null) {
+                runs.clear()
+                runs.addAll(expanded)
             }
 
             // Links to local files (`[spec](docs/spec.pdf)`, `file://…`) open in the viewer too;

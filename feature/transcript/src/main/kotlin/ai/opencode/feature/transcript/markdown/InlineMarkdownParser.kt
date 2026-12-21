@@ -750,7 +750,7 @@ object InlineMarkdownParser {
      * The destination as `URL(string:)` keeps it, then `absoluteString`: characters a URL can't
      * hold are percent-encoded. Null when empty (no URL, so no link).
      */
-    private fun urlString(destination: String): String? {
+    internal fun urlString(destination: String): String? {
         if (destination.isEmpty()) return null
         var clean = true
         for (i in destination.indices) {
