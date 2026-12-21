@@ -10,6 +10,7 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
