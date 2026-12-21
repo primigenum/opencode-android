@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serwer</string>
     <string name="server_friendly_name_numbered">Serwer %1$s</string>
+    <string name="server_friendly_name_opentunnel">Serwer OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Połączenie zerwano po wysłaniu wiadomości, więc mogła dotrzeć.</string>

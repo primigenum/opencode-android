@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Ambætari</string>
     <string name="server_friendly_name_numbered">Ambætari %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-ambætari</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Sambandið slitnaði, eftir at boðini vórðu send, so tey kunnu vera komin fram.</string>

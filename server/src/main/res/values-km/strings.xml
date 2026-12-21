@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">ម៉ាស៊ីនមេ</string>
     <string name="server_friendly_name_numbered">ម៉ាស៊ីនមេ %1$s</string>
+    <string name="server_friendly_name_opentunnel">ម៉ាស៊ីនមេ OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">ការតភ្ជាប់បានដាច់បន្ទាប់ពីផ្ញើសារ ដូច្នេះសារប្រហែលជាបានទៅដល់ហើយ។</string>

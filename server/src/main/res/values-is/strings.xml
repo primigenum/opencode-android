@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Netþjónn</string>
     <string name="server_friendly_name_numbered">Netþjónn %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-netþjónn</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Tengingin rofnaði eftir að skilaboðin voru send, svo þau gætu hafa borist.</string>

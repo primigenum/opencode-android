@@ -127,6 +127,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val alternateURLs: List<String> = emptyList(),
         /** The pairing code's own addresses, preferred over the others (`OpenCodeServer.preferredURLs`). */
         val preferredURLs: List<String> = emptyList(),
+        /** The machine's name the server reported at pairing (`OpenCodeServer.reportedHostname`). */
+        val reportedHostname: String? = null,
         val isScanningPairingCode: Boolean = false,
         val pendingPairing: PendingPairing? = null,
         val ignoredPendingPairingCount: Int = 0,
@@ -191,6 +193,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                         if (headerName.isEmpty()) null else OpenCodeServer.Header(headerName, header.value.trim())
                     },
                     preferredURLs = preferredURLs,
+                    reportedHostname = reportedHostname,
                 )
             }
 
@@ -209,7 +212,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 if (address.isEmpty()) return localized(R.string.app_server_form_name_placeholder)
                 var target = server.copy(name = null, url = address)
                 val original = editingSavedServer
-                if (original != null && address != original.url) target = target.copy(alternateURLs = emptyList(), preferredURLs = emptyList())
+                if (original != null && address != original.url) target = target.copy(alternateURLs = emptyList(), preferredURLs = emptyList(), reportedHostname = null)
                 return target.friendlyName
             }
 
@@ -263,6 +266,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             password = server.password,
             alternateURLs = server.alternateURLs,
             preferredURLs = server.preferredURLs,
+            reportedHostname = server.reportedHostname,
             serverName = server.name ?: "",
             headers = server.headers,
         )
@@ -737,7 +741,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val original = next.editingSavedServer
         // A changed address replaces the old one; stale pairing alternates must not silently
         // reconnect to the address the user just edited.
-        if (original != null && next.serverURL != original.url) next = next.copy(alternateURLs = emptyList(), preferredURLs = emptyList())
+        if (original != null && next.serverURL != original.url) next = next.copy(alternateURLs = emptyList(), preferredURLs = emptyList(), reportedHostname = null)
         next = next.copy(manualEntryDraft = next.server)
         // A server added from the drawer is switched to like a saved one; an edit of the server
         // in use reconnects it, which ends its Home first.

@@ -63,6 +63,7 @@ internal fun beginNewServer(state: AppFeature.State): AppFeature.State {
         password = "",
         alternateURLs = emptyList(),
         preferredURLs = emptyList(),
+        reportedHostname = null,
         serverName = "",
         headers = emptyList(),
     )

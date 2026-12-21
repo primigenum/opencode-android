@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">সার্ভার</string>
     <string name="server_friendly_name_numbered">সার্ভার %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode সার্ভার</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">বার্তা পাঠানোর পর সংযোগ বিচ্ছিন্ন হয়েছে, তাই বার্তাটি পৌঁছে থাকতে পারে।</string>

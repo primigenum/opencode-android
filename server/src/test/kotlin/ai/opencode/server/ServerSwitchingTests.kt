@@ -79,6 +79,37 @@ class ServerSwitchingTests {
     }
 
     @Test
+    fun aReportedHostnameReadsAsTheMachinesName() {
+        assertEquals("Olive Box", OpenCodeServer.displayName(fromHostname = "olive-box"))
+        assertEquals("MacBook Pro", OpenCodeServer.displayName(fromHostname = "MacBook-Pro.local."))
+        assertEquals("Dev Server", OpenCodeServer.displayName(fromHostname = "dev_server.tail1234.ts.net"))
+        assertEquals("Box", OpenCodeServer.displayName(fromHostname = "‮box\u0007"))
+        for (hostname in listOf(
+            "   ", "localhost", "localhost.localdomain", "192.168.1.5", "::1", "ip-10-0-0-5",
+            "ip-172-31-42-9.us-east-2.compute.internal", "IP-192-168-0-1", "18272ed1b352d8aa.opentunnel.xyz",
+        )) {
+            assertNull(hostname, OpenCodeServer.displayName(fromHostname = hostname))
+        }
+        // A saved server from before the field still decodes.
+        val old = """{"url":"https://18272ed1b352d8aa.opentunnel.xyz","username":"opencode","password":"pw"}"""
+        assertNull(Json.decodeFromString(OpenCodeServer.serializer(), old).reportedHostname)
+    }
+
+    @Test
+    fun anOpenTunnelAddressIsNeverTheName() {
+        fun server(others: List<String> = emptyList()) =
+            OpenCodeServer(url = "https://18272ed1b352d8aa.opentunnel.xyz", username = "opencode", password = "", alternateURLs = others)
+        assertEquals("OpenCode Server", server().defaultName)
+        assertEquals("OpenCode Server", server().friendlyName(among = emptyList()))
+        assertEquals("OpenCode Server", OpenCodeServer.machineName("3383b70c52f321fe.r7anizd3zqwm.opentunnel.xyz:443"))
+        assertEquals("OpenCode Server", server(listOf("http://192.168.1.20:4096")).friendlyName(among = emptyList()))
+        assertEquals("olive-box", server(listOf("https://olive-box.exe.xyz")).defaultName)
+        assertEquals("Olive Box", server(listOf("https://olive-box.exe.xyz")).friendlyName(among = emptyList()))
+        assertEquals("devbox", server(listOf("https://devbox.example.com")).defaultName)
+        assertEquals("Devbox", server(listOf("https://devbox.example.com")).friendlyName(among = emptyList()))
+    }
+
+    @Test
     fun aChosenNameWinsAndABlankOneFallsBack() {
         var server = OpenCodeServer(url = "http://basebook.local:4096", username = "opencode", password = "", name = "  Work Mac ")
         assertEquals("Work Mac", server.displayName)

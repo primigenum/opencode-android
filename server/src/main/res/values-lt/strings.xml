@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveris</string>
     <string name="server_friendly_name_numbered">Serveris %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode serveris</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Ryšys nutrūko išsiuntus pranešimą, tad jis galėjo būti gautas.</string>

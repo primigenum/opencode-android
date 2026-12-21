@@ -102,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Kiszolgáló</string>
     <string name="server_friendly_name_numbered">Kiszolgáló %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-kiszolgáló</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Az üzenet elküldése után megszakadt a kapcsolat, így az üzenet megérkezhetett.</string>

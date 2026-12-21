@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">서버</string>
     <string name="server_friendly_name_numbered">서버 %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode 서버</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">메시지를 보낸 후 연결이 끊겼어요. 메시지가 전달됐을 수도 있어요.</string>

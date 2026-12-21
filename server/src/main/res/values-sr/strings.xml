@@ -108,6 +108,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode сервер</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Веза је прекинута након слања поруке, па је порука можда стигла.</string>

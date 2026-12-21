@@ -67,4 +67,34 @@ class PairingLinkNameTests {
             fixture.close()
         }
     }
+
+    @Test
+    fun anUnnamedServerTakesTheMachinesHostnameWithoutCountingAsAChosenName() = runTest {
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /auth/connect/abc" -> Reply.Json(200, """{"token":"1790000000.synthetic_token_signature"}""")
+                "GET /api/info" -> Reply.Json(200, """{"urls":[],"hostname":"olive-box"}""")
+                else -> Reply.status(404)
+            }
+        }
+        try {
+            val link = OpenCodePairingLink.decode("opencode-ios://pair?code=abc&url=${fixture.server.url}")!!
+            val paired = OpenCodeClient.liveValue.redeemPairing(link)
+            assertNull(paired.name)
+            assertEquals("Olive Box", paired.reportedHostname)
+            assertEquals("Olive Box", paired.defaultName)
+            assertEquals("Olive Box", paired.friendlyName(among = emptyList()))
+            // The user's name still wins; a newer hostname replaces an older one.
+            val named = OpenCodeServer(url = paired.url, username = "opencode", password = "1780000000.old", name = "My Custom Box")
+            assertEquals("My Custom Box", paired.keepingLocalSettings(listOf(named)).name)
+            val older = named.copy(name = null, reportedHostname = "Old Box")
+            assertEquals("Olive Box", paired.keepingLocalSettings(listOf(older)).reportedHostname)
+            assertEquals("Old Box", paired.copy(reportedHostname = null).keepingLocalSettings(listOf(older)).reportedHostname)
+            // The link's name wins over the hostname.
+            val linked = OpenCodeClient.liveValue.redeemPairing(OpenCodePairingLink.decode("opencode-ios://pair?code=abc&url=${fixture.server.url}&name=Work")!!)
+            assertEquals("Work", linked.friendlyName(among = emptyList()))
+        } finally {
+            fixture.close()
+        }
+    }
 }

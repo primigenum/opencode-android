@@ -108,6 +108,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Servidor</string>
     <string name="server_friendly_name_numbered">Servidor %1$s</string>
+    <string name="server_friendly_name_opentunnel">Servidor de OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Se perdió la conexión después de enviar el mensaje, así que puede que haya llegado.</string>

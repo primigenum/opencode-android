@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">เซิร์ฟเวอร์</string>
     <string name="server_friendly_name_numbered">เซิร์ฟเวอร์ %1$s</string>
+    <string name="server_friendly_name_opentunnel">เซิร์ฟเวอร์ OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">การเชื่อมต่อหลุดหลังส่งข้อความ ข้อความจึงอาจส่งถึงแล้ว</string>

@@ -96,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">སར་བར།</string>
     <string name="server_friendly_name_numbered">སར་བར་ %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode སར་བར།</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">འཕྲིན་དོན་བཏང་བའི་ཤུལ་ལས་མཐུད་ལམ་ཆད་སོངམ་ལས་ འཕྲིན་དོན་ལྷོད་ཡོདཔ་འོང་།</string>

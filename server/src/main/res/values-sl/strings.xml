@@ -114,6 +114,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Strežnik</string>
     <string name="server_friendly_name_numbered">Strežnik %1$s</string>
+    <string name="server_friendly_name_opentunnel">Strežnik OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Povezava se je prekinila po pošiljanju sporočila, zato je morda prispelo.</string>

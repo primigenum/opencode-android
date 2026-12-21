@@ -8,7 +8,8 @@ import ai.opencode.server.internal.UrlParts
  * Moved down to `:server` because App and Drawer both name servers with it. A name to show, never
  * an address: the user's name, else the machine's from a tailnet or Bonjour address, else the
  * address in use when it's a name ("my-mac" → "My Mac"). An IP the server hasn't named reads as
- * "Server" and its last part, as a last resort.
+ * "Server" and its last part, as a last resort. The machine's reported hostname comes before any
+ * address, and an OpenTunnel address reads "OpenCode Server".
  */
 val OpenCodeServer.friendlyName: String
     get() = friendlyName(among = shared(ServerSharedKeys.savedServers).value)
@@ -32,10 +33,9 @@ private val OpenCodeServer.baseFriendlyName: String
     get() {
         val chosen = name?.trim().orEmpty()
         if (chosen.isNotEmpty()) return chosen
-        val named = candidateURLs.asSequence()
-            .mapNotNull { UrlParts.parse(it)?.host?.lowercase() }
-            .firstOrNull { it.endsWith(".ts.net") || it.endsWith(".local") }
-        return friendlyServerName(named ?: url)
+        val reported = reportedHostname?.trim().orEmpty()
+        if (reported.isNotEmpty()) return reported
+        return friendlyServerName(preferredHostname ?: url)
     }
 
 /** The port of the address in use, or its scheme's. */
@@ -69,6 +69,7 @@ fun friendlyServerName(address: String): String {
         val last = host.split(":").lastOrNull { it.isNotEmpty() }.orEmpty()
         return if (last.isEmpty()) localized(R.string.server_friendly_name_fallback) else localized(R.string.server_friendly_name_numbered, last)
     }
+    if (OpenCodeServer.isOpenTunnelHost(host)) return localized(R.string.server_friendly_name_opentunnel)
     val labels = host.split(".").filter { it.isNotEmpty() }
     if (labels.size == 4 && labels.all { label -> label.all(Char::isDigit) }) return localized(R.string.server_friendly_name_numbered, labels[3])
     val first = labels.firstOrNull()?.takeIf { it.isNotEmpty() } ?: return localized(R.string.server_friendly_name_fallback)
