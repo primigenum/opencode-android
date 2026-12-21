@@ -1,6 +1,7 @@
 package ai.opencode.app
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.feature.settings.R as SettingsR
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
@@ -388,28 +389,18 @@ private val COLUMN_WIDTH = 520.dp
 private fun PairingActionsButtons(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val progress by store.observe { it.connectionProgressLabel }
     val colors = OpenCodeTheme.colors
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        PairingActionButton(
-            onClick = { store.send(AppFeature.Action.AddServerTapped) },
-            container = OpenCodeSurfaces.neutralFill,
-            content = colors.text,
-            border = OpenCodeSurfaces.border,
-        ) { Text(stringResource(R.string.app_connection_enter_manually), style = PairingActionLabel, textAlign = TextAlign.Center) }
-        PairingActionButton(
-            onClick = { store.send(AppFeature.Action.ScanPairingCodeTapped) },
-            enabled = progress == null,
-            container = colors.text,
-            content = colors.canvas,
-        ) {
-            if (progress != null) {
-                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.canvas)
-                Spacer(Modifier.width(10.dp))
-                Text(progress!!, style = PairingActionLabel)
-            } else {
-                OpenCodeIcon(SFSymbol.QrcodeViewfinder, contentDescription = null, size = 18.dp)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.app_connection_scan_pairing_code), style = PairingActionLabel, textAlign = TextAlign.Center)
-            }
+    PairingActionButton(
+        onClick = { store.send(AppFeature.Action.AddServerFlowTapped) },
+        enabled = progress == null,
+        container = colors.text,
+        content = colors.canvas,
+    ) {
+        if (progress != null) {
+            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.canvas)
+            Spacer(Modifier.width(10.dp))
+            Text(progress!!, style = PairingActionLabel)
+        } else {
+            Text(stringResource(SettingsR.string.settings_servers_add_server), style = PairingActionLabel, textAlign = TextAlign.Center)
         }
     }
 }

@@ -20,6 +20,8 @@ data class ResonanceManualEntry(
 
 data class ResonanceScreen(
     val page: Page = Page.Onboarding,
+    /** Shown when adding another server with existing saved servers: offers Cancel / Back. */
+    val canDismiss: Boolean = false,
     /** The Add Server sheet, over the onboarding page. */
     val isManualOpen: Boolean = false,
     val manualMethod: ResonanceFeature.ManualMethod = ResonanceFeature.ManualMethod.link,

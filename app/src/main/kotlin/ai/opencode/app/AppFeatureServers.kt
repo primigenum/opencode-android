@@ -81,7 +81,12 @@ internal fun pastePairingCode(state: AppFeature.State): Reduced<AppFeature.State
     val problem = pasteProblem(text)
     if (problem != null) {
         dependency(HapticsClient).play(Haptic.error)
-        return cancelConnection(state.copy(pasteError = problem))
+        val withError = state.copy(pasteError = problem)
+        return if (withError.resonance.isPresented && withError.home != null) {
+            cancelResonanceAttempt(withError)
+        } else {
+            cancelConnection(withError)
+        }
     }
     return Reduced(state, Effect.send(AppFeature.Action.PairingCodeScanned(text)))
 }

@@ -194,7 +194,7 @@ class ServerSwitchingTests {
         assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
         assertEquals(laptop, savedServer)
         // Cancelling before the attempt ends turns back to the server in use.
-        store.send(delegate(HomeFeature.DelegateAction.AddServerRequested))
+        store.send(AppFeature.Action.AddServerTapped)
         store.send(AppFeature.Action.ServerURLChanged("http://10.0.0.9:9"))
         store.send(AppFeature.Action.ConnectButtonTapped)
         store.send(AppFeature.Action.CancelEditingTapped)
@@ -226,7 +226,7 @@ class ServerSwitchingTests {
     }
 
     @Test
-    fun addingFromTheDrawerOpensTheFormOrScannerOverHome() = runTest {
+    fun addingFromTheDrawerOpensTheResonanceFlowOrScannerOverHome() = runTest {
         val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a")
         saveAll(listOf(laptop))
         val state = connected(laptop).load(laptop)
@@ -235,8 +235,12 @@ class ServerSwitchingTests {
         store.send(delegate(HomeFeature.DelegateAction.PairServerRequested)) { it.copy(isScanningPairingCode = true) }
         store.send(AppFeature.Action.ScannerDismissed) { it.copy(isScanningPairingCode = false) }
         store.send(delegate(HomeFeature.DelegateAction.AddServerRequested)) {
-            it.copy(isEditingServer = true, serverURL = "", password = "")
+            it.copy(
+                resonance = it.resonance.copy(isPresented = true),
+                resonancePreviousHome = it.home,
+            )
         }
+        assertTrue(store.state.showsResonance)
         assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
         assertNotNull(store.state.home)
         store.finish()

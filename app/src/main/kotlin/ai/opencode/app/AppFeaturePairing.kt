@@ -122,17 +122,20 @@ internal fun requestPairing(text: String, state: AppFeature.State): Reduced<AppF
 
 /** The person confirmed the waiting link: leave Home and redeem it. */
 internal fun beginPairing(link: OpenCodePairingLink, state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
-    val next = leaveHome(
-        state.copy(
-            pendingPairing = null,
-            ignoredPendingPairingCount = 0,
-            pairingError = null,
-            isScanningPairingCode = false,
-            isEditingServer = false,
-            editingSavedServer = null,
-            manualEntryDraft = null,
-        ),
+    val cleared = state.copy(
+        pendingPairing = null,
+        ignoredPendingPairingCount = 0,
+        pairingError = null,
+        isScanningPairingCode = false,
+        isEditingServer = false,
+        editingSavedServer = null,
+        manualEntryDraft = null,
     )
+    val next = if (cleared.resonance.isPresented && cleared.home != null) {
+        cleared.copy(returnServer = cleared.homeServer)
+    } else {
+        leaveHome(cleared)
+    }
     dependency(HapticsClient).play(Haptic.tap)
     return redeem(link, next)
 }

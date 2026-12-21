@@ -154,12 +154,13 @@ fun ResonanceView(
         if (!touchable) input.touchEnded()
     }
 
-    BackHandler(enabled = screen.page != ResonanceScreen.Page.Onboarding && !screen.isManualOpen && screen.deepLink == null) {
+    BackHandler(enabled = (screen.page != ResonanceScreen.Page.Onboarding || screen.canDismiss) && !screen.isManualOpen && screen.deepLink == null) {
         when (screen.page) {
+            ResonanceScreen.Page.Onboarding -> if (screen.canDismiss) send(ResonanceFeature.Action.DismissTapped)
             ResonanceScreen.Page.Scan -> send(ResonanceFeature.Action.CancelScanTapped)
             is ResonanceScreen.Page.Pairing -> send(ResonanceFeature.Action.CancelPairingTapped)
             ResonanceScreen.Page.Failure -> send(ResonanceFeature.Action.FailureCancelTapped)
-            ResonanceScreen.Page.Connected, ResonanceScreen.Page.Onboarding -> Unit
+            ResonanceScreen.Page.Connected -> Unit
         }
     }
 
@@ -331,6 +332,8 @@ private fun ResonanceOnboardingPage(
             ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
         }
     }
+    val cancel = stringResource(CoreR.string.common_cancel)
+    val onDismiss = { send(ResonanceFeature.Action.DismissTapped) }
     if (!layout.flowing) {
         ResonancePinnedPage(
             geometry = layout.geometry,
@@ -339,6 +342,7 @@ private fun ResonanceOnboardingPage(
             onOverflow = onOverflow,
             onBodyTop = onTextTop,
             bodyGap = 23.dp,
+            top = { if (screen.canDismiss) ResonanceCancelRow(cancel, palette, onDismiss) },
             actions = actions,
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -350,6 +354,7 @@ private fun ResonanceOnboardingPage(
             geometry = layout.geometry,
             bottomPadding = layout.bottomPadding,
             reservesMark = true,
+            top = { if (screen.canDismiss) ResonancePillButton(cancel, palette, onClick = onDismiss) },
             actions = {
                 ResonancePrimaryButton(
                     stringResource(R.string.settings_resonance_scan_code),

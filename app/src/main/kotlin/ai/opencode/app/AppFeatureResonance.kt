@@ -29,11 +29,38 @@ internal val AppFeature.resonanceRequests: Reducer<AppFeature.State, AppFeature.
             return@Reducer Reduced(state.copy(resonance = state.resonance.copy(isFirstRun = true)))
         }
         if (resonance == ResonanceFeature.Action.LandingFinished) {
-            return@Reducer Reduced(state.copy(resonanceRetryArrival = null))
+            return@Reducer Reduced(state.copy(resonanceRetryArrival = null, resonancePreviousHome = null))
         }
         val delegate = resonance as? ResonanceFeature.Action.Delegate ?: return@Reducer Reduced(state)
         resonanceRequest(delegate.request, state)
     }
+
+/** Opens the shared Resonance pairing flow to add another server without disturbing the active connection. */
+internal fun openAddServerResonance(state: AppFeature.State): AppFeature.State = state.copy(
+    resonance = ResonanceFeature.State(isPresented = true, mode = state.resonance.mode),
+    resonanceRetryArrival = null,
+    resonancePreviousHome = state.home,
+    pasteError = null,
+    pairingError = null,
+)
+
+/**
+ * Cancels any in-flight pairing or connection started from Resonance. When Resonance is covering
+ * an existing Home, preserves Home and restores `.Connected` instead of dropping into `.Picking`.
+ */
+internal fun cancelResonanceAttempt(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
+    val home = state.home
+    if (home != null) {
+        if (state.savedServer.value?.persistenceID != home.server.persistenceID) {
+            state.savedServer.set(home.server)
+        }
+        return cancelConnection(
+            state.copy(home = home.copy(switchingTo = null), returnServer = null),
+            connection = AppFeature.State.Connection.Connected,
+        )
+    }
+    return cancelConnection(state)
+}
 
 private fun AppFeature.resonanceRequest(
     request: ResonanceFeature.Request,
@@ -42,11 +69,11 @@ private fun AppFeature.resonanceRequest(
     when (request) {
         ResonanceFeature.Request.Scan -> {
             val opening = beginScanningPairingCode(state.copy(pasteError = null))
-            return cancelConnection(opening)
+            return cancelResonanceAttempt(opening)
         }
 
         ResonanceFeature.Request.CancelScan ->
-            return cancelConnection(state.copy(isScanningPairingCode = false))
+            return cancelResonanceAttempt(state.copy(isScanningPairingCode = false, pasteError = null))
 
         is ResonanceFeature.Request.Scanned ->
             return pair(state, request.text, tap = false)
@@ -54,7 +81,7 @@ private fun AppFeature.resonanceRequest(
         ResonanceFeature.Request.OpenManual -> {
             // The form's fields as Add Server fills them (the last failed entry, or blank), without the full form.
             val opening = beginNewServer(state).copy(isEditingServer = false, resonanceRetryArrival = null)
-            return cancelConnection(opening)
+            return cancelResonanceAttempt(opening)
         }
 
         is ResonanceFeature.Request.PasteLink ->
@@ -63,13 +90,19 @@ private fun AppFeature.resonanceRequest(
         ResonanceFeature.Request.Connect -> return resonanceConnect(state)
 
         ResonanceFeature.Request.CancelPairing -> {
-            // The sessions may have loaded inside Pairing's minimum beat; Cancel still wins.
-            val cleared = state.copy(
+            // When adding over an existing server, restore the Home we came from (including Settings)
+            // even if a new Home already loaded inside Pairing's minimum beat. On first run, Cancel drops Home.
+            val previous = state.resonancePreviousHome
+            var cleared = state.copy(
                 resonance = state.resonance.copy(manualAttempt = false, retryLink = null),
                 resonanceRetryArrival = null,
-                home = null,
             )
-            val cancelled = cancelConnection(cleared)
+            if (!state.resonance.isPresented) {
+                cleared = cleared.withoutHome()
+            } else if (previous != null && cleared.home?.server?.persistenceID != previous.server.persistenceID) {
+                cleared = cleared.copy(home = previous).load(previous.server)
+            }
+            val cancelled = cancelResonanceAttempt(cleared)
             return Reduced(
                 cancelled.state,
                 Effect.merge(cancelled.effect, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingEnded))),
@@ -85,7 +118,12 @@ private fun AppFeature.resonanceRequest(
                     redeem(link, state)
                 }
                 AppFeature.FailureContext.Phase.Connect, AppFeature.FailureContext.Phase.LoadSessions ->
-                    selectServer(state.server, state, pairing = state.resonanceRetryArrival)
+                    selectServer(
+                        state.server,
+                        state,
+                        keepingHome = state.resonance.isPresented && state.home != null,
+                        pairing = state.resonanceRetryArrival,
+                    )
                 null -> Reduced(state)
             }
         }
@@ -93,10 +131,23 @@ private fun AppFeature.resonanceRequest(
         ResonanceFeature.Request.BackToOnboarding -> {
             val cleared = state.copy(
                 pairingError = null,
+                pasteError = null,
                 resonance = state.resonance.copy(manualAttempt = false, retryLink = null),
                 resonanceRetryArrival = null,
             )
-            return cancelConnection(cleared)
+            return cancelResonanceAttempt(cleared)
+        }
+
+        ResonanceFeature.Request.Dismiss -> {
+            val cleared = state.copy(
+                isScanningPairingCode = false,
+                pasteError = null,
+                pairingError = null,
+                pendingPairing = null,
+                resonanceRetryArrival = null,
+                resonancePreviousHome = null,
+            )
+            return cancelResonanceAttempt(cleared)
         }
     }
 }
@@ -140,15 +191,16 @@ internal fun mirrorResonance(old: ResonanceFlow?, state: AppFeature.State): Redu
     val new = state.resonanceFlow
     if (old == null || new == null || old == new) return Reduced(state)
     val server = state.home?.server
-    if (new.hasHome && !old.hasHome && server != null) {
+    val landedNewHome = new.hasHome && (!old.hasHome || new.homeLoadCount != old.homeLoadCount)
+    if (landedNewHome && server != null) {
         val next = state.copy(resonance = state.resonance.copy(manualAttempt = false))
         return Reduced(next, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.HomeLanded(server.friendlyName))))
     }
     if (new.isInProgress && !old.isInProgress) {
-        if (state.resonance.landing != ResonanceFeature.Landing.None && new.hasHome) return Reduced(state)
+        if (state.resonance.landing != ResonanceFeature.Landing.None && landedNewHome) return Reduced(state)
         return Reduced(state, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingBegan)))
     }
-    if (old.isInProgress && !new.isInProgress && !new.hasHome) {
+    if (old.isInProgress && !new.isInProgress && !landedNewHome) {
         if (new.isFailed && state.resonance.manualAttempt && state.resonance.isManualOpen) {
             // The sheet's address didn't connect: the sheet keeps its values and says why.
             val failed = state.resonance.copy(
@@ -156,7 +208,7 @@ internal fun mirrorResonance(old: ResonanceFlow?, state: AppFeature.State): Redu
                 manualMethod = ResonanceFeature.ManualMethod.address,
                 manualProblem = state.errorMessage,
             )
-            val cancelled = cancelConnection(state.copy(resonance = failed))
+            val cancelled = cancelResonanceAttempt(state.copy(resonance = failed))
             val ended = Effect.send<AppFeature.Action>(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingEnded))
             return Reduced(cancelled.state, Effect.merge(cancelled.effect, ended))
         }
@@ -197,14 +249,16 @@ internal data class ResonanceFlow(
     val isInProgress: Boolean,
     val isFailed: Boolean,
     val hasHome: Boolean,
+    val homeLoadCount: Int,
 )
 
 /**
- * The onboarding leads the app: no server yet, or this launch's first pairing is still on its way
- * in (its Pairing and Connected beats).
+ * The onboarding leads the app: no server yet, opened explicitly to add a server, or a pairing
+ * started in it is still on its way in (its Pairing and Connected beats).
  */
 internal val AppFeature.State.showsResonance: Boolean
     get() = resonance.landing != ResonanceFeature.Landing.None ||
+        resonance.isPresented ||
         (home == null && (savedServers.value.isEmpty() || resonance.isFirstRun))
 
 /** The flow as the onboarding mirrors it; null while it isn't showing. */
@@ -215,7 +269,12 @@ internal val AppFeature.State.resonanceFlow: ResonanceFlow?
             AppFeature.State.Connection.Pairing, AppFeature.State.Connection.Connecting, is AppFeature.State.Connection.LoadingHome -> true
             else -> false
         }
-        return ResonanceFlow(isInProgress = inProgress, isFailed = errorMessage != null, hasHome = home != null)
+        return ResonanceFlow(
+            isInProgress = inProgress,
+            isFailed = errorMessage != null,
+            hasHome = home != null,
+            homeLoadCount = homeLoadCount,
+        )
     }
 
 /** What the onboarding shows, from the real flow. */
@@ -230,6 +289,7 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
         }
         val pending = pendingPairing
         val screen = ResonanceScreen(
+            canDismiss = resonance.isPresented && savedServers.value.isNotEmpty(),
             mode = resonance.mode,
             camera = resonance.camera,
             isLocked = resonance.lockedCode != null,
