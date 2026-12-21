@@ -198,9 +198,9 @@ class ComposerAutocompleteTests {
         store.send(draft("/")) { it.withDraft("/").ac { a -> a.copy(activeTrigger = trigger).recomputeRows() } }
 
         assertEquals("command:btw", store.state.autocomplete.selectedRowID)
-        // In bottom order, ↑ (-1) steps to index 1 ("command:compact"), and ↓ (+1) steps back to index 0 ("command:btw").
+        // In bottom order, ↑ (-1) steps to index 1 ("command:connect"), and ↓ (+1) steps back to index 0 ("command:btw").
         store.send(autocomplete(ComposerAutocompleteAction.MoveHighlight(-1))) {
-            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:compact") }
+            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:connect") }
         }
         store.send(autocomplete(ComposerAutocompleteAction.MoveHighlight(1))) {
             it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:btw") }

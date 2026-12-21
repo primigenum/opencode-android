@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">全新配對畫面</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">設定新手機現在會從「與你的電腦配對」開始：提供桌面版或 CLI 步驟，接著掃描配對碼、貼上連結或手動新增伺服器，背景還會隨指尖觸控互動回應。</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">連線提供者</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">在「設定 › 連線」中，你可以透過 %1$s 連線 OpenCode 伺服器上的模型提供者，在輸入區輸入 /connect 也能直接開啟。</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">從可搜尋的清單中一步步新增提供者。</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">在瀏覽器中登入、儲存 API 金鑰，或使用 OpenCode 伺服器上現有的登入資訊。</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">從 /connect 開始，連線後就能立即選擇新模型。隨時都能切換、重新命名或移除帳戶。</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">在輸入區輸入 /connect 並選擇提供者</string>
 </resources>

@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">ქვეაგენტი</string>
     <string name="composer_autocomplete_command">ბრძანება</string>
     <string name="composer_autocomplete_btw">დასვით გვერდითი კითხვა</string>
+    <string name="composer_autocomplete_connect">პროვაიდერის დაკავშირება</string>
     <string name="composer_autocomplete_no_matches">„%1$s“ — დამთხვევები არ არის</string>
     <string name="composer_autocomplete_skill_description">უნარი, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ქვეაგენტი, %1$s</string>

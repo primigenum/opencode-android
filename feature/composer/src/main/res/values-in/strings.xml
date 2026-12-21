@@ -161,6 +161,7 @@
     <string name="composer_autocomplete_subagent">Subagen</string>
     <string name="composer_autocomplete_command">Perintah</string>
     <string name="composer_autocomplete_btw">Ajukan pertanyaan sampingan</string>
+    <string name="composer_autocomplete_connect">Hubungkan penyedia</string>
     <string name="composer_autocomplete_no_matches">Tidak ada kecocokan untuk “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Keahlian, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagen, %1$s</string>

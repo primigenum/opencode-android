@@ -30,6 +30,7 @@ import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.feature.settings.ModelVisibilityFeature
 import ai.opencode.feature.settings.SettingsFeature
+import ai.opencode.feature.settings.SettingsFeature.SettingsDelegate
 import ai.opencode.feature.settings.SettingsPage
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
@@ -186,6 +187,29 @@ class HomeFeatureTests {
         assertEquals(full.models, store.state.settings?.modelVisibility?.models)
         h.skipInFlightEffects()
     }
+
+    @Test
+    fun homeOpensSettingsConnectionsFromDelegateAndRefreshesModelsOnChange() = homeTest { h ->
+        val state = h.state { HomeFeature.State(savedServer, snapshot(emptyList())) }
+        val store = h.store(state) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(modelCatalog = { _, _ -> OpenCodeModelCatalog(emptyList(), null) })
+        }
+        store.exhaustive = false
+
+        store.send(detail(SessionFeature.Action.Delegate(SessionFeature.Delegate.OpenConnections)))
+        assertEquals(listOf<SettingsPage>(SettingsPage.Connections), store.state.settings?.path)
+        assertEquals(savedServer, store.state.settings?.connections?.server)
+
+        store.send(Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.Delegate(SettingsDelegate.ConnectionsChanged))))
+        store.receiveDetail(SessionFeature.Action.ModelsChanged::class)
+
+        // A model picked after connecting goes to the session, which is shown again.
+        assertEquals(true, store.state.settings?.connections?.picksModel)
+        val model = OpenCodeModel(modelID = "fake-model", providerID = "fake", name = "Fake Model")
+        store.send(Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.Delegate(SettingsDelegate.ModelChosen(model)))))
+        assertEquals(null, store.state.settings)
+        store.receiveDetail(SessionFeature.Action.ModelPicked::class)
+        h.skipInFlightEffects()    }
 
     @Test
     fun homePausesTheTimersOfCoveredScreens() = homeTest { h ->

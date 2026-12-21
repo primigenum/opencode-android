@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">जोड्ने नयाँ स्क्रिनहरू</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">नयाँ फोन सेटअप अब “आफ्नो कम्प्युटरसँग जोड्नुहोस्” बाट सुरु हुन्छ: तपाईंको औँलाको स्पर्शमा प्रतिक्रिया दिने पृष्ठभूमिमा डेस्कटप एप वा CLI का चरणहरू, अनि कोड स्क्यान गर्नुहोस्, लिङ्क टाँस्नुहोस् वा आफैँ सर्भर थप्नुहोस्।</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">प्रदायकहरू जडान गर्नुहोस्</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">सेटिङहरू › जडानहरू मार्फत आफ्नो %1$s बाट तपाईंको OpenCode सर्भरमा मोडेल प्रदायकहरू जडान गर्न सक्नुहुन्छ, र सन्देश लेखनमा /connect लेख्दा यो खुल्छ।</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">खोज्न मिल्ने सूचीबाट एक-एक चरण गर्दै प्रदायक थप्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">आफ्नो ब्राउजरमा साइन इन गर्नुहोस्, API कुञ्जी बचत गर्नुहोस् वा तपाईंको OpenCode सर्भरमा पहिले नै रहेको लगइन प्रयोग गर्नुहोस्।</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">जडान गरेलगत्तै नयाँ मोडेलहरूमध्ये एउटा छान्न /connect बाट सुरु गर्नुहोस्। खाताहरू जुनसुकै बेला बदल्नुहोस्, पुन: नामाकरण गर्नुहोस् वा हटाउनुहोस्।</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">सन्देश लेखनमा /connect टाइप गर्नुहोस् र प्रदायक छान्नुहोस्</string>
 </resources>

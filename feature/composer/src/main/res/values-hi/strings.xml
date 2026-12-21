@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">सबएजेंट</string>
     <string name="composer_autocomplete_command">कमांड</string>
     <string name="composer_autocomplete_btw">अलग से प्रश्न पूछें</string>
+    <string name="composer_autocomplete_connect">प्रोवाइडर कनेक्ट करें</string>
     <string name="composer_autocomplete_no_matches">“%1$s” के लिए कोई मिलान नहीं</string>
     <string name="composer_autocomplete_skill_description">कौशल, %1$s</string>
     <string name="composer_autocomplete_subagent_description">सबएजेंट, %1$s</string>

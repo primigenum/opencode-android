@@ -101,14 +101,15 @@ data class OpenCodeClientError(
 
         /**
          * The message of the server's tagged `CommandExecutionError` (why a command failed, such as its usage)
-         * or a specific reason the server refused a prompt.
+         * or a specific reason the server refused a prompt or provider connect.
          */
         fun requestFailureMessage(body: ByteArray): String? {
             val tagged = runCatching { Json.parseToJsonElement(body.decodeToString()) as? JsonObject }.getOrNull() ?: return null
             val tag = (tagged["_tag"] as? JsonPrimitive)?.content
             val field = (tagged["field"] as? JsonPrimitive)?.content
             val rejectedInput = tag == "InvalidRequestError" && (field == "files" || field == "skills")
-            if (tag != "CommandExecutionError" && !rejectedInput) return null
+            val refusedConnect = tag == "InvalidRequestError" && (tagged["kind"] as? JsonPrimitive)?.content == "integration_authorization"
+            if (tag != "CommandExecutionError" && !rejectedInput && !refusedConnect) return null
             return (tagged["message"] as? JsonPrimitive)?.takeIf { it.isString }?.content
         }
 

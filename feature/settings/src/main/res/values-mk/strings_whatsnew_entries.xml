@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Нови екрани за спарување</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Поставувањето на нов телефон сега започнува со „Спари со твојот компјутер“: чекори за десктоп апликацијата или CLI, а потоа скенирај го кодот, залепи ја врската или додај го серверот рачно, над поле што реагира на твојот прст.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Поврзи провајдери</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Во Поставки › Врски можеш да поврзеш провајдери на модели на твојот OpenCode сервер од твојот %1$s, а /connect во полето за пораки го отвора тој екран.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Додај провајдер од список со пребарување, чекор по чекор.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Најави се во прелистувачот, зачувај клуч API или користи најава што веќе е на твојот OpenCode сервер.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Започни од /connect за да избереш еден од новите модели веднаш по поврзувањето. Смени, преименувај или отстрани сметки во секое време.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Напиши /connect во полето за пораки и избери провајдер</string>
 </resources>

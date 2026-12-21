@@ -167,6 +167,7 @@
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Comandă</string>
     <string name="composer_autocomplete_btw">Pune o întrebare secundară</string>
+    <string name="composer_autocomplete_connect">Conectează un furnizor</string>
     <string name="composer_autocomplete_no_matches">Nicio potrivire pentru „%1$s”</string>
     <string name="composer_autocomplete_skill_description">Abilitate, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>

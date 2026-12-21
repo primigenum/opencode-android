@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">დაწყვილების ახალი ეკრანები</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">ახალი ტელეფონის გამართვა ახლა იწყება ეკრანით „კომპიუტერთან დაწყვილება“: ნაბიჯები დესკტოპის აპისთვის ან CLI-სთვის, შემდეგ კოდის სკანირება, ბმულის ჩასმა ან სერვერის ხელით დამატება — ველის ფონზე, რომელიც თქვენს თითზე რეაგირებს.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">პროვაიდერების დაკავშირება</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">პარამეტრები › კავშირები საშუალებას გაძლევთ, თქვენს OpenCode სერვერზე მოდელის პროვაიდერები თქვენი %1$s-დან დააკავშიროთ, ხოლო შეტყობინების რედაქტორში /connect მას ხსნის.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">მოძებნეთ და დაამატეთ პროვაიდერი სიიდან, ნაბიჯ-ნაბიჯ.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">შედით ბრაუზერში, შეინახეთ API გასაღები ან გამოიყენეთ თქვენს OpenCode სერვერზე უკვე არსებული შესვლის მონაცემები.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">დაიწყეთ /connect ბრძანებით, რათა დაკავშირებისთანავე აირჩიოთ ერთ-ერთი ახალი მოდელი. ნებისმიერ დროს შეგიძლიათ ანგარიშების გადართვა, გადარქმევა ან წაშლა.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">აკრიფეთ /connect შეტყობინების რედაქტორში და აირჩიეთ პროვაიდერი</string>
 </resources>

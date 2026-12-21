@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nieuwe koppelschermen</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Een nieuwe telefoon instellen begint nu met Koppelen met je computer: stappen voor de desktop-app of de CLI, waarna je de code scant, de link plakt of de server handmatig toevoegt, boven een veld dat reageert op je vinger.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Aanbieders verbinden</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Via Instellingen › Verbindingen verbind je vanaf je %1$s modelaanbieders op je OpenCode-server, en met /connect in de berichtinvoer open je dit scherm.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Voeg stap voor stap een aanbieder toe uit een doorzoekbare lijst.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Meld je aan in je browser, sla een API-sleutel op of gebruik inloggegevens die al op je OpenCode-server staan.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Start vanuit /connect om meteen na het verbinden een van de nieuwe modellen te kiezen. Je kunt op elk moment van account wisselen, of een account hernoemen of verwijderen.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Typ /connect in de berichtinvoer en kies een aanbieder</string>
 </resources>

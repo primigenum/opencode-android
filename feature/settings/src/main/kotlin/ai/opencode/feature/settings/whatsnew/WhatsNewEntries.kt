@@ -64,6 +64,8 @@ data class WhatsNewEntry(
         data object Themes : SettingsDestination
         /** Settings › Sessions (the transcript and the composer). */
         data object Sessions : SettingsDestination
+        /** Settings › Connections. */
+        data object Connections : SettingsDestination
         /** Settings › Voice. */
         data object Voice : SettingsDestination
         /** Settings › Notifications. */

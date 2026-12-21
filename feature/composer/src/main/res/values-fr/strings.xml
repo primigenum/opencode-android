@@ -167,6 +167,7 @@
     <string name="composer_autocomplete_subagent">Sous-agent</string>
     <string name="composer_autocomplete_command">Commande</string>
     <string name="composer_autocomplete_btw">Poser une question à part</string>
+    <string name="composer_autocomplete_connect">Connecter un fournisseur</string>
     <string name="composer_autocomplete_no_matches">Aucune correspondance pour « %1$s »</string>
     <string name="composer_autocomplete_skill_description">Compétence, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Sous-agent, %1$s</string>

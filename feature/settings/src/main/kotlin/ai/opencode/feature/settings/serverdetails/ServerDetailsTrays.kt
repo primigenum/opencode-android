@@ -1,6 +1,7 @@
 package ai.opencode.feature.settings.serverdetails
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeShape
@@ -18,6 +19,7 @@ import ai.opencode.core.ui.OpenCodeSecondaryButton
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsDivider
 import ai.opencode.feature.settings.SettingsText
 import ai.opencode.feature.settings.SettingsTint
@@ -114,7 +116,7 @@ internal fun ServerDetailsTray(
 
 /** The tray's inline title bar: Back inside the MCP list, the title and subtitle, Close. */
 @Composable
-private fun TrayHeader(title: String?, subtitle: String?, onClose: () -> Unit, onBack: (() -> Unit)? = null) {
+internal fun TrayHeader(title: String?, subtitle: String?, onClose: () -> Unit, onBack: (() -> Unit)? = null) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp).heightIn(min = 52.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -125,7 +127,7 @@ private fun TrayHeader(title: String?, subtitle: String?, onClose: () -> Unit, o
             }
         }
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (title != null) Text(title, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, maxLines = 1)
+            if (title != null) Text(title, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) {
                 Text(subtitle, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText, maxLines = 1)
             }
@@ -408,16 +410,16 @@ private fun AccountRow(account: OpenCodeAccount) {
 
 val OpenCodeAccount.methodTitle: String
     get() = when (method) {
-        OpenCodeAccount.Method.OAuth -> "Sign-In"
-        OpenCodeAccount.Method.Key -> "API Key"
-        OpenCodeAccount.Method.External -> "External"
-        OpenCodeAccount.Method.Environment -> "Environment"
+        OpenCodeAccount.Method.OAuth -> localized(R.string.settings_connections_method_sign_in)
+        OpenCodeAccount.Method.Key -> localized(R.string.settings_connections_api_key)
+        OpenCodeAccount.Method.External -> localized(R.string.settings_connections_method_external)
+        OpenCodeAccount.Method.Environment -> localized(R.string.settings_connections_method_environment)
     }
 
 /** A Console workspace, a key's variable, or nothing for “default”. */
 val OpenCodeAccount.subtitle: String?
     get() {
-        if (method == OpenCodeAccount.Method.Environment) return if (label.isEmpty()) null else "Key from $label"
+        if (method == OpenCodeAccount.Method.Environment) return if (label.isEmpty()) null else localized(R.string.settings_connections_key_from, label)
         return if (label.isEmpty() || label == "default") null else label
     }
 

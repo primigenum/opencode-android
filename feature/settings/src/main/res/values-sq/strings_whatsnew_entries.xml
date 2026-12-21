@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Ekrane të reja çiftimi</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Konfigurimi i një telefoni të ri tani nis me «Çifto me kompjuterin tënd»: hapa për aplikacionin desktop ose CLI, pastaj skano kodin, ngjit lidhjen ose shto serverin me dorë, mbi një fushë që i përgjigjet gishtit tënd.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Lidh ofruesit</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Te Cilësimet › Lidhjet mund të lidhësh ofrues modelesh në serverin tënd OpenCode nga %1$s, dhe /connect te shkrimi i mesazheve të çon aty.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Shto një ofrues nga një listë me kërkim, hap pas hapi.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Hyr në shfletues, ruaj një tast API ose përdor një hyrje që është tashmë në serverin tënd OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Fillo nga /connect për të zgjedhur një nga modelet e reja menjëherë pas lidhjes. Ndërro, riemërto ose hiq llogaritë në çdo kohë.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Shkruaj /connect te shkrimi i mesazheve dhe zgjidh një ofrues</string>
 </resources>

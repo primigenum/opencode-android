@@ -101,6 +101,11 @@ class WireRequestTests {
             }
             assertEquals("The server returned HTTP 500.", error.message)
         }
+        val refused = """{"_tag":"InvalidRequestError","message":"Missing required form field: region","kind":"integration_authorization"}"""
+        withFixture(WireFixture { Reply.Json(400, refused) }) { fixture ->
+            val error = expectClientError { OpenCodeClient.liveValue.connectIntegrationKey(fixture.server, "azure", "sk-1", emptyMap()) }
+            assertEquals("Missing required form field: region", error.message)
+        }
     }
 
     @Test

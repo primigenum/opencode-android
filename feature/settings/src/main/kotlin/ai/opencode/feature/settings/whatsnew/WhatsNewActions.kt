@@ -36,6 +36,7 @@ val WhatsNewEntry.SettingsDestination.title: String
     get() = when (this) {
         WhatsNewEntry.SettingsDestination.Themes -> localized(R.string.settings_themes_title)
         WhatsNewEntry.SettingsDestination.Sessions -> localized(R.string.settings_sessions_title)
+        WhatsNewEntry.SettingsDestination.Connections -> localized(R.string.settings_connections_title)
         WhatsNewEntry.SettingsDestination.Voice -> localized(R.string.settings_voice_title)
         WhatsNewEntry.SettingsDestination.Notifications -> localized(R.string.settings_notifications_title)
         WhatsNewEntry.SettingsDestination.Servers -> localized(R.string.settings_whatsnew_page_servers)

@@ -323,6 +323,7 @@ fun SettingsBadge(text: String, modifier: Modifier = Modifier) {
         style = OpenCodeTextStyles.caption1,
         color = OpenCodeTheme.colors.secondaryText,
         maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .background(OpenCodeTheme.colors.inlineCodeFill, RoundedCornerShape(OpenCodeRadius.sm))
             .border(1.dp, OpenCodeTheme.colors.border, RoundedCornerShape(OpenCodeRadius.sm))

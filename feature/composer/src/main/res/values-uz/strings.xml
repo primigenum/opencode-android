@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Buyruq</string>
     <string name="composer_autocomplete_btw">Qo‘shimcha savol berish</string>
+    <string name="composer_autocomplete_connect">Provayderni ulash</string>
     <string name="composer_autocomplete_no_matches">“%1$s” uchun moslik topilmadi</string>
     <string name="composer_autocomplete_skill_description">Malaka, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>

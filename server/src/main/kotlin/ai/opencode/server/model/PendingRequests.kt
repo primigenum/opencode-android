@@ -92,7 +92,18 @@ data class OpenCodeMCPServer(val name: String, val status: Status, val integrati
 }
 
 /** A sign-in the server holds for a provider (`GET /api/integration`). */
-data class OpenCodeAccount(val integrationID: String, val provider: String, val label: String, val method: Method) {
+data class OpenCodeAccount(
+    val integrationID: String,
+    val provider: String,
+    val label: String,
+    val method: Method,
+    /** The saved credential (`/api/credential/{id}`); null for an environment variable. */
+    val credentialID: String? = null,
+    /** Why the server says this sign-in needs redoing, when it does. */
+    val problem: String? = null,
+    /** The identity the sign-in belongs to. Everything that uses it shares it, so it can't be renamed and removing it signs them all out. */
+    val identity: String? = null,
+) {
     enum class Method(val rawValue: String) {
         OAuth("oauth"), Key("key"), External("external"), Environment("environment");
 
@@ -104,8 +115,41 @@ data class OpenCodeAccount(val integrationID: String, val provider: String, val 
     val id: String get() = "$integrationID|${method.rawValue}|$label"
 }
 
-/** A sign-in attempt from `POST /api/integration/{id}/connect/oauth`: open [url]. */
-data class OpenCodeOAuthAttempt(val attemptID: String, val url: URI, val instructions: String, val mode: Mode) {
+/**
+ * A provider the server can connect (`GET /api/integration`, without MCP servers' own
+ * integrations), with the ways to connect it and its current connections. The server lists the
+ * account in use first.
+ */
+data class OpenCodeIntegration(val id: String, val name: String, val methods: List<Method>, val accounts: List<OpenCodeAccount>) {
+    sealed interface Method {
+        val label: String?
+        val form: List<OpenCodeFormField>
+
+        /** An API key saved with `POST /api/integration/{id}/connect/key`. */
+        data class Key(override val label: String?, override val form: List<OpenCodeFormField> = emptyList()) : Method
+
+        /** A browser sign-in started with `POST /api/integration/{id}/connect/oauth`. */
+        data class OAuth(val id: String, override val label: String, override val form: List<OpenCodeFormField> = emptyList()) : Method
+
+        /** A login the server runs as a command (`POST /api/integration/{id}/connect/command`). */
+        data class Command(val id: String, override val label: String, val command: List<String>) : Method {
+            override val form: List<OpenCodeFormField> get() = emptyList()
+        }
+
+        /** A login that already exists on the server's machine (`POST /api/integration/{id}/connect/external`). */
+        data class External(val id: String, override val label: String, override val form: List<OpenCodeFormField> = emptyList()) : Method
+    }
+
+    val isConnected: Boolean get() = accounts.isNotEmpty()
+
+    /** The saved credential the provider uses now. */
+    val activeCredentialID: String? get() = accounts.firstOrNull { it.credentialID != null }?.credentialID
+}
+/**
+ * A sign-in attempt from `POST /api/integration/{id}/connect/oauth`: open [url]. In `code` mode the
+ * page shows a code to paste back; with [paste] an `auto` attempt also takes the pasted redirect URL.
+ */
+data class OpenCodeOAuthAttempt(val attemptID: String, val url: URI, val instructions: String, val mode: Mode, val paste: Boolean = false, val notice: String = "") {
     enum class Mode(val rawValue: String) { Auto("auto"), Code("code") }
 }
 
@@ -115,6 +159,9 @@ sealed interface OpenCodeOAuthStatus {
     data object Expired : OpenCodeOAuthStatus
     data class Failed(val message: String) : OpenCodeOAuthStatus
 }
+
+/** How a login command is going (`GET /api/integration/{id}/connect/command/{attemptID}`); [output] is what it has printed while pending. */
+data class OpenCodeCommandStatus(val status: OpenCodeOAuthStatus, val output: String)
 
 /** What the server can do beyond sessions, read once for the server's own location. */
 data class OpenCodeServerCapabilities(

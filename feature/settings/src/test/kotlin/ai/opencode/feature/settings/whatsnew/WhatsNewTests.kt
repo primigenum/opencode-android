@@ -7,6 +7,7 @@ import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.sfSymbol
 import ai.opencode.feature.settings.ConnectionStatus
+import ai.opencode.feature.settings.ConnectionsFeature
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsFeature.SettingsDelegate
 import ai.opencode.feature.settings.SettingsPage
@@ -221,20 +222,22 @@ class WhatsNewTests {
     @Test
     fun openPushesItsSettingsPageOverTheEntrysPage() = runTest {
         val pages = listOf(
-            WhatsNewEntry.SettingsDestination.Themes, WhatsNewEntry.SettingsDestination.Sessions, WhatsNewEntry.SettingsDestination.Voice,
-            WhatsNewEntry.SettingsDestination.Notifications, WhatsNewEntry.SettingsDestination.Servers, WhatsNewEntry.SettingsDestination.Experimental,
-            WhatsNewEntry.SettingsDestination.Experiment("in-app-browser"), WhatsNewEntry.SettingsDestination.Developer,
+            WhatsNewEntry.SettingsDestination.Themes, WhatsNewEntry.SettingsDestination.Sessions, WhatsNewEntry.SettingsDestination.Connections,
+            WhatsNewEntry.SettingsDestination.Voice, WhatsNewEntry.SettingsDestination.Notifications, WhatsNewEntry.SettingsDestination.Servers,
+            WhatsNewEntry.SettingsDestination.Experimental, WhatsNewEntry.SettingsDestination.Experiment("in-app-browser"),
+            WhatsNewEntry.SettingsDestination.Developer,
         )
         val entryPages = mapOf("a" to SettingsPage.WhatsNewDetail("a"), "fix" to SettingsPage.WhatsNewSmallerChanges)
         val shared = SettingsTestShared()
         val store = settingsStore(whatsNewSettings(listOf(feature("a"), smaller("fix"))), shared)
         for (page in pages) {
+            val connections = if (page == WhatsNewEntry.SettingsDestination.Connections) ConnectionsFeature.State(server) else null
             for ((entryID, entryPage) in entryPages) {
                 store.send(SettingsFeature.Action.PagePushed(entryPage)) { it.copy(path = listOf(entryPage)) }
                 store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(WhatsNewEntry.Destination.Open(page), entryID))) {
-                    it.copy(path = listOf(entryPage, page.settingsPage()))
+                    it.copy(path = listOf(entryPage, page.settingsPage()), connections = connections)
                 }
-                store.send(SettingsFeature.Action.BackTapped) { it.copy(path = listOf(entryPage)) }
+                store.send(SettingsFeature.Action.BackTapped) { it.copy(path = listOf(entryPage), connections = null) }
                 store.send(SettingsFeature.Action.BackTapped) { it.copy(path = emptyList()) }
             }
         }

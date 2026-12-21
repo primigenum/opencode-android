@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nýggir paringarskíggjar</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">At seta eina nýggja telefon upp byrjar nú við Para við tína teldu: stig til skriviborðsforritið ella CLI, og síðani skannar tú kotuna, setir leinkjuna inn ella leggur ambætaran til við hond, yvir einum felti, sum svarar fingrinum.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Knýt veitarar</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Í Innstillingar › Sambond kanst tú knýta modellveitarar á tínum OpenCode-ambætara frá %1$s hjá tær, og /connect í skriviteiginum opnar tað.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Legg ein veitara afturat úr einum lista við leiting, eitt stig í senn.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Rita inn í kaganum, goym ein API lykil ella brúka eina innritan, sum longu er á tínum OpenCode-ambætara.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Byrja við /connect fyri at velja eitt av nýggju modellunum, beint eftir at tú hevur sett samband. Skift, umnevna ella tak kontur burtur nær sum helst.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Skriva /connect í skriviteiginum og vel ein veitara</string>
 </resources>

@@ -292,6 +292,7 @@ class ComposerAutocompleteEnvironment<A>(
     val sendTapped: () -> A,
     val refreshRequestedOpen: () -> A,
     val replyCompleted: (sessionID: String) -> A,
+    val openConnections: () -> A,
 )
 
 /** Pure reducer helpers for Composer Autocomplete, called from `SessionFeature`. */
@@ -681,6 +682,24 @@ object ComposerAutocompleteReducer {
         val end = trigger.utf16Start + max(0, trigger.utf16End - trigger.utf16Start)
         if (start < 0 || end > draft.length) return outcome(autocomplete, draft, Effect.none())
 
+        val wasSearching = autocomplete.isSearchingFiles
+        val wasSearchingSessions = autocomplete.sessionSearch != null
+        val cancelEffect: Effect<A> = Effect.merge(
+            if (wasSearching) Effect.cancel(env.cancelFilesID) else Effect.none(),
+            if (wasSearchingSessions) Effect.cancel(env.cancelSessionsID) else Effect.none(),
+        )
+
+        if ((item.payload as? AutocompleteItem.Payload.Command)?.command?.name.equals(connectCommand, ignoreCase = true)) {
+            val removeEnd = if (draft.getOrNull(end) == ' ') end + 1 else end
+            val nextDraft = draft.removeRange(start, removeEnd)
+            env.haptics.play(Haptic.tap)
+            return outcome(
+                autocomplete.setCaret(start, nextDraft.length).closePopover(dismissed = false),
+                nextDraft,
+                Effect.merge(cancelEffect, Effect.send(env.openConnections())),
+            )
+        }
+
         val chip = ComposerAutocompleteChip(item = item, id = env.uuid.next())
         val replacement = "${chip.token} "
         val nextDraft = draft.substring(0, start) + replacement + draft.substring(end)
@@ -692,14 +711,8 @@ object ComposerAutocompleteReducer {
             lastChosenRowID = item.id,
         )
 
-        val wasSearching = state.isSearchingFiles
-        val wasSearchingSessions = state.sessionSearch != null
         state = state.closePopover(dismissed = false)
         env.haptics.play(Haptic.tap)
-        val cancelEffect: Effect<A> = Effect.merge(
-            if (wasSearching) Effect.cancel(env.cancelFilesID) else Effect.none(),
-            if (wasSearchingSessions) Effect.cancel(env.cancelSessionsID) else Effect.none(),
-        )
         if (item.kind == AutocompleteItem.Kind.Command && ComposerAutocompleteTunables.commandAction == AutocompleteCommandAction.Run) {
             val delay = max(0.01, ComposerAutocompleteTunables.runDelay).seconds
             val clock = env.clock

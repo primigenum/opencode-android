@@ -167,6 +167,7 @@
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Naredba</string>
     <string name="composer_autocomplete_btw">Postavi usputno pitanje</string>
+    <string name="composer_autocomplete_connect">Poveži pružatelja usluga</string>
     <string name="composer_autocomplete_no_matches">Nema podudaranja za „%1$s”</string>
     <string name="composer_autocomplete_skill_description">Vještina, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>

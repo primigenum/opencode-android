@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nowe ekrany parowania</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Konfiguracja nowego telefonu zaczyna się teraz od ekranu „Sparuj z komputerem”: kroki dla aplikacji desktopowej lub CLI, a potem zeskanowanie kodu, wklejenie linku lub ręczne dodanie serwera — na tle pola reagującego na dotyk palca.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Połącz dostawców</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">W sekcji Ustawienia › Połączenia możesz połączyć dostawców modeli na swoim serwerze OpenCode przez %1$s, a /connect w polu wiadomości otwiera ten ekran.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Dodaj dostawcę z listy z wyszukiwaniem, krok po kroku.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Zaloguj się w przeglądarce, zapisz klucz API lub użyj danych logowania zapisanych już na swoim serwerze OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Zacznij od /connect, aby od razu po połączeniu wybrać jeden z nowych modeli. W każdej chwili możesz przełączać konta, zmieniać ich nazwy lub je usuwać.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Wpisz /connect w polu wiadomości i wybierz dostawcę</string>
 </resources>

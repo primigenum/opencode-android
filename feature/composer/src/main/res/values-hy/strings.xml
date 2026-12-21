@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">Ենթագործակալ</string>
     <string name="composer_autocomplete_command">Հրաման</string>
     <string name="composer_autocomplete_btw">Կողմնակի հարց տալ</string>
+    <string name="composer_autocomplete_connect">Միացնել մատակարար</string>
     <string name="composer_autocomplete_no_matches">«%1$s»-ի համար համընկնումներ չկան</string>
     <string name="composer_autocomplete_skill_description">Հմտություն, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Ենթագործակալ, %1$s</string>

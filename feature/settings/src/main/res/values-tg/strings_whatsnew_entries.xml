@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Экранҳои нави ҷуфткунӣ</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Танзими телефони нав ҳоло аз «Бо компютери худ ҷуфт кунед» оғоз мешавад: қадамҳо барои барномаи десктоп ё CLI, сипас скан кардани рамз, часбондани пайванд ё дастӣ илова кардани сервер — дар рӯи майдоне, ки ба ламси ангушти шумо посух медиҳад.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Пайваст кардани таъминкунандагон</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Танзимотҳо › Пайвастшавиҳо имкон медиҳад, ки аз %1$s-и худ таъминкунандагони моделро дар сервери OpenCode-и шумо пайваст кунед, ва /connect дар майдони паём онро мекушояд.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Таъминкунандаро аз рӯйхати дорои ҷустуҷӯ қадам ба қадам илова кунед.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Дар браузер ворид шавед, API калид захира кунед ё ҳисоберо, ки аллакай дар сервери OpenCode-и шумо ворид шудааст, истифода баред.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Аз /connect оғоз кунед, то фавран пас аз пайвастшавӣ яке аз моделҳои навро интихоб кунед. Дар дилхоҳ вақт байни ҳисобҳо гузаред, номашонро иваз кунед ё онҳоро хориҷ кунед.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Дар майдони паём /connect нависед ва таъминкунандаро интихоб кунед</string>
 </resources>

@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Νέες οθόνες ζευγοποίησης</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Η ρύθμιση ενός νέου κινητού ξεκινά τώρα με τη «Ζευγοποίηση με τον υπολογιστή σας»: βήματα για την εφαρμογή υπολογιστή ή το CLI, μετά σάρωση κωδικού, επικόλληση συνδέσμου ή χειροκίνητη προσθήκη διακομιστή, πάνω σε ένα πεδίο που ανταποκρίνεται στο δάχτυλό σας.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Σύνδεση παρόχων</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Στις Ρυθμίσεις › Συνδέσεις μπορείτε να συνδέσετε παρόχους μοντέλων στον διακομιστή σας του OpenCode από το %1$s σας, και το /connect στο πεδίο σύνταξης τις ανοίγει.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Προσθέστε έναν πάροχο από μια λίστα με αναζήτηση, ένα βήμα τη φορά.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Συνδεθείτε από το πρόγραμμα περιήγησής σας, αποθηκεύστε ένα API κλειδί ή χρησιμοποιήστε στοιχεία σύνδεσης που υπάρχουν ήδη στον διακομιστή σας OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Ξεκινήστε από το /connect για να επιλέξετε ένα από τα νέα μοντέλα αμέσως μετά τη σύνδεση. Αλλάξτε, μετονομάστε ή αφαιρέστε λογαριασμούς όποτε θέλετε.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Πληκτρολογήστε /connect στο πεδίο σύνταξης και επιλέξτε πάροχο</string>
 </resources>

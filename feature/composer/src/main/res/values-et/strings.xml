@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">Alamagent</string>
     <string name="composer_autocomplete_command">Käsk</string>
     <string name="composer_autocomplete_btw">Esita kõrvalküsimus</string>
+    <string name="composer_autocomplete_connect">Ühenda pakkuja</string>
     <string name="composer_autocomplete_no_matches">Päringule „%1$s” pole vasteid</string>
     <string name="composer_autocomplete_skill_description">Oskus, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alamagent, %1$s</string>

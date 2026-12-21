@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nauji susiejimo ekranai</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Naujo telefono nustatymas dabar prasideda nuo „Susieti su kompiuteriu“: žingsniai darbalaukio programai arba CLI, tada nuskaitykite kodą, įklijuokite nuorodą arba pridėkite serverį rankiniu būdu, o fone – į piršto prisilietimą reaguojantis laukas.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Prijungti teikėjus</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Skiltyje „Nustatymai › Jungtys“ galite iš įrenginio (%1$s) prijungti modelių teikėjus savo OpenCode serveryje, o rašymo lauke ją atidaro /connect.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Pridėkite teikėją iš sąrašo su paieška, žingsnis po žingsnio.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Prisijunkite naršyklėje, išsaugokite API raktą arba naudokite prisijungimą, kuris jau yra jūsų OpenCode serveryje.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Pradėkite nuo /connect, kad prijungę iškart galėtumėte pasirinkti vieną iš naujų modelių. Bet kada perjunkite, pervardykite arba pašalinkite paskyras.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Įveskite /connect rašymo lauke ir pasirinkite teikėją</string>
 </resources>

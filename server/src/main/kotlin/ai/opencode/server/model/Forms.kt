@@ -64,6 +64,9 @@ internal object OpenCodeFormValueSerializer : ElementSerializer<OpenCodeFormValu
     },
 )
 
+/** A form's answers by field key. */
+typealias OpenCodeFormAnswer = Map<String, OpenCodeFormValue>
+
 @Serializable
 data class OpenCodeFormOption(val value: String, val label: String, val description: String? = null) {
     val id: String get() = value
@@ -92,6 +95,9 @@ data class OpenCodeFormField(
     val title: String? = null,
     val description: String? = null,
     val required: Boolean? = null,
+    /** Never asked: its default is the answer (a connect method's form). */
+    val hidden: Boolean? = null,
+    val placeholder: String? = null,
     val `when`: List<OpenCodeFormCondition>? = null,
     val format: String? = null,
     val minLength: Int? = null,

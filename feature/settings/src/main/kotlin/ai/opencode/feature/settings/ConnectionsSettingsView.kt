@@ -1,0 +1,254 @@
+package ai.opencode.feature.settings
+
+import ai.opencode.core.R as CoreR
+import ai.opencode.core.store.StoreOf
+import ai.opencode.core.store.collectState
+import ai.opencode.core.store.scope
+import ai.opencode.core.ui.OpenCodeContentUnavailable
+import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeSearchField
+import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.ProviderIcon
+import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.settings.serverdetails.methodTitle
+import ai.opencode.server.friendlyName
+import ai.opencode.server.model.OpenCodeAccount
+import ai.opencode.server.model.OpenCodeIntegration
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.pullToRefresh
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.widthIn
+
+private typealias ConnectionsStore = StoreOf<ConnectionsFeature.State?, ConnectionsFeature.Action>
+
+@Composable
+private fun rememberConnectionsStore(store: SettingsStore): ConnectionsStore = remember(store) {
+    store.scope(
+        state = { it.connections },
+        action = { action: ConnectionsFeature.Action -> SettingsFeature.Action.Connections(action) },
+    )
+}
+
+/** Settings › Connections: the providers this server has connected, and Add Provider. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ConnectionsSettingsView(store: SettingsStore) {
+    val connections = rememberConnectionsStore(store)
+    val stateOrNull by connections.collectState()
+    LaunchedEffect(connections) { connections.send(ConnectionsFeature.Action.Task) }
+    val send = connections::send
+
+    val refresh = rememberPullToRefreshState()
+    var pulled by remember { mutableStateOf(false) }
+    val isLoading = stateOrNull?.isLoading == true
+    LaunchedEffect(isLoading) { if (!isLoading) pulled = false }
+    val isRefreshing = pulled && isLoading
+
+    val connectedHeader = stringResource(R.string.settings_connections_connected_header)
+    val savedFooter = stringResource(R.string.settings_connections_saved_footer, stateOrNull?.server?.friendlyName.orEmpty())
+
+    Box(
+        Modifier.pullToRefresh(
+            isRefreshing = isRefreshing,
+            state = refresh,
+            enabled = stateOrNull != null,
+            onRefresh = {
+                pulled = true
+                send(ConnectionsFeature.Action.RefreshPulled)
+            },
+        ),
+    ) {
+        SettingsPageScaffold(title = stringResource(R.string.settings_connections_title), store = store) {
+            val state = stateOrNull ?: return@SettingsPageScaffold
+            when {
+                state.integrations != null -> {
+                    settingsSection(key = "connected", header = connectedHeader) {
+                        val connected = state.connectedIntegrations
+                        if (connected.isEmpty()) {
+                            SettingsRowFrame {
+                                androidx.compose.material3.Text(
+                                    stringResource(R.string.settings_connections_none),
+                                    style = SettingsText.title,
+                                    color = OpenCodeTheme.colors.secondaryText,
+                                )
+                            }
+                        }
+                        connected.forEachIndexed { index, integration ->
+                            if (index > 0) SettingsDivider(inset = true)
+                            ConnectedProviderRow(integration) { send(ConnectionsFeature.Action.ProviderTapped(integration.id)) }
+                        }
+                    }
+                    settingsSection(key = "add", footer = footerText(savedFooter)) {
+                        SettingsButtonRow(
+                            stringResource(R.string.settings_connections_add_provider),
+                            onClick = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.AddProvider)) },
+                            symbol = SFSymbol.Plus,
+                        )
+                    }
+                }
+                state.error != null -> item(key = "error") {
+                    OpenCodeContentUnavailable(
+                        symbol = SFSymbol.ExclamationmarkTriangle,
+                        title = stringResource(R.string.settings_connections_load_failed_title),
+                        modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
+                        description = state.error,
+                        action = stringResource(CoreR.string.common_try_again),
+                        onAction = { send(ConnectionsFeature.Action.RefreshPulled) },
+                    )
+                }
+                else -> item(key = "loading") { LoadingRow() }
+            }
+        }
+        PullToRefreshDefaults.Indicator(
+            state = refresh,
+            isRefreshing = isRefreshing,
+            modifier = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.statusBars).padding(top = 64.dp),
+        )
+    }
+    stateOrNull?.let { ConnectProviderSheet(it, send) }
+}
+
+/** Settings › Connections › Add Provider: every provider the server can connect, with search. */
+@Composable
+fun AddProviderSettingsView(store: SettingsStore) {
+    val connections = rememberConnectionsStore(store)
+    val stateOrNull by connections.collectState()
+    LaunchedEffect(connections) { connections.send(ConnectionsFeature.Action.Task) }
+    val send = connections::send
+    var query by rememberSaveable { mutableStateOf("") }
+
+    val connectedHeader = stringResource(R.string.settings_connections_connected_header)
+    val popularHeader = stringResource(R.string.settings_connections_popular_header)
+    val allHeader = stringResource(R.string.settings_connections_all_header)
+
+    SettingsPageScaffold(title = stringResource(R.string.settings_connections_add_provider), store = store) {
+        val state = stateOrNull ?: return@SettingsPageScaffold
+        val integrations = state.integrations
+        if (integrations == null) {
+            item(key = "loading") { LoadingRow() }
+            return@SettingsPageScaffold
+        }
+        if (integrations.isEmpty()) {
+            item(key = "empty") {
+                OpenCodeContentUnavailable(SFSymbol.KeyFill, stringResource(R.string.settings_connections_no_providers), Modifier.fillMaxWidth().padding(top = 48.dp))
+            }
+            return@SettingsPageScaffold
+        }
+        item(key = "search") {
+            OpenCodeSearchField(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = stringResource(R.string.settings_connections_search_placeholder),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+        val pick: (OpenCodeIntegration) -> Unit = { send(ConnectionsFeature.Action.ProviderTapped(it.id)) }
+        if (query.isBlank()) {
+            val connected = state.connectedIntegrations
+            if (connected.isNotEmpty()) {
+                settingsSection(key = "connected", header = connectedHeader) { ProviderRows(connected, pick) }
+            }
+            val popular = state.popularIntegrations
+            if (popular.isNotEmpty()) {
+                settingsSection(key = "popular", header = popularHeader) { ProviderRows(popular, pick) }
+            }
+            val others = state.otherIntegrations
+            if (others.isNotEmpty()) {
+                settingsSection(key = "all", header = allHeader) { ProviderRows(others, pick) }
+            }
+            return@SettingsPageScaffold
+        }
+        val results = state.searchResults(query)
+        if (results.isEmpty()) {
+            item(key = "no-results") {
+                OpenCodeContentUnavailable(SFSymbol.Magnifyingglass, stringResource(R.string.settings_connections_no_results), Modifier.fillMaxWidth().padding(top = 48.dp))
+            }
+        } else {
+            settingsSection(key = "results") { ProviderRows(results, pick) }
+        }
+    }
+    stateOrNull?.let { ConnectProviderSheet(it, send) }
+}
+
+@Composable
+private fun LoadingRow() {
+    Box(Modifier.fillMaxWidth().heightIn(min = 240.dp), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator()
+    }
+}
+
+/** A provider's mark, drawn bare and tinted like text, as the desktop app does. */
+@Composable
+internal fun ProviderMark(integration: OpenCodeIntegration) {
+    ProviderIcon(integration.id, Modifier.size(24.dp), tint = OpenCodeTheme.colors.text)
+}
+
+/** The name an account goes by: its label, else "Default". */
+@Composable
+internal fun accountName(account: OpenCodeAccount): String = account.label.ifEmpty { stringResource(R.string.settings_connections_account_default) }
+
+@Composable
+private fun ConnectedProviderRow(integration: OpenCodeIntegration, onClick: () -> Unit) {
+    val accounts = integration.accounts
+    val active = accounts.firstOrNull() ?: return
+    val details = mutableListOf<String>()
+    if (active.label.isNotEmpty() && !active.label.equals(integration.name, ignoreCase = true)) details += active.label
+    if (accounts.size > 1) details += pluralStringResource(R.plurals.settings_connections_count, accounts.size, accounts.size)
+    SettingsRowFrame(onClick = onClick) {
+        ProviderMark(integration)
+        SettingsRowText(integration.name, details.joinToString(" · ").ifEmpty { null }, Modifier.weight(1f))
+        SettingsBadge(active.methodTitle)
+        OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
+    }
+}
+
+@Composable
+private fun ProviderRows(integrations: List<OpenCodeIntegration>, pick: (OpenCodeIntegration) -> Unit) {
+    integrations.forEachIndexed { index, integration ->
+        if (index > 0) SettingsDivider(inset = true)
+        SettingsRowFrame(onClick = { pick(integration) }) {
+            ProviderMark(integration)
+            SettingsRowText(integration.name, null, Modifier.weight(1f))
+            val active = integration.accounts.firstOrNull()
+            when {
+                active != null -> {
+                    if (active.label.isNotEmpty() && !active.label.equals(integration.name, ignoreCase = true)) {
+                        SettingsBadge(active.label, Modifier.widthIn(max = 120.dp))
+                    }
+                    OpenCodeIcon(
+                        SFSymbol.CheckmarkCircleFill,
+                        contentDescription = stringResource(R.string.settings_connections_status_connected),
+                        size = 20.dp,
+                        tint = SettingsTint.Green.color(),
+                    )
+                }
+                else -> {
+                    if (integration.id == "opencode") SettingsBadge(stringResource(R.string.settings_connections_recommended))
+                    OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
+                }
+            }
+        }
+    }
+}

@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">Зер-агент</string>
     <string name="composer_autocomplete_command">Фармон</string>
     <string name="composer_autocomplete_btw">Саволи алоҳида диҳед</string>
+    <string name="composer_autocomplete_connect">Таъминкунандаро пайваст кунед</string>
     <string name="composer_autocomplete_no_matches">Барои «%1$s» мувофиқат нест</string>
     <string name="composer_autocomplete_skill_description">Маҳорат, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Зер-агент, %1$s</string>

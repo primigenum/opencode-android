@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Novi zasloni za seznanjanje</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Nastavitev novega telefona se zdaj začne z zaslonom »Seznani z računalnikom«: sledite korakom za namizno aplikacijo ali CLI, nato skenirajte kodo, prilepite povezavo ali ročno dodajte strežnik – nad poljem, ki se odziva na vaš prst.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Poveži ponudnike</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">V razdelku Nastavitve › Povezave lahko z naprave (%1$s) povežete ponudnike modelov na svojem strežniku OpenCode, odprete pa ga z ukazom /connect v urejevalniku sporočil.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Dodajte ponudnika s seznama z iskanjem, korak za korakom.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Prijavite se v brskalniku, shranite ključ API ali uporabite prijavo, ki je že na vašem strežniku OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Začnite z ukazom /connect in takoj po povezavi izberite enega od novih modelov. Račune lahko kadar koli zamenjate, preimenujete ali odstranite.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Vnesite /connect v urejevalnik sporočil in izberite ponudnika</string>
 </resources>

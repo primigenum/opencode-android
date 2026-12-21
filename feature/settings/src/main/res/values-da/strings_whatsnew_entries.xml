@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nye parringsskærme</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Opsætning af en ny telefon starter nu med Par med din computer: trin til desktop-appen eller CLI\'en, og derefter kan du scanne koden, indsætte linket eller tilføje serveren manuelt, over et felt, der reagerer på din finger.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Forbind udbydere</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Under Indstillinger › Forbindelser kan du forbinde modeludbydere på din OpenCode-server fra din %1$s, og /connect i skrivefeltet åbner siden.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Tilføj en udbyder fra en søgbar liste, ét trin ad gangen.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Log ind i din browser, gem en API-nøgle eller brug et login, der allerede er på din OpenCode-server.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Start fra /connect for at vælge en af de nye modeller, lige efter du har oprettet forbindelse. Skift, omdøb eller fjern konti når som helst.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Skriv /connect i skrivefeltet og vælg en udbyder</string>
 </resources>

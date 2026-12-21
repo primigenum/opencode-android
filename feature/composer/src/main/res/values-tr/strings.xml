@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">Alt temsilci</string>
     <string name="composer_autocomplete_command">Komut</string>
     <string name="composer_autocomplete_btw">Yan soru sor</string>
+    <string name="composer_autocomplete_connect">Sağlayıcı bağla</string>
     <string name="composer_autocomplete_no_matches">“%1$s” için eşleşme yok</string>
     <string name="composer_autocomplete_skill_description">Beceri, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alt temsilci, %1$s</string>

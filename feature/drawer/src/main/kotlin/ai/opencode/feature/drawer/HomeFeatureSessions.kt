@@ -17,6 +17,7 @@ import ai.opencode.feature.session.modelApplied
 import ai.opencode.feature.session.reconcileInvariants
 import ai.opencode.feature.session.restoreSessionData
 import ai.opencode.feature.session.syncVoiceTarget
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.share.ShareInboxClient
 import ai.opencode.feature.voice.ReplyWatch
 import ai.opencode.feature.voice.VoiceFeature
@@ -292,6 +293,8 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
         if (session == null) Reduced(state)
         else Reduced(state.copy(pendingDeletion = session, deletionError = null), Effect.send(Action.DeleteSessionConfirmed))
     }
+    SessionFeature.Delegate.OpenConnections ->
+        Reduced(if (state.settings != null) state else state.presentingSettings(SettingsFeature.State.connections(state.server)))
     SessionFeature.Delegate.ReportProblem -> {
         val context = state.problemReportContext
         Reduced(state, Effect.send(Action.Traces(TraceUploadsFeature.Action.ReportProblemTapped(context, state.problemReportDestination(context)))))

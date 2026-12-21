@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Uued sidumisekraanid</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Uue telefoni seadistamine algab nüüd ekraaniga „Seo oma arvutiga“: sammud töölauarakenduse või CLI jaoks, seejärel skaneeri kood, kleebi link või lisa server käsitsi, taustaks sinu sõrmele reageeriv väli.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Ühenda pakkujaid</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Jaotises Seaded › Ühendused saad oma OpenCode\'i serveris mudelipakkujaid ühendada otse seadmest (%1$s) ning sõnumiredaktoris avab selle /connect.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Lisa pakkuja otsitavast nimekirjast samm-sammult.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Logi brauseris sisse, salvesta API klahv või kasuta sisselogimist, mis on juba sinu OpenCode\'i serveris.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Alusta käsuga /connect, et valida kohe pärast ühendamist üks uutest mudelitest. Kontosid saad igal ajal vahetada, ümber nimetada või eemaldada.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Kirjuta sõnumiredaktorisse /connect ja vali pakkuja</string>
 </resources>

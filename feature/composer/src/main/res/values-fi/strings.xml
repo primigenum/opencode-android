@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">Aliagentti</string>
     <string name="composer_autocomplete_command">Komento</string>
     <string name="composer_autocomplete_btw">Esitä sivukysymys</string>
+    <string name="composer_autocomplete_connect">Yhdistä palveluntarjoaja</string>
     <string name="composer_autocomplete_no_matches">Ei osumia haulle ”%1$s”</string>
     <string name="composer_autocomplete_skill_description">Taito, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Aliagentti, %1$s</string>

@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">หน้าจอจับคู่แบบใหม่</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">ตอนนี้การตั้งค่ามือถือเครื่องใหม่จะเริ่มที่ “จับคู่กับคอมพิวเตอร์ของคุณ” มีขั้นตอนสำหรับแอปเดสก์ท็อปหรือ CLI จากนั้นสแกนรหัส วางลิงก์ หรือเพิ่มเซิร์ฟเวอร์เอง บนพื้นหลังที่ตอบสนองตามนิ้วของคุณ</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">เชื่อมต่อผู้ให้บริการ</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">การตั้งค่า › การเชื่อมต่อ ให้คุณเชื่อมต่อผู้ให้บริการโมเดลบนเซิร์ฟเวอร์ OpenCode ได้จาก %1$s ของคุณ และใช้ /connect ในช่องเขียนข้อความเพื่อเปิดหน้านี้ได้</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">เพิ่มผู้ให้บริการจากรายการที่ค้นหาได้ทีละขั้นตอน</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">ลงชื่อเข้าใช้ในเบราว์เซอร์ บันทึกคีย์ API หรือใช้ข้อมูลการลงชื่อเข้าใช้ที่มีอยู่แล้วบนเซิร์ฟเวอร์ OpenCode ของคุณ</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">เริ่มจาก /connect เพื่อเลือกโมเดลใหม่ได้ทันทีหลังเชื่อมต่อ สลับบัญชี เปลี่ยนชื่อ หรือเอาออกได้ทุกเมื่อ</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">พิมพ์ /connect ในช่องเขียนข้อความแล้วเลือกผู้ให้บริการ</string>
 </resources>

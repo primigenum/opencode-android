@@ -161,6 +161,7 @@
     <string name="composer_autocomplete_subagent">အေးဂျင့်ခွဲ</string>
     <string name="composer_autocomplete_command">အမိန့်</string>
     <string name="composer_autocomplete_btw">သီးခြားမေးခွန်း မေးပါ</string>
+    <string name="composer_autocomplete_connect">ဝန်ဆောင်မှုပေးသူ ချိတ်ဆက်ပါ</string>
     <string name="composer_autocomplete_no_matches">“%1$s” နှင့် တိုက်ဆိုင်မှု မရှိပါ။</string>
     <string name="composer_autocomplete_skill_description">ကျွမ်းကျင်မှု၊ %1$s</string>
     <string name="composer_autocomplete_subagent_description">အေးဂျင့်ခွဲ၊ %1$s</string>

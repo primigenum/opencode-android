@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nuove schermate di associazione</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurare un nuovo telefono ora inizia con Associa al tuo computer: passaggi per l\'app desktop o la CLI, poi scansiona il codice, incolla il link o aggiungi il server a mano, su uno sfondo che risponde al tuo dito.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Connetti provider</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">In Impostazioni › Connessioni puoi connettere i provider di modelli sul tuo server OpenCode dal tuo %1$s, e /connect nel campo di composizione apre questa sezione.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Aggiungi un provider da un elenco con ricerca, un passaggio alla volta.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Accedi dal browser, salva una chiave API o usa un accesso già presente sul tuo server OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Parti da /connect per scegliere uno dei nuovi modelli subito dopo la connessione. Cambia, rinomina o rimuovi gli account in qualsiasi momento.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Scrivi /connect nel campo di composizione e scegli un provider</string>
 </resources>

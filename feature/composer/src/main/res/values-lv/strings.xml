@@ -167,6 +167,7 @@
     <string name="composer_autocomplete_subagent">Apakšaģents</string>
     <string name="composer_autocomplete_command">Komanda</string>
     <string name="composer_autocomplete_btw">Uzdot blakus jautājumu</string>
+    <string name="composer_autocomplete_connect">Pievienot pakalpojumu sniedzēju</string>
     <string name="composer_autocomplete_no_matches">Nav atbilstību vaicājumam “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Prasme, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Apakšaģents, %1$s</string>

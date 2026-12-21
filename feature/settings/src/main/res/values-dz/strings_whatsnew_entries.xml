@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">ཆ་སྒྲིག་གསལ་གཞི་གསརཔ་ཚུ།</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">ད་ལྟོ་འགྲུལ་འཕྲིན་གསརཔ་གཞི་སྒྲིག་འབད་ནི་འདི་ “ཁྱོད་ཀྱི་གློག་རིག་དང་ཆ་སྒྲིག་འབད” ལས་འགོ་བཙུགསཔ་ཨིན། ཌེཀསི་ཊོཔ་གློག་རིམ་ཡང་ན་ CLI གི་དོན་ལུ་གོམ་པ་ཚུ་ཡོདཔ་དང་ དེ་ལས་ཁྱོད་ཀྱི་མཛུབ་མོ་ལུ་ལན་སྟོན་མི་རྒྱབ་གཞི་གུར་ གསང་གྲངས་པར་བཤུས་འབད་ འབྲེལ་མཐུད་སྦྱར་ ཡང་ན་སར་བར་ལག་ཐོག་ལས་ཁ་སྐོང་འབད་ཚུགས།</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">བྱིན་མི་ཚུ་མཐུད།</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">སྒྲིག་སྟངས་ཚུ་ › མཐུད་ལམ་ཚུ་ནང་ ཁྱོད་ཀྱི་ %1$s ལས་ ཁྱོད་ཀྱི་ OpenCode སར་བར་གུ་ དཔེ་ཚད་བྱིན་མི་ཚུ་མཐུད་ཚུགསཔ་མ་ཚད་ འཕྲིན་དོན་འབྲི་ས་ནང་ /connect གིས་འདི་ཁ་ཕྱེཝ་ཨིན།</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">འཚོལ་ཞིབ་འབད་ཚུགས་པའི་ཐོ་ནང་ལས་ རིམ་པ་རེ་རེ་བཞིན་དུ་ བྱིན་མི་ཅིག་ཁ་སྐོང་འབད།</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">ཁྱོད་ཀྱི་བརའུ་ཟར་ནང་ལུ་ནང་བསྐྱོད་འབད་ APIལྡེ་མིག་ཅིག་སྲུང་སྐྱོབས་འབད་ ཡང་ན་ ཁྱོད་ཀྱི་ OpenCode སར་བར་ནང་ཧེ་མ་ལས་ཡོད་པའི་ནང་བསྐྱོད་ཅིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">མཐུད་ཚརཝ་ཅིག་ དཔེ་ཚད་གསརཔ་ཚུ་ལས་གཅིག་གདམ་ཁ་རྐྱབ་ནིའི་དོན་ལུ་ /connect ལས་འགོ་བཙུགས། རྩིས་ཐོ་ཚུ་ ནམ་འབད་རུང་ སོར་ མིང་བསྒྱུར་ ཡང་ན་ རྩ་བསྐྲད་གཏང་ཚུགས།</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">འཕྲིན་དོན་འབྲི་ས་ནང་ /connect བྲིས་ཞིནམ་ལས་ བྱིན་མི་ཅིག་གདམ་ཁ་རྐྱབས།</string>
 </resources>

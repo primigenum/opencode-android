@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Neue Kopplungsansichten</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Beim Einrichten eines neuen Handys siehst du jetzt zuerst „Mit deinem Computer koppeln“: Schritte für die Desktop-App oder die CLI, dann Code scannen, Link einfügen oder Server manuell hinzufügen – über einem Feld, das auf deinen Finger reagiert.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Anbieter verbinden</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Unter Einstellungen › Verbindungen kannst du Modellanbieter auf deinem OpenCode-Server von deinem %1$s aus verbinden, und /connect in der Nachrichteneingabe öffnet diese Ansicht.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Füge einen Anbieter Schritt für Schritt aus einer durchsuchbaren Liste hinzu.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Melde dich im Browser an, speichere einen API-Schlüssel oder verwende eine bestehende Anmeldung auf deinem OpenCode-Server.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Starte mit /connect, um direkt nach dem Verbinden eines der neuen Modelle auszuwählen. Du kannst Konten jederzeit wechseln, umbenennen oder entfernen.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Gib /connect in die Nachrichteneingabe ein und wähle einen Anbieter aus</string>
 </resources>

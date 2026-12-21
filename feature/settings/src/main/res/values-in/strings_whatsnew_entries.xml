@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Layar pemasangan baru</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Menyiapkan ponsel baru sekarang dimulai dengan Pasangkan dengan komputer Anda: langkah untuk aplikasi desktop atau CLI, lalu pindai kode, tempel tautan, atau tambah server secara manual, di atas latar yang merespons sentuhan jari Anda.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Hubungkan penyedia</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Di Pengaturan › Koneksi, Anda bisa menghubungkan penyedia model di server OpenCode dari %1$s Anda, dan /connect di kolom pesan akan membukanya.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Tambahkan penyedia dari daftar yang bisa dicari, langkah demi langkah.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Masuk di peramban Anda, simpan kunci API, atau gunakan login yang sudah ada di server OpenCode Anda.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Mulai dari /connect untuk memilih salah satu model baru langsung setelah terhubung. Pindah akun, ganti nama, atau hapus kapan saja.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Ketik /connect di kolom pesan lalu pilih penyedia</string>
 </resources>

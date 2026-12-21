@@ -167,6 +167,7 @@
     <string name="composer_autocomplete_subagent">Podagent</string>
     <string name="composer_autocomplete_command">Komanda</string>
     <string name="composer_autocomplete_btw">Postavi usputno pitanje</string>
+    <string name="composer_autocomplete_connect">Poveži provajdera</string>
     <string name="composer_autocomplete_no_matches">Nema podudaranja za „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Vještina, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Podagent, %1$s</string>

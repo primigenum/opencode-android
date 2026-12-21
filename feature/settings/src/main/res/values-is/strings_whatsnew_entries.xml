@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">Nýir pörunarskjáir</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">Uppsetning á nýjum síma hefst nú á „Para við tölvuna þína“: skref fyrir tölvuforritið eða CLI, síðan skannar þú kóðann, límir tengilinn eða bætir við netþjóni handvirkt, yfir fleti sem bregst við fingrinum.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">Tengja veitendur</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Undir Stillingar › Tengingar geturðu tengt líkanaveitendur á OpenCode-netþjóninum þínum frá %1$s og /connect í innslættinum opnar síðuna.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">Bættu við þjónustuveitu úr lista með leit, eitt skref í einu.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Skráðu þig inn í vafranum, vistaðu API lykil eða notaðu innskráningu sem er þegar á OpenCode-netþjóninum þínum.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">Byrjaðu á /connect til að velja eitt af nýju líkönunum strax eftir tengingu. Skiptu um reikninga, endurnefndu þá eða fjarlægðu hvenær sem er.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">Sláðu inn /connect í innslættinum og veldu þjónustuveitu</string>
 </resources>

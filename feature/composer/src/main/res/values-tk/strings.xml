@@ -164,6 +164,7 @@
     <string name="composer_autocomplete_subagent">Kiçi agent</string>
     <string name="composer_autocomplete_command">Buýruk</string>
     <string name="composer_autocomplete_btw">Goşmaça sorag beriň</string>
+    <string name="composer_autocomplete_connect">Üpjün ediji birikdiriň</string>
     <string name="composer_autocomplete_no_matches">“%1$s” üçin gabat gelýän zat ýok</string>
     <string name="composer_autocomplete_skill_description">Ussatlyk, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Kiçi agent, %1$s</string>

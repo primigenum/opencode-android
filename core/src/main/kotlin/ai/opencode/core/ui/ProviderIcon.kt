@@ -37,9 +37,9 @@ object ProviderIcon {
     /** The icons in `assets/provider-icons`. */
     val available: Set<String> = setOf(
         "302ai", "abacus", "aihubmix", "alibaba-cn", "alibaba", "amazon-bedrock", "anthropic", "azure-cognitive-services", "azure",
-        "bailing", "baseten", "berget", "cerebras", "chutes", "cloudferro-sherlock", "cloudflare-ai-gateway", "cloudflare-workers-ai",
+        "bailing", "baseten", "berget", "cerebras", "chutes", "claude-agent", "cloudferro-sherlock", "cloudflare-ai-gateway", "cloudflare-workers-ai",
         "cohere", "cortecs", "deepinfra", "deepseek", "digitalocean", "evroc", "fastrouter", "fireworks-ai", "firmware", "friendli",
-        "github-copilot", "github-models", "gitlab", "google-vertex-anthropic", "google-vertex", "google", "groq", "helicone",
+        "github-copilot", "github-models", "gitlab", "google-ai-plan", "google-vertex-anthropic", "google-vertex", "google", "groq", "helicone",
         "huggingface", "iflowcn", "inception", "inference", "io-net", "jiekou", "kilo", "kimi-for-coding", "kuae-cloud-coding-plan",
         "llama", "lmstudio", "lucidquery", "meganova", "minimax-cn-coding-plan", "minimax-cn", "minimax-coding-plan", "minimax",
         "mistral", "moark", "modelscope", "moonshotai-cn", "moonshotai", "morph", "nano-gpt", "nebius", "nova", "novita-ai", "nvidia",

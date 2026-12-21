@@ -913,4 +913,12 @@
     <!-- 2026-12-01-01-resonance-onboarding -->
     <string name="settings_whatsnew_entry_resonance_onboarding_title">新しいペアリング画面</string>
     <string name="settings_whatsnew_entry_resonance_onboarding_summary">新しいスマホのセットアップは「コンピューターとペアリング」から始まります。指の動きに反応する背景の上で、デスクトップアプリやCLIの手順に沿って、コードのスキャン、リンクの貼り付け、または手動でのサーバー追加ができます。</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">プロバイダーを接続</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">「設定 › 接続」では、%1$sからOpenCodeサーバーのモデルプロバイダーを接続できます。入力欄で /connect と入力しても開けます。</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">検索できるリストから、1ステップずつプロバイダーを追加できます。</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">ブラウザーでのサインインやAPIキーの保存に加え、OpenCodeサーバーにある既存のログインも使用できます。</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">/connectから始めると、接続後すぐに新しいモデルを選択できます。アカウントはいつでも切り替え、名前の変更、削除ができます。</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">入力欄で/connectと入力してプロバイダーを選択</string>
 </resources>
