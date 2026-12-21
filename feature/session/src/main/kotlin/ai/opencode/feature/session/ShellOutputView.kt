@@ -296,15 +296,16 @@ private fun EmptyState(title: String, description: String?) {
     OpenCodeContentUnavailable(SFSymbol.Terminal, title, Modifier.fillMaxSize(), description = description)
 }
 
-/** One output line and its absolute byte offset, its stable key: trimming or loading earlier keeps the reader's place. */
-private data class OutputLine(val offset: Long, val text: String)
+/** One output row and its absolute byte offset, its stable key: trimming or loading earlier keeps the reader's place. */
+internal data class OutputLine(val offset: Long, val text: String)
 
 /**
- * The output's lines, kept across polls: output that only grew re-reads from its last line on,
+ * The output's rows, kept across polls: output that only grew re-reads from its last row on,
  * so a long capture isn't split again on every append. Anything else (trimmed, loaded earlier)
- * is read whole.
+ * is read whole. A row is a line, or [rowCharacters] of a longer one (a progress bar, minified
+ * output), so no row takes long to lay out.
  */
-private class OutputLines {
+internal class OutputLines {
     private var text = ""
     private var startCursor = -1
     private var lines: List<OutputLine> = emptyList()
@@ -337,16 +338,30 @@ private class OutputLines {
         var lastStart = from
         while (lineStart <= text.length) {
             val newline = text.indexOf('\n', lineStart)
-            val end = if (newline < 0) text.length else newline
+            var end = if (newline < 0) text.length else newline
+            val isPiece = end - lineStart > rowCharacters
+            if (isPiece) {
+                end = lineStart + rowCharacters
+                if (Character.isHighSurrogate(text[end - 1])) end--
+            }
             val line = text.substring(lineStart, end)
             if (newline < 0 && line.isEmpty() && into.isNotEmpty()) break
             into += OutputLine(offset, line)
             lastStart = lineStart
+            if (isPiece) {
+                offset += ShellOutputFeature.utf8Count(line)
+                lineStart = end
+                continue
+            }
             offset += ShellOutputFeature.utf8Count(line) + 1
             if (newline < 0) break
             lineStart = newline + 1
         }
         return lastStart
+    }
+
+    companion object {
+        const val rowCharacters = 4_096
     }
 }
 
