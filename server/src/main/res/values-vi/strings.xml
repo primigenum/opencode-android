@@ -187,9 +187,17 @@
     <string name="server_model_visibility_only_show">Chỉ hiện mô hình đã chọn</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Tắt</string>
+    <string name="server_model_variant_minimal">Tối thiểu</string>
+    <string name="server_model_variant_low">Thấp</string>
+    <string name="server_model_variant_medium">Trung bình</string>
+    <string name="server_model_variant_high">Cao</string>
     <string name="server_model_variant_extra_high">Rất cao</string>
     <string name="server_model_variant_max">Tối đa</string>
+    <string name="server_model_variant_ultra">Cực cao</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Suy luận</string>
     <string name="server_delivery_steering">Định hướng</string>
     <string name="server_delivery_queued">Đã xếp hàng</string>
 </resources>

@@ -187,9 +187,17 @@
     <string name="server_model_visibility_only_show">ရွေးထားသည်များကိုသာ ပြရန်</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ပိတ်</string>
+    <string name="server_model_variant_minimal">အနည်းဆုံး</string>
+    <string name="server_model_variant_low">နိမ့်</string>
+    <string name="server_model_variant_medium">အလယ်အလတ်</string>
+    <string name="server_model_variant_high">မြင့်</string>
     <string name="server_model_variant_extra_high">အလွန်မြင့်</string>
     <string name="server_model_variant_max">အမြင့်ဆုံး</string>
+    <string name="server_model_variant_ultra">အမြင့်ဆုံး</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">စဉ်းစားမှု</string>
     <string name="server_delivery_steering">လမ်းညွှန်ခြင်း</string>
     <string name="server_delivery_queued">တန်းစီထားသည်။</string>
 </resources>

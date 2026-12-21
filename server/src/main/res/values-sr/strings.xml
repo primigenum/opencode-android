@@ -213,9 +213,17 @@
     <string name="server_model_visibility_only_show">Прикажи само изабране</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Искључено</string>
+    <string name="server_model_variant_minimal">Минимално</string>
+    <string name="server_model_variant_low">Ниско</string>
+    <string name="server_model_variant_medium">Средње</string>
+    <string name="server_model_variant_high">Високо</string>
     <string name="server_model_variant_extra_high">Изузетно високо</string>
     <string name="server_model_variant_max">Максимално</string>
+    <string name="server_model_variant_ultra">Ултра</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Размишљање</string>
     <string name="server_delivery_steering">Усмеравање</string>
     <string name="server_delivery_queued">У реду чекања</string>
 </resources>

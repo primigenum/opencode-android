@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Visa endast valda</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Av</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Låg</string>
+    <string name="server_model_variant_medium">Medel</string>
+    <string name="server_model_variant_high">Hög</string>
     <string name="server_model_variant_extra_high">Extra hög</string>
     <string name="server_model_variant_max">Max</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Tänkande</string>
     <string name="server_delivery_steering">Styrning</string>
     <string name="server_delivery_queued">I kö</string>
 </resources>

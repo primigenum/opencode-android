@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Зөвхөн сонгосныг үзүүлэх</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Унтраалттай</string>
+    <string name="server_model_variant_minimal">Хамгийн бага</string>
+    <string name="server_model_variant_low">Бага</string>
+    <string name="server_model_variant_medium">Дунд</string>
+    <string name="server_model_variant_high">Өндөр</string>
     <string name="server_model_variant_extra_high">Маш өндөр</string>
     <string name="server_model_variant_max">Дээд</string>
+    <string name="server_model_variant_ultra">Хэт өндөр</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Бодолт</string>
     <string name="server_delivery_steering">Чиглүүлж байна</string>
     <string name="server_delivery_queued">Дараалалд орсон</string>
 </resources>

@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">තෝරාගත් ඒවා පමණක් පෙන්වන්න</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">අක්‍රියයි</string>
+    <string name="server_model_variant_minimal">අවම</string>
+    <string name="server_model_variant_low">අඩු</string>
+    <string name="server_model_variant_medium">මධ්‍යම</string>
+    <string name="server_model_variant_high">ඉහළ</string>
     <string name="server_model_variant_extra_high">ඉතා ඉහළ</string>
     <string name="server_model_variant_max">උපරිම</string>
+    <string name="server_model_variant_ultra">අතිශය ඉහළ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">කල්පනා කිරීම</string>
     <string name="server_delivery_steering">මඟ පෙන්වීම</string>
     <string name="server_delivery_queued">පෝලිමේ</string>
 </resources>

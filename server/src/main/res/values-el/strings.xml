@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Εμφάνιση μόνο επιλεγμένων</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Ανενεργό</string>
+    <string name="server_model_variant_minimal">Ελάχιστο</string>
+    <string name="server_model_variant_low">Χαμηλό</string>
+    <string name="server_model_variant_medium">Μεσαίο</string>
+    <string name="server_model_variant_high">Υψηλό</string>
     <string name="server_model_variant_extra_high">Πολύ υψηλό</string>
     <string name="server_model_variant_max">Μέγιστο</string>
+    <string name="server_model_variant_ultra">Υπερυψηλό</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Σκέψη</string>
     <string name="server_delivery_steering">Καθοδήγηση</string>
     <string name="server_delivery_queued">Σε αναμονή</string>
 </resources>

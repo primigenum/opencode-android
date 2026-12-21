@@ -213,9 +213,17 @@
     <string name="server_model_visibility_only_show">Mostrar solo seleccionados</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Desactivado</string>
+    <string name="server_model_variant_minimal">Mínimo</string>
+    <string name="server_model_variant_low">Bajo</string>
+    <string name="server_model_variant_medium">Medio</string>
+    <string name="server_model_variant_high">Alto</string>
     <string name="server_model_variant_extra_high">Muy alto</string>
     <string name="server_model_variant_max">Máximo</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Razonamiento</string>
     <string name="server_delivery_steering">Orientación</string>
     <string name="server_delivery_queued">En cola</string>
 </resources>

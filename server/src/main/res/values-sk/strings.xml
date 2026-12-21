@@ -226,9 +226,17 @@
     <string name="server_model_visibility_only_show">Zobraziť len vybrané</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Vypnuté</string>
+    <string name="server_model_variant_minimal">Minimálna</string>
+    <string name="server_model_variant_low">Nízka</string>
+    <string name="server_model_variant_medium">Stredná</string>
+    <string name="server_model_variant_high">Vysoká</string>
     <string name="server_model_variant_extra_high">Mimoriadne vysoké</string>
     <string name="server_model_variant_max">Maximum</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Premýšľanie</string>
     <string name="server_delivery_steering">Usmerňovanie</string>
     <string name="server_delivery_queued">Zaradené do fronty</string>
 </resources>

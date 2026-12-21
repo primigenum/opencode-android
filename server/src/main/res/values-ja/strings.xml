@@ -187,9 +187,17 @@
     <string name="server_model_visibility_only_show">選択したモデルのみ表示</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">オフ</string>
+    <string name="server_model_variant_minimal">最小</string>
+    <string name="server_model_variant_low">低</string>
+    <string name="server_model_variant_medium">中</string>
+    <string name="server_model_variant_high">高</string>
     <string name="server_model_variant_extra_high">非常に高い</string>
     <string name="server_model_variant_max">最大</string>
+    <string name="server_model_variant_ultra">ウルトラ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">思考オン</string>
     <string name="server_delivery_steering">方向修正</string>
     <string name="server_delivery_queued">待機中</string>
 </resources>

@@ -187,9 +187,17 @@
     <string name="server_model_visibility_only_show">སེལ་འཐུ་འབད་མི་ཚུ་རྐྱངམ་ཅིག་སྟོན།</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ཨོཕ།</string>
+    <string name="server_model_variant_minimal">དམའ་ཤོས།</string>
+    <string name="server_model_variant_low">དམའ་བ།</string>
+    <string name="server_model_variant_medium">བར་མ།</string>
+    <string name="server_model_variant_high">མཐོ་བ།</string>
     <string name="server_model_variant_extra_high">ཧ་ཅང་མཐོ་བ།</string>
     <string name="server_model_variant_max">མཐོ་ཤོས།</string>
+    <string name="server_model_variant_ultra">མཐོ་ཤོས།</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">བསམ་ཤེས།</string>
     <string name="server_delivery_steering">ཁ་ཕྱོགས་སྟོན་དོ།</string>
     <string name="server_delivery_queued">གྱལ་བསྒྲིགས།</string>
 </resources>

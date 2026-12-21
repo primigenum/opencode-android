@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Vís bert valdu</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Sløkt</string>
+    <string name="server_model_variant_minimal">Minimalt</string>
+    <string name="server_model_variant_low">Lágt</string>
+    <string name="server_model_variant_medium">Miðal</string>
+    <string name="server_model_variant_high">Høgt</string>
     <string name="server_model_variant_extra_high">Eyka høgt</string>
     <string name="server_model_variant_max">Mest</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Hugsan</string>
     <string name="server_delivery_steering">Stýring</string>
     <string name="server_delivery_queued">Bíðirøð</string>
 </resources>

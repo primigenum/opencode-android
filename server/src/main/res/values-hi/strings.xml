@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">केवल चुने हुए दिखाएँ</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">बंद</string>
+    <string name="server_model_variant_minimal">न्यूनतम</string>
+    <string name="server_model_variant_low">कम</string>
+    <string name="server_model_variant_medium">मध्यम</string>
+    <string name="server_model_variant_high">उच्च</string>
     <string name="server_model_variant_extra_high">बहुत उच्च</string>
     <string name="server_model_variant_max">अधिकतम</string>
+    <string name="server_model_variant_ultra">अल्ट्रा</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">सोचना चालू</string>
     <string name="server_delivery_steering">दिशा देना</string>
     <string name="server_delivery_queued">कतारबद्ध</string>
 </resources>

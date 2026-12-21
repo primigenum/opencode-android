@@ -226,9 +226,17 @@
     <string name="server_model_visibility_only_show">Показувати лише вибрані</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Вимкнено</string>
+    <string name="server_model_variant_minimal">Мінімальний</string>
+    <string name="server_model_variant_low">Низький</string>
+    <string name="server_model_variant_medium">Середній</string>
+    <string name="server_model_variant_high">Високий</string>
     <string name="server_model_variant_extra_high">Дуже високий</string>
     <string name="server_model_variant_max">Максимальний</string>
+    <string name="server_model_variant_ultra">Ультра</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Міркування</string>
     <string name="server_delivery_steering">Спрямування</string>
     <string name="server_delivery_queued">У черзі</string>
 </resources>

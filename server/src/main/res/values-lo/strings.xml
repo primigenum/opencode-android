@@ -187,9 +187,17 @@
     <string name="server_model_visibility_only_show">ສະແດງສະເພາະທີ່ເລືອກ</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ປິດ</string>
+    <string name="server_model_variant_minimal">ຕ່ຳສຸດ</string>
+    <string name="server_model_variant_low">ຕ່ຳ</string>
+    <string name="server_model_variant_medium">ປານກາງ</string>
+    <string name="server_model_variant_high">ສູງ</string>
     <string name="server_model_variant_extra_high">ສູງພິເສດ</string>
     <string name="server_model_variant_max">ສູງສຸດ</string>
+    <string name="server_model_variant_ultra">ສູງສຸດ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">ຄິດ</string>
     <string name="server_delivery_steering">ປັບທິດທາງ</string>
     <string name="server_delivery_queued">ຄິວ</string>
 </resources>

@@ -213,9 +213,17 @@
     <string name="server_model_visibility_only_show">Arată doar modelele selectate</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Dezactivat</string>
+    <string name="server_model_variant_minimal">Minim</string>
+    <string name="server_model_variant_low">Scăzut</string>
+    <string name="server_model_variant_medium">Mediu</string>
+    <string name="server_model_variant_high">Ridicat</string>
     <string name="server_model_variant_extra_high">Foarte ridicat</string>
     <string name="server_model_variant_max">Maxim</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Gândire</string>
     <string name="server_delivery_steering">Ghidare</string>
     <string name="server_delivery_queued">În așteptare</string>
 </resources>

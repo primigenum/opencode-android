@@ -226,9 +226,17 @@
     <string name="server_model_visibility_only_show">Показать только выбранные</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Выключено</string>
+    <string name="server_model_variant_minimal">Минимальный</string>
+    <string name="server_model_variant_low">Низкий</string>
+    <string name="server_model_variant_medium">Средний</string>
+    <string name="server_model_variant_high">Высокий</string>
     <string name="server_model_variant_extra_high">Очень высокий</string>
     <string name="server_model_variant_max">Максимальный</string>
+    <string name="server_model_variant_ultra">Ультра</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Размышление</string>
     <string name="server_delivery_steering">Корректировка</string>
     <string name="server_delivery_queued">В очереди</string>
 </resources>

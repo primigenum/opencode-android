@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">მხოლოდ არჩეულების ჩვენება</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">გამორთული</string>
+    <string name="server_model_variant_minimal">მინიმალური</string>
+    <string name="server_model_variant_low">დაბალი</string>
+    <string name="server_model_variant_medium">საშუალო</string>
+    <string name="server_model_variant_high">მაღალი</string>
     <string name="server_model_variant_extra_high">ძალიან მაღალი</string>
     <string name="server_model_variant_max">მაქსიმალური</string>
+    <string name="server_model_variant_ultra">ულტრა</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">ფიქრი</string>
     <string name="server_delivery_steering">მიმართულების მიცემა</string>
     <string name="server_delivery_queued">რიგში</string>
 </resources>

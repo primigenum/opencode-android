@@ -226,9 +226,17 @@
     <string name="server_model_visibility_only_show">Rodyti tik pasirinktus</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Išjungta</string>
+    <string name="server_model_variant_minimal">Minimalus</string>
+    <string name="server_model_variant_low">Žemas</string>
+    <string name="server_model_variant_medium">Vidutinis</string>
+    <string name="server_model_variant_high">Aukštas</string>
     <string name="server_model_variant_extra_high">Ypač aukštas</string>
     <string name="server_model_variant_max">Maksimalus</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Mąstymas</string>
     <string name="server_delivery_steering">Nukreipimas</string>
     <string name="server_delivery_queued">Eilėje</string>
 </resources>

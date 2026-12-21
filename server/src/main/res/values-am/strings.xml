@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">የተመረጡትን ብቻ አሳይ</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ጠፍቷል</string>
+    <string name="server_model_variant_minimal">አነስተኛ</string>
+    <string name="server_model_variant_low">ዝቅተኛ</string>
+    <string name="server_model_variant_medium">መካከለኛ</string>
+    <string name="server_model_variant_high">ከፍተኛ</string>
     <string name="server_model_variant_extra_high">እጅግ ከፍተኛ</string>
     <string name="server_model_variant_max">ከፍተኛው</string>
+    <string name="server_model_variant_ultra">እጅግ ከፍተኛ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">ማሰብ</string>
     <string name="server_delivery_steering">አቅጣጫ መስጠት</string>
     <string name="server_delivery_queued">ወረፋ ላይ</string>
 </resources>

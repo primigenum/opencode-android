@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Näita ainult valitud</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Väljas</string>
+    <string name="server_model_variant_minimal">Minimaalne</string>
+    <string name="server_model_variant_low">Madal</string>
+    <string name="server_model_variant_medium">Keskmine</string>
+    <string name="server_model_variant_high">Kõrge</string>
     <string name="server_model_variant_extra_high">Eriti kõrge</string>
     <string name="server_model_variant_max">Maksimaalne</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Mõtlemine</string>
     <string name="server_delivery_steering">Suunamine</string>
     <string name="server_delivery_queued">Järjekorras</string>
 </resources>

@@ -183,8 +183,14 @@ object ModelVariant {
 
     fun label(id: String): String = when (id) {
         "none" -> localized(R.string.server_model_variant_off)
+        "minimal" -> localized(R.string.server_model_variant_minimal)
+        "low" -> localized(R.string.server_model_variant_low)
+        "medium" -> localized(R.string.server_model_variant_medium)
+        "high" -> localized(R.string.server_model_variant_high)
         "xhigh" -> localized(R.string.server_model_variant_extra_high)
         "max" -> localized(R.string.server_model_variant_max)
+        "ultra" -> localized(R.string.server_model_variant_ultra)
+        "thinking" -> localized(R.string.server_model_variant_thinking)
         else -> id.take(1).uppercase() + id.drop(1)
     }
 

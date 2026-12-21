@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Csak a kijelöltek megjelenítése</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Kikapcsolva</string>
+    <string name="server_model_variant_minimal">Minimális</string>
+    <string name="server_model_variant_low">Alacsony</string>
+    <string name="server_model_variant_medium">Közepes</string>
+    <string name="server_model_variant_high">Magas</string>
     <string name="server_model_variant_extra_high">Nagyon magas</string>
     <string name="server_model_variant_max">Max</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Gondolkodás</string>
     <string name="server_delivery_steering">Irányítás</string>
     <string name="server_delivery_queued">Sorban</string>
 </resources>

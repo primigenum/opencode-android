@@ -187,9 +187,17 @@
     <string name="server_model_visibility_only_show">แสดงเฉพาะที่เลือก</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">ปิด</string>
+    <string name="server_model_variant_minimal">ต่ำสุด</string>
+    <string name="server_model_variant_low">ต่ำ</string>
+    <string name="server_model_variant_medium">ปานกลาง</string>
+    <string name="server_model_variant_high">สูง</string>
     <string name="server_model_variant_extra_high">สูงเป็นพิเศษ</string>
     <string name="server_model_variant_max">สูงสุด</string>
+    <string name="server_model_variant_ultra">สูงสุด</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">เปิดการคิด</string>
     <string name="server_delivery_steering">ปรับทิศทาง</string>
     <string name="server_delivery_queued">อยู่ในคิว</string>
 </resources>

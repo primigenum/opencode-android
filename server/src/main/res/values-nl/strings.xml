@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Alleen selectie tonen</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Uit</string>
+    <string name="server_model_variant_minimal">Minimaal</string>
+    <string name="server_model_variant_low">Laag</string>
+    <string name="server_model_variant_medium">Gemiddeld</string>
+    <string name="server_model_variant_high">Hoog</string>
     <string name="server_model_variant_extra_high">Extra hoog</string>
     <string name="server_model_variant_max">Maximaal</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Denken</string>
     <string name="server_delivery_steering">Bijsturen</string>
     <string name="server_delivery_queued">In de wachtrij</string>
 </resources>

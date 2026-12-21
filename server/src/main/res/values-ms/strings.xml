@@ -187,9 +187,17 @@
     <string name="server_model_visibility_only_show">Tunjukkan yang dipilih sahaja</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Dimatikan</string>
+    <string name="server_model_variant_minimal">Minimum</string>
+    <string name="server_model_variant_low">Rendah</string>
+    <string name="server_model_variant_medium">Sederhana</string>
+    <string name="server_model_variant_high">Tinggi</string>
     <string name="server_model_variant_extra_high">Sangat tinggi</string>
     <string name="server_model_variant_max">Maksimum</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Berfikir</string>
     <string name="server_delivery_steering">Mengarah</string>
     <string name="server_delivery_queued">Dalam giliran</string>
 </resources>

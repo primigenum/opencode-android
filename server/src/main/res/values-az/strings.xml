@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Yalnız seçilənləri göstər</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Söndürülüb</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Aşağı</string>
+    <string name="server_model_variant_medium">Orta</string>
+    <string name="server_model_variant_high">Yüksək</string>
     <string name="server_model_variant_extra_high">Çox yüksək</string>
     <string name="server_model_variant_max">Maksimum</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Düşünmə</string>
     <string name="server_delivery_steering">İstiqamətləndirmə</string>
     <string name="server_delivery_queued">Növbədədir</string>
 </resources>

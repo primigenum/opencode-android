@@ -200,9 +200,17 @@
     <string name="server_model_visibility_only_show">Ցույց տալ միայն ընտրվածները</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Անջատված</string>
+    <string name="server_model_variant_minimal">Նվազագույն</string>
+    <string name="server_model_variant_low">Ցածր</string>
+    <string name="server_model_variant_medium">Միջին</string>
+    <string name="server_model_variant_high">Բարձր</string>
     <string name="server_model_variant_extra_high">Շատ բարձր</string>
     <string name="server_model_variant_max">Առավելագույն</string>
+    <string name="server_model_variant_ultra">Գերբարձր</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Մտածում</string>
     <string name="server_delivery_steering">Ուղղորդում</string>
     <string name="server_delivery_queued">Հերթում</string>
 </resources>
