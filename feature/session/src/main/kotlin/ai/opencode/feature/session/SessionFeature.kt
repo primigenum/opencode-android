@@ -7,6 +7,7 @@ import ai.opencode.feature.composer.UndeliveredPrompts
 import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.DraftState
+import ai.opencode.feature.composer.TextSpan
 import ai.opencode.core.dependencies.BackgroundTaskClient
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
@@ -213,6 +214,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** The Working line's run, for its orb and finale; purely visual. */
         val workingRun: WorkingRun = WorkingRun(),
         val dictation: DictationFeature.State = DictationFeature.State(),
+        /** Voice correction's captured selection, last dictated span and one-level undo. */
+        val voiceCorrection: VoiceCorrection = VoiceCorrection(),
         /** The scene is active. */
         val isSceneActive: Boolean = true,
         /** Home swapped this detail in place under a live call or recording. */
@@ -594,6 +597,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object CommandReturnTapped : Action
         data class NonSendNewlineInserted(val text: String) : Action
         data class Dictation(val action: DictationFeature.Action) : Action
+        /** Enters voice correction with the composer field's current selection, if any. */
+        data class VoiceCorrectionTapped(val selection: TextSpan? = null) : Action
+        /** Restores the composer before the last applied voice correction. */
+        data object VoiceCorrectionUndoTapped : Action
         /** The scene became active, or stopped being active. */
         data class SceneActiveChanged(val isActive: Boolean) : Action
         /** The scene went to the background (not merely inactive). */
@@ -842,6 +849,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class Delegate(val delegate: SessionFeature.Delegate) : Action
 
         companion object {
+            fun voiceCorrectionTapped(selection: TextSpan? = null): Action = VoiceCorrectionTapped(selection)
+            val voiceCorrectionUndoTapped: Action get() = VoiceCorrectionUndoTapped
+
             val micTapped: Action get() = Dictation(DictationFeature.Action.MicTapped)
             val micPressBegan: Action get() = Dictation(DictationFeature.Action.MicPressBegan)
             fun micPressArmed(arm: DictationFeature.Hold.Arm?): Action = Dictation(DictationFeature.Action.MicPressArmed(arm))

@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Fayllar</string>
     <string name="composer_attachment_menu_location">Yer</string>
     <string name="composer_attachment_menu_paste">Yapışdır</string>
+    <string name="composer_attachment_menu_correct_by_voice">Səslə düzəlt</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Yeni sessiya</string>
     <string name="composer_autocomplete_skill">Bacarıq</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Diktə serveri cavab verməkdə çox gecikdi.</string>
     <string name="composer_dictation_capture_failed">Diktə üçün səs yazmaq mümkün olmadı.</string>
     <string name="composer_dictation_no_speech">Nitq aşkar edilmədi</string>
+    <string name="composer_dictation_correction_applied">Düzəliş tətbiq edildi</string>
+    <string name="composer_dictation_correction_undone">Düzəliş geri alındı</string>
+    <string name="composer_dictation_correction_ambiguous">Nəyin dəyişdiriləcəyi anlaşılmadı. Heç nə dəyişmədi.</string>
+    <string name="composer_dictation_correction_no_target">Əvvəlcə mətn seçin və ya nəsə diktə edin.</string>
+    <string name="composer_dictation_correction_empty">Düzəliş eşidilmədi. Heç nə dəyişmədi.</string>
+    <string name="composer_dictation_correction_no_undo">Geri alınacaq heç nə yoxdur.</string>
+    <string name="composer_dictation_correction_unchanged">Dəyişdiriləcək heç nə yoxdur.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yüklənir, %1$s</string>

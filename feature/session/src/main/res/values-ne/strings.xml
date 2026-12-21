@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">चलिरहेको</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">मुख्य सत्र</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">चलिरहेका उप-एजेन्टहरू, स्क्रिप्टहरू र शेलहरू देखाउनुहोस्</string>
     <string name="session_background_work_collapsed_description">संक्षिप्त</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d लामबद्ध सन्देशहरू</item>
     </plurals>
     <string name="session_dictation_preparing">बोलेर लेख्ने तयारी गर्दै…</string>
+    <string name="session_voice_correction_preparing">आवाज सुधारको तयारी गर्दै…</string>
+    <string name="session_voice_correction_listening">आफ्नो सुधार बोल्नुहोस्</string>
+    <string name="session_voice_correction_applying">सुधार लागू गर्दै…</string>
+    <string name="session_voice_correction_stop_description">रोकेर सुधार लागू गर्नुहोस्</string>
+    <string name="session_voice_correction_cancel_description">सुधार रद्द गर्नुहोस्</string>
+    <string name="session_voice_correction_undo">पूर्ववत गर्नुहोस्</string>
     <string name="session_message_placeholder">सन्देश</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">मुख्य सत्रमा फर्कनुहोस्</string>
-    <string name="session_subagent_main_session">मुख्य सत्र</string>
     <string name="session_header_open_from_catch_up_label">सत्र खोल्नुहोस् र छुटेका अपडेटहरूबाट बाहिरिनुहोस्</string>
     <string name="session_header_show_details_label">सत्रको विवरण देखाउनुहोस्</string>
     <string name="session_header_idle_description">निष्क्रिय</string>

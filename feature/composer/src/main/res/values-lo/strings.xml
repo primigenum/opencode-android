@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ໄຟລ໌</string>
     <string name="composer_attachment_menu_location">ສະຖານທີ່</string>
     <string name="composer_attachment_menu_paste">ວາງ</string>
+    <string name="composer_attachment_menu_correct_by_voice">ແກ້ໄຂດ້ວຍສຽງ</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">ເຊດຊັນໃໝ່</string>
     <string name="composer_autocomplete_skill">ທັກສະ</string>
@@ -189,6 +190,13 @@
     <string name="composer_dictation_timeout">ເຊີບເວີການປ້ອນດ້ວຍສຽງຕອບກັບຊ້າເກີນໄປ.</string>
     <string name="composer_dictation_capture_failed">ບັນທຶກສຽງສຳລັບການປ້ອນດ້ວຍສຽງບໍ່ໄດ້</string>
     <string name="composer_dictation_no_speech">ບໍ່ພົບສຽງເວົ້າ</string>
+    <string name="composer_dictation_correction_applied">ນຳໃຊ້ການແກ້ໄຂແລ້ວ</string>
+    <string name="composer_dictation_correction_undone">ຍົກເລີກການແກ້ໄຂແລ້ວ</string>
+    <string name="composer_dictation_correction_ambiguous">ບອກບໍ່ໄດ້ວ່າຕ້ອງແກ້ຫຍັງ. ບໍ່ມີການປ່ຽນແປງ.</string>
+    <string name="composer_dictation_correction_no_target">ເລືອກຂໍ້ຄວາມ ຫຼື ເວົ້າຫຍັງກ່ອນ.</string>
+    <string name="composer_dictation_correction_empty">ບໍ່ໄດ້ຍິນຄຳແກ້ໄຂ. ບໍ່ມີການປ່ຽນແປງ.</string>
+    <string name="composer_dictation_correction_no_undo">ບໍ່ມີຫຍັງໃຫ້ຍົກເລີກ.</string>
+    <string name="composer_dictation_correction_unchanged">ບໍ່ມີຫຍັງໃຫ້ປ່ຽນ.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">ກຳລັງອັບໂຫຼດ, %1$s</string>

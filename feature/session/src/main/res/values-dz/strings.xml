@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">གཡོག་བཀོལ་དོ།</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">ལཱ་ཡུན་ངོ་མ།</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">གཡོག་བཀོལ་མི་ཡན་ལག་ལས་ཚབ་ཚུ་དང་ ཡིག་ཚུགས་ཚུ་ ཤལ་ཚུ་སྟོན།</string>
     <string name="session_background_work_collapsed_description">བརྡིབས་ཡོདཔ།</string>
@@ -136,10 +137,15 @@
         <item quantity="other">འཕྲིན་དོན་ %1$d གྱལ་བསྒྲིགས།</item>
     </plurals>
     <string name="session_dictation_preparing">ཁ་ལས་སླབ་སྟེ་འབྲི་ནིའི་གྲ་སྒྲིག་འབད་དོ…</string>
+    <string name="session_voice_correction_preparing">སྐད་ཀྱི་བཅོ་ཁ་གྲ་སྒྲིག་འབད་དོ…</string>
+    <string name="session_voice_correction_listening">ཁྱོད་ཀྱི་བཅོ་ཁ་སླབ།</string>
+    <string name="session_voice_correction_applying">བཅོ་ཁ་སྦྱར་བཞིན་པ…</string>
+    <string name="session_voice_correction_stop_description">བཀག་སྟེ་བཅོ་ཁ་སྦྱར།</string>
+    <string name="session_voice_correction_cancel_description">བཅོ་ཁ་ཆ་མེད་བཏང་།</string>
+    <string name="session_voice_correction_undo">འབད་བཤོལ་འབད།</string>
     <string name="session_message_placeholder">འཕྲིན་དོན།</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ལཱ་ཡུན་ངོ་མ་ལུ་ལོག་འགྱོ།</string>
-    <string name="session_subagent_main_session">ལཱ་ཡུན་ངོ་མ།</string>
     <string name="session_header_open_from_catch_up_label">ལཱ་ཡུན་ཁ་ཕྱེ་སྟེ་དུས་མཐུན་བལྟ་ནི་ལས་འཐོན།</string>
     <string name="session_header_show_details_label">ལཱ་ཡུན་གྱི་ཁ་གསལ་སྟོན།</string>
     <string name="session_header_idle_description">ལཱ་མེདཔ།</string>

@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">მიმდინარეობს</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">მთავარი სესია</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">მოქმედი ქვეაგენტების, სკრიპტებისა და გარსების ჩვენება</string>
     <string name="session_background_work_collapsed_description">ჩაკეცილი</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d შეტყობინება რიგში</item>
     </plurals>
     <string name="session_dictation_preparing">კარნახი მზადდება…</string>
+    <string name="session_voice_correction_preparing">ხმით შესწორება მზადდება…</string>
+    <string name="session_voice_correction_listening">თქვით შესწორება</string>
+    <string name="session_voice_correction_applying">შესწორება გამოიყენება…</string>
+    <string name="session_voice_correction_stop_description">შეჩერება და შესწორების გამოყენება</string>
+    <string name="session_voice_correction_cancel_description">შესწორების გაუქმება</string>
+    <string name="session_voice_correction_undo">გაუქმება</string>
     <string name="session_message_placeholder">შეტყობინება</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">მთავარ სესიაზე დაბრუნება</string>
-    <string name="session_subagent_main_session">მთავარი სესია</string>
     <string name="session_header_open_from_catch_up_label">სესიის გახსნა და სიახლეების გაცნობიდან გასვლა</string>
     <string name="session_header_show_details_label">სესიის დეტალების ჩვენება</string>
     <string name="session_header_idle_description">უმოქმედოა</string>

@@ -25,9 +25,11 @@ import ai.opencode.feature.composer.LiveDictation
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.feature.composer.SharedDraftTarget
+import ai.opencode.feature.composer.TextSpan
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.SessionTestSupport.HapticsRecorder
+import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.distantPast
@@ -1507,6 +1509,272 @@ class SessionFeatureTestsDictation {
         assertEquals("msg_retry", retried.messageID)
         assertTrue(retried.dictated)
         store.finish()
+    }
+
+    // endregion
+
+    // region Voice correction
+
+    private fun Harness.correctionStore(
+        state: State,
+        clock: TestClock = TestClock(),
+        haptics: HapticsRecorder? = null,
+    ): TestStore<State, Action> {
+        val store = store(state) {
+            this[Clock] = clock
+            this[DictationClient] = DictationClient(start = { Channel<String>(Channel.UNLIMITED) })
+            if (haptics != null) this[HapticsClient] = haptics.client
+        }
+        store.exhaustive = false
+        return store
+    }
+
+    private suspend fun TestStore<State, Action>.speakCorrection(
+        transcript: String? = null,
+        selection: TextSpan? = null,
+        notice: DictationFeature.Notice? = null,
+        errorMessage: String? = null,
+    ) {
+        send(Action.voiceCorrectionTapped(selection))
+        if (transcript != null) send(Action.dictationUpdated(transcript))
+        send(Action.micTapped)
+        send(Action.dictationStopped(errorMessage = errorMessage, notice = notice))
+    }
+
+    @Test fun voiceCorrectionReplacesTheSelectedTextAndNeverShowsPartials() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState(draft = "hello there world"))
+        store.send(Action.voiceCorrectionTapped(TextSpan(6, 11)))
+        assertTrue(store.state.isVoiceCorrecting)
+
+        store.send(Action.dictationUpdated("no, dije aquí"))
+        assertEquals("Partials never touch the draft", "hello there world", store.state.draft)
+
+        store.send(Action.micTapped)
+        store.send(Action.dictationStopped(errorMessage = null))
+
+        assertEquals("hello aquí world", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        assertNull(store.state.voiceCorrection.selection)
+        assertEquals(TextSpan(6, 10), store.state.voiceCorrection.lastDictatedSpan)
+        assertNotNull("A correction can be undone", store.state.voiceCorrection.undo)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun voiceCorrectionWithoutSelectionReplacesTheLastDictatedWord() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BUN")
+        assertEquals(TextSpan(0, 8), store.state.voiceCorrection.lastDictatedSpan)
+
+        store.speakCorrection("no, dije BUM")
+
+        assertEquals("hola BUM", store.state.draft)
+        assertEquals(TextSpan(5, 8), store.state.voiceCorrection.lastDictatedSpan)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun voiceCorrectionReplacesTheLastDictatedWordAfterATypedPrefix() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState(draft = "Dijo "))
+        store.dictateIntoDraft("BUN")
+        assertEquals("Dijo BUN", store.state.draft)
+        assertEquals(TextSpan(5, 8), store.state.voiceCorrection.lastDictatedSpan)
+
+        store.speakCorrection("perdón, era BAN")
+
+        assertEquals("Dijo BAN", store.state.draft)
+        assertEquals(TextSpan(5, 8), store.state.voiceCorrection.lastDictatedSpan)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun literalCorrectionReplacesTheSelection() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState(draft = "hello world"))
+        store.speakCorrection("adiós", selection = TextSpan(0, 5))
+        assertEquals("adiós world", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun literalCorrectionWithoutSelectionWarnsAndKeepsTheDraft() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola mundo")
+        store.speakCorrection("adiós")
+        assertEquals("hola mundo", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionNoTarget, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun changeReplacesAnExactMatchInsideTheSelection() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState(draft = "I said the cat today"))
+        store.speakCorrection("change the cat for the dog", selection = TextSpan(0, 19))
+        assertEquals("I said the dog today", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun changeFallsBackToTheSingleClosestWord() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BUM")
+        store.speakCorrection("cambia BUN por BIS")
+        assertEquals("hola BIS", store.state.draft)
+        assertEquals(TextSpan(5, 8), store.state.voiceCorrection.lastDictatedSpan)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun ambiguousChangesKeepTheDraftIntact() = sessionTest { h ->
+        val repeated = h.correctionStore(h.makeState())
+        repeated.dictateIntoDraft("BUN BUN")
+        repeated.speakCorrection("cambia BUN por BIS")
+        assertEquals("BUN BUN", repeated.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionAmbiguous, repeated.state.dictationNotice)
+
+        val tie = h.correctionStore(h.makeState())
+        tie.dictateIntoDraft("BUM FUN")
+        tie.speakCorrection("cambia BUN por BIS")
+        assertEquals("BUM FUN", tie.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionAmbiguous, tie.state.dictationNotice)
+
+        val missing = h.correctionStore(h.makeState())
+        missing.dictateIntoDraft("hola mundo")
+        missing.speakCorrection("cambia BUN por BIS")
+        assertEquals("hola mundo", missing.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionAmbiguous, missing.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun deshazRestoresTheDraftBeforeTheLastCorrection() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BUN")
+        store.speakCorrection("no, dije BUM")
+        assertEquals("hola BUM", store.state.draft)
+
+        store.speakCorrection("deshaz")
+
+        assertEquals("hola BUN", store.state.draft)
+        assertEquals(TextSpan(0, 8), store.state.voiceCorrection.lastDictatedSpan)
+        assertNull("The undo snapshot is spent", store.state.voiceCorrection.undo)
+        assertEquals(DictationFeature.Notice.CorrectionUndone, store.state.dictationNotice)
+
+        store.speakCorrection("deshaz")
+        assertEquals(DictationFeature.Notice.CorrectionNoUndo, store.state.dictationNotice)
+        assertEquals("hola BUN", store.state.draft)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun undoActionRestoresTheDraftAndClearsTheSnapshot() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState(draft = "hello there world"))
+        store.speakCorrection("no, dije aquí", selection = TextSpan(6, 11))
+        assertEquals("hello aquí world", store.state.draft)
+
+        store.send(Action.voiceCorrectionUndoTapped)
+
+        assertEquals("hello there world", store.state.draft)
+        assertNull(store.state.voiceCorrection.undo)
+        assertEquals(DictationFeature.Notice.CorrectionUndone, store.state.dictationNotice)
+
+        store.send(Action.voiceCorrectionUndoTapped)
+        assertEquals(DictationFeature.Notice.CorrectionNoUndo, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun manualEditInvalidatesTheLastDictatedSpan() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BUN")
+        assertEquals(TextSpan(0, 8), store.state.voiceCorrection.lastDictatedSpan)
+
+        store.send(Action.Binding(BindingAction.Draft("hola BUN!")))
+
+        assertNull(store.state.voiceCorrection.lastDictatedSpan)
+        store.speakCorrection("no, dije BUM")
+        assertEquals("hola BUN!", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionNoTarget, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun chainedCorrectionsUpdateTheSpanAndOverwriteTheUndoSnapshot() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BUN")
+        store.speakCorrection("no, dije BUM")
+        assertEquals("hola BUM", store.state.draft)
+        assertEquals(TextSpan(5, 8), store.state.voiceCorrection.lastDictatedSpan)
+
+        store.speakCorrection("no, dije BIS")
+        assertEquals("hola BIS", store.state.draft)
+        assertEquals(TextSpan(5, 8), store.state.voiceCorrection.lastDictatedSpan)
+
+        store.speakCorrection("deshaz")
+        assertEquals("One level only: BUM, not the original BUN", "hola BUM", store.state.draft)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replacingWithTheSameWordIsAQuietNoOp() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BUN")
+        store.speakCorrection("no, dije BUN")
+        assertEquals("hola BUN", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionUnchanged, store.state.dictationNotice)
+        assertNull("No snapshot for a no-op", store.state.voiceCorrection.undo)
+        assertEquals(TextSpan(0, 8), store.state.voiceCorrection.lastDictatedSpan)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun cancellingACorrectionLeavesTheDraftUntouched() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState(draft = "hello there world"))
+        store.send(Action.voiceCorrectionTapped(TextSpan(6, 11)))
+        store.send(Action.dictationUpdated("no, dije aquí"))
+        store.send(Action.micPressCancelled)
+
+        assertEquals("hello there world", store.state.draft)
+        assertNull(store.state.dictationNotice)
+        assertNull(store.state.dictationError)
+        assertNull(store.state.voiceCorrection.selection)
+        assertFalse(store.state.dictation.hasLive)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun emptyOrSilentCorrectionsWarnWithoutTouchingTheDraft() = sessionTest { h ->
+        val blank = h.correctionStore(h.makeState(draft = "hello world"))
+        blank.speakCorrection("   ", selection = TextSpan(0, 5))
+        assertEquals("hello world", blank.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionEmpty, blank.state.dictationNotice)
+
+        val silent = h.correctionStore(h.makeState(draft = "hello world"))
+        silent.send(Action.voiceCorrectionTapped(TextSpan(0, 5)))
+        silent.send(Action.micTapped)
+        silent.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
+        assertEquals("hello world", silent.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionEmpty, silent.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun sttErrorWarnsAndLeavesTheDraftUntouched() = sessionTest { h ->
+        val haptics = HapticsRecorder()
+        val store = h.correctionStore(h.makeState(draft = "hello there world"), haptics = haptics)
+        store.speakCorrection(
+            transcript = "no, dije aquí",
+            selection = TextSpan(6, 11),
+            errorMessage = "Couldn’t reach the dictation server.",
+        )
+
+        assertEquals("hello there world", store.state.draft)
+        assertEquals("Couldn’t reach the dictation server.", store.state.dictationError)
+        assertNull(store.state.dictationNotice)
+        assertNull(store.state.voiceCorrection.selection)
+        assertEquals(Haptic.error, haptics.log.last())
+        h.skipInFlightEffects()
+    }
+
+    @Test fun correctionNoticeAutoDismissesAfterFourSeconds() = sessionTest { h ->
+        val clock = TestClock()
+        val store = h.correctionStore(h.makeState(draft = "hello there world"), clock = clock)
+        store.speakCorrection("no, dije aquí", selection = TextSpan(6, 11))
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+
+        clock.advance(3.seconds)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        clock.advance(1.seconds)
+        store.receive(Action.Dictation(DictationFeature.Action.NoticeExpired(recording = 0)))
+        assertNull(store.state.dictationNotice)
+        h.skipInFlightEffects()
     }
 
     // endregion

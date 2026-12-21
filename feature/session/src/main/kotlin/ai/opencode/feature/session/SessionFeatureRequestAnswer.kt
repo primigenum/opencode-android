@@ -67,7 +67,7 @@ fun State.setSessionComposer(composer: DraftState): State =
 /** The composer becomes the answer: what was typed waits, and the bar shows what was written for the docked page. */
 fun State.beginAnswering(): State {
     val (dock, text) = requestDock.beginAnswering(draftState) ?: return this
-    return copy(autocomplete = autocomplete.closePopover(), requestDock = dock)
+    return copy(autocomplete = autocomplete.closePopover(), requestDock = dock, voiceCorrection = VoiceCorrection())
         .withDraftState(DraftState())
         .withDraft(text)
 }
@@ -75,7 +75,7 @@ fun State.beginAnswering(): State {
 /** The docked page or request changed: the bar keeps what it held for the last one and shows what it holds for this one. */
 fun State.moveAnswer(): State {
     val (dock, text) = requestDock.moveAnswer(draft)
-    return copy(requestDock = dock).withDraft(text)
+    return copy(requestDock = dock, voiceCorrection = VoiceCorrection()).withDraft(text)
 }
 
 /** The composer is the session's again, as it was before the request. Anything attached meanwhile stays. */
@@ -86,7 +86,7 @@ fun State.endAnswering(): State {
         files = parked.files + pendingFiles,
         location = parked.location ?: pendingLocation,
     )
-    return copy(requestDock = dock).withDraftState(restored)
+    return copy(requestDock = dock, voiceCorrection = VoiceCorrection()).withDraftState(restored)
 }
 
 val State.answerContext: AnswerContext get() = requestDock.answerContext(wantsRequestDock)

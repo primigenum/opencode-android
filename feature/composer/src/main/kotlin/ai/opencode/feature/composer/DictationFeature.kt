@@ -76,7 +76,16 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
     data class Origin(val sessionID: String?)
 
     /** A quiet, non-error outcome of a finished recording; the UI resolves the text. */
-    enum class Notice { NoSpeech }
+    enum class Notice {
+        NoSpeech,
+        CorrectionApplied,
+        CorrectionUndone,
+        CorrectionAmbiguous,
+        CorrectionNoTarget,
+        CorrectionEmpty,
+        CorrectionNoUndo,
+        CorrectionUnchanged,
+    }
 
     data class Carried(
         val phase: Phase,
@@ -88,6 +97,8 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val sending: Sending?,
         /** It was answering a pending request here: it ends with this screen instead of following to the next. */
         val isAnswer: Boolean = false,
+        /** A voice-correction recording: it never lands in the draft and is dropped across screens. */
+        val isCorrection: Boolean = false,
         /** The session the recording belongs to; a draft is null. */
         val origin: Origin = Origin(sessionID = null),
         /** The typed text before the recording, spaced for its words. */
@@ -132,6 +143,10 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val origin: Origin? = null,
         /** A tap-to-dictate recording's words while hidden from the screen's draft. */
         val detachedTranscript: String? = null,
+        /** A correction recording: its words go to the deterministic parser, never into the draft. */
+        val isCorrection: Boolean = false,
+        /** The live correction recording's latest transcript, kept off the draft. */
+        val correctionTranscript: String = "",
     ) {
         /** Whether this recording is shown on [sessionID]'s screen (a draft is null). */
         fun visibleOn(sessionID: String?): Boolean = origin == null || origin.sessionID == sessionID
@@ -318,6 +333,9 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
                         return Reduced(state.copy(sending = sending.copy(draft = sending.draft.copy(text = sending.base + action.transcript))))
                     }
                 }
+                if (action.recording == state.recording && state.isCorrection) {
+                    return Reduced(state.copy(correctionTranscript = action.transcript))
+                }
                 // The live recording's words: the session reducer places them.
                 return Reduced(state)
             }
@@ -336,7 +354,13 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
      * Starts a recording after [draft]'s typed text. The mic starts now, from the
      * touch (`DictationClient.begin`); the effect only adopts the press's recording.
      */
-    fun start(state: State, draft: String, dictation: DictationClient, origin: Origin = Origin(sessionID = null)): Reduced<State, Action> {
+    fun start(
+        state: State,
+        draft: String,
+        dictation: DictationClient,
+        origin: Origin = Origin(sessionID = null),
+        isCorrection: Boolean = false,
+    ): Reduced<State, Action> {
         // The engine streams whole-session transcripts; they land after whatever
         // was already typed. The base lives in state: the recording keeps it while
         // hidden on another screen.
@@ -350,6 +374,8 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
             press = press,
             origin = origin,
             detachedTranscript = null,
+            isCorrection = isCorrection,
+            correctionTranscript = "",
         )
         val effect = Effect.run<Action>(
             onError = { error, send ->
@@ -394,7 +420,14 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
      */
     fun stop(state: State, endedAt: Instant?, dictation: DictationClient): Reduced<State, Action> {
         val phase = state.phase
-        var next = state.copy(phase = Phase.Idle, hold = null, origin = null, detachedTranscript = null)
+        var next = state.copy(
+            phase = Phase.Idle,
+            hold = null,
+            origin = null,
+            detachedTranscript = null,
+            isCorrection = false,
+            correctionTranscript = "",
+        )
         if (phase == Phase.Idle) return Reduced(next)
         if (endedAt != null) next = next.copy(endedAt = endedAt)
         val press = state.press

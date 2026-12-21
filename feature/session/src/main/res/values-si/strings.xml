@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">ක්‍රියාත්මකයි</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">ප්‍රධාන සැසිය</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">ක්‍රියාත්මක උප නියෝජිතයින්, ස්ක්‍රිප්ට් සහ ෂෙල් පෙන්වන්න</string>
     <string name="session_background_work_collapsed_description">හකුළා ඇත</string>
@@ -138,10 +139,15 @@
         <item quantity="other">පණිවිඩ %1$dක් පෝලිමේ</item>
     </plurals>
     <string name="session_dictation_preparing">හඬින් ලිවීමට සූදානම් වෙමින්…</string>
+    <string name="session_voice_correction_preparing">හඬින් නිවැරදි කිරීමට සූදානම් වෙමින්…</string>
+    <string name="session_voice_correction_listening">ඔබේ නිවැරදි කිරීම කියන්න</string>
+    <string name="session_voice_correction_applying">නිවැරදි කිරීම යොදමින්…</string>
+    <string name="session_voice_correction_stop_description">නවත්වා නිවැරදි කිරීම යොදන්න</string>
+    <string name="session_voice_correction_cancel_description">නිවැරදි කිරීම අවලංගු කරන්න</string>
+    <string name="session_voice_correction_undo">අහෝසි කරන්න</string>
     <string name="session_message_placeholder">පණිවිඩය</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ප්‍රධාන සැසිය වෙත ආපසු</string>
-    <string name="session_subagent_main_session">ප්‍රධාන සැසිය</string>
     <string name="session_header_open_from_catch_up_label">සැසිය විවෘත කර අලුත් දේ බැලීමෙන් ඉවත් වන්න</string>
     <string name="session_header_show_details_label">සැසි විස්තර පෙන්වන්න</string>
     <string name="session_header_idle_description">නිෂ්ක්‍රීයයි</string>

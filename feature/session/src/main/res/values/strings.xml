@@ -140,6 +140,12 @@
         <item quantity="other">%1$d queued messages</item>
     </plurals>
     <string name="session_dictation_preparing">Preparing dictation…</string>
+    <string name="session_voice_correction_preparing">Preparing voice correction…</string>
+    <string name="session_voice_correction_listening">Speak your correction</string>
+    <string name="session_voice_correction_applying">Applying correction…</string>
+    <string name="session_voice_correction_stop_description">Stop and apply correction</string>
+    <string name="session_voice_correction_cancel_description">Cancel correction</string>
+    <string name="session_voice_correction_undo">Undo</string>
     <string name="session_message_placeholder">Message</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Back to main session</string>

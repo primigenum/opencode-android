@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">ফাইল</string>
     <string name="composer_attachment_menu_location">অবস্থান</string>
     <string name="composer_attachment_menu_paste">পেস্ট করুন</string>
+    <string name="composer_attachment_menu_correct_by_voice">কণ্ঠস্বর দিয়ে সংশোধন</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">নতুন সেশন</string>
     <string name="composer_autocomplete_skill">দক্ষতা</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">শ্রুতিলিখন সার্ভার উত্তর দিতে খুব বেশি সময় নিয়েছে।</string>
     <string name="composer_dictation_capture_failed">শ্রুতিলিখনের জন্য অডিও ধারণ করা যায়নি।</string>
     <string name="composer_dictation_no_speech">কোনো কথা শোনা যায়নি</string>
+    <string name="composer_dictation_correction_applied">সংশোধন প্রয়োগ হয়েছে</string>
+    <string name="composer_dictation_correction_undone">সংশোধন পূর্বাবস্থায় ফেরানো হয়েছে</string>
+    <string name="composer_dictation_correction_ambiguous">কী পরিবর্তন করতে হবে বোঝা যায়নি। কিছুই বদলায়নি।</string>
+    <string name="composer_dictation_correction_no_target">আগে পাঠ্য নির্বাচন করুন বা মুখে বলে কিছু লিখুন।</string>
+    <string name="composer_dictation_correction_empty">কোনো সংশোধন শোনা যায়নি। কিছুই বদলায়নি।</string>
+    <string name="composer_dictation_correction_no_undo">পূর্বাবস্থায় ফেরানোর কিছু নেই।</string>
+    <string name="composer_dictation_correction_unchanged">পরিবর্তন করার কিছু নেই।</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">আপলোড হচ্ছে, %1$s</string>

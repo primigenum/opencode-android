@@ -484,7 +484,7 @@ data class ComposerControls(
     val dictation: DictationControls?,
 ) {
     enum class MicPlacement { none, leading, trailing }
-    data class DictationControls(val isFinishing: Boolean)
+    data class DictationControls(val isFinishing: Boolean, val isCorrection: Boolean = false)
 
     companion object {
         fun make(
@@ -498,8 +498,10 @@ data class ComposerControls(
             keepsSendVisible: Boolean = false,
             /** New Plus Menu: a call owns the audio, so the tray has the call controls. */
             isInCall: Boolean = false,
+            /** A voice-correction recording: its bar applies or cancels instead of sending. */
+            isCorrection: Boolean = false,
         ): ComposerControls {
-            val dictation = if (isDictating || isFinishing) DictationControls(isFinishing) else null
+            val dictation = if (isDictating || isFinishing) DictationControls(isFinishing, isCorrection) else null
             // Empty and idle: the call button holds Send's place and dictation sits beside it.
             // During a run Stop takes the place and the call waits.
             val trailing: ComposerTrailingControl = when {

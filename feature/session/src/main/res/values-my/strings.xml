@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">လုပ်ဆောင်နေသည်</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">ပင်မစက်ရှင်</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">လုပ်ဆောင်နေသည့် အေးဂျင့်ခွဲများ၊ script များနှင့် shell များကို ပြပါ</string>
     <string name="session_background_work_collapsed_description">ခေါက်သိမ်းထားသည်</string>
@@ -136,10 +137,15 @@
         <item quantity="other">မက်ဆေ့ဂျ် %1$d ခု တန်းစီထားသည်။</item>
     </plurals>
     <string name="session_dictation_preparing">အသံဖြင့် စာရေးရန် ပြင်ဆင်နေသည်…</string>
+    <string name="session_voice_correction_preparing">အသံပြင်ဆင်မှုအတွက် အသင့်ပြင်နေသည်…</string>
+    <string name="session_voice_correction_listening">သင့်ပြင်ဆင်ချက်ကို ပြောပါ</string>
+    <string name="session_voice_correction_applying">ပြင်ဆင်မှု သက်ရောက်နေသည်…</string>
+    <string name="session_voice_correction_stop_description">ရပ်ပြီး ပြင်ဆင်မှုကို သက်ရောက်ပါ</string>
+    <string name="session_voice_correction_cancel_description">ပြင်ဆင်ခြင်းကို မလုပ်တော့</string>
+    <string name="session_voice_correction_undo">မလုပ်တော့ပါ။</string>
     <string name="session_message_placeholder">မက်ဆေ့ဂျ်</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ပင်မစက်ရှင်သို့ ပြန်သွားရန်</string>
-    <string name="session_subagent_main_session">ပင်မစက်ရှင်</string>
     <string name="session_header_open_from_catch_up_label">စက်ရှင်ကို ဖွင့်ပြီး အမီလိုက်ကြည့်ခြင်းမှ ထွက်ပါ</string>
     <string name="session_header_show_details_label">စက်ရှင် အသေးစိတ်ကို ပြပါ</string>
     <string name="session_header_idle_description">အားနေသည်</string>

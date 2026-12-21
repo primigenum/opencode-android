@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Fayllar</string>
     <string name="composer_attachment_menu_location">Joylashuv</string>
     <string name="composer_attachment_menu_paste">Joylashtirish</string>
+    <string name="composer_attachment_menu_correct_by_voice">Ovoz bilan tuzatish</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Yangi sessiya</string>
     <string name="composer_autocomplete_skill">Malaka</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Ovozli kiritish serveri juda uzoq javob qaytardi.</string>
     <string name="composer_dictation_capture_failed">Ovozli kiritish uchun audioni yozib bo‘lmadi.</string>
     <string name="composer_dictation_no_speech">Nutq aniqlanmadi</string>
+    <string name="composer_dictation_correction_applied">Tuzatish qo‘llandi</string>
+    <string name="composer_dictation_correction_undone">Tuzatish bekor qilindi</string>
+    <string name="composer_dictation_correction_ambiguous">Nimani o‘zgartirishni aniqlab bo‘lmadi. Hech narsa o‘zgarmadi.</string>
+    <string name="composer_dictation_correction_no_target">Avval matn tanlang yoki biror narsa aytib yozdiring.</string>
+    <string name="composer_dictation_correction_empty">Tuzatish eshitilmadi. Hech narsa o‘zgarmadi.</string>
+    <string name="composer_dictation_correction_no_undo">Bekor qilish uchun hech narsa yo‘q.</string>
+    <string name="composer_dictation_correction_unchanged">O‘zgartirish uchun hech narsa yo‘q.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yuklanmoqda, %1$s</string>

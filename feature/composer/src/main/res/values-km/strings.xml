@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ឯកសារ</string>
     <string name="composer_attachment_menu_location">ទីតាំង</string>
     <string name="composer_attachment_menu_paste">បិទភ្ជាប់</string>
+    <string name="composer_attachment_menu_correct_by_voice">កែដោយសំឡេង</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">សម័យថ្មី។</string>
     <string name="composer_autocomplete_skill">ជំនាញ</string>
@@ -189,6 +190,13 @@
     <string name="composer_dictation_timeout">ម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងបានចំណាយពេលយូរពេកដើម្បីឆ្លើយតប។</string>
     <string name="composer_dictation_capture_failed">មិនអាចថតសំឡេងសម្រាប់ការបញ្ចូលដោយសំឡេងបានទេ។</string>
     <string name="composer_dictation_no_speech">រកមិនឃើញសំឡេងនិយាយទេ</string>
+    <string name="composer_dictation_correction_applied">បានអនុវត្តការកែតម្រូវ</string>
+    <string name="composer_dictation_correction_undone">បានត្រឡប់ការកែតម្រូវវិញ</string>
+    <string name="composer_dictation_correction_ambiguous">មិនអាចដឹងថាត្រូវកែអ្វីបានទេ។ គ្មានអ្វីផ្លាស់ប្តូរទេ។</string>
+    <string name="composer_dictation_correction_no_target">ជ្រើសរើសអត្ថបទ ឬនិយាយបញ្ចូលអ្វីមួយជាមុនសិន។</string>
+    <string name="composer_dictation_correction_empty">មិនបានឮការកែតម្រូវទេ។ គ្មានអ្វីផ្លាស់ប្តូរទេ។</string>
+    <string name="composer_dictation_correction_no_undo">គ្មានអ្វីត្រូវត្រឡប់វិញទេ។</string>
+    <string name="composer_dictation_correction_unchanged">គ្មានអ្វីត្រូវកែប្រែទេ។</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">កំពុងផ្ទុកឡើង, %1$s</string>

@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ཡིག་སྣོད་ཚུ།</string>
     <string name="composer_attachment_menu_location">ས་གནས་</string>
     <string name="composer_attachment_menu_paste">སྦྱར།</string>
+    <string name="composer_attachment_menu_correct_by_voice">སྐད་ཀྱིས་བཅོ་ཁ།</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">ལཱ་ཡུན་གསརཔ།</string>
     <string name="composer_autocomplete_skill">རིག་རྩལ</string>
@@ -189,6 +190,13 @@
     <string name="composer_dictation_timeout">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར་ལན་སྤྲོད་པར་དུས་ཚོད་རིང་དྲགས།</string>
     <string name="composer_dictation_capture_failed">སྐད་ལས་ཡིག་འབེབས་ཀྱི་དོན་ལུ་སྒྲ་བཟུང་མ་ཚུགས།</string>
     <string name="composer_dictation_no_speech">སྐད་ཆ་རྟོགས་མ་བྱུང་།</string>
+    <string name="composer_dictation_correction_applied">བཅོ་ཁ་སྦྱར་ཡོད།</string>
+    <string name="composer_dictation_correction_undone">བཅོ་ཁ་ཕྱིར་ལོག་འབད་ཡོད།</string>
+    <string name="composer_dictation_correction_ambiguous">ག་ཅི་བསྒྱུར་དགོཔ་ཤེས་མ་ཚུགས། ག་ནི་ཡང་བསྒྱུར་མེད།</string>
+    <string name="composer_dictation_correction_no_target">དང་པ་རང་ཡིག་གུ་སེལ་འཐུ་འབད་གོ ཡང་ན་ག་ར་ཅིག་སྐད་ཀྱིས་འབྲི།</string>
+    <string name="composer_dictation_correction_empty">བཅོ་ཁ་ཐོས་མ་ཚུགས། ག་ནི་ཡང་བསྒྱུར་མེད།</string>
+    <string name="composer_dictation_correction_no_undo">འབད་བཤོལ་འབད་ནི་ག་ནི་ཡང་མེད།</string>
+    <string name="composer_dictation_correction_unchanged">བསྒྱུར་ནི་ག་ནི་ཡང་མེད།</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">སྐྱེལ་བཙུགས་འབད་དོ་, %1$s</string>

@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">फ़ाइलें</string>
     <string name="composer_attachment_menu_location">जगह</string>
     <string name="composer_attachment_menu_paste">पेस्ट करें</string>
+    <string name="composer_attachment_menu_correct_by_voice">आवाज़ से सुधारें</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">नया सेशन</string>
     <string name="composer_autocomplete_skill">कौशल</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">डिक्टेशन सर्वर ने जवाब देने में बहुत समय लिया।</string>
     <string name="composer_dictation_capture_failed">डिक्टेशन के लिए ऑडियो कैप्चर नहीं हो सका।</string>
     <string name="composer_dictation_no_speech">कोई बोली नहीं मिली</string>
+    <string name="composer_dictation_correction_applied">सुधार लागू हुआ</string>
+    <string name="composer_dictation_correction_undone">सुधार पूर्ववत हुआ</string>
+    <string name="composer_dictation_correction_ambiguous">समझ नहीं आया कि क्या बदलना है। कुछ नहीं बदला।</string>
+    <string name="composer_dictation_correction_no_target">पहले टेक्स्ट चुनें या कुछ बोलकर लिखें।</string>
+    <string name="composer_dictation_correction_empty">कोई सुधार सुनाई नहीं दिया। कुछ नहीं बदला।</string>
+    <string name="composer_dictation_correction_no_undo">पूर्ववत करने के लिए कुछ नहीं है।</string>
+    <string name="composer_dictation_correction_unchanged">बदलने के लिए कुछ नहीं है।</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">अपलोड हो रहा है, %1$s</string>

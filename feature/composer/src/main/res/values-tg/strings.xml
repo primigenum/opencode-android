@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Файлҳо</string>
     <string name="composer_attachment_menu_location">Ҷойгиршавӣ</string>
     <string name="composer_attachment_menu_paste">Часбонед</string>
+    <string name="composer_attachment_menu_correct_by_voice">Бо овоз ислоҳ кунед</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Сеанси нав</string>
     <string name="composer_autocomplete_skill">Маҳорат</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Сервери дикта хеле дер посух дод.</string>
     <string name="composer_dictation_capture_failed">Барои дикта сабти аудио нашуд.</string>
     <string name="composer_dictation_no_speech">Нутқ муайян нашуд</string>
+    <string name="composer_dictation_correction_applied">Ислоҳ татбиқ шуд</string>
+    <string name="composer_dictation_correction_undone">Ислоҳ бекор шуд</string>
+    <string name="composer_dictation_correction_ambiguous">Муайян карда нашуд, ки чӣ тағйир дода шавад. Ҳеҷ чиз тағйир наёфт.</string>
+    <string name="composer_dictation_correction_no_target">Аввал матнро интихоб кунед ё чизеро дикта кунед.</string>
+    <string name="composer_dictation_correction_empty">Ягон ислоҳ шунида нашуд. Ҳеҷ чиз тағйир наёфт.</string>
+    <string name="composer_dictation_correction_no_undo">Чизе барои бекор кардан нест.</string>
+    <string name="composer_dictation_correction_unchanged">Чизе барои тағйир додан нест.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Бор карда мешавад, %1$s</string>

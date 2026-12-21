@@ -525,11 +525,13 @@ private class ComposerFieldSwipeInput : ComposerSwipeInput {
     var yieldsToText: () -> Boolean = { false }
     var claims: (Offset) -> Boolean = { false }
     var doubleTap: () -> Boolean = { false }
+    var selected: () -> TextSpan? = { null }
     var flush: () -> Unit = {}
     var sync: () -> Unit = {}
     override val isSwipeYieldedToText: Boolean get() = yieldsToText()
     override fun selectionClaims(rootPoint: Offset): Boolean = claims(rootPoint)
     override fun takesDoubleTap(): Boolean = doubleTap()
+    override fun selectedSpan(): TextSpan? = selected()
     override fun flushEdits() = flush()
     override fun takeParentText() = sync()
 }
@@ -1026,6 +1028,13 @@ fun ComposerTextInput(
                 selectionClaims(coordinates.localPositionOf(coordinates.findRootCoordinates(), rootPoint), isFocused = hasFocus)
         }
         swipeInput.doubleTap = { takesDoubleTap(SystemClock.uptimeMillis()) }
+        swipeInput.selected = {
+            val range = state.selection
+            val length = state.text.length
+            val start = minOf(range.min, length)
+            val end = minOf(range.max, length)
+            if (start < end) TextSpan(start, end) else null
+        }
         // iOS reads the field's text, marked text included, and clears it before the keyboard's
         // next commit (`finishCompositionIfNeeded`). Here an edit reaches the parent a frame late
         // and the clear lands on the next composition, so a send in between sent a prefix and

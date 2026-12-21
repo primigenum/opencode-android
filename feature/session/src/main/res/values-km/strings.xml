@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">កំពុងដំណើរការ</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">សម័យមេ</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">បង្ហាញភ្នាក់ងាររង ស្គ្រីប និងសែលដែលកំពុងដំណើរការ</string>
     <string name="session_background_work_collapsed_description">បានបង្រួម</string>
@@ -136,10 +137,15 @@
         <item quantity="other">សារ %1$d នៅក្នុងជួរ</item>
     </plurals>
     <string name="session_dictation_preparing">កំពុងរៀបចំការបញ្ចូលដោយសំឡេង…</string>
+    <string name="session_voice_correction_preparing">កំពុងរៀបចំការកែតម្រូវដោយសំឡេង…</string>
+    <string name="session_voice_correction_listening">និយាយការកែតម្រូវរបស់អ្នក</string>
+    <string name="session_voice_correction_applying">កំពុងអនុវត្តការកែតម្រូវ…</string>
+    <string name="session_voice_correction_stop_description">ឈប់ ហើយអនុវត្តការកែតម្រូវ</string>
+    <string name="session_voice_correction_cancel_description">បោះបង់ការកែតម្រូវ</string>
+    <string name="session_voice_correction_undo">មិនធ្វើវិញ</string>
     <string name="session_message_placeholder">សារ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ត្រឡប់ទៅសម័យមេ។</string>
-    <string name="session_subagent_main_session">សម័យមេ</string>
     <string name="session_header_open_from_catch_up_label">បើកសម័យ ហើយចាកចេញពីការមើលព័ត៌មានថ្មីៗ</string>
     <string name="session_header_show_details_label">បង្ហាញព័ត៌មានលម្អិតសម័យ</string>
     <string name="session_header_idle_description">ទំនេរ</string>

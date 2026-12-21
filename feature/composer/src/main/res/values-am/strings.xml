@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">ፋይሎች</string>
     <string name="composer_attachment_menu_location">አካባቢ</string>
     <string name="composer_attachment_menu_paste">ለጥፍ</string>
+    <string name="composer_attachment_menu_correct_by_voice">በድምፅ አስተካክል</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">አዲስ ክፍለ ጊዜ</string>
     <string name="composer_autocomplete_skill">ክህሎት</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">የድምፅ መጻፍ አገልጋዩ ምላሽ ለመስጠት በጣም ዘግይቷል።</string>
     <string name="composer_dictation_capture_failed">ለድምፅ መጻፍ ድምጽ መቅዳት አልተቻለም።</string>
     <string name="composer_dictation_no_speech">ንግግር አልተገኘም</string>
+    <string name="composer_dictation_correction_applied">ማስተካከያው ተተግብሯል</string>
+    <string name="composer_dictation_correction_undone">ማስተካከያው ተቀልብሷል</string>
+    <string name="composer_dictation_correction_ambiguous">ምን መቀየር እንዳለበት ማወቅ አልተቻለም። ምንም አልተቀየረም።</string>
+    <string name="composer_dictation_correction_no_target">መጀመሪያ ጽሑፍ ምረጥ ወይም የሆነ ነገር በድምፅ አስገባ።</string>
+    <string name="composer_dictation_correction_empty">ምንም ማስተካከያ አልተሰማም። ምንም አልተቀየረም።</string>
+    <string name="composer_dictation_correction_no_undo">የሚቀልበስ ነገር የለም።</string>
+    <string name="composer_dictation_correction_unchanged">የሚቀየር ነገር የለም።</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">በመስቀል ላይ፣ %1$s</string>

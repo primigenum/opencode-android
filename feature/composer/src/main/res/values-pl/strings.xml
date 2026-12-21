@@ -164,6 +164,7 @@
     <string name="composer_attachment_menu_files">Pliki</string>
     <string name="composer_attachment_menu_location">Lokalizacja</string>
     <string name="composer_attachment_menu_paste">Wklej</string>
+    <string name="composer_attachment_menu_correct_by_voice">Popraw głosem</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nowa sesja</string>
     <string name="composer_autocomplete_skill">Umiejętność</string>
@@ -198,6 +199,13 @@
     <string name="composer_dictation_timeout">Serwer dyktowania zbyt długo nie odpowiadał.</string>
     <string name="composer_dictation_capture_failed">Nie udało się przechwycić dźwięku do dyktowania.</string>
     <string name="composer_dictation_no_speech">Nie wykryto mowy</string>
+    <string name="composer_dictation_correction_applied">Zastosowano poprawkę</string>
+    <string name="composer_dictation_correction_undone">Cofnięto poprawkę</string>
+    <string name="composer_dictation_correction_ambiguous">Nie udało się ustalić, co zmienić. Nic nie zmieniono.</string>
+    <string name="composer_dictation_correction_no_target">Najpierw zaznacz tekst lub podyktuj coś.</string>
+    <string name="composer_dictation_correction_empty">Nie usłyszano żadnej poprawki. Nic nie zmieniono.</string>
+    <string name="composer_dictation_correction_no_undo">Nie ma czego cofnąć.</string>
+    <string name="composer_dictation_correction_unchanged">Nie ma czego zmieniać.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Przesyłanie, %1$s</string>

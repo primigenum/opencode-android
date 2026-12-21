@@ -234,7 +234,8 @@ enum class AttachmentMenuItem(@StringRes private val titleRes: Int, val systemIm
     Photos(R.string.composer_attachment_menu_photos, SFSymbol.PhotoOnRectangle),
     Files(R.string.composer_attachment_menu_files, SFSymbol.Folder),
     Location(R.string.composer_attachment_menu_location, SFSymbol.Location),
-    Paste(R.string.composer_attachment_menu_paste, SFSymbol.DocOnClipboard);
+    Paste(R.string.composer_attachment_menu_paste, SFSymbol.DocOnClipboard),
+    CorrectByVoice(R.string.composer_attachment_menu_correct_by_voice, SFSymbol.Pencil);
 
     val title: String get() = localized(titleRes)
 }

@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">En execució</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Sessió principal</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Mostra els subagents, scripts i intèrprets d\'ordres en execució</string>
     <string name="session_background_work_collapsed_description">Replegat</string>
@@ -140,10 +141,15 @@
         <item quantity="other">%1$d missatges en cua</item>
     </plurals>
     <string name="session_dictation_preparing">S\'està preparant el dictat…</string>
+    <string name="session_voice_correction_preparing">S\'està preparant la correcció de veu…</string>
+    <string name="session_voice_correction_listening">Digues la teva correcció</string>
+    <string name="session_voice_correction_applying">S\'està aplicant la correcció…</string>
+    <string name="session_voice_correction_stop_description">Atura i aplica la correcció</string>
+    <string name="session_voice_correction_cancel_description">Cancel·la la correcció</string>
+    <string name="session_voice_correction_undo">Desfer</string>
     <string name="session_message_placeholder">Missatge</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Torna a la sessió principal</string>
-    <string name="session_subagent_main_session">Sessió principal</string>
     <string name="session_header_open_from_catch_up_label">Obre la sessió i surt de «Posa\'t al dia»</string>
     <string name="session_header_show_details_label">Mostra els detalls de la sessió</string>
     <string name="session_header_idle_description">Inactiu</string>

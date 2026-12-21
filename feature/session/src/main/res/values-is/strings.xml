@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Í gangi</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Aðalseta</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Sýna virka undirfulltrúa, skriftur og skeljar</string>
     <string name="session_background_work_collapsed_description">Samandregið</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d skilaboð í biðröð</item>
     </plurals>
     <string name="session_dictation_preparing">Undirbýr raddinnslátt…</string>
+    <string name="session_voice_correction_preparing">Undirbýr raddleiðréttingu…</string>
+    <string name="session_voice_correction_listening">Segðu leiðréttinguna þína</string>
+    <string name="session_voice_correction_applying">Framkvæmi leiðréttingu…</string>
+    <string name="session_voice_correction_stop_description">Stöðva og beita leiðréttingu</string>
+    <string name="session_voice_correction_cancel_description">Hætta við leiðréttingu</string>
+    <string name="session_voice_correction_undo">Afturkalla</string>
     <string name="session_message_placeholder">Skilaboð</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Til baka í aðalsetu</string>
-    <string name="session_subagent_main_session">Aðalseta</string>
     <string name="session_header_open_from_catch_up_label">Opna setuna og loka yfirferð</string>
     <string name="session_header_show_details_label">Sýna upplýsingar um setu</string>
     <string name="session_header_idle_description">Aðgerðalaus</string>

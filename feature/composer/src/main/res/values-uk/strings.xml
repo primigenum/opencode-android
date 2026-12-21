@@ -164,6 +164,7 @@
     <string name="composer_attachment_menu_files">Файли</string>
     <string name="composer_attachment_menu_location">Розташування</string>
     <string name="composer_attachment_menu_paste">Вставити</string>
+    <string name="composer_attachment_menu_correct_by_voice">Виправити голосом</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Нова сесія</string>
     <string name="composer_autocomplete_skill">Навичка</string>
@@ -198,6 +199,13 @@
     <string name="composer_dictation_timeout">Сервер диктування відповідав занадто довго.</string>
     <string name="composer_dictation_capture_failed">Не вдалося записати аудіо для диктування.</string>
     <string name="composer_dictation_no_speech">Мовлення не розпізнано</string>
+    <string name="composer_dictation_correction_applied">Виправлення застосовано</string>
+    <string name="composer_dictation_correction_undone">Виправлення скасовано</string>
+    <string name="composer_dictation_correction_ambiguous">Не вдалося зрозуміти, що змінити. Нічого не змінено.</string>
+    <string name="composer_dictation_correction_no_target">Спершу виділіть текст або продиктуйте щось.</string>
+    <string name="composer_dictation_correction_empty">Не почуто виправлення. Нічого не змінено.</string>
+    <string name="composer_dictation_correction_no_undo">Нічого скасовувати.</string>
+    <string name="composer_dictation_correction_unchanged">Нічого змінювати.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Завантаження, %1$s</string>

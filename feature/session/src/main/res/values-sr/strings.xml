@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">У току</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Главна сесија</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Прикажи активне субагенте, скрипте и shell-ове</string>
     <string name="session_background_work_collapsed_description">Скупљено</string>
@@ -140,10 +141,15 @@
         <item quantity="other">%1$d порука у реду чекања</item>
     </plurals>
     <string name="session_dictation_preparing">Припрема диктирања…</string>
+    <string name="session_voice_correction_preparing">Припрема гласовне исправке…</string>
+    <string name="session_voice_correction_listening">Изговорите исправку</string>
+    <string name="session_voice_correction_applying">Примењује се исправка…</string>
+    <string name="session_voice_correction_stop_description">Заустави и примени исправку</string>
+    <string name="session_voice_correction_cancel_description">Откажи исправку</string>
+    <string name="session_voice_correction_undo">Поништи</string>
     <string name="session_message_placeholder">Порука</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад на главну сесију</string>
-    <string name="session_subagent_main_session">Главна сесија</string>
     <string name="session_header_open_from_catch_up_label">Отвори сесију и изађи из прегледа новости</string>
     <string name="session_header_show_details_label">Прикажи детаље сесије</string>
     <string name="session_header_idle_description">Мирује</string>

@@ -3,6 +3,7 @@ package ai.opencode.feature.session
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.SharedComposerDraft
 import ai.opencode.feature.composer.SharedDraftTarget
+import ai.opencode.feature.composer.TextSpan
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -22,6 +23,8 @@ import ai.opencode.server.model.OpenCodeDelivery
 internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduced<State, Action>? {
     if (action == Action.SceneEnteredBackground) return sceneEnteredBackground(state)
     if (action is Action.DeferredSendReady) return sendComposer(action.delivery, isDeferred = true, state = state)
+    if (action is Action.VoiceCorrectionTapped) return startVoiceCorrection(state, action.selection)
+    if (action == Action.VoiceCorrectionUndoTapped) return voiceCorrectionUndoTapped(state)
     val dictationAction = (action as? Action.Dictation)?.action ?: return null
     return when (dictationAction) {
         DictationFeature.Action.MicTapped -> {
@@ -51,6 +54,17 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
                 } else {
                     haptics.play(Haptic.cancel)
                     stopDictation(state)
+                }
+            } else if (state.dictation.isCorrection) {
+                if (!(state.isDictating || state.isFinishingDictation)) {
+                    Reduced(state)
+                } else {
+                    haptics.play(Haptic.cancel)
+                    val stopped = stopDictation(state.withDictationHold(null))
+                    Reduced(
+                        stopped.state.clearVoiceCorrectionSelection(),
+                        Effect.merge(stopped.effect, Effect.cancel(CancelID.DictationNotice)),
+                    )
                 }
             } else if (state.dictationHold == null || !(state.isDictating || state.isFinishingDictation)) {
                 Reduced(state)
@@ -87,6 +101,9 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
         is DictationFeature.Action.Updated -> {
             if (dictationAction.recording != state.dictationRecording || !state.hasLiveDictation) {
                 Reduced(state)
+            } else if (state.dictation.isCorrection) {
+                // `DictationFeature` keeps the live transcript; correction words never reach the draft.
+                Reduced(state)
             } else {
                 var next = state.showDictation(dictationAction.transcript)
                 // A held mic's words stay in its bar until it stops, so a cancel leaves the answer
@@ -99,6 +116,8 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
         is DictationFeature.Action.Stopped ->
             if (dictationAction.recording != state.dictationRecording) {
                 sendingDictationStopped(dictationAction.errorMessage, dictationAction.recording, state)
+            } else if (state.dictation.isCorrection) {
+                voiceCorrectionStopped(dictationAction.errorMessage, dictationAction.notice, state)
             } else {
                 dictationStopped(dictationAction.errorMessage, dictationAction.notice, state)
             }
@@ -106,7 +125,7 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
 }
 
 /** The quiet notice's auto-dismiss; replacing or clearing the notice cancels it first. */
-private fun SessionFeature.scheduleNoticeExpiry(recording: Int): Effect<Action> {
+internal fun SessionFeature.scheduleNoticeExpiry(recording: Int): Effect<Action> {
     val clock = clock
     return Effect.run<Action> { send ->
         clock.sleep(SessionFeature.dictationNoticeDuration)
@@ -236,9 +255,10 @@ private fun SessionFeature.dictationStopped(
     state: State,
 ): Reduced<State, Action> {
     if (!state.dictation.hasLive) return Reduced(state)
+    val transcript = state.dictation.transcript(state.draft)
+    val dictatedBase = state.dictationBase
     if (!state.dictationIsHere) {
         // The recording belongs to another session: its words wait there, never in this composer.
-        val transcript = state.dictation.transcript(state.draft)
         val target = SharedDraftTarget(state.dictation.origin?.sessionID)
         val stop = stopDictation(state.withDictationError(null).withDictationNotice(null))
         val cleared = Effect.cancel(CancelID.DictationNotice)
@@ -270,10 +290,20 @@ private fun SessionFeature.dictationStopped(
     next = next.applyBarEdit()
     val stop = stopDictation(next)
     next = stop.state
+    if (errorMessage == null && notice == null && transcript.isNotBlank() &&
+        next.draft.startsWith(dictatedBase) && next.draft.length > dictatedBase.length
+    ) {
+        next = next.copy(
+            voiceCorrection = next.voiceCorrection.copy(
+                selection = null,
+                lastDictatedSpan = TextSpan(dictatedBase.length, next.draft.length),
+            ),
+        )
+    }
     val hasPrompt = next.hasPromptContent || next.isAnsweringRequest
     // Never sent from the background: the words wait in the draft.
     if (delivery == null || errorMessage != null || !hasPrompt || !next.isSceneActive) {
-        return Reduced(stop.state, Effect.merge(stop.effect, noticeExpiry))
+        return Reduced(next, Effect.merge(stop.effect, noticeExpiry))
     }
     // Bound to the request it answered: if that one's gone by then, nothing is sent (never a
     // message draft that came back meanwhile).
@@ -317,9 +347,15 @@ internal fun SessionFeature.stopDictation(state: State): Reduced<State, Action> 
  */
 internal fun SessionFeature.yieldDictation(state: State): Reduced<State, Action> {
     if (!state.dictationIsHere && state.hasLiveDictation) {
+        val stop = stopDictation(state.withDictationError(null).withDictationNotice(null))
+        if (state.dictation.isCorrection) {
+            return Reduced(
+                stop.state.clearVoiceCorrectionSelection(),
+                Effect.merge(stop.effect, releaseDictationHold(DictationHoldRelease.Call), Effect.cancel(CancelID.DictationNotice)),
+            )
+        }
         val transcript = state.dictation.transcript(state.draft)
         val target = SharedDraftTarget(state.dictation.origin?.sessionID)
-        val stop = stopDictation(state.withDictationError(null).withDictationNotice(null))
         val keep = if (transcript.isEmpty()) {
             Effect.none()
         } else {
@@ -342,6 +378,15 @@ internal fun SessionFeature.yieldDictation(state: State): Reduced<State, Action>
     val hold = state.dictationHold
     val kept = if (hold != null) state.withHeldDictation(hold) else state
     val stop = stopDictation(kept)
+    if (state.dictation.isCorrection) {
+        return Reduced(
+            stop.state.clearVoiceCorrectionSelection(),
+            Effect.merge(
+                Effect.concatenate(stop.effect, releaseDictationHold(DictationHoldRelease.Call)),
+                Effect.cancel(CancelID.DictationNotice),
+            ),
+        )
+    }
     return Reduced(stop.state, Effect.concatenate(stop.effect, releaseDictationHold(DictationHoldRelease.Call)))
 }
 

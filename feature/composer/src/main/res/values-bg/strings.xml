@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Файлове</string>
     <string name="composer_attachment_menu_location">Местоположение</string>
     <string name="composer_attachment_menu_paste">Поставяне</string>
+    <string name="composer_attachment_menu_correct_by_voice">Коригиране с глас</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Нова сесия</string>
     <string name="composer_autocomplete_skill">Умение</string>
@@ -192,6 +193,13 @@
     <string name="composer_dictation_timeout">Сървърът за диктуване не отговори навреме.</string>
     <string name="composer_dictation_capture_failed">Неуспешно записване на аудио за диктуване.</string>
     <string name="composer_dictation_no_speech">Не е засечена реч</string>
+    <string name="composer_dictation_correction_applied">Корекцията е приложена</string>
+    <string name="composer_dictation_correction_undone">Корекцията е отменена</string>
+    <string name="composer_dictation_correction_ambiguous">Не разбрах какво да променя. Нищо не е променено.</string>
+    <string name="composer_dictation_correction_no_target">Първо изберете текст или продиктувайте нещо.</string>
+    <string name="composer_dictation_correction_empty">Не чух корекция. Нищо не е променено.</string>
+    <string name="composer_dictation_correction_no_undo">Няма нищо за отмяна.</string>
+    <string name="composer_dictation_correction_unchanged">Няма нищо за промяна.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Качване, %1$s</string>

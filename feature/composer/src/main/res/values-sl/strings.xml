@@ -164,6 +164,7 @@
     <string name="composer_attachment_menu_files">Datoteke</string>
     <string name="composer_attachment_menu_location">Lokacija</string>
     <string name="composer_attachment_menu_paste">Prilepi</string>
+    <string name="composer_attachment_menu_correct_by_voice">Popravi z glasom</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nova seja</string>
     <string name="composer_autocomplete_skill">Spretnost</string>
@@ -198,6 +199,13 @@
     <string name="composer_dictation_timeout">Strežnik za narekovanje se je odzival predolgo.</string>
     <string name="composer_dictation_capture_failed">Zvoka za narekovanje ni bilo mogoče zajeti.</string>
     <string name="composer_dictation_no_speech">Govora ni zaznati.</string>
+    <string name="composer_dictation_correction_applied">Popravek uporabljen</string>
+    <string name="composer_dictation_correction_undone">Popravek razveljavljen</string>
+    <string name="composer_dictation_correction_ambiguous">Ni bilo mogoče ugotoviti, kaj spremeniti. Nič ni spremenjeno.</string>
+    <string name="composer_dictation_correction_no_target">Najprej izberite besedilo ali kaj narekujte.</string>
+    <string name="composer_dictation_correction_empty">Popravka ni bilo slišati. Nič ni spremenjeno.</string>
+    <string name="composer_dictation_correction_no_undo">Ničesar ni za razveljaviti.</string>
+    <string name="composer_dictation_correction_unchanged">Ničesar ni za spremeniti.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Nalaganje, %1$s</string>

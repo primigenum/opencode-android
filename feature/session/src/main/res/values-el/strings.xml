@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Σε εξέλιξη</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">Κύρια συνεδρία</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Εμφάνιση ενεργών υποπρακτόρων, σεναρίων και κελυφών</string>
     <string name="session_background_work_collapsed_description">Συμπτυγμένο</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$d μηνύματα σε αναμονή</item>
     </plurals>
     <string name="session_dictation_preparing">Προετοιμασία υπαγόρευσης…</string>
+    <string name="session_voice_correction_preparing">Προετοιμασία φωνητικής διόρθωσης…</string>
+    <string name="session_voice_correction_listening">Πείτε τη διόρθωσή σας</string>
+    <string name="session_voice_correction_applying">Εφαρμογή διόρθωσης…</string>
+    <string name="session_voice_correction_stop_description">Διακοπή και εφαρμογή διόρθωσης</string>
+    <string name="session_voice_correction_cancel_description">Ακύρωση διόρθωσης</string>
+    <string name="session_voice_correction_undo">Αναίρεση</string>
     <string name="session_message_placeholder">Μήνυμα</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Επιστροφή στην κύρια συνεδρία</string>
-    <string name="session_subagent_main_session">Κύρια συνεδρία</string>
     <string name="session_header_open_from_catch_up_label">Άνοιγμα συνεδρίας και έξοδος από την ενημέρωση</string>
     <string name="session_header_show_details_label">Εμφάνιση λεπτομερειών συνεδρίας</string>
     <string name="session_header_idle_description">Σε αδράνεια</string>

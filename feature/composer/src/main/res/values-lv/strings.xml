@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Faili</string>
     <string name="composer_attachment_menu_location">Atrašanās vieta</string>
     <string name="composer_attachment_menu_paste">Ielīmēt</string>
+    <string name="composer_attachment_menu_correct_by_voice">Labot ar balsi</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Jauna sesija</string>
     <string name="composer_autocomplete_skill">Prasme</string>
@@ -195,6 +196,13 @@
     <string name="composer_dictation_timeout">Diktēšanas serveris pārāk ilgi neatbildēja.</string>
     <string name="composer_dictation_capture_failed">Neizdevās ierakstīt audio diktēšanai.</string>
     <string name="composer_dictation_no_speech">Nav atklāta runa</string>
+    <string name="composer_dictation_correction_applied">Labojums piemērots</string>
+    <string name="composer_dictation_correction_undone">Labojums atsaukts</string>
+    <string name="composer_dictation_correction_ambiguous">Neizdevās saprast, ko mainīt. Nekas nav mainīts.</string>
+    <string name="composer_dictation_correction_no_target">Vispirms atlasiet tekstu vai kaut ko nodiktējiet.</string>
+    <string name="composer_dictation_correction_empty">Netika dzirdēts neviens labojums. Nekas nav mainīts.</string>
+    <string name="composer_dictation_correction_no_undo">Nav ko atsaukt.</string>
+    <string name="composer_dictation_correction_unchanged">Nav ko mainīt.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Augšupielādē, %1$s</string>

@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">Tệp</string>
     <string name="composer_attachment_menu_location">Vị trí</string>
     <string name="composer_attachment_menu_paste">Dán</string>
+    <string name="composer_attachment_menu_correct_by_voice">Sửa bằng giọng nói</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Phiên mới</string>
     <string name="composer_autocomplete_skill">Kỹ năng</string>
@@ -189,6 +190,13 @@
     <string name="composer_dictation_timeout">Máy chủ nhập giọng nói phản hồi quá lâu.</string>
     <string name="composer_dictation_capture_failed">Không thể ghi âm để nhập bằng giọng nói.</string>
     <string name="composer_dictation_no_speech">Không nhận diện được giọng nói</string>
+    <string name="composer_dictation_correction_applied">Đã áp dụng chỉnh sửa</string>
+    <string name="composer_dictation_correction_undone">Đã hoàn tác chỉnh sửa</string>
+    <string name="composer_dictation_correction_ambiguous">Không thể xác định cần sửa gì. Không có gì thay đổi.</string>
+    <string name="composer_dictation_correction_no_target">Hãy chọn văn bản hoặc đọc nội dung gì đó trước.</string>
+    <string name="composer_dictation_correction_empty">Không nghe thấy nội dung chỉnh sửa nào. Không có gì thay đổi.</string>
+    <string name="composer_dictation_correction_no_undo">Không có gì để hoàn tác.</string>
+    <string name="composer_dictation_correction_unchanged">Không có gì để thay đổi.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Đang tải lên, %1$s</string>

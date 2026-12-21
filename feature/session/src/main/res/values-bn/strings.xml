@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">চলছে</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">মূল সেশন</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">চলমান সাবএজেন্ট, স্ক্রিপ্ট ও শেল দেখান</string>
     <string name="session_background_work_collapsed_description">সঙ্কুচিত</string>
@@ -138,10 +139,15 @@
         <item quantity="other">%1$dটি সারিবদ্ধ বার্তা</item>
     </plurals>
     <string name="session_dictation_preparing">মুখে বলে লেখার প্রস্তুতি চলছে…</string>
+    <string name="session_voice_correction_preparing">ভয়েস সংশোধনের প্রস্তুতি চলছে…</string>
+    <string name="session_voice_correction_listening">আপনার সংশোধন বলুন</string>
+    <string name="session_voice_correction_applying">সংশোধন প্রয়োগ হচ্ছে…</string>
+    <string name="session_voice_correction_stop_description">থামিয়ে সংশোধন প্রয়োগ করুন</string>
+    <string name="session_voice_correction_cancel_description">সংশোধন বাতিল করুন</string>
+    <string name="session_voice_correction_undo">পূর্বাবস্থায় ফেরান</string>
     <string name="session_message_placeholder">বার্তা</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">মূল সেশনে ফিরে যান</string>
-    <string name="session_subagent_main_session">মূল সেশন</string>
     <string name="session_header_open_from_catch_up_label">সেশন খুলে আপডেট দেখা থেকে বের হন</string>
     <string name="session_header_show_details_label">সেশনের বিস্তারিত দেখান</string>
     <string name="session_header_idle_description">নিষ্ক্রিয়</string>

@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">กำลังทำงาน</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">เซสชันหลัก</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">แสดงตัวแทนย่อย สคริปต์ และเชลล์ที่กำลังทำงาน</string>
     <string name="session_background_work_collapsed_description">ย่อแล้ว</string>
@@ -136,10 +137,15 @@
         <item quantity="other">ข้อความอยู่ในคิว %1$d ข้อความ</item>
     </plurals>
     <string name="session_dictation_preparing">กำลังเตรียมการพูดเพื่อพิมพ์…</string>
+    <string name="session_voice_correction_preparing">กำลังเตรียมการแก้ไขด้วยเสียง…</string>
+    <string name="session_voice_correction_listening">พูดคำแก้ไขของคุณ</string>
+    <string name="session_voice_correction_applying">กำลังใช้การแก้ไข…</string>
+    <string name="session_voice_correction_stop_description">หยุดและใช้การแก้ไข</string>
+    <string name="session_voice_correction_cancel_description">ยกเลิกการแก้ไข</string>
+    <string name="session_voice_correction_undo">เลิกทำ</string>
     <string name="session_message_placeholder">ข้อความ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">กลับไปยังเซสชันหลัก</string>
-    <string name="session_subagent_main_session">เซสชันหลัก</string>
     <string name="session_header_open_from_catch_up_label">เปิดเซสชันและออกจากการติดตามอัปเดต</string>
     <string name="session_header_show_details_label">แสดงรายละเอียดเซสชัน</string>
     <string name="session_header_idle_description">ว่าง</string>

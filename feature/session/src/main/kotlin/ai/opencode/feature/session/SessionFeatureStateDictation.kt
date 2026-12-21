@@ -16,6 +16,10 @@ val State.dictationIsHere: Boolean get() = dictation.visibleOn(session?.id)
 val State.isDictating: Boolean get() = dictationIsHere && dictation.isDictating
 val State.isPreparingDictation: Boolean get() = dictationIsHere && dictation.isPreparing
 val State.isFinishingDictation: Boolean get() = dictationIsHere && dictation.isFinishing
+/** A voice-correction recording is live on this screen: no partial or transcript reaches the draft. */
+val State.isVoiceCorrecting: Boolean get() = dictationIsHere && dictation.isCorrection && dictation.hasLive
+/** The correction recording is heard and its final transcript is being computed. */
+val State.isFinishingVoiceCorrection: Boolean get() = dictationIsHere && dictation.isCorrection && dictation.isFinishing
 
 /** Recording, or finalizing its last words, on this screen or another. */
 val State.hasLiveDictation: Boolean get() = dictation.hasLive
@@ -79,6 +83,7 @@ val State.carriedDictation: DictationFeature.Carried?
             transcript = dictation.transcript(draft),
             sending = sendingDictation,
             isAnswer = isAnsweringRequest && hasLiveDictationHere,
+            isCorrection = dictation.isCorrection,
             origin = dictation.origin ?: DictationFeature.Origin(session?.id),
             base = dictation.base,
         )
@@ -106,13 +111,16 @@ fun State.keepAsDraft(kept: DraftState): State {
 /** Takes over a recording from the screen this one replaces. */
 fun State.adoptDictation(carried: DictationFeature.Carried): State {
     var next = withDictationRecording(carried.recording).withDictationPress(carried.press).withSendingDictation(carried.sending)
+    if (carried.isCorrection) next = next.withDictationIsCorrection(false).withDictationCorrectionTranscript("")
     if (carried.phase == DictationFeature.Phase.Idle) return next
-    if (carried.isAnswer) {
-        // An answer's words never land in another session: the mic stops when this screen's task starts.
+    if (carried.isAnswer || carried.isCorrection) {
+        // An answer's or a correction's words never land in another session: the mic stops when this screen's task starts.
         return next.withDictationPhase(DictationFeature.Phase.Idle)
             .withDictationHold(null)
             .withDictationOrigin(null)
             .withDictationDetachedTranscript(null)
+            .withDictationIsCorrection(false)
+            .withDictationCorrectionTranscript("")
             .withDiscardedDictation(DictationFeature.Discarded(carried.recording, carried.press))
             .withDictationRecording(next.dictationRecording + 1)
     }

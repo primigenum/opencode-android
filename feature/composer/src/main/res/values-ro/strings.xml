@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Fișiere</string>
     <string name="composer_attachment_menu_location">Locația</string>
     <string name="composer_attachment_menu_paste">Lipește</string>
+    <string name="composer_attachment_menu_correct_by_voice">Corectează prin voce</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Sesiune nouă</string>
     <string name="composer_autocomplete_skill">Abilitate</string>
@@ -195,6 +196,13 @@
     <string name="composer_dictation_timeout">Serverul de dictare nu a răspuns la timp.</string>
     <string name="composer_dictation_capture_failed">Nu s-a putut capta audio pentru dictare.</string>
     <string name="composer_dictation_no_speech">Nu s-a detectat nicio voce.</string>
+    <string name="composer_dictation_correction_applied">Corecție aplicată</string>
+    <string name="composer_dictation_correction_undone">Corecție anulată</string>
+    <string name="composer_dictation_correction_ambiguous">Nu s-a putut înțelege ce trebuie schimbat. Nimic nu s-a schimbat.</string>
+    <string name="composer_dictation_correction_no_target">Selectează textul sau dictează ceva mai întâi.</string>
+    <string name="composer_dictation_correction_empty">Nu s-a auzit nicio corecție. Nimic nu s-a schimbat.</string>
+    <string name="composer_dictation_correction_no_undo">Nimic de anulat.</string>
+    <string name="composer_dictation_correction_unchanged">Nimic de schimbat.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Se încarcă, %1$s</string>

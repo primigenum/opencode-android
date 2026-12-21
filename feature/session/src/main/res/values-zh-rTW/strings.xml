@@ -3,6 +3,7 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">執行中</string>
     <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
+    <string name="session_subagent_main_session">主要工作階段</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">顯示執行中的子代理、腳本與 Shell</string>
     <string name="session_background_work_collapsed_description">已摺疊</string>
@@ -136,10 +137,15 @@
         <item quantity="other">%1$d 則訊息已加入佇列</item>
     </plurals>
     <string name="session_dictation_preparing">正在準備口述輸入…</string>
+    <string name="session_voice_correction_preparing">正在準備語音校正…</string>
+    <string name="session_voice_correction_listening">說出你的校正內容</string>
+    <string name="session_voice_correction_applying">正在套用校正…</string>
+    <string name="session_voice_correction_stop_description">停止並套用校正</string>
+    <string name="session_voice_correction_cancel_description">取消校正</string>
+    <string name="session_voice_correction_undo">復原</string>
     <string name="session_message_placeholder">訊息</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">返回主要工作階段</string>
-    <string name="session_subagent_main_session">主要工作階段</string>
     <string name="session_header_open_from_catch_up_label">開啟工作階段並離開補看動態</string>
     <string name="session_header_show_details_label">顯示工作階段詳細資訊</string>
     <string name="session_header_idle_description">閒置</string>
