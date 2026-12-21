@@ -218,7 +218,7 @@ private fun ConnectedProviderRow(integration: OpenCodeIntegration, onClick: () -
     if (accounts.size > 1) details += pluralStringResource(R.plurals.settings_connections_count, accounts.size, accounts.size)
     SettingsRowFrame(onClick = onClick) {
         ProviderMark(integration)
-        SettingsRowText(integration.name, details.joinToString(" · ").ifEmpty { null }, Modifier.weight(1f))
+        SettingsRowText(integration.name, details.joinToString(" · ").ifEmpty { null }, Modifier.weight(1f), summaryLines = 1)
         SettingsBadge(active.methodTitle)
         OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
     }

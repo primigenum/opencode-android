@@ -276,7 +276,7 @@ fun SettingsRowFrame(
  * caption or few words), up to two lines.
  */
 @Composable
-fun SettingsRowText(title: String, summary: String?, modifier: Modifier = Modifier) {
+fun SettingsRowText(title: String, summary: String?, modifier: Modifier = Modifier, summaryLines: Int = 2) {
     // Inter's tight line height sets the summary right against the title without a small gap.
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(title, style = SettingsText.title, color = OpenCodeTheme.colors.text)
@@ -285,7 +285,7 @@ fun SettingsRowText(title: String, summary: String?, modifier: Modifier = Modifi
                 summary,
                 style = SettingsText.summary,
                 color = OpenCodeTheme.colors.secondaryText,
-                maxLines = 2,
+                maxLines = summaryLines,
                 overflow = TextOverflow.Ellipsis,
             )
         }
