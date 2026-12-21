@@ -7,6 +7,7 @@ import ai.opencode.feature.system.intents.OpenCodeControlKind
 import ai.opencode.feature.system.intents.SessionControlValue
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.intents.SystemActionActivity
+import android.app.Application
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
@@ -56,8 +57,9 @@ abstract class OpenCodeTileService : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
+        if (application.javaClass == Application::class.java) return
         val tile = qsTile ?: return
-        val value = SessionControlValue.of(null, OpenCodeControls.directory(this))
+        val value = SessionControlValue(null, getString(R.string.system_last_viewed_session), null)
         tile.label = label(value)
         tile.subtitle = subtitle(value)
         tile.icon = Icon.createWithResource(this, symbol.drawable)
