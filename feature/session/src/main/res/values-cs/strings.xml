@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Otevřít fotografii na celou obrazovku</string>
     <string name="session_attachment_image_description">Obrázková příloha %1$d</string>
     <string name="session_attachment_video_description">Video příloha %1$d</string>
+    <string name="session_attachment_video_file_description">Video příloha %1$s</string>
+    <string name="session_attachment_open_video_label">Přehrát video na celou obrazovku</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Vlastní odpověď</string>
     <string name="session_answer_own_type_label">Napište nebo nadiktujte vlastní odpověď</string>

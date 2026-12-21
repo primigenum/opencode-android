@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Odpri fotografijo čez cel zaslon</string>
     <string name="session_attachment_image_description">Slikovna priloga %1$d</string>
     <string name="session_attachment_video_description">Videopriloga %1$d</string>
+    <string name="session_attachment_video_file_description">Videopriloga %1$s</string>
+    <string name="session_attachment_open_video_label">Predvajaj videoposnetek čez cel zaslon</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Vaš odgovor</string>
     <string name="session_answer_own_type_label">Vnesite ali narekujte svoj odgovor</string>

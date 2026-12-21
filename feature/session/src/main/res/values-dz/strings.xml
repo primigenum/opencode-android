@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">པར་གསལ་གཞི་གངམ་སྦེ་ཁ་ཕྱེ།</string>
     <string name="session_attachment_image_description">པར་མཉམ་སྦྲགས་ %1$d</string>
     <string name="session_attachment_video_description">གློག་བརྙན་མཉམ་སྦྲགས་ %1$d</string>
+    <string name="session_attachment_video_file_description">གློག་བརྙན་མཉམ་སྦྲགས་ %1$s</string>
+    <string name="session_attachment_open_video_label">གློག་བརྙན་གསལ་གཞི་གང་སྦེ་གཏང་།</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ཁྱོད་རང་གི་ལན།</string>
     <string name="session_answer_own_type_label">རང་གི་ལན་ཡིག་གུ་བརྐྱབ་ཡང་ན་ཁ་ལས་སླབ།</string>

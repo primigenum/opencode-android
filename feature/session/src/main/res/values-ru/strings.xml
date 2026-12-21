@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Открыть фото на весь экран</string>
     <string name="session_attachment_image_description">Вложенное изображение %1$d</string>
     <string name="session_attachment_video_description">Вложенное видео %1$d</string>
+    <string name="session_attachment_video_file_description">Вложенное видео %1$s</string>
+    <string name="session_attachment_open_video_label">Воспроизвести видео на весь экран</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Свой ответ</string>
     <string name="session_answer_own_type_label">Введите или продиктуйте свой ответ</string>

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Opna ljósmyndina á öllum skjánum</string>
     <string name="session_attachment_image_description">Myndviðhengi %1$d</string>
     <string name="session_attachment_video_description">Myndbandsviðhengi %1$d</string>
+    <string name="session_attachment_video_file_description">Myndbandsviðhengi %1$s</string>
+    <string name="session_attachment_open_video_label">Spila myndbandið á öllum skjánum</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Þitt eigið svar</string>
     <string name="session_answer_own_type_label">Skrifaðu eða lestu inn þitt eigið svar</string>

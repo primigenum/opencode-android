@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Fotó megnyitása teljes képernyőn</string>
     <string name="session_attachment_image_description">%1$d. képmelléklet</string>
     <string name="session_attachment_video_description">%1$d. videómelléklet</string>
+    <string name="session_attachment_video_file_description">Videómelléklet: %1$s</string>
+    <string name="session_attachment_open_video_label">Videó lejátszása teljes képernyőn</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Saját válasz</string>
     <string name="session_answer_own_type_label">Írja be vagy diktálja le saját válaszát</string>

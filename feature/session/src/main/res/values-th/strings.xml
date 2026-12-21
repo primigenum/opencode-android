@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">เปิดรูปถ่ายเต็มจอ</string>
     <string name="session_attachment_image_description">รูปภาพแนบ %1$d</string>
     <string name="session_attachment_video_description">วิดีโอแนบ %1$d</string>
+    <string name="session_attachment_video_file_description">วิดีโอแนบ %1$s</string>
+    <string name="session_attachment_open_video_label">เล่นวิดีโอแบบเต็มจอ</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">คำตอบของคุณเอง</string>
     <string name="session_answer_own_type_label">พิมพ์หรือพูดคำตอบของคุณ</string>

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Deschide fotografia pe tot ecranul</string>
     <string name="session_attachment_image_description">Imagine atașată %1$d</string>
     <string name="session_attachment_video_description">Video atașat %1$d</string>
+    <string name="session_attachment_video_file_description">Video atașat %1$s</string>
+    <string name="session_attachment_open_video_label">Redă videoclipul pe tot ecranul</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Răspunsul tău propriu</string>
     <string name="session_answer_own_type_label">Scrie sau dictează propriul răspuns</string>

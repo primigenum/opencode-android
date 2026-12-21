@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Fotoğrafı tam ekran aç</string>
     <string name="session_attachment_image_description">Görsel eki %1$d</string>
     <string name="session_attachment_video_description">Video eki %1$d</string>
+    <string name="session_attachment_video_file_description">Video eki: %1$s</string>
+    <string name="session_attachment_open_video_label">Videoyu tam ekran oynat</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Kendi yanıtınız</string>
     <string name="session_answer_own_type_label">Kendi yanıtınızı yazın veya söyleyin</string>

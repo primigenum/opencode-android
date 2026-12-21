@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Åpne bildet i fullskjerm</string>
     <string name="session_attachment_image_description">Bildevedlegg %1$d</string>
     <string name="session_attachment_video_description">Videovedlegg %1$d</string>
+    <string name="session_attachment_video_file_description">Videovedlegg %1$s</string>
+    <string name="session_attachment_open_video_label">Spill av videoen i fullskjerm</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ditt eget svar</string>
     <string name="session_answer_own_type_label">Skriv eller dikter ditt eget svar</string>

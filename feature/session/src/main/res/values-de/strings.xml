@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Foto im Vollbild öffnen</string>
     <string name="session_attachment_image_description">Bildanhang %1$d</string>
     <string name="session_attachment_video_description">Videoanhang %1$d</string>
+    <string name="session_attachment_video_file_description">Videoanhang %1$s</string>
+    <string name="session_attachment_open_video_label">Video im Vollbild abspielen</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Deine eigene Antwort</string>
     <string name="session_answer_own_type_label">Eigene Antwort eingeben oder diktieren</string>

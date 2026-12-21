@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Atidaryti nuotrauką visame ekrane</string>
     <string name="session_attachment_image_description">Vaizdo priedas %1$d</string>
     <string name="session_attachment_video_description">Vaizdo įrašo priedas %1$d</string>
+    <string name="session_attachment_video_file_description">Vaizdo įrašo priedas %1$s</string>
+    <string name="session_attachment_open_video_label">Leisti vaizdo įrašą per visą ekraną</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Jūsų atsakymas</string>
     <string name="session_answer_own_type_label">Įveskite arba padiktuokite savo atsakymą</string>

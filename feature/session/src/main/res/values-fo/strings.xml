@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Opna myndina á fullum skíggja</string>
     <string name="session_attachment_image_description">Viðheft mynd %1$d</string>
     <string name="session_attachment_video_description">Viðheft sjónband %1$d</string>
+    <string name="session_attachment_video_file_description">Viðheft sjónband %1$s</string>
+    <string name="session_attachment_open_video_label">Spæl sjónbandið á heilum skíggja</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Títt egna svar</string>
     <string name="session_answer_own_type_label">Skriva ella tala títt egna svar inn</string>

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ເປີດຮູບຖ່າຍເຕັມຈໍ</string>
     <string name="session_attachment_image_description">ຮູບພາບແນບ %1$d</string>
     <string name="session_attachment_video_description">ວິດີໂອແນບ %1$d</string>
+    <string name="session_attachment_video_file_description">ວິດີໂອແນບ %1$s</string>
+    <string name="session_attachment_open_video_label">ຫຼິ້ນວິດີໂອເຕັມຈໍ</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ຄຳຕອບຂອງເຈົ້າເອງ</string>
     <string name="session_answer_own_type_label">ພິມ ຫຼື ເວົ້າຄຳຕອບຂອງເຈົ້າ</string>

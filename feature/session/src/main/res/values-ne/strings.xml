@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">फोटो पूरा स्क्रिनमा खोल्नुहोस्</string>
     <string name="session_attachment_image_description">छवि संलग्नक %1$d</string>
     <string name="session_attachment_video_description">भिडियो संलग्नक %1$d</string>
+    <string name="session_attachment_video_file_description">भिडियो संलग्नक %1$s</string>
+    <string name="session_attachment_open_video_label">भिडियो पूरा स्क्रिनमा चलाउनुहोस्</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">तपाईंको आफ्नै उत्तर</string>
     <string name="session_answer_own_type_label">आफ्नो उत्तर टाइप गर्नुहोस् वा बोलेर लेख्नुहोस्</string>

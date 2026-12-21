@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Аксро дар тамоми экран кушоед</string>
     <string name="session_attachment_image_description">Замимаи тасвирӣ %1$d</string>
     <string name="session_attachment_video_description">Замимаи видеоӣ %1$d</string>
+    <string name="session_attachment_video_file_description">Замимаи видеоӣ %1$s</string>
+    <string name="session_attachment_open_video_label">Видеоро дар экрани пурра пахш кунед</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ҷавоби худи шумо</string>
     <string name="session_answer_own_type_label">Ҷавоби худро нависед ё дикта кунед</string>

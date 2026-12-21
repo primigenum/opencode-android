@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Apri la foto a schermo intero</string>
     <string name="session_attachment_image_description">Immagine allegata %1$d</string>
     <string name="session_attachment_video_description">Video allegato %1$d</string>
+    <string name="session_attachment_video_file_description">Video allegato %1$s</string>
+    <string name="session_attachment_open_video_label">Riproduci il video a schermo intero</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">La tua risposta</string>
     <string name="session_answer_own_type_label">Scrivi o detta la tua risposta</string>

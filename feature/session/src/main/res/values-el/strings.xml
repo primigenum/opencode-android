@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Άνοιγμα φωτογραφίας σε πλήρη οθόνη</string>
     <string name="session_attachment_image_description">Συνημμένη εικόνα %1$d</string>
     <string name="session_attachment_video_description">Συνημμένο βίντεο %1$d</string>
+    <string name="session_attachment_video_file_description">Συνημμένο βίντεο %1$s</string>
+    <string name="session_attachment_open_video_label">Αναπαραγωγή βίντεο σε πλήρη οθόνη</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Η δική σας απάντηση</string>
     <string name="session_answer_own_type_label">Γράψτε ή υπαγορεύστε τη δική σας απάντηση</string>

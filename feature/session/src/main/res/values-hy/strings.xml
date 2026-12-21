@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Բացել լուսանկարն ամբողջ էկրանով</string>
     <string name="session_attachment_image_description">Կցված պատկեր %1$d</string>
     <string name="session_attachment_video_description">Կցված տեսանյութ %1$d</string>
+    <string name="session_attachment_video_file_description">Կցված տեսանյութ՝ %1$s</string>
+    <string name="session_attachment_open_video_label">Նվագարկել տեսանյութն ամբողջ էկրանով</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ձեր սեփական պատասխանը</string>
     <string name="session_answer_own_type_label">Գրեք կամ թելադրեք ձեր պատասխանը</string>

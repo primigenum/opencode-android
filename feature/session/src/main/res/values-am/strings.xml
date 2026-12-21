@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ፎቶውን በሙሉ ማያ ገጽ ክፈት</string>
     <string name="session_attachment_image_description">የምስል አባሪ %1$d</string>
     <string name="session_attachment_video_description">የቪዲዮ አባሪ %1$d</string>
+    <string name="session_attachment_video_file_description">የቪዲዮ አባሪ %1$s</string>
+    <string name="session_attachment_open_video_label">ቪዲዮውን በሙሉ ማያ ገጽ አጫውት</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">የራስዎ መልስ</string>
     <string name="session_answer_own_type_label">የራስዎን መልስ ይጻፉ ወይም በድምፅ ያስገቡ</string>

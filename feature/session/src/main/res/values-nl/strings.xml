@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Foto op volledig scherm openen</string>
     <string name="session_attachment_image_description">Afbeeldingsbijlage %1$d</string>
     <string name="session_attachment_video_description">Videobijlage %1$d</string>
+    <string name="session_attachment_video_file_description">Videobijlage %1$s</string>
+    <string name="session_attachment_open_video_label">Video op volledig scherm afspelen</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Je eigen antwoord</string>
     <string name="session_answer_own_type_label">Typ of dicteer je eigen antwoord</string>

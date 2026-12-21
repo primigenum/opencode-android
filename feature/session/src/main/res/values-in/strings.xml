@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Buka foto dalam layar penuh</string>
     <string name="session_attachment_image_description">Lampiran gambar %1$d</string>
     <string name="session_attachment_video_description">Lampiran video %1$d</string>
+    <string name="session_attachment_video_file_description">Lampiran video %1$s</string>
+    <string name="session_attachment_open_video_label">Putar video layar penuh</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Jawaban Anda sendiri</string>
     <string name="session_answer_own_type_label">Ketik atau diktekan jawaban Anda sendiri</string>

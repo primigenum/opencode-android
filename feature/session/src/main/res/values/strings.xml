@@ -111,6 +111,8 @@
     <string name="session_attachment_open_photo_label">Open the photo full screen</string>
     <string name="session_attachment_image_description">Image attachment %1$d</string>
     <string name="session_attachment_video_description">Video attachment %1$d</string>
+    <string name="session_attachment_video_file_description">Video attachment %1$s</string>
+    <string name="session_attachment_open_video_label">Play the video full screen</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Your own answer</string>
     <string name="session_answer_own_type_label">Type or dictate your own answer</string>

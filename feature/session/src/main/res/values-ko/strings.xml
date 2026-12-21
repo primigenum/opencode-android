@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">전체 화면으로 사진 열기</string>
     <string name="session_attachment_image_description">이미지 첨부 파일 %1$d</string>
     <string name="session_attachment_video_description">비디오 첨부 파일 %1$d</string>
+    <string name="session_attachment_video_file_description">비디오 첨부 파일 %1$s</string>
+    <string name="session_attachment_open_video_label">전체 화면으로 비디오 재생</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">직접 쓴 답변</string>
     <string name="session_answer_own_type_label">답변을 직접 입력하거나 말하기</string>

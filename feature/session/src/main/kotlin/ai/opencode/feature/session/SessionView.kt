@@ -952,7 +952,7 @@ private fun presentComposerPhoto(
         sourceID = preview.id,
         isMedia = true,
         reducesMotion = reducedMotion,
-        flightAccessories = { mediaID -> ComposerPhotoViewer.flightAccessories(mediaID, store.state.pendingAttachments, context) },
+        flightAccessories = { mediaID -> ComposerPhotoViewer.flightAccessories(mediaID, store.state.pendingAttachments, context, store.state.pendingFiles) },
         onDismiss = {
             viewerStore.close()
             ComposerPhotoViewer.release(preview)

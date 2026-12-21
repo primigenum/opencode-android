@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">ფოტოს სრულ ეკრანზე გახსნა</string>
     <string name="session_attachment_image_description">სურათის დანართი %1$d</string>
     <string name="session_attachment_video_description">ვიდეოს დანართი %1$d</string>
+    <string name="session_attachment_video_file_description">ვიდეოს დანართი %1$s</string>
+    <string name="session_attachment_open_video_label">ვიდეოს დაკვრა სრულ ეკრანზე</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">თქვენი პასუხი</string>
     <string name="session_answer_own_type_label">აკრიფეთ ან უკარნახეთ თქვენი პასუხი</string>

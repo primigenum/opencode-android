@@ -9,6 +9,8 @@ import android.app.Activity
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.MediaStore
 import android.provider.OpenableColumns
@@ -19,6 +21,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.Locale
 import java.util.UUID
@@ -89,6 +92,36 @@ class ComposerFileImporter(private val scope: CoroutineScope) {
         when (source) {
             is ComposerFileSource.Url -> runCatching { ComposerUriStaging.stage(source.uri) }.getOrNull()
             is ComposerFileSource.PhotosPickerItem -> runCatching { ComposerUriStaging.stage(source.uri, id = source.id) }.getOrNull()
+                ?.let(ComposerMoviePoster::adding)
+        }
+    }
+}
+
+/**
+ * A picked video's tile: its first frame and its length, read from the staged movie, so it looks
+ * like a photo with a duration badge while the movie itself uploads. Blocking: call off the main
+ * thread.
+ */
+object ComposerMoviePoster {
+    /** Room to fill the 76 dp tile at 3x and more. */
+    private const val MAX_PIXELS = 480
+    private const val QUALITY = 80
+
+    fun adding(file: ComposerStagedFile): ComposerStagedFile {
+        val retriever = MediaMetadataRetriever()
+        return try {
+            retriever.setDataSource(file.url.path)
+            val frame = retriever.getScaledFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, MAX_PIXELS, MAX_PIXELS) ?: return file
+            val out = ByteArrayOutputStream()
+            val encoded = frame.compress(Bitmap.CompressFormat.JPEG, QUALITY, out)
+            frame.recycle()
+            if (!encoded) return file
+            val seconds = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.div(1000.0)
+            file.copy(poster = out.toByteArray(), videoDuration = seconds)
+        } catch (_: Exception) {
+            file
+        } finally {
+            runCatching { retriever.release() }
         }
     }
 }

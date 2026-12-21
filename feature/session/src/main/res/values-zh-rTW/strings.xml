@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">全螢幕開啟照片</string>
     <string name="session_attachment_image_description">圖片附件 %1$d</string>
     <string name="session_attachment_video_description">影片附件 %1$d</string>
+    <string name="session_attachment_video_file_description">影片附件 %1$s</string>
+    <string name="session_attachment_open_video_label">全螢幕播放影片</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">你自己的答案</string>
     <string name="session_answer_own_type_label">輸入或口述你自己的答案</string>

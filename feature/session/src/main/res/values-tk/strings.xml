@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Suraty doly ekranda açyň</string>
     <string name="session_attachment_image_description">Surat goşundysy %1$d</string>
     <string name="session_attachment_video_description">Wideo goşundysy %1$d</string>
+    <string name="session_attachment_video_file_description">Wideo goşundysy: %1$s</string>
+    <string name="session_attachment_open_video_label">Wideony doly ekranda aýtdyryň</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Öz jogabyňyz</string>
     <string name="session_answer_own_type_label">Öz jogabyňyzy ýazyň ýa-da aýdyp ýazdyryň</string>

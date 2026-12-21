@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Ava foto täisekraanil</string>
     <string name="session_attachment_image_description">Pildimanus %1$d</string>
     <string name="session_attachment_video_description">Videomanus %1$d</string>
+    <string name="session_attachment_video_file_description">Videomanus %1$s</string>
+    <string name="session_attachment_open_video_label">Esita video täisekraanil</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Sinu enda vastus</string>
     <string name="session_answer_own_type_label">Kirjuta või dikteeri oma vastus</string>

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Öppna fotot i helskärm</string>
     <string name="session_attachment_image_description">Bildbilaga %1$d</string>
     <string name="session_attachment_video_description">Videobilaga %1$d</string>
+    <string name="session_attachment_video_file_description">Videobilaga %1$s</string>
+    <string name="session_attachment_open_video_label">Spela upp videon i helskärm</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ditt eget svar</string>
     <string name="session_answer_own_type_label">Skriv eller diktera ditt eget svar</string>

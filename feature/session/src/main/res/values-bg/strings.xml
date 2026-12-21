@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Отворете снимката на цял екран</string>
     <string name="session_attachment_image_description">Прикачено изображение %1$d</string>
     <string name="session_attachment_video_description">Прикачено видео %1$d</string>
+    <string name="session_attachment_video_file_description">Прикачено видео %1$s</string>
+    <string name="session_attachment_open_video_label">Възпроизвеждане на видеото на цял екран</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ваш собствен отговор</string>
     <string name="session_answer_own_type_label">Напишете или продиктувайте свой отговор</string>

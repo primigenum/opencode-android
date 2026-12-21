@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Mở ảnh toàn màn hình</string>
     <string name="session_attachment_image_description">Hình ảnh đính kèm %1$d</string>
     <string name="session_attachment_video_description">Video đính kèm %1$d</string>
+    <string name="session_attachment_video_file_description">Video đính kèm %1$s</string>
+    <string name="session_attachment_open_video_label">Phát video toàn màn hình</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Câu trả lời riêng của bạn</string>
     <string name="session_answer_own_type_label">Nhập hoặc đọc câu trả lời riêng của bạn</string>

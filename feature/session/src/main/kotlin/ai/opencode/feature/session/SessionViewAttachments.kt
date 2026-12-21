@@ -74,6 +74,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import ai.opencode.core.ui.OpenCodeAlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -429,7 +430,7 @@ internal fun drawingHandler(
 }
 
 internal fun drawingAccessories(store: StoreOf<SessionFeature.State, SessionFeature.Action>, context: Context): (String) -> List<MediaFlightAccessory> =
-    { mediaID -> ComposerPhotoViewer.flightAccessories(mediaID, store.state.pendingAttachments, context) }
+    { mediaID -> ComposerPhotoViewer.flightAccessories(mediaID, store.state.pendingAttachments, context, store.state.pendingFiles) }
 
 /**
  * The two import alerts iOS `SessionView` presents: “Couldn’t Add Image” with the import's
@@ -749,14 +750,30 @@ fun PendingAttachmentsRow(
         }
         items(files, key = { "file-${it.id}" }) { file ->
             val key = "file-${file.id}"
+            val poster = file.poster
+            // A failed upload falls back to the file card, which says why and retries.
+            val showsTile = poster != null && ComposerPhotoViewer.isVisualFile(file) && !file.isFailed
+            val viewing = showsTile && ComposerPhotoViewer.isShowing(file.id.toString())
             RemovableAttachment(
                 label = if (file.isUploading) stringResource(R.string.session_attachment_cancel_upload_description, file.name) else stringResource(R.string.session_attachment_remove_description, file.name),
                 identifier = "remove-pending-file-${file.name}",
                 reduceMotion = reduceMotion,
                 onRemove = removing(key) { onRemoveFile(file.id) },
+                viewing = viewing,
                 modifier = itemMotion(key),
             ) {
-                ComposerFileChip(
+                if (showsTile && poster != null) {
+                    PendingVideoTile(
+                        file,
+                        poster,
+                        Modifier
+                            .mediaZoomSource(ComposerPhotoViewer.mediaID(file.id.toString()), radius, showsMedia = true)
+                            .alpha(if (viewing) 0f else 1f),
+                        onOpen = onOpenPhoto?.let { open -> { open(file.id.toString()) } },
+                        height = { tileHeight },
+                        radius = radius,
+                    )
+                } else ComposerFileChip(
                     file = file,
                     canRetry = canRetryFiles,
                     onRetry = { onRetryFile(file.id) },
@@ -994,6 +1011,69 @@ private fun AttachmentThumbnail(
         }
         attachment.videoDuration?.let { duration ->
             VideoDurationBadge(formatVideoDuration(duration), modifier = Modifier.align(Alignment.BottomStart).padding(PlusMenuTunables.VIDEO_BADGE_INSET.dp))
+        }
+    }
+}
+
+/**
+ * iOS `pendingVideoTile`: a picked video drawn like a photo tile, its first frame with its
+ * duration and a spinner while the movie uploads. [onOpen] plays it full screen.
+ */
+@Composable
+private fun PendingVideoTile(
+    file: ComposerFileAttachment,
+    poster: ByteArray,
+    modifier: Modifier = Modifier,
+    onOpen: (() -> Unit)? = null,
+    height: () -> Dp = { PendingAttachmentMetrics.slotSide },
+    radius: Dp = PendingAttachmentMetrics.slotRadius,
+) {
+    val density = LocalDensity.current
+    val openLabel = stringResource(R.string.session_attachment_open_video_label)
+    val description = stringResource(R.string.session_attachment_video_file_description, file.name)
+    val target = with(density) { PendingAttachmentMetrics.slotSide.roundToPx() }
+    val image by produceState<ImageBitmap?>(null, file.id) {
+        value = withContext(Dispatchers.Default) { decodeThumbnail(poster, target) }
+    }
+    val duration = file.videoDuration?.let(::formatVideoDuration)
+    val status = if (file.isUploading) ComposerFileChip.statusDescription(file) else null
+    Box(
+        modifier
+            .width(PendingAttachmentMetrics.slotSide)
+            .layout { measurable, constraints ->
+                val side = height().roundToPx()
+                val placeable = measurable.measure(constraints.copy(minHeight = side, maxHeight = side))
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            }
+            .clip(RoundedCornerShape(radius))
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .then(
+                if (onOpen == null) {
+                    Modifier
+                } else {
+                    Modifier.clickable(interactionSource = null, indication = null, role = Role.Image, onClickLabel = openLabel, onClick = onOpen)
+                },
+            )
+            .semantics {
+                contentDescription = description
+                listOfNotNull(duration, status).joinToString(", ").takeIf { it.isNotEmpty() }?.let { stateDescription = it }
+            }
+            .testTag("pending-file-${file.name}"),
+    ) {
+        val bitmap = image
+        if (bitmap != null) {
+            Image(bitmap, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        }
+        if (duration != null) {
+            VideoDurationBadge(duration, modifier = Modifier.align(Alignment.BottomStart).padding(PlusMenuTunables.VIDEO_BADGE_INSET.dp))
+        }
+        if (file.isUploading) {
+            CircularProgressIndicator(
+                progress = { file.progress.toFloat() },
+                modifier = Modifier.align(Alignment.Center).size(28.dp),
+                color = Color.White,
+                trackColor = Color.White.copy(alpha = 0.3f),
+            )
         }
     }
 }

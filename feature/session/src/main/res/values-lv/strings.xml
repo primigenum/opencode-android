@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Atvērt fotoattēlu pilnekrānā</string>
     <string name="session_attachment_image_description">Attēla pielikums %1$d</string>
     <string name="session_attachment_video_description">Video pielikums %1$d</string>
+    <string name="session_attachment_video_file_description">Video pielikums %1$s</string>
+    <string name="session_attachment_open_video_label">Atskaņot video pilnekrānā</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Tava atbilde</string>
     <string name="session_answer_own_type_label">Ieraksti vai diktē savu atbildi</string>

@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Отвори фотографију преко целог екрана</string>
     <string name="session_attachment_image_description">Приложена слика %1$d</string>
     <string name="session_attachment_video_description">Приложени видео %1$d</string>
+    <string name="session_attachment_video_file_description">Приложени видео %1$s</string>
+    <string name="session_attachment_open_video_label">Пусти видео преко целог екрана</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ваш одговор</string>
     <string name="session_answer_own_type_label">Упишите или издиктирајте свој одговор</string>

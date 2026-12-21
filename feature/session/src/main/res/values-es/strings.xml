@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Abrir la foto a pantalla completa</string>
     <string name="session_attachment_image_description">Imagen adjunta %1$d</string>
     <string name="session_attachment_video_description">Vídeo adjunto %1$d</string>
+    <string name="session_attachment_video_file_description">Vídeo adjunto %1$s</string>
+    <string name="session_attachment_open_video_label">Reproducir el vídeo a pantalla completa</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Tu propia respuesta</string>
     <string name="session_answer_own_type_label">Escribe o dicta tu propia respuesta</string>

@@ -16,6 +16,9 @@ data class ComposerFileAttachment(
     /** Absolute path of the local copy. */
     val localPath: String,
     val status: Status = Status.Uploading(sent = 0),
+    /** A picked video's frame and length: it shows as a photo tile with a duration badge rather than a file card. */
+    val poster: ByteArray? = null,
+    val videoDuration: Double? = null,
 ) {
     sealed interface Status {
         data class Uploading(val sent: Long) : Status
@@ -24,7 +27,16 @@ data class ComposerFileAttachment(
     }
 
     constructor(file: ComposerStagedFile, status: Status = Status.Uploading(sent = 0)) :
-        this(id = file.id, name = file.name, mime = file.mime, size = file.size, localPath = file.url.path, status = status)
+        this(
+            id = file.id,
+            name = file.name,
+            mime = file.mime,
+            size = file.size,
+            localPath = file.url.path,
+            status = status,
+            poster = file.poster,
+            videoDuration = file.videoDuration,
+        )
 
     /** A file already on the server, as a sent message references it. */
     constructor(uploaded: OpenCodeFileReference, id: UUID = UUID.randomUUID()) :

@@ -10,8 +10,15 @@ import ai.opencode.feature.media.FullscreenViewerFeature.Action
 import ai.opencode.feature.media.displayTitle
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.PastedText
+import ai.opencode.core.files.ComposerStagedFile
+import ai.opencode.feature.media.MediaFlightAccessory
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.media.MediaMetadataRetriever
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.shadows.ShadowMediaMetadataRetriever
+import org.robolectric.shadows.util.DataSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
@@ -110,6 +117,31 @@ class ComposerPhotoViewerTests {
             ComposerPhotoViewer.release(preview)
         }
         assertFalse(leased.exists())
+    }
+
+    @Test fun aPickedVideoKeepsItsFirstFrameAndLengthForItsTile() {
+        val staged = File(temp.newFolder(), "clip.mov").also { it.writeBytes(byteArrayOf(1, 2, 3)) }
+        val frame = Bitmap.createBitmap(8, 6, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.RED) }
+        ShadowMediaMetadataRetriever.addScaledFrame(DataSource.toDataSource(staged.path), 0, 480, 480, frame)
+        ShadowMediaMetadataRetriever.addMetadata(staged.path, MediaMetadataRetriever.METADATA_KEY_DURATION, "2500")
+        val file = ComposerFileAttachment(ComposerMoviePoster.adding(ComposerStagedFile(UUID.randomUUID(), staged.name, "video/quicktime", 3, staged)))
+        val preview = ComposerPhotoViewer.preview(emptyList(), selected = file.id.toString(), files = listOf(file))!!
+        try {
+            assertEquals(2.5, file.videoDuration)
+            assertNotNull(BitmapFactory.decodeByteArray(file.poster, 0, file.poster!!.size))
+            assertTrue(preview.pages.single().original!!.contentEquals(file.poster))
+            assertNotNull(preview.pages.single().image)
+            val context = RuntimeEnvironment.getApplication()
+            val accessories = ComposerPhotoViewer.flightAccessories(preview.id, emptyList(), context, listOf(file))
+            assertEquals(listOf(MediaFlightAccessory.Corner.TopTrailing, MediaFlightAccessory.Corner.BottomLeading), accessories.map { it.corner })
+        } finally {
+            ComposerPhotoViewer.release(preview)
+        }
+        // A movie with no frame keeps its file card.
+        ShadowMediaMetadataRetriever.reset()
+        val plain = ComposerMoviePoster.adding(ComposerStagedFile(UUID.randomUUID(), staged.name, "video/quicktime", 3, staged))
+        assertNull(plain.poster)
+        assertNull(plain.videoDuration)
     }
 
     @Test fun removeHandsThePhotoBackAndPagesOnThenDiscardsTheLast() = runBlocking {

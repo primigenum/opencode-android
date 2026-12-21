@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Şəkli tam ekranda aç</string>
     <string name="session_attachment_image_description">%1$d nömrəli şəkil əlavəsi</string>
     <string name="session_attachment_video_description">%1$d nömrəli video əlavəsi</string>
+    <string name="session_attachment_video_file_description">Video əlavəsi: %1$s</string>
+    <string name="session_attachment_open_video_label">Videonu tam ekranda oynat</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Öz cavabınız</string>
     <string name="session_answer_own_type_label">Öz cavabınızı yazın və ya səslə deyin</string>

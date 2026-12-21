@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Hap foton në ekran të plotë</string>
     <string name="session_attachment_image_description">Imazhi i bashkëngjitur %1$d</string>
     <string name="session_attachment_video_description">Videoja e bashkëngjitur %1$d</string>
+    <string name="session_attachment_video_file_description">Videoja e bashkëngjitur %1$s</string>
+    <string name="session_attachment_open_video_label">Luaj videon në ekran të plotë</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Përgjigjja jote</string>
     <string name="session_answer_own_type_label">Shkruaj ose dikto përgjigjen tënde</string>

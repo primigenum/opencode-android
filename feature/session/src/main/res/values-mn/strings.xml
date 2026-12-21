@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">Зургийг бүтэн дэлгэцээр нээх</string>
     <string name="session_attachment_image_description">Зургийн хавсралт %1$d</string>
     <string name="session_attachment_video_description">Видео хавсралт %1$d</string>
+    <string name="session_attachment_video_file_description">Видео хавсралт %1$s</string>
+    <string name="session_attachment_open_video_label">Видеог бүтэн дэлгэцээр тоглуулах</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Таны өөрийн хариулт</string>
     <string name="session_answer_own_type_label">Өөрийн хариултыг бичих эсвэл хэлж бичүүлэх</string>

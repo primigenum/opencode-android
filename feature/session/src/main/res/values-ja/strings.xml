@@ -110,6 +110,8 @@
     <string name="session_attachment_open_photo_label">写真を全画面で開く</string>
     <string name="session_attachment_image_description">添付画像%1$d</string>
     <string name="session_attachment_video_description">添付動画%1$d</string>
+    <string name="session_attachment_video_file_description">添付動画 %1$s</string>
+    <string name="session_attachment_open_video_label">動画を全画面で再生</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">自分の言葉での回答</string>
     <string name="session_answer_own_type_label">自分の回答を入力または音声入力</string>

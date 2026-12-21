@@ -29,6 +29,9 @@ data class ComposerStagedFile(
     val mime: String,
     val size: Long,
     val url: File,
+    /** A picked video's first frame (JPEG) and length, so its composer tile shows the clip like a photo. */
+    val poster: ByteArray? = null,
+    val videoDuration: Double? = null,
 ) {
     /** Sniffs the MIME type from the staged copy. */
     constructor(id: UUID, name: String, size: Long, url: File) :
