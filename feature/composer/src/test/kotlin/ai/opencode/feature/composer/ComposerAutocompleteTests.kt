@@ -232,9 +232,9 @@ class ComposerAutocompleteTests {
         }
 
         assertEquals("command:btw", store.state.autocomplete.selectedRowID)
-        // In bottom order, ↑ (-1) steps to index 1 ("command:review"), and ↓ (+1) steps back to index 0 ("command:btw").
+        // In bottom order, ↑ (-1) steps to index 1 ("command:compact"), and ↓ (+1) steps back to index 0 ("command:btw").
         store.send(Action.Autocomplete(ComposerAutocompleteAction.MoveHighlight(-1))) {
-            it.autocomplete { copy(userMovedSelection = true, selectedRowID = "command:review") }
+            it.autocomplete { copy(userMovedSelection = true, selectedRowID = "command:compact") }
         }
         store.send(Action.Autocomplete(ComposerAutocompleteAction.MoveHighlight(1))) {
             it.autocomplete { copy(userMovedSelection = true, selectedRowID = "command:btw") }
