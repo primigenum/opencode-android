@@ -172,14 +172,17 @@ class SessionFeatureTestsRecordingLock {
         feed.trySend("the failing test")
         store.receive(Action.dictationUpdated("the failing test")) { it.withHold { hold -> hold.copy(text = "Check the failing test") } }
         assertEquals("Check", store.state.draft)
+        assertEquals("the failing test", store.state.dictationBarTranscript)
         store.send(Action.dictationInsertTapped) { it.withDictationPhase(finishing(null)) }
         store.receive(Action.dictationUpdated("the failing test suite")) {
             it.withHold { hold -> hold.copy(text = "Check the failing test suite") }
         }
+        assertEquals("the failing test suite", store.state.dictationBarTranscript)
         store.receive(Action.dictationStopped(errorMessage = null)) {
             it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
                 .withDraft("Check the failing test suite").copy(draftFromDictation = true)
         }
+        assertEquals("the failing test suite", store.state.dictationBarTranscript)
         assertTrue(store.state.items.isEmpty())
         store.finish()
     }
@@ -248,7 +251,9 @@ class SessionFeatureTestsRecordingLock {
         assertEquals("Check", store.state.draft, "Recording keeps its words off the draft")
         store.send(Action.dictationSendTapped) { it.withDictationPhase(finishing(OpenCodeDelivery.Steer)) }
         store.receive(::isDictationStopped, "dictationStopped")
+        assertEquals("the failing test suite", store.state.dictationBarTranscript)
         store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer))
+        assertEquals("", store.state.dictationBarTranscript)
         store.finish()
         assertEquals(listOf(SentPrompt("Check the failing test suite", 1, OpenCodeDelivery.Steer)), recording.sent.value)
         assertEquals("", store.state.draft)
@@ -474,7 +479,9 @@ class SessionFeatureTestsRecordingLock {
         store.send(Action.micPressLocked) { it.withHold { hold -> hold.copy(isLocked = true) } }
         feed.trySend("discard me")
         store.receive(Action.dictationUpdated("discard me")) { it.withHold { hold -> hold.copy(text = "Keep this discard me") } }
+        assertEquals("discard me", store.state.dictationBarTranscript)
         store.send(Action.micPressCancelled) { it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null) }
+        assertEquals("", store.state.dictationBarTranscript)
         assertEquals("Keep this", store.state.draft)
         assertTrue(store.state.items.isEmpty())
         store.finish()

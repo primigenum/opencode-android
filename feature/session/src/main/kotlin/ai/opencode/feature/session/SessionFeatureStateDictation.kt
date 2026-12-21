@@ -21,6 +21,18 @@ val State.isVoiceCorrecting: Boolean get() = dictationIsHere && dictation.isCorr
 /** The correction recording is heard and its final transcript is being computed. */
 val State.isFinishingVoiceCorrection: Boolean get() = dictationIsHere && dictation.isCorrection && dictation.isFinishing
 
+/**
+ * The words the dictation bar paints: a held or locked recording's provisional transcript (without
+ * the typed base), or the words it just landed while the bar fades out. Empty with nothing to draw.
+ */
+val State.dictationBarTranscript: String
+    get() {
+        if (!dictationIsHere || dictation.isCorrection) return ""
+        // A tap-to-dictate recording shows its words in the field, not in a bar.
+        if (dictation.hold == null && dictation.isDictating) return ""
+        return dictation.transcript(draft)
+    }
+
 /** Recording, or finalizing its last words, on this screen or another. */
 val State.hasLiveDictation: Boolean get() = dictation.hasLive
 

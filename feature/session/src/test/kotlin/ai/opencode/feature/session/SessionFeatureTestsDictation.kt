@@ -139,21 +139,25 @@ class SessionFeatureTestsDictation {
         }
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         feed.trySend("Rename the")
-        // Recording: words wait off the draft, as Telegram shows only the timer.
+        // Recording: the words stay off the draft and the dictation bar shows them live.
         store.receive(Action.dictationUpdated("Rename the")) { it.withHoldText("Rename the") }
         assertEquals("", store.state.draft)
+        assertEquals("Rename the", store.state.dictationBarTranscript)
         store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
         store.receive(Action.dictationUpdated("Rename the tab bar")) { it.withHoldText("Rename the tab bar") }
+        assertEquals("Rename the tab bar", store.state.dictationBarTranscript)
         store.receive(Action.dictationStopped(errorMessage = null)) {
             it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
                 .withDraft("Rename the tab bar").copy(draftFromDictation = true)
         }
+        assertEquals("Rename the tab bar", store.state.dictationBarTranscript)
         store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer)) {
             it.copy(
                 optimisticPromptIDs = setOf(sentID),
                 items = listOf(OpenCodeTranscriptItem.UserText(id = sentID, text = "Rename the tab bar")),
             ).withDraft("")
         }
+        assertEquals("", store.state.dictationBarTranscript)
         val pending = outbox.capturedPrompt(testServer.persistenceID, store.state.session!!.id)
         assertEquals("Rename the tab bar", pending.text)
         assertTrue("A message sent from the hold was dictated", pending.dictated)
@@ -1289,16 +1293,58 @@ class SessionFeatureTestsDictation {
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         feed.trySend("hola")
         store.receive(Action.dictationUpdated("hola")) { it.withHoldText("hola") }
+        assertEquals("hola", store.state.dictationBarTranscript)
         feed.trySend("hola mundo")
         store.receive(Action.dictationUpdated("hola mundo")) { it.withHoldText("hola mundo") }
+        assertEquals("hola mundo", store.state.dictationBarTranscript)
         assertEquals("", store.state.draft)
         store.send(Action.dictationInsertTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = null)) }
         store.receive(Action.dictationUpdated("hola, mundo final.")) { it.withHoldText("hola, mundo final.") }
+        assertEquals("hola, mundo final.", store.state.dictationBarTranscript)
         store.receive(Action.dictationStopped(errorMessage = null)) {
             it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
                 .withDraft("hola, mundo final.").copy(draftFromDictation = true)
         }
+        assertEquals("hola, mundo final.", store.state.dictationBarTranscript)
         assertTrue(store.state.items.isEmpty())
+    }
+
+    @Test fun heldDictationBarShowsTheProvisionalWithoutTheTypedBase() = sessionTest { h ->
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState(draft = "Check")) {
+            this[DictationClient] = DictationClient(
+                start = { feed },
+                stop = {
+                    feed.trySend("hola, mundo final.")
+                    feed.close()
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan) {
+            it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = "Check"))
+        }
+        assertEquals("A hold with no words draws nothing", "", store.state.dictationBarTranscript)
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        store.send(Action.micPressLocked) { it.withDictationHold(it.dictationHold?.copy(isLocked = true)) }
+        feed.trySend("hola")
+        store.receive(Action.dictationUpdated("hola")) { it.withHoldText("Check hola") }
+        assertEquals("The bar shows the provisional without the typed base", "hola", store.state.dictationBarTranscript)
+        assertEquals("Check", store.state.draft)
+        feed.trySend("hola mundo")
+        store.receive(Action.dictationUpdated("hola mundo")) { it.withHoldText("Check hola mundo") }
+        assertEquals("A partial replaces the provisional", "hola mundo", store.state.dictationBarTranscript)
+        assertEquals("Check", store.state.draft)
+        store.send(Action.dictationInsertTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = null)) }
+        store.receive(Action.dictationUpdated("hola, mundo final.")) { it.withHoldText("Check hola, mundo final.") }
+        assertEquals("The final transcript replaces the provisional", "hola, mundo final.", store.state.dictationBarTranscript)
+        store.receive(Action.dictationStopped(errorMessage = null)) {
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
+                .withDraft("Check hola, mundo final.").copy(draftFromDictation = true)
+        }
+        assertEquals("Check hola, mundo final.", store.state.draft)
+        assertEquals("The bar keeps the landed words while it fades", "hola, mundo final.", store.state.dictationBarTranscript)
     }
 
     @Test fun cancellingDuringAProvisionalLeavesTheDraftUntouched() = sessionTest { h ->
@@ -1314,13 +1360,16 @@ class SessionFeatureTestsDictation {
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         feed.trySend("hola")
         store.receive(Action.dictationUpdated("hola")) { it.withHoldText("Check hola") }
+        assertEquals("hola", store.state.dictationBarTranscript)
         feed.trySend("hola mundo")
         store.receive(Action.dictationUpdated("hola mundo")) { it.withHoldText("Check hola mundo") }
+        assertEquals("hola mundo", store.state.dictationBarTranscript)
         assertEquals("Check", store.state.draft)
 
         store.send(Action.micPressCancelled) {
             it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
         }
+        assertEquals("Cancelling clears the bar transcript", "", store.state.dictationBarTranscript)
         settle()
         feed.trySend("late words")
         feed.close()

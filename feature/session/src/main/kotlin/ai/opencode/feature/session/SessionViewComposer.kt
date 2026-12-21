@@ -2153,11 +2153,13 @@ private fun SessionComposerEnv.Composer() {
                         } else {
                             Offset((mic.center.x - barOrigin.x) / density.density, (mic.center.y - barOrigin.y) / density.density)
                         }
+                        val transcript by store.observe { it.dictationBarTranscript }
                         DictationScopeBar(
                             pose = dictationPose(hold),
                             // The bar's ↑ answers the request; it never steers.
                             isRunning = s.isRunning && bar == null,
                             micCenter = micCenter,
+                            transcript = transcript,
                             // The words land in the draft; the keyboard stays as it was.
                             onStop = { store.send(Action.dictationInsertTapped) },
                             onSend = { store.send(if (it == ai.opencode.server.model.OpenCodeDelivery.Queue) Action.dictationQueueTapped else Action.dictationSendTapped) },

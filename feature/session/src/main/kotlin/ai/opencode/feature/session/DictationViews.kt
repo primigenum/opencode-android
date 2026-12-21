@@ -11,9 +11,11 @@ import ai.opencode.core.motion.motionPress
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeShape
+import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
+import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.voice.DotScopeLevelSource
 import ai.opencode.feature.voice.DotScopeMode
 import ai.opencode.feature.voice.DotScopeView
@@ -34,10 +36,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -81,6 +85,7 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
@@ -266,12 +271,15 @@ fun DictationBarPresence(
  * out while Stop and Send fade and scale in in their own places.
  *
  * @param micCenter the mic's centre in the bar's own coordinates (dp), or null when unmeasured.
+ * @param transcript the held recording's live words, drawn between the composer's × and the bar's
+ * controls; empty draws nothing.
  */
 @Composable
 fun DictationScopeBar(
     pose: DictationBarPose,
     isRunning: Boolean,
     micCenter: Offset?,
+    transcript: String,
     onStop: () -> Unit,
     onSend: (OpenCodeDelivery) -> Unit,
     modifier: Modifier = Modifier,
@@ -322,17 +330,31 @@ fun DictationScopeBar(
             // 6 dp past the bar on every side, as its insets count.
             modifier = Modifier.matchParentSize().outset(6.dp).alpha(scopeAlpha),
         )
-        Row(Modifier.matchParentSize(), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
             // The composer's × beneath takes these touches.
             Spacer(Modifier.width(slot.dp))
             // Locked, the bar owns every touch past the ×: a tap on a disabled ■ or ↑, or between
             // them, never falls through to the mic beneath. Holding, it takes none.
-            Spacer(
+            Box(
                 Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp)
                     .then(if (p.isLocked) Modifier.pointerInput(Unit) { detectTapGestures { } } else Modifier),
-            )
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (transcript.isNotEmpty()) {
+                    Text(
+                        transcript,
+                        style = OpenCodeTextStyles.body,
+                        color = OpenCodeTheme.colors.text,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                            .padding(start = 16.dp, end = 8.dp),
+                    )
+                }
+            }
             DictationLockedReveal(isLocked = p.isLocked, reducedMotion = p.reducedMotion) {
                 val finishing = p.isFinishing && !p.isSending
                 RoundBarButton(
