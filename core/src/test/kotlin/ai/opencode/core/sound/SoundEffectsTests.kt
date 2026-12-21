@@ -1,16 +1,33 @@
 package ai.opencode.core.sound
 
+import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyValues
+import ai.opencode.core.dependencies.withDependencies
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
+import android.media.AudioDeviceCallback
+import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.shadows.ShadowAudioManager
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -308,5 +325,33 @@ class SoundEffectsPlaybackTests {
         rig.audio.finish(1)
         assertEquals("deactivate", rig.log.last())
         assertFalse(rig.playback.isPlaying)
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], shadows = [LiveSoundEffectsPlaybackTests.DeviceWatchingAudioManager::class])
+class LiveSoundEffectsPlaybackTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test
+    fun theLivePlayersWatchAudioDevicesOffTheMainThread() {
+        DeviceWatchingAudioManager.watchers.clear()
+        withDependencies({ this[AppContext] = RuntimeEnvironment.getApplication() }) { SoundEffectsPlayback.live() }
+        val watcher = DeviceWatchingAudioManager.watchers.poll(5, TimeUnit.SECONDS)
+        assertNotNull(watcher)
+        assertNotSame(Looper.getMainLooper().thread, watcher)
+    }
+
+    @Implements(AudioManager::class)
+    class DeviceWatchingAudioManager : ShadowAudioManager() {
+        @Implementation
+        override fun registerAudioDeviceCallback(callback: AudioDeviceCallback, handler: Handler?) {
+            watchers.add(Thread.currentThread())
+            super.registerAudioDeviceCallback(callback, handler)
+        }
+
+        companion object {
+            val watchers = LinkedBlockingQueue<Thread>()
+        }
     }
 }

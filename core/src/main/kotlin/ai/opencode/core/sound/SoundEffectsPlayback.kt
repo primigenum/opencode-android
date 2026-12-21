@@ -231,14 +231,20 @@ class SoundEffectsPlayback(
                     override fun onStop(owner: LifecycleOwner) = center.post(SoundEffectsEvent.EnteredBackground)
                 })
             }
-            audioManager.registerAudioDeviceCallback(object : AudioDeviceCallback() {
-                override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) =
-                    center.post(SoundEffectsEvent.RouteChange())
-                override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) =
-                    center.post(SoundEffectsEvent.RouteChange())
-            }, handler)
-            audioManager.addOnModeChangedListener(handler::post) { mode ->
-                center.post(SoundEffectsEvent.Interruption(began = mode != AudioManager.MODE_NORMAL))
+            handler.post {
+                var ready = false
+                audioManager.registerAudioDeviceCallback(object : AudioDeviceCallback() {
+                    override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) {
+                        if (ready) center.post(SoundEffectsEvent.RouteChange())
+                    }
+                    override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) {
+                        if (ready) center.post(SoundEffectsEvent.RouteChange())
+                    }
+                }, handler)
+                handler.post { ready = true }
+                audioManager.addOnModeChangedListener(handler::post) { mode ->
+                    center.post(SoundEffectsEvent.Interruption(began = mode != AudioManager.MODE_NORMAL))
+                }
             }
             return playback
         }
