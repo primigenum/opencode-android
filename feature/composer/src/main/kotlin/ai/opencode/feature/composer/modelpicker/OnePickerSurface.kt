@@ -151,8 +151,7 @@ fun OnePickerGlassBackdrop(controller: OnePickerController, modifier: Modifier =
                 .requiredSize(rect.width.dp, rect.height.dp)
                 .graphicsLayer { alpha = pose.glassOpacity.toFloat().coerceIn(0f, 1f) }
                 .shadow(OpenCodeSurfaces.popoverShadow, shape, clip = false)
-                .background(color, shape)
-                .openCodeHairline(shape),
+                .background(color, shape),
         )
     }
 }
@@ -282,7 +281,6 @@ private fun OnePickerPanelPlacement(
             .offset { IntOffset(rect.left.dp.roundToPx(), rect.top.dp.roundToPx()) }
             .requiredSize(rect.width.dp, rect.height.dp)
             .excludedFromDrawerPan(controller.isShown)
-            .graphicsLayer { alpha = if (panelReveal <= 0.01) 0f else panelReveal.toFloat() }
             .clip(shape)
             .let { if (controller.isOpen) it else it.semantics { hideFromAccessibility() } },
     ) {
@@ -292,6 +290,7 @@ private fun OnePickerPanelPlacement(
                 .requiredWidth(rect.width.dp)
                 .requiredHeight(max(0.0, visiblePanelHeight).dp)
                 .offset { IntOffset.Zero }
+                .graphicsLayer { alpha = if (panelReveal <= 0.01) 0f else panelReveal.toFloat() }
                 .clipToBounds(),
         ) {
             Box(
@@ -305,6 +304,12 @@ private fun OnePickerPanelPlacement(
                 content()
             }
         }
+        Box(
+            Modifier
+                .matchParentSize()
+                .graphicsLayer { alpha = pose.glassOpacity.toFloat().coerceIn(0f, 1f) }
+                .openCodeHairline(shape),
+        )
     }
 }
 
