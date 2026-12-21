@@ -8,6 +8,7 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.Gate
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertEquals
+import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertNotNull
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertNull
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertTrue
 import ai.opencode.feature.session.SessionTestSupport.Harness
@@ -321,6 +322,20 @@ class ModelPickerTests {
         assertEquals("high", store.state.modelVariants.value[argon.id])
         assertEquals("Gemini 4 Argon", store.state.modelPicker.currentModelShortName)
         assertEquals("High", store.state.modelPicker.currentChipLevelLabel)
+    }
+
+    /** The chip shows no level word at the model's default level, so a long model name isn't cut off for "Default". */
+    @Test
+    fun theChipHidesTheDefaultLevelWord() = sessionTest { h ->
+        val atDefault = h.state(model = astra.ref(variant = null)).copy(models = listOf(astra, haiku))
+        assertNotNull(atDefault.modelPicker.currentLevelScale)
+        assertNull(atDefault.modelPicker.currentChipLevelLabel)
+
+        val atHigh = h.state(model = astra.ref(variant = "high")).copy(models = listOf(astra))
+        assertEquals("High", atHigh.modelPicker.currentChipLevelLabel)
+
+        val noLevels = h.state(model = haiku.ref(variant = null)).copy(models = listOf(haiku))
+        assertNull(noLevels.modelPicker.currentChipLevelLabel)
     }
 
     @Test

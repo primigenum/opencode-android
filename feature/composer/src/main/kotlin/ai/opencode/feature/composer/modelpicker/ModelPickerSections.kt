@@ -174,11 +174,15 @@ data class ModelPickerState(
             ).shortName
         }
 
-    /** The level word shown on the chip (`"High"`, `"Default"`, or null when the current model has no adjustable variants). */
+    /**
+     * The level word shown on the chip (`"High"`), or null at the model's default level or when the
+     * current model has no adjustable variants, so the model name keeps the room.
+     */
     val currentChipLevelLabel: String?
         get() {
             if (currentLevelScale == null) return null
-            return ModelLevelScale.label(currentLevel)
+            val level = currentLevel ?: return null
+            return ModelLevelScale.label(level)
         }
 
     /**
