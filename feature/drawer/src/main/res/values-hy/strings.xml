@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Նոր նիստ</string>
     <string name="drawer_start_voice_call_description">Սկսել ձայնային զանգ</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Նիստեր</string>
+    <string name="drawer_shortcut_search">Որոնել նիստեր</string>
+    <string name="drawer_shortcut_previous">Նախորդ նիստ</string>
+    <string name="drawer_shortcut_next">Հաջորդ նիստ</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Արխիվացված</string>
     <string name="drawer_archived_search_placeholder">Որոնել արխիվում</string>

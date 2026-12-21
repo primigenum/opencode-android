@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Sesion i ri</string>
     <string name="drawer_start_voice_call_description">Nis thirrje zanore</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sesionet</string>
+    <string name="drawer_shortcut_search">Kërko sesionet</string>
+    <string name="drawer_shortcut_previous">Sesioni i mëparshëm</string>
+    <string name="drawer_shortcut_next">Sesioni tjetër</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Të arkivuara</string>
     <string name="drawer_archived_search_placeholder">Kërko të arkivuarat</string>

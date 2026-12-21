@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Täze sessiýa</string>
     <string name="drawer_start_voice_call_description">Sesli jaňy başlat</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sessiýalar</string>
+    <string name="drawer_shortcut_search">Sessiýalary gözle</string>
+    <string name="drawer_shortcut_previous">Öňki sessiýa</string>
+    <string name="drawer_shortcut_next">Indiki sessiýa</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arhiwlenen</string>
     <string name="drawer_archived_search_placeholder">Arhiwden gözle</string>

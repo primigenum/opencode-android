@@ -21,6 +21,12 @@
     <string name="drawer_new_session">សម័យថ្មី។</string>
     <string name="drawer_start_voice_call_description">ចាប់ផ្តើមការហៅជាសំឡេង</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">សម័យ</string>
+    <string name="drawer_shortcut_search">ស្វែងរកសម័យ</string>
+    <string name="drawer_shortcut_previous">សម័យមុន</string>
+    <string name="drawer_shortcut_next">សម័យបន្ទាប់</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">បានដាក់ក្នុងបណ្ណសារ</string>
     <string name="drawer_archived_search_placeholder">ស្វែងរកក្នុងបណ្ណសារ</string>

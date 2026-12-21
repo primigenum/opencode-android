@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Νέα συνεδρία</string>
     <string name="drawer_start_voice_call_description">Έναρξη φωνητικής κλήσης</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Συνεδρίες</string>
+    <string name="drawer_shortcut_search">Αναζήτηση συνεδριών</string>
+    <string name="drawer_shortcut_previous">Προηγούμενη συνεδρία</string>
+    <string name="drawer_shortcut_next">Επόμενη συνεδρία</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Αρχειοθετημένες</string>
     <string name="drawer_archived_search_placeholder">Αναζήτηση αρχειοθετημένων</string>

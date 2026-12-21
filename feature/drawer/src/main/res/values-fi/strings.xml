@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Uusi istunto</string>
     <string name="drawer_start_voice_call_description">Aloita äänipuhelu</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Istunnot</string>
+    <string name="drawer_shortcut_search">Hae istuntoja</string>
+    <string name="drawer_shortcut_previous">Edellinen istunto</string>
+    <string name="drawer_shortcut_next">Seuraava istunto</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arkistoidut</string>
     <string name="drawer_archived_search_placeholder">Hae arkistoiduista</string>

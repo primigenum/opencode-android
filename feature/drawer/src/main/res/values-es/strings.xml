@@ -23,6 +23,12 @@
     <string name="drawer_new_session">Nueva sesión</string>
     <string name="drawer_start_voice_call_description">Iniciar llamada de voz</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sesiones</string>
+    <string name="drawer_shortcut_search">Buscar sesiones</string>
+    <string name="drawer_shortcut_previous">Sesión anterior</string>
+    <string name="drawer_shortcut_next">Siguiente sesión</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Archivadas</string>
     <string name="drawer_archived_search_placeholder">Buscar archivadas</string>

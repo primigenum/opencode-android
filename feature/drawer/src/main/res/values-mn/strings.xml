@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Шинэ сесс</string>
     <string name="drawer_start_voice_call_description">Дуут дуудлага эхлүүлэх</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Сессүүд</string>
+    <string name="drawer_shortcut_search">Сесс хайх</string>
+    <string name="drawer_shortcut_previous">Өмнөх сесс</string>
+    <string name="drawer_shortcut_next">Дараагийн сесс</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Архивласан</string>
     <string name="drawer_archived_search_placeholder">Архиваас хайх</string>

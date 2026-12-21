@@ -21,6 +21,12 @@
     <string name="drawer_new_session">新しいセッション</string>
     <string name="drawer_start_voice_call_description">音声通話を開始</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">セッション</string>
+    <string name="drawer_shortcut_search">セッションを検索</string>
+    <string name="drawer_shortcut_previous">前のセッション</string>
+    <string name="drawer_shortcut_next">次のセッション</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">アーカイブ済み</string>
     <string name="drawer_archived_search_placeholder">アーカイブを検索</string>

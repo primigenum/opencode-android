@@ -21,6 +21,12 @@
     <string name="drawer_new_session">ເຊດຊັນໃໝ່</string>
     <string name="drawer_start_voice_call_description">ເລີ່ມການໂທດ້ວຍສຽງ</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">ເຊດຊັນ</string>
+    <string name="drawer_shortcut_search">ຄົ້ນຫາເຊດຊັນ</string>
+    <string name="drawer_shortcut_previous">ເຊດຊັນກ່ອນໜ້າ</string>
+    <string name="drawer_shortcut_next">ເຊດຊັນຕໍ່ໄປ</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">ຮວບຮວມແລ້ວ</string>
     <string name="drawer_archived_search_placeholder">ຄົ້ນຫາທີ່ຮວບຮວມໄວ້</string>

@@ -21,6 +21,12 @@
     <string name="drawer_new_session">เซสชันใหม่</string>
     <string name="drawer_start_voice_call_description">เริ่มโทรด้วยเสียง</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">เซสชัน</string>
+    <string name="drawer_shortcut_search">ค้นหาเซสชัน</string>
+    <string name="drawer_shortcut_previous">เซสชันก่อนหน้า</string>
+    <string name="drawer_shortcut_next">เซสชันถัดไป</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">จัดเก็บแล้ว</string>
     <string name="drawer_archived_search_placeholder">ค้นหาเซสชันที่จัดเก็บ</string>

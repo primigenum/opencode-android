@@ -22,6 +22,12 @@
     <string name="drawer_new_session">New Session</string>
     <string name="drawer_start_voice_call_description">Start Voice Call</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sessions</string>
+    <string name="drawer_shortcut_search">Search Sessions</string>
+    <string name="drawer_shortcut_previous">Previous Session</string>
+    <string name="drawer_shortcut_next">Next Session</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Archived</string>
     <string name="drawer_archived_search_placeholder">Search Archived</string>

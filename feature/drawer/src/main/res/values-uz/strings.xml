@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Yangi sessiya</string>
     <string name="drawer_start_voice_call_description">Ovozli qo‘ng‘iroqni boshlash</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sessiyalar</string>
+    <string name="drawer_shortcut_search">Sessiyalarni qidirish</string>
+    <string name="drawer_shortcut_previous">Oldingi sessiya</string>
+    <string name="drawer_shortcut_next">Keyingi sessiya</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arxivlangan</string>
     <string name="drawer_archived_search_placeholder">Arxivdan qidirish</string>

@@ -21,6 +21,12 @@
     <string name="drawer_new_session">新增工作階段</string>
     <string name="drawer_start_voice_call_description">開始語音通話</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">工作階段</string>
+    <string name="drawer_shortcut_search">搜尋工作階段</string>
+    <string name="drawer_shortcut_previous">上一個工作階段</string>
+    <string name="drawer_shortcut_next">下一個工作階段</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">已封存</string>
     <string name="drawer_archived_search_placeholder">搜尋已封存項目</string>

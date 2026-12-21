@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Yeni sessiya</string>
     <string name="drawer_start_voice_call_description">Səsli zəng başlat</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sessiyalar</string>
+    <string name="drawer_shortcut_search">Sessiyaları axtar</string>
+    <string name="drawer_shortcut_previous">Əvvəlki sessiya</string>
+    <string name="drawer_shortcut_next">Növbəti sessiya</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arxivlənmiş</string>
     <string name="drawer_archived_search_placeholder">Arxivdə axtar</string>

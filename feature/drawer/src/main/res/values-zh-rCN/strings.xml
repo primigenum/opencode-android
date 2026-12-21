@@ -21,6 +21,12 @@
     <string name="drawer_new_session">新建会话</string>
     <string name="drawer_start_voice_call_description">开始语音通话</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">会话</string>
+    <string name="drawer_shortcut_search">搜索会话</string>
+    <string name="drawer_shortcut_previous">上一个会话</string>
+    <string name="drawer_shortcut_next">下一个会话</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">已归档</string>
     <string name="drawer_archived_search_placeholder">搜索已归档会话</string>

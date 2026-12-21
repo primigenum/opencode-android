@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Ny sesjon</string>
     <string name="drawer_start_voice_call_description">Start talesamtale</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sesjoner</string>
+    <string name="drawer_shortcut_search">Søk etter sesjoner</string>
+    <string name="drawer_shortcut_previous">Forrige sesjon</string>
+    <string name="drawer_shortcut_next">Neste sesjon</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arkivert</string>
     <string name="drawer_archived_search_placeholder">Søk i arkiverte</string>

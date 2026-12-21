@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Yeni oturum</string>
     <string name="drawer_start_voice_call_description">Sesli arama başlat</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Oturumlar</string>
+    <string name="drawer_shortcut_search">Oturum ara</string>
+    <string name="drawer_shortcut_previous">Önceki oturum</string>
+    <string name="drawer_shortcut_next">Sonraki oturum</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arşivlenenler</string>
     <string name="drawer_archived_search_placeholder">Arşivde ara</string>

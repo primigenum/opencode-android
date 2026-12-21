@@ -21,6 +21,12 @@
     <string name="drawer_new_session">Sesi baharu</string>
     <string name="drawer_start_voice_call_description">Mulakan panggilan suara</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sesi</string>
+    <string name="drawer_shortcut_search">Cari sesi</string>
+    <string name="drawer_shortcut_previous">Sesi sebelumnya</string>
+    <string name="drawer_shortcut_next">Sesi seterusnya</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Diarkibkan</string>
     <string name="drawer_archived_search_placeholder">Cari dalam arkib</string>

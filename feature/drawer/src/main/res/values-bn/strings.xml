@@ -22,6 +22,12 @@
     <string name="drawer_new_session">নতুন সেশন</string>
     <string name="drawer_start_voice_call_description">ভয়েস কল শুরু করুন</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">সেশন</string>
+    <string name="drawer_shortcut_search">সেশন অনুসন্ধান করুন</string>
+    <string name="drawer_shortcut_previous">পূর্ববর্তী সেশন</string>
+    <string name="drawer_shortcut_next">পরবর্তী সেশন</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">সংরক্ষণাগারে রাখা</string>
     <string name="drawer_archived_search_placeholder">সংরক্ষণাগারে অনুসন্ধান করুন</string>

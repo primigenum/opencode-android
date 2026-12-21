@@ -24,6 +24,12 @@
     <string name="drawer_new_session">Новая сессия</string>
     <string name="drawer_start_voice_call_description">Начать голосовой звонок</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Сессии</string>
+    <string name="drawer_shortcut_search">Поиск сессий</string>
+    <string name="drawer_shortcut_previous">Предыдущая сессия</string>
+    <string name="drawer_shortcut_next">Следующая сессия</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Архив</string>
     <string name="drawer_archived_search_placeholder">Поиск в архиве</string>
