@@ -1247,6 +1247,119 @@ class SessionFeatureTestsDictation {
         assertFalse(idle.draftFromDictation)
     }
 
+    @Test fun rebasingALiveRecordingKeepsTheProvisionalAndLaterPartialsReplaceIt() = sessionTest { h ->
+        val state = h.makeState(draft = "Check").copy(
+            dictation = DictationFeature.State(phase = DictationFeature.Phase.Recording, base = "Check "),
+        )
+        val partial = h.state { state.showDictation("hola") }
+        assertEquals("Check hola", partial.draft)
+        assertTrue(partial.draftFromDictation)
+
+        val rebased = h.state { partial.setTyped("Check now") }
+        assertEquals("Check now hola", rebased.draft)
+        assertTrue(rebased.draftFromDictation)
+
+        val replaced = h.state { rebased.showDictation("hola mundo") }
+        assertEquals("Check now hola mundo", replaced.draft)
+        assertTrue(replaced.draftFromDictation)
+
+        val idle = h.state { replaced.copy(dictation = DictationFeature.State()).setTyped("Check now") }
+        assertEquals("Check now", idle.draft)
+        assertFalse(idle.draftFromDictation)
+    }
+
+    @Test fun dictationPartialsReplaceTheProvisionalAndFinalLandsInTheDraft() = sessionTest { h ->
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState()) {
+            this[DictationClient] = DictationClient(
+                start = { feed },
+                stop = {
+                    feed.trySend("hola, mundo final.")
+                    feed.close()
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan) {
+            it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = ""))
+        }
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        feed.trySend("hola")
+        store.receive(Action.dictationUpdated("hola")) { it.withHoldText("hola") }
+        feed.trySend("hola mundo")
+        store.receive(Action.dictationUpdated("hola mundo")) { it.withHoldText("hola mundo") }
+        assertEquals("", store.state.draft)
+        store.send(Action.dictationInsertTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = null)) }
+        store.receive(Action.dictationUpdated("hola, mundo final.")) { it.withHoldText("hola, mundo final.") }
+        store.receive(Action.dictationStopped(errorMessage = null)) {
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
+                .withDraft("hola, mundo final.").copy(draftFromDictation = true)
+        }
+        assertTrue(store.state.items.isEmpty())
+    }
+
+    @Test fun cancellingDuringAProvisionalLeavesTheDraftUntouched() = sessionTest { h ->
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState(draft = "Check")) {
+            this[DictationClient] = DictationClient(start = { feed }, stop = { feed.close() })
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan) {
+            it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = "Check"))
+        }
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        feed.trySend("hola")
+        store.receive(Action.dictationUpdated("hola")) { it.withHoldText("Check hola") }
+        feed.trySend("hola mundo")
+        store.receive(Action.dictationUpdated("hola mundo")) { it.withHoldText("Check hola mundo") }
+        assertEquals("Check", store.state.draft)
+
+        store.send(Action.micPressCancelled) {
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
+        }
+        settle()
+        feed.trySend("late words")
+        feed.close()
+        settle()
+        store.skipReceivedActions()
+        assertEquals("Check", store.state.draft)
+        assertNull(store.state.dictationHold)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertTrue(store.state.items.isEmpty())
+    }
+
+    @Test fun editingTheDraftDuringPartialsStopsDictationAndKeepsTheTypedText() = sessionTest { h ->
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState(draft = "Fix")) {
+            this[DictationClient] = DictationClient(start = { feed })
+        }
+        store.exhaustive = false
+
+        store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Preparing) }
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        feed.trySend("the spinner")
+        store.receive(Action.dictationUpdated("the spinner")) {
+            it.withDraft("Fix the spinner").copy(draftFromDictation = true)
+        }
+        feed.trySend("the spinner ring")
+        store.receive(Action.dictationUpdated("the spinner ring")) {
+            it.withDraft("Fix the spinner ring").copy(draftFromDictation = true)
+        }
+
+        store.send(Action.Binding(BindingAction.Draft("Fix it")))
+        settle()
+        assertEquals("Fix it", store.state.draft)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        feed.trySend("late partial")
+        feed.close()
+        settle()
+        store.skipReceivedActions()
+        assertEquals("Fix it", store.state.draft)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+    }
+
     @Test fun sendingADictationCarriesItToThePendingPrompt() = sessionTest { h ->
         val session = testSession(directory = "/tmp/demo")
         val outbox = PromptOutbox()

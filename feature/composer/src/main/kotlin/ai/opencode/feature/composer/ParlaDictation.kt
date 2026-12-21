@@ -24,6 +24,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl
@@ -34,7 +35,10 @@ import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
 import okio.Buffer
+import okio.ByteString.Companion.toByteString
 
 private const val WAV_HEADER_BYTES = 44
 
@@ -74,15 +78,21 @@ internal fun dictationLanguage(locale: Locale = Locale.getDefault()): String = w
  */
 internal class ParlaSttClient(
     baseURL: String,
-    private val language: String = dictationLanguage(),
+    val language: String = dictationLanguage(),
     private val httpClient: OkHttpClient = parlaHTTPClient,
 ) {
-    private val url: HttpUrl = TransportSecurity.dictationBaseURL(baseURL)
-        ?.newBuilder()
-        ?.addPathSegment("api")
-        ?.addPathSegment("stt")
-        ?.build()
+    private val base: HttpUrl = TransportSecurity.dictationBaseURL(baseURL)
         ?: throw DictationError.InvalidServerURL()
+    private val url: HttpUrl = base.newBuilder()
+        .addPathSegment("api")
+        .addPathSegment("stt")
+        .build()
+
+    /** The partial-transcript WebSocket, on the same base and prefix as the upload. */
+    val partialsURL: HttpUrl = base.newBuilder()
+        .addPathSegment("ws")
+        .addPathSegment("dictation")
+        .build()
 
     /**
      * [wav]'s transcript, or null when the server heard no speech. [onCall] hands the request out
@@ -182,8 +192,9 @@ private fun RequestBody.gzipped(): RequestBody {
 }
 
 /**
- * One press transcribed by Parla once it ends: the microphone's audio waits in memory (up to two
- * minutes) and the final upload emits the transcript once.
+ * One press transcribed by Parla once it ends: partial transcripts stream over `WS /ws/dictation`
+ * while the microphone's audio waits in memory (up to two minutes), and the final upload emits
+ * the authoritative transcript once.
  */
 internal class ParlaDictationModel private constructor(
     recording: ParlaRecording,
@@ -200,6 +211,7 @@ internal class ParlaDictationModel private constructor(
         private val pcm = ByteArrayOutputStream()
         private val finished = CompletableDeferred<ByteArray>()
         private val results = Channel<DictationResult>(Channel.BUFFERED)
+        private val partials = ParlaPartials(client.partialsURL, client.language, results)
         private var closed = false
 
         /** The upload in flight, so a cancel stops it. */
@@ -217,12 +229,15 @@ internal class ParlaDictationModel private constructor(
         }
 
         suspend fun start(input: DictationInput, format: DictationAudioFormat): ReceiveChannel<DictationResult> {
+            if (!input.isDiscarded) partials.start()
             input.connect(BufferConverter(format, TARGET), sink)
+            if (input.isDiscarded) partials.cancel()
             return results
         }
 
         suspend fun finish() {
             val audio = finished.await()
+            partials.stop()
             if (audio.isEmpty()) {
                 results.close(DictationNoSpeech())
                 return
@@ -231,7 +246,7 @@ internal class ParlaDictationModel private constructor(
             try {
                 val text = client.transcribe(encodePcm16MonoWav(audio)) { call -> upload = call }
                 if (text != null) {
-                    results.send(DictationResult(text, isFinal = true))
+                    results.send(DictationResult(text, isFinal = true, cumulative = true))
                     results.close()
                 } else {
                     results.close(DictationNoSpeech())
@@ -249,6 +264,7 @@ internal class ParlaDictationModel private constructor(
         suspend fun cancel() {
             upload?.cancel()
             discard()
+            partials.cancel()
             results.close()
         }
 
@@ -260,7 +276,9 @@ internal class ParlaDictationModel private constructor(
                 if (count <= 0) return
                 val bytes = ByteBuffer.allocate(count * 2).order(ByteOrder.LITTLE_ENDIAN)
                 bytes.asShortBuffer().put(samples, 0, count)
-                pcm.write(bytes.array())
+                val chunk = bytes.array()
+                pcm.write(chunk)
+                partials.send(chunk)
             }
         }
 
@@ -289,6 +307,9 @@ internal class ParlaDictationModel private constructor(
 }
 
 @Serializable
+private data class PartialText(val type: String, val text: String = "", val seq: Int = 0)
+
+@Serializable
 private data class SttResponse(val text: String)
 
 private val sttJson = Json { ignoreUnknownKeys = true }
@@ -308,4 +329,188 @@ internal val parlaHTTPClient: OkHttpClient by lazy {
         .followRedirects(false)
         .followSslRedirects(false)
         .build()
+}
+
+/** WebSockets outlive the upload's 15 s budget; the handshake still uses the shared connect timeout. */
+internal val parlaPartialsHTTPClient: OkHttpClient by lazy {
+    parlaHTTPClient.newBuilder()
+        .readTimeout(0, TimeUnit.MILLISECONDS)
+        .callTimeout(0, TimeUnit.MILLISECONDS)
+        .build()
+}
+
+/** Raw PCM sent before the socket opens waits up to about two seconds of audio. */
+private const val PARTIALS_MAX_PENDING_BYTES = 128 * 1024
+
+/**
+ * Parla's `WS /ws/dictation`: raw PCM16 frames in, cumulative partial transcripts out. Every
+ * failure is silent; the final upload still decides the transcript.
+ */
+internal class ParlaPartials(
+    url: HttpUrl,
+    language: String,
+    private val results: Channel<DictationResult>,
+    private val httpClient: OkHttpClient = parlaPartialsHTTPClient,
+) {
+    private val request = Request.Builder().url(url).build()
+    private val startFrame = """{"type":"start","language":${JsonPrimitive(language)}}"""
+    private val lock = Any()
+    private val pending = ArrayList<ByteArray>()
+    private var pendingBytes = 0
+    private var socket: WebSocket? = null
+    private var open = false
+    private var stopped = false
+    private var unavailable = false
+    private var lastSeq = 0
+
+    private val listener = object : WebSocketListener() {
+        override fun onOpen(webSocket: WebSocket, response: Response) {
+            synchronized(lock) {
+                if (stopped || unavailable) {
+                    runCatching { webSocket.cancel() }
+                    return
+                }
+                socket = webSocket
+                open = true
+                if (!send(webSocket, startFrame)) {
+                    markUnavailableLocked(webSocket)
+                    return
+                }
+                for (chunk in pending) {
+                    if (!send(webSocket, chunk)) {
+                        markUnavailableLocked(webSocket)
+                        return
+                    }
+                }
+                pending.clear()
+                pendingBytes = 0
+            }
+        }
+
+        override fun onMessage(webSocket: WebSocket, text: String) {
+            val frame = runCatching { sttJson.decodeFromString<PartialText>(text) }.getOrNull() ?: return
+            if (frame.type != "partial") return
+            val partial = frame.text.trim()
+            if (partial.isEmpty()) return
+            synchronized(lock) {
+                if (stopped || unavailable || !open || frame.seq <= lastSeq) return
+                lastSeq = frame.seq
+                results.trySend(DictationResult(partial, isFinal = false, cumulative = true))
+            }
+        }
+
+        override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+            runCatching { webSocket.close(1000, null) }
+            markUnavailable()
+        }
+
+        override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
+            markUnavailable()
+        }
+
+        override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+            markUnavailable()
+        }
+    }
+
+    fun start() {
+        synchronized(lock) {
+            if (stopped || unavailable || socket != null) return
+        }
+        val webSocket = try {
+            httpClient.newWebSocket(request, listener)
+        } catch (_: Throwable) {
+            markUnavailable()
+            return
+        }
+        synchronized(lock) {
+            if (stopped || unavailable) {
+                runCatching { webSocket.cancel() }
+            } else if (socket == null) {
+                socket = webSocket
+            }
+        }
+    }
+
+    /** One converted PCM16 LE chunk of the recording; queued until the socket opens. */
+    fun send(bytes: ByteArray) {
+        if (bytes.isEmpty()) return
+        synchronized(lock) {
+            if (stopped || unavailable) return
+            val webSocket = socket
+            if (open && webSocket != null) {
+                if (!send(webSocket, bytes)) markUnavailableLocked(webSocket)
+            } else if (pendingBytes + bytes.size <= PARTIALS_MAX_PENDING_BYTES) {
+                pending += bytes
+                pendingBytes += bytes.size
+            }
+        }
+    }
+
+    /** The press ended: no more partials, and the server stops transcribing this socket. */
+    fun stop() {
+        val webSocket: WebSocket?
+        val wasOpen: Boolean
+        synchronized(lock) {
+            if (stopped) return
+            stopped = true
+            wasOpen = open
+            open = false
+            pending.clear()
+            pendingBytes = 0
+            webSocket = socket
+            socket = null
+        }
+        if (webSocket == null) return
+        if (wasOpen) {
+            runCatching { webSocket.send(STOP_FRAME) }
+            runCatching { webSocket.close(1000, null) }
+        } else {
+            runCatching { webSocket.cancel() }
+        }
+    }
+
+    /** The press was discarded: close without asking the server to finalize, and emit nothing more. */
+    fun cancel() {
+        val webSocket: WebSocket?
+        synchronized(lock) {
+            if (stopped) return
+            stopped = true
+            open = false
+            pending.clear()
+            pendingBytes = 0
+            webSocket = socket
+            socket = null
+        }
+        if (webSocket != null) runCatching { webSocket.cancel() }
+    }
+
+    private fun markUnavailableLocked(webSocket: WebSocket) {
+        unavailable = true
+        open = false
+        pending.clear()
+        pendingBytes = 0
+        if (socket === webSocket) socket = null
+        runCatching { webSocket.cancel() }
+    }
+
+    private fun markUnavailable() {
+        synchronized(lock) {
+            unavailable = true
+            open = false
+            pending.clear()
+            pendingBytes = 0
+            socket = null
+        }
+    }
+
+    private fun send(webSocket: WebSocket, text: String): Boolean =
+        runCatching { webSocket.send(text) }.getOrDefault(false)
+
+    private fun send(webSocket: WebSocket, bytes: ByteArray): Boolean =
+        runCatching { webSocket.send(bytes.toByteString()) }.getOrDefault(false)
+
+    private companion object {
+        const val STOP_FRAME = """{"type":"stop"}"""
+    }
 }

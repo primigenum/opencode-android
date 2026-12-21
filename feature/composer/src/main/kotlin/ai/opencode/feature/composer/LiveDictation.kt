@@ -308,7 +308,8 @@ class LiveDictation(
 
     /**
      * Takes the warm model, hands it the audio heard so far, then streams the
-     * transcript so far: finalized text plus the current volatile tail.
+     * transcript so far: cumulative results replace it, tails append to the
+     * finalized text.
      */
     private suspend fun recognize(recording: Recording) {
         // Cancelled before it took a model: the next press takes it.
@@ -336,7 +337,7 @@ class LiveDictation(
                 try {
                     for (result in results) {
                         DictationLatency.mark("first_words")
-                        val text = finalized + result.text
+                        val text = if (result.cumulative) result.text else finalized + result.text
                         if (result.isFinal) finalized = text
                         recording.chars = text.length
                         if (text.isNotBlank()) {

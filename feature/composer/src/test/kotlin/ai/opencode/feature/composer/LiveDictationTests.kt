@@ -136,8 +136,8 @@ class LiveDictationTests {
             finishTimeout = modelFinishTimeout,
         )
 
-        fun say(text: String, model: Int, isFinal: Boolean = true) {
-            synchronized(results) { results[model] }?.trySend(DictationResult(text, isFinal))
+        fun say(text: String, model: Int, isFinal: Boolean = true, cumulative: Boolean = false) {
+            synchronized(results) { results[model] }?.trySend(DictationResult(text, isFinal, cumulative))
         }
 
         /** Mic on and not yet stopped. */
@@ -634,6 +634,52 @@ class LiveDictationTests {
                 assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
             }
         }
+    }
+
+    @Test fun cumulativePartialsReplaceTheProvisionalAndFinalReplacesBoth() = runBlocking {
+        val fake = Fake()
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        val model = fake.started.value.single()
+        fake.say("hola", model = model, isFinal = false, cumulative = true)
+        assertEquals("hola", stream.receive())
+        fake.say("hola mundo", model = model, isFinal = false, cumulative = true)
+        assertEquals("hola mundo", stream.receive())
+        fake.say("hola, mundo final.", model = model, isFinal = true, cumulative = true)
+        dictation.stop(press)
+        assertEquals("hola, mundo final.", stream.receive())
+        assertTrue(stream.receiveCatching().isClosed)
+    }
+
+    @Test fun tailPartialsStillAppendToTheirFinalizedText() = runBlocking {
+        val fake = Fake()
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        val model = fake.started.value.single()
+        fake.say("hola", model = model, isFinal = true)
+        assertEquals("hola", stream.receive())
+        fake.say(" mundo", model = model, isFinal = false)
+        assertEquals("hola mundo", stream.receive())
+        fake.say(".", model = model, isFinal = true)
+        dictation.stop(press)
+        assertEquals("hola.", stream.receive())
+        assertTrue(stream.receiveCatching().isClosed)
+    }
+
+    @Test fun cancellingAfterACumulativePartialEmitsNothingMore() = runBlocking {
+        val fake = Fake()
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        fake.say("hola", model = fake.started.value.single(), isFinal = false, cumulative = true)
+        assertEquals("hola", stream.receive())
+        dictation.cancel(press)
+        val end = stream.receiveCatching()
+        assertTrue(end.isClosed)
+        assertNull(end.exceptionOrNull())
+        assertEquals(listOf(DictationEnd.Cancel), fake.releasedEnds.value)
     }
 
     @Test fun noSpeechWithoutWordsEndsQuietlyWithoutFailingTheSession() = runBlocking {
