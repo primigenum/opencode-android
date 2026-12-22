@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Diktə üçün səs yazmaq mümkün olmadı.</string>
     <string name="composer_dictation_no_speech">Nitq aşkar edilmədi</string>
     <string name="composer_dictation_correction_applied">Düzəliş tətbiq edildi</string>
+    <string name="composer_dictation_correction_applied_count">Düzəliş tətbiq edildi (%1$d)</string>
     <string name="composer_dictation_correction_undone">Düzəliş geri alındı</string>
     <string name="composer_dictation_correction_ambiguous">Nəyin dəyişdiriləcəyi anlaşılmadı. Heç nə dəyişmədi.</string>
     <string name="composer_dictation_correction_no_target">Əvvəlcə mətn seçin və ya nəsə diktə edin.</string>

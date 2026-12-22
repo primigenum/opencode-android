@@ -197,6 +197,7 @@
     <string name="composer_dictation_capture_failed">Neizdevās ierakstīt audio diktēšanai.</string>
     <string name="composer_dictation_no_speech">Nav atklāta runa</string>
     <string name="composer_dictation_correction_applied">Labojums piemērots</string>
+    <string name="composer_dictation_correction_applied_count">Labojums piemērots (%1$d)</string>
     <string name="composer_dictation_correction_undone">Labojums atsaukts</string>
     <string name="composer_dictation_correction_ambiguous">Neizdevās saprast, ko mainīt. Nekas nav mainīts.</string>
     <string name="composer_dictation_correction_no_target">Vispirms atlasiet tekstu vai kaut ko nodiktējiet.</string>

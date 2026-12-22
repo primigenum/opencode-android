@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">ለድምፅ መጻፍ ድምጽ መቅዳት አልተቻለም።</string>
     <string name="composer_dictation_no_speech">ንግግር አልተገኘም</string>
     <string name="composer_dictation_correction_applied">ማስተካከያው ተተግብሯል</string>
+    <string name="composer_dictation_correction_applied_count">ማስተካከያው ተተግብሯል (%1$d)</string>
     <string name="composer_dictation_correction_undone">ማስተካከያው ተቀልብሷል</string>
     <string name="composer_dictation_correction_ambiguous">ምን መቀየር እንዳለበት ማወቅ አልተቻለም። ምንም አልተቀየረም።</string>
     <string name="composer_dictation_correction_no_target">መጀመሪያ ጽሑፍ ምረጥ ወይም የሆነ ነገር በድምፅ አስገባ።</string>

@@ -200,6 +200,7 @@
     <string name="composer_dictation_capture_failed">Zvoka za narekovanje ni bilo mogoče zajeti.</string>
     <string name="composer_dictation_no_speech">Govora ni zaznati.</string>
     <string name="composer_dictation_correction_applied">Popravek uporabljen</string>
+    <string name="composer_dictation_correction_applied_count">Popravek uporabljen (%1$d)</string>
     <string name="composer_dictation_correction_undone">Popravek razveljavljen</string>
     <string name="composer_dictation_correction_ambiguous">Ni bilo mogoče ugotoviti, kaj spremeniti. Nič ni spremenjeno.</string>
     <string name="composer_dictation_correction_no_target">Najprej izberite besedilo ali kaj narekujte.</string>

@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Αδυναμία καταγραφής ήχου για υπαγόρευση.</string>
     <string name="composer_dictation_no_speech">Δεν εντοπίστηκε ομιλία</string>
     <string name="composer_dictation_correction_applied">Εφαρμόστηκε διόρθωση</string>
+    <string name="composer_dictation_correction_applied_count">Εφαρμόστηκε διόρθωση (%1$d)</string>
     <string name="composer_dictation_correction_undone">Η διόρθωση αναιρέθηκε</string>
     <string name="composer_dictation_correction_ambiguous">Δεν καταλάβαμε τι να αλλάξουμε. Δεν άλλαξε τίποτα.</string>
     <string name="composer_dictation_correction_no_target">Επιλέξτε πρώτα κείμενο ή υπαγορεύστε κάτι.</string>

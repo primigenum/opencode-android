@@ -197,6 +197,7 @@
     <string name="composer_dictation_capture_failed">Impossibile acquisire l\'audio per la dettatura.</string>
     <string name="composer_dictation_no_speech">Nessun parlato rilevato</string>
     <string name="composer_dictation_correction_applied">Correzione applicata</string>
+    <string name="composer_dictation_correction_applied_count">Correzione applicata (%1$d)</string>
     <string name="composer_dictation_correction_undone">Correzione annullata</string>
     <string name="composer_dictation_correction_ambiguous">Impossibile capire cosa cambiare. Non è cambiato nulla.</string>
     <string name="composer_dictation_correction_no_target">Seleziona il testo o detta prima qualcosa.</string>

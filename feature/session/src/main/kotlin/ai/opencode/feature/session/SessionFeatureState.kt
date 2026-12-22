@@ -205,12 +205,22 @@ fun State.withDictationPhase(value: DictationFeature.Phase): State = updateDicta
 val State.dictationError: String? get() = if (dictationIsHere) dictation.error else null
 fun State.withDictationError(value: String?): State = updateDictation {
     // An error and a quiet notice are mutually exclusive; the error wins.
-    it.copy(error = value, notice = if (value != null) null else it.notice)
+    it.copy(
+        error = value,
+        notice = if (value != null) null else it.notice,
+        noticeCount = if (value != null) null else it.noticeCount,
+    )
 }
 val State.dictationNotice: DictationFeature.Notice?
     get() = if (dictationIsHere && dictation.error == null) dictation.notice else null
-fun State.withDictationNotice(value: DictationFeature.Notice?): State = updateDictation {
-    it.copy(notice = value, error = if (value != null) null else it.error)
+val State.dictationNoticeCount: Int?
+    get() = if (dictationIsHere && dictation.error == null && dictation.notice != null) dictation.noticeCount else null
+fun State.withDictationNotice(value: DictationFeature.Notice?, count: Int? = null): State = updateDictation {
+    it.copy(
+        notice = value,
+        noticeCount = if (value != null) count else null,
+        error = if (value != null) null else it.error,
+    )
 }
 val State.dictationBase: String get() = dictation.base
 fun State.withDictationBase(value: String): State = updateDictation { it.copy(base = value) }

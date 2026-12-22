@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Ovozli kiritish uchun audioni yozib bo‘lmadi.</string>
     <string name="composer_dictation_no_speech">Nutq aniqlanmadi</string>
     <string name="composer_dictation_correction_applied">Tuzatish qo‘llandi</string>
+    <string name="composer_dictation_correction_applied_count">Tuzatish qo‘llandi (%1$d)</string>
     <string name="composer_dictation_correction_undone">Tuzatish bekor qilindi</string>
     <string name="composer_dictation_correction_ambiguous">Nimani o‘zgartirishni aniqlab bo‘lmadi. Hech narsa o‘zgarmadi.</string>
     <string name="composer_dictation_correction_no_target">Avval matn tanlang yoki biror narsa aytib yozdiring.</string>

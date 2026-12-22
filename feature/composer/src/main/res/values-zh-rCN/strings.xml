@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">无法采集听写所需的音频。</string>
     <string name="composer_dictation_no_speech">未检测到语音</string>
     <string name="composer_dictation_correction_applied">已应用修正</string>
+    <string name="composer_dictation_correction_applied_count">已应用修正 (%1$d)</string>
     <string name="composer_dictation_correction_undone">已撤销修正</string>
     <string name="composer_dictation_correction_ambiguous">无法确定要改什么，未做任何改动。</string>
     <string name="composer_dictation_correction_no_target">请先选择文本或口述内容。</string>

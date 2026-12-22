@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Audio für das Diktieren konnte nicht aufgenommen werden.</string>
     <string name="composer_dictation_no_speech">Keine Sprache erkannt</string>
     <string name="composer_dictation_correction_applied">Korrektur angewendet</string>
+    <string name="composer_dictation_correction_applied_count">Korrektur angewendet (%1$d)</string>
     <string name="composer_dictation_correction_undone">Korrektur rückgängig gemacht</string>
     <string name="composer_dictation_correction_ambiguous">Unklar, was geändert werden soll. Nichts geändert.</string>
     <string name="composer_dictation_correction_no_target">Wähle zuerst Text aus oder diktiere etwas.</string>

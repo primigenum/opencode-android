@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">Không thể ghi âm để nhập bằng giọng nói.</string>
     <string name="composer_dictation_no_speech">Không nhận diện được giọng nói</string>
     <string name="composer_dictation_correction_applied">Đã áp dụng chỉnh sửa</string>
+    <string name="composer_dictation_correction_applied_count">Đã áp dụng chỉnh sửa (%1$d)</string>
     <string name="composer_dictation_correction_undone">Đã hoàn tác chỉnh sửa</string>
     <string name="composer_dictation_correction_ambiguous">Không thể xác định cần sửa gì. Không có gì thay đổi.</string>
     <string name="composer_dictation_correction_no_target">Hãy chọn văn bản hoặc đọc nội dung gì đó trước.</string>

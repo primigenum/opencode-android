@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Nem sikerült hangot rögzíteni a diktáláshoz.</string>
     <string name="composer_dictation_no_speech">Nem észlelhető beszéd</string>
     <string name="composer_dictation_correction_applied">Javítás alkalmazva</string>
+    <string name="composer_dictation_correction_applied_count">Javítás alkalmazva (%1$d)</string>
     <string name="composer_dictation_correction_undone">Javítás visszavonva</string>
     <string name="composer_dictation_correction_ambiguous">Nem derült ki, mit kell módosítani. Semmi sem változott.</string>
     <string name="composer_dictation_correction_no_target">Előbb jelöljön ki szöveget, vagy diktáljon valamit.</string>

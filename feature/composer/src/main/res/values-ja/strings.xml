@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">音声入力用の音声を取得できませんでした。</string>
     <string name="composer_dictation_no_speech">音声が検出されませんでした</string>
     <string name="composer_dictation_correction_applied">修正を適用しました</string>
+    <string name="composer_dictation_correction_applied_count">修正を適用しました (%1$d)</string>
     <string name="composer_dictation_correction_undone">修正を元に戻しました</string>
     <string name="composer_dictation_correction_ambiguous">変更内容を特定できませんでした。何も変更されていません。</string>
     <string name="composer_dictation_correction_no_target">先にテキストを選択するか、何か音声入力してください。</string>

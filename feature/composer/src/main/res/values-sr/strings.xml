@@ -197,6 +197,7 @@
     <string name="composer_dictation_capture_failed">Није могуће снимити аудио за диктирање.</string>
     <string name="composer_dictation_no_speech">Није препознат говор</string>
     <string name="composer_dictation_correction_applied">Исправка је примењена</string>
+    <string name="composer_dictation_correction_applied_count">Исправка је примењена (%1$d)</string>
     <string name="composer_dictation_correction_undone">Исправка је поништена</string>
     <string name="composer_dictation_correction_ambiguous">Није могуће утврдити шта треба променити. Ништа није промењено.</string>
     <string name="composer_dictation_correction_no_target">Прво изаберите текст или диктирајте нешто.</string>

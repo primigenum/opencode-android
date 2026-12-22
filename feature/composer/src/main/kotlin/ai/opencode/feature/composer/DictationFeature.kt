@@ -147,6 +147,7 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val isCorrection: Boolean = false,
         /** The live correction recording's latest transcript, kept off the draft. */
         val correctionTranscript: String = "",
+        val noticeCount: Int? = null,
     ) {
         /** Whether this recording is shown on [sessionID]'s screen (a draft is null). */
         fun visibleOn(sessionID: String?): Boolean = origin == null || origin.sessionID == sessionID
@@ -315,10 +316,10 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
                 return finish(state, send = delivery, dictation = dictation)
             }
 
-            Action.ErrorDismissed -> return Reduced(state.copy(error = null, notice = null))
+            Action.ErrorDismissed -> return Reduced(state.copy(error = null, notice = null, noticeCount = null))
 
             is Action.NoticeExpired -> return Reduced(
-                if (action.recording == state.recording) state.copy(notice = null) else state,
+                if (action.recording == state.recording) state.copy(notice = null, noticeCount = null) else state,
             )
 
             Action.Ready -> {
@@ -342,7 +343,7 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
 
             is Action.Stopped -> {
                 if (action.recording != state.recording) return Reduced(state)
-                return Reduced(state.copy(notice = action.notice))
+                return Reduced(state.copy(notice = action.notice, noticeCount = null))
             }
 
             Action.MicTapped, Action.MicPressBegan, Action.MicPressReleased, Action.MicPressCancelled ->
@@ -369,6 +370,7 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val next = state.copy(
             error = null,
             notice = null,
+            noticeCount = null,
             phase = Phase.Preparing,
             base = State.base(after = draft),
             press = press,

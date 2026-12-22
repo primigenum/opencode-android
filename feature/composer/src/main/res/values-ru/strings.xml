@@ -200,6 +200,7 @@
     <string name="composer_dictation_capture_failed">Не удалось записать аудио для диктовки.</string>
     <string name="composer_dictation_no_speech">Речь не обнаружена</string>
     <string name="composer_dictation_correction_applied">Исправление применено</string>
+    <string name="composer_dictation_correction_applied_count">Исправление применено (%1$d)</string>
     <string name="composer_dictation_correction_undone">Исправление отменено</string>
     <string name="composer_dictation_correction_ambiguous">Не удалось понять, что исправить. Ничего не изменено.</string>
     <string name="composer_dictation_correction_no_target">Сначала выделите текст или продиктуйте что-нибудь.</string>

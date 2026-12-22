@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Sanelua varten ei saatu tallennettua ääntä.</string>
     <string name="composer_dictation_no_speech">Puhetta ei havaittu</string>
     <string name="composer_dictation_correction_applied">Korjaus tehty</string>
+    <string name="composer_dictation_correction_applied_count">Korjaus tehty (%1$d)</string>
     <string name="composer_dictation_correction_undone">Korjaus kumottu</string>
     <string name="composer_dictation_correction_ambiguous">Ei saatu selvää, mitä muuttaa. Mitään ei muutettu.</string>
     <string name="composer_dictation_correction_no_target">Valitse teksti tai sanele ensin jotain.</string>

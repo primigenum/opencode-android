@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Ses bilen ýazmak üçin sesi ýazyp bolmady.</string>
     <string name="composer_dictation_no_speech">Gepleşik tapylmady</string>
     <string name="composer_dictation_correction_applied">Düzediş ulanyldy</string>
+    <string name="composer_dictation_correction_applied_count">Düzediş ulanyldy (%1$d)</string>
     <string name="composer_dictation_correction_undone">Düzediş yza gaýtaryldy</string>
     <string name="composer_dictation_correction_ambiguous">Nämäni üýtgetmelidigini anyklap bolmady. Hiç zat üýtgemändir.</string>
     <string name="composer_dictation_correction_no_target">Ilki teksti saýlaň ýa-da bir zat aýdyp ýazdyryň.</string>

@@ -104,4 +104,149 @@ class CorrectionParserTests {
         assertEquals("bun", CorrectionParser.normalizeToken("¡Bún!"))
         assertTrue(CorrectionParser.normalize("SOStituisci").startsWith("sostituisci"))
     }
+
+    @Test fun replaceAllParsesUserExampleAndOptionalInterjection() {
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("oye, no es BOOM, B-O-O-M, es BOOM, B-U-N"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no es B-O-O-M, es BUN"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("boom", "bun"),
+            CorrectionParser.parse("oye no es boom es bun"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("boom", "bun"),
+            CorrectionParser.parse("oiga, no es boom, es bun"),
+        )
+    }
+
+    @Test fun replaceAllAcceptsItalianAndEnglish() {
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("non è B-O-O-M, è B-U-N"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("non è BOOM, era BUN"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no, it's not BOOM, it's BUN"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no, it\u2019s not BOOM, it\u2019s BUN"),
+        )
+    }
+
+    @Test fun replaceAllRecognizesSpelledWordsWithHyphensSpacesAndDots() {
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no es B-O-O-M, es B-U-N"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no es B O O M, es B U N"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no es B.O.O.M, es B.U.N"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("boom", "bun"),
+            CorrectionParser.parse("no es boom, B-O-O-M, es bun, B-U-N"),
+        )
+    }
+
+    @Test fun replaceAllKeepsWordFormWhenSpellingMatches() {
+        assertEquals(
+            CorrectionCommand.ReplaceAll("boom", "Bun"),
+            CorrectionParser.parse("no es boom, es Bun, B-U-N"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "Bun"),
+            CorrectionParser.parse("no es B-O-O-M, es Bun, B-U-N"),
+        )
+    }
+
+    @Test fun replaceAllUsesSpelledFormWhenItDiffersFromWord() {
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no es B-O-O-M, es BOOM, B-U-N"),
+        )
+        assertEquals(
+            CorrectionCommand.ReplaceAll("boom", "BUN"),
+            CorrectionParser.parse("no es boom, es BOOM, B-U-N"),
+        )
+    }
+
+    @Test fun replaceAllWithEmptyOrConflictingArgumentsIsAmbiguous() {
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es, es BUN"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es BOOM, es"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es BOOM, es BUN, es BIS"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es BOOM BOOM, es BUN"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es BOOM, B-O-O-X, es BUN"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es BOOM, es bun bun"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no, it's not"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("non è"))
+    }
+
+    @Test fun replaceAllReplacementOverLengthLimitIsAmbiguous() {
+        val tooLong = "x".repeat(121)
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es BOOM, es $tooLong"))
+    }
+
+    @Test fun replacementNaturalPhrasesWithoutDelimiterAreLiteral() {
+        assertEquals(CorrectionCommand.Literal("no es que sea malo"), CorrectionParser.parse("no es que sea malo"))
+        assertEquals(CorrectionCommand.Literal("no es verdad"), CorrectionParser.parse("no es verdad"))
+        assertEquals(CorrectionCommand.Literal("no es BOOM"), CorrectionParser.parse("no es BOOM"))
+        assertEquals(CorrectionCommand.Literal("non è vero"), CorrectionParser.parse("non è vero"))
+        assertEquals(CorrectionCommand.Literal("it's not working"), CorrectionParser.parse("it's not working"))
+    }
+
+    @Test fun replaceAllRejectsMixedPartialSpelling() {
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es boom, es B-O-O M"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es boom, es B-O-O-M X"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es boom, es B.O.O.M X"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es boom, es B O O M, X"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es boom, es B-O-O, M"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es boom, es X, B-O-O-M"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es B-O-O M, es bun"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es B-O-O-M X, es bun"))
+        assertEquals(CorrectionCommand.Ambiguous, CorrectionParser.parse("no es B O O M, X, es bun"))
+    }
+
+    @Test fun shortHyphenatedOrDottedWordsAreNotSpellings() {
+        assertEquals(CorrectionCommand.ReplaceAll("a-b", "otro"), CorrectionParser.parse("no es a-b, es otro"))
+        assertEquals(CorrectionCommand.ReplaceAll("U.S", "BUN"), CorrectionParser.parse("no es U.S., es B-U-N"))
+        assertEquals(CorrectionCommand.ReplaceAll("B-U", "BUN"), CorrectionParser.parse("no es B-U, es B-U-N"))
+    }
+
+    @Test fun leadingHyphenatedSpellingIsAccepted() {
+        assertEquals(
+            CorrectionCommand.ReplaceAll("BOOM", "BUN"),
+            CorrectionParser.parse("no es -B-O-O-M, es -B-U-N"),
+        )
+    }
+
+    @Test fun replaceAllDropsTrailingPunctuationFromReplacement() {
+        assertEquals(CorrectionCommand.ReplaceAll("BOOM", "BUN"), CorrectionParser.parse("no es BOOM, es BUN."))
+        assertEquals(CorrectionCommand.ReplaceAll("BOOM", "BUN"), CorrectionParser.parse("no es BOOM, es BUN!"))
+        assertEquals(CorrectionCommand.ReplaceAll("BOOM", "BUN"), CorrectionParser.parse("no es BOOM; es BUN"))
+        assertEquals(CorrectionCommand.ReplaceAll("BOOM", "BUN"), CorrectionParser.parse("no es BOOM: es BUN"))
+        assertEquals(CorrectionCommand.ReplaceAll("BOOM", "BUN"), CorrectionParser.parse("no es BOOM, es: BUN"))
+    }
+
+    @Test fun existingCommandsRemainUnchanged() {
+        assertEquals(CorrectionCommand.Replace("BUM"), CorrectionParser.parse("no, dije BUM"))
+        assertEquals(CorrectionCommand.Replace("BUM"), CorrectionParser.parse("perdón, era BUM"))
+        assertEquals(CorrectionCommand.Change("BUM", "BUN"), CorrectionParser.parse("cambia BUM por BUN"))
+        assertEquals(CorrectionCommand.Undo, CorrectionParser.parse("deshaz"))
+        assertEquals(CorrectionCommand.Literal("hola no es BOOM"), CorrectionParser.parse("hola no es BOOM"))
+    }
 }
