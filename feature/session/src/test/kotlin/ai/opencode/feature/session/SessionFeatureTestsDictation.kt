@@ -1347,6 +1347,47 @@ class SessionFeatureTestsDictation {
         assertEquals("The bar keeps the landed words while it fades", "hola, mundo final.", store.state.dictationBarTranscript)
     }
 
+    @Test fun longMultiSentencePartialsReplaceInTheBarAndTheFinalLandsInTheDraft() = sessionTest { h ->
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val first = "Esto es una prueba larga de dictado que ya ocupa mas de una frase entera"
+        val second = "$first y que sigue creciendo con mas palabras hasta llenar varias lineas de la barra"
+        val final = "$second, y termina aqui."
+        val store = h.store(h.makeState()) {
+            this[DictationClient] = DictationClient(
+                start = { feed },
+                stop = {
+                    feed.trySend(final)
+                    feed.close()
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan) {
+            it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = ""))
+        }
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        store.send(Action.micPressLocked) { it.withDictationHold(it.dictationHold?.copy(isLocked = true)) }
+        feed.trySend(first)
+        store.receive(Action.dictationUpdated(first)) { it.withHoldText(first) }
+        assertEquals("A long partial stays whole in the bar", first, store.state.dictationBarTranscript)
+        assertEquals("", store.state.draft)
+        feed.trySend(second)
+        store.receive(Action.dictationUpdated(second)) { it.withHoldText(second) }
+        assertEquals("The latest cumulative partial replaces the previous one whole", second, store.state.dictationBarTranscript)
+        assertEquals("", store.state.draft)
+        store.send(Action.dictationInsertTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = null)) }
+        store.receive(Action.dictationUpdated(final)) { it.withHoldText(final) }
+        assertEquals("The final transcript replaces the provisional whole", final, store.state.dictationBarTranscript)
+        store.receive(Action.dictationStopped(errorMessage = null)) {
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
+                .withDraft(final).copy(draftFromDictation = true)
+        }
+        assertEquals(final, store.state.draft)
+        assertEquals(final, store.state.dictationBarTranscript)
+        assertTrue(store.state.items.isEmpty())
+    }
+
     @Test fun cancellingDuringAProvisionalLeavesTheDraftUntouched() = sessionTest { h ->
         val feed = Channel<String>(Channel.UNLIMITED)
         val store = h.store(h.makeState(draft = "Check")) {

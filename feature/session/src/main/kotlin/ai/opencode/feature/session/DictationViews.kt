@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -63,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.indication
 import androidx.compose.material3.ripple
 import androidx.compose.ui.layout.layout
@@ -85,7 +87,6 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
@@ -343,16 +344,23 @@ fun DictationScopeBar(
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (transcript.isNotEmpty()) {
-                    Text(
-                        transcript,
-                        style = OpenCodeTextStyles.body,
-                        color = OpenCodeTheme.colors.text,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier
+                    val transcriptHeight = with(density) {
+                        OpenCodeTextStyles.body.lineHeight.toDp() * DICTATION_BAR_TRANSCRIPT_LINES
+                    }
+                    Box(
+                        Modifier
                             .widthIn(max = TranscriptMetrics.readableColumnWidth)
-                            .padding(start = 16.dp, end = 8.dp),
-                    )
+                            .padding(start = 16.dp, end = 8.dp)
+                            .heightIn(max = transcriptHeight)
+                            .clipToBounds(),
+                    ) {
+                        Text(
+                            transcript,
+                            style = OpenCodeTextStyles.body,
+                            color = OpenCodeTheme.colors.text,
+                            modifier = Modifier.wrapContentHeight(align = Alignment.Bottom, unbounded = true),
+                        )
+                    }
                 }
             }
             DictationLockedReveal(isLocked = p.isLocked, reducedMotion = p.reducedMotion) {
@@ -425,6 +433,9 @@ fun DictationScopeBar(
 
 /** After a tap opens the bar, a quick second tap on the mic would land on a bar button; they ignore taps this long. */
 private const val TAP_GUARD_MILLIS = 400L
+
+/** Body lines the bar's live transcript viewport shows, anchored to the latest words. */
+private const val DICTATION_BAR_TRANSCRIPT_LINES = 2
 
 @Composable
 private fun RoundBarButton(
