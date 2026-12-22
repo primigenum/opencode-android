@@ -30,7 +30,10 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -42,7 +45,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -66,7 +68,10 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.indication
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ripple
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -331,7 +336,10 @@ fun DictationScopeBar(
             // 6 dp past the bar on every side, as its insets count.
             modifier = Modifier.matchParentSize().outset(6.dp).alpha(scopeAlpha),
         )
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
             // The composer's × beneath takes these touches.
             Spacer(Modifier.width(slot.dp))
             // Locked, the bar owns every touch past the ×: a tap on a disabled ■ or ↑, or between
@@ -340,25 +348,47 @@ fun DictationScopeBar(
                 Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp)
-                    .then(if (p.isLocked) Modifier.pointerInput(Unit) { detectTapGestures { } } else Modifier),
+                    .then(if (p.isLocked) Modifier.holdTapGuard() else Modifier),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (transcript.isNotEmpty()) {
+                    val style = OpenCodeTextStyles.title3
                     val transcriptHeight = with(density) {
-                        OpenCodeTextStyles.body.lineHeight.toDp() * DICTATION_BAR_TRANSCRIPT_LINES
+                        style.lineHeight.toDp() * DICTATION_BAR_TRANSCRIPT_LINES
+                    }
+                    val scroll = rememberScrollState()
+                    // New words land in view only when the reader is at the end; scrolling up
+                    // keeps its place until they return to the end.
+                    LaunchedEffect(scroll) {
+                        // Before the first measure ScrollState reports Int.MAX_VALUE as its maximum.
+                        var knownMax = -1
+                        var wasAtEnd = true
+                        snapshotFlow { scroll.maxValue to scroll.value }.collect { (maxValue, value) ->
+                            if (maxValue == Int.MAX_VALUE) return@collect
+                            var atEnd = value >= maxValue
+                            if (maxValue > knownMax && wasAtEnd && value != maxValue) {
+                                scroll.scrollTo(maxValue)
+                                atEnd = true
+                            } else if (value > maxValue) {
+                                scroll.scrollTo(maxValue)
+                                atEnd = true
+                            }
+                            knownMax = maxValue
+                            wasAtEnd = atEnd
+                        }
                     }
                     Box(
                         Modifier
                             .widthIn(max = TranscriptMetrics.readableColumnWidth)
                             .padding(start = 16.dp, end = 8.dp)
                             .heightIn(max = transcriptHeight)
-                            .clipToBounds(),
+                            .clipToBounds()
+                            .verticalScroll(scroll),
                     ) {
                         Text(
                             transcript,
-                            style = OpenCodeTextStyles.body,
+                            style = style,
                             color = OpenCodeTheme.colors.text,
-                            modifier = Modifier.wrapContentHeight(align = Alignment.Bottom, unbounded = true),
                         )
                     }
                 }
@@ -434,8 +464,20 @@ fun DictationScopeBar(
 /** After a tap opens the bar, a quick second tap on the mic would land on a bar button; they ignore taps this long. */
 private const val TAP_GUARD_MILLIS = 400L
 
-/** Body lines the bar's live transcript viewport shows, anchored to the latest words. */
-private const val DICTATION_BAR_TRANSCRIPT_LINES = 2
+/** Title lines the bar's live transcript viewport shows, anchored to the latest words. */
+private const val DICTATION_BAR_TRANSCRIPT_LINES = 5
+
+/**
+ * Locked, the bar keeps taps past the × from reaching the composer without taking a vertical
+ * drag away from the transcript's scroll: a tap consumes only its release, a drag stays the
+ * scroll's.
+ */
+private fun Modifier.holdTapGuard(): Modifier = pointerInput(Unit) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false)
+        waitForUpOrCancellation()?.consume()
+    }
+}
 
 @Composable
 private fun RoundBarButton(

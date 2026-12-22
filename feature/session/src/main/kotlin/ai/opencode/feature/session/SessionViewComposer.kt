@@ -2095,7 +2095,9 @@ private fun SessionComposerEnv.Composer() {
                         .then(if (recording) Modifier.clearAndSetSemantics { }.blockTouches() else Modifier),
                 ) { row(composerExpanded) }
             }
-            Box {
+            // While the bar grows with a long transcript, the composer's control row stays on
+            // the bottom edge where the bar's controls sit.
+            Box(contentAlignment = Alignment.BottomStart) {
                 ComposerLayout(
                     // iOS `KeyboardDrivenComposerLayout`: the row's expansion frame by frame.
                     progress = { morph.layoutProgress(inline = bar != null) },

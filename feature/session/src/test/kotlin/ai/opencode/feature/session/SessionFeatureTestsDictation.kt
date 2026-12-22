@@ -17,6 +17,7 @@ import ai.opencode.feature.composer.DictationBuffer
 import ai.opencode.feature.composer.DictationCapture
 import ai.opencode.feature.composer.DictationClient
 import ai.opencode.feature.composer.DictationEngine
+import ai.opencode.feature.composer.DictationError
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.DictationInput
 import ai.opencode.feature.composer.DictationInputSink
@@ -1349,6 +1350,65 @@ class SessionFeatureTestsDictation {
         assertEquals("The bar keeps the landed words while it fades", "hola, mundo final.", store.state.dictationBarTranscript)
     }
 
+    @Test fun aLockedDictationKeepsStreamedWordsWhenTheUploadFails() = sessionTest { h ->
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState()) {
+            this[DictationClient] = DictationClient(
+                start = { feed },
+                stop = { feed.close(DictationError.Timeout()) },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan) {
+            it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = ""))
+        }
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        store.send(Action.micPressLocked) { it.withDictationHold(it.dictationHold?.copy(isLocked = true)) }
+        feed.trySend("hola")
+        store.receive(Action.dictationUpdated("hola")) { it.withHoldText("hola") }
+        feed.trySend("hola mundo")
+        store.receive(Action.dictationUpdated("hola mundo")) { it.withHoldText("hola mundo") }
+        assertEquals("hola mundo", store.state.dictationBarTranscript)
+        assertEquals("", store.state.draft)
+        store.send(Action.dictationInsertTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = null)) }
+        val failure = DictationError.Timeout().errorDescription
+        store.receive(Action.dictationStopped(errorMessage = failure)) {
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationError(failure)
+                .withDictationHold(null).withDraft("hola mundo").copy(draftFromDictation = true)
+        }
+        assertEquals("hola mundo", store.state.draft)
+        assertTrue(store.state.draftFromDictation)
+        assertEquals("hola mundo", store.state.dictationBarTranscript)
+        assertEquals(failure, store.state.dictationError)
+    }
+
+    @Test fun aTapDictationKeepsStreamedWordsWhenTheUploadFails() = sessionTest { h ->
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val store = h.store(h.makeState()) {
+            this[DictationClient] = DictationClient(
+                start = { feed },
+                stop = { feed.close(DictationError.Timeout()) },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Preparing) }
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        feed.trySend("hola")
+        store.receive(Action.dictationUpdated("hola")) { it.withDraft("hola").copy(draftFromDictation = true) }
+        feed.trySend("hola mundo")
+        store.receive(Action.dictationUpdated("hola mundo")) { it.withDraft("hola mundo").copy(draftFromDictation = true) }
+        store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = null)) }
+        val failure = DictationError.Timeout().errorDescription
+        store.receive(Action.dictationStopped(errorMessage = failure)) {
+            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationError(failure)
+        }
+        assertEquals("hola mundo", store.state.draft)
+        assertTrue(store.state.draftFromDictation)
+        assertEquals(failure, store.state.dictationError)
+    }
+
     @Test fun longMultiSentencePartialsReplaceInTheBarAndTheFinalLandsInTheDraft() = sessionTest { h ->
         val feed = Channel<String>(Channel.UNLIMITED)
         val first = "Esto es una prueba larga de dictado que ya ocupa mas de una frase entera"
@@ -1649,6 +1709,21 @@ class SessionFeatureTestsDictation {
         assertNull(store.state.voiceCorrection.selection)
         assertEquals(TextSpan(6, 10), store.state.voiceCorrection.lastDictatedSpan)
         assertNotNull("A correction can be undone", store.state.voiceCorrection.undo)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun streamedFinalsInCorrectionStayOffTheDraftUntilStopped() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState(draft = "hello there world"))
+        store.send(Action.voiceCorrectionTapped(TextSpan(6, 11)))
+        store.send(Action.dictationUpdated("no, dije"))
+        store.send(Action.dictationUpdated("no, dije aquí"))
+        store.send(Action.dictationUpdated("no, dije aquí ya"))
+        assertEquals("Streamed partials and finals never touch the draft", "hello there world", store.state.draft)
+        assertEquals("no, dije aquí ya", store.state.dictation.correctionTranscript)
+        store.send(Action.micTapped)
+        store.send(Action.dictationStopped(errorMessage = null))
+        assertEquals("hello aquí ya world", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
         h.skipInFlightEffects()
     }
 

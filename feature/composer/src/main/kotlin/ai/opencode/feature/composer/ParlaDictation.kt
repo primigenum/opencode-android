@@ -45,6 +45,13 @@ private const val WAV_HEADER_BYTES = 44
 /** Below this the framing overhead of gzip costs more than the pauses it saves. */
 private const val MIN_GZIP_BYTES = 1024
 
+/** [samples] as little-endian 16-bit PCM bytes. */
+internal fun pcm16LittleEndian(samples: ShortArray): ByteArray {
+    val bytes = ByteBuffer.allocate(samples.size * 2).order(ByteOrder.LITTLE_ENDIAN)
+    bytes.asShortBuffer().put(samples)
+    return bytes.array()
+}
+
 /** A RIFF/WAVE file holding [pcm] as 16-bit mono samples: the platform's own header, then the audio. */
 internal fun encodePcm16MonoWav(pcm: ByteArray, sampleRate: Int = 16_000): ByteArray {
     val header = ByteBuffer.allocate(WAV_HEADER_BYTES).order(ByteOrder.LITTLE_ENDIAN)
@@ -212,6 +219,7 @@ internal class ParlaDictationModel private constructor(
         private val finished = CompletableDeferred<ByteArray>()
         private val results = Channel<DictationResult>(Channel.BUFFERED)
         private val partials = ParlaPartials(client.partialsURL, client.language, results)
+        private val vad = DictationVad()
         private var closed = false
 
         /** The upload in flight, so a cancel stops it. */
@@ -238,6 +246,7 @@ internal class ParlaDictationModel private constructor(
         suspend fun finish() {
             val audio = finished.await()
             partials.stop()
+            val streamed = partials.latestText
             if (audio.isEmpty()) {
                 results.close(DictationNoSpeech())
                 return
@@ -245,8 +254,9 @@ internal class ParlaDictationModel private constructor(
             AppLog.voice.info("dictation_audio audio_ms=${audio.size / 32} bytes=${audio.size + WAV_HEADER_BYTES}")
             try {
                 val text = client.transcribe(encodePcm16MonoWav(audio)) { call -> upload = call }
-                if (text != null) {
-                    results.send(DictationResult(text, isFinal = true, cumulative = true))
+                val resolved = text ?: streamed.takeIf { it.isNotBlank() }
+                if (resolved != null) {
+                    results.send(DictationResult(resolved, isFinal = true, cumulative = true))
                     results.close()
                 } else {
                     results.close(DictationNoSpeech())
@@ -255,7 +265,12 @@ internal class ParlaDictationModel private constructor(
                 results.close(cancellation)
                 throw cancellation
             } catch (error: Throwable) {
-                results.close(error)
+                if (streamed.isNotBlank()) {
+                    runCatching { results.send(DictationResult(streamed, isFinal = true, cumulative = true)) }
+                    results.close()
+                } else {
+                    results.close(error)
+                }
             } finally {
                 upload = null
             }
@@ -274,11 +289,11 @@ internal class ParlaDictationModel private constructor(
                 if (closed) return
                 val count = minOf(samples.size, (MAX_BYTES - pcm.size()) / 2)
                 if (count <= 0) return
-                val bytes = ByteBuffer.allocate(count * 2).order(ByteOrder.LITTLE_ENDIAN)
-                bytes.asShortBuffer().put(samples, 0, count)
-                val chunk = bytes.array()
-                pcm.write(chunk)
-                partials.send(chunk)
+                val kept = if (count == samples.size) samples else samples.copyOf(count)
+                pcm.write(pcm16LittleEndian(kept))
+                val output = vad.accept(kept)
+                for (part in output.audio) partials.send(pcm16LittleEndian(part))
+                if (output.endpoint) partials.endpoint()
             }
         }
 
@@ -355,13 +370,19 @@ internal class ParlaPartials(
     private val request = Request.Builder().url(url).build()
     private val startFrame = """{"type":"start","language":${JsonPrimitive(language)}}"""
     private val lock = Any()
-    private val pending = ArrayList<ByteArray>()
+    private val pending = ArrayList<PendingFrame>()
     private var pendingBytes = 0
     private var socket: WebSocket? = null
     private var open = false
     private var stopped = false
     private var unavailable = false
     private var lastSeq = 0
+    private var transcript = ""
+
+    private sealed interface PendingFrame {
+        class Audio(val bytes: ByteArray) : PendingFrame
+        data object Endpoint : PendingFrame
+    }
 
     private val listener = object : WebSocketListener() {
         override fun onOpen(webSocket: WebSocket, response: Response) {
@@ -376,8 +397,12 @@ internal class ParlaPartials(
                     markUnavailableLocked(webSocket)
                     return
                 }
-                for (chunk in pending) {
-                    if (!send(webSocket, chunk)) {
+                for (frame in pending) {
+                    val sent = when (frame) {
+                        is PendingFrame.Audio -> send(webSocket, frame.bytes)
+                        PendingFrame.Endpoint -> send(webSocket, ENDPOINT_FRAME)
+                    }
+                    if (!sent) {
                         markUnavailableLocked(webSocket)
                         return
                     }
@@ -389,13 +414,18 @@ internal class ParlaPartials(
 
         override fun onMessage(webSocket: WebSocket, text: String) {
             val frame = runCatching { sttJson.decodeFromString<PartialText>(text) }.getOrNull() ?: return
-            if (frame.type != "partial") return
+            val isFinal = when (frame.type) {
+                "partial" -> false
+                "final" -> true
+                else -> return
+            }
             val partial = frame.text.trim()
             if (partial.isEmpty()) return
             synchronized(lock) {
                 if (stopped || unavailable || !open || frame.seq <= lastSeq) return
                 lastSeq = frame.seq
-                results.trySend(DictationResult(partial, isFinal = false, cumulative = true))
+                transcript = partial
+                results.trySend(DictationResult(partial, isFinal = isFinal, cumulative = true))
             }
         }
 
@@ -441,11 +471,29 @@ internal class ParlaPartials(
             if (open && webSocket != null) {
                 if (!send(webSocket, bytes)) markUnavailableLocked(webSocket)
             } else if (pendingBytes + bytes.size <= PARTIALS_MAX_PENDING_BYTES) {
-                pending += bytes
+                pending += PendingFrame.Audio(bytes)
                 pendingBytes += bytes.size
             }
         }
     }
+
+    /** Silence after speech: asks the server to commit the current segment. */
+    fun endpoint() {
+        synchronized(lock) {
+            if (stopped || unavailable) return
+            val webSocket = socket
+            if (open && webSocket != null) {
+                if (!send(webSocket, ENDPOINT_FRAME)) markUnavailableLocked(webSocket)
+            } else if (pendingBytes + ENDPOINT_FRAME.length <= PARTIALS_MAX_PENDING_BYTES) {
+                pending += PendingFrame.Endpoint
+                pendingBytes += ENDPOINT_FRAME.length
+            }
+        }
+    }
+
+    /** The latest cumulative transcript streamed so far, partial or final. */
+    val latestText: String
+        get() = synchronized(lock) { transcript }
 
     /** The press ended: no more partials, and the server stops transcribing this socket. */
     fun stop() {
@@ -512,5 +560,6 @@ internal class ParlaPartials(
 
     private companion object {
         const val STOP_FRAME = """{"type":"stop"}"""
+        const val ENDPOINT_FRAME = """{"type":"endpoint"}"""
     }
 }
