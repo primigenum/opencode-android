@@ -652,6 +652,36 @@ class LiveDictationTests {
         assertTrue(stream.receiveCatching().isClosed)
     }
 
+    @Test fun aStreamedFinalConfirmsTheSegmentAndLaterPartialsContinueAccumulated() = runBlocking {
+        val fake = Fake()
+        val dictation = LiveDictation(fake.engine)
+        val (press, stream) = press(dictation)
+        until { fake.started.value.isNotEmpty() }
+        val model = fake.started.value.single()
+        fake.say("hola", model = model, isFinal = false, cumulative = true)
+        assertEquals("hola", stream.receive())
+        fake.say("hola, mundo.", model = model, isFinal = true, cumulative = true)
+        assertEquals("hola, mundo.", stream.receive())
+        fake.say("hola, mundo. y sigo", model = model, isFinal = false, cumulative = true)
+        assertEquals("hola, mundo. y sigo", stream.receive())
+        fake.say("hola, mundo. y sigo aqui.", model = model, isFinal = true, cumulative = true)
+        dictation.stop(press)
+        assertEquals("hola, mundo. y sigo aqui.", stream.receive())
+        assertTrue(stream.receiveCatching().isClosed)
+    }
+
+    @Test fun dictationFeatureStoresCorrectionTranscriptSeparateFromTheDraft() = runTest {
+        val store = TestStore(
+            DictationFeature.State(phase = DictationFeature.Phase.Recording, isCorrection = true),
+            DictationFeature,
+            this,
+        )
+        store.send(DictationFeature.Action.Updated("hola")) { it.copy(correctionTranscript = "hola") }
+        store.send(DictationFeature.Action.Updated("hola mundo")) { it.copy(correctionTranscript = "hola mundo") }
+        assertNull(store.state.error)
+        store.finish()
+    }
+
     @Test fun tailPartialsStillAppendToTheirFinalizedText() = runBlocking {
         val fake = Fake()
         val dictation = LiveDictation(fake.engine)
