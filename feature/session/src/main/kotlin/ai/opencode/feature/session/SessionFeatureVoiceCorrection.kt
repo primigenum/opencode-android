@@ -29,6 +29,7 @@ data class VoiceCorrection(
 )
 
 private val voiceCorrectionWord = Regex("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*")
+private val replaceAllWord = Regex("[\\p{L}\\p{N}]+(?:['’\\-.][\\p{L}\\p{N}]+)*")
 private const val FUZZY_MIN_LENGTH = 3
 private const val FUZZY_TOLERANCE = 0.30
 
@@ -112,9 +113,32 @@ private fun SessionFeature.showCorrectionNotice(
     state: State,
     notice: DictationFeature.Notice,
     extra: Effect<Action> = Effect.none(),
+    count: Int? = null,
 ): Reduced<State, Action> {
-    val shown = state.withDictationError(null).withDictationNotice(notice)
+    val shown = state.withDictationError(null).withDictationNotice(notice, count)
     return Reduced(shown, Effect.merge(extra, scheduleNoticeExpiry(state.dictationRecording)))
+}
+
+private fun normalizeReplaceToken(raw: String): String {
+    val normalized = CorrectionParser.normalizeToken(raw)
+    val parts = normalized.split('-', '.')
+    return if (parts.size >= 3 && parts.all { it.length == 1 && it[0].isLetter() }) {
+        parts.joinToString("")
+    } else {
+        normalized
+    }
+}
+
+private fun findAllReplaceMatches(draft: String, scope: TextSpan, target: String): List<TextSpan> {
+    val normalizedTarget = normalizeReplaceToken(target)
+    if (normalizedTarget.isEmpty()) return emptyList()
+    return replaceAllWord.findAll(draft).mapNotNull { match ->
+        val start = match.range.first
+        val end = match.range.last + 1
+        if (start < scope.start || end > scope.end) return@mapNotNull null
+        if (normalizeReplaceToken(match.value) != normalizedTarget) return@mapNotNull null
+        TextSpan(start, end)
+    }.toList()
 }
 
 internal fun SessionFeature.startVoiceCorrection(state: State, selection: TextSpan?): Reduced<State, Action> {
@@ -187,6 +211,14 @@ internal fun SessionFeature.applyVoiceCorrection(
                 mutateDraft(cleared, range.start, range.end, command.text, extra)
             }
         }
+        is CorrectionCommand.ReplaceAll -> {
+            val scope = selection ?: dictated
+            if (scope == null) {
+                showCorrectionNotice(cleared, DictationFeature.Notice.CorrectionNoTarget, extra)
+            } else {
+                replaceAllInDraft(cleared, scope, command, extra)
+            }
+        }
         is CorrectionCommand.Literal -> {
             if (selection == null) {
                 showCorrectionNotice(cleared, DictationFeature.Notice.CorrectionNoTarget, extra)
@@ -208,6 +240,66 @@ internal fun SessionFeature.applyVoiceCorrection(
             }
         }
     }
+}
+
+private fun SessionFeature.replaceAllInDraft(
+    state: State,
+    scope: TextSpan,
+    command: CorrectionCommand.ReplaceAll,
+    extra: Effect<Action>,
+): Reduced<State, Action> {
+    val draft = state.draft
+    if (command.target.isEmpty() || command.replacement.isEmpty()) {
+        return showCorrectionNotice(state, DictationFeature.Notice.CorrectionAmbiguous, extra)
+    }
+    if (command.target == command.replacement) {
+        return showCorrectionNotice(state, DictationFeature.Notice.CorrectionUnchanged, extra)
+    }
+    val matches = findAllReplaceMatches(draft, scope, command.target)
+    if (matches.isEmpty()) {
+        return showCorrectionNotice(state, DictationFeature.Notice.CorrectionUnchanged, extra)
+    }
+    val updatedBuilder = StringBuilder(draft.length)
+    var cursor = 0
+    var lastEnd = 0
+    for (match in matches) {
+        updatedBuilder.append(draft, cursor, match.start)
+        updatedBuilder.append(command.replacement)
+        cursor = match.end
+        lastEnd = updatedBuilder.length
+    }
+    updatedBuilder.append(draft, cursor, draft.length)
+    val updated = updatedBuilder.toString()
+    if (updated == draft) {
+        return showCorrectionNotice(state, DictationFeature.Notice.CorrectionUnchanged, extra)
+    }
+    val resultSpanEnd = scope.end + (updated.length - draft.length)
+    if (resultSpanEnd <= scope.start) {
+        return showCorrectionNotice(state, DictationFeature.Notice.CorrectionAmbiguous, extra)
+    }
+    val snapshot = VoiceCorrectionUndo(
+        text = draft,
+        lastDictatedSpan = state.voiceCorrection.lastDictatedSpan,
+        dictated = state.draftFromDictation,
+    )
+    var next = state.withDraft(updated)
+        .applyBarEdit()
+        .copy(
+            draftFromDictation = state.draftFromDictation,
+            voiceCorrection = VoiceCorrection(
+                selection = null,
+                lastDictatedSpan = TextSpan(scope.start, resultSpanEnd),
+                undo = snapshot,
+            ),
+        )
+    next = next.copy(
+        autocomplete = next.autocomplete.setCaret(
+            offset = if (lastEnd < updated.length) lastEnd else null,
+            draftLength = updated.length,
+        ),
+    )
+    haptics.play(Haptic.tap)
+    return showCorrectionNotice(next, DictationFeature.Notice.CorrectionApplied, extra, count = matches.size)
 }
 
 private fun SessionFeature.mutateDraft(

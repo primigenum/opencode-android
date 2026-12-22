@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">बोलेर लेख्नका लागि अडियो रेकर्ड गर्न सकिएन।</string>
     <string name="composer_dictation_no_speech">कुनै बोली पहिचान भएन</string>
     <string name="composer_dictation_correction_applied">सुधार लागू भयो</string>
+    <string name="composer_dictation_correction_applied_count">सुधार लागू भयो (%1$d)</string>
     <string name="composer_dictation_correction_undone">सुधार उल्टाइयो</string>
     <string name="composer_dictation_correction_ambiguous">के बदल्ने हो पत्ता लागेन। केही बदलिएन।</string>
     <string name="composer_dictation_correction_no_target">पहिले पाठ चयन गर्नुहोस् वा केही बोलेर लेख्नुहोस्।</string>

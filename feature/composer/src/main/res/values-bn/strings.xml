@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">শ্রুতিলিখনের জন্য অডিও ধারণ করা যায়নি।</string>
     <string name="composer_dictation_no_speech">কোনো কথা শোনা যায়নি</string>
     <string name="composer_dictation_correction_applied">সংশোধন প্রয়োগ হয়েছে</string>
+    <string name="composer_dictation_correction_applied_count">সংশোধন প্রয়োগ হয়েছে (%1$d)</string>
     <string name="composer_dictation_correction_undone">সংশোধন পূর্বাবস্থায় ফেরানো হয়েছে</string>
     <string name="composer_dictation_correction_ambiguous">কী পরিবর্তন করতে হবে বোঝা যায়নি। কিছুই বদলায়নি।</string>
     <string name="composer_dictation_correction_no_target">আগে পাঠ্য নির্বাচন করুন বা মুখে বলে কিছু লিখুন।</string>

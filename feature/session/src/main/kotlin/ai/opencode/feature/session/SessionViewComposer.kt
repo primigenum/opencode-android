@@ -448,6 +448,7 @@ internal data class ComposerSnapshot(
     val isVoiceCorrection: Boolean,
     val dictationError: String?,
     val dictationNotice: DictationFeature.Notice?,
+    val dictationNoticeCount: Int?,
     val isAnsweringRequest: Boolean,
     val requestBar: RequestBar?,
     /** The docked request's last send didn't reach the server: Send reads Retry. */
@@ -510,6 +511,7 @@ internal data class ComposerSnapshot(
                 isVoiceCorrection = state.isVoiceCorrecting,
                 dictationError = state.dictationError,
                 dictationNotice = state.dictationNotice,
+                dictationNoticeCount = state.dictationNoticeCount,
                 isAnsweringRequest = state.isAnsweringRequest,
                 requestBar = state.requestBar,
                 requestRetries = state.requestDock.dockReplyFailed,
@@ -2057,7 +2059,14 @@ private fun SessionComposerEnv.Composer() {
             } else if (notice != null) {
                 val noticeText = when (notice) {
                     DictationFeature.Notice.NoSpeech -> stringResource(ComposerR.string.composer_dictation_no_speech)
-                    DictationFeature.Notice.CorrectionApplied -> stringResource(ComposerR.string.composer_dictation_correction_applied)
+                    DictationFeature.Notice.CorrectionApplied -> {
+                        val count = s.dictationNoticeCount
+                        if (count != null) {
+                            stringResource(ComposerR.string.composer_dictation_correction_applied_count, count)
+                        } else {
+                            stringResource(ComposerR.string.composer_dictation_correction_applied)
+                        }
+                    }
                     DictationFeature.Notice.CorrectionUndone -> stringResource(ComposerR.string.composer_dictation_correction_undone)
                     DictationFeature.Notice.CorrectionAmbiguous -> stringResource(ComposerR.string.composer_dictation_correction_ambiguous)
                     DictationFeature.Notice.CorrectionNoTarget -> stringResource(ComposerR.string.composer_dictation_correction_no_target)

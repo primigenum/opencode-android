@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Ekki tókst að taka upp hljóð fyrir raddinnslátt.</string>
     <string name="composer_dictation_no_speech">Ekkert tal greindist</string>
     <string name="composer_dictation_correction_applied">Leiðrétting framkvæmd</string>
+    <string name="composer_dictation_correction_applied_count">Leiðrétting framkvæmd (%1$d)</string>
     <string name="composer_dictation_correction_undone">Leiðrétting afturkölluð</string>
     <string name="composer_dictation_correction_ambiguous">Ekki tókst að greina hvað átti að breyta. Engu var breytt.</string>
     <string name="composer_dictation_correction_no_target">Veldu texta eða lestu inn eitthvað fyrst.</string>

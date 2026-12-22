@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Kunne ikke optage lyd til diktering.</string>
     <string name="composer_dictation_no_speech">Ingen tale registreret</string>
     <string name="composer_dictation_correction_applied">Rettelse anvendt</string>
+    <string name="composer_dictation_correction_applied_count">Rettelse anvendt (%1$d)</string>
     <string name="composer_dictation_correction_undone">Rettelse fortrudt</string>
     <string name="composer_dictation_correction_ambiguous">Kunne ikke se, hvad der skulle ændres. Intet blev ændret.</string>
     <string name="composer_dictation_correction_no_target">Vælg tekst, eller diktér noget først.</string>

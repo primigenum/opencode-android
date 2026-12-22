@@ -200,6 +200,7 @@
     <string name="composer_dictation_capture_failed">Nepavyko įrašyti garso diktavimui.</string>
     <string name="composer_dictation_no_speech">Neaptikta kalbos</string>
     <string name="composer_dictation_correction_applied">Pataisa pritaikyta</string>
+    <string name="composer_dictation_correction_applied_count">Pataisa pritaikyta (%1$d)</string>
     <string name="composer_dictation_correction_undone">Pataisa atšaukta</string>
     <string name="composer_dictation_correction_ambiguous">Nepavyko nustatyti, ką keisti. Niekas nepakeista.</string>
     <string name="composer_dictation_correction_no_target">Pirmiausia pasirinkite tekstą arba ką nors padiktuokite.</string>

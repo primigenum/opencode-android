@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Барои дикта сабти аудио нашуд.</string>
     <string name="composer_dictation_no_speech">Нутқ муайян нашуд</string>
     <string name="composer_dictation_correction_applied">Ислоҳ татбиқ шуд</string>
+    <string name="composer_dictation_correction_applied_count">Ислоҳ татбиқ шуд (%1$d)</string>
     <string name="composer_dictation_correction_undone">Ислоҳ бекор шуд</string>
     <string name="composer_dictation_correction_ambiguous">Муайян карда нашуд, ки чӣ тағйир дода шавад. Ҳеҷ чиз тағйир наёфт.</string>
     <string name="composer_dictation_correction_no_target">Аввал матнро интихоб кунед ё чизеро дикта кунед.</string>

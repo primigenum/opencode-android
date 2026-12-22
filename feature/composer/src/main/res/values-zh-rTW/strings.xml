@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">無法擷取聽寫音訊。</string>
     <string name="composer_dictation_no_speech">未偵測到語音</string>
     <string name="composer_dictation_correction_applied">已套用校正</string>
+    <string name="composer_dictation_correction_applied_count">已套用 %1$d 項校正</string>
     <string name="composer_dictation_correction_undone">已復原校正</string>
     <string name="composer_dictation_correction_ambiguous">無法判斷要變更什麼。沒有任何變更。</string>
     <string name="composer_dictation_correction_no_target">請先選取文字或口述內容。</string>

@@ -186,7 +186,7 @@ Voice-named iOS files whose subject lives elsewhere (left to those modules' port
 `DictationLiveActivityTests` (drawer, `:feature:system`, `:feature:composer`), `AudioSessionHapticsTests` (`:core` `HapticsClient`, ported there; its live
 dictation suite is opt-in device-only), `DictationAudioTests`, `LiveDictationTests` (`:feature:composer`).
 
-Android-only voice dictation (owned by `:feature:composer` and `:feature:session`, sharing `:feature:voice`'s `AudioSessionOwner`): `ParlaDictation.kt` streams partials over `WS /ws/dictation` and posts the final WAV to Parla's `POST /api/stt`; `CorrectionParser.kt` and `SessionFeatureVoiceCorrection.kt` add deterministic voice correction (no LLM) started from the composer's “Correct by Voice” menu row.
+Android-only voice dictation (owned by `:feature:composer` and `:feature:session`, sharing `:feature:voice`'s `AudioSessionOwner`): `ParlaDictation.kt` streams partials over `WS /ws/dictation` and posts the final WAV to Parla's `POST /api/stt`; `CorrectionParser.kt` and `SessionFeatureVoiceCorrection.kt` add deterministic voice correction (no LLM) started from the composer's “Correct by Voice” menu row. `ReplaceAll` (`no es X, es Y`, spelled forms like `B-O-O-M` canonicalized) replaces every whole-token match (case/accents, straight/typographic apostrophes) in the selection or last dictated block, preserves the rest of the draft and its dictated origin, moves the last dictated span and caret, reports the count in the notice and keeps a one-level undo; no target or no matches warns without changing the draft.
 
 Production bugs the ported tests found (each fixed in its own `fix(voice)` commit): DotScopeGrid
 rounded its pitch half-to-even (10 px dots instead of 11 at 3×); AudioEngineGuard reported the

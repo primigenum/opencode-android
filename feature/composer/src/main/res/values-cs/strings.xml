@@ -200,6 +200,7 @@
     <string name="composer_dictation_capture_failed">Nepodařilo se zachytit zvuk pro diktování.</string>
     <string name="composer_dictation_no_speech">Nebyla rozpoznána řeč</string>
     <string name="composer_dictation_correction_applied">Oprava použita</string>
+    <string name="composer_dictation_correction_applied_count">Oprava použita (%1$d)</string>
     <string name="composer_dictation_correction_undone">Oprava vrácena</string>
     <string name="composer_dictation_correction_ambiguous">Nepodařilo se zjistit, co změnit. Nic se nezměnilo.</string>
     <string name="composer_dictation_correction_no_target">Nejprve vyberte text nebo něco nadiktujte.</string>

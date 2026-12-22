@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">Tidak dapat merakam audio untuk imlak.</string>
     <string name="composer_dictation_no_speech">Tiada pertuturan dikesan</string>
     <string name="composer_dictation_correction_applied">Pembetulan digunakan</string>
+    <string name="composer_dictation_correction_applied_count">Pembetulan digunakan (%1$d)</string>
     <string name="composer_dictation_correction_undone">Pembetulan diundur</string>
     <string name="composer_dictation_correction_ambiguous">Tidak dapat menentukan apa yang perlu diubah. Tiada apa yang berubah.</string>
     <string name="composer_dictation_correction_no_target">Pilih teks atau imlakkan sesuatu dahulu.</string>

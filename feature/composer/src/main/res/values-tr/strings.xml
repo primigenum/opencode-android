@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Dikte için ses kaydedilemedi.</string>
     <string name="composer_dictation_no_speech">Konuşma algılanamadı</string>
     <string name="composer_dictation_correction_applied">Düzeltme uygulandı</string>
+    <string name="composer_dictation_correction_applied_count">Düzeltme uygulandı (%1$d)</string>
     <string name="composer_dictation_correction_undone">Düzeltme geri alındı</string>
     <string name="composer_dictation_correction_ambiguous">Neyin değiştirileceği anlaşılamadı. Hiçbir şey değişmedi.</string>
     <string name="composer_dictation_correction_no_target">Önce metin seçin veya bir şey dikte edin.</string>

@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">डिक्टेशन के लिए ऑडियो कैप्चर नहीं हो सका।</string>
     <string name="composer_dictation_no_speech">कोई बोली नहीं मिली</string>
     <string name="composer_dictation_correction_applied">सुधार लागू हुआ</string>
+    <string name="composer_dictation_correction_applied_count">सुधार लागू हुआ (%1$d)</string>
     <string name="composer_dictation_correction_undone">सुधार पूर्ववत हुआ</string>
     <string name="composer_dictation_correction_ambiguous">समझ नहीं आया कि क्या बदलना है। कुछ नहीं बदला।</string>
     <string name="composer_dictation_correction_no_target">पहले टेक्स्ट चुनें या कुछ बोलकर लिखें।</string>

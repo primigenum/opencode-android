@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">មិនអាចថតសំឡេងសម្រាប់ការបញ្ចូលដោយសំឡេងបានទេ។</string>
     <string name="composer_dictation_no_speech">រកមិនឃើញសំឡេងនិយាយទេ</string>
     <string name="composer_dictation_correction_applied">បានអនុវត្តការកែតម្រូវ</string>
+    <string name="composer_dictation_correction_applied_count">បានអនុវត្តការកែតម្រូវ (%1$d)</string>
     <string name="composer_dictation_correction_undone">បានត្រឡប់ការកែតម្រូវវិញ</string>
     <string name="composer_dictation_correction_ambiguous">មិនអាចដឹងថាត្រូវកែអ្វីបានទេ។ គ្មានអ្វីផ្លាស់ប្តូរទេ។</string>
     <string name="composer_dictation_correction_no_target">ជ្រើសរើសអត្ថបទ ឬនិយាយបញ្ចូលអ្វីមួយជាមុនសិន។</string>

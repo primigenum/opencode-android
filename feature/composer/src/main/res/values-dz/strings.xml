@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">སྐད་ལས་ཡིག་འབེབས་ཀྱི་དོན་ལུ་སྒྲ་བཟུང་མ་ཚུགས།</string>
     <string name="composer_dictation_no_speech">སྐད་ཆ་རྟོགས་མ་བྱུང་།</string>
     <string name="composer_dictation_correction_applied">བཅོ་ཁ་སྦྱར་ཡོད།</string>
+    <string name="composer_dictation_correction_applied_count">བཅོ་ཁ་སྦྱར་ཡོད (%1$d)</string>
     <string name="composer_dictation_correction_undone">བཅོ་ཁ་ཕྱིར་ལོག་འབད་ཡོད།</string>
     <string name="composer_dictation_correction_ambiguous">ག་ཅི་བསྒྱུར་དགོཔ་ཤེས་མ་ཚུགས། ག་ནི་ཡང་བསྒྱུར་མེད།</string>
     <string name="composer_dictation_correction_no_target">དང་པ་རང་ཡིག་གུ་སེལ་འཐུ་འབད་གོ ཡང་ན་ག་ར་ཅིག་སྐད་ཀྱིས་འབྲི།</string>

@@ -200,6 +200,7 @@
     <string name="composer_dictation_capture_failed">Nie udało się przechwycić dźwięku do dyktowania.</string>
     <string name="composer_dictation_no_speech">Nie wykryto mowy</string>
     <string name="composer_dictation_correction_applied">Zastosowano poprawkę</string>
+    <string name="composer_dictation_correction_applied_count">Zastosowano poprawkę (%1$d)</string>
     <string name="composer_dictation_correction_undone">Cofnięto poprawkę</string>
     <string name="composer_dictation_correction_ambiguous">Nie udało się ustalić, co zmienić. Nic nie zmieniono.</string>
     <string name="composer_dictation_correction_no_target">Najpierw zaznacz tekst lub podyktuj coś.</string>

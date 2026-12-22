@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Audio opnemen voor dicteren mislukt.</string>
     <string name="composer_dictation_no_speech">Geen spraak gedetecteerd</string>
     <string name="composer_dictation_correction_applied">Correctie toegepast</string>
+    <string name="composer_dictation_correction_applied_count">Correctie toegepast (%1$d)</string>
     <string name="composer_dictation_correction_undone">Correctie ongedaan gemaakt</string>
     <string name="composer_dictation_correction_ambiguous">Kon niet opmaken wat er moest veranderen. Niets veranderd.</string>
     <string name="composer_dictation_correction_no_target">Selecteer eerst tekst of dicteer iets.</string>

@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">හඬින් ලිවීම සඳහා ශ්‍රව්‍ය ග්‍රහණය කිරීමට නොහැකි විය.</string>
     <string name="composer_dictation_no_speech">කථනයක් හඳුනාගත්තේ නැත</string>
     <string name="composer_dictation_correction_applied">නිවැරදි කිරීම යෙදුණි</string>
+    <string name="composer_dictation_correction_applied_count">නිවැරදි කිරීම යෙදුණි (%1$d)</string>
     <string name="composer_dictation_correction_undone">නිවැරදි කිරීම අහෝසි විය</string>
     <string name="composer_dictation_correction_ambiguous">මොනවා වෙනස් කළ යුතුදැයි තේරුම් ගත නොහැකි විය. කිසිවක් වෙනස් වී නැත.</string>
     <string name="composer_dictation_correction_no_target">පළමුව පෙළ තෝරන්න හෝ යමක් හඬින් කියන්න.</string>

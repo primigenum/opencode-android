@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Չհաջողվեց ձայնագրել ձայնը թելադրման համար։</string>
     <string name="composer_dictation_no_speech">Խոսք չի հայտնաբերվել</string>
     <string name="composer_dictation_correction_applied">Ուղղումը կիրառվեց</string>
+    <string name="composer_dictation_correction_applied_count">Ուղղումը կիրառվեց (%1$d)</string>
     <string name="composer_dictation_correction_undone">Ուղղումը հետարկվեց</string>
     <string name="composer_dictation_correction_ambiguous">Չհաջողվեց հասկանալ՝ ինչ փոխել։ Ոչինչ չի փոխվել։</string>
     <string name="composer_dictation_correction_no_target">Նախ ընտրեք տեքստ կամ ինչ-որ բան թելադրեք։</string>

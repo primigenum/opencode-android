@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">ບັນທຶກສຽງສຳລັບການປ້ອນດ້ວຍສຽງບໍ່ໄດ້</string>
     <string name="composer_dictation_no_speech">ບໍ່ພົບສຽງເວົ້າ</string>
     <string name="composer_dictation_correction_applied">ນຳໃຊ້ການແກ້ໄຂແລ້ວ</string>
+    <string name="composer_dictation_correction_applied_count">ນຳໃຊ້ການແກ້ໄຂແລ້ວ (%1$d)</string>
     <string name="composer_dictation_correction_undone">ຍົກເລີກການແກ້ໄຂແລ້ວ</string>
     <string name="composer_dictation_correction_ambiguous">ບອກບໍ່ໄດ້ວ່າຕ້ອງແກ້ຫຍັງ. ບໍ່ມີການປ່ຽນແປງ.</string>
     <string name="composer_dictation_correction_no_target">ເລືອກຂໍ້ຄວາມ ຫຼື ເວົ້າຫຍັງກ່ອນ.</string>

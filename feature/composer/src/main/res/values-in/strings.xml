@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">Gagal menangkap audio untuk dikte.</string>
     <string name="composer_dictation_no_speech">Tidak ada ucapan terdeteksi</string>
     <string name="composer_dictation_correction_applied">Koreksi diterapkan</string>
+    <string name="composer_dictation_correction_applied_count">Koreksi diterapkan (%1$d)</string>
     <string name="composer_dictation_correction_undone">Koreksi diurungkan</string>
     <string name="composer_dictation_correction_ambiguous">Tidak dapat menentukan apa yang perlu diubah. Tidak ada yang berubah.</string>
     <string name="composer_dictation_correction_no_target">Pilih teks atau diktekan sesuatu terlebih dahulu.</string>

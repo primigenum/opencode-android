@@ -191,6 +191,7 @@
     <string name="composer_dictation_capture_failed">บันทึกเสียงสำหรับการพิมพ์ด้วยเสียงไม่ได้</string>
     <string name="composer_dictation_no_speech">ไม่พบเสียงพูด</string>
     <string name="composer_dictation_correction_applied">ใช้การแก้ไขแล้ว</string>
+    <string name="composer_dictation_correction_applied_count">ใช้การแก้ไขแล้ว (%1$d)</string>
     <string name="composer_dictation_correction_undone">ยกเลิกการแก้ไขแล้ว</string>
     <string name="composer_dictation_correction_ambiguous">ไม่รู้ว่าต้องแก้ตรงไหน ยังไม่มีการเปลี่ยนแปลง</string>
     <string name="composer_dictation_correction_no_target">เลือกข้อความหรือพูดเพื่อพิมพ์ข้อความก่อน</string>

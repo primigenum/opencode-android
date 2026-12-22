@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Kundi ikki taka ljóð upp til taluinnslátt.</string>
     <string name="composer_dictation_no_speech">Eingin tala funnin</string>
     <string name="composer_dictation_correction_applied">Rættingin er gjørd</string>
+    <string name="composer_dictation_correction_applied_count">Rættingin er gjørd (%1$d)</string>
     <string name="composer_dictation_correction_undone">Rættingin er angrað</string>
     <string name="composer_dictation_correction_ambiguous">Kundi ikki skilja hvat skuldi broytast. Einki varð broytt.</string>
     <string name="composer_dictation_correction_no_target">Vel tekst ella tala okkurt inn fyrst.</string>

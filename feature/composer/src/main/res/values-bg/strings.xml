@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Неуспешно записване на аудио за диктуване.</string>
     <string name="composer_dictation_no_speech">Не е засечена реч</string>
     <string name="composer_dictation_correction_applied">Корекцията е приложена</string>
+    <string name="composer_dictation_correction_applied_count">Корекцията е приложена (%1$d)</string>
     <string name="composer_dictation_correction_undone">Корекцията е отменена</string>
     <string name="composer_dictation_correction_ambiguous">Не разбрах какво да променя. Нищо не е променено.</string>
     <string name="composer_dictation_correction_no_target">Първо изберете текст или продиктувайте нещо.</string>

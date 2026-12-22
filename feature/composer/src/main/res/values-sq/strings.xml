@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Nuk u regjistrua dot audio për diktimin.</string>
     <string name="composer_dictation_no_speech">Nuk u zbulua zë</string>
     <string name="composer_dictation_correction_applied">Korrigjimi u zbatua</string>
+    <string name="composer_dictation_correction_applied_count">Korrigjimi u zbatua (%1$d)</string>
     <string name="composer_dictation_correction_undone">Korrigjimi u zhbë</string>
     <string name="composer_dictation_correction_ambiguous">Nuk u kuptua dot çfarë duhej ndryshuar. Asgjë nuk ndryshoi.</string>
     <string name="composer_dictation_correction_no_target">Zgjidh tekstin ose dikto diçka më parë.</string>

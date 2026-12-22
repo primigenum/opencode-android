@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Дуугаар бичихэд аудио бичиж авч чадсангүй.</string>
     <string name="composer_dictation_no_speech">Яриа илрээгүй</string>
     <string name="composer_dictation_correction_applied">Засвар хийгдлээ</string>
+    <string name="composer_dictation_correction_applied_count">Засвар хийгдлээ (%1$d)</string>
     <string name="composer_dictation_correction_undone">Засвар буцаагдлаа</string>
     <string name="composer_dictation_correction_ambiguous">Юуг өөрчлөхийг тодорхойлж чадсангүй. Юу ч өөрчлөгдсөнгүй.</string>
     <string name="composer_dictation_correction_no_target">Эхлээд текст сонгох эсвэл хэлж бичүүлнэ үү.</string>

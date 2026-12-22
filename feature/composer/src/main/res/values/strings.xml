@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Couldn’t capture audio for dictation.</string>
     <string name="composer_dictation_no_speech">No speech detected</string>
     <string name="composer_dictation_correction_applied">Correction applied</string>
+    <string name="composer_dictation_correction_applied_count">Correction applied (%1$d)</string>
     <string name="composer_dictation_correction_undone">Correction undone</string>
     <string name="composer_dictation_correction_ambiguous">Couldn’t tell what to change. Nothing changed.</string>
     <string name="composer_dictation_correction_no_target">Select text or dictate something first.</string>

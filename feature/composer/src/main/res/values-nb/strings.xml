@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Kunne ikke ta opp lyd til dikteringen.</string>
     <string name="composer_dictation_no_speech">Fant ingen tale</string>
     <string name="composer_dictation_correction_applied">Rettelsen er brukt</string>
+    <string name="composer_dictation_correction_applied_count">Rettelsen er brukt (%1$d)</string>
     <string name="composer_dictation_correction_undone">Rettelsen er angret</string>
     <string name="composer_dictation_correction_ambiguous">Kunne ikke avgjøre hva som skulle endres. Ingenting ble endret.</string>
     <string name="composer_dictation_correction_no_target">Velg tekst eller dikter noe først.</string>

@@ -197,6 +197,7 @@
     <string name="composer_dictation_capture_failed">Nu s-a putut capta audio pentru dictare.</string>
     <string name="composer_dictation_no_speech">Nu s-a detectat nicio voce.</string>
     <string name="composer_dictation_correction_applied">Corecție aplicată</string>
+    <string name="composer_dictation_correction_applied_count">Corecție aplicată (%1$d)</string>
     <string name="composer_dictation_correction_undone">Corecție anulată</string>
     <string name="composer_dictation_correction_ambiguous">Nu s-a putut înțelege ce trebuie schimbat. Nimic nu s-a schimbat.</string>
     <string name="composer_dictation_correction_no_target">Selectează textul sau dictează ceva mai întâi.</string>

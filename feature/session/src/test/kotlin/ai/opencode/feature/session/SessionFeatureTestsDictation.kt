@@ -9,6 +9,8 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.TestStore
 import ai.opencode.feature.composer.BufferConverter
 import ai.opencode.feature.composer.ComposerPersistence
+import ai.opencode.feature.composer.CorrectionCommand
+import ai.opencode.feature.composer.CorrectionParser
 import ai.opencode.feature.composer.ComposerPersistenceStorage
 import ai.opencode.feature.composer.DictationAudioFormat
 import ai.opencode.feature.composer.DictationBuffer
@@ -1864,6 +1866,201 @@ class SessionFeatureTestsDictation {
         clock.advance(1.seconds)
         store.receive(Action.Dictation(DictationFeature.Action.NoticeExpired(recording = 0)))
         assertNull(store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllAppliesTheParserExampleToEveryOccurrenceAndUndoesIt() = sessionTest { h ->
+        val original = "¿puedes hacer una búsqueda de BOOM y decirme qué tal va? BOOM, B-U-N."
+        val expected = "¿puedes hacer una búsqueda de BUN y decirme qué tal va? BUN, B-U-N."
+        val parserCommand = CorrectionParser.parse("oye, no es BOOM, B-O-O-M, es BOOM, B-U-N")
+        assertEquals(CorrectionCommand.ReplaceAll("BOOM", "BUN"), parserCommand)
+
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft(original)
+        assertTrue(store.state.draftFromDictation)
+        assertEquals(TextSpan(0, original.length), store.state.voiceCorrection.lastDictatedSpan)
+
+        store.speakCorrection("oye, no es BOOM, B-O-O-M, es BOOM, B-U-N")
+
+        assertEquals(expected, store.state.draft)
+        assertTrue(store.state.draftFromDictation)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        assertEquals(2, store.state.dictationNoticeCount)
+        assertEquals(TextSpan(0, expected.length), store.state.voiceCorrection.lastDictatedSpan)
+        assertNull(store.state.voiceCorrection.selection)
+        assertNotNull(store.state.voiceCorrection.undo)
+
+        store.speakCorrection("deshaz")
+        assertEquals(original, store.state.draft)
+        assertTrue(store.state.draftFromDictation)
+        assertEquals(TextSpan(0, original.length), store.state.voiceCorrection.lastDictatedSpan)
+        assertNull(store.state.voiceCorrection.undo)
+        assertEquals(DictationFeature.Notice.CorrectionUndone, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllMatchesWholeTokensIgnoringCaseAccentsAndSpellingSeparators() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("B-O-O-M, boom, B.O.O.M, bóom, BOOMBOX, BOON")
+        store.speakCorrection("no es BOOM, es BUN")
+
+        assertEquals("BUN, BUN, BUN, BUN, BOOMBOX, BOON", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        assertEquals(4, store.state.dictationNoticeCount)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllSelectionRestrictsScopeAndNeverFallsBackToTheDictatedBlock() = sessionTest { h ->
+        val scoped = h.correctionStore(h.makeState(draft = "BOOM uno BOOM"))
+        scoped.speakCorrection("no es BOOM, es BUN", selection = TextSpan(0, 4))
+        assertEquals("BUN uno BOOM", scoped.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, scoped.state.dictationNotice)
+        assertEquals(1, scoped.state.dictationNoticeCount)
+
+        val missed = h.correctionStore(h.makeState(draft = "BOOM uno BOOM"))
+        missed.speakCorrection("no es BOOM, es BUN", selection = TextSpan(5, 8))
+        assertEquals("BOOM uno BOOM", missed.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionUnchanged, missed.state.dictationNotice)
+        assertNull(missed.state.voiceCorrection.undo)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllWithoutTargetOrMatchesLeavesTheDraftAndPreviousUndoAlone() = sessionTest { h ->
+        val noTarget = h.correctionStore(h.makeState(draft = "hola BOOM"))
+        noTarget.speakCorrection("no es BOOM, es BUN")
+        assertEquals("hola BOOM", noTarget.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionNoTarget, noTarget.state.dictationNotice)
+
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BUN")
+        store.speakCorrection("no, dije BUM")
+        assertEquals("hola BUM", store.state.draft)
+        assertNotNull(store.state.voiceCorrection.undo)
+        store.speakCorrection("no es XYZ, es QRS")
+        assertEquals("hola BUM", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionUnchanged, store.state.dictationNotice)
+        assertNotNull("A no-op keeps the previous undo snapshot", store.state.voiceCorrection.undo)
+        store.speakCorrection("deshaz")
+        assertEquals("hola BUN", store.state.draft)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllAfterManualEditHasNoTarget() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BOOM")
+        store.send(Action.Binding(BindingAction.Draft("hola BOOM!")))
+        assertNull(store.state.voiceCorrection.lastDictatedSpan)
+        store.speakCorrection("no es BOOM, es BUN")
+        assertEquals("hola BOOM!", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionNoTarget, store.state.dictationNotice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllSelectionCuttingAWordLeavesTheDraftAlone() = sessionTest { h ->
+        assertEquals(CorrectionCommand.ReplaceAll("BOO", "BUN"), CorrectionParser.parse("no es BOO, es BUN"))
+        assertEquals(CorrectionCommand.ReplaceAll("BOOM", "BUN"), CorrectionParser.parse("no es BOOM, es BUN"))
+
+        val cutEnd = h.correctionStore(h.makeState(draft = "BOOM"))
+        cutEnd.speakCorrection("no es BOO, es BUN", selection = TextSpan(0, 3))
+        assertEquals("BOOM", cutEnd.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionUnchanged, cutEnd.state.dictationNotice)
+        assertNull(cutEnd.state.dictationNoticeCount)
+        assertNull(cutEnd.state.voiceCorrection.undo)
+
+        val cutStart = h.correctionStore(h.makeState(draft = "XBOOM"))
+        cutStart.speakCorrection("no es BOOM, es BUN", selection = TextSpan(1, 5))
+        assertEquals("XBOOM", cutStart.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionUnchanged, cutStart.state.dictationNotice)
+        assertNull(cutStart.state.voiceCorrection.undo)
+
+        val aligned = h.correctionStore(h.makeState(draft = "XBOOM BOOM"))
+        aligned.speakCorrection("no es BOOM, es BUN", selection = TextSpan(6, 10))
+        assertEquals("XBOOM BUN", aligned.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, aligned.state.dictationNotice)
+        assertEquals(1, aligned.state.dictationNoticeCount)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllSelectionWithoutMatchesNeverFallsBackToTheLastDictatedBlock() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BOOM")
+        assertEquals(TextSpan(0, 9), store.state.voiceCorrection.lastDictatedSpan)
+
+        store.speakCorrection("no es BOOM, es BUN", selection = TextSpan(0, 4))
+
+        assertEquals("hola BOOM", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionUnchanged, store.state.dictationNotice)
+        assertNull(store.state.dictationNoticeCount)
+        assertNull(store.state.voiceCorrection.undo)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllMatchesStraightAndTypographicApostrophes() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("I don’t know, I don't care")
+        store.speakCorrection("no es don't, es do")
+
+        assertEquals("I do know, I do care", store.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, store.state.dictationNotice)
+        assertEquals(2, store.state.dictationNoticeCount)
+
+        val curlyTarget = h.correctionStore(h.makeState())
+        curlyTarget.dictateIntoDraft("I don't know")
+        curlyTarget.speakCorrection("no es don’t, es do")
+
+        assertEquals("I do know", curlyTarget.state.draft)
+        assertEquals(DictationFeature.Notice.CorrectionApplied, curlyTarget.state.dictationNotice)
+        assertEquals(1, curlyTarget.state.dictationNoticeCount)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun replaceAllNoticeCountClearsOnExpiryDismissAndNextRecording() = sessionTest { h ->
+        val clock = TestClock()
+        val expired = h.correctionStore(h.makeState(), clock = clock)
+        expired.dictateIntoDraft("hola BOOM y BOOM")
+        expired.speakCorrection("no es BOOM, es BUN")
+        assertEquals(2, expired.state.dictationNoticeCount)
+        clock.advance(4.seconds)
+        expired.receive(Action.Dictation(DictationFeature.Action.NoticeExpired(recording = expired.state.dictationRecording)))
+        assertNull(expired.state.dictationNotice)
+        assertNull(expired.state.dictationNoticeCount)
+
+        val dismissed = h.correctionStore(h.makeState())
+        dismissed.dictateIntoDraft("hola BOOM")
+        dismissed.speakCorrection("no es BOOM, es BUN")
+        assertEquals(1, dismissed.state.dictationNoticeCount)
+        dismissed.send(Action.Dictation(DictationFeature.Action.ErrorDismissed))
+        assertNull(dismissed.state.dictationNotice)
+        assertNull(dismissed.state.dictationNoticeCount)
+
+        val started = h.correctionStore(h.makeState())
+        started.dictateIntoDraft("hola BOOM")
+        started.speakCorrection("no es BOOM, es BUN")
+        assertEquals(1, started.state.dictationNoticeCount)
+        started.send(Action.micTapped)
+        assertNull(started.state.dictationNotice)
+        assertNull(started.state.dictationNoticeCount)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun chainedReplaceAllCorrectionsOverwriteTheUndoSnapshotAndMoveTheCaret() = sessionTest { h ->
+        val store = h.correctionStore(h.makeState())
+        store.dictateIntoDraft("hola BOOM y BOOM fin")
+        store.speakCorrection("no es BOOM, es BUN")
+        assertEquals("hola BUN y BUN fin", store.state.draft)
+        assertEquals(2, store.state.dictationNoticeCount)
+        assertEquals(TextSpan(0, "hola BUN y BUN fin".length), store.state.voiceCorrection.lastDictatedSpan)
+        assertEquals("hola BUN y BUN".length, store.state.autocomplete.caretUTF16Offset)
+
+        store.speakCorrection("no es BUN, es BIS")
+        assertEquals("hola BIS y BIS fin", store.state.draft)
+        assertEquals(2, store.state.dictationNoticeCount)
+
+        store.speakCorrection("deshaz")
+        assertEquals("One level only: back to the first ReplaceAll", "hola BUN y BUN fin", store.state.draft)
+        store.speakCorrection("deshaz")
+        assertEquals(DictationFeature.Notice.CorrectionNoUndo, store.state.dictationNotice)
+        assertEquals("hola BUN y BUN fin", store.state.draft)
         h.skipInFlightEffects()
     }
 

@@ -197,6 +197,7 @@
     <string name="composer_dictation_capture_failed">No s\'ha pogut capturar l\'àudio per al dictat.</string>
     <string name="composer_dictation_no_speech">No s\'ha detectat veu</string>
     <string name="composer_dictation_correction_applied">Correcció aplicada</string>
+    <string name="composer_dictation_correction_applied_count">Correcció aplicada (%1$d)</string>
     <string name="composer_dictation_correction_undone">Correcció desfeta</string>
     <string name="composer_dictation_correction_ambiguous">No s\'ha pogut determinar què cal canviar. No s\'ha canviat res.</string>
     <string name="composer_dictation_correction_no_target">Selecciona text o dicta alguna cosa primer.</string>

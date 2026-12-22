@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Heli ei õnnestunud dikteerimiseks salvestada.</string>
     <string name="composer_dictation_no_speech">Kõnet ei tuvastatud</string>
     <string name="composer_dictation_correction_applied">Parandus rakendatud</string>
+    <string name="composer_dictation_correction_applied_count">Parandus rakendatud (%1$d)</string>
     <string name="composer_dictation_correction_undone">Parandus tühistatud</string>
     <string name="composer_dictation_correction_ambiguous">Ei saanud aru, mida muuta. Midagi ei muutunud.</string>
     <string name="composer_dictation_correction_no_target">Vali tekst või dikteeri esmalt midagi.</string>

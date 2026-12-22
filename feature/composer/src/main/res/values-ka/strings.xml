@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">კარნახისთვის აუდიოს ჩაწერა ვერ მოხერხდა.</string>
     <string name="composer_dictation_no_speech">მეტყველება არ დაფიქსირდა</string>
     <string name="composer_dictation_correction_applied">შესწორება გამოყენებულია</string>
+    <string name="composer_dictation_correction_applied_count">შესწორება გამოყენებულია (%1$d)</string>
     <string name="composer_dictation_correction_undone">შესწორება გაუქმდა</string>
     <string name="composer_dictation_correction_ambiguous">ვერ გავიგე, რა უნდა შეიცვალოს. არაფერი არ შეიცვალა.</string>
     <string name="composer_dictation_correction_no_target">ჯერ აირჩიე ტექსტი ან რამე კარნახე.</string>

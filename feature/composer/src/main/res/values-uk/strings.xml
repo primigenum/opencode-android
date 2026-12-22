@@ -200,6 +200,7 @@
     <string name="composer_dictation_capture_failed">Не вдалося записати аудіо для диктування.</string>
     <string name="composer_dictation_no_speech">Мовлення не розпізнано</string>
     <string name="composer_dictation_correction_applied">Виправлення застосовано</string>
+    <string name="composer_dictation_correction_applied_count">Виправлення застосовано (%1$d)</string>
     <string name="composer_dictation_correction_undone">Виправлення скасовано</string>
     <string name="composer_dictation_correction_ambiguous">Не вдалося зрозуміти, що змінити. Нічого не змінено.</string>
     <string name="composer_dictation_correction_no_target">Спершу виділіть текст або продиктуйте щось.</string>

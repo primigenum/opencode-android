@@ -194,6 +194,7 @@
     <string name="composer_dictation_capture_failed">Kunde inte spela in ljud för diktering.</string>
     <string name="composer_dictation_no_speech">Inget tal upptäcktes</string>
     <string name="composer_dictation_correction_applied">Rättelse tillämpad</string>
+    <string name="composer_dictation_correction_applied_count">Rättelse tillämpad (%1$d)</string>
     <string name="composer_dictation_correction_undone">Rättelse ångrad</string>
     <string name="composer_dictation_correction_ambiguous">Kunde inte avgöra vad som skulle ändras. Inget ändrades.</string>
     <string name="composer_dictation_correction_no_target">Markera text eller diktera något först.</string>
