@@ -103,6 +103,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">Valitse</string>
     <string name="transcript_goal_label">Tavoite</string>
+    <string name="transcript_session_origin_label">Toisesta istunnosta</string>
     <string name="transcript_pending_send_now">Lähetä nyt</string>
     <string name="transcript_pending_move_to_queue">Siirrä jonoon</string>
     <string name="transcript_message_revert_to_here">Palauta viesti</string>

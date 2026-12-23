@@ -59,6 +59,9 @@ data class TranscriptUserMessage(
      */
     val isFromAgent: Boolean get() = voiceDelegation != null || source != null
 
+    /** Another session sent it, so the bubble carries a persistent label. */
+    val isFromAnotherSession: Boolean get() = source is OpenCodePromptSource.Session
+
     /**
      * Whether every attachment on this message can be restored to the composer without losing
      * inline binary files whose bytes aren't retained.

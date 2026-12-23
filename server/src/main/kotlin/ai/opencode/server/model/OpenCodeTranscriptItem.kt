@@ -153,7 +153,8 @@ sealed interface OpenCodePromptSource {
         const val SUBAGENT_PREAMBLE = "You are a subagent spawned by another session."
 
         fun of(text: String?, metadata: Map<String, OpenCodeJSONValue>?): OpenCodePromptSource? {
-            val origin = metadata?.get("anomaly.session")?.obj?.get("originSessionID")?.string
+            val origin = metadata?.get("sessionOrigin")?.obj?.get("sessionID")?.string?.trimmedWhitespace()?.nonEmpty
+                ?: metadata?.get("anomaly.session")?.obj?.get("originSessionID")?.string?.trimmedWhitespace()?.nonEmpty
             if (origin != null) return Session(origin)
             if (text?.startsWith(SUBAGENT_PREAMBLE) == true) return ParentAgent
             return null

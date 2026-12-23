@@ -177,6 +177,13 @@ private fun UserMessage(
                         Modifier.padding(end = TranscriptMetrics.contentGutter, bottom = TranscriptMetrics.clustered - TranscriptMetrics.compact / 2),
                     )
                 }
+                if (message.isFromAnotherSession) {
+                    TranscriptSessionOriginLabel(
+                        Modifier
+                            .graphicsLayer { alpha = reveal.body.toFloat() }
+                            .padding(end = TranscriptMetrics.contentGutter, bottom = TranscriptMetrics.clustered - TranscriptMetrics.compact / 2),
+                    )
+                }
                 Column(
                     horizontalAlignment = Alignment.End,
                     verticalArrangement = Arrangement.spacedBy(UserMessageRun.spacing),

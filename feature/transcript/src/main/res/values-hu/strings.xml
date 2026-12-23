@@ -103,6 +103,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">Kijelölés</string>
     <string name="transcript_goal_label">Cél</string>
+    <string name="transcript_session_origin_label">Másik munkamenetből</string>
     <string name="transcript_pending_send_now">Küldés most</string>
     <string name="transcript_pending_move_to_queue">Sorba állítás</string>
     <string name="transcript_message_revert_to_here">Üzenet visszaállítása</string>

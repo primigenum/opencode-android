@@ -5,6 +5,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.transcript.R
 import ai.opencode.feature.transcript.rows.rowClickable
 import ai.opencode.feature.transcript.rows.rowHitTarget
@@ -240,6 +241,18 @@ internal fun TranscriptGoalLabel(modifier: Modifier = Modifier) {
             maxLines = 1,
         )
     }
+}
+
+/** “From Another Session” above a message another session forwarded. */
+@Composable
+internal fun TranscriptSessionOriginLabel(modifier: Modifier = Modifier) {
+    SmallGlyphLabel(
+        stringResource(R.string.transcript_session_origin_label),
+        SFSymbol.RectangleOnRectangle.sfName,
+        style = OpenCodeTextStyles.caption1,
+        color = OpenCodeTheme.colors.secondaryText,
+        modifier = modifier,
+    )
 }
 
 /**
