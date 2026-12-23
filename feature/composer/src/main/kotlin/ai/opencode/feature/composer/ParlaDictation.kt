@@ -200,8 +200,8 @@ private fun RequestBody.gzipped(): RequestBody {
 
 /**
  * One press transcribed by Parla once it ends: partial transcripts stream over `WS /ws/dictation`
- * while the microphone's audio waits in memory (up to two minutes), and the final upload emits
- * the authoritative transcript once.
+ * while the microphone's audio waits in memory (up to two minutes). The last streamed text is the
+ * final transcript; the WAV upload runs only when nothing streamed.
  */
 internal class ParlaDictationModel private constructor(
     recording: ParlaRecording,
@@ -252,11 +252,15 @@ internal class ParlaDictationModel private constructor(
                 return
             }
             AppLog.voice.info("dictation_audio audio_ms=${audio.size / 32} bytes=${audio.size + WAV_HEADER_BYTES}")
+            if (streamed.isNotBlank()) {
+                results.send(DictationResult(streamed, isFinal = true, cumulative = true))
+                results.close()
+                return
+            }
             try {
                 val text = client.transcribe(encodePcm16MonoWav(audio)) { call -> upload = call }
-                val resolved = text ?: streamed.takeIf { it.isNotBlank() }
-                if (resolved != null) {
-                    results.send(DictationResult(resolved, isFinal = true, cumulative = true))
+                if (text != null) {
+                    results.send(DictationResult(text, isFinal = true, cumulative = true))
                     results.close()
                 } else {
                     results.close(DictationNoSpeech())
@@ -265,12 +269,7 @@ internal class ParlaDictationModel private constructor(
                 results.close(cancellation)
                 throw cancellation
             } catch (error: Throwable) {
-                if (streamed.isNotBlank()) {
-                    runCatching { results.send(DictationResult(streamed, isFinal = true, cumulative = true)) }
-                    results.close()
-                } else {
-                    results.close(error)
-                }
+                results.close(error)
             } finally {
                 upload = null
             }
@@ -359,7 +358,7 @@ private const val PARTIALS_MAX_PENDING_BYTES = 128 * 1024
 
 /**
  * Parla's `WS /ws/dictation`: raw PCM16 frames in, cumulative partial transcripts out. Every
- * failure is silent; the final upload still decides the transcript.
+ * failure is silent; the final upload covers presses that stream no text.
  */
 internal class ParlaPartials(
     url: HttpUrl,
