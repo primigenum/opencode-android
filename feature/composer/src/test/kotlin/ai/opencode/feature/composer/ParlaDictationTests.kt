@@ -404,67 +404,36 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun dictationVadKeepsInitialSilenceOffTheWireAndSendsPreRollWithVoice() {
-        val vad = DictationVad(hangoverMs = 200, preRollMs = 100)
+    fun dictationVadEndpointsAfterSpeechAndHangoverThenStaysQuiet() {
+        val vad = DictationVad(hangoverMs = 200)
         val silent = silence(800)
-        repeat(6) {
-            val output = vad.accept(silent)
-            assertTrue(output.audio.isEmpty())
-            assertFalse(output.endpoint)
-        }
         val voice = speech(800)
-        val onset = vad.accept(voice)
-        assertFalse(onset.endpoint)
-        assertEquals(3, onset.audio.size)
-        assertEquals(1_600, onset.audio.dropLast(1).sumOf { it.size })
-        assertTrue(onset.audio.dropLast(1).all { block -> block.all { it.toInt() == 0 } })
-        assertArrayEquals(voice, onset.audio.last())
+        repeat(6) { assertFalse(vad.accept(silent)) }
+        assertFalse("speech onset doesn't close the segment", vad.accept(voice))
         assertTrue(DictationVad.rms(voice) >= DictationVad.SPEECH_RMS)
         assertTrue(DictationVad.rms(silent) < DictationVad.SPEECH_RMS)
+        repeat(3) { assertFalse(vad.accept(silent)) }
+        assertTrue(vad.accept(silent))
+        repeat(4) { assertFalse(vad.accept(silent)) }
+        assertFalse(vad.accept(voice))
+        repeat(3) { assertFalse(vad.accept(silent)) }
+        assertTrue(vad.accept(silent))
     }
 
     @Test
-    fun dictationVadStreamsDuringHangoverThenEmitsEndpointAndPauses() {
-        val vad = DictationVad(hangoverMs = 200, preRollMs = 100)
-        val silent = silence(800)
-        val voice = speech(800)
-        assertArrayEquals(voice, vad.accept(voice).audio.single())
-        repeat(3) {
-            val output = vad.accept(silent)
-            assertFalse(output.endpoint)
-            assertArrayEquals(silent, output.audio.single())
-        }
-        val endpoint = vad.accept(silent)
-        assertTrue(endpoint.endpoint)
-        assertTrue(endpoint.audio.isEmpty())
-        repeat(4) {
-            val output = vad.accept(silent)
-            assertFalse(output.endpoint)
-            assertTrue(output.audio.isEmpty())
-        }
+    fun dictationVadRecognisesQuietSpeechNearMinus45Dbfs() {
+        val voice = quietSpeech(800)
+        val rms = DictationVad.rms(voice)
+        assertTrue("quiet voice RMS $rms", rms in 0.005..0.006)
+        assertTrue(rms >= DictationVad.SPEECH_RMS)
+        val vad = DictationVad(hangoverMs = 200)
+        assertFalse(vad.accept(voice))
+        repeat(3) { assertFalse(vad.accept(silence(800))) }
+        assertTrue(vad.accept(silence(800)))
     }
 
     @Test
-    fun dictationVadResumesWithUnsentPreRollWithoutDuplicatingAudio() {
-        val vad = DictationVad(hangoverMs = 200, preRollMs = 100)
-        val silent = silence(800)
-        val voice = speech(800)
-        vad.accept(voice)
-        repeat(4) { vad.accept(silent) }
-        val paused = vad.accept(silent)
-        assertTrue(paused.audio.isEmpty())
-        val resume = vad.accept(voice)
-        assertFalse(resume.endpoint)
-        assertEquals(3, resume.audio.size)
-        assertEquals(1_600, resume.audio.dropLast(1).sumOf { it.size })
-        assertArrayEquals(voice, resume.audio.last())
-        val next = vad.accept(voice)
-        assertEquals(1, next.audio.size)
-        assertArrayEquals(voice, next.audio.single())
-    }
-
-    @Test
-    fun parlaModelStreamsSpeechWithPreRollAndEndpointsOnSilence() = runBlocking {
+    fun parlaModelStreamsEveryChunkAndEndpointsOnSilence() = runBlocking {
         val socket = RecordingSocketListener()
         val router = PartialServer(socket)
         router.enqueueJson("""{"text":"hola"}""")
@@ -478,20 +447,21 @@ class ParlaDictationTests {
             socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
             assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
 
-            input.append(DictationBuffer(silence(1_600), format))
-            assertNull(socket.messages.poll(200, TimeUnit.MILLISECONDS))
+            val silent = silence(1_600)
+            input.append(DictationBuffer(silent, format))
+            assertArrayEquals(pcm(silent.size) { silent[it] }, (socket.awaitMessage() as ByteString).toByteArray())
 
             val voice = speech(1_600)
             input.append(DictationBuffer(voice, format))
-            val preRoll = (socket.awaitMessage() as ByteString).toByteArray()
-            assertEquals(1_600 * 2, preRoll.size)
-            assertArrayEquals(ByteArray(1_600 * 2), preRoll)
             assertArrayEquals(pcm(voice.size) { voice[it] }, (socket.awaitMessage() as ByteString).toByteArray())
 
-            input.append(DictationBuffer(silence(11_200), format))
+            val pause = silence(11_200)
+            input.append(DictationBuffer(pause, format))
+            assertArrayEquals(pcm(pause.size) { pause[it] }, (socket.awaitMessage() as ByteString).toByteArray())
             assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
-            input.append(DictationBuffer(silence(11_200), format))
-            assertNull("silence after an endpoint never streams", socket.messages.poll(200, TimeUnit.MILLISECONDS))
+            input.append(DictationBuffer(pause, format))
+            assertArrayEquals(pcm(pause.size) { pause[it] }, (socket.awaitMessage() as ByteString).toByteArray())
+            assertNull("no endpoint without new speech", socket.messages.poll(200, TimeUnit.MILLISECONDS))
 
             input.end()
             model.finish()
@@ -499,6 +469,58 @@ class ParlaDictationTests {
             assertTrue(stream.receiveCatching().isClosed)
             assertEquals("""{"type":"stop"}""", socket.awaitMessage())
             assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelStreamsQuietVoicePastThreeSecondsAndEndpointsOnSilence() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.enqueueJson("""{"text":"hola, mundo"}""")
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+
+            val voice = quietSpeech(1_600)
+            val voicePcm = pcm(voice.size) { voice[it] }
+            var streamedBytes = 0
+            repeat(40) { index ->
+                input.append(DictationBuffer(voice, format))
+                val frame = (socket.awaitMessage() as ByteString).toByteArray()
+                assertArrayEquals("chunk $index", voicePcm, frame)
+                streamedBytes += frame.size
+                if (index == 29) assertEquals(3 * 16_000 * 2, streamedBytes)
+                if (index == 9) ws.send("""{"type":"partial","text":"hola","seq":1,"ms":10}""")
+                if (index == 34) ws.send("""{"type":"partial","text":"hola, mundo","seq":2,"ms":20}""")
+            }
+            assertEquals(4 * 16_000 * 2, streamedBytes)
+            assertEquals(DictationResult("hola", isFinal = false, cumulative = true), stream.receive())
+            assertEquals(DictationResult("hola, mundo", isFinal = false, cumulative = true), stream.receive())
+
+            val silence = silence(1_600)
+            repeat(7) {
+                input.append(DictationBuffer(silence, format))
+                assertArrayEquals(ByteArray(1_600 * 2), (socket.awaitMessage() as ByteString).toByteArray())
+            }
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
+            input.append(DictationBuffer(silence, format))
+            assertArrayEquals(ByteArray(1_600 * 2), (socket.awaitMessage() as ByteString).toByteArray())
+
+            input.end()
+            model.finish()
+            assertEquals(DictationResult("hola, mundo", isFinal = true, cumulative = true), stream.receive())
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("""{"type":"stop"}""", socket.awaitMessage())
+            assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
+            assertEquals(listOf("/api/stt"), router.apiPaths.toList())
         } finally {
             router.server.close()
         }
@@ -853,6 +875,9 @@ class ParlaDictationTests {
 
     private fun speech(samples: Int): ShortArray =
         ShortArray(samples) { if (it % 2 == 0) 4_000 else -4_000 }
+
+    private fun quietSpeech(samples: Int): ShortArray =
+        ShortArray(samples) { if (it % 2 == 0) 184 else -184 }
 
     private fun silence(samples: Int): ShortArray = ShortArray(samples)
 

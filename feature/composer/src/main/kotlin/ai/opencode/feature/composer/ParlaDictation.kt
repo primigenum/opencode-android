@@ -290,10 +290,10 @@ internal class ParlaDictationModel private constructor(
                 val count = minOf(samples.size, (MAX_BYTES - pcm.size()) / 2)
                 if (count <= 0) return
                 val kept = if (count == samples.size) samples else samples.copyOf(count)
-                pcm.write(pcm16LittleEndian(kept))
-                val output = vad.accept(kept)
-                for (part in output.audio) partials.send(pcm16LittleEndian(part))
-                if (output.endpoint) partials.endpoint()
+                val bytes = pcm16LittleEndian(kept)
+                pcm.write(bytes)
+                partials.send(bytes)
+                if (vad.accept(kept)) partials.endpoint()
             }
         }
 
