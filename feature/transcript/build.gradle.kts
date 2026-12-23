@@ -4,6 +4,8 @@ plugins {
 
 android {
     namespace = "ai.opencode.feature.transcript"
+    // SessionOriginLabelTests mounts TranscriptUserMessageView to check its label.
+    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 // The graph is acyclic: media, voice, system < transcript, composer, settings < session < drawer <
@@ -14,4 +16,6 @@ dependencies {
     implementation(libs.jlatexmath.android)
     // android.icu (time stamps), MimeTypeMap/Uri/ClipData (drag payloads) in JVM tests.
     testImplementation(libs.robolectric)
+    // ComponentActivity hosts TranscriptUserMessageView in SessionOriginLabelTests.
+    testImplementation(libs.androidx.activity.compose)
 }

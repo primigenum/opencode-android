@@ -787,6 +787,40 @@ class OpenCodeClientDecodingTests {
         }
     }
 
+    /** The server marks a prompt from another session in `metadata.sessionOrigin.sessionID`; the legacy key still works. */
+    @Test
+    fun sessionOriginMetadataMarksPromptsFromAnotherSession() = runTest {
+        val transcript = decode(
+            """{"data":[
+                {"id":"msg_origin","type":"user","text":"From another session","metadata":{"sessionOrigin":{"sessionID":"ses_origin"}}},
+                {"id":"msg_padded","type":"user","text":"Padded","metadata":{"sessionOrigin":{"sessionID":" ses_padded "}}},
+                {"id":"msg_blank","type":"user","text":"Blank","metadata":{"sessionOrigin":{"sessionID":"  "}}},
+                {"id":"msg_legacy","type":"user","text":"Legacy","metadata":{"anomaly.session":{"originSessionID":"ses_legacy"}}},
+                {"id":"msg_both","type":"user","text":"Both","metadata":{"sessionOrigin":{"sessionID":"ses_new"},"anomaly.session":{"originSessionID":"ses_old"}}}
+            ]}""",
+        )
+        val byID = transcript.associateBy { it.id }
+        assertEquals(5, byID.size)
+        assertEquals(OpenCodeTranscriptItem.UserText("msg_origin", "From another session", OpenCodePromptSource.Session("ses_origin")), byID["msg_origin"])
+        assertEquals(OpenCodeTranscriptItem.UserText("msg_padded", "Padded", OpenCodePromptSource.Session("ses_padded")), byID["msg_padded"])
+        assertEquals(OpenCodeTranscriptItem.UserText("msg_blank", "Blank"), byID["msg_blank"])
+        assertEquals(OpenCodeTranscriptItem.UserText("msg_legacy", "Legacy", OpenCodePromptSource.Session("ses_legacy")), byID["msg_legacy"])
+        assertEquals(OpenCodeTranscriptItem.UserText("msg_both", "Both", OpenCodePromptSource.Session("ses_new")), byID["msg_both"])
+
+        val fixture = pendingRequestsFixture(
+            mapOf(
+                "GET /api/session/ses_child/inbox" to Reply.Json(
+                    200,
+                    """{"data":[{"id":"msg_none","type":"user","payload":{"text":"No metadata"}},{"id":"msg_origin","type":"user","delivery":"queue","payload":{"text":"From another session","metadata":{"sessionOrigin":{"sessionID":"ses_origin"}}}}]}""",
+                ),
+            ),
+        )
+        withFixture(fixture) {
+            val inputs = OpenCodeClient.liveValue.pendingInputs(fixture.server, "ses_child")
+            assertEquals(listOf(null, OpenCodePromptSource.Session("ses_origin")), inputs.map { it.source })
+        }
+    }
+
     /** Android's transcript cache format: an item saved before message sources still decodes. */
     @Test
     fun transcriptSnapshotsSavedBeforeMessageSourcesStillLoad() {

@@ -103,6 +103,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">चुनें</string>
     <string name="transcript_goal_label">लक्ष्य</string>
+    <string name="transcript_session_origin_label">दूसरे सेशन से</string>
     <string name="transcript_pending_send_now">अभी भेजें</string>
     <string name="transcript_pending_move_to_queue">कतार में ले जाएँ</string>
     <string name="transcript_message_revert_to_here">संदेश पूर्ववत करें</string>

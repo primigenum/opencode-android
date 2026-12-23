@@ -107,6 +107,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">Vybrat</string>
     <string name="transcript_goal_label">Cíl</string>
+    <string name="transcript_session_origin_label">Z jiné relace</string>
     <string name="transcript_pending_send_now">Odeslat hned</string>
     <string name="transcript_pending_move_to_queue">Přesunout do fronty</string>
     <string name="transcript_message_revert_to_here">Vrátit zprávu</string>

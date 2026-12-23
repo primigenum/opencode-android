@@ -103,6 +103,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">Seç</string>
     <string name="transcript_goal_label">Hədəf</string>
+    <string name="transcript_session_origin_label">Başqa sessiyadan</string>
     <string name="transcript_pending_send_now">İndi göndər</string>
     <string name="transcript_pending_move_to_queue">Növbəyə keçir</string>
     <string name="transcript_message_revert_to_here">Mesajı geri al</string>
