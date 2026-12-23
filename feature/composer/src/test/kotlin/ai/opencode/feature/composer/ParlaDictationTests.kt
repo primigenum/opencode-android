@@ -257,7 +257,7 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun parlaPartialsStreamPcmAndFinalUploadReplacesTheProvisional() = runBlocking {
+    fun parlaPartialsStreamPcmAndTheLastPartialIsTheFinalTranscript() = runBlocking {
         val socket = RecordingSocketListener()
         val router = PartialServer(socket)
         router.enqueueJson("""{"text":"hola, mundo final."}""")
@@ -283,11 +283,11 @@ class ParlaDictationTests {
 
             input.end()
             model.finish()
-            assertEquals(DictationResult("hola, mundo final.", isFinal = true, cumulative = true), stream.receive())
+            assertEquals(DictationResult("hola, mundo", isFinal = true, cumulative = true), stream.receive())
             assertTrue(stream.receiveCatching().isClosed)
             assertEquals("""{"type":"stop"}""", socket.awaitMessage())
             assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
-            assertEquals(listOf("/api/stt"), router.apiPaths.toList())
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
         } finally {
             router.server.close()
         }
@@ -478,7 +478,6 @@ class ParlaDictationTests {
     fun parlaModelStreamsQuietVoicePastThreeSecondsAndEndpointsOnSilence() = runBlocking {
         val socket = RecordingSocketListener()
         val router = PartialServer(socket)
-        router.enqueueJson("""{"text":"hola, mundo"}""")
         router.start()
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
@@ -520,7 +519,7 @@ class ParlaDictationTests {
             assertTrue(stream.receiveCatching().isClosed)
             assertEquals("""{"type":"stop"}""", socket.awaitMessage())
             assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
-            assertEquals(listOf("/api/stt"), router.apiPaths.toList())
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
         } finally {
             router.server.close()
         }
@@ -530,7 +529,7 @@ class ParlaDictationTests {
     fun parlaModelAcceptsFinalFramesAndContinuesAccumulatedAfterEndpoint() = runBlocking {
         val socket = RecordingSocketListener()
         val router = PartialServer(socket)
-        router.enqueueJson("""{"text":"hola, mundo. y sigo"}""")
+        router.enqueueJson("""{"text":"no debería subirse"}""")
         router.start()
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
@@ -556,13 +555,14 @@ class ParlaDictationTests {
             model.finish()
             assertEquals(DictationResult("hola, mundo. y sigo", isFinal = true, cumulative = true), stream.receive())
             assertTrue(stream.receiveCatching().isClosed)
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
         } finally {
             router.server.close()
         }
     }
 
     @Test
-    fun parlaModelFallsBackToStreamedTranscriptWhenUploadFails() = runBlocking {
+    fun parlaModelKeepsStreamedTranscriptWithoutUploadingEvenWhenTheUploadWouldFail() = runBlocking {
         val failures = listOf(
             "server" to MockResponse().setResponseCode(500).setBody("{}"),
             "no_speech" to MockResponse().setResponseCode(422).setBody("""{"error":{"code":"NO_SPEECH"}}"""),
@@ -606,6 +606,7 @@ class ParlaDictationTests {
                 val end = stream.receiveCatching()
                 assertTrue("$name: the stream ends cleanly", end.isClosed)
                 assertNull("$name: no error after streamed words", end.exceptionOrNull())
+                assertEquals("$name: no upload", emptyList<String>(), router.apiPaths.toList())
             } finally {
                 router.server.close()
             }
@@ -631,6 +632,7 @@ class ParlaDictationTests {
             model.finish()
             val failure = stream.receiveCatching().exceptionOrNull()
             assertTrue("$failure", failure is DictationError.ServerError && failure.code == 500)
+            assertEquals(listOf("/api/stt"), router.apiPaths.toList())
         } finally {
             router.server.close()
         }
