@@ -16,7 +16,6 @@ import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
@@ -83,13 +82,10 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
         return when (action) {
             is Action.Requested -> {
                 if (state.pending != null || state.capturing != null) {
-                    return Reduced(state, reply(clientTools, action.call, ClientToolResult.failure(Refusal.busy)))
+                    return Reduced(state, VoiceClientToolCard.reply(clientTools, action.call, Refusal.busy))
                 }
                 AppLog.voice.info { "Screen request shown" }
-                val timeout = Effect.run<Action> { send ->
-                    clock.sleep(TIMEOUT)
-                    send(Action.TimedOut)
-                }.cancellable(CancelID.timeout, cancelInFlight = true)
+                val timeout = VoiceClientToolCard.timeout(clock, CancelID.timeout, Action.TimedOut)
                 Reduced(state.copy(pending = action.call), timeout)
             }
 
@@ -109,14 +105,14 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
                 AppLog.voice.info { "Screen request declined" }
                 Reduced(
                     state.copy(pending = null),
-                    Effect.merge(Effect.cancel(CancelID.timeout), reply(clientTools, call, ClientToolResult.failure(Refusal.declined))),
+                    VoiceClientToolCard.refuse(clientTools, call, Refusal.declined, CancelID.timeout),
                 )
             }
 
             Action.TimedOut -> {
                 val call = state.pending ?: return Reduced(state)
                 AppLog.voice.info { "Screen request timed out" }
-                Reduced(state.copy(pending = null), reply(clientTools, call, ClientToolResult.failure(Refusal.timedOut)))
+                Reduced(state.copy(pending = null), VoiceClientToolCard.reply(clientTools, call, Refusal.timedOut))
             }
 
             Action.CallEnded -> endCall(state)
@@ -157,7 +153,7 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
         val clientTools = dependency(ClientToolsClient)
         return Reduced(
             state.copy(pending = null),
-            Effect.merge(Effect.cancel(CancelID.timeout), reply(clientTools, call, ClientToolResult.failure(Refusal.callEnded))),
+            VoiceClientToolCard.refuse(clientTools, call, Refusal.callEnded, CancelID.timeout),
         )
     }
 
@@ -189,12 +185,9 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
         }.cancellable(CancelID.capture, cancelInFlight = true)
     }
 
-    private fun reply(clientTools: ClientToolsClient, call: ClientToolCall, result: ClientToolResult): Effect<Action> =
-        Effect.run { clientTools.reply(call, result) }
-
     companion object {
         /** How long the card waits for an answer. */
-        val TIMEOUT: Duration = 60.seconds
+        val TIMEOUT: Duration = VoiceClientToolCard.TIMEOUT
 
         /** After Share, how long the card has to leave before the capture, so it isn't in the picture. */
         val SETTLE: Duration = 350.milliseconds

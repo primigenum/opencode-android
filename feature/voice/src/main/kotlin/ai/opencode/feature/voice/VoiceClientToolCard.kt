@@ -1,0 +1,32 @@
+package ai.opencode.feature.voice
+
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.store.Effect
+import ai.opencode.core.store.cancellable
+import ai.opencode.server.clienttools.ClientToolCall
+import ai.opencode.server.clienttools.ClientToolResult
+import ai.opencode.server.clienttools.ClientToolsClient
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
+
+/**
+ * Lifecycle shared by client-tool cards above the composer (screen request, open link): the
+ * answer timeout and the refusals they answer with. Each feature keeps its own state and effects.
+ */
+internal object VoiceClientToolCard {
+    /** How long a card waits for an answer. */
+    val TIMEOUT: Duration = 60.seconds
+
+    fun <A> timeout(clock: Clock, cancelId: Any, timedOut: A): Effect<A> =
+        Effect.run<A> { send ->
+            clock.sleep(TIMEOUT)
+            send(timedOut)
+        }.cancellable(cancelId, cancelInFlight = true)
+
+    fun <A> reply(clientTools: ClientToolsClient, call: ClientToolCall, message: String): Effect<A> =
+        Effect.run { clientTools.reply(call, ClientToolResult.failure(message)) }
+
+    /** Cancels the pending timeout (when [cancelId] is given) and refuses the call with [message]. */
+    fun <A> refuse(clientTools: ClientToolsClient, call: ClientToolCall, message: String, cancelId: Any? = null): Effect<A> =
+        Effect.merge(listOfNotNull(cancelId?.let { Effect.cancel(it) }, reply<A>(clientTools, call, message)))
+}
