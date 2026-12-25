@@ -5,15 +5,10 @@ import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
-import ai.opencode.server.OpenCodeTransport
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.ServerContact
-import ai.opencode.server.retry.TransportFailure
-import okhttp3.Request
-import java.io.IOException
-import java.util.UUID
 
 /**
  * One `GET /api/experimental/media/<hash>` on the transport's uncached `media` pool, through
@@ -36,28 +31,26 @@ object MediaReferenceFetch {
         val path = "/api/experimental/media/$hash"
         val url = dependency(ServerLinkClient).resolve(server).endpoint(path) ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
         val contact = server.persistenceID
-        val transport = dependency(OpenCodeTransport)
         return NetworkRetry.run(
             NetworkRetry.currentPolicy(),
             idempotency = RequestIdempotency.Idempotent,
             label = "GET /api/experimental/media/${shortHash(hash)}",
             reachable = { ServerContact.shared.next(contact) },
         ) {
-            // The `media` pool has no cache and OkHttp keeps no cookies, so no header is needed.
-            val builder = Request.Builder().url(url).get().header("Accept", "*/*")
-            server.authorize(builder)
-            applyCapabilities(builder)
-            val correlation = NetworkRetry.correlation.current() ?: NetworkRetry.Correlation()
-            correlation.identify(builder, UUID.randomUUID().toString().uppercase())
-            val response = try {
-                transport.media.newCall(builder.build()).awaitResponse()
-            } catch (error: IOException) {
-                throw transportError(error, TransportFailure.of(error, url, ServerContact.shared))
-            }
-            val status = response.code
-            if (status !in 200..299) throw statusError(status, response.headers["Retry-After"])
-            ServerContact.shared.heard(contact, response.url)
-            Response(status, response.body)
+            // The `media` pool has no cache and OkHttp keeps no cookies, so `Accept: */*` is enough.
+            val result = attemptHttp(
+                server = server,
+                url = url,
+                method = "GET",
+                path = path,
+                accept = "*/*",
+                pool = { it.media },
+                reportLocationMissing = false,
+                noteTimeout = false,
+                noteAnswer = false,
+                log = AttemptLog.None,
+            )
+            Response(result.response.code, result.response.body)
         }
     }
 }
