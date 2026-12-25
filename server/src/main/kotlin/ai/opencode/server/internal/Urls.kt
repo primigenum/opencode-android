@@ -1,7 +1,6 @@
 package ai.opencode.server.internal
 
 import java.net.URI
-import java.net.URLDecoder
 
 /**
  * The parts of a URL string as Foundation's `URLComponents(string:)` reads them,
@@ -72,12 +71,12 @@ internal data class UrlParts(
             return UrlParts(uri.scheme, user, password, host, port, uri.path ?: "", uri.rawQuery, uri.rawFragment, authority)
         }
 
-        private fun decode(text: String): String =
-            try { URLDecoder.decode(text.replace("+", "%2B"), "UTF-8") } catch (_: Exception) { text }
+        private fun decode(text: String): String = percentDecode(text)
     }
 }
 
-private const val HEX = "0123456789ABCDEF"
+/** Uppercase hex digits for percent-encoding. */
+internal const val HEX = "0123456789ABCDEF"
 
 /** Percent-encodes for a URL path as Foundation's `urlPathAllowed` does (`/` kept unless [keepSlash] is false). */
 internal fun percentEncodePath(text: String, keepSlash: Boolean = true): String {
@@ -105,8 +104,42 @@ internal fun parseQueryItems(rawQuery: String?): List<Pair<String, String?>>? {
     }
 }
 
-internal fun percentDecode(text: String): String =
-    try { URLDecoder.decode(text.replace("+", "%2B"), "UTF-8") } catch (_: Exception) { text }
+/** Tolerant callers keep the input when it isn't valid percent-encoding. */
+internal fun percentDecode(text: String): String = percentDecodeOrNull(text) ?: text
+
+/**
+ * Foundation's `removingPercentEncoding`: `+` stays `+`; null when a `%` escape is malformed or
+ * the decoded bytes aren't UTF-8.
+ */
+internal fun percentDecodeOrNull(text: String): String? {
+    if (!text.contains('%')) return text
+    val bytes = java.io.ByteArrayOutputStream(text.length)
+    var i = 0
+    while (i < text.length) {
+        val c = text[i]
+        if (c == '%') {
+            if (i + 2 >= text.length) return null
+            val high = Character.digit(text[i + 1], 16)
+            val low = Character.digit(text[i + 2], 16)
+            if (high < 0 || low < 0) return null
+            bytes.write(high * 16 + low)
+            i += 3
+        } else {
+            val encoded = if (Character.isHighSurrogate(c) && i + 1 < text.length) {
+                text.substring(i, i + 2).also { i += 2 }
+            } else {
+                c.toString().also { i += 1 }
+            }
+            bytes.write(encoded.toByteArray(Charsets.UTF_8))
+        }
+    }
+    val decoder = Charsets.UTF_8.newDecoder()
+    return try {
+        decoder.decode(java.nio.ByteBuffer.wrap(bytes.toByteArray())).toString()
+    } catch (_: java.nio.charset.CharacterCodingException) {
+        null
+    }
+}
 
 /** Percent-encodes a query item name or value, keeping what Foundation keeps in a query. */
 internal fun percentEncodeQueryComponent(text: String): String {

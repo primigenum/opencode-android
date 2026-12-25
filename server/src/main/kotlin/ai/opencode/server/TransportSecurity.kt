@@ -17,27 +17,12 @@ object TransportSecurity {
     /** Whether a plain-HTTP load to [host] is allowed. */
     fun allowsInsecureHTTP(host: String): Boolean {
         val address = HostAddress.of(host) ?: return false
-        return when (val kind = address.kind) {
-            is HostAddress.Kind.IPv4 -> {
-                val b = kind.bytes
-                address.isLoopback ||
-                    b[0] == 10 || (b[0] == 172 && b[1] in 16..31) || (b[0] == 192 && b[1] == 168) || // RFC 1918
-                    (b[0] == 169 && b[1] == 254) || // link-local
-                    (b[0] == 100 && b[1] in 64..127) // CGNAT 100.64.0.0/10: Tailscale, NetBird, WARP…
-            }
-            is HostAddress.Kind.IPv6 -> {
-                val b = kind.bytes
-                address.isLoopback ||
-                    (b[0] and 0xfe) == 0xfc || // unique local fc00::/7 (Tailscale fd7a:115c:a1e0::/48)
-                    (b[0] == 0xfe && (b[1] and 0xc0) == 0x80) // link-local fe80::/10
-            }
-            HostAddress.Kind.Name -> {
-                val name = address.host.trimEnd('.')
-                // Unqualified names and .local (mDNS) are local networking.
-                !name.contains('.') || name.endsWith(".local") ||
-                    exceptionDomains.any { name == it || name.endsWith(".$it") }
-            }
-        }
+        // Loopback, LAN, tailnet and local (mDNS) routes are all allowed over cleartext.
+        if (address.route != ConnectionRoute.Internet) return true
+        if (address.kind != HostAddress.Kind.Name) return false
+        val name = address.host.trimEnd('.')
+        // Unqualified names are local networking; public suffixes need an explicit exception.
+        return !name.contains('.') || exceptionDomains.any { name == it || name.endsWith(".$it") }
     }
 
     /**

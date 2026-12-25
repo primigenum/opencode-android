@@ -1,6 +1,8 @@
 package ai.opencode.server.model
 
 import ai.opencode.core.files.AttachmentFileType
+import ai.opencode.server.internal.HEX
+import ai.opencode.server.internal.percentDecodeOrNull
 import kotlinx.serialization.Serializable
 
 /**
@@ -457,38 +459,8 @@ data class AgentFileReference(
             return out.toString()
         }
 
-        private const val HEX = "0123456789ABCDEF"
-
         /** `removingPercentEncoding`: null when a `%` escape is malformed or the bytes aren't UTF-8. */
-        fun percentDecode(value: String): String? {
-            if (!value.contains('%')) return value
-            val bytes = java.io.ByteArrayOutputStream(value.length)
-            var i = 0
-            while (i < value.length) {
-                val c = value[i]
-                if (c == '%') {
-                    if (i + 2 >= value.length) return null
-                    val high = Character.digit(value[i + 1], 16)
-                    val low = Character.digit(value[i + 2], 16)
-                    if (high < 0 || low < 0) return null
-                    bytes.write(high * 16 + low)
-                    i += 3
-                } else {
-                    val encoded = if (Character.isHighSurrogate(c) && i + 1 < value.length) {
-                        value.substring(i, i + 2).also { i += 2 }
-                    } else {
-                        c.toString().also { i += 1 }
-                    }
-                    bytes.write(encoded.toByteArray(Charsets.UTF_8))
-                }
-            }
-            val decoder = Charsets.UTF_8.newDecoder()
-            return try {
-                decoder.decode(java.nio.ByteBuffer.wrap(bytes.toByteArray())).toString()
-            } catch (_: java.nio.charset.CharacterCodingException) {
-                null
-            }
-        }
+        fun percentDecode(value: String): String? = percentDecodeOrNull(value)
 
         /** A `file:` URL's host and percent-decoded path (`URL.host`, `URL.path`), or null when it isn't one. */
         private fun parseFileURL(value: String): Pair<String?, String>? {
