@@ -13,6 +13,7 @@ import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.instantFromMillis
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.model.trimmedWhitespace
+import ai.opencode.server.model.walkAncestors
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
@@ -70,26 +71,28 @@ internal suspend fun requestHomeSnapshot(server: OpenCodeServer): OpenCodeHomeSn
     }
 }
 
-private fun cachedActiveSessionParents(server: OpenCodeServer, activeIDs: Set<String>, roots: List<String>): Map<String, String> {
-    val key = server.persistenceID
-    val cache = OpenCodeReadCache.shared
-    cache.noteActiveSnapshot(key)
+private fun knownActiveParents(
+    key: String,
+    cache: OpenCodeReadCache,
+    activeIDs: Set<String>,
+    roots: List<String>,
+): MutableMap<String, KnownParent> {
     val known = cache.sessionParents(key).toMutableMap()
     for (root in roots) {
         // Cached when running, so a family read's ancestry pass skips it.
         if (root in activeIDs && known[root] == null) cache.storeSessionParent(null, root, key)
         known[root] = KnownParent(null)
     }
+    return known
+}
+
+private fun cachedActiveSessionParents(server: OpenCodeServer, activeIDs: Set<String>, roots: List<String>): Map<String, String> {
+    val key = server.persistenceID
+    val cache = OpenCodeReadCache.shared
+    cache.noteActiveSnapshot(key)
+    val known = knownActiveParents(key, cache, activeIDs, roots)
     val parents = LinkedHashMap<String, String>()
-    for (start in activeIDs) {
-        var id = start
-        val seen = HashSet<String>()
-        while (seen.add(id)) {
-            val parent = known[id]?.parent ?: break
-            parents[id] = parent
-            id = parent
-        }
-    }
+    for (start in activeIDs) parents.putAll(walkAncestors(start) { known[it]?.parent }.links)
     return parents
 }
 
@@ -136,28 +139,15 @@ internal suspend fun lookupSession(server: OpenCodeServer, id: String): OpenCode
 internal suspend fun requestActiveSessionParents(server: OpenCodeServer, activeIDs: Set<String>, roots: List<String>): Map<String, String> {
     val key = server.persistenceID
     val cache = OpenCodeReadCache.shared
-    val known = cache.sessionParents(key).toMutableMap()
-    for (root in roots) {
-        if (root in activeIDs && known[root] == null) cache.storeSessionParent(null, root, key)
-        known[root] = KnownParent(null)
-    }
+    val known = knownActiveParents(key, cache, activeIDs, roots)
     val fetched = HashSet<String>()
     while (true) {
         val parents = LinkedHashMap<String, String>()
         val unknown = HashSet<String>()
         for (start in activeIDs) {
-            var id = start
-            val seen = HashSet<String>()
-            while (seen.add(id)) {
-                val entry = known[id]
-                if (entry == null) {
-                    if (id !in fetched) unknown += id
-                    break
-                }
-                val parent = entry.parent ?: break
-                parents[id] = parent
-                id = parent
-            }
+            val walk = walkAncestors(start) { known[it]?.parent }
+            parents.putAll(walk.links)
+            if (known[walk.end] == null && walk.end !in fetched) unknown += walk.end
         }
         if (unknown.isEmpty()) return parents
         val batch = unknown.sorted().take(6)
@@ -270,23 +260,22 @@ internal suspend fun requestSessionDescendants(
     }
 }
 
-private suspend fun descendantsOfProject(
+/**
+ * Reads every page of a session listing: [firstQuery] starts the walk and each next page
+ * follows its cursor with the same limit. A failed page or a repeated cursor keeps what came
+ * before and reports truncation.
+ */
+private suspend fun paginateSessions(
     server: OpenCodeServer,
-    rootSessionID: String,
-    projectID: String,
-): OpenCodeSessionDescendants {
-    val children = HashMap<String, MutableList<OpenCodeSession>>()
-    val listed = hashSetOf<String>()
-    val cursors = hashSetOf<String>()
+    firstQuery: List<Pair<String, String>>,
+    onPage: (List<OpenCodeSession>) -> Unit,
+): Boolean {
     var cursor: String? = null
+    val cursors = hashSetOf<String>()
     var truncated = false
     while (true) {
         val query = if (cursor == null) {
-            listOf(
-                "project" to projectID,
-                "order" to "desc",
-                "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString(),
-            )
+            firstQuery
         } else {
             listOf("cursor" to cursor, "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString())
         }
@@ -295,12 +284,7 @@ private suspend fun descendantsOfProject(
             truncated = true
             break
         }
-        for (raw in payload.data) {
-            val session = session(raw)
-            if (!listed.add(session.id)) continue
-            val parentID = session.parentID ?: continue
-            children.getOrPut(parentID) { mutableListOf() } += session
-        }
+        onPage(payload.data.map(::session))
         val next = payload.cursor?.next?.takeIf { it.isNotEmpty() }
         if (payload.data.isEmpty() || next == null) break
         if (!cursors.add(next)) {
@@ -309,60 +293,62 @@ private suspend fun descendantsOfProject(
         }
         cursor = next
     }
+    return truncated
+}
+
+/** Breadth-first walk from [rootSessionID] through [childrenOf], keeping each session once. */
+private suspend fun descendantsBfs(
+    rootSessionID: String,
+    childrenOf: suspend (String) -> List<OpenCodeSession>,
+): List<OpenCodeSession> {
     val descendants = mutableListOf<OpenCodeSession>()
     val queue = mutableListOf(rootSessionID)
     var index = 0
     val visited = hashSetOf(rootSessionID)
     while (index < queue.size) {
         val parentID = queue[index++]
-        for (child in children[parentID].orEmpty()) {
+        for (child in childrenOf(parentID)) {
             if (!visited.add(child.id)) continue
             descendants += child
             queue += child.id
         }
     }
+    return descendants
+}
+
+private suspend fun descendantsOfProject(
+    server: OpenCodeServer,
+    rootSessionID: String,
+    projectID: String,
+): OpenCodeSessionDescendants {
+    val children = HashMap<String, MutableList<OpenCodeSession>>()
+    val listed = hashSetOf<String>()
+    val truncated = paginateSessions(
+        server,
+        listOf("project" to projectID, "order" to "desc", "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString()),
+    ) { page ->
+        for (session in page) {
+            if (!listed.add(session.id)) continue
+            val parentID = session.parentID ?: continue
+            children.getOrPut(parentID) { mutableListOf() } += session
+        }
+    }
+    val descendants = descendantsBfs(rootSessionID) { children[it].orEmpty() }
     if (truncated) AppLog.network.notice { "Session descendants truncated for $rootSessionID" }
     return OpenCodeSessionDescendants(descendants, truncated)
 }
 
 private suspend fun descendantsByParent(server: OpenCodeServer, rootSessionID: String): OpenCodeSessionDescendants {
-    val descendants = mutableListOf<OpenCodeSession>()
-    val queue = mutableListOf(rootSessionID)
-    var index = 0
-    val visited = hashSetOf(rootSessionID)
     var truncated = false
-    while (index < queue.size) {
-        val parentID = queue[index++]
-        val cursors = hashSetOf<String>()
-        var cursor: String? = null
-        while (true) {
-            val query = if (cursor == null) {
-                listOf(
-                    "parentID" to parentID,
-                    "order" to "desc",
-                    "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString(),
-                )
-            } else {
-                listOf("cursor" to cursor, "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString())
-            }
-            val result = capturedRequest<SessionsPayload>("/api/session", query = query, server = server)
-            val payload = result.getOrElse {
-                truncated = true
-                break
-            }
-            for (child in payload.data.map(::session)) {
-                if (!visited.add(child.id)) continue
-                descendants += child
-                queue += child.id
-            }
-            val next = payload.cursor?.next?.takeIf { it.isNotEmpty() }
-            if (payload.data.isEmpty() || next == null) break
-            if (!cursors.add(next)) {
-                truncated = true
-                break
-            }
-            cursor = next
+    val descendants = descendantsBfs(rootSessionID) { parentID ->
+        val page = mutableListOf<OpenCodeSession>()
+        if (paginateSessions(
+            server,
+            listOf("parentID" to parentID, "order" to "desc", "limit" to SESSION_DESCENDANT_PAGE_LIMIT.toString()),
+        ) { page += it }) {
+            truncated = true
         }
+        page
     }
     if (truncated) AppLog.network.notice { "Session descendants truncated for $rootSessionID" }
     return OpenCodeSessionDescendants(descendants, truncated)
@@ -385,23 +371,10 @@ private suspend fun activeDescendants(server: OpenCodeServer, family: List<OpenC
         val unknown = HashSet<String>()
         for (start in activeIDs.sorted()) {
             if (start in members) continue
-            val chain = mutableListOf<String>()
-            var id = start
-            var reachesFamily = false
-            while (id !in chain) {
-                if (id in members) {
-                    reachesFamily = true
-                    break
-                }
-                chain += id
-                val entry = parents[id]
-                if (entry == null) {
-                    if (id !in attempted) unknown += id
-                    break
-                }
-                id = entry.parent ?: break
-            }
-            if (!reachesFamily) continue
+            val walk = walkAncestors(start, parent = { parents[it]?.parent }, stop = { it in members })
+            if (parents[walk.end] == null && walk.end !in attempted) unknown += walk.end
+            if (walk.links.values.lastOrNull() !in members) continue
+            val chain = walk.ids
             val missing = chain.filter { fetched[it] == null }
             if (missing.isNotEmpty()) {
                 unknown += missing.filter { it !in attempted }

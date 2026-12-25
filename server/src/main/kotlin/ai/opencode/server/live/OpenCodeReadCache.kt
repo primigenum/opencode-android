@@ -10,14 +10,9 @@ import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeSession
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Semaphore
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -65,7 +60,7 @@ internal class OpenCodeReadCache(private val clock: Clock? = null) {
      */
     private inner class CatalogCache<T> {
         private val entries = HashMap<String, CatalogValue<T>>()
-        private val flights = HashMap<String, Deferred<T>>()
+        private val flights = ReadFlights<String, T>(scope, ::now)
 
         fun cached(key: String): T? = synchronized(lock) {
             val entry = entries[key] ?: return null
@@ -79,20 +74,10 @@ internal class OpenCodeReadCache(private val clock: Clock? = null) {
          */
         suspend fun load(key: String, fetch: suspend () -> T): T {
             cached(key)?.let { return it }
-            val context = currentCoroutineContext().minusKey(Job)
-            val flight = synchronized(lock) {
-                flights[key] ?: scope.async(context) {
-                    fetch().also { value ->
-                        synchronized(lock) { entries[key] = CatalogValue(value, now()) }
-                    }
-                }.also { created ->
-                    flights[key] = created
-                    created.invokeOnCompletion {
-                        synchronized(lock) { if (flights[key] === created) flights.remove(key) }
-                    }
-                }
-            }
-            return flight.await()
+            val policy = ReadFlights.Policy<T>(onResult = { value ->
+                synchronized(lock) { entries[key] = CatalogValue(value, now()) }
+            })
+            return flights.run(key, policy, fetch)
         }
 
         fun forget(server: String) {
@@ -171,9 +156,8 @@ internal class OpenCodeReadCache(private val clock: Clock? = null) {
         synchronized(lock) { permits[server] }?.release()
     }
 
-    private class InFlight(val deferred: Deferred<Result<OpenCodeSession?>>, var waiters: Int)
-
-    private val inFlight = HashMap<String, HashMap<String, InFlight>>()
+    private val lookupFlights = ReadFlights<Pair<String, String>, Result<OpenCodeSession?>>(scope, ::now)
+    private val lookupPolicy = ReadFlights.Policy<Result<OpenCodeSession?>>(cancelOnLastWaiter = true)
 
     /**
      * Joins an in-flight lookup of the same session on the same server, or starts [operation]
@@ -183,33 +167,7 @@ internal class OpenCodeReadCache(private val clock: Clock? = null) {
         server: String,
         sessionID: String,
         operation: suspend () -> Result<OpenCodeSession?>,
-    ): Result<OpenCodeSession?> {
-        val context = currentCoroutineContext().minusKey(Job)
-        val flight = synchronized(lock) {
-            val perServer = inFlight.getOrPut(server) { HashMap() }
-            perServer[sessionID]?.also { it.waiters += 1 } ?: run {
-                val deferred = scope.async(context) { operation() }
-                val created = InFlight(deferred, 1)
-                perServer[sessionID] = created
-                deferred.invokeOnCompletion {
-                    synchronized(lock) { if (inFlight[server]?.get(sessionID) === created) inFlight[server]?.remove(sessionID) }
-                }
-                created
-            }
-        }
-        try {
-            return flight.deferred.await()
-        } catch (cancelled: CancellationException) {
-            synchronized(lock) {
-                flight.waiters -= 1
-                if (flight.waiters == 0) {
-                    flight.deferred.cancel()
-                    if (inFlight[server]?.get(sessionID) === flight) inFlight[server]?.remove(sessionID)
-                }
-            }
-            throw cancelled
-        }
-    }
+    ): Result<OpenCodeSession?> = lookupFlights.run(server to sessionID, lookupPolicy, operation)
 
     companion object {
         val shared = OpenCodeReadCache()
