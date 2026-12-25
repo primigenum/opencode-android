@@ -20,8 +20,8 @@ class ServerTestIsolation : TestIsolationGuard.Plugin {
                 snapshot = { TestNetworkBlock.registeredMockHosts().sorted().joinToString(",").ifEmpty { "none" } },
                 reset = { TestNetworkBlock.clearMocks() },
             ),
-            TestIsolationGuard.sharedProbe("Shared.sessionAgents", ServerSharedKeys.sessionAgents, "{}"),
-            TestIsolationGuard.sharedProbe("Shared.knownPrimaryAgents", ServerSharedKeys.knownPrimaryAgents, "[]"),
+            TestIsolationGuard.sharedProbe("Shared.sessionAgents", ServerSharedKeys.sessionAgents),
+            TestIsolationGuard.sharedProbe("Shared.knownPrimaryAgents", ServerSharedKeys.knownPrimaryAgents),
         )
     }
 }

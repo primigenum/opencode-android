@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The decision distance is passed. */
+/** Back swipe decision rules. */
 class SubagentStackTests {
     @get:Rule val isolation = TestIsolationRule()
 

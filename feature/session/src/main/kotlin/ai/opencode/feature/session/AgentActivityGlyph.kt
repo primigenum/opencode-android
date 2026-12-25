@@ -134,5 +134,3 @@ fun AgentActivityGlyph(
         drawAgentActivityOrb(model.frame.field, dark = dark)
     }
 }
-
-

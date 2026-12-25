@@ -20,8 +20,6 @@ import kotlin.math.roundToInt
 /**
  * Android lays the reels out with a Compose `TextMeasurer`; these JVM tests use [FakeMetrics]
  * (fractional advances, in px) in its place. Pixel grid: Android works in px.
- *
- * Deleted.
  */
 class RollingNumberTests {
     @get:Rule val isolation = TestIsolationRule()

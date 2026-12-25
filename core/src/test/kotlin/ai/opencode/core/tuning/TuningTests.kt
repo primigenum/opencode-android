@@ -25,11 +25,6 @@ import kotlin.random.Random
 /*
  * The TuningStore, Tunable, TuningContext and AnimationTimeScale tests. `withObservationTracking` →
  * Compose snapshot read/apply observers ([changes]); `store.events()` → the `events` SharedFlow.
- *
- * Deleted: the `CALayer.speed`/`convertTime` assertions and `referenceNow` (`Date` clock) of the
- * AnimationTimeScale tests (Android has one monotonic clock and no layer speed; per-frame `sample`
- * is [AnimationTimeScale.scaledDelta]), and `InternalBuild.isDebug` being true (a JVM unit test has
- * no debuggable app context, so it's not a debug build).
  */
 
 private enum class EdgeStyle(override val rawValue: String) : TunableChoice {
@@ -522,7 +517,7 @@ class AnimationTimeScaleTests {
     }
 
     @Test
-    fun virtualClockAndCALayerStayContinuousAndSynchronizedAcrossScaleChanges() {
+    fun virtualClockStaysContinuousAndSynchronizedAcrossScaleChanges() {
         val clock = AnimationTimeScale()
         var realTime = 100.0
         val transitions = listOf(
