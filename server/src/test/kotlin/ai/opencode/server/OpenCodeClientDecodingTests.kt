@@ -900,19 +900,41 @@ class OpenCodeClientDecodingTests {
 
     @Test
     fun pendingSnapshotDoesNotTreatRealFailuresAsEmpty() = runTest {
-        for ((route, reply, message) in listOf(
-            Triple("GET /api/form", Reply.status(401), "The server rejected these credentials."),
-            Triple("GET /api/form", Reply.status(500), "The server returned HTTP 500."),
-            Triple("GET /api/form", Reply.Json(200, """{"data":[{"id":"frm_bad"}]}"""), "The server response does not match the current OpenCode V2 contract."),
-            Triple("GET /api/permission/request", Reply.status(404), "The server returned HTTP 404."),
+        data class Case(
+            val route: String,
+            val reply: Reply,
+            val message: String,
+            val kind: OpenCodeClientError.Kind,
+            val statusCode: Int?,
+            val waitFailure: OpenCodeClientError.WaitFailure?,
+            val retryableWait: Boolean,
+        )
+        for (case in listOf(
+            Case("GET /api/form", Reply.status(401), "The server rejected these credentials.", OpenCodeClientError.Kind.Http, 401, null, false),
+            Case("GET /api/form", Reply.status(500), "The server returned HTTP 500.", OpenCodeClientError.Kind.Http, 500, null, true),
+            Case(
+                "GET /api/form",
+                Reply.Json(200, """{"data":[{"id":"frm_bad"}]}"""),
+                "The server response does not match the current OpenCode V2 contract.",
+                OpenCodeClientError.Kind.ResponseContract,
+                null,
+                OpenCodeClientError.WaitFailure.ContractMismatch,
+                false,
+            ),
+            Case("GET /api/permission/request", Reply.status(404), "The server returned HTTP 404.", OpenCodeClientError.Kind.Http, 404, null, false),
         )) {
-            val fixture = pendingRequestsFixture(mapOf(route to reply))
+            val fixture = pendingRequestsFixture(mapOf(case.route to case.reply))
             withFixture(fixture) {
                 try {
                     OpenCodeClient.liveValue.familyPendingRequests(fixture.server, listOf("ses_root", "ses_child"), "/project")
-                    fail("Expected the pending snapshot to fail when $route fails")
+                    fail("Expected the pending snapshot to fail when ${case.route} fails")
                 } catch (error: OpenCodeClientError) {
-                    assertEquals(message, error.message)
+                    assertEquals(case.message, error.message)
+                    assertEquals(case.kind, error.kind)
+                    assertEquals(case.statusCode, error.statusCode)
+                    assertEquals(case.waitFailure, error.waitFailure)
+                    assertFalse(error.isLocationMissing)
+                    assertEquals(case.retryableWait, error.isRetryableWaitError)
                 }
             }
         }

@@ -164,14 +164,14 @@ class VoiceFeatureTestsCallLog {
                 OutcomeCase(
                     label = "replyUnreadable",
                     reply = null,
-                    failure = OpenCodeClientError(message = "The voice request is no longer in the recent transcript."),
+                    failure = OpenCodeClientError.transcriptMissing(),
                     expectsFailedSpan = true,
                     expectedNoticeSubstring = "its latest reply couldn’t be read",
                 ),
                 OutcomeCase(
                     label = "failed",
                     reply = null,
-                    failure = OpenCodeClientError(message = "Run failed: error — tool crashed"),
+                    failure = OpenCodeClientError.runFailed("error — tool crashed"),
                     expectsFailedSpan = true,
                     expectedNoticeSubstring = "stopped with an error on the work you started there: Run failed: error — tool crashed",
                 ),

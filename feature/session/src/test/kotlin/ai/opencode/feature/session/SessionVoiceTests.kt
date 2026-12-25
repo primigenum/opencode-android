@@ -67,8 +67,8 @@ class SessionVoiceTests {
             channels[key]?.trySend(Result.success(value))
         }
 
-        fun fail(key: String, message: String) {
-            channels[key]?.trySend(Result.failure(OpenCodeClientError(message)))
+        fun fail(key: String, error: OpenCodeClientError) {
+            channels[key]?.trySend(Result.failure(error))
         }
     }
 
@@ -214,7 +214,7 @@ class SessionVoiceTests {
         val store = h.makeStore(h.hosting(root), harness)
 
         delegate("alpha", store)
-        harness.admissions.fail("alpha", "HTTP 503")
+        harness.admissions.fail("alpha", OpenCodeClientError("HTTP 503", statusCode = 503))
         store.receive(voice<VoiceFeature.Action.WorkFailed>(), "workFailed") { it.withVoice { voice -> voice.copy(pendingWork = emptyList()) } }
         applyReactions(store)
         assertFalse(store.state.isRunning)
@@ -224,7 +224,7 @@ class SessionVoiceTests {
         admit("beta", store, harness)
         assertTrue(store.state.isRunning)
 
-        harness.replies.fail("msg_beta", "Run failed: the tool crashed")
+        harness.replies.fail("msg_beta", OpenCodeClientError.runFailed("the tool crashed"))
         store.receive(voice<VoiceFeature.Action.WorkFailed>(), "workFailed") { it.withVoice { voice -> voice.copy(pendingWork = emptyList()) } }
         assertFalse(store.state.isRunning)
         store.receive(Action.RefreshRequested(RefreshReason.RunState))

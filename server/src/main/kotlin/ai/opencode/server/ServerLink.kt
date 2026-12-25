@@ -510,7 +510,7 @@ class ServerLinkStore(
                     for (failure in failures) details += failure.connectionFailures
                     val failure = failures.firstOrNull { it.statusCode == 401 }
                         ?: failures.lastOrNull()
-                        ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+                        ?: OpenCodeClientError.unreachable()
                     Result.failure(failure.copy(connectionFailures = details))
                 }
             } ?: Result.failure(OpenCodeClientError.unreachable(TransportFailure.TimedOut))

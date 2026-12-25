@@ -17,7 +17,7 @@ import java.util.Locale
 
 /**
  * The one error every client call throws. A value type (`copy` to change it); the message is
- * user-facing copy.
+ * user-facing copy, never a classification input.
  */
 data class OpenCodeClientError(
     override val message: String,
@@ -41,22 +41,34 @@ data class OpenCodeClientError(
     val transportException: String? = null,
     /** The request this answered was already settled, or is gone, on the server: trying again can't help. */
     val requestSettled: Boolean = false,
+    /** The class of failure, fixed at construction. */
+    val kind: Kind = when {
+        transport != null -> Kind.Transport
+        statusCode != null -> Kind.Http
+        else -> Kind.Client
+    },
+    /** The server answered `LocationNotFoundError` for the request's folder. */
+    val locationMissing: Boolean = false,
+    /** The wait failure this error represents, if any; null means a retryable wait error. */
+    val waitFailure: WaitFailure? = null,
 ) : Exception(message) {
+    /** The kind of failure, fixed when the error is built: classification never reads UI text. */
+    enum class Kind { Http, Transport, ResponseContract, UnclassifiedConnection, Client }
+
+    /** Why a wait cannot succeed; tied to the message built by the matching companion factory. */
+    enum class WaitFailure { RunFailed, TranscriptMissing, ContractMismatch }
 
     /**
      * The server answered `LocationNotFoundError`: the folder the request is scoped to (a
      * session's, say) no longer exists on the computer.
      */
-    val isLocationMissing: Boolean get() = message == FOLDER_GONE_MESSAGE
+    val isLocationMissing: Boolean get() = locationMissing
 
     val isRetryableWaitError: Boolean
         get() {
             if (isUnsupported) return false
             statusCode?.let { return it == 408 || it == 429 || it >= 500 }
-            val lowercased = message.lowercase()
-            return !lowercased.startsWith("run failed:") &&
-                !lowercased.contains("no longer in the recent transcript") &&
-                !lowercased.contains("does not match the current opencode")
+            return waitFailure == null
         }
 
     /**
@@ -78,7 +90,7 @@ data class OpenCodeClientError(
             statusCode?.let { parts += "HTTP $it" }
             transport?.let { parts += "transport ${it.rawValue}" }
             if (isUnsupported) parts += "unsupported"
-            if (parts.isEmpty()) parts += if (message == UNREACHABLE_MESSAGE) "unclassified connection error" else "client error"
+            if (parts.isEmpty()) parts += if (kind == Kind.UnclassifiedConnection) "unclassified connection error" else "client error"
             retryAfter?.let { parts += "Retry-After ${formatUpToOneFraction(it)} s" }
             if (attempts > 1) parts += "after $attempts attempts"
             return parts.joinToString(", ")
@@ -117,6 +129,32 @@ data class OpenCodeClientError(
 
         /** A request that got no answer from the server. */
         fun unreachable(transport: TransportFailure) = OpenCodeClientError(UNREACHABLE_MESSAGE, transport = transport)
+
+        /** A request failed with no transport detail (cancellation, local failures): logged as unclassified. */
+        fun unreachable() = OpenCodeClientError(UNREACHABLE_MESSAGE, kind = Kind.UnclassifiedConnection)
+
+        // The three wait-failure texts below are the app's copy for states produced by the response
+        // parser (`LiveTransport.decoded`), a missing prompt in `/message` (`LiveTranscript`), and an
+        // assistant message carrying `ErrorPayload` from the server. They live here only so wording
+        // and stable classification stay together; classification never compares the text.
+        /** The response shape didn't match the OpenCode V2 contract. */
+        fun contractMismatch(name: String = "server response") = OpenCodeClientError(
+            "The $name does not match the current OpenCode V2 contract.",
+            kind = Kind.ResponseContract,
+            waitFailure = WaitFailure.ContractMismatch,
+        )
+
+        /** The prompt a reply was being read for is no longer in the recent transcript page. */
+        fun transcriptMissing() = OpenCodeClientError(
+            "The voice request is no longer in the recent transcript.",
+            waitFailure = WaitFailure.TranscriptMissing,
+        )
+
+        /** An assistant message's `ErrorPayload` (`type` and human prefix), rendered for the user. */
+        fun runFailed(detail: String) = OpenCodeClientError(
+            "Run failed: $detail",
+            waitFailure = WaitFailure.RunFailed,
+        )
 
         val uploadsUnsupported: OpenCodeClientError get() = OpenCodeClientError(
             localized(R.string.server_error_uploads_unsupported),

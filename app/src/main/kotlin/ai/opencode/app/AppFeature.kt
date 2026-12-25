@@ -1004,7 +1004,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val attempt = state.connectionAttempt
         if (attempt?.id != action.attemptID || state.connection != State.Connection.Pairing) return Reduced(state)
         val server = action.result.getOrElse { error ->
-            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError.unreachable()
             return Reduced(
                 state.copy(
                     connectionAttempt = null,
@@ -1025,7 +1025,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val attempt = state.connectionAttempt
         if (attempt?.id != action.attemptID || state.connection != State.Connection.Connecting) return Reduced(state)
         val server = action.result.getOrElse { error ->
-            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError.unreachable()
             if (attempt.switchesBack) return switchBack(state, after = clientError)
             // A form's attempt fails in the form, over the Home it kept.
             return Reduced(
@@ -1087,7 +1087,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (state.connectionAttempt?.id != action.attemptID || loading == null) return Reduced(state)
         val server = loading.server
         val snapshot = action.result.getOrElse { error ->
-            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError.unreachable()
             if (state.connectionAttempt?.switchesBack == true) return switchBack(state, after = clientError)
             val message = clientError.message
             val failedState = state.copy(

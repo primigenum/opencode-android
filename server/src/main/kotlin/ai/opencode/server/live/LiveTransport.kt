@@ -95,7 +95,7 @@ internal inline fun <reified T> encodedBody(value: T, name: String = "request"):
 /** Decodes with a JSON-element walker; any shape mismatch is the V2-contract error. */
 internal fun <T> decoded(data: ByteArray, name: String = "server response", decode: (JsonElement) -> T): T =
     try { decode(WireJson.parseToJsonElement(data.decodeToString())) } catch (_: Exception) {
-        throw OpenCodeClientError("The $name does not match the current OpenCode V2 contract.")
+        throw OpenCodeClientError.contractMismatch(name)
     }
 
 internal fun <T> decoded(data: ByteArray, serializer: KSerializer<T>, name: String = "server response"): T =
@@ -172,12 +172,13 @@ internal suspend fun statusError(
     },
     statusCode = status,
     retryAfter = OpenCodeClientError.retryAfter(retryAfterHeader),
+    locationMissing = locationMissing,
 )
 
 /** A transport exception as the client error retries classify. */
 internal fun transportError(error: Throwable, transport: TransportFailure?): OpenCodeClientError {
     // Cancellation (and failures sending again can't fix) carry no transport, so no loop retries them.
-    val failure = transport?.let(OpenCodeClientError::unreachable) ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+    val failure = transport?.let(OpenCodeClientError::unreachable) ?: OpenCodeClientError.unreachable()
     return failure.copy(urlErrorCode = UrlErrorCode.fromThrowable(error), transportException = error::class.java.simpleName)
 }
 

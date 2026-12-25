@@ -76,8 +76,11 @@ class WireRequestTests {
                 OpenCodeClient.liveValue.sendPrompt(fixture.server, "ses_1", "hello", emptyList(), emptyList(), "msg_1", OpenCodeDelivery.Steer)
             }
             assertTrue(error.isLocationMissing)
+            assertTrue(error.locationMissing)
+            assertEquals(OpenCodeClientError.Kind.Http, error.kind)
             assertEquals(404, error.statusCode)
             assertEquals(OpenCodeClientError.FOLDER_GONE_MESSAGE, error.message)
+            assertEquals("HTTP 404", error.logSummary)
         }
         // A bare 404 (a missing route or message) isn't a missing folder.
         assertFalse(OpenCodeClientError.isLocationMissing(status = 404, body = ByteArray(0)))

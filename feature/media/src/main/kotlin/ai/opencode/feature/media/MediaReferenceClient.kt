@@ -246,7 +246,7 @@ class MediaReferenceLoader(
         } catch (error: CancellationException) {
             throw error
         } catch (thrown: Exception) {
-            val error = thrown as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+            val error = thrown as? OpenCodeClientError ?: OpenCodeClientError.unreachable()
             if (error.statusCode == 404) {
                 markUnavailable(server.persistenceID, hash)
                 AppLog.network.notice { "Media ref $prefix: HTTP 404 (0 bytes, cache miss)" }

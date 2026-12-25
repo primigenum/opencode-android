@@ -110,7 +110,7 @@ private fun pairingFailure(failures: List<OpenCodeClientError>): OpenCodeClientE
             statusCode = 404, connectionFailures = details,
         )
     }
-    val failure = failures.lastOrNull() ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+    val failure = failures.lastOrNull() ?: OpenCodeClientError.unreachable()
     return failure.copy(connectionFailures = details)
 }
 

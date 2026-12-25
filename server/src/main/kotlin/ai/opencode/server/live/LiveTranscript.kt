@@ -199,13 +199,13 @@ internal class ParsedMessageCache {
     }
 }
 
-private fun runErrorText(error: ErrorPayload): String {
+private fun runErrorMessage(error: ErrorPayload): String {
     // Provider errors embed raw JSON; keep only the human-readable prefix.
     val raw = error.message ?: ""
     // The first non-empty one.
     val human = raw.split("{").firstOrNull { it.isNotEmpty() }?.trim(' ', ':') ?: raw
     val kind = error.type ?: "error"
-    return if (human.isEmpty()) "Run failed: $kind" else "Run failed: $kind — $human"
+    return if (human.isEmpty()) kind else "$kind — $human"
 }
 
 private fun runError(error: ErrorPayload, time: MessageTimePayload?, beforeReply: Boolean = false) =
@@ -476,7 +476,7 @@ private fun decodeReplyMessage(element: JsonElement): ReplyMessage {
 fun assistantReply(data: ByteArray, afterMessageID: String, acrossSteers: Boolean = false): String? {
     val messages = decoded(data, "transcript") { it.obj().req("data") { d -> d.list(::decodeReplyMessage) } }.asReversed()
     val anchor = messages.indexOfFirst { it.id == afterMessageID }
-    if (anchor < 0) throw OpenCodeClientError("The voice request is no longer in the recent transcript.")
+    if (anchor < 0) throw OpenCodeClientError.transcriptMissing()
     var reply: String? = null
     for (message in messages.drop(anchor + 1)) {
         val parts = (message.parts ?: emptyList()).filter { it.first == "text" }.mapNotNull { it.second }.joinToString("\n")
@@ -489,7 +489,7 @@ fun assistantReply(data: ByteArray, afterMessageID: String, acrossSteers: Boolea
             continue
         }
         if (message.type != "assistant") continue
-        message.error?.let { throw OpenCodeClientError(runErrorText(it)) }
+        message.error?.let { throw OpenCodeClientError.runFailed(runErrorMessage(it)) }
         if (text.isNotEmpty()) reply = text
     }
     return reply
