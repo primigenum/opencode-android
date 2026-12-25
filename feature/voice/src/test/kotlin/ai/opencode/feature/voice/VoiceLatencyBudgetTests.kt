@@ -58,8 +58,8 @@ import kotlin.time.TimeSource
  * latency budget: optional steps are bounded, required ones share the request policy's window once,
  * and a reply wait's loop is its only retry layer.
  *
- * As, the bounded optional steps run on real time (short slices); the retry windows run on a
- * scripted clock.
+ * Bounded optional steps wait in real time (short slices) so the work can finish first; retry
+ * waits settle on the scripted clock, recording every wait they complete.
  */
 class VoiceLatencyBudgetTests {
     private val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")

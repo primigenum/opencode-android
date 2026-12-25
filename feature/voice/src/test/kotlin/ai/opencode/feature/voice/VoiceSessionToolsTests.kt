@@ -1,5 +1,8 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.TestClock
+import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -11,6 +14,7 @@ import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -37,6 +41,11 @@ private fun JsonElement?.string(): String? = (this as? JsonPrimitive)?.takeIf { 
 private fun JsonElement?.strings(): List<String>? = (this as? JsonArray)?.map { it.jsonPrimitive.content }
 private fun JsonObject.keyNames(): List<String> = keys.sorted()
 private val distantPast: Instant = Instant.parse("0001-01-01T00:00:00Z")
+
+/** Runs a tool test with a clock whose sleeps never fire, so optional deadlines don't cut its work short. */
+private fun toolTest(block: suspend CoroutineScope.() -> Unit): Unit = runBlocking {
+    withDependenciesSuspending({ this[Clock] = TestClock() }) { block() }
+}
 
 /**
  * The delegator's session discovery tools (`list_sessions` with the drawer's unread, waiting and
@@ -166,7 +175,7 @@ class VoiceSessionToolsTests {
 
     // MARK: list_sessions
 
-    @Test fun listSessionsMapsUnreadNeedsInputRunningAndPins() = runBlocking {
+    @Test fun listSessionsMapsUnreadNeedsInputRunningAndPins() = toolTest {
         val reads = Reads()
         val rows = rows(workspace(client(reads), board = board(), viewing = docs), "list_sessions")
         assertEquals(listOf(earpiece.id, upload.id, docs.id, math.id), rows.map { it["id"].string() })
@@ -198,7 +207,7 @@ class VoiceSessionToolsTests {
         assertTrue(reads["getSession"] == 0 && reads["transcript"] == 0 && reads["isSessionActive"] == 0)
     }
 
-    @Test fun listSessionsFilters() = runBlocking {
+    @Test fun listSessionsFilters() = toolTest {
         val reads = Reads()
         val tools = workspace(client(reads), board = board(directories = emptySet()))
         val pinned = rows(tools, "list_sessions", """{"filter":"pinned"}""")
@@ -220,7 +229,7 @@ class VoiceSessionToolsTests {
         assertEquals(0, reads.locationScoped)
     }
 
-    @Test fun aFailedRequestSnapshotIsUnknownNotNone() = runBlocking {
+    @Test fun aFailedRequestSnapshotIsUnknownNotNone() = toolTest {
         val reads = Reads()
         val rows = rows(workspace(client(reads), board = board(attentionKnown = false)), "list_sessions")
         // Home still shows the waiting session it already knew about.
@@ -232,7 +241,7 @@ class VoiceSessionToolsTests {
         assertEquals(0, reads.locationScoped)
     }
 
-    @Test fun withoutTheDrawerStatusIsUnknownRatherThanGuessed() = runBlocking {
+    @Test fun withoutTheDrawerStatusIsUnknownRatherThanGuessed() = toolTest {
         val reads = Reads()
         val disconnected = rows(workspace(client(reads), board = board(isLive = false)), "list_sessions")
         assertEquals("unknown", row(disconnected, upload.id)["needs_input"].string())
@@ -257,7 +266,7 @@ class VoiceSessionToolsTests {
         assertEquals(0, reads.locationScoped)
     }
 
-    @Test fun pinsMadeDuringTheRequestShowBeforeTheDrawerCatchesUp() = runBlocking {
+    @Test fun pinsMadeDuringTheRequestShowBeforeTheDrawerCatchesUp() = toolTest {
         val reads = Reads()
         val docs = docs
         val pinning = client(reads).copy(getSession = { _, _ -> docs })
@@ -296,7 +305,7 @@ class VoiceSessionToolsTests {
         assertTrue(search("upload retries").score(upload)!! > search("upload").score(upload)!!)
     }
 
-    @Test fun searchSessionsMergesServerAndDrawerMatchesWithStatus() = runBlocking {
+    @Test fun searchSessionsMergesServerAndDrawerMatchesWithStatus() = toolTest {
         val reads = Reads()
         val older = OpenCodeSession(id = "ses_old", serverTitle = "Earpiece audio route (old)", projectID = "ios", directory = "/Users/kit/opencode-ios", updatedAt = Instant.ofEpochSecond(1))
         val tools = workspace(client(reads) { query -> if (query == "earpiece") listOf(older) else emptyList() }, board = board())
@@ -321,7 +330,7 @@ class VoiceSessionToolsTests {
         assertEquals(0, reads.locationScoped)
     }
 
-    @Test fun searchFallsBackToRecentSessionsWhenTheServerFails() = runBlocking {
+    @Test fun searchFallsBackToRecentSessionsWhenTheServerFails() = toolTest {
         val reads = Reads()
         val tools = workspace(client(reads) { throw OpenCodeClientError("offline") }, board = null)
         val rows = rows(tools, "search_sessions", """{"query":"math"}""")
@@ -390,7 +399,7 @@ class VoiceSessionToolsTests {
         return runCatching { Json.parseToJsonElement(output) as JsonObject }.getOrNull() ?: throw AssertionError(output)
     }
 
-    @Test fun listServersNamesEachSavedServerOnceWithoutItsAddressOrCredentials() = runBlocking {
+    @Test fun listServersNamesEachSavedServerOnceWithoutItsAddressOrCredentials() = toolTest {
         val workspace = multiServerWorkspace(multiServerClient(Locked(emptyList())))
         val output = workspace.run(VoiceDelegator.ToolCall(callID = "c", name = "list_servers", arguments = "{}"))
         val listed = Json.parseToJsonElement(output).jsonArray.map { it.jsonObject }
@@ -400,7 +409,7 @@ class VoiceSessionToolsTests {
         assertTrue(!output.contains("tailnet") && !output.contains("studio-secret") && !output.contains("localhost"))
     }
 
-    @Test fun anotherServersSessionsAreListedWithItsOwnCredentialsAndNamed() = runBlocking {
+    @Test fun anotherServersSessionsAreListedWithItsOwnCredentialsAndNamed() = toolTest {
         val seen = Locked(listOf<String>())
         val workspace = multiServerWorkspace(multiServerClient(seen))
         val rows = rows(workspace, "list_sessions", """{"server_id":"Studio","filter":"pinned"}""")
@@ -413,7 +422,7 @@ class VoiceSessionToolsTests {
         assertEquals(listOf("homeSnapshot ${studio.url} studio-secret"), seen.value)
     }
 
-    @Test fun aSessionOnAnotherServerIsReadThereByItsServerID() = runBlocking {
+    @Test fun aSessionOnAnotherServerIsReadThereByItsServerID() = toolTest {
         val seen = Locked(listOf<String>())
         val workspace = multiServerWorkspace(multiServerClient(seen), viewing = docs)
         val id = VoiceDelegatorWorkspace.serverID(studio)
@@ -424,7 +433,7 @@ class VoiceSessionToolsTests {
         assertEquals(listOf("getSession ${studio.url} ses_render", "transcript ${studio.url}"), seen.value)
     }
 
-    @Test fun withoutAServerIDToolsStayOnThisCallsServer() = runBlocking {
+    @Test fun withoutAServerIDToolsStayOnThisCallsServer() = toolTest {
         val seen = Locked(listOf<String>())
         val workspace = multiServerWorkspace(multiServerClient(seen))
         val rows = rows(workspace, "list_sessions")
@@ -433,7 +442,7 @@ class VoiceSessionToolsTests {
         assertEquals(listOf("homeSnapshot ${server.url} "), seen.value)
     }
 
-    @Test fun actingOnAnotherServerIsRefusedBeforeAnyRequest() = runBlocking {
+    @Test fun actingOnAnotherServerIsRefusedBeforeAnyRequest() = toolTest {
         val seen = Locked(listOf<String>())
         val workspace = multiServerWorkspace(multiServerClient(seen), viewing = docs)
         val refused = obj(workspace, "send_message", """{"server_id":"Studio","session_id":"ses_render","text":"stop"}""")
@@ -441,7 +450,7 @@ class VoiceSessionToolsTests {
         assertTrue(seen.value.isEmpty())
     }
 
-    @Test fun anUnknownServerIsRefusedRatherThanGuessed() = runBlocking {
+    @Test fun anUnknownServerIsRefusedRatherThanGuessed() = toolTest {
         val seen = Locked(listOf<String>())
         val workspace = multiServerWorkspace(multiServerClient(seen))
         val refused = obj(workspace, "read_session", """{"server_id":"https://evil.example","session_id":"ses_render"}""")
@@ -560,7 +569,7 @@ class VoiceModelToolsTests {
         assertEquals(models.size, VoiceDelegatorWorkspace.matching(models, "  ").size)
     }
 
-    @Test fun listModelsMarksTheCurrentModelAndListsFavoritesFirst() = runBlocking {
+    @Test fun listModelsMarksTheCurrentModelAndListsFavoritesFirst() = toolTest {
         val calls = Calls()
         val listed = obj(workspace(calls, viewing = fable, favorites = setOf("anthropic/claude-opus-4-6")), "list_models")
         assertEquals("Fable refactor", listed["session"].string())
@@ -578,7 +587,7 @@ class VoiceModelToolsTests {
         assertEquals(1, found["matches"].int())
     }
 
-    @Test fun switchModelChangesTheViewedSessionAndKeepsItsVariant() = runBlocking {
+    @Test fun switchModelChangesTheViewedSessionAndKeepsItsVariant() = toolTest {
         val calls = Calls()
         val tools = workspace(calls, viewing = fable)
         val result = obj(tools, "switch_model", """{"model":"openai/gpt-5.5"}""")
@@ -598,7 +607,7 @@ class VoiceModelToolsTests {
      * The screen's waiting pick goes with the delegator's next prompt into
      * that session, as a typed send's would, and only once.
      */
-    @Test fun aPromptIntoTheViewedSessionAppliesTheScreensPick() = runBlocking {
+    @Test fun aPromptIntoTheViewedSessionAppliesTheScreensPick() = toolTest {
         val calls = Calls()
         val pick = OpenCodeModelRef(id = "gpt-5.5", providerID = "openai", variant = "xhigh")
         val tools = workspace(calls, viewing = fable, viewingModel = pick)
@@ -627,7 +636,7 @@ class VoiceModelToolsTests {
      * A queued message mustn't switch the run it waits behind, as a typed
      * queued send doesn't: the pick waits for a steer.
      */
-    @Test fun aQueuedPromptLeavesTheScreensPickWaiting() = runBlocking {
+    @Test fun aQueuedPromptLeavesTheScreensPickWaiting() = toolTest {
         val calls = Calls()
         val pick = OpenCodeModelRef(id = "gpt-5.5", providerID = "openai", variant = "xhigh")
         val tools = workspace(calls, viewing = fable, viewingModel = pick)
@@ -647,7 +656,7 @@ class VoiceModelToolsTests {
         assertEquals(listOf("ses_fable openai/gpt-5.5 xhigh"), steered.applied.value)
     }
 
-    @Test fun switchModelRefusesUnknownModelsAndVariants() = runBlocking {
+    @Test fun switchModelRefusesUnknownModelsAndVariants() = toolTest {
         val calls = Calls()
         val tools = workspace(calls, viewing = fable)
         val unknown = obj(tools, "switch_model", """{"model":"opus"}""")
@@ -660,7 +669,7 @@ class VoiceModelToolsTests {
         assertTrue(calls.screen.value.isEmpty())
     }
 
-    @Test fun onADraftTheModelWaitsForTheSessionItCreates() = runBlocking {
+    @Test fun onADraftTheModelWaitsForTheSessionItCreates() = toolTest {
         val calls = Calls()
         val tools = workspace(calls, viewing = null, draftModel = OpenCodeModelRef(id = "gpt-5.4", providerID = "openai", variant = "low"))
         val listed = obj(tools, "list_models", """{"query":"gpt"}""")
@@ -676,7 +685,7 @@ class VoiceModelToolsTests {
         assertEquals(listOf("ses_new openai/gpt-5.5 low"), calls.switched.value)
     }
 
-    @Test fun aSessionCreatedFromASessionStartsOnTheServersDefaultModel() = runBlocking {
+    @Test fun aSessionCreatedFromASessionStartsOnTheServersDefaultModel() = toolTest {
         // Not the newest session's model (Fable's GPT-5.4 High): the server's
         // default, at the level last picked for it.
         val calls = Calls()
@@ -699,7 +708,7 @@ class VoiceModelToolsTests {
         assertEquals(3, calls.switched.value.size)
     }
 
-    @Test fun aDraftWhoseModelHasntLoadedStartsOnTheServersDefault() = runBlocking {
+    @Test fun aDraftWhoseModelHasntLoadedStartsOnTheServersDefault() = toolTest {
         val calls = Calls()
         val opus = catalog.models[2]
         obj(workspace(calls, viewing = null, defaultModel = opus, levels = mapOf(opus.id to "max")), "create_session", """{"directory":"/Users/kit/opencode-ios"}""")

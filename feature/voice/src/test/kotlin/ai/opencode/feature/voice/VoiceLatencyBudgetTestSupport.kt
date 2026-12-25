@@ -5,6 +5,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.LockIsolated
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.append
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import okhttp3.Interceptor
@@ -26,16 +27,18 @@ import kotlin.time.Duration
  * `NetworkRetryTests`).
  */
 internal object VoiceLatencyBudgetTestSupport {
-    /** Sleeps return at once and are recorded; time moves by them and [advance]. */
+    /** Sleeps wait their duration, then record it and move time; cancelled sleeps change nothing. */
     class ScriptedClock : Clock {
         private var time = Duration.ZERO
         private val recorded = mutableListOf<Duration>()
         val sleeps: List<Duration> get() = synchronized(this) { recorded.toList() }
         override fun now(): Duration = synchronized(this) { time }
         override suspend fun sleep(duration: Duration) {
+            val wait = maxOf(Duration.ZERO, duration)
+            delay(wait)
             synchronized(this) {
-                recorded += maxOf(Duration.ZERO, duration)
-                time += maxOf(Duration.ZERO, duration)
+                recorded += wait
+                time += wait
             }
         }
 
