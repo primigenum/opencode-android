@@ -3,9 +3,7 @@ package ai.opencode.feature.voice
 import ai.opencode.core.dependencies.dependency
 import java.util.UUID
 
-/** After-reducer logging seam. VoiceFeature's later wave maps its AFTER-reduction
- * snapshot/actions to these entries, and clears callLogID when apply returns true.
- * These are private call-log contents, never system logs. */
+/** After-reducer logging seam. These are private call-log contents, never system logs. */
 class VoiceCallLogging(private val client: VoiceCallLogClient = dependency(VoiceCallLogClient)) {
     data class State(val callLogID: UUID?, val isOnDraft: Boolean, val sessionTitle: String,
         val engine: String, val voice: String, val isAtEar: Boolean, val isMuted: Boolean,

@@ -20,9 +20,8 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 /**
- * The call's sounds, ported from Wisp (`wisp-audio` cues). Re-render them from Wisp
- * with the iOS repo's `scripts/wisp-call-sounds/render.sh` and copy them here, rather than editing
- * them.
+ * The call's sounds, ported from Wisp (`wisp-audio` cues). The bundled audio assets are generated:
+ * do not edit them by hand (regeneration steps are in `docs/parity/voice.md`).
  */
 @Serializable
 @Suppress("EnumEntryName")

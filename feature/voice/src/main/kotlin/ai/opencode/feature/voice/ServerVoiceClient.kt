@@ -164,12 +164,7 @@ object ServerVoiceModels {
     }
 }
 
-/**
- * A short, stable name for a saved server that carries none of its addresses or credentials. Ported
- * here as a top-level function because [VoiceServerChoice] needs it before
- * `VoiceDelegatorWorkspace` exists (wave 3); the workspace should call this rather than redeclare
- * the hash.
- */
+/** A short, stable name for a saved server that carries none of its addresses or credentials. */
 fun voiceServerID(server: OpenCodeServer): String =
     "srv_" + MessageDigest.getInstance("SHA-256").digest(server.persistenceID.toByteArray())
         .take(4).joinToString("") { "%02x".format(it) }
@@ -194,7 +189,7 @@ sealed interface VoiceServerChoice {
      */
     data object Connected : VoiceServerChoice
 
-    /** None: calls use this iPhone's own OpenAI or xAI key. */
+    /** None: calls use this phone's own OpenAI or xAI key. */
     data object Phone : VoiceServerChoice
     data class Saved(val serverID: String) : VoiceServerChoice
 

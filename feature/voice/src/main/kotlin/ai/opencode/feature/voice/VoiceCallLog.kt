@@ -422,8 +422,7 @@ class VoiceCallLogRecorder(
         if (count > keep) for (old in savedLogs().drop(keep)) deleteSaved(old.id)
         true
     }
-    /** Disk I/O: callers must invoke off the main thread (the reducer uses an effect). */
-    /** Saved logs, including one whose save is still writing. */
+    /** Saved logs, including one whose save is still writing. Disk I/O: callers invoke off the main thread (the reducer uses an effect). */
     fun list(): List<VoiceCallLog> {
         if (directory == null) return emptyList()
         val pending = synchronized(lock) { saving.values.toList() }
