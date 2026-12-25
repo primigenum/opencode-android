@@ -3,6 +3,7 @@ package ai.opencode.feature.voice
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.store.Effect
@@ -387,7 +388,8 @@ internal fun runReplyWatch(effects: List<ReplyWatch.Effect>, state: State): Effe
                         voiceWork.activeSessionIDs(server)
                     } catch (error: CancellationException) {
                         throw error
-                    } catch (_: Exception) {
+                    } catch (error: Exception) {
+                        AppLog.voice.notice { "Active-session refresh failed (${error.javaClass.simpleName})" }
                         return@run
                     }
                     if (isCancelled()) return@run
@@ -409,7 +411,8 @@ internal fun runReplyWatch(effects: List<ReplyWatch.Effect>, state: State): Effe
                     voiceWork.backgroundWork(server, effect.sessionID, effect.promptID, effect.reply)
                 } catch (error: CancellationException) {
                     throw error
-                } catch (_: Exception) {
+                } catch (error: Exception) {
+                    AppLog.voice.notice { "Background-work lookup failed (${error.javaClass.simpleName})" }
                     return@run
                 }
                 if (found.isEmpty() || isCancelled()) return@run

@@ -317,7 +317,18 @@ class VoiceCallLogRecorder(
         val first = synchronized(lock) { (!recoveryRan).also { recoveryRan = true } }
         if (!first || directory == null) return emptyList()
         val claimed = CompletableDeferred<List<VoiceCallLog>>()
-        liveQueue.execute { claimed.complete(runCatching { claimInterrupted() }.getOrDefault(emptyList())) }
+        liveQueue.execute {
+            val logs = try {
+                claimInterrupted()
+            } catch (error: CancellationException) {
+                AppLog.voice.notice { "Call log recovery cancelled (${error.javaClass.simpleName})" }
+                emptyList()
+            } catch (error: Exception) {
+                AppLog.voice.error("Couldn’t recover in-progress call logs (${error.javaClass.simpleName})")
+                emptyList()
+            }
+            claimed.complete(logs)
+        }
         val recovered = claimed.await()
         if (recovered.isEmpty()) return emptyList()
         var uploaded = 0
@@ -335,8 +346,10 @@ class VoiceCallLogRecorder(
         val recovered = mutableListOf<VoiceCallLog>()
         var kept = 0
         for (file in candidates) {
-            val id = runCatching { UUID.fromString(file.nameWithoutExtension) }.getOrNull()
-            if (id == null) {
+            val id = try {
+                UUID.fromString(file.nameWithoutExtension)
+            } catch (error: Exception) {
+                AppLog.voice.notice { "Dropping in-progress call log ${file.nameWithoutExtension} (${error.javaClass.simpleName})" }
                 removeFile(file)
                 continue
             }
@@ -356,8 +369,20 @@ class VoiceCallLogRecorder(
                 }
                 continue
             }
-            val decoded = runCatching { VoiceCallLog.json.decodeFromString<VoiceCallLog>(data.decodeToString()) }.getOrNull()
-            if (decoded == null || decoded.id != id || (decoded.spans.isEmpty() && decoded.notes.isEmpty())) {
+            val decoded = try {
+                VoiceCallLog.json.decodeFromString<VoiceCallLog>(data.decodeToString())
+            } catch (error: Exception) {
+                AppLog.voice.notice { "Dropping in-progress call log ${file.nameWithoutExtension}: unreadable (${error.javaClass.simpleName})" }
+                null
+            }
+            if (decoded == null) {
+                removeFile(file)
+                continue
+            }
+            if (decoded.id != id || (decoded.spans.isEmpty() && decoded.notes.isEmpty())) {
+                AppLog.voice.notice {
+                    "Dropping in-progress call log ${file.nameWithoutExtension}: ${if (decoded.id != id) "id mismatch" else "empty"}"
+                }
                 removeFile(file)
                 continue
             }
@@ -406,8 +431,14 @@ class VoiceCallLogRecorder(
         return (pending.filter { log -> saved.none { it.id == log.id } } + saved).sortedByDescending { it.startedAt }
     }
     private fun savedLogs(): List<VoiceCallLog> = synchronized(diskLock) {
-        directory?.listFiles()?.filter { it.extension == "json" }?.mapNotNull { runCatching { VoiceCallLog.json.decodeFromString<VoiceCallLog>(it.readText()) }.getOrNull() }
-            ?.sortedByDescending { it.startedAt } ?: emptyList()
+        directory?.listFiles()?.filter { it.extension == "json" }?.mapNotNull { file ->
+            try {
+                VoiceCallLog.json.decodeFromString<VoiceCallLog>(file.readText())
+            } catch (error: Exception) {
+                AppLog.voice.notice { "Skipping saved call log ${file.nameWithoutExtension} (${error.javaClass.simpleName})" }
+                null
+            }
+        }?.sortedByDescending { it.startedAt } ?: emptyList()
     }
     /**
      * Runs on [liveQueue], after any save a hang-up queued: a log deleted just after its call
