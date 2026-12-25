@@ -504,7 +504,7 @@ internal data class FilePayload(
                 val placeholder = file.unavailablePlaceholder
                 if (placeholder != null) {
                     if (isImageMime(placeholder.mime)) return@mapIndexedNotNull null
-                    val cleanName = cleanFileName(placeholder.name).orEmpty()
+                    val cleanName = (placeholder.name ?: "").split("/").last()
                     return@mapIndexedNotNull OpenCodeTranscriptFile(
                         id = fileInlineAttachmentID(messageID, index),
                         name = cleanName.ifEmpty { localized(R.string.server_transcript_file_fallback) },

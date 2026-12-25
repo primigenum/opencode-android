@@ -20,7 +20,7 @@ object TransportSecurity {
         // Loopback, LAN, tailnet and local (mDNS) routes are all allowed over cleartext.
         if (address.route != ConnectionRoute.Internet) return true
         if (address.kind != HostAddress.Kind.Name) return false
-        val name = address.host.trimEnd('.')
+        val name = address.host
         // Unqualified names are local networking; public suffixes need an explicit exception.
         return !name.contains('.') || exceptionDomains.any { name == it || name.endsWith(".$it") }
     }

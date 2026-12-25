@@ -406,7 +406,7 @@ enum class ConnectionRoute(val rawValue: String) {
  * its spelling, so `fd.example.com` is a name) or a name.
  */
 data class HostAddress(
-    /** Lowercased, without IPv6 brackets or zone (`fe80::1%en0` → `fe80::1`). */
+    /** Lowercased, without IPv6 brackets or zone (`fe80::1%en0` → `fe80::1`); a name loses its trailing root dot. */
     val host: String,
     val kind: Kind,
     /** An IPv6 literal scoped to an interface (`%en0`). */
@@ -479,6 +479,12 @@ data class HostAddress(
                 } else {
                     Kind.Name
                 }
+            }
+            if (kind == Kind.Name) {
+                // DNS names may be written as FQDNs: classify them as their canonical form.
+                val name = host.trimEnd('.')
+                if (name.isEmpty()) return null
+                return HostAddress(name, kind, zoned)
             }
             return HostAddress(host, kind, zoned)
         }

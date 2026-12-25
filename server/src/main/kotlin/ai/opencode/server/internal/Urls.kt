@@ -1,6 +1,7 @@
 package ai.opencode.server.internal
 
 import java.net.URI
+import java.net.URLDecoder
 
 /**
  * The parts of a URL string as Foundation's `URLComponents(string:)` reads them,
@@ -104,8 +105,9 @@ internal fun parseQueryItems(rawQuery: String?): List<Pair<String, String?>>? {
     }
 }
 
-/** Tolerant callers keep the input when it isn't valid percent-encoding. */
-internal fun percentDecode(text: String): String = percentDecodeOrNull(text) ?: text
+/** Tolerant percent-decoding: malformed `%` escapes keep the input and invalid UTF-8 becomes U+FFFD; `+` stays `+`. */
+internal fun percentDecode(text: String): String =
+    try { URLDecoder.decode(text.replace("+", "%2B"), "UTF-8") } catch (_: Exception) { text }
 
 /**
  * Foundation's `removingPercentEncoding`: `+` stays `+`; null when a `%` escape is malformed or

@@ -760,7 +760,7 @@ class WireRequestTests {
             "http://nas.home.arpa:9", "http://build.internal:9",
             // NSAllowsLocalNetworking itself: RFC 1918, loopback, unqualified and .local names.
             "http://10.0.2.2:4096", "http://192.168.1.20:4096", "http://172.31.7.134:4096", "http://127.0.0.1:4096",
-            "http://my-mac:4096", "http://my-mac.local:4096",
+            "http://my-mac:4096", "http://my-mac.local:4096", "http://my-mac.local.:4096",
         )
         val blocked = listOf(
             "http://100.63.255.254:9", "http://100.128.0.1:9", "http://8.8.8.8:9",
@@ -783,6 +783,8 @@ class WireRequestTests {
         }
         for (address in allowed) assertTrue("should allow $address", !refused(address))
         for (address in blocked) assertTrue("should block $address", refused(address))
+        assertTrue("FQDN local names are local", TransportSecurity.allowsInsecureHTTP("my-mac.local."))
+        assertFalse("public suffix isn't local", TransportSecurity.allowsInsecureHTTP("opencode-ats-probe.example.com"))
         assertTrue("HTTPS is never refused", !refused("https://8.8.8.8:9"))
     }
 
