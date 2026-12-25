@@ -30,8 +30,11 @@ import ai.opencode.server.model.OpenCodeTranscriptFile
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
 import ai.opencode.server.model.TranscriptNoticeKind
+import ai.opencode.server.model.TranscriptPartID
 import ai.opencode.server.model.bounded
+import ai.opencode.server.model.cleanFileName
 import ai.opencode.server.model.instantFromMillis
+import ai.opencode.server.model.isImageMime
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.model.trimmedWhitespace
 import kotlinx.coroutines.Dispatchers
@@ -272,19 +275,19 @@ private fun transcriptItems(message: MessagePayload, createdAt: Instant?): List<
         val parts = (message.content ?: emptyList()).mapNotNull<ContentPartPayload, OpenCodeTranscriptItem> { part ->
             when (part.type) {
                 "text" -> {
-                    val partID = "${message.id}-text-$textOrdinal"
+                    val partID = TranscriptPartID.text(message.id, textOrdinal)
                     textOrdinal += 1
                     val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
                     OpenCodeTranscriptItem.AssistantMarkdown(partID, text, messageID = message.id, createdAt = createdAt)
                 }
                 "reasoning" -> {
-                    val partID = "${message.id}-reasoning-$reasoningOrdinal"
+                    val partID = TranscriptPartID.reasoning(message.id, reasoningOrdinal)
                     reasoningOrdinal += 1
                     val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
                     OpenCodeTranscriptItem.Reasoning(partID, text, messageID = message.id, createdAt = createdAt)
                 }
                 "tool" -> {
-                    val partID = "${message.id}-tool-${part.id ?: "unknown"}"
+                    val partID = TranscriptPartID.tool(message.id, part.id ?: "unknown")
                     val state = part.state
                     OpenCodeTranscriptItem.Tool(
                         partID,
@@ -400,7 +403,7 @@ private fun toolImages(content: List<ToolContentPayload>?, idPrefix: String): Li
         if (images.size >= maxImages) continue
         if (part.type == "text") {
             val placeholder = part.text?.let { OpenCodeMediaReference.unavailablePlaceholder(it) }
-            if (placeholder != null && placeholder.mime.lowercase().startsWith("image/")) {
+            if (placeholder != null && isImageMime(placeholder.mime)) {
                 images += OpenCodeImageAttachment(
                     id = "$idPrefix-image-$index",
                     name = placeholder.name,
@@ -412,14 +415,14 @@ private fun toolImages(content: List<ToolContentPayload>?, idPrefix: String): Li
         }
         if (part.type != "file") continue
         val mime = part.mime ?: continue
-        if (!mime.lowercase().startsWith("image/")) continue
+        if (!isImageMime(mime)) continue
         val uri = part.uri ?: continue
         val hash = OpenCodeMediaReference.hash(uri)
         if (hash != null) {
             images += OpenCodeImageAttachment(
                 id = "$idPrefix-image-$index",
                 mediaHash = hash,
-                name = (part.name ?: "").split("/").lastOrNull { it.isNotEmpty() },
+                name = cleanFileName(part.name),
                 mime = mime,
                 byteCount = part.bytes,
                 pixelWidth = part.width,

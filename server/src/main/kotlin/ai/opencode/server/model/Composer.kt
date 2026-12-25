@@ -213,7 +213,7 @@ data class OpenCodeTranscriptFile(
         get() {
             val hash = mediaHash?.takeIf(OpenCodeMediaReference::isValidHash) ?: return null
             val normalizedMime = mime.lowercase()
-            if (isUnavailable || PastedText.isText(mime) || normalizedMime.startsWith("image/")) return null
+            if (isUnavailable || PastedText.isText(mime) || isImageMime(mime)) return null
             return AgentFileReference(
                 path = OpenCodeMediaReference.uri(hash),
                 media = MediaFileOriginal(hash, AttachmentFileType.sanitizedName(name), normalizedMime, byteCount),

@@ -30,7 +30,11 @@ import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeTranscriptFile
 import ai.opencode.server.model.PastedText
 import ai.opencode.server.model.ProjectMark
+import ai.opencode.server.model.cleanFileName
+import ai.opencode.server.model.fileInlineAttachmentID
+import ai.opencode.server.model.imageAttachmentID
 import ai.opencode.server.model.instantFromMillis
+import ai.opencode.server.model.isImageMime
 import ai.opencode.server.model.trimmedWhitespace
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -425,7 +429,7 @@ internal data class FilePayload(
     /** Server placeholder emitted when a referenced media blob was missing or released. */
     val unavailablePlaceholder: OpenCodeMediaReference.UnavailablePlaceholder?
         get() {
-            if (mediaHash != null || mime?.lowercase()?.startsWith("image/") == true) return null
+            if (mediaHash != null || isImageMime(mime)) return null
             val encoded = data ?: return null
             if (encoded.toByteArray(Charsets.UTF_8).size > MAX_PLACEHOLDER_DATA_LENGTH) return null
             val decoded = decodeBase64(encoded)?.let(::strictUtf8) ?: encoded
@@ -452,28 +456,25 @@ internal data class FilePayload(
          */
         const val MAX_PLACEHOLDER_DATA_LENGTH = 4096
 
-        /** The last non-empty `/` component. */
-        private fun cleanName(name: String?): String? = (name ?: "").split("/").lastOrNull { it.isNotEmpty() }
-
         /** Attached images: inline base64, `media:<hash>`, or the unavailable placeholder. Indices count every file. */
         fun attachedImages(files: List<FilePayload>, messageID: String): List<OpenCodeImageAttachment> =
             files.mapIndexedNotNull { index, file ->
-                val cleanName = cleanName(file.name)
+                val cleanName = cleanFileName(file.name)
                 val placeholder = file.unavailablePlaceholder
-                if (placeholder != null && placeholder.mime.lowercase().startsWith("image/")) {
+                if (placeholder != null && isImageMime(placeholder.mime)) {
                     return@mapIndexedNotNull OpenCodeImageAttachment(
-                        id = "$messageID-img-$index",
-                        name = cleanName(placeholder.name) ?: cleanName,
+                        id = imageAttachmentID(messageID, index),
+                        name = cleanFileName(placeholder.name) ?: cleanName,
                         mime = placeholder.mime,
                         isUnavailable = true,
                     )
                 }
                 val mime = file.mime ?: return@mapIndexedNotNull null
-                if (!mime.lowercase().startsWith("image/")) return@mapIndexedNotNull null
+                if (!isImageMime(mime)) return@mapIndexedNotNull null
                 val hash = file.mediaHash
                 if (hash != null) {
                     return@mapIndexedNotNull OpenCodeImageAttachment(
-                        id = "$messageID-img-$index",
+                        id = imageAttachmentID(messageID, index),
                         mediaHash = hash,
                         name = cleanName,
                         mime = mime,
@@ -484,7 +485,7 @@ internal data class FilePayload(
                 }
                 val data = file.data?.let(::decodeBase64) ?: return@mapIndexedNotNull null
                 OpenCodeImageAttachment(
-                    id = "$messageID-img-$index",
+                    id = imageAttachmentID(messageID, index),
                     data = data,
                     name = cleanName,
                     byteCount = file.bytes,
@@ -502,21 +503,21 @@ internal data class FilePayload(
             files.mapIndexedNotNull { index, file ->
                 val placeholder = file.unavailablePlaceholder
                 if (placeholder != null) {
-                    if (placeholder.mime.lowercase().startsWith("image/")) return@mapIndexedNotNull null
-                    val cleanName = (placeholder.name ?: "").split("/").last()
+                    if (isImageMime(placeholder.mime)) return@mapIndexedNotNull null
+                    val cleanName = cleanFileName(placeholder.name).orEmpty()
                     return@mapIndexedNotNull OpenCodeTranscriptFile(
-                        id = "$messageID-file-inline-$index",
+                        id = fileInlineAttachmentID(messageID, index),
                         name = cleanName.ifEmpty { localized(R.string.server_transcript_file_fallback) },
                         mime = placeholder.mime,
                         isUnavailable = true,
                     )
                 }
                 val mime = file.mime ?: return@mapIndexedNotNull null
-                if (mime.lowercase().startsWith("image/") || !file.isAttached) return@mapIndexedNotNull null
-                val name = (file.name ?: "").split("/").lastOrNull { it.isNotEmpty() } ?: ""
+                if (isImageMime(mime) || !file.isAttached) return@mapIndexedNotNull null
+                val name = cleanFileName(file.name).orEmpty()
                 val text = file.data?.let(::decodeBase64)?.let { PastedText.text(mime, it) }
                 OpenCodeTranscriptFile(
-                    id = "$messageID-file-inline-$index",
+                    id = fileInlineAttachmentID(messageID, index),
                     name = name.ifEmpty { if (text == null) localized(R.string.server_transcript_file_fallback) else PastedText.NAME },
                     mime = mime,
                     text = text,
@@ -627,7 +628,7 @@ internal data class ToolContentPayload(
                 "text" -> ToolContentPayload(type, text = c.opt("text") { it.str() })
                 "file" -> {
                     val mime = c.opt("mime") { it.str() }
-                    if (mime != null && (mime.startsWith("image/", ignoreCase = true) || mime.startsWith("video/", ignoreCase = true))) {
+                    if (mime != null && (isImageMime(mime) || mime.startsWith("video/", ignoreCase = true))) {
                         ToolContentPayload(
                             type,
                             mime = mime,

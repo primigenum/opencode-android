@@ -3,6 +3,7 @@ package ai.opencode.server
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.log.AppLog
+import ai.opencode.server.model.TranscriptPartID
 import ai.opencode.server.model.utf8Length
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -98,17 +99,17 @@ class EventBatcher(
         for (event in events) {
             val prepared = when (event) {
                 is OpenCodeLiveContentEvent.TextStarted -> {
-                    val id = "${event.messageID}-text-${event.ordinal}"
+                    val id = TranscriptPartID.text(event.messageID, event.ordinal)
                     if (id !in discarded) liveText.getOrPut(id) { PartText(sessionID, fromStart = true) }
                     event
                 }
                 is OpenCodeLiveContentEvent.ReasoningStarted -> {
-                    val id = "${event.messageID}-reasoning-${event.ordinal}"
+                    val id = TranscriptPartID.reasoning(event.messageID, event.ordinal)
                     if (id !in discarded) liveText.getOrPut(id) { PartText(sessionID, fromStart = true) }
                     event
                 }
                 is OpenCodeLiveContentEvent.TextDelta -> {
-                    val id = "${event.messageID}-text-${event.ordinal}"
+                    val id = TranscriptPartID.text(event.messageID, event.ordinal)
                     val part = accumulate(id, event.delta, sessionID, focused, shed) ?: continue
                     if (!part.fromStart && !focused) event else {
                         val text = part.text.toString()
@@ -117,7 +118,7 @@ class EventBatcher(
                     }
                 }
                 is OpenCodeLiveContentEvent.TextEnded -> {
-                    val id = "${event.messageID}-text-${event.ordinal}"
+                    val id = TranscriptPartID.text(event.messageID, event.ordinal)
                     liveText.remove(id)
                     discarded.remove(id)
                     if (focused) hooks.prepareMarkdown(id, event.text, false)
@@ -128,13 +129,13 @@ class EventBatcher(
                     if (delta == null) {
                         if (shed) continue else event
                     } else {
-                        val id = "${event.messageID}-reasoning-${event.ordinal}"
+                        val id = TranscriptPartID.reasoning(event.messageID, event.ordinal)
                         val part = accumulate(id, delta, sessionID, focused, shed) ?: continue
                         if (part.fromStart) event.copy(accumulatedText = part.text.toString()) else event
                     }
                 }
                 is OpenCodeLiveContentEvent.ReasoningEnded -> {
-                    val id = "${event.messageID}-reasoning-${event.ordinal}"
+                    val id = TranscriptPartID.reasoning(event.messageID, event.ordinal)
                     liveText.remove(id)
                     discarded.remove(id)
                     event
