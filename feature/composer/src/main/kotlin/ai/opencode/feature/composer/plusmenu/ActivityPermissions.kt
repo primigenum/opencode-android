@@ -1,8 +1,6 @@
 package ai.opencode.feature.composer.plusmenu
 
 import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.Lifecycle
@@ -11,16 +9,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
-
-/** The activity hosting [this] context, unwrapping wrappers (theme, dialog). */
-internal fun Context.findActivity(): Activity? {
-    var current: Context? = this
-    while (current != null) {
-        if (current is Activity) return current
-        current = (current as? ContextWrapper)?.baseContext
-    }
-    return null
-}
 
 /**
  * Requests [permissions] from [activity] and returns once the system answered (on resume, or after

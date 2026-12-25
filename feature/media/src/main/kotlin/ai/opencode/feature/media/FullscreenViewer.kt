@@ -32,6 +32,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.OpenCodeTopBarDefaults
+import ai.opencode.core.ui.OverlayBackHandler
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.rememberAppAppearance
 import ai.opencode.feature.media.FullscreenViewerFeature.Action
@@ -724,7 +725,7 @@ fun FullscreenViewer(
     LaunchedEffect(file, image) {
         if (image != null && page.file != null) store.send(Action.FileImageLoaded(page.file, image))
     }
-    MediaBackHandler(enabled = !root && state.drawing == null) { store.send(Action.BackTapped) }
+    OverlayBackHandler(enabled = !root && state.drawing == null) { store.send(Action.BackTapped) }
 
     // The status bar and the image on screen, before the flight starts; again once a `media:<hash>`
     // page's image arrives.

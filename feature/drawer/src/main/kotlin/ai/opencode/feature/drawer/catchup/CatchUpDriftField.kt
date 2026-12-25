@@ -2,15 +2,14 @@ package ai.opencode.feature.drawer.catchup
 
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import android.graphics.RuntimeShader
-import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -20,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
@@ -87,21 +85,6 @@ fun CatchUpDriftFieldView(isFinished: Boolean, modifier: Modifier = Modifier) {
 
 private const val FRAME_SLACK_SECONDS = 0.002
 
-
-@Composable
-internal fun rememberTouchExplorationEnabled(): Boolean {
-    val context = LocalContext.current
-    val manager = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
-    var enabled by remember(manager) { mutableStateOf(manager?.isTouchExplorationEnabled == true) }
-    DisposableEffect(manager) {
-        if (manager == null) return@DisposableEffect onDispose {}
-        val listener = AccessibilityManager.TouchExplorationStateChangeListener { enabled = it }
-        enabled = manager.isTouchExplorationEnabled
-        manager.addTouchExplorationStateChangeListener(listener)
-        onDispose { manager.removeTouchExplorationStateChangeListener(listener) }
-    }
-    return enabled
-}
 /** Owns the shader and its uniforms. */
 internal class CatchUpDriftRenderer {
     private val shader = RuntimeShader(SHADER)

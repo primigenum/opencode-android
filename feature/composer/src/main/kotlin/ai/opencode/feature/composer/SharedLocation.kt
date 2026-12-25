@@ -16,6 +16,8 @@ import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.SystemBlue
+import ai.opencode.core.ui.SystemRed
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.openCodeTapTarget
@@ -547,9 +549,6 @@ fun SharedLocationCard(
         }
     }
 }
-
-private val SystemBlue = Color(0xFF0A84FF)
-private val SystemRed = Color(0xFFFF3B30)
 
 /** A still map of the spot, rendered once per place and size and cached, credited to OpenStreetMap's contributors. */
 @Composable

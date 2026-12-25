@@ -16,8 +16,8 @@ import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.findActivity
 import ai.opencode.core.ui.openCodeTapTarget
-import ai.opencode.feature.composer.plusmenu.findActivity
 import ai.opencode.feature.composer.plusmenu.requestPermissionsAndAwait
 import android.Manifest
 import android.app.admin.DevicePolicyManager

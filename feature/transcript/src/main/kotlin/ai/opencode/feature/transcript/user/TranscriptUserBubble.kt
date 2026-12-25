@@ -12,6 +12,7 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.findActivity
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
@@ -25,9 +26,6 @@ import ai.opencode.feature.transcript.markdown.ui.SessionMentions
 import ai.opencode.feature.transcript.markdown.ui.currentMarkdownStyle
 import ai.opencode.feature.transcript.markdown.ui.rememberLinkListener
 import ai.opencode.server.model.SessionLink
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import androidx.compose.runtime.CompositionLocalProvider
@@ -606,12 +604,6 @@ private fun SelectionBackHandler(onBack: () -> Unit) {
         activity.onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT + 1, callback)
         onDispose { activity.onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback) }
     }
-}
-
-internal tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }
 
 /**

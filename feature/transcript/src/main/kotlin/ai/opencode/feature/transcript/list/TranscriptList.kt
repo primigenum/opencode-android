@@ -50,10 +50,10 @@ import ai.opencode.feature.transcript.user.TranscriptAgentMessageReveal
 import ai.opencode.feature.transcript.user.TranscriptMessageRow
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.feature.transcript.user.UserMessageRun
-import ai.opencode.feature.transcript.user.findActivity
+import ai.opencode.core.ui.findActivity
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import ai.opencode.feature.transcript.user.userRunJoin
 import android.os.SystemClock
-import android.view.accessibility.AccessibilityManager
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import androidx.compose.animation.AnimatedVisibility
@@ -269,7 +269,7 @@ private fun TranscriptListContent(
 ) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
-    val touchExploration = rememberTouchExploration()
+    val touchExploration = rememberTouchExplorationEnabled()
     val configuration = rememberPresentedConfiguration(rawConfiguration, touchExploration)
     val currentSend by rememberUpdatedState(send)
     val currentConfiguration by rememberUpdatedState(configuration)
@@ -933,21 +933,6 @@ private class PresentedConfigurationState(initial: TranscriptConfiguration) {
     var presented by mutableStateOf(initial)
     var pending: TranscriptConfiguration? = null
     var lastTailApplyUptimeMs: Long = 0L
-}
-
-@Composable
-private fun rememberTouchExploration(): Boolean {
-    val context = LocalContext.current
-    val manager = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
-    var enabled by remember(manager) { mutableStateOf(manager?.isTouchExplorationEnabled == true) }
-    DisposableEffect(manager) {
-        if (manager == null) return@DisposableEffect onDispose {}
-        val listener = AccessibilityManager.TouchExplorationStateChangeListener { enabled = it }
-        enabled = manager.isTouchExplorationEnabled
-        manager.addTouchExplorationStateChangeListener(listener)
-        onDispose { manager.removeTouchExplorationStateChangeListener(listener) }
-    }
-    return enabled
 }
 
 /** Until the session supplies its Working line (activity orb + title), a quiet label. */

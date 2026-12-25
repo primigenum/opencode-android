@@ -12,6 +12,8 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.SystemBlue
+import ai.opencode.core.ui.SystemRed
 import androidx.compose.foundation.clickable
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.VisibilityThreshold
@@ -99,23 +101,23 @@ object SettingsText {
 }
 
 /** System tints for [SettingsIcon] tiles, light and dark. */
-enum class SettingsTint(private val light: Long, private val dark: Long) {
-    Red(0xFFFF3B30, 0xFFFF453A),
-    Orange(0xFFFF9500, 0xFFFF9F0A),
-    Yellow(0xFFFFCC00, 0xFFFFD60A),
-    Green(0xFF34C759, 0xFF30D158),
-    Mint(0xFF00C7BE, 0xFF63E6E2),
-    Teal(0xFF30B0C7, 0xFF40CBE0),
-    Cyan(0xFF32ADE6, 0xFF64D2FF),
-    Blue(0xFF007AFF, 0xFF0A84FF),
-    Indigo(0xFF5856D6, 0xFF5E5CE6),
-    Purple(0xFFAF52DE, 0xFFBF5AF2),
-    Pink(0xFFFF2D55, 0xFFFF375F),
-    Brown(0xFFA2845E, 0xFFAC8E68),
-    Gray(0xFF8E8E93, 0xFF8E8E93),
+enum class SettingsTint(private val light: Color, private val dark: Color) {
+    Red(SystemRed, Color(0xFFFF453A)),
+    Orange(Color(0xFFFF9500), Color(0xFFFF9F0A)),
+    Yellow(Color(0xFFFFCC00), Color(0xFFFFD60A)),
+    Green(Color(0xFF34C759), Color(0xFF30D158)),
+    Mint(Color(0xFF00C7BE), Color(0xFF63E6E2)),
+    Teal(Color(0xFF30B0C7), Color(0xFF40CBE0)),
+    Cyan(Color(0xFF32ADE6), Color(0xFF64D2FF)),
+    Blue(Color(0xFF007AFF), SystemBlue),
+    Indigo(Color(0xFF5856D6), Color(0xFF5E5CE6)),
+    Purple(Color(0xFFAF52DE), Color(0xFFBF5AF2)),
+    Pink(Color(0xFFFF2D55), Color(0xFFFF375F)),
+    Brown(Color(0xFFA2845E), Color(0xFFAC8E68)),
+    Gray(Color(0xFF8E8E93), Color(0xFF8E8E93)),
     ;
 
-    fun color(isDark: Boolean): Color = Color(if (isDark) dark else light)
+    fun color(isDark: Boolean): Color = if (isDark) dark else light
 
     @Composable
     fun color(): Color = color(OpenCodeTheme.colors.isDark)

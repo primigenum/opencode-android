@@ -5,7 +5,7 @@ import ai.opencode.core.motion.AmbientClock
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
-import ai.opencode.feature.drawer.catchup.rememberTouchExplorationEnabled
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import ai.opencode.feature.drawer.icons.ProjectAvatarPalette
 import ai.opencode.feature.drawer.icons.ProjectIcon
 import ai.opencode.feature.drawer.icons.ProjectIconClient

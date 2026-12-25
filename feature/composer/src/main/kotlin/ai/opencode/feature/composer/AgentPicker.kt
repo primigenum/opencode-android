@@ -10,14 +10,12 @@ import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.OverlayBackHandler
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.composer.modelpicker.OnePickerChipRoll
-import ai.opencode.feature.composer.plusmenu.findActivity
 import ai.opencode.server.model.AgentDisplayName
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import android.os.SystemClock
-import android.window.OnBackInvokedCallback
-import android.window.OnBackInvokedDispatcher
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,19 +33,16 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -128,7 +123,7 @@ fun AgentChip(
     val chooseAgentDescription = stringResource(R.string.composer_agent_choose_description)
     val secondary = OpenCodeTheme.colors.secondaryText
     val reduceMotion = rememberReduceMotion()
-    AgentMenuBackHandler(enabled = open) { open = false }
+    OverlayBackHandler(enabled = open) { open = false }
     // The chip moves its target down and its ink back up; the menu hangs from the ink.
     Box(modifier.offset(y = targetDrop)) {
         Row(
@@ -219,19 +214,6 @@ private fun AgentMenuRow(
         modifier = Modifier.semantics { selected = isOn },
         contentPadding = MenuDefaults.DropdownMenuItemContentPadding,
     )
-}
-
-// The menu's popup doesn't take focus, so back goes to the activity; overlay priority runs it before the keyboard's.
-@Composable
-private fun AgentMenuBackHandler(enabled: Boolean, onBack: () -> Unit) {
-    val activity = LocalContext.current.findActivity() ?: return
-    val currentOnBack by rememberUpdatedState(onBack)
-    DisposableEffect(activity, enabled) {
-        if (!enabled) return@DisposableEffect onDispose { }
-        val callback = OnBackInvokedCallback { currentOnBack() }
-        activity.onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback)
-        onDispose { activity.onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback) }
-    }
 }
 
 /**

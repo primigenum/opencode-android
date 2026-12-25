@@ -9,10 +9,9 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.OverlayBackHandler
+import ai.opencode.core.ui.findActivity
 import ai.opencode.core.ui.rememberAppAppearance
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.os.Build
 import android.window.BackEvent
@@ -1551,23 +1550,7 @@ private fun StatusBarEffect(controller: MediaViewerController) {
 }
 
 /**
- * Back dismisses the viewer. The platform's back dispatcher at overlay priority, so it wins over
- * the app's own handlers while the viewer is up.
- */
-@Composable
-internal fun MediaBackHandler(enabled: Boolean, onBack: () -> Unit) {
-    val activity = LocalContext.current.findActivity() ?: return
-    val currentOnBack by rememberUpdatedState(onBack)
-    DisposableEffect(activity, enabled) {
-        if (!enabled) return@DisposableEffect onDispose { }
-        val callback = OnBackInvokedCallback { currentOnBack() }
-        activity.onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback)
-        onDispose { activity.onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback) }
-    }
-}
-
-/**
- * [MediaBackHandler] that also hears the back gesture's progress (Android only), so the viewer
+ * [OverlayBackHandler] that also hears the back gesture's progress (Android only), so the viewer
  * previews its dismissal while the swipe is held. A button or TalkBack back calls only
  * [onInvoked].
  */
@@ -1609,10 +1592,4 @@ internal fun MediaPredictiveBackHandler(
         activity.onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback)
         onDispose { activity.onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback) }
     }
-}
-
-internal tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }

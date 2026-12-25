@@ -8,12 +8,11 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.scene.ActiveScene
+import ai.opencode.core.ui.findActivity
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.model.OpenCodePageContext
 import android.annotation.SuppressLint
 import android.content.Context
-import android.app.Activity
-import android.content.ContextWrapper
 import android.content.MutableContextWrapper
 import android.content.pm.ApplicationInfo
 import android.content.res.Resources
@@ -591,7 +590,7 @@ class BrowserWebViews private constructor() {
 
         /** A video going full screen: over the whole window. */
         override fun onShowCustomView(view: View, callback: CustomViewCallback) {
-            val activity = activityOf(entry.context.baseContext)
+            val activity = entry.context.baseContext.findActivity()
             if (activity == null || entry.fullscreen != null) {
                 callback.onCustomViewHidden()
                 return
@@ -619,17 +618,8 @@ class BrowserWebViews private constructor() {
         entry.fullscreen = null
         entry.fullscreenCallback = null
         (view.parent as? ViewGroup)?.removeView(view)
-        activityOf(entry.context.baseContext)?.window?.insetsController?.show(WindowInsets.Type.systemBars())
+        entry.context.baseContext.findActivity()?.window?.insetsController?.show(WindowInsets.Type.systemBars())
         callback?.onCustomViewHidden()
-    }
-
-    private fun activityOf(context: Context): Activity? {
-        var current: Context? = context
-        while (current != null) {
-            if (current is Activity) return current
-            current = (current as? ContextWrapper)?.baseContext
-        }
-        return null
     }
 
     /**

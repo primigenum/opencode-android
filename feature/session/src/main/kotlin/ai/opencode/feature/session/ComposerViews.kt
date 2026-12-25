@@ -13,6 +13,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.blockTouches
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.ComposerTextInputTunables
 import androidx.compose.animation.AnimatedContent
@@ -564,13 +565,6 @@ fun ComposerHidden(
         Modifier.alpha(alpha.value)
     }
     Box(modifier.then(folded)) { content() }
-}
-
-/** Swallows every touch aimed at this element. */
-internal fun Modifier.blockTouches(): Modifier = pointerInput(Unit) {
-    awaitPointerEventScope {
-        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-    }
 }
 
 // endregion

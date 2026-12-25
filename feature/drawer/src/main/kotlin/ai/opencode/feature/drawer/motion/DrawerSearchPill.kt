@@ -18,6 +18,7 @@ import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.blockTouches
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
@@ -62,8 +63,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
@@ -363,17 +362,6 @@ private fun Modifier.animatedWidth(widthDp: () -> Float): Modifier = layout { me
     layout(width, placeable.height) { placeable.place(0, 0) }
 }
 
-/** Swallows touches in the `Initial` pass while [block], so nothing beneath reacts. */
-private fun Modifier.blockingTouches(block: Boolean): Modifier = if (!block) {
-    this
-} else {
-    pointerInput(Unit) {
-        awaitPointerEventScope {
-            while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-        }
-    }
-}
-
 /**
  * The drawer's title fades out beneath the opening search (swap's exit, quicker than the capsule
  * grows) and back on its entrance, and stops taking touches and TalkBack focus.
@@ -386,7 +374,7 @@ fun Modifier.drawerSearchTitleFade(state: DrawerSearchState): Modifier = compose
         label = "drawer-search-title",
     )
     graphicsLayer { this.alpha = alpha }
-        .blockingTouches(searching)
+        .blockTouches(searching)
         .then(if (searching) Modifier.clearAndSetSemantics {} else Modifier)
 }
 
@@ -400,6 +388,6 @@ fun Modifier.drawerSearchFocusFade(state: DrawerSearchState, reducedMotion: Bool
         label = "drawer-search-focus",
     )
     graphicsLayer { this.alpha = alpha }
-        .blockingTouches(focused)
+        .blockTouches(focused)
         .then(if (focused) Modifier.clearAndSetSemantics {} else Modifier)
 }

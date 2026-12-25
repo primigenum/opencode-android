@@ -4,9 +4,7 @@ import ai.opencode.core.diagnostics.PerfTrace
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.ui.OpenCodeFonts
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
+import ai.opencode.core.ui.findActivity
 import android.os.Handler
 import android.os.Looper
 import android.view.FrameMetrics
@@ -139,12 +137,6 @@ private class PerfSampler(private val window: Window, private val recomposer: Re
         compositionHandles.values.forEach { it.dispose() }
         compositionHandles.clear()
     }
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }
 
 /**

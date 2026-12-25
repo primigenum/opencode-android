@@ -2,6 +2,7 @@ package ai.opencode.feature.session
 
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import ai.opencode.feature.session.agentactivity.GoalGlyphModel
 import ai.opencode.feature.session.agentactivity.GoalGlyphModels
 import ai.opencode.feature.session.agentactivity.GoalTargetGlyph

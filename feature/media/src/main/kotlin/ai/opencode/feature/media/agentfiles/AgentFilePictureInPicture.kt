@@ -1,13 +1,12 @@
 package ai.opencode.feature.media
 
 import ai.opencode.core.log.AppLog
-import android.app.Activity
+import ai.opencode.core.ui.findActivity
 import android.app.PendingIntent
 import android.app.PictureInPictureParams
 import android.app.RemoteAction
 import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.ContextWrapper
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
@@ -166,7 +165,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
 /** The player's Picture in Picture, or null where there's no activity (previews) or it's audio. */
 @Composable
 internal fun rememberAgentFilePictureInPicture(player: Player, isAudio: Boolean): AgentFilePictureInPicture? {
-    val activity = LocalContext.current.findComponentActivity() ?: return null
+    val activity = LocalContext.current.findActivity() as? ComponentActivity ?: return null
     if (isAudio) return null
     val pip = remember(activity, player) { AgentFilePictureInPicture(activity, player) }
     DisposableEffect(pip) {
@@ -174,11 +173,4 @@ internal fun rememberAgentFilePictureInPicture(player: Player, isAudio: Boolean)
         onDispose { pip.detach() }
     }
     return pip
-}
-
-private tailrec fun Context.findComponentActivity(): ComponentActivity? = when (this) {
-    is ComponentActivity -> this
-    is Activity -> null
-    is ContextWrapper -> baseContext.findComponentActivity()
-    else -> null
 }
