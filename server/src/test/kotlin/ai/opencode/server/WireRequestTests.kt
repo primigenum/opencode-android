@@ -24,6 +24,8 @@ import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeSkillMention
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import ai.opencode.server.testing.expectClientError
+import ai.opencode.server.testing.withFixture
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -54,19 +56,6 @@ class WireRequestTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private fun json(text: String): JsonElement = Json.parseToJsonElement(text)
-
-    private suspend fun <T> withFixture(fixture: WireFixture, block: suspend (WireFixture) -> T): T =
-        try { block(fixture) } finally { fixture.close() }
-
-    private suspend fun expectClientError(block: suspend () -> Unit): OpenCodeClientError {
-        try {
-            block()
-        } catch (error: OpenCodeClientError) {
-            return error
-        }
-        fail("Expected an OpenCodeClientError")
-        throw AssertionError()
-    }
 
     @Test
     fun aSendToAFolderThatIsGoneSaysSo() = runTest {

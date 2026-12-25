@@ -37,6 +37,8 @@ import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.withRetryPolicy
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import ai.opencode.server.testing.expectClientError
+import ai.opencode.server.testing.withFixture
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CancellationException
@@ -93,19 +95,6 @@ class OpenCodeClientDecodingTests {
         status: OpenCodeToolCall.Status = OpenCodeToolCall.Status.Completed,
         input: OpenCodeJSONValue = OpenCodeJSONValue.Null,
     ) = OpenCodeToolCall(callID = callID ?: name, name = name, status = status, input = input, output = emptyList(), metadata = emptyMap())
-
-    private suspend fun <T> withFixture(fixture: WireFixture, block: suspend (WireFixture) -> T): T =
-        try { block(fixture) } finally { fixture.close() }
-
-    private suspend fun expectClientError(block: suspend () -> Unit): OpenCodeClientError {
-        try {
-            block()
-        } catch (error: OpenCodeClientError) {
-            return error
-        }
-        fail("Expected an OpenCodeClientError")
-        throw AssertionError()
-    }
 
     @Test
     fun liveServerReadContract() = runTest {

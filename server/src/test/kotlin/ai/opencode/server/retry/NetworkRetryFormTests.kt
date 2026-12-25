@@ -2,15 +2,15 @@ package ai.opencode.server.retry
 
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeClient
-import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import ai.opencode.server.testing.expectClientError
+import ai.opencode.server.testing.use
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 import java.util.concurrent.atomic.AtomicInteger
@@ -30,18 +30,6 @@ class NetworkRetryFormTests {
                 NetworkRetry.environment.withValue(RetryEnvironment.online()) { operation() }
             }
         }
-
-    private inline fun <T> WireFixture.use(block: (WireFixture) -> T): T = try { block(this) } finally { close() }
-
-    private suspend fun expectClientError(block: suspend () -> Unit): OpenCodeClientError {
-        try {
-            block()
-        } catch (error: OpenCodeClientError) {
-            return error
-        }
-        fail("expected an OpenCodeClientError")
-        error("unreachable")
-    }
 
     private fun formReply(status: String, extra: String? = null): Reply {
         val settled = extra ?: if (status == "answered") ""","answer":{"q0":"Yes"}""" else ""
@@ -92,7 +80,9 @@ class NetworkRetryFormTests {
         WireFixture { request ->
             if (request.route == "GET /api/session/ses_1/form/frm_1") formReply("cancelled") else Reply.Json(409, "{}")
         }.use { dismissed ->
-            expectClientError { retrying { client.replyForm(dismissed.server, "ses_1", "frm_1", yes) } }
+            expectClientError("expected an OpenCodeClientError") {
+                retrying { client.replyForm(dismissed.server, "ses_1", "frm_1", yes) }
+            }
             assertEquals(1, dismissed.requests.count { it.method == "POST" })
         }
     }
@@ -103,7 +93,9 @@ class NetworkRetryFormTests {
         WireFixture { request ->
             if (request.route == "GET /api/session/ses_1/form/frm_1") formReply("answered", ""","answer":{"q0":"No"}""") else Reply.Json(409, "{}")
         }.use { elsewhere ->
-            val error = expectClientError { retrying { client.replyForm(elsewhere.server, "ses_1", "frm_1", yes) } }
+            val error = expectClientError("expected an OpenCodeClientError") {
+                retrying { client.replyForm(elsewhere.server, "ses_1", "frm_1", yes) }
+            }
             assertTrue(error.requestSettled)
             assertEquals("Already answered elsewhere", error.message)
             assertEquals(1, elsewhere.requests.count { it.method == "POST" })
@@ -111,7 +103,9 @@ class NetworkRetryFormTests {
 
         // A form already gone answers 404: final, and nothing reads it back.
         WireFixture { Reply.Json(404, "{}") }.use { gone ->
-            val error = expectClientError { retrying { client.replyForm(gone.server, "ses_1", "frm_1", yes) } }
+            val error = expectClientError("expected an OpenCodeClientError") {
+                retrying { client.replyForm(gone.server, "ses_1", "frm_1", yes) }
+            }
             assertTrue(error.requestSettled)
             assertEquals(listOf("POST"), gone.requests.map { it.method })
         }
@@ -121,7 +115,9 @@ class NetworkRetryFormTests {
             if (request.route == "GET /api/session/ses_1/form/frm_1") formReply("cancelled", ""","message":"Later"""") else Reply.Json(409, "{}")
         }.use { sameReason ->
             retrying { client.cancelForm(sameReason.server, "ses_1", "frm_1", "Later") }
-            expectClientError { retrying { client.cancelForm(sameReason.server, "ses_1", "frm_1", null) } }
+            expectClientError("expected an OpenCodeClientError") {
+                retrying { client.cancelForm(sameReason.server, "ses_1", "frm_1", null) }
+            }
         }
     }
 
@@ -130,7 +126,9 @@ class NetworkRetryFormTests {
         WireFixture { request ->
             if (request.route == "GET /api/session/ses_1/form/frm_1") formReply("pending") else Reply.Failure(UrlErrorCode.NETWORK_CONNECTION_LOST)
         }.use { fixture ->
-            expectClientError { retrying { client.replyForm(fixture.server, "ses_1", "frm_1", yes) } }
+            expectClientError("expected an OpenCodeClientError") {
+                retrying { client.replyForm(fixture.server, "ses_1", "frm_1", yes) }
+            }
             assertEquals(2, fixture.requests.count { it.method == "POST" })
         }
     }

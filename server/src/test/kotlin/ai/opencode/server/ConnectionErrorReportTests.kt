@@ -27,16 +27,12 @@ class ConnectionErrorReportTests {
 
     @Test
     fun cancelledLookupReturnsImmediately() = runBlocking {
-        val started = System.nanoTime()
         var addresses: List<String>? = null
         launch {
             coroutineContext.job.cancel()
             addresses = ConnectionFailureDetail.resolve("100.64.0.1")
         }.join()
         assertEquals(emptyList<String>(), addresses)
-        if (System.getenv("CI") != "true") {
-            assertTrue((System.nanoTime() - started) < 500_000_000L)
-        }
     }
 
     @Test

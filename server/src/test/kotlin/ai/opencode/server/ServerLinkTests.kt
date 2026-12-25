@@ -31,6 +31,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
@@ -679,26 +680,31 @@ class ServerLinkTests {
         assertFalse("The log names kinds, never interfaces", dormant.logSummary.contains("pdp_ip0"))
     }
 
-    @Test fun aBurstOfPathChangesIsOneReroute() = runBlocking {
+    @Test fun aBurstOfPathChangesIsOneReroute() = runTest {
+        val clock = TestClock()
         val path = Channel<NetworkPathMonitor.Snapshot>(Channel.UNLIMITED)
-        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds, clock = Clock.liveValue)
+        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds, clock = clock)
         val count = AtomicInteger(0)
-        val listener = launch(Dispatchers.Default) { reroutes.collect { count.incrementAndGet() } }
+        val listener = backgroundScope.launch { reroutes.collect { count.incrementAndGet() } }
         val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied
         val wifi = NetworkPathMonitor.Snapshot.Interface(type = "wifi", name = "en0")
         path.send(NetworkPathMonitor.Snapshot(satisfied, listOf(wifi)))
         // Wi-Fi joins, the tunnel attaches, then moves: one settled change.
         path.send(NetworkPathMonitor.Snapshot(satisfied, listOf(wifi, NetworkPathMonitor.Snapshot.Interface(type = "other", name = "utun3"))))
         path.send(NetworkPathMonitor.Snapshot(satisfied, listOf(wifi, NetworkPathMonitor.Snapshot.Interface(type = "other", name = "utun4"))))
-        delay(300)
+        runCurrent()
+        clock.advance(60.milliseconds)
+        runCurrent()
         assertEquals(1, count.get())
         // A change that drops the path before it settles isn't one.
         path.send(NetworkPathMonitor.Snapshot(satisfied, listOf(wifi)))
         path.send(NetworkPathMonitor.Snapshot(NetworkPathMonitor.Snapshot.Status.Unsatisfied, emptyList()))
-        delay(300)
+        runCurrent()
+        clock.advance(60.milliseconds)
+        runCurrent()
         assertEquals(1, count.get())
-        path.close()
         listener.cancel()
+        path.close()
     }
 
     @Test fun aChangeUnderTheVPNIsAReroute() {
@@ -717,11 +723,12 @@ class ServerLinkTests {
         assertTrue("Back up, with the underlying network", onCellular.isReroute(down))
     }
 
-    @Test fun aChangeUnderTheVPNIsOneDebouncedReroute() = runBlocking {
+    @Test fun aChangeUnderTheVPNIsOneDebouncedReroute() = runTest {
+        val clock = TestClock()
         val path = Channel<NetworkPathMonitor.Snapshot>(Channel.UNLIMITED)
-        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds, clock = Clock.liveValue)
+        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds, clock = clock)
         val count = AtomicInteger(0)
-        val listener = launch(Dispatchers.Default) { reroutes.collect { count.incrementAndGet() } }
+        val listener = backgroundScope.launch { reroutes.collect { count.incrementAndGet() } }
         val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied
         val wifi = NetworkPathMonitor.Snapshot.Interface(type = "wifi", name = "wlan0")
         val cellular = NetworkPathMonitor.Snapshot.Interface(type = "cellular", name = "rmnet0")
@@ -730,14 +737,18 @@ class ServerLinkTests {
         path.send(base)
         // The default callback and the underlying one land in the same burst: one signal.
         path.send(base.copy(underlying = listOf(cellular)))
-        delay(300)
+        runCurrent()
+        clock.advance(60.milliseconds)
+        runCurrent()
         assertEquals(1, count.get())
         // A second real change after it settles is another.
         path.send(base.copy(underlying = listOf(wifi)))
-        delay(300)
+        runCurrent()
+        clock.advance(60.milliseconds)
+        runCurrent()
         assertEquals(2, count.get())
-        path.close()
         listener.cancel()
+        path.close()
     }
 
     // Event stream watchdog
