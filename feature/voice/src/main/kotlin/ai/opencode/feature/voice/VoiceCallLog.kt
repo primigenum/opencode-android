@@ -62,7 +62,7 @@ data class VoiceCallLog(
     }
     companion object {
         internal val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
-        internal fun seconds(start: Instant, end: Instant) = java.time.Duration.between(start, end).toNanos() / 1e9
+        internal fun seconds(start: Instant, end: Instant) = secondsBetween(start, end)
         private fun capUTF8(text: String, maxBytes: Int): String {
             val bytes = text.toByteArray()
             return if (bytes.size <= maxBytes) text else bytes.copyOf(maxBytes.coerceAtLeast(0)).toString(Charsets.UTF_8) + "…"

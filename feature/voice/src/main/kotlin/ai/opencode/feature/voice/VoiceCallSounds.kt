@@ -73,7 +73,7 @@ class VoiceCallSounds(
                 VoiceCallHaptic.ended -> { hangUpHapticAt = now; tappedAt = null; if (callID == null) { stage = DotScopeSimulation.Stage.ending; stageStartedAt = now } }
                 else -> Unit
             }
-            hapticEvents.add(RecordedHaptic(haptic, max(0.0, seconds(now - startedAt))))
+            hapticEvents.add(RecordedHaptic(haptic, max(0.0, secondsOf(now - startedAt))))
         }
         flushDebugLogAsync()
     }
@@ -136,8 +136,8 @@ class VoiceCallSounds(
     }
     fun stageElapsed(requestedStage: DotScopeSimulation.Stage): Double? = synchronized(lock) {
         val now = clock.now()
-        if (stage == requestedStage) max(0.0, seconds(now - stageStartedAt))
-        else if (requestedStage == DotScopeSimulation.Stage.connecting && callID == null) recentTap(now)?.let { max(0.0, seconds(now - it)) }
+        if (stage == requestedStage) max(0.0, secondsOf(now - stageStartedAt))
+        else if (requestedStage == DotScopeSimulation.Stage.connecting && callID == null) recentTap(now)?.let { max(0.0, secondsOf(now - it)) }
         else null
     }
     fun cancelPendingStart(began: Duration = clock.now()) = synchronized(lock) {
@@ -179,13 +179,13 @@ class VoiceCallSounds(
             ringTask?.cancel()
             val tapped = recentTap(now); val origin = tapped ?: now
             callID = id; startedAt = origin; stage = DotScopeSimulation.Stage.connecting; stageStartedAt = origin
-            scheduler = DotScopeSimulation.SoundScheduler().apply { setStage(DotScopeSimulation.Stage.connecting, seconds(now - origin)) }
+            scheduler = DotScopeSimulation.SoundScheduler().apply { setStage(DotScopeSimulation.Stage.connecting, secondsOf(now - origin)) }
             playHandler = play; loopHandler = loop; toolHandler = playTool; toolThrottle = VoiceToolCueThrottle()
             cueLatency = latency; scheduledTickPass = null; hangUpHapticAt = null
             scheduledCues.clear(); meterSamples.clear(); hapticEvents.clear(); playback = null
             if (tapped != null) hapticEvents.add(RecordedHaptic(VoiceCallHaptic.callStarted, 0.0))
-            audioReadyAfter = tapped?.let { seconds(now - it) }; this.reportFirstCue = reportFirstCue
-            takeFirstCue(VoiceCallCue.callStart, seconds(now - origin))
+            audioReadyAfter = tapped?.let { secondsOf(now - it) }; this.reportFirstCue = reportFirstCue
+            takeFirstCue(VoiceCallCue.callStart, secondsOf(now - origin))
             tappedAt = null
             ringTask = scope.launch { runConnectingLoop(id) }
         }
@@ -201,7 +201,7 @@ class VoiceCallSounds(
         val now = clock.now()
         val play = synchronized(lock) {
             val handler = toolHandler
-            if (callID == null || stage != DotScopeSimulation.Stage.live || handler == null || !toolThrottle.admit(cue, seconds(now - startedAt))) null else handler
+            if (callID == null || stage != DotScopeSimulation.Stage.live || handler == null || !toolThrottle.admit(cue, secondsOf(now - startedAt))) null else handler
         } ?: return
         val raw = VoiceCallSoundBank.samples(cue)
         if (raw.isNotEmpty()) play(raw)
@@ -232,11 +232,11 @@ class VoiceCallSounds(
         synchronized(lock) {
             if (callID != id) return
             ringTask?.cancel(); ringTask = null
-            val elapsed = if (stage == DotScopeSimulation.Stage.connecting) seconds(now - stageStartedAt).toFloat() else 0f
+            val elapsed = if (stage == DotScopeSimulation.Stage.connecting) secondsOf(now - stageStartedAt).toFloat() else 0f
             val beam = DotScopeSimulation.Scan.connectingBeam(elapsed)
             if (stage != DotScopeSimulation.Stage.live) { stage = DotScopeSimulation.Stage.live; stageStartedAt = now }
             scheduler.setStage(DotScopeSimulation.Stage.live)
-            val cues = scheduler.poll(); recordCues(cues, seconds(now - startedAt))
+            val cues = scheduler.poll(); recordCues(cues, secondsOf(now - startedAt))
             cancelVoiceTicks()
             // The connect cue plays once the loop has let go.
             val latency = cueLatency + (if (loopHandler == null) 0.0 else loopRelease)
@@ -252,10 +252,10 @@ class VoiceCallSounds(
         val loop = loopHandler; loopHandler = null; toolHandler = null
         stage = DotScopeSimulation.Stage.ending; stageStartedAt = now; scheduler.setStage(DotScopeSimulation.Stage.ending)
         val cues = if (playEndCue) scheduler.poll() else emptyList()
-        recordCues(cues, seconds(now - startedAt), false)
+        recordCues(cues, secondsOf(now - startedAt), false)
         cancelVoiceTicks()
         if (DotScopeSimulation.Cue.ended in cues && (hangUpHapticAt?.let { now - it > 2.seconds } ?: true)) {
-            hangUpHapticAt = now; hapticEvents.add(RecordedHaptic(VoiceCallHaptic.ended, seconds(now - startedAt)))
+            hangUpHapticAt = now; hapticEvents.add(RecordedHaptic(VoiceCallHaptic.ended, secondsOf(now - startedAt)))
             voiceHangUp(true, 0f, 0f, scopeWidth, now)
         }
         loop?.invoke(null)
@@ -278,8 +278,8 @@ class VoiceCallSounds(
             clock.sleep(max(1.0, ceil(wait * 1000)).milliseconds)
             synchronized(lock) {
                 if (callID != id || stage != DotScopeSimulation.Stage.connecting) return
-                val now = clock.now(); scheduler.advance(max(0.0, seconds(now - stageStartedAt) - scheduler.elapsed))
-                val cues = scheduler.poll(); recordCues(cues, seconds(now - startedAt))
+                val now = clock.now(); scheduler.advance(max(0.0, secondsOf(now - stageStartedAt) - scheduler.elapsed))
+                val cues = scheduler.poll(); recordCues(cues, secondsOf(now - startedAt))
                 cues.forEach { cue -> VoiceCallSoundBank.samples(cue).takeIf { it.isNotEmpty() }?.let { playHandler?.invoke(it) } }
                 if (cues.isNotEmpty()) flushDebugLogAsync()
             }
@@ -291,7 +291,7 @@ class VoiceCallSounds(
         for (i in 0 until count) { val v = abs(buffer[i]); sum += v * v; peak = max(peak, v) }
         val rms = sqrt(sum / count); if (rms <= 5e-4f) return
         synchronized(lock) {
-            meterSamples.add(MeterSample(seconds(clock.now() - startedAt), rms, peak))
+            meterSamples.add(MeterSample(secondsOf(clock.now() - startedAt), rms, peak))
             if (meterSamples.size > 512) meterSamples.subList(0, meterSamples.size - 512).clear()
         }
     }
@@ -307,6 +307,5 @@ class VoiceCallSounds(
         override val liveValue by lazy { VoiceCallSounds() }
         override val testValue get() = VoiceCallSounds(clock = dependency(Clock), haptics = VoiceHapticEngine.testValue)
         val shared get() = dependency(Key)
-        private fun seconds(duration: Duration) = duration.inWholeNanoseconds / 1e9
     }
 }
