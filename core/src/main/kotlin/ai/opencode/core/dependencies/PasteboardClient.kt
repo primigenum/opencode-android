@@ -1,7 +1,6 @@
 package ai.opencode.core.dependencies
 
 import ai.opencode.core.R
-import ai.opencode.core.strings.localized
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -32,10 +31,10 @@ class PasteboardClient(
             PasteboardClient(
                 setURL = { url ->
                     // Its text too: Compose's text fields paste only an item's text, never its URI.
-                    val description = ClipDescription(localized(R.string.core_clipboard_url_label), arrayOf(ClipDescription.MIMETYPE_TEXT_PLAIN, ClipDescription.MIMETYPE_TEXT_URILIST))
+                    val description = ClipDescription(context.getString(R.string.core_clipboard_url_label), arrayOf(ClipDescription.MIMETYPE_TEXT_PLAIN, ClipDescription.MIMETYPE_TEXT_URILIST))
                     withContext(Dispatchers.Main) { clipboard.setPrimaryClip(ClipData(description, ClipData.Item(url, null, url.toUri()))) }
                 },
-                setString = { text -> withContext(Dispatchers.Main) { clipboard.setPrimaryClip(ClipData.newPlainText(localized(R.string.core_clipboard_text_label), text)) } },
+                setString = { text -> withContext(Dispatchers.Main) { clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.core_clipboard_text_label), text)) } },
                 string = {
                     val item = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)
                     item?.text?.toString()?.takeIf { it.isNotBlank() } ?: item?.uri?.toString()

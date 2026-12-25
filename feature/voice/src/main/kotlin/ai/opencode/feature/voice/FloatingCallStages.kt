@@ -7,12 +7,13 @@ import ai.opencode.core.motion.MotionRubberBand
 import ai.opencode.core.motion.MotionTunables
 import ai.opencode.core.motion.MotionTick
 import ai.opencode.core.motion.SpringSolver
+import ai.opencode.core.motion.TunableSpring
+import ai.opencode.core.motion.register
 import ai.opencode.core.motion.retarget
 import ai.opencode.core.motion.motionFrameLoop
 import ai.opencode.core.motion.rememberFrameDurationSeconds
 import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.tuning.Tunable
-import ai.opencode.core.tuning.TunableSpring
 import ai.opencode.core.tuning.TuningStore
 import ai.opencode.core.ui.OpenCodeRadius
 import androidx.compose.runtime.Composable

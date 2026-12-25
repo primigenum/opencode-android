@@ -2,7 +2,6 @@ package ai.opencode.core.sharing
 
 import ai.opencode.core.R
 import ai.opencode.core.dependencies.DependencyKey
-import ai.opencode.core.experiments.ExperimentalGroup
 import ai.opencode.core.strings.localized
 import androidx.annotation.StringRes
 

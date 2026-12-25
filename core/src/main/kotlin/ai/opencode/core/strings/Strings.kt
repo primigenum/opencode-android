@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
+import java.util.ServiceLoader
 
 /**
  * Reads the app's translated text where there is no composition: reducers, models, enums,
@@ -45,6 +46,10 @@ class StringsClient(
 
         /** The English text of `values/strings*.xml`, so unit tests assert the words a user reads. */
         override val testValue: StringsClient
-            get() = StringsClient(string = SourceStrings::string, plural = SourceStrings::plural)
+            get() {
+                val provider = ServiceLoader.load(StringsTestProvider::class.java, StringsTestProvider::class.java.classLoader).firstOrNull()
+                    ?: throw AssertionError("StringsClient.testValue needs the test fixtures: no StringsTestProvider on the test classpath")
+                return StringsClient(string = provider::string, plural = provider::plural)
+            }
     }
 }

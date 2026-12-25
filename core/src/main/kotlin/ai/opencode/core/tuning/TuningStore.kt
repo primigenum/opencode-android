@@ -126,8 +126,6 @@ class TuningStore(
         if (sanitized) persist()
     }
 
-    fun register(spring: TunableSpring) = register(spring.duration, spring.bounce)
-
     /** Lists [presets] in the panel, with every tunable they name (while tuning is on). */
     fun register(presets: TuningPresets) {
         revisionState.intValue

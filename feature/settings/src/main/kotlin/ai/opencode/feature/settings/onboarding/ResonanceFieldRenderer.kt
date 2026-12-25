@@ -1,7 +1,7 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.core.motion.TunableSpring
 import ai.opencode.core.tuning.AnimationTimeScale
-import ai.opencode.core.tuning.TunableSpring
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RuntimeShader

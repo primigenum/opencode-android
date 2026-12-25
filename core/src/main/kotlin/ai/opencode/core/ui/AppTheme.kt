@@ -359,7 +359,7 @@ object ThemePalette {
         ),
     )
 
-    val opencode: ThemeDefinition get() = GeneratedThemePalettes.opencode
+    val opencode: ThemeDefinition get() = BrandPalette.opencode
     val alabaster: ThemeDefinition get() = GeneratedThemePalettes.alabaster
     val amoled: ThemeDefinition get() = GeneratedThemePalettes.amoled
     val aura: ThemeDefinition get() = GeneratedThemePalettes.aura
