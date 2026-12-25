@@ -257,6 +257,20 @@ class VoiceDelegatorWorkspace(
         prompts.filter { it.promptID !in answered }
     }
 
+    /**
+     * The server's search: the phrase, then its longest term when the phrase finds
+     * nothing and differs. The caller chooses how each query is budgeted.
+     */
+    private suspend fun remoteSearch(
+        search: VoiceSessionSearch,
+        query: String,
+        lookup: suspend (String) -> List<OpenCodeSession>,
+    ): List<OpenCodeSession> {
+        val found = lookup(query)
+        val term = search.longestTerm
+        return if (found.isEmpty() && term != null && term != search.phrase) lookup(term) else found
+    }
+
     suspend fun run(call: VoiceDelegator.ToolCall): String = withContext(confined) {
         val arguments = try {
             Json.parseToJsonElement(call.arguments) as? JsonObject
@@ -321,28 +335,21 @@ class VoiceDelegatorWorkspace(
                 val (recent, running) = budget.required { listed(board, server, preferBoard = true) }
                 val search = VoiceSessionSearch(query)
                 val local = recent.filter { it.parentID == null && search.score(it) != null }
-                // Both queries share one budget. With drawer matches in hand, the
-                // server's search is extra: one quick try, never its retries.
-                val remote: suspend () -> List<OpenCodeSession> = {
-                    val found = client.searchSessions(server, query, 20)
-                    val term = search.longestTerm
-                    if (found.isEmpty() && term != null && term != search.phrase) client.searchSessions(server, term, 20) else found
-                }
                 var found: List<OpenCodeSession> = emptyList()
                 var searchFailed = false
                 if (local.isEmpty()) {
                     // Each query retries within what's left, not a window apiece.
                     try {
-                        found = budget.required { client.searchSessions(server, query, 20) }
-                        val term = search.longestTerm
-                        if (found.isEmpty() && term != null && term != search.phrase) {
-                            found = budget.required { client.searchSessions(server, term, 20) }
-                        }
+                        found = remoteSearch(search, query) { term -> budget.required { client.searchSessions(server, term, 20) } }
                     } catch (_: OpenCodeClientError) {
                         searchFailed = true
                     }
                 } else {
-                    found = budget.optional(start.latency.optional, remote) ?: emptyList()
+                    // Both queries share one budget. With drawer matches in hand, the
+                    // server's search is extra: one quick try, never its retries.
+                    found = budget.optional(start.latency.optional) {
+                        remoteSearch(search, query) { term -> client.searchSessions(server, term, 20) }
+                    } ?: emptyList()
                 }
                 val seen = HashSet<String>()
                 val matches = (local + found)

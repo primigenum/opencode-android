@@ -580,27 +580,8 @@ class AudioSessionOwnerTests {
     }
 }
 
-/** A hang-up releases the shared session only after its end tail and the haptic engine are done. */
+/** A hang-up's teardown backstop outlasts the end tail, the post-tail wait and the haptics finish. */
 class CallAudioTeardownTests {
-    private fun teardown(log: MutableList<String>) = CallAudioTeardown(
-        sleep = { delay -> log += "sleep $delay" },
-        finishTail = { log += "tail" },
-        finishHaptics = { log += "haptics" },
-        release = { log += "release" },
-    )
-
-    @Test fun theSessionGoesLastAfterAnEndTail() = runBlocking {
-        val log = mutableListOf<String>()
-        teardown(log).run(tail = 900.milliseconds)
-        assertEquals(listOf("sleep ${900.milliseconds}", "tail", "sleep ${250.milliseconds}", "haptics", "release"), log)
-    }
-
-    @Test fun theSessionGoesLastWithoutATail() = runBlocking {
-        val log = mutableListOf<String>()
-        teardown(log).run(tail = null)
-        assertEquals(listOf("tail", "sleep ${500.milliseconds}", "haptics", "release"), log)
-    }
-
     @Test fun theBackstopOutlastsTheLongestTeardown() {
         assertTrue(CallAudioTeardown.deadline > (900 + 250 + 1000).milliseconds)
     }

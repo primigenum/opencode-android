@@ -142,13 +142,6 @@ object ServerVoiceModels {
     }
 
     /**
-     * Whether a server listing `models` can broker a call: it holds a key for GPT-Live, Realtime or
-     * Gemini Live. Grok never counts, since a Grok call always uses the phone's xAI key
-     * (`VoiceRoute.resolve`). Kept until Settings' picker moves to the Voice Provider page.
-     */
-    fun offersVoice(models: List<ServerVoiceModel>): Boolean = models.any { it.available && brokered(it.model) != null }
-
-    /**
      * Whether a server listing `models` starts `call` through its OpenCode
      * Console connection, which bills that connection's workspace.
      */
