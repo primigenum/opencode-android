@@ -31,7 +31,7 @@ import kotlinx.coroutines.Job
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-import ai.opencode.server.internal.ElementSerializer
+import ai.opencode.server.internal.lenientSerializer
 import ai.opencode.server.internal.WireJson
 import ai.opencode.server.internal.obj
 import ai.opencode.server.internal.opt
@@ -57,6 +57,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -253,37 +254,36 @@ internal class EventStreamWatchdog(private val clock: Clock) {
     /** When the stream connected or its last line arrived after that, as time since the watchdog was made. */
     private var lastLine: Duration? = null
     private var expiryValue: Expiry? = null
-    private var timer: Job? = null
-    private var isStopped = false
+    private var expire: (() -> Unit)? = null
+    private val watch = OnceWatch<Expiry> { expiry ->
+        synchronized(lock) { expiryValue = expiry }
+        expire?.invoke()
+    }
 
     /** Which deadline passed, if one did. */
     val expiry: Expiry? get() = synchronized(lock) { expiryValue }
 
     /** Starts timing in [scope]; [expire] runs once if a deadline passes. */
     fun start(scope: CoroutineScope, expire: () -> Unit) {
-        val job = scope.launch {
+        this.expire = expire
+        watch.start(scope) { fire ->
             clock.sleep(CONNECT_DEADLINE)
             while (true) {
                 val last = synchronized(lock) { lastLine }
                 if (last == null) {
-                    fire(Expiry.Connect, expire)
-                    return@launch
+                    fire(Expiry.Connect)
+                    return@start
                 }
                 // Measured from the last line, so silence ends it at the deadline however the
                 // lines before it fell.
                 val remaining = IDLE_DEADLINE - (clock.now() - origin - last)
                 if (remaining <= Duration.ZERO) {
-                    fire(Expiry.Idle, expire)
-                    return@launch
+                    fire(Expiry.Idle)
+                    return@start
                 }
                 clock.sleep(remaining)
             }
         }
-        val stopped = synchronized(lock) {
-            timer = job
-            isStopped
-        }
-        if (stopped) job.cancel()
     }
 
     /** The stream opened: `server.connected` decoded. Only now do lines extend the idle deadline. */
@@ -298,25 +298,7 @@ internal class EventStreamWatchdog(private val clock: Clock) {
         synchronized(lock) { if (lastLine != null) lastLine = now }
     }
 
-    fun stop() {
-        val job = synchronized(lock) {
-            isStopped = true
-            timer
-        }
-        job?.cancel()
-    }
-
-    private fun fire(expiry: Expiry, expire: () -> Unit) {
-        val fires = synchronized(lock) {
-            if (isStopped || expiryValue != null) {
-                false
-            } else {
-                expiryValue = expiry
-                true
-            }
-        }
-        if (fires) expire()
-    }
+    fun stop() = watch.stop()
 
     companion object {
         val CONNECT_DEADLINE: Duration = 4500.milliseconds
@@ -331,43 +313,67 @@ internal class EventStreamWatchdog(private val clock: Clock) {
  * the best evidence its address works.
  */
 internal class PoolResetWatch(private val link: ServerLinkClient) {
-    private val lock = Any()
     private val pools = link.epoch().pools
-    private var firedValue = false
-    private var isStopped = false
-    private var task: Job? = null
+    private var expire: (() -> Unit)? = null
+    private val watch = OnceWatch<Unit> { expire?.invoke() }
 
-    val fired: Boolean get() = synchronized(lock) { firedValue }
+    val fired: Boolean get() = watch.fired
 
     fun start(scope: CoroutineScope, expire: () -> Unit) {
-        val job = scope.launch {
+        this.expire = expire
+        watch.start(scope) { fire ->
             while (true) {
                 val now = link.epoch()
                 if (now.pools != pools) {
-                    val fires = synchronized(lock) {
-                        if (isStopped || firedValue) {
-                            false
-                        } else {
-                            firedValue = true
-                            true
-                        }
-                    }
-                    if (fires) expire()
-                    return@launch
+                    fire(Unit)
+                    return@start
                 }
                 link.changed(now.changes)
             }
         }
-        val stopped = synchronized(lock) {
+    }
+
+    fun stop() = watch.stop()
+}
+
+/**
+ * One-shot watch: [start] runs [body] in [scope] unless stopped first; [fire] reports one value
+ * and runs the callback at most once, never after [stop]. A watcher stopped before it starts
+ * never runs.
+ */
+internal class OnceWatch<T>(private val onFire: (T) -> Unit) {
+    private val lock = Any()
+    private var task: Job? = null
+    private var stopped = false
+    private var firedValue = false
+
+    val fired: Boolean get() = synchronized(lock) { firedValue }
+
+    fun start(scope: CoroutineScope, body: suspend (fire: (T) -> Unit) -> Unit) {
+        val job = scope.launch { body(::fire) }
+        val cancel = synchronized(lock) {
             task = job
-            isStopped
+            stopped
         }
-        if (stopped) job.cancel()
+        if (cancel) job.cancel()
+    }
+
+    /** Reports [value] once, unless stopped or already fired. */
+    fun fire(value: T) {
+        val fires = synchronized(lock) {
+            if (stopped || firedValue) {
+                false
+            } else {
+                firedValue = true
+                true
+            }
+        }
+        if (fires) onFire(value)
     }
 
     fun stop() {
         val job = synchronized(lock) {
-            isStopped = true
+            stopped = true
             task
         }
         job?.cancel()
@@ -454,15 +460,9 @@ internal data class EventPayload(
     val boundedMetadata: Map<String, OpenCodeJSONValue> get() = metadata?.let(OpenCodeToolBounds::metadata) ?: emptyMap()
 }
 
-internal object LenientLocationSerializer : ElementSerializer<EventPayload.Location?>(
-    decode = { element -> runCatching { WireJson.decodeFromJsonElement(EventPayload.Location.serializer(), element) }.getOrNull() },
-    encode = { location -> location?.let { WireJson.encodeToJsonElement(EventPayload.Location.serializer(), it) } ?: JsonNull },
-)
+internal object LenientLocationSerializer : KSerializer<EventPayload.Location?> by lenientSerializer(EventPayload.Location.serializer())
 
-internal object LenientInboxItemSerializer : ElementSerializer<EventPayload.InboxItem?>(
-    decode = { element -> runCatching { WireJson.decodeFromJsonElement(EventPayload.InboxItem.serializer(), element) }.getOrNull() },
-    encode = { item -> item?.let { WireJson.encodeToJsonElement(EventPayload.InboxItem.serializer(), it) } ?: JsonNull },
-)
+internal object LenientInboxItemSerializer : KSerializer<EventPayload.InboxItem?> by lenientSerializer(EventPayload.InboxItem.serializer())
 
 private val HANDLED_TYPES = setOf(
     "server.connected",

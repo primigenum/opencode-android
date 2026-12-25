@@ -174,23 +174,56 @@ data class OpenCodePageContext(
         private fun trimmedClip(text: String, bytes: Int) = clip(text.trimmedWhitespace(), bytes)
 
         /** At most [bytes] of UTF-8, cut on a character boundary. */
-        fun clip(text: String, bytes: Int): String {
-            if (utf8Length(text) <= bytes) return text
-            val result = StringBuilder()
-            var used = 0
-            var index = 0
-            while (index < text.length) {
-                val end = text.offsetByCodePoints(index, 1)
-                val piece = text.substring(index, end)
-                val size = utf8Length(piece)
-                if (used + size > bytes - 3) break
-                result.append(piece)
-                used += size
-                index = end
-            }
-            return "$result…"
+        fun clip(text: String, bytes: Int): String = utf8Clip(text, bytes, ellipsis = true)
+    }
+}
+
+/**
+ * At most [bytes] of UTF-8, cut on a character boundary. With [ellipsis], the cut reserves three
+ * bytes and appends `…`; without it, the prefix stops before the first character that doesn't fit.
+ */
+private fun utf8Clip(text: String, bytes: Int, ellipsis: Boolean): String {
+    if (utf8Length(text) <= bytes) return text
+    val limit = if (ellipsis) bytes - 3 else bytes
+    val result = StringBuilder()
+    var used = 0
+    var index = 0
+    while (index < text.length) {
+        val end = text.offsetByCodePoints(index, 1)
+        val piece = text.substring(index, end)
+        val size = utf8Length(piece)
+        if (used + size > limit) break
+        result.append(piece)
+        used += size
+        index = end
+    }
+    return if (ellipsis) "$result…" else result.toString()
+}
+
+/** One pass over a paste: lines, the longest line and the total size in UTF-8 bytes. */
+internal data class PastedTextScan(val lineCount: Int, val longestLineBytes: Int, val byteCount: Int)
+
+/** Scans [text] once; a trailing newline adds no line. */
+internal fun scanPastedText(text: String): PastedTextScan {
+    val bytes = text.toByteArray(Charsets.UTF_8)
+    if (bytes.isEmpty()) return PastedTextScan(1, 0, 0)
+    var newlines = 0
+    var longest = 0
+    var start = 0
+    for (i in bytes.indices) {
+        if (bytes[i] == '\n'.code.toByte()) {
+            longest = maxOf(longest, i - start)
+            newlines += 1
+            start = i + 1
         }
     }
+    if (start < bytes.size) longest = maxOf(longest, bytes.size - start)
+    val endsWithNewline = bytes.last() == '\n'.code.toByte()
+    return PastedTextScan(
+        lineCount = maxOf(newlines + if (endsWithNewline) 0 else 1, 1),
+        longestLineBytes = longest,
+        byteCount = bytes.size,
+    )
 }
 
 /** A file shown on a sent user message: a path reference, or an inline non-image file. */
@@ -245,16 +278,11 @@ object PastedText {
     /** More than [LINE_LIMIT] lines or [CHARACTER_LIMIT] characters. */
     fun isLong(text: String): Boolean {
         if (text.codePointCount(0, text.length) > CHARACTER_LIMIT) return true
-        var newlines = 0
-        for (c in text) if (c == '\n') {
-            newlines += 1
-            if (newlines > LINE_LIMIT) return true
-        }
-        return newlines == LINE_LIMIT && !text.endsWith("\n")
+        return scanPastedText(text).lineCount > LINE_LIMIT
     }
 
     /** Lines as an editor numbers them: a trailing newline adds none. */
-    fun lineCount(text: String): Int = PastedTextSummary.scan(text).first
+    fun lineCount(text: String): Int = scanPastedText(text).lineCount
 
     /** The composer attachment for a paste, line endings normalised like desktop's. */
     fun attachment(text: String, id: String = java.util.UUID.randomUUID().toString()): OpenCodeOutgoingAttachment {
@@ -276,7 +304,7 @@ object PastedText {
 
     /** The first lines with words on them, tabs as spaces, each at most 200 characters. */
     fun preview(text: String, lines: Int = 2): List<String> {
-        val window = utf8Prefix(text, PREVIEW_WINDOW_BYTES)
+        val window = utf8Clip(text, PREVIEW_WINDOW_BYTES, ellipsis = false)
         val result = mutableListOf<String>()
         for (line in window.split("\n")) {
             if (line.isEmpty()) continue
@@ -286,19 +314,6 @@ object PastedText {
             if (result.size == lines) break
         }
         return result
-    }
-
-    private fun utf8Prefix(text: String, bytes: Int): String {
-        var used = 0
-        var index = 0
-        while (index < text.length) {
-            val end = text.offsetByCodePoints(index, 1)
-            val size = utf8Length(text.substring(index, end))
-            if (used + size > bytes) break
-            used += size
-            index = end
-        }
-        return text.substring(0, index)
     }
 }
 
@@ -311,10 +326,12 @@ data class PastedTextSummary(
     val longestLineBytes: Int,
     val preview: List<String>,
 ) {
-    constructor(text: String) : this(
-        lineCount = scan(text).first,
-        byteCount = utf8Length(text),
-        longestLineBytes = scan(text).second,
+    constructor(text: String) : this(scanPastedText(text), text)
+
+    private constructor(scan: PastedTextScan, text: String) : this(
+        lineCount = scan.lineCount,
+        byteCount = scan.byteCount,
+        longestLineBytes = scan.longestLineBytes,
         preview = PastedText.preview(text),
     )
 
@@ -333,25 +350,6 @@ data class PastedTextSummary(
     companion object {
         const val PLAIN_TEXT_BYTES = 2 * 1024 * 1024
         const val PLAIN_LINE_BYTES = 16 * 1024
-
-        /** One pass: lines (a trailing newline adds none) and the longest line in UTF-8 bytes. */
-        fun scan(text: String): Pair<Int, Int> {
-            val bytes = text.toByteArray(Charsets.UTF_8)
-            if (bytes.isEmpty()) return 1 to 0
-            var newlines = 0
-            var longest = 0
-            var start = 0
-            for (i in bytes.indices) {
-                if (bytes[i] == '\n'.code.toByte()) {
-                    longest = maxOf(longest, i - start)
-                    newlines += 1
-                    start = i + 1
-                }
-            }
-            if (start < bytes.size) longest = maxOf(longest, bytes.size - start)
-            val endsWithNewline = bytes.last() == '\n'.code.toByte()
-            return maxOf(newlines + if (endsWithNewline) 0 else 1, 1) to longest
-        }
 
         internal fun formatFileSize(bytes: Long): String {
             if (bytes == 0L) return localized(R.string.server_file_size_zero)

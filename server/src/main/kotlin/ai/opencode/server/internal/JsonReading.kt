@@ -100,3 +100,9 @@ internal open class ElementSerializer<T>(
     override fun deserialize(decoder: Decoder): T = decode((decoder as JsonDecoder).decodeJsonElement())
     override fun serialize(encoder: Encoder, value: T) = (encoder as JsonEncoder).encodeJsonElement(encode(value))
 }
+
+/** A nullable field whose malformed value decodes as null instead of failing the whole object. */
+internal fun <T> lenientSerializer(serializer: KSerializer<T>): ElementSerializer<T?> = ElementSerializer(
+    decode = { element -> runCatching { WireJson.decodeFromJsonElement(serializer, element) }.getOrNull() },
+    encode = { value -> value?.let { WireJson.encodeToJsonElement(serializer, it) } ?: JsonNull },
+)
