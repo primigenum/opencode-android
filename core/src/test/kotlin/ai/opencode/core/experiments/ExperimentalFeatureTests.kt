@@ -114,13 +114,14 @@ class ExperimentalFeatureTests {
     @Test
     fun removedExperimentsLeaveNoSwitchBehind() {
         val retired = listOf(
-            "session-switcher", "server-title-switch",
+            "since-you-left", "session-switcher", "server-title-switch",
             "composer-autocomplete", "server-flow", "plus-menu-sheet", "project-icons",
             "floating-call", "call-tray", "image-link-previews", "living-orb", "new-messages-divider",
             "open-links-from-calls", "audio-in-calls", "server-details", "server-voice", "one-picker",
             "model-picker", "new-model-picker", "custom-model-picker",
         )
         val leftovers = listOf(
+            "experimental-since-you-left",
             "experimental-all-saved-living-orb", "experimental-all-skip-image-link-previews", "experimental-all-saved-server-voice",
             "experimental-all-saved-one-picker", "call-style-migrated-living-orb", "call-style-migrated-orb-default",
         )

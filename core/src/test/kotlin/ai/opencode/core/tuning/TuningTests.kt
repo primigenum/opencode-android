@@ -1,5 +1,6 @@
 package ai.opencode.core.tuning
 
+import ai.opencode.core.motion.TunableSpring
 import ai.opencode.core.motion.register
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared

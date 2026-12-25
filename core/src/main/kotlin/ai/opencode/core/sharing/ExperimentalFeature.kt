@@ -85,7 +85,7 @@ enum class ExperimentalFeature(
         fun fromRawValue(rawValue: String): ExperimentalFeature? = allCases.firstOrNull { it.rawValue == rawValue }
 
         /**
-         * Switches of removed experiments (Session Switcher, Title Is the Switch, Floating Call,
+         * Switches of removed experiments (Since You Left, Session Switcher, Title Is the Switch, Floating Call,
          * Call Tray, the Model Picker menu and the switches before it) and of ones now always on
          * (Composer Autocomplete, Server Flow, New Plus Menu, Project Icons, Image Link Previews,
          * Living Orb, New Messages Divider, Open Links from Calls, Audio in Calls, Server Details,
@@ -93,6 +93,7 @@ enum class ExperimentalFeature(
          * they're cleared at launch.
          */
         val retiredKeys: List<String> = buildList {
+            add("experimental-since-you-left")
             add("experimental-session-switcher")
             add("experimental-server-title-switch")
             add("experimental-composer-autocomplete")

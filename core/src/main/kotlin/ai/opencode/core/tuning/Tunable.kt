@@ -107,8 +107,6 @@ class TunableType<T> @PublishedApi internal constructor(
     }
 }
 
-typealias TunableSpring = ai.opencode.core.motion.TunableSpring
-
 /** Turns a camelCase identifier segment into Title Case words: `"catchUp"` reads `"Catch Up"`. */
 object TuningTitle {
     fun format(segment: String): String {
