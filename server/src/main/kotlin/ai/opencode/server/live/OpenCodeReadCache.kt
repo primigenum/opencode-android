@@ -1,5 +1,7 @@
 package ai.opencode.server.live
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.R
@@ -18,7 +20,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Semaphore
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 
 /** A cached `childID → parentID` answer: [parent] null for a root. */
@@ -29,11 +30,11 @@ internal data class KnownParent(val parent: String?)
  * for 30 s, session parents for the app's lifetime, missing sessions for 5 s, in-flight session
  * lookups joined, and a per-server lookup permit pool.
  */
-internal class OpenCodeReadCache {
+internal class OpenCodeReadCache(private val clock: Clock? = null) {
     private val lock = Any()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private fun now(): Duration = System.nanoTime().nanoseconds
+    private fun now(): Duration = (clock ?: dependency(Clock)).now()
 
     private class CatalogEntry(val catalog: OpenCodeModelCatalog, val storedAt: Duration)
 

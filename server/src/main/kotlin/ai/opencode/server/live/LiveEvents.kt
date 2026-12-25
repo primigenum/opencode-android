@@ -111,7 +111,7 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
     val stream = StreamDiagnostics(operationID)
     // On the retry clock, which a test can set (`NetworkRetry.clock`).
     val scriptedClock = NetworkRetry.clock.current()
-    val watchdog = EventStreamWatchdog(scriptedClock ?: Clock.liveValue)
+    val watchdog = EventStreamWatchdog(scriptedClock ?: dependency(Clock))
     val link = dependency(ServerLinkClient)
     val poolReset = PoolResetWatch(link)
     launch(Dispatchers.IO) {

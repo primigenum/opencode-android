@@ -2,6 +2,7 @@ package ai.opencode.server
 
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.DataPayload
@@ -308,7 +309,7 @@ class ServerLinkPoolTests {
             val outcome = AtomicReference<OpenCodeClientError?>(null)
             val connected = AtomicBoolean(false)
             val reader = launch(Dispatchers.Default) {
-                withDependenciesSuspending({ this[ServerLinkClient] = ServerLinkClient.live(store) }) {
+                withDependenciesSuspending({ this[ServerLinkClient] = ServerLinkClient.live(store); this[Clock] = TestClock() }) {
                     try {
                         OpenCodeClient.liveValue.events(fixture.server).collect { event ->
                             if (event == OpenCodeServerEvent.Connected) connected.set(true)

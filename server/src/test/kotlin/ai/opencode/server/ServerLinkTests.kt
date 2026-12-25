@@ -681,7 +681,7 @@ class ServerLinkTests {
 
     @Test fun aBurstOfPathChangesIsOneReroute() = runBlocking {
         val path = Channel<NetworkPathMonitor.Snapshot>(Channel.UNLIMITED)
-        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds)
+        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds, clock = Clock.liveValue)
         val count = AtomicInteger(0)
         val listener = launch(Dispatchers.Default) { reroutes.collect { count.incrementAndGet() } }
         val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied
@@ -719,7 +719,7 @@ class ServerLinkTests {
 
     @Test fun aChangeUnderTheVPNIsOneDebouncedReroute() = runBlocking {
         val path = Channel<NetworkPathMonitor.Snapshot>(Channel.UNLIMITED)
-        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds)
+        val reroutes = NetworkPathMonitor.reroutes(path.receiveAsFlow(), 60.milliseconds, clock = Clock.liveValue)
         val count = AtomicInteger(0)
         val listener = launch(Dispatchers.Default) { reroutes.collect { count.incrementAndGet() } }
         val satisfied = NetworkPathMonitor.Snapshot.Status.Satisfied

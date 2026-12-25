@@ -160,6 +160,7 @@ private suspend fun performUpload(server: OpenCodeServer, directory: String?, fi
     // as soon as the server answers anything, at whichever address answers then.
     val contact = server.persistenceID
     val link = dependency(ServerLinkClient)
+    val clock = dependency(Clock)
     return NetworkRetry.run(
         NetworkRetry.currentPolicy(RetryPolicy.send),
         idempotency = RequestIdempotency.Idempotent,
@@ -168,7 +169,7 @@ private suspend fun performUpload(server: OpenCodeServer, directory: String?, fi
     ) {
         val target = link.route(server)
         val url = target.endpoint("/api/experimental/fs/write", query) ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
-        val sentAt = Clock.liveValue.now()
+        val sentAt = clock.now()
         try {
             writeUpload(url, file, target, progress)
         } catch (error: OpenCodeClientError) {

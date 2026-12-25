@@ -1,5 +1,7 @@
 package ai.opencode.server.live
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.EventBatcher
@@ -27,7 +29,6 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.nanoseconds
 
 /**
  * Whether several windows (multi-instance, desktop windowing) share one upstream event stream and
@@ -133,7 +134,7 @@ internal class SharedReads<V>(private val joinWindow: Duration = 150.millisecond
     val sent: Int get() = synchronized(lock) { requests }
 
     suspend fun run(key: String, read: suspend () -> V): V {
-        val now = System.nanoTime().nanoseconds
+        val now = dependency(Clock).now()
         val inherited = currentCoroutineContext().minusKey(Job)
         val flight = synchronized(lock) {
             flights[key]?.takeIf { now - it.started < joinWindow } ?: Flight(

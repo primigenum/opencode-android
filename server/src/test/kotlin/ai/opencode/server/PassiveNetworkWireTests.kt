@@ -1,5 +1,8 @@
 package ai.opencode.server
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.TestClock
+import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.retry.ServerContact
 import ai.opencode.server.testing.WireFixture
@@ -76,10 +79,12 @@ class PassiveNetworkWireTests {
         val fixture = WireFixture { Reply.Json(200, "data: {\"type\":\"server.connected\"}\n\n") }
         try {
             repeat(2) {
-                try {
-                    OpenCodeClient.liveValue.events(fixture.server).collect()
-                } catch (_: OpenCodeClientError) {
-                    // EOF is the stream's expected terminal error.
+                withDependenciesSuspending({ this[Clock] = TestClock() }) {
+                    try {
+                        OpenCodeClient.liveValue.events(fixture.server).collect()
+                    } catch (_: OpenCodeClientError) {
+                        // EOF is the stream's expected terminal error.
+                    }
                 }
             }
             val requests = fixture.requests

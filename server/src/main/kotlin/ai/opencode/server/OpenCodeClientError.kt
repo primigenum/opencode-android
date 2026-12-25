@@ -1,5 +1,7 @@
 package ai.opencode.server
 
+import ai.opencode.core.dependencies.DateClient
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.strings.localized
 import ai.opencode.server.retry.TransportFailure
 import kotlinx.serialization.json.Json
@@ -129,14 +131,24 @@ data class OpenCodeClientError(
 
         private val httpDate = DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.US)
 
-        /** A `Retry-After` value: seconds, or an HTTP date. */
-        fun retryAfter(header: String?, now: Instant = Instant.now()): Double? {
+        /** A `Retry-After` value: seconds, or an HTTP date measured from [now]. */
+        fun retryAfter(header: String?, now: Instant): Double? {
             val text = header?.trim()?.ifEmpty { null } ?: return null
             text.toDoubleOrNull()?.let { if (it.isFinite()) return maxOf(0.0, it) }
             val parsed = try { ZonedDateTime.parse(text, httpDate).toInstant() } catch (_: Exception) {
                 try { ZonedDateTime.parse(text, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant() } catch (_: Exception) { null }
             } ?: return null
             return maxOf(0.0, (parsed.toEpochMilli() - now.toEpochMilli()) / 1000.0)
+        }
+
+        /**
+         * A `Retry-After` value against the injected wall clock. Seconds never read the clock, so
+         * tests that don't install [DateClient] keep working.
+         */
+        suspend fun retryAfter(header: String?): Double? {
+            val text = header?.trim()?.ifEmpty { null } ?: return null
+            text.toDoubleOrNull()?.let { if (it.isFinite()) return maxOf(0.0, it) }
+            return retryAfter(text, dependency(DateClient).now())
         }
 
         /**

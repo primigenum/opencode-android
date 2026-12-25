@@ -1,5 +1,7 @@
 package ai.opencode.server
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.testing.WireFixture
@@ -25,7 +27,7 @@ class NewMessagesReceiptTests {
 
     /** One connection's events, as the client delivers them. */
     private suspend fun streamedEvents(server: OpenCodeServer, receipts: SelfViewReceipts): List<OpenCodeServerEvent> =
-        withDependenciesSuspending({ this[SelfViewReceipts] = receipts }) {
+        withDependenciesSuspending({ this[SelfViewReceipts] = receipts; this[Clock] = TestClock() }) {
             val events = mutableListOf<OpenCodeServerEvent>()
             try {
                 OpenCodeClient.liveValue.events(server).collect { events += it }

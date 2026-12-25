@@ -158,7 +158,7 @@ internal fun requestBody(method: String, body: ByteArray?): RequestBody? = when 
 }
 
 /** The status error copy shared by every route. */
-internal fun statusError(
+internal suspend fun statusError(
     status: Int,
     retryAfterHeader: String?,
     locationMissing: Boolean = false,
@@ -231,6 +231,7 @@ internal suspend fun perform(
     val url = server.endpoint(path, query) ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
     val contact = server.persistenceID
     val idempotency = idempotency ?: RequestIdempotency.forMethod(method)
+    val clock = dependency(Clock)
     // Only a read that can be sent again is cut off when the link changes: not a send or a reply
     // (whether it acted would be unknown), not a GET that spends something (a pairing code), not
     // a long poll, and not a probe, which tests the one address it was given.
@@ -249,7 +250,7 @@ internal suspend fun perform(
             val epoch = link.epoch()
             val target = if (isConnectionProbe) server else link.route(server)
             val targetURL = target.endpoint(path, query) ?: url
-            val sentAt = Clock.liveValue.now()
+            val sentAt = clock.now()
             try {
                 performOnce(
                     targetURL, path, method, body, timeout, followsRedirects, longPoll, isConnectionProbe,
