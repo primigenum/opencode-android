@@ -227,7 +227,7 @@ class OpenCodeClientFamilyTests {
                 overrides = mapOf(endpoint to ClientFamilyHTTPFixture.Response(status = 503, body = "")),
             )
             try {
-                expectFailure("The server returned HTTP 503.") {
+                expectFailure(OpenCodeClientError.Kind.Http, statusCode = 503) {
                     OpenCodeClient.liveValue.sessionFamily(fixture.server, fixture.root)
                 }
             } finally {
@@ -243,7 +243,10 @@ class OpenCodeClientFamilyTests {
             overrides = mapOf("a" to ClientFamilyHTTPFixture.Response(body = """{"data":[{"id":"broken"}]}""")),
         )
         try {
-            expectFailure("The server response does not match the current OpenCode V2 contract.") {
+            expectFailure(
+                OpenCodeClientError.Kind.ResponseContract,
+                waitFailure = OpenCodeClientError.WaitFailure.ContractMismatch,
+            ) {
                 OpenCodeClient.liveValue.sessionFamily(fixture.server, fixture.root)
             }
         } finally {
@@ -269,7 +272,7 @@ class OpenCodeClientFamilyTests {
             try {
                 fixture.waitForStarts(listOf("a", "b", "active"))
                 fixture.release(listOf("a"))
-                expectFailure("The server returned HTTP 503.") { load.await().getOrThrow() }
+                expectFailure(OpenCodeClientError.Kind.Http, statusCode = 503) { load.await().getOrThrow() }
                 fixture.waitForIdle()
                 assertEquals(0, fixture.outstandingRequests)
             } finally {

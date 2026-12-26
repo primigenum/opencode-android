@@ -21,6 +21,7 @@ import ai.opencode.server.retry.TransportFailure
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -33,6 +34,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -879,29 +881,28 @@ class ServerLinkTests {
     @Test fun aStreamWithOnlyHeartbeatsAndNoServerConnectedEndsAtTheConnectDeadline() {
         val fixture = WireFixture { Reply.Open(200, ": heartbeat\n\n") }
         try {
-            // Ten seconds of steps past the deadline is well short of the 45 s idle one.
-            expectTimeout(fixture, EventStreamWatchdog.CONNECT_DEADLINE, sendsALine = false, graceSteps = 20)
+            expectTimeout(fixture, EventStreamWatchdog.CONNECT_DEADLINE, sendsALine = false)
         } finally {
             fixture.close()
         }
     }
 
-    private fun expectTimeout(fixture: WireFixture, deadline: Duration, sendsALine: Boolean, graceSteps: Int = 200) = runBlocking {
-        val clock = TestClock()
-        val outcome = AtomicReference<OpenCodeClientError?>(null)
-        val done = AtomicBoolean(false)
-        val sawLine = AtomicBoolean(false)
+    private fun expectTimeout(fixture: WireFixture, deadline: Duration, sendsALine: Boolean) = runBlocking {
+        val clock = GateClock()
+        val outcome = CompletableDeferred<OpenCodeClientError?>()
+        val sawLine = CompletableDeferred<Unit>()
         val reader = launch(Dispatchers.Default) {
             // The stream tells the link about each line; the test waits on that, not on a fixed
             // pause, so a slow machine can't read the first line after time has moved.
             withDependenciesSuspending({
-                this[ServerLinkClient] = ServerLinkClient.testValue.copy(noteStreamActivity = { sawLine.set(true) })
+                this[ServerLinkClient] = ServerLinkClient.testValue.copy(noteStreamActivity = { sawLine.complete(Unit) })
             }) {
                 NetworkRetry.clock.withValue(clock) {
                     try {
                         OpenCodeClient.liveValue.events(fixture.server).collect {}
+                        outcome.complete(null)
                     } catch (error: OpenCodeClientError) {
-                        outcome.set(error)
+                        outcome.complete(error)
                     } catch (error: CancellationException) {
                         throw error
                     } catch (error: Throwable) {
@@ -909,34 +910,63 @@ class ServerLinkTests {
                     }
                 }
             }
-            done.set(true)
         }
         // Let the request (and its first line, when the fixture sends one) land before time moves.
-        for (attempt in 0 until 500) {
-            val landed = if (sendsALine) sawLine.get() else fixture.requests.isNotEmpty()
-            if (landed) break
-            delay(10)
+        if (sendsALine) withTimeout(5_000) { sawLine.await() } else withTimeout(5_000) { fixture.awaitRequest() }
+        val firstSleep = withTimeout(5_000) { clock.nextSleep() }
+        if (sendsALine) {
+            // The watchdog wakes at its first deadline and sleeps to the idle one.
+            clock.advanceTo(deadline - 1.seconds)
+            val next = withTimeout(5_000) { clock.nextSleep() }
+            assertEquals(deadline, next.deadline)
+            assertFalse("Not before the deadline", outcome.isCompleted)
+            clock.advanceTo(deadline)
+        } else {
+            assertEquals(deadline, firstSleep.deadline)
+            clock.advanceTo(deadline - 1.seconds)
+            assertFalse("Not before the deadline", outcome.isCompleted)
+            clock.advanceTo(deadline)
         }
-        delay(50)
-        clock.advance(deadline - 1.seconds)
-        delay(50)
-        assertFalse("Not before the deadline", done.get())
-        // The watchdog wakes on another thread: under load it can read the clock before the jump
-        // and register its next sleep after it, landing that sleep up to a deadline later. Keep
-        // stepping until the stream ends rather than a fixed 20 s.
-        for (attempt in 0 until graceSteps) {
-            if (done.get()) break
-            clock.advance(500.milliseconds)
-            delay(10)
-        }
-        // Past the deadline; a loaded machine can take a moment to wind the stream down.
-        for (attempt in 0 until 500) {
-            if (done.get()) break
-            delay(10)
-        }
+        val error = withTimeout(5_000) { outcome.await() }
         reader.cancel()
-        assertTrue(done.get())
-        assertEquals(TransportFailure.TimedOut, outcome.get()?.transport)
+        assertEquals(TransportFailure.TimedOut, error?.transport)
+    }
+
+    /**
+     * A [Clock] whose sleepers only wake when the test moves time to their deadline. Each sleep is
+     * registered on [nextSleep], so the test knows the timer sits at a known deadline before it
+     * moves time past it.
+     */
+    private class GateClock : Clock {
+        class Waiter(val deadline: Duration, val wake: CompletableDeferred<Unit>)
+
+        private val lock = Any()
+        private var time = Duration.ZERO
+        private val waiters = mutableListOf<Waiter>()
+        private val arrivals = Channel<Waiter>(Channel.UNLIMITED)
+
+        override fun now(): Duration = synchronized(lock) { time }
+
+        override suspend fun sleep(duration: Duration) {
+            if (duration <= Duration.ZERO) return
+            val waiter = synchronized(lock) { Waiter(time + duration, CompletableDeferred()).also { waiters += it } }
+            arrivals.trySend(waiter)
+            try {
+                waiter.wake.await()
+            } finally {
+                synchronized(lock) { waiters.remove(waiter) }
+            }
+        }
+
+        suspend fun nextSleep(): Waiter = arrivals.receive()
+
+        fun advanceTo(target: Duration) {
+            val due = synchronized(lock) {
+                if (target > time) time = target
+                waiters.filter { it.deadline <= time }.also { waiters.removeAll(it) }
+            }
+            due.forEach { it.wake.complete(Unit) }
+        }
     }
 
     // Probe retry

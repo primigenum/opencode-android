@@ -3,6 +3,7 @@ package ai.opencode.server.testing
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeSessionFamily
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.fail
 
 /** Runs [block] with [fixture], closing it afterwards. */
@@ -38,12 +39,20 @@ suspend inline fun <reified T : Throwable> expectThrows(block: suspend () -> Uni
     throw IllegalStateException()
 }
 
-/** Asserts [operation] fails with [message]. */
-suspend fun expectFailure(message: String, operation: suspend () -> OpenCodeSessionFamily) {
+/** Asserts [operation] fails with an [OpenCodeClientError] classified as [kind], [statusCode] and [waitFailure]. */
+suspend fun expectFailure(
+    kind: OpenCodeClientError.Kind,
+    statusCode: Int? = null,
+    waitFailure: OpenCodeClientError.WaitFailure? = null,
+    operation: suspend () -> OpenCodeSessionFamily,
+) {
     try {
         operation()
-        fail("Expected the client to fail: $message")
+        fail("Expected the client to fail: ${kind.name}")
     } catch (error: OpenCodeClientError) {
-        assertEquals(message, error.message)
+        assertEquals(kind, error.kind)
+        assertEquals(statusCode, error.statusCode)
+        assertEquals(waitFailure, error.waitFailure)
+        assertFalse(error.isLocationMissing)
     }
 }

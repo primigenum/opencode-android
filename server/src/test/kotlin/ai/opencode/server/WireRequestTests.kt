@@ -68,7 +68,8 @@ class WireRequestTests {
             assertTrue(error.locationMissing)
             assertEquals(OpenCodeClientError.Kind.Http, error.kind)
             assertEquals(404, error.statusCode)
-            assertEquals(OpenCodeClientError.FOLDER_GONE_MESSAGE, error.message)
+            assertNull(error.waitFailure)
+            assertFalse(error.isRetryableWaitError)
             assertEquals("HTTP 404", error.logSummary)
         }
         // A bare 404 (a missing route or message) isn't a missing folder.
@@ -91,7 +92,11 @@ class WireRequestTests {
             val error = expectClientError {
                 OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "ship it", OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
             }
-            assertEquals("The server returned HTTP 500.", error.message)
+            assertEquals(OpenCodeClientError.Kind.Http, error.kind)
+            assertEquals(500, error.statusCode)
+            assertNull(error.waitFailure)
+            assertTrue(error.isRetryableWaitError)
+            assertEquals("HTTP 500", error.logSummary)
         }
         val refused = """{"_tag":"InvalidRequestError","message":"Missing required form field: region","kind":"integration_authorization"}"""
         withFixture(WireFixture { Reply.Json(400, refused) }) { fixture ->

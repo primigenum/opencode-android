@@ -5,6 +5,7 @@ import ai.opencode.server.EventStreamOverflow
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
@@ -40,13 +41,20 @@ class MultipleWindowsTests {
     private class Upstream {
         private val lock = Any()
         private val streams = mutableListOf<SendChannel<OpenCodeServerEvent>>()
+        private val openedSignals = Channel<Unit>(Channel.UNLIMITED)
         @Volatile var isTerminated = false
             private set
         val opened: Int get() = synchronized(lock) { streams.size }
 
         fun make(): Flow<OpenCodeServerEvent> = callbackFlow {
             synchronized(lock) { streams += channel }
+            openedSignals.trySend(Unit)
             awaitClose { isTerminated = true }
+        }
+
+        /** Waits until the upstream has been opened [count] times, without polling. */
+        suspend fun awaitOpened(count: Int) {
+            while (synchronized(lock) { streams.size } < count) openedSignals.receive()
         }
 
         fun send(event: OpenCodeServerEvent) {
@@ -58,10 +66,6 @@ class MultipleWindowsTests {
         }
     }
 
-    private suspend fun eventually(timeout: Duration = 1.seconds, condition: () -> Boolean) {
-        withTimeout(timeout) { while (!condition()) delay(5) }
-    }
-
     private suspend fun ReceiveChannel<OpenCodeServerEvent>.next(): OpenCodeServerEvent = withTimeout(1.seconds) { receive() }
 
     @Test
@@ -71,8 +75,11 @@ class MultipleWindowsTests {
         coroutineScope {
             val first = hub.subscribe(server).produceIn(this)
             val second = hub.subscribe(server).produceIn(this)
-            eventually { upstream.opened == 1 }
-            delay(20)
+            upstream.awaitOpened(1)
+            // A second window may subscribe after this event and still hears it on join.
+            upstream.send(OpenCodeServerEvent.Connected)
+            assertEquals(OpenCodeServerEvent.Connected, first.next())
+            assertEquals(OpenCodeServerEvent.Connected, second.next())
 
             upstream.send(OpenCodeServerEvent.ExecutionStarted("a"))
             assertEquals(OpenCodeServerEvent.ExecutionStarted("a"), first.next())
@@ -90,7 +97,7 @@ class MultipleWindowsTests {
         val hub = SharedEventStreams { upstream.make() }
         coroutineScope {
             val first = hub.subscribe(server).produceIn(this)
-            eventually { upstream.opened == 1 }
+            upstream.awaitOpened(1)
             upstream.send(OpenCodeServerEvent.Connected)
             assertEquals(OpenCodeServerEvent.Connected, first.next())
 
@@ -124,7 +131,7 @@ class MultipleWindowsTests {
                 }
             }
             val healthy = hub.subscribe(server).produceIn(this)
-            eventually { upstream.opened == 1 }
+            upstream.awaitOpened(1)
             upstream.send(OpenCodeServerEvent.Connected)
             assertEquals(OpenCodeServerEvent.Connected, healthy.next())
             stalledSubscribed.await()
@@ -174,10 +181,14 @@ class MultipleWindowsTests {
         val hub = SharedEventStreams { upstream.make() }
         coroutineScope {
             val ends = AtomicInteger(0)
-            val first = launch { runCatching { hub.subscribe(server).collect { fail("No events were sent") } }.onFailure { ends.incrementAndGet() } }
-            val second = launch { runCatching { hub.subscribe(server).collect { fail("No events were sent") } }.onFailure { ends.incrementAndGet() } }
-            eventually { upstream.opened == 1 }
-            delay(20)
+            val joined = Channel<Unit>(Channel.UNLIMITED)
+            val first = launch { runCatching { hub.subscribe(server).collect { joined.trySend(Unit) } }.onFailure { ends.incrementAndGet() } }
+            val second = launch { runCatching { hub.subscribe(server).collect { joined.trySend(Unit) } }.onFailure { ends.incrementAndGet() } }
+            upstream.awaitOpened(1)
+            // The shared Connected event confirms both windows registered, including a late joiner.
+            upstream.send(OpenCodeServerEvent.Connected)
+            joined.receive()
+            joined.receive()
 
             upstream.end()
             first.join()
@@ -185,8 +196,7 @@ class MultipleWindowsTests {
             assertEquals(2, ends.get())
 
             val again = hub.subscribe(server).produceIn(this)
-            eventually { upstream.opened == 2 }
-            delay(20)
+            upstream.awaitOpened(2)
             upstream.send(OpenCodeServerEvent.ExecutionEnded("b"))
             assertEquals(OpenCodeServerEvent.ExecutionEnded("b"), again.next())
             again.cancel()
@@ -201,9 +211,8 @@ class MultipleWindowsTests {
             gate.await()
             7
         }
-        val first = async { reads.run("server", read) }
-        val second = async { reads.run("server", read) }
-        delay(50)
+        val first = async(start = CoroutineStart.UNDISPATCHED) { reads.run("server", read) }
+        val second = async(start = CoroutineStart.UNDISPATCHED) { reads.run("server", read) }
         gate.complete(Unit)
         assertEquals(7, first.await())
         assertEquals(7, second.await())
