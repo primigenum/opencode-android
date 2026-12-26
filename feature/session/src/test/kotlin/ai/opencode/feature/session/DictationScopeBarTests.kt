@@ -2,6 +2,7 @@ package ai.opencode.feature.session
 
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.OpenCodeAppTheme
+import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.feature.composer.DictationDrag
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.MicPressCallbacks
@@ -18,16 +19,22 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.dp
 import java.time.Duration
 import kotlin.math.abs
@@ -64,7 +71,21 @@ class DictationScopeBarTests {
 
     @Test fun shortTranscriptKeepsTheBarCompactAndLongUsesFiveTitleLines() {
         var transcript by mutableStateOf("Hola")
-        val (activity, view) = mount {
+        var oneLineHeight by mutableFloatStateOf(0f)
+        var twoLineHeight by mutableFloatStateOf(0f)
+        val view = mount {
+            Text(
+                "A",
+                style = OpenCodeTextStyles.title3,
+                onTextLayout = { oneLineHeight = it.size.height.toFloat() },
+                modifier = Modifier.alpha(0f),
+            )
+            Text(
+                "A\nB",
+                style = OpenCodeTextStyles.title3,
+                onTextLayout = { twoLineHeight = it.size.height.toFloat() },
+                modifier = Modifier.alpha(0f),
+            )
             DictationScopeBar(
                 pose = pose(locked = true),
                 isRunning = false,
@@ -75,28 +96,41 @@ class DictationScopeBarTests {
                 modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
             )
         }
-        val linePx = 24f * activity.resources.configuration.fontScale * activity.resources.displayMetrics.density
+        await(
+            view,
+            {
+                "layouts are measured: short=${scrollNode(view).boundsInRoot.height} " +
+                    "one=$oneLineHeight two=$twoLineHeight"
+            },
+        ) { scrollNode(view).boundsInRoot.height > 0f && oneLineHeight > 0f && twoLineHeight > oneLineHeight }
+        val lineHeight = twoLineHeight - oneLineHeight
+        assertTrue("title3 line height is measured: $lineHeight", lineHeight > 0f)
         val shortScroll = scrollNode(view)
-        assertTrue(
-            "short line fits the bar's 48 dp minimum height: ${shortScroll.boundsInRoot.height}",
-            shortScroll.boundsInRoot.height < 48f,
-        )
-        assertTrue("short transcript has nothing to scroll", shortScroll.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() == 0f)
+        val shortHeight = shortScroll.boundsInRoot.height
+        val minBar = 48f * view.resources.displayMetrics.density
+        assertTrue("short line fits the bar's 48 dp minimum height: $shortHeight", shortHeight < minBar)
+        assertTrue("short transcript has nothing to scroll", shortScroll.rangeMax() == 0f)
 
         transcript = LONG_TRANSCRIPT
-        pump(view)
+        await(
+            view,
+            { "long transcript is laid out: height=${scrollNode(view).boundsInRoot.height} max=${scrollNode(view).rangeMax()}" },
+        ) {
+            scrollNode(view).let { it.rangeMax() > 0f && it.boundsInRoot.height > shortHeight }
+        }
         val longScroll = scrollNode(view)
-        val expected = 5f * linePx
+        val longHeight = longScroll.boundsInRoot.height
+        val expected = 5f * lineHeight
         assertTrue(
-            "viewport holds five title3 lines: ${longScroll.boundsInRoot.height} vs $expected",
-            abs(longScroll.boundsInRoot.height - expected) < 2f,
+            "viewport holds five title3 lines: $longHeight vs $expected (line $lineHeight)",
+            abs(longHeight - expected) < 2f,
         )
-        assertTrue("long transcript scrolls", longScroll.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() > 0f)
+        assertTrue("long transcript scrolls", longScroll.rangeMax() > 0f)
     }
 
     @Test fun longTranscriptFollowsTheEndUntilTheReaderScrollsAwayThenResumesAtTheEnd() {
         var transcript by mutableStateOf(LONG_TRANSCRIPT)
-        val (activity, view) = mount {
+        val view = mount {
             DictationScopeBar(
                 pose = pose(locked = true),
                 isRunning = false,
@@ -107,62 +141,70 @@ class DictationScopeBarTests {
                 modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
             )
         }
-        // Opens at the latest words.
+        await(
+            view,
+            { "long transcript opens at the end: max=${scrollNode(view).rangeMax()} value=${scrollNode(view).scrollValue()}" },
+        ) { scrollNode(view).let { it.rangeMax() > 0f && atEnd(it) } }
         val first = scrollNode(view)
-        val firstMax = first.config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
+        val firstMax = first.rangeMax()
         assertTrue("transcript overflows the five-line viewport", firstMax > 0f)
         assertNear("opens at the end", firstMax, first.scrollValue())
-        val bounds = first.boundsInRoot
 
         // New words while at the end: the viewport follows with no animation.
         transcript = LONG_TRANSCRIPT + " " + MORE_TRANSCRIPT
-        pump(view)
+        await(
+            view,
+            { "appended words follow the end: max=${scrollNode(view).rangeMax()} value=${scrollNode(view).scrollValue()}" },
+        ) { scrollNode(view).let { it.rangeMax() > firstMax && atEnd(it) } }
         val grown = scrollNode(view)
-        val grownMax = grown.config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
+        val grownMax = grown.rangeMax()
         assertTrue("appended words grow the scroll range", grownMax > firstMax)
         assertNear("auto-followed the end", grownMax, grown.scrollValue())
 
-        // The reader drags down to read earlier words: the bar must keep that place.
-        drag(view, Offset(bounds.center.x, bounds.top + 10f), Offset(bounds.center.x, bounds.top + 100f))
+        // The reader scrolls up to read earlier words: the bar must keep that place.
+        val held = grownMax * 0.25f
+        scrollBy(view, held - grown.scrollValue())
+        await(
+            view,
+            { "the reader scrolled up: expected $held but was ${scrollNode(view).scrollValue()} (max $grownMax)" },
+        ) { scrollNode(view).let { it.scrollValue() < grownMax && abs(it.scrollValue() - held) < 1f } }
         val scrolledBack = scrollNode(view)
-        assertTrue(
-            "dragging down reveals earlier text: ${scrolledBack.scrollValue()} vs $grownMax",
-            scrolledBack.scrollValue() < grownMax,
-        )
-        val held = scrolledBack.scrollValue()
+        val kept = scrolledBack.scrollValue()
+        assertTrue("scrolling up reveals earlier text: $kept vs $grownMax", kept < grownMax)
         transcript = LONG_TRANSCRIPT + " " + MORE_TRANSCRIPT + " " + MORE_TRANSCRIPT
-        pump(view)
+        await(
+            view,
+            { "new words grow the range: max=${scrollNode(view).rangeMax()} vs $grownMax" },
+        ) { scrollNode(view).rangeMax() > grownMax }
+        repeat(2) { frame(view) }
         val afterMore = scrollNode(view)
-        assertTrue(
-            "new words grow the range without stealing the reader's place",
-            afterMore.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() > grownMax,
-        )
-        assertNear("kept the reader's place", held, afterMore.scrollValue())
+        assertTrue("new words grow the range without stealing the reader's place", afterMore.rangeMax() > grownMax)
+        assertNear("kept the reader's place", kept, afterMore.scrollValue())
 
         // Returning to the end resumes the follow.
-        repeat(3) {
-            if (afterMore.scrollValue() < afterMore.config[SemanticsProperties.VerticalScrollAxisRange].maxValue()) {
-                val scroll = scrollNode(view)
-                val rect = scroll.boundsInRoot
-                drag(view, Offset(rect.center.x, rect.bottom - 10f), Offset(rect.center.x, rect.top + 10f))
-            }
-        }
-        val atEnd = scrollNode(view)
-        val resumedMax = atEnd.config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
-        assertNear("dragging up returns to the end", resumedMax, atEnd.scrollValue())
-        val maxAfterResume = resumedMax
+        scrollBy(view, afterMore.rangeMax() - afterMore.scrollValue())
+        await(
+            view,
+            { "returning to the end resumes at the end: max=${scrollNode(view).rangeMax()} value=${scrollNode(view).scrollValue()}" },
+        ) { atEnd(scrollNode(view)) }
+        val resumed = scrollNode(view)
+        val resumedMax = resumed.rangeMax()
+        assertNear("returning to the end resumes the follow", resumedMax, resumed.scrollValue())
         transcript = LONG_TRANSCRIPT + " " + MORE_TRANSCRIPT + " " + MORE_TRANSCRIPT + " " + MORE_TRANSCRIPT
-        pump(view)
+        await(
+            view,
+            { "new words follow the resumed end: max=${scrollNode(view).rangeMax()} value=${scrollNode(view).scrollValue()}" },
+        ) { scrollNode(view).let { it.rangeMax() > resumedMax && atEnd(it) } }
         val followed = scrollNode(view)
-        val followedMax = followed.config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
-        assertTrue("new words grow the range again", followedMax > maxAfterResume)
+        val followedMax = followed.rangeMax()
+        assertTrue("new words grow the range again", followedMax > resumedMax)
         assertNear("follow resumed once back at the end", followedMax, followed.scrollValue())
     }
 
     @Test fun lockedTranscriptTakesDragsAndTapsBeforeTheComposerBelow() {
         var transcript by mutableStateOf(LONG_TRANSCRIPT)
         var composerTaps = 0
-        val (activity, view) = mount {
+        val view = mount {
             Box(Modifier.fillMaxSize()) {
                 Box(Modifier.matchParentSize().clickable { composerTaps++ })
                 DictationScopeBar(
@@ -176,19 +218,27 @@ class DictationScopeBarTests {
                 )
             }
         }
+        await(
+            view,
+            { "locked bar starts at the end: max=${scrollNode(view).rangeMax()} value=${scrollNode(view).scrollValue()}" },
+        ) { scrollNode(view).let { it.rangeMax() > 0f && atEnd(it) } }
         val scroll = scrollNode(view)
         val bounds = scroll.boundsInRoot
         val before = scroll.scrollValue()
-        val max = scroll.config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
+        val max = scroll.rangeMax()
         assertTrue(max > 0f)
         assertNear("starts at the end", max, before)
 
         drag(view, Offset(bounds.center.x, bounds.top + 10f), Offset(bounds.center.x, bounds.top + 100f))
+        await(
+            view,
+            { "a locked bar still scrolls on a vertical drag: ${scrollNode(view).scrollValue()} vs $before" },
+        ) { scrollNode(view).scrollValue() < before }
         val after = scrollNode(view).scrollValue()
         assertTrue("a locked bar still scrolls on a vertical drag: $after vs $before", after < before)
 
         tap(view, bounds.center.x, bounds.center.y)
-        pump(view)
+        repeat(2) { frame(view) }
         assertEquals("a tap on the locked transcript never reaches the composer beneath", 0, composerTaps)
     }
 
@@ -203,7 +253,7 @@ class DictationScopeBarTests {
             onLocked = { events += "locked" },
             onInterrupted = { events += "interrupted" },
         )
-        val (activity, view) = mount {
+        val view = mount {
             Box(Modifier.fillMaxSize()) {
                 Box(
                     Modifier
@@ -222,30 +272,35 @@ class DictationScopeBarTests {
                 )
             }
         }
-        pump(view)
+        await(
+            view,
+            { "starts at the end: max=${scrollNode(view).rangeMax()} value=${scrollNode(view).scrollValue()}" },
+        ) { scrollNode(view).let { it.rangeMax() > 0f && atEnd(it) } }
         val scroll = scrollNode(view)
         val bounds = scroll.boundsInRoot
         val before = scroll.scrollValue()
-        val max = scroll.config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
+        val max = scroll.rangeMax()
         assertTrue(max > 0f)
         assertNear("starts at the end", max, before)
 
         val mic = Offset(24f, 24f)
         val downTime = SystemClock.uptimeMillis()
         send(view, pointerEvent(MotionEvent.ACTION_DOWN, downTime, downTime, 0 to mic))
-        pump(view)
-        pump(view)
-        assertTrue("the hold announced its press: $events", events.contains("began"))
+        await(view, { "the hold announced its press: $events" }) { events.contains("began") }
         val second = Offset(bounds.center.x, bounds.top + 10f)
         send(view, pointerEvent(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), downTime, downTime + 60, 0 to mic, 1 to second))
-        pump(view)
+        frame(view)
         var time = downTime + 60
         for (step in 1..8) {
             time += 16
             val y = second.y + step * 12f
             send(view, pointerEvent(MotionEvent.ACTION_MOVE, downTime, time, 0 to mic, 1 to Offset(second.x, y)))
-            pump(view)
+            frame(view)
         }
+        await(
+            view,
+            { "the second finger scrolled the transcript during the hold: ${scrollNode(view).scrollValue()} vs $before" },
+        ) { scrollNode(view).scrollValue() < before }
         val after = scrollNode(view).scrollValue()
         assertTrue("the second finger scrolled the transcript during the hold: $after vs $before", after < before)
         assertTrue("the hold was not interrupted", !events.contains("interrupted"))
@@ -254,12 +309,11 @@ class DictationScopeBarTests {
         // Lift the mic's finger while the scrolling finger is still down: its release is a send, not an interruption.
         time += 320
         send(view, pointerEvent(MotionEvent.ACTION_POINTER_UP, downTime, time, 0 to mic, 1 to Offset(second.x, second.y + 96f)))
-        pump(view)
-        assertTrue("the hold ends as a release: $events", events.contains("released"))
+        await(view, { "the hold ends as a release: $events" }) { events.contains("released") }
         assertTrue("the release is not an interruption: $events", !events.contains("interrupted"))
         time += 16
         send(view, pointerEvent(MotionEvent.ACTION_UP, downTime, time, 1 to Offset(second.x, second.y + 96f)))
-        pump(view)
+        frame(view)
     }
 
     private fun pose(locked: Boolean, holding: Boolean = false): DictationBarPose = DictationBarPose(
@@ -270,31 +324,35 @@ class DictationScopeBarTests {
         visuals = DictationHoldVisuals(showsGuides = holding),
     )
 
-    private fun mount(content: @androidx.compose.runtime.Composable BoxScope.() -> Unit): Pair<ComponentActivity, ComposeView> {
+    private fun mount(content: @androidx.compose.runtime.Composable BoxScope.() -> Unit): ComposeView {
         val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         val activity = controller.get()
         val view = ComposeView(activity)
         activity.setContentView(view)
         view.setContent { OpenCodeAppTheme { Box(Modifier.fillMaxSize(), content = content) } }
         mounted += controller to view
-        pump(view)
-        return activity to view
+        await(view, { "the transcript scroll node is on screen" }) { scrollNodeOrNull(view) != null }
+        return view
     }
 
-    /** Lets compositions, pointer coroutines and frames run, then measures and lays out again. */
-    private fun pump(view: ComposeView? = null) {
+    /** Advances one frame deterministically and lays the view out again. */
+    private fun frame(view: ComposeView) {
         val main = shadowOf(Looper.getMainLooper())
-        repeat(10) {
-            main.idleFor(Duration.ofMillis(16))
-            main.idle()
-            relayout(view)
-        }
+        main.idleFor(Duration.ofMillis(16))
         main.idle()
         relayout(view)
     }
 
-    private fun relayout(view: ComposeView?) {
-        if (view == null || view.width <= 0 || view.height <= 0) return
+    private fun await(view: ComposeView, message: () -> String, condition: () -> Boolean) {
+        repeat(SETTLE_FRAMES) {
+            if (condition()) return
+            frame(view)
+        }
+        assertTrue(message(), condition())
+    }
+
+    private fun relayout(view: ComposeView) {
+        if (view.width <= 0 || view.height <= 0) return
         val widthSpec = View.MeasureSpec.makeMeasureSpec(view.width, View.MeasureSpec.EXACTLY)
         val heightSpec = View.MeasureSpec.makeMeasureSpec(view.height, View.MeasureSpec.EXACTLY)
         view.forceLayout()
@@ -306,19 +364,34 @@ class DictationScopeBarTests {
         child.layout(0, 0, view.width, view.height)
     }
 
-    private fun findRoot(view: ComposeView): RootForTest? {
-        val child = view.getChildAt(0) as? RootForTest
-        assertNotNull("Compose root is attached", child)
-        return child
+    private fun scrollNodeOrNull(view: ComposeView): SemanticsNode? {
+        val root = view.getChildAt(0) as? RootForTest ?: return null
+        return root.semanticsOwner
+            .getAllSemanticsNodes(mergingEnabled = false)
+            .firstOrNull { SemanticsProperties.VerticalScrollAxisRange in it.config }
     }
 
-    private fun scrollNode(view: ComposeView): androidx.compose.ui.semantics.SemanticsNode =
-        findRoot(view)!!.semanticsOwner
+    private fun scrollNode(view: ComposeView): SemanticsNode {
+        val root = view.getChildAt(0) as? RootForTest
+        assertNotNull("Compose root is attached", root)
+        return root!!.semanticsOwner
             .getAllSemanticsNodes(mergingEnabled = false)
             .first { SemanticsProperties.VerticalScrollAxisRange in it.config }
+    }
 
-    private fun androidx.compose.ui.semantics.SemanticsNode.scrollValue(): Float =
+    private fun SemanticsNode.rangeMax(): Float =
+        config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
+
+    private fun SemanticsNode.scrollValue(): Float =
         config[SemanticsProperties.VerticalScrollAxisRange].value()
+
+    private fun atEnd(node: SemanticsNode): Boolean = abs(node.rangeMax() - node.scrollValue()) < 1f
+
+    private fun scrollBy(view: ComposeView, delta: Float) {
+        val action = scrollNode(view).config.getOrNull(SemanticsActions.ScrollBy)?.action
+        assertNotNull("the transcript exposes a scroll action", action)
+        assertTrue("the transcript accepted the scroll action", action!!.invoke(0f, delta))
+    }
 
     private fun assertNear(message: String, expected: Float, actual: Float) {
         assertTrue("$message: expected $expected but was $actual", abs(expected - actual) < 1f)
@@ -328,31 +401,31 @@ class DictationScopeBarTests {
         val down = SystemClock.uptimeMillis()
         var time = down
         view.dispatchTouchEvent(MotionEvent.obtain(down, time, MotionEvent.ACTION_DOWN, from.x, from.y, 0))
-        pump(view)
+        frame(view)
         for (step in 1..10) {
             time += 16
             val f = step / 10f
             view.dispatchTouchEvent(MotionEvent.obtain(down, time, MotionEvent.ACTION_MOVE, from.x + (to.x - from.x) * f, from.y + (to.y - from.y) * f, 0))
-            pump(view)
+            frame(view)
         }
         repeat(8) {
             time += 16
             view.dispatchTouchEvent(MotionEvent.obtain(down, time, MotionEvent.ACTION_MOVE, to.x, to.y, 0))
-            pump(view)
+            frame(view)
         }
         time += 16
         view.dispatchTouchEvent(MotionEvent.obtain(down, time, MotionEvent.ACTION_UP, to.x, to.y, 0))
-        pump(view)
+        frame(view)
     }
 
     private fun tap(view: ComposeView, x: Float, y: Float) {
         val down = SystemClock.uptimeMillis()
         var time = down
         view.dispatchTouchEvent(MotionEvent.obtain(down, time, MotionEvent.ACTION_DOWN, x, y, 0))
-        pump(view)
+        frame(view)
         time += 60
         view.dispatchTouchEvent(MotionEvent.obtain(down, time, MotionEvent.ACTION_UP, x, y, 0))
-        pump(view)
+        frame(view)
     }
 
     private fun pointerEvent(action: Int, downTime: Long, eventTime: Long, vararg pointers: Pair<Int, Offset>): MotionEvent {
@@ -385,6 +458,7 @@ class DictationScopeBarTests {
     }
 
     companion object {
+        private const val SETTLE_FRAMES = 60
         private const val LONG_TRANSCRIPT =
             "El dictado en vivo escribe cada palabra mientras hablo y la barra muestra las últimas líneas del texto " +
                 "con una tipografía más grande y fácil de leer sin perder de vista los controles del micrófono. " +
