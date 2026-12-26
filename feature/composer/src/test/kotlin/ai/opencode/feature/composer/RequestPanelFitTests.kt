@@ -96,7 +96,7 @@ class RequestPanelFitTests {
     }
 
     @Test fun theCapIsTheRoomLessTheHeaderAndTheComposersChrome() {
-        // iPhone 17 Pro, keyboard up: 484 pt of room, a 52 pt header, 154 pt of pills, bar and margins.
+        // Keyboard up: 484 dp of room, a 52 dp header, 154 dp of pills, bar and margins.
         assertEquals(278f, RequestPanelFit.panelCap(room = 484f, header = 52f, chrome = 154f))
         assertEquals(0f, RequestPanelFit.panelCap(room = 100f, header = 52f, chrome = 154f))
         // Unmeasured: no cap.

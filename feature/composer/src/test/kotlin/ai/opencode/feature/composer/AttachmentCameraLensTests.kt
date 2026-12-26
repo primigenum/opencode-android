@@ -10,7 +10,7 @@ import org.junit.Test
 import java.util.UUID
 
 class AttachmentCameraLensTests {
-    /** iPhone 15 Pro–style triple camera: ultra wide at 1.0, wide at 2.0, 3× telephoto at 6.0. */
+    /** A triple camera: ultra wide at 1.0, wide at 2.0, 3× telephoto at 6.0. */
     private val triple = CameraDeviceDescription(
         position = Position.Back,
         lenses = listOf(Lens.UltraWide, Lens.Wide, Lens.Telephoto),

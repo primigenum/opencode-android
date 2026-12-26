@@ -165,8 +165,8 @@ internal class ComposerSavedSelection(private val saved: List<Int>? = null) {
 }
 
 /**
- * The composer tunables the text input reads (iOS `ComposerTunables`, `Session/ComposerViews.swift`):
- * their baked defaults. The session area's composer tunables keep the same names.
+ * The composer tunables the text input reads, at their baked defaults. The session area's
+ * composer tunables keep the same names.
  */
 object ComposerTextInputTunables {
     /**
@@ -187,8 +187,8 @@ object ComposerTextInputTunables {
 
 /**
  * Rules for a downward swipe on the focused composer dismissing the keyboard, and an upward
- * swipe on the unfocused composer pulling it up (iOS `ComposerSwipeDown`). Distances in dp
- * (iOS pt), velocities in dp/s; `translation.y > 0` is downward.
+ * swipe on the unfocused composer pulling it up. Distances in dp, velocities in dp/s;
+ * `translation.y > 0` is downward.
  */
 object ComposerSwipeDown {
     const val MINIMUM_DISTANCE = 18f
@@ -242,15 +242,14 @@ object ComposerSwipeDown {
 
     /**
      * Whether [point] is on or near one of a selection's rects; [reach] in the same units
-     * (iOS `BackSwipeRules.selectionHandleReach`, 24 dp).
+     * (24 dp by default).
      */
     fun selectionClaims(point: Offset, selectionRects: List<Rect>, reach: Float = BackSwipeRules.selectionHandleReach.value): Boolean =
         selectionRects.any { rect -> rect.isFinite && rect.inflate(reach).contains(point) }
 
     /**
-     * iOS `ImagePasteTextView.selectionClaims`: only a focused field's non-empty [selection]
-     * claims a touch. An unfocused field shows no selection, and a caret isn't one; its rects
-     * are only measured when it could claim.
+     * Only a focused field's non-empty [selection] claims a touch. An unfocused field shows no
+     * selection, and a caret isn't one; its rects are only measured when it could claim.
      */
     fun selectionClaims(
         point: Offset,
@@ -263,7 +262,7 @@ object ComposerSwipeDown {
 
 /**
  * Whether a drag over the composer belongs to a control inside it (the level, +, a held mic,
- * an open panel), iOS `ComposerSwipeOwnership`. Decided once, as the drag first reports, and
+ * an open panel). Decided once, as the drag first reports, and
  * kept through its last callback: the control's own gesture can end first, and the drag must
  * not pass to the keyboard's dismissal. A plain object, owned by the composer view.
  */
@@ -307,16 +306,16 @@ class ComposerSwipeOwnership {
 }
 
 /**
- * Per-field state the iOS `ImagePasteTextView` kept on itself: scroll pinning and swipe flags,
- * and the text sync of iOS `ComposerTextInput.updateUIView` ([syncText], [publish]).
+ * Per-field state of the text input: scroll pinning and swipe flags, and the text sync between
+ * the draft and the field ([syncText], [publish]).
  */
 class ComposerTextInputController {
     /** The last text the parent passed (or we reported): a different one is a programmatic change. */
     var externalText: String? = null
 
     /**
-     * iOS `isPublishingText`: set while the field reports the reader's edit. The field owns the
-     * text in that interval, so a sync that runs inside it never writes an older draft back.
+     * Set while the field reports the reader's edit. The field owns the text in that interval,
+     * so a sync that runs inside it never writes an older draft back.
      */
     var isPublishingText = false
         private set
@@ -324,7 +323,7 @@ class ComposerTextInputController {
     /** A send asked for the parent's text while the field was publishing (Return): taken once it's done. */
     var syncsAfterPublish = false
 
-    /** iOS `textFocusRequest`: the parent's last focus request; a new one places the caret at the end. */
+    /** The parent's last focus request; a new one places the caret at the end. */
     var textFocusRequest = 0
         private set
 
@@ -349,12 +348,12 @@ class ComposerTextInputController {
     var layoutTick by mutableIntStateOf(0)
     var layout: TextLayoutResult? = null
 
-    /** iOS `lastTap`: the last quick finger tap on the text's last visible line ([ComposerDoubleTap]). */
+    /** The last quick finger tap on the text's last visible line ([ComposerDoubleTap]). */
     var lastTap: ComposerTextTap? = null
 
     /**
-     * iOS `noteSelectionChange`: keeps [lastTap] only while the selection is still the caret that
-     * tap placed; typing, removing an autocomplete chip, or any other move makes it stale.
+     * Keeps [lastTap] only while the selection is still the caret that tap placed; typing,
+     * removing an autocomplete chip, or any other move makes it stale.
      */
     fun noteSelectionChange(text: String, selection: TextRange) {
         val tap = lastTap ?: return
@@ -367,14 +366,14 @@ class ComposerTextInputController {
         if (!ComposerDoubleTap.keepsTap(tap, text, selection, tapped, ComposerDoubleTap.wordAt(layout, tapped))) lastTap = null
     }
 
-    /** iOS `noteTextChange`. */
+    /** Clears [lastTap] after a text change. */
     fun noteTextChange() {
         lastTap = null
     }
 
     /**
-     * iOS `ComposerTextInput.updateUIView`'s text sync: brings the parent's draft into [state].
-     * [currentText] reads the parent's draft now, not the [text] an earlier composition captured,
+     * Brings the parent's draft into [state]. [currentText] reads the parent's draft now, not the
+     * [text] an earlier composition captured,
      * so a recomposition that lands between the reader's edit and the parent taking
      * it can't write the older draft back. A sync while the field publishes an edit does nothing.
      *
@@ -405,8 +404,8 @@ class ComposerTextInputController {
             (caret == null || caret in 0..draft.length)
         bridge?.beginProgrammaticTextUpdate()
         try {
-            // iOS `finishCompositionIfNeeded`: an open composition (an IME's composing
-            // region, voice typing) must finish before the text changes under it (a send's clear),
+            // An open composition (an IME's composing region, voice typing) must finish before the
+            // text changes under it (a send's clear),
             // or it lands in a stale range. A programmatic `edit` commits the composing region where
             // it is and restarts the IME's input, so the words it held don't come back.
             state.edit {
@@ -434,8 +433,8 @@ class ComposerTextInputController {
     }
 
     /**
-     * iOS `textViewDidChange`'s write-back: the reader's edit goes to [onTextChange] with
-     * [isPublishingText] set, so a sync it sets off can't undo it.
+     * The reader's edit goes to [onTextChange] with [isPublishingText] set, so a sync it sets off
+     * can't undo it.
      */
     fun publish(newText: String, onTextChange: (String) -> Unit) {
         isPublishingText = true
@@ -447,12 +446,12 @@ class ComposerTextInputController {
         }
     }
 
-    /** iOS `ComposerSwipePanRecognizer.textOwnership` for the drag in progress. */
+    /** Whether the drag in progress yields to the text. */
     var isSwipeYieldedToText = false
 
     /**
-     * iOS `ComposerSwipePanRecognizer`'s touch: nil ownership until decided (the finger first
-     * moves the decision distance, or the capsule asks first), then for good.
+     * Text ownership of the drag in progress: nil until decided (the finger first moves the
+     * decision distance, or the capsule asks first), then for good.
      */
     var swipeTextOwnership: Boolean? = null
     var swipeDownUptime: Long? = null
@@ -464,8 +463,8 @@ class ComposerTextInputController {
     var swipeCoordinates: LayoutCoordinates? = null
 
     /**
-     * iOS `yieldsToText()`: whether the text owns the touch; asked before the field has seen the
-     * move (the capsule's handler, on the same event), it decides from the hold so far.
+     * Whether the text owns the touch; asked before the field has seen the move (the capsule's
+     * handler, on the same event), it decides from the hold so far.
      */
     fun yieldsToText(holdBegan: Boolean, textGestureBegan: Boolean): Boolean {
         swipeTextOwnership?.let { return it }
@@ -537,7 +536,7 @@ private class ComposerFieldSwipeInput : ComposerSwipeInput {
 }
 
 /**
- * The composer's multiline text input (iOS `ComposerTextInput`, a `UITextView` bridge):
+ * The composer's multiline text input:
  *
  * - **Line cap.** Grows line by line to [lineLimit] (the composer's own six expanded, one
  *   collapsed) and only then scrolls; a short draft never rubber-bands. The expanded [topInset]
@@ -553,7 +552,7 @@ private class ComposerFieldSwipeInput : ComposerSwipeInput {
  *   that never sends ([onNonSendNewline]); ↑/↓, Escape, Tab and Return drive Composer
  *   Autocomplete while its list is open ([autocompleteBridge]).
  * - **Return sends.** With [returnKeySends] the IME shows Send; it inserts a newline the
- *   parent reads as Return (`new == old + "\n"`), as iOS does.
+ *   parent reads as Return (`new == old + "\n"`).
  * - **Swipes.** A downward swipe on the focused field dismisses the keyboard; an upward swipe
  *   on the unfocused field pulls it up ([ComposerSwipeDown], via [onDismissKeyboard] /
  *   [onFocusKeyboard]); neither fires while the text itself scrolls that way, nor while a hold
@@ -561,16 +560,16 @@ private class ComposerFieldSwipeInput : ComposerSwipeInput {
  * - **Selecting.** A drag the text is selecting with (it starts on or near the selection, or
  *   rests first) is never a swipe ([ComposerSwipeDown.textOwnsDrag]).
  * - **Keyboard insets.** The field only takes and drops focus; the session's composer docks
- *   above the IME with `imePadding()`/animated `WindowInsets.ime` (iOS keyboard docking).
+ *   above the IME with `imePadding()`/animated `WindowInsets.ime`.
  *
- * [isKeyboardHeld] is iOS `DrawerKeyboardHold`: under the open drawer no key, paste or drop
- * reaches the draft. [canTakeFocus] is iOS `isReachable`: never take focus under something that
- * takes its touches (the drawer, Settings). [topInsetFraction] sets how much of [topInset] shows
+ * [isKeyboardHeld] holds the field's keyboard: under the open drawer no key, paste or drop
+ * reaches the draft. [canTakeFocus] keeps the field from taking focus under something that takes
+ * its touches (the drawer, Settings). [topInsetFraction] sets how much of [topInset] shows
  * (the keyboard morph scrubs it; null follows [expanded]); [refusesFocus] keeps the field from
  * taking focus while something else owns the composer (One Picker open). [currentText] reads
  * the parent's draft as it is now (a composition's [text] can lag the reader's edit), and a new
  * [focusRequest] places the caret at the end ([ComposerTextInputController.syncText]). [onEdit]
- * (iOS `onEdit`) takes a typed edit and where it left the caret as one call, instead of
+ * takes a typed edit and where it left the caret as one call, instead of
  * [onTextChange] plus the bridge's own caret report.
  * [isCovered]: something is drawn over the field (the + menu); like the drawer's hold, it hides
  * the field's handles and text toolbar, which are popup windows above the app's.
@@ -609,9 +608,9 @@ fun ComposerTextInput(
     onEdit: ((String, ComposerAutocompleteAction.CaretUpdate) -> Unit)? = null,
     isCovered: Boolean = false,
 ) {
-    // A dark/light or language switch recreates the activity, where iOS's text view keeps
-    // its selection (and rotation, handled in place, keeps it here): the caret or selection comes
-    // back where it was, for the same draft in the same process.
+    // A dark/light or language switch recreates the activity (rotation, handled in place, keeps
+    // its selection): the caret or selection comes back where it was, for the same draft in the
+    // same process.
     val savedSelection = rememberSaveable(saver = ComposerSavedSelection.Saver) { ComposerSavedSelection() }
     val state = remember { TextFieldState(text, savedSelection.restored(text) ?: TextRange(text.length)) }
     LaunchedEffect(state) {
@@ -642,7 +641,7 @@ fun ComposerTextInput(
     val currentOnNonSendNewline by rememberUpdatedState(onNonSendNewline)
     val currentOnDropTargetedChange by rememberUpdatedState(onDropTargetedChange)
     val currentBridge by rememberUpdatedState(autocompleteBridge)
-    // iOS `DrawerKeyboardHold.isHeld(textView)`: the drawer holds this field's keyboard.
+    // Whether the drawer holds this field's keyboard.
     val fieldKey = remember { Any() }
     val drawerHold = LocalDrawerKeyboardSignals.current
     val held by rememberUpdatedState(isKeyboardHeld || drawerHold?.isHeld(fieldKey) == true)
@@ -671,7 +670,7 @@ fun ComposerTextInput(
         if (nonSendFrom != null && newText == nonSendFrom + "\n") currentOnNonSendNewline?.invoke(newText)
         val onEdit = currentOnEdit
         if (onEdit != null) {
-            // One action for the edit and the caret it left (iOS `onEdit`).
+            // One action for the edit and the caret it left.
             val caret = currentBridge?.caretUpdateAfterEdit(newText, state.selection, state.composition)
                 ?: ComposerAutocompleteAction.CaretUpdate.Unchanged
             controller.publish(newText) { onEdit(it, caret) }
@@ -709,7 +708,7 @@ fun ComposerTextInput(
         }
     }
 
-    // Focus follows `isFocused`, settled after the update (iOS dispatches it to the next turn).
+    // Focus follows `isFocused`, settled after the update.
     LaunchedEffect(isFocused, canTakeFocus) {
         awaitFrame()
         if (isFocused && !hasFocus && canTakeFocus && currentRefusesFocus?.invoke() != true) {
@@ -724,7 +723,7 @@ fun ComposerTextInput(
         if (textStyle.lineHeight.isSp) textStyle.lineHeight.toPx() else textStyle.fontSize.toPx() * 1.3f
     }
     val lines = lineLimit ?: if (expanded) 6 else 1
-    // iOS `appliedTopInset`: the keyboard morph scrubs how much of the inset shows.
+    // The keyboard morph scrubs how much of the inset shows.
     val appliedTopInset = topInset * (topInsetFraction ?: if (expanded) 1f else 0f)
     val insetPx = with(density) { appliedTopInset.toPx() }
     val currentInsetPx by rememberUpdatedState(insetPx)
@@ -797,9 +796,8 @@ fun ComposerTextInput(
         if (hasFocus) focusManager.clearFocus()
     }
 
-    // On iOS the keyboard only leaves as the field resigns, so a hidden keyboard is an unfocused
-    // composer. Android's Back hides the IME and leaves the field focused (caret showing, row
-    // open, a draft's projects folded): the keys leaving on their own take the focus with them.
+    // Back hides the IME and leaves the field focused (caret showing, row open, a draft's
+    // projects folded): the keys leaving on their own take the focus with them.
     // Not while the drawer holds them down, or when another window or the background took them.
     val imeVisible = WindowInsets.isImeVisible
     val windowInfo = LocalWindowInfo.current
@@ -841,7 +839,7 @@ fun ComposerTextInput(
         // then as hidden while they rise for this field: keys on their way up aren't leaving.
         if (imeTarget.getBottom(density) > 0) return@LaunchedEffect
         // Keys the background took (Home, Recents) haven't left: the field keeps its focus and the
-        // keys come back with the app, as iOS's text view stays first responder.
+        // keys come back with the app.
         if (!windowInfo.isWindowFocused || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
         // After a quick return the background's hide can reach the field only once the app
         // is back in front: keys last seen up before the app left went with it, not with the reader.
@@ -858,9 +856,9 @@ fun ComposerTextInput(
         // On the drawer's card the drawer takes the focus (`releaseFocus`) instead of it
         // being cleared. `clearFocus` also drops the window's view focus, and after a key (Back,
         // or TalkBack's Back) the window gives it straight back: an input-focus event TalkBack
-        // follows to the screen's first element ("Open sessions"). VoiceOver stays on the text
-        // view as UIKit resigns it (iOS `dismissKeyboard`, ComposerTextInput.swift:802-805). The
-        // field still loses its focus: the caret goes and `onFocusedChange(false)` reaches the host.
+        // follows to the screen's first element ("Open sessions"). Accessibility focus stays on
+        // the text view as the field loses focus. The field still loses its focus: the caret goes
+        // and `onFocusedChange(false)` reaches the host.
         if (drawerHold?.releaseFocus() != true) dismissKeyboard()
     }
 
@@ -883,13 +881,13 @@ fun ComposerTextInput(
     }
 
     // The caret's drop handle, the selection handles and the text toolbar are popup windows over
-    // the app's, so they'd float above the + menu or the drawer (iOS keeps its caret in the field).
+    // the app's, so they'd float above the + menu or the drawer.
     // While the field is covered it reads as in an unfocused window, which hides them (the field
     // keeps its focus and keyboard); a hidden caret handle stays hidden until the next tap.
     val covered by rememberUpdatedState(isCovered || held)
     // A tap's drop handle that would hang below the field sits over the control row (+, the
-    // model chip, Send) and takes the next tap meant for them. iOS shows no caret handle; this
-    // hides that one the same way, for two frames, so it stays hidden until the next tap.
+    // model chip, Send) and takes the next tap meant for them. Hide that one for two frames so
+    // it stays hidden until the next tap.
     var hidesCaretHandle by remember { mutableStateOf(false) }
     val coverableWindowInfo = remember(windowInfo) {
         object : WindowInfo by windowInfo {
@@ -897,8 +895,8 @@ fun ComposerTextInput(
         }
     }
     val caretHandleHeightPx = with(density) { 25.dp.toPx() }
-    // The + menu or the drawer taking the interaction ends the text toolbar (iOS's edit
-    // menu, Android's own fields), rather than just hiding it until it comes back over what moved in.
+    // The + menu or the drawer taking the interaction ends the text toolbar, rather than just
+    // hiding it until it comes back over what moved in.
     val toolbar = remember(windowInfo) { CoverDismissedTextToolbar({ covered }, { windowInfo.isWindowFocused }) }
 
     /** Whether a caret's drop handle would hang past the bottom of the field's [viewportHeight] (px). */
@@ -943,8 +941,8 @@ fun ComposerTextInput(
     }
 
     /**
-     * iOS `ImagePasteTextView.selectionClaims`: whether [point] (in the field's viewport) is on or
-     * near the selection being made; a caret isn't a selection.
+     * Whether [point] (in the field's viewport) is on or near the selection being made; a caret
+     * isn't a selection.
      */
     fun selectionClaims(point: Offset, isFocused: Boolean): Boolean {
         val selection = state.selection
@@ -960,8 +958,8 @@ fun ComposerTextInput(
     }
 
     /**
-     * iOS `takesDoubleTap`: whether the control tap now running is the second half of a finger's
-     * double tap on the text's last line. If so, focuses the field and selects the word under
+     * Whether the control tap now running is the second half of a finger's double tap on the
+     * text's last line. If so, focuses the field and selects the word under
      * the first tap. Clears the recorded tap, except when asked about the first tap's own touch
      * (the composer's tap can see taps on the text too): then it keeps the tap for the second.
      */
@@ -996,8 +994,8 @@ fun ComposerTextInput(
     }
 
     /**
-     * iOS `ComposerTapObserver`'s end: a quick finger tap that began at [down] (viewport px) on
-     * the last visible line is recorded as [ComposerTextInputController.lastTap].
+     * A quick finger tap that began at [down] (viewport px) on the last visible line is recorded
+     * as [ComposerTextInputController.lastTap].
      */
     fun noteTap(down: Offset, began: Long, ended: Long, viewportHeight: Float) {
         if (ended - began >= ComposerDoubleTap.TAP_DURATION_MS) return
@@ -1012,8 +1010,8 @@ fun ComposerTextInput(
         controller.lastTap = ComposerTextTap(textPoint, began, ended, text)
     }
 
-    // iOS `sendTransition.input`: the capsule's swipe asks the field whether a touch is
-    // the text's, even one that starts just outside it, where a selection's handle hangs.
+    // The capsule's swipe asks the field whether a touch is the text's, even one that starts
+    // just outside it, where a selection's handle hangs.
     val swipeInput = remember { ComposerFieldSwipeInput() }
     SideEffect {
         swipeInput.yieldsToText = {
@@ -1035,10 +1033,9 @@ fun ComposerTextInput(
             val end = minOf(range.max, length)
             if (start < end) TextSpan(start, end) else null
         }
-        // iOS reads the field's text, marked text included, and clears it before the keyboard's
-        // next commit (`finishCompositionIfNeeded`). Here an edit reaches the parent a frame late
-        // and the clear lands on the next composition, so a send in between sent a prefix and
-        // the next commit wrote the whole old text back: flush before the send, clear right after.
+        // An edit reaches the parent a frame late and the clear lands on the next composition, so
+        // a send in between sent a prefix and the next commit wrote the whole old text back:
+        // flush before the send, clear right after.
         swipeInput.flush = { publishEdit(state.text.toString()) }
         swipeInput.sync = {
             if (controller.isPublishingText) controller.syncsAfterPublish = true else syncFromParent()
@@ -1047,7 +1044,7 @@ fun ComposerTextInput(
     }
     DisposableEffect(fieldLink, swipeInput) {
         onDispose {
-            // iOS `didMoveToWindow`: a field leaving the screen forgets its tap.
+            // A field leaving the screen forgets its tap.
             controller.lastTap = null
             if (fieldLink?.input === swipeInput) fieldLink.input = null
         }
@@ -1116,7 +1113,6 @@ fun ComposerTextInput(
                 val gestureScope = this
                 coroutineScope { val settleScope = this; with(gestureScope) { awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                    // iOS `noteSwipeTouchDown`.
                     controller.isSuppressingFocusAfterSwipe = false
                     controller.isFocusingFromSwipe = false
                     controller.swipeBeganFocused = hasFocus
@@ -1125,8 +1121,8 @@ fun ComposerTextInput(
                     val tracker = VelocityTracker()
                     tracker.addPosition(down.uptimeMillis, down.position)
                     var yieldedToHold = false
-                    // iOS `ComposerSwipePanRecognizer.textOwnership`: decided once the finger
-                    // first moves the decision distance, then the text's for good.
+                    // Text ownership is decided once the finger first moves the decision
+                    // distance, then it stays the text's for good.
                     val selectionAtDown = state.selection
                     val startsOnSelection = selectionClaims(down.position, isFocused = hasFocus)
                     controller.swipeSelectionAtDown = selectionAtDown
@@ -1136,8 +1132,8 @@ fun ComposerTextInput(
                     controller.swipeTextOwnership = if (startsOnSelection) true else null
                     controller.isSwipeYieldedToText = startsOnSelection
                     val decisionPx = BackSwipeRules.decisionDistance.toPx()
-                    // iOS `ComposerTapObserver`: a lone finger's quick tap on the text may be
-                    // a double tap's first half ([ComposerDoubleTap]).
+                    // A lone finger's quick tap on the text may be a double tap's first half
+                    // ([ComposerDoubleTap]).
                     var isTap = currentEvent.changes.size == 1 && down.type == PointerType.Touch
                     val tapSlopPx = ComposerDoubleTap.TAP_SLOP_DP.dp.toPx()
                     while (true) {
@@ -1193,7 +1189,7 @@ fun ComposerTextInput(
                         }
                         if (ended) break
                     }
-                    // Settled on the next frame, as iOS does on the next main-queue turn.
+                    // Settled on the next frame.
                     settleScope.launch {
                         awaitFrame()
                         controller.isSuppressingFocusAfterSwipe = false
@@ -1283,7 +1279,7 @@ fun ComposerTextInput(
     }
 }
 
-/** iOS `PerfFrameLatency.begin("keystroke")` once the hold and autocomplete accept an edit. */
+/** Starts the keystroke frame-latency mark once the hold and autocomplete accept an edit. */
 private object PerfKeystroke : InputTransformation {
     override fun TextFieldBuffer.transformInput() {
         if (PerfFrameLatency.isEnabled && !asCharSequence().contentEquals(originalText)) PerfFrameLatency.begin("keystroke")
@@ -1297,7 +1293,7 @@ private fun TextFieldBuffer.replaceSelection(text: String) {
     selection = TextRange(start + text.length)
 }
 
-/** The selection's rects per line, in the layout's coordinates (iOS `selectionRects(for:)`). */
+/** The selection's rects per line, in the layout's coordinates. */
 private fun selectionRects(layout: TextLayoutResult, selection: TextRange): List<Rect> {
     val length = layout.layoutInput.text.length
     val start = selection.min.coerceIn(0, length)

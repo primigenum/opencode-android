@@ -39,8 +39,6 @@ class ModelPickerTests {
     private val cirrusRouter = model("vendor/cirrus-4", "openrouter", "Cirrus 4", listOf("low", "medium", "high", "max"))
     private val basalt = model("basalt-pro", "halcyon", "Basalt Pro")
 
-    // MARK: Sections
-
     @Test fun favoritesThenOneSectionPerProviderInTheServersOrder() {
         val sections = ModelPickerSection.sections(listOf(cirrusZen, cirrusRouter, mini, basalt), setOf(basalt.id, cirrusRouter.id))
         assertEquals(listOf("Favorites", "OpenCode", "OpenRouter", "Halcyon"), sections.map { it.title })
@@ -70,8 +68,6 @@ class ModelPickerTests {
         assertEquals(listOf(cirrusRouter), byProvider.flatMap { it.models })
         assertTrue(ModelPickerSection.sections(models, emptySet(), filter = "zzz").isEmpty())
     }
-
-    // MARK: Search
 
     private val sonnet45 = model("claude-sonnet-4-5-20250929", "anthropic", "Claude Sonnet 4.5")
     private val sonnet4 = model("claude-sonnet-4-20250514", "anthropic", "Claude Sonnet 4")
@@ -133,8 +129,6 @@ class ModelPickerTests {
         assertEquals(listOf("Anthropic", "OpenRouter"), plain.modelSections.map { it.title })
     }
 
-    // MARK: Level scale
-
     @Test fun levelsRunFromTheDefaultUpThroughTheSortedVariants() {
         val scale = ModelLevelScale(listOf("high", "default", "low", "max", "medium"))
         assertEquals(listOf(null, "low", "medium", "high", "max"), scale.levels)
@@ -159,8 +153,6 @@ class ModelPickerTests {
         assertEquals(0, scale.scrubIndex(from = 3, translation = -400.0))
     }
 
-    // MARK: Swipe ownership
-
     /**
      * A drag over the composer that began on the level stays the level's to its last callback,
      * even after the level's own gesture has let go.
@@ -177,7 +169,7 @@ class ModelPickerTests {
     }
 
     /**
-     * The list's rests: medium about half the large reach (never under 300 pt), a throw settling
+     * The list's rests: medium about half the large reach (never under 300 dp), a throw settling
      * at the nearer rest or closing well below medium, and a pull past large rubber-banding.
      */
     @Test fun theListRestsLikeASheetsDetents() {
@@ -192,15 +184,15 @@ class ModelPickerTests {
         assertEquals(300.0, ModelListDetent.reach(resting = 400.0, drag = 100.0, full = 800.0), 0.0)
         assertEquals(0.0, ModelListDetent.reach(resting = 400.0, drag = 500.0, full = 800.0), 0.0)
         val pulled = ModelListDetent.reach(resting = 800.0, drag = -400.0, full = 800.0)
-        assertTrue("Past large it gives a little, never more than 48 pt", pulled > 800 && pulled < 848)
+        assertTrue("Past large it gives a little, never more than 48 dp", pulled > 800 && pulled < 848)
     }
 
     /**
-     * A drag that begins mid-spring starts from where the glass is drawn, not from the rest it's
+     * A drag that begins mid-spring starts from where the panel is drawn, not from the rest it's
      * heading for, and keeps that start; a drag the system cancels (no throw) settles at the
      * nearer rest, never in between.
      */
-    @Test fun aDragCatchesTheGlassWhereItIsAndACancelledOneSettles() {
+    @Test fun aDragCatchesThePanelWhereItIsAndACancelledOneSettles() {
         val first = ModelListDetent.drag(null, drawnReach = 523.0, translation = 4.0)
         assertEquals("Caught mid-spring at 523, not at a rest", ModelListDetent.Drag(start = 523.0, translation = 4.0), first)
         assertEquals("No jump", 519.0, ModelListDetent.reach(resting = first.start, drag = first.translation, full = 800.0), 0.0)
@@ -212,7 +204,7 @@ class ModelPickerTests {
     }
 
     /**
-     * A drag the system cancels settles from where the finger left the glass, not from where it
+     * A drag the system cancels settles from where the finger left the panel, not from where it
      * caught it: dragged from Half nearly to Full, it stays Full.
      */
     @Test fun aCancelledDragSettlesFromWhereTheFingerLeftIt() {
@@ -290,7 +282,7 @@ class ModelPickerTests {
         assertEquals(240.0, LevelScrubberTunables.arcSpan, 0.0)
     }
 
-    // MARK: - Model names and levels
+
 
     private val opus55 = model("claude-opus-5-5", "anthropic", "Claude Opus 5.5", listOf("low", "medium", "high", "max"))
     private val sonnet55Anthropic = model("claude-sonnet-5-5", "anthropic", "Claude Sonnet 5.5", listOf("low", "medium", "high"))

@@ -10,16 +10,16 @@ object ComposerAutocompleteTunables {
     /** `composer.autocomplete.runDelay` "Runs after landing (s)" (0…1). */
     const val runDelay = 0.35
 
-    /** `composer.autocomplete.rowHeight` "Row height (pt)" (36…56). */
+    /** `composer.autocomplete.rowHeight` "Row height (dp)" (36…56). */
     const val rowHeight = 40.0
-    /** `composer.autocomplete.iconSize` "Icon (pt)" (16…32). */
+    /** `composer.autocomplete.iconSize` "Icon (dp)" (16…32). */
     const val iconSize = 22.0
     /** `composer.autocomplete.maxRows` "Rows before scrolling" (2…8). */
     const val maxRows = 5.5
-    /** `composer.autocomplete.padding` "Highlight inset (pt)" (2…20). */
+    /** `composer.autocomplete.padding` "Highlight inset (dp)" (2…20). */
     const val padding = 12.0
-    /** `composer.autocomplete.rowInset` "Icon inset in highlight (pt)" (2…24). */
+    /** `composer.autocomplete.rowInset` "Icon inset in highlight (dp)" (2…24). */
     const val rowInset = 7.0
-    /** `composer.autocomplete.edgeFade` "Scroll edge fade (pt)" (0…60). */
+    /** `composer.autocomplete.edgeFade` "Scroll edge fade (dp)" (0…60). */
     const val edgeFade = 24.0
 }
