@@ -140,7 +140,8 @@ data class TranscriptConfiguration(
     /**
      * iOS `Configuration.differsOnlyInTailAssistantMarkdown(from:)`: while a run is active, only
      * the tail `AssistantMarkdown` entry's text changed (same entry ID, same surrounding rows and
-     * list state).
+     * list state). `snapshotRevision` is deliberately left out: it is perf-only and moving it
+     * doesn't redraw the tail.
      */
     fun differsOnlyInTailAssistantMarkdown(other: TranscriptConfiguration): Boolean {
         if (!isRunning || !other.isRunning || entries.isEmpty() || entries.size != other.entries.size) return false
@@ -150,6 +151,7 @@ data class TranscriptConfiguration(
             isLoadingEarlier != other.isLoadingEarlier ||
             earlierHistoryError != other.earlierHistoryError ||
             isLoading != other.isLoading ||
+            listsAllHistory != other.listsAllHistory ||
             showsEmptyState != other.showsEmptyState ||
             workingHandsOffToCopy != other.workingHandsOffToCopy ||
             hasPendingRequests != other.hasPendingRequests ||
