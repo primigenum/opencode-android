@@ -310,7 +310,11 @@ class VoiceReconnectReplyTests {
         store.exhaustive = false
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.ServerDelegation(callID = "del_1")))
         store.receiveAfterActorWork(::isDelegatorFinished, timeout = 5.seconds)
-        assertTrue(untilAfterActorWork { completed.isNotEmpty() })
+        assertTrue(untilAfterActorWork {
+            completed.isNotEmpty() &&
+                store.state.replyWatch.watched.any { it.promptID == "msg_steer" } &&
+                store.state.delegatorWork.isEmpty()
+        })
         val note = VoiceDelegator.deliveredBeforeFailure(listOf(VoiceDelegator.SentPrompt(sessionID = ios, title = "OPENCODE IOS", promptID = "msg_steer")))
         assertEquals(listOf(VoiceHandoff.completion(note)), completed)
         assertFalse(completed.any { it.contains("could not take that request") })
