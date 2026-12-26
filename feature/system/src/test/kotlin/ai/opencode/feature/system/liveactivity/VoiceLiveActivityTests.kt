@@ -1,6 +1,7 @@
 package ai.opencode.feature.system.liveactivity
 
 import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.system.liveactivity.VoiceCallActivityAttributes.ContentState.Phase
@@ -52,6 +53,7 @@ class VoiceLiveActivityTests {
     @After fun tearDown() = Dispatchers.resetMain()
 
     private val t0: Instant = Instant.ofEpochSecond(1_000)
+    private val wallClock = DateClient.constant(t0)
     private val attributes = VoiceCallActivityAttributes(serverID = "srv", sessionID = "ses_voice")
     private val denied = LiveUpdateSystem.RequestError("NotificationsDisabled")
 
@@ -73,7 +75,7 @@ class VoiceLiveActivityTests {
         val foreground = Channel<Unit>(Channel.UNLIMITED)
         val stateUpdates = mutableMapOf<String, Channel<LiveVoiceActivity.State>>()
 
-        fun system(clock: Clock) = LiveVoiceActivity.System(
+        fun system(clock: Clock, wallClock: DateClient) = LiveVoiceActivity.System(
             areActivitiesEnabled = { isEnabled },
             state = { id -> states[id] ?: if (id in showing) LiveVoiceActivity.State.Active else null },
             request = { _, _, _ ->
@@ -93,6 +95,7 @@ class VoiceLiveActivityTests {
                 showing.clear()
             },
             clock = clock,
+            wallClock = wallClock,
             enablementUpdates = { enablement.receiveAsFlow() },
             foregroundEntries = { foreground.receiveAsFlow() },
             stateUpdates = { id -> Channel<LiveVoiceActivity.State>(Channel.UNLIMITED).also { stateUpdates[id] = it }.receiveAsFlow() },
@@ -109,8 +112,6 @@ class VoiceLiveActivityTests {
             delay(5)
         }
     }
-
-    // MARK: Commands
 
     @Test fun commandsReachEveryListener() = runBlocking {
         val commands = LiveActivityCommands<VoiceCallCommand>()
@@ -144,11 +145,9 @@ class VoiceLiveActivityTests {
         assertEquals(2, ends.get())
     }
 
-    // MARK: The activity
-
     @Test fun theHeartbeatStopsWithoutACall() = runBlocking {
         val fake = FakeActivities()
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Live, startedAt = t0), attributes))
         assertTrue(activity.isHeartbeating)
         activity.enqueue(LiveVoiceActivity.Request.Update(null, null))
@@ -167,7 +166,7 @@ class VoiceLiveActivityTests {
     @Test fun aSwipedAwayCallStaysHiddenButARejoinStartsAfresh() = runBlocking {
         val fake = FakeActivities()
         val clock = TestClock()
-        val activity = LiveVoiceActivity(fake.system(clock))
+        val activity = LiveVoiceActivity(fake.system(clock, wallClock))
 
         // Swiped away during the call: it doesn't come back for this call.
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Live, startedAt = t0), attributes))
@@ -200,11 +199,9 @@ class VoiceLiveActivityTests {
         activity.enqueue(LiveVoiceActivity.Request.Update(null, null))
     }
 
-    // MARK: Background intent
-
     @Test fun theCallTakesOverABackgroundIntentsActivity() = runBlocking {
         val fake = FakeActivities()
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         assertTrue(activity.prestart(attributes))
         assertEquals(listOf("activity-1"), fake.requested)
 
@@ -220,7 +217,7 @@ class VoiceLiveActivityTests {
     @Test fun aCallThatNeverStartsEndsTheIntentsActivity() = runBlocking {
         val fake = FakeActivities()
         val clock = TestClock()
-        val activity = LiveVoiceActivity(fake.system(clock))
+        val activity = LiveVoiceActivity(fake.system(clock, wallClock))
         assertTrue(activity.prestart(attributes))
 
         val started = async(start = CoroutineStart.UNDISPATCHED) { activity.awaitCall(8.seconds) }
@@ -235,14 +232,14 @@ class VoiceLiveActivityTests {
     @Test fun aRefusedPrestartLeavesNothingWaiting() = runBlocking {
         val fake = FakeActivities()
         fake.refusal = denied
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         assertFalse(activity.prestart(attributes))
         assertFalse(activity.awaitCall(8.seconds))
     }
 
     @Test fun aCallAlreadyShowingCountsAsStarted() = runBlocking {
         val fake = FakeActivities()
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Live, startedAt = t0), attributes))
         assertTrue(activity.prestart(attributes))
         assertTrue(activity.awaitCall(8.seconds))
@@ -250,13 +247,11 @@ class VoiceLiveActivityTests {
         activity.enqueue(LiveVoiceActivity.Request.Update(null, null))
     }
 
-    // MARK: Settings and diagnostics
-
     @Test fun aCallAsksEvenWhenSettingsReadsOffAndRecordsWhy() = runBlocking {
         val fake = FakeActivities()
         fake.isEnabled = false
         fake.refusal = denied
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         assertEquals(listOf("live_activity_enablement off"), fake.recorded)
 
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Connecting), attributes))
@@ -287,7 +282,7 @@ class VoiceLiveActivityTests {
         val fake = FakeActivities()
         fake.isEnabled = false
         fake.refusal = denied
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Connecting), attributes))
 
         // No enablement update arrived (the app was in the background), but Settings now allows it.
@@ -302,7 +297,7 @@ class VoiceLiveActivityTests {
         val fake = FakeActivities()
         // Refused while the app was away.
         fake.refusal = LiveUpdateSystem.RequestError("PermissionDenied")
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
 
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Connecting), attributes))
         assertEquals(listOf("live_activity_failed enabled=true error=PermissionDenied"), fake.recorded("live_activity_failed"))
@@ -324,7 +319,7 @@ class VoiceLiveActivityTests {
         val fake = FakeActivities()
         fake.isEnabled = false
         fake.refusal = denied
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Connecting), attributes))
 
         fake.isEnabled = true
@@ -338,7 +333,7 @@ class VoiceLiveActivityTests {
 
     @Test fun aDismissalTheSystemReportsKeepsTheCallsActivityAway() = runBlocking {
         val fake = FakeActivities()
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Live, startedAt = t0), attributes))
         assertEquals(listOf("activity-1"), fake.requested)
 
@@ -364,7 +359,7 @@ class VoiceLiveActivityTests {
 
     @Test fun aPendingActivityIsStillTheCalls() = runBlocking {
         val fake = FakeActivities()
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Connecting), attributes))
         fake.states["activity-1"] = LiveVoiceActivity.State.Pending
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Live, startedAt = t0), attributes))
@@ -377,7 +372,7 @@ class VoiceLiveActivityTests {
 
     @Test fun aSwipeTheAppNoticesIsRecorded() = runBlocking {
         val fake = FakeActivities()
-        val activity = LiveVoiceActivity(fake.system(TestClock()))
+        val activity = LiveVoiceActivity(fake.system(TestClock(), wallClock))
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Live, startedAt = t0), attributes))
         fake.showing.clear()
         activity.enqueue(LiveVoiceActivity.Request.Update(content(Phase.Live, isMuted = true, startedAt = t0), attributes))
