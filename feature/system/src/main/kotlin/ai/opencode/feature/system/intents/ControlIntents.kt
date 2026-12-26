@@ -6,18 +6,16 @@ import ai.opencode.feature.system.R
 import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.SessionDirectory
 /**
- * Control Center and Lock Screen controls → Android Quick Settings tiles and home-screen widgets.
- * Each tap opens the app through [SystemActionActivity], which runs [perform] and posts a
- * [SystemAction]. Start Call and Open Session are set up for a session (the widget's Choose
- * Session; a tile is Last Viewed Session). Their buttons carry only the choice's ID, so a tap never
- * reads the directory: the app's router resolves it.
+ * Quick Settings tiles and home-screen widgets, and the controls they carry. Each tap opens the
+ * app through [SystemActionActivity], which runs [perform] and posts a [SystemAction]. Start Call
+ * and Open Session are set up for a session (the widget's Choose Session; a tile is Last Viewed
+ * Session). Their buttons carry only the choice's ID, so a tap never reads the directory: the
+ * app's router resolves it.
  */
 object OpenCodeControlKind {
     const val START_CALL = "ai.opencode.mobilecode.control.start-call"
     const val OPEN_SESSION = "ai.opencode.mobilecode.control.open-session"
     const val NEW_SESSION = "ai.opencode.mobilecode.control.new-session"
-    /** The ones that name a session. */
-    val sessionControls = listOf(START_CALL, OPEN_SESSION)
 }
 
 object ControlIntents {
@@ -48,8 +46,6 @@ data class SessionControlValue(
     /** The session's project, when it has one. */
     val detail: String?,
 ) {
-    val isNewSession: Boolean get() = targetID == SessionEntity.NEW_SESSION_ID
-
     companion object {
         /**
          * Names the choice from the directory, so a renamed session reads as it does now; a

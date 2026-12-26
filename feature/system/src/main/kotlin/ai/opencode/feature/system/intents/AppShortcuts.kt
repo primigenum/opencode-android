@@ -13,19 +13,10 @@ enum class DeliveryOption(@StringRes private val titleRes: Int, val symbol: SFSy
     ;
 
     val title: String get() = localized(titleRes)
-
-    companion object {
-        val TYPE_DISPLAY_NAME: String get() = localized(R.string.system_delivery_type_name)
-    }
 }
 
 /** Sends a typed or dictated message to a session without opening the app. */
 object AskOpenCodeIntent {
-    val TITLE: String get() = localized(R.string.system_ask_title)
-    val DESCRIPTION: String get() = localized(R.string.system_ask_description)
-    val MESSAGE_TITLE: String get() = localized(R.string.system_ask_message_title)
-    val REQUEST_VALUE_DIALOG: String get() = localized(R.string.system_ask_message_placeholder)
-    val SESSION_TITLE: String get() = localized(R.string.system_ask_session_title)
     val defaultDelivery = DeliveryOption.Steer
 }
 
@@ -40,22 +31,6 @@ object AskOpenCodeIntent {
  * The phrases are kept as the App Action features' names.
  */
 object OpenCodeShortcuts {
-    data class AppShortcut(val shortTitle: String, val symbol: SFSymbol, val phrases: List<String>)
-
-    val appShortcuts = listOf(
-        AppShortcut("Ask OpenCode", SFSymbol.TextBubble, listOf("Ask OpenCode", "Send a message to OpenCode", "Tell OpenCode")),
-        AppShortcut(
-            "Start Voice Call", SFSymbol.Waveform,
-            listOf("Start a voice call in OpenCode", "Call OpenCode", "Talk to OpenCode", "Call OpenCode about <session>"),
-        ),
-        AppShortcut("Background Call", SFSymbol.ButtonProgrammable, listOf("Start a background call in OpenCode")),
-        AppShortcut(
-            "New Session", SFSymbol.SquareAndPencil,
-            listOf("New OpenCode session", "Start a new session in OpenCode", "New OpenCode session in <project>"),
-        ),
-        AppShortcut("Open Session", SFSymbol.BubbleLeft, listOf("Open <session> in OpenCode", "Show <session> in OpenCode")),
-    )
-
     sealed interface Feature {
         data object StartVoiceCall : Feature
         data object BackgroundCall : Feature
@@ -66,7 +41,7 @@ object OpenCodeShortcuts {
     /**
      * Reads an App Action's spoken feature: a call, a background call, a new session
      * (optionally “in <project>”), or a session's name (“Open <session>”), resolved from the
-     * directory as Siri resolves an entity.
+     * directory.
      */
     fun feature(spoken: String, directory: SessionDirectory): Feature? {
         val text = spoken.trim().lowercase()

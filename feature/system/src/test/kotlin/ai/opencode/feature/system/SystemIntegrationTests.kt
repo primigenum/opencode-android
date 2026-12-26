@@ -293,7 +293,7 @@ class SessionControlTests {
         assertEquals("Last Viewed Session", SessionControlValue.of(SessionEntity.lastViewed(null), SessionDirectory()).title)
         val new = SessionControlValue.of(SessionEntity.newSession(null), SessionDirectory())
         assertEquals("New Session", new.title)
-        assertTrue(new.isNewSession)
+        assertEquals(SessionEntity.NEW_SESSION_ID, new.targetID)
     }
 
     /** Android's `perform` returns the action `SystemActionActivity` posts. */

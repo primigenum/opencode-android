@@ -33,7 +33,6 @@ data class SessionEntity(
     }
 
     companion object {
-        val TYPE_DISPLAY_NAME: String get() = localized(R.string.system_session_type_name)
         const val LAST_VIEWED_ID = "last-viewed"
         const val NEW_SESSION_ID = "new-session"
 
@@ -52,11 +51,7 @@ data class SessionEntity(
 
 /** `<serverKey>:<projectID>`. */
 data class ProjectEntity(val id: String, val name: String) {
-    val symbol: SFSymbol get() = SFSymbol.Folder
-
     companion object {
-        val TYPE_DISPLAY_NAME: String get() = localized(R.string.system_project_type_name)
-
         fun of(project: SessionDirectory.Project, serverKey: String) =
             ProjectEntity(ScopedID(serverKey, project.id).rawValue, project.name)
     }
@@ -64,19 +59,8 @@ data class ProjectEntity(val id: String, val name: String) {
 
 /** Reads the published directory. */
 object SessionQuery {
-    fun entities(directory: SessionDirectory, identifiers: List<String>) = directory.sessionEntities(identifiers)
-    fun entities(directory: SessionDirectory, matching: String) = directory.sessionEntities(matching)
-    fun suggestedEntities(directory: SessionDirectory) = directory.suggestedSessionEntities()
     fun defaultResult(directory: SessionDirectory) = SessionEntity.lastViewed(directory.current)
 }
-
-object ProjectQuery {
-    fun entities(directory: SessionDirectory, identifiers: List<String>) = directory.projectEntities(identifiers)
-    fun entities(directory: SessionDirectory, matching: String) = directory.projectEntities(matching)
-    fun suggestedEntities(directory: SessionDirectory) = directory.projectEntities("")
-}
-
-// MARK: Lookups
 
 /**
  * Resolves stored IDs from any saved server, so a shortcut or widget set up on one server
@@ -127,7 +111,7 @@ fun SessionDirectory.projectEntities(matching: String): List<ProjectEntity> {
         .map { ProjectEntity.of(it, current.key) }
 }
 
-/** Foundation's `localizedStandardContains`: case- and diacritic-insensitive. */
+/** Case- and diacritic-insensitive substring match. */
 internal fun String.localizedStandardContains(other: String): Boolean = folded().contains(other.folded())
 
 private fun String.folded(): String =
