@@ -44,6 +44,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -154,6 +155,7 @@ fun OpenCodeBottomSheet(
     onDismissRequest: () -> Unit,
     sheetState: SheetState,
     modifier: Modifier = Modifier,
+    containerColor: Color = BottomSheetDefaults.ContainerColor,
     dragHandle: @Composable () -> Unit = { OpenCodeSheetHandle() },
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -164,6 +166,7 @@ fun OpenCodeBottomSheet(
             modifier,
             sheetState,
             shape = OpenCodeShape.sheetTop,
+            containerColor = containerColor,
             dragHandle = dragHandle,
             content = content,
         )
@@ -172,7 +175,7 @@ fun OpenCodeBottomSheet(
     // Preserve the presenting session's dependencies, lifecycle and typography at the host.
     val locals by rememberUpdatedState(currentCompositionLocalContext)
     val currentContent by rememberUpdatedState<@Composable () -> Unit> {
-        InWindowSheet(onDismissRequest, sheetState, modifier, dragHandle, content)
+        InWindowSheet(onDismissRequest, sheetState, modifier, containerColor, dragHandle, content)
     }
     val presentation = remember { SheetPresentation { CompositionLocalProvider(locals) { currentContent() } } }
     DisposableEffect(presentations, presentation) {
@@ -187,6 +190,7 @@ private fun InWindowSheet(
     onDismissRequest: () -> Unit,
     sheetState: SheetState,
     modifier: Modifier,
+    containerColor: Color,
     dragHandle: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -228,6 +232,7 @@ private fun InWindowSheet(
                 onDismissRequest = onDismissRequest,
                 maxWidth = sheetPane?.columnWidth ?: BottomSheetDefaults.SheetMaxWidth,
                 shape = OpenCodeShape.sheetTop,
+                containerColor = containerColor,
                 dragHandle = dragHandle,
                 contentWindowInsets = { BottomSheetDefaults.modalWindowInsets },
                 tonalElevation = 0.dp,
