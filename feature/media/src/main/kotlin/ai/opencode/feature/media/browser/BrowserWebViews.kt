@@ -41,13 +41,11 @@ import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.util.Locale
 import java.util.UUID
-import kotlin.coroutines.resume
 
 /**
  * The in-app browser's web views, for reducers: read the open page at send, navigate, open a link
@@ -231,7 +229,7 @@ class BrowserWebViews private constructor() {
     suspend fun read(request: PageShareRequest): OpenCodePageContext {
         var context = OpenCodePageContext(url = request.url, title = request.title)
         val webView = entries[request.pageID]?.webView ?: return context
-        val raw = evaluate(webView, "(function(limit) {\n$READER_SCRIPT\n})(${OpenCodePageContext.VISIBLE_TEXT_LIMIT})")
+        val raw = webView.evaluateSuspending("(function(limit) {\n$READER_SCRIPT\n})(${OpenCodePageContext.VISIBLE_TEXT_LIMIT})")
         val result = raw?.let { runCatching { JSONObject(it) }.getOrNull() }
         if (result != null) {
             result.optString("url").takeIf { it.isNotEmpty() && BrowserLinkPolicy.isPublicWebPage(it) }
@@ -651,12 +649,6 @@ class BrowserWebViews private constructor() {
 
     private fun cancelledFrame(): WebResourceResponse =
         WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
-
-    private suspend fun evaluate(webView: WebView, script: String): String? = suspendCancellableCoroutine { continuation ->
-        webView.evaluateJavascript(script) { value ->
-            if (continuation.isActive) continuation.resume(value?.takeIf { it != "null" })
-        }
-    }
 
     companion object {
         /** Process-wide; reducers reach it only through [PageReaderClient]. */
