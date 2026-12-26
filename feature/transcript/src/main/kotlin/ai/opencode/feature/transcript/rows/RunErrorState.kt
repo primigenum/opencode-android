@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.feature.media.ImageMimeTypes
 import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeTranscriptItem
 
@@ -94,17 +95,6 @@ object RunErrorState {
     fun isUserItem(item: OpenCodeTranscriptItem): Boolean =
         item is OpenCodeTranscriptItem.UserText || item is OpenCodeTranscriptItem.UserImages || item is OpenCodeTranscriptItem.UserFiles
 
-    /** The MIME type of image bytes, by signature; JPEG when unknown. */
-    fun imageMIME(data: ByteArray): String {
-        fun startsWith(vararg bytes: Int) = data.size >= bytes.size && bytes.indices.all { data[it] == bytes[it].toByte() }
-        if (startsWith(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)) return "image/png"
-        if (startsWith(0xFF, 0xD8, 0xFF)) return "image/jpeg"
-        if (startsWith(0x47, 0x49, 0x46, 0x38)) return "image/gif"
-        if (data.size >= 12 && startsWith(0x52, 0x49, 0x46, 0x46) &&
-            data[8] == 0x57.toByte() && data[9] == 0x45.toByte() && data[10] == 0x42.toByte() && data[11] == 0x50.toByte()
-        ) {
-            return "image/webp"
-        }
-        return "image/jpeg"
-    }
+    /** The MIME type of image bytes, by the four common raster signatures; JPEG when unknown. */
+    fun imageMIME(data: ByteArray): String = ImageMimeTypes.signatureMime(data) ?: ImageMimeTypes.JPEG
 }
