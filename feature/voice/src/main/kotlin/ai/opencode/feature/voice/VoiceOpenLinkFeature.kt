@@ -133,7 +133,9 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
                 Reduced(state.copy(pending = null), VoiceClientToolCard.reply(clientTools, call, Refusal.timedOut))
             }
 
-            Action.CallEnded -> endCall(state)
+            Action.CallEnded -> VoiceClientToolCard.endCall<State, Action>(
+                state, state.pending, { it.copy(pending = null) }, Refusal.callEnded, CancelID.timeout,
+            )
 
             is Action.ConnectionClosed -> {
                 if (state.pending?.connection != action.connection) return Reduced(state)
@@ -141,19 +143,6 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
                 Reduced(state.copy(pending = null), Effect.cancel(CancelID.timeout))
             }
         }
-    }
-
-    /**
-     * The call is over: a request still on the card is refused now, in the same pass, so the
-     * reply leaves before the socket does.
-     */
-    fun endCall(state: State): Reduced<State, Action> {
-        val call = state.pending ?: return Reduced(state)
-        val clientTools = dependency(ClientToolsClient)
-        return Reduced(
-            state.copy(pending = null),
-            VoiceClientToolCard.refuse(clientTools, call, Refusal.callEnded, CancelID.timeout),
-        )
     }
 
     companion object {

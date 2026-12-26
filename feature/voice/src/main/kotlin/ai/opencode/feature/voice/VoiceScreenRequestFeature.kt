@@ -115,7 +115,9 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
                 Reduced(state.copy(pending = null), VoiceClientToolCard.reply(clientTools, call, Refusal.timedOut))
             }
 
-            Action.CallEnded -> endCall(state)
+            Action.CallEnded -> VoiceClientToolCard.endCall<State, Action>(
+                state, state.pending, { it.copy(pending = null) }, Refusal.callEnded, CancelID.timeout,
+            )
 
             is Action.ConnectionClosed -> {
                 var next = state
@@ -142,19 +144,6 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
                 Reduced(next)
             }
         }
-    }
-
-    /**
-     * The call is over: a request still on the card is refused now, in the same pass, so the
-     * reply leaves before the socket does. A capture already shared finishes: the person said yes.
-     */
-    fun endCall(state: State): Reduced<State, Action> {
-        val call = state.pending ?: return Reduced(state)
-        val clientTools = dependency(ClientToolsClient)
-        return Reduced(
-            state.copy(pending = null),
-            VoiceClientToolCard.refuse(clientTools, call, Refusal.callEnded, CancelID.timeout),
-        )
     }
 
     /**
