@@ -12,8 +12,9 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Lifecycle shared by client-tool cards above the composer (screen request, open link): the
- * answer timeout and the refusals they answer with. Each feature keeps its own state and effects.
+ * Lifecycle shared by client-tool cards above the composer (screen request, open link, call
+ * audio): the answer timeout and the replies they answer with. Each feature keeps its own state
+ * and effects.
  */
 internal object VoiceClientToolCard {
     /** How long a card waits for an answer. */
@@ -27,6 +28,9 @@ internal object VoiceClientToolCard {
 
     fun <A> reply(clientTools: ClientToolsClient, call: ClientToolCall, message: String): Effect<A> =
         Effect.run { clientTools.reply(call, ClientToolResult.failure(message)) }
+
+    fun <A> text(clientTools: ClientToolsClient, call: ClientToolCall, text: String): Effect<A> =
+        Effect.run { clientTools.reply(call, ClientToolResult(listOf(ClientToolResult.Content.Text(text)))) }
 
     /** Cancels the pending timeout (when [cancelId] is given) and refuses the call with [message]. */
     fun <A> refuse(clientTools: ClientToolsClient, call: ClientToolCall, message: String, cancelId: Any? = null): Effect<A> =
