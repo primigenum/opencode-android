@@ -68,19 +68,12 @@ class DrawerKeyboardHoldTests {
         var withdrawn = 0
             private set
         val finished = mutableListOf<Boolean>()
-        private var pendingFinish: Boolean? = null
 
         override val isActive: Boolean get() = requested
         override var onRefused: () -> Unit = {}
 
         override fun follow(shownFraction: Float) {
-            pendingFinish = null
             requested = true
-        }
-
-        override fun finish(shown: Boolean) {
-            if (!requested) return
-            if (hasControl) end(shown) else pendingFinish = shown
         }
 
         override fun release(shown: Boolean): Boolean {
@@ -90,7 +83,6 @@ class DrawerKeyboardHoldTests {
             }
             if (requested) withdrawn += 1
             requested = false
-            pendingFinish = null
             return false
         }
 
@@ -102,14 +94,12 @@ class DrawerKeyboardHoldTests {
         fun ready() {
             if (!requested) return
             hasControl = true
-            pendingFinish?.let(::end)
         }
 
         private fun end(shown: Boolean) {
             finished += shown
             requested = false
             hasControl = false
-            pendingFinish = null
         }
     }
 

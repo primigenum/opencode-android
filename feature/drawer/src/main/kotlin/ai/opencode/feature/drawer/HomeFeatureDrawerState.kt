@@ -82,11 +82,11 @@ internal fun HomeFeature.State.updatingSessionReadDates(transform: (Map<String, 
 internal fun HomeFeature.State.updatingManuallyUnreadSessionKeys(transform: (Set<String>) -> Set<String>): HomeFeature.State =
     writingThrough(SharedKeys.manuallyUnreadSessionKeys, manuallyUnreadSessionKeys, transform) { copy(manuallyUnreadSessionKeys = it) }
 
-/** `$mutedSessionKeys.withLock { … }`. */
 /** `$sessionSeenWatermarks.withLock { … }`. */
 internal fun HomeFeature.State.updatingSessionSeenWatermarks(transform: (SessionSeenWatermarks) -> SessionSeenWatermarks): HomeFeature.State =
     writingThrough(SharedKeys.sessionSeenWatermarks, sessionSeenWatermarks, transform) { copy(sessionSeenWatermarks = it) }
 
+/** `$mutedSessionKeys.withLock { … }`. */
 internal fun HomeFeature.State.updatingMutedSessionKeys(transform: (Set<String>) -> Set<String>): HomeFeature.State =
     writingThrough(SharedKeys.mutedSessionKeys, mutedSessionKeys, transform) { copy(mutedSessionKeys = it) }
 

@@ -56,10 +56,10 @@ class WhatsNewFeature : Reducer<WhatsNewFeature.State, WhatsNewFeature.Action> {
         /** The page it was read on closed (Settings' overlay left the screen). */
         data object Closed : Action
         /**
-         * The action on an entry’s page, by the entry’s ID. A Settings page pushes over that page
-         * (Settings' reducer); Home takes the rest to a session.
+         * The action on an entry’s page. A Settings page pushes over that page (Settings' reducer);
+         * Home takes the rest to a session.
          */
-        data class TryTapped(val destination: WhatsNewEntry.Destination, val entryID: String) : Action
+        data class TryTapped(val destination: WhatsNewEntry.Destination) : Action
     }
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {

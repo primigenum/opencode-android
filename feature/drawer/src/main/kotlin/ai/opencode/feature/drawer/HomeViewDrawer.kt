@@ -581,7 +581,12 @@ private fun DrawerNewSessionButton(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** Takes the touches that land on this band, so nothing beneath it reacts. */
+/**
+ * Joins this band's pointer hit path without consuming touches: it awaits events on the default
+ * Main pass, so it neither consumes nor changes how events flow. Kept as the band's existing
+ * guard rather than core's `blockTouches` (Initial pass + consume), which would change touch
+ * semantics without device evidence that the behavior stays the same.
+ */
 private fun Modifier.swallowingTouches(): Modifier = pointerInput(Unit) {
     awaitPointerEventScope {
         while (true) awaitPointerEvent()

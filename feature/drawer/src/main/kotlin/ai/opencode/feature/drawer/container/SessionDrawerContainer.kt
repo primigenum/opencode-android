@@ -578,7 +578,6 @@ private fun Modifier.sidebarLeading(controller: SessionDrawerController): Modifi
     layout(constraints.maxWidth, constraints.maxHeight) { placeable.placeRelative(lead, 0) }
 }
 
-/** Places this element at [rect] (px) in its parent, at that size. */
 /**
  * Applies Catch Up enter/exit/return poses in a pure [DrawModifierNode] backed by a
  * [GraphicsContext] [GraphicsLayer] rather than `Modifier.graphicsLayer`, so per-frame

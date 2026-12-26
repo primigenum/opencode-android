@@ -11,8 +11,6 @@ import ai.opencode.feature.drawer.icons.ProjectIcon
 import ai.opencode.feature.drawer.icons.ProjectIconClient
 import ai.opencode.feature.drawer.icons.ProjectIconRequest
 import ai.opencode.feature.drawer.icons.iconRequest
-import ai.opencode.feature.drawer.style.DrawerFontWeight
-import ai.opencode.feature.drawer.style.DrawerTextStyle
 import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeProject
@@ -89,12 +87,6 @@ object DrawerListFonts {
      * applied by Compose's font resolution, so it isn't added again here.
      */
     fun font(style: TextStyle, weight: FontWeight): TextStyle = style.copy(fontWeight = weight)
-
-    /** A heading at a style: Headline is already semibold. */
-    fun heading(style: DrawerTextStyle, weight: DrawerFontWeight): TextStyle {
-        val resolved = if (weight == DrawerFontWeight.Semibold && style == DrawerTextStyle.Headline) FontWeight.SemiBold else weight.weight
-        return font(style.font, resolved)
-    }
 
     /** Tabular figures. */
     fun monospacedDigits(style: TextStyle): TextStyle = style.copy(fontFeatureSettings = "tnum")
@@ -292,11 +284,12 @@ private fun TileInitial(initial: String, color: Color, side: Dp) {
         color = color,
         textAlign = TextAlign.Center,
         maxLines = 1,
-        style = TextStyle(
-            fontSize = fontSize,
-            fontWeight = FontWeight.SemiBold,
-            fontFeatureSettings = "tnum",
-            shadow = Shadow(color = Color.Black.copy(alpha = 0.2f), offset = Offset.Zero, blurRadius = shadowBlur),
+        style = DrawerListFonts.monospacedDigits(
+            TextStyle(
+                fontSize = fontSize,
+                fontWeight = FontWeight.SemiBold,
+                shadow = Shadow(color = Color.Black.copy(alpha = 0.2f), offset = Offset.Zero, blurRadius = shadowBlur),
+            ),
         ),
     )
 }

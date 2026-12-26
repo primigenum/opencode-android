@@ -335,9 +335,6 @@ class DrawerMotionState(
         if (draggingState.value) progress == 0f else !presentedState.value
     }
 
-    /** The open drawer is modal for TalkBack (iOS `accessibilityViewIsModal`). */
-    val isModal: State<Boolean> = derivedStateOf { progress >= 1f }
-
     private var restsOpen = initiallyPresented
     private var dragStartOffset = 0f
     private var spring: DrawerSpring? = null

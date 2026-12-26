@@ -765,9 +765,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class SystemPublishRequested(val voiceAvailable: Boolean) : Action
         /** From the view: whether the drawer button can show the label. */
         data class DrawerLabelAvailabilityChanged(val shows: Boolean) : Action
-        /** Used by playgrounds to swap fixture states in place. */
-        data class PlaygroundSetSessionDetail(val detail: SessionFeature.State) : Action
-        data class PlaygroundReplaceState(val state: State) : Action
 
         companion object {
             val catchUpTapped: Action get() = CatchUp(CatchUpFeature.Action.Tapped)

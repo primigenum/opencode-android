@@ -207,7 +207,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         /** A model picked in Connections after `/connect`: Home gives it to the session and closes Settings. */
         data class ModelChosen(val model: OpenCodeModel) : SettingsDelegate
         /** What's New's action that leaves Settings for a session (`HomeFeature.tryWhatsNew`). */
-        data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
+        data class TryWhatsNew(val destination: WhatsNewEntry.Destination) : SettingsDelegate
     }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
@@ -467,7 +467,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             // A call before Voice is set up keeps the page and pushes Voice's settings over it.
             WhatsNewEntry.Destination.Call ->
                 if (whatsNewVoiceAvailable(state.server)) {
-                    Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination, action.entryID))))
+                    Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination))))
                 } else {
                     push(state, SettingsPage.Voice)
                 }
@@ -475,7 +475,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             else -> if (!state.canTryWhatsNew(destination)) {
                 Reduced(state)
             } else {
-                Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination, action.entryID))))
+                Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination))))
             }
         }
         else -> Reduced(state)
