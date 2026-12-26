@@ -379,15 +379,17 @@ class HomeFeatureTestsDrawer {
         frames.pump(pinDrag)
         assertFalse("Display link stops once a cancelled drag settles", pinDrag.isDisplayLinkRunning)
 
-        // Start a second drag and dismantle the active row mid-drag (`DrawerListView`'s `dismantled`).
+        // A second drag mid-flight, cancelled as `DrawerListView`'s dismantled callback does for
+        // the active row. The callback wiring itself lives in the drawer composable (not mounted
+        // here), so this covers the cancellation contract the callback relies on.
         begin()
         assertTrue(pinDrag.isDisplayLinkRunning)
         host.removeRow("b")
-        if (pinDrag.activeSessionID == "b") pinDrag.cancelDrag()
+        pinDrag.cancelDrag()
 
         assertNull(pinDrag.activeSessionID)
         assertNull(liftedID)
-        assertFalse("Dismantling the active row cancels the drag and stops the display link", pinDrag.isDisplayLinkRunning)
+        assertFalse("Cancelling the active drag stops the display link", pinDrag.isDisplayLinkRunning)
         assertEquals(listOf("a"), store.state.pinnedSessions.map { it.id })
         pinDrag.detach(host)
     }

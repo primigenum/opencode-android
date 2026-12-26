@@ -87,7 +87,7 @@ store or Home state lives here, whichever iOS file it came from (no other module
 Shared support: `HomeFeatureTestSupport.kt`, `SystemIntegrationTestSupport.kt`,
 `VoiceHomeTestSupport.kt`. Robolectric (test-only, native graphics) runs only
 `icons/ProjectIconRenderTests` (decoded pixels, loader's decoding steps) and `catchup/CatchUpPreviewStoresTests` (the preview's real `Store` on the main looper). `./gradlew
-:feature:drawer:testDebugUnitTest`: 553 tests, offline, virtual time.
+:feature:drawer:testDebugUnitTest`: 578 tests across 83 suites, offline, virtual time (0 failures, 0 errors, 0 skipped, measured from `feature/drawer/build/test-results/testDebugUnitTest/*.xml` on 2026-12-26).
 
 | iOS file | Kotlin | Ported | Left elsewhere / deleted (reason) |
 | --- | --- | --- | --- |
@@ -160,4 +160,4 @@ card drag ends when Catch Up closes, and `dismissCard`/`undoCard` finish its ent
 and `TestStore` follows TCA (drops cancelled effects' sends, `skipInFlightEffects`, non-exhaustive
 `finish`, effects inherit the sender's context).
 
-Total: 554 drawer tests (Gradle), all passing.
+Total: 578 drawer tests across 83 suites (Gradle), all passing (measured 2026-12-26).

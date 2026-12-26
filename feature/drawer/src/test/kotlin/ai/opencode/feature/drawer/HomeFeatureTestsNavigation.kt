@@ -50,9 +50,8 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -273,15 +272,15 @@ class HomeFeatureTestsNavigation {
         assertEquals("Typed in first first words and more", store.state.sessionDetail?.dictationHold?.text)
 
         store.send(detail(SessionFeature.Action.dictationSendTapped))
-        // The send runs on the effects' own threads, so wait real time for it (up to 5 s): a
-        // fixed number of yields ran out on a slow CI runner before the prompt went out.
-        val deadline = System.nanoTime() + 5_000_000_000L
-        while (sent.value.isEmpty() && System.nanoTime() < deadline) {
-            // This TestStore reduces what effects send when asked.
-            store.skipReceivedActions()
-            settle(1)
-            withContext(Dispatchers.IO) { Thread.sleep(5) }
+        // The send runs in the store's effects; pump what they send until the prompt goes out.
+        withTimeout(5.seconds) {
+            while (sent.value.isEmpty()) {
+                // This TestStore reduces what effects send when asked.
+                store.skipReceivedActions()
+                settle(1)
+            }
         }
+        store.skipReceivedActions()
         assertEquals(listOf(Sent(first.id, "Typed in first first words and more, sent")), sent.value)
 
         // The second session's composer stayed empty.

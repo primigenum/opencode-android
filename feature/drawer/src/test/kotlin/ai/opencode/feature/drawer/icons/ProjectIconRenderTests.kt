@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer.icons
 
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeProjectIcon
@@ -37,6 +38,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ProjectIconRenderTests {
+    @get:Rule val isolation = TestIsolationRule()
     @get:Rule val folder = TemporaryFolder()
 
     private fun png(width: Int, height: Int, draw: (Canvas) -> Unit): ByteArray {
@@ -262,7 +264,7 @@ class ProjectIconRenderTests {
         assertNotNull(r1.icon)
         assertEquals(r1, r2)
         assertEquals(1, fetchCount.get())
-        assertNotNull(capturedAuth.get())
+        assertEquals("Basic b3BlbmNvZGU6c2VjcmV0LXBhc3N3b3Jk", capturedAuth.get())
         assertEquals("id-1", capturedHeader.get())
         assertNotNull(loader.cached(request)?.icon)
 
