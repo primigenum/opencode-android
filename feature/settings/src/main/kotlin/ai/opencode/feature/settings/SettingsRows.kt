@@ -61,7 +61,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -125,10 +131,10 @@ enum class SettingsTint(private val light: Color, private val dark: Color) {
 
 /**
  * The icon in front of a settings row. Android draws a plain 24 dp Material icon in the secondary
- * colour, as Material lists do. [tint] is kept so the call sites stay, but it isn't drawn.
+ * colour, as Material lists do.
  */
 @Composable
-fun SettingsIcon(symbol: String, tint: SettingsTint, modifier: Modifier = Modifier) {
+fun SettingsIcon(symbol: String, modifier: Modifier = Modifier) {
     if (!LocalSettingsRowIcons.current) return
     OpenCodeIcon(symbol, contentDescription = null, modifier = modifier, size = SettingsIconSize, tint = OpenCodeTheme.colors.secondaryText)
 }
@@ -144,10 +150,10 @@ val LocalSettingsRowIcons = staticCompositionLocalOf { false }
 val SettingsIconSize = 24.dp
 
 @Composable
-fun SettingsIcon(symbol: SFSymbol, tint: SettingsTint, modifier: Modifier = Modifier) =
-    SettingsIcon(symbol.sfName, tint, modifier)
+fun SettingsIcon(symbol: SFSymbol, modifier: Modifier = Modifier) =
+    SettingsIcon(symbol.sfName, modifier)
 
-/** The accessibility text sizes start at AX1, whose body is 28 pt against the default 17 pt. */
+/** The accessibility text sizes start at AX1: body text is 28 sp against the default 17 sp. */
 @Composable
 internal fun isAccessibilitySize(): Boolean = LocalDensity.current.fontScale >= 28f / 17f
 
@@ -296,22 +302,19 @@ fun SettingsRowText(title: String, summary: String?, modifier: Modifier = Modifi
 
 /**
  * A symbol, the title, and a quiet value; with [onClick] it is a navigation row. The value is the
- * summary under the title, and there's no chevron (Material lists don't mark navigation rows);
- * [showsChevron] is kept so the call sites stay.
+ * summary under the title, and there's no chevron (Material lists don't mark navigation rows).
  */
 @Composable
 fun SettingsRow(
     title: String,
     symbol: String?,
-    tint: SettingsTint = SettingsTint.Gray,
     value: String? = null,
     modifier: Modifier = Modifier,
-    showsChevron: Boolean = true,
     badge: String? = null,
     onClick: (() -> Unit)? = null,
 ) {
     SettingsRowFrame(modifier, onClick = onClick) {
-        if (symbol != null) SettingsIcon(symbol, tint)
+        if (symbol != null) SettingsIcon(symbol)
         SettingsRowText(title, value, Modifier.weight(1f))
         if (badge != null) SettingsBadge(badge)
     }
@@ -363,7 +366,6 @@ fun SettingsToggleRow(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     symbol: String? = null,
-    tint: SettingsTint = SettingsTint.Gray,
     enabled: Boolean = true,
 ) {
     val stateText = if (checked) stringResource(R.string.settings_value_on) else stringResource(R.string.settings_value_off)
@@ -374,10 +376,40 @@ fun SettingsToggleRow(
             .semantics { stateDescription = stateText },
         onClick = null,
     ) {
-        if (symbol != null) SettingsIcon(symbol, tint)
+        if (symbol != null) SettingsIcon(symbol)
         SettingsRowText(title, null, Modifier.weight(1f))
         OpenCodeSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
+}
+
+/**
+ * One row's slice of a section card: the card's fill and border, with the card's corners only on
+ * its first and last rows. For list rows that are their own list items, so a long list builds only
+ * the rows on screen.
+ */
+@Composable
+internal fun Modifier.cardSlice(isFirst: Boolean, isLast: Boolean): Modifier {
+    val fill = OpenCodeTheme.colors.groupedCard
+    val border = OpenCodeTheme.colors.border
+    val top = if (isFirst) OpenCodeRadius.card else 0.dp
+    val bottom = if (isLast) OpenCodeRadius.card else 0.dp
+    return clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
+        .background(fill)
+        .drawWithContent {
+            drawContent()
+            // The whole card's outline, drawn past the edges this row shares with its neighbours, where the clip cuts it off.
+            val stroke = 1.dp.toPx()
+            val radius = OpenCodeRadius.card.toPx()
+            val above = if (isFirst) 0f else radius * 2
+            val below = if (isLast) 0f else radius * 2
+            drawRoundRect(
+                color = border,
+                topLeft = Offset(stroke / 2, stroke / 2 - above),
+                size = Size(size.width - stroke, size.height - stroke + above + below),
+                cornerRadius = CornerRadius(radius),
+                style = Stroke(stroke),
+            )
+        }
 }
 
 /** A plain button row: accent text, or red for destructive. */
