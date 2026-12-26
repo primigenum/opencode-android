@@ -130,8 +130,6 @@ internal fun reducePreferences(state: State, action: HomeSettingsFeature.Action)
 internal fun HomeFeature.reduceSettingsScreen(state: State, action: PresentationAction<SettingsFeature.Action>): HomeReduced {
     val presented = (action as? PresentationAction.Presented)?.action ?: return Reduced(state)
     return when (presented) {
-        // Nothing sends it.
-        SettingsFeature.Action.ServersTapped -> Reduced(state)
         is SettingsFeature.Action.Settings ->
             when {
                 presented.action.switchesOffSessionLiveActivity -> stopSessionActivity(state)
