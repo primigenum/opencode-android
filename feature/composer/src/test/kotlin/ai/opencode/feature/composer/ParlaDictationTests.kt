@@ -810,8 +810,15 @@ class ParlaDictationTests {
         }
     }
 
+    /** Answers the client's close frame so MockWebServer's connection queue goes idle before close. */
+    private object ClosingSocketListener : WebSocketListener() {
+        override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+            webSocket.close(code, reason)
+        }
+    }
+
     private class PartialServer(
-        private val socketListener: WebSocketListener = object : WebSocketListener() {},
+        private val socketListener: WebSocketListener = ClosingSocketListener,
         private val wsResponse: MockResponse? = null,
     ) : Dispatcher() {
         val server = MockWebServer()
