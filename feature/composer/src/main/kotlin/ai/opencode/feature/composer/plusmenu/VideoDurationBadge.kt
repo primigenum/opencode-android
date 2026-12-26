@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -40,16 +41,23 @@ fun VideoDurationBadge(duration: String, modifier: Modifier = Modifier) {
                 Color.Black.copy(alpha = PlusMenuTunables.VIDEO_BADGE_OPACITY.toFloat()),
                 RoundedCornerShape(PlusMenuTunables.VIDEO_BADGE_RADIUS.dp),
             )
-            .padding(horizontal = 6.dp, vertical = 3.dp)
+            .padding(
+                horizontal = PlusMenuTunables.VIDEO_BADGE_PAD_HORIZONTAL.dp,
+                vertical = PlusMenuTunables.VIDEO_BADGE_PAD_VERTICAL.dp,
+            )
             .clearAndSetSemantics {},
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(PlusMenuTunables.VIDEO_BADGE_GAP.dp),
     ) {
-        OpenCodeIcon(SFSymbol.PlayFill, contentDescription = null, size = 8.dp, tint = Color.White)
+        OpenCodeIcon(SFSymbol.PlayFill, contentDescription = null, size = PlusMenuTunables.VIDEO_BADGE_PLAY.dp, tint = Color.White)
         Text(
             duration,
             color = Color.White,
-            style = OpenCodeTextStyles.caption2.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+            style = OpenCodeTextStyles.caption2.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontFeatureSettings = "tnum",
+                fontSize = PlusMenuTunables.VIDEO_BADGE_TEXT_SIZE.sp,
+            ),
         )
     }
 }
