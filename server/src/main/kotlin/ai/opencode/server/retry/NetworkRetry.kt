@@ -564,7 +564,7 @@ class RetryBudget(val total: Duration, private val clock: Clock = dependency(Clo
          * The work's result, or null if it takes longer than [limit]; the work is cancelled then.
          */
         suspend fun <T> bounded(limit: Duration, clock: Clock? = null, work: suspend () -> T?): T? {
-            val resolved = clock ?: Clock.liveValue
+            val resolved = NetworkRetry.resolvedClock(clock)
             return coroutineScope {
                 val result = async { work() }
                 val timer = async { resolved.sleep(limit); null }

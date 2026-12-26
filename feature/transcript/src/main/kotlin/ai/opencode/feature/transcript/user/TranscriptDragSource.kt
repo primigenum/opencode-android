@@ -3,6 +3,7 @@ package ai.opencode.feature.transcript.user
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.AgentFileDragProvider
+import ai.opencode.feature.media.ImageMimeTypes
 import ai.opencode.feature.media.MediaDragContext
 import ai.opencode.feature.media.MediaDragPayload
 import ai.opencode.feature.media.TranscriptLiftHold
@@ -55,7 +56,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
-import java.util.Locale
 
 /**
  * Server and directory context for resolving agent file references dragged out of a transcript row.
@@ -127,14 +127,14 @@ sealed interface TranscriptDragPayload {
     /** The file name the drop destination sees. */
     val suggestedName: String
         get() = when (this) {
-            is Code -> "snippet.${fileExtension(language) ?: "txt"}"
-            is ImageAttachment -> sanitizedSuggestedName(name, "image", imageMimeType(data, name))
-            is Image -> sanitizedSuggestedName(name, "image", "image/png")
+            is Code -> "snippet.${MediaDragPayload.fileExtension(language) ?: "txt"}"
+            is ImageAttachment -> MediaDragPayload.sanitizedSuggestedName(name, "image", sniffImageMime(data, name))
+            is Image -> MediaDragPayload.sanitizedSuggestedName(name, "image", ImageMimeTypes.PNG)
             is AgentFile -> {
                 val fileName = displayName ?: file.name
-                sanitizedSuggestedName(fileName, "file", fileMimeType(fileName, mime ?: file.mime, file.kind))
+                MediaDragPayload.sanitizedSuggestedName(fileName, "file", agentFileMime(fileName, mime ?: file.mime, file.kind))
             }
-            is PastedText -> sanitizedSuggestedName(name, "pasted-text", "text/plain")
+            is PastedText -> MediaDragPayload.sanitizedSuggestedName(name, "pasted-text", "text/plain")
             is Url -> Uri.parse(OpenCodePairingLink.shareableURL(url) ?: url).host ?: "link"
             is Text, is MarkdownBlocks -> "message.txt"
             is InlineFileLinks -> "message.txt"
@@ -144,15 +144,15 @@ sealed interface TranscriptDragPayload {
     val mimeTypes: List<String>
         get() = when (this) {
             is Code -> {
-                val code = codeMimeType(language)
+                val code = codeType(language)
                 when {
                     code != null && code != ClipDescription.MIMETYPE_TEXT_PLAIN -> listOf(code, ClipDescription.MIMETYPE_TEXT_PLAIN)
                     else -> listOf(ClipDescription.MIMETYPE_TEXT_PLAIN)
                 }
             }
-            is ImageAttachment -> listOf(imageMimeType(data, name))
-            is Image -> listOf("image/png")
-            is AgentFile -> listOf(fileMimeType(displayName ?: file.name, mime ?: file.mime, file.kind))
+            is ImageAttachment -> listOf(sniffImageMime(data, name))
+            is Image -> listOf(ImageMimeTypes.PNG)
+            is AgentFile -> listOf(agentFileMime(displayName ?: file.name, mime ?: file.mime, file.kind))
             is Url -> listOf(ClipDescription.MIMETYPE_TEXT_URILIST, ClipDescription.MIMETYPE_TEXT_PLAIN)
             is PastedText, is Text, is MarkdownBlocks, is InlineFileLinks -> listOf(ClipDescription.MIMETYPE_TEXT_PLAIN)
         }
@@ -180,7 +180,7 @@ sealed interface TranscriptDragPayload {
             is ImageAttachment -> appContext?.let { app ->
                 // Decoded once the drag starts; media's drag provider writes the PNG when read.
                 android.graphics.BitmapFactory.decodeByteArray(data, 0, data.size)?.let { decoded ->
-                    imageClip(app, sanitizedSuggestedName(name.substringBeforeLast('.'), "image", "image/png"), decoded)
+                    imageClip(app, MediaDragPayload.sanitizedSuggestedName(name.substringBeforeLast('.'), "image", ImageMimeTypes.PNG), decoded)
                 }
             }
             is Image -> {
@@ -207,116 +207,34 @@ sealed interface TranscriptDragPayload {
     }
 
     companion object {
-        /** Maps a Markdown code fence language tag to a file extension. */
-        fun fileExtension(language: String?): String? {
-            val raw = language?.trim()?.lowercase(Locale.ROOT)?.takeIf { it.isNotEmpty() } ?: return null
-            val token = raw.split(Regex("[\\s,;{]")).firstOrNull { it.isNotEmpty() } ?: raw
-            val cleaned = token.removePrefix(".").takeIf { it.isNotEmpty() } ?: return null
-            return when (cleaned) {
-                "javascript", "js", "node", "mjs", "cjs" -> "js"
-                "jsx" -> "jsx"
-                "typescript", "ts", "mts", "cts" -> "ts"
-                "tsx" -> "tsx"
-                "python", "py", "python3" -> "py"
-                "swift" -> "swift"
-                "rust", "rs" -> "rs"
-                "golang", "go" -> "go"
-                "ruby", "rb" -> "rb"
-                "shell", "bash", "sh", "zsh", "fish", "console", "terminal" -> "sh"
-                "markdown", "md", "mdx" -> "md"
-                "objective-c", "objc", "obj-c" -> "m"
-                "objective-cpp", "objcpp" -> "mm"
-                "kotlin", "kt", "kts" -> "kt"
-                "csharp", "c#", "cs" -> "cs"
-                "cplusplus", "c++", "cpp", "cxx", "cc" -> "cpp"
-                "c" -> "c"
-                "header", "h" -> "h"
-                "hpp" -> "hpp"
-                "java" -> "java"
-                "json", "jsonc", "jsonl" -> "json"
-                "yaml", "yml" -> "yaml"
-                "toml" -> "toml"
-                "xml", "plist", "svg" -> cleaned
-                "html", "htm" -> "html"
-                "css", "scss", "sass", "less" -> cleaned
-                "sql", "postgres", "postgresql", "mysql", "sqlite" -> "sql"
-                "dockerfile", "docker" -> "dockerfile"
-                "makefile", "make" -> "makefile"
-                "tex", "latex", "math" -> "tex"
-                "diff", "patch" -> "diff"
-                "plaintext", "text", "txt", "plain" -> "txt"
-                else -> if (cleaned.all { it.isLetterOrDigit() || it == '-' || it == '+' }) cleaned else null
-            }
-        }
+        /** The code fence's MIME type; plain text when the table doesn't know the extension. */
+        private fun codeType(language: String?): String? =
+            MediaDragPayload.codeMimeType(language, fallback = ClipDescription.MIMETYPE_TEXT_PLAIN)
 
-        /** The MIME type for a code block's fence language. */
-        fun codeMimeType(language: String?): String? {
-            val ext = fileExtension(language) ?: return null
-            return when (ext) {
-                "swift" -> "text/x-swift"
-                "py" -> "text/x-python"
-                "js", "jsx" -> "text/javascript"
-                "sh" -> "application/x-sh"
-                "rb" -> "text/x-ruby"
-                "c" -> "text/x-csrc"
-                "cpp" -> "text/x-c++src"
-                "h", "hpp" -> "text/x-chdr"
-                "m" -> "text/x-objcsrc"
-                "mm" -> "text/x-objc++src"
-                "json" -> "application/json"
-                "yaml" -> "application/yaml"
-                "xml" -> "application/xml"
-                "svg" -> "image/svg+xml"
-                "html" -> "text/html"
-                "plist" -> "application/x-plist"
-                "txt" -> ClipDescription.MIMETYPE_TEXT_PLAIN
-                else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)?.takeIf { it.startsWith("text/") }
-                    ?: ClipDescription.MIMETYPE_TEXT_PLAIN
-            }
-        }
+        /** The file's MIME type with the transcript's policy: plain text for text, a wildcard video type for video. */
+        private fun agentFileMime(fileName: String, mime: String?, kind: AgentFileReference.Kind): String =
+            MediaDragPayload.fileMimeType(
+                fileName,
+                mime,
+                kind,
+                codeFallback = ClipDescription.MIMETYPE_TEXT_PLAIN,
+                plainCodeOnlyForText = true,
+                videoFallback = "video/*",
+            )
 
-        /** Sniffs the MIME type of image bytes from magic headers (or file extension) without decoding pixels. */
-        fun imageMimeType(data: ByteArray, fileName: String? = null): String {
-            fun b(i: Int) = data[i].toInt() and 0xFF
-            val n = data.size
-            if (n >= 8 && b(0) == 0x89 && b(1) == 0x50 && b(2) == 0x4E && b(3) == 0x47 && b(4) == 0x0D && b(5) == 0x0A && b(6) == 0x1A && b(7) == 0x0A) return "image/png"
-            if (n >= 3 && b(0) == 0xFF && b(1) == 0xD8 && b(2) == 0xFF) return "image/jpeg"
-            if (n >= 4 && b(0) == 0x47 && b(1) == 0x49 && b(2) == 0x46 && b(3) == 0x38) return "image/gif"
-            if (n >= 12 && b(0) == 0x52 && b(1) == 0x49 && b(2) == 0x46 && b(3) == 0x46 && b(8) == 0x57 && b(9) == 0x45 && b(10) == 0x42 && b(11) == 0x50) return "image/webp"
-            if (n >= 11 && b(4) == 0x66 && b(5) == 0x74 && b(6) == 0x79 && b(7) == 0x70 && b(8) == 0x68 && b(9) == 0x65 && b(10) == 0x69) return "image/heic"
-            val prefix = String(data.copyOfRange(0, minOf(64, n)), Charsets.UTF_8).trim().lowercase(Locale.ROOT)
-            if (prefix.startsWith("<svg") || prefix.contains("<svg")) return "image/svg+xml"
-            if (fileName != null) {
-                val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(AttachmentFileType.fileExtension(fileName))
-                if (type != null && type.startsWith("image/")) return type
-            }
-            return "image/png"
-        }
+        /**
+         * The image's MIME type from its bytes, then its name's extension via the platform map,
+         * then PNG. The extension step stays on `MimeTypeMap` rather than media's shortcut table so
+         * a `.heif` name keeps its previous answer instead of becoming `image/heic`.
+         */
+        internal fun sniffImageMime(data: ByteArray, fileName: String? = null): String =
+            ImageMimeTypes.sniff(data) ?: extensionImageMime(fileName) ?: ImageMimeTypes.PNG
 
-        /** The MIME type for an agent or attached file. */
-        fun fileMimeType(fileName: String, mime: String?, kind: AgentFileReference.Kind = AgentFileReference.Kind.of(fileName)): String {
+        private fun extensionImageMime(fileName: String?): String? {
+            fileName ?: return null
             val ext = AttachmentFileType.fileExtension(fileName)
-            if (ext.isNotEmpty()) {
-                MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)?.let { return it }
-                val code = codeMimeType(ext)
-                if (code != null && (code != ClipDescription.MIMETYPE_TEXT_PLAIN || kind == AgentFileReference.Kind.Text)) return code
-            }
-            if (mime != null && mime != "application/octet-stream") return mime
-            return when (kind) {
-                AgentFileReference.Kind.Image -> "image/png"
-                AgentFileReference.Kind.Pdf -> "application/pdf"
-                AgentFileReference.Kind.Video -> "video/*"
-                AgentFileReference.Kind.Audio -> "audio/*"
-                AgentFileReference.Kind.Text -> ClipDescription.MIMETYPE_TEXT_PLAIN
-                AgentFileReference.Kind.Document -> "application/octet-stream"
-            }
-        }
-
-        fun sanitizedSuggestedName(name: String, defaultName: String, mime: String): String {
-            val sanitized = AttachmentFileType.sanitizedName(name.ifEmpty { defaultName })
-            if (AttachmentFileType.fileExtension(sanitized).isNotEmpty()) return sanitized
-            val ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime) ?: if (mime.startsWith("text/")) "txt" else null
-            return if (ext != null) "$sanitized.$ext" else sanitized
+            if (ext.isEmpty()) return null
+            return MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)?.takeIf { it.startsWith("image/") }
         }
     }
 }

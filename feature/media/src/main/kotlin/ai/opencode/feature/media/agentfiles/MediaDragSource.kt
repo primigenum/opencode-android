@@ -33,8 +33,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 // The `.url` and `.agentFile` payloads media's own surfaces drag (links in `LinkMenu`, gallery
 // tiles, file cards). `:feature:transcript` keeps the rest of `TranscriptDragPayload` above this
 // module; its `AgentFile` and `Image` cases (no clip data there yet) can hand over to
-// [MediaDragPayload], and its type helpers ([MediaDragPayload.fileExtension],
-// [MediaDragPayload.codeMimeType], …) are the same port, so the transcript can drop its copies.
+// [MediaDragPayload]. The type helpers ([MediaDragPayload.fileExtension],
+// [MediaDragPayload.codeMimeType], [MediaDragPayload.fileMimeType]) are the one port for both
+// callers: media's defaults keep its own output, and the parameters carry the transcript's
+// differences (plain-text code fallback only for text files, `video/*` for an unknown video).
 
 /** Server and directory context for resolving agent files dragged out of a row. */
 @Immutable
@@ -100,15 +102,15 @@ sealed interface MediaDragPayload {
         val path = file.path.takeIf { it.startsWith("/") }
         if (cachedImage != null && (path == null || type.startsWith("image/"))) {
             // In memory only: the decoded pixels as a PNG, with the path as text when it has one.
-            val name = sanitizedSuggestedName(fileName, "image", if (path == null) "image/png" else type)
+            val name = sanitizedSuggestedName(fileName, "image", if (path == null) ImageMimeTypes.PNG else type)
             val uri = AgentFileDragProvider.register(
                 context,
                 AgentFileDragProvider.Source.Image(fileName),
-                mime = "image/png",
+                mime = ImageMimeTypes.PNG,
                 suggestedName = name,
                 cachedImage = cachedImage,
             )
-            val mimes = if (path == null) arrayOf("image/png") else arrayOf("image/png", ClipDescription.MIMETYPE_TEXT_PLAIN)
+            val mimes = if (path == null) arrayOf(ImageMimeTypes.PNG) else arrayOf(ImageMimeTypes.PNG, ClipDescription.MIMETYPE_TEXT_PLAIN)
             return ClipData(ClipDescription(name, mimes), ClipData.Item(path, null, uri))
         }
         val label = sanitizedSuggestedName(fileName, "file", type)
@@ -160,8 +162,8 @@ sealed interface MediaDragPayload {
             }
         }
 
-        /** The MIME type for a code block's fence language. */
-        fun codeMimeType(language: String?): String? {
+        /** The MIME type for a code block's fence language; [fallback] answers an extension the code map doesn't know. */
+        fun codeMimeType(language: String?, fallback: String? = null): String? {
             val ext = fileExtension(language) ?: return null
             return when (ext) {
                 "swift" -> "text/x-swift"
@@ -181,24 +183,36 @@ sealed interface MediaDragPayload {
                 "html" -> "text/html"
                 "plist" -> "application/x-plist"
                 "txt" -> ClipDescription.MIMETYPE_TEXT_PLAIN
-                else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)?.takeIf { it.startsWith("text/") }
+                else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)?.takeIf { it.startsWith("text/") } ?: fallback
             }
         }
 
-        /** The MIME type for an agent or attached file. */
-        fun fileMimeType(fileName: String, mime: String?, kind: AgentFileReference.Kind): String {
+        /**
+         * The MIME type for an agent or attached file. [codeFallback] answers extension tags the
+         * code map doesn't know; [plainCodeOnlyForText] keeps that plain-text fallback from
+         * overriding a non-text kind, which then falls through to [mime] or the kind default;
+         * [videoFallback] is the video kind's MIME type when no name, map or [mime] provides one.
+         */
+        fun fileMimeType(
+            fileName: String,
+            mime: String?,
+            kind: AgentFileReference.Kind = AgentFileReference.Kind.of(fileName),
+            codeFallback: String? = null,
+            plainCodeOnlyForText: Boolean = false,
+            videoFallback: String = "video/quicktime",
+        ): String {
             val ext = AttachmentFileType.fileExtension(fileName)
             if (ext.isNotEmpty()) {
                 MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)?.let { return it }
-                val code = codeMimeType(ext)
-                if (code != null) return code
-                if (kind == AgentFileReference.Kind.Text) return ClipDescription.MIMETYPE_TEXT_PLAIN
+                val code = codeMimeType(ext, codeFallback)
+                if (code != null && (!plainCodeOnlyForText || code != ClipDescription.MIMETYPE_TEXT_PLAIN || kind == AgentFileReference.Kind.Text)) return code
+                if (code == null && kind == AgentFileReference.Kind.Text) return ClipDescription.MIMETYPE_TEXT_PLAIN
             }
             if (mime != null && mime != OCTET_STREAM) return mime
             return when (kind) {
-                AgentFileReference.Kind.Image -> "image/png"
+                AgentFileReference.Kind.Image -> ImageMimeTypes.PNG
                 AgentFileReference.Kind.Pdf -> "application/pdf"
-                AgentFileReference.Kind.Video -> "video/quicktime"
+                AgentFileReference.Kind.Video -> videoFallback
                 AgentFileReference.Kind.Audio -> "audio/*"
                 AgentFileReference.Kind.Text -> ClipDescription.MIMETYPE_TEXT_PLAIN
                 AgentFileReference.Kind.Document -> OCTET_STREAM

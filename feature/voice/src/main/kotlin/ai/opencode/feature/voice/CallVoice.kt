@@ -345,7 +345,6 @@ class VoicePreviewCoordinator(
         if (wasActive) stopAudio()
     }
 
-    // VoiceLabDemo is not ported.
     private suspend fun fetchClip(voice: CallVoice, provider: VoiceProvider, apiKey: String): ByteArray =
         VoicePreviewClient.synthesize(voice, provider, apiKey, send)
 }

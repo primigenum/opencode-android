@@ -14,6 +14,7 @@ import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.distantPast
+import ai.opencode.feature.session.SessionTestSupport.eventuallyTrue
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
@@ -36,7 +37,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -83,13 +83,6 @@ class SessionFeatureTestsInbox {
 
     private fun State.withQueuedDelivery(index: Int, delivery: OpenCodeDelivery) =
         copy(queuedInputs = queuedInputs.mapIndexed { i, input -> if (i == index) input.copy(delivery = delivery) else input })
-
-    private suspend fun until(condition: () -> Boolean) {
-        repeat(500) {
-            if (condition()) return
-            delay(2)
-        }
-    }
 
     @Test fun failedTranscriptDoesNotAcknowledgeViewedState() = sessionTest { h ->
         val session = testSession(id = "ses_view", title = "Viewed", updatedAt = distantPast, idleMilliseconds = 1234)
@@ -940,7 +933,7 @@ class SessionFeatureTestsInbox {
         store.exhaustive = false
         store.send(Action.PendingInputsResponse(sessionID = root.id, inputs = emptyList()))
         store.send(Action.FamilyPicked(child.id))
-        until { cancelled.value }
+        eventuallyTrue { cancelled.value }
         assertTrue(cancelled.value)
         store.send(Action.PromptEchoResponse(sessionID = root.id, messageID = "msg_pending", requestEpoch = 1, items = listOf(user("msg_pending", "Root prompt"))))
         assertTrue(store.state.items.isEmpty())

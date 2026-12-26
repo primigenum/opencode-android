@@ -10,6 +10,7 @@ import ai.opencode.feature.settings.VoiceSettingsFeature.Action
 import ai.opencode.feature.voice.CallVoice
 import ai.opencode.feature.voice.RealtimePreflightClient
 import ai.opencode.feature.voice.ServerVoiceProvider
+import ai.opencode.feature.voice.VoiceDelegatorChoice
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceKeyFingerprint
 import ai.opencode.feature.voice.VoicePreviewClient
@@ -39,6 +40,32 @@ class CallVoiceTests {
         assertEquals("Marin · Quartz unavailable", CallVoicePicker.rowValue(CallVoice.quartz, engine = VoiceEngine.realtime))
         assertEquals("Another provider's voice goes unmentioned", "Eve", CallVoicePicker.rowValue(CallVoice.marin, engine = VoiceEngine.grok))
         assertEquals("Marin", CallVoicePicker.rowValue(CallVoice.rex, engine = VoiceEngine.realtime))
+    }
+
+    @Test fun voiceWritesEveryVoicePreferenceKey() = runTest {
+        val shared = SettingsTestShared()
+        shared.set(SharedKeys.voiceModeEnabled, true)
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
+        val store = TestStore(VoiceSettingsFeature.State(), VoiceSettingsFeature(), this) {
+            this[SharedStore] = shared.store
+        }
+
+        store.send(Action.VoiceModeEnabledChanged(false))
+        assertFalse(shared.get(SharedKeys.voiceModeEnabled))
+        store.send(Action.RaiseToTalkChanged(true))
+        assertTrue(shared.get(SharedKeys.raiseToTalk))
+        store.send(Action.VoiceEngineChanged(VoiceEngine.grok))
+        assertTrue(shared.get(SharedKeys.voiceEngineMigratedToGPTLive))
+        assertEquals(VoiceEngine.grok, shared.get(VoiceSharedKeys.voiceEngine))
+        store.send(Action.ServerVoiceProviderChanged(ServerVoiceProvider.geminiLive))
+        assertEquals(ServerVoiceProvider.geminiLive, shared.get(VoiceSharedKeys.serverVoiceProvider))
+        store.send(Action.VoiceServerChanged(VoiceServerChoice.Phone))
+        assertEquals(VoiceServerChoice.Phone, shared.get(VoiceSharedKeys.voiceServerChoice))
+        store.send(Action.VoiceDelegatorChoiceChanged(VoiceDelegatorChoice.ViewedSession))
+        assertEquals(VoiceDelegatorChoice.ViewedSession, shared.get(VoiceSharedKeys.voiceDelegatorChoice))
+        store.send(Action.CallVoiceSelected(CallVoice.cedar))
+        assertEquals(CallVoice.cedar, shared.get(VoiceSharedKeys.callVoice))
+        store.finish()
     }
 
     @Test fun keyRowSwitchesWithProviderAndReflectsMissingSavedVerifiedAndServerKey() = runTest {

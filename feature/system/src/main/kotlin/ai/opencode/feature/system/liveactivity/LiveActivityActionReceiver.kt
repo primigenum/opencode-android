@@ -29,7 +29,7 @@ class LiveActivityActionReceiver : BroadcastReceiver() {
                     ACTION_DISMISSED -> {
                         val kind = intent.getStringExtra(EXTRA_KIND)?.let { name -> Kind.entries.firstOrNull { it.name == name } }
                         val id = intent.getStringExtra(EXTRA_ID)
-                        if (kind != null && id != null) dismissals.emit(Dismissal(kind, id))
+                        if (kind != null && id != null) mutableDismissals.emit(Dismissal(kind, id))
                     }
                 }
             } finally {
@@ -48,7 +48,6 @@ class LiveActivityActionReceiver : BroadcastReceiver() {
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         private val mutableDismissals = MutableSharedFlow<Dismissal>(extraBufferCapacity = 8)
-        private val dismissals get() = mutableDismissals
 
         /** Live Updates the user swiped away, as they happen. */
         val dismissalEvents: SharedFlow<Dismissal> get() = mutableDismissals

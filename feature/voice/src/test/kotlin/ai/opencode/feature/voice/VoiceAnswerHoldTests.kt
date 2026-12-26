@@ -43,7 +43,7 @@ class VoiceAnswerHoldTests {
         call.advance(599)
         assertTrue("Held while the voice agent talks", call.spoken().isEmpty())
         call.advance(1)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals("Not held for the whole story", listOf(answer), call.spoken())
         call.coordinator.end()
     }
@@ -58,7 +58,7 @@ class VoiceAnswerHoldTests {
         val chunks = LiveContentChunker.commentaryChunks(output)
         assertTrue(chunks.size > 2)
         call.coordinator.completeFunction(callID = "del_rules", output = output)
-        call.waitFor { call.spoken().size == chunks.size }
+        call.until { call.spoken().size == chunks.size }
         assertEquals("Every sentence, nothing cut", walkthrough, call.spoken().joinToString(" "))
         call.coordinator.end()
     }
@@ -72,7 +72,7 @@ class VoiceAnswerHoldTests {
         asked(call)
         call.advance(500)
         answers(call)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals(listOf(answer), call.spoken())
         // The voice agent reads the answer out.
         call.agentSpeaks("One player is the giant desk spider", from = 2_000, to = 6_000)
@@ -84,7 +84,7 @@ class VoiceAnswerHoldTests {
         call.advance(149)
         assertFalse("The answer's pause", result in call.spoken())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         assertEquals("Right after the answer", listOf(answer, result), call.spoken())
         call.coordinator.end()
     }
@@ -108,12 +108,12 @@ class VoiceAnswerHoldTests {
         assertTrue(call.spoken().isEmpty())
         // The result's limit: the answer held ahead of it goes first, alone.
         call.advance(1)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals("The answer first, alone", listOf(answer), call.spoken())
         call.advance(399)
         assertEquals("It gives the answer its moment to start", listOf(answer), call.spoken())
         call.advance(1)
-        call.waitFor { call.spoken().size == 2 }
+        call.until { call.spoken().size == 2 }
         assertEquals(listOf(answer, result), call.spoken())
         call.coordinator.end()
     }
@@ -138,12 +138,12 @@ class VoiceAnswerHoldTests {
         call.advance(149)
         assertTrue("Still within the user's pause", call.spoken().isEmpty())
         call.advance(1)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals(listOf(answer), call.spoken())
         call.advance(399)
         assertEquals("The answer gets its moment to start", listOf(answer), call.spoken())
         call.advance(1)
-        call.waitFor { call.spoken().size == 2 }
+        call.until { call.spoken().size == 2 }
         assertEquals(listOf(answer, result), call.spoken())
         call.coordinator.end()
     }
@@ -164,7 +164,7 @@ class VoiceAnswerHoldTests {
         call.advance(399)
         assertTrue(call.spoken().isEmpty())
         call.advance(1)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         // The answer's audio arrives with no drain in between.
         call.agentSpeaks(from = 1_600)
         call.advance(50)
@@ -178,7 +178,7 @@ class VoiceAnswerHoldTests {
         call.advance(149)
         assertFalse(result in call.spoken())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         assertEquals(listOf(answer, result), call.spoken())
         call.coordinator.end()
     }
@@ -197,7 +197,7 @@ class VoiceAnswerHoldTests {
         assertTrue(chunks.size > 1)
         call.socket.stallFirstCommentary = true
         val answering = launch { answers(call, longAnswer) }
-        call.waitFor { call.socket.commentaryEntered == 1 }
+        call.until { call.socket.commentaryEntered == 1 }
         call.coordinator.announce(result, sessionID = "ses_upload")
         // Past the result's limit and the answer's start wait, the first chunk still stuck.
         call.advance(700)
@@ -205,7 +205,7 @@ class VoiceAnswerHoldTests {
         call.socket.stallFirstCommentary = false
         call.join(answering)
         call.advance(400)
-        call.waitFor { call.spoken().size == chunks.size + 1 }
+        call.until { call.spoken().size == chunks.size + 1 }
         assertEquals("The answer whole, then the result", chunks + result, call.spoken())
         call.coordinator.end()
     }
@@ -220,7 +220,7 @@ class VoiceAnswerHoldTests {
         call.socket.stallFirstCommentary = true
         // Stalls inside the send, so it isn't awaited.
         launch { call.coordinator.announce(result, sessionID = "ses_upload") }
-        call.waitFor { call.socket.commentaryEntered == 1 }
+        call.until { call.socket.commentaryEntered == 1 }
         asked(call)
         call.advance(500)
         val answering = launch { answers(call) }
@@ -238,7 +238,7 @@ class VoiceAnswerHoldTests {
         call.advance(149)
         assertFalse("Still within the user's pause", call.spoken().any { it.contains("roly-poly") })
         call.advance(1)
-        call.waitFor { call.spoken().any { it.contains("roly-poly") } }
+        call.until { call.spoken().any { it.contains("roly-poly") } }
         assertEquals(listOf(result, answer), call.spoken())
         call.coordinator.end()
     }
@@ -260,9 +260,9 @@ class VoiceAnswerHoldTests {
         call.coordinator.completeFunction(callID = "del_cafe", output = "[COMPLETE] Karma Cafe closed at 4 today.")
         // The answer after the user's pause, the briefing once it has started.
         call.advance(100)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         call.advance(400)
-        call.waitFor { briefing in call.spoken() }
+        call.until { briefing in call.spoken() }
         val order = call.spoken()
         assertFalse("The part the delegator said isn't said twice", alone in order)
         val answer = order.indexOfFirst { it.contains("Karma Cafe closed at 4 today.") }
@@ -282,7 +282,7 @@ class VoiceAnswerHoldTests {
         call.coordinator.cancelPendingAnnouncements(promptIDs = listOf("msg_inbox", "msg_dms", "msg_narrow"))
         call.coordinator.completeFunction(callID = "del_read", output = "[COMPLETE] HOME says two DMs need replies.")
         call.advance(100)
-        call.waitFor { call.spoken().any { it.contains("HOME says two DMs need replies.") } }
+        call.until { call.spoken().any { it.contains("HOME says two DMs need replies.") } }
         call.advance(900)
         assertFalse("Said once, by the delegator", combined in call.spoken())
         call.coordinator.end()
@@ -301,11 +301,11 @@ class VoiceAnswerHoldTests {
         val briefing = "This one reply answers 3 earlier requests: … Its reply: Inbox: two X DMs need replies."
         call.coordinator.completeFunction(callID = "del_cafe", output = "[COMPLETE] Karma Cafe closed at 4 today.")
         call.coordinator.announce(briefing, sessionID = "ses_home", promptIDs = listOf("msg_inbox"))
-        call.waitFor { call.spoken().any { it.contains("Karma Cafe closed at 4 today.") } }
+        call.until { call.spoken().any { it.contains("Karma Cafe closed at 4 today.") } }
         call.advance(399)
         assertFalse("Not over the answer the voice agent is about to speak", briefing in call.spoken())
         call.advance(1)
-        call.waitFor { briefing in call.spoken() }
+        call.until { briefing in call.spoken() }
         call.coordinator.end()
     }
 
@@ -341,7 +341,7 @@ class VoiceAnswerHoldTests {
         call.advance(250)
         // The delegator's fresh answer lands before the voice agent's reply starts.
         answers(call)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals("Not held for the 1.5 s reply window: it is the reply", listOf(answer), call.spoken())
         assertTrue(call.socket.commands.any { it is LiveCommand.AppendCommentary && it.delegationID == "del_rules" })
         call.coordinator.end()
@@ -362,7 +362,7 @@ class VoiceAnswerHoldTests {
         call.advance(599)
         assertTrue(call.spoken().isEmpty())
         call.advance(1)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals("Out while the voice agent still talks without it, not after it", listOf(answer), call.spoken())
         call.coordinator.end()
     }
@@ -387,7 +387,7 @@ class VoiceAnswerHoldTests {
         call.advance(149)
         assertTrue("And the pause after it", call.spoken().isEmpty())
         call.advance(1)
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals(listOf(answer), call.spoken())
         call.coordinator.end()
     }

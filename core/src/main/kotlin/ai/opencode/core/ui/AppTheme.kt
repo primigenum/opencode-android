@@ -359,7 +359,7 @@ object ThemePalette {
         ),
     )
 
-    val opencode: ThemeDefinition get() = GeneratedThemePalettes.opencode
+    val opencode: ThemeDefinition get() = BrandPalette.opencode
     val alabaster: ThemeDefinition get() = GeneratedThemePalettes.alabaster
     val amoled: ThemeDefinition get() = GeneratedThemePalettes.amoled
     val aura: ThemeDefinition get() = GeneratedThemePalettes.aura
@@ -462,7 +462,4 @@ object ThemePalette {
 
     /** Windows crossfade for this long when the theme or appearance changes. */
     const val THEME_CHANGE_CROSSFADE_SECONDS = 0.22
-
-    /** Never read on Android. Kept for the key list. */
-    const val LEGACY_TRANSCRIPT_RHYTHM_STORAGE_KEY = "appearance-transcript-rhythm"
 }

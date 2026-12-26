@@ -10,6 +10,7 @@ import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.OverlayBackHandler
 import ai.opencode.feature.media.AgentFileDestination
 import ai.opencode.feature.media.AgentImageGallery
 import ai.opencode.feature.media.AgentImageViewport
@@ -33,7 +34,6 @@ import ai.opencode.feature.media.LocalAgentImageSiblings
 import ai.opencode.feature.media.LocalAgentImageViewport
 import ai.opencode.feature.media.LocalLinkMenu
 import ai.opencode.feature.media.LocalMediaPresenter
-import ai.opencode.feature.media.MediaBackHandler
 import ai.opencode.feature.media.MediaThumbnail
 import ai.opencode.feature.media.MediaView
 import ai.opencode.feature.media.MermaidDiagramCard
@@ -229,7 +229,7 @@ private fun LabScreen(server: OpenCodeServer, initialSession: String?, section: 
                 }
             }
             if (browserState.isOpen) {
-                MediaBackHandler(enabled = true) { browser.send(browserBackAction(browser.state)) }
+                OverlayBackHandler(enabled = true) { browser.send(browserBackAction(browser.state)) }
                 BrowserPage(
                     store = browser,
                     replyStatus = null,

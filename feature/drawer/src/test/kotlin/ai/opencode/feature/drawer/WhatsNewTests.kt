@@ -51,8 +51,8 @@ private fun settingsAction(action: SettingsFeature.Action): Action = Action.Sett
 /** What's New's page action, through the Settings push it lives on. */
 private fun whatsNewPage(action: WhatsNewFeature.Action): Action = settingsAction(SettingsFeature.Action.WhatsNew(action))
 
-private fun tryTapped(destination: WhatsNewEntry.Destination, entryID: String): Action =
-    whatsNewPage(WhatsNewFeature.Action.TryTapped(destination, entryID))
+private fun tryTapped(destination: WhatsNewEntry.Destination): Action =
+    whatsNewPage(WhatsNewFeature.Action.TryTapped(destination))
 
 /** On Android Settings asks Home with `TryWhatsNew`. */
 private suspend fun TestStore<HomeFeature.State, Action>.receiveTryWhatsNew(update: ((HomeFeature.State) -> HomeFeature.State)? = null) =
@@ -123,7 +123,7 @@ class WhatsNewTests {
         val store = h.whatsNewStore(h.home())
         store.send(Action.WhatsNew(WhatsNewFeature.Action.ButtonTapped))
 
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("Draw a flowchart"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("Draw a flowchart")))
         store.receiveTryWhatsNew()
         assertFalse(store.state.isSettingsShown)
         assertEquals("The drawer closes onto the session", 1, store.state.drawerCloseRequests)
@@ -163,7 +163,7 @@ class WhatsNewTests {
                 // The entry's page the action is on.
                 val entryPage = SettingsPage.WhatsNewDetail(entryID)
                 store.send(settingsAction(SettingsFeature.Action.PagePushed(entryPage))) { it.path(listOf(entryPage)) }
-                store.send(tryTapped(WhatsNewEntry.Destination.Open(page), entryID)) { it.path(listOf(entryPage, page.settingsPage())) }
+                store.send(tryTapped(WhatsNewEntry.Destination.Open(page))) { it.path(listOf(entryPage, page.settingsPage())) }
                 store.send(settingsAction(SettingsFeature.Action.BackTapped)) { it.path(listOf(entryPage)) }
                 store.send(settingsAction(SettingsFeature.Action.BackTapped)) { it.path(emptyList()) }
             }
@@ -174,7 +174,7 @@ class WhatsNewTests {
     @Test
     fun closingWhatsNewDropsItsSettingsPage() = homeTest { h ->
         val store = h.whatsNewStore(h.home().presentingWhatsNew(), exhaustive = true)
-        store.send(tryTapped(WhatsNewEntry.Destination.Open(WhatsNewEntry.SettingsDestination.Themes), "a")) {
+        store.send(tryTapped(WhatsNewEntry.Destination.Open(WhatsNewEntry.SettingsDestination.Themes))) {
             it.copy(settings = it.settings!!.copy(path = listOf(SettingsPage.Themes)))
         }
         store.send(Action.SettingsShownChanged(false)) { it.copy(settings = null) }
@@ -191,7 +191,7 @@ class WhatsNewTests {
         val generation = state.detailGeneration
         val store = h.whatsNewStore(state, exhaustive = true)
 
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions")))
         store.receiveTryWhatsNew { home ->
             val draft = store.withDependencies {
                 SessionFeature.State.draft(server = server, draftProject = projects[0], projects = projects, navigationID = generation + 1)
@@ -215,7 +215,7 @@ class WhatsNewTests {
         }.presentingWhatsNew()
         val store = h.whatsNewStore(state, exhaustive = true)
 
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions")))
         store.receiveTryWhatsNew {
             it.copy(settings = null, drawerCloseRequests = 1, sessionDetail = it.sessionDetail!!.withDraft("Half a thought\n\nList my sessions"))
         }
@@ -239,12 +239,12 @@ class WhatsNewTests {
         }.presentingWhatsNew()
         val store = h.whatsNewStore(state, exhaustive = true)
 
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions")))
         store.receiveTryWhatsNew {
             it.copy(settings = null, drawerCloseRequests = 1, sessionDetail = it.sessionDetail!!.withDraft("  Half a thought \n\n\nList my sessions"))
         }
         store.send(Action.WhatsNew(WhatsNewFeature.Action.ButtonTapped)) { it.presentingWhatsNew().syncingTranscriptCover() }
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt(" List my sessions\n"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt(" List my sessions\n")))
         store.receiveTryWhatsNew { it.copy(settings = null, drawerCloseRequests = 2).syncingTranscriptCover() }
         assertEquals(listOf(photo), store.state.sessionDetail?.pendingAttachments)
     }
@@ -257,7 +257,7 @@ class WhatsNewTests {
         val generation = state.detailGeneration
         val store = h.whatsNewStore(state, exhaustive = true)
 
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions")))
         store.receiveTryWhatsNew { home ->
             val draft = store.withDependencies {
                 SessionFeature.State.draft(server = server, draftProject = projects[0], projects = projects, navigationID = generation + 1)
@@ -266,7 +266,7 @@ class WhatsNewTests {
             home.copy(settings = null, drawerCloseRequests = 1, detailGeneration = generation + 1, sessionDetail = draft)
         }
         store.send(Action.WhatsNew(WhatsNewFeature.Action.ButtonTapped)) { it.presentingWhatsNew().syncingTranscriptCover() }
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions")))
         store.receiveTryWhatsNew { it.copy(settings = null, drawerCloseRequests = 2).syncingTranscriptCover() }
     }
 
@@ -279,7 +279,7 @@ class WhatsNewTests {
         val generation = state.detailGeneration
         val store = h.whatsNewStore(state, exhaustive = true)
 
-        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions")))
         store.receiveTryWhatsNew { home ->
             val draft = store.withDependencies {
                 SessionFeature.State.draft(server = server, draftProject = projects[0], projects = projects, navigationID = generation + 1)
@@ -338,7 +338,7 @@ class WhatsNewTryItTests {
         }.presentingWhatsNew()
         val store = h.tryStore(state)
 
-        store.send(tryTapped(WhatsNewEntry.Destination.ModelList, "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.ModelList))
         store.receiveTryWhatsNew()
         assertNull(store.state.catchUp)
         assertFalse(store.state.isSettingsShown)
@@ -362,7 +362,7 @@ class WhatsNewTryItTests {
         // Home's Try It itself (Settings' `TryWhatsNew`): any action before it would let Catch Up's
         // reconcile refill this artificial empty queue (nothing was recorded as handled) with the
         // unread sessions.
-        store.send(settingsAction(SettingsFeature.Action.Delegate(SettingsFeature.SettingsDelegate.TryWhatsNew(WhatsNewEntry.Destination.ModelList, "a"))))
+        store.send(settingsAction(SettingsFeature.Action.Delegate(SettingsFeature.SettingsDelegate.TryWhatsNew(WhatsNewEntry.Destination.ModelList))))
         assertNull(store.state.catchUp)
         assertEquals("Back to the session Catch Up started from", "read", store.state.sessionDetail?.session?.id)
         assertEquals(true, store.state.sessionDetail?.readsOnView)
@@ -383,7 +383,7 @@ class WhatsNewTryItTests {
             .presentingWhatsNew()
         val store = h.tryStore(state)
 
-        store.send(tryTapped(WhatsNewEntry.Destination.ModelList, "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.ModelList))
         store.receiveTryWhatsNew()
         store.receiveBounded(isTop(top) { (it as? SessionFeature.Action.Browser)?.action == BrowserFeature.Action.CloseTapped }, "subagentStack[$top].browser.closeTapped")
         store.receiveBounded(isTop(top) { it == SessionFeature.Action.ModelButtonTapped }, "subagentStack[$top].modelButtonTapped")
@@ -397,7 +397,7 @@ class WhatsNewTryItTests {
     fun modelListWithNothingOpenStartsADraft() = homeTest { h ->
         val state = h.home().copy(sessionDetail = null).presentingWhatsNew()
         val store = h.tryStore(state)
-        store.send(tryTapped(WhatsNewEntry.Destination.ModelList, "a"))
+        store.send(tryTapped(WhatsNewEntry.Destination.ModelList))
         store.receiveTryWhatsNew()
         assertEquals(true, store.state.sessionDetail?.isDraft)
         store.receiveBounded({ it.detailAction == SessionFeature.Action.ModelButtonTapped }, "sessionDetail.modelButtonTapped")
@@ -412,7 +412,7 @@ class WhatsNewTryItTests {
         ).presentingWhatsNew()
         val store = h.tryStore(state)
         for (destination in listOf(WhatsNewEntry.Destination.NewSession, WhatsNewEntry.Destination.Prompt("Draw a flowchart"))) {
-            store.send(tryTapped(destination, "a"))
+            store.send(tryTapped(destination))
             store.skipReceivedActions()
             assertTrue("What’s New stays up", store.state.isSettingsShown)
             assertEquals(true, store.state.settings?.whatsNew?.isPresented)
@@ -429,7 +429,7 @@ class WhatsNewTryItTests {
         val store = h.tryStore(h.home().presentingWhatsNew())
         // The entry's page the action is on.
         store.send(settingsAction(SettingsFeature.Action.PagePushed(SettingsPage.WhatsNewDetail("call-voice"))))
-        store.send(tryTapped(WhatsNewEntry.Destination.Call, "call-voice"))
+        store.send(tryTapped(WhatsNewEntry.Destination.Call))
         store.skipReceivedActions()
         assertTrue(store.state.isSettingsShown)
         assertEquals("The page stays What’s New, never a latched Settings", true, store.state.settings?.whatsNew?.isPresented)

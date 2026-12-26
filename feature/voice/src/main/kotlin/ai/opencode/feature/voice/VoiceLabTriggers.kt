@@ -28,6 +28,6 @@ enum class VoiceLabTrigger(val rawValue: String) {
     openLink("ai.opencode.lab.voice-open-link"),
     ;
 
-    /** `Notification.Name("OpenCodeLab." + rawValue)`. */
+    /** The broadcast action the session's lab trigger receiver listens for. */
     val notification: String get() = "OpenCodeLab.$rawValue"
 }

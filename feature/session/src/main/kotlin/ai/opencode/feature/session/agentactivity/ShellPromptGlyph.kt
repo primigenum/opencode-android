@@ -246,9 +246,8 @@ class ShellPromptGlyph(state: State, val reduceMotion: Boolean = false, val tuni
             }
             // The orb's resting grid under the chevron.
             val p = (0.14 + 0.4 * cell.shade.pow(1.2)) * bodyLight + 0.95 * lit
-            if (first || reduceMotion) light[i] = p
             val lv = light[i]
-            val nv = lv + (p - lv) * (1 - exp(-dt / (if (p > lv) 0.03 else decay)))
+            val nv = phosphorFollow(lv, p, dt, snap = first || reduceMotion, decay = decay)
             light[i] = nv
             unsettled = max(unsettled, abs(p - nv))
             dots.add(GyroField.Dot(light = nv, fresh = fresh * 0.4, accent = 0.0, size = cell.size))

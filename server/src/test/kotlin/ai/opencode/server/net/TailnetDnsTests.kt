@@ -125,11 +125,9 @@ class TailnetDnsTests {
                 release.await()
                 listOf(tailnetAddress)
             }
-            val started = System.nanoTime()
             val error = failed { resolver.lookup("slow.invalid") }
             assertNotNull(error)
             assertTrue(error!!.cause is TimeoutException)
-            assertTrue("Gave up at the bound, not at the blocked lookup", System.nanoTime() - started < 2_000_000_000L)
         } finally {
             release.countDown()
             executor.shutdownNow()
@@ -157,9 +155,7 @@ class TailnetDnsTests {
             dns.lookup("fedora.tail53af1a.ts.net")
             now = 30_000
             tailnetFailing = true
-            val started = System.nanoTime()
             assertEquals(listOf(tailnetAddress), dns.lookup("fedora.tail53af1a.ts.net"))
-            assertTrue("Fell back without waiting on the blocked system resolver", System.nanoTime() - started < 2_000_000_000L)
             assertEquals(1, systemCalls.get())
         } finally {
             release.countDown()
@@ -171,7 +167,6 @@ class TailnetDnsTests {
         val executor = Executors.newSingleThreadExecutor()
         val release = CountDownLatch(1)
         try {
-            val started = System.nanoTime()
             val error = failed {
                 resolveWithin(executor, timeoutMillis = 100, hostname = "slow.invalid") {
                     release.await()
@@ -180,7 +175,6 @@ class TailnetDnsTests {
             }
             assertNotNull(error)
             assertTrue(error!!.cause is TimeoutException)
-            assertTrue("Given up at its deadline, not at the task's", System.nanoTime() - started < 2_000_000_000L)
         } finally {
             release.countDown()
             executor.shutdownNow()

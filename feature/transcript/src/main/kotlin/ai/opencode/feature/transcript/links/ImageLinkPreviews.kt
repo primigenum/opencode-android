@@ -50,12 +50,12 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
-// The transcript's half of iOS Image Link Previews (`Transcript/ImageLinkPreviews.swift`): the
-// policy and the bounded reads are `:feature:media`'s (`ImageLinkPolicy`, `ImageLinkPreviewClient`).
+// The transcript's half of image link previews: the policy and the bounded reads are
+// `:feature:media`'s (`ImageLinkPolicy`, `ImageLinkPreviewClient`).
 
 /**
- * The message's image-link plan when this surface previews images (iOS `MarkdownBlocksView`:
- * `imagePreviews ? ImageLinkPolicy.plan(blocks, growing:) : [:]`); empty otherwise.
+ * The message's image-link plan when this surface previews images (`ImageLinkPolicy.plan`);
+ * empty otherwise.
  */
 @Composable
 fun rememberImageLinkPlan(blocks: List<OpenCodeMarkdownBlock>, isGrowing: Boolean): Map<Int, List<String>> {
@@ -66,9 +66,9 @@ fun rememberImageLinkPlan(blocks: List<OpenCodeMarkdownBlock>, isGrowing: Boolea
 }
 
 /**
- * Thumbnails for the complete direct-image links in [block]'s prose, under it (iOS
- * `BlockImageLinks`). [urls] is the block's entry in [rememberImageLinkPlan]; images open in the
- * zoom viewer through [onPreview] (`TranscriptAction.PreviewImage` by default).
+ * Thumbnails for the complete direct-image links in [block]'s prose, under it. [urls] is the
+ * block's entry in [rememberImageLinkPlan]; images open in the zoom viewer through [onPreview]
+ * (`TranscriptAction.PreviewImage` by default).
  */
 @Composable
 fun BlockImageLinks(
@@ -91,9 +91,8 @@ fun BlockImageLinks(
 }
 
 /**
- * The prose keeps its original links, including while a read fails or waits (iOS
- * `ImageLinkPreviews`). A visible image reserves its aspect-fit space as soon as its header
- * arrives.
+ * The prose keeps its original links, including while a read fails or waits. A visible image
+ * reserves its aspect-fit space as soon as its header arrives.
  */
 @Composable
 fun ImageLinkPreviews(
@@ -112,7 +111,7 @@ fun ImageLinkPreviews(
     }
 }
 
-/** iOS `ImageLinkThumbnailModel`: the cached image, else a bounded read while the thumbnail is on screen. */
+/** The cached image, else a bounded read while the thumbnail is on screen. */
 private class ImageLinkThumbnailModel(url: String, private val client: ImageLinkPreviewClient) {
     var image by mutableStateOf<Bitmap?>(client.cached(url))
     var size by mutableStateOf(image?.let { AgentImageSize(it.width.toDouble(), it.height.toDouble()) })
@@ -148,13 +147,13 @@ private class ImageLinkThumbnailModel(url: String, private val client: ImageLink
 private fun ImageLinkThumbnail(url: String, mediaID: String, maxHeight: Float, onPreview: (TranscriptImagePreview) -> Unit) {
     val model = remember(url) { ImageLinkThumbnailModel(url, dependency(ImageLinkPreviewClient)) }
     // Composed rows can be far off screen (a reply lays out all its blocks): read only while the
-    // transcript's viewport says this one is on screen (iOS `ImageLinkVisibilityMarker`).
+    // transcript's viewport says this one is on screen.
     var visible by remember { mutableStateOf(false) }
     val marker = remember { arrayOfNulls<AgentImageMarkerView>(1) }
     LaunchedEffect(model, visible) {
         if (visible) model.load(url) { marker[0]?.contentRevised() }
     }
-    // iOS `url.lastPathComponent`, decoded.
+    // The URL's last path segment, decoded.
     val label = remember(url) { url.toHttpUrlOrNull()?.pathSegments?.lastOrNull { it.isNotEmpty() } ?: url }
     val openDescription = stringResource(R.string.transcript_open_named, label)
     Box(Modifier.fillMaxWidth()) {
@@ -199,8 +198,8 @@ private fun ImageLinkThumbnail(url: String, mediaID: String, maxHeight: Float, o
 }
 
 /**
- * Exactly the thumbnail's aspect-fit size within the column's width and [maxHeight] (iOS
- * `ImageLinkThumbnailLayout` + `MediaZoomGeometry.fittedSize`).
+ * Exactly the thumbnail's aspect-fit size within the column's width and [maxHeight]
+ * (`MediaZoomGeometry.fittedSize`).
  */
 @Composable
 private fun ImageLinkThumbnailLayout(width: Double, height: Double, maxHeight: Float, modifier: Modifier = Modifier, content: @Composable () -> Unit) {

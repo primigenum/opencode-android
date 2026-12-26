@@ -50,9 +50,8 @@ internal class AgentImageBytes(initial: Int = 64 * 1024) {
  * can hold its final shape before its pixels arrive.
  */
 object AgentImageHeader {
-    /** `final` says the bytes are the whole file; the bounds pass reads either the same way. */
-    @Suppress("UNUSED_PARAMETER")
-    fun size(data: ByteArray, count: Int = data.size, final: Boolean = false): AgentImageSize? {
+    /** The size of the first [count] bytes: bounds pass first, then the PNG and JPEG header readers. */
+    fun size(data: ByteArray, count: Int = data.size): AgentImageSize? {
         if (count <= 0) return null
         return decoderSize(data, count) ?: pngSize(data, count) ?: jpegSize(data, count)
     }
@@ -72,14 +71,13 @@ object AgentImageHeader {
         else AgentImageSize(width.toDouble(), height.toDouble())
     }
 
-    private val pngSignature = intArrayOf(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)
     private val ihdr = intArrayOf(0x49, 0x48, 0x44, 0x52)
 
     /** `IHDR` follows the 8-byte signature: width and height, big-endian. */
     fun pngSize(data: ByteArray, count: Int = data.size): AgentImageSize? {
         if (count < 24) return null
         fun byte(at: Int) = data[at].toInt() and 0xFF
-        if (pngSignature.indices.any { byte(it) != pngSignature[it] }) return null
+        if (!ImageMimeTypes.isPng(data)) return null
         if (ihdr.indices.any { byte(12 + it) != ihdr[it] }) return null
         fun word(at: Int): Long = (0 until 4).fold(0L) { acc, i -> (acc shl 8) or byte(at + i).toLong() }
         val width = word(16)
@@ -91,7 +89,7 @@ object AgentImageHeader {
     fun jpegSize(data: ByteArray, count: Int = data.size): AgentImageSize? {
         val length = minOf(count, 256 * 1024)
         fun byte(at: Int) = data[at].toInt() and 0xFF
-        if (length <= 4 || byte(0) != 0xFF || byte(1) != 0xD8) return null
+        if (length <= 4 || !ImageMimeTypes.isJpegStart(data)) return null
         var index = 2
         while (index + 9 < length) {
             if (byte(index) != 0xFF) return null
@@ -334,12 +332,12 @@ object AgentImageProbe {
                     data.append(chunk, read)
                     AgentImageHeader.size(data.bytes, data.count)?.let { return AgentImageProbeResult.Size(it, tag) }
                     if (data.count >= BYTES) {
-                        return AgentImageHeader.size(data.bytes, data.count, final = true)
+                        return AgentImageHeader.size(data.bytes, data.count)
                             ?.let { AgentImageProbeResult.Size(it, tag) } ?: AgentImageProbeResult.Unknown
                     }
                 }
             }
-            AgentImageHeader.size(data.bytes, data.count, final = true)?.let { AgentImageProbeResult.Size(it, tag) }
+            AgentImageHeader.size(data.bytes, data.count)?.let { AgentImageProbeResult.Size(it, tag) }
                 ?: AgentImageProbeResult.Unknown
         } catch (error: IOException) {
             AgentImageProbeResult.Unknown

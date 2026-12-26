@@ -168,7 +168,7 @@ interface DictationAudioSessionControlling {
     fun preferredInputDevice(): AudioDeviceInfo?
 }
 
-/** IOS `AVAudioSession.Port` raw values, so route logs read the same on both platforms. */
+/** Dictation audio route names, for content-free logging. */
 object DictationPort {
     const val builtInMic = "MicrophoneBuiltIn"
     const val headsetMic = "MicrophoneWired"

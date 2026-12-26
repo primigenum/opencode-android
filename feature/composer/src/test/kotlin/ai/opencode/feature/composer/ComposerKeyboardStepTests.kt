@@ -13,7 +13,7 @@ import org.junit.Test
 class ComposerKeyboardStepTests {
     private fun rect(x: Float, y: Float, width: Float, height: Float) = Rect(x, y, x + width, y + height)
 
-    // iPhone 17 Pro Max: the bar hiding takes the keys from 347 to 320 pt.
+    // A 440×956 dp screen: the bar hiding takes the keys from 347 to 320 dp.
     private val screenMaxY = 956f
     private val withBar = rect(0f, 609f, 440f, 347f)
     private val withoutBar = rect(0f, 636f, 440f, 320f)
@@ -24,7 +24,7 @@ class ComposerKeyboardStepTests {
         assertEquals(-27f, DockedKeyboard.unanimatedStep(withoutBar, withBar, window, screenMaxY))
     }
 
-    /** Stage Manager: a window above the keys keeps its safe area, so its composer holds still. */
+    /** A window above the keys keeps its safe area, so its composer holds still. */
     @Test fun aWindowTheKeyboardDoesntCoverDoesntMove() {
         val above = rect(40f, 60f, 360f, 500f)
         assertNull(DockedKeyboard.unanimatedStep(withBar, withoutBar, above, screenMaxY))

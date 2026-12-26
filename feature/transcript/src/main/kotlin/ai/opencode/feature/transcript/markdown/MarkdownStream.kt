@@ -14,12 +14,15 @@ import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock.InlineCache
  * Offsets are UTF-16 chars. Mutable and not thread-safe: the store copies a stream ([copy]) before
  * updating it.
  */
-class MarkdownStream(
+class MarkdownStream internal constructor(
     private val inlineCache: InlineCache? = InlineCache.shared,
     parseUnit: ((String) -> List<InlineCache.SegmentItem>)? = null,
 ) {
-    /** What the last update parsed: the guard tests' and metrics' evidence. */
-    data class Cost(
+    /**
+     * What the last update parsed: the internal seam the guard tests and the env-gated parse-cost
+     * metric read.
+     */
+    internal data class Cost(
         /** Units committed (and parsed) by this update, as char ranges. */
         val committed: List<IntRange> = emptyList(),
         /** The live tail re-parsed by this update. */
@@ -45,7 +48,7 @@ class MarkdownStream(
 
     private var costCommitted = ArrayList<IntRange>()
     private var costParsed = 0
-    var cost: Cost = Cost()
+    internal var cost: Cost = Cost()
         private set
 
     /** An independent copy. */
@@ -101,8 +104,6 @@ class MarkdownStream(
         cost = Cost(costCommitted, tailRange, costParsed, reused)
         return blocks
     }
-
-    // MARK: Committing
 
     /** Commits every unit after the committed prefix whose boundary the chars prove. */
     private fun commit(s: String) {
@@ -170,8 +171,6 @@ class MarkdownStream(
         return parseUnit(s.substring(start, end))
     }
 
-    // MARK: The tail
-
     /** The tail starts where the parser's state is clean, so it parses exactly as [OpenCodeMarkdownBlock.blocks] would parse it alone. */
     private fun parseTail(tail: String, streaming: Boolean): List<InlineCache.SegmentItem> {
         val segments = OpenCodeMarkdownBlock.codeFenceSegments(tail)
@@ -205,8 +204,6 @@ class MarkdownStream(
         if (!closed) liveCode = highlighted
         return listOf(InlineCache.SegmentItem.Block(OpenCodeMarkdownBlock.Kind.Code(highlighted), emptyList()))
     }
-
-    // MARK: Scanning
 
     /**
      * Three backticks at [start], in a run ending at [runEnd]; or, when [unsafe], a backtick run

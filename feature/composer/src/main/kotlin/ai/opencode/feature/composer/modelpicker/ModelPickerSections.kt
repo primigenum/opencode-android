@@ -142,13 +142,9 @@ data class ModelPickerState(
             return models.size - visibility.visible(models, currentModelInfo?.id).size
         }
 
-    val isFilteringModels: Boolean get() = modelFilter.trim { it == ' ' || it == '\t' }.isNotEmpty()
+    val isFilteringModels: Boolean get() = modelFilter.trim().isNotEmpty()
 
     val filteredModels: List<OpenCodeModel> get() = ModelSearch.rank(pickerModels, modelFilter, favoriteModelIDs)
-
-    val favoriteModels: List<OpenCodeModel> get() = filteredModels.filter { it.id in favoriteModelIDs }
-
-    val unfavoriteModels: List<OpenCodeModel> get() = filteredModels.filter { it.id !in favoriteModelIDs }
 
     /** The model list as the picker shows it. */
     val modelSections: List<ModelPickerSection>

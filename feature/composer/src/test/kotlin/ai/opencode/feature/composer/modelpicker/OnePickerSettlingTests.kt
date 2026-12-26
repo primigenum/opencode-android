@@ -197,7 +197,7 @@ class OnePickerSettlingTests {
             "The glass lands on the composer, both edges: $lastClosing",
             abs(lastClosing.top - live.top) <= 1 && abs(lastClosing.bottom - live.bottom) <= 1,
         )
-        assertTrue("Top never jumps as it retargets (largest step $maxStep pt)", maxStep < 30)
+        assertTrue("Top never jumps as it retargets (largest step $maxStep dp)", maxStep < 30)
     }
 
     /**
@@ -219,7 +219,7 @@ class OnePickerSettlingTests {
                 assertTrue("Last closing frame $final", abs(final.bottom - resting.bottom) <= 1 && abs(final.top - resting.top) <= 1)
             }
             val dropSteps = dropRects.zipWithNext { a, b -> max(abs(b.top - a.top), abs(b.bottom - a.bottom)) }
-            assertTrue("No frame jumps (${dropSteps.maxOrNull() ?: 0f} pt)", (dropSteps.maxOrNull() ?: 0f) < 30)
+            assertTrue("No frame jumps (${dropSteps.maxOrNull() ?: 0f} dp)", (dropSteps.maxOrNull() ?: 0f) < 30)
         } finally {
             dropping.reset()
         }
@@ -459,7 +459,7 @@ class OnePickerSettlingTests {
                 )
             }
             val steps = frames.zipWithNext { a, b -> abs(b.glass.top - a.glass.top) }
-            assertTrue("Top never jumps (${steps.maxOrNull() ?: 0f} pt)", (steps.maxOrNull() ?: 0f) < 30)
+            assertTrue("Top never jumps (${steps.maxOrNull() ?: 0f} dp)", (steps.maxOrNull() ?: 0f) < 30)
         }
     }
 }

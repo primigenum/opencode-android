@@ -11,9 +11,12 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.seconds
 import okhttp3.OkHttpClient
@@ -163,27 +166,22 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun parlaModelClosesWithNoSpeechOnEmptyTextBlankTextAndEmptyCapture() = runBlocking {
-        for (body in listOf("""{"text":""}""", """{"text":"   "}""")) {
-            val router = PartialServer()
-            router.enqueueJson(body)
-            router.start()
-            try {
-                val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
-                val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-                val model = ParlaDictationModel(client)
-                val input = DictationInput()
-                val stream = model.start(input, format)
-                input.append(DictationBuffer(ShortArray(1_600), format))
-                input.end()
-                model.finish()
-                assertTrue(body, stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
-            } finally {
-                router.server.close()
-            }
-        }
+    fun parlaModelClosesWithNoSpeechOnEmptyText() = runBlocking {
+        val (failure, paths) = uploadNoSpeech("""{"text":""}""")
+        assertTrue("empty text is no speech", failure is DictationNoSpeech)
+        assertEquals(listOf("/api/stt"), paths)
+    }
 
-        val router = PartialServer()
+    @Test
+    fun parlaModelClosesWithNoSpeechOnBlankText() = runBlocking {
+        val (failure, paths) = uploadNoSpeech("""{"text":"   "}""")
+        assertTrue("blank text is no speech", failure is DictationNoSpeech)
+        assertEquals(listOf("/api/stt"), paths)
+    }
+
+    @Test
+    fun parlaModelClosesWithNoSpeechOnEmptyCapture() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
         router.start()
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
@@ -193,7 +191,7 @@ class ParlaDictationTests {
             val stream = model.start(input, format)
             input.end()
             model.finish()
-            assertTrue(stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
+            assertTrue("empty capture is no speech", stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
             assertEquals("empty capture never uploads", emptyList<String>(), router.apiPaths.toList())
         } finally {
             router.server.close()
@@ -756,29 +754,45 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun liveDictationInvalidatesTheWarmedModelWhenTheServerURLChanges() = runBlocking {
+    fun liveDictationInvalidatesTheWarmedModelWhenTheServerURLChanges() = runTest {
         val loads = AtomicInteger()
         val started = mutableListOf<Int>()
         val urls = MutableStateFlow("")
-        val dictation = LiveDictation(engine(loads, started), serverURLs = urls)
-        delay(100)
+        val dictation = LiveDictation(engine(loads, started), StandardTestDispatcher(testScheduler), serverURLs = urls)
+        // Let the URL collector read the initial value before the first prepare.
+        runCurrent()
         dictation.prepare()
-        assertEquals(1, loads.get())
+        assertEquals("preparing loads the current server's model once", 1, loads.get())
 
         urls.value = "http://100.64.0.1:8096"
-        var attempts = 0
-        while (loads.get() < 2 && attempts++ < 500) {
-            dictation.prepare()
-            delay(2)
-        }
-        assertEquals(2, loads.get())
+        runCurrent()
+        dictation.prepare()
+        assertEquals("a changed server URL invalidates the warm model and loads the new one", 2, loads.get())
 
         val press = dictation.begin()
         dictation.start(press)
-        attempts = 0
-        while (synchronized(started) { started.isEmpty() } && attempts++ < 500) delay(2)
+        advanceUntilIdle()
         assertEquals(listOf(2), synchronized(started) { started.toList() })
         dictation.cancel(press)
+    }
+
+    private suspend fun uploadNoSpeech(responseBody: String): Pair<Throwable?, List<String>> {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.enqueueJson(responseBody)
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
+            val model = ParlaDictationModel(client)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.append(DictationBuffer(ShortArray(1_600), format))
+            input.end()
+            model.finish()
+            return stream.receiveCatching().exceptionOrNull() to router.apiPaths.toList()
+        } finally {
+            router.server.close()
+        }
     }
 
     private fun drain(socket: RecordingSocketListener): List<String> {

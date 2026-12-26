@@ -50,7 +50,11 @@ fun sessionBrowserStackPage(state: SessionFeature.State): SessionStackPage? {
     )
 }
 
-/** [browserStackID] folded to the stack's `Int` ids: negative, so never a detail's (small positive) identity. */
+/**
+ * [browserStackID] folded to the stack's `Int` ids: negative, so never a subagent detail's (small
+ * positive navigation ID) identity. Media exposes the page's visit identity as a `Long`; the
+ * drawer's stack takes `Int`s, so both UUID halves are folded into the negative half.
+ */
 private fun browserStackPageID(pageID: UUID): Int {
     val id = browserStackID(pageID)
     return ((id xor (id ushr 32)).toInt() and 0x3FFF_FFFF) or Int.MIN_VALUE

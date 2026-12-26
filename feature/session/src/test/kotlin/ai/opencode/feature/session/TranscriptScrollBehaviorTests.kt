@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.server.OpenCodeServer
@@ -11,6 +12,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -94,6 +96,8 @@ class TranscriptRowGrowthTests {
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TranscriptAssistiveScrollTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     private fun subagent(id: String, description: String) = OpenCodeTranscriptItem.Tool(
         id = id,
         call = OpenCodeToolCall(

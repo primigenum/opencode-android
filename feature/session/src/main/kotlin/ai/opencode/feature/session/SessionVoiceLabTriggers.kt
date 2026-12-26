@@ -23,11 +23,8 @@ import androidx.compose.runtime.DisposableEffect
 /**
  * While the voice lab runs ([VoiceLabDemo.isEnabled], debug builds only), the visible session acts
  * on the lab's triggers so a test can start a call, open its transcript, or fire Raise to Talk
- * while something covers the call button or bar. Triggers are broadcasts named
- * [VoiceLabTrigger.notification] (`adb shell am broadcast -a
- * OpenCodeLab.ai.opencode.lab.voice-start`). They're broadcasts named
- * [VoiceLabTrigger.notification] (`adb shell am broadcast -a
- * OpenCodeLab.ai.opencode.lab.voice-start`).
+ * while something covers the call button or bar. Trigger names and the contract are documented in
+ * `docs/parity/voice.md` and `docs/parity/session.md`.
  */
 @Composable
 internal fun SessionVoiceLabTriggers(store: StoreOf<SessionFeature.State, SessionFeature.Action>, isEnabled: Boolean) {

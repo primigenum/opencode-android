@@ -129,7 +129,9 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
             if (next.session?.id != action.sessionID || next.failedSends.withID(action.messageID) == null) return Reduced(next)
             AppLog.send.error { "${action.sessionID} couldn’t move to its project's folder: ${action.error.logSummary}" }
             next = next.copy(
-                failedSends = next.failedSends.map { if (it.id == action.messageID) it.copy(reason = FailedSend.moveFailedReason) else it },
+                failedSends = next.failedSends.map {
+                    if (it.id == action.messageID) it.copy(reason = FailedSend.moveFailedReason, folderGone = true, moveFailed = true) else it
+                },
             )
             haptics.play(Haptic.error)
             return Reduced(next)

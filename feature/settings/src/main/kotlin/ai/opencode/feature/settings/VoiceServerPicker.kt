@@ -2,8 +2,11 @@ package ai.opencode.feature.settings
 
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.cancellable
+import ai.opencode.feature.voice.ServerVoiceClient
 import ai.opencode.feature.voice.ServerVoiceModels
 import ai.opencode.feature.voice.ServerVoiceModelsAnswer
+import ai.opencode.feature.voice.ServerVoiceProvider
+import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.feature.voice.VoiceBroker
 import ai.opencode.feature.voice.VoiceKeySource
 import ai.opencode.feature.voice.VoiceModelsCache
@@ -29,6 +32,10 @@ val VoiceSettingsFeature.State.readiness: VoiceReadiness
         engine = voiceEngine,
     )
 
+/**
+ * The broker calls start from: the effective server (`server ?: savedServer`), with the shared
+ * `savedServers` followed by `savedServer` as `VoiceFeature.savedServers` builds them.
+ */
 val VoiceSettingsFeature.State.broker: VoiceBroker
     get() = VoiceBroker(
         choice = voiceServer,
@@ -70,6 +77,38 @@ val VoiceSettingsFeature.State.keySource: VoiceKeySource
         }
         return route.keySource
     }
+
+/**
+ * Asks the connected server's voice models (when Automatic may still pick the phone's key) and
+ * the broker's voice support: the effect of `CheckServerVoiceSupport`.
+ */
+internal fun <A> VoiceSettingsFeature.State.checkServerVoiceSupport(
+    client: ServerVoiceClient,
+    modelsLoaded: (String, Int, ServerVoiceModelsAnswer) -> A,
+    supportLoaded: (String, ServerVoiceSupport) -> A,
+): Effect<A> {
+    val pick = broker
+    val home = server
+    val asksModels = home != null && pick.isAutomatic && serverVoiceProvider == ServerVoiceProvider.openAI
+    val brokerServer = pick.server
+    if (!asksModels && brokerServer == null) return Effect.none()
+    val epoch = home?.let { VoiceModelsCache.epoch(it.persistenceID) } ?: 0
+    return Effect.run { send ->
+        if (asksModels) {
+            val models = client.models(home)
+            send(
+                modelsLoaded(
+                    home.persistenceID,
+                    epoch,
+                    models?.let(ServerVoiceModelsAnswer::Listed) ?: ServerVoiceModelsAnswer.NoAnswer,
+                ),
+            )
+        }
+        if (brokerServer == null) return@run
+        val support = client.checkSupport(brokerServer)
+        send(supportLoaded(brokerServer.persistenceID, support))
+    }
+}
 
 /**
  * Asks saved servers which voice models they hold keys for, so Voice Provider can say which are

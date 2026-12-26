@@ -75,6 +75,13 @@ internal fun leaveHome(state: AppFeature.State): AppFeature.State {
     return state.copy(returnServer = current).withoutHome()
 }
 
+/**
+ * Pairing starts by leaving Home, unless Resonance is covering an existing Home: then that Home
+ * stays alive underneath and comes back if pairing is cancelled or fails.
+ */
+internal fun preparingPairing(state: AppFeature.State): AppFeature.State =
+    if (state.keepsHomeUnderResonance) state.copy(returnServer = state.homeServer) else leaveHome(state)
+
 /** An empty or wrong clipboard is an ordinary mistake: say so beside Paste, not in an error report. */
 internal fun pastePairingCode(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     val text = dependency(PasteboardClient).string().orEmpty()
@@ -82,7 +89,7 @@ internal fun pastePairingCode(state: AppFeature.State): Reduced<AppFeature.State
     if (problem != null) {
         dependency(HapticsClient).play(Haptic.error)
         val withError = state.copy(pasteError = problem)
-        return if (withError.resonance.isPresented && withError.home != null) {
+        return if (withError.keepsHomeUnderResonance) {
             cancelResonanceAttempt(withError)
         } else {
             cancelConnection(withError)

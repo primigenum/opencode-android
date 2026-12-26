@@ -33,8 +33,6 @@ import kotlin.time.Duration.Companion.milliseconds
 class SystemIntegrationClient(
     /** Every action from a shortcut, tile, widget or link, starting with any that arrived before the app listened. */
     val actions: () -> Flow<SystemAction>,
-    /** Hands an action to the app (what a shortcut, tile or widget does through `SystemActionActivity`). */
-    val post: (SystemAction) -> Unit = {},
     /** Publishes a server's sessions: the directory, the widgets and tiles, and launcher quick actions. Coalesces bursts. */
     val publish: (server: SessionDirectory.Server, voiceAvailable: Boolean) -> Unit,
     /** Forgets a server that is no longer saved. */
@@ -46,7 +44,6 @@ class SystemIntegrationClient(
             val publisher = SystemIntegrationPublisher { job -> SystemIntegrationEffects.perform(context, job) }
             SystemIntegrationClient(
                 actions = { SystemActionInbox.shared.actions() },
-                post = { SystemActionInbox.shared.post(it) },
                 publish = { server, voiceAvailable -> publisher.schedule(server, voiceAvailable) },
                 removeServer = { key -> publisher.remove(key) },
             )

@@ -413,6 +413,7 @@ class CatchUpTests {
         store.finish()
         store.skipReceivedActions()
         assertEquals(12, delivered.size)
+        assertTrue("The receipts run concurrently (peak=$peak)", peak >= 2)
         assertTrue(peak <= HomeFeature.receiptConcurrency)
         assertTrue(store.state.markAllReceipts.isEmpty())
         assertTrue(store.state.catchUpSessions.isEmpty())

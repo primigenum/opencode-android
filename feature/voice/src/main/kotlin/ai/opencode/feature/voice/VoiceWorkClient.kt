@@ -3,6 +3,7 @@ package ai.opencode.feature.voice
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.log.AppLog
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -10,6 +11,7 @@ import ai.opencode.server.ServerIDClient
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeRunMessage
+import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.moveToBackgroundBeforeSteer
@@ -32,9 +34,46 @@ import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+
+/** Retry delays shared by the reply watch and the background-work relay. */
+internal val replyWaitDelays = listOf(150.milliseconds, 400.milliseconds)
+
+/**
+ * Reads [OpenCodeRunMessage] pages from newest back, up to [limit] pages and until [stop] sees
+ * the anchor in the accumulated messages. [checkCancelled] stops page reads when the coroutine is
+ * cancelled; [stopOnError] logs a failed page and returns what was collected instead of throwing.
+ */
+internal suspend fun collectRunMessages(
+    read: suspend (cursor: String?) -> OpenCodeRunMessagesPage,
+    limit: Int = VoiceWorkClient.backgroundSearchPages,
+    checkCancelled: Boolean = false,
+    stopOnError: Boolean = false,
+    stop: (List<OpenCodeRunMessage>) -> Boolean,
+): List<OpenCodeRunMessage> {
+    var messages: List<OpenCodeRunMessage> = emptyList()
+    var cursor: String? = null
+    for (page in 0 until limit) {
+        if (checkCancelled && !currentCoroutineContext().isActive) break
+        val fetched = try {
+            read(cursor)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            if (!stopOnError) throw error
+            AppLog.voice.notice { "Run message page failed (${error.javaClass.simpleName})" }
+            break
+        }
+        if (checkCancelled && !currentCoroutineContext().isActive) break
+        messages = fetched.messages + messages
+        if (stop(messages)) break
+        cursor = fetched.next ?: break
+    }
+    return messages
+}
 
 /**
  * The bridge from a voice delegation to the OpenCode server. The voice
@@ -312,7 +351,7 @@ class VoiceWorkCoordinator {
         client: OpenCodeClient,
         clock: Clock,
     ): String? {
-        val delays = listOf(150.milliseconds, 400.milliseconds)
+        val delays = replyWaitDelays
         for (attempt in 0..delays.size) {
             try {
                 return client.assistantReply(server, sessionID, promptID)
@@ -458,14 +497,10 @@ class VoiceWorkClient(
                 backgroundWork = { server, sessionID, promptID, reply ->
                     val client = dependency(OpenCodeClient)
                     // The run may be longer than a page: read back to its prompt.
-                    var messages: List<OpenCodeRunMessage> = emptyList()
-                    var cursor: String? = null
-                    for (page in 0 until backgroundSearchPages) {
-                        val read = client.runMessages(server, sessionID, cursor)
-                        messages = read.messages + messages
-                        if (messages.any { it.id == promptID }) break
-                        cursor = read.next ?: break
-                    }
+                    val messages = collectRunMessages(
+                        read = { cursor -> client.runMessages(server, sessionID, cursor) },
+                        stop = { it.any { message -> message.id == promptID } },
+                    )
                     pendingBackgroundWork(messages, sessionID, promptID, reply)
                 },
                 backgroundReply = { server, sessionID ->
@@ -474,17 +509,13 @@ class VoiceWorkClient(
                 relayedBackgroundReply = relayed@{ server, parentSessionID, childSessionID ->
                     val client = dependency(OpenCodeClient)
                     val clock = dependency(Clock)
-                    val delays = listOf(150.milliseconds, 400.milliseconds)
+                    val delays = replyWaitDelays
                     for (attempt in 0..delays.size) {
                         coordinator.waitForIdleOrSettlement(server, parentSessionID, client)
-                        var messages: List<OpenCodeRunMessage> = emptyList()
-                        var cursor: String? = null
-                        for (page in 0 until backgroundSearchPages) {
-                            val read = client.runMessages(server, parentSessionID, cursor)
-                            messages = read.messages + messages
-                            if (messages.any { it.completedChildID == childSessionID }) break
-                            cursor = read.next ?: break
-                        }
+                        val messages = collectRunMessages(
+                            read = { cursor -> client.runMessages(server, parentSessionID, cursor) },
+                            stop = { it.any { message -> message.completedChildID == childSessionID } },
+                        )
                         when (val outcome = subagentRelayOutcome(messages, childSessionID)) {
                             is SubagentRelayOutcome.Replied -> return@relayed outcome.reply
                             SubagentRelayOutcome.CoveredOrSilent -> return@relayed null

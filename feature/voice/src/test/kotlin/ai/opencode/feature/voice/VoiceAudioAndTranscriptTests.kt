@@ -5,6 +5,9 @@ import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.dependencies.asContextElement
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.voice.FakeVoiceAudioSession.Event
 import ai.opencode.feature.voice.VoiceTranscriptTail.RecordOutcome
 import ai.opencode.feature.voice.VoiceTranscriptTail.Role
@@ -33,6 +36,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Rule
 import org.junit.Test
 import java.lang.ref.WeakReference
 import java.util.concurrent.CountDownLatch
@@ -94,6 +98,25 @@ private fun engine(
 )
 
 private val bluetoothHFP = listOf(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO)
+
+class VoiceAudioDemoModeTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test fun demoAudioNeedsBothDeveloperModeAndVoiceDemoMode() {
+        val developerMode = shared(SharedKeys.developerMode)
+        val voiceDemoMode = shared(SharedKeys.voiceDemoMode)
+        try {
+            for (developer in listOf(false, true)) for (demo in listOf(false, true)) {
+                developerMode.set(developer)
+                voiceDemoMode.set(demo)
+                assertEquals("developerMode=$developer voiceDemoMode=$demo", developer && demo, VoiceAudioDemoMode.isEnabled)
+            }
+        } finally {
+            developerMode.set(false)
+            voiceDemoMode.set(false)
+        }
+    }
+}
 
 class VoiceAudioEngineGuardTests {
     @Test fun raisedExceptionBecomesAnError() {
@@ -351,7 +374,14 @@ class AudioSessionOwnerTests {
 
     private fun owner(schedule: (Duration, () -> Unit) -> Unit = { _, _ -> }) = AudioSessionOwner(schedule)
 
-    private fun background(body: () -> Unit) { thread { body() } }
+    private fun background(body: () -> Unit): Thread = thread { body() }
+
+    /** Polls [thread]'s state until it reaches [state], failing past [timeoutMillis]. */
+    private fun awaitState(thread: Thread, state: Thread.State, timeoutMillis: Long = 5_000) {
+        val deadline = System.nanoTime() + timeoutMillis * 1_000_000
+        while (thread.state != state && System.nanoTime() < deadline) Thread.yield()
+        assertEquals("Thread state", state, thread.state)
+    }
 
     @Test fun oldTeardownBeforeTheNewCallClaims() {
         val owner = owner()
@@ -406,11 +436,11 @@ class AudioSessionOwnerTests {
         old.activate { session.activate("old") }
         background { old.release() }
         inside.await()
-        background {
+        val activator = background {
             runCatching { new.activate { session.activate("new") } }
             done.countDown()
         }
-        Thread.sleep(30)
+        awaitState(activator, Thread.State.BLOCKED)
         assertEquals("The activation waits for the deactivation running in the owner", listOf("activate old"), session.log)
         proceed.countDown()
         done.await()
@@ -441,11 +471,11 @@ class AudioSessionOwnerTests {
             }
         }
         inside.await()
-        background {
+        val releaser = background {
             old.release()
             done.countDown()
         }
-        Thread.sleep(30)
+        awaitState(releaser, Thread.State.BLOCKED)
         proceed.countDown()
         done.await()
         assertEquals(1, owner.activeCount)
@@ -580,27 +610,8 @@ class AudioSessionOwnerTests {
     }
 }
 
-/** A hang-up releases the shared session only after its end tail and the haptic engine are done. */
+/** A hang-up's teardown backstop outlasts the end tail, the post-tail wait and the haptics finish. */
 class CallAudioTeardownTests {
-    private fun teardown(log: MutableList<String>) = CallAudioTeardown(
-        sleep = { delay -> log += "sleep $delay" },
-        finishTail = { log += "tail" },
-        finishHaptics = { log += "haptics" },
-        release = { log += "release" },
-    )
-
-    @Test fun theSessionGoesLastAfterAnEndTail() = runBlocking {
-        val log = mutableListOf<String>()
-        teardown(log).run(tail = 900.milliseconds)
-        assertEquals(listOf("sleep ${900.milliseconds}", "tail", "sleep ${250.milliseconds}", "haptics", "release"), log)
-    }
-
-    @Test fun theSessionGoesLastWithoutATail() = runBlocking {
-        val log = mutableListOf<String>()
-        teardown(log).run(tail = null)
-        assertEquals(listOf("tail", "sleep ${500.milliseconds}", "haptics", "release"), log)
-    }
-
     @Test fun theBackstopOutlastsTheLongestTeardown() {
         assertTrue(CallAudioTeardown.deadline > (900 + 250 + 1000).milliseconds)
     }

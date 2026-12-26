@@ -53,8 +53,6 @@ class ServerSwitchingTests {
 
     private fun connected(server: OpenCodeServer) = shared.appState().copy(connection = AppFeature.State.Connection.Connected, home = home(server))
 
-    // MARK: Names
-
     @Test
     fun renamingInPlaceKeepsHomeAndPersistsTheName() = runTest {
         val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a")
@@ -106,8 +104,6 @@ class ServerSwitchingTests {
         assertEquals(saved.headers, savedServers.firstOrNull()?.headers)
         effects.skipInFlightEffects()
     }
-
-    // MARK: Switching
 
     @Test
     fun aSwitchFromSettingsStaysInSettings() = runTest {
@@ -267,8 +263,6 @@ class ServerSwitchingTests {
         assertTrue(store.state.showsResonance)
         effects.skipInFlightEffects()
     }
-
-    // MARK: Headers
 
     @Test
     fun theFormDropsBlankHeaderRowsAndNamesAnInvalidOne() {

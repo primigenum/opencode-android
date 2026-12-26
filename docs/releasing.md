@@ -11,7 +11,8 @@ nothing; both branches block deletion and force pushes.
 
 ## What a push to dev does
 
-`ci.yml` runs `scripts/check.sh` and, in parallel, builds and signs the `sideload` APK. When both
+`ci.yml` runs the checks `scripts/check.sh` performs as parallel jobs (translations and
+assemble, unit tests, lint), and also builds and signs the `sideload` APK in parallel. When both
 pass, the `release` job publishes it as release `vX.Y.Z` with the asset `opencode-android.apk` and
 its `opencode-android.apk.sha256`. The app's **Settings › Update** reads `releases/latest` from
 the GitHub API and installs it; when that call fails (rate limit, server or network error), it

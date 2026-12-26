@@ -563,7 +563,7 @@ class MarkdownBlockTests {
             assertEquals(13f, listNumSize.defaultValue)
             assertEquals(3f, codeLeading.defaultValue)
             assertEquals(0f, paragraphGap.defaultValue)
-            assertEquals("Paragraph gap (pt, 0 = 2 × flowHalf)", paragraphGap.label)
+            assertEquals("Paragraph gap (dp, 0 = 2 × flowHalf)", paragraphGap.label)
         }
 
         val standard = markdownStyle(standardColors)

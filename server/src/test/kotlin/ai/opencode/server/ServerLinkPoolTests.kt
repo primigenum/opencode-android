@@ -2,6 +2,7 @@ package ai.opencode.server
 
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.DataPayload
@@ -17,6 +18,7 @@ import ai.opencode.server.retry.TransportFailure
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -169,16 +171,18 @@ class ServerLinkPoolTests {
         assertEquals(0, store.epoch.changes)
         store.adopt(saved)
         assertEquals(0, store.epoch.changes)
-        val woke = AtomicBoolean(false)
+        val entered = CompletableDeferred<Unit>()
+        val woke = CompletableDeferred<Unit>()
         val waiter = launch(Dispatchers.Default) {
+            entered.complete(Unit)
             store.changed(0)
-            woke.set(true)
+            woke.complete(Unit)
         }
-        delay(50)
-        assertFalse(woke.get())
+        withTimeout(5_000) { entered.await() }
+        assertFalse(woke.isCompleted)
         store.adopt(saved.at(ServerLinkTests.tailnet))
         withTimeout(5_000) { waiter.join() }
-        assertTrue(woke.get())
+        assertTrue(woke.isCompleted)
         assertEquals(ServerLinkEpoch(pools = 0, changes = 1), store.epoch)
     }
 
@@ -187,7 +191,15 @@ class ServerLinkPoolTests {
     /** A read stuck on a socket the phone moved away from goes again on the fresh pools at once instead of waiting out its timeout. */
     @Test fun aHungReadGoesAgainWhenTheConnectionsReset() = runBlocking {
         val attempts = AtomicInteger(0)
-        val fixture = WireFixture { if (attempts.incrementAndGet() == 1) Reply.Silent else Reply.Json(200, """{"data":[]}""") }
+        val firstArrived = CompletableDeferred<Unit>()
+        val fixture = WireFixture {
+            if (attempts.incrementAndGet() == 1) {
+                firstArrived.complete(Unit)
+                Reply.Silent
+            } else {
+                Reply.Json(200, """{"data":[]}""")
+            }
+        }
         try {
             val store = store()
             val started = TimeSource.Monotonic.markNow()
@@ -203,11 +215,7 @@ class ServerLinkPoolTests {
                     }
                 }
             }
-            for (attempt in 0 until 100) {
-                if (attempts.get() != 0) break
-                delay(10)
-            }
-            delay(50)
+            withTimeout(5_000) { firstArrived.await() }
             store.reset(ServerLinkReset.Reroute)
             withTimeout(9_000) { read.await() }
             assertEquals(2, attempts.get())
@@ -225,7 +233,11 @@ class ServerLinkPoolTests {
     }
 
     private fun anUnsafeGetOrAProbeIsNotInterrupted(probe: Boolean) = runBlocking {
-        val fixture = WireFixture { Reply.Silent }
+        val arrived = CompletableDeferred<Unit>()
+        val fixture = WireFixture {
+            arrived.complete(Unit)
+            Reply.Silent
+        }
         try {
             val store = store()
             val finished = AtomicBoolean(false)
@@ -244,12 +256,8 @@ class ServerLinkPoolTests {
                 }
                 finished.set(true)
             }
-            for (attempt in 0 until 100) {
-                if (fixture.requests.isNotEmpty()) break
-                delay(10)
-            }
+            withTimeout(5_000) { arrived.await() }
             store.reset(ServerLinkReset.Retry)
-            delay(300)
             assertFalse("Still waiting for its answer (probe: $probe)", finished.get())
             read.cancel()
             read.join()
@@ -305,31 +313,24 @@ class ServerLinkPoolTests {
         val fixture = WireFixture { Reply.Open(200, "data: {\"type\":\"server.connected\"}\n\n") }
         try {
             val store = store()
-            val outcome = AtomicReference<OpenCodeClientError?>(null)
-            val connected = AtomicBoolean(false)
+            val outcome = CompletableDeferred<OpenCodeClientError?>()
+            val connected = CompletableDeferred<Unit>()
             val reader = launch(Dispatchers.Default) {
-                withDependenciesSuspending({ this[ServerLinkClient] = ServerLinkClient.live(store) }) {
+                withDependenciesSuspending({ this[ServerLinkClient] = ServerLinkClient.live(store); this[Clock] = TestClock() }) {
                     try {
                         OpenCodeClient.liveValue.events(fixture.server).collect { event ->
-                            if (event == OpenCodeServerEvent.Connected) connected.set(true)
+                            if (event == OpenCodeServerEvent.Connected) connected.complete(Unit)
                         }
                     } catch (error: OpenCodeClientError) {
-                        outcome.set(error)
+                        outcome.complete(error)
                     }
                 }
             }
-            for (attempt in 0 until 200) {
-                if (connected.get()) break
-                delay(10)
-            }
-            assertTrue(connected.get())
+            withTimeout(5_000) { connected.await() }
             store.reset(ServerLinkReset.Timeouts)
-            for (attempt in 0 until 200) {
-                if (outcome.get() != null) break
-                delay(10)
-            }
+            val error = withTimeout(5_000) { outcome.await() }
             reader.cancel()
-            assertEquals(TransportFailure.Interrupted, outcome.get()?.transport)
+            assertEquals(TransportFailure.Interrupted, error?.transport)
         } finally {
             fixture.close()
         }
@@ -337,7 +338,11 @@ class ServerLinkPoolTests {
 
     /** A send isn't cut off: whether it acted would be unknown. */
     @Test fun aPostInFlightIsNotInterrupted() = runBlocking {
-        val fixture = WireFixture { Reply.Silent }
+        val arrived = CompletableDeferred<Unit>()
+        val fixture = WireFixture {
+            arrived.complete(Unit)
+            Reply.Silent
+        }
         try {
             val store = store()
             val finished = AtomicBoolean(false)
@@ -351,12 +356,8 @@ class ServerLinkPoolTests {
                 }
                 finished.set(true)
             }
-            for (attempt in 0 until 100) {
-                if (fixture.requests.isNotEmpty()) break
-                delay(10)
-            }
+            withTimeout(5_000) { arrived.await() }
             store.reset(ServerLinkReset.Retry)
-            delay(300)
             assertFalse("Still waiting for its answer", finished.get())
             send.cancel()
             send.join()

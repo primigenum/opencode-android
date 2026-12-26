@@ -52,8 +52,6 @@ private val server = OpenCodeServer(
     alternateURLs = listOf("http://192.168.1.20:4096"), headers = listOf(OpenCodeServer.Header("CF-Access-Client-Id", "abc")),
 )
 
-// MARK: Credentials
-
 /**
  * `removingAServerForgetsItsCredentialsOnly` (`ShareInboxClient.live` needs an Android `Context`
  * for its files and sharing shortcuts) runs under Robolectric in [ShareCredentialsFrameworkTests].
@@ -138,8 +136,6 @@ class ShareCredentialsFrameworkTests {
     }
 }
 
-// MARK: Handoff format
-
 /**
  * Android writes and reads its own handoff files (the share target runs in the app's process), so
  * “from before” means this port's JSON without the fields added later.
@@ -163,8 +159,6 @@ class ShareHandoffDeliveryTests {
         assertNull(targets.recents.first().directory)
     }
 }
-
-// MARK: Sending
 
 /** Records each request and answers from a script. */
 private class FakeServer(answers: List<(Seen) -> Pair<Int, ByteArray>>) {
@@ -367,8 +361,6 @@ class ShareSenderFrameworkTests {
     }
 }
 
-// MARK: The sheet's decisions
-
 /**
  * `suggestionsAreOutgoingMessagesToTheSession`: Android's suggestion is a sharing shortcut, not an
  * `INSendMessageIntent`; its ID carries the same conversation.
@@ -465,7 +457,7 @@ class ShareCompositionTests {
         assertNull(ShareConversation.parse("ses_bare")?.serverKey)
         assertNull(ShareConversation.parse("nonsense"))
         assertEquals(key, SessionDirectory.serverKey(server.persistenceID))
-        val payload = ShareConversation.notificationPayload(key, "ses_1")
+        val payload = mapOf("server" to key, "session" to "ses_1")
         assertEquals(key, ShareConversation.destination(payload)?.serverKey)
         assertEquals("ses_1", ShareConversation.destination(payload)?.sessionID)
         assertNull(ShareConversation.destination(mapOf("server" to key, "session" to "../etc")))
@@ -479,8 +471,6 @@ class ShareCompositionTests {
         assertEquals("$key:ses_1", ShareSuggestion.conversation(shortcutID))
     }
 }
-
-// MARK: Send motion
 
 class ShareSendMotionTests {
     @get:Rule val isolation = TestIsolationRule()

@@ -80,7 +80,8 @@ object SessionKeyboardShortcuts {
             val byID = state.visibleSessions.associateBy { it.id }
             state.inboxSidebarRows().mapNotNull { byID[it.id] }
         } else {
-            state.drawerSessions.pinned + state.drawerSessions.recents
+            val drawer = state.drawerSessions
+            drawer.pinned + drawer.recents
         }
         val seen = HashSet<String>()
         val ordered = mutableListOf<OpenCodeSession>()
@@ -112,7 +113,7 @@ object SessionKeyboardShortcuts {
 
     /** A session's title for the shortcuts list: whitespace runs made one space, cut to [maxTitleLength] with “…”. */
     fun menuTitle(rawTitle: String): String {
-        val cleaned = rawTitle.trim().split(Regex("\\s+")).joinToString(" ")
+        val cleaned = collapseWhitespace(rawTitle)
         if (cleaned.length <= maxTitleLength) return cleaned
         return cleaned.take(maxTitleLength).trimEnd() + "…"
     }

@@ -75,7 +75,7 @@ object TranscriptTimeStamps {
         val createdAts = items.map(::itemCreatedAt)
         // A last message whose time follows `now` (an unanswered local prompt or a server clock
         // ahead) needs second resolution; the rest only changes on the minute.
-        val nowBucket = if (dependsOnNow(items, sentNow, now)) now.epochSecond else now.epochSecond / 60
+        val nowBucket = stampClock(items, now, sentNow)
         val cacheKey = StampsCacheKey(
             itemIDs = items.map { it.id },
             messageKeys = itemKeys,
@@ -137,6 +137,15 @@ object TranscriptTimeStamps {
     }
 
     /**
+     * `now` as finely as the stamps tell it apart: they show minutes, and Today becomes Yesterday
+     * on a minute, but a last message with no time of its own, or from a server clock ahead of
+     * the phone's, reads as now and can land on any second. Shared with the session projection's
+     * clock so both advance on the same bucket.
+     */
+    fun stampClock(items: List<OpenCodeTranscriptItem>, now: Instant, sentNow: Boolean?): Long =
+        if (dependsOnNow(items, sentNow, now)) now.epochSecond else now.epochSecond / 60
+
+    /**
      * Whether the last message's stamp follows `now` at second precision, matching the session
      * projection's clock.
      */
@@ -161,8 +170,12 @@ object TranscriptTimeStamps {
         return promptDepends || assistantDepends
     }
 
-    /** A later row's time only pins a prompt's stamp when it doesn't itself read as `now`. */
-    private fun resolvableTime(item: OpenCodeTranscriptItem, now: Instant): Instant? {
+    /**
+     * A later row's time only pins a prompt's stamp when it doesn't itself read as `now`: its
+     * `createdAt`, else an assistant message ID read as strictly before [now]. Null for user rows
+     * without `createdAt` and for assistant rows whose message ID has no time or reads as now.
+     */
+    fun resolvableTime(item: OpenCodeTranscriptItem, now: Instant): Instant? {
         itemCreatedAt(item)?.let { return it }
         if (!isAssistantMessage(item)) return null
         val key = assistantMessageID(item) ?: return null
@@ -177,7 +190,8 @@ object TranscriptTimeStamps {
         return date(item.id, now)
     }
 
-    private fun itemCreatedAt(item: OpenCodeTranscriptItem): Instant? = when (item) {
+    /** The row's wire `createdAt`: user rows, assistant text/reasoning, tools and run rows carry one; other rows don't. */
+    fun itemCreatedAt(item: OpenCodeTranscriptItem): Instant? = when (item) {
         is OpenCodeTranscriptItem.UserText -> item.createdAt
         is OpenCodeTranscriptItem.UserImages -> item.createdAt
         is OpenCodeTranscriptItem.UserFiles -> item.createdAt
@@ -189,7 +203,11 @@ object TranscriptTimeStamps {
         else -> null
     }
 
-    private fun isAssistantMessage(item: OpenCodeTranscriptItem): Boolean = when (item) {
+    /**
+     * Whether [item] belongs to an assistant message: AssistantMarkdown, Reasoning, RunError and
+     * RunRetry always (even without a message ID); a Tool only when its call carries `messageID`.
+     */
+    fun isAssistantMessage(item: OpenCodeTranscriptItem): Boolean = when (item) {
         is OpenCodeTranscriptItem.AssistantMarkdown,
         is OpenCodeTranscriptItem.Reasoning,
         is OpenCodeTranscriptItem.RunError,
@@ -199,8 +217,13 @@ object TranscriptTimeStamps {
         else -> false
     }
 
-    /** Assistant messages group by their wire message ID, deriving it from part IDs for old fixtures. */
-    private fun assistantMessageID(item: OpenCodeTranscriptItem): String? = when (item) {
+    /**
+     * The wire message ID an assistant row belongs to, or null for other rows: AssistantMarkdown
+     * and Reasoning use `messageID`, else derive it from the part ID before `-text-`/
+     * `-reasoning-`; Tool uses `call.messageID` (null when the call has none); RunError and
+     * RunRetry use their `messageID` (null on old fixtures without one).
+     */
+    fun assistantMessageID(item: OpenCodeTranscriptItem): String? = when (item) {
         is OpenCodeTranscriptItem.AssistantMarkdown -> item.messageID ?: item.id.derivedMessageID("-text-")
         is OpenCodeTranscriptItem.Reasoning -> item.messageID ?: item.id.derivedMessageID("-reasoning-")
         is OpenCodeTranscriptItem.Tool -> item.call.messageID
@@ -214,7 +237,11 @@ object TranscriptTimeStamps {
         return if (index > 0) substring(0, index) else this
     }
 
-    private fun messageKey(item: OpenCodeTranscriptItem): String? =
+    /**
+     * The stamp key: the prompt ID for user rows (`TranscriptEntry.promptID`), else the
+     * assistant [assistantMessageID]; null for rows outside a message.
+     */
+    fun messageKey(item: OpenCodeTranscriptItem): String? =
         TranscriptEntry.promptID(item) ?: assistantMessageID(item)
 
     /**

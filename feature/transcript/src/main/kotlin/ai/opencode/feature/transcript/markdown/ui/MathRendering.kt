@@ -61,10 +61,9 @@ object MathRenderer {
      */
     private val typesetCache = object : LruCache<String, Boolean>(400) {}
 
-    /** jlatexmath renders run, for tests. */
+    /** Internal seam for tests: jlatexmath renders run, so they can assert a formula typesets once. */
     @Volatile
-    var rendersForTesting = 0
-        private set
+    internal var rendersForTesting = 0
 
     /** [fontSizePx] is the typeset size in pixels. */
     fun render(source: String, fontSizePx: Float, display: Boolean): Rendered? {

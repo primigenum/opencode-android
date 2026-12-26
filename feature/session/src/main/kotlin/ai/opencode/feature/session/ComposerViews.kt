@@ -13,6 +13,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.blockTouches
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.ComposerTextInputTunables
 import androidx.compose.animation.AnimatedContent
@@ -75,7 +76,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.HorizontalAlignmentLine
 import androidx.compose.ui.layout.Layout
@@ -554,23 +554,11 @@ fun ComposerHidden(
         Modifier
             .alpha(0f)
             .clearAndSetSemantics { }
-            .pointerInput(Unit) {
-                // Swallow everything aimed at the folded control.
-                awaitPointerEventScope {
-                    while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-                }
-            }
+            .blockTouches()
     } else {
         Modifier.alpha(alpha.value)
     }
     Box(modifier.then(folded)) { content() }
-}
-
-/** Swallows every touch aimed at this element. */
-internal fun Modifier.blockTouches(): Modifier = pointerInput(Unit) {
-    awaitPointerEventScope {
-        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-    }
 }
 
 // endregion
@@ -812,11 +800,11 @@ fun JumpToLatestPill(
     val tracksTouch = remember {
         Modifier.pointerInput(Unit) {
             awaitEachGesture {
-                awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                awaitFirstDown(requireUnconsumed = false)
                 touched = true
                 try {
                     do {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val event = awaitPointerEvent()
                     } while (event.changes.any { it.pressed })
                 } finally {
                     touched = false

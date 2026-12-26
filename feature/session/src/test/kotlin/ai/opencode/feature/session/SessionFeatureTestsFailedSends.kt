@@ -168,7 +168,7 @@ class SessionFeatureTestsFailedSends {
         h.skipInFlightEffects()
     }
 
-    private val folderGone = OpenCodeClientError(OpenCodeClientError.FOLDER_GONE_MESSAGE, statusCode = 404)
+    private val folderGone = OpenCodeClientError(OpenCodeClientError.FOLDER_GONE_MESSAGE, statusCode = 404, locationMissing = true)
 
     /** A session in a worktree that was removed, whose project lives on. */
     private fun Harness.folderGoneState(): State =
@@ -185,6 +185,7 @@ class SessionFeatureTestsFailedSends {
                     FailedSend(
                         pending = PendingPrompt(messageID = sentID, text = "hello", attachments = emptyList(), requestEpoch = 1),
                         reason = OpenCodeClientError.FOLDER_GONE_MESSAGE,
+                        folderGone = true,
                     ),
                 ),
             )
@@ -268,7 +269,7 @@ class SessionFeatureTestsFailedSends {
         store.receive(Action.MissingFolderMoveFailed::class) {
             it.copy(
                 movingFailedSendID = null,
-                failedSends = it.failedSends.map { failed -> if (failed.id == sentID) failed.copy(reason = "Couldn’t move session") else failed },
+                failedSends = it.failedSends.map { failed -> if (failed.id == sentID) failed.copy(reason = FailedSend.moveFailedReason, moveFailed = true) else failed },
             )
         }
         assertEquals(1, moves.value)

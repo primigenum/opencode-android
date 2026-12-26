@@ -27,9 +27,9 @@ import javax.crypto.spec.SecretKeySpec
  * The v2 wire format. Neither the relay nor FCM receives these fields in clear.
  *
  * P-256 ECDH, HKDF-SHA256 (salt: the ref, info: [CONTEXT], 32 bytes) and AES-256-GCM over
- * `nonce(12) | ciphertext | tag(16)` authenticating `"<context>:<ref>"`. JCA stands in for
- * CryptoKit; keys keep CryptoKit's shapes (a 32-byte private scalar, a 65-byte X9.63 public key) so
- * both phones speak the same bytes to the server.
+ * `nonce(12) | ciphertext | tag(16)` authenticating `"<context>:<ref>"`. JCA key shapes (a 32-byte
+ * private scalar, a 65-byte X9.63 public key) keep both phones speaking the same bytes to the
+ * server.
  */
 object NotificationCrypto {
     const val CONTEXT = "OpenCode mobile notifications v2"
@@ -39,10 +39,10 @@ object NotificationCrypto {
     private const val TAG_BYTES = 16
 
     sealed class Failure(message: String) : Exception(message) {
-        data object InvalidRef : Failure("invalid ref") { private fun readResolve(): Any = InvalidRef }
-        data object InvalidPublicKey : Failure("invalid public key") { private fun readResolve(): Any = InvalidPublicKey }
-        data object InvalidBox : Failure("invalid box") { private fun readResolve(): Any = InvalidBox }
-        data object InvalidPayload : Failure("invalid payload") { private fun readResolve(): Any = InvalidPayload }
+        data object InvalidRef : Failure("invalid ref")
+        data object InvalidPublicKey : Failure("invalid public key")
+        data object InvalidBox : Failure("invalid box")
+        data object InvalidPayload : Failure("invalid payload")
     }
 
     fun isValid(sessionID: String): Boolean {

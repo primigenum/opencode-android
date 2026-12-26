@@ -830,8 +830,6 @@ private class FloatingCallSurfaceModel(
         return position / density
     }
 
-    // MARK: Dragging
-
     /**
      * The resting orb is under the finger from touch-down, 1:1, so a drag always moves it
      * (catching it mid-drift too), and what the touch was is judged only when it lifts
@@ -1002,8 +1000,6 @@ private class FloatingCallSurfaceModel(
         send(FloatingCallStageFeature.Action.DragEnded(stage))
         motion.endDrag(stage, settled.velocity, reduceMotion)
     }
-
-    // MARK: System back
 
     /** A predictive back gesture is pulling the card or sheet down a little, toward the stage below. */
     private var backPulling = false
@@ -1604,13 +1600,16 @@ private fun Modifier.placed(rect: () -> Rect): Modifier = layout { measurable, _
     layout(width, height) { placeable.place(now.left.dp.roundToPx(), now.top.dp.roundToPx()) }
 }
 
-/** Above the bloom's centre and the room below it in its field: enough for the card and the sheet's field at any stage between. */
 /**
  * How long the composer's own button takes to come back under a landed shape: the incoming button
  * has to be there before the shape leaves.
  */
 private const val FLOATING_CALL_BUTTON_RETURN = 0.15
 
+/*
+ * Above the bloom's centre and the room below it in its field: enough for the card and the sheet's
+ * field at any stage between.
+ */
 private const val FIELD_ABOVE = 220.0
 private const val FIELD_HEIGHT = 720f
 

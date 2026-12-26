@@ -13,7 +13,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.SFSymbol
-import ai.opencode.devtools.perf.TimeScaleLabel
+import ai.opencode.devtools.tuning.SlowMotion
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -324,7 +324,7 @@ private fun SlowMotionRow(scale: Double, onChange: (Double) -> Unit) {
                     selected = scale == option,
                     onClick = { onChange(option) },
                     shape = SegmentedButtonDefaults.itemShape(index, scales.size),
-                ) { Text(TimeScaleLabel.format(option)) }
+                ) { Text(SlowMotion.label(option)) }
             }
         }
     }

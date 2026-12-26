@@ -69,7 +69,7 @@ class VoiceServerPickerTests {
     private fun transcriptRecord(shared: SpeechTestShared): VoiceTranscriptRecord? =
         shared.run { shared(VoiceSharedKeys.voiceTranscripts).value["${server.id}:${session.id}"] }
 
-    // MARK: Which servers offer it
+    // Which servers offer it
 
     /**
      * The documented model list decodes. A server can broker a call only with
@@ -172,7 +172,7 @@ class VoiceServerPickerTests {
         assertEquals(VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)), shared.run { preferences.route(server) })
     }
 
-    // MARK: Calls
+    // Calls
 
     private fun callDependencies(
         shared: SpeechTestShared,

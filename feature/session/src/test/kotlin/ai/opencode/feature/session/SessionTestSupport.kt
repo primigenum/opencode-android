@@ -22,8 +22,11 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.yield
 
 /**
@@ -164,6 +167,33 @@ internal object SessionTestSupport {
             block(harness)
         } finally {
             harness.skipInFlightEffects()
+        }
+    }
+
+    /**
+     * Polls [condition] on real time for work on another dispatcher (file writes, a dictation
+     * actor), failing the test after 5 seconds instead of returning silently.
+     */
+    suspend fun eventuallyTrue(what: String = "Condition did not hold within 5s", condition: () -> Boolean) {
+        val reached = withTimeoutOrNull(5.seconds) {
+            while (!condition()) delay(10)
+            true
+        }
+        if (reached == null) throw AssertionError(what)
+    }
+
+    /**
+     * A fresh [Harness] (own scope and shared store) for a later phase of a test whose first
+     * harness's effects were skipped.
+     */
+    suspend fun freshHarness(block: suspend (Harness) -> Unit) {
+        coroutineScope {
+            val harness = Harness(this)
+            try {
+                block(harness)
+            } finally {
+                harness.skipInFlightEffects()
+            }
         }
     }
 

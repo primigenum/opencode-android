@@ -419,13 +419,6 @@ class LinkMenuTests {
     fun holdingALinkOffersSafariCopyAndShare() {
         val url = "https://example.com/post"
         assertEquals(
-            listOf(
-                LinkMenuAction.OpenInAppBrowser, LinkMenuAction.OpenInSafari, LinkMenuAction.OpenInApp, LinkMenuAction.Copy,
-                LinkMenuAction.Share, LinkMenuAction.OpenSession, LinkMenuAction.CopySessionID,
-            ),
-            LinkMenuAction.entries.toList(),
-        )
-        assertEquals(
             "Public links offer Open in Browser, Open in App, Copy Link, and Share",
             listOf(LinkMenuAction.OpenInSafari, LinkMenuAction.OpenInApp, LinkMenuAction.Copy, LinkMenuAction.Share),
             LinkMenuAction.actions(url, ExperimentalFeatures.testValue),

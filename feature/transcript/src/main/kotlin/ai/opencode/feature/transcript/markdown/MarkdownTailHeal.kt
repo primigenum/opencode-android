@@ -101,8 +101,6 @@ object MarkdownTailHeal {
         return text.substring(0, maxOf(0, end - edit.strip)) + edit.append
     }
 
-    // MARK: The scan (heal.ts `computeTailHeal`).
-
     private class Open(val ch: Char, var len: Int, /** Index just after the opening run. */ val after: Int, val start: Int)
 
     fun edit(input: String): Edit {

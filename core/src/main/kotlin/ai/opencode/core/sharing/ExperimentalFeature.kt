@@ -2,7 +2,6 @@ package ai.opencode.core.sharing
 
 import ai.opencode.core.R
 import ai.opencode.core.dependencies.DependencyKey
-import ai.opencode.core.experiments.ExperimentalGroup
 import ai.opencode.core.strings.localized
 import androidx.annotation.StringRes
 
@@ -28,11 +27,6 @@ enum class ExperimentalFeature(
     val group: ExperimentalGroup?,
     /** SF Symbol name, drawn through `OpenCodeIcons`. */
     val symbol: String,
-    /**
-     * Removed, but still read by modules that haven't dropped it yet. Not in [allCases], never
-     * listed, never on.
-     */
-    val isRetired: Boolean = false,
     /**
      * All Experiments switches it. False for experiments that ask for a permission or share data,
      * which stay a choice of their own, and for switches outside the pane.
@@ -71,20 +65,6 @@ enum class ExperimentalFeature(
 
     // Transcript
     inAppBrowser("in-app-browser", R.string.core_experiment_in_app_browser_title, ExperimentalGroup.transcript, "safari"),
-
-    // Removed; kept only until the modules that still read them port the removal.
-
-    /** Never on. */
-    @Deprecated("Removed on iOS (cd6be7c6)")
-    sinceYouLeft("since-you-left", R.string.core_experiment_since_you_left_title, ExperimentalGroup.transcript, "clock.arrow.circlepath", isRetired = true),
-
-    /** Never on; its switch is cleared at launch. */
-    @Deprecated("Removed on iOS (c75d4a1e)")
-    sessionSwitcher("session-switcher", R.string.core_experiment_session_switcher_title, ExperimentalGroup.drawer, "square.stack", isRetired = true),
-
-    /** Never on; its switch is cleared at launch. */
-    @Deprecated("Removed on iOS (c75d4a1e)")
-    serverTitleSwitch("server-title-switch", R.string.core_experiment_server_title_switch_title, ExperimentalGroup.drawer, "server.rack", isRetired = true),
     ;
 
     val id: String get() = rawValue
@@ -92,25 +72,20 @@ enum class ExperimentalFeature(
     val title: String get() = localized(titleRes)
 
     /** All Experiments switches it: it didn't opt out and sits in the pane. */
-    val joinsAll: Boolean = joinsAll && group != null && !isRetired
-
-    /** Retired: always off. */
-    private val isOff: Boolean get() = isRetired
+    val joinsAll: Boolean = joinsAll && group != null
 
     /** Whether this experiment is on in a view, from its stored switch (`shared(experimental(this))`). */
-    fun isActive(stored: Boolean): Boolean = if (isOff) false else stored
+    fun isActive(stored: Boolean): Boolean = stored
 
     companion object {
-        /** Every experiment, in Settings order (declaration order). Retired ones aside. */
-        val allCases: List<ExperimentalFeature> by lazy {
-            entries.filter { !it.isRetired }
-        }
+        /** Every experiment, in Settings order (declaration order). */
+        val allCases: List<ExperimentalFeature> get() = entries
 
         /** The registered experiment with this key, or null. */
         fun fromRawValue(rawValue: String): ExperimentalFeature? = allCases.firstOrNull { it.rawValue == rawValue }
 
         /**
-         * Switches of removed experiments (Session Switcher, Title Is the Switch, Floating Call,
+         * Switches of removed experiments (Since You Left, Session Switcher, Title Is the Switch, Floating Call,
          * Call Tray, the Model Picker menu and the switches before it) and of ones now always on
          * (Composer Autocomplete, Server Flow, New Plus Menu, Project Icons, Image Link Previews,
          * Living Orb, New Messages Divider, Open Links from Calls, Audio in Calls, Server Details,
@@ -118,6 +93,7 @@ enum class ExperimentalFeature(
          * they're cleared at launch.
          */
         val retiredKeys: List<String> = buildList {
+            add("experimental-since-you-left")
             add("experimental-session-switcher")
             add("experimental-server-title-switch")
             add("experimental-composer-autocomplete")

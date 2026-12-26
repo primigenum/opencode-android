@@ -509,8 +509,12 @@ class SelectedTranscriptCancellationTests {
         shouldFail = true
         tapUncached(first, store)
         assertTrue(store.state.isInitialTranscriptInFlight)
-        store.send(Action.PlaygroundReplaceState(store.state.updatingDetail { it.copy(hasRenderedFirstContentFrame = true) })) {
-            it.updatingDetail { d -> d.copy(hasRenderedFirstContentFrame = true) }
+        // Mark the first frame rendered through the session's own state replacement, so the empty
+        // transcript's trailing `FirstContentFrameRendered` is a no-op instead of loading models,
+        // shells, jobs and commands.
+        val rendered = store.state.sessionDetail!!.copy(hasRenderedFirstContentFrame = true)
+        store.send(Action.detail(SessionFeature.Action.PreviewStateReplaced(rendered))) {
+            it.copy(sessionDetail = rendered)
         }
         gate.release()
         store.receive(Action.SelectedTranscriptResponse("first", Result.failure(OpenCodeClientError("Failed")))) {

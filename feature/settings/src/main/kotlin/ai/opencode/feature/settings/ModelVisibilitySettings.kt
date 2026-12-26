@@ -174,19 +174,17 @@ class ModelVisibilityFeature : Reducer<ModelVisibilityFeature.State, ModelVisibi
 private typealias ModelsStore = ai.opencode.core.store.StoreOf<ModelVisibilityFeature.State, ModelVisibilityFeature.Action>
 
 @Composable
-private fun rememberModelsStore(store: SettingsStore, server: OpenCodeServer?): ModelsStore = remember(store) {
+private fun rememberModelVisibilityStore(store: SettingsStore): ModelsStore = remember(store) {
     store.scope<SettingsFeature.State, SettingsFeature.Action, ModelVisibilityFeature.State, ModelVisibilityFeature.Action>(
-        state = { it.modelVisibility ?: ModelVisibilityFeature.State(it.server ?: server ?: placeholderServer) },
+        state = { it.modelVisibility ?: ModelVisibilityFeature.State(checkNotNull(it.server)) },
         action = { SettingsFeature.Action.ModelVisibility(it) },
     )
 }
 
-private val placeholderServer = OpenCodeServer(url = "", username = "", password = "")
-
 /** Settings › Models. */
 @Composable
 fun ModelVisibilitySettingsView(store: SettingsStore) {
-    val models = rememberModelsStore(store, null)
+    val models = rememberModelVisibilityStore(store)
     val state by models.observe { it }
     val byServer by remember { shared(ModelVisibility.modelVisibilityByServer).flow }.collectAsState()
     val visibility = state.visibility(byServer)
@@ -282,7 +280,7 @@ fun ModelVisibilitySettingsView(store: SettingsStore) {
  */
 @Composable
 fun ModelVisibilityProviderView(store: SettingsStore, providerID: String) {
-    val models = rememberModelsStore(store, null)
+    val models = rememberModelVisibilityStore(store)
     val state by models.observe { it }
     val byServer by remember { shared(ModelVisibility.modelVisibilityByServer).flow }.collectAsState()
     val visibility = state.visibility(byServer)

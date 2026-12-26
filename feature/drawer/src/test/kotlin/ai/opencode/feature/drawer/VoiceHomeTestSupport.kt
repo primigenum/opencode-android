@@ -23,9 +23,10 @@ import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.yield
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlin.reflect.KClass
@@ -46,14 +47,13 @@ internal object VoiceHomeTestSupport {
         }
     }
 
-    /** Bounded. */
-    suspend fun eventually(limit: Int = 2_000, condition: () -> Boolean) {
-        var tries = 0
-        while (!condition() && tries < limit) {
-            yield()
-            if (tries > 200) Thread.sleep(1)
-            tries++
+    /** Waits for [condition] to hold, failing the test after 5 seconds. */
+    suspend fun eventually(condition: () -> Boolean) {
+        val reached = withTimeoutOrNull(5.seconds) {
+            while (!condition()) delay(1)
+            true
         }
+        if (reached == null) throw AssertionError("Condition did not hold within 5s")
     }
 
     fun VoiceFeature.State.live(): VoiceFeature.State = withPhase(VoiceFeature.State.Phase.Live)

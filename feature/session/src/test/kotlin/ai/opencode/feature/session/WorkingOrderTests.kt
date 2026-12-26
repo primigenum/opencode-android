@@ -243,9 +243,17 @@ class WorkingOrderTests {
     }
 
     @Test fun mountedVoiceAdmissionIgnoresOtherSessions() = sessionTest { h ->
-        val store = h.store(h.sessionState())
+        val outbox = PromptOutbox()
+        val initial = h.sessionState()
+        val store = h.store(initial) { this[PromptOutbox] = outbox }
+        val items = store.state.items
         store.send(Action.VoicePromptAdmitted(sessionID = "ses_elsewhere"))
         store.finish()
+        assertEquals(initial, store.state)
+        assertEquals(items, store.state.items)
+        assertTrue(store.state.queuedInputs.isEmpty())
+        assertEquals(PromptOutbox.Contents(), outbox.contents(server.persistenceID, "ses_elsewhere"))
+        assertEquals(PromptOutbox.Contents(), outbox.contents(server.persistenceID, session.id))
     }
 
     /**

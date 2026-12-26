@@ -286,38 +286,38 @@ private fun SettingsRootPage(store: SettingsStore) {
             }
             // Preferences: Appearance, Language, Sessions, Models, Voice and Notifications.
             settingsSection(key = "preferences") {
-                SettingsRow(stringResource(R.string.settings_appearance_title), "paintpalette.fill", SettingsTint.Purple, modifier = returnFocus.on(SettingsPage.Appearance)) {
+                SettingsRow(stringResource(R.string.settings_appearance_title), "paintpalette.fill", modifier = returnFocus.on(SettingsPage.Appearance)) {
                     push(SettingsPage.Appearance)
                 }
                 SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_language_title), "globe", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.Language)) {
+                SettingsRow(stringResource(R.string.settings_language_title), "globe", modifier = returnFocus.on(SettingsPage.Language)) {
                     push(SettingsPage.Language)
                 }
                 SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_sessions_title), "bubble.left.fill", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.Sessions)) { push(SettingsPage.Sessions) }
+                SettingsRow(stringResource(R.string.settings_sessions_title), "bubble.left.fill", modifier = returnFocus.on(SettingsPage.Sessions)) { push(SettingsPage.Sessions) }
                 SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_connections_title), "key.fill", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.Connections)) { push(SettingsPage.Connections) }
+                SettingsRow(stringResource(R.string.settings_connections_title), "key.fill", modifier = returnFocus.on(SettingsPage.Connections)) { push(SettingsPage.Connections) }
                 if (ExperimentalFeature.hideModels.isActive(hideModels)) {
                     SettingsDivider(inset = true)
-                    SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
+                    SettingsRow(stringResource(R.string.settings_models_title), "cpu", modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
                 }
                 SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
+                SettingsRow(stringResource(R.string.settings_voice_title), "waveform", modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
                     push(SettingsPage.Voice)
                 }
                 if (notificationPermission != null) {
                     SettingsDivider(inset = true)
-                    SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", SettingsTint.Red, modifier = returnFocus.on(SettingsPage.Notifications)) {
+                    SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", modifier = returnFocus.on(SettingsPage.Notifications)) {
                         push(SettingsPage.Notifications)
                     }
                 }
                 SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_diagnostics_title), "doc.text.magnifyingglass", SettingsTint.Gray, modifier = returnFocus.on(SettingsPage.Diagnostics)) {
+                SettingsRow(stringResource(R.string.settings_diagnostics_title), "doc.text.magnifyingglass", modifier = returnFocus.on(SettingsPage.Diagnostics)) {
                     push(SettingsPage.Diagnostics)
                 }
             }
             settingsSection(key = "whats-new") {
-                SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
+                SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
             }
             settingsSection(
                 key = "experimental",
@@ -335,7 +335,7 @@ private fun SettingsRootPage(store: SettingsStore) {
             ) {
                 ExperimentalSettingsRow(returnFocus.on(SettingsPage.Experimental())) { push(SettingsPage.Experimental()) }
                 SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_developer_title), "hammer.fill", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Developer), badge = if (developerMode) stringResource(R.string.settings_value_on) else null) {
+                SettingsRow(stringResource(R.string.settings_developer_title), "hammer.fill", modifier = returnFocus.on(SettingsPage.Developer), badge = if (developerMode) stringResource(R.string.settings_value_on) else null) {
                     push(SettingsPage.Developer)
                 }
             }
@@ -343,7 +343,6 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(
                     title = stringResource(R.string.settings_update_title),
                     symbol = "arrow.down.circle.fill",
-                    tint = SettingsTint.Green,
                     badge = updateBadge(update.latest, AppVersion.current.build.toLongOrNull() ?: 0L),
                     onClick = { update.check() },
                 )

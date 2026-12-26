@@ -84,13 +84,13 @@ fun ComposerPersistence.reconcilePersistedComposer(
     if (!current.readsOnView) return
     val createdID = current.sessionID
     if (old.serverID == current.serverID && old.sessionID == null && createdID != null) {
-        clearDraft(current.serverID, null, false)
+        clearDraft(current.serverID, null)
         if (!composer.isEmpty) scheduleDraft(current.serverID, createdID, null, composer)
         return
     }
     if (old.serverID != current.serverID || old.sessionID != current.sessionID) return
     if (composer.isEmpty) {
-        clearDraft(current.serverID, current.sessionID, false)
+        clearDraft(current.serverID, current.sessionID)
     } else {
         scheduleDraft(current.serverID, current.sessionID, current.project, composer)
     }
@@ -252,10 +252,10 @@ fun restorePersistedComposer(
                 persistence.promoteDraftOutboxToSession(serverID, entry.draftID, created.id)
                 val nilDraft = persistence.loadDraft(serverID, null)
                 if (nilDraft != null) {
-                    persistence.clearDraft(serverID, null, false)
+                    persistence.clearDraft(serverID, null)
                     if (persistence.loadDraft(serverID, created.id) == null) persistence.scheduleDraft(serverID, created.id, null, nilDraft.draft)
                 } else if (!composer.isEmpty) {
-                    persistence.clearDraft(serverID, null, false)
+                    persistence.clearDraft(serverID, null)
                     persistence.scheduleDraft(serverID, created.id, null, composer)
                 }
             } else {
@@ -314,7 +314,7 @@ class FamilyDrafts(
         if (value != null && !value.isEmpty) {
             persistence.scheduleDraft(serverID, sessionID, null, value)
         } else {
-            persistence.clearDraft(serverID, sessionID, false)
+            persistence.clearDraft(serverID, sessionID)
         }
     }
 
@@ -368,7 +368,7 @@ fun ComposerPersistence.parkPersistedDraft(serverID: String, composer: DraftStat
 /** Syncs the absorbed draft for a detail that reads on view (and no Catch Up is open). */
 fun ComposerPersistence.syncAbsorbedDraft(serverID: String, session: OpenCodeSession?, draftProject: OpenCodeProject?, composer: DraftState) {
     if (composer.isEmpty) {
-        clearDraft(serverID, session?.id, false)
+        clearDraft(serverID, session?.id)
     } else {
         scheduleDraft(serverID, session?.id, if (session == null) draftProject else null, composer)
     }

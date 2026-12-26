@@ -78,13 +78,14 @@ class VoiceCallAudioFeature : Reducer<VoiceCallAudioFeature.State, VoiceCallAudi
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> {
         val haptics = dependency(HapticsClient)
+        val clientTools = dependency(ClientToolsClient)
         return when (action) {
             is Action.PlayRequested -> {
-                val url = httpsURL(action.call.url) ?: return Reduced(state, reply(action.call, ClientToolResult.failure(Reply.badURL)))
+                val url = httpsURL(action.call.url) ?: return Reduced(state, VoiceClientToolCard.reply(clientTools, action.call, Reply.badURL))
                 // Refused in this pass, before the newer load cancels its download.
                 val effects = mutableListOf<Effect<Action>>()
                 val loading = state.loading
-                if (loading != null) effects.add(reply(loading, ClientToolResult.failure(Reply.replaced)))
+                if (loading != null) effects.add(VoiceClientToolCard.reply(clientTools, loading, Reply.replaced))
                 AppLog.voice.info { "Call audio requested" }
                 // Listening from the request, so a short clip's end isn't missed.
                 effects.add(listen())
@@ -113,12 +114,12 @@ class VoiceCallAudioFeature : Reducer<VoiceCallAudioFeature.State, VoiceCallAudi
 
             is Action.ControlRequested -> {
                 val call = action.call
-                if (state.track == null) return Reduced(state, reply(call, ClientToolResult.failure(Reply.nothingPlaying)))
+                if (state.track == null) return Reduced(state, VoiceClientToolCard.reply(clientTools, call, Reply.nothingPlaying))
                 when (call.action?.lowercase()) {
-                    "pause" -> pause(state).also(reply(call, "Paused."))
-                    "resume" -> resume(state).also(reply(call, "Resumed."))
-                    "stop" -> stop(state).also(reply(call, "Stopped."))
-                    else -> Reduced(state, reply(call, ClientToolResult.failure(Reply.badAction)))
+                    "pause" -> pause(state).also(VoiceClientToolCard.text(clientTools, call, "Paused."))
+                    "resume" -> resume(state).also(VoiceClientToolCard.text(clientTools, call, "Resumed."))
+                    "stop" -> stop(state).also(VoiceClientToolCard.text(clientTools, call, "Stopped."))
+                    else -> Reduced(state, VoiceClientToolCard.reply(clientTools, call, Reply.badAction))
                 }
             }
 
@@ -163,9 +164,10 @@ class VoiceCallAudioFeature : Reducer<VoiceCallAudioFeature.State, VoiceCallAudi
     fun endCall(state: State): Reduced<State, Action> {
         if (state.track == null && state.loading == null) return Reduced(state)
         val callAudio = dependency(CallAudioClient)
+        val clientTools = dependency(ClientToolsClient)
         val effects = mutableListOf<Effect<Action>>(Effect.cancel(CancelID.load), Effect.cancel(CancelID.events))
         val loading = state.loading
-        if (loading != null) effects.add(reply(loading, ClientToolResult.failure(Reply.callEnded)))
+        if (loading != null) effects.add(VoiceClientToolCard.reply(clientTools, loading, Reply.callEnded))
         effects.add(Effect.run { callAudio.stop() })
         return Reduced(clear(state.copy(loading = null)), Effect.merge(effects))
     }
@@ -237,14 +239,6 @@ class VoiceCallAudioFeature : Reducer<VoiceCallAudioFeature.State, VoiceCallAudi
             callAudio.events().collect { event -> send(Action.Player(event)) }
         }.cancellable(CancelID.events, cancelInFlight = true)
     }
-
-    private fun reply(call: ClientToolCall, result: ClientToolResult): Effect<Action> {
-        val clientTools = dependency(ClientToolsClient)
-        return Effect.run { clientTools.reply(call, result) }
-    }
-
-    private fun reply(call: ClientToolCall, text: String): Effect<Action> =
-        reply(call, ClientToolResult(listOf(ClientToolResult.Content.Text(text))))
 
     /** [reduced] with [effect] merged after its own. */
     private fun Reduced<State, Action>.also(effect: Effect<Action>): Reduced<State, Action> =

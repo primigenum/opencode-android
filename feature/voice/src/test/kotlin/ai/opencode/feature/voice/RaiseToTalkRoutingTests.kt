@@ -7,7 +7,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.toList
@@ -279,7 +278,7 @@ class RaiseToTalkRoutingTests {
         // once it suspends (`finishGate1` is a suspension, not a block).
         val c2Routes = mutableListOf<Boolean>()
         val socket = Channel<LiveServerEvent>(Channel.UNLIMITED)
-        val c2Events: Flow<VoiceCallEvent> = host.start(
+        host.start(
             apiKey = "sk-test",
             config = liveConfig(isAtEar = false),
             realtime = RealtimeClient.testValue,
@@ -301,7 +300,6 @@ class RaiseToTalkRoutingTests {
         synchronized(c2Routes) { assertEquals(listOf(true), c2Routes) }
         socket.close()
         host.end()
-        c2Events.hashCode()
 
         // Interleaving 1b: `setAtEar(true)` enters before `start` (`entryAttemptID == null`),
         // and resumes while `start` is suspended inside `endCurrent()` (`startingAttemptID != null`).

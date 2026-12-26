@@ -67,7 +67,7 @@ import kotlin.math.min
 import kotlin.math.pow
 
 /**
- * What a block's named files show with Image Previews (iOS `AgentImagePlan`): images in the
+ * What a block's named files show with Image Previews: images in the
  * session's folder as a bento (a lone one at most 360 dp tall) once their shape is known (a
  * header probe, `probe`), held out of the layout until then, so an image enters once at its own
  * size (past `SHAPE_DEADLINE`, a placeholder at a guessed shape stands in); one outside it as
@@ -253,7 +253,7 @@ sealed interface AgentImageSegment {
         }
 }
 
-/** The gap above a gallery, which it keeps only while it shows something (iOS `agentImageGap`). */
+/** The gap above a gallery, which it keeps only while it shows something. */
 val LocalAgentImageGap = staticCompositionLocalOf<Dp?> { null }
 /** The gallery's block ends a reply still streaming, so more images may be named in it: its bento gathers them a moment before deciding. */
 val LocalAgentImageGathering = compositionLocalOf { false }
@@ -263,7 +263,7 @@ val LocalAgentImageSiblings = staticCompositionLocalOf<List<AgentFileReference>>
 val LocalAgentImageOccurrence = staticCompositionLocalOf { "blocks" }
 
 /**
- * A block's named files (iOS `AgentImageGallery`): previews as bentos in decided batches, Not
+ * A block's named files: previews as bentos in decided batches, Not
  * found and Tap to load cards, and file cards, in the order named. Tapping a loaded tile opens
  * [onPreviewImage] (the full-screen viewer, through `MediaPresenter`); anything else opens the
  * file viewer ([onOpenFile]).
@@ -453,7 +453,7 @@ fun AgentImageGallery(
                                     .clickable(onClickLabel = loadImageLabel, role = Role.Button) {
                                         targets[segment.index]?.let { previews.allow(key(it)) }
                                     }
-                                    // The button's own label and value, not the card's text (iOS `.accessibilityLabel` on the Button).
+                                    // The button's own label and value, not the card's text.
                                     .clearAndSetSemantics {
                                         role = Role.Button
                                         contentDescription = file.name
@@ -475,7 +475,7 @@ fun AgentImageGallery(
                                     key(index) { marker(target, Modifier.matchParentSize()) }
                                 }
                             }
-                            // The row's drag context (iOS `\.transcriptDragContext`): cards drag the server's file.
+                            // The row's drag context: cards drag the server's file.
                             CompositionLocalProvider(LocalMediaDragContext provides MediaDragContext(server, directory)) {
                                 AgentFileCards(segment.indices.map { files[it] }, onOpenFile)
                             }
@@ -557,7 +557,7 @@ private fun AgentImageGalleryTile(
 }
 
 /**
- * One preview (iOS `AgentImageTile`): a quiet tile at its exact frame in the bento, whose pixels
+ * One preview: a quiet tile at its exact frame in the bento, whose pixels
  * cross-fade in where they land (a short fade under Reduce Motion; none when they were already
  * there). An image whose shape differs from its tile's (laid out at a guessed shape, or
  * rechecked into a new one) fills it, cropping gently, or shows whole in it when that would crop
@@ -653,7 +653,7 @@ internal fun rememberAgentImageFade(begin: Double, duration: Double): State<Floa
 
 /**
  * A tile fades in where it first appears, over the swap role's fade in (kept by the store, so a
- * recomposed row never fades again; iOS `AgentImageAppearance`): the bento's placeholders come up
+ * recomposed row never fades again): the bento's placeholders come up
  * as the row's soft edge passes them, and under Reduce Motion, where the row lands at once, this
  * is their cross-fade (the reduced role). Nothing in a bento moves once it's laid out.
  */
@@ -665,7 +665,7 @@ internal fun rememberAgentImageAppearance(id: String): State<Float> {
     return rememberAgentImageFade(shown, MotionRole.Swap.curve(reduceMotion = reduceMotion).duration)
 }
 
-/** Nothing at first, so a quick read never flashes a spinner; a slow one shows a small one, faded in (iOS `AgentImageWaiting`). */
+/** Nothing at first, so a quick read never flashes a spinner; a slow one shows a small one, faded in. */
 @Composable
 private fun AgentImageWaiting() {
     val reduceMotion = rememberReduceMotion()
@@ -684,7 +684,7 @@ private fun AgentImageWaiting() {
     )
 }
 
-/** A named image the gallery can't show: missing, or outside the project until tapped (iOS `AgentImageStatusCard`). */
+/** A named image the gallery can't show: missing, or outside the project until tapped. */
 object AgentImageStatusCard {
     enum class Status { NotFound, Outside }
 }
@@ -734,8 +734,8 @@ fun AgentImageStatusCard(file: AgentFileReference, status: AgentImageStatusCard.
 }
 
 /**
- * iOS `Color(.separator).opacity(0.6)`: UIKit's own separator whatever the app theme, so a
- * palette's opaque border doesn't make the outline heavier than iOS draws it.
+ * A fixed separator tint whatever the app theme, so a palette's opaque border doesn't make the
+ * outline heavier.
  */
 @Composable
 private fun imageOutline(): Color =

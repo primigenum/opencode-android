@@ -16,31 +16,30 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * The transcript's layout and motion tunables (iOS `TranscriptTunables`, Developer Mode →
- * Tuning Panel → Transcript). Same keys, labels, defaults, ranges and steps as iOS; the
+ * The transcript's layout and motion tunables (Developer Mode → Tuning Panel → Transcript). The
  * declarations live in [Knobs] and each value reads live through its getter, so call sites read
  * plain numbers. Motion parameters are captured when each motion begins, so dragging a slider
- * mid-animation never causes a jump. Points port 1:1 to dp/sp.
+ * mid-animation never causes a jump.
  */
 object TranscriptTunables {
-    /** The Tuning Panel sections it registers (the key segment after the group), in order (iOS `sectionTitles`). */
+    /** The Tuning Panel sections it registers (the key segment after the group), in order. */
     val sectionTitles = listOf(
         "Arrivals", "Text Reveal", "Promotion", "Reveal", "Divider", "Typography", "Row", "Bubble", "Card",
     )
 
-    /** The declarations (iOS `TranscriptTunables.<name>` tunables). */
+    /** The tunable declarations, grouped by the panel section they appear in. */
     object Knobs {
         // Arrivals
         val textFadeDuration = Tunable("transcript.textReveal.duration", "Reveal duration (s)", default = 0.2, range = 0.05..0.8, step = 0.01)
 
         // Promotion
-        val promotionLabelRise = Tunable("transcript.promotion.labelRise", "Label exit rise (pt)", default = 6f, range = 0.0..20.0, step = 1.0)
+        val promotionLabelRise = Tunable("transcript.promotion.labelRise", "Label exit rise (dp)", default = 6f, range = 0.0..20.0, step = 1.0)
 
         // Reveal
         val agentGlowRise = Tunable("transcript.reveal.agentGlowRise", "Agent glow rise (s)", default = 0.07, range = 0.02..0.25, step = 0.01)
         val agentGlowDuration = Tunable("transcript.reveal.agentGlowDuration", "Agent glow decay (s)", default = 1.39, range = 0.4..3.0, step = 0.05)
 
-        // Divider (iOS declares these beside `NewMessagesDivider`)
+        // Divider
         val dividerGlowLift = Tunable("transcript.divider.glowLift", "New divider glow lift", default = 0.45, range = 0.0..1.0, step = 0.05)
         val dividerGlowDuration = Tunable("transcript.divider.glowDuration", "New divider glow dim (s)", default = 1.0, range = 0.2..3.0, step = 0.05)
 
@@ -55,18 +54,18 @@ object TranscriptTunables {
         val cardCornerRadius = Tunable("transcript.card.cornerRadius", "Card corner radius", default = 8f, range = 6.0..24.0, step = 1.0)
 
         // Typography
-        val bodySize = Tunable("transcript.typography.bodySize", "Body size (pt)", default = 15f, range = 14.0..20.0, step = 0.5)
-        val bodyLeading = Tunable("transcript.typography.bodyLeading", "Body leading (pt)", default = 4.5f, range = 0.0..8.0, step = 0.5)
+        val bodySize = Tunable("transcript.typography.bodySize", "Body size (dp)", default = 15f, range = 14.0..20.0, step = 0.5)
+        val bodyLeading = Tunable("transcript.typography.bodyLeading", "Body leading (dp)", default = 4.5f, range = 0.0..8.0, step = 0.5)
         val bodyTone = Tunable("transcript.typography.bodyTone", "Body tone", default = 0.92, range = 0.75..1.0, step = 0.01)
-        val h1Size = Tunable("transcript.typography.h1Size", "H1 size (pt)", default = 19f, range = 18.0..28.0, step = 1.0)
-        val h2Size = Tunable("transcript.typography.h2Size", "H2 size (pt)", default = 17f, range = 16.0..24.0, step = 1.0)
-        val h3Size = Tunable("transcript.typography.h3Size", "H3 size (pt)", default = 15f, range = 12.0..20.0, step = 0.5)
+        val h1Size = Tunable("transcript.typography.h1Size", "H1 size (dp)", default = 19f, range = 18.0..28.0, step = 1.0)
+        val h2Size = Tunable("transcript.typography.h2Size", "H2 size (dp)", default = 17f, range = 16.0..24.0, step = 1.0)
+        val h3Size = Tunable("transcript.typography.h3Size", "H3 size (dp)", default = 15f, range = 12.0..20.0, step = 0.5)
         val h3Weight = Tunable("transcript.typography.h3Weight", "H3 weight", default = TranscriptFontWeight.Bold)
-        val metaSize = Tunable("transcript.typography.metaSize", "Used N & Working size (pt)", default = 14f, range = 11.0..17.0, step = 0.5)
-        val listNumSize = Tunable("transcript.typography.listNumSize", "List number size (pt)", default = 13f, range = 11.0..17.0, step = 0.5)
-        val codeLeading = Tunable("transcript.typography.codeLeading", "Code leading (pt)", default = 3f, range = 0.0..6.0, step = 0.5)
+        val metaSize = Tunable("transcript.typography.metaSize", "Used N & Working size (dp)", default = 14f, range = 11.0..17.0, step = 0.5)
+        val listNumSize = Tunable("transcript.typography.listNumSize", "List number size (dp)", default = 13f, range = 11.0..17.0, step = 0.5)
+        val codeLeading = Tunable("transcript.typography.codeLeading", "Code leading (dp)", default = 3f, range = 0.0..6.0, step = 0.5)
         /** `0` inherits `flowHalf * 2`; any positive value is used directly. */
-        val paragraphGap = Tunable("transcript.typography.paragraphGap", "Paragraph gap (pt, 0 = 2 × flowHalf)", default = 0f, range = 0.0..24.0, step = 1.0)
+        val paragraphGap = Tunable("transcript.typography.paragraphGap", "Paragraph gap (dp, 0 = 2 × flowHalf)", default = 0f, range = 0.0..24.0, step = 1.0)
     }
 
     // Arrivals
@@ -114,7 +113,7 @@ object TranscriptTunables {
 
     /**
      * Session view typography presets: 1 is what shipped (Refined Standard with Used N
-     * and Working kept at 17 pt body size), 2 is the previous baseline.
+     * and Working kept at 17 dp body size), 2 is the previous baseline.
      */
     val typography: TuningPresets by lazy {
         with(Knobs) {
@@ -190,8 +189,8 @@ object TranscriptTunables {
     }
 
     /**
-     * iOS `TranscriptTunables.register(in:)`: lists the transcript's knobs (and the text reveal's
-     * and motion's) in the Tuning Panel before their first read. A no-op while tuning is off.
+     * Lists the transcript's knobs (and the text reveal's and motion's) in the Tuning Panel before
+     * their first read. A no-op while tuning is off.
      */
     fun register(store: TuningStore = TuningStore.shared) {
         if (!store.isEnabled) return
@@ -203,7 +202,7 @@ object TranscriptTunables {
             store.register(typography)
             for (presets in cardPresets) store.register(presets)
             TextRevealTunables.register(store)
-            // iOS registers these through `InlineLinkTunables.register`.
+            // Inline link tunables register their own knobs.
             SessionLinkTunables.register(store)
             MotionTunables.register(store)
             store.register(flowHalf, turnHalf, sectionHalf, contentGutter, bubbleVertical, bubbleCornerRadius, bubbleMaxFraction, cardCornerRadius)
@@ -213,7 +212,7 @@ object TranscriptTunables {
         }
     }
 
-    /** iOS `layoutSnapshot(in:)`: the live layout values. */
+    /** The live layout values. */
     fun layoutSnapshot(): TranscriptLayoutTuning {
         val flow = flowHalf
         return TranscriptLayoutTuning(
@@ -241,7 +240,7 @@ object TranscriptTunables {
     }
 }
 
-/** iOS `DrawerFontWeight` as the H3 weight tunable holds it (same raw values). */
+/** The H3 weight tunable's choices with their stored raw values. */
 enum class TranscriptFontWeight(override val rawValue: String, val weight: FontWeight) : TunableChoice {
     Regular("regular", FontWeight.Normal),
     Medium("medium", FontWeight.Medium),
@@ -250,8 +249,8 @@ enum class TranscriptFontWeight(override val rawValue: String, val weight: FontW
 }
 
 /**
- * Snapshot of layout-affecting transcript tunables (iOS `TranscriptLayoutTuning`). Motion-only
- * tunables are excluded so adjusting one never re-lays rows out.
+ * Snapshot of layout-affecting transcript tunables. Motion-only tunables are excluded so adjusting
+ * one never re-lays rows out.
  */
 @Immutable
 data class TranscriptLayoutTuning(
@@ -278,18 +277,18 @@ data class TranscriptLayoutTuning(
     val linkMaxHeight: Float = 220f,
 )
 
-/** iOS `EnvironmentValues.transcriptLayoutTuning`. */
+/** Provides the current layout tuning snapshot. */
 val LocalTranscriptLayoutTuning = staticCompositionLocalOf { TranscriptLayoutTuning() }
 
-// iOS `TranscriptMetrics` is `:feature:media`'s [ai.opencode.feature.media.TranscriptMetrics] (media renderers use it).
+// `TranscriptMetrics` is `:feature:media`'s [ai.opencode.feature.media.TranscriptMetrics] (media renderers use it).
 
-/** iOS `InlineRowMetrics`: Used N rows inside the band sit on a 28 pt pitch. */
+/** Used N rows inside the band sit on a 28 dp pitch. */
 object InlineRowMetrics {
     /** Above and below each row's line inside the band. */
     val rowPadding: Dp = 4.dp
-    /** iOS `TranscriptBandStyle.verticalPadding` (12) minus [rowPadding]. */
+    /** The band's vertical padding (12) minus [rowPadding]. */
     val bandPadding: Dp = 8.dp
 }
 
-/** A row's outer halves (iOS `rowInsets`), in dp. */
+/** A row's outer halves, in dp. */
 data class RowInsets(val top: Dp, val bottom: Dp)

@@ -223,17 +223,17 @@ class DictationLiveActivityTests {
         var detail = requireNotNull(h.state { home() }.sessionDetail)
         fun edit(change: (DictationFeature.State) -> DictationFeature.State) { detail = detail.copy(dictation = change(detail.dictation)) }
         edit { it.copy(phase = DictationFeature.Phase.Preparing) }
-        assertNull(liveActivityRecording(detail))
+        assertNull(liveActivityRecording(detail, detail.session?.title))
         edit { it.copy(phase = DictationFeature.Phase.Recording) }
-        assertEquals(DictationLiveActivity.Recording(title = "First", serverID = server.id), liveActivityRecording(detail))
+        assertEquals(DictationLiveActivity.Recording(title = "First", serverID = server.id), liveActivityRecording(detail, detail.session?.title))
         edit { it.copy(hold = DictationFeature.Hold(text = "")) }
-        assertNull(liveActivityRecording(detail))
+        assertNull(liveActivityRecording(detail, detail.session?.title))
         edit { it.copy(hold = it.hold?.copy(isLocked = true)) }
-        assertNotNull(liveActivityRecording(detail))
+        assertNotNull(liveActivityRecording(detail, detail.session?.title))
         val call = h.state { VoiceFeature.State(server, first) }.withPhase(VoiceFeature.State.Phase.Live)
         detail = detail.copy(voice = call)
-        assertNull(liveActivityRecording(detail))
+        assertNull(liveActivityRecording(detail, detail.session?.title))
         detail = detail.copy(voice = call.withPhase(VoiceFeature.State.Phase.Dropped))
-        assertNotNull(liveActivityRecording(detail))
+        assertNotNull(liveActivityRecording(detail, detail.session?.title))
     }
 }

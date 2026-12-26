@@ -4,10 +4,7 @@ import ai.opencode.core.motion.OpenCodeMotionScheme
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.UiModeManager
-import android.content.Context
-import android.content.ContextWrapper
 import android.database.ContentObserver
 import android.os.Build
 import android.os.DeadSystemException
@@ -128,12 +125,6 @@ private fun SystemBarAppearance(isDark: Boolean) {
         }
         onDispose {}
     }
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }
 
 /** The persisted Settings → Appearance choice. */

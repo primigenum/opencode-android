@@ -11,7 +11,6 @@ import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
-import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.list.NewMessagesFold
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.server.OpenCodeClient
@@ -472,12 +471,22 @@ class NewMessagesTests {
      * the reply that streams in next.
      */
     @Test fun midActivityGroupUnseenSettledDoesNotTriggerDividerOnNextLiveReply() = sessionTest { h ->
-        var state = h.sessionState("ses_group", listOf(user("u1"), tool("t1"), tool("t2"))).copy(newMessagesBaseline = setOf("u1", "t1"))
-        state = h.state { state.updateNewMessagesMark(settles = true) }
-        assertNull(state.newMessages)
-        state = state.copy(items = state.items + reply("a1"))
-        val entries = TranscriptEntry.build(state.items)
-        assertNull(NewMessagesMark.resolve(state.newMessages, state.items, entries))
+        val items = listOf(user("u1"), tool("t1"), tool("t2"))
+        val store = h.resumeStore(h.watching(items).copy(newMessagesBaseline = setOf("u1", "t1"))) { items }
+        // The read after the return settles: t2 joined the tool group already on screen, so no mark.
+        store.send(pageRead(items))
+        assertNull("t2 folded into a group already on screen", store.state.newMessages)
+        assertNull(store.state.newMessagesBaseline)
+        // A reply streaming in afterwards must not wake a divider either.
+        store.send(
+            Action.ContentBatch(
+                sessionID = "ses_live",
+                events = listOf(OpenCodeLiveContentEvent.TextDelta(messageID = "msg_reply", ordinal = 0, delta = "Reply")),
+            ),
+        )
+        assertEquals("msg_reply-text-0", store.state.items.lastOrNull()?.id)
+        assertNull("a mark would wake on the reply that streams in next", store.state.newMessages)
+        h.skipInFlightEffects()
     }
 
     private fun liveTool(toolID: String, events: (String) -> List<OpenCodeLiveContentEvent>): Action =

@@ -75,7 +75,7 @@ object AgentActivityOrb {
         ),
     )
 
-    // A step darker than the scope's light ink, to carry beside 15 pt text.
+    // A step darker than the scope's light ink, to carry beside the orb's small text.
     val light = Palette(
         base = RGB(0.27, 0.32, 0.42),
         core = RGB(0.09, 0.12, 0.2),

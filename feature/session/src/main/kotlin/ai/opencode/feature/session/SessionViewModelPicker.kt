@@ -1,6 +1,7 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.ui.inContainer
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import androidx.activity.compose.BackHandler
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticEffect
@@ -19,7 +20,6 @@ import ai.opencode.feature.composer.modelpicker.OnePickerSimulation
 import ai.opencode.feature.composer.modelpicker.OnePickerSurface
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelRef
-import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,7 +43,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
@@ -365,8 +364,7 @@ internal fun SessionModelPickerOverlays(
     val panels = remember(store) { SessionModelPanels(scope, store, host) }
     val reduceMotion = rememberReduceMotion()
     val density = LocalDensity.current
-    val context = LocalContext.current
-    val accessibility = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
+    val talkBackOn = rememberTouchExplorationEnabled()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val sceneActive = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
     val statusTop = WindowInsets.statusBars.inContainer().getTop(density)
@@ -379,7 +377,7 @@ internal fun SessionModelPickerOverlays(
         panels.onePickerCeiling = onePickerCeiling
         panels.reducedMotion = reduceMotion
         panels.density = density.density
-        panels.talkBackOn = accessibility?.isTouchExplorationEnabled == true
+        panels.talkBackOn = talkBackOn
         panels.sceneActive = sceneActive
         host.modelPanels = panels
     }

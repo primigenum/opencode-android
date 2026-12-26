@@ -73,20 +73,8 @@ object OnePickerTunables {
     /** "Drag closes past" (32…220). */
     const val DRAG_CLOSES = 88.0
 
-    /** "Throw closes at (pt/s)" (200…2400). */
+    /** "Throw closes at (dp/s)" (200…2400). */
     const val THROW_CLOSES = 680.0
-
-    /** "Show providers below Recent". */
-    const val SHOWS_ALL_MODELS = true
-
-    /** "Provider logo on chip". */
-    const val CHIP_SHOWS_LOGO = false
-
-    /** "Arc glyph on chip". */
-    const val CHIP_SHOWS_ARC = false
-
-    /** "Arc glyph on rows". */
-    const val ROW_SHOWS_ARC = false
 
     /** "Level word on chip". */
     const val CHIP_SHOWS_LEVEL_WORD = true
@@ -188,10 +176,7 @@ fun OnePickerProviderMark(
     }
 }
 
-/**
- * The level arc sweeping on `Motion.microIn` as the level changes. Off by default
- * (`CHIP_SHOWS_ARC`, `ROW_SHOWS_ARC`).
- */
+/** The level arc sweeping on `Motion.microIn` as the level changes. */
 @Composable
 fun AnimatedLevelArc(
     scale: ModelLevelScale,

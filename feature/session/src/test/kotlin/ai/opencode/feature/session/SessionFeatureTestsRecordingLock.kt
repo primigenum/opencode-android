@@ -28,7 +28,9 @@ import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
+import kotlin.time.Duration.Companion.seconds
 import ai.opencode.server.model.OpenCodeJSONValue
 import org.junit.Test
 
@@ -89,10 +91,11 @@ class SessionFeatureTestsRecordingLock {
         first.close()
         store.receive(Action.dictationStopped(errorMessage = null, recording = 0))
         // The dictation actor finalizes on a real thread: wait in real time (bounded), not a yield count.
-        for (i in 0 until 300) {
-            if (sent.value.isNotEmpty()) break
-            store.skipReceivedActions()
-            delay(10)
+        withTimeout(5.seconds) {
+            while (sent.value.isEmpty()) {
+                store.skipReceivedActions()
+                delay(10)
+            }
         }
         assertEquals(listOf("Hey first message, all of it"), sent.value)
         assertNull(store.state.sendingDictation)

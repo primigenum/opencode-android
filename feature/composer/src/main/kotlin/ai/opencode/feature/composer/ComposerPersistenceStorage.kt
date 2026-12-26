@@ -19,6 +19,7 @@ class ComposerPersistenceStorage(
     val writeAttachment: (id: UUID, data: ByteArray) -> Boolean,
     val removeAttachments: (keeping: Set<UUID>) -> Unit,
     val removeAll: () -> Unit,
+    val quarantineState: () -> Unit = {},
 ) {
     companion object {
         const val STATE_FILE_NAME = "composer-state.json"
@@ -66,6 +67,16 @@ class ComposerPersistenceStorage(
                 removeAll = {
                     stateFile.delete()
                     attachmentsDirectory.deleteRecursively()
+                },
+                quarantineState = {
+                    if (stateFile.exists()) {
+                        val quarantined = File(baseDirectory, "$STATE_FILE_NAME.corrupt-${System.currentTimeMillis()}")
+                        try {
+                            Files.move(stateFile.toPath(), quarantined.toPath(), StandardCopyOption.ATOMIC_MOVE)
+                        } catch (error: Exception) {
+                            AppLog.app.error { "Couldn’t set corrupt composer state aside: ${error::class.java.simpleName}" }
+                        }
+                    }
                 },
             )
         }

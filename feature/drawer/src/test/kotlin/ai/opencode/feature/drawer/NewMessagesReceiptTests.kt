@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.store.TestStore
@@ -59,7 +60,7 @@ class NewMessagesReceiptTests {
 
     /** One connection's events, as the client delivers them. */
     private suspend fun streamedEvents(server: OpenCodeServer, receipts: SelfViewReceipts): List<OpenCodeServerEvent> =
-        withDependenciesSuspending({ this[SelfViewReceipts] = receipts }) {
+        withDependenciesSuspending({ this[SelfViewReceipts] = receipts; this[Clock] = TestClock() }) {
             val events = mutableListOf<OpenCodeServerEvent>()
             try {
                 OpenCodeClient.liveValue.events(server).collect { events += it }

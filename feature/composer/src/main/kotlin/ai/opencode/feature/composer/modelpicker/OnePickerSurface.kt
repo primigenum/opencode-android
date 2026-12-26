@@ -428,7 +428,7 @@ class OnePickerCatalogCache {
             modelVariants = state.modelVariants,
             filter = state.modelFilter,
             recentLimit = OnePickerTunables.RECENTS,
-            showsAllModels = OnePickerTunables.SHOWS_ALL_MODELS,
+            showsAllModels = true,
             frozen = frozen,
         )
 
@@ -533,7 +533,7 @@ internal fun ModelPickerState.onePickerSnapshotSections(sections: List<ModelPick
                 shownLevel = shown,
                 levelLabel = ModelLevelScale.label(shown),
                 hasParsedSearchLevel = parsed.matched,
-                showsArc = OnePickerTunables.ROW_SHOWS_ARC,
+                showsArc = false,
                 rowHeight = OnePickerTunables.ROW_HEIGHT,
                 levelAlpha = OnePickerTunables.LEVEL_ALPHA,
             )

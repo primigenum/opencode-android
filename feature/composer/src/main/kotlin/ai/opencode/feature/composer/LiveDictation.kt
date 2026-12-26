@@ -155,7 +155,8 @@ class LiveDictation(
             prepareUnsupportedLocale = locale
         } catch (cancellation: CancellationException) {
             if (!currentCoroutineContext().isActive) throw cancellation
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+            AppLog.voice.notice { "dictation_prepare_failed error=${error::class.java.simpleName}" }
         }
     }
 
@@ -197,8 +198,12 @@ class LiveDictation(
         scope.launch {
             try {
                 task.await()
-            } catch (_: Throwable) {
+            } catch (cancellation: CancellationException) {
                 if (warm === task) warm = null
+                throw cancellation
+            } catch (error: Exception) {
+                if (warm === task) warm = null
+                AppLog.voice.notice { "dictation_warm_failed error=${error::class.java.simpleName}" }
             }
         }
     }

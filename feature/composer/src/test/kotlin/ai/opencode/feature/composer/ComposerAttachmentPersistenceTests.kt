@@ -152,7 +152,7 @@ class ComposerAttachmentPersistenceTests {
         assertEquals(photo.data.size, persistence.retainedAttachmentBytes())
 
         val prompt = pending("msg_1", listOf(photo))
-        persistence.clearDraft(serverID, sessionID, false)
+        persistence.clearDraft(serverID, sessionID)
         persistence.recordOutbox(serverID, sessionID, null, "/repo", "ses_new", null, prompt, false, null)
         persistence.flush()
         assertEquals(photo.data.size, persistence.retainedAttachmentBytes())

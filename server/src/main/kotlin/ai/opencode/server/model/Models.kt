@@ -396,44 +396,19 @@ sealed interface OpenCodeSessionPageRequest {
 }
 
 object SessionActivity {
-    fun root(sessionID: String, parents: Map<String, String>): String {
-        var id = sessionID
-        val seen = hashSetOf(id)
-        while (true) {
-            val parent = parents[id] ?: break
-            if (!seen.add(parent)) break
-            id = parent
-        }
-        return id
-    }
+    fun root(sessionID: String, parents: Map<String, String>): String =
+        walkAncestors(sessionID) { parents[it] }.ids.last()
 
     fun ancestors(active: Set<String>, parents: Map<String, String>): Set<String> {
         val busy = active.toMutableSet()
-        for (id in active) {
-            var current = id
-            val visited = hashSetOf(id)
-            while (true) {
-                val parent = parents[current] ?: break
-                if (!visited.add(parent)) break
-                busy += parent
-                current = parent
-            }
-        }
+        for (id in active) busy += walkAncestors(id) { parents[it] }.ids
         return busy
     }
 
     /** The parent links on the chains above [active]: all a cache needs. */
     fun ancestry(active: Set<String>, parents: Map<String, String>): Map<String, String> {
         val links = LinkedHashMap<String, String>()
-        for (id in active) {
-            var current = id
-            while (true) {
-                val parent = parents[current] ?: break
-                if (links.containsKey(current)) break
-                links[current] = parent
-                current = parent
-            }
-        }
+        for (id in active) links.putAll(walkAncestors(id) { parents[it] }.links)
         return links
     }
 

@@ -1,6 +1,7 @@
 package ai.opencode.feature.transcript.user
 
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.TranscriptTunables
@@ -59,11 +60,11 @@ object AgentMessageReveal {
     val duration: Double get() = TranscriptTunables.agentGlowDuration
 
     /**
-     * The clock arrivals are recorded on and the reveal samples: seconds on the monotonic clock
-     * Compose's frame times use (`System.nanoTime`), so a frame's `withFrameNanos` time compares
-     * directly with an arrival.
+     * The clock arrivals are recorded on and the reveal samples: monotonic virtual seconds
+     * ([AnimationTimeScale]), the timebase Compose frame times advance on, so a frame's
+     * `withFrameNanos` time compares directly with an arrival and slow motion stretches both.
      */
-    fun now(): Double = System.nanoTime() / 1e9
+    fun now(): Double = AnimationTimeScale.shared.now()
 
     /** 0 → 1 at [rise], then the two-half-life decay. */
     fun envelope(t: Double): Double {
@@ -74,7 +75,10 @@ object AgentMessageReveal {
         return (1 - slowShare) * 2.0.pow(-x / halfLife) + slowShare * 2.0.pow(-x / slowHalfLife)
     }
 
-    /** Android has no lab argument, so real time. */
+    /**
+     * Real speed: arrivals and samples share [AnimationTimeScale]'s virtual clock, so lab slow
+     * motion already stretches the reveal and the elapsed virtual span is the reveal's time.
+     */
     const val timeScale = 1.0
 
     /** Under Reduce Motion the light stays off: the bubble only fades in. */
@@ -101,9 +105,8 @@ object AgentMessageReveal {
 }
 
 /**
- * Port of `ShaderLibrary.agentMessageRevealGlow` (`AgentActivityShaders.metal`): an analytical
- * rounded-rect SDF inner glow, the uniform fill lift and inward exponential edge glow
- * (`exp(-depth / 7)`) in one pass. `radii`: (topLeading, bottomLeading, topTrailing,
+ * An analytical rounded-rect SDF inner glow, the uniform fill lift and inward exponential edge
+ * glow (`exp(-depth / 7)`) in one pass. `radii`: (topLeading, bottomLeading, topTrailing,
  * bottomTrailing) in pixels.
  */
 private const val AGENT_REVEAL_GLOW_AGSL = """
@@ -119,9 +122,9 @@ half4 main(float2 position) {
   if ((fillLift <= 1e-4 && innerGlow <= 1e-4) || size.x <= 0.0 || size.y <= 0.0) {
     return half4(0.0);
   }
-  // The Metal shader works in points; do the same so the 7 pt falloff matches.
-  float2 sizePt = size / density;
-  float2 halfSize = sizePt * 0.5;
+  // Work in dp (divide by density) so the 7 dp falloff matches.
+  float2 sizeDp = size / density;
+  float2 halfSize = sizeDp * 0.5;
   float2 p = position / density - halfSize;
   float r = p.x > 0.0 ? (p.y > 0.0 ? radii.w : radii.z) : (p.y > 0.0 ? radii.y : radii.x);
   r = min(r, min(halfSize.x, halfSize.y));
@@ -228,7 +231,7 @@ fun AgentMessageRevealClock(arrival: Double?, content: @Composable (AgentMessage
         val start = arrival ?: return@LaunchedEffect
         val ends = start + AgentMessageReveal.duration * scale
         while (true) {
-            val now = withFrameNanos { it / 1e9 }
+            val now = withFrameNanos { AnimationTimeScale.shared.now(it / 1e9) }
             frame = sample(now)
             if (now >= ends) break
         }

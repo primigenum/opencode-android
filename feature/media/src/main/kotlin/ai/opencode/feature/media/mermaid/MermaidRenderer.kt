@@ -252,7 +252,7 @@ class MermaidRenderer private constructor() {
         val job = evaluateJSON(
             webView,
             "(() => { try { return window.renderPeleSvg(${JSONObject.quote(preparedDiagram.svg)}, " +
-                "'${if (theme == MermaidTheme.Dark) "dark" else "light"}', '$background'); } " +
+                "'${theme.rawValue}', '$background'); } " +
                 "catch (e) { return { failed: true }; } })()",
         )
         tidy(webView)
@@ -267,7 +267,7 @@ class MermaidRenderer private constructor() {
      * page with it, which fails the call (interrupted) rather than leaving the queue waiting.
      */
     private suspend fun evaluateJSON(webView: WebView, script: String): JSONObject {
-        val value = withTimeoutOrNull(RENDER_TIMEOUT_MS) { evaluate(webView, script) }
+        val value = withTimeoutOrNull(RENDER_TIMEOUT_MS) { webView.evaluateSuspending(script) }
         if (value == null || this.webView !== webView) {
             if (value == null && this.webView === webView) {
                 webView.stopLoading()
@@ -295,10 +295,8 @@ class MermaidRenderer private constructor() {
         val pixelHeight = (height * density).roundToInt().coerceAtLeast(1)
         val zoom = width / diagram.width
         val background = background(theme)
-        val themeName = if (theme == MermaidTheme.Dark) "dark" else "light"
-        evaluate(
-            webView,
-            "window.showDiagram(${JSONObject.quote(diagram.svg)}, '$themeName', '${cssColor(background)}', $zoom); 0",
+        webView.evaluateSuspending(
+            "window.showDiagram(${JSONObject.quote(diagram.svg)}, '${theme.rawValue}', '${cssColor(background)}', $zoom); 0",
         )
         // The capture covers the diagram, so the view must too.
         resize(webView, pixelWidth, pixelHeight)
@@ -321,7 +319,7 @@ class MermaidRenderer private constructor() {
      */
     private suspend fun tidy(webView: WebView) {
         if (this.webView !== webView) return
-        evaluate(webView, "document.getElementById('diagram').innerHTML = ''; 0")
+        webView.evaluateSuspending("document.getElementById('diagram').innerHTML = ''; 0")
         val resting = (RESTING_SIZE * webView.resources.displayMetrics.density).roundToInt()
         resize(webView, resting, resting)
     }
@@ -466,12 +464,6 @@ class MermaidRenderer private constructor() {
         webView.destroy()
     }
 
-    private suspend fun evaluate(webView: WebView, script: String): String? = suspendCancellableCoroutine { continuation ->
-        webView.evaluateJavascript(script) { value ->
-            if (continuation.isActive) continuation.resume(value?.takeIf { it != "null" })
-        }
-    }
-
     companion object {
         val shared: MermaidRenderer by lazy { MermaidRenderer() }
 
@@ -516,7 +508,7 @@ function __renderPele(source) {
 }
 """
 
-        private const val PAGE = """<!doctype html>
+        private val PAGE = """<!doctype html>
 <html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -530,7 +522,7 @@ function __renderPele(source) {
     --pele-font-mono: "Roboto Mono", "Droid Sans Mono", monospace;
     --pele-radius: 6px;
   }
-  #diagram[data-theme="light"] {
+  #diagram[data-theme="${MermaidTheme.Light.rawValue}"] {
     --pele-bg: #f2f2f7;
     --pele-fg: #1c1c1e;
     --pele-muted: #636366;
@@ -542,7 +534,7 @@ function __renderPele(source) {
     --pele-critical: #ff3b30;
     --pele-error: #ff3b30;
   }
-  #diagram[data-theme="dark"] {
+  #diagram[data-theme="${MermaidTheme.Dark.rawValue}"] {
     --pele-bg: #1c1c1e;
     --pele-fg: #f2f2f7;
     --pele-muted: #98989d;
@@ -562,11 +554,11 @@ function __renderPele(source) {
          * Themes one of Pele's SVGs in the page at its natural size, at most 4000 px a side, and
          * returns that size; [showDiagram] puts it back, themed and scaled, to capture.
          */
-        private const val RENDER_SCRIPT = """
+        private val RENDER_SCRIPT = """
 (() => {
   const place = (svg, theme, background) => {
     const host = document.getElementById('diagram');
-    host.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+    host.dataset.theme = theme === '${MermaidTheme.Dark.rawValue}' ? '${MermaidTheme.Dark.rawValue}' : '${MermaidTheme.Light.rawValue}';
     host.style.setProperty('--pele-bg', background);
     host.style.zoom = '';
     document.documentElement.style.background = background;

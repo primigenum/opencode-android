@@ -24,6 +24,8 @@ import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeSkillMention
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import ai.opencode.server.testing.expectClientError
+import ai.opencode.server.testing.withFixture
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -55,19 +57,6 @@ class WireRequestTests {
 
     private fun json(text: String): JsonElement = Json.parseToJsonElement(text)
 
-    private suspend fun <T> withFixture(fixture: WireFixture, block: suspend (WireFixture) -> T): T =
-        try { block(fixture) } finally { fixture.close() }
-
-    private suspend fun expectClientError(block: suspend () -> Unit): OpenCodeClientError {
-        try {
-            block()
-        } catch (error: OpenCodeClientError) {
-            return error
-        }
-        fail("Expected an OpenCodeClientError")
-        throw AssertionError()
-    }
-
     @Test
     fun aSendToAFolderThatIsGoneSaysSo() = runTest {
         val body = """{"_tag":"LocationNotFoundError","location":{"directory":"/work/linked"},"message":"Location not found: /work/linked"}"""
@@ -76,8 +65,12 @@ class WireRequestTests {
                 OpenCodeClient.liveValue.sendPrompt(fixture.server, "ses_1", "hello", emptyList(), emptyList(), "msg_1", OpenCodeDelivery.Steer)
             }
             assertTrue(error.isLocationMissing)
+            assertTrue(error.locationMissing)
+            assertEquals(OpenCodeClientError.Kind.Http, error.kind)
             assertEquals(404, error.statusCode)
-            assertEquals(OpenCodeClientError.FOLDER_GONE_MESSAGE, error.message)
+            assertNull(error.waitFailure)
+            assertFalse(error.isRetryableWaitError)
+            assertEquals("HTTP 404", error.logSummary)
         }
         // A bare 404 (a missing route or message) isn't a missing folder.
         assertFalse(OpenCodeClientError.isLocationMissing(status = 404, body = ByteArray(0)))
@@ -99,7 +92,11 @@ class WireRequestTests {
             val error = expectClientError {
                 OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "ship it", OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
             }
-            assertEquals("The server returned HTTP 500.", error.message)
+            assertEquals(OpenCodeClientError.Kind.Http, error.kind)
+            assertEquals(500, error.statusCode)
+            assertNull(error.waitFailure)
+            assertTrue(error.isRetryableWaitError)
+            assertEquals("HTTP 500", error.logSummary)
         }
         val refused = """{"_tag":"InvalidRequestError","message":"Missing required form field: region","kind":"integration_authorization"}"""
         withFixture(WireFixture { Reply.Json(400, refused) }) { fixture ->
@@ -768,7 +765,7 @@ class WireRequestTests {
             "http://nas.home.arpa:9", "http://build.internal:9",
             // NSAllowsLocalNetworking itself: RFC 1918, loopback, unqualified and .local names.
             "http://10.0.2.2:4096", "http://192.168.1.20:4096", "http://172.31.7.134:4096", "http://127.0.0.1:4096",
-            "http://my-mac:4096", "http://my-mac.local:4096",
+            "http://my-mac:4096", "http://my-mac.local:4096", "http://my-mac.local.:4096",
         )
         val blocked = listOf(
             "http://100.63.255.254:9", "http://100.128.0.1:9", "http://8.8.8.8:9",
@@ -791,6 +788,8 @@ class WireRequestTests {
         }
         for (address in allowed) assertTrue("should allow $address", !refused(address))
         for (address in blocked) assertTrue("should block $address", refused(address))
+        assertTrue("FQDN local names are local", TransportSecurity.allowsInsecureHTTP("my-mac.local."))
+        assertFalse("public suffix isn't local", TransportSecurity.allowsInsecureHTTP("opencode-ats-probe.example.com"))
         assertTrue("HTTPS is never refused", !refused("https://8.8.8.8:9"))
     }
 

@@ -5,9 +5,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/* Android's [SharedComposerDraft.appending] returns the joined value. */
-
-/** The one that joins drafts. */
 class ShareCompositionTests {
     private fun draft(text: String, send: SharedComposerDraft.Send? = null) = SharedComposerDraft(text = text, send = send)
 

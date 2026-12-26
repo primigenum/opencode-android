@@ -2,7 +2,6 @@ package ai.opencode.app
 
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.core.diagnostics.DiagnosticsErrorCategory
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.core.tuning.DeveloperMode
@@ -12,6 +11,7 @@ import ai.opencode.feature.composer.ComposerFileAttachment
 import ai.opencode.feature.voice.ShutterSystemSound
 import ai.opencode.feature.voice.VoiceAdmissionRecorder
 import ai.opencode.feature.voice.VoiceCallDiagnostics
+import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.feature.voice.VoiceCallLogUploadClient
 import ai.opencode.feature.voice.VoiceDiagnostics
 import ai.opencode.feature.voice.VoiceLogUploader
@@ -67,19 +67,22 @@ internal object AppDependencies {
                     serverKey,
                 )
             }
+            // Uploading a call's log, shared by the direct and detached paths.
+            suspend fun uploadVoiceLog(log: VoiceCallLog): Boolean =
+                DeveloperModeUploads.uploadVoiceLog(log.id, log.boundedJSON())
             this[VoiceLogUploader] = VoiceLogUploader(
                 isEnabled = { DeveloperMode.isEnabled },
-                upload = { log -> DeveloperModeUploads.uploadVoiceLog(log.id, log.boundedJSON()) },
+                upload = { log -> uploadVoiceLog(log) },
                 url = { id -> "${DeveloperModeUploads.webURL()}/${id.toString().uppercase(Locale.ROOT)}" },
             )
             // A finished call's log, uploaded when Developer Mode is on (the recorder gates it).
             this[VoiceCallLogUploadClient] = VoiceCallLogUploadClient { log ->
-                DeveloperModeUploads.uploadVoiceLog(log.id, log.boundedJSON())
+                uploadVoiceLog(log)
             }
             // Every saved call log goes up, detached.
             this[SavedVoiceLogUploads] = SavedVoiceLogUploads {
                 uploadScope.launch {
-                    for (log in dependency(VoiceCallLogClient).list()) DeveloperModeUploads.uploadVoiceLog(log.id, log.boundedJSON())
+                    for (log in dependency(VoiceCallLogClient).list()) uploadVoiceLog(log)
                 }
             }
             this[VoiceDiagnostics] = VoiceDiagnostics(
@@ -97,7 +100,7 @@ internal object AppDependencies {
                         underlyingDomain = event.underlyingDomain,
                         underlyingCode = event.underlyingCode,
                         closeReason = event.closeReason,
-                        errorCategory = event.errorCategory?.let(::errorCategory),
+                        errorCategory = event.errorCategory,
                     )
                 },
             )
@@ -115,16 +118,5 @@ internal object AppDependencies {
                 override fun onActivityDestroyed(activity: Activity) = Unit
             },
         )
-    }
-
-    /** Voice's category description (`unauthorized`, `server(500)`, …) as the recorder's. */
-    private fun errorCategory(description: String): DiagnosticsErrorCategory = when (description) {
-        "unauthorized" -> DiagnosticsErrorCategory.Unauthorized
-        "notFound" -> DiagnosticsErrorCategory.NotFound
-        "timeout" -> DiagnosticsErrorCategory.Timeout
-        "offline" -> DiagnosticsErrorCategory.Offline
-        "cancelled" -> DiagnosticsErrorCategory.Cancelled
-        else -> description.removePrefix("server(").removeSuffix(")").toIntOrNull()?.let { DiagnosticsErrorCategory.Server(it) }
-            ?: DiagnosticsErrorCategory.Transport
     }
 }

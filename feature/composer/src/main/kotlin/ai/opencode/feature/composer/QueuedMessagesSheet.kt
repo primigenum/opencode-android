@@ -1,8 +1,6 @@
 package ai.opencode.feature.composer
 
 import ai.opencode.core.R as CoreR
-import ai.opencode.core.ui.OpenCodeShape
-import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionPhase
@@ -50,7 +48,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -109,12 +106,10 @@ fun QueuedMessagesSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val reduceMotion = rememberReduceMotion()
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
-    ModalBottomSheet(
+    OpenCodeBottomSheet(
         onDismissRequest = onClose,
         sheetState = sheetState,
         containerColor = OpenCodeTheme.colors.groupedCanvas,
-        dragHandle = { OpenCodeSheetHandle() },
-        shape = OpenCodeShape.sheetTop,
     ) {
         Column(
             Modifier

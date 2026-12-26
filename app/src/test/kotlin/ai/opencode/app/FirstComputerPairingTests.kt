@@ -145,12 +145,6 @@ class FirstComputerPairingTests {
         }
     }
 
-    private suspend fun receivePairedComputerOpened(store: TestStore<AppFeature.State, AppFeature.Action>) {
-        store.receive(AppFeature.Action.Home(HomeFeature.Action.PairedComputerOpened)) {
-            it.copy(home = it.home?.copy(drawerOpenRequest = it.home?.detailGeneration))
-        }
-    }
-
     private var history: InstallHistory
         get() = shared.run { shared(SharedKeys.installHistory).value }
         set(value) = shared.run { shared(SharedKeys.installHistory).set(value) }
@@ -224,8 +218,6 @@ class FirstComputerPairingTests {
         assertEquals(listOf(Haptic.tap, Haptic.success), haptics.value)
         effects.skipInFlightEffects()
     }
-
-    // MARK: What’s New
 
     private suspend fun TestScope.launch(state: AppFeature.State = shared.appState()) {
         val store = shared.appStore(state, detachedScope(coroutineContext))

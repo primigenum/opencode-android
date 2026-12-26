@@ -18,19 +18,29 @@ import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 
 class VoiceCallLogLiveTests {
     @get:Rule val isolation = TestIsolationRule()
     @get:Rule val temporary = TemporaryFolder()
 
     private class Uploads {
+        private val lock = ReentrantLock()
+        private val changed = lock.newCondition()
         private val ids = mutableListOf<UUID>()
-        val all: List<UUID> get() = synchronized(ids) { ids.toList() }
-        fun add(log: VoiceCallLog) = synchronized(ids) { ids += log.id }
-        fun waitFor(count: Int) {
-            repeat(200) {
-                if (all.size >= count) return
-                Thread.sleep(10)
+        val all: List<UUID> get() = lock.withLock { ids.toList() }
+        fun add(log: VoiceCallLog) = lock.withLock {
+            ids += log.id
+            changed.signalAll()
+        }
+        fun waitFor(count: Int, timeoutMillis: Long = 5_000) {
+            lock.withLock {
+                var remaining = timeoutMillis * 1_000_000
+                while (ids.size < count) {
+                    if (remaining <= 0) throw AssertionError("Only ${ids.size} of $count uploads after $timeoutMillis ms")
+                    remaining = changed.awaitNanos(remaining)
+                }
             }
         }
     }
@@ -159,10 +169,8 @@ class VoiceCallLogLiveTests {
         assertEquals(1, next.list().size)
     }
 
-    // Review findings
-
-    /** Finding 1: recovery never touches a call begun in this process, running or just hung
-     * up (its file can outlive `open` for a moment). */
+    /** Recovery never touches a call begun in this process, running or just hung up (its file
+     * can outlive `open` for a moment). */
     @Test fun recoveryLeavesThisLaunchsCallsAlone() = runBlocking {
         val directory = temporaryDirectory()
         val uploads = Uploads()
@@ -191,8 +199,8 @@ class VoiceCallLogLiveTests {
         recorder.finish(running)
     }
 
-    /** Finding 2: a save that fails (locked storage) keeps the in-progress file for the next
-     * launch, as does a read refused for data protection. */
+    /** A save that fails (locked storage) keeps the in-progress file for the next launch, as
+     * does a read refused for data protection. */
     @Test fun failedSaveOrProtectedReadKeepsTheInProgressFile() = runBlocking {
         val directory = temporaryDirectory()
         val id = leaveInterruptedCall(directory)
@@ -213,9 +221,23 @@ class VoiceCallLogLiveTests {
         assertEquals(listOf(id), uploads.all)
     }
 
-    @Test fun liveCopiesAreWrittenAtMostEveryTenSeconds() {
-        // A long call's log re-encodes whole on every write; background and hang-up still write at once.
+    @Test fun liveCopiesAreWrittenAtMostEveryTenSeconds() = runBlocking {
+        // A long call's log re-encodes whole on every write. The default window is
+        // ten seconds; a change inside it waits for its trailing write or a flush.
         assertEquals(10.0, VoiceCallLogRecorder.liveWriteInterval, 0.0)
+        val directory = temporaryDirectory()
+        val recorder = makeRecorder(directory, interval = VoiceCallLogRecorder.liveWriteInterval)
+        val id = UUID.randomUUID()
+        recorder.begin(id, title = "Voice lab", engine = "gptLive")
+        recorder.waitForLiveWrites()
+        val file = liveFiles(directory).first()
+        val first = file.readText()
+        recorder.note(id, VoiceCallLog.Note.Kind.marker, "inside the window")
+        recorder.waitForLiveWrites()
+        assertEquals("A change inside the window doesn't rewrite the file", first, file.readText())
+        recorder.persistOpenCalls()
+        assertTrue(file.readText().contains("inside the window"))
+        recorder.finish(id)
     }
 
     @Test fun protectedDataErrorsAreRecognised() {
@@ -224,8 +246,8 @@ class VoiceCallLogLiveTests {
         assertFalse(VoiceCallLogRecorder.isProtectedData(IOException("unexpected end of stream")))
     }
 
-    /** Finding 3: launch reads nothing when there's nothing to recover, and a leftover whose
-     * log was already saved is deleted unread. */
+    /** Launch reads nothing when there's nothing to recover, and a leftover whose log was
+     * already saved is deleted unread. */
     @Test fun launchReadsNothingItDoesNotNeed() = runBlocking {
         val directory = temporaryDirectory()
         val reads = AtomicInteger(0)
@@ -244,7 +266,7 @@ class VoiceCallLogLiveTests {
         assertTrue(uploads.all.isEmpty())
     }
 
-    /** Finding 4: a new call saves one that was torn down without hanging up. */
+    /** A new call saves one that was torn down without hanging up. */
     @Test fun beginSavesAStrandedCall() {
         val directory = temporaryDirectory()
         val uploads = Uploads()

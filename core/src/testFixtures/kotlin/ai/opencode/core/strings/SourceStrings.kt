@@ -137,3 +137,10 @@ internal object SourceStrings {
         }
     }
 }
+
+/** Service-loader entry exposing [SourceStrings] to [StringsClient.testValue]. */
+class SourceStringsProvider : StringsTestProvider {
+    override fun string(id: Int, args: Array<out Any>): String = SourceStrings.string(id, args)
+
+    override fun plural(id: Int, count: Int, args: Array<out Any>): String = SourceStrings.plural(id, count, args)
+}

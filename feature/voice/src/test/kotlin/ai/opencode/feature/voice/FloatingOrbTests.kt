@@ -203,8 +203,8 @@ class FloatingOrbTests {
         assertNull(center.restingOrb(862f))
     }
 
-    // MARK: FloatingOrbSurfaceTests: the surface's motion reads the screen as it is each frame,
-    // and lets go of the surface when the call is over.
+    // The surface's motion reads the screen as it is each frame, and lets go of the surface
+    // when the call is over.
 
     private val orb = Size(64f, 64f)
     private val portrait = Size(440f, 956f) to FloatingCallEdgeInsets(top = 62f, leading = 0f, bottom = 34f, trailing = 0f)
@@ -296,6 +296,10 @@ class FloatingOrbTests {
         return WeakReference(owner)
     }
 
+    /**
+     * Known-fragile: collection depends on the JVM actually clearing the weak reference within
+     * the retry loop, so a GC that never collects can fail it despite the code being correct.
+     */
     @Test fun stoppingTheLiftLetsGoOfItsRest() {
         val motion = FloatingCallConnectMotion()
         val released = startHolding(motion)

@@ -627,9 +627,11 @@ class SessionFeatureTestsModelPicks {
         store.receive(Action.ModelsResponse::class) { it.copy(models = listOf(tiny, added)) }
         store.state.assertRemembersModelNames(listOf(tiny, added))
 
-        // A momentarily empty answer keeps what is listed.
+        // A momentarily empty answer keeps what is listed and the names it remembered.
         store.send(Action.ModelButtonTapped)
         store.receive(Action.ModelsResponse::class)
+        assertEquals(listOf(tiny, added), store.state.models)
+        store.state.assertRemembersModelNames(listOf(tiny, added))
     }
 
     /**

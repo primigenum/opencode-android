@@ -400,42 +400,57 @@ object ProjectSVGRasterizer {
     }
 
     /** SVG number lists (`10,20 -5.5.5 1e3`). Drops non-finite values and any beyond ±65,536. */
-    internal fun parseNumbers(text: String): List<Float> {
-        val results = mutableListOf<Float>()
-        val current = StringBuilder()
-        var hasDot = false
-        fun appendFinite(raw: String) {
-            val v = raw.toDoubleOrNull() ?: return
-            if (v.isFinite() && abs(v) <= LIMIT) results += v.toFloat()
-        }
-        for (ch in text) {
-            when {
-                ch.isDigit() -> current.append(ch)
-                ch == '.' -> if (hasDot) {
-                    appendFinite(current.toString())
-                    current.clear().append("0.")
-                } else {
-                    hasDot = true
-                    current.append(ch)
-                }
-                ch == '-' || ch == '+' -> if (current.isNotEmpty() && current.last() != 'e' && current.last() != 'E') {
-                    appendFinite(current.toString())
-                    current.clear().append(ch)
-                    hasDot = false
-                } else {
-                    current.append(ch)
-                }
-                ch == 'e' || ch == 'E' -> current.append(ch)
-                else -> if (current.isNotEmpty()) {
-                    appendFinite(current.toString())
-                    current.clear()
-                    hasDot = false
-                }
+    internal fun parseNumbers(text: String): List<Float> =
+        scanSvgTokens(text).mapNotNull { (it as? SvgNumberToken.Number)?.value }
+}
+
+/** One numeric token or a delimiter character from [scanSvgTokens]. */
+private sealed interface SvgNumberToken {
+    data class Number(val value: Float) : SvgNumberToken
+    data class Delimiter(val char: Char) : SvgNumberToken
+}
+
+/**
+ * The shared SVG number scanner: runs of digits form numbers, `e`/`E` stays in the number buffer,
+ * a sign flushes an open number unless it follows the exponent marker, a second dot starts `0.`,
+ * and any other character flushes and becomes a delimiter. Numbers that don't parse, aren't
+ * finite or exceed ±65,536 are dropped.
+ */
+private fun scanSvgTokens(text: String): List<SvgNumberToken> {
+    val tokens = mutableListOf<SvgNumberToken>()
+    val current = StringBuilder()
+    var hasDot = false
+    fun flush() {
+        if (current.isEmpty()) return
+        val value = current.toString().toDoubleOrNull()
+        if (value != null && value.isFinite() && abs(value) <= 65_536.0) tokens += SvgNumberToken.Number(value.toFloat())
+        current.clear()
+        hasDot = false
+    }
+    for (ch in text) {
+        when {
+            ch.isDigit() -> current.append(ch)
+            ch == '.' -> if (hasDot) {
+                flush()
+                current.append("0.")
+                hasDot = true
+            } else {
+                hasDot = true
+                current.append(ch)
+            }
+            ch == '-' || ch == '+' -> {
+                if (current.isNotEmpty() && current.last() != 'e' && current.last() != 'E') flush()
+                current.append(ch)
+            }
+            ch == 'e' || ch == 'E' -> current.append(ch)
+            else -> {
+                flush()
+                tokens += SvgNumberToken.Delimiter(ch)
             }
         }
-        if (current.isNotEmpty()) appendFinite(current.toString())
-        return results
     }
+    flush()
+    return tokens
 }
 
 /** Parses SVG `<path d="…">` commands into a [Path]. Arcs draw as lines. */
@@ -581,43 +596,11 @@ internal object SVGPathParser {
         return result()
     }
 
-    private fun tokenize(d: String): List<Token> {
-        val tokens = mutableListOf<Token>()
-        val numBuffer = StringBuilder()
-        var hasDot = false
-
-        fun flushNumber() {
-            if (numBuffer.isEmpty()) return
-            val value = numBuffer.toString().toDoubleOrNull()
-            if (value != null && value.isFinite() && abs(value) <= 65_536.0) tokens += Token.Number(value.toFloat())
-            numBuffer.clear()
-            hasDot = false
+    private fun tokenize(d: String): List<Token> = scanSvgTokens(d).mapNotNull { token ->
+        when (token) {
+            is SvgNumberToken.Number -> Token.Number(token.value)
+            is SvgNumberToken.Delimiter ->
+                if (token.char.isLetter() && token.char != 'e' && token.char != 'E') Token.Command(token.char) else null
         }
-
-        for (ch in d) {
-            when {
-                ch.isLetter() && ch != 'e' && ch != 'E' -> {
-                    flushNumber()
-                    tokens += Token.Command(ch)
-                }
-                ch.isDigit() -> numBuffer.append(ch)
-                ch == '.' -> if (hasDot) {
-                    flushNumber()
-                    numBuffer.append("0.")
-                    hasDot = true
-                } else {
-                    hasDot = true
-                    numBuffer.append(ch)
-                }
-                ch == '-' || ch == '+' -> {
-                    if (numBuffer.isNotEmpty() && numBuffer.last() != 'e' && numBuffer.last() != 'E') flushNumber()
-                    numBuffer.append(ch)
-                }
-                ch == 'e' || ch == 'E' -> numBuffer.append(ch)
-                else -> flushNumber()
-            }
-        }
-        flushNumber()
-        return tokens
     }
 }

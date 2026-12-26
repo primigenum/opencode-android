@@ -3,6 +3,7 @@ package ai.opencode.feature.voice
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.store.Effect
@@ -387,7 +388,8 @@ internal fun runReplyWatch(effects: List<ReplyWatch.Effect>, state: State): Effe
                         voiceWork.activeSessionIDs(server)
                     } catch (error: CancellationException) {
                         throw error
-                    } catch (_: Exception) {
+                    } catch (error: Exception) {
+                        AppLog.voice.notice { "Active-session refresh failed (${error.javaClass.simpleName})" }
                         return@run
                     }
                     if (isCancelled()) return@run
@@ -409,7 +411,8 @@ internal fun runReplyWatch(effects: List<ReplyWatch.Effect>, state: State): Effe
                     voiceWork.backgroundWork(server, effect.sessionID, effect.promptID, effect.reply)
                 } catch (error: CancellationException) {
                     throw error
-                } catch (_: Exception) {
+                } catch (error: Exception) {
+                    AppLog.voice.notice { "Background-work lookup failed (${error.javaClass.simpleName})" }
                     return@run
                 }
                 if (found.isEmpty() || isCancelled()) return@run
@@ -430,9 +433,9 @@ private fun watchPrompt(
 ): Effect<Action> {
     val voiceWork = dependency(VoiceWorkClient)
     val clock = dependency(Clock)
-    return ownsRetries { send ->
+    return runOwningRetries { send ->
         if (delaySeconds != null && delaySeconds > 0) clock.sleep(delaySeconds.seconds)
-        if (isCancelled()) return@ownsRetries
+        if (isCancelled()) return@runOwningRetries
         try {
             val work = prompt.background
             if (work != null && usesSessionDelegator) {
@@ -441,23 +444,23 @@ private fun watchPrompt(
                 // announce the child's raw text or repeat a reply a delegation turn covers.
                 if (!settledOnly) voiceWork.awaitIdle(server, work.sessionID)
                 val relayed = voiceWork.relayedBackgroundReply(server, work.parentSessionID, work.sessionID)
-                if (isCancelled()) return@ownsRetries
+                if (isCancelled()) return@runOwningRetries
                 val cleaned = relayed?.let(VoiceSessionDelegator::spokenReply)?.trim() ?: ""
                 if (cleaned.isNotEmpty()) {
                     send(VoiceFeature.Action.ReplyWatch(ReplyWatch.Event.WaitSucceeded(promptID = prompt.promptID, reply = cleaned)))
                 } else {
                     send(VoiceFeature.Action.ReplyWatch(ReplyWatch.Event.Superseded(promptID = prompt.promptID)))
                 }
-                return@ownsRetries
+                return@runOwningRetries
             }
             if (prompt.background != null || prompt.readsLatestSessionReply) {
                 // Background work or an `ios_voice_watch_session` watch has no prompt
                 // ID sent from the phone: its result is the session's final reply.
                 if (!settledOnly) voiceWork.awaitIdle(server, prompt.sessionID)
                 val reply = voiceWork.backgroundReply(server, prompt.sessionID)
-                if (isCancelled()) return@ownsRetries
+                if (isCancelled()) return@runOwningRetries
                 send(VoiceFeature.Action.ReplyWatch(ReplyWatch.Event.WaitSucceeded(promptID = prompt.promptID, reply = reply)))
-                return@ownsRetries
+                return@runOwningRetries
             }
             var reply = if (settledOnly) {
                 voiceWork.fetchReply(server, prompt.sessionID, prompt.promptID)
@@ -469,19 +472,19 @@ private fun watchPrompt(
                 // reply is the run's.
                 reply = voiceWork.fetchRunReply(server, prompt.sessionID, prompt.promptID)
             }
-            if (isCancelled()) return@ownsRetries
+            if (isCancelled()) return@runOwningRetries
             send(VoiceFeature.Action.ReplyWatch(ReplyWatch.Event.WaitSucceeded(promptID = prompt.promptID, reply = reply)))
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            if (isCancelled()) return@ownsRetries
+            if (isCancelled()) return@runOwningRetries
             val waitError = ReplyWatch.WaitError(error.asClientError())
             val stillActive: Boolean? = if (waitError is ReplyWatch.WaitError.Retryable && !settledOnly) {
                 voiceWork.checkSessionActive(server, prompt.sessionID)
             } else {
                 null
             }
-            if (isCancelled()) return@ownsRetries
+            if (isCancelled()) return@runOwningRetries
             send(VoiceFeature.Action.ReplyWatch(ReplyWatch.Event.WaitFailed(promptID = prompt.promptID, error = waitError, sessionStillActive = stillActive)))
         }
     }.cancellable(VoiceFeature.CancelID.ReplyWatch(prompt.promptID), cancelInFlight = true)
@@ -522,15 +525,6 @@ private fun recordReplyWatchLog(entry: ReplyWatch.LogEntry, state: State) {
 }
 
 /**
- * A reply wait's loop is its only retry layer (`ReplyWatch`, the work
- * call's loop): the reads and waits inside go once each, so a failing
- * connection costs one attempt per pass, not a request policy's window
- * at every layer. A long poll that times out while the run goes on still
- * re-arms inside `waitForIdle`.
- */
-internal fun ownsRetries(operation: suspend (Send<Action>) -> Unit): Effect<Action> = runOwningRetries(operation)
-
-/**
  * Keep every voice engine's accepted sends visible both now and on entry. Voice hands a
  * [VoiceAdmittedPrompt] to [VoiceAdmissionRecorder], which the app installs over the composer's
  * outbox.
@@ -564,40 +558,40 @@ private fun needsHeader(state: State): Pair<State, Boolean> {
 internal fun waitForWorkReply(callID: String, server: OpenCodeServer, sessionID: String, promptID: String): Effect<Action> {
     val voiceWork = dependency(VoiceWorkClient)
     val clock = dependency(Clock)
-    return ownsRetries { send ->
+    return runOwningRetries { send ->
         var attempts = 0
         var activeRetries = 0
         while (true) {
             val error = try {
                 val reply = voiceWork.awaitReply(server, sessionID, promptID)
                 send(VoiceFeature.Action.WorkReplied(callID = callID, reply = reply))
-                return@ownsRetries
+                return@runOwningRetries
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
                 error.asClientError()
             }
-            if (isCancelled()) return@ownsRetries
+            if (isCancelled()) return@runOwningRetries
             if (!error.isRetryableWaitError) {
                 send(VoiceFeature.Action.WorkFailed(callID = callID, message = error.message))
-                return@ownsRetries
+                return@runOwningRetries
             }
             val delay: Long
             if (voiceWork.checkSessionActive(server, sessionID) == true) {
-                if (isCancelled()) return@ownsRetries
+                if (isCancelled()) return@runOwningRetries
                 activeRetries += 1
                 if (activeRetries >= VoiceFeature.maxActiveWaitRetries) {
                     send(VoiceFeature.Action.WorkFailed(callID = callID, message = error.message))
-                    return@ownsRetries
+                    return@runOwningRetries
                 }
                 attempts = 0
                 delay = RetryPolicy.sessionWait.ceiling(activeRetries).inWholeSeconds
             } else {
-                if (isCancelled()) return@ownsRetries
+                if (isCancelled()) return@runOwningRetries
                 attempts += 1
                 if (attempts >= VoiceFeature.maxWaitAttempts) {
                     send(VoiceFeature.Action.WorkFailed(callID = callID, message = error.message))
-                    return@ownsRetries
+                    return@runOwningRetries
                 }
                 delay = RetryPolicy.request.ceiling(attempts).inWholeSeconds
             }

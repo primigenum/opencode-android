@@ -232,9 +232,9 @@ class WhatsNewTests {
         val store = settingsStore(whatsNewSettings(listOf(feature("a"), smaller("fix"))), shared)
         for (page in pages) {
             val connections = if (page == WhatsNewEntry.SettingsDestination.Connections) ConnectionsFeature.State(server) else null
-            for ((entryID, entryPage) in entryPages) {
+            for (entryPage in entryPages.values) {
                 store.send(SettingsFeature.Action.PagePushed(entryPage)) { it.copy(path = listOf(entryPage)) }
-                store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(WhatsNewEntry.Destination.Open(page), entryID))) {
+                store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(WhatsNewEntry.Destination.Open(page)))) {
                     it.copy(path = listOf(entryPage, page.settingsPage()), connections = connections)
                 }
                 store.send(SettingsFeature.Action.BackTapped) { it.copy(path = listOf(entryPage), connections = null) }
@@ -379,7 +379,7 @@ class WhatsNewTryItTests {
     fun aNewSessionWhileOfflineKeepsThePage() = runTest {
         val store = store(whatsNewSettings().copy(connectionStatus = ConnectionStatus.disconnected))
         for (destination in listOf(WhatsNewEntry.Destination.NewSession, WhatsNewEntry.Destination.Prompt("Draw a flowchart"))) {
-            store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(destination, "a")))
+            store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(destination)))
             assertTrue(store.state.whatsNew.isPresented)
             assertTrue("What’s New stays up", store.state.path.isEmpty())
         }
@@ -392,7 +392,7 @@ class WhatsNewTryItTests {
         shared.set(SharedKeys.voiceModeEnabled, false)
         shared.set(SharedKeys.openAIAPIKey, null)
         val store = store(whatsNewSettings(), shared)
-        store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(WhatsNewEntry.Destination.Call, "call-voice"))) {
+        store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(WhatsNewEntry.Destination.Call))) {
             it.copy(path = listOf(SettingsPage.Voice))
         }
         assertTrue("The page stays What’s New, never a latched Settings", store.state.whatsNew.isPresented)

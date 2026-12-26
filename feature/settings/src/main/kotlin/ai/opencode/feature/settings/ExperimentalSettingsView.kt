@@ -54,7 +54,7 @@ fun ExperimentalSettingsView(store: SettingsStore, focus: ExperimentalFeature?) 
     var highlighted by remember { mutableStateOf<ExperimentalFeature?>(null) }
 
     // Scroll to the focused row (All Experiments, then each group's section, are one list item
-    // each, in order), centred, and tint it.
+    // each, in order), centred, and highlight it.
     LaunchedEffect(focus) {
         val target = focus ?: return@LaunchedEffect
         val group = target.group ?: return@LaunchedEffect
@@ -102,7 +102,6 @@ fun ExperimentalSettingsView(store: SettingsStore, focus: ExperimentalFeature?) 
                 checked = all,
                 onCheckedChange = { send(HomeSettingsFeature.Action.AllExperimentsChanged(it)) },
                 symbol = "flask.fill",
-                tint = SettingsTint.Gray,
             )
         }
         settingsSection(key = ExperimentalGroup.composer, header = header(ExperimentalGroup.composer)) {
@@ -124,7 +123,7 @@ fun ExperimentalSettingsView(store: SettingsStore, focus: ExperimentalFeature?) 
     }
 }
 
-/** One experiment's switch: its tinted symbol and title. */
+/** One experiment's switch: its symbol and title. */
 @Composable
 fun ExperimentalFeatureToggle(
     feature: ExperimentalFeature,
@@ -143,7 +142,6 @@ fun ExperimentalFeatureToggle(
         checked = enabled,
         onCheckedChange = onChange,
         symbol = feature.symbol,
-        tint = feature.group?.tint ?: SettingsTint.Indigo,
         modifier = Modifier.background(highlight),
     )
 }
@@ -166,16 +164,8 @@ fun ExperimentalSettingsRow(modifier: Modifier = Modifier, onClick: () -> Unit) 
         if (enabled[index]) on += 1
     }
     val badge = if (all) stringResource(R.string.settings_experimental_all_on) else if (on == 0) null else pluralStringResource(R.plurals.settings_experimental_on_count, on, on)
-    SettingsRow(stringResource(R.string.settings_experimental_title), "flask.fill", SettingsTint.Gray, modifier = modifier, badge = badge, onClick = onClick)
+    SettingsRow(stringResource(R.string.settings_experimental_title), "flask.fill", modifier = modifier, badge = badge, onClick = onClick)
 }
-
-val ExperimentalGroup.tint: SettingsTint
-    get() = when (this) {
-        ExperimentalGroup.composer -> SettingsTint.Blue
-        ExperimentalGroup.calls -> SettingsTint.Green
-        ExperimentalGroup.transcript -> SettingsTint.Orange
-        ExperimentalGroup.drawer -> SettingsTint.Purple
-    }
 
 /**
  * Settings › Developer: `:devtools`' Developer screen (Developer Mode, Record Diagnostics, Demo
@@ -199,7 +189,7 @@ fun DeveloperSettingsView(store: SettingsStore) {
 fun PlaygroundsSettingsView(store: SettingsStore) {
     SettingsPageScaffold(title = "Playgrounds", store = store) {
         settingsSection(key = "playgrounds", footer = footerText("Try visual changes with built-in examples and no server.")) {
-            SettingsRow("Motion", "sparkles", SettingsTint.Indigo, showsChevron = false) {
+            SettingsRow("Motion", "sparkles") {
                 store.send(SettingsFeature.Action.PagePushed(SettingsPage.MotionPlayground))
             }
         }

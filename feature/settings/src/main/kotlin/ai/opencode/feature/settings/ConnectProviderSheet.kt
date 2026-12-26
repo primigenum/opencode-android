@@ -3,6 +3,7 @@ package ai.opencode.feature.settings
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.diagnostics.HidesFromScreenshots
 import ai.opencode.core.ui.OpenCodeButtonRole
+import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodePrimaryButton
 import ai.opencode.core.ui.OpenCodeRadius
@@ -61,7 +62,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -181,7 +181,7 @@ private fun CodeBox(text: String, caption: String?, send: (Action) -> Unit, copi
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SelectionContainer(Modifier.weight(1f).padding(vertical = 12.dp)) {
-                Text(text, style = OpenCodeTextStyles.footnote.copy(fontFamily = FontFamily.Monospace), color = OpenCodeTheme.colors.text)
+                Text(text, style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace), color = OpenCodeTheme.colors.text)
             }
             if (copies) {
                 IconButton(onClick = { send(Action.CopyTapped(text)) }) {

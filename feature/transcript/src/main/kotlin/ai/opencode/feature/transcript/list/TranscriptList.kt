@@ -50,10 +50,10 @@ import ai.opencode.feature.transcript.user.TranscriptAgentMessageReveal
 import ai.opencode.feature.transcript.user.TranscriptMessageRow
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.feature.transcript.user.UserMessageRun
-import ai.opencode.feature.transcript.user.findActivity
+import ai.opencode.core.ui.findActivity
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import ai.opencode.feature.transcript.user.userRunJoin
 import android.os.SystemClock
-import android.view.accessibility.AccessibilityManager
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import androidx.compose.animation.AnimatedVisibility
@@ -161,9 +161,9 @@ private class TranscriptListPosition(val state: LazyListState, anchor: Pair<Stri
 }
 
 /**
- * Android: while a reply's text is selected, Back ends the selection before the
- * screen's own Back, as it dismisses any platform text selection and as the user bubble's
- * selection does (iOS has no Back; a tap elsewhere ends it there). Its own scope, so the
+ * While a reply's text is selected, Back ends the selection before the screen's own Back, as it
+ * dismisses any platform text selection and as the user bubble's selection does. Its own scope,
+ * so the
  * selection starting or ending doesn't recompose the list. Not while the keyboard is up: Back
  * puts the keys away first, then ends the selection.
  */
@@ -224,9 +224,8 @@ private class NewDividerState {
 }
 
 /**
- * Slots for rows whose views live above this module (iOS reads them directly from one module):
- * the Working line (`Session/SessionTranscriptView.swift` `WorkingLineRow` with its activity orb).
- * Null draws a plain fallback.
+ * Slots for rows whose views live above this module: the Working line (with its activity orb),
+ * filled by `:feature:session`. Null draws a plain fallback.
  */
 class TranscriptSlots(
     val workingLine: (@Composable () -> Unit)? = null,
@@ -247,7 +246,7 @@ fun TranscriptList(
     borrowedDrag: TranscriptBorrowedDrag? = null,
     onHidesChanged: (Boolean) -> Unit = {},
 ) {
-    // A new session is a new list (iOS resets the controller; the draft becoming its session keeps it).
+    // A new session is a new list; the draft becoming its session keeps it.
     key(configuration.sessionID ?: "draft", configuration.historyGeneration) {
         TranscriptListContent(configuration, send, modifier, contentPadding, jumpRequest, onShowsJumpButtonChanged, slots, layoutTuning, onScrolledUnderHeader, borrowedDrag, onHidesChanged)
     }
@@ -269,7 +268,7 @@ private fun TranscriptListContent(
 ) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
-    val touchExploration = rememberTouchExploration()
+    val touchExploration = rememberTouchExplorationEnabled()
     val configuration = rememberPresentedConfiguration(rawConfiguration, touchExploration)
     val currentSend by rememberUpdatedState(send)
     val currentConfiguration by rememberUpdatedState(configuration)
@@ -421,7 +420,7 @@ private fun TranscriptListContent(
         }
     }
 
-    // iOS `TranscriptListViewController+TextSelection`: one selection across a reply's rows.
+    // One selection across a reply's rows.
     val listSelection = remember { TranscriptListSelection(scroller, builder, scope) }
     listSelection.configuration = configuration
     listSelection.style = MarkdownStyle(layoutTuning, OpenCodeTheme.colors)
@@ -433,7 +432,7 @@ private fun TranscriptListContent(
     DisposableEffect(listSelection) {
         replySelection.host = listSelection
         onDispose {
-            // iOS: the list leaving clears the selection.
+            // The list leaving clears the selection.
             replySelection.clear()
             if (replySelection.host === listSelection) replySelection.host = null
         }
@@ -462,7 +461,7 @@ private fun TranscriptListContent(
         onDispose { disclosure.animateToggle = null }
     }
 
-    // iOS `scrollEdgeBridge.onBorrowedDrag`: drags on the controls over the list scroll it.
+    // Drags on the controls over the list scroll it.
     if (borrowedDrag != null) {
         DisposableEffect(borrowedDrag, scroller) {
             val handler: (TranscriptBorrowedDrag.Event) -> Unit = scroller::handleBorrowedDrag
@@ -538,8 +537,8 @@ private fun TranscriptListContent(
         snapshotFlow { scroller.isAtEnd }.collect { currentSend(TranscriptAction.TranscriptBrowsingChanged(!it)) }
     }
 
-    // iOS `reportHeaderGeometry`: how far content sits above its resting top (dp), for the
-    // session header's backdrop reveal. Until the oldest row is in view it's simply "far".
+    // How far content sits above its resting top (dp), for the session header's backdrop reveal.
+    // Until the oldest row is in view it's simply "far".
     val currentScrolledUnderHeader by rememberUpdatedState(onScrolledUnderHeader)
     val scrolledUnderHeader = {
         val info = listState.layoutInfo
@@ -623,7 +622,7 @@ private fun TranscriptListContent(
         LocalLinkPreviewStore provides linkPreviews,
         LocalTranscriptReplySelection provides replySelection,
         // A covering screen isn't composed and a stopped activity's frame clock pauses, so
-        // only the lifecycle below RESUMED is left to gate (iOS `emptyPulsePaused`).
+        // only the lifecycle below RESUMED is left to gate.
         LocalTranscriptTimelinePaused provides TranscriptTimelineGate.pauses(
             listHidden = !resumed,
             sceneInBackground = false,
@@ -675,7 +674,7 @@ private fun TranscriptListContent(
                 ) {
                     items(items, key = { it.key }, contentType = { it.contentType }) { item ->
                         val arrives = remember { arrivingKeys.remove(item.key) }
-                        // Centred at the readable width on a wider window (iOS `readableColumn`).
+                        // Centred at the readable width on a wider window.
                         val rowModifier = Modifier
                             .fillMaxWidth()
                             .wrapContentWidth()
@@ -935,21 +934,6 @@ private class PresentedConfigurationState(initial: TranscriptConfiguration) {
     var lastTailApplyUptimeMs: Long = 0L
 }
 
-@Composable
-private fun rememberTouchExploration(): Boolean {
-    val context = LocalContext.current
-    val manager = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
-    var enabled by remember(manager) { mutableStateOf(manager?.isTouchExplorationEnabled == true) }
-    DisposableEffect(manager) {
-        if (manager == null) return@DisposableEffect onDispose {}
-        val listener = AccessibilityManager.TouchExplorationStateChangeListener { enabled = it }
-        enabled = manager.isTouchExplorationEnabled
-        manager.addTouchExplorationStateChangeListener(listener)
-        onDispose { manager.removeTouchExplorationStateChangeListener(listener) }
-    }
-    return enabled
-}
-
 /** Until the session supplies its Working line (activity orb + title), a quiet label. */
 @Composable
 internal fun WorkingLineFallback(modifier: Modifier = Modifier) {
@@ -957,8 +941,7 @@ internal fun WorkingLineFallback(modifier: Modifier = Modifier) {
 }
 
 /**
- * The transcript list as its image previews' viewport (iOS
- * `TranscriptListViewController+ImagePreviews.swift`): nothing counts as on screen while the
+ * The transcript list as its image previews' viewport: nothing counts as on screen while the
  * session opens, then the list's bounds between the header and the composer. A covered or
  * backgrounded list holds no previews.
  */

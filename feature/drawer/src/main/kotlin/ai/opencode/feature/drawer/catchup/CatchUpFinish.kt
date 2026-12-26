@@ -87,9 +87,9 @@ object CatchUpFinishTunables {
     const val checkDraw = 0.32
     /** Title swap (s). */
     const val titleSwap = 0.32
-    /** Title travel (pt). */
+    /** Title travel (dp). */
     const val titleTravel = 8.0
-    /** Swap blur (pt). */
+    /** Swap blur (dp). */
     const val blur = 3.0
     /** Glow starts after check (s). */
     const val glowDelay = 0.04

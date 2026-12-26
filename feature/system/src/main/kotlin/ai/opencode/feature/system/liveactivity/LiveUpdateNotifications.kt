@@ -12,7 +12,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.graphics.drawable.IconCompat
 import java.time.Instant
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * How a call and a hands-free recording read away from the app. Android 16 draws a promoted ongoing
@@ -146,10 +145,4 @@ object LiveUpdateNotifications {
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         return PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
-
-    /** Call red (#FF4245), for the End button where Material lets an app colour it. */
-    const val RED: Int = 0xFFFF4245.toInt()
-
-    /** How long an ended call's “Call ended” lingers. */
-    val endedLinger: Duration = 3.seconds
 }

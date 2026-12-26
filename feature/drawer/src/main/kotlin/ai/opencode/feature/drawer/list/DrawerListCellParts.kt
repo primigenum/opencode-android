@@ -5,14 +5,12 @@ import ai.opencode.core.motion.AmbientClock
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
-import ai.opencode.feature.drawer.catchup.rememberTouchExplorationEnabled
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import ai.opencode.feature.drawer.icons.ProjectAvatarPalette
 import ai.opencode.feature.drawer.icons.ProjectIcon
 import ai.opencode.feature.drawer.icons.ProjectIconClient
 import ai.opencode.feature.drawer.icons.ProjectIconRequest
 import ai.opencode.feature.drawer.icons.iconRequest
-import ai.opencode.feature.drawer.style.DrawerFontWeight
-import ai.opencode.feature.drawer.style.DrawerTextStyle
 import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeProject
@@ -90,12 +88,6 @@ object DrawerListFonts {
      */
     fun font(style: TextStyle, weight: FontWeight): TextStyle = style.copy(fontWeight = weight)
 
-    /** A heading at a style: Headline is already semibold. */
-    fun heading(style: DrawerTextStyle, weight: DrawerFontWeight): TextStyle {
-        val resolved = if (weight == DrawerFontWeight.Semibold && style == DrawerTextStyle.Headline) FontWeight.SemiBold else weight.weight
-        return font(style.font, resolved)
-    }
-
     /** Tabular figures. */
     fun monospacedDigits(style: TextStyle): TextStyle = style.copy(fontFeatureSettings = "tnum")
 }
@@ -147,9 +139,9 @@ fun DrawerListActivityRing(isSpinning: Boolean, opaqueTail: Boolean, modifier: M
 /** Metrics of the project tile. */
 object DrawerListProjectTile {
     /**
-     * The tile's side at the current font scale: a little larger from XXXL. These are the content
-     * size categories' body sizes over Large (17 pt): XXXL 23 (≈1.35), AX Medium 28 (≈1.65), AX
-     * Extra Large 40 (≈2.35).
+     * The tile's side at the current font scale: a little larger from XXXL. Thresholds double
+     * the body sizes over the 17 baseline: XXXL 23 (≈1.35), AX Medium 28 (≈1.65), AX Extra
+     * Large 40 (≈2.35).
      */
     fun side(base: Dp, fontScale: Float): Dp = when {
         fontScale >= 40f / 17f -> base + 4.dp
@@ -292,11 +284,12 @@ private fun TileInitial(initial: String, color: Color, side: Dp) {
         color = color,
         textAlign = TextAlign.Center,
         maxLines = 1,
-        style = TextStyle(
-            fontSize = fontSize,
-            fontWeight = FontWeight.SemiBold,
-            fontFeatureSettings = "tnum",
-            shadow = Shadow(color = Color.Black.copy(alpha = 0.2f), offset = Offset.Zero, blurRadius = shadowBlur),
+        style = DrawerListFonts.monospacedDigits(
+            TextStyle(
+                fontSize = fontSize,
+                fontWeight = FontWeight.SemiBold,
+                shadow = Shadow(color = Color.Black.copy(alpha = 0.2f), offset = Offset.Zero, blurRadius = shadowBlur),
+            ),
         ),
     )
 }

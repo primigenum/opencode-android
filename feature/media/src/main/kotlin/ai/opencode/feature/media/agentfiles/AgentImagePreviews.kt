@@ -49,14 +49,14 @@ data class AgentImageSighting(val key: AgentImageKey, val occurrence: String) {
     val mediaID: String get() = "agent-image:$occurrence|${key.path}"
 }
 
-/** A previewed file: its server (`OpenCodeServer.persistenceID`) and absolute path (iOS `AgentImagePreviews.Key`). */
+/** A previewed file: its server (`OpenCodeServer.persistenceID`) and absolute path. */
 data class AgentImageKey(val server: String, val path: String)
 
-/** The process's monotonic clock in seconds (iOS `Date.timeIntervalSinceReferenceDate` within one run); the frame clock's base. */
+/** The process's monotonic clock in seconds within one run; the frame clock's base. */
 internal fun agentImageNow(): Double = System.nanoTime() / 1e9
 
 /**
- * The previews of images a reply names (iOS `AgentImagePreviews`): each file's shape, then its
+ * The previews of images a reply names: each file's shape, then its
  * pixels, shared by every place that shows it. Reads only what's on screen
  * ([AgentImageVisibility]), a few at a time, and lets go of a read nobody is waiting on. Each new
  * place an image is named rechecks it (with the server's validators when it sent any) while the
@@ -65,8 +65,7 @@ internal fun agentImageNow(): Double = System.nanoTime() / 1e9
  * images may be read ahead at low priority ([prefetch]) only when no normal read waits, without
  * pinning pixels or retrying.
  *
- * Main-thread only (iOS `@MainActor`). Observable state is Compose snapshot state; the rest is
- * plain (iOS `@ObservationIgnored`).
+ * Main-thread only. Observable state is Compose snapshot state; the rest is plain.
  */
 class AgentImagePreviews(
     private val sizes: AgentImageSizeCache = AgentImageSizeCache.live,
@@ -227,7 +226,7 @@ class AgentImagePreviews(
         }
     }
 
-    /** Stops observing the network path (iOS `deinit`). */
+    /** Stops observing the network path. */
     fun close() {
         pathJob?.cancel()
     }
@@ -470,7 +469,7 @@ class AgentImagePreviews(
         validators.remove(key)
     }
 
-    /** Lets every unpinned pixel go (memory pressure, iOS `NSCache` eviction). */
+    /** Lets every unpinned pixel go on memory pressure. */
     fun trimMemory() {
         images.evictAll()
     }
@@ -758,7 +757,7 @@ class AgentImagePreviews(
                         settle(key, Phase.Unavailable)
                         fresh.addAll(prefetchSightings[key]?.toSet().orEmpty())
                     } else {
-                        val size = AgentImageHeader.size(response.data, final = true)
+                        val size = AgentImageHeader.size(response.data)
                             ?: AgentImageSize(image.width.toDouble(), image.height.toDouble())
                         noteRead(key)
                         shared?.read(key, response.data, response.validators)
@@ -931,7 +930,7 @@ class AgentImagePreviews(
                         settle(key, Phase.Unavailable)
                     } else {
                         if (!isCurrent(key, id) || !currentCoroutineContext().isActive) return requeue(key, sightings)
-                        val size = AgentImageHeader.size(response.data, final = true)
+                        val size = AgentImageHeader.size(response.data)
                             ?: AgentImageSize(image.width.toDouble(), image.height.toDouble())
                         noteRead(key)
                         if (held == null || held.checked) shared?.read(key, response.data, response.validators)
@@ -1066,8 +1065,8 @@ class AgentImagePreviews(
         /**
          * How long an image whose shape isn't known stays out of the layout before a placeholder
          * stands in. This bounds the blank wait even when the server sends no header. Lab runs
-         * that watch a held image for longer stretch it (iOS `-lab-image-shape-deadline-ms`):
-         * `debug.opencode.lab_image_shape_deadline_ms`, debuggable builds only.
+         * that watch a held image for longer stretch it: `debug.opencode.lab_image_shape_deadline_ms`,
+         * debuggable builds only.
          */
         val SHAPE_DEADLINE: Duration by lazy {
             LabLaunch.property("debug.opencode.lab_image_shape_deadline_ms")?.toIntOrNull()?.milliseconds ?: 700.milliseconds
@@ -1178,7 +1177,7 @@ class AgentImagePreviews(
             AppLog.perf.debug { (listOf(name) + values.map { "${it.first}=${it.second}" }).joinToString(" ") }
         }
 
-        /** Decodes at most [maxPixelSize] on the long side, with EXIF orientation applied (iOS `CGImageSourceCreateThumbnailAtIndex`). */
+        /** Decodes at most [maxPixelSize] on the long side, with EXIF orientation applied. */
         suspend fun decode(data: ByteArray, maxPixelSize: Int): Bitmap? = withContext(Dispatchers.Default) {
             try {
                 ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(data))) { decoder, info, _ ->

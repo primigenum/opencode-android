@@ -2,15 +2,14 @@ package ai.opencode.feature.drawer.catchup
 
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import android.graphics.RuntimeShader
-import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -20,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
@@ -87,21 +85,6 @@ fun CatchUpDriftFieldView(isFinished: Boolean, modifier: Modifier = Modifier) {
 
 private const val FRAME_SLACK_SECONDS = 0.002
 
-
-@Composable
-internal fun rememberTouchExplorationEnabled(): Boolean {
-    val context = LocalContext.current
-    val manager = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
-    var enabled by remember(manager) { mutableStateOf(manager?.isTouchExplorationEnabled == true) }
-    DisposableEffect(manager) {
-        if (manager == null) return@DisposableEffect onDispose {}
-        val listener = AccessibilityManager.TouchExplorationStateChangeListener { enabled = it }
-        enabled = manager.isTouchExplorationEnabled
-        manager.addTouchExplorationStateChangeListener(listener)
-        onDispose { manager.removeTouchExplorationStateChangeListener(listener) }
-    }
-    return enabled
-}
 /** Owns the shader and its uniforms. */
 internal class CatchUpDriftRenderer {
     private val shader = RuntimeShader(SHADER)
@@ -192,12 +175,12 @@ internal class CatchUpDriftRenderer {
             0.40f, 0.47f, 0.58f, 0.24f, 0.31f, 0.43f,
         )
 
-        /** `catchUpDriftFragment` (DotScopeShaders.metal), line for line in AGSL. */
+        /** The drift fragment shader (AGSL). */
         val SHADER = """
-            uniform float4 grid;    // pitch (px), columns, rows, scale (px per pt)
+            uniform float4 grid;    // pitch (px), columns, rows, scale (px per dp)
             uniform float4 origin;  // first cell (px), view height (px), dark (0 or 1)
             uniform float4 look;    // time (s), level (0…1), swell (0…1), finish time (s, -1 before)
-            uniform float4 centre;  // stage centre (pt.x, pt.y), title half-size (pt.w, pt.h)
+            uniform float4 centre;  // stage centre (dp.x, dp.y), title half-size (dp.w, dp.h)
             uniform float4 you;
             uniform float4 youCore;
             uniform float4 agent;

@@ -57,6 +57,34 @@ class WispOrbTests {
         assertEquals(WispOrbCoupling.harmonicTwist, WispOrbTunables.coupling.defaultValue)
     }
 
+    private fun shaderFloat3(shader: String, name: String): FloatArray {
+        val expr = Regex("const float3 $name = float3\\(([^)]*)\\);").find(shader)!!.groupValues[1]
+        return expr.split(',').map { part ->
+            part.trim().split('/').map { it.trim().toFloat() }.reduce { a, b -> a / b }
+        }.toFloatArray()
+    }
+
+    private fun assertVec3(expected: WispVec3, actual: FloatArray, label: String) {
+        assertEquals("$label x", expected.x, actual[0], 1e-6f)
+        assertEquals("$label y", expected.y, actual[1], 1e-6f)
+        assertEquals("$label z", expected.z, actual[2], 1e-6f)
+    }
+
+    /** The AGSL literals match the kernel constants and the slot table follows the shader's uniforms. */
+    @Test fun shaderConstantsAndSlotsMatchTheKernel() {
+        val shader = WispOrbShaders.wispOrbFragment
+        val bleed = Regex("const float WISP_BLEED = ([0-9.]+);").find(shader)!!.groupValues[1].toFloat()
+        assertEquals(WispOrbCells.BLEED, bleed, 0f)
+        assertVec3(WispOrbCells.USER_BASE, shaderFloat3(shader, "USER_BASE"), "USER_BASE")
+        assertVec3(WispOrbCells.AGENT_BASE, shaderFloat3(shader, "AGENT_BASE"), "AGENT_BASE")
+        assertVec3(WispOrbCells.MUTED_PLATE, shaderFloat3(shader, "MUTED_PLATE"), "MUTED_PLATE")
+        assertVec3(WispOrbCells.MUTED_RIM, shaderFloat3(shader, "MUTED_RIM"), "MUTED_RIM")
+        val declared = Regex("uniform float4 (\\w+);").findAll(shader).map { it.groupValues[1] }.toList()
+        assertEquals(declared, WispOrbShaders.rasterSlots.map { it.first })
+        assertEquals(WispOrbShaders.rasterSlots.size, WispOrbShaders.rasterSlots.map { it.second }.toSet().size)
+        assertTrue(WispOrbShaders.rasterSlots.all { it.second in 0 until WispOrbUniforms.count })
+    }
+
     /** Every field is a `float4`, in the shader's order. */
     @Test fun uniformsMatchTheShadersLayout() {
         assertEquals(63 * 4, WispOrbUniforms().data.size)

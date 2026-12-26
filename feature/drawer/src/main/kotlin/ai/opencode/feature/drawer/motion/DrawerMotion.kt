@@ -34,31 +34,30 @@ import kotlin.math.max
 import kotlin.math.pow
 
 /**
- * Port of `OpenCode/Drawer/DrawerMotion.swift`: the card that recedes. Plain state holders own
- * every per-frame value (iOS keeps them in UIKit outside SwiftUI); Compose reads them only in
- * layout/draw lambdas, so a drag never recomposes the session or the drawer list. The reducer hears only settled
- * open/shut ([DrawerMotionState.Callbacks.onArrived]).
+ * The card that recedes. Plain state holders own every per-frame value; Compose reads them only
+ * in layout/draw lambdas, so a drag never recomposes the session or the drawer list. The reducer
+ * hears only settled open/shut ([DrawerMotionState.Callbacks.onArrived]).
  *
- * Units: iOS points map 1:1 to dp. Every distance in this file is in dp, velocities in dp/s.
+ * Every distance in this file is in dp, velocities in dp/s.
  */
 
 /**
- * The drawer's motion tunables (iOS `DrawerTunables` in `DrawerMotion.swift`, Developer Mode →
- * Tuning Panel). Baked iOS defaults; the Tuning Panel backing is `:devtools`. Named apart from
- * the `DrawerTunables` of `DrawerStyle.swift` (metrics), which another file owns.
+ * The drawer's motion tunables (Developer Mode → Tuning Panel). These are the baked defaults;
+ * the Tuning Panel backing is `:devtools`. Named apart from the `DrawerTunables` of
+ * `DrawerStyle.kt` (metrics), which another file owns.
  */
 object DrawerMotionTunables {
-    /** List recede scale (iOS `drawer.depth.recedeScale`, 0.96). */
+    /** List recede scale (0.96). */
     const val RECEDE_SCALE = 0.96f
-    /** List dim, dark (iOS `drawer.dim.dark`, 0.7). */
+    /** List dim, dark (0.7). */
     const val DIM_DARK = 0.7f
-    /** List dim, light (iOS `drawer.dim.light`, 0.6). */
+    /** List dim, light (0.6). */
     const val DIM_LIGHT = 0.6f
-    /** List dim falloff power (iOS `drawer.dim.power`, 1.3). */
+    /** List dim falloff power (1.3). */
     const val DIM_POWER = 1.3f
-    /** Shortcut exit scale (iOS `drawer.shortcuts.scale`, 0.96). */
+    /** Shortcut exit scale (0.96). */
     const val SHORTCUT_SCALE = 0.96f
-    /** Shortcut exit delay after a page close (iOS `drawer.shortcuts.closeDelay`, 0.12 s). */
+    /** Shortcut exit delay after a page close (0.12 s). */
     const val SHORTCUT_CLOSE_DELAY = 0.12
     /**
      * Android only: how much of the drawer's width the card travels back toward shut while a
@@ -108,10 +107,10 @@ class DrawerShortcutMotion {
 fun rememberDrawerShortcutMotion(): DrawerShortcutMotion = remember { DrawerShortcutMotion() }
 
 /**
- * The drawer's settle (iOS `DrawerSpring`): a critically damped spring (no bounce) stepped each
- * frame from the finger's release velocity. It arrives (within 1 dp of the edge) about 0.28 s
- * from rest across the whole drawer and sooner from a flick or a short way, then settles a few
- * frames later. Positions in dp, velocity in dp/s.
+ * The drawer's settle: a critically damped spring (no bounce) stepped each frame from the
+ * finger's release velocity. It arrives (within 1 dp of the edge) about 0.28 s from rest across
+ * the whole drawer and sooner from a flick or a short way, then settles a few frames later.
+ * Positions in dp, velocity in dp/s.
  */
 class DrawerSpring(position: Double, var velocity: Double, target: Double, val bounds: ClosedFloatingPointRange<Double>) {
     enum class Event {
@@ -167,7 +166,7 @@ class DrawerSpring(position: Double, var velocity: Double, target: Double, val b
     }
 }
 
-/** The drawer list under the card is darker the more shut it is, clearing a little faster than linearly (iOS `DrawerDim`). */
+/** The drawer list under the card is darker the more shut it is, clearing a little faster than linearly. */
 object DrawerDim {
     fun alpha(progress: Float, maximum: Float): Float {
         val closed = 1 - progress.coerceIn(0f, 1f)
@@ -180,7 +179,7 @@ object DrawerDim {
     fun maximum(isDark: Boolean): Float = if (isDark) DrawerMotionTunables.DIM_DARK else DrawerMotionTunables.DIM_LIGHT
 }
 
-/** The list recedes a little behind the closing card, on the same progress as the finger and spring (iOS `DrawerDepth`). */
+/** The list recedes a little behind the closing card, on the same progress as the finger and spring. */
 object DrawerDepth {
     fun scale(progress: Float, reducedMotion: Boolean): Float {
         if (reducedMotion) return 1f
@@ -190,12 +189,12 @@ object DrawerDepth {
 }
 
 /**
- * The session card's corners while the drawer moves (iOS `DrawerCorner`): the display's own
- * corner radius from the first frame of a drag or an opening until the card settles shut, so the
- * card reads as the screen sliding aside.
+ * The session card's corners while the drawer moves: the display's own corner radius from the
+ * first frame of a drag or an opening until the card settles shut, so the card reads as the
+ * screen sliding aside.
  *
- * iOS looks the radius up from a table of iPhone screen sizes; Android reports it
- * ([RoundedCorner], API 31+), so [displayRadius] reads the window's bottom corners.
+ * Android reports the radius ([RoundedCorner], API 31+): [displayRadiusPx] reads the window's
+ * bottom corners.
  */
 object DrawerCorner {
     fun radius(isMoving: Boolean, offset: Float, display: Float): Float =
@@ -219,8 +218,7 @@ fun rememberDisplayCornerRadius(): Dp {
 }
 
 /**
- * The card's offset and the drawer's open state, owned outside composition (iOS
- * `SessionDrawerViewController`'s drag, settle and `apply(offset:)`).
+ * The card's offset and the drawer's open state, owned outside composition.
  *
  * - The pan feeds [beginDrag] / [drag] / [endDrag] / [cancelDrag].
  * - The drawer button calls [setPresented]; a tap on the card or Escape calls [close].
@@ -228,7 +226,7 @@ fun rememberDisplayCornerRadius(): Dp {
  *   halfway mark; the card then
  *   rides [DrawerSpring] from the finger's velocity. Reduce Motion places it without moving.
  * - [Callbacks.onCommitted] fires when a release or tap commits to the other side (play
- *   `Haptic.snap`); programmatic closes (a row, New Session) stay quiet, as on iOS.
+ *   `Haptic.snap`); programmatic closes (a row, New Session) stay quiet.
  * - [Callbacks.onArrived] fires the frame the card first lands on the far edge (send the
  *   reducer `sessionDrawerArrived(isOpen:)`); a reversal before then never arrives.
  *
@@ -241,7 +239,7 @@ class DrawerMotionState(
     initiallyPresented: Boolean = false,
     drawerWidth: Float = 0f,
 ) {
-    /** What the container hears (iOS `SessionDrawerContainer`'s closures). */
+    /** What the container hears. */
     class Callbacks(
         /** The drawer visually arrived open (`true`) or shut, away from where it last rested. */
         val onArrived: (Boolean) -> Unit = {},
@@ -249,13 +247,13 @@ class DrawerMotionState(
         val onCommitted: () -> Unit = {},
         /** A touch that may move the drawer began: `haptics.prepare(.snap)`. */
         val onTouchDown: () -> Unit = {},
-        /** The open/shut decision changed (iOS `onPresentationChanged`, the `isPresented` binding). */
+        /** The open/shut decision changed. */
         val onPresentationChanged: (Boolean) -> Unit = {},
         /** How far the drawer is open (0..1), each frame the card moves (the Call Tray follows it). */
         val onProgress: (Float) -> Unit = {},
         /**
-         * The card starts moving away from shut or rests open: it stops taking touches (iOS
-         * `suspendContent`: end the drawer's search, drop focus unless held).
+         * The card starts moving away from shut or rests open: it stops taking touches (end
+         * the drawer's search, drop focus unless held).
          */
         val onSuspendContent: () -> Unit = {},
         /** The card settled shut (`true`: takes touches again, restore or let go of the keyboard). */
@@ -264,10 +262,10 @@ class DrawerMotionState(
 
     var callbacks: Callbacks = Callbacks()
 
-    /** Optional keyboard hold driven from the same points iOS drives it. */
+    /** Optional keyboard hold driven from the same motion callbacks as the card. */
     var keyboardHold: DrawerKeyboardHold? = null
 
-    /** Whether a shut card about to move may hold its keyboard (iOS `holdKeyboardIfShut`'s guards: phone, no Catch Up, no pushed subagent). */
+    /** Whether a shut card about to move may hold its keyboard (phone only, no Catch Up, no pushed subagent). */
     var canHoldKeyboard: () -> Boolean = { true }
 
     /** Reduce Motion: settles place the card without moving, and the list doesn't recede. */
@@ -275,11 +273,11 @@ class DrawerMotionState(
         set(value) {
             if (field == value) return
             field = value
-            // iOS `update(...)`: a spring in flight lands at once.
+            // A spring in flight lands at once.
             if (value && job != null) settle(if (isPresented) width else 0f, animated = false)
         }
 
-    /** Only a phone's drawer recedes (iOS `recedes`). */
+    /** Only a phone's drawer recedes. */
     var recedes: Boolean = true
 
     var frameDurationSeconds: Double = 1.0 / 60.0
@@ -304,7 +302,7 @@ class DrawerMotionState(
     /** The card is under the finger or on its spring (corners rounded). */
     val isCardMoving: Boolean get() = movingState.value
 
-    /** iOS `isCardMoving`'s `didSet`: Session Switch waits for the card to rest. */
+    /** Session Switch waits for the card to rest. */
     private var cardMoving: Boolean
         get() = movingState.value
         set(value) {
@@ -313,16 +311,16 @@ class DrawerMotionState(
             PerfTimeline.cardMoving(value)
         }
 
-    /** Where the drawer is headed (iOS `isPresented`). */
+    /** Where the drawer is headed. */
     val isPresented: Boolean get() = presentedState.value
 
-    /** The drawer is composed and takes touches (iOS `setDrawerAvailable`); compose it lazily while false. */
+    /** The drawer is composed and takes touches; compose it lazily while false. */
     val isDrawerAvailable: Boolean get() = drawerAvailableState.value
 
     /** The card doesn't take touches (moving or resting open). */
     val isContentSuspended: Boolean get() = contentSuspendedState.value
 
-    /** The scrim over the card takes taps (iOS `dimmingView.isUserInteractionEnabled`). Changes only at the edges. */
+    /** The scrim over the card takes taps. Changes only at the edges. */
     val isScrimInteractive: State<Boolean> = derivedStateOf { progress > 0 }
 
     /** The card's content is hidden from TalkBack while the drawer is open or being dragged open. */
@@ -334,9 +332,6 @@ class DrawerMotionState(
     val isDrawerHiddenFromAccessibility: State<Boolean> = derivedStateOf {
         if (draggingState.value) progress == 0f else !presentedState.value
     }
-
-    /** The open drawer is modal for TalkBack (iOS `accessibilityViewIsModal`). */
-    val isModal: State<Boolean> = derivedStateOf { progress >= 1f }
 
     private var restsOpen = initiallyPresented
     private var dragStartOffset = 0f
@@ -350,7 +345,7 @@ class DrawerMotionState(
     private var ignoresDragUntilItEnds = false
 
     /**
-     * The width changed (rotation, window resize): keep the progress (iOS `update(width:)`).
+     * The width changed (rotation, window resize): keep the progress.
      * [catchingUp]: Catch Up owns the card's pose, so a card at rest isn't resettled.
      */
     fun updateWidth(newWidth: Float, catchingUp: Boolean = false) {
@@ -364,7 +359,7 @@ class DrawerMotionState(
         apply(dragStartOffset)
         val target = if (isPresented) newWidth else 0f
         if (isDragging) {
-            // iOS re-enables the recognizer, which cancels the pan.
+            // The recognizer is re-enabled, which cancels the pan.
             ignoresDragUntilItEnds = true
             isDragging = false
             cancelDrag()
@@ -457,7 +452,7 @@ class DrawerMotionState(
         settle(if (presented) width else 0f, animated)
     }
 
-    /** Closing by hand: a tap on the card, Escape, back (iOS `closeDrawer`). Returns whether it closed anything. */
+    /** Closing by hand: a tap on the card, Escape, back. Returns whether it closed anything. */
     fun close(): Boolean {
         if (!isPresented && offset <= 0f) return false
         val changed = isPresented

@@ -27,6 +27,7 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.retry.NetworkPathClient
+import ai.opencode.server.retry.RetryPolicy
 import ai.opencode.server.retry.TransportFailure
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
@@ -45,6 +46,7 @@ import java.time.Instant
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -379,6 +381,7 @@ class ServerLinkConnectionTests {
     @Test fun aLongOutageBacksOffAndARerouteStartsItOver() = runTest {
         val clock = TestClock()
         val subscriptions = AtomicInteger(0)
+        val attempts = Collections.synchronizedList(mutableListOf<Duration>())
         val listeners = Collections.synchronizedList(mutableListOf<Channel<Unit>>())
         val state = HomeConnectionFeature.State(
             server = server,
@@ -390,6 +393,7 @@ class ServerLinkConnectionTests {
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 events = {
                     subscriptions.incrementAndGet()
+                    attempts += clock.now()
                     flow { throw OpenCodeClientError.unreachable(TransportFailure.NotSent) }
                 },
             )
@@ -403,14 +407,38 @@ class ServerLinkConnectionTests {
         }
         store.exhaustive = false
         store.send(HomeConnectionFeature.Action.RetryConnectionTapped)
+        // Let the first failure schedule its wait before time moves, so every attempt lands on
+        // its own wait and not one step past a clock advance.
+        clock.advance()
         // Ten minutes of failures: the waits ramp past the fast window.
         repeat(600) { clock.advance(1.seconds) }
-        val afterTenMinutes = subscriptions.get()
-        assertTrue("Not every 1–2 s for ten minutes ($afterTenMinutes)", afterTenMinutes < 30)
-        assertTrue(afterTenMinutes > 5)
+        val afterTenMinutes = attempts.toList()
+        // Jitter is random, but equal-jitter bounds are fixed: waits stay within 1-2 s for the
+        // first 15 s, then their ceilings double from 4 s to the 60 s cap. Checking every
+        // observed gap against that envelope is deterministic; a raw count was not.
+        val policy = RetryPolicy.stream
+        val fastWindow = policy.fastWindow ?: Duration.ZERO
+        var slowFailures = 0
+        for (i in 0 until afterTenMinutes.size - 1) {
+            val elapsed = afterTenMinutes[i] - afterTenMinutes[0]
+            val ceiling = if (elapsed <= fastWindow) {
+                if (i == 0) policy.baseDelay else policy.fastMaxDelay
+            } else {
+                slowFailures += 1
+                minOf(policy.maxDelay, policy.fastMaxDelay * (1L shl minOf(slowFailures, 30)).toDouble())
+            }
+            val gap = afterTenMinutes[i + 1] - afterTenMinutes[i]
+            assertTrue("Wait $gap at $elapsed outside half..full of $ceiling", gap >= ceiling / 2 && gap <= ceiling)
+        }
+        assertTrue("Long outage still retries a few times (${afterTenMinutes.size})", afterTenMinutes.size > 5)
+        assertTrue("The waits ramp past the fast window", slowFailures >= 5)
+        assertTrue(
+            "Not every 1-2 s for ten minutes: the 60 s ceiling is in force",
+            afterTenMinutes.last() - afterTenMinutes[afterTenMinutes.size - 2] >= 30.seconds,
+        )
         // The longest wait is five minutes: well within the next six, one more try.
         repeat(360) { clock.advance(1.seconds) }
-        assertTrue(subscriptions.get() > afterTenMinutes)
+        assertTrue(subscriptions.get() > afterTenMinutes.size)
         val beforeReroute = subscriptions.get()
         for (listener in listeners.toList()) listener.trySend(Unit)
         for (attempt in 0 until 100) {

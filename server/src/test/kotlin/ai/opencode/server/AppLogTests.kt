@@ -26,7 +26,7 @@ class AppLogTests {
         assertEquals("HTTP 503, Retry-After 2 s", OpenCodeClientError("Secret server text", statusCode = 503, retryAfter = 2.0).logSummary)
         val lost = OpenCodeClientError.unreachable(TransportFailure.Interrupted).copy(attempts = 3)
         assertEquals("transport interrupted, after 3 attempts", lost.logSummary)
-        assertEquals("unclassified connection error", OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE).logSummary)
+        assertEquals("unclassified connection error", OpenCodeClientError.unreachable().logSummary)
         assertEquals("client error", OpenCodeClientError("The transcript was unreadable").logSummary)
         assertEquals("320 ms", 320.milliseconds.logSummary)
         assertEquals("1.25 s", 1250.milliseconds.logSummary)

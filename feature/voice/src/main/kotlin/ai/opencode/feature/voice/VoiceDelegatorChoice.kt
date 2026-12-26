@@ -1,5 +1,6 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeSession
@@ -80,14 +81,23 @@ sealed interface VoiceDelegatorChoice {
     companion object {
         private val pickedJSON = Json { ignoreUnknownKeys = true; explicitNulls = false }
 
-        fun of(rawValue: String): VoiceDelegatorChoice = when (rawValue) {
-            "", "built-in" -> BuiltIn
-            "automatic" -> AutomaticSession
-            "viewed" -> ViewedSession
-            else -> runCatching { pickedJSON.decodeFromString(Picked.serializer(), rawValue) }.getOrNull()
-                ?.takeIf { it.sessionID.isNotEmpty() && it.serverID.isNotEmpty() }
-                ?.let { PickedSession(it) }
-                ?: BuiltIn
+        fun of(rawValue: String): VoiceDelegatorChoice {
+            when (rawValue) {
+                "", "built-in" -> return BuiltIn
+                "automatic" -> return AutomaticSession
+                "viewed" -> return ViewedSession
+            }
+            val picked = try {
+                pickedJSON.decodeFromString(Picked.serializer(), rawValue)
+            } catch (error: Exception) {
+                AppLog.voice.notice { "Ignoring unreadable voice delegator choice (${error.javaClass.simpleName})" }
+                return BuiltIn
+            }
+            if (picked.sessionID.isEmpty() || picked.serverID.isEmpty()) {
+                AppLog.voice.notice { "Ignoring incomplete voice delegator pick" }
+                return BuiltIn
+            }
+            return PickedSession(picked)
         }
     }
 

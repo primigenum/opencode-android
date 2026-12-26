@@ -2,6 +2,7 @@ package ai.opencode.feature.system.liveactivity
 
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
@@ -147,6 +148,8 @@ class LiveVoiceActivity(private val system: System) {
         val end: suspend (String, Content) -> Unit,
         val endAll: suspend () -> Unit,
         val clock: Clock,
+        /** Wall-clock time for stale and linger dates; [clock] stays monotonic for sleeps. */
+        val wallClock: DateClient = DateClient.liveValue,
         /** The app's notifications switch in Settings, as it changes. */
         val enablementUpdates: () -> Flow<Boolean> = { emptyFlow() },
         /** The app coming to the foreground. */
@@ -398,7 +401,7 @@ class LiveVoiceActivity(private val system: System) {
             return
         }
         record("live_activity_update", "phase=${content.phase.rawValue} id=$id")
-        system.update(id, content, Instant.now().plusMillis(ENDED_LINGER.inWholeMilliseconds))
+        system.update(id, content, system.wallClock.now().plusMillis(ENDED_LINGER.inWholeMilliseconds))
         cancelPendingEnd()
         pendingEnd = scope.launch {
             system.clock.sleep(ENDED_LINGER)
@@ -448,6 +451,8 @@ class LiveVoiceActivity(private val system: System) {
     /** Pushes the same state with a later stale date, so a call the app is still running never reads as ended. */
     private fun startHeartbeat() = runner.startHeartbeat { apply(Request.Refresh) }
 
+    private fun staleDate(): Instant = staleDate(system.wallClock.now())
+
     private fun record(name: String, detail: String) = system.record(name, detail)
 
     private fun noteEnabled(isEnabled: Boolean) {
@@ -467,14 +472,16 @@ class LiveVoiceActivity(private val system: System) {
         val HEARTBEAT_INTERVAL: Duration = 5.minutes
         val ENDED_LINGER: Duration = 3.seconds
 
-        internal val shared: LiveVoiceActivity by lazy { LiveVoiceActivity(LiveUpdateSystem.voice(dependency(AppContext))) }
+        internal val shared: LiveVoiceActivity by lazy {
+            LiveVoiceActivity(LiveUpdateSystem.voice(dependency(AppContext), dependency(DateClient)))
+        }
 
         /** A Live Update button with nothing listening: end what shows. */
         internal suspend fun endAllFromCommand() = shared.enqueue(Request.EndAll)
 
         fun describe(error: Throwable): String = (error as? LiveUpdateSystem.RequestError)?.reason ?: error::class.java.simpleName
 
-        fun staleDate(): Instant = Instant.now().plusMillis(STALE_INTERVAL.inWholeMilliseconds)
+        fun staleDate(now: Instant): Instant = now.plusMillis(STALE_INTERVAL.inWholeMilliseconds)
     }
 }
 

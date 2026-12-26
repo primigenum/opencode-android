@@ -143,8 +143,6 @@ object MathSyntax {
         return null
     }
 
-    // MARK: Scanning
-
     private fun runLength(mark: Char, c: String, start: Int): Int {
         var end = start
         while (end < c.length && c[end] == mark) end++

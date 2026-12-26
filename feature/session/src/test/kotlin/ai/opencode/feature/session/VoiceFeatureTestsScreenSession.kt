@@ -49,7 +49,9 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
@@ -324,7 +326,12 @@ class VoiceFeatureTestsScreenSession {
         assertEquals("New session", store.state.voice?.sessionTitle)
         assertEquals(true, store.state.callSessionID?.startsWith("ses_"))
         assertFalse("The call's session is being made there", store.state.canChooseProject)
-        repeat(200) { if (creates.value.isEmpty()) settle(1) }
+        withTimeout(5.seconds) {
+            while (creates.value.isEmpty()) {
+                settle(1)
+                delay(1)
+            }
+        }
         assertEquals(listOf("/project"), creates.value.map { it.first })
         assertEquals("A client-minted ID, so a retried create can't make a second", store.state.callSessionID, creates.value.firstOrNull()?.second)
 
@@ -337,7 +344,12 @@ class VoiceFeatureTestsScreenSession {
         }
         store.withDependencies { shared(SharedKeys.openAIAPIKey) }.set("sk-test")
         store.send(Action.voicePresented(VoiceFeature.Action.Start))
-        repeat(200) { if (instructions.value == null) settle(1) }
+        withTimeout(5.seconds) {
+            while (instructions.value == null) {
+                settle(1)
+                delay(1)
+            }
+        }
         assertEquals(true, instructions.value?.contains("has not started yet"))
 
         val sessionID = store.state.callSessionID
@@ -383,7 +395,12 @@ class VoiceFeatureTestsScreenSession {
         }
         store.exhaustive = false
         store.send(delegate("c1", "Fix the upload test"))
-        repeat(200) { if (targets.value.isEmpty()) settle(1) }
+        withTimeout(5.seconds) {
+            while (targets.value.isEmpty()) {
+                settle(1)
+                delay(1)
+            }
+        }
         assertEquals(listOf<String?>("ses_minted"), targets.value.map { it.newSessionID })
         h.skipInFlightEffects()
     }
@@ -440,7 +457,12 @@ class VoiceFeatureTestsScreenSession {
         store.send(delegate("c1", "Fix the upload test"))
         // A second request while the first is still creating the session would make another.
         store.send(delegate("c2", "And the retry test"))
-        repeat(50) { if (completed.value.isEmpty()) settle(1) }
+        withTimeout(5.seconds) {
+            while (completed.value.isEmpty()) {
+                settle(1)
+                delay(1)
+            }
+        }
         assertEquals(listOf(VoiceHandoff.failure("The new session is still starting. Say that again in a moment.")), completed.value)
 
         release.complete(Unit)

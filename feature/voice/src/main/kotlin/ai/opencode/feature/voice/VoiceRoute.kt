@@ -120,10 +120,7 @@ sealed interface VoiceRoute {
     }
 }
 
-/**
- * Who pays for a call, moved down to Voice because [VoiceRoute.keySource] returns it and Settings
- * sits above Voice. Settings' `VoiceKeyStatus` stays in Settings.
- */
+/** Who pays for a call, as [VoiceRoute.keySource] returns it. */
 sealed interface VoiceKeySource {
     data class Phone(val provider: VoiceProvider) : VoiceKeySource
     data class Server(val providerName: String) : VoiceKeySource

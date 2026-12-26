@@ -14,8 +14,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.nio.file.Files
 
 class PromptPresentationTests {
     @get:Rule val isolation = TestIsolationRule()
@@ -127,9 +127,10 @@ class PromptPresentationTests {
 
 class FileAttachmentWireTests {
     @get:Rule val isolation = TestIsolationRule()
+    @get:Rule val tempFolder = TemporaryFolder()
 
     private fun temporaryFile(name: String, contents: String): File {
-        val folder = Files.createTempDirectory("wire").toFile()
+        val folder = tempFolder.newFolder()
         return File(folder, name).apply { writeText(contents) }
     }
 

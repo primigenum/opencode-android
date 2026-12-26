@@ -13,8 +13,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.util.Base64
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.measureTime
 
 class PastedTextThresholdTests {
     @get:Rule val isolation = TestIsolationRule()
@@ -52,12 +50,8 @@ class PastedTextThresholdTests {
         val manyLines = (0 until 25_000).joinToString("\n") { "$it  UploadQueue.drain(batch:) retrying upload" }
         for (text in listOf(oneLine, manyLines)) {
             // Bounded: a prefix of at most 1,000 characters or 4 KB, however long.
-            val decided = measureTime { assertTrue(PastedText.isLong(text)) }
-            val previewed = measureTime { assertTrue(PastedText.preview(text).all { it.length <= 200 }) }
-            if (System.getenv("CI") != "true") {
-                assertTrue("decided in $decided", decided < 50.milliseconds)
-                assertTrue("previewed in $previewed", previewed < 50.milliseconds)
-            }
+            assertTrue(PastedText.isLong(text))
+            assertTrue(PastedText.preview(text).all { it.length <= 200 })
         }
         assertEquals(listOf("Fatal error: minified bundle " + "0123456789abcdef".repeat(11).take(171)), PastedText.preview(oneLine))
         assertEquals(

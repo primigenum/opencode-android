@@ -130,8 +130,8 @@ fun OnePickerChip(
             .offset(y = -targetDrop),
         contentAlignment = Alignment.CenterStart,
     ) {
-        // iOS `LevelWordFit`: the word shows only if the model's longest level word fits beside the
-        // whole name, so stepping through the levels keeps it shown or dropped for all of them.
+        // The word shows only if the model's longest level word fits beside the whole name, so
+        // stepping through the levels keeps it shown or dropped for all of them.
         var showsLevelWord = OnePickerTunables.CHIP_SHOWS_LEVEL_WORD && scale != null && levelLabel != null && !besideAgent
         if (showsLevelWord && scale != null) {
             var widestWord = 0
@@ -151,29 +151,16 @@ fun OnePickerChip(
             // When the name alone doesn't fit, it's measured after the chevron and ellipsizes into
             // what's left.
             OnePickerChipRoll(key, animates, reduceMotion, label = "onePickerName", modifier = Modifier.weight(1f, fill = false)) { rolled ->
-                Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (OnePickerTunables.CHIP_SHOWS_LOGO && (state.currentModel != null || model != null)) {
-                        OnePickerProviderMark(
-                            providerID = state.currentModel?.providerID ?: "opencode",
-                            canonical = model?.canonicalProviderID,
-                            size = 15.dp,
-                            tint = OpenCodeTheme.colors.secondaryText,
-                        )
-                    }
-                    Text(
-                        rolled.shortName,
-                        style = ChipTextStyle,
-                        color = OpenCodeTheme.colors.text,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                }
+                Text(
+                    rolled.shortName,
+                    style = ChipTextStyle,
+                    color = OpenCodeTheme.colors.text,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
             }
             if (scale != null && !besideAgent) {
-                if (OnePickerTunables.CHIP_SHOWS_ARC) {
-                    AnimatedLevelArc(scale, level, size = 14.5.dp, color = OpenCodeTheme.colors.text.copy(alpha = 0.78f))
-                }
                 if (showsLevelWord && levelLabel != null) {
                     OnePickerChipRoll(levelLabel, animates, reduceMotion, label = "onePickerLevel") { word ->
                         Text(

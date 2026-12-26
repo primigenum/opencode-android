@@ -2,6 +2,7 @@ package ai.opencode.server
 
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingInput
+import ai.opencode.server.model.TranscriptPartID
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
@@ -162,18 +163,18 @@ sealed interface OpenCodeLiveContentEvent {
     /** The same semantic part identity used by REST decoding and live upserts. */
     val transcriptItemID: String?
         get() = when (this) {
-            is TextStarted -> "$messageID-text-$ordinal"
-            is TextDelta -> "$messageID-text-$ordinal"
-            is TextEnded -> "$messageID-text-$ordinal"
-            is ToolInputStarted -> "$messageID-tool-$toolID"
-            is ToolInputDelta -> "$messageID-tool-$toolID"
-            is ToolInputEnded -> "$messageID-tool-$toolID"
-            is ToolCalled -> "$messageID-tool-$toolID"
-            is ToolProgress -> "$messageID-tool-$toolID"
-            is ToolSucceeded -> "$messageID-tool-$toolID"
-            is ToolFailed -> "$messageID-tool-$toolID"
-            is ReasoningDelta -> if (delta != null) "$messageID-reasoning-$ordinal" else null
-            is ReasoningEnded -> if (text != null) "$messageID-reasoning-$ordinal" else null
+            is TextStarted -> TranscriptPartID.text(messageID, ordinal)
+            is TextDelta -> TranscriptPartID.text(messageID, ordinal)
+            is TextEnded -> TranscriptPartID.text(messageID, ordinal)
+            is ToolInputStarted -> TranscriptPartID.tool(messageID, toolID)
+            is ToolInputDelta -> TranscriptPartID.tool(messageID, toolID)
+            is ToolInputEnded -> TranscriptPartID.tool(messageID, toolID)
+            is ToolCalled -> TranscriptPartID.tool(messageID, toolID)
+            is ToolProgress -> TranscriptPartID.tool(messageID, toolID)
+            is ToolSucceeded -> TranscriptPartID.tool(messageID, toolID)
+            is ToolFailed -> TranscriptPartID.tool(messageID, toolID)
+            is ReasoningDelta -> if (delta != null) TranscriptPartID.reasoning(messageID, ordinal) else null
+            is ReasoningEnded -> if (text != null) TranscriptPartID.reasoning(messageID, ordinal) else null
             is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted -> null
         }
 

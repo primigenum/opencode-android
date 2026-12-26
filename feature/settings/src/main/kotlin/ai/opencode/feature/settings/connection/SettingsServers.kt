@@ -1,5 +1,7 @@
 package ai.opencode.feature.settings.connection
 
+import ai.opencode.core.text.NaturalCompareMode
+import ai.opencode.core.text.compareLocalizedNatural
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.AlertTextFields
@@ -92,7 +94,9 @@ fun SettingsServersSection(
     var removing by remember { mutableStateOf<OpenCodeServer?>(null) }
     // A steady order, so rows never move as servers are used.
     val servers = remember(current, savedServers) {
-        switchableServers(current, savedServers).sortedWith { a, b -> localizedStandardCompare(a.friendlyName, b.friendlyName) }
+        switchableServers(current, savedServers).sortedWith { a, b ->
+            compareLocalizedNatural(a.friendlyName, b.friendlyName, java.text.Collator.PRIMARY, NaturalCompareMode.Chunks)
+        }
     }
 
     SettingsSection(modifier, header = stringResource(R.string.settings_servers_header)) {
@@ -269,40 +273,4 @@ private fun AddServerRow(send: (SettingsDelegate) -> Unit) {
     SettingsRowFrame(onClick = { send(SettingsDelegate.AddServer) }) {
         Text(stringResource(R.string.settings_servers_add_server), style = SettingsText.title, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
     }
-}
-
-/**
- * Foundation's `localizedStandardCompare`: case- and diacritic-insensitive, numbers compared by value
- * (“Mac 2” before “Mac 10”). (Was in the removed `servers/ServerTitleFeature.kt`; the drawer's
- * server menu keeps its own copy.)
- */
-private fun localizedStandardCompare(a: String, b: String): Int {
-    val collator = java.text.Collator.getInstance().apply { strength = java.text.Collator.PRIMARY }
-    val left = chunks(a)
-    val right = chunks(b)
-    for (i in 0 until minOf(left.size, right.size)) {
-        val x = left[i]
-        val y = right[i]
-        val result = if (x.first().isDigit() && y.first().isDigit()) {
-            x.trimStart('0').length.compareTo(y.trimStart('0').length).takeIf { it != 0 } ?: x.trimStart('0').compareTo(y.trimStart('0'))
-        } else {
-            collator.compare(x, y)
-        }
-        if (result != 0) return result
-    }
-    return left.size.compareTo(right.size)
-}
-
-private fun chunks(text: String): List<String> {
-    val out = ArrayList<String>()
-    val current = StringBuilder()
-    for (c in text) {
-        if (current.isNotEmpty() && current.last().isDigit() != c.isDigit()) {
-            out += current.toString()
-            current.clear()
-        }
-        current.append(c)
-    }
-    if (current.isNotEmpty()) out += current.toString()
-    return out
 }

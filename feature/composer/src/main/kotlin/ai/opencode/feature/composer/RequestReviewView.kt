@@ -2,8 +2,6 @@ package ai.opencode.feature.composer
 
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeErrorText
-import ai.opencode.core.ui.OpenCodeShape
-import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.OpenCodeSwitch
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
@@ -14,7 +12,6 @@ import ai.opencode.core.ui.OpenCodeSecondaryButton
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
-import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.server.model.OpenCodeFormFieldType
 import ai.opencode.server.model.OpenCodeFormOption
@@ -38,7 +35,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -82,12 +78,10 @@ fun RequestReviewSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     // A new request opens at the medium detent.
     LaunchedEffect(dock.selectedRequestID) { if (sheetState.isVisible) sheetState.partialExpand() }
-    ModalBottomSheet(
+    OpenCodeBottomSheet(
         onDismissRequest = onClose,
         sheetState = sheetState,
         containerColor = OpenCodeTheme.colors.canvas,
-        dragHandle = { OpenCodeSheetHandle() },
-        shape = OpenCodeShape.sheetTop,
     ) {
         RequestReviewView(dock, context, dismissMessage, send, onClose, onOpenURL)
     }
@@ -110,6 +104,7 @@ fun RequestReviewView(
     val responding = id != null && id in dock.respondingRequestIDs
     val fields = form?.activeFields(dock.formAnswers[id ?: ""] ?: emptyMap()) ?: emptyList()
     val focusManager = LocalFocusManager.current
+    val sendLabel = stringResource(CoreR.string.common_send)
     // Numeric answers exactly as typed, keyed by form and field: showing the parsed value instead would reformat "1." to "1" mid-entry.
     val numberDrafts = remember { mutableStateMapOf<String, String>() }
     LaunchedEffect(id) { focusManager.clearFocus() }
@@ -178,12 +173,12 @@ fun RequestReviewView(
                             focusManager.clearFocus()
                             send(RequestDockFeature.Action.FormSubmitTapped(id))
                         },
-                        modifier = Modifier.semantics { contentDescription = "Send" }.testTag("request-send"),
+                        modifier = Modifier.semantics { contentDescription = sendLabel }.testTag("request-send"),
                     ) {
                         if (responding) {
                             CircularProgressIndicator(Modifier.size(18.dp), color = LocalContentColor.current, strokeWidth = 2.dp)
                         } else {
-                            Text(stringResource(CoreR.string.common_send), style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium), maxLines = 1)
+                            Text(sendLabel, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium), maxLines = 1)
                         }
                     }
                 }
@@ -252,11 +247,11 @@ private fun FormField(
             OpenCodeFormFieldType.String, OpenCodeFormFieldType.Number, OpenCodeFormFieldType.Integer -> {
                 OptionRows(options, field, form.id, answers[field.key], dock, enabled, ::set)
                 if (options.isEmpty() || field.custom == true) {
-                    val draftKey = "${form.id}/${field.key}"
+                    val draftKey = answerTargetKey(form.id, field.key)
                     val value = answers[field.key]
                     val text = when (value) {
                         is OpenCodeFormValue.Str -> RequestDockAnswer.customText(value, options)
-                        is OpenCodeFormValue.Number -> numberDrafts[draftKey] ?: formatTypedNumber(value.value)
+                        is OpenCodeFormValue.Number -> numberDrafts[draftKey] ?: formatRequestNumber(value.value)
                         else -> numberDrafts[draftKey] ?: ""
                     }
                     AnswerField(
@@ -345,7 +340,3 @@ private fun AnswerField(
         )
     }
 }
-
-/** A number answer as shown back in its field. */
-private fun formatTypedNumber(value: Double): String =
-    java.text.DecimalFormat("#,##0.######", java.text.DecimalFormatSymbols.getInstance(appFormattingLocale())).format(value)

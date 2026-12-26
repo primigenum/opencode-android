@@ -13,7 +13,6 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -65,8 +64,7 @@ class VoiceCallLogLiveTests {
         store.exhaustive = false
 
         store.send(AppFeature.Action.PairingCodeScanned("not a pairing code"))
-        repeat(50) { yield() }
-        store.skipReceivedActions()
+        finishStore(store)
         assertNull(store.state.home)
         recorder.waitForLiveWrites()
 

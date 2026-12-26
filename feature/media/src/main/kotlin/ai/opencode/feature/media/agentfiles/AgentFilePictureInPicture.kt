@@ -1,13 +1,12 @@
 package ai.opencode.feature.media
 
 import ai.opencode.core.log.AppLog
-import android.app.Activity
+import ai.opencode.core.ui.findActivity
 import android.app.PendingIntent
 import android.app.PictureInPictureParams
 import android.app.RemoteAction
 import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.ContextWrapper
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
@@ -33,8 +32,8 @@ import androidx.media3.common.util.Util
 import kotlin.math.roundToInt
 
 /**
- * Picture in Picture for the file viewer's video. AVKit's behaviour, on Android's activity-level
- * PiP: the controls' button starts it; going home while a video plays starts it too; the small
+ * Picture in Picture for the file viewer's video, on Android's activity-level PiP: the controls'
+ * button starts it; going home while a video plays starts it too; the small
  * window plays and pauses; closing it pauses; expanding it returns to the viewer. The viewer fills
  * the window, so in PiP the page shows only the video ([isActive]).
  *
@@ -64,7 +63,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action != action) return
-            // As the viewer's own button: an ended video starts over (AVKit's play after the end).
+            // As the viewer's own button: an ended video starts over.
             Util.handlePlayPauseButtonAction(player)
         }
     }
@@ -78,7 +77,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
     private val modeListener = Consumer<PictureInPictureModeChangedInfo> { info ->
         isActive = info.isInPictureInPictureMode
         AppLog.app.debug { "Agent file PiP ${if (info.isInPictureInPictureMode) "began" else "ended"}" }
-        // Closed with its ×: the activity has stopped (expanding it leaves it started). AVKit pauses then.
+        // Closed with its ×: the activity has stopped (expanding it leaves it started), so pause.
         if (!info.isInPictureInPictureMode && !activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
             player.pause()
         }
@@ -118,7 +117,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
 
     private fun params(): PictureInPictureParams {
         val builder = PictureInPictureParams.Builder()
-            // Like AVKit's, the window follows the playing video home.
+            // The window follows the playing video home.
             .setAutoEnterEnabled(player.isPlaying)
             .setSeamlessResizeEnabled(true)
             .setActions(listOf(playPauseAction()))
@@ -166,7 +165,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
 /** The player's Picture in Picture, or null where there's no activity (previews) or it's audio. */
 @Composable
 internal fun rememberAgentFilePictureInPicture(player: Player, isAudio: Boolean): AgentFilePictureInPicture? {
-    val activity = LocalContext.current.findComponentActivity() ?: return null
+    val activity = LocalContext.current.findActivity() as? ComponentActivity ?: return null
     if (isAudio) return null
     val pip = remember(activity, player) { AgentFilePictureInPicture(activity, player) }
     DisposableEffect(pip) {
@@ -174,11 +173,4 @@ internal fun rememberAgentFilePictureInPicture(player: Player, isAudio: Boolean)
         onDispose { pip.detach() }
     }
     return pip
-}
-
-private tailrec fun Context.findComponentActivity(): ComponentActivity? = when (this) {
-    is ComponentActivity -> this
-    is Activity -> null
-    is ContextWrapper -> baseContext.findComponentActivity()
-    else -> null
 }

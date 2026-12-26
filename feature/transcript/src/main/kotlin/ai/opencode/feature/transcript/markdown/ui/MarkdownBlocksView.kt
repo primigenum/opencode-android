@@ -12,8 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 
 /**
- * iOS `MarkdownBlocksView`: a run of blocks with the transcript's spacing between them
- * (`MarkdownStyle.gap(after:before:)`).
+ * A run of blocks with the transcript's spacing between them (`MarkdownStyle.gap(after:before:)`).
  *
  * @param rowID the row's identity: keys the reveal records when [revealItem] isn't given.
  * @param isGrowing whether the reply can still grow (its session is running). Once it can't,
@@ -21,8 +20,8 @@ import androidx.compose.ui.Modifier
  * @param revealItem a streamed reply's item: text that arrives fades in. Null shows the
  *   blocks as history (compaction summaries, the file viewer).
  * @param imageScope the reply these blocks belong to, when they're only part of it.
- * @param selectionItemID the reply row these blocks are (iOS `selectionItemID`): their text
- *   joins the list's one selection across the reply. Null keeps each block selectable alone.
+ * @param selectionItemID the reply row these blocks are: their text joins the list's one
+ *   selection across the reply. Null keeps each block selectable alone.
  * @param leadingKind the block before [blocks] in the reply, for the first block's gap when
  *   [blocks] is only a part of it.
  * @param contextBlocks the reply's whole blocks when [blocks] is a part: what image and folder
@@ -43,8 +42,8 @@ fun MarkdownBlocksView(
     growsTail: Boolean = isGrowing,
 ) {
     val style = currentMarkdownStyle()
-    // The list's reveal when it provides one; otherwise this row's own (a row LazyColumn
-    // brings back starts as history, which is what iOS's list-owned records give it too).
+    // The list's reveal when it provides one; otherwise this row's own (a row LazyColumn brings
+    // back starts as history, matching the list-owned records).
     val reveal = LocalTranscriptTextReveal.current ?: remember(rowID) { TranscriptTextReveal() }
     val arrivals = if (revealItem != null) reveal.arrivals(revealItem, blocks, reveal.now()) else emptyMap()
     if (revealItem != null && !isGrowing) reveal.settle(revealItem)
@@ -104,7 +103,7 @@ fun namedFolders(blocks: List<OpenCodeMarkdownBlock>): List<String> {
     return folders
 }
 
-/** The images the blocks name, in reading order (iOS `MarkdownBlocksView.namedImages(in:)`). */
+/** The images the blocks name, in reading order. */
 fun namedImages(blocks: List<OpenCodeMarkdownBlock>): List<AgentFileReference> = blocks.flatMap { block ->
     when (val kind = block.kind) {
         is OpenCodeMarkdownBlock.Kind.Files -> kind.files.filter { it.kind == AgentFileReference.Kind.Image }

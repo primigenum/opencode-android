@@ -454,7 +454,7 @@ private fun LiveCallCoordinator.requeue(appends: List<PendingAppend>, failedOn: 
 internal fun LiveCallCoordinator.deliveryNote(append: PendingAppend): String? {
     if (append.kind == LiveAppendKind.commentary && append.enqueuedAt != null) return null
     val now = clock.now()
-    fun seconds(duration: Duration) = String.format(Locale.ROOT, "%.1f s", duration.inWholeNanoseconds / 1e9)
+    fun seconds(duration: Duration) = String.format(Locale.ROOT, "%.1f s", secondsOf(duration))
     var text = "Sent ${append.kind.rawValue} to the voice agent · held ${seconds(append.enqueuedAt?.let { now - it } ?: Duration.ZERO)}"
     if (quietGate.assistantSpeaking) text += " · while it was speaking"
     else quietGate.lastAssistantSpeechAt?.let { text += " · it last spoke ${seconds(now - it)} before" }

@@ -15,18 +15,10 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeProjectIcon
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.test.runTest
-import okhttp3.Headers
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.TemporaryFolder
-import java.io.IOException
 import java.time.Instant
-import java.util.Base64
-import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Other modules:
@@ -38,7 +30,6 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 class ProjectIconTests {
     @get:Rule val isolation = TestIsolationRule()
-    @get:Rule val folder = TemporaryFolder()
 
     @Test
     fun homeFeatureAppliesProjectUpdatedEvent() = runTest {
@@ -84,11 +75,5 @@ class ProjectIconTests {
             cached,
         )
         store.finish()
-    }
-
-    private companion object {
-        val cachedSVG = "data:image/svg+xml;base64," + Base64.getEncoder().encodeToString(
-            """<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#111111"/><rect x="16" y="16" width="32" height="32" fill="white"/></svg>""".toByteArray(),
-        )
     }
 }

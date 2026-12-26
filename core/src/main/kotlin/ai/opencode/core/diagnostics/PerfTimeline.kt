@@ -32,7 +32,7 @@ object PerfTimeline {
     /** A token for a new transcript while measuring, else null: nothing is allocated or locked for transcripts made while it's off. */
     fun makeRowsToken(): RowsToken? = if (isEnabled) RowsToken() else null
 
-    // MARK: Reports
+    // Reports
 
     fun appLaunched() {
         if (!isEnabled) return
@@ -194,7 +194,7 @@ object PerfTimeline {
         }
     }
 
-    // MARK: Fresh frames
+    // Fresh frames
 
     private val main by lazy { Handler(Looper.getMainLooper()) }
 
@@ -261,7 +261,7 @@ object PerfTimeline {
         mark("perf_switch_complete", switching.sessionID, since = switching.interval.start)
     }
 
-    // MARK: State
+    // State
 
     /** An open trace section: its [PerfTrace] cookie and its start (`System.nanoTime`). */
     private data class Interval(val signpost: Int, val start: Long)

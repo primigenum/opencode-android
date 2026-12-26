@@ -7,6 +7,7 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.scene.ActiveScene
+import ai.opencode.core.scene.SceneWindowClient
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.Store
@@ -16,7 +17,6 @@ import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.restoringInitialSession
 import ai.opencode.feature.drawer.wasAwayLongEnoughForNewSession
 import ai.opencode.feature.system.NotificationDestination
-import ai.opencode.feature.system.SceneWindowClient
 import ai.opencode.feature.system.SessionWindowTarget
 import ai.opencode.feature.system.WindowsClient
 import android.app.Activity

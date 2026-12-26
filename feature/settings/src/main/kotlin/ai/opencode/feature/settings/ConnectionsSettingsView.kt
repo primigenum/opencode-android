@@ -6,7 +6,6 @@ import ai.opencode.core.store.collectState
 import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeIcon
-import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.ProviderIcon
@@ -15,7 +14,6 @@ import ai.opencode.feature.settings.serverdetails.methodTitle
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeAccount
 import ai.opencode.server.model.OpenCodeIntegration
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -28,7 +26,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -45,12 +42,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -272,32 +263,6 @@ private fun LazyListScope.providerSection(
             ProviderRow(integration, pick)
         }
     }
-}
-
-/** One row's slice of a section card: the card's fill and border, with the card's corners only on its first and last rows. */
-@Composable
-private fun Modifier.cardSlice(isFirst: Boolean, isLast: Boolean): Modifier {
-    val fill = OpenCodeTheme.colors.groupedCard
-    val border = OpenCodeTheme.colors.border
-    val top = if (isFirst) OpenCodeRadius.card else 0.dp
-    val bottom = if (isLast) OpenCodeRadius.card else 0.dp
-    return clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
-        .background(fill)
-        .drawWithContent {
-            drawContent()
-            // The whole card's outline, drawn past the edges this row shares with its neighbours, where the clip cuts it off.
-            val stroke = 1.dp.toPx()
-            val radius = OpenCodeRadius.card.toPx()
-            val above = if (isFirst) 0f else radius * 2
-            val below = if (isLast) 0f else radius * 2
-            drawRoundRect(
-                color = border,
-                topLeft = Offset(stroke / 2, stroke / 2 - above),
-                size = Size(size.width - stroke, size.height - stroke + above + below),
-                cornerRadius = CornerRadius(radius),
-                style = Stroke(stroke),
-            )
-        }
 }
 
 @Composable

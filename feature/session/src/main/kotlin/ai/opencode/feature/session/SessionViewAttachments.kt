@@ -137,18 +137,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// Port of iOS `Session/SessionView+Attachments.swift`: the composer's pending attachments row
-// (images, pasted text, inline PDFs, uploading files, the location card), image and file imports
-// with their errors and the large-upload confirmation, dropped text, and the + menu's items. The
-// imports run on :feature:composer's `ComposerImageImporter` / `ComposerFileImporter`; the cards
-// are the composer's (`PastedTextCard`, `ComposerFileChip`, `ComposerLocationAttachment`) and
-// media's `FileAttachmentCard`. The + menu's open/close/morph state lives in `SessionView`.
+// The composer's pending attachments row (images, pasted text, inline PDFs, uploading files, the
+// location card), image and file imports with their errors and the large-upload confirmation,
+// dropped text, and the + menu's items. The imports run on :feature:composer's
+// `ComposerImageImporter` / `ComposerFileImporter`; the cards are the composer's (`PastedTextCard`,
+// `ComposerFileChip`, `ComposerLocationAttachment`) and media's `FileAttachmentCard`. The + menu's
+// open/close/morph state lives in `SessionView`.
 
-// region Imports (iOS `startImageImport`, `startFileImport`, `importPickedFiles`, drops)
+// region Imports
 
 /**
- * The session screen's attachment imports, iOS `SessionView`'s `imageImporter`, `fileImporter`,
- * `attachmentError` and `largeUpload`. Owned by the screen ([rememberSessionAttachmentImporter]
+ * The session screen's attachment imports: the image and file importers, their error and the
+ * large-upload confirmation. Owned by the screen ([rememberSessionAttachmentImporter]
  * in `SessionView`) so an import outlives the picker or sheet that started it; its results go to
  * the reducer as `attachmentAdded` / `filesStaged`. One image import runs at a time (a new one
  * supersedes it); file imports each finish on their own. Results for a composer that's no longer
@@ -159,7 +159,7 @@ class SessionAttachmentImporter internal constructor(
     private val store: StoreOf<SessionFeature.State, SessionFeature.Action>,
     private val scope: CoroutineScope,
 ) {
-    /** Files over [LARGE_UPLOAD_BYTES] wait for this confirmation (iOS `SessionView.LargeUpload`). */
+    /** Files over [LARGE_UPLOAD_BYTES] wait for this confirmation. */
     data class LargeUpload(val files: List<ComposerStagedFile>, val onStaged: (() -> Unit)?) {
         val title: String get() = localized(R.string.session_large_upload_title, AttachmentFileType.byteCount(files.sumOf { it.size }))
 
@@ -171,32 +171,32 @@ class SessionAttachmentImporter internal constructor(
             }
     }
 
-    /** iOS `imageImporter`. */
+    /** The image importer. */
     val imageImporter = ComposerImageImporter(scope)
 
-    /** iOS `fileImporter`. */
+    /** The file importer. */
     val fileImporter = ComposerFileImporter(scope)
 
-    /** “Couldn’t Add Image” alert's message (iOS `attachmentError`). */
+    /** “Couldn’t Add Image” alert's message. */
     var attachmentError: String? by mutableStateOf(null)
 
     /** The large-upload confirmation waiting, if any. */
     var largeUpload: LargeUpload? by mutableStateOf(null)
         private set
 
-    /** iOS `imageImporter.isLoading`. */
+    /** Whether an image import is running. */
     val isLoadingImages: Boolean get() = imageImporter.isLoading
 
-    /** iOS `fileImporter.isLoading`. */
+    /** Whether a file import is running. */
     val isLoadingFiles: Boolean get() = fileImporter.isLoading
 
     /** The composer an import started in is still the one on screen. */
     private fun sameComposer(identity: SessionFeature.State.TaskIdentity): Boolean = store.state.taskIdentity == identity
 
     /**
-     * iOS `startImageImport`: loads, size-checks (20 MB) and re-encodes each image, adding each as
-     * it lands. [onFailure] gets a source's chosen attachment ID when it fails; [onAdded] runs once
-     * when at least one was added; otherwise the error explains why none were.
+     * Loads, size-checks (20 MB) and re-encodes each image, adding each as it lands. [onFailure]
+     * gets a source's chosen attachment ID when it fails; [onAdded] runs once when at least one was
+     * added; otherwise the error explains why none were.
      */
     fun startImageImport(
         sources: List<ComposerImageSource>,
@@ -227,21 +227,21 @@ class SessionAttachmentImporter internal constructor(
                     }
                 }
             },
-            // iOS `maxPhotoSelection(plusMenu: true)`: the + menu's 8.
+            // The + menu's photo pick limit is 8.
             limit = AttachmentPickerButton.MAX_PHOTO_SELECTION,
         )
     }
 
-    /** iOS `cancelImageImport`. */
+    /** Cancels the running image import and clears its error. */
     fun cancelImageImport() {
         imageImporter.cancel()
         attachmentError = null
     }
 
     /**
-     * iOS `startFileImport`: stages each picked file (a private copy the upload streams from). A
-     * file over 200 MB asks first ([largeUpload]); otherwise they go to the reducer as
-     * `filesStaged`. A picked video keeps its pick's ID ([ComposerFileSource.PhotosPickerItem]).
+     * Stages each picked file (a private copy the upload streams from). A file over 200 MB asks
+     * first ([largeUpload]); otherwise they go to the reducer as `filesStaged`. A picked video
+     * keeps its pick's ID ([ComposerFileSource.PhotosPickerItem]).
      */
     fun startFileImport(
         sources: List<ComposerFileSource>,
@@ -288,8 +288,8 @@ class SessionAttachmentImporter internal constructor(
     }
 
     /**
-     * iOS `importPickedFiles`: from Files, images keep the inline image path and everything else
-     * uploads. [onFocus] is `focusComposer`.
+     * From Files, images keep the inline image path and everything else uploads. [onFocus] returns
+     * keyboard focus to the composer.
      */
     fun importPickedFiles(uris: List<Uri>, onFocus: () -> Unit) {
         if (uris.isEmpty()) return
@@ -303,10 +303,10 @@ class SessionAttachmentImporter internal constructor(
     }
 
     /**
-     * iOS `handleComposerDrop(_:)`: something dropped anywhere on the composer. Images attach as
-     * photos and other files stage as uploads (only while the composer takes attachments, not
-     * answering a request); text joins the draft ([insertDroppedText]). False when nothing in
-     * [clip] was usable. The caller holds the drop's URI permissions while the imports read.
+     * Something dropped anywhere on the composer. Images attach as photos and other files stage as
+     * uploads (only while the composer takes attachments, not answering a request); text joins
+     * the draft ([insertDroppedText]). False when nothing in [clip] was usable. The caller holds
+     * the drop's URI permissions while the imports read.
      */
     fun handleComposerDrop(clip: android.content.ClipData, mimeTypes: List<String>): Boolean {
         val canAttach = store.state.takesPasteAttachments
@@ -325,8 +325,8 @@ class SessionAttachmentImporter internal constructor(
     }
 
     /**
-     * The text half of iOS `handleComposerDrop` (and a pasted text the field didn't take): a long
-     * text becomes a Pasted Text attachment, anything else joins the draft on its own line.
+     * The text half of a composer drop (and a pasted text the field didn't take): a long text
+     * becomes a Pasted Text attachment, anything else joins the draft on its own line.
      */
     fun insertDroppedText(text: String) {
         if (text.isEmpty()) return
@@ -342,9 +342,9 @@ class SessionAttachmentImporter internal constructor(
     }
 
     /**
-     * iOS `syncPickedPhotos` / `addLibraryPhotos`: photos picked in the system picker attach at
-     * once — images on the inline image path, videos as uploads (when the server takes them).
-     * At most [AttachmentPickerButton.MAX_PHOTO_SELECTION] (8). [onAdded] is `focusComposer`.
+     * Photos picked in the system picker attach at once — images on the inline image path, videos
+     * as uploads (when the server takes them). At most [AttachmentPickerButton.MAX_PHOTO_SELECTION]
+     * (8). [onAdded] returns keyboard focus to the composer.
      */
     fun importPickedMedia(uris: List<Uri>, onAdded: (() -> Unit)? = null) {
         if (uris.isEmpty()) return
@@ -355,29 +355,29 @@ class SessionAttachmentImporter internal constructor(
             val images = kinds.filterNot { it.second }.map { it.first }
             val uploads = store.state.supportsFileUploads
             if (videos.isNotEmpty() && uploads) startFileImport(videos.map { ComposerFileSource.PhotosPickerItem(it) }, onStaged = onAdded)
-            // A video the server can't take as a file attaches as its first frame, as iOS's loader does.
+            // A video the server can't take as a file attaches as its first frame.
             val imageSources = images + if (uploads) emptyList() else videos
             if (imageSources.isNotEmpty()) startImageImport(imageSources.map { ComposerImageSource.PhotosPickerItem(it) }, onAdded = onAdded)
         }
     }
 
-    /** iOS `captureCameraPhoto`: a photo taken in the composer's camera attaches like a picked one. */
+    /** A photo taken in the composer's camera attaches like a picked one. */
     fun captureCameraPhoto(data: ByteArray, onAdded: (() -> Unit)? = null) {
         startImageImport(listOf(ComposerImageSource.Data(data)), onAdded = onAdded)
     }
 
-    /** iOS `pasteAttachments`: images from the clipboard (the + menu's Paste). */
+    /** Images from the clipboard (the + menu's Paste). */
     fun pasteAttachments(sources: List<ComposerImageSource>, onAdded: (() -> Unit)? = null) {
         startImageImport(sources, onAdded = onAdded)
     }
 
-    /** The + menu's Paste: the clipboard's images, read through [PasteboardClient] (iOS `PasteButton`'s providers). */
+    /** The + menu's Paste: the clipboard's images, read through [PasteboardClient]. */
     fun pasteClipboardImages() {
         val uris = dependency(PasteboardClient).imageURIs()
         if (uris.isNotEmpty()) pasteAttachments(uris.map(ComposerImageSource::ItemProvider))
     }
 
-    /** iOS `removeComposerAttachment`: an image, paste or inline file by its ID, or an upload. */
+    /** An image, paste or inline file by its ID, or an upload. */
     fun removeComposerAttachment(id: String) {
         val state = store.state
         val index = state.pendingAttachments.indexOfFirst { it.id == id }
@@ -389,12 +389,12 @@ class SessionAttachmentImporter internal constructor(
         store.send(SessionFeature.Action.fileRemoved(file.id))
     }
 
-    /** iOS `composerAttachmentIDs`: what the composer holds, by ID. */
+    /** What the composer holds, by ID. */
     val composerAttachmentIDs: Set<String>
         get() = store.state.pendingAttachments.map { it.id }.toSet() + store.state.pendingFiles.map { it.id.toString() }
 
     companion object {
-        /** iOS `SessionView.largeUploadBytes`. */
+        /** Size over which files ask before uploading. */
         const val LARGE_UPLOAD_BYTES: Long = 200L * 1024 * 1024
     }
 }
@@ -433,8 +433,8 @@ internal fun drawingAccessories(store: StoreOf<SessionFeature.State, SessionFeat
     { mediaID -> ComposerPhotoViewer.flightAccessories(mediaID, store.state.pendingAttachments, context, store.state.pendingFiles) }
 
 /**
- * The two import alerts iOS `SessionView` presents: “Couldn’t Add Image” with the import's
- * error, and “Upload <size>?” for very large files.
+ * The two import alerts: “Couldn’t Add Image” with the import's error, and “Upload <size>?” for
+ * very large files.
  */
 @Composable
 fun SessionAttachmentAlerts(importer: SessionAttachmentImporter) {
@@ -464,10 +464,9 @@ fun SessionAttachmentAlerts(importer: SessionAttachmentImporter) {
 // region + menu items
 
 /**
- * iOS `attachmentMenuItems`: Camera (when there is one), Photos, Files (when the server takes
- * uploads), Location (one at a time; kept while the menu closes after choosing it), Paste
- * (when the clipboard has an image) and Correct by Voice (while dictation is available and
- * idle).
+ * The + menu's items: Camera (when there is one), Photos, Files (when the server takes uploads),
+ * Location (one at a time; kept while the menu closes after choosing it), Paste (when the
+ * clipboard has an image) and Correct by Voice (while dictation is available and idle).
  */
 fun sessionAttachmentMenuItems(
     hasCamera: Boolean,
@@ -486,9 +485,8 @@ fun sessionAttachmentMenuItems(
 }
 
 /**
- * iOS `AttachmentCameraView` in a `fullScreenCover` (black, dark): the + menu's Camera. A photo
- * attaches like a picked one and brings the keyboard back ([onAdded], iOS `focusComposer`);
- * Close or system Back puts the camera away.
+ * The + menu's Camera, full screen in black. A photo attaches like a picked one and brings the
+ * keyboard back ([onAdded]); Close or system Back puts the camera away.
  */
 @Composable
 fun SessionAttachmentCamera(importer: SessionAttachmentImporter, onDismiss: () -> Unit, onAdded: () -> Unit) {
@@ -544,22 +542,22 @@ private suspend fun LazyListState.reveal(index: Int) {
 }
 
 /**
- * iOS `pendingAttachmentsRow`: the composer's attachments in one horizontal row — images, pasted
- * texts, inline files (PDFs the model reads), uploading files, then the location card — each with
- * a remove button over its top trailing corner. Values in, actions out; no store.
+ * The composer's attachments in one horizontal row — images, pasted texts, inline files (PDFs the
+ * model reads), uploading files, then the location card — each with a remove button over its top
+ * trailing corner. Values in, actions out; no store.
  *
  * @param attachments `state.pendingAttachments`.
  * @param files `state.pendingFiles`.
  * @param canRetryFiles `state.supportsFileUploads` (a failed upload offers retry).
- * @param showsLocation whether the location card is mounted (iOS `locationGate.isMounted`).
+ * @param showsLocation whether the location card is mounted.
  * @param location `state.pendingLocation`; null while locating.
  * @param isLocating `state.isLocating`.
  * @param onRemoveAttachment `.attachmentRemoved(index)`.
  * @param onRemoveFile `.fileRemoved(id)` (cancels an upload in flight).
  * @param onRetryFile `.fileRetryTapped(id)`.
  * @param onRemoveLocation `.locationRemoved`.
- * @param onOpenPastedText opens a paste's viewer (iOS `PastedTextCard` tap).
- * @param onOpenLocation opens the card's maps URL (iOS `openURL(location.mapsURL)`).
+ * @param onOpenPastedText opens a paste's viewer.
+ * @param onOpenLocation opens the card's maps URL.
  */
 @Composable
 fun PendingAttachmentsRow(
@@ -576,11 +574,11 @@ fun PendingAttachmentsRow(
     onOpenPastedText: (OpenCodeOutgoingAttachment) -> Unit,
     onOpenLocation: (String) -> Unit,
     modifier: Modifier = Modifier,
-    /** iOS `presentComposerPhoto(id)`: a tap opens the pending photo full screen. */
+    /** A tap opens the pending photo full screen; receives its ID. */
     onOpenPhoto: ((String) -> Unit)? = null,
-    /** iOS `composerExpanded`: the composer pads its content at the top only when collapsed. */
+    /** The composer pads its content at the top only when collapsed. */
     composerExpanded: Boolean = false,
-    /** iOS `store.server`: restored `media:<hash>` photos load their bytes from it. */
+    /** Server used to load a restored `media:<hash>` photo's bytes. */
     server: OpenCodeServer? = null,
     quotes: List<ComposerQuote> = emptyList(),
     onRemoveQuote: (String) -> Unit = {},
@@ -589,8 +587,8 @@ fun PendingAttachmentsRow(
 ) {
     val reduceMotion = rememberReduceMotion()
     val openedQuoteID = commentingQuoteID
-    // iOS `styled`: the tiles sit `attachmentInset` from the surface's top and leading edges and
-    // stand as tall as the row's location or file.
+    // The tiles sit `attachmentInset` from the surface's top and leading edges and stand as tall
+    // as the row's location or file.
     val inset = ComposerTunables.attachmentInset.dp
     val inner = ComposerTunables.innerHorizontal.dp
     val parentTop = if (composerExpanded) 0.dp else ComposerTunables.innerVertical.dp
@@ -710,7 +708,7 @@ fun PendingAttachmentsRow(
                     onRemove = removing(key) { onRemoveAttachment(index) },
                     modifier = item,
                 ) {
-                    // iOS `pastedTextChip`: 220 × 76 on the secondary fill, room for the remove button.
+                    // The paste chip: 220 × 76 on the secondary fill, room for the remove button.
                     PastedTextCard(
                         summary = summary,
                         onOpen = { onOpenPastedText(attachment) },
@@ -718,8 +716,8 @@ fun PendingAttachmentsRow(
                         height = ComposerFileChip.height,
                         fill = MaterialTheme.colorScheme.surfaceContainerHighest,
                         shape = RoundedCornerShape(ComposerFileChip.cornerRadius),
-                        // iOS 14 pt, plus the × reaching further in here: its 48 dp target (iOS
-                        // 44 pt) centres the 22 dp disc 2 dp further in, and the disc is ~1 dp wider.
+                        // 14 dp, plus the × reaching further in here: its 48 dp target centres the
+                        // 22 dp disc 2 dp further in, and the disc is ~1 dp wider.
                         headerTrailingInset = 17.dp,
                     )
                 }
@@ -815,11 +813,11 @@ fun PendingAttachmentsRow(
 }
 
 /**
- * iOS `removableAttachment`'s removal transition. A removed attachment leaves the row at once (the
- * durable state changes immediately and its siblings reflow) while its last frame stays where it
- * sat and plays the exit: [AttachmentRemoval]'s blur, scale and fade in the New Plus Menu, and a
- * fade toward 0.72 scale over 0.2 s otherwise (nothing under Reduce Motion). A send's attachments
- * leave without it (iOS `.identity` while `images.isActive`): only a tapped × departs.
+ * The removal transition. A removed attachment leaves the row at once (the durable state changes
+ * immediately and its siblings reflow) while its last frame stays where it sat and plays the
+ * exit: [AttachmentRemoval]'s blur, scale and fade in the New Plus Menu, and a fade toward 0.72
+ * scale over 0.2 s otherwise (nothing under Reduce Motion). A send's attachments leave without
+ * it: only a tapped × departs.
  */
 @Stable
 private class DepartingAttachments(private val graphics: GraphicsContext, private val scope: CoroutineScope, private val density: Density) {
@@ -902,8 +900,8 @@ private class ReleaseOnDetach(val onDetach: () -> Unit) : ModifierNodeElement<Re
 }
 
 /**
- * iOS `removableAttachment`: [content] with a remove button (×) over its top trailing corner,
- * entering scaled from 0.72 with a fade (a fade under reduce motion).
+ * [content] with a remove button (×) over its top trailing corner, entering scaled from 0.72
+ * with a fade (a fade under reduce motion).
  */
 @Composable
 fun RemovableAttachment(
@@ -949,8 +947,8 @@ fun RemovableAttachment(
 }
 
 /**
- * iOS `attachmentThumbnail`: the image, 76 × 76 with 22 dp corners, decoded off the main thread,
- * with a video's “▶ 0:50”. [onOpen] opens it full screen (iOS `presentComposerPhoto`).
+ * The image, 76 × 76 with 22 dp corners, decoded off the main thread, with a video's “▶ 0:50”.
+ * [onOpen] opens it full screen.
  */
 @Composable
 private fun AttachmentThumbnail(
@@ -958,10 +956,10 @@ private fun AttachmentThumbnail(
     index: Int,
     modifier: Modifier = Modifier,
     onOpen: (() -> Unit)? = null,
-    /** iOS `GrowingAttachmentImage(height:)`: New Plus Menu's photos grow to the row's height, aspect-filled. */
+    /** The tile's height in the row; New Plus Menu's photos grow to it, aspect-filled. */
     height: () -> Dp = { PendingAttachmentMetrics.slotSide },
     radius: Dp = PendingAttachmentMetrics.slotRadius,
-    /** iOS `GrowingAttachmentImage(server:)`: a restored `media:<hash>` photo with no bytes loads from here. */
+    /** A restored `media:<hash>` photo with no bytes loads from here. */
     server: OpenCodeServer? = null,
 ) {
     val density = LocalDensity.current
@@ -1019,8 +1017,8 @@ private fun AttachmentThumbnail(
 }
 
 /**
- * iOS `pendingVideoTile`: a picked video drawn like a photo tile, its first frame with its
- * duration and a spinner while the movie uploads. [onOpen] plays it full screen.
+ * A picked video drawn like a photo tile, its first frame with its duration and a spinner while
+ * the movie uploads. [onOpen] plays it full screen.
  */
 @Composable
 private fun PendingVideoTile(
@@ -1081,7 +1079,7 @@ private fun PendingVideoTile(
     }
 }
 
-/** iOS `.padding(.horizontal, -inner)`: lays the row out [inset] wider on each side than its slot. */
+/** Lays the row out [inset] wider on each side than its slot. */
 private fun Modifier.outsetHorizontally(inset: Dp): Modifier =
     if (inset == 0.dp) {
         this

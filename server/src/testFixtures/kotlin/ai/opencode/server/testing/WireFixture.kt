@@ -6,6 +6,9 @@ import ai.opencode.server.UrlErrorCode
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
+import kotlinx.coroutines.CompletableDeferred
+import okhttp3.Call
+import okhttp3.EventListener
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -25,6 +28,8 @@ import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.net.UnknownServiceException
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
@@ -99,11 +104,15 @@ class WireFixture(
     private val scheme = scheme
     private val lock = Any()
     private val captured = mutableListOf<Request>()
+    private val firstRequest = CompletableDeferred<Unit>()
 
     val url: String get() = "$scheme://$host"
     val server: OpenCodeServer get() = OpenCodeServer(url = url, username = "user", password = "secret")
 
     val requests: List<Request> get() = synchronized(lock) { captured.toList() }
+
+    /** Suspends until the fixture's first request arrives, without polling. */
+    suspend fun awaitRequest() = firstRequest.await()
 
     init {
         TestNetworkBlock.registerMock(host, Interceptor { chain -> respond(chain) })
@@ -127,6 +136,7 @@ class WireFixture(
             url = urlRequest.url,
         )
         synchronized(lock) { captured += request }
+        firstRequest.complete(Unit)
         return when (val answer = reply(request)) {
             is Reply.Failure -> throw failure(answer.code)
             is Reply.Open -> Response.Builder()
@@ -186,15 +196,23 @@ class WireFixture(
     companion object {
         /**
          * Waits as a socket with nothing to read would: until the call is cancelled, or its read
-         * timeout passes (then it throws the timeout the socket would).
+         * timeout passes (then it throws the timeout the socket would). The call's cancellation
+         * listener wakes the wait; the timeout is the bounded wait the socket itself would have.
          */
         private fun waitUntilCancelled(chain: Interceptor.Chain) {
             val limit = chain.readTimeoutMillis().toLong()
-            val started = System.nanoTime()
-            while (!chain.call().isCanceled()) {
-                if (limit > 0 && (System.nanoTime() - started) / 1_000_000 >= limit) throw SocketTimeoutException("timeout")
-                Thread.sleep(5)
+            val call = chain.call()
+            val cancelled = CountDownLatch(1)
+            call.addEventListener(object : EventListener() {
+                override fun canceled(call: Call) = cancelled.countDown()
+            })
+            if (call.isCanceled()) cancelled.countDown()
+            val signalled = if (limit > 0) cancelled.await(limit, TimeUnit.MILLISECONDS) else {
+                cancelled.await()
+                true
             }
+            if (!signalled) throw SocketTimeoutException("timeout")
+            throw IOException("Canceled")
         }
 
         /** The JVM exception `UrlErrorCode.fromThrowable` reads back as [code]. */

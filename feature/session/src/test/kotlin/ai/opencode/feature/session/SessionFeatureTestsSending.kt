@@ -320,8 +320,6 @@ class SessionFeatureTestsSending {
         h.skipInFlightEffects()
     }
 
-    // MARK: Working line
-
     private fun Harness.workingRunStore(state: State, transcript: List<OpenCodeTranscriptItem> = emptyList()): TestStore<State, Action> {
         val session = state.session ?: testSession()
         val store = store(state) {

@@ -19,6 +19,7 @@ import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.RollingNumberAlignment
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.accessibilityFocusRequest
+import ai.opencode.core.ui.blockTouches
 import ai.opencode.feature.drawer.DrawerListFooter
 import ai.opencode.feature.drawer.R
 import ai.opencode.feature.drawer.catchup.DrawerCatchUpFinishedLabel
@@ -76,8 +77,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -351,17 +350,10 @@ private fun Collapse(
         Box(
             modifier
                 .padding(horizontal = DrawerMetrics.rowEdge)
-                .then(if (visible) Modifier else Modifier.blockingTouches()),
+                .then(if (visible) Modifier else Modifier.blockTouches()),
         ) {
             content()
         }
-    }
-}
-
-/** Takes the touches so nothing in the row reacts. */
-private fun Modifier.blockingTouches(): Modifier = pointerInput(Unit) {
-    awaitPointerEventScope {
-        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
     }
 }
 

@@ -93,7 +93,7 @@ class VoiceProviderTests {
 
     private val gptLiveServerRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive))
 
-    // MARK: States
+    // States
 
     /**
      * Ready, No key, Update OpenCode and Offline come from the models list,
@@ -126,7 +126,7 @@ class VoiceProviderTests {
         assertTrue(VoiceProviderState.unknown.label == null && VoiceProviderState.unknown.symbol == null)
     }
 
-    // MARK: Automatic
+    // Automatic
 
     /**
      * Automatic takes the connected server while it can (or can't be known
@@ -347,7 +347,7 @@ class VoiceProviderTests {
         assertEquals(listOf("sk-phone"), keys.value)
     }
 
-    // MARK: A pick
+    // A pick
 
     /**
      * The connected server picked, and too old: the call fails saying so,
@@ -402,7 +402,7 @@ class VoiceProviderTests {
         effects.skipInFlightEffects()
     }
 
-    // MARK: Pins and reconnects
+    // Pins and reconnects
 
     /**
      * Choose Automatically off on My Mac pins My Mac itself: switched to
@@ -479,7 +479,7 @@ class VoiceProviderTests {
         assertEquals(VoiceServerChoice.Automatic, VoiceServerChoice.Automatic.pinningConnected(server))
     }
 
-    // MARK: Failures
+    // Failures
 
     /**
      * One sentence and the button that fixes it: a server's failure never

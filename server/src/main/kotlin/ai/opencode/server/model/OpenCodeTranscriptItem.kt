@@ -123,7 +123,7 @@ class OpenCodeOutgoingAttachment(
     /** Local playback source for a poster; never part of the prompt URI. */
     val localVideoURI: String? = null,
 ) {
-    val isImage: Boolean get() = mime.startsWith("image/")
+    val isImage: Boolean get() = isImageMime(mime)
 
     val dataURL: String get() = "data:$mime;base64,${Base64.getEncoder().encodeToString(data)}"
 

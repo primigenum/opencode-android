@@ -52,13 +52,12 @@ import kotlin.math.exp
 import kotlin.math.max
 
 /**
- * A band's grow-in or close, timed like the list's disclosure motion (iOS `BandMotion`): the
- * same critically damped spring (`spring(duration:bounce: 0)`), so the band's drawn edge rides
- * the row's growing edge. Pure math; [BandClock] drives it with a Compose spring of the same
- * stiffness (`ω = 2π / duration`, damping ratio 1).
+ * A band's grow-in or close, timed like the list's disclosure motion: a critically damped
+ * spring, so the band's drawn edge rides the row's growing edge. Pure math; [BandClock] drives
+ * it with a Compose spring of the same stiffness (`ω = 2π / duration`, damping ratio 1).
  */
 object BandMotion {
-    /** UIKit's and SwiftUI's `spring(duration:bounce: 0)`. */
+    /** The critically damped spring's progress (duration and zero bounce). */
     fun progress(elapsed: Double, duration: Double): Double {
         if (elapsed <= 0) return 0.0
         val omega = 2 * PI / duration
@@ -86,13 +85,13 @@ object BandMotion {
     }
 }
 
-/** How much of a [TranscriptBand] is drawn, 0…1 (iOS `EnvironmentValues.bandReveal`). Read while drawing. */
+/** How much of a [TranscriptBand] is drawn, 0…1. Read while drawing. */
 val LocalBandReveal = compositionLocalOf<() -> Float> { { 1f } }
 
 /**
- * Draws a [TranscriptBand] at its motion's reveal each frame until it settles (iOS
- * `BandClock` + `closingBand`): whole once an opening settles, nothing once a closing does.
- * Opening, the band is in the layout at its full height at once and drawn as far as the
+ * Draws a [TranscriptBand] at its motion's reveal each frame until it settles: whole once an
+ * opening settles, nothing once a closing does. Opening, the band is in the layout at its full
+ * height at once and drawn as far as the
  * spring has reached; closing, it leaves the layout at once (so the row's own height
  * animation closes over it) and is drawn below it ([BelowLayout]) until the spring settles.
  * It brings its own [TranscriptMetrics.clustered] gap, so its container must not add spacing for
@@ -130,9 +129,9 @@ fun BandClock(
 private val SmoothStep = androidx.compose.animation.core.Easing { t -> t * t * (3 - 2 * t) }
 
 /**
- * Takes no height in its container and places its one child below it, at the child's own
- * height, where the row's layout no longer reaches (iOS `BelowLayout`). A picture of what
- * closed: never hit-tested by the layout above it.
+ * Takes no height in its container and places its one child below it, at the child's own height,
+ * where the row's layout no longer reaches. A picture of what closed: never hit-tested by the
+ * layout above it.
  */
 @Composable
 fun BelowLayout(spacing: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
@@ -145,7 +144,7 @@ fun BelowLayout(spacing: Dp, modifier: Modifier = Modifier, content: @Composable
 
 /**
  * The code and table band without its horizontal scroll, for content that wraps or truncates
- * instead: opened tool groups and answered questions (iOS `TranscriptBand`).
+ * instead: opened tool groups and answered questions.
  *
  * It is laid out at its full height at once, but drawn only as far as [reveal] reaches: the
  * fill, its opacity and the bottom hairline grow from the top with the row's edge, and the
@@ -231,8 +230,8 @@ fun DisclosedContent(visible: Boolean, modifier: Modifier = Modifier, content: @
 
 /**
  * What a disclosure reveals fades in on `Motion.swap` as the row grows over it, and out on its
- * quicker exit as the row closes over it (`Motion.reduced` under Reduce Motion; iOS
- * `AnyTransition.disclosed(reduceMotion:)`). [DisclosedContent] uses it for content below a header.
+ * quicker exit as the row closes over it (`Motion.reduced` under Reduce Motion).
+ * [DisclosedContent] uses it for content below a header.
  */
 object DisclosedTransition {
     val enter: EnterTransition

@@ -16,6 +16,8 @@ import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.SystemBlue
+import ai.opencode.core.ui.SystemRed
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.openCodeTapTarget
@@ -196,7 +198,7 @@ data class SharedLocation(
             return Parsed(location, remainder)
         }
 
-        /** Percent-encodes a query value the way `URLComponents.queryItems` does (`urlQueryAllowed` less `&`, `=`, `+`, `#`). */
+        /** Percent-encodes a query value, leaving unreserved characters and `!$'()*,;:@/?` literal; `&`, `=`, `+`, `#` are encoded. */
         internal fun queryEncode(value: String): String {
             val allowed = "-._~!$'()*,;:@/?"
             val out = StringBuilder()
@@ -339,7 +341,7 @@ private object LiveLocation {
     /** How long to wait for that before taking the best fix so far. */
     val settle: Duration = 4.seconds
     val timeout: Duration = 15.seconds
-    /** Android's `Geocoder` callback can go quiet; MapKit's request always answers. */
+    /** Android's `Geocoder` callback can go quiet, so the request gets a timeout. */
     val geocodeTimeout: Duration = 10.seconds
 
     suspend fun current(context: Context): SharedLocation {
@@ -436,7 +438,7 @@ private object LiveLocation {
         }
     }
 
-    /** One line without the country (MapKit `fullAddress(includingRegion: false, singleLine: true)`). */
+    /** One line without the country. */
     private fun fullAddress(item: Address): String? {
         val street = listOfNotNull(item.subThoroughfare, item.thoroughfare).joinToString(" ").ifEmpty { null }
         val region = listOfNotNull(item.adminArea, item.postalCode).joinToString(" ").ifEmpty { null }
@@ -466,7 +468,7 @@ object SharedLocationCard {
     val fullMapHeight: Dp = 120.dp
     val defaultCompactFooterHeight: Dp = 64.dp
 
-    /** `TranscriptMetrics.cardCornerRadius`. */
+    /** `FileAttachmentMetrics.cardCornerRadius`. */
     val cornerRadius: Dp = FileAttachmentMetrics.cardCornerRadius
 
     /** The footer grows with the font size. */
@@ -547,9 +549,6 @@ fun SharedLocationCard(
         }
     }
 }
-
-private val SystemBlue = Color(0xFF0A84FF)
-private val SystemRed = Color(0xFFFF3B30)
 
 /** A still map of the spot, rendered once per place and size and cached, credited to OpenStreetMap's contributors. */
 @Composable

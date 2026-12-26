@@ -370,10 +370,6 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             return Reduced(state.markingUnreadLocally(session), Effect.cancel(HomeFeature.CancelID.ViewReceipt(action.sessionID)))
         }
 
-        is Action.PlaygroundSetSessionDetail -> return Reduced(state.copy(sessionDetail = action.detail))
-
-        is Action.PlaygroundReplaceState -> return Reduced(action.state)
-
         else -> return Reduced(state)
     }
 }

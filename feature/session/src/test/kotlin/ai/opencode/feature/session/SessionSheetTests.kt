@@ -8,6 +8,7 @@ import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.SessionTestSupport.Harness
@@ -47,6 +48,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import java.io.File
 import java.time.Instant
@@ -810,6 +812,8 @@ private inline fun <reified T : SessionSheetFeature.Action> SessionSheetActionMa
 @org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
 @org.robolectric.annotation.Config(sdk = [35])
 class SessionSheetFrameworkTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     @Test fun contextFractionUsesTheReplyModelsWindow() {
         assertEquals("32% of 400K", SessionContextText.summary(tokens = 128_000, limit = 400_000, locale = java.util.Locale.US))
         assertEquals("53,200 tokens", SessionContextText.summary(tokens = 53_200, limit = null, locale = java.util.Locale.US))

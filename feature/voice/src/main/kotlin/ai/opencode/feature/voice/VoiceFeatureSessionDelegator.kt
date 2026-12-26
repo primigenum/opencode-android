@@ -899,22 +899,13 @@ private fun VoiceFeature.applyPhoneToolEffect(
 private fun reconcileDelegatorToolsFromREST(server: OpenCodeServer, sessionID: String, afterPromptID: String): Effect<Action> {
     val client = dependency(OpenCodeClient)
     return Effect.run<Action> { send ->
-        var messages = emptyList<OpenCodeRunMessage>()
-        var cursor: String? = null
-        for (page in 0 until VoiceWorkClient.backgroundSearchPages) {
-            if (isCancelled()) return@run
-            val fetched = try {
-                client.runMessages(server, sessionID, cursor)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                null
-            } ?: return@run
-            if (isCancelled()) return@run
-            messages = fetched.messages + messages
-            if (messages.any { it.id == afterPromptID }) break
-            cursor = fetched.next ?: break
-        }
+        val messages = collectRunMessages(
+            checkCancelled = true,
+            stopOnError = true,
+            read = { cursor -> client.runMessages(server, sessionID, cursor) },
+            stop = { it.any { message -> message.id == afterPromptID } },
+        )
+        if (isCancelled()) return@run
         val anchor = messages.indexOfFirst { it.id == afterPromptID }
         if (anchor < 0) return@run
         val calls = messages.drop(anchor + 1).flatMap { it.toolCalls }

@@ -123,5 +123,12 @@ internal fun delegatorContext(state: VoiceFeature.State, otherRequests: Int): St
     return text
 }
 
+/** Nanoseconds to seconds, rounded once to the nearest microsecond. */
+internal fun secondsFromNanos(nanos: Long): Double = kotlin.math.round(nanos / 1_000.0) / 1_000_000.0
+
+/** A duration in seconds. */
+internal fun secondsOf(duration: Duration): Double = secondsFromNanos(duration.inWholeNanoseconds)
+
 /** In seconds. */
-internal fun secondsBetween(earlier: Instant, later: Instant): Double = java.time.Duration.between(earlier, later).toNanos() / 1e9
+internal fun secondsBetween(earlier: Instant, later: Instant): Double =
+    secondsFromNanos(java.time.Duration.between(earlier, later).toNanos())

@@ -76,7 +76,7 @@ internal fun ArchivedEntryRow(count: Int, regularList: Boolean, onClick: () -> U
             OpenCodeIcon(SFSymbol.Archivebox, contentDescription = null, tint = colors.secondaryText)
         }
         Text(stringResource(R.string.drawer_archived), style = font, color = colors.text, modifier = Modifier.weight(1f))
-        Text("$count", style = font.copy(fontFeatureSettings = "tnum"), color = colors.secondaryText)
+        Text("$count", style = DrawerListFonts.monospacedDigits(font), color = colors.secondaryText)
     }
 }
 

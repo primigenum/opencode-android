@@ -1,5 +1,8 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.TestClock
+import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -10,6 +13,7 @@ import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -22,6 +26,11 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
+
+/** Runs a tool test with a clock whose sleeps never fire, so optional deadlines don't cut its work short. */
+private fun pendingRequestTest(block: suspend CoroutineScope.() -> Unit): Unit = runBlocking {
+    withDependenciesSuspending({ this[Clock] = TestClock() }) { block() }
+}
 
 /** A session waiting on a question form takes no steered messages. */
 class VoicePendingRequestTests {
@@ -57,7 +66,7 @@ class VoicePendingRequestTests {
         unreadIDs = emptySet(), pinnedIDs = emptyList(), attentionDirectories = setOf(workshop.directory), isLive = true, attentionKnown = true,
     )
 
-    @Test fun aSteerIntoASessionWaitingOnAQuestionIsntSent() = runBlocking<Unit> {
+    @Test fun aSteerIntoASessionWaitingOnAQuestionIsntSent() = pendingRequestTest {
         val prompts = Locked(0)
         val readIDs = Locked(listOf<List<String>>())
         val client = OpenCodeClient.testValue.copy(
@@ -86,7 +95,7 @@ class VoicePendingRequestTests {
         assertEquals(1, prompts.value)
     }
 
-    @Test fun aGlobalFormDoesntHoldASteer() = runBlocking<Unit> {
+    @Test fun aGlobalFormDoesntHoldASteer() = pendingRequestTest {
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
             getSession = { _, _ -> workshop },
@@ -103,7 +112,7 @@ class VoicePendingRequestTests {
         assertEquals(1, prompts.value)
     }
 
-    @Test fun aSessionHomeFlagsStaysHeldWhenItsRequestsCantBeRead() = runBlocking<Unit> {
+    @Test fun aSessionHomeFlagsStaysHeldWhenItsRequestsCantBeRead() = pendingRequestTest {
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
             getSession = { _, _ -> workshop },
@@ -118,7 +127,7 @@ class VoicePendingRequestTests {
     }
 
     /** A form approved by voice is answered, never steered into HOME as a message. */
-    @Test fun aSpokenApprovalIsHeldEvenWhenHomeHasntSeenTheRequest() = runBlocking<Unit> {
+    @Test fun aSpokenApprovalIsHeldEvenWhenHomeHasntSeenTheRequest() = pendingRequestTest {
         val reads = Locked(0)
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
@@ -139,7 +148,7 @@ class VoicePendingRequestTests {
         assertEquals(0, prompts.value)
     }
 
-    @Test fun aSessionWithNoRequestsIsSentAfterOneRead() = runBlocking<Unit> {
+    @Test fun aSessionWithNoRequestsIsSentAfterOneRead() = pendingRequestTest {
         val reads = Locked(0)
         val prompts = Locked(0)
         val readIDs = Locked(listOf<List<String>>())
@@ -160,7 +169,7 @@ class VoicePendingRequestTests {
         assertTrue("Only the target is read", readIDs.value.all { it == listOf("ses_workshop") })
     }
 
-    @Test fun anUnflaggedSessionWhoseRequestsCantBeReadIsStillSent() = runBlocking<Unit> {
+    @Test fun anUnflaggedSessionWhoseRequestsCantBeReadIsStillSent() = pendingRequestTest {
         val prompts = Locked(0)
         val client = OpenCodeClient.testValue.copy(
             getSession = { _, _ -> workshop },
@@ -180,7 +189,7 @@ class VoicePendingRequestTests {
         assertTrue(summary, summary.contains("It is waiting on a pending request: the user's approval or answer goes through list_requests and answer_question or reply_permission, never send_message."))
     }
 
-    @Test fun dismissingAQuestionOrRejectingAPermissionCarriesTheUsersNote() = runBlocking<Unit> {
+    @Test fun dismissingAQuestionOrRejectingAPermissionCarriesTheUsersNote() = pendingRequestTest {
         val cancelled = Locked(listOf<String?>())
         val replies = Locked(listOf<String?>())
         val client = OpenCodeClient.testValue.copy(

@@ -367,11 +367,19 @@ class ComposerFeature : Reducer<ComposerFeature.State, ComposerFeature.Action> {
                 try {
                     val client = dependency(OpenCodeClient)
                     val session = client.getSession(server, sessionID)
-                    val family = runCatching { client.sessionFamily(server, session).sessions.map { it.id } }.getOrDefault(emptyList())
+                    val family = try {
+                        client.sessionFamily(server, session).sessions.map { it.id }
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (error: Exception) {
+                        AppLog.app.notice { "composer_session_family_failed error=${error::class.java.simpleName}" }
+                        emptyList()
+                    }
                     send(Action.SessionResolved(session.directory, (family + sessionID).toSet()))
                 } catch (cancellation: CancellationException) {
                     throw cancellation
-                } catch (_: OpenCodeClientError) {
+                } catch (error: OpenCodeClientError) {
+                    AppLog.app.notice { "composer_session_resolve_failed error=${error::class.java.simpleName}" }
                 }
             }.cancellable(CancelID.Requests, cancelInFlight = true)
         }
@@ -383,19 +391,21 @@ class ComposerFeature : Reducer<ComposerFeature.State, ComposerFeature.Action> {
      * request was asked or settled (`permission.*`/`form.*` →
      * [OpenCodeServerEvent.AttentionChanged]) or the stream (re)connects, and otherwise every
      * [PENDING_WORK_HEALTHY] while the stream is healthy or [PENDING_WORK_UNHEALTHY] while it
-     * isn't. [watches] false reads once.
+     * isn't. A dropped event stream is logged by error class and retried after
+     * [PENDING_WORK_UNHEALTHY] without backoff while polling continues. [watches] false reads once.
      */
     private fun refreshRequests(state: State, watches: Boolean = false): Effect<Action> {
         val server = state.server ?: return Effect.none()
         val sessionID = state.sessionID ?: return Effect.none()
-        val directory = state.directory ?: ""
+        val directory = state.directory ?: return Effect.none()
         val family = (state.familySessionIDs + sessionID).toList()
         suspend fun read(send: ai.opencode.core.store.Send<Action>) {
             try {
                 send(Action.PendingRequestsLoaded(dependency(OpenCodeClient).familyPendingRequests(server, family, directory)))
             } catch (cancellation: CancellationException) {
                 throw cancellation
-            } catch (_: OpenCodeClientError) {
+            } catch (error: OpenCodeClientError) {
+                AppLog.app.notice { "composer_requests_load_failed error=${error::class.java.simpleName}" }
             }
         }
         if (!watches) return Effect.run<Action> { send -> read(send) }
@@ -419,7 +429,8 @@ class ComposerFeature : Reducer<ComposerFeature.State, ComposerFeature.Action> {
                             }
                         } catch (cancellation: CancellationException) {
                             throw cancellation
-                        } catch (_: Exception) {
+                        } catch (error: Exception) {
+                            AppLog.app.notice { "composer_events_failed error=${error::class.java.simpleName}" }
                         }
                         isHealthy.set(false)
                         delay(PENDING_WORK_UNHEALTHY)

@@ -1,6 +1,7 @@
 package ai.opencode.core.testing
 
 import ai.opencode.core.dependencies.DependencyValues
+import ai.opencode.core.diagnostics.CredentialSurface
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SharedKeys
@@ -159,13 +160,13 @@ object TestIsolationGuard {
     }
 
     /** A probe on a shared key written through the process root (outside any store). */
-    fun <T> sharedProbe(name: String, key: SharedKey<T>, expected: String, describe: (T) -> String = { it.toString() }): Probe {
+    fun <T> sharedProbe(name: String, key: SharedKey<T>): Probe {
         fun read(): T = DependencyValues.withValues(DependencyValues.root) { shared(key).value }
         return Probe(
             name = name,
-            expected = expected,
+            expected = key.default.toString(),
             isDirty = { read() != key.default },
-            snapshot = { describe(read()) },
+            snapshot = { read().toString() },
             reset = { DependencyValues.withValues(DependencyValues.root) { shared(key).set(key.default) } },
         )
     }
@@ -205,22 +206,29 @@ object TestIsolationGuard {
             snapshot = { TuningAccess.actsAsReleaseOverride.toString() },
             reset = { TuningAccess.actsAsReleaseOverride = false },
         ),
-        sharedProbe("Shared.uploadUnsupportedServerIDs", SharedKeys.uploadUnsupportedServerIDs, "[]"),
-        sharedProbe("Shared.pinnedSessionKeys", SharedKeys.pinnedSessionKeys, "[]"),
-        sharedProbe("Shared.mutedSessionKeys", SharedKeys.mutedSessionKeys, "[]"),
-        sharedProbe("Shared.hiddenSessionKeys", SharedKeys.hiddenSessionKeys, "[]"),
-        sharedProbe("Shared.favoriteModelIDs", SharedKeys.favoriteModelIDs, "[]"),
-        sharedProbe("Shared.appTheme", ThemeSharedKeys.appTheme, "System"),
-        sharedProbe("Shared.appearanceColorScheme", ThemeSharedKeys.appearanceColorScheme, "System"),
-        sharedProbe("Shared.returnKeySends", SharedKeys.returnKeySends, "false"),
-        sharedProbe("Shared.showThinking", SharedKeys.showThinking, "false"),
-        sharedProbe("Shared.transcriptVerbosity", SharedKeys.transcriptVerbosity, "Low"),
-        sharedProbe("Shared.developerMode", SharedKeys.developerMode, "false"),
-        sharedProbe("Shared.voiceDemoMode", SharedKeys.voiceDemoMode, "false"),
-        sharedProbe("Shared.voiceModeEnabled", SharedKeys.voiceModeEnabled, "false"),
-        sharedProbe("Shared.raiseToTalk", SharedKeys.raiseToTalk, "false"),
-        sharedProbe("Shared.defaultAgentID", SharedKeys.defaultAgentID, ""),
-        sharedProbe("Shared.newSessionStart", SharedKeys.newSessionStart, "DefaultDirectory"),
+        Probe(
+            name = "CredentialSurface.marks",
+            expected = "sheets=0,screens=0",
+            isDirty = { CredentialSurface.marks != CredentialSurface.Marks() },
+            snapshot = { CredentialSurface.snapshot() },
+            reset = { CredentialSurface.reset() },
+        ),
+        sharedProbe("Shared.uploadUnsupportedServerIDs", SharedKeys.uploadUnsupportedServerIDs),
+        sharedProbe("Shared.pinnedSessionKeys", SharedKeys.pinnedSessionKeys),
+        sharedProbe("Shared.mutedSessionKeys", SharedKeys.mutedSessionKeys),
+        sharedProbe("Shared.hiddenSessionKeys", SharedKeys.hiddenSessionKeys),
+        sharedProbe("Shared.favoriteModelIDs", SharedKeys.favoriteModelIDs),
+        sharedProbe("Shared.appTheme", ThemeSharedKeys.appTheme),
+        sharedProbe("Shared.appearanceColorScheme", ThemeSharedKeys.appearanceColorScheme),
+        sharedProbe("Shared.returnKeySends", SharedKeys.returnKeySends),
+        sharedProbe("Shared.showThinking", SharedKeys.showThinking),
+        sharedProbe("Shared.transcriptVerbosity", SharedKeys.transcriptVerbosity),
+        sharedProbe("Shared.developerMode", SharedKeys.developerMode),
+        sharedProbe("Shared.voiceDemoMode", SharedKeys.voiceDemoMode),
+        sharedProbe("Shared.voiceModeEnabled", SharedKeys.voiceModeEnabled),
+        sharedProbe("Shared.raiseToTalk", SharedKeys.raiseToTalk),
+        sharedProbe("Shared.defaultAgentID", SharedKeys.defaultAgentID),
+        sharedProbe("Shared.newSessionStart", SharedKeys.newSessionStart),
     )
 }
 

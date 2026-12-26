@@ -20,10 +20,10 @@ import androidx.core.service.quicksettings.PendingIntentActivityWrapper
 import androidx.core.service.quicksettings.TileServiceCompat
 
 /**
- * IOS's Control Center, Lock Screen and Action button controls become Quick Settings tiles. Each
- * opens the app through [SystemActionActivity], which runs the control's intent (`ControlIntents`).
- * Start Call and Open Session are for Last Viewed Session, since tiles take no configuration. The
- * Live Activities half of the bundle is `liveactivity/LiveUpdateNotifications.kt`.
+ * Quick Settings tiles carry the Start Call, Open Session and New Session controls. Each opens the
+ * app through [SystemActionActivity], which runs the control's intent (`ControlIntents`). Start
+ * Call and Open Session are for Last Viewed Session, since tiles take no configuration. The Live
+ * Activities half of the bundle is `liveactivity/LiveUpdateNotifications.kt`.
  */
 object OpenCodeControls {
     fun reloadSessionControls(context: Context) {
@@ -45,8 +45,6 @@ object OpenCodeControls {
             .setData(Uri.parse("opencode-control://$kind/${target ?: ""}"))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }
-
-// MARK: Quick Settings tiles
 
 /** Shared tile behaviour: label from the controls' copy, tap through [SystemActionActivity]. */
 abstract class OpenCodeTileService : TileService() {

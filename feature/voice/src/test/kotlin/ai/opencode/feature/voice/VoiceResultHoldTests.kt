@@ -47,10 +47,10 @@ class VoiceResultHoldTests {
         call.advance(249)
         assertTrue("Nothing may interrupt the assistant mid-sentence", appends().isEmpty())
         call.advance(1)
-        call.waitFor { appends().firstOrNull() == "Context for session B." }
+        call.until { appends().firstOrNull() == "Context for session B." }
         // News waits a moment longer when it was held behind context.
         call.advance(200)
-        call.waitFor { appends().size == 2 }
+        call.until { appends().size == 2 }
         assertEquals(listOf("Context for session B.", "Session B finished."), appends())
 
         // The user just spoke and the reply hasn't started: hold past the plain quiet.
@@ -59,7 +59,7 @@ class VoiceResultHoldTests {
         call.advance(599)
         assertEquals("A reply is owed; context waits for it", 2, appends().size)
         call.advance(1)
-        call.waitFor { appends().size == 3 }
+        call.until { appends().size == 3 }
         assertEquals("Context for session C.", appends().last())
 
         // Each delivery is a call-log marker with how long it was held; a held
@@ -97,7 +97,7 @@ class VoiceResultHoldTests {
         call.advance(269)
         assertTrue("Never over the user or right after them", call.spoken().isEmpty())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         assertEquals("Out once the reply is late (300 ms), with no long quiet first", listOf(result), call.spoken())
         assertFalse(
             "Spoken, not turned into background",
@@ -120,19 +120,19 @@ class VoiceResultHoldTests {
         call.coordinator.announce(result, sessionID = "ses_upload")
         call.coordinator.announce("Say briefly that you're checking docs.")
         call.advance(250)
-        call.waitFor { call.spoken() == listOf("Say briefly that you're checking docs.") }
+        call.until { call.spoken() == listOf("Say briefly that you're checking docs.") }
         call.advance(5_000)
         assertFalse("Watched-session notice stays held behind the active foreground delegation", result in call.spoken())
 
         call.coordinator.completeFunction(callID = "del_docs", output = "[COMPLETE] The docs are up to date.")
-        call.waitFor { "The docs are up to date." in call.spoken() }
+        call.until { "The docs are up to date." in call.spoken() }
         assertEquals(
             "Foreground answer speaks ahead of the background notice",
             listOf("Say briefly that you're checking docs.", "The docs are up to date."),
             call.spoken(),
         )
         call.advance(1_050)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         assertEquals(result, call.spoken().last())
 
         // A silent multi-minute delegation still releases urgent background news at the 15 s silence cap.
@@ -143,7 +143,7 @@ class VoiceResultHoldTests {
         call.advance(14_999)
         assertFalse(secondNotice in call.spoken())
         call.advance(1)
-        call.waitFor { secondNotice in call.spoken() }
+        call.until { secondNotice in call.spoken() }
         call.coordinator.end()
     }
 
@@ -161,7 +161,7 @@ class VoiceResultHoldTests {
         call.advance(299)
         assertTrue(call.spoken().isEmpty())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         assertEquals("Out at the limit, still speaking", listOf(result), call.spoken())
         call.coordinator.end()
     }
@@ -177,7 +177,7 @@ class VoiceResultHoldTests {
         call.delegates("del_rules", at = 900)
         call.advance(500)
         call.coordinator.completeFunction(callID = "del_rules", output = "[COMPLETE] $answer")
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertEquals(listOf(answer), call.spoken())
         // The answer is spoken and ends.
         call.agentSpeaks(from = 2_000)
@@ -191,7 +191,7 @@ class VoiceResultHoldTests {
         call.advance(499)
         assertFalse("Held while it talks", result in call.spoken())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         assertEquals("The usual limit, not the answer's", listOf(answer, result), call.spoken())
         call.coordinator.end()
     }
@@ -213,7 +213,7 @@ class VoiceResultHoldTests {
         call.advance(149)
         assertFalse("Still within the user's pause", result in call.spoken())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         assertTrue("Out once they pause", result in call.spoken())
         call.coordinator.end()
     }
@@ -270,7 +270,7 @@ class VoiceResultHoldTests {
         call.advance(1_399)
         assertFalse("Held through the 2 s quiet gap", result in call.spoken())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         call.coordinator.end()
     }
 
@@ -298,7 +298,7 @@ class VoiceResultHoldTests {
         call.advance(1_999)
         assertFalse(result in call.spoken())
         call.advance(1)
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         call.coordinator.end()
     }
 
@@ -352,7 +352,7 @@ class VoiceResultHoldTests {
         val call = turnTaking()
         call.micHearsUser()
         call.coordinator.announce(result, sessionID = "ses_upload")
-        call.waitFor { result in call.spoken() }
+        call.until { result in call.spoken() }
         call.coordinator.end()
     }
 }

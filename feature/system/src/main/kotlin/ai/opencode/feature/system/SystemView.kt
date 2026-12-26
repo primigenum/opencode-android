@@ -10,7 +10,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
-/** Phase 0 placeholder for this area's root composable. See [SystemFeature]. */
+/**
+ * The system area's public entry-point composable (`<Feature>View`); its body renders the
+ * placeholder title `"SystemFeature"`. Nothing in this repo wires it: see [SystemFeature].
+ */
 @Composable
 fun SystemView(store: StoreOf<SystemFeature.State, SystemFeature.Action>, modifier: Modifier = Modifier) {
     LaunchedEffect(store) { store.send(SystemFeature.Action.Task) }

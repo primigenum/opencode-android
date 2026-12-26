@@ -48,17 +48,14 @@ fun OpenCodeProject.iconRequest(server: OpenCodeServer): ProjectIconRequest? {
 
 /**
  * The project for a drawer session row, falling back to a folder project derived from
- * `session.directory` so every row has a stable tile from its first frame.
+ * `session.directory` so every row has a stable tile from its first frame. Delegates to
+ * [OpenCodeProjectLookup] so there is one implementation; callers resolving many sessions build a
+ * lookup once instead.
  */
-fun OpenCodeProject.Companion.resolved(session: OpenCodeSession, projects: List<OpenCodeProject>): OpenCodeProject {
-    if (session.projectID != "global") {
-        projects.firstOrNull { it.id == session.projectID }?.let { return it }
-    }
-    projects.firstOrNull { it.directory == session.directory }?.let { return it }
-    return OpenCodeProject.unlisted(session)
-}
+fun OpenCodeProject.Companion.resolved(session: OpenCodeSession, projects: List<OpenCodeProject>): OpenCodeProject =
+    OpenCodeProjectLookup(projects).resolved(session)
 
-/** [resolved] for many sessions: the projects indexed once. */
+/** The single resolver: the projects indexed once by ID and directory, first of each winning. */
 class OpenCodeProjectLookup(projects: List<OpenCodeProject>) {
     private val byID = HashMap<String, OpenCodeProject>()
     private val byDirectory = HashMap<String, OpenCodeProject>()

@@ -591,7 +591,8 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
             Effect.merge(
                 open(attempt.url),
                 Effect.run<Action> { send ->
-                    val status = NetworkRetry.policy.withValue(RetryPolicy.once) { poll(server, action.integrationID, attempt.attemptID) }
+                    val client = dependency(OpenCodeClient)
+                    val status = pollSignIn { client.integrationOAuthStatus(server, action.integrationID, attempt.attemptID) }
                     send(Action.ConnectFinished(action.integrationID, status))
                 }.cancellable(CancelID.Connect, cancelInFlight = true),
             ),
@@ -609,27 +610,14 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
             state.withStep(Step.Command(action.method, action.attemptID)),
             Effect.run<Action> { send ->
                 val client = dependency(OpenCodeClient)
-                val clock = dependency(Clock)
                 var printed = ""
-                var status: OpenCodeOAuthStatus = OpenCodeOAuthStatus.Expired
-                NetworkRetry.policy.withValue(RetryPolicy.once) {
-                    for (attempt in 0 until signInPollLimit) {
-                        try {
-                            if (attempt > 0) clock.sleep(signInPollInterval)
-                            val progress = client.integrationCommandStatus(server, action.integrationID, action.attemptID)
-                            if (progress.status != OpenCodeOAuthStatus.Pending) {
-                                status = progress.status
-                                break
-                            }
-                            if (progress.output != printed) {
-                                printed = progress.output
-                                send(Action.CommandPrinted(action.attemptID, printed))
-                            }
-                        } catch (cancellation: CancellationException) {
-                            throw cancellation
-                        } catch (_: Exception) {
-                        }
+                val status = pollSignIn(checksFirst = true) {
+                    val progress = client.integrationCommandStatus(server, action.integrationID, action.attemptID)
+                    if (progress.status == OpenCodeOAuthStatus.Pending && progress.output != printed) {
+                        printed = progress.output
+                        send(Action.CommandPrinted(action.attemptID, printed))
                     }
+                    progress.status
                 }
                 send(Action.ConnectFinished(action.integrationID, status))
             }.cancellable(CancelID.Connect, cancelInFlight = true),
@@ -650,10 +638,11 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
                     Effect.merge(
                         play(Haptic.tap),
                         Effect.run<Action> { send ->
+                            val client = dependency(OpenCodeClient)
                             try {
-                                dependency(OpenCodeClient).completeIntegrationOAuth(server, integrationID, attemptID, code)
+                                client.completeIntegrationOAuth(server, integrationID, attemptID, code)
                                 // The server takes a code even for a sign-in that already failed; its status says how it went.
-                                val status = NetworkRetry.policy.withValue(RetryPolicy.once) { poll(server, integrationID, attemptID, checksFirst = true) }
+                                val status = pollSignIn(checksFirst = true) { client.integrationOAuthStatus(server, integrationID, attemptID) }
                                 send(Action.ConnectFinished(integrationID, status))
                             } catch (error: OpenCodeClientError) {
                                 send(Action.CodeRejected(attemptID, error.message))
@@ -731,21 +720,33 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         return Reduced(state.withStep(failed), Effect.merge(cleanup, play(Haptic.error)))
     }
 
-    /** Checks the sign-in every [signInPollInterval] until it settles; [checksFirst] checks once before the first wait. */
-    private suspend fun poll(server: OpenCodeServer, integrationID: String, attemptID: String, checksFirst: Boolean = false): OpenCodeOAuthStatus {
-        val client = dependency(OpenCodeClient)
+    /**
+     * Checks the sign-in every [signInPollInterval] until it settles, logging a failed check and
+     * carrying on; [checksFirst] checks once before the first wait.
+     */
+    private suspend fun pollSignIn(
+        checksFirst: Boolean = false,
+        check: suspend () -> OpenCodeOAuthStatus,
+    ): OpenCodeOAuthStatus {
         val clock = dependency(Clock)
-        repeat(signInPollLimit) { attempt ->
-            try {
-                if (attempt > 0 || !checksFirst) clock.sleep(signInPollInterval)
-                val status = client.integrationOAuthStatus(server, integrationID, attemptID)
-                if (status != OpenCodeOAuthStatus.Pending) return status
-            } catch (cancellation: CancellationException) {
-                throw cancellation
-            } catch (_: Exception) {
+        var settled: OpenCodeOAuthStatus? = null
+        NetworkRetry.policy.withValue(RetryPolicy.once) {
+            for (attempt in 0 until signInPollLimit) {
+                try {
+                    if (attempt > 0 || !checksFirst) clock.sleep(signInPollInterval)
+                    val status = check()
+                    if (status != OpenCodeOAuthStatus.Pending) {
+                        settled = status
+                        break
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    AppLog.network.notice { "sign-in poll failed error=${error.javaClass.simpleName}" }
+                }
             }
         }
-        return OpenCodeOAuthStatus.Expired
+        return settled ?: OpenCodeOAuthStatus.Expired
     }
 
     // Reading

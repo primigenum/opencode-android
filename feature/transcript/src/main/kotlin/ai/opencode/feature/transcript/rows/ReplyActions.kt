@@ -45,27 +45,26 @@ import kotlin.math.min
 import kotlinx.coroutines.delay
 
 /**
- * The reply's copy glyph in its slot (iOS `ReplyCopyGlyph`). The Working line draws the same one
- * in the same place, so its handoff to the reply's end lands exactly on the button that replaces
- * it.
+ * The reply's copy glyph in its slot. The Working line draws the same one in the same place, so
+ * its handoff to the reply's end lands exactly on the button that replaces it.
  */
 object ReplyCopyGlyph {
-    /** iOS's 44 pt slot → Android's 48 dp target width. */
+    /** The 48 dp target width. */
     val slot: Dp = TranscriptMetrics.minimumHitSide
 
     /**
-     * The glyph, not its tap target, lines up with the reply's text: its centre is 9 pt in from
-     * the text edge (iOS −13 for a 44 pt slot; −15 for 48 dp).
+     * The glyph, not its tap target, lines up with the reply's text: its centre is 9 dp in from
+     * the text edge (leading offset −15 dp for a 48 dp slot).
      */
     val leading: Dp = 9.dp - slot / 2
 
-    /** How far the Copy row's targets reach below their glyphs: at least 44 pt tall in all. */
+    /** How far the Copy row's targets reach below their glyphs: at least 26 dp in all. */
     val targetBottom: Dp get() = max(TranscriptMetrics.turnHalf.value, 26f).dp
 
     /** The glyph ([copied] shows a checkmark), sized by the copy glyph so the row never shrinks. */
     @Composable
     fun Glyph(modifier: Modifier = Modifier, copied: Boolean = false) {
-        // `.subheadline`, capped at `.xxxLarge` (iOS `dynamicTypeSize(...xxxLarge)`).
+        // Subheadline, capped at 1.35× the font scale.
         val scale = min(LocalDensity.current.fontScale, 1.35f)
         val size = (17f * scale).dp
         Box(modifier.width(slot), contentAlignment = Alignment.Center) {
@@ -77,9 +76,9 @@ object ReplyCopyGlyph {
 }
 
 /**
- * Under a finished reply: copy the whole reply as Markdown (iOS `ReplyActions`). The reply's
- * texts are parsed and serialized at tap time; `SessionFeature` plays `.tap` and writes the
- * clipboard for `TranscriptAction.CopyTextTapped`, as on iOS.
+ * Under a finished reply: copy the whole reply as Markdown. The reply's texts are parsed and
+ * serialized at tap time; `SessionFeature` plays `.tap` and writes the clipboard for
+ * `TranscriptAction.CopyTextTapped`.
  */
 @Composable
 fun ReplyActions(texts: List<String>, modifier: Modifier = Modifier, onCopy: (String) -> Unit) {
@@ -93,7 +92,7 @@ fun ReplyActions(texts: List<String>, modifier: Modifier = Modifier, onCopy: (St
         onCopy(OpenCodeMarkdownBlock.markdown(texts.flatMap { OpenCodeMarkdownBlock.blocks(it) }))
         copied = true
     }
-    // Dragging the glyph carries the reply as Markdown (iOS `.markdownBlocks(blocks)`).
+    // Dragging the glyph carries the reply as Markdown blocks.
     val dragPayload = remember(texts) { TranscriptDragPayload.MarkdownBlocks(texts.flatMap { OpenCodeMarkdownBlock.blocks(it) }) }
     val label = if (copied) stringResource(CoreR.string.common_copied) else stringResource(R.string.transcript_reply_copy_description)
     // Its slot already starts 15 dp out from the text, 1 dp from the screen's edge; the target goes no further.
@@ -117,7 +116,7 @@ fun ReplyActions(texts: List<String>, modifier: Modifier = Modifier, onCopy: (St
     )
 }
 
-/** A centred time, the day a step heavier, like Messages (iOS `TranscriptTimeStamp`). */
+/** A centred time, the day a step heavier, like Messages. */
 @Composable
 fun TranscriptTimeStamp(text: String, modifier: Modifier = Modifier) {
     val parts = text.split("\t", limit = 2)

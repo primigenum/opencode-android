@@ -91,16 +91,6 @@ class VoiceClockedCall private constructor(
         }
     }
 
-    /**
-     * What the call does once it's due, which takes a moment of work but no
-     * time: runs whatever is queued at the current virtual time until
-     * [condition] holds, for up to 5 s of real time.
-     */
-    suspend fun waitFor(condition: () -> Boolean) {
-        val mark = TimeSource.Monotonic.markNow()
-        while (!condition() && mark.elapsedNow() < 5.seconds) yield()
-    }
-
     /** The call does all the work it can while the clock stands still. */
     suspend fun settle() {
         repeat(50) {

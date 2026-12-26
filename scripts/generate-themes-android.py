@@ -46,9 +46,11 @@ FIELD = re.compile(
 )
 KOTLIN_BLOCK_START = re.compile(r"^    val (\w+)", re.M)
 
+# Themes Android owns outside this generated file; Swift's block for them is skipped.
+EXCLUDED = {"opencode"}
+
 # Swift `AppTheme` case → Kotlin enum entry.
 ENUM_NAMES = {
-    "opencode": "OpenCode",
     "tokyonight": "TokyoNight",
     "catppuccin": "Catppuccin",
     "dracula": "Dracula",
@@ -136,7 +138,10 @@ def existing_blocks() -> dict[str, str]:
             end = starts[index + 1].start()
         else:
             end = end_of_object + 1
-        blocks[start.group(1)] = text[start.start():end].rstrip("\n") + "\n"
+        name = start.group(1)
+        if name in EXCLUDED:
+            continue
+        blocks[name] = text[start.start():end].rstrip("\n") + "\n"
     return blocks
 
 
@@ -147,6 +152,8 @@ def main() -> None:
     names = []
     for match in DEFINITION.finditer(swift):
         name, case, title, body = match.groups()
+        if name in EXCLUDED:
+            continue
         names.append(name)
         blocks[name] = kotlin_block(name, case, title, body)
     if not names:

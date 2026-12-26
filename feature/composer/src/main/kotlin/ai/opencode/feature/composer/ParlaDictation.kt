@@ -331,7 +331,7 @@ private val sttJson = Json { ignoreUnknownKeys = true }
 /** Parla's 10 s STT deadline plus 5 s of slack; finish waits for the same budget. */
 internal val PARLA_FINISH_TIMEOUT: Duration = 15.seconds
 
-private const val PARLA_TIMEOUT_MILLIS = 15_000L
+private val PARLA_TIMEOUT_MILLIS = PARLA_FINISH_TIMEOUT.inWholeMilliseconds
 private const val PARLA_CONNECT_TIMEOUT_MILLIS = 5_000L
 
 internal val parlaHTTPClient: OkHttpClient by lazy {

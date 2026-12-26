@@ -9,8 +9,6 @@ import org.junit.Test
 
 /** The answer-reading helpers the dock owns. */
 class RequestReviewTests {
-    // MARK: Reading answers
-
     @Test fun dockAnswersReadOtherAndReadiness() {
         val options = listOf(OpenCodeFormOption(value = "Parking", label = "Parking"))
         assertEquals("7:50", RequestDockAnswer.customText(OpenCodeFormValue.Str("7:50"), options))

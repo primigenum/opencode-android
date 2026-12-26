@@ -4,8 +4,8 @@ import ai.opencode.core.ui.AccessibilityFocusTarget
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import android.view.View
-import android.view.accessibility.AccessibilityManager
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
@@ -13,11 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -35,11 +33,7 @@ internal val menuWindowMargin = 48.dp
 private const val MENU_FOCUS_DELAY_MS = 150L
 
 @Composable
-internal fun rememberTalkBackOn(): Boolean {
-    val context = LocalContext.current
-    val talkBack = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
-    return talkBack?.isTouchExplorationEnabled == true
-}
+internal fun rememberTalkBackOn(): Boolean = rememberTouchExplorationEnabled()
 
 /**
  * A non-focusable menu (it leaves the keyboard up) is still a pane to TalkBack: the screen behind
@@ -50,12 +44,13 @@ internal fun rememberTalkBackOn(): Boolean {
 internal fun MenuReturnsTalkBackFocus(expanded: Boolean, button: AccessibilityFocusTarget) {
     val hostView = LocalView.current
     val talkBackOn = rememberTalkBackOn()
-    DisposableEffect(expanded, hostView) {
+    val currentTalkBackOn by rememberUpdatedState(talkBackOn)
+    DisposableEffect(expanded, hostView, talkBackOn) {
         if (!expanded || !talkBackOn) return@DisposableEffect onDispose { }
         val previous = hostView.importantForAccessibility
         onDispose {
             hostView.importantForAccessibility = previous
-            hostView.focusMenuButtonForAccessibility(button)
+            hostView.focusMenuButtonForAccessibility(button, currentTalkBackOn)
         }
     }
 }
@@ -63,10 +58,11 @@ internal fun MenuReturnsTalkBackFocus(expanded: Boolean, button: AccessibilityFo
 /** Called inside the menu's content with the screen's view: TalkBack's focus moves to [firstRow]. */
 @Composable
 internal fun MenuTakesTalkBackFocus(hostView: View, expanded: Boolean, firstRow: AccessibilityFocusTarget) {
-    if (!rememberTalkBackOn()) return
+    val talkBackOn = rememberTalkBackOn()
+    if (!talkBackOn) return
     val isOpen by rememberUpdatedState(expanded)
     val menuView = LocalView.current
-    LaunchedEffect(menuView) {
+    LaunchedEffect(menuView, talkBackOn) {
         // Focus sent before the system lists the popup's window for accessibility is
         // dropped: the window is listed once shown.
         while (!menuView.isAttachedToWindow) withFrameNanos { }
@@ -89,8 +85,8 @@ private suspend fun View.awaitFrameCommit() = suspendCancellableCoroutine { cont
 }
 
 /** TalkBack back on the menu's button, once the menu or what it opened has gone, unless a dialog it opened has the focus. */
-internal fun View.focusMenuButtonForAccessibility(button: AccessibilityFocusTarget) {
-    if (context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled != true) return
+internal fun View.focusMenuButtonForAccessibility(button: AccessibilityFocusTarget, talkBackOn: Boolean) {
+    if (!talkBackOn) return
     postDelayed({
         if (hasWindowFocus()) button.focus()
     }, MENU_FOCUS_DELAY_MS)

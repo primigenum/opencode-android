@@ -71,7 +71,7 @@ class VoiceSessionDelegatorEdgeTests {
         )
     }
 
-    // MARK: - Review Regressions (Exhaustive TestStore + Cancellation)
+    // Review Regressions (Exhaustive TestStore + Cancellation)
 
     @Test fun reconnectSkipsOldCallToolsWhenAnchorMissingPagesToVerifiedAnchorAndCancelsOnHangupExhaustively() = runBlocking {
         val shared = preserveSettings()

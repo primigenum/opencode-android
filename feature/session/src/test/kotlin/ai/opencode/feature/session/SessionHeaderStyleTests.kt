@@ -1,6 +1,5 @@
 package ai.opencode.feature.session
 
-import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionHeaderStyle
 import ai.opencode.feature.session.header.SessionHeaderStyle.Appearance
@@ -75,32 +74,56 @@ class SessionHeaderStyleTests {
     }
 
     @Test fun presetValues() {
-        val c = Preset.C.style
-        assertNull(c.pocketExtension)
-        assertEquals(c.light, c.dark)
-        assertTrue(c.light.opacity == 1.0 && c.light.fadeStart == -20f && c.light.fadeEnd == 38f && c.light.blur == null)
+        val c = Preset.C.style.resolved(env(headerHeight = 52f))
+        assertEquals(Resolved.ResolvedBlur.None, c.blur)
+        assertEquals(Appearance(opacity = 1.0, fadeStart = 32f, fadeEnd = 90f), c.backdrop)
 
-        val d = Preset.D.style
-        assertEquals(62f, d.pocketExtension)
-        assertTrue(d.light.opacity == 0.94 && d.light.fadeStart == -38f && d.light.fadeEnd == 56f && d.light.blur == SessionHeaderStyle.Blur.Regular)
-        assertTrue(d.dark.opacity == 0.9 && d.dark.fadeStart == -46f && d.dark.blur == SessionHeaderStyle.Blur.Regular)
+        val d = Preset.D.style.resolved(env(headerHeight = 52f))
+        assertEquals(Resolved.SystemEdge(pocket = 114f, isHard = false), d.systemEdge)
+        assertEquals(0.94, d.backdrop?.opacity)
+        assertEquals(14f, d.backdrop?.fadeStart)
+        assertEquals(108f, d.backdrop?.fadeEnd)
+        assertEquals(SessionHeaderStyle.Blur.Regular, d.backdrop?.blur)
+        val dDark = Preset.D.style.resolved(env(isDark = true, headerHeight = 52f))
+        assertEquals(0.9, dDark.backdrop?.opacity)
+        assertEquals(6f, dDark.backdrop?.fadeStart)
+        assertEquals(SessionHeaderStyle.Blur.Regular, dDark.backdrop?.blur)
 
-        val f = Preset.F.style
-        assertEquals(42f, f.pocketExtension)
-        assertTrue(f.light.opacity == 1.0 && f.light.fadeStart == -2f && f.light.fadeEnd == 46f && f.light.blur == null)
-        assertTrue(f.dark.opacity == 0.96 && f.dark.fadeStart == -21f && f.dark.fadeEnd == 36f)
+        val f = Preset.F.style.resolved(env(headerHeight = 52f))
+        assertEquals(Resolved.SystemEdge(pocket = 94f, isHard = false), f.systemEdge)
+        assertEquals(1.0, f.backdrop?.opacity)
+        assertEquals(50f, f.backdrop?.fadeStart)
+        assertEquals(98f, f.backdrop?.fadeEnd)
+        assertNull(f.backdrop?.blur)
+        val fDark = Preset.F.style.resolved(env(isDark = true, headerHeight = 52f))
+        assertEquals(0.96, fDark.backdrop?.opacity)
+        assertEquals(31f, fDark.backdrop?.fadeStart)
+        assertEquals(88f, fDark.backdrop?.fadeEnd)
 
         // Codex: a partial wash over a blur in light mode, near-solid in dark.
-        val g = Preset.G.style
-        assertEquals(36f, g.pocketExtension)
-        assertTrue(g.light.opacity == 0.35 && g.light.blur == SessionHeaderStyle.Blur.Thin)
-        assertTrue(g.dark.opacity == 0.92 && g.dark.blur == SessionHeaderStyle.Blur.UltraThin)
-        assertTrue(g.light.fadeStart == -18f && g.light.fadeEnd == 36f && g.dark.fadeStart == -18f && g.dark.fadeEnd == 36f)
+        val g = Preset.G.style.resolved(env(headerHeight = 52f))
+        assertEquals(Resolved.SystemEdge(pocket = 88f, isHard = false), g.systemEdge)
+        assertEquals(0.35, g.backdrop?.opacity)
+        assertEquals(SessionHeaderStyle.Blur.Thin, g.backdrop?.blur)
+        assertEquals(34f, g.backdrop?.fadeStart)
+        assertEquals(88f, g.backdrop?.fadeEnd)
+        val gDark = Preset.G.style.resolved(env(isDark = true, headerHeight = 52f))
+        assertEquals(0.92, gDark.backdrop?.opacity)
+        assertEquals(SessionHeaderStyle.Blur.UltraThin, gDark.backdrop?.blur)
+        assertEquals(34f, gDark.backdrop?.fadeStart)
+        assertEquals(88f, gDark.backdrop?.fadeEnd)
+
+        // A: the soft edge alone, no wash and no blur.
+        val a = Preset.A.style.resolved(env(headerHeight = 52f))
+        assertEquals(Resolved.SystemEdge(pocket = 52f, isHard = false), a.systemEdge)
+        assertNull(a.backdrop)
 
         for (preset in Preset.entries) {
-            assertTrue(preset.style.light.fadeStart <= preset.style.light.fadeEnd)
-            assertTrue(preset.style.dark.fadeStart <= preset.style.dark.fadeEnd)
-            assertFalse(preset.style.hairline)
+            for (isDark in listOf(false, true)) {
+                val resolved = preset.style.resolved(env(isDark = isDark, headerHeight = 52f))
+                resolved.backdrop?.let { assertTrue("$preset", it.fadeStart <= it.fadeEnd) }
+                assertTrue("$preset edges are soft", resolved.systemEdge?.isHard != true)
+            }
         }
     }
 
@@ -200,7 +223,7 @@ class SessionHeaderStyleTests {
 
     @Test fun contentRestsBelowTheMeasuredHeader() {
         assertEquals(60f, SessionHeaderStyle.MINIMUM_CONTENT_TOP)
-        assertEquals(TranscriptMetrics.clustered.value, SessionHeaderStyle.RESTING_GAP)
+        assertEquals(8f, SessionHeaderStyle.RESTING_GAP)
         assertEquals(60f, SessionHeaderStyle.shipped.resolved(env(headerHeight = 52f)).contentTop)
         assertEquals(88f, SessionHeaderStyle.shipped.resolved(env(headerHeight = 80f)).contentTop)
         assertEquals(88f, Preset.C.style.resolved(env(reduceTransparency = true, headerHeight = 80f)).contentTop)

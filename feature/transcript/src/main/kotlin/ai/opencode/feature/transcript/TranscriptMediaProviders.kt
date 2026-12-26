@@ -15,6 +15,7 @@ import ai.opencode.feature.transcript.markdown.ui.LocalInlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.MarkdownBlocksView
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import ai.opencode.server.model.SessionLink
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -67,8 +68,12 @@ private fun AgentFileMarkdownDocument(
     }
 }
 
-/** The document's links and copies, outside a session. */
-private fun perform(action: TranscriptAction, scope: CoroutineScope, onOpenFile: (AgentFileReference) -> Unit) {
+/**
+ * The document's links and copies, outside a session. Every action is named: the transcript and
+ * composer actions have no target in a file page and do nothing, and the link menu's session
+ * actions behave as they do in a session.
+ */
+internal fun perform(action: TranscriptAction, scope: CoroutineScope, onOpenFile: (AgentFileReference) -> Unit) {
     when (action) {
         is TranscriptAction.OpenFile -> onOpenFile(action.file)
         is TranscriptAction.LinkTapped -> {
@@ -80,7 +85,14 @@ private fun perform(action: TranscriptAction, scope: CoroutineScope, onOpenFile:
             LinkMenuAction.OpenInApp, LinkMenuAction.OpenInAppBrowser -> scope.launch { dependency(OpenURLClient).open(action.url) }
             LinkMenuAction.Copy -> scope.launch { dependency(PasteboardClient).setURL(action.url) }
             LinkMenuAction.Share -> dependency(LinkShareSheet).present(action.url)
-            LinkMenuAction.OpenSession, LinkMenuAction.CopySessionID -> Unit
+            // No session to navigate to on a file page: opening it is the same as tapping the link.
+            LinkMenuAction.OpenSession -> scope.launch { dependency(OpenURLClient).open(action.url) }
+            LinkMenuAction.CopySessionID -> {
+                val id = SessionLink.id(action.url) ?: return
+                dependency(HapticsClient).play(Haptic.tap)
+                val pasteboard = dependency(PasteboardClient)
+                scope.launch { pasteboard.setString(id) }
+            }
         }
         // A code block's Copy button (Android), as `SessionFeature` handles it in a session.
         is TranscriptAction.CopyTextTapped -> {
@@ -89,6 +101,28 @@ private fun perform(action: TranscriptAction, scope: CoroutineScope, onOpenFile:
                 scope.launch { dependency(PasteboardClient).setString(action.text) }
             }
         }
-        else -> Unit
+        // Transcript and composer actions: a file page has no session, list or composer.
+        TranscriptAction.FirstContentFrameRendered,
+        is TranscriptAction.TranscriptBrowsingChanged,
+        is TranscriptAction.NewMessagesPassed,
+        is TranscriptAction.NewMessagesFit,
+        TranscriptAction.ShowEarlierTapped,
+        is TranscriptAction.QuoteTextTapped,
+        is TranscriptAction.SessionLinksAppeared,
+        is TranscriptAction.SubagentTapped,
+        TranscriptAction.MoveToBackgroundTapped,
+        is TranscriptAction.FailedSendMoveTapped,
+        is TranscriptAction.FailedSendRetryTapped,
+        is TranscriptAction.FailedSendEditTapped,
+        is TranscriptAction.FailedSendDeleteTapped,
+        is TranscriptAction.RunErrorActionTapped,
+        is TranscriptAction.RevertToHereTapped,
+        TranscriptAction.RedoTapped,
+        is TranscriptAction.PendingInputSendNowTapped,
+        is TranscriptAction.PendingInputMoveToQueueTapped,
+        is TranscriptAction.PendingInputCancelTapped,
+        is TranscriptAction.PreviewImage,
+        is TranscriptAction.OpenPastedText,
+        -> Unit
     }
 }

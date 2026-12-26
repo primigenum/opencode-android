@@ -1,7 +1,5 @@
 package ai.opencode.feature.system.liveactivity
 
-import ai.opencode.core.strings.localized
-import ai.opencode.feature.system.R
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
@@ -62,10 +60,4 @@ class LiveActivityCommands<Command : Any>(private val endActivities: suspend () 
         val voiceCall = LiveActivityCommands<VoiceCallCommand>(endActivities = { LiveVoiceActivity.endAllFromCommand() })
         val dictation = LiveActivityCommands<DictationCommand>(endActivities = { LiveDictationActivity.endAllFromCommand() })
     }
-}
-
-/** The call's Live Update buttons. */
-object VoiceCallIntents {
-    val END_TITLE: String get() = localized(R.string.system_call_end_title)
-    val TOGGLE_MUTE_TITLE: String get() = localized(R.string.system_call_toggle_mute_title)
 }

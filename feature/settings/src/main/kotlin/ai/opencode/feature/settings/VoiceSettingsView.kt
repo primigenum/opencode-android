@@ -1,9 +1,6 @@
 package ai.opencode.feature.settings
 
-import ai.opencode.core.experiments.ExperimentalFeature
-import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.rememberReduceMotion
-import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
@@ -17,17 +14,13 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.voice.CallVoice
-import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.feature.voice.VoiceCallLogList
 import ai.opencode.feature.voice.VoiceCallReplayView
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceProvider
 import ai.opencode.feature.voice.VoiceRoute
-import ai.opencode.feature.voice.VoiceServerChoice
 import ai.opencode.feature.voice.VoiceCallSoundPack
-import ai.opencode.feature.voice.VoiceSharedKeys
-import ai.opencode.server.ServerSharedKeys
 import ai.opencode.core.motion.MotionPresence
 import ai.opencode.core.motion.MotionRole
 import androidx.compose.animation.AnimatedVisibility
@@ -91,23 +84,10 @@ internal fun rememberVoiceStore(store: SettingsStore): VoiceStore = remember(sto
  */
 @Composable
 internal fun rememberVoiceSharedRevision(): Any {
-    val values = listOf(
-        remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.voiceEngine).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.callVoice).flow }.collectAsState().value,
-        remember { shared(SharedKeys.raiseToTalk).flow }.collectAsState().value,
-        remember { shared(SharedKeys.openAIAPIKey).flow }.collectAsState().value,
-        remember { shared(SharedKeys.xaiAPIKey).flow }.collectAsState().value,
-        remember { shared(SharedKeys.verifiedVoiceKeyFingerprint).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.serverVoiceProvider).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.serverVoiceSupportByServer).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.voiceServerChoice).flow }.collectAsState().value,
-        remember { shared(ExperimentalFeature.voiceSessionDelegator.key).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.voiceDelegatorChoice).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.voiceModelsByServer).flow }.collectAsState().value,
-        remember { shared(VoiceSharedKeys.callSoundPack).flow }.collectAsState().value,
-        remember { shared(ServerSharedKeys.cachedHomeSnapshots).flow }.collectAsState().value,
-    )
+    val values = VoiceSettingsFeature.State.sharedKeys.map { key ->
+        val flow = remember(key) { shared(key).flow }
+        flow.collectAsState().value
+    }
     return values
 }
 
@@ -133,12 +113,11 @@ fun VoiceSettingsView(store: SettingsStore) {
     val voice = rememberVoiceStore(store)
     val state = rememberVoiceState(voice)
     val reduceMotion = rememberReduceMotion()
-    val settings = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     LaunchedEffect(voice) { voice.send(VoiceSettingsFeature.Action.Task) }
     // The server that brokers calls, asked again when it changes.
     val brokerID = state.broker.server?.persistenceID
     LaunchedEffect(brokerID) {
-        if (brokerID != null) settings(HomeSettingsFeature.Action.CheckServerVoiceSupport)
+        if (brokerID != null) voice.send(VoiceSettingsFeature.Action.CheckServerVoiceSupport)
     }
     val keySource = state.keySource
     LaunchedEffect(keySource) { voice.send(VoiceSettingsFeature.Action.RouteChanged) }
@@ -166,10 +145,7 @@ fun VoiceSettingsView(store: SettingsStore) {
             SettingsToggleRow(
                 stringResource(R.string.settings_voice_enable),
                 checked = state.voiceModeEnabled,
-                onCheckedChange = {
-                    voice.send(VoiceSettingsFeature.Action.VoiceModeEnabledChanged(it))
-                    settings(HomeSettingsFeature.Action.VoiceModeEnabledChanged(it))
-                },
+                onCheckedChange = { voice.send(VoiceSettingsFeature.Action.VoiceModeEnabledChanged(it)) },
             )
         }
         if (state.voiceModeEnabled) {
@@ -194,10 +170,7 @@ fun VoiceSettingsView(store: SettingsStore) {
                         sections = VoiceProvider.allCases.map { provider ->
                             provider.displayName to provider.engines.map { SettingsMenuOption(it, it.title) }
                         },
-                        onSelect = {
-                            voice.send(VoiceSettingsFeature.Action.VoiceEngineChanged(it))
-                            settings(HomeSettingsFeature.Action.VoiceEngineChanged(it))
-                        },
+                        onSelect = { voice.send(VoiceSettingsFeature.Action.VoiceEngineChanged(it)) },
                         accessibilityLabel = stringResource(R.string.settings_voice_model_description),
                     )
                 }
@@ -212,7 +185,7 @@ fun VoiceSettingsView(store: SettingsStore) {
                     ) {
                         Column {
                             SettingsDivider()
-                            VoiceKeyEditor(state, voice, settings)
+                            VoiceKeyEditor(state, voice)
                         }
                     }
                 }
@@ -232,16 +205,11 @@ fun VoiceSettingsView(store: SettingsStore) {
                 SettingsToggleRow(
                     stringResource(R.string.settings_voice_raise_to_talk),
                     checked = state.raiseToTalk,
-                    onCheckedChange = {
-                        voice.send(VoiceSettingsFeature.Action.RaiseToTalkChanged(it))
-                        settings(HomeSettingsFeature.Action.RaiseToTalkChanged(it))
-                    },
+                    onCheckedChange = { voice.send(VoiceSettingsFeature.Action.RaiseToTalkChanged(it)) },
                     // TalkBack's click label (“Double tap to …”).
                     modifier = Modifier.semantics {
                         onClick(label = raiseToTalkHint) {
-                            val on = !state.raiseToTalk
-                            voice.send(VoiceSettingsFeature.Action.RaiseToTalkChanged(on))
-                            settings(HomeSettingsFeature.Action.RaiseToTalkChanged(on))
+                            voice.send(VoiceSettingsFeature.Action.RaiseToTalkChanged(!state.raiseToTalk))
                             true
                         }
                     },
@@ -360,7 +328,6 @@ fun CallVoicePickerView(store: SettingsStore) {
     val engine = state.voiceEngine
     val selected = state.callVoice.resolved(engine)
     DisposableEffect(voice) { onDispose { voice.send(VoiceSettingsFeature.Action.VoicePickerDisappeared) } }
-    val settings = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     val footer = when {
         !state.canPreviewVoices -> stringResource(R.string.settings_voice_picker_add_key_footer, state.activeProvider.displayName)
         CallVoicePicker.isMissing(state.callVoice, engine) ->
@@ -386,10 +353,7 @@ fun CallVoicePickerView(store: SettingsStore) {
                     isPlaying = state.previewingVoice == option,
                     canPreview = state.canPreviewVoices,
                     previewHint = state.previewDisabledHint,
-                    onSelect = {
-                        voice.send(VoiceSettingsFeature.Action.CallVoiceSelected(option))
-                        settings(HomeSettingsFeature.Action.CallVoiceChanged(option))
-                    },
+                    onSelect = { voice.send(VoiceSettingsFeature.Action.CallVoiceSelected(option)) },
                     onPreview = { voice.send(VoiceSettingsFeature.Action.PreviewVoiceTapped(option)) },
                 )
             }

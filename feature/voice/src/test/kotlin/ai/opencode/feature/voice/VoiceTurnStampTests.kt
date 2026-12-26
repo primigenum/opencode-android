@@ -12,8 +12,9 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -41,8 +42,6 @@ class VoiceTurnStampTests {
     private val bobTurn = "Check Slack for Bob's launch update."
     private val aliceTurn = "Actually, Alice's instead."
     private val aliceTopic = "Check Slack for Alice's launch update."
-
-    // MARK: The stamp
 
     @Test fun oneTurnOrOnePromptIsFresh() {
         val save: Pair<String, String?> = "msg_ios" to saveTopic
@@ -105,8 +104,6 @@ class VoiceTurnStampTests {
         assertTrue(live.contains("\"Don't wait for it\" means delegate now: never hold a request back to send with the next one."))
         assertTrue(VoiceDelegator.instructions.contains("Answer a question only with an option the user named; a request for more or other work isn't an answer: dismiss_question with a note in their words, then send."))
     }
-
-    // MARK: The reply watch
 
     private fun announcement(effects: List<ReplyWatch.Effect>): List<ReplyWatch.Effect> =
         effects.filter { it is ReplyWatch.Effect.Announce }
@@ -244,8 +241,6 @@ class VoiceTurnStampTests {
         )
     }
 
-    // MARK: The call
-
     private data class Send(val session: OpenCodeSession, val text: String, val reply: String)
 
     /**
@@ -255,7 +250,7 @@ class VoiceTurnStampTests {
      */
     private fun call(turns: List<String>, sends: List<Send>): List<String> = runBlocking {
         val announced = Locked(listOf<String>())
-        val answered = Locked(false)
+        val answered = CompletableDeferred<Unit>()
         val shared = SpeechTestShared()
         val voice = shared.run {
             shared(SharedKeys.openAIAPIKey).set("sk-test")
@@ -290,7 +285,7 @@ class VoiceTurnStampTests {
             this[VoiceWorkClient] = VoiceWorkClient(
                 submit = { _, _ -> VoiceWorkAdmission(promptID = "msg_test") },
                 awaitReply = { _, _, promptID ->
-                    while (!answered.value) delay(5)
+                    withTimeout(5.seconds) { answered.await() }
                     replies[promptID]
                 },
                 checkSessionActive = { _, _ -> false },
@@ -298,7 +293,7 @@ class VoiceTurnStampTests {
                 recentMessages = { _, _, _ -> emptyList() },
             )
             this[VoiceCallClient] = speechVoiceCall(
-                completeFunction = { _, _ -> answered.set(true) },
+                completeFunction = { _, _ -> answered.complete(Unit) },
                 announce = { _, _, text -> announced.update { it + text } },
                 cancelPendingAnnouncements = {},
             )

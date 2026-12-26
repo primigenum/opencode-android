@@ -2,6 +2,7 @@ package ai.opencode.feature.system.liveactivity
 
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
@@ -80,7 +81,11 @@ class DictationLiveActivityClient(
  * before it. Like the call's, it pushes only when what it shows changes; a heartbeat moves the
  * stale date so a recording still running never reads as stopped.
  */
-class LiveDictationActivity internal constructor(private val system: LiveUpdateTracker, private val context: android.content.Context) {
+class LiveDictationActivity internal constructor(
+    private val system: LiveUpdateTracker,
+    private val context: android.content.Context,
+    private val wallClock: DateClient,
+) {
     typealias Content = DictationActivityAttributes.ContentState
 
     sealed interface Request {
@@ -120,7 +125,7 @@ class LiveDictationActivity internal constructor(private val system: LiveUpdateT
                 val id = activityID
                 if (id != null) {
                     if (system.state(id)?.isShowing == true) {
-                        system.update(id, LiveVoiceActivity.staleDate()) { activityID, timeout ->
+                        system.update(id, LiveVoiceActivity.staleDate(wallClock.now())) { activityID, timeout ->
                             LiveUpdateNotifications.dictation(context, activityID, content, timeout)
                         }
                         return
@@ -132,7 +137,7 @@ class LiveDictationActivity internal constructor(private val system: LiveUpdateT
                 }
                 if (isDeclined || request.attributes == null) return
                 try {
-                    val newID = system.request(LiveVoiceActivity.staleDate()) { activityID, timeout ->
+                    val newID = system.request(LiveVoiceActivity.staleDate(wallClock.now())) { activityID, timeout ->
                         LiveUpdateNotifications.dictation(context, activityID, content, timeout)
                     }
                     activityID = newID
@@ -151,7 +156,7 @@ class LiveDictationActivity internal constructor(private val system: LiveUpdateT
                     runner.stopHeartbeat()
                     return
                 }
-                system.update(id, LiveVoiceActivity.staleDate()) { activityID, timeout ->
+                system.update(id, LiveVoiceActivity.staleDate(wallClock.now())) { activityID, timeout ->
                     LiveUpdateNotifications.dictation(context, activityID, content, timeout)
                 }
             }
@@ -173,7 +178,8 @@ class LiveDictationActivity internal constructor(private val system: LiveUpdateT
     companion object {
         internal val shared: LiveDictationActivity by lazy {
             val context = dependency(AppContext).applicationContext
-            LiveDictationActivity(LiveUpdateSystem.dictation(context), context)
+            val wallClock = dependency(DateClient)
+            LiveDictationActivity(LiveUpdateSystem.dictation(context, wallClock), context, wallClock)
         }
 
         internal suspend fun endAllFromCommand() = shared.enqueue(Request.EndAll)

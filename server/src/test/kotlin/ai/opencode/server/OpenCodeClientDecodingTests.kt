@@ -37,6 +37,8 @@ import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.withRetryPolicy
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import ai.opencode.server.testing.expectClientError
+import ai.opencode.server.testing.withFixture
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CancellationException
@@ -44,6 +46,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ThreadContextElement
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
@@ -93,19 +96,6 @@ class OpenCodeClientDecodingTests {
         status: OpenCodeToolCall.Status = OpenCodeToolCall.Status.Completed,
         input: OpenCodeJSONValue = OpenCodeJSONValue.Null,
     ) = OpenCodeToolCall(callID = callID ?: name, name = name, status = status, input = input, output = emptyList(), metadata = emptyMap())
-
-    private suspend fun <T> withFixture(fixture: WireFixture, block: suspend (WireFixture) -> T): T =
-        try { block(fixture) } finally { fixture.close() }
-
-    private suspend fun expectClientError(block: suspend () -> Unit): OpenCodeClientError {
-        try {
-            block()
-        } catch (error: OpenCodeClientError) {
-            return error
-        }
-        fail("Expected an OpenCodeClientError")
-        throw AssertionError()
-    }
 
     @Test
     fun liveServerReadContract() = runTest {
@@ -443,10 +433,14 @@ class OpenCodeClientDecodingTests {
                 OpenCodeClient.liveValue.activeSessionParents(disjoint.server, setOf("ses_a1", "ses_a2", "ses_a3"), listOf(rootSession.id))
             }
             val disjointFamily = async { OpenCodeClient.liveValue.sessionFamily(disjoint.server, rootSession) }
+            repeat(3) {
+                disjoint.awaitArrivals(ACTIVE_ANCESTRY_CONCURRENCY)
+                disjoint.release(ACTIVE_ANCESTRY_CONCURRENCY)
+            }
             assertEquals(mapOf("ses_a1" to "ses_root", "ses_a2" to "ses_root", "ses_a3" to "ses_root"), disjointHome.await())
             assertEquals(setOf("ses_root", "ses_b1", "ses_b2", "ses_b3"), disjointFamily.await().sessions.map { it.id }.toSet())
             val metrics = disjoint.metrics()
-            assertTrue(metrics.maxInFlight <= ACTIVE_ANCESTRY_CONCURRENCY)
+            assertEquals(ACTIVE_ANCESTRY_CONCURRENCY, metrics.maxInFlight)
             assertEquals(6, metrics.requestCount)
         } finally {
             disjoint.close()
@@ -455,14 +449,21 @@ class OpenCodeClientDecodingTests {
         // 2. Partially overlapping Home + family traversals deduplicate shared IDs and bound total in-flight requests to 2.
         val overlap = DelayedAncestryFixture(host = "ancestry-overlap-${UUID.randomUUID().toString().lowercase()}.test", familyActiveIDs = listOf("ses_shared_1", "ses_shared_2", "ses_b1"))
         try {
+            // The family walk starts the shared lookups, then Home joins them while they are still
+            // in flight: the first two lookups hold the permit pool, so the third waits for a slot.
+            val overlapFamily = async { OpenCodeClient.liveValue.sessionFamily(overlap.server, rootSession) }
+            overlap.awaitArrivals(ACTIVE_ANCESTRY_CONCURRENCY)
             val overlapHome = async {
                 OpenCodeClient.liveValue.activeSessionParents(overlap.server, setOf("ses_shared_1", "ses_shared_2", "ses_a1"), listOf(rootSession.id))
             }
-            val overlapFamily = async { OpenCodeClient.liveValue.sessionFamily(overlap.server, rootSession) }
+            runCurrent()
+            overlap.release(ACTIVE_ANCESTRY_CONCURRENCY)
+            overlap.awaitArrivals(ACTIVE_ANCESTRY_CONCURRENCY)
+            overlap.release(ACTIVE_ANCESTRY_CONCURRENCY)
             assertEquals(mapOf("ses_shared_1" to "ses_root", "ses_shared_2" to "ses_root", "ses_a1" to "ses_root"), overlapHome.await())
             assertEquals(setOf("ses_root", "ses_shared_1", "ses_shared_2", "ses_b1"), overlapFamily.await().sessions.map { it.id }.toSet())
             val metrics = overlap.metrics()
-            assertTrue(metrics.maxInFlight <= ACTIVE_ANCESTRY_CONCURRENCY)
+            assertEquals(ACTIVE_ANCESTRY_CONCURRENCY, metrics.maxInFlight)
             assertEquals("Overlapping Home and family lookups share in-flight requests", 4, metrics.requestCount)
         } finally {
             overlap.close()
@@ -479,6 +480,14 @@ class OpenCodeClientDecodingTests {
             transient503IDs = setOf("ses_shared_retry"),
         )
         try {
+            val retryingFamily = async {
+                withRetryPolicy(RetryPolicy.request) {
+                    NetworkRetry.clock.withValue(ImmediateClock()) {
+                        OpenCodeClient.liveValue.sessionFamily(retry.server, rootSession)
+                    }
+                }
+            }
+            retry.awaitArrivals(1)
             val onceAncestry = async {
                 try {
                     Result.success(
@@ -490,13 +499,10 @@ class OpenCodeClientDecodingTests {
                     Result.failure(error)
                 }
             }
-            val retryingFamily = async {
-                withRetryPolicy(RetryPolicy.request) {
-                    NetworkRetry.clock.withValue(ImmediateClock()) {
-                        OpenCodeClient.liveValue.sessionFamily(retry.server, rootSession)
-                    }
-                }
-            }
+            runCurrent()
+            retry.release(1)
+            retry.awaitArrivals(1)
+            retry.release(1)
             val onceResult = onceAncestry.await()
             val familyAfterRetry = retryingFamily.await()
             assertTrue(onceResult.exceptionOrNull() is OpenCodeClientError)
@@ -900,19 +906,38 @@ class OpenCodeClientDecodingTests {
 
     @Test
     fun pendingSnapshotDoesNotTreatRealFailuresAsEmpty() = runTest {
-        for ((route, reply, message) in listOf(
-            Triple("GET /api/form", Reply.status(401), "The server rejected these credentials."),
-            Triple("GET /api/form", Reply.status(500), "The server returned HTTP 500."),
-            Triple("GET /api/form", Reply.Json(200, """{"data":[{"id":"frm_bad"}]}"""), "The server response does not match the current OpenCode V2 contract."),
-            Triple("GET /api/permission/request", Reply.status(404), "The server returned HTTP 404."),
+        data class Case(
+            val route: String,
+            val reply: Reply,
+            val kind: OpenCodeClientError.Kind,
+            val statusCode: Int?,
+            val waitFailure: OpenCodeClientError.WaitFailure?,
+            val retryableWait: Boolean,
+        )
+        for (case in listOf(
+            Case("GET /api/form", Reply.status(401), OpenCodeClientError.Kind.Http, 401, null, false),
+            Case("GET /api/form", Reply.status(500), OpenCodeClientError.Kind.Http, 500, null, true),
+            Case(
+                "GET /api/form",
+                Reply.Json(200, """{"data":[{"id":"frm_bad"}]}"""),
+                OpenCodeClientError.Kind.ResponseContract,
+                null,
+                OpenCodeClientError.WaitFailure.ContractMismatch,
+                false,
+            ),
+            Case("GET /api/permission/request", Reply.status(404), OpenCodeClientError.Kind.Http, 404, null, false),
         )) {
-            val fixture = pendingRequestsFixture(mapOf(route to reply))
+            val fixture = pendingRequestsFixture(mapOf(case.route to case.reply))
             withFixture(fixture) {
                 try {
                     OpenCodeClient.liveValue.familyPendingRequests(fixture.server, listOf("ses_root", "ses_child"), "/project")
-                    fail("Expected the pending snapshot to fail when $route fails")
+                    fail("Expected the pending snapshot to fail when ${case.route} fails")
                 } catch (error: OpenCodeClientError) {
-                    assertEquals(message, error.message)
+                    assertEquals(case.kind, error.kind)
+                    assertEquals(case.statusCode, error.statusCode)
+                    assertEquals(case.waitFailure, error.waitFailure)
+                    assertFalse(error.isLocationMissing)
+                    assertEquals(case.retryableWait, error.isRetryableWaitError)
                 }
             }
         }
@@ -1513,8 +1538,8 @@ class OpenCodeClientDecodingTests {
 }
 
 /**
- * Answers `GET /api/session/{id}` 35 ms later (on OkHttp's thread) with a child of `ses_root`,
- * counting in-flight lookups.
+ * Answers `GET /api/session/{id}` with a child of `ses_root` once the test releases it (on OkHttp's
+ * thread), counting in-flight lookups and reporting each arrival.
  */
 private class DelayedAncestryFixture(
     val host: String,
@@ -1532,10 +1557,22 @@ private class DelayedAncestryFixture(
 
     private val lock = Any()
     private val metrics = Metrics(familyActiveIDs = familyActiveIDs, transient503IDs = transient503IDs)
+    private val arrivals = Channel<Unit>(Channel.UNLIMITED)
+    private val permits = java.util.concurrent.Semaphore(0)
 
     val server: OpenCodeServer get() = OpenCodeServer(url = "https://$host", username = "opencode", password = "secret")
 
     fun metrics(): Metrics = synchronized(lock) { metrics.copy(attemptsByID = HashMap(metrics.attemptsByID)) }
+
+    /** Suspends until [count] lookups are in flight, each blocked until [release] lets it answer. */
+    suspend fun awaitArrivals(count: Int) {
+        repeat(count) { arrivals.receive() }
+    }
+
+    /** Lets [count] in-flight lookups answer. */
+    fun release(count: Int) {
+        repeat(count) { permits.release() }
+    }
 
     init {
         TestNetworkBlock.registerMock(host, Interceptor { chain -> respond(chain) })
@@ -1560,7 +1597,8 @@ private class DelayedAncestryFixture(
             metrics.attemptsByID[id] = attempt
             id in metrics.transient503IDs && attempt == 1
         }
-        Thread.sleep(35)
+        arrivals.trySend(Unit)
+        permits.acquire()
         synchronized(lock) { metrics.inFlight -= 1 }
         if (shouldFail503) return response(request, 503, """{"error":{"message":"Unavailable"}}""")
         return response(request, 200, "{\"data\":${sessionJSON(id, parentID = "ses_root")}}")

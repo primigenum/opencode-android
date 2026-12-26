@@ -69,7 +69,7 @@ class DevToolsFeature : Reducer<DevToolsFeature.State, DevToolsFeature.Action> {
     )
 
     sealed interface Action {
-        /** The view appeared (TCA `.task`). */
+        /** The view appeared; [DevToolsView] sends it from its `LaunchedEffect`. */
         data object Task : Action
         data object Reload : Action
         data class DeveloperModeChanged(val on: Boolean) : Action
@@ -251,8 +251,7 @@ class DevToolsFeature : Reducer<DevToolsFeature.State, DevToolsFeature.Action> {
             )
         }
         Action.PointAppAtLabTapped -> {
-            val address = state.lab.address.trim().trimEnd('/')
-            val url = if (address.startsWith("http://") || address.startsWith("https://")) address else "http://$address"
+            val url = labBaseURL(state.lab.address)
             // Session-lab takes an empty password; the user name is the app's default.
             val server = OpenCodeServer(url = url, username = "opencode", password = "", name = "Session Lab")
             shared(ServerSharedKeys.savedServers).update { servers -> listOf(server) + servers.filterNot { server.supersedes(it) } }

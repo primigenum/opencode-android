@@ -19,11 +19,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 /**
- * Where a call goes (Automatic or a pick), what each provider can do now, and why a failed call
- * failed. The `voiceModelsByServer` and `voiceModelsEpochs` keys live in [VoiceSharedKeys].
- */
-
-/**
  * What a server last said of its voice models (`GET /api/experimental/voice/models`): its
  * list, empty when it has no such route (an older OpenCode), or nothing when it didn't answer.
  */

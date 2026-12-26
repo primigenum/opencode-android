@@ -372,6 +372,14 @@ private fun route(
     }
     val call = (delegate as ClientToolsFeature.DelegateAction.ToolCalled).call
     val isLive = state.home?.sessionDetail?.voice?.phase == VoiceFeature.State.Phase.Live
+    // A bad link is refused for what it is, wherever the person is.
+    val link = if (call.tool == ClientTool.voiceOpenURL || call.tool == ClientTool.openURL) VoiceOpenLinkFeature.link(call) else null
+    if (link is VoiceOpenLinkFeature.Link.Invalid) return Effect.send(refuse(call, link.failure.message))
+    // Audio tools need a live call: nothing waits on the person, and music on a call with the
+    // phone locked is normal, so they are not refused in the background or under a sheet.
+    if (!isLive && (call.tool == ClientTool.voicePlayAudio || call.tool == ClientTool.voiceAudioControl)) {
+        return Effect.send(refuse(call, CallAudioFailure.NoCall.message))
+    }
     when (call.tool) {
         ClientTool.voiceOpenSession -> {
             val home = state.home ?: return Effect.send(AppFeature.Action.VoiceOpenSession(VoiceOpenSessionFeature.Action.Refused(call, "call_ended")))
@@ -383,30 +391,18 @@ private fun route(
             return Effect.send(voiceAction(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.Requested(call))))
         }
         ClientTool.voiceOpenURL -> {
-            // A bad link is refused for what it is, wherever the person is.
-            val link = VoiceOpenLinkFeature.link(call)
-            if (link is VoiceOpenLinkFeature.Link.Invalid) return Effect.send(refuse(call, link.failure.message))
             val refusal = state.openLinkRefusal
             if (refusal != null) return Effect.send(refuse(call, refusal))
             return Effect.send(voiceAction(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.Requested(call))))
         }
         ClientTool.openURL -> {
-            // A bad link is refused for what it is, wherever the person is.
-            val link = VoiceOpenLinkFeature.link(call)
-            if (link is VoiceOpenLinkFeature.Link.Invalid) return Effect.send(refuse(call, link.failure.message))
             if (!state.isInForeground) return Effect.send(refuse(call, VoiceOpenLinkFeature.Refusal.background))
             return Effect.send(AppFeature.Action.TextOpenLink(VoiceOpenLinkFeature.Action.Requested(call)))
         }
-        // Not refused in the background or under a sheet: nothing waits on the person, and
-        // music on a call with the phone locked is normal.
-        ClientTool.voicePlayAudio -> {
-            if (!isLive) return Effect.send(refuse(call, CallAudioFailure.NoCall.message))
+        ClientTool.voicePlayAudio ->
             return Effect.send(voiceAction(VoiceFeature.Action.CallAudio(VoiceCallAudioFeature.Action.PlayRequested(call))))
-        }
-        ClientTool.voiceAudioControl -> {
-            if (!isLive) return Effect.send(refuse(call, CallAudioFailure.NoCall.message))
+        ClientTool.voiceAudioControl ->
             return Effect.send(voiceAction(VoiceFeature.Action.CallAudio(VoiceCallAudioFeature.Action.ControlRequested(call))))
-        }
     }
 }
 

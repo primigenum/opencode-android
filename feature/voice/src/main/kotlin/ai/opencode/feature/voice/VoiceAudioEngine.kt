@@ -804,14 +804,8 @@ class VoiceAudioEngine(
     }
 }
 
-class CallAudioTeardown(
-    val sleep: suspend (Duration) -> Unit, val finishTail: suspend () -> Unit,
-    val finishHaptics: suspend () -> Unit, val release: () -> Unit,
-) {
-    suspend fun run(tail: Duration?) {
-        try { if (tail != null) sleep(tail); finishTail(); sleep(if (tail == null) 500.milliseconds else 250.milliseconds); finishHaptics() }
-        finally { release() }
-    }
-    companion object { val deadline = 3.seconds }
+/** Backstop for call teardown: covers the end tail, the post-tail wait and the haptics finish. */
+object CallAudioTeardown {
+    val deadline = 3.seconds
 }
 object VoiceAudioDemoMode { val isEnabled get() = shared(SharedKeys.developerMode).value && shared(SharedKeys.voiceDemoMode).value }

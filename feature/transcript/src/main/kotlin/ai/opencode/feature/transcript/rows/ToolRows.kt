@@ -102,7 +102,7 @@ private fun OpenCodeToolCall.isRunningOrStreaming(): Boolean =
 
 // Tool rows
 
-/** iOS `toolView(id:call:)`: a lone subagent card or an answered question; other tools only show in groups. */
+/** A lone subagent card or an answered question; other tools only show in groups. */
 @Composable
 internal fun ToolView(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, subagents: Map<String, TranscriptSubagent>) {
     if (call.isSubagent()) {
@@ -114,8 +114,8 @@ internal fun ToolView(entry: TranscriptEntry, id: String, call: OpenCodeToolCall
 }
 
 /**
- * iOS `subagentToolView`: like the desktop card, the glyph alone says this subagent is working;
- * the session's own “Working…” line stays the main run's. Opens the child when it's known.
+ * Like the desktop card, the glyph alone says this subagent is working; the session's own
+ * “Working…” line stays the main run's. Opens the child when it's known.
  */
 @Composable
 internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, TranscriptSubagent>, modifier: Modifier = Modifier) {
@@ -172,7 +172,7 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
 
 // Used N
 
-/** The collapsed Used N header: “Used 12 tools”, or a red “· 1 failed” (iOS `InlineToolGroupHeaderLabel`). */
+/** The collapsed Used N header: “Used 12 tools”, or a red “· 1 failed”. */
 @Composable
 private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: Boolean, modifier: Modifier = Modifier) {
     val colors = OpenCodeTheme.colors
@@ -194,7 +194,7 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
         // 1.12.1 with "LayoutNode N not found in RectList" (b/549552303, fixed in 1.13.0-beta01;
         // found against a live server). Restore alignByBaseline once Compose is on 1.13.
         Row(modifier) {
-            // RollingNumber falls back to plain text when it doesn't fit (iOS `ViewThatFits`).
+            // RollingNumber falls back to plain text when it doesn't fit.
             RollingNumber(header.title, Modifier.inlineRowPulse(header.isRunning), style = style, color = colors.secondaryText)
             header.detail?.let {
                 Text(
@@ -231,9 +231,9 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
 }
 
 /**
- * iOS `inlineToolGroupView`: “Used 12 tools”, opening to one row per tool on the band code and
- * tables use. Grouping, notices and counting are unchanged. [key] is the row's identity, so the
- * group stays open when a member joins ahead of its first one.
+ * “Used 12 tools”, opening to one row per tool on the band code and tables use. Grouping, notices
+ * and counting are unchanged. [key] is the row's identity, so the group stays open when a member
+ * joins ahead of its first one.
  */
 @Composable
 internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: List<OpenCodeTranscriptItem>, subagents: Map<String, TranscriptSubagent>) {
@@ -641,7 +641,7 @@ private fun RowScope.InlineRowText(row: InlineToolRow, style: TextStyle, onDetai
     }
 }
 
-/** iOS `foldedOutputLines`: long output folds after a screenful. */
+/** Long output folds after a screenful. */
 private const val foldedOutputLines = 16
 
 @Composable
@@ -674,7 +674,7 @@ private fun FoldedCode(entry: TranscriptEntry, key: String, text: String, color:
 }
 
 /**
- * The desktop app's console block (iOS `toolBody`): what ran (command or readable arguments)
+ * The desktop app's console block: what ran (command or readable arguments)
  * above a hairline, then the wrapped result. An edit shows its diff and a write the file's new
  * text instead. Anything long folds after a screenful. Never raw JSON: scalars read as text,
  * structures as compact JSON per argument.
@@ -799,9 +799,8 @@ private fun WrappedCode(text: String, color: Color, maxLines: Int = Int.MAX_VALU
 // Answered questions
 
 /**
- * iOS `inlineQuestionView`: “Reply to Maya · Send it”, opening to the draft or question as a muted
- * quote and the options as offered, yours primary with a ✓. The answer leaves the header as it
- * opens, so it shows once.
+ * “Reply to Maya · Send it”, opening to the draft or question as a muted quote and the options as
+ * offered, yours primary with a ✓. The answer leaves the header as it opens, so it shows once.
  */
 @Composable
 private fun InlineQuestionView(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, questions: List<OpenCodeQuestion>) {

@@ -101,8 +101,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     data class State(
         /** The server in use; null only before Home hands it over. */
         val server: OpenCodeServer? = null,
-        /** Kept for callers that only know the name (pre-port Home). */
-        val serverName: String = "",
         val connectionStatus: ConnectionStatus = ConnectionStatus.connected,
         /** The server a switch is connecting to; Settings stays open through it. */
         val switchingTo: OpenCodeServer? = null,
@@ -124,7 +122,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     ) {
         enum class Root { settings, whatsNew }
 
-        val displayName: String get() = server?.friendlyName ?: serverName
+        val displayName: String get() = server?.friendlyName.orEmpty()
 
         companion object {
             /**
@@ -142,10 +140,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     }
 
     sealed interface Action {
-        /** The view appeared (TCA `.task`). */
+        /** The view appeared. */
         data object Task : Action
-        /** Servers: leave this server to pick or pair another (Home forwards it to `AppFeature`). */
-        data object ServersTapped : Action
 
         /** Home's connection changed; Home sends it whenever these values change while Settings is up. */
         data class HomeChanged(
@@ -207,7 +203,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         /** A model picked in Connections after `/connect`: Home gives it to the session and closes Settings. */
         data class ModelChosen(val model: OpenCodeModel) : SettingsDelegate
         /** What's New's action that leaves Settings for a session (`HomeFeature.tryWhatsNew`). */
-        data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
+        data class TryWhatsNew(val destination: WhatsNewEntry.Destination) : SettingsDelegate
     }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
@@ -269,7 +265,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val server = state.server ?: shared(ServerSharedKeys.savedServer).value
             Reduced(state.copy(server = server, voice = state.voice.copy(server = server)))
         }
-        Action.ServersTapped -> Reduced(state)
         is Action.HomeChanged -> {
             val serverChanged = state.server?.persistenceID != action.server?.persistenceID
             var next = state.copy(
@@ -344,9 +339,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 else -> Reduced(state)
             }
         }
-        is Action.Delegate -> when (action.action) {
-            else -> Reduced(state)
-        }
+        is Action.Delegate -> Reduced(state)
     }
 
     private fun close(state: State): Reduced<State, Action> =
@@ -467,7 +460,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             // A call before Voice is set up keeps the page and pushes Voice's settings over it.
             WhatsNewEntry.Destination.Call ->
                 if (whatsNewVoiceAvailable(state.server)) {
-                    Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination, action.entryID))))
+                    Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination))))
                 } else {
                     push(state, SettingsPage.Voice)
                 }
@@ -475,7 +468,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             else -> if (!state.canTryWhatsNew(destination)) {
                 Reduced(state)
             } else {
-                Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination, action.entryID))))
+                Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.TryWhatsNew(destination))))
             }
         }
         else -> Reduced(state)

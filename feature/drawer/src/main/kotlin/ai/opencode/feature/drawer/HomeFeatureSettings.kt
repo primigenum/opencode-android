@@ -130,8 +130,6 @@ internal fun reducePreferences(state: State, action: HomeSettingsFeature.Action)
 internal fun HomeFeature.reduceSettingsScreen(state: State, action: PresentationAction<SettingsFeature.Action>): HomeReduced {
     val presented = (action as? PresentationAction.Presented)?.action ?: return Reduced(state)
     return when (presented) {
-        // Nothing sends it.
-        SettingsFeature.Action.ServersTapped -> Reduced(state)
         is SettingsFeature.Action.Settings ->
             when {
                 presented.action.switchesOffSessionLiveActivity -> stopSessionActivity(state)
@@ -166,7 +164,7 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 state.copy(settings = null),
                 if (state.sessionDetail == null) Effect.none() else Effect.send(Action.detail(SessionFeature.Action.ModelPicked(delegate.model))),
             )
-            is SettingsDelegate.TryWhatsNew -> tryWhatsNew(delegate.destination, delegate.entryID, state)
+            is SettingsDelegate.TryWhatsNew -> tryWhatsNew(delegate.destination, state)
         }
         else -> Reduced(state)
     }
@@ -178,34 +176,36 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
  * nothing is sent. What can't go now keeps the page: a new session while offline, and a call
  * before Voice is set up (its settings push on the page instead).
  */
-@Suppress("UNUSED_PARAMETER")
-internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, entryID: String, state: State): HomeReduced {
-    when (destination) {
-        // Settings pages push on What's New's own stack (WhatsNewFeature).
-        is WhatsNewEntry.Destination.Open -> return Reduced(state)
-        WhatsNewEntry.Destination.NewSession, is WhatsNewEntry.Destination.Prompt ->
-            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
-        // Before Voice is set up, Settings pushes Voice's page over the entry instead and never
-        // asks (`SettingsFeature`); checked again here.
-        WhatsNewEntry.Destination.Call -> if (!VoiceRoutePreferences().isAvailable(state.server)) return Reduced(state)
-        WhatsNewEntry.Destination.ModelList -> Unit
-    }
-    var s = state.copy(settings = null, drawerCloseRequests = state.drawerCloseRequests + 1)
+internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, state: State): HomeReduced {
     return when (destination) {
-        WhatsNewEntry.Destination.NewSession -> reduceDrawer(s, Action.NewSessionTapped)
+        // Settings pages push on What's New's own stack (WhatsNewFeature): nothing leaves Home.
+        is WhatsNewEntry.Destination.Open -> Reduced(state)
+        WhatsNewEntry.Destination.NewSession -> {
+            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            reduceDrawer(state.copy(settings = null, drawerCloseRequests = state.drawerCloseRequests + 1), Action.NewSessionTapped)
+        }
         is WhatsNewEntry.Destination.Prompt -> {
+            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            val s = state.copy(settings = null, drawerCloseRequests = state.drawerCloseRequests + 1)
             // There's one new-session draft. Words already in it stay, and the prompt goes below
             // them; New Session over a draft would clear it.
             val detail = s.sessionDetail
             if (s.catchUp == null && s.subagentStack.isEmpty() && detail != null && detail.isDraft && detail.readsOnView &&
                 !detail.sessionComposer.isEmpty
             ) {
-                return Reduced(s.updatingDetail { it.typeBelow(destination.text) })
+                Reduced(s.updatingDetail { it.typeBelow(destination.text) })
+            } else {
+                val opened = reduceDrawer(s, Action.NewSessionTapped)
+                Reduced(opened.state.updatingDetail { it.typeBelow(destination.text) }, opened.effect)
             }
-            val opened = reduceDrawer(s, Action.NewSessionTapped)
-            Reduced(opened.state.updatingDetail { it.typeBelow(destination.text) }, opened.effect)
         }
         WhatsNewEntry.Destination.ModelList, WhatsNewEntry.Destination.Call -> {
+            // Before Voice is set up, Settings pushes Voice's page over the entry instead and never
+            // asks (`SettingsFeature`); checked again here.
+            if (destination == WhatsNewEntry.Destination.Call && !VoiceRoutePreferences().isAvailable(state.server)) {
+                return Reduced(state)
+            }
+            var s = state.copy(settings = null, drawerCloseRequests = state.drawerCloseRequests + 1)
             // The screen the reader comes back to: Catch Up's card opened as the session (or, with
             // no card left, where Catch Up returns), and no in-app page over it.
             val effects = mutableListOf<Effect<Action>>()
@@ -232,7 +232,6 @@ internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, ent
             }
             Reduced(s, Effect.concatenate(effects))
         }
-        is WhatsNewEntry.Destination.Open -> Reduced(s)
     }
 }
 

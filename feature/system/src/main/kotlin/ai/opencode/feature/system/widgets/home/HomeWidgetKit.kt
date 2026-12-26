@@ -214,12 +214,7 @@ fun HomeWidgetHeader(
     trailing: @Composable () -> Unit = {},
 ) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Image(
-            provider = ImageProvider(R.drawable.ic_opencode_mark),
-            contentDescription = null,
-            modifier = GlanceModifier.size(16.dp),
-            colorFilter = ColorFilter.tint(homeWidgetColors.text),
-        )
+        HomeWidgetMark()
         Spacer(GlanceModifier.width(8.dp))
         Text(title, style = HomeWidgetText.title().copy(fontWeight = FontWeight.Bold), maxLines = 1)
         Spacer(GlanceModifier.width(8.dp))
@@ -236,6 +231,21 @@ fun HomeWidgetHeader(
         trailing()
     }
 }
+
+/** The OpenCode mark. */
+@Composable
+fun HomeWidgetMark(size: Dp = 16.dp, color: ColorProvider = homeWidgetColors.text) {
+    Image(
+        provider = ImageProvider(R.drawable.ic_opencode_mark),
+        contentDescription = null,
+        modifier = GlanceModifier.size(size),
+        colorFilter = ColorFilter.tint(color),
+    )
+}
+
+/** Opens the app from a widget, or null when the launcher has no launch intent for it. */
+fun homeWidgetOpenApp(context: Context): Action? =
+    context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { actionStartActivity(it) }
 
 /** A project's letter on its colour. */
 @Composable
@@ -312,8 +322,7 @@ fun HomeWidgetWorking(size: Dp = 12.dp) {
 /** What a widget shows before the app has ever listed a server's sessions. */
 @Composable
 fun HomeWidgetNotPaired() {
-    val context = LocalContext.current
-    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+    val launch = homeWidgetOpenApp(LocalContext.current)
     HomeWidgetCard {
         Column(
             modifier = GlanceModifier.fillMaxSize().padding(16.dp),
@@ -331,7 +340,7 @@ fun HomeWidgetNotPaired() {
                 // A button without a width stretches to the widget's.
                 HomeWidgetButton(
                     localized(R.string.system_home_widget_pair),
-                    actionStartActivity(launch),
+                    launch,
                     modifier = GlanceModifier.width(minOf(136.dp, size.width - 32.dp)),
                     primary = true,
                 )

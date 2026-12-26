@@ -69,6 +69,20 @@ class MessagePartsSnapshotTests {
     }
 
     @Test
+    fun aTailChangeMustKeepListsAllHistoryButIgnoresSnapshotRevision() {
+        fun config(text: String, listsAllHistory: Boolean, revision: Int? = null) = TranscriptConfiguration(
+            sessionID = "session",
+            entries = TranscriptEntry.build(listOf(assistant("a1", text)), isRunning = true),
+            isRunning = true,
+            listsAllHistory = listsAllHistory,
+            snapshotRevision = revision,
+        )
+        assertTrue(config("tail grows", listsAllHistory = false).differsOnlyInTailAssistantMarkdown(config("tail", listsAllHistory = false)))
+        assertFalse(config("tail grows", listsAllHistory = true).differsOnlyInTailAssistantMarkdown(config("tail", listsAllHistory = false)))
+        assertTrue(config("tail grows", listsAllHistory = false, revision = 2).differsOnlyInTailAssistantMarkdown(config("tail", listsAllHistory = false, revision = 1)))
+    }
+
+    @Test
     fun aShortReplyKeepsItsSingleRow() {
         val snapshot = TranscriptSnapshotBuilder(markdown()).build(configuration(assistant("a1", longText(20))), null, null)
         assertTrue(snapshot.parts.isEmpty())

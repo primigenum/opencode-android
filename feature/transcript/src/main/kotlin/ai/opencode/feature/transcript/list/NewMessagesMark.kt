@@ -85,8 +85,10 @@ data class NewMessagesMark(
         }
 
         /**
-         * Counts the rows the mark's span reads (a turn rebuilt, the own-message check) while a
-         * test holds it, so the test can prove a streamed row doesn't read the transcript again.
+         * Test-only row counter shared with [TranscriptScan]: production scans add to the active
+         * tally while a test holds it, so the test can prove a streamed row doesn't read the
+         * transcript again or a refresh touches only its window. Mark spans and reconciliation
+         * scans keep separate slots so a session test measures only the scans it holds.
          */
         class Tally {
             private val value = AtomicInteger(0)
@@ -98,21 +100,42 @@ data class NewMessagesMark(
 
         @Volatile
         @PublishedApi
-        internal var tally: Tally? = null
+        internal var spanTally: Tally? = null
+
+        @Volatile
+        @PublishedApi
+        internal var scanTally: Tally? = null
 
         /** Runs [block] with [tally] counting the span reads. */
         inline fun <T> withTally(tally: Tally, block: () -> T): T {
-            val previous = this.tally
-            this.tally = tally
+            val previous = spanTally
+            spanTally = tally
             try {
                 return block()
             } finally {
-                this.tally = previous
+                spanTally = previous
             }
         }
 
+        /** Runs [block] with [tally] counting [TranscriptScan.record] reads. */
+        inline fun <T> withScanTally(tally: Tally, block: () -> T): T {
+            val previous = scanTally
+            scanTally = tally
+            try {
+                return block()
+            } finally {
+                scanTally = previous
+            }
+        }
+
+        /** Counts [rows] walked by a mark span while a test holds its tally; a no-op otherwise. */
         fun recordSpan(rows: Int) {
-            tally?.add(rows)
+            spanTally?.add(rows)
+        }
+
+        /** Counts [rows] walked by a reconciliation scan while a test holds its tally; a no-op otherwise. */
+        fun recordScan(rows: Int) {
+            scanTally?.add(rows)
         }
 
         /** Where the list draws the New divider: above the first entry holding an item from the mark onward. */

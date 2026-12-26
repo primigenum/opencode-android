@@ -72,7 +72,7 @@ class VoiceClaimTests {
         assertTrue(call.harness.callLogMarkers.any { it.contains("said “Opening.” without delegating") })
 
         call.coordinator.completeFunction(callID = "client_claim_1", output = "[COMPLETE] Opened OPENCODE IOS.")
-        call.waitFor { socket.commands.any { it is LiveCommand.AppendCommentary } }
+        call.until { socket.commands.any { it is LiveCommand.AppendCommentary } }
         assertTrue(socket.commands.any {
             it is LiveCommand.AppendCommentary && it.delegationID == null &&
                 it.content == "Result of the request you acknowledged with “Opening.”: Opened OPENCODE IOS."
@@ -139,7 +139,7 @@ class VoiceClaimTests {
         call.advance(80)
         call.playbackDrains()
         call.advance(40)
-        call.waitFor { VoiceCallEvent.AssistantDone(itemID = "live-a-1", text = "Checking.") in received() }
+        call.until { VoiceCallEvent.AssistantDone(itemID = "live-a-1", text = "Checking.") in received() }
         call.advance(300)
         assertFalse("acknowledgedFirst: $acknowledgedFirst", call.harness.callLogMarkers.any { it.contains("without delegating") })
         val delegations = received().filterIsInstance<VoiceCallEvent.FunctionCall>()
@@ -157,9 +157,9 @@ class VoiceClaimTests {
         call.socket.yieldEvent(LiveServerEvent.OutputTranscriptDelta(delta = "Opening.", startMilliseconds = 2_000, endMilliseconds = 2_400))
         call.userSays("Open code iOS", from = 1_000, to = 1_500)
         call.advance(40)
-        call.waitFor { VoiceCallEvent.AssistantDone(itemID = "live-a-1", text = "Opening.") in received() }
+        call.until { VoiceCallEvent.AssistantDone(itemID = "live-a-1", text = "Opening.") in received() }
         call.advance(150)
-        call.waitFor { received().any { it is VoiceCallEvent.FunctionCall } }
+        call.until { received().any { it is VoiceCallEvent.FunctionCall } }
         assertTrue(
             VoiceCallEvent.FunctionCall(callID = "client_claim_1", name = "delegate", arguments = obj("text" to RealtimeJSONs.string("Opening."))) in received(),
         )

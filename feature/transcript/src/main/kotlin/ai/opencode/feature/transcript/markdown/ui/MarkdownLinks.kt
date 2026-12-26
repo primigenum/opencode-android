@@ -40,10 +40,6 @@ object MarkdownLinks {
      */
     fun menuActions(url: String): List<LinkMenuAction> = LinkMenuAction.actions(url, dependency(ExperimentalFeatures))
 
-    /** A session link also opens from TalkBack's actions, named for its session. */
-    fun accessibilityActions(url: String): List<LinkMenuAction> =
-        (if (sessionID(url) != null) listOf(LinkMenuAction.OpenSession) else emptyList()) + menuActions(url)
-
     fun displayHost(url: String): String = LinkMenuText.displayHost(url)
 
     /** One link: the menu's own titles. Several: each names its host. */

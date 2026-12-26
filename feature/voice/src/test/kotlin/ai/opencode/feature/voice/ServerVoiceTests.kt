@@ -691,7 +691,7 @@ class ServerVoiceTests {
         collector.cancel()
     }
 
-    // MARK: Responses delegation (the delegator on the server's key)
+    // Responses delegation (the delegator on the server's key)
 
     @Test fun responsesDelegationEncodesTheDocumentedShapes() {
         val backend = LiveResponsesDelegation(

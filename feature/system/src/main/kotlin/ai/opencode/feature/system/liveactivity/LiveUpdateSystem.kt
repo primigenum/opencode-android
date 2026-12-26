@@ -1,6 +1,7 @@
 package ai.opencode.feature.system.liveactivity
 
 import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.log.AppLog
 import ai.opencode.feature.system.notifications.SystemNotificationChannels
 import android.annotation.SuppressLint
@@ -35,6 +36,7 @@ internal class LiveUpdateTracker(
     private val context: Context,
     private val notificationID: Int,
     private val channel: String,
+    private val wallClock: DateClient,
 ) {
     class Entry(var staleAt: Instant, var state: LiveVoiceActivity.State)
 
@@ -52,7 +54,7 @@ internal class LiveUpdateTracker(
 
     fun state(id: String): LiveVoiceActivity.State? = synchronized(lock) {
         val entry = entries[id] ?: return null
-        if (entry.state == LiveVoiceActivity.State.Active && Instant.now().isAfter(entry.staleAt)) LiveVoiceActivity.State.Stale else entry.state
+        if (entry.state == LiveVoiceActivity.State.Active && wallClock.now().isAfter(entry.staleAt)) LiveVoiceActivity.State.Stale else entry.state
     }
 
     /** Posts a new one; throws [LiveUpdateSystem.RequestError] when notifications are off. */
@@ -105,15 +107,15 @@ internal class LiveUpdateTracker(
     }
 
     private fun timeout(staleDate: Instant): Duration =
-        maxOf(1L, staleDate.toEpochMilli() - Instant.now().toEpochMilli()).milliseconds
+        maxOf(1L, staleDate.toEpochMilli() - wallClock.now().toEpochMilli()).milliseconds
 }
 
 internal object LiveUpdateSystem {
     class RequestError(val reason: String) : Exception(reason)
 
-    fun voice(context: Context): LiveVoiceActivity.System {
+    fun voice(context: Context, wallClock: DateClient): LiveVoiceActivity.System {
         val app = context.applicationContext
-        val tracker = LiveUpdateTracker(app, LiveUpdateNotifications.VOICE_CALL_ID, SystemNotificationChannels.VOICE_CALL)
+        val tracker = LiveUpdateTracker(app, LiveUpdateNotifications.VOICE_CALL_ID, SystemNotificationChannels.VOICE_CALL, wallClock)
         return LiveVoiceActivity.System(
             areActivitiesEnabled = tracker::areEnabled,
             state = tracker::state,
@@ -126,6 +128,7 @@ internal object LiveUpdateSystem {
             end = { id, _ -> tracker.end(id) },
             endAll = { tracker.endAll() },
             clock = Clock.liveValue,
+            wallClock = wallClock,
             enablementUpdates = { enablementUpdates(app, tracker) },
             foregroundEntries = { foregroundEntries() },
             stateUpdates = { id ->
@@ -141,11 +144,11 @@ internal object LiveUpdateSystem {
         )
     }
 
-    fun dictation(context: Context): LiveUpdateTracker =
-        LiveUpdateTracker(context.applicationContext, LiveUpdateNotifications.DICTATION_ID, SystemNotificationChannels.DICTATION)
+    fun dictation(context: Context, wallClock: DateClient): LiveUpdateTracker =
+        LiveUpdateTracker(context.applicationContext, LiveUpdateNotifications.DICTATION_ID, SystemNotificationChannels.DICTATION, wallClock)
 
-    fun sessionRun(context: Context): LiveUpdateTracker =
-        LiveUpdateTracker(context.applicationContext, SessionRunLiveActivity.NOTIFICATION_ID, SystemNotificationChannels.SESSION_RUN)
+    fun sessionRun(context: Context, wallClock: DateClient): LiveUpdateTracker =
+        LiveUpdateTracker(context.applicationContext, SessionRunLiveActivity.NOTIFICATION_ID, SystemNotificationChannels.SESSION_RUN, wallClock)
 
     /** The app's or a channel's notifications switched in Settings. */
     private fun enablementUpdates(context: Context, tracker: LiveUpdateTracker): Flow<Boolean> = callbackFlow {

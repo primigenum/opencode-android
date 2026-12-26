@@ -14,6 +14,7 @@ import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.distantPast
+import ai.opencode.feature.session.SessionTestSupport.eventuallyTrue
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
@@ -552,7 +553,7 @@ class SessionRefreshReviewTests {
         }
         assertTrue(store.state.canSendPrompt)
         store.send(Action.SendTapped)
-        repeat(200) { if (sent.value.isEmpty()) kotlinx.coroutines.delay(5) }
+        eventuallyTrue { sent.value.isNotEmpty() }
         h.skipInFlightEffects()
         assertNull(store.state.pendingLocation)
         assertEquals(listOf(spot.prompt("Where am I?")), sent.value)

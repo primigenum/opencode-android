@@ -390,8 +390,8 @@ internal class TranscriptListScroller(
 
     /**
      * The topmost visible transcript row whose top starts on screen (below the header), or else the
-     * topmost visible row when one tall row fills the viewport. Matches iOS's reading anchor and
-     * lets a row straddling the top edge grow upward off-screen without pushing rows below it down.
+     * topmost visible row when one tall row fills the viewport. Lets a row straddling the top edge
+     * grow upward off-screen without pushing rows below it down.
      */
     private fun pickAnchor(info: LazyListLayoutInfo): LazyListItemInfo? {
         val visibleTop = info.afterContentPadding

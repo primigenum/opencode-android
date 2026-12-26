@@ -55,7 +55,7 @@ class ModelLevelScale(variants: List<String>) {
             return ModelVariant.label(level)
         }
 
-        /** `ModelLevelScale.scrubStep` (pt → dp). */
+        /** Drag distance for one level step, in dp. */
         const val SCRUB_STEP: Double = 30.0
     }
 }

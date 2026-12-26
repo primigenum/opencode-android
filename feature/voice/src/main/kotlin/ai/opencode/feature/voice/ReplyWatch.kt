@@ -226,8 +226,9 @@ data class ReplyWatch(
 
         companion object {
             operator fun invoke(error: OpenCodeClientError): WaitError = when {
-                error.message == "The voice request is no longer in the recent transcript." ||
-                    error.message.startsWith("Couldn’t decode ") -> ReplyUnreadable(error.message)
+                error.waitFailure == OpenCodeClientError.WaitFailure.TranscriptMissing ||
+                    error.waitFailure == OpenCodeClientError.WaitFailure.ContractMismatch ||
+                    error.kind == OpenCodeClientError.Kind.ResponseContract -> ReplyUnreadable(error.message)
                 error.isRetryableWaitError -> Retryable(error.message)
                 else -> Failed(error.message)
             }

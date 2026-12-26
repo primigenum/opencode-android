@@ -200,9 +200,13 @@ open class VoiceCallService : Service() {
             stopSelf(startId)
         }
     }
-    override fun onTimeout(startId: Int, fgsType: Int) {
+    /** Ends the current call, if any, and forgets it. */
+    private fun endCurrentCall() {
         state?.let { commands.send(it.callID, VoiceCallCommands.Action.end); commands.deactivate(it.callID) }
-        state = null; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId)
+        state = null
+    }
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        endCurrentCall(); stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId)
     }
     private fun notification(state: VoiceCallServiceState): Notification {
         val builder = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_voice_call_notification)
@@ -229,12 +233,10 @@ open class VoiceCallService : Service() {
         Intent(this, VoiceCallService::class.java).setAction(action).setData("opencode-call:$id".toUri())
             .putExtra("callID", id.toString()), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     override fun onTaskRemoved(rootIntent: Intent?) {
-        state?.let { commands.send(it.callID, VoiceCallCommands.Action.end); commands.deactivate(it.callID) }
-        state = null; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf()
+        endCurrentCall(); stopForeground(STOP_FOREGROUND_REMOVE); stopSelf()
     }
     override fun onDestroy() {
-        state?.let { commands.send(it.callID, VoiceCallCommands.Action.end); commands.deactivate(it.callID) }
-        super.onDestroy()
+        endCurrentCall(); super.onDestroy()
     }
     companion object {
         private const val CHANNEL = "opencode-voice-call"

@@ -9,7 +9,6 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
-import ai.opencode.feature.voice.VoiceProvider
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +38,7 @@ import androidx.compose.ui.unit.dp
  * Your OpenAI Account. Kept out of every screenshot.
  */
 @Composable
-internal fun VoiceKeyEditor(state: VoiceSettingsFeature.State, voice: VoiceStore, settings: (HomeSettingsFeature.Action) -> Unit) {
+internal fun VoiceKeyEditor(state: VoiceSettingsFeature.State, voice: VoiceStore) {
     val key = state.voiceEngine.apiKey(state.openAIAPIKey, state.xaiAPIKey).orEmpty()
     val provider = state.activeProvider
     val stacked = isAccessibilitySize()
@@ -50,14 +49,7 @@ internal fun VoiceKeyEditor(state: VoiceSettingsFeature.State, voice: VoiceStore
         val keyInput = @Composable { fieldModifier: Modifier ->
             OpenCodeTextField(
                 value = key,
-                onValueChange = { value ->
-                    voice.send(VoiceSettingsFeature.Action.ApiKeyEdited(value))
-                    val saved = value.trim().ifEmpty { null }
-                    when (provider) {
-                        VoiceProvider.openAI -> settings(HomeSettingsFeature.Action.OpenAIAPIKeyChanged(saved))
-                        VoiceProvider.xAI -> settings(HomeSettingsFeature.Action.XaiAPIKeyChanged(saved))
-                    }
-                },
+                onValueChange = { value -> voice.send(VoiceSettingsFeature.Action.ApiKeyEdited(value)) },
                 placeholder = provider.keyPlaceholder,
                 singleLine = true,
                 visualTransformation = if (state.revealsKey) VisualTransformation.None else PasswordVisualTransformation(),

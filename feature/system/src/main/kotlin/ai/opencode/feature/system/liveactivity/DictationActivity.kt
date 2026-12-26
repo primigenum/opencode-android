@@ -1,7 +1,5 @@
 package ai.opencode.feature.system.liveactivity
 
-import ai.opencode.core.strings.localized
-import ai.opencode.feature.system.R
 import java.time.Instant
 
 /**
@@ -18,7 +16,3 @@ data class DictationActivityAttributes(val serverID: String) {
 }
 
 enum class DictationCommand { Stop }
-
-object DictationIntents {
-    val STOP_TITLE: String get() = localized(R.string.system_recording_stop_title)
-}

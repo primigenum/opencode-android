@@ -14,7 +14,7 @@ import ai.opencode.server.model.OpenCodeQueuedInput
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import androidx.compose.runtime.Immutable
 
-/** One list row's identity (iOS `TranscriptListViewController.ItemID`). [key] is the LazyColumn key. */
+/** One list row's identity. [key] is the LazyColumn key. */
 @Immutable
 sealed interface TranscriptItemID {
     val key: String
@@ -44,7 +44,7 @@ sealed interface TranscriptItemID {
         }
 }
 
-/** A message row's value (iOS `MessageRow`): a user message carries its failure and delivery note. */
+/** A message row's value: a user message carries its failure and delivery note. */
 @Immutable
 sealed interface MessageRow {
     data class Entry(val entry: TranscriptEntry, val failure: TranscriptSendFailure? = null, val note: String? = null) : MessageRow
@@ -72,9 +72,8 @@ data class TranscriptListSnapshot(
         val empty = TranscriptListSnapshot(emptyList(), emptyList(), emptyMap(), emptyMap(), emptyMap(), emptyMap())
 
         /**
-         * iOS `buildSnapshotItems(from:supersededQueuedIDs:)`: entries win over queued rows and
-         * the first occurrence wins, so a duplicate stable ID can never reach LazyColumn (which
-         * throws on duplicate keys).
+         * Entries win over queued rows and the first occurrence wins, so a duplicate stable ID
+         * can never reach LazyColumn (which throws on duplicate keys).
          */
         fun build(
             configuration: TranscriptConfiguration,
@@ -192,7 +191,7 @@ data class TranscriptListSnapshot(
             return TranscriptListSnapshot(items, queuedItems, rows, props, userRuns(items, rows), parts)
         }
 
-        /** Runs of adjacent user messages (iOS `userRuns(in:rows:)`). */
+        /** Runs of adjacent user messages. */
         private fun userRuns(items: List<TranscriptItemID>, rows: Map<String, MessageRow>): Map<String, UserMessageRun> {
             val members = items.map { item ->
                 val stableID = (item as? TranscriptItemID.Message)?.stableID ?: return@map null
@@ -241,8 +240,8 @@ data class TranscriptListSnapshot(
         }
 
         /**
-         * Whether the list holds a row for the mark's divider (iOS `drawsNewMessagesDivider`):
-         * unless it fit, or the reader arrived on it without one.
+         * Whether the list holds a row for the mark's divider: unless it fit, or the reader
+         * arrived on it without one.
          */
         fun drawsNewMessagesDivider(mark: NewMessagesPlacement, fitting: Int?, decision: Pair<String, Boolean>?): Boolean {
             if (mark.generation == fitting) return false

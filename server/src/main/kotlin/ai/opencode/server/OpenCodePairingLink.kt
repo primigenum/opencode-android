@@ -315,14 +315,8 @@ data class OpenCodePairingLink(
             return null
         }
 
-        private fun originDedupKey(origin: String): String {
-            val parts = UrlParts.parse(origin.trimmedWhitespace())
-            val scheme = parts?.scheme?.lowercase()
-            val host = parts?.host?.lowercase()
-            if (scheme == null || host.isNullOrEmpty()) return origin.lowercase()
-            val port = parts.port ?: if (scheme == "https") 443 else 80
-            return "$scheme://$host:$port"
-        }
+        private fun originDedupKey(origin: String): String =
+            OpenCodeServer.origin(origin.trimmedWhitespace()) ?: origin.lowercase()
 
         /** Base64url, as the server mints them. */
         private fun isCode(code: String): Boolean =

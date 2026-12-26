@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.Dependency
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
+import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
@@ -119,6 +120,29 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         val canPreviewVoices: Boolean get() = activeAPIKey.isNotEmpty()
         val previewDisabledHint: String?
             get() = if (canPreviewVoices) null else localized(R.string.settings_voice_preview_disabled_hint, activeProvider.displayName)
+
+        companion object {
+            /** Every shared value [State] reads; `rememberVoiceSharedRevision` subscribes to them. */
+            val sharedKeys: List<SharedKey<*>> = listOf(
+                SharedKeys.voiceModeEnabled,
+                SharedKeys.raiseToTalk,
+                SharedKeys.openAIAPIKey,
+                SharedKeys.xaiAPIKey,
+                SharedKeys.verifiedVoiceKeyFingerprint,
+                VoiceSharedKeys.voiceEngine,
+                VoiceSharedKeys.callVoice,
+                VoiceSharedKeys.callSoundPack,
+                VoiceSharedKeys.serverVoiceProvider,
+                VoiceSharedKeys.serverVoiceSupportByServer,
+                VoiceSharedKeys.voiceServerChoice,
+                VoiceSharedKeys.voiceDelegatorChoice,
+                VoiceSharedKeys.voiceModelsByServer,
+                ExperimentalFeature.voiceSessionDelegator.key,
+                ServerSharedKeys.savedServer,
+                ServerSharedKeys.savedServers,
+                ServerSharedKeys.cachedHomeSnapshots,
+            )
+        }
     }
 
     sealed interface Action {
@@ -137,8 +161,13 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         data class VoicePreviewFailed(val voice: CallVoice) : Action
         data object VoicePickerDisappeared : Action
         data class RaiseToTalkChanged(val on: Boolean) : Action
+        data class ServerVoiceProviderChanged(val provider: ServerVoiceProvider) : Action
+        data class VoiceServerChanged(val choice: VoiceServerChoice) : Action
         data class CallSoundPackSelected(val pack: VoiceCallSoundPack) : Action
         data object ProviderPageAppeared : Action
+        /** Asks the server that brokers calls whether it offers the voice routes. */
+        data object CheckServerVoiceSupport : Action
+        data class ServerVoiceSupportLoaded(val serverID: String, val support: ServerVoiceSupport) : Action
         data class VoiceModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
         data class VoiceDelegatorChoiceChanged(val choice: VoiceDelegatorChoice) : Action
         data object DelegatorPageAppeared : Action
@@ -253,9 +282,38 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
             if (state.callSoundPack != action.pack) shared(VoiceSharedKeys.callSoundPack).set(action.pack)
             Reduced(state)
         }
+        is Action.ServerVoiceProviderChanged -> {
+            if (state.serverVoiceProvider != action.provider) shared(VoiceSharedKeys.serverVoiceProvider).set(action.provider)
+            Reduced(state)
+        }
+        is Action.VoiceServerChanged -> {
+            if (state.voiceServer != action.choice) shared(VoiceSharedKeys.voiceServerChoice).set(action.choice)
+            Reduced(state)
+        }
         Action.ProviderPageAppeared -> Reduced(state, checkVoiceServers(state.otherSavedServers))
+        Action.CheckServerVoiceSupport -> {
+            val choice = shared(VoiceSharedKeys.voiceServerChoice)
+            if (choice.value == VoiceServerChoice.Connected) choice.update { it.pinningConnected(state.server) }
+            val client = serverVoice
+            Reduced(
+                state,
+                state.checkServerVoiceSupport(
+                    client = client,
+                    modelsLoaded = Action::VoiceModelsLoaded,
+                    supportLoaded = Action::ServerVoiceSupportLoaded,
+                ),
+            )
+        }
         is Action.VoiceModelsLoaded -> {
             VoiceModelsCache.record(action.answer, action.serverID, action.asked)
+            Reduced(state)
+        }
+        is Action.ServerVoiceSupportLoaded -> {
+            if (action.support != ServerVoiceSupport.supported && action.support != ServerVoiceSupport.unsupported) return Reduced(state)
+            val supportByServer = shared(VoiceSharedKeys.serverVoiceSupportByServer)
+            if (supportByServer.value[action.serverID] != action.support) {
+                supportByServer.update { it + (action.serverID to action.support) }
+            }
             Reduced(state)
         }
         is Action.VoiceDelegatorChoiceChanged -> {

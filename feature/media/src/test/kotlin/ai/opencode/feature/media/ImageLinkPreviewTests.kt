@@ -103,11 +103,19 @@ class ImageLinkPreviewTests {
     @Test
     fun rejectsMissingOrNonImageMIMEBeforeReceivingTheBody() {
         val request = Request.Builder().url("https://example.com/shot.png").build()
-        for (mime in listOf(null, "text/html", "application/octet-stream", "image/png", "IMAGE/JPEG")) {
+        val cases = listOf(
+            null to false,
+            "text/html" to false,
+            "application/octet-stream" to false,
+            "image/" to false,
+            "image/png" to true,
+            "IMAGE/JPEG" to true,
+        )
+        for ((mime, expected) in cases) {
             val builder = Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("")
             mime?.let { builder.header("Content-Type", it) }
             val response = builder.body(ByteArray(0).toResponseBody(null)).build()
-            assertEquals("$mime", mime?.lowercase()?.startsWith("image/") == true, AgentImageDownload.isImageResponse(response))
+            assertEquals("$mime", expected, AgentImageDownload.isImageResponse(response))
         }
     }
 

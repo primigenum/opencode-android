@@ -12,6 +12,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.core.tuning.InternalBuild
 import ai.opencode.core.ui.AccessibilityFocusRequest
+import ai.opencode.core.ui.OnChange
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeRadius
@@ -163,7 +164,7 @@ import kotlinx.coroutines.launch
 // Liquid Glass → the desktop's chip and popover: the capsule keeps its place and the panel opens
 // just above it, their leading edges aligned. Lengths are dp.
 
-// MARK: Anchor
+// Anchor
 
 /**
  * The background-activity capsule's bounds, so the panel can open above it. Create one per session
@@ -231,7 +232,7 @@ private class BackgroundActivityAnchorNode(var anchor: BackgroundWorkAnchor) : M
     }
 }
 
-// MARK: Copy and sizes
+// Copy and sizes
 
 /** The capsule's copy. */
 object BackgroundWorkSummary {
@@ -254,7 +255,7 @@ internal const val PILL_GLYPH_GAP = 5f
 internal val countsStyle: TextStyle
     get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum")
 
-// MARK: Capsule
+// Capsule
 
 /**
  * The background-work capsule's place in the composer pill row: its size, invisible. The capsule
@@ -438,7 +439,7 @@ private fun RowGlyph(symbol: SFSymbol) {
     }
 }
 
-// MARK: Presentation
+// Presentation
 
 /** What the panel last showed. When the work ends, the capsule and its rows leave the session at once; the panel closes over what it had. */
 private class Retained<T> {
@@ -1238,21 +1239,6 @@ private class PanelClipShape(val outline: MergedOutline, val merge: PanelMerge) 
     }
 }
 
-/** Runs [action] with the old and new value when [value] changes, never on first composition. */
-@Composable
-private fun <T> OnChange(value: T, action: (old: T, new: T) -> Unit) {
-    val previous = remember { arrayOfNulls<Any?>(1).also { it[0] = value } }
-    val latest by rememberUpdatedState(action)
-    LaunchedEffect(value) {
-        @Suppress("UNCHECKED_CAST")
-        val old = previous[0] as T
-        previous[0] = value
-        if (old != value) latest(old, value)
-    }
-}
-
-// MARK: Panel
-
 /**
  * Running subagents, scripts and background shells, one compact row each, as wide as its longest
  * row within the width it is given. [BackgroundWorkPresentation] supplies its surface and place.
@@ -1461,7 +1447,7 @@ internal fun PanelRowButton(
     }
 }
 
-// MARK: Elapsed time
+// Elapsed time
 
 /**
  * Running time as the desktop writes it (`42s`, `12m 03s`, `1h 02m`), ticking each second.

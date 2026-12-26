@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.rows.TranscriptTimeStamps
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -7,6 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -85,6 +87,8 @@ class TranscriptBenchmarkTests {
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TranscriptStreamWorkTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     /** An OpenCode ID minted at [at]: 12 hex digits of `ms × 4096`, then 14 characters. */
     private fun id(at: Instant, salt: Int): String {
         val value = (at.toEpochMilli() * 0x1000 + salt % 0x1000) and 0xFFFF_FFFF_FFFFL

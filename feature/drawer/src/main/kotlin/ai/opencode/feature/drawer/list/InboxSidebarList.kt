@@ -17,7 +17,6 @@ import ai.opencode.feature.drawer.R
 import ai.opencode.feature.drawer.catchUpSessions
 import ai.opencode.feature.drawer.inboxSidebarRows
 import ai.opencode.feature.drawer.style.DrawerHeaderScrollState
-import ai.opencode.feature.drawer.style.DrawerTunables
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,9 +69,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import java.time.Instant
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
 
 /**
  * The drawer's sessions as an inbox, one item per session. Tapping opens the session; holding it
@@ -126,14 +122,7 @@ internal fun InboxSidebarList(
         shownFirstKey[0] = firstKey
     }
     val density = LocalDensity.current
-    // The header's edge follows how far rows have scrolled beneath the title.
-    LaunchedEffect(listState, headerScroll) {
-        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }.collect { (index, px) ->
-            val fade = max(DrawerTunables.fade.value, 1f)
-            val scrolled = if (index == 0) min(px / density.density, fade) else fade
-            headerScroll.update(((scrolled * 2).roundToInt() / 2f).dp)
-        }
-    }
+    rememberDrawerHeaderScroll(listState, headerScroll, density)
     val colors = OpenCodeTheme.colors
     Box(modifier) {
         LazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
@@ -153,7 +142,7 @@ internal fun InboxSidebarList(
                     ) {
                         OpenCodeIcon(SFSymbol.RectangleStack, contentDescription = null, tint = colors.signal)
                         Text(stringResource(R.string.drawer_catch_up_title), style = OpenCodeTextStyles.body, color = colors.text, modifier = Modifier.weight(1f))
-                        Text("$catchUpCount", style = OpenCodeTextStyles.body.copy(fontFeatureSettings = "tnum"), color = colors.secondaryText)
+                        Text("$catchUpCount", style = DrawerListFonts.monospacedDigits(OpenCodeTextStyles.body), color = colors.secondaryText)
                     }
                 }
             }
@@ -300,7 +289,7 @@ internal fun InboxSidebarRowView(row: InboxSidebarRow, now: Instant, checked: Bo
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(age, style = OpenCodeTextStyles.footnote.copy(fontFeatureSettings = "tnum"), color = colors.secondaryText)
+                Text(age, style = DrawerListFonts.monospacedDigits(OpenCodeTextStyles.footnote), color = colors.secondaryText)
             }
             row.project?.let { project ->
                 Text(project, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)

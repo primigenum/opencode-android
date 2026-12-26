@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 
 /*
  * Android shows them in a Material card standing on the composer, which expands and shrinks with
- * the rows (`AnimatedVisibility`), so the glass room maths isn't ported.
+ * the rows (`AnimatedVisibility`).
  */
 
 /** What the call has up above the composer right now. */

@@ -30,6 +30,7 @@ import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompleteState
 import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.core.files.ComposerStagedFile
+import ai.opencode.core.scene.SceneWindowClient
 import ai.opencode.feature.composer.DictationClient
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.core.experiments.key
@@ -41,7 +42,6 @@ import ai.opencode.server.model.ModelVisibility
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.media.PageReaderClient
-import ai.opencode.feature.system.SceneWindowClient
 import ai.opencode.feature.transcript.SessionLinkTarget
 import ai.opencode.feature.composer.SharedComposerDraft
 import ai.opencode.feature.composer.SharedDraftTarget

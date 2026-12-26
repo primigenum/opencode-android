@@ -2,7 +2,6 @@ package ai.opencode.feature.transcript.user
 
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -42,18 +41,19 @@ class TranscriptDragTests {
 
     @Test
     fun codeLanguageMappingCoversCommonFenceTags() {
-        assertEquals("text/x-swift", TranscriptDragPayload.codeMimeType("swift"))
-        assertEquals("text/javascript", TranscriptDragPayload.codeMimeType("js"))
-        assertEquals("application/json", TranscriptDragPayload.codeMimeType("json"))
-        assertEquals("text/x-python", TranscriptDragPayload.codeMimeType("py"))
-        assertEquals("application/x-sh", TranscriptDragPayload.codeMimeType("sh"))
-        assertEquals("application/yaml", TranscriptDragPayload.codeMimeType("yaml"))
-        assertEquals("text/html", TranscriptDragPayload.codeMimeType("html"))
-        assertEquals("application/xml", TranscriptDragPayload.codeMimeType("xml"))
-        assertEquals("text/x-csrc", TranscriptDragPayload.codeMimeType("c"))
-        assertEquals("text/x-c++src", TranscriptDragPayload.codeMimeType("cpp"))
-        assertEquals("text/x-objcsrc", TranscriptDragPayload.codeMimeType("objc"))
-        assertNull(TranscriptDragPayload.codeMimeType(null))
+        fun codeType(language: String?) = TranscriptDragPayload.Code("", language).mimeTypes.first()
+        assertEquals("text/x-swift", codeType("swift"))
+        assertEquals("text/javascript", codeType("js"))
+        assertEquals("application/json", codeType("json"))
+        assertEquals("text/x-python", codeType("py"))
+        assertEquals("application/x-sh", codeType("sh"))
+        assertEquals("application/yaml", codeType("yaml"))
+        assertEquals("text/html", codeType("html"))
+        assertEquals("application/xml", codeType("xml"))
+        assertEquals("text/x-csrc", codeType("c"))
+        assertEquals("text/x-c++src", codeType("cpp"))
+        assertEquals("text/x-objcsrc", codeType("objc"))
+        assertEquals(listOf(PLAIN), TranscriptDragPayload.Code("", null).mimeTypes)
 
         val untagged = TranscriptDragPayload.Code(source = "echo hi", language = null)
         assertEquals("snippet.txt", untagged.suggestedName)
@@ -67,8 +67,8 @@ class TranscriptDragTests {
     @Test
     fun codeLanguageMappingCoversCommonFenceTagsFramework() {
         for (tag in listOf("ts", "tsx")) {
-            val mime = TranscriptDragPayload.codeMimeType(tag)
-            assertTrue("$tag: $mime", mime != null && mime.startsWith("text/"))
+            val mime = TranscriptDragPayload.Code("", tag).mimeTypes.first()
+            assertTrue("$tag: $mime", mime.startsWith("text/"))
         }
     }
 
@@ -79,10 +79,10 @@ class TranscriptDragTests {
         val gifHeader = "GIF89a\u0000\u0000".toByteArray()
         val webpHeader = "RIFF\u0000\u0000\u0000\u0000WEBP".toByteArray()
 
-        assertEquals("image/png", TranscriptDragPayload.imageMimeType(pngHeader, "capture"))
-        assertEquals("image/jpeg", TranscriptDragPayload.imageMimeType(jpegHeader, "photo.png"))
-        assertEquals("image/gif", TranscriptDragPayload.imageMimeType(gifHeader, "anim"))
-        assertEquals("image/webp", TranscriptDragPayload.imageMimeType(webpHeader, "frame"))
+        assertEquals("image/png", TranscriptDragPayload.ImageAttachment("a", pngHeader, "capture").mimeTypes.first())
+        assertEquals("image/jpeg", TranscriptDragPayload.ImageAttachment("b", jpegHeader, "photo.png").mimeTypes.first())
+        assertEquals("image/gif", TranscriptDragPayload.ImageAttachment("c", gifHeader, "anim").mimeTypes.first())
+        assertEquals("image/webp", TranscriptDragPayload.ImageAttachment("d", webpHeader, "frame").mimeTypes.first())
 
         val payload = TranscriptDragPayload.ImageAttachment(id = "img-1", data = jpegHeader, name = "camera-roll")
         assertEquals(listOf("image/jpeg"), payload.mimeTypes)

@@ -50,8 +50,8 @@ private object SettingsSlot
 private object SubagentStackSlot
 
 internal fun HomeFeature.builtBody(): Reducer<State, Action> {
-    val full = fullBody()
     val sessions = detailSessionsCore()
+    val full = fullBody(sessions)
     return Reducer { state, action ->
         val isFast = isFastStreamAction(state, action)
         var reduced = if (isFast) sessions.reduce(state, action) else full.reduce(state, action)
@@ -83,10 +83,10 @@ internal fun HomeFeature.builtBody(): Reducer<State, Action> {
  * state changes (opening fills both in). What's New read on the pushed page is seen once the page
  * closes, so its dots stay while you read and the drawer's row leaves on the way back.
  */
-private fun HomeFeature.fullBody(): Reducer<State, Action> =
+private fun HomeFeature.fullBody(sessions: Reducer<State, Action>): Reducer<State, Action> =
     ifLet<State, Action, SettingsFeature.State, SettingsFeature.Action>(
         id = SettingsSlot,
-        parent = homeReducers(),
+        parent = homeReducers(sessions),
         state = { it.settings },
         setState = { s: State, c: SettingsFeature.State? -> s.copy(settings = c) },
         action = { (it as? Action.SettingsScreen)?.action },
@@ -131,7 +131,7 @@ private fun HomeFeature.fullBody(): Reducer<State, Action> =
             }
         }
 
-private fun HomeFeature.homeReducers(): Reducer<State, Action> = combine(
+private fun HomeFeature.homeReducers(sessions: Reducer<State, Action>): Reducer<State, Action> = combine(
     scope(
         state = { it.traces },
         setState = { s: State, c: TraceUploadsFeature.State -> s.copy(traces = c) },
@@ -145,7 +145,7 @@ private fun HomeFeature.homeReducers(): Reducer<State, Action> = combine(
         val detailAction = (action as? Action.SessionDetail)?.action as? PresentationAction.Presented
         if (detailAction?.action is SessionFeature.Action.FamilyPicked) Reduced(state.rememberingSession()) else Reduced(state)
     },
-    detailReducer().homeChildrenObservers(this),
+    detailReducer(sessions).homeChildrenObservers(this),
     // Whatever replaced the detail an uncached tap's read belongs to (New Session, a voice draft,
     // Catch Up, a deletion, another tap) ends it.
     Reducer { state, _ ->
@@ -196,8 +196,8 @@ private fun HomeFeature.homeReducers(): Reducer<State, Action> = combine(
  * the page stack for its exit animation, and async UI callbacks or queued forwards can land after
  * its state has left [State.subagentStack].
  */
-private fun HomeFeature.detailReducer(): Reducer<State, Action> {
-    val chain = detailSessions()
+private fun HomeFeature.detailReducer(sessions: Reducer<State, Action>): Reducer<State, Action> {
+    val chain = detailSessions(sessions)
     return Reducer<State, Action> { state, action ->
         if (action is Action.SubagentStack && state.subagentStack.none { it.navigationID == action.id }) return@Reducer Reduced(state)
         if (action is Action.SessionDetail && state.sessionDetail == null) return@Reducer Reduced(state)
@@ -284,8 +284,8 @@ private data class StackLeftovers(val pageID: UUID?, val livePress: Int?) {
  * those take with them when they go; a link tap dropped when its screen stops being the one on
  * top; and background reads resuming once the foreground read settles.
  */
-private fun HomeFeature.detailSessions(): Reducer<State, Action> =
-    detailSessionsCore()
+private fun HomeFeature.detailSessions(core: Reducer<State, Action>): Reducer<State, Action> =
+    core
         // A pushed subagent that leaves takes its page with it, and a recording still running there
         // stops (its words wait in its parked composer).
         .onChange({ state ->
@@ -489,10 +489,6 @@ internal fun liveActivityRecording(detail: SessionFeature.State?, title: String?
         sessionTitle = title,
         serverID = detail?.server?.id ?: "",
     )
-
-/** The recording's activity when its detail's own session is the one it belongs to (legacy states without an origin). */
-internal fun liveActivityRecording(detail: SessionFeature.State?): DictationLiveActivity.Recording? =
-    liveActivityRecording(detail, detail?.session?.title)
 
 /** The title of the session a screen's recording belongs to, even while another session is on screen. */
 internal fun State.dictationOriginTitle(detail: SessionFeature.State?): String? {

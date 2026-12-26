@@ -28,13 +28,16 @@ class MathAndMermaidTests {
     @Test
     fun mermaidSourcesHashOncePerSource() {
         val source = "flowchart TD\n  A${java.util.UUID.randomUUID().toString().replace("-", "")} --> B"
+        val before = MermaidSyntax.hashCount
         val first = MermaidSyntax.hash(source)
-        val runs = MermaidSyntax.hashCount
-        // A card asks for its keys on every recomposition.
+        val afterFirst = MermaidSyntax.hashCount
+        // A unique source isn't in the bounded cache yet: exactly one hash.
+        assertEquals(before + 1, afterFirst)
+        // A card asks for its keys on every recomposition; the cached hash is reused.
         repeat(50) {
             assertEquals(first, MermaidCacheKey(source, MermaidTheme.Dark, width = 300f).sourceHash)
         }
-        assertTrue("Only another test's sources may have hashed meanwhile", MermaidSyntax.hashCount - runs <= 1)
+        assertEquals(afterFirst, MermaidSyntax.hashCount)
         assertEquals(32, first.length)
         assertTrue(first.all { it in "0123456789abcdef" })
     }

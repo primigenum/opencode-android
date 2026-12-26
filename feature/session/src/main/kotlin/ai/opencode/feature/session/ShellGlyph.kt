@@ -3,6 +3,7 @@ package ai.opencode.feature.session
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.rememberTouchExplorationEnabled
 import ai.opencode.feature.session.agentactivity.GyroCell
 import ai.opencode.feature.session.agentactivity.GyroField
 import ai.opencode.feature.session.agentactivity.ShellGlyphModels

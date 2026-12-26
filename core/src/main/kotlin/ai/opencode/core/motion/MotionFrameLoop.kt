@@ -77,6 +77,7 @@ fun rememberReduceMotion(): Boolean {
  */
 private object ReduceMotionSetting {
     private var resolver: ContentResolver? = null
+    private var observer: ContentObserver? = null
     private var state: MutableState<Boolean>? = null
 
     fun state(context: Context): State<Boolean> {
@@ -84,14 +85,16 @@ private object ReduceMotionSetting {
         val current = state
         // A new application (each Robolectric test has its own) gets its own observer.
         if (current != null && resolver === appResolver) return current
+        resolver?.let { previous -> observer?.let(previous::unregisterContentObserver) }
         val created = mutableStateOf(read(appResolver))
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        val createdObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
                 created.value = read(appResolver)
             }
         }
-        appResolver.registerContentObserver(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), false, observer)
+        appResolver.registerContentObserver(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), false, createdObserver)
         resolver = appResolver
+        observer = createdObserver
         state = created
         return created
     }

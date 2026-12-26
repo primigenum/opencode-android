@@ -28,6 +28,12 @@ import java.util.concurrent.TimeUnit
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
+/** The session lab's base URL: a scheme-less address gets http, and any trailing slash is dropped. */
+internal fun labBaseURL(address: String): String {
+    val base = address.trim().trimEnd('/')
+    return if (base.startsWith("http://") || base.startsWith("https://")) base else "http://$base"
+}
+
 /** A session-lab fixture's state (`GET /lab/state`): only what the switcher shows. */
 @Serializable
 data class LabState(
@@ -67,10 +73,7 @@ class DevToolsClient(
 
         private fun live(context: Context): DevToolsClient {
             val http = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(5, TimeUnit.SECONDS).build()
-            fun labURL(address: String, path: String): String {
-                val base = address.trim().trimEnd('/')
-                return (if (base.startsWith("http://") || base.startsWith("https://")) base else "http://$base") + path
-            }
+            fun labURL(address: String, path: String): String = labBaseURL(address) + path
             suspend fun labCall(request: Request): LabState = withContext(Dispatchers.IO) {
                 http.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) throw IllegalStateException("HTTP ${response.code}")

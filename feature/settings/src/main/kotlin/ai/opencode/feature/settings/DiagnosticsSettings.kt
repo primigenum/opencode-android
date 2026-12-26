@@ -1,6 +1,7 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.diagnostics.DiagnosticsEvent
+import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
@@ -45,12 +46,13 @@ fun currentDictationEngine(): DictationEngine = when {
     else -> DictationEngine.system
 }
 
-/** The categories this page lists, as `AppLog`'s lines name them (`<time> <level> <category>: …`). */
-private val diagnosticsLogCategories = listOf(" send: ", " network: ", " voice: ", " app: ")
+/** The categories this page lists, named by `AppLog`'s own loggers. */
+private val diagnosticsLogCategories =
+    listOf(AppLog.send.category, AppLog.network.category, AppLog.voice.category, AppLog.app.category)
 
 /** The last [DIAGNOSTICS_LISTING_LINES] `send`, `network`, `voice` and `app` lines, oldest first. */
 fun diagnosticsLogLines(lines: List<String>): List<String> =
-    lines.filter { line -> diagnosticsLogCategories.any(line::contains) }.takeLast(DIAGNOSTICS_LISTING_LINES)
+    lines.filter { line -> diagnosticsLogCategories.any { line.contains(" $it: ") } }.takeLast(DIAGNOSTICS_LISTING_LINES)
 
 private val diagnosticsTime: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss").withZone(ZoneOffset.UTC)
 

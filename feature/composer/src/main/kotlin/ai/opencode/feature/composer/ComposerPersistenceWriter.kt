@@ -1,7 +1,8 @@
 package ai.opencode.feature.composer
 
-import ai.opencode.core.files.ComposerStagedFile
+import ai.opencode.core.log.AppLog
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
@@ -15,7 +16,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.io.File
 import java.time.Instant
 import java.util.UUID
 import kotlin.time.Duration
@@ -406,9 +406,16 @@ internal class ComposerPersistenceWriter(
 
     private fun ensureLoaded(): PersistedComposerState {
         state.loaded?.let { return it }
-        val decoded = storage.readStateData()?.let { data ->
-            runCatching { PersistedComposerState.json.decodeFromString(PersistedComposerState.serializer(), data.decodeToString()) }.getOrNull()
-        } ?: PersistedComposerState()
+        val decoded = when (val data = storage.readStateData()) {
+            null -> PersistedComposerState()
+            else -> try {
+                PersistedComposerState.json.decodeFromString(PersistedComposerState.serializer(), data.decodeToString())
+            } catch (error: Exception) {
+                AppLog.app.error { "Couldn’t decode composer state (${error::class.java.simpleName}); keeping a copy and starting empty" }
+                storage.quarantineState()
+                PersistedComposerState()
+            }
+        }
         val pruned = decoded.prunedStale(now())
         val current = pruned ?: decoded
         state.loaded = current
@@ -662,13 +669,8 @@ internal class ComposerPersistenceWriter(
 
     /** An uploaded file never reads it again. */
     private fun restoreUploadedFile(record: PersistedComposerState.UploadedFileRecord) = ComposerFileAttachment(
-        ComposerStagedFile(
-            id = record.id,
-            name = record.name,
-            mime = record.mime,
-            size = record.size,
-            url = File(System.getProperty("java.io.tmpdir") ?: "/tmp", record.name),
-        ),
-        status = ComposerFileAttachment.Status.Uploaded(record.uploadedPath),
+        uploaded = OpenCodeFileReference(name = record.name, mime = record.mime, path = record.uploadedPath),
+        id = record.id,
+        size = record.size,
     )
 }

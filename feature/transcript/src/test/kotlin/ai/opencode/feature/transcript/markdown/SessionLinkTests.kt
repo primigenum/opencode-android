@@ -1,13 +1,20 @@
 package ai.opencode.feature.transcript.markdown
 
+import ai.opencode.core.dependencies.PasteboardClient
+import ai.opencode.core.dependencies.withDependencies
+import ai.opencode.core.haptics.Haptic
+import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.LinkMenuText
+import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.transcript.SessionLinkTarget
+import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptLayoutTuning
+import ai.opencode.feature.transcript.perform
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock.Kind
 import ai.opencode.feature.transcript.markdown.ui.InlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.MarkdownPresentation
@@ -18,6 +25,8 @@ import ai.opencode.feature.transcript.markdown.ui.SessionLinkContext
 import ai.opencode.server.model.SessionLink
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Density
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -162,6 +171,27 @@ class SessionLinkTests {
         assertTrue(plain.inlineContent.isEmpty() && plain.edits.isEmpty())
         val linked = present(InlineText(listOf(InlineRun("HOME", link = url))), linkStyle = InlineLinkStyle.Address)
         assertTrue("No site icon on a session link", linked.inlineContent.keys.none { it.startsWith("icon:") })
+    }
+
+    @Test fun aFilePageCopiesTheSessionIDWithATapAndOpensOpenSessionAsALink() {
+        val copied = mutableListOf<String>()
+        val played = mutableListOf<Haptic>()
+        val opened = mutableListOf<String>()
+        val url = SessionLink.url(ID, "HOME")
+        val scope = CoroutineScope(Dispatchers.Unconfined)
+        withDependencies({
+            this[PasteboardClient] = PasteboardClient(setURL = {}, setString = { copied += it })
+            this[HapticsClient] = HapticsClient(play = { played += it })
+            this[OpenURLClient] = OpenURLClient(open = { opened += it; true })
+        }) {
+            // A web link has no session ID to copy: nothing is copied and no haptic plays.
+            perform(TranscriptAction.LinkMenu(LinkMenuAction.CopySessionID, "https://example.com"), scope) {}
+            perform(TranscriptAction.LinkMenu(LinkMenuAction.CopySessionID, url), scope) {}
+            perform(TranscriptAction.LinkMenu(LinkMenuAction.OpenSession, url), scope) {}
+        }
+        assertEquals(listOf(ID), copied)
+        assertEquals(listOf(Haptic.tap), played)
+        assertEquals(listOf(url), opened)
     }
 
     // endregion

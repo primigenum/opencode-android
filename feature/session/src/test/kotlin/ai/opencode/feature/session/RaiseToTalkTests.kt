@@ -15,6 +15,7 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
+import ai.opencode.feature.session.SessionTestSupport.eventuallyTrue
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
@@ -91,8 +92,21 @@ class RaiseToTalkTests {
 
     @Test fun raisingStartsACallAtTheEarAndNeverEndsOne() = sessionTest { h ->
         val routes = LockIsolated(listOf<Boolean>())
+        val starts = LockIsolated(0)
+        val ends = LockIsolated(0)
         val store = h.store(h.earState()) {
-            this[VoiceCallClient] = callClient(setAtEar = { routes.append(it) })
+            this[DateClient] = DateClient.constant(Instant.ofEpochSecond(0))
+            this[Clock] = ImmediateClock()
+            this[ai.opencode.core.dependencies.UuidClient] = ai.opencode.core.dependencies.UuidClient.incrementing()
+            this[RealtimePreflightClient] = RealtimePreflightClient(verify = { _, _ -> })
+            this[VoiceCallClient] = callClient(
+                start = { _, _ ->
+                    starts.increment()
+                    flow { awaitCancellation() }
+                },
+                setAtEar = { routes.append(it) },
+                end = { ends.increment() },
+            )
         }
         store.exhaustive = false
 
@@ -103,17 +117,26 @@ class RaiseToTalkTests {
         assertNotNull(store.state.voice)
         assertEquals(true, store.state.voice?.isAtEar)
 
+        store.send(voice(VoiceFeature.Action.Start))
+        settle()
+        assertEquals("One call started", 1, starts.value)
+        assertEquals("No call ended", 0, ends.value)
+
         // Raised again mid-call: still the same call.
         store.send(Action.RaisedToEar)
+        settle()
         assertNotNull(store.state.voice)
+        assertEquals("Still the same call", 1, starts.value)
+        assertEquals("No call ended", 0, ends.value)
 
         // Lowered: the call stays and moves to the speaker.
         store.send(Action.AtEarChanged(false))
         store.receive(anyVoice, "voice")
         assertEquals(false, store.state.voice?.isAtEar)
         settle()
-        h.skipInFlightEffects()
         assertEquals(false, routes.value.lastOrNull())
+        assertEquals("Lowering never ends the call", 0, ends.value)
+        h.skipInFlightEffects()
     }
 
     /**
@@ -179,9 +202,9 @@ class RaiseToTalkTests {
             .withSendingDictation(DictationFeature.Sending(recording = 0, draft = DraftState(), delivery = OpenCodeDelivery.Steer, sessionID = session.id))
         assertTrue(state.dictationBlocksRaise { ended })
         state = state.withSendingDictation(null).withDictationEndedAt(ended)
-        val grace = (SessionFeature.State.raiseToTalkGrace * 1000).toLong()
-        assertTrue(state.dictationBlocksRaise { ended.plusMillis(grace - 100) })
-        assertFalse(state.dictationBlocksRaise { ended.plusMillis(grace) })
+        assertTrue(state.dictationBlocksRaise { ended.plusMillis(2_995) })
+        assertFalse(state.dictationBlocksRaise { ended.plusMillis(3_000) })
+        assertFalse(state.dictationBlocksRaise { ended.plusMillis(3_005) })
     }
 
     /**
@@ -210,12 +233,11 @@ class RaiseToTalkTests {
         assertEquals("read this back", store.state.draft)
         assertEquals(now.value, store.state.dictationEndedAt)
 
-        val grace = (SessionFeature.State.raiseToTalkGrace * 1000).toLong()
-        now.update { it.plusMillis(grace - 500) }
+        now.update { it.plusMillis(2_995) }
         store.send(Action.RaisedToEar)
         assertNull(store.state.voice)
 
-        now.update { it.plusMillis(500) }
+        now.update { it.plusMillis(10) }
         store.send(Action.RaisedToEar)
         store.receive(Action.VoiceTapped::class)
         store.receive(Action.AtEarChanged::class)
@@ -423,12 +445,4 @@ class RaiseToTalkTests {
     }
 
     // endregion
-
-    /** Waits (real time, bounded) for work on the call host's own dispatcher. */
-    private suspend fun eventuallyTrue(condition: () -> Boolean) {
-        repeat(200) {
-            if (condition()) return
-            kotlinx.coroutines.delay(10)
-        }
-    }
 }

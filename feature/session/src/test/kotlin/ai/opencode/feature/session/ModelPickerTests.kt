@@ -38,8 +38,6 @@ class ModelPickerTests {
         OpenCodeModel(modelID = "vendor/cirrus-4", providerID = "openrouter", name = "Cirrus 4", variants = listOf("low", "medium", "high", "max"))
     private val basalt = OpenCodeModel(modelID = "basalt-pro", providerID = "halcyon", name = "Basalt Pro")
 
-    // MARK: Search
-
     private val sonnet45 = OpenCodeModel(modelID = "claude-sonnet-4-5-20250929", providerID = "anthropic", name = "Claude Sonnet 4.5")
     private val sonnet4 = OpenCodeModel(modelID = "claude-sonnet-4-20250514", providerID = "anthropic", name = "Claude Sonnet 4")
     private val opus = OpenCodeModel(modelID = "claude-opus-4-1", providerID = "anthropic", name = "Claude Opus 4.1")
@@ -61,8 +59,6 @@ class ModelPickerTests {
         assertEquals(listOf(opus, routerOpus), plain.filteredModels)
         assertEquals(listOf("Anthropic", "OpenRouter"), plain.modelPicker.modelSections.map { it.title })
     }
-
-    // MARK: Reducer
 
     private fun Harness.state(model: OpenCodeModelRef?): State {
         val session = OpenCodeSession(id = "ses_1", serverTitle = "Chat", projectID = "p", directory = "/project", updatedAt = Instant.EPOCH, model = model)
@@ -276,8 +272,6 @@ class ModelPickerTests {
         }
         store.state.assertRemembersModelNames(listOf(cirrusZen))
     }
-
-    // MARK: - Fused + Stack Model Picker
 
     private val opus55 = OpenCodeModel(modelID = "claude-opus-5-5", providerID = "anthropic", name = "Claude Opus 5.5", variants = listOf("low", "medium", "high", "max"))
     private val sonnet55Anthropic =

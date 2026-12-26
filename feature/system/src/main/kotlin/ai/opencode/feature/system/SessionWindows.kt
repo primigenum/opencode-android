@@ -22,9 +22,8 @@ data class SessionWindowTarget(
 }
 
 /**
- * Opens session windows; inert where the device has one window (a phone, as iPhone). The app
- * installs the live value; the drawer's hold menu offers Open in New Window only when
- * [isAvailable].
+ * Opens session windows; inert where the device has one window (a phone). The app installs the
+ * live value; the drawer's hold menu offers Open in New Window only when [isAvailable].
  */
 class WindowsClient(
     val isAvailable: () -> Boolean,

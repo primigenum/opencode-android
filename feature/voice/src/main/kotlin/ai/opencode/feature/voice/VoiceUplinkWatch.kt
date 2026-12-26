@@ -1,6 +1,5 @@
 package ai.opencode.feature.voice
 
-import java.time.Duration
 import java.time.Instant
 
 /**
@@ -21,7 +20,7 @@ data class VoiceUplinkWatch(
     /** Returns a change of state, if the send settles it. */
     fun sendFinished(at: Instant): Pair<VoiceUplinkWatch, Boolean?> {
         val started = inFlightSince ?: return this to null
-        return copy(inFlightSince = null).evaluateElapsed(seconds(started, at), at)
+        return copy(inFlightSince = null).evaluateElapsed(secondsBetween(started, at), at)
     }
 
     /**
@@ -29,8 +28,10 @@ data class VoiceUplinkWatch(
      * returns; quiet, quick sends let it recover.
      */
     fun check(at: Instant): Pair<VoiceUplinkWatch, Boolean?> {
-        if (inFlightSince != null) return evaluateElapsed(seconds(inFlightSince, at), at)
-        if (isPoor && lastSlowAt != null && seconds(lastSlowAt, at) >= recoverAfter) {
+        val inFlight = inFlightSince
+        if (inFlight != null) return evaluateElapsed(secondsBetween(inFlight, at), at)
+        val slowAt = lastSlowAt
+        if (isPoor && slowAt != null && secondsBetween(slowAt, at) >= recoverAfter) {
             return copy(isPoor = false) to false
         }
         return this to null
@@ -52,7 +53,5 @@ data class VoiceUplinkWatch(
 
         /** How long (seconds) sends must stay healthy before it recovers. */
         const val recoverAfter: Double = 3.0
-
-        private fun seconds(from: Instant, to: Instant): Double = Duration.between(from, to).toNanos() / 1e9
     }
 }

@@ -13,7 +13,6 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.ThisDevice
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
-import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodePairingLink
@@ -131,11 +130,7 @@ internal fun beginPairing(link: OpenCodePairingLink, state: AppFeature.State): R
         editingSavedServer = null,
         manualEntryDraft = null,
     )
-    val next = if (cleared.resonance.isPresented && cleared.home != null) {
-        cleared.copy(returnServer = cleared.homeServer)
-    } else {
-        leaveHome(cleared)
-    }
+    val next = preparingPairing(cleared)
     dependency(HapticsClient).play(Haptic.tap)
     return redeem(link, next)
 }
@@ -159,16 +154,11 @@ internal fun redeem(link: OpenCodePairingLink, state: AppFeature.State): Reduced
         connectionAttempt = attempt,
     )
     val client = dependency(OpenCodeClient)
-    val localNetwork = dependency(LocalNetworkPermission)
     return Reduced(
         next,
         Effect.run<AppFeature.Action> { send ->
-            if (localNetwork.blocks(normalized.server)) localNetwork.request()
-            val result = try {
-                Result.success(client.redeemPairing(normalized))
-            } catch (error: OpenCodeClientError) {
-                Result.failure(error)
-            }
+            requestLocalNetworkAccess(normalized.server)
+            val result = runClient { client.redeemPairing(normalized) }
             send(AppFeature.Action.PairingRedeemed(attempt.id, result))
         }.cancellable(AppFeature.CancelID.Health, cancelInFlight = true),
     )

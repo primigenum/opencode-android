@@ -12,17 +12,13 @@ import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.OverlayBackHandler
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.ComposerQuote
 import ai.opencode.feature.transcript.user.QuoteCard
 import ai.opencode.feature.transcript.user.QuotePreview
 import ai.opencode.feature.transcript.R as TranscriptR
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
-import android.window.OnBackInvokedCallback
-import android.window.OnBackInvokedDispatcher
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
@@ -54,7 +50,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,7 +74,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -171,7 +165,7 @@ private fun QuoteCommentPanel(
         val currentOnSave by rememberUpdatedState(onSave)
         val save = { if (open) currentOnSave(current.id, field.text.toString()) }
 
-        CommentPanelBackHandler(enabled = open, onBack = onClose)
+        OverlayBackHandler(enabled = open, onBack = onClose)
         // The keys going down on their own (swiped away) take the panel with them.
         val imeVisible = WindowInsets.isImeVisible
         var keysWereUp by remember(current.id) { mutableStateOf(false) }
@@ -288,23 +282,4 @@ private fun CommentField(field: TextFieldState, saved: String, onSave: () -> Uni
             OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 16.dp, tint = colors.secondaryText)
         }
     }
-}
-
-// In the composer's window the keys hear back first; overlay priority takes it before them.
-@Composable
-private fun CommentPanelBackHandler(enabled: Boolean, onBack: () -> Unit) {
-    val activity = LocalContext.current.findActivity() ?: return
-    val currentOnBack by rememberUpdatedState(onBack)
-    DisposableEffect(activity, enabled) {
-        if (!enabled) return@DisposableEffect onDispose { }
-        val callback = OnBackInvokedCallback { currentOnBack() }
-        activity.onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback)
-        onDispose { activity.onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback) }
-    }
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }

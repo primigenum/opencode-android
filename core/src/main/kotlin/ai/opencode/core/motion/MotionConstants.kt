@@ -10,7 +10,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.ui.unit.Dp
 import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.tuning.Tunable
-import ai.opencode.core.tuning.TunableSpring
 import ai.opencode.core.tuning.TuneValue
 import ai.opencode.core.tuning.TuningStore
 import androidx.compose.ui.unit.dp

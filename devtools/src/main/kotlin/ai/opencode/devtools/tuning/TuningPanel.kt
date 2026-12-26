@@ -381,6 +381,34 @@ private fun Modifier.throwGesture(minimumDistance: Dp, handler: State<ThrowHandl
         },
     )
 
+private data class TuningSummary(
+    val groups: List<String>,
+    val overrides: Map<String, TuneValue>,
+    val changed: Int,
+    val title: String,
+)
+
+/** What the panel and its pill both show: the groups, changed count and title for [state]. */
+@Composable
+private fun tuningSummary(state: TuningFeature.State): TuningSummary {
+    val tuning = TuningStore.shared
+    // Observed: registration and value changes redraw the panel.
+    tuning.catalogRevision
+    val groups = TuningPanelGroups.shown(
+        registered = tuning.descriptors.map { it.group }.distinct(),
+        context = tuning.context,
+        showsAll = state.showsAll,
+        hidden = tuning.hiddenGroups,
+    )
+    val overrides = tuning.observedOverrides
+    return TuningSummary(
+        groups = groups,
+        overrides = overrides,
+        changed = overrides.keys.count { key -> key.substringBefore('.') in groups },
+        title = if (state.showsAll) "All" else tuning.context.displayTitle,
+    )
+}
+
 @Composable
 private fun PanelForm(
     store: StoreOf<TuningFeature.State, TuningFeature.Action>,
@@ -391,17 +419,9 @@ private fun PanelForm(
     drag: Modifier = Modifier,
 ) {
     val tuning = TuningStore.shared
-    // Observed: registration and value changes redraw the panel.
-    tuning.catalogRevision
-    val overrides = tuning.observedOverrides
-    val groups = TuningPanelGroups.shown(
-        registered = tuning.descriptors.map { it.group }.distinct(),
-        context = tuning.context,
-        showsAll = state.showsAll,
-        hidden = tuning.hiddenGroups,
-    )
-    val changed = overrides.keys.count { key -> key.substringBefore('.') in groups }
-    val title = if (state.showsAll) "All" else tuning.context.displayTitle
+    val summary = tuningSummary(state)
+    val groups = summary.groups
+    val overrides = summary.overrides
     Surface(
         modifier = modifier.semantics { contentDescription = "Tuning Panel" },
         shape = OpenCodeShape.panel,
@@ -410,7 +430,7 @@ private fun PanelForm(
         border = OpenCodeSurfaces.border,
     ) {
         Column(Modifier.width(width).heightIn(max = maxHeight)) {
-            PanelHeader(store, state, title, changed, groups, drag)
+            PanelHeader(store, state, summary.title, summary.changed, drag)
             SlowMotionControl(state.slowMotion) { store.send(TuningFeature.Action.SlowMotionSelected(it)) }
             HorizontalDivider()
             if (groups.isEmpty()) {
@@ -488,16 +508,9 @@ private fun SlowMotionControl(slowMotion: SlowMotion, select: (Double) -> Unit) 
  */
 @Composable
 private fun TuningPill(state: TuningFeature.State, expand: () -> Unit, modifier: Modifier = Modifier) {
-    val tuning = TuningStore.shared
-    tuning.catalogRevision
-    val groups = TuningPanelGroups.shown(
-        registered = tuning.descriptors.map { it.group }.distinct(),
-        context = tuning.context,
-        showsAll = state.showsAll,
-        hidden = tuning.hiddenGroups,
-    )
-    val changed = tuning.observedOverrides.keys.count { key -> key.substringBefore('.') in groups }
-    val title = if (state.showsAll) "All" else tuning.context.displayTitle
+    val summary = tuningSummary(state)
+    val changed = summary.changed
+    val title = summary.title
     // A 34 tall capsule (caption semibold, 12 padding, 6 spacing) inside a 48 dp touch target.
     Box(
         modifier
@@ -574,7 +587,6 @@ private fun PanelHeader(
     state: TuningFeature.State,
     title: String,
     changed: Int,
-    groups: List<String>,
     drag: Modifier,
 ) {
     var menu by remember { mutableStateOf(false) }
@@ -631,7 +643,6 @@ private fun PanelHeader(
         IconButton(onClick = { store.send(TuningFeature.Action.CollapseTapped) }) { OpenCodeIcon(SFSymbol.ArrowDownRightAndArrowUpLeft, "Collapse") }
         IconButton(onClick = { store.send(TuningFeature.Action.CloseTapped) }) { OpenCodeIcon(SFSymbol.Xmark, "Close") }
     }
-    if (groups.isEmpty()) Spacer(Modifier.size(0.dp))
 }
 
 @Composable

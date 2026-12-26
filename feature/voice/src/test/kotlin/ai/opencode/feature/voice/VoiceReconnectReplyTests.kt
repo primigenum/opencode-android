@@ -10,11 +10,15 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -27,6 +31,7 @@ import java.time.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 /**
  * A request steered into OPENCODE IOS while it was still answering the one before, then two network
@@ -148,8 +153,6 @@ class VoiceReconnectReplyTests {
         )
     }
 
-    // MARK: The delegator's request after a reconnect
-
     private val sent = VoiceDelegator.SentPrompt(sessionID = "ses_ios", title = "OPENCODE IOS", promptID = "msg_steer", topic = "Prioritize ElevenLabs")
     private val replaced = OpenCodeClientError("The voice connection was replaced before that request finished.")
 
@@ -253,8 +256,7 @@ class VoiceReconnectReplyTests {
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             )
             this[VoiceWorkClient] = testVoiceWork(awaitReply = { _, _, _ ->
-                delay(60.seconds)
-                null
+                awaitCancellation()
             })
             this[VoiceCallClient] = testVoiceCall(completeFunction = { _, output -> completed += output })
         }
@@ -265,7 +267,7 @@ class VoiceReconnectReplyTests {
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.UserTranscript(itemID = "u2", text = "How's it going?", final = true)))
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.FunctionCall(callID = "d2", name = "delegate", arguments = RealtimeJSONs.obj())))
         store.receiveAfterActorWork(::isDelegatorFinished, timeout = 5.seconds)
-        untilAfterActorWork { completed.size >= 2 }
+        assertTrue(untilAfterActorWork { completed.size >= 2 })
         assertEquals(listOf("r0", "r1", "r0"), requests.map { it.first })
         assertTrue(requests.last().second.all { it is VoiceDelegator.InputItem.User })
         assertEquals(VoiceHandoff.completion("It's still on the sound options."), completed.lastOrNull())
@@ -300,8 +302,7 @@ class VoiceReconnectReplyTests {
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             )
             this[VoiceWorkClient] = testVoiceWork(awaitReply = { _, _, _ ->
-                delay(60.seconds)
-                null
+                awaitCancellation()
             })
             this[VoiceCallClient] = testVoiceCall(
                 delegatorRound = { rounds.removeFirst() },
@@ -312,7 +313,21 @@ class VoiceReconnectReplyTests {
         store.exhaustive = false
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.ServerDelegation(callID = "del_1")))
         store.receiveAfterActorWork(::isDelegatorFinished, timeout = 5.seconds)
-        untilAfterActorWork { completed.isNotEmpty() }
+        val deadline = TimeSource.Monotonic.markNow() + 5.seconds
+        while (true) {
+            store.skipReceivedActions()
+            if (completed.isNotEmpty() &&
+                store.state.replyWatch.watched.any { it.promptID == "msg_steer" } &&
+                store.state.delegatorWork.isEmpty()
+            ) break
+            if (deadline.hasPassedNow()) {
+                throw AssertionError(
+                    "The reply watch never registered msg_steer: completed=$completed, " +
+                        "watched=${store.state.replyWatch.watched}, delegatorWork=${store.state.delegatorWork}",
+                )
+            }
+            withContext(Dispatchers.Default) { yield() }
+        }
         val note = VoiceDelegator.deliveredBeforeFailure(listOf(VoiceDelegator.SentPrompt(sessionID = ios, title = "OPENCODE IOS", promptID = "msg_steer")))
         assertEquals(listOf(VoiceHandoff.completion(note)), completed)
         assertFalse(completed.any { it.contains("could not take that request") })
@@ -333,7 +348,7 @@ class VoiceReconnectReplyTests {
         // The reconnect backoff runs on the test clock here, so its 10ms come off the first wait
         // below: the drain still opens 150ms after the user's words.
         call.retryDelayPasses()
-        call.waitFor { call.harness.sockets.size == 2 }
+        call.until { call.harness.sockets.size == 2 }
         val second = call.harness.sockets[1]
         val secondSpoken = { second.spoken() }
 
@@ -346,13 +361,13 @@ class VoiceReconnectReplyTests {
         call.advance(109)
         assertTrue("Reconnect drain waits out the user's speech pause", secondSpoken().isEmpty())
         call.advance(1)
-        call.waitFor { secondSpoken().size == 1 }
+        call.until { secondSpoken().size == 1 }
         assertTrue("The answer goes ahead of an earlier queued notice", secondSpoken().firstOrNull()?.contains("The build succeeded.") == true)
 
         call.advance(399)
         assertEquals("Answer protection holds the queued notice after reconnect", 1, secondSpoken().size)
         call.advance(1)
-        call.waitFor { secondSpoken().size == 2 }
+        call.until { secondSpoken().size == 2 }
         assertEquals(notice, secondSpoken().lastOrNull())
         call.coordinator.end()
     }
@@ -390,7 +405,7 @@ class VoiceReconnectReplyTests {
         val freshStandby = harness.nextOpened()
         assertTrue(standbyWhileBusy.closed)
         freshStandby.yieldEvent(LiveServerEvent.SessionStarted(id = "live_3", expiresAt = null))
-        waitUntil(2.seconds) { first.closed }
+        assertTrue(waitUntil(2.seconds) { first.closed })
         assertTrue(first.closed)
         assertEquals(listOf("voice_rotation_swapped"), harness.voiceEvents)
         harness.coordinator.end()
@@ -434,7 +449,7 @@ class VoiceReconnectReplyTests {
         second.yieldEvent(LiveServerEvent.SessionStarted(id = "live_2", expiresAt = null))
         assertEquals(VoiceCallEvent.Reconnected, events.next())
         val instructions = { second.commands.mapNotNull { (it as? LiveCommand.AppendInstructions)?.content } }
-        waitUntil(2.seconds) { instructions().size >= 2 }
+        assertTrue(waitUntil(2.seconds) { instructions().size >= 2 })
         val spoken = instructions()
         assertEquals(2, spoken.size)
         // Detached delegation answer speaks first (answer priority) with the explicit speak directive, ahead of the earlier announcement.

@@ -15,9 +15,9 @@ class SendOutboxTests {
     // Retry-After
 
     @Test fun retryAfterIsReadAsSecondsOrADate() {
-        assertEquals(7.0, OpenCodeClientError.retryAfter("7")!!, 0.0)
-        assertNull(OpenCodeClientError.retryAfter(null))
         val now = Instant.ofEpochSecond(1_000_000)
+        assertEquals(7.0, OpenCodeClientError.retryAfter("7", now = now)!!, 0.0)
+        assertNull(OpenCodeClientError.retryAfter(null, now = now))
         assertEquals(20.0, OpenCodeClientError.retryAfter("Mon, 12 Jan 1970 13:47:00 GMT", now = now)!!, 0.0)
     }
 }

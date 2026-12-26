@@ -258,10 +258,13 @@ class VoiceFeatureTestsDelegation {
         store.receive(Action.WorkAdmitted::class)
         for (step in 1 until 30) {
             val backoff = minOf(16, 1 shl minOf(step - 1, 4))
-            while (attempts.value <= step) {
+            var spins = 0
+            while (attempts.value <= step && spins < 1_000) {
+                spins++
                 yield()
                 clock.advance(backoff.seconds)
             }
+            assertTrue("Attempt ${step + 1} started", attempts.value > step)
         }
         store.receive(Action.WorkFailed::class) { it.copy(pendingWork = emptyList()) }
         settle()
@@ -526,7 +529,7 @@ class VoiceFeatureTestsDelegation {
         }
 
         store.send(Action.Start)
-        VoiceFeatureTestSupport.eventually { calls.value.isNotEmpty() }
+        assertTrue(VoiceFeatureTestSupport.eventually { calls.value.isNotEmpty() })
         calls.value[0].yield(VoiceCallEvent.Connected)
         store.receive(Action.CallEvent::class) { it.live() }
         store.send(Action.MuteTapped) { it.copy(isMuted = true) }

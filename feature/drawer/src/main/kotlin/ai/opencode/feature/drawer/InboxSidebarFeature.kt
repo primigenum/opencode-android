@@ -15,7 +15,7 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.ui.appFormattingLocale
-import ai.opencode.feature.drawer.icons.resolved
+import ai.opencode.feature.drawer.icons.OpenCodeProjectLookup
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -255,15 +255,7 @@ data class InboxSidebarRow(
             for (item in items.asReversed()) {
                 if (item !is OpenCodeTranscriptItem.AssistantMarkdown) continue
                 for (block in OpenCodeMarkdownBlock.blocks(item.text, inlineCache = null)) {
-                    val text = when (val kind = block.kind) {
-                        is OpenCodeMarkdownBlock.Kind.Paragraph -> kind.text.text
-                        is OpenCodeMarkdownBlock.Kind.ListItem -> kind.text.text
-                        is OpenCodeMarkdownBlock.Kind.NumberedItem -> kind.text.text
-                        is OpenCodeMarkdownBlock.Kind.Blockquote -> kind.text.text
-                        is OpenCodeMarkdownBlock.Kind.Heading -> kind.text.text
-                        else -> continue
-                    }
-                    val line = text.split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ")
+                    val line = collapseWhitespace(block.kind.proseText() ?: continue)
                     if (line.isNotEmpty()) return line.take(200)
                 }
             }
@@ -316,6 +308,7 @@ val HomeFeature.State.inboxSidebar: InboxSidebarFeature.State
 fun HomeFeature.State.inboxSidebarRows(): List<InboxSidebarRow> {
     val status = statusSnapshot()
     val archived = inboxSidebarStatus.archivedIDs
+    val lookup = OpenCodeProjectLookup(projects)
     val rows = visibleSessions.mapNotNull { session ->
         if (session.archivedMilliseconds != null || session.id in archived) return@mapNotNull null
         val line = when (status.indicator(session)) {
@@ -325,7 +318,7 @@ fun HomeFeature.State.inboxSidebarRows(): List<InboxSidebarRow> {
                 cachedTranscriptItems(session)?.let(InboxSidebarRow::replySnippet)?.let(InboxSidebarRow.Line::Reply)
                     ?: InboxSidebarRow.Line.None
         }
-        val project = OpenCodeProject.resolved(session, projects).name
+        val project = lookup.resolved(session).name
         InboxSidebarRow(
             id = session.id,
             title = session.title,
@@ -357,13 +350,14 @@ fun HomeFeature.State.inboxSidebarArchivedRows(): List<InboxSidebarRow> {
         listed.add(session.id)
     }
     val rows = mutableListOf<InboxSidebarRow>()
+    val lookup = OpenCodeProjectLookup(projects)
     for (session in status.archivedMatches ?: status.archived) {
         if (session.id in status.unarchivingIDs || session.id in listed || session.id in recentlyDeletedIDs) continue
         rows.add(
             InboxSidebarRow(
                 id = session.id,
                 title = session.title,
-                project = OpenCodeProject.resolved(session, projects).name.ifEmpty { null },
+                project = lookup.resolved(session).name.ifEmpty { null },
                 line = InboxSidebarRow.Line.None,
                 unread = false,
                 updatedAt = session.updatedAt,

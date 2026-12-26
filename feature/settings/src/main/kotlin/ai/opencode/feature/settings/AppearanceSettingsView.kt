@@ -10,7 +10,6 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.OpenCodeIcon
-import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSurfaces
@@ -31,7 +30,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,13 +47,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -77,14 +71,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -338,29 +327,24 @@ private val PreviewCutFade = 22.dp
 private const val PreviewMaxHeightFraction = 0.6f
 
 /**
- * One row's slice of the theme card. Each row is its own list item, so the list only composes the
- * rows on screen; the border colour shows around the fill as the card's hairline.
+ * One row's slice of the theme card, as a list item of its own so the list only composes the rows
+ * on screen; the hairline gap shows the canvas at the row's inner edge.
  */
 @Composable
 private fun ThemeCardRow(isFirst: Boolean, isLast: Boolean, content: @Composable ColumnScope.() -> Unit) {
-    val top = if (isFirst) OpenCodeRadius.card else 0.dp
-    val bottom = if (isLast) OpenCodeRadius.card else 0.dp
-    val shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
-    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(shape).background(OpenCodeTheme.colors.border)) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = OpenCodeSurfaces.hairline,
-                    end = OpenCodeSurfaces.hairline,
-                    top = if (isFirst) OpenCodeSurfaces.hairline else 0.dp,
-                    bottom = if (isLast) OpenCodeSurfaces.hairline else 0.dp,
-                )
-                .clip(shape)
-                .background(OpenCodeTheme.colors.groupedCard),
-            content = content,
-        )
-    }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .cardSlice(isFirst = isFirst, isLast = isLast)
+            .padding(
+                start = OpenCodeSurfaces.hairline,
+                end = OpenCodeSurfaces.hairline,
+                top = if (isFirst) OpenCodeSurfaces.hairline else 0.dp,
+                bottom = if (isLast) OpenCodeSurfaces.hairline else 0.dp,
+            ),
+        content = content,
+    )
 }
 
 @Composable
@@ -449,11 +433,10 @@ fun ThemeSwatchTile(
 }
 
 /**
- * The real transcript rows for the Themes stage, provided by a module that sees
- * `:feature:transcript` (Home provides it where it hosts Settings). Without one,
- * [ImitationTranscriptPreview] draws the same slice from the theme's palette.
+ * The real transcript rows for the Themes stage, provided by the drawer's Home where it hosts
+ * Settings.
  */
-val LocalAppearanceTranscriptPreview = staticCompositionLocalOf<(@Composable () -> Unit)?> { null }
+val LocalAppearanceTranscriptPreview = staticCompositionLocalOf<@Composable () -> Unit> { {} }
 
 /** The Themes stage. */
 @Composable
@@ -477,7 +460,7 @@ private fun AppearanceTranscriptPreview(theme: AppTheme, isDark: Boolean) {
     ) {
         OpenCodeTheme(theme = theme, appearance = if (isDark) AppearanceColorScheme.Dark else AppearanceColorScheme.Light) {
             CompositionLocalProvider(LocalDensity provides Density(density.density, min(density.fontScale, PreviewMaxFontScale))) {
-                if (rows != null) rows() else ImitationTranscriptPreview(theme, isDark)
+                rows()
             }
         }
     }
@@ -485,85 +468,3 @@ private fun AppearanceTranscriptPreview(theme: AppTheme, isDark: Boolean) {
 
 /** XLarge body (19 sp) over Large (17 sp). */
 private const val PreviewMaxFontScale = 19f / 17f
-
-/** The palette-drawn stand-in for [LocalAppearanceTranscriptPreview] when no host provides rows. */
-@Composable
-private fun ImitationTranscriptPreview(theme: AppTheme, isDark: Boolean) {
-    val v = rememberThemeDefinition(theme).variant(isDark)
-    val mono = OpenCodeFonts.monospace
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .padding(top = 8.dp),
-    ) {
-        Box(Modifier.fillMaxWidth().padding(start = 48.dp), contentAlignment = Alignment.CenterEnd) {
-            Surface(
-                color = v.userBubble.color,
-                shape = RoundedCornerShape(OpenCodeRadius.card),
-            ) {
-                Text(
-                    stringResource(R.string.settings_themes_preview_user_message),
-                    style = SettingsText.title,
-                    color = v.text.color,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                )
-            }
-        }
-        Spacer(Modifier.height(14.dp))
-        val fileName = "SessionView.swift"
-        val reply = stringResource(R.string.settings_themes_preview_reply, fileName)
-        val fileNameStart = reply.indexOf(fileName)
-        Text(
-            buildAnnotatedString {
-                if (fileNameStart < 0) {
-                    append(reply)
-                } else {
-                    append(reply.substring(0, fileNameStart))
-                    withStyle(SpanStyle(fontFamily = mono, background = v.surfaceStrong.color, fontSize = 15.sp)) {
-                        append(fileName)
-                    }
-                    append(reply.substring(fileNameStart + fileName.length))
-                }
-            },
-            style = SettingsText.title,
-            color = v.bodyText.color,
-        )
-        Spacer(Modifier.height(10.dp))
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(OpenCodeRadius.sm))
-                .background(v.codeBand.color)
-                .horizontalScroll(rememberScrollState())
-                .padding(12.dp),
-        ) {
-            Text(
-                buildAnnotatedString {
-                    withStyle(SpanStyle(color = v.syntaxKeyword.color)) { append("struct ") }
-                    withStyle(SpanStyle(color = v.syntaxType.color)) { append("SessionSummary") }
-                    append(": ")
-                    withStyle(SpanStyle(color = v.syntaxType.color)) { append("Equatable") }
-                    append(" {\n  ")
-                    withStyle(SpanStyle(color = v.syntaxKeyword.color)) { append("var ") }
-                    append("title: ")
-                    withStyle(SpanStyle(color = v.syntaxType.color)) { append("String") }
-                    append("\n  ")
-                    withStyle(SpanStyle(color = v.syntaxKeyword.color)) { append("var ") }
-                    append("isRunning: ")
-                    withStyle(SpanStyle(color = v.syntaxType.color)) { append("Bool") }
-                    append("\n  ")
-                    withStyle(SpanStyle(color = v.syntaxKeyword.color)) { append("var ") }
-                    append("detail = ")
-                    withStyle(SpanStyle(color = v.syntaxString.color)) {
-                        append("\"A deliberately long line to inspect horizontal scrolling on a narrow phone display\"")
-                    }
-                    append("\n}")
-                },
-                style = SettingsText.summary.copy(fontFamily = mono),
-                color = v.text.color,
-                softWrap = false,
-            )
-        }
-    }
-}

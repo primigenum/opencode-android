@@ -190,17 +190,6 @@ class SessionExportClient(
 
         private const val EXPORTS_DIRECTORY = "Exports"
 
-        private fun shareText(context: Context, text: String, subject: String) {
-            val send = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, text)
-                putExtra(Intent.EXTRA_SUBJECT, subject)
-            }
-            val chooser = Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            runCatching { context.startActivity(chooser) }
-                .onFailure { AppLog.app.error { "Output share failed: ${it::class.java.simpleName}" } }
-        }
-
         private fun shareFile(context: Context, file: File) {
             val uri = FileProvider.getUriForFile(context, context.packageName + SessionExportFileProvider.AUTHORITY_SUFFIX, file)
             val mime = if (file.extension == OpenCodeExportFormat.Json.fileExtension) "application/json" else "text/markdown"
@@ -216,6 +205,18 @@ class SessionExportClient(
                 .onFailure { AppLog.app.error { "Export share failed: ${it::class.java.simpleName}" } }
         }
     }
+}
+
+/** The system share sheet for [text] (`ACTION_SEND`). [subject] rides along as `EXTRA_SUBJECT` when given. */
+internal fun shareText(context: Context, text: String, subject: String? = null) {
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, text)
+        if (subject != null) putExtra(Intent.EXTRA_SUBJECT, subject)
+    }
+    val chooser = Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(chooser) }
+        .onFailure { AppLog.app.error { "Output share failed: ${it::class.java.simpleName}" } }
 }
 
 /** Serves written exports (`cacheDir/Exports/`) to the share sheet's targets. Declared in this module's manifest. */

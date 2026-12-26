@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.markdown.ui
 
+import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.tuning.Tunable
 import ai.opencode.core.tuning.TuningStore
 import ai.opencode.feature.transcript.TranscriptTunables
@@ -41,8 +42,11 @@ object TextRevealTunables {
  * once. A plain object, read during composition: rendering the same blocks again records nothing.
  */
 class TranscriptTextReveal {
-    /** Seconds on the frame clock's timebase (`System.nanoTime`), injectable for deterministic checks. */
-    var now: () -> Double = { System.nanoTime() / 1e9 }
+    /**
+     * Seconds on the virtual clock frames advance on ([AnimationTimeScale], so slow motion
+     * stretches arrivals and samples alike), injectable for deterministic checks.
+     */
+    var now: () -> Double = { AnimationTimeScale.shared.now() }
     var chunkDuration: () -> Double = { TranscriptTextReveal.duration }
     var chunkStagger: () -> Double = { TextRevealTunables.stagger.value }
 
@@ -65,9 +69,6 @@ class TranscriptTextReveal {
     private val records = HashMap<String, HashMap<Int, Record>>()
     /** The item text last streamed into: only its last block can still grow. */
     private var growingItem: String? = null
-    /** Pieces of streamed text that arrived into blocks already shown, each fading in on its own. */
-    var grownArrivals = 0
-        private set
 
     /** Whether text streamed into [blockID] of [itemID] on screen and it is still the growing tail. */
     fun streamed(itemID: String, blockID: Int): Boolean = records[itemID]?.get(blockID)?.streamed ?: false
@@ -131,7 +132,6 @@ class TranscriptTextReveal {
                 val start = if (stagger > 0) maxOf(now, (record.arrivals.lastOrNull()?.time ?: Double.NEGATIVE_INFINITY) + stagger) else now
                 record.arrivals.add(Arrival(record.length, start, activeDuration))
                 record.streamed = true
-                grownArrivals += 1
             }
             record.length = length
             record.cachedKind = if (useCache) block.kind else null

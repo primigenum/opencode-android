@@ -108,7 +108,7 @@ object DeveloperModeUploads {
                     response.use { it.code to it.header("Retry-After") }
                 } catch (error: IOException) {
                     val transport = TransportFailure.of(error)
-                    throw transport?.let(OpenCodeClientError::unreachable) ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+                    throw transport?.let(OpenCodeClientError::unreachable) ?: OpenCodeClientError.unreachable()
                 }
                 if (status != 201) {
                     throw OpenCodeClientError("The server returned HTTP $status.", statusCode = status, retryAfter = OpenCodeClientError.retryAfter(retryAfter))

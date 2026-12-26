@@ -1,14 +1,15 @@
 package ai.opencode.feature.transcript.markdown
 
 /**
- * `CharacterSet.whitespaces` (tab and Unicode `Zs`), `.whitespacesAndNewlines`,
- * `Character.isNumber`, and `split(separator: "\n")` on Characters (never inside `"\r\n"`).
+ * Character, whitespace and newline helpers for the markdown parser, with grapheme (`Character`)
+ * semantics: tab and Unicode `Zs` separate, newlines include U+0085, U+2028 and U+2029, numbers
+ * cover `Nd`/`Nl`/`No`, and splitting never breaks `"\r\n"`.
  */
 internal object SwiftText {
-    /** `CharacterSet.whitespaces`: tab and the space separators (`Zs`). */
+    /** Tab and the space separators (`Zs`). */
     fun isWhitespace(c: Char): Boolean = c == ' ' || c == '\t' || Character.getType(c) == Character.SPACE_SEPARATOR.toInt()
 
-    /** `CharacterSet.newlines`. */
+    /** Newlines: `\n`..`\r`, U+0085, U+2028 and U+2029. */
     fun isNewline(c: Char): Boolean = c in '\n'..'\r' || c == '\u0085' || c == '\u2028' || c == '\u2029'
 
     fun isWhitespaceOrNewline(c: Char): Boolean = isWhitespace(c) || isNewline(c)
@@ -41,7 +42,7 @@ internal object SwiftText {
         return s.subSequence(start, end).toString()
     }
 
-    /** `split(separator: "\n", omittingEmptySubsequences: false)` on Characters: `"\r\n"` stays whole. */
+    /** Splits on `\n` without breaking `"\r\n"` or omitting empty lines. */
     fun lines(s: String): List<String> {
         val result = ArrayList<String>()
         var start = 0

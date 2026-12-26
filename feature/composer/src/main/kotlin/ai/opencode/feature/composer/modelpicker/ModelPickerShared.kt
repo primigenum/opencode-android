@@ -17,9 +17,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// The pieces of the deleted Sheet and Grow from Composer pickers that One Picker and the composer
-// still use. Plus [predictedEndTranslation], a drag's projected end.
-
 /** One pending "give the message field its keyboard back". */
 class ComposerFocusRestore(private val scope: CoroutineScope) {
     private var task: Job? = null
@@ -126,21 +123,21 @@ enum class ModelListDetent {
  * `sectionTitles`, `register` and `unregister` are n/a).
  */
 object LevelScrubberTunables {
-    /** `arcStroke` "Arc stroke (pt at 20 pt)". */
+    /** `arcStroke` "Arc stroke (dp at 20 dp)". */
     const val arcStroke = 2.45
 
     /** `arcSpan` "Arc span (°)". */
     const val arcSpan = 240.0
 }
 
-/** `UIScrollView.DecelerationRate.normal`: the share of velocity kept per millisecond. */
-const val UIKIT_DECELERATION_RATE_NORMAL = 0.998
+/** The normal scroll deceleration rate: the share of velocity kept per millisecond. */
+const val DECELERATION_RATE_NORMAL = 0.998
 
 /**
  * How far a throw at [velocity] (per second) coasts while decelerating at [decelerationRate] per
  * millisecond, `(v / 1000) · r / (1 − r)`.
  */
-fun projectedTravel(velocity: Double, decelerationRate: Double = UIKIT_DECELERATION_RATE_NORMAL): Double =
+fun projectedTravel(velocity: Double, decelerationRate: Double = DECELERATION_RATE_NORMAL): Double =
     velocity / 1000.0 * decelerationRate / (1.0 - decelerationRate)
 
 /** Where a drag at [translation] released at [velocity] would come to rest. */

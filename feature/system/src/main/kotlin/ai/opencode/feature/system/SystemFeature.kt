@@ -4,8 +4,9 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 
 /**
- * The system area's public reducer name, kept for parents that wire it. The area itself is clients
- * and system entry points that `AppFeature` and `HomeFeature` drive.
+ * The system area's public entry-point reducer name (`<Feature>`). Nothing in this repo wires it:
+ * `AppFeature` and `HomeFeature` drive the area's clients and system entry points directly. Kept
+ * as the area's public name for a later wiring or a fork.
  */
 class SystemFeature : Reducer<SystemFeature.State, SystemFeature.Action> {
     data class State(
@@ -13,7 +14,7 @@ class SystemFeature : Reducer<SystemFeature.State, SystemFeature.Action> {
     )
 
     sealed interface Action {
-        /** The view appeared (TCA `.task`). */
+        /** The view appeared. */
         data object Task : Action
     }
 

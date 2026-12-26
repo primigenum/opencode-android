@@ -152,19 +152,19 @@ class OnePickerTests {
         val openSteps = openFrames.zipWithNext { a, b -> abs(b.top - a.top) }
         val maxOpenTopStep = openSteps.maxOrNull() ?: 0f
         val maxOpenJerk = openSteps.zipWithNext { a, b -> abs(b - a) }.maxOrNull() ?: 0f
-        assertTrue("Within MotionAudit 24 pt/frame 120 Hz velocity ceiling (max step: $maxOpenTopStep pt)", maxOpenTopStep < 24)
-        assertTrue("Within MotionAudit 10 pt/frame² 120 Hz jerk ceiling (max Δstep: $maxOpenJerk pt)", maxOpenJerk < 10)
+        assertTrue("Within MotionAudit 24 dp/frame 120 Hz velocity ceiling (max step: $maxOpenTopStep dp)", maxOpenTopStep < 24)
+        assertTrue("Within MotionAudit 10 dp/frame² 120 Hz jerk ceiling (max Δstep: $maxOpenJerk dp)", maxOpenJerk < 10)
         val settledCompact = openFrames.last()
         assertTrue(abs(settledCompact.top - metrics.compactTopY) < 0.05)
         assertTrue(abs(settledCompact.bottom - metrics.floorY) < 0.05)
 
-        // Expand Medium -> Large: the bottom edge must stay mathematically locked (0.0 pt jitter).
+        // Expand Medium -> Large: the bottom edge must stay mathematically locked (0.0 dp jitter).
         sim.setDetent(ModelListDetent.Large, duration = 0.34, bounce = 0.04)
         val anchoredBottom = sim.drawnFrame().rect.bottom
         for (i in 1..120) {
             val done = sim.step(dt)
             val rect = sim.drawnFrame().rect
-            assertEquals("Two-edge 1/64 pt snap locks stationary bottom edge with 0.0 pt jitter", anchoredBottom, rect.bottom)
+            assertEquals("Two-edge 1/64 dp snap locks stationary bottom edge with 0.0 dp jitter", anchoredBottom, rect.bottom)
             if (done) break
         }
         assertTrue(abs(sim.drawnFrame().rect.top - metrics.ceiling) < 0.05)
@@ -195,7 +195,7 @@ class OnePickerTests {
             previousRect = next
         }
         sim.startClose(composerKeyboardUp)
-        assertEquals("Reversing open -> close mid-flight has 0.0 pt position snap", previousRect, sim.drawnFrame().rect)
+        assertEquals("Reversing open -> close mid-flight has 0.0 dp position snap", previousRect, sim.drawnFrame().rect)
 
         // Step 8 frames (~67 ms) into close, then re-open mid-fold.
         repeat(8) {
@@ -208,7 +208,7 @@ class OnePickerTests {
         sim.arm(metrics, ModelListDetent.Medium, reduceMotion = false)
         sim.launchOpen()
         assertEquals("Re-opening mid-fold preserves live velocity", velocityBeforeReopen, sim.top.velocity, 0.0)
-        assertEquals("Re-opening mid-fold has 0.0 pt position snap", previousRect, sim.drawnFrame().rect)
+        assertEquals("Re-opening mid-fold has 0.0 dp position snap", previousRect, sim.drawnFrame().rect)
 
         // Settle open, then raise the bottom-search keyboard (keyboardTop = 548).
         for (i in 0 until 120) if (sim.step(dt)) break
@@ -223,7 +223,7 @@ class OnePickerTests {
             previousRect = rect
             if (done) break
         }
-        assertTrue("Bottom search rides keyboard smoothly without a jump (max step: $maxBottomStep pt)", maxBottomStep > 2 && maxBottomStep < 24)
+        assertTrue("Bottom search rides keyboard smoothly without a jump (max step: $maxBottomStep dp)", maxBottomStep > 2 && maxBottomStep < 24)
         assertTrue(abs(previousRect.bottom - (548 - metrics.keyboardGap)) < 0.05)
         assertTrue(abs(previousRect.top - metrics.ceiling) < 0.05)
     }
@@ -303,7 +303,7 @@ class OnePickerTests {
             val kbProgress = 1 - (1 + kbOmega * t) * exp(-kbOmega * t)
             val simulatedKeyboardTop = keyboardStartY + (keyboardEndY - keyboardStartY) * kbProgress
             val gapToKeys = simulatedKeyboardTop - next.rect.bottom
-            assertTrue("Bottom edge tracks retreating keyboard within 1.5 pt at frame $stepIdx (gap=$gapToKeys)", abs(gapToKeys - 8) < 1.5)
+            assertTrue("Bottom edge tracks retreating keyboard within 1.5 dp at frame $stepIdx (gap=$gapToKeys)", abs(gapToKeys - 8) < 1.5)
             assertTrue("Smooth 120 Hz open top trajectory", abs(next.rect.top - prev.rect.top) < 24)
             assertEquals(1.0, next.glassOpacity, 0.0)
             assertTrue("Glass is never visible without content on open", max(next.composerOpacity, next.contentReveal) >= 0.35)
@@ -325,7 +325,7 @@ class OnePickerTests {
             val risingKeyboardTop = keyboardEndY + (keyboardStartY - keyboardEndY) * kbProgress
             val gapToKeys = risingKeyboardTop - next.rect.bottom
             if (sim.phase != OnePickerSimulation.Phase.Closed) {
-                assertTrue("Bottom edge rides returning keyboard within 1.5 pt at frame $stepIdx (gap=$gapToKeys)", abs(gapToKeys - 8) < 1.5)
+                assertTrue("Bottom edge rides returning keyboard within 1.5 dp at frame $stepIdx (gap=$gapToKeys)", abs(gapToKeys - 8) < 1.5)
                 assertEquals("List layout size never resizes during fold", openLayoutSize, next.layoutSize)
                 assertEquals(1.0, next.glassOpacity, 0.0)
                 assertTrue("Glass is never visible without content on close", max(next.composerOpacity, next.contentReveal) >= 0.35)
