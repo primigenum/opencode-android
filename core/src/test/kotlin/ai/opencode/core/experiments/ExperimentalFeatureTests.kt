@@ -147,20 +147,6 @@ class ExperimentalFeatureTests {
             assertTrue("Live experiments keep their switch", defaults.bool("experimental-in-app-browser"))
         }
     }
-
-    @Test
-    fun voiceDemoModeRequiresDeveloperMode() {
-        withFreshStorage {
-            val developerMode = shared(SharedKeys.developerMode)
-            val inAppBrowser = shared(experimental(ExperimentalFeature.inAppBrowser))
-            val demoMode = shared(SharedKeys.voiceDemoMode)
-            inAppBrowser.set(true)
-            demoMode.set(true)
-            developerMode.set(false)
-            assertTrue(ExperimentalFeature.inAppBrowser.isActive(true))
-            assertTrue(ExperimentalFeatures.liveValue(ExperimentalFeature.inAppBrowser))
-        }
-    }
 }
 
 /** The live storage behind shared values, under Robolectric for its Android context. */

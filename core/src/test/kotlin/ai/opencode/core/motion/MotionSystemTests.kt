@@ -338,7 +338,7 @@ class MotionSystemTests {
         assertTrue(ticks.all { it.dt > 0 && it.rawFrameDuration >= 1.0 / 240.0 })
     }
 
-    /** Verbatim, as the reference. */
+    /** Independent spring the production solver is compared against. */
     private class FlightSpring(var value: Double, var velocity: Double = 0.0) {
         fun step(toward: Double, omega: Double, zeta: Double, dt: Double) {
             val target = toward

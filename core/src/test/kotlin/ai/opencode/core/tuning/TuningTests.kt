@@ -24,8 +24,8 @@ import kotlin.math.roundToLong
 import kotlin.random.Random
 
 /*
- * The TuningStore, Tunable, TuningContext and AnimationTimeScale tests. `withObservationTracking` →
- * Compose snapshot read/apply observers ([changes]); `store.events()` → the `events` SharedFlow.
+ * The TuningStore, Tunable, TuningContext and AnimationTimeScale tests. Compose snapshot read/apply
+ * observers stand in for view observation ([changes]); `store.events()` is the `events` SharedFlow.
  */
 
 private enum class EdgeStyle(override val rawValue: String) : TunableChoice {
@@ -44,7 +44,7 @@ private object Knobs {
 
 private fun <T> Tunable<T>.read(store: TuningStore): T = store.value(this)
 
-/** A `UserDefaults` suite for [TuningStore]: kept in memory, shared by every store built on it. */
+/** An in-memory [TuningPersistence] for [TuningStore], shared by every store built on it. */
 private class MemoryPersistence : TuningPersistence {
     private var overrides: String? = null
     private var hidden: Set<String> = emptySet()
