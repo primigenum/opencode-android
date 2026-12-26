@@ -376,7 +376,7 @@ class VoiceSuppressionTests {
         assertTrue(watch.delegatorReplies.isEmpty())
     }
 
-    // MARK: Through the call
+    // Through the call
 
     private val homeSession: OpenCodeSession
         get() = OpenCodeSession(id = home, serverTitle = "HOME", projectID = "p", directory = "/Users/kit/home", updatedAt = distantPast)
@@ -792,7 +792,7 @@ class VoiceSuppressionTests {
         assertEquals(true, answered.value.firstOrNull()?.first?.contains("Item 40"))
     }
 
-    // MARK: The delegator read a design cut at 400 characters ("| The 1…") and said the reply it
+    // The delegator read a design cut at 400 characters ("| The 1…") and said the reply it
     // could see was cut off, so it wouldn't invent the rules.
 
     private val gameEngine = OpenCodeSession(id = "ses_game", serverTitle = "GAME ENGINE", projectID = "p", directory = "/Users/kit/game", updatedAt = distantPast)
@@ -1009,7 +1009,7 @@ class VoiceSuppressionTests {
         assertTrue(VoiceDelegator.instructions.contains("wait_for_session before you answer"))
     }
 
-    // MARK: Results speak promptly while the delegator works
+    // Results speak promptly while the delegator works
 
     private val upload: ReplyWatch.Prompt get() = ReplyWatch.Prompt(promptID = "msg_up", sessionID = "ses_upload", title = "Upload")
 

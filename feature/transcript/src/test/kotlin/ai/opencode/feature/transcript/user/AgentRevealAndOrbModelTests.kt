@@ -34,7 +34,7 @@ import kotlin.math.abs
  * `TranscriptUserMessage.isFromAgent`).
  */
 class AgentRevealAndOrbModelTests {
-    // MARK: Inner glow
+    // Inner glow
 
     @Test fun onlyAgentsMessagesReveal() {
         fun message(text: String, source: OpenCodePromptSource? = null) =

@@ -17,7 +17,7 @@ class NewSessionDraftTests {
         assertEquals("/", OpenCodeProject.folder("/", projects).name)
     }
 
-    // MARK: Listings
+    // Listings
 
     @Test
     fun listedEntriesResolveAgainstTheServersLocation() {

@@ -141,7 +141,7 @@ class VoiceSessionToolsTests {
     private fun row(rows: List<JsonObject>, id: String): JsonObject =
         rows.firstOrNull { it["id"].string() == id } ?: throw AssertionError("No row $id")
 
-    // MARK: Schemas
+    // Schemas
 
     @Test fun schemasAddFiltersAndSearchWithoutDroppingAnyTool() {
         val tools = VoiceDelegator.tools
@@ -173,7 +173,7 @@ class VoiceSessionToolsTests {
         assertTrue(VoiceDelegator.instructions.contains("list_sessions with that filter"))
     }
 
-    // MARK: list_sessions
+    // list_sessions
 
     @Test fun listSessionsMapsUnreadNeedsInputRunningAndPins() = toolTest {
         val reads = Reads()
@@ -282,7 +282,7 @@ class VoiceSessionToolsTests {
         assertEquals(3, row(pinned, docs.id)["pinned_order"].int())
     }
 
-    // MARK: search_sessions
+    // search_sessions
 
     @Test fun searchMatchesSpokenQueries() {
         val search = { query: String -> VoiceSessionSearch(query) }
@@ -343,7 +343,7 @@ class VoiceSessionToolsTests {
         assertEquals(0, reads.locationScoped)
     }
 
-    // MARK: Other servers
+    // Other servers
 
     /** A second saved server with its own credentials, whose only session is running. */
     private val studio = OpenCodeServer(url = "https://studio.tailnet.ts.net:4096", username = "opencode", password = "studio-secret", name = "Studio")

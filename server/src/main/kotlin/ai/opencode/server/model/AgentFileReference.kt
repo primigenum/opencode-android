@@ -95,7 +95,7 @@ data class AgentFileReference(
         get() = !path.endsWith("/") &&
             (name.lowercase() in knownFileNames || AttachmentFileType.fileExtension(name) in viewableExtensions)
 
-    // MARK: - Resolving against the server
+    // Resolving against the server
 
     /**
      * Where the server reads it: the session directory when the file lives inside it,
@@ -171,7 +171,7 @@ data class AgentFileReference(
         return Target(parent.replace('/', '\\'), absolute.substring(slash + 1), absolute)
     }
 
-    // MARK: - Links inside rendered Markdown
+    // Links inside rendered Markdown
 
     /** A private URL carried on the rendered text; the transcript opens it. */
     val linkURL: String
@@ -193,7 +193,7 @@ data class AgentFileReference(
             return AgentFileReference(path, items.firstOrNull { it.first == "line" }?.second?.toIntOrNull())
         }
 
-        // MARK: Recognizing references
+        // Recognizing references
 
         private val schemePrefix = Regex("^[A-Za-z][A-Za-z0-9+.-]*:(?!\\d+(?::\\d+)?$)")
         private val windowsDriveInFileURL = Regex("^/[A-Za-z]:/")
@@ -294,7 +294,7 @@ data class AgentFileReference(
             return "/${parts[0]}/${parts[1]}"
         }
 
-        // MARK: Windows servers
+        // Windows servers
 
         /** A Windows server reports its directories as `C:\Users\kit\app`; agents there write `C:\…` or `C:/…`. */
         fun isWindowsAbsolute(path: String): Boolean = windowsAbsolute.containsMatchIn(path)
@@ -325,7 +325,7 @@ data class AgentFileReference(
             return "/" + stack.joinToString("/")
         }
 
-        // MARK: Vocabulary
+        // Vocabulary
 
         val textExtensions: Set<String> = setOf(
             "astro", "bash", "c", "cc", "cfg", "cjs", "clj", "conf", "cpp", "cs", "css", "csv", "cts", "dart", "diff",
@@ -412,7 +412,7 @@ data class AgentFileReference(
             "wasm" to "application/wasm",
         )
 
-        // MARK: URL helpers (URLComponents-compatible, pure Kotlin)
+        // URL helpers (URLComponents-compatible, pure Kotlin)
 
         private fun isControl(c: Char): Boolean {
             val type = Character.getType(c)
