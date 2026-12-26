@@ -7,6 +7,7 @@ import ai.opencode.feature.composer.DictationDrag
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.MicPressCallbacks
 import ai.opencode.feature.composer.micPressGesture
+import ai.opencode.feature.voice.LocalDotScopeCovered
 import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -20,10 +21,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -66,7 +69,15 @@ class DictationScopeBarTests {
             controller.pause().stop().destroy()
         }
         mounted.clear()
-        shadowOf(Looper.getMainLooper()).idle()
+        // Robolectric clears the main looper's queue between tests. A dispatch left pending here
+        // (a handler post or a Choreographer frame) would leave Compose's process-wide
+        // AndroidUiDispatcher.Main stranded with its "scheduled" flag set, stalling every later
+        // test in this sandbox; advance a few frames so the teardown work is actually drained.
+        val main = shadowOf(Looper.getMainLooper())
+        repeat(4) {
+            main.idleFor(Duration.ofMillis(16))
+            main.idle()
+        }
     }
 
     @Test fun shortTranscriptKeepsTheBarCompactAndLongUsesFiveTitleLines() {
@@ -329,7 +340,16 @@ class DictationScopeBarTests {
         val activity = controller.get()
         val view = ComposeView(activity)
         activity.setContentView(view)
-        view.setContent { OpenCodeAppTheme { Box(Modifier.fillMaxSize(), content = content) } }
+        view.setContent {
+            OpenCodeAppTheme {
+                // The scope's dot-matrix canvas is decorative and runs an endless withFrameNanos loop
+                // whose background render can post to Compose's process-wide AndroidUiDispatcher.Main
+                // after the test teardown; covering it keeps the loop out of this layout test.
+                CompositionLocalProvider(LocalDotScopeCovered provides true) {
+                    Box(Modifier.fillMaxSize(), content = content)
+                }
+            }
+        }
         mounted += controller to view
         await(view, { "the transcript scroll node is on screen" }) { scrollNodeOrNull(view) != null }
         return view
@@ -337,6 +357,9 @@ class DictationScopeBarTests {
 
     /** Advances one frame deterministically and lays the view out again. */
     private fun frame(view: ComposeView) {
+        // Snapshot apply notifications are queued asynchronously; flushing them here keeps the
+        // recomposition and its effects in the same deterministic frame before the looper advances.
+        Snapshot.sendApplyNotifications()
         val main = shadowOf(Looper.getMainLooper())
         main.idleFor(Duration.ofMillis(16))
         main.idle()
@@ -344,11 +367,11 @@ class DictationScopeBarTests {
     }
 
     private fun await(view: ComposeView, message: () -> String, condition: () -> Boolean) {
-        repeat(SETTLE_FRAMES) {
-            if (condition()) return
+        val deadline = System.nanoTime() + AWAIT_TIMEOUT_NANOS
+        while (!condition()) {
+            if (System.nanoTime() >= deadline) assertTrue(message(), condition())
             frame(view)
         }
-        assertTrue(message(), condition())
     }
 
     private fun relayout(view: ComposeView) {
@@ -458,7 +481,7 @@ class DictationScopeBarTests {
     }
 
     companion object {
-        private const val SETTLE_FRAMES = 60
+        private const val AWAIT_TIMEOUT_NANOS = 10_000_000_000L
         private const val LONG_TRANSCRIPT =
             "El dictado en vivo escribe cada palabra mientras hablo y la barra muestra las últimas líneas del texto " +
                 "con una tipografía más grande y fácil de leer sin perder de vista los controles del micrófono. " +
