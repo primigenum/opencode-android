@@ -705,6 +705,40 @@ class TranscriptTimeStampsTests {
     }
 
     @Test
+    fun sharedStampHelpersClassifyToolRunRowsAndClockBuckets() {
+        val now = at(10, 12, 9, 41)
+        val replyID = id(at(10, 12, 8, 0), counter = 2)
+        val errorID = id(at(10, 12, 8, 10), counter = 3)
+        val retryID = id(at(10, 12, 8, 20), counter = 4)
+        val reply = OpenCodeTranscriptItem.AssistantMarkdown("$replyID-text-0", "Answer")
+        val legacyReply = OpenCodeTranscriptItem.AssistantMarkdown("$replyID-text-0", "Answer", messageID = null)
+        val toolWithMessage = tool("$replyID-tool-1", messageID = replyID)
+        val toolWithoutMessage = tool("msg_live-tool-shell", "shell", messageID = null)
+        val error = OpenCodeTranscriptItem.RunError("$errorID-error", OpenCodeRunError("aborted", "Stopped"), messageID = null)
+        val retry = OpenCodeTranscriptItem.RunRetry(
+            "$retryID-retry",
+            OpenCodeRunRetry(1, at(10, 12, 8, 21), OpenCodeRunError("rate", "Limit")),
+            messageID = retryID,
+        )
+        assertEquals(replyID, TranscriptTimeStamps.assistantMessageID(reply))
+        assertEquals(replyID, TranscriptTimeStamps.assistantMessageID(legacyReply))
+        assertEquals(replyID, TranscriptTimeStamps.assistantMessageID(toolWithMessage))
+        assertNull(TranscriptTimeStamps.assistantMessageID(toolWithoutMessage))
+        assertNull(TranscriptTimeStamps.assistantMessageID(error))
+        assertEquals(retryID, TranscriptTimeStamps.assistantMessageID(retry))
+        assertEquals(true, TranscriptTimeStamps.isAssistantMessage(error))
+        assertEquals(false, TranscriptTimeStamps.isAssistantMessage(toolWithoutMessage))
+        assertEquals(replyID, TranscriptTimeStamps.messageKey(reply))
+        assertNull(TranscriptTimeStamps.messageKey(error))
+        assertNull(TranscriptTimeStamps.itemCreatedAt(reply))
+
+        val localPrompt = OpenCodeTranscriptItem.UserText("msg_local", "Question")
+        assertEquals(now.epochSecond / 60, TranscriptTimeStamps.stampClock(listOf(reply), now, sentNow = null))
+        assertEquals(now.epochSecond, TranscriptTimeStamps.stampClock(listOf(localPrompt), now, sentNow = true))
+        assertEquals(now.epochSecond / 60, TranscriptTimeStamps.stampClock(listOf(localPrompt), now, sentNow = false))
+    }
+
+    @Test
     fun insertingDatesRunErrorsByTheirMessageID() {
         val prompt = id(at(10, 12, 8, 0))
         val replyID = id(at(10, 12, 8, 0).plusSeconds(30), counter = 2)
