@@ -365,8 +365,8 @@ class ServerDetailsFeature : Reducer<ServerDetailsFeature.State, ServerDetailsFe
 }
 
 /**
- * Port of TCA's `@Dependency(\.openURL)` as Server Details uses it: opens a sign-in page in the
- * system browser. No other module offers a URL opener yet.
+ * Opens a sign-in page with the system's browser (`ACTION_VIEW`). No app can open it: the
+ * failure is logged and nothing is thrown.
  */
 class OpenURLClient(val open: suspend (URI) -> Unit) {
     companion object Key : DependencyKey<OpenURLClient> {

@@ -32,6 +32,10 @@ val VoiceSettingsFeature.State.readiness: VoiceReadiness
         engine = voiceEngine,
     )
 
+/**
+ * The broker calls start from: the effective server (`server ?: savedServer`), with the shared
+ * `savedServers` followed by `savedServer` as `VoiceFeature.savedServers` builds them.
+ */
 val VoiceSettingsFeature.State.broker: VoiceBroker
     get() = VoiceBroker(
         choice = voiceServer,
