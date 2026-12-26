@@ -7,8 +7,6 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.feature.session.SessionTestSupport.testServer
 import ai.opencode.feature.session.SessionTestSupport.testSession
-import ai.opencode.server.model.OpenCodeDelivery
-import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import android.app.Activity
 import android.app.Application
@@ -53,8 +51,6 @@ class ComposerIdentityTests {
         val state = makeSessionState(
             id = "ses_identity",
             title = "Identity check",
-            isRunning = true,
-            queuedInputs = listOf(OpenCodePendingInput(id = "msg_q", text = "Queued", delivery = OpenCodeDelivery.Queue)),
         )
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         // The test sends the toggled state as `PreviewStateReplaced`, and every other action is
@@ -69,7 +65,8 @@ class ComposerIdentityTests {
         fun toggleCovered() {
             sessionStore.send(SessionFeature.Action.PreviewStateReplaced(sessionStore.state.copy(isCovered = !sessionStore.state.isCovered)))
         }
-        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = controller.get()
         val view = ComposeView(activity)
         activity.setContentView(view)
         try {
@@ -90,8 +87,10 @@ class ComposerIdentityTests {
             assertEquals(false, sessionStore.state.isCovered)
             assertEquals("Popping a subagent must not recreate the composer's text field", initialTextID, findTextField(view)?.id)
         } finally {
-            activity.finish()
+            view.disposeComposition()
+            controller.pause().stop().destroy()
             scope.cancel()
+            shadowOf(Looper.getMainLooper()).idle()
         }
     }
 
@@ -204,7 +203,6 @@ class ComposerIdentityTests {
         id: String,
         title: String,
         isRunning: Boolean = false,
-        queuedInputs: List<OpenCodePendingInput> = emptyList(),
     ): SessionFeature.State {
         val state = SessionFeature.State.session(
             server = testServer,
@@ -212,6 +210,6 @@ class ComposerIdentityTests {
             cachedItems = listOf(OpenCodeTranscriptItem.UserText(id = "u1", text = "Hello")),
             isRunning = isRunning,
         )
-        return state.copy(readsOnView = false, queuedInputs = queuedInputs)
+        return state.copy(readsOnView = false)
     }
 }
