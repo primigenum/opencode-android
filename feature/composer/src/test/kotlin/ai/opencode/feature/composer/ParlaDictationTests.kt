@@ -163,27 +163,22 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun parlaModelClosesWithNoSpeechOnEmptyTextBlankTextAndEmptyCapture() = runBlocking {
-        for (body in listOf("""{"text":""}""", """{"text":"   "}""")) {
-            val router = PartialServer()
-            router.enqueueJson(body)
-            router.start()
-            try {
-                val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
-                val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-                val model = ParlaDictationModel(client)
-                val input = DictationInput()
-                val stream = model.start(input, format)
-                input.append(DictationBuffer(ShortArray(1_600), format))
-                input.end()
-                model.finish()
-                assertTrue(body, stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
-            } finally {
-                router.server.close()
-            }
-        }
+    fun parlaModelClosesWithNoSpeechOnEmptyText() = runBlocking {
+        val (failure, paths) = uploadNoSpeech("""{"text":""}""")
+        assertTrue("empty text is no speech", failure is DictationNoSpeech)
+        assertEquals(listOf("/api/stt"), paths)
+    }
 
-        val router = PartialServer()
+    @Test
+    fun parlaModelClosesWithNoSpeechOnBlankText() = runBlocking {
+        val (failure, paths) = uploadNoSpeech("""{"text":"   "}""")
+        assertTrue("blank text is no speech", failure is DictationNoSpeech)
+        assertEquals(listOf("/api/stt"), paths)
+    }
+
+    @Test
+    fun parlaModelClosesWithNoSpeechOnEmptyCapture() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
         router.start()
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
@@ -193,7 +188,7 @@ class ParlaDictationTests {
             val stream = model.start(input, format)
             input.end()
             model.finish()
-            assertTrue(stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
+            assertTrue("empty capture is no speech", stream.receiveCatching().exceptionOrNull() is DictationNoSpeech)
             assertEquals("empty capture never uploads", emptyList<String>(), router.apiPaths.toList())
         } finally {
             router.server.close()
@@ -779,6 +774,25 @@ class ParlaDictationTests {
         while (synchronized(started) { started.isEmpty() } && attempts++ < 500) delay(2)
         assertEquals(listOf(2), synchronized(started) { started.toList() })
         dictation.cancel(press)
+    }
+
+    private suspend fun uploadNoSpeech(responseBody: String): Pair<Throwable?, List<String>> {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.enqueueJson(responseBody)
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
+            val model = ParlaDictationModel(client)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.append(DictationBuffer(ShortArray(1_600), format))
+            input.end()
+            model.finish()
+            return stream.receiveCatching().exceptionOrNull() to router.apiPaths.toList()
+        } finally {
+            router.server.close()
+        }
     }
 
     private fun drain(socket: RecordingSocketListener): List<String> {
