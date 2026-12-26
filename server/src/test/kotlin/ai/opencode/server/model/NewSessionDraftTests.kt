@@ -31,5 +31,10 @@ class NewSessionDraftTests {
         val home = directoryListing(location = "/Users/kit", path = null, entries = listOf("code/" to "directory", "Desktop/" to "directory"))
         assertEquals("/Users/kit", home.directory)
         assertEquals(listOf("/Users/kit/code", "/Users/kit/Desktop"), home.folders)
+        val numeric = directoryListing(
+            location = "/Users/kit", path = null,
+            entries = listOf("dir 10/" to "directory", "dir 2/" to "directory", "dir 02/" to "directory"),
+        )
+        assertEquals(listOf("/Users/kit/dir 2", "/Users/kit/dir 02", "/Users/kit/dir 10"), numeric.folders)
     }
 }

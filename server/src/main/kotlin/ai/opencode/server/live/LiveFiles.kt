@@ -10,6 +10,8 @@ import ai.opencode.server.R
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.OpenCodeTransport
 import ai.opencode.core.files.AttachmentFileType
+import ai.opencode.core.text.NaturalCompareMode
+import ai.opencode.core.text.compareLocalizedNatural
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeUploadEvent
@@ -262,29 +264,6 @@ internal fun directoryListing(location: String, path: String?, entries: List<Pai
     return OpenCodeDirectoryListing(directory, sorted)
 }
 
-/** `localizedStandardCompare`: case-insensitive, digit runs compared by value. */
-internal fun naturalCompare(a: String, b: String, collator: Collator = standardCollator()): Int {
-    var i = 0
-    var j = 0
-    while (i < a.length && j < b.length) {
-        val ca = a[i]
-        val cb = b[j]
-        if (ca.isDigit() && cb.isDigit()) {
-            val startA = i
-            val startB = j
-            while (i < a.length && a[i].isDigit()) i++
-            while (j < b.length && b[j].isDigit()) j++
-            val numberA = a.substring(startA, i).trimStart('0')
-            val numberB = b.substring(startB, j).trimStart('0')
-            if (numberA.length != numberB.length) return numberA.length - numberB.length
-            val compared = numberA.compareTo(numberB)
-            if (compared != 0) return compared
-        } else {
-            val compared = collator.compare(ca.toString(), cb.toString())
-            if (compared != 0) return compared
-            i++
-            j++
-        }
-    }
-    return (a.length - i) - (b.length - j)
-}
+/** `localizedStandardCompare`: case-insensitive, digit runs compared by value (character mode). */
+internal fun naturalCompare(a: String, b: String, collator: Collator = standardCollator()): Int =
+    compareLocalizedNatural(a, b, collator, NaturalCompareMode.Characters)

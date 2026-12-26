@@ -1,6 +1,8 @@
 package ai.opencode.feature.drawer.switcher
 
 import ai.opencode.core.strings.localized
+import ai.opencode.core.text.NaturalCompareMode
+import ai.opencode.core.text.compareLocalizedNatural
 import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.R
 import ai.opencode.server.OpenCodeServer
@@ -28,39 +30,9 @@ fun switchableServers(current: OpenCodeServer, saved: List<OpenCodeServer>): Lis
  * used.
  */
 fun drawerTitleServers(current: OpenCodeServer, saved: List<OpenCodeServer>): List<OpenCodeServer> =
-    switchableServers(current, saved).sortedWith { a, b -> localizedStandardCompare(a.friendlyName, b.friendlyName) }
-
-/** Finder-like ordering: runs of digits compare by value, text by the locale's collator. */
-internal fun localizedStandardCompare(a: String, b: String): Int {
-    val collator = Collator.getInstance().apply { strength = Collator.SECONDARY }
-    val left = chunks(a)
-    val right = chunks(b)
-    for (i in 0 until minOf(left.size, right.size)) {
-        val x = left[i]
-        val y = right[i]
-        val result = if (x[0].isDigit() && y[0].isDigit()) {
-            val byValue = x.trimStart('0').length.compareTo(y.trimStart('0').length)
-            if (byValue != 0) byValue else x.trimStart('0').compareTo(y.trimStart('0'))
-        } else {
-            collator.compare(x, y)
-        }
-        if (result != 0) return result
+    switchableServers(current, saved).sortedWith { a, b ->
+        compareLocalizedNatural(a.friendlyName, b.friendlyName, Collator.SECONDARY, NaturalCompareMode.Chunks)
     }
-    return left.size.compareTo(right.size)
-}
-
-private fun chunks(text: String): List<String> {
-    if (text.isEmpty()) return emptyList()
-    val out = ArrayList<String>()
-    var start = 0
-    for (i in 1..text.length) {
-        if (i == text.length || text[i].isDigit() != text[start].isDigit()) {
-            out += text.substring(start, i)
-            start = i
-        }
-    }
-    return out
-}
 
 /**
  * The drawer's title (`ServerFlowTitle`): always the server in use by its friendly name, never an
