@@ -50,9 +50,8 @@ internal class AgentImageBytes(initial: Int = 64 * 1024) {
  * can hold its final shape before its pixels arrive.
  */
 object AgentImageHeader {
-    /** `final` says the bytes are the whole file; the bounds pass reads either the same way. */
-    @Suppress("UNUSED_PARAMETER")
-    fun size(data: ByteArray, count: Int = data.size, final: Boolean = false): AgentImageSize? {
+    /** The size of the first [count] bytes: bounds pass first, then the PNG and JPEG header readers. */
+    fun size(data: ByteArray, count: Int = data.size): AgentImageSize? {
         if (count <= 0) return null
         return decoderSize(data, count) ?: pngSize(data, count) ?: jpegSize(data, count)
     }
@@ -333,12 +332,12 @@ object AgentImageProbe {
                     data.append(chunk, read)
                     AgentImageHeader.size(data.bytes, data.count)?.let { return AgentImageProbeResult.Size(it, tag) }
                     if (data.count >= BYTES) {
-                        return AgentImageHeader.size(data.bytes, data.count, final = true)
+                        return AgentImageHeader.size(data.bytes, data.count)
                             ?.let { AgentImageProbeResult.Size(it, tag) } ?: AgentImageProbeResult.Unknown
                     }
                 }
             }
-            AgentImageHeader.size(data.bytes, data.count, final = true)?.let { AgentImageProbeResult.Size(it, tag) }
+            AgentImageHeader.size(data.bytes, data.count)?.let { AgentImageProbeResult.Size(it, tag) }
                 ?: AgentImageProbeResult.Unknown
         } catch (error: IOException) {
             AgentImageProbeResult.Unknown

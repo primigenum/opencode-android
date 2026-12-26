@@ -758,7 +758,7 @@ class AgentImagePreviews(
                         settle(key, Phase.Unavailable)
                         fresh.addAll(prefetchSightings[key]?.toSet().orEmpty())
                     } else {
-                        val size = AgentImageHeader.size(response.data, final = true)
+                        val size = AgentImageHeader.size(response.data)
                             ?: AgentImageSize(image.width.toDouble(), image.height.toDouble())
                         noteRead(key)
                         shared?.read(key, response.data, response.validators)
@@ -931,7 +931,7 @@ class AgentImagePreviews(
                         settle(key, Phase.Unavailable)
                     } else {
                         if (!isCurrent(key, id) || !currentCoroutineContext().isActive) return requeue(key, sightings)
-                        val size = AgentImageHeader.size(response.data, final = true)
+                        val size = AgentImageHeader.size(response.data)
                             ?: AgentImageSize(image.width.toDouble(), image.height.toDouble())
                         noteRead(key)
                         if (held == null || held.checked) shared?.read(key, response.data, response.validators)

@@ -92,15 +92,15 @@ import kotlin.math.roundToInt
  * claims the link before the browser. TalkBack gets the same as custom actions. Reads “Open in
  * Browser”: it opens the default browser.
  */
-enum class LinkMenuAction(val rawValue: String) {
-    OpenInAppBrowser("openInAppBrowser"),
-    OpenInSafari("openInSafari"),
-    OpenInApp("openInApp"),
-    Copy("copy"),
-    Share("share"),
+enum class LinkMenuAction {
+    OpenInAppBrowser,
+    OpenInSafari,
+    OpenInApp,
+    Copy,
+    Share,
     /** A session ID in a reply ([SessionLink]): TalkBack's open action. */
-    OpenSession("openSession"),
-    CopySessionID("copySessionID");
+    OpenSession,
+    CopySessionID;
 
     val title: String
         get() = when (this) {
