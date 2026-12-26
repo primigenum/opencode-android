@@ -17,6 +17,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.yield
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration
@@ -116,14 +117,14 @@ internal fun voicePresented(action: VoiceFeature.Action): AppFeature.Action =
 
 /** Pumps the store's effects and drops the actions they received. */
 internal suspend fun finishStore(store: TestStore<AppFeature.State, AppFeature.Action>) {
-    repeat(50) { yield() }
-    store.skipReceivedActions()
+    store.finish()
 }
 
-/** Polls by yielding until [condition] holds, for up to 1000 turns. */
+/** Polls by yielding until [condition] holds, failing the test on timeout. */
 internal suspend fun waitFor(condition: () -> Boolean) {
-    for (attempt in 0 until 1_000) {
-        if (condition()) return
-        yield()
+    val reached = withTimeoutOrNull(5.seconds) {
+        while (!condition()) yield()
+        true
     }
+    if (reached == null) throw AssertionError("Timed out waiting for condition")
 }

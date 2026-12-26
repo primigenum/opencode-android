@@ -97,4 +97,4 @@ process-wide ones) and resolves without an `Activity`, `SceneWindows.window(dest
 routes for a given roster, and `AppWideWork` follows the store, not the window, as iOS's does (each live window
 has its own store, so live behaviour is unchanged). No behaviour bugs found.
 
-Total: 158 `:app` tests (`./gradlew :app:testDebugUnitTest`), all passing.
+Total: 190 `:app` tests across 32 suites, all passing (0 failures, 0 errors, 0 skipped, measured from `app/build/test-results/testDebugUnitTest/*.xml` on 2026-12-26).

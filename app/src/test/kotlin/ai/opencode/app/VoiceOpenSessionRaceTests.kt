@@ -28,8 +28,8 @@ import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -118,12 +118,13 @@ class VoiceOpenSessionRaceTests {
      * they arrive; this `TestStore` reduces them only when asked).
      */
     private suspend fun TestStore<AppFeature.State, AppFeature.Action>.settleUntil(condition: () -> Boolean) {
-        for (attempt in 0 until 500) {
-            skipReceivedActions()
-            if (condition()) return
-            delay(10)
+        withTimeout(5.seconds) {
+            while (true) {
+                skipReceivedActions()
+                if (condition()) return@withTimeout
+                yield()
+            }
         }
-        throw AssertionError("Timed out waiting for an effect")
     }
 
     @Test fun navigationToolNeedsNoExperimentAndPinsBothReplySockets() {
