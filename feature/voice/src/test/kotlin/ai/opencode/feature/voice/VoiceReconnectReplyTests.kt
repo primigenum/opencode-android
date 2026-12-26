@@ -13,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
@@ -255,8 +256,7 @@ class VoiceReconnectReplyTests {
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             )
             this[VoiceWorkClient] = testVoiceWork(awaitReply = { _, _, _ ->
-                delay(60.seconds)
-                null
+                awaitCancellation()
             })
             this[VoiceCallClient] = testVoiceCall(completeFunction = { _, output -> completed += output })
         }
@@ -302,8 +302,7 @@ class VoiceReconnectReplyTests {
                 familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
             )
             this[VoiceWorkClient] = testVoiceWork(awaitReply = { _, _, _ ->
-                delay(60.seconds)
-                null
+                awaitCancellation()
             })
             this[VoiceCallClient] = testVoiceCall(
                 delegatorRound = { rounds.removeFirst() },
