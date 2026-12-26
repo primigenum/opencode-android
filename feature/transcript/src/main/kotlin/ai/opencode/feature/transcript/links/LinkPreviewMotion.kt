@@ -3,6 +3,7 @@ package ai.opencode.feature.transcript.links
 import ai.opencode.core.motion.MotionTunables
 import ai.opencode.core.motion.motionBlurReveal
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.feature.media.LinkPreview
 import ai.opencode.feature.media.LinkPreviewStore
 import ai.opencode.feature.transcript.TranscriptEntry
@@ -31,8 +32,11 @@ import androidx.compose.ui.unit.Constraints
 import kotlin.math.max
 import kotlin.math.min
 
-/** iOS `AnimationTimeScale.shared.referenceNow()`: seconds on the frame clock's timebase. */
-internal fun referenceNow(): Double = System.nanoTime() / 1e9
+/**
+ * Monotonic virtual seconds ([AnimationTimeScale]): the clock Compose frame times advance on and
+ * the one lab slow motion stretches, so an arrival and its frames compare on one timebase.
+ */
+internal fun referenceNow(): Double = AnimationTimeScale.shared.now()
 
 /**
  * Lives with the transcript, not a row's composition (iOS `LinkPreviewRowPresentation`): the
@@ -128,7 +132,7 @@ private fun LinkPreviewMaterialisation(change: LinkPreviewRowPresentation.Change
         var progress by remember { mutableDoubleStateOf(change.progress) }
         LaunchedEffect(Unit) {
             while (progress < 1) {
-                withFrameNanos { progress = change.progress(it / 1e9) }
+                withFrameNanos { progress = change.progress(AnimationTimeScale.shared.now(it / 1e9)) }
             }
         }
         LinkPreviewEntry(change.preview, change = change, progress = progress)

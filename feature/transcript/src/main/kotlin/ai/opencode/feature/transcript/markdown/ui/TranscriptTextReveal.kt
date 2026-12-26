@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.markdown.ui
 
+import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.tuning.Tunable
 import ai.opencode.core.tuning.TuningStore
 import ai.opencode.feature.transcript.TranscriptTunables
@@ -41,8 +42,11 @@ object TextRevealTunables {
  * once. A plain object, read during composition: rendering the same blocks again records nothing.
  */
 class TranscriptTextReveal {
-    /** Seconds on the frame clock's timebase (`System.nanoTime`), injectable for deterministic checks. */
-    var now: () -> Double = { System.nanoTime() / 1e9 }
+    /**
+     * Seconds on the virtual clock frames advance on ([AnimationTimeScale], so slow motion
+     * stretches arrivals and samples alike), injectable for deterministic checks.
+     */
+    var now: () -> Double = { AnimationTimeScale.shared.now() }
     var chunkDuration: () -> Double = { TranscriptTextReveal.duration }
     var chunkStagger: () -> Double = { TextRevealTunables.stagger.value }
 
