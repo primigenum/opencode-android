@@ -10,7 +10,7 @@ It exits 1, and prints the commands that fix it, when a language is missing a st
 has a string that's gone from English, has placeholders (%1$s, %d, %%) that differ from the
 English, lacks a plural quantity the language needs, has broken escaping or isn't valid XML.
 Text that looks untranslated (still English, or the wrong script) is only a warning.
-CI runs `scripts/translations.py all` through scripts/check.sh. It needs only Python 3.
+CI runs `scripts/translations.py all` in its assemble job, as does scripts/check.sh. It needs only Python 3.
 """
 import re
 import sys

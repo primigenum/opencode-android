@@ -2,7 +2,7 @@
 
 <!-- tallow -->
 
-The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive), at github.com/anomalyco/opencode-android. Work on a feature branch → squash-merged PR into `dev` (default). CI (`.github/workflows/ci.yml`) runs `scripts/check.sh` on every PR and push to `dev`; after explicit user approval, a push to `dev` publishes the signed `sideload` build as release `vX.Y.Z`, which the app's Settings › Update installs. Release flow, versionCode contract, signing-key stability and local sideload builds (`scripts/sideload-local.sh`, never published) are in `MEMORY.md`. The only release is sideload; there is no Google Play pipeline.
+The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive), at github.com/anomalyco/opencode-android. Work on a feature branch → squash-merged PR into `dev` (default). CI (`.github/workflows/ci.yml`) runs the same checks as `scripts/check.sh` in parallel jobs on every PR and push to `dev`; after explicit user approval, a push to `dev` publishes the signed `sideload` build as release `vX.Y.Z`, which the app's Settings › Update installs. Release flow, versionCode contract, signing-key stability and local sideload builds (`scripts/sideload-local.sh`, never published) are in `MEMORY.md`. The only release is sideload; there is no Google Play pipeline.
 
 ## The iOS app is a reference
 
