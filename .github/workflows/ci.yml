@@ -185,7 +185,7 @@ jobs:
       - name: Build the signed sideload APK
         env:
           OC_SIDELOAD_KEYSTORE: ${{ runner.temp }}/sideload.jks
-        run: ./gradlew :app:assembleSideload
+        run: ./gradlew :app:assembleSideload --max-workers=2
 
       # The stamped env is only what Gradle was told; the APK is what users install.
       - name: Verify the APK version
