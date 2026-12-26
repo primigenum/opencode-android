@@ -30,8 +30,8 @@ class NotificationKeyStore(
 ) {
     sealed class Failure(message: String) : Exception(message) {
         data class Keychain(val reason: String) : Failure("keychain $reason")
-        data object MissingKey : Failure("missing key") { private fun readResolve(): Any = MissingKey }
-        data object InvalidKey : Failure("invalid key") { private fun readResolve(): Any = InvalidKey }
+        data object MissingKey : Failure("missing key")
+        data object InvalidKey : Failure("invalid key")
     }
 
     /** Where records live. Every method throws [Failure.Keychain] when the store is unavailable. */
