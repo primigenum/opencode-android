@@ -5,6 +5,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.findActivity
+import ai.opencode.devtools.tuning.SlowMotion
 import android.os.Handler
 import android.os.Looper
 import android.view.FrameMetrics
@@ -160,7 +161,7 @@ fun PerfHud(modifier: Modifier = Modifier) {
         append(String.format(Locale.ROOT, " · worst %.0f ms", sample.worstMs))
         append("\n${sample.recomposedScopesPerSecond} scopes/s · ${sample.compositions} compositions")
         val scale = AnimationTimeScale.shared.observedScale
-        if (scale != 1.0) append(" · ${TimeScaleLabel.format(scale)}")
+        if (scale != 1.0) append(" · ${SlowMotion.label(scale)}")
     }
     val alarming = sample.janky > 0 || sample.worstMs > 34
     Box(modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), contentAlignment = Alignment.TopCenter) {
@@ -174,13 +175,5 @@ fun PerfHud(modifier: Modifier = Modifier) {
                 Text(text, style = MaterialTheme.typography.labelSmall.copy(fontFamily = OpenCodeFonts.monospace))
             }
         }
-    }
-}
-
-/** "0.25×" for a slow-motion scale. */
-object TimeScaleLabel {
-    fun format(scale: Double): String {
-        val text = if (scale == Math.rint(scale)) scale.toInt().toString() else scale.toString().trimEnd('0')
-        return "$text×"
     }
 }
