@@ -199,4 +199,10 @@
     <string name="media_mcp_app_title">%1$s 앱</string>
     <string name="media_mcp_app_loading">앱 로딩 중</string>
     <string name="media_mcp_app_failed">%1$s 앱을 표시할 수 없어요</string>
+    <string name="media_diff_unified">통합</string>
+    <string name="media_diff_split">분할</string>
+    <string name="media_diff_empty">변경 사항 없음</string>
+    <string name="media_diff_no_matches">일치 항목 없음</string>
+    <string name="media_diff_previous_match">이전 일치</string>
+    <string name="media_diff_next_match">다음 일치</string>
 </resources>

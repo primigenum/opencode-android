@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s-ის აპი</string>
     <string name="media_mcp_app_loading">იტვირთება აპი</string>
     <string name="media_mcp_app_failed">%1$s-ის აპის ჩვენება ვერ მოხერხდა</string>
+    <string name="media_diff_unified">გაერთიანებული</string>
+    <string name="media_diff_split">გაყოფილი</string>
+    <string name="media_diff_empty">ცვლილებები არ არის</string>
+    <string name="media_diff_no_matches">შესატყვისები არ არის</string>
+    <string name="media_diff_previous_match">წინა შესატყვისი</string>
+    <string name="media_diff_next_match">შემდეგი შესატყვისი</string>
 </resources>

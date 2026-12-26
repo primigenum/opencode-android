@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s-App</string>
     <string name="media_mcp_app_loading">App wird geladen</string>
     <string name="media_mcp_app_failed">Die %1$s-App konnte nicht angezeigt werden</string>
+    <string name="media_diff_unified">Vereinheitlicht</string>
+    <string name="media_diff_split">Geteilt</string>
+    <string name="media_diff_empty">Keine Änderungen</string>
+    <string name="media_diff_no_matches">Keine Treffer</string>
+    <string name="media_diff_previous_match">Vorheriger Treffer</string>
+    <string name="media_diff_next_match">Nächster Treffer</string>
 </resources>

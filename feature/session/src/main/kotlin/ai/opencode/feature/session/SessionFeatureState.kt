@@ -581,9 +581,9 @@ val State.transcriptSubagents: Map<String, TranscriptSubagent>
 /** Returns the state with a Session sheet for the current session, and whether there is one. */
 fun State.ensureSessionSheet(): Pair<State, Boolean> {
     val session = session ?: return this to false
-    var sheet = sessionSheet
-    if (sheet?.sessionID != session.id) sheet = SessionSheetFeature.State(server = server, sessionID = session.id)
-    return copy(sessionSheet = sheet.copy(pendingModel = pendingModel)) to true
+    val existing = sessionSheet
+    val sheet = if (existing?.sessionID == session.id) existing else SessionSheetFeature.State(server = server, sessionID = session.id)
+    return copy(sessionSheet = sheet.copy(pendingModel = pendingModel, isSubagent = session.parentID != null)) to true
 }
 
 /** Records a session in this family as read up to its idle watermark. */

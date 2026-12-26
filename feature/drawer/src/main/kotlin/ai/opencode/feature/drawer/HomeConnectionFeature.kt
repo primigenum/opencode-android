@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer
 
 import ai.opencode.core.dependencies.BackgroundTimeClient
 import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.PerfTimeline
 import ai.opencode.core.log.AppLog
@@ -10,6 +11,7 @@ import ai.opencode.core.log.logSummary
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.core.store.Send
 import ai.opencode.core.store.cancellable
 import ai.opencode.feature.session.ServerFlowTunables
 import ai.opencode.server.ConnectionRoute
@@ -28,16 +30,46 @@ import ai.opencode.server.retry.RetryPolicy
 import ai.opencode.server.retry.RetrySchedule
 import ai.opencode.server.retry.RetryVerdict
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ReceiveChannel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.yield
 import java.time.Duration as JavaDuration
 import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+
+/**
+ * Carries a better address found by a foreground or reroute probe to the running event stream.
+ * The stream brings it up beside the live one and swaps once it answers, so the old stream is only
+ * closed when the new one is ready.
+ */
+class HomeConnectionSignals {
+    private val swaps = Channel<OpenCodeServer>(Channel.CONFLATED)
+
+    val swapRequests: ReceiveChannel<OpenCodeServer> get() = swaps
+
+    fun requestSwap(server: OpenCodeServer) {
+        swaps.trySend(server)
+    }
+
+    companion object Key : DependencyKey<HomeConnectionSignals> {
+        override val liveValue: HomeConnectionSignals by lazy { HomeConnectionSignals() }
+        override val testValue: HomeConnectionSignals get() = HomeConnectionSignals()
+    }
+}
 
 /**
  * The event-stream lifecycle, retry timers, and last-known activity deadline. Home reconciles REST
@@ -48,6 +80,13 @@ import kotlin.time.Duration.Companion.seconds
  * an authoritative snapshot settles, so both sides name the same effects.
  */
 class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectionFeature.Action> {
+    private sealed interface StreamAttemptSignal {
+        data class Event(val attempt: Int, val server: OpenCodeServer, val event: OpenCodeServerEvent) : StreamAttemptSignal
+        data class Ended(val attempt: Int, val server: OpenCodeServer, val error: Throwable?) : StreamAttemptSignal
+        data class Swap(val server: OpenCodeServer) : StreamAttemptSignal
+    }
+
+    private data class StreamAttemptEnd(val server: OpenCodeServer, val error: Throwable?)
     data class State(
         val server: OpenCodeServer,
         val connectionStatus: ConnectionStatus = ConnectionStatus.connected,
@@ -155,7 +194,10 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         Action.SceneEnteredBackground -> {
             // Nothing reads as Offline while nobody is looking; coming back starts the reconnect over.
             val next = state.copy(isInBackground = true).settleRecovery()
-            val grace: Effect<Action> = Effect.cancel(HomeFeature.CancelID.ConnectionGrace)
+            val grace: Effect<Action> = Effect.merge(
+                Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+                Effect.cancel(HomeFeature.CancelID.RouteProbe),
+            )
             if (!next.isEventStreamLive) {
                 Reduced(next, Effect.merge(grace, Effect.cancel(HomeFeature.CancelID.Events)))
             } else {
@@ -176,7 +218,14 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             val silence = dependency(ServerLinkClient).streamSilence(state.server.persistenceID)
             val resyncs = state.resyncsWhenActive(silence)
             val next = state.copy(isInBackground = false)
-            if (!resyncs) Reduced(next) else resync(next, visible = false, reason = ServerLinkReset.Foreground)
+            if (resyncs) {
+                resync(next, visible = false, reason = ServerLinkReset.Foreground)
+            } else {
+                // A healthy stream stays up, but the route may have changed while the app was
+                // covered: probe the addresses beside it instead of restarting it blindly.
+                val probe = if (next.isStreaming && next.isEventStreamLive) probeRoute(next.server) else Effect.none()
+                Reduced(next, probe)
+            }
         }
 
         is Action.ServerConnected -> {
@@ -228,12 +277,13 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     Effect.merge(
                         expiry,
                         Effect.cancel(HomeFeature.CancelID.Events),
+                        Effect.cancel(HomeFeature.CancelID.RouteProbe),
                         Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving),
                     ),
                 )
             } else {
                 val failed = recoveryFailed(next)
-                Reduced(failed.state, Effect.merge(expiry, failed.effect))
+                Reduced(failed.state, Effect.merge(expiry, failed.effect, Effect.cancel(HomeFeature.CancelID.RouteProbe)))
             }
         }
 
@@ -270,9 +320,16 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     state.copy(isEventStreamLive = false),
                     Effect.merge(
                         Effect.cancel(HomeFeature.CancelID.Events),
+                        Effect.cancel(HomeFeature.CancelID.RouteProbe),
                         Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving),
                     ),
                 )
+            } else if (state.isEventStreamLive && state.server.allowedURLs.size > 1) {
+                // With another address to try, keep the live stream up: the probe brings a better
+                // one beside it and the stream swaps once that one answers, instead of cutting a
+                // working connection to reconnect blindly.
+                startConnectionsOver(state.server, ServerLinkReset.Reroute)
+                Reduced(state, probeRoute(state.server))
             } else {
                 val next = state.copy(isEventStreamLive = false)
                 startConnectionsOver(next.server, ServerLinkReset.Reroute)
@@ -326,16 +383,48 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             next = begun.state
             recovery = begun.effect
         }
-        if (!next.isStreaming) return Reduced(next, Effect.merge(Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving), recovery))
+        if (!next.isStreaming) {
+            return Reduced(
+                next,
+                Effect.merge(Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving), Effect.cancel(HomeFeature.CancelID.RouteProbe), recovery),
+            )
+        }
         startConnectionsOver(next.server, reason)
         return Reduced(
             next,
             Effect.merge(
                 Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving),
+                Effect.cancel(HomeFeature.CancelID.RouteProbe),
                 recovery,
                 eventStream(next.server),
             ),
         )
+    }
+
+    /**
+     * Probes the server's addresses without cutting the live stream. A different allowed winner is
+     * handed to the stream as a swap request: it connects beside the live one and closes the old
+     * only when the new is ready. Only multi-address servers need this: with one address there is
+     * nothing to pick, and the stream's own reconnect is its probe.
+     */
+    private fun probeRoute(server: OpenCodeServer): Effect<Action> {
+        if (server.allowedURLs.size <= 1) return Effect.none()
+        val link = dependency(ServerLinkClient)
+        val signals = dependency(HomeConnectionSignals)
+        return Effect.run<Action> { _ ->
+            val winner = try {
+                link.probe(server)
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: OpenCodeClientError) {
+                AppLog.stream.notice { "Route probe found no address: ${error.logSummary}" }
+                return@run
+            } catch (error: Throwable) {
+                AppLog.stream.notice { "Route probe failed: ${logDescription(error, UrlErrorCode::fromThrowable)}" }
+                return@run
+            }
+            if (winner.url != server.url && winner.url in server.allowedURLs) signals.requestSwap(winner)
+        }.cancellable(HomeFeature.CancelID.RouteProbe, cancelInFlight = true)
     }
 
     /**
@@ -397,7 +486,10 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
     private fun goOffline(state: State): Reduced<State, Action> = Reduced(
         state.copy(connectionStatus = State.ConnectionStatus.disconnected).settleRecovery(),
-        Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+        Effect.merge(
+            Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+            Effect.cancel(HomeFeature.CancelID.RouteProbe),
+        ),
     )
 
     /**
@@ -409,20 +501,24 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         val events = dependency(OpenCodeClient).events
         val networkPath = dependency(NetworkPathClient)
         val link = dependency(ServerLinkClient)
+        val signals = dependency(HomeConnectionSignals)
         val clock = dependency(Clock)
         return Effect.run<Action> { send ->
             val schedule = RetrySchedule(RetryPolicy.stream, clock, networkPath.retryEnvironment)
             val overflowSchedule = RetrySchedule(RetryPolicy.streamOverflow, clock, networkPath.retryEnvironment)
             // Every fresh start races the addresses: the one that answered last may be on a
             // network the phone just left. An overflow reconnects to the same address.
-            var races = server.candidateURLs.size > 1
+            var races = server.allowedURLs.size > 1
             var target = server
             // Read only after an overflow, so a clean stream never reads the clock.
             var overflowReconnectedAt: Duration? = null
             val operationID = UUID.randomUUID().toString().uppercase()
             val log = AppLog.stream
+            val attempts = Channel<StreamAttemptSignal>(Channel.UNLIMITED)
+            val nextAttemptID = AtomicInteger(0)
             while (currentCoroutineContext().isActive) {
                 var connected = false
+                var connectedAt: Duration? = null
                 var overflowed = false
                 var raceFailed = false
                 try {
@@ -451,19 +547,25 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                         val opened = clock.now()
                         val candidate = target
                         try {
-                            NetworkRetry.streamOperationID.withValue(operationID) {
-                                events(candidate).collect { event ->
-                                    if (event == OpenCodeServerEvent.Connected) {
-                                        connected = true
-                                        schedule.reset()
-                                        link.adopt(candidate)
-                                        log.info { "Connected over ${ConnectionRoute.of(candidate.url).rawValue}" }
-                                        send(Action.ServerConnected(candidate))
-                                    } else {
-                                        send(Action.ServerEvent(event))
-                                    }
-                                }
-                            }
+                            runStreamAttempt(
+                                attempts = attempts,
+                                start = candidate,
+                                server = server,
+                                events = events,
+                                link = link,
+                                signals = signals,
+                                operationID = operationID,
+                                nextAttemptID = { nextAttemptID.incrementAndGet() },
+                                send = send,
+                                onConnected = { connectedServer ->
+                                    connected = true
+                                    connectedAt = clock.now()
+                                    target = connectedServer
+                                    link.adopt(connectedServer)
+                                    log.info { "Connected over ${ConnectionRoute.of(connectedServer.url).rawValue}" }
+                                    send(Action.ServerConnected(connectedServer))
+                                },
+                            )
                         } catch (cancellation: CancellationException) {
                             throw cancellation
                         } catch (error: Throwable) {
@@ -491,6 +593,11 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     // cannot.
                     val sinceOverflowReconnect = overflowReconnectedAt?.let { clock.now() - it } ?: Duration.ZERO
                     if (connected && (!overflowed || sinceOverflowReconnect >= overflowQuietStretch)) overflowSchedule.reset()
+                    // The stream backoff starts over only after the connection has held for a while:
+                    // a stream that opens and drops straight away is the same outage, not a reason to
+                    // climb back down to the fastest retries.
+                    val heldFor = connectedAt?.let { clock.now() - it } ?: Duration.ZERO
+                    if (connected && heldFor >= stableConnection) schedule.reset()
                     // Requests meanwhile race again rather than follow the stream's address into the
                     // same failure (an overflow is local: keep it).
                     if (!overflowed && !raceFailed) link.invalidate(server, target.url)
@@ -513,7 +620,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                         overflowReconnectedAt = clock.now()
                         continue
                     }
-                    races = server.candidateURLs.size > 1
+                    races = server.allowedURLs.size > 1
                     val pause = schedule.next(RetryVerdict.Transient(retryAfter = null)) ?: return@run
                     log.notice { "Reconnecting: ${pause.kind.logSummary}, sooner if the route changes or the server answers" }
                     val cued = AtomicBoolean(false)
@@ -546,6 +653,109 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         }.cancellable(HomeFeature.CancelID.Events, cancelInFlight = true)
     }
 
+    /**
+     * One event-stream attempt with a lateral swap: a better address found by a probe while this
+     * stream is live comes up beside it and replaces it only once it answers, so the old stream is
+     * never cut to make room for an unproven one. Throws whatever ended the live stream (if
+     * anything); returns normally when it simply completed.
+     */
+    private suspend fun runStreamAttempt(
+        attempts: Channel<StreamAttemptSignal>,
+        start: OpenCodeServer,
+        server: OpenCodeServer,
+        events: (OpenCodeServer) -> Flow<OpenCodeServerEvent>,
+        link: ServerLinkClient,
+        signals: HomeConnectionSignals,
+        operationID: String,
+        nextAttemptID: () -> Int,
+        send: Send<Action>,
+        onConnected: suspend (OpenCodeServer) -> Unit,
+    ) {
+        val log = AppLog.stream
+        val ended: StreamAttemptEnd = coroutineScope {
+            val scope = this
+            fun launchStream(target: OpenCodeServer, id: Int): Job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                try {
+                    NetworkRetry.streamOperationID.withValue(operationID) {
+                        events(target).collect { event ->
+                            attempts.send(StreamAttemptSignal.Event(id, target, event))
+                        }
+                    }
+                    attempts.send(StreamAttemptSignal.Ended(id, target, null))
+                } catch (error: Throwable) {
+                    if (error is CancellationException && !currentCoroutineContext().isActive) throw error
+                    attempts.send(StreamAttemptSignal.Ended(id, target, error))
+                }
+            }
+            var liveId = nextAttemptID()
+            var liveServer = start
+            var liveJob = launchStream(liveServer, liveId)
+            var trialId: Int? = null
+            var trialServer: OpenCodeServer? = null
+            var trialJob: Job? = null
+            var outcome: StreamAttemptEnd? = null
+            try {
+                while (outcome == null) {
+                    val signal = select<StreamAttemptSignal> {
+                        attempts.onReceive { it }
+                        signals.swapRequests.onReceive { StreamAttemptSignal.Swap(it) }
+                    }
+                    when (signal) {
+                        is StreamAttemptSignal.Event -> {
+                            if (signal.attempt == trialId) {
+                                if (signal.event != OpenCodeServerEvent.Connected) continue
+                                val trial = trialJob ?: continue
+                                // The trial answered: promote it and close the old stream.
+                                liveJob.cancel()
+                                liveId = signal.attempt
+                                liveServer = signal.server
+                                liveJob = trial
+                                trialId = null
+                                trialServer = null
+                                trialJob = null
+                                onConnected(liveServer)
+                            } else if (signal.attempt == liveId) {
+                                if (signal.event == OpenCodeServerEvent.Connected) {
+                                    onConnected(signal.server)
+                                } else {
+                                    send(Action.ServerEvent(signal.event))
+                                }
+                            }
+                        }
+                        is StreamAttemptSignal.Ended -> {
+                            if (signal.attempt == liveId) {
+                                outcome = StreamAttemptEnd(signal.server, signal.error)
+                            } else if (signal.attempt == trialId) {
+                                trialId = null
+                                trialServer = null
+                                trialJob = null
+                                // The probe had moved the server's active address to the winner;
+                                // keep requests on the stream that's still up.
+                                link.adopt(liveServer)
+                                log.notice { "Trial route failed; keeping the live stream" }
+                            }
+                        }
+                        is StreamAttemptSignal.Swap -> {
+                            val winner = signal.server
+                            if (winner.url == liveServer.url || winner.url !in server.allowedURLs) continue
+                            if (trialServer?.url == winner.url) continue
+                            trialJob?.cancel()
+                            val id = nextAttemptID()
+                            trialId = id
+                            trialServer = winner
+                            trialJob = launchStream(winner, id)
+                        }
+                    }
+                }
+            } finally {
+                trialJob?.cancel()
+                liveJob.cancel()
+            }
+            outcome ?: error("Stream attempt ended without an outcome")
+        }
+        ended.error?.let { throw it }
+    }
+
     /** Ends last-known running state at its deadline. */
     fun lastKnownActivityExpiry(state: State): Effect<Action> {
         val deadline = state.lastKnownActivityDeadline ?: return Effect.cancel(HomeFeature.CancelID.LastKnownActivity)
@@ -560,6 +770,9 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
     companion object {
         /** How long a connection keeps up before its overflow restarts the overflow backoff from its first, shortest wait. */
         val overflowQuietStretch: Duration = 30.seconds
+
+        /** How long a connection must hold before its end restarts the stream backoff from its first wait. */
+        val stableConnection: Duration = 30.seconds
 
         /** A stream silent this long has missed its heartbeats (every 15 s). */
         val foregroundSilence: Duration = 20.seconds

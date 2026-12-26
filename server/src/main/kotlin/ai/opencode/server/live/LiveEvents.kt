@@ -33,6 +33,9 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import ai.opencode.server.internal.lenientSerializer
 import ai.opencode.server.internal.WireJson
+import ai.opencode.server.internal.int
+import ai.opencode.server.internal.lenient
+import ai.opencode.server.internal.lng
 import ai.opencode.server.internal.obj
 import ai.opencode.server.internal.opt
 import ai.opencode.server.internal.str
@@ -118,6 +121,7 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
     launch(Dispatchers.IO) {
         try {
             val url = server.endpoint("/api/event") ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
+            if (server.requiresHTTPS && !url.isHttps) throw OpenCodeClientError("This server requires HTTPS.")
             val builder = Request.Builder().url(url).header("Accept", "text/event-stream")
             server.authorize(builder)
             builder.header("X-OpenCode-Op", operationID).header("X-OpenCode-Req", UUID.randomUUID().toString().uppercase())
@@ -143,6 +147,7 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
                 // multi-line data) plus `: heartbeat` comment lines.
                 val source = response.body.source()
                 var streamConnected = false
+                val durableCursor = DurableEventCursor()
                 while (true) {
                     val line = source.readUtf8Line() ?: break
                     watchdog.noteLine()
@@ -157,7 +162,22 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
                         throw OpenCodeClientError(localized(R.string.server_error_event_stream_oversized_frame))
                     }
                     // JSON tolerates the whitespace after `data:`.
-                    val event = decodeStreamFrame(line.substring(5)) ?: continue
+                    val frame = decodeStreamFrameEnvelope(line.substring(5)) ?: continue
+                    frame.durable?.let { durable ->
+                        when (val observation = durableCursor.observe(durable)) {
+                            // A re-delivered durable frame: its event was applied once already.
+                            DurableEventCursor.Observation.Duplicate -> continue
+                            is DurableEventCursor.Observation.Gap -> {
+                                // The frames between the cursor and this one were lost; this one
+                                // came after a hole too, so a bounded REST resync settles the
+                                // aggregate instead of applying a partial stream.
+                                batches.receive(OpenCodeServerEvent.DurableGap(durable.aggregateID))
+                                continue
+                            }
+                            DurableEventCursor.Observation.Accepted -> Unit
+                        }
+                    }
+                    val event = frame.event ?: continue
                     if (event == OpenCodeServerEvent.Connected) {
                         watchdog.noteConnected()
                         if (!streamConnected) {
@@ -238,12 +258,15 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
 }.buffer(EventBatcher.BUFFER_CAPACITY)
 
 /**
- * Bounds an event stream that stops talking. The server sends `server.connected` as soon as the
- * stream opens and a `: heartbeat` every 15 s, so a stream that hasn't opened in
- * [CONNECT_DEADLINE], or has been silent for [IDLE_DEADLINE] (three missed heartbeats), is
- * stranded on a dead route: a tunnel or NAT binding that went away without closing the socket
- * leaves a read waiting a minute or more otherwise. Only `server.connected` satisfies the connect
- * deadline: a 200 carrying only heartbeats is not a live stream.
+ * Bounds an event stream that stops talking. The documented `/api/event` contract is: the
+ * subscription opens within 10 s, `server.connected` arrives as soon as the stream opens, and a
+ * `: heartbeat` follows every 10-15 s; silence beyond 45 s means the stream is hung. [CONNECT_DEADLINE]
+ * is that subscription timeout: at 4.5 s it is stricter than the 10 s budget, so no separate
+ * subscription timer is needed. [IDLE_DEADLINE] is three missed 15 s heartbeats. A stream that
+ * misses either deadline is stranded on a dead route: a tunnel or NAT binding that went away
+ * without closing the socket leaves a read waiting a minute or more otherwise. Only
+ * `server.connected` satisfies the connect deadline: a 200 carrying only heartbeats is not a live
+ * stream.
  */
 internal class EventStreamWatchdog(private val clock: Clock) {
     enum class Expiry(val rawValue: String) { Connect("connect"), Idle("idle") }
@@ -301,7 +324,10 @@ internal class EventStreamWatchdog(private val clock: Clock) {
     fun stop() = watch.stop()
 
     companion object {
+        /** Also the subscription timeout: a stream that hasn't sent `server.connected` by then is cancelled. */
         val CONNECT_DEADLINE: Duration = 4500.milliseconds
+
+        /** Three missed heartbeats at the server's 15 s upper bound. */
         val IDLE_DEADLINE: Duration = 45.seconds
     }
 }
@@ -488,11 +514,15 @@ private val HANDLED_TYPES = setOf(
     "mcp.status.changed", "integration.updated",
 )
 
+/** One decoded SSE frame: the semantic [event], when the type is handled and well-formed, and its durable [durable] identity, when present. */
+internal data class StreamFrame(val event: OpenCodeServerEvent?, val durable: DurableEventIdentity?)
+
 /**
- * One SSE `data:` payload: throws for a server failure frame (`_tag`), null for a frame the
- * app ignores. Unhandled event types skip decoding `data`.
+ * One SSE `data:` payload: throws for a server failure frame (`_tag`), null for a frame that is
+ * neither a handled event nor durable. Unhandled event types skip decoding `data` but still
+ * report their durable identity so the aggregate's cursor can advance.
  */
-internal fun decodeStreamFrame(text: String): OpenCodeServerEvent? {
+internal fun decodeStreamFrameEnvelope(text: String): StreamFrame? {
     val envelope = try { WireJson.parseToJsonElement(text).obj() } catch (_: Exception) { return null }
     val type: String?
     val tag: String?
@@ -503,13 +533,32 @@ internal fun decodeStreamFrame(text: String): OpenCodeServerEvent? {
         return null
     }
     if (tag != null) throw OpenCodeClientError(localized(R.string.server_error_event_stream_server_failure))
-    type ?: return null
-    if (type !in HANDLED_TYPES) return null
-    // A job's `info` isn't a shell's: it decodes on its own.
-    if (type == "experimental.job.updated") return decodeJobUpdated(envelope["data"])
-    if (type == "rpc.opencode.goal.changed") return decodeGoalChanged(envelope["data"])
-    val data: EventPayload? = envelope["data"]?.takeUnless { it is JsonNull }?.let(::decodePayload)
-    return serverEvent(type, data)
+    val durable = decodeDurableIdentity(envelope)
+    if (type == null || type !in HANDLED_TYPES) return durable?.let { StreamFrame(event = null, durable = it) }
+    val event: OpenCodeServerEvent? = when (type) {
+        // A job's `info` isn't a shell's: it decodes on its own.
+        "experimental.job.updated" -> decodeJobUpdated(envelope["data"])
+        "rpc.opencode.goal.changed" -> decodeGoalChanged(envelope["data"])
+        else -> {
+            val data: EventPayload? = envelope["data"]?.takeUnless { it is JsonNull }?.let(::decodePayload)
+            serverEvent(type, data)
+        }
+    }
+    if (event == null && durable == null) return null
+    return StreamFrame(event = event, durable = durable)
+}
+
+/** One SSE `data:` payload's semantic event, discarding any durable envelope identity. */
+internal fun decodeStreamFrame(text: String): OpenCodeServerEvent? = decodeStreamFrameEnvelope(text)?.event
+
+/** A malformed `durable` object drops the identity only: the event in `data` still decodes. */
+private fun decodeDurableIdentity(envelope: JsonObject): DurableEventIdentity? {
+    val durable = envelope.lenient("durable") { it.obj() } ?: return null
+    val aggregateID = durable.lenient("aggregateID") { it.str() } ?: return null
+    val seq = durable.lenient("seq") { it.lng() } ?: return null
+    val version = durable.lenient("version") { it.int() }
+    val id = envelope.lenient("id") { it.str() }
+    return DurableEventIdentity(id = id, aggregateID = aggregateID, seq = seq, version = version)
 }
 
 private fun decodeJobUpdated(element: JsonElement?): OpenCodeServerEvent? {

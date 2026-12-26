@@ -1,10 +1,13 @@
 package ai.opencode.feature.system.notifications
 
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.system.R
+import android.app.NotificationManager
 import android.content.ContextWrapper
 import android.content.SharedPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -215,6 +218,55 @@ class PushNotificationTests {
         val (later, shows) = cleared.message("ref:per_1", time = 200, now = PushLedger.KEEP_MILLISECONDS + 1)
         assertTrue(shows)
         assertTrue(later.cleared.isEmpty())
+    }
+
+    @Test fun ledgerForgettingDropsOneServerAndKeepsOthers() {
+        val (shown, _) = PushLedger().message("ref_a:ses_1", time = 100, now = 0)
+        val (other, _) = shown.message("ref_b:ses_1", time = 100, now = 10)
+        val (cleared, _) = other.clear("ref_a:per_1", time = 200, now = 20)
+        val forgotten = cleared.forgetting("ref_a")
+        assertEquals(setOf("ref_b:ses_1"), forgotten.shown.keys)
+        assertEquals(setOf("ref_b:ses_1"), forgotten.written.keys)
+        assertTrue(forgotten.cleared.isEmpty())
+        // A ref only matches its own `<ref>:` prefix, never another ref that starts with it.
+        assertEquals(setOf("ref_b:ses_1"), forgotten.forgetting("ref").shown.keys)
+        assertTrue(forgotten.forgetting("ref_b").shown.isEmpty())
+    }
+
+    @Test fun pushChannelsAreT3sAlertsAndSilentActivity() {
+        assertEquals(SystemNotificationChannels.AGENT_ALERTS, PushNotifications.channel(PushShown.Kind.Permission))
+        assertEquals(SystemNotificationChannels.AGENT_ALERTS, PushNotifications.channel(PushShown.Kind.Question))
+        assertEquals(SystemNotificationChannels.AGENT_ALERTS, PushNotifications.channel(PushShown.Kind.Failed))
+        assertEquals(SystemNotificationChannels.AGENT_ACTIVITY, PushNotifications.channel(PushShown.Kind.Finished))
+        assertEquals(SystemNotificationChannels.AGENT_ACTIVITY, PushNotifications.channel(PushShown.Kind.Other))
+
+        val specs = SystemNotificationChannels.specs.associateBy { it.id }
+        val alerts = specs.getValue(SystemNotificationChannels.AGENT_ALERTS)
+        assertEquals(NotificationManager.IMPORTANCE_HIGH, alerts.importance)
+        assertFalse(alerts.silent)
+        assertEquals(R.string.system_channel_push_attention, alerts.name)
+        val activity = specs.getValue(SystemNotificationChannels.AGENT_ACTIVITY)
+        assertEquals(NotificationManager.IMPORTANCE_LOW, activity.importance)
+        assertTrue(activity.silent)
+        assertEquals(R.string.system_channel_push_finished, activity.name)
+        for (legacy in listOf(
+            SystemNotificationChannels.SESSIONS,
+            SystemNotificationChannels.PUSH_ATTENTION,
+            SystemNotificationChannels.PUSH_FINISHED,
+            SystemNotificationChannels.PUSH_FAILED,
+        )) {
+            assertTrue("$legacy stays listed for upgrades", legacy in specs)
+        }
+    }
+
+    @Test fun threadTagsKeepOneNotificationPerThread() {
+        val first = PushNotifications.threadTag("ref", "ses_a", "ref:per_1")
+        val second = PushNotifications.threadTag("ref", "ses_a", "ref:frm_2")
+        assertEquals("ref:thread:ses_a", first)
+        assertEquals(first, second)
+        assertNotEquals(first, PushNotifications.threadTag("ref", "ses_b", "ref:per_3"))
+        assertNotEquals(first, PushNotifications.threadTag("other", "ses_a", "ref:per_1"))
+        assertEquals("ref:turn", PushNotifications.threadTag("ref", null, "ref:turn"))
     }
 }
 

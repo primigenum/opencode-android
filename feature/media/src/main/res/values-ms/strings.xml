@@ -199,4 +199,10 @@
     <string name="media_mcp_app_title">Aplikasi %1$s</string>
     <string name="media_mcp_app_loading">Memuatkan aplikasi</string>
     <string name="media_mcp_app_failed">Tidak dapat memaparkan aplikasi %1$s</string>
+    <string name="media_diff_unified">Bersatu</string>
+    <string name="media_diff_split">Berpecah</string>
+    <string name="media_diff_empty">Tiada perubahan</string>
+    <string name="media_diff_no_matches">Tiada padanan</string>
+    <string name="media_diff_previous_match">Padanan sebelumnya</string>
+    <string name="media_diff_next_match">Padanan seterusnya</string>
 </resources>

@@ -1244,14 +1244,14 @@ class AppFeatureTests {
     fun connectFallsBackToAnAlternateAddressAndAdoptsIt() = runTest {
         val initialState = shared.appState().copy(
             serverURL = "https://box.ts.net:4096",
-            alternateURLs = listOf("http://192.168.1.20:4096"),
+            alternateURLs = listOf("https://192.168.1.20:4096"),
             password = "pw",
         )
         val store = store(
             initialState,
             OpenCodeClient.testValue.copy(
                 // Away from the tailnet, only the LAN address answers.
-                health = { server -> if (server.url != "http://192.168.1.20:4096") throw OpenCodeClientError("Offline") },
+                health = { server -> if (server.url != "https://192.168.1.20:4096") throw OpenCodeClientError("Offline") },
                 homeSnapshot = { emptySnapshot },
             ),
         )
@@ -1261,9 +1261,9 @@ class AppFeatureTests {
         store.receiveCase<AppFeature.Action.HealthResponse>()
 
         // The LAN address is used now; the server stays saved as entered.
-        assertEquals(AppFeature.State.Connection.LoadingHome(store.state.server.at("http://192.168.1.20:4096")), store.state.connection)
+        assertEquals(AppFeature.State.Connection.LoadingHome(store.state.server.at("https://192.168.1.20:4096")), store.state.connection)
         assertEquals("https://box.ts.net:4096", store.state.serverURL)
-        assertEquals(listOf("http://192.168.1.20:4096"), store.state.alternateURLs)
+        assertEquals(listOf("https://192.168.1.20:4096"), store.state.alternateURLs)
         assertEquals("https://box.ts.net:4096", savedServer?.url)
         effects.skipInFlightEffects()
     }
@@ -1272,9 +1272,9 @@ class AppFeatureTests {
     fun savedServerKeepsOneEntryWhicheverAddressWins() = runTest {
         val tailnet = OpenCodeServer(
             url = "https://box.ts.net:4096", username = "opencode", password = "pw",
-            alternateURLs = listOf("http://192.168.1.20:4096"),
+            alternateURLs = listOf("https://192.168.1.20:4096"),
         )
-        val lan = tailnet.at("http://192.168.1.20:4096")
+        val lan = tailnet.at("https://192.168.1.20:4096")
         val initialState = shared.appState().load(tailnet)
         saveAll(listOf(tailnet))
         val store = store(
@@ -1495,5 +1495,27 @@ class AppFeatureTests {
             store.send(AppFeature.Action.CancelEditingTapped)
             store.finish()
         }
+    }
+
+    @Test
+    fun loadingAPairedServerKeepsItsHTTPSRequirement() {
+        val paired = OpenCodeServer(
+            url = "https://box.ts.net:4096", username = "opencode", password = "1790000000.token",
+            alternateURLs = listOf("https://100.114.13.77:4096"), preferredURLs = listOf("https://box.ts.net:4096"),
+            httpsOnly = true,
+        )
+        val loaded = shared.appState().load(paired)
+        assertEquals(paired.httpsOnly, loaded.server.httpsOnly)
+        assertTrue(loaded.server.requiresHTTPS)
+        val httpBorn = paired.copy(
+            url = "http://192.168.1.20:4096", alternateURLs = listOf("https://tunnel.example"),
+            preferredURLs = listOf("http://192.168.1.20:4096"), httpsOnly = false,
+        )
+        val loadedOrigin = shared.appState().load(httpBorn).server
+        assertEquals(false, loadedOrigin.requiresHTTPS)
+        assertTrue(
+            "An HTTPS alternate winning keeps the HTTP address",
+            "http://192.168.1.20:4096" in loadedOrigin.at("https://tunnel.example").allowedURLs,
+        )
     }
 }

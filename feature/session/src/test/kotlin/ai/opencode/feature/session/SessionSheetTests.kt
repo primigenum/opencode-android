@@ -37,6 +37,7 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.ServerCapabilities
 import ai.opencode.server.testing.WireFixture
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.awaitCancellation
@@ -378,11 +379,35 @@ class SessionSheetTests {
 
     // region Sheet actions
 
-    private suspend fun openSheet(store: TestStore<State, Action>, sessionID: String = "ses_sheet") {
+    private suspend fun openSheet(store: TestStore<State, Action>, sessionID: String = "ses_sheet", isSubagent: Boolean = false) {
         store.send(Action.SessionInfoTapped) {
-            it.copy(sessionSheet = SessionSheetFeature.State(server = server, sessionID = sessionID), activePicker = State.ActivePicker.session)
+            it.copy(
+                sessionSheet = SessionSheetFeature.State(server = server, sessionID = sessionID, isSubagent = isSubagent),
+                activePicker = State.ActivePicker.session,
+            )
         }
     }
+
+    private fun sheetDetails(
+        hasPendingRequests: Boolean = false,
+        isBusy: Boolean = false,
+        hasBackgroundWork: Boolean = false,
+        backgroundWait: Boolean = false,
+    ) = SessionSheetDetails(
+        session = null,
+        hasPendingRequests = hasPendingRequests,
+        isBusy = isBusy,
+        currentModel = null,
+        currentModelInfo = null,
+        currentModelName = "",
+        currentModelLabel = "",
+        contextUsage = null,
+        contextFraction = null,
+        contextLimit = null,
+        sessionCost = null,
+        hasBackgroundWork = hasBackgroundWork,
+        backgroundWait = backgroundWait,
+    )
 
     private suspend fun beginRename(store: TestStore<State, Action>, currentTitle: String = "Sheet", updatesOriginal: Boolean = true) {
         store.send(sheet(SessionSheetFeature.Action.RenameTapped(currentTitle = currentTitle))) {
@@ -612,6 +637,177 @@ class SessionSheetTests {
             it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Fork Session", message = "Session not found")) }
         }
         store.finish()
+    }
+
+    @Test fun capabilitiesRequestLoadsTheServerTableAndRepeatsOnlyUntilKnown() = sessionTest { h ->
+        val capabilities = ServerCapabilities.forVersion("2.1.0")
+        val reads = LockIsolated(0)
+        val store = h.sheetStore {
+            client {
+                copy(capabilities = { _ ->
+                    reads.update { it + 1 }
+                    capabilities
+                })
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(capabilities))) {
+            it.updatingSheet { copy(capabilities = capabilities) }
+        }
+        assertEquals(1, reads.value)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        assertEquals(1, reads.value)
+        store.finish()
+    }
+
+    @Test fun capabilitiesFailureHidesSubagentFork() = sessionTest { h ->
+        val subagent = session("ses_sub", parentID = "ses_root")
+        val forks = LockIsolated(0)
+        val store = h.sheetStore(session = subagent) {
+            client {
+                copy(
+                    capabilities = { _ -> throw OpenCodeClientError(message = "Offline") },
+                    forkSession = { _, _ ->
+                        forks.update { it + 1 }
+                        session("ses_fork", parentID = "ses_root")
+                    },
+                )
+            }
+        }
+        openSheet(store, sessionID = "ses_sub", isSubagent = true)
+        assertTrue(store.state.sessionSheet?.isSubagent == true)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.unknown)))
+        assertFalse(store.state.sessionSheet!!.canFork)
+        store.send(sheet(SessionSheetFeature.Action.ForkTapped))
+        assertNull(store.state.sessionSheet?.operation)
+        assertFalse(SessionHeaderModel.from(store.state).canFork)
+        assertEquals(0, forks.value)
+        store.finish()
+    }
+
+    @Test fun subagentForkStaysHiddenUntilCapabilitiesResolve() = sessionTest { h ->
+        val subagent = session("ses_sub", parentID = "ses_root")
+        val forked = session("ses_fork", parentID = "ses_root")
+        val forks = LockIsolated(0)
+        val store = h.sheetStore(session = subagent) {
+            client {
+                copy(
+                    capabilities = { _ -> ServerCapabilities.forVersion("1.18.32") },
+                    forkSession = { _, _ ->
+                        forks.update { it + 1 }
+                        forked
+                    },
+                )
+            }
+        }
+        openSheet(store, sessionID = "ses_sub", isSubagent = true)
+        // First frame: the server line is still unknown, so Fork isn't offered.
+        val header = SessionHeaderModel.from(store.state)
+        assertTrue(header.isSubagent)
+        assertFalse(header.canFork)
+        assertFalse(store.state.sessionSheet!!.canFork)
+        store.send(sheet(SessionSheetFeature.Action.ForkTapped))
+        assertNull(store.state.sessionSheet?.operation)
+        assertEquals(0, forks.value)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("1.18.32")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("1.18.32")) }
+        }
+        assertTrue(store.state.sessionSheet!!.canFork)
+        assertTrue(SessionHeaderModel.from(store.state).canFork)
+        store.finish()
+    }
+
+    @Test fun subagentForkIsBlockedOnV2AndAllowedOnV1() = sessionTest { h ->
+        val subagent = session("ses_sub", parentID = "ses_root")
+        val forked = session("ses_fork", parentID = "ses_root")
+        val forks = LockIsolated(0)
+        val store = h.sheetStore(session = subagent) {
+            client {
+                copy(
+                    capabilities = { _ -> ServerCapabilities.forVersion("2.1.0") },
+                    forkSession = { _, _ ->
+                        forks.update { it + 1 }
+                        forked
+                    },
+                )
+            }
+        }
+        openSheet(store, sessionID = "ses_sub", isSubagent = true)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("2.1.0")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("2.1.0")) }
+        }
+        assertFalse(store.state.sessionSheet!!.canFork)
+        store.send(sheet(SessionSheetFeature.Action.ForkTapped))
+        assertNull(store.state.sessionSheet?.operation)
+        assertEquals(0, forks.value)
+        val header = SessionHeaderModel.from(store.state)
+        assertTrue(header.isSubagent)
+        assertFalse(header.canFork)
+        store.finish()
+    }
+
+    @Test fun subagentForkOnV1OpensTheNewSession() = sessionTest { h ->
+        val subagent = session("ses_sub", parentID = "ses_root")
+        val forked = session("ses_fork", parentID = "ses_root")
+        val forks = LockIsolated(0)
+        val store = h.sheetStore(session = subagent) {
+            client {
+                copy(
+                    capabilities = { _ -> ServerCapabilities.forVersion("1.18.32") },
+                    forkSession = { _, _ ->
+                        forks.update { it + 1 }
+                        forked
+                    },
+                )
+            }
+        }
+        openSheet(store, sessionID = "ses_sub", isSubagent = true)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("1.18.32")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("1.18.32")) }
+        }
+        assertTrue(store.state.sessionSheet!!.canFork)
+        store.send(sheet(SessionSheetFeature.Action.ForkTapped)) { it.updatingSheet { copy(operation = SessionSheetFeature.Operation.Forking) } }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.ForkFinished>()) { it.updatingSheet { copy(operation = null) } }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Forked(forked))) { it.copy(activePicker = null) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.OpenSession(forked)))
+        store.finish()
+        assertEquals(1, forks.value)
+    }
+
+    @Test fun sessionMenuRequestsCapabilitiesForASubagent() = sessionTest { h ->
+        val subagent = session("ses_sub", parentID = "ses_root")
+        val capabilities = ServerCapabilities.forVersion("2.1.0")
+        val reads = LockIsolated(0)
+        val store = h.sheetStore(session = subagent) {
+            client {
+                copy(capabilities = { _ ->
+                    reads.update { it + 1 }
+                    capabilities
+                })
+            }
+        }
+        store.send(Action.SessionMenu(SessionSheetFeature.Action.CapabilitiesRequested)) {
+            it.copy(sessionSheet = SessionSheetFeature.State(server = server, sessionID = "ses_sub", isSubagent = true))
+        }
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(capabilities))) {
+            it.updatingSheet { copy(capabilities = capabilities) }
+        }
+        store.finish()
+        assertEquals(1, reads.value)
+    }
+
+    @Test fun backgroundWaitHoldsWorkingWhileBackgroundWorkRuns() {
+        assertEquals(SessionSheetStatus.Idle, sheetDetails(hasBackgroundWork = true, backgroundWait = false).status)
+        assertEquals(SessionSheetStatus.Working, sheetDetails(hasBackgroundWork = true, backgroundWait = true).status)
+        assertEquals(SessionSheetStatus.Idle, sheetDetails(hasBackgroundWork = false, backgroundWait = true).status)
+        assertEquals(SessionSheetStatus.Working, sheetDetails(isBusy = true, backgroundWait = false).status)
+        assertEquals(SessionSheetStatus.Waiting, sheetDetails(hasPendingRequests = true, hasBackgroundWork = true, backgroundWait = true).status)
     }
 
     @Test fun exportWritesAShareableFile() {

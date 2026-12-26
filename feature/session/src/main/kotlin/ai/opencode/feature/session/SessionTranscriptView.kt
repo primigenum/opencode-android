@@ -106,9 +106,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -126,7 +123,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -220,27 +216,9 @@ fun SessionTranscriptView(
         )
     }
     // The reader's drag takes the list: the keyboard goes once per gesture. Programmatic scrolls
-    // and flings don't count. A drag borrowed from a pill over the list dismisses the keyboard
-    // too: it begins the list's drag.
+    // (a focused field's bring-into-view) and flings don't count. A drag borrowed from a pill over
+    // the list dismisses the keyboard too: it begins the list's drag.
     SideEffect { scrollEdgeBridge.borrowedDrag.onBegan = { host?.dismissComposerKeyboard() } }
-    val dismissOnDrag = remember(host) {
-        object : NestedScrollConnection {
-            var dismissed = false
-
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (source == NestedScrollSource.UserInput && available.y != 0f && !dismissed) {
-                    dismissed = true
-                    host?.dismissComposerKeyboard()
-                }
-                return Offset.Zero
-            }
-
-            override suspend fun onPreFling(available: Velocity): Velocity {
-                dismissed = false
-                return Velocity.Zero
-            }
-        }
-    }
     // A new screen starts without the jump button.
     DisposableEffect(host) {
         onDispose {
@@ -258,7 +236,7 @@ fun SessionTranscriptView(
         TranscriptList(
             configuration = projection.configuration,
             send = send,
-            modifier = modifier.fillMaxSize().nestedScroll(dismissOnDrag),
+            modifier = modifier.fillMaxSize(),
             contentPadding = AboveComposerPadding(safeTop + top.contentTop.dp, bottomObstruction, scrollEdgeBridge),
             jumpRequest = scrollEdgeBridge.jumpRequest,
             onShowsJumpButtonChanged = {
@@ -270,6 +248,7 @@ fun SessionTranscriptView(
             onScrolledUnderHeader = { scrollEdgeBridge.scrolled(underHeader = it, revealDistance = top.revealDistance) },
             borrowedDrag = scrollEdgeBridge.borrowedDrag,
             onHidesChanged = { host?.veilsJumpButton = it },
+            onUserDragStarted = { host?.dismissComposerKeyboard() },
         )
     }
 

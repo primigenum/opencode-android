@@ -30,6 +30,8 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
+import ai.opencode.server.model.ServerCapabilities
+import ai.opencode.server.model.ServerCapability
 import ai.opencode.server.model.isUntitled
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -125,9 +127,14 @@ internal data class SessionHeaderModel(
     val contextLimit: Int?,
     /** What Rename starts from: the server's title, or nothing while the session reads as its first prompt. */
     val renameTitle: String = "",
+    val isSubagent: Boolean = false,
+    val capabilities: ServerCapabilities = ServerCapabilities.unknown,
 ) {
     /** A subagent family's root is elsewhere: Back to main session. */
     val backToRootID: String? get() = familyRootID?.takeIf { it != sessionID }
+
+    /** A subagent session forks only once the server is known to support it; root sessions fork on any server. */
+    val canFork: Boolean get() = !isSubagent || capabilities.supports(ServerCapability.SubagentFork)
 
     companion object {
         fun from(state: State): SessionHeaderModel {
@@ -156,6 +163,8 @@ internal data class SessionHeaderModel(
                 contextTokens = state.contextUsage?.tokens,
                 contextLimit = state.contextLimit,
                 renameTitle = state.session?.let { if (it.isUntitled) "" else it.title }.orEmpty(),
+                isSubagent = state.session?.parentID != null,
+                capabilities = state.sessionSheet?.capabilities ?: ServerCapabilities.unknown,
             )
         }
 
@@ -446,6 +455,10 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
             onDismiss = { expanded = false },
             title = model.sessionTitle ?: stringResource(R.string.session_untitled_title),
             renameTitle = model.renameTitle,
+            canFork = model.canFork,
+            onExpanded = {
+                if (model.isSubagent) store.send(Action.SessionMenu(SessionSheetFeature.Action.CapabilitiesRequested))
+            },
             listContext = listContext,
             more = more,
             send = {
@@ -469,12 +482,15 @@ private fun SessionMenu(
     onDismiss: () -> Unit,
     title: String,
     renameTitle: String,
+    canFork: Boolean,
+    onExpanded: () -> Unit,
     listContext: SessionListContext,
     more: AccessibilityFocusTarget,
     send: (Action) -> Unit,
 ) {
     val developerMode by remember { shared(SharedKeys.developerMode) }.flow.collectAsState()
     var exportOpen by remember(expanded) { mutableStateOf(false) }
+    LaunchedEffect(expanded) { if (expanded) onExpanded() }
     fun menu(action: SessionSheetFeature.Action) = send(Action.SessionMenu(action))
     // No title heading: the header already shows it; exports still name the file by it.
     // Not focusable: the composer keeps the keyboard while the menu is open. A focusable popup took
@@ -535,7 +551,9 @@ private fun SessionMenu(
         }
         HorizontalDivider()
         MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
-        MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
+        if (canFork) {
+            MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
+        }
         val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
         val exportCollapsedState = stringResource(R.string.session_menu_export_collapsed_description)
         DropdownMenuItem(

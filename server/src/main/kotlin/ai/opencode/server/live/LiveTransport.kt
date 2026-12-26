@@ -340,6 +340,8 @@ internal suspend fun attemptHttp(
     heardOrigin: Boolean = true,
     log: AttemptLog = AttemptLog.Route,
 ): AttemptResult {
+    // Never contact a server that requires HTTPS over cleartext, password or not.
+    if (server.requiresHTTPS && !url.isHttps) throw OpenCodeClientError("This server requires HTTPS.")
     val requestID = UUID.randomUUID().toString().uppercase()
     val correlation = NetworkRetry.correlation.current() ?: NetworkRetry.Correlation()
     val clock = dependency(Clock)

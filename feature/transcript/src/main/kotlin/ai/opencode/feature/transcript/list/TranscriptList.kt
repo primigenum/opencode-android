@@ -70,6 +70,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
@@ -245,10 +246,11 @@ fun TranscriptList(
     onScrolledUnderHeader: (Float) -> Unit = {},
     borrowedDrag: TranscriptBorrowedDrag? = null,
     onHidesChanged: (Boolean) -> Unit = {},
+    onUserDragStarted: () -> Unit = {},
 ) {
     // A new session is a new list; the draft becoming its session keeps it.
     key(configuration.sessionID ?: "draft", configuration.historyGeneration) {
-        TranscriptListContent(configuration, send, modifier, contentPadding, jumpRequest, onShowsJumpButtonChanged, slots, layoutTuning, onScrolledUnderHeader, borrowedDrag, onHidesChanged)
+        TranscriptListContent(configuration, send, modifier, contentPadding, jumpRequest, onShowsJumpButtonChanged, slots, layoutTuning, onScrolledUnderHeader, borrowedDrag, onHidesChanged, onUserDragStarted)
     }
 }
 
@@ -265,6 +267,7 @@ private fun TranscriptListContent(
     onScrolledUnderHeader: (Float) -> Unit,
     borrowedDrag: TranscriptBorrowedDrag?,
     onHidesChanged: (Boolean) -> Unit,
+    onUserDragStarted: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -281,6 +284,14 @@ private fun TranscriptListContent(
     val saveKey = "transcript-list|${configuration.server?.persistenceID}|${configuration.sessionID}"
     val position = rememberSaveable(saver = transcriptListPositionSaver, key = "$saveKey|position") { TranscriptListPosition(transcriptListState(0, 0)) }
     val listState = position.state
+    val currentOnUserDragStarted by rememberUpdatedState(onUserDragStarted)
+    // Only the reader's own drag counts: a bring-into-view scroll (a focused field's caret) also
+    // reaches the nested scroll connection as user input.
+    LaunchedEffect(listState) {
+        listState.interactionSource.interactions.collect { interaction ->
+            if (interaction is DragInteraction.Start) currentOnUserDragStarted()
+        }
+    }
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
     val disclosure = rememberSaveable(saver = TranscriptDisclosureState.Saver, key = "$saveKey|disclosure") { TranscriptDisclosureState(verbosity) }
     disclosure.changeVerbosity(verbosity)

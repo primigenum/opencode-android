@@ -8,8 +8,9 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.feature.media.AgentFileCards
-import ai.opencode.feature.media.DiffPreview
+import ai.opencode.feature.media.DiffDocument
 import ai.opencode.feature.media.DiffPreviewLines
+import ai.opencode.feature.media.DiffViewerView
 import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.mcpapp.McpAppView
@@ -688,8 +689,14 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
     val written = if (call.name == "write") call.input.obj?.get("content")?.string?.nonEmpty else null
     val oldText = call.input.obj?.get("oldString")?.string
     val newText = call.input.obj?.get("newString")?.string
-    val replaced = if (diffs.isEmpty() && oldText != null && newText != null) remember(oldText, newText) { DiffPreviewLines.replacement(oldText, newText) } else emptyList()
-    val showsChange = diffs.isNotEmpty() || replaced.isNotEmpty() || written != null
+    val replaced = if (diffs.isEmpty() && oldText != null && newText != null) {
+        remember(oldText, newText) {
+            DiffDocument.fromLines(DiffPreviewLines.replacement(oldText, newText)).takeIf { it.rows.isNotEmpty() }
+        }
+    } else {
+        null
+    }
+    val showsChange = diffs.isNotEmpty() || replaced != null || written != null
     val output = if (showsChange) "" else call.output.joinToString("\n").trim('\n', '\r')
     val showsError = call.error != null && (call.decline == null || call.declineReason != null)
     val hasResult = output.isNotEmpty() || showsError
@@ -709,17 +716,34 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
     ) {
         for (file in diffs) {
             val patch = file.patch ?: continue
-            val lines = remember(patch) { DiffPreviewLines.lines(patch, limit = Int.MAX_VALUE) }
+            val document = remember(patch) { DiffDocument.parse(patch) }
             if (diffs.size > 1) {
                 Text(file.path, Modifier.padding(start = TranscriptMetrics.standard, top = TranscriptMetrics.standard, end = TranscriptMetrics.standard), style = TranscriptFonts.toolFont, color = colors.secondaryText)
             }
-            Folded(entry, "$id-diff-${file.path}", lines.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
-                DiffPreview(lines.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
+            Folded(entry, "$id-diff-${file.path}", document.rows.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
+                DiffViewerView(
+                    path = file.path,
+                    document = document,
+                    quoteLabel = stringResource(R.string.transcript_quote),
+                    onQuote = { context.send(TranscriptAction.QuoteTextTapped(it)) },
+                    modifier = Modifier.padding(vertical = TranscriptMetrics.clustered),
+                    limit = limit,
+                    wraps = true,
+                )
             }
         }
-        if (replaced.isNotEmpty()) {
-            Folded(entry, "$id-diff", replaced.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
-                DiffPreview(replaced.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
+        if (replaced != null) {
+            val replacedPath = call.inputPath ?: call.name
+            Folded(entry, "$id-diff", replaced.rows.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
+                DiffViewerView(
+                    path = replacedPath,
+                    document = replaced,
+                    quoteLabel = stringResource(R.string.transcript_quote),
+                    onQuote = { context.send(TranscriptAction.QuoteTextTapped(it)) },
+                    modifier = Modifier.padding(vertical = TranscriptMetrics.clustered),
+                    limit = limit,
+                    wraps = true,
+                )
             }
         }
         if (written != null) {

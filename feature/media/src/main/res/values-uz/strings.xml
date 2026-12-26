@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s ilovasi</string>
     <string name="media_mcp_app_loading">Ilova yuklanmoqda</string>
     <string name="media_mcp_app_failed">%1$s ilovasini ko‘rsatib bo‘lmadi</string>
+    <string name="media_diff_unified">Birlashtirilgan</string>
+    <string name="media_diff_split">Bo\'lingan</string>
+    <string name="media_diff_empty">O\'zgarishlar yo\'q</string>
+    <string name="media_diff_no_matches">Moslik yo\'q</string>
+    <string name="media_diff_previous_match">Oldingi moslik</string>
+    <string name="media_diff_next_match">Keyingi moslik</string>
 </resources>

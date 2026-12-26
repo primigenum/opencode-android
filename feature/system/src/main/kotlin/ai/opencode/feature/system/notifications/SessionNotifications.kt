@@ -363,6 +363,10 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
             registered.remove(serverKey)
             val ref = savedRef(serverKey)
             saved.update { it.copy(refs = it.refs - serverKey, callbacks = it.callbacks - serverKey, settings = it.settings - serverKey) }
+            val muted = shared(SharedKeys.mutedSessionKeys)
+            if (muted.value.any { it.startsWith("$serverKey|") }) {
+                muted.update { keys -> keys.filterNot { it.startsWith("$serverKey|") }.toSet() }
+            }
             if (ref != null) {
                 runCatching { keys.remove(ref) }
                 SessionPushNotifications.removeServer(dependency(AppContext), ref)

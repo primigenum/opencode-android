@@ -8,11 +8,15 @@ import ai.opencode.server.model.OpenCodeFormOption
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeIntegration.Method
 import ai.opencode.server.model.OpenCodeMCPServer
+import ai.opencode.server.model.ServerCapability
+import ai.opencode.server.model.ServerLine
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -153,5 +157,110 @@ class ServerDetailsTests {
     fun onlyMCPConnectIsRetriedWhenUnsent() {
         assertEquals(RequestIdempotency.Unsafe, mcpConnectionIdempotency(connected = true))
         assertEquals(RequestIdempotency.Idempotent, mcpConnectionIdempotency(connected = false))
+    }
+
+    @Test
+    fun versionCapabilitiesReadV2InfoAndCacheTheAnswer() = runTest {
+        val fixture = WireFixture { request ->
+            if (request.route == "GET /api/info") Reply.Json(200, """{"version":"2.1.0","pid":1}""") else Reply.status(404)
+        }
+        try {
+            val capabilities = requestCapabilities(fixture.server)
+            assertEquals(ServerLine.V2, capabilities.line)
+            assertTrue(capabilities.backgroundWait)
+            assertTrue(capabilities.sessionArchive)
+            assertEquals(listOf("GET /api/info"), fixture.requests.map { it.route })
+            assertEquals("A second read reuses the 30 s cache", capabilities, requestCapabilities(fixture.server))
+            assertEquals(1, fixture.requests.size)
+        } finally {
+            fixture.close()
+        }
+    }
+
+    @Test
+    fun versionCapabilitiesFallBackToGlobalHealthForV1() = runTest {
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, "<!doctype html><html></html>", mapOf("Content-Type" to "text/html"))
+                "GET /global/health" -> Reply.Json(200, """{"healthy":true,"version":"1.18.32"}""")
+                else -> Reply.status(404)
+            }
+        }
+        try {
+            val capabilities = requestCapabilities(fixture.server)
+            assertEquals(ServerLine.V1, capabilities.line)
+            assertTrue(capabilities.mcpTools)
+            assertTrue(capabilities.subagentFork)
+            assertFalse(capabilities.backgroundWait)
+            assertEquals(listOf("GET /api/info", "GET /global/health"), fixture.requests.map { it.route })
+        } finally {
+            fixture.close()
+        }
+    }
+
+    @Test
+    fun versionCapabilitiesLeaveUnknownAnswersUncached() = runTest {
+        WireFixture { Reply.status(404) }.use { fixture ->
+            assertFalse(requestCapabilities(fixture.server).isKnown)
+            assertFalse(requestCapabilities(fixture.server).isKnown)
+            assertEquals(4, fixture.requests.size)
+        }
+    }
+
+    @Test
+    fun versionCapabilitiesIgnoreIncompleteV2InfoAndUseGlobalHealth() = runTest {
+        for (info in listOf("{}", """{"version":"2.1.0"}""", """{"version":"test-current","pid":1}""")) {
+            val fixture = WireFixture { request ->
+                when (request.route) {
+                    "GET /api/info" -> Reply.Json(200, info)
+                    "GET /global/health" -> Reply.Json(200, """{"healthy":true,"version":"1.18.32"}""")
+                    else -> Reply.status(404)
+                }
+            }
+            try {
+                val capabilities = requestCapabilities(fixture.server)
+                assertEquals(info, ServerLine.V1, capabilities.line)
+                assertTrue(info, capabilities.subagentFork)
+                assertEquals(info, listOf("GET /api/info", "GET /global/health"), fixture.requests.map { it.route })
+            } finally {
+                fixture.close()
+            }
+        }
+    }
+
+    @Test
+    fun versionCapabilitiesStayUnknownWhenBothProbesAreInvalid() = runTest {
+        WireFixture { request ->
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, """{"version":"test-current","pid":1}""")
+                "GET /global/health" -> Reply.Json(200, """{"healthy":true,"version":"test-current"}""")
+                else -> Reply.status(404)
+            }
+        }.use { fixture ->
+            val capabilities = requestCapabilities(fixture.server)
+            assertFalse(capabilities.isKnown)
+            assertFalse(capabilities.supports(ServerCapability.SubagentFork))
+            assertFalse(capabilities.supports(ServerCapability.BackgroundWait))
+            assertEquals(listOf("GET /api/info", "GET /global/health"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun serverDetailsCarryTheVersionCapabilityTable() = runTest {
+        WireFixture { request ->
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, """{"version":"2.1.0","pid":1}""")
+                "GET /api/mcp" -> Reply.Json(200, """{"location":{"directory":"/Users/kit"},"data":[]}""")
+                "GET /api/skill" -> Reply.Json(200, """{"location":{"directory":"/Users/kit"},"data":[]}""")
+                "GET /api/integration" -> Reply.Json(200, """{"location":{"directory":"/Users/kit"},"data":[]}""")
+                else -> Reply.status(404)
+            }
+        }.use { fixture ->
+            val details = requestServerCapabilities(fixture.server)
+            assertEquals("/Users/kit", details.location)
+            assertEquals(ServerLine.V2, details.capabilities.line)
+            assertTrue(details.capabilities.backgroundWait)
+            assertTrue(fixture.requests.any { it.route == "GET /api/info" })
+        }
     }
 }

@@ -47,6 +47,12 @@ sealed interface OpenCodeServerEvent {
     /** A durable event changed projected history in a way cheaper and safer to settle from REST. */
     data class MessageInvalidated(val sessionID: String) : OpenCodeServerEvent
 
+    /**
+     * The stream skipped durable sequence numbers of [aggregateID]: frames were lost, so the
+     * affected state settles from REST instead of from the gapped stream.
+     */
+    data class DurableGap(val aggregateID: String) : OpenCodeServerEvent
+
     /** An undo was staged ([messageID]), redone (null), or made final by a new prompt ([committed]). */
     data class RevertChanged(val sessionID: String, val messageID: String?, val committed: Boolean) : OpenCodeServerEvent
 
@@ -99,7 +105,7 @@ sealed interface OpenCodeServerEvent {
             is RevertChanged -> sessionID
             is ShellStarted -> shell.sessionID
             is GoalChanged -> sessionID
-            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated,
+            Connected, is DurableGap, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated,
             ModelsChanged, AgentsChanged, CommandsChanged, SkillsChanged, CapabilitiesChanged -> null
         }
 }

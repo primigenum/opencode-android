@@ -192,6 +192,8 @@ private class FakeServer(answers: List<(Seen) -> Pair<Int, ByteArray>>) {
 }
 
 private fun ok(json: String = "{}"): (FakeServer.Seen) -> Pair<Int, ByteArray> = { 200 to json.toByteArray() }
+private fun info(url: String): (FakeServer.Seen) -> Pair<Int, ByteArray> =
+    { 200 to """{"version":"2.0.0","pid":1,"urls":["$url"]}""".toByteArray() }
 private fun status(code: Int): (FakeServer.Seen) -> Pair<Int, ByteArray> = { code to ByteArray(0) }
 private val offline: (FakeServer.Seen) -> Pair<Int, ByteArray> = { throw ConnectException("Couldn’t connect") }
 
@@ -273,10 +275,26 @@ class ShareSenderTests {
 
     @Test
     fun anotherAddressTakesOverWhenTheFirstIsUnreachable() = runBlocking {
-        val fake = FakeServer(listOf(offline, ok(), ok()))
+        val fake = FakeServer(listOf(offline, info("http://192.168.1.20:4096"), ok()))
         sender(fake).send(ShareSendRequest(ShareSendRequest.Target.Session("ses_l", null), messageID = "msg_l", text = "Hi"))
         assertEquals(listOf("studio.tail1234.ts.net", "192.168.1.20", "192.168.1.20"), fake.requests.map { it.host })
         assertEquals(listOf("/api/session/ses_l/prompt", "/api/info", "/api/session/ses_l/prompt"), fake.requests.map { it.path })
+    }
+
+    @Test
+    fun aForeignAnswerDoesNotTakeOverAsTheServersAddress() = runBlocking {
+        val fake = FakeServer(listOf(offline, info("http://attacker.example:4096")) + List(50) { offline })
+        var clock = Duration.ZERO
+        val sender = sender(fake, sleep = { clock += it }, now = { clock })
+        try {
+            sender.send(ShareSendRequest(ShareSendRequest.Target.Session("ses_f", null), messageID = "msg_f", text = "Hi"))
+            fail("Expected unreachable")
+        } catch (failure: ShareSendFailure) {
+            assertEquals(ShareSendFailure.Unreachable, failure)
+        }
+        assertEquals("192.168.1.20", fake.requests[1].host)
+        assertEquals("/api/info", fake.requests[1].path)
+        assertTrue("The foreign-answered address is never used", fake.requests.drop(2).all { it.host == "studio.tail1234.ts.net" })
     }
 
     @Test

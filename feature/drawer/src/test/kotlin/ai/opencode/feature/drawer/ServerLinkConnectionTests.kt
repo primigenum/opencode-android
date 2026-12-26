@@ -35,6 +35,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -273,6 +274,164 @@ class ServerLinkConnectionTests {
             )
         }
         store.send(HomeConnectionFeature.Action.SceneBecameActive)
+        store.finish()
+    }
+
+    /** With another address to try, a brief foreground or a reroute probes beside the live stream instead of restarting it. */
+    @Test fun aLiveStreamIsProbedOnForegroundAndRerouteWithoutRestarting() = runTest {
+        for (action in listOf(HomeConnectionFeature.Action.SceneBecameActive, HomeConnectionFeature.Action.NetworkRerouted)) {
+            val subscriptions = AtomicInteger(0)
+            val probes = AtomicInteger(0)
+            val state = HomeConnectionFeature.State(server = saved, isStreaming = true)
+            val store = TestStore(state, HomeConnectionFeature(), this) {
+                this[Clock] = TestClock()
+                this[ServerLinkClient] = this[ServerLinkClient].copy(
+                    probe = { candidate ->
+                        probes.incrementAndGet()
+                        candidate
+                    },
+                )
+                this[OpenCodeClient] = this[OpenCodeClient].copy(
+                    events = {
+                        subscriptions.incrementAndGet()
+                        connectedThenOpen()
+                    },
+                )
+            }
+            store.exhaustive = false
+            store.send(HomeConnectionFeature.Action.Task)
+            store.receive(HomeConnectionFeature.Action.ServerConnected(saved))
+            assertEquals("$action initial stream", 1, subscriptions.get())
+            assertEquals("$action initial race", 1, probes.get())
+            store.send(action)
+            runCurrent()
+            assertEquals("$action keeps the live stream", 1, subscriptions.get())
+            assertEquals("$action probes beside it", 2, probes.get())
+            assertTrue("$action keeps the stream live", store.state.isEventStreamLive)
+            store.skipInFlightEffects()
+            store.finish()
+        }
+    }
+
+    /**
+     * A probe that finds a better address brings it up beside the live stream; the old stream stays
+     * live until the trial answers, then it is the one closed.
+     */
+    @Test fun aBetterAddressIsBroughtUpBesideTheLiveStreamAndSwappedWhenReady() = runTest {
+        val primary = saved.at(lan)
+        val alternate = saved.at(tailnet)
+        val subscriptions = Collections.synchronizedList(mutableListOf<String>())
+        val adoptions = Collections.synchronizedList(mutableListOf<String>())
+        val active = AtomicInteger(0)
+        val primaryEvents = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
+        val alternateEvents = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
+        var probed = primary
+        val state = HomeConnectionFeature.State(server = saved, isStreaming = true)
+        val store = TestStore(state, HomeConnectionFeature(), this) {
+            this[Clock] = TestClock()
+            this[ServerLinkClient] = this[ServerLinkClient].copy(
+                probe = { probed },
+                adopt = { target -> adoptions += target.url },
+            )
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = { target ->
+                    subscriptions += target.url
+                    val channel = if (target.url == lan) primaryEvents else alternateEvents
+                    flow {
+                        active.incrementAndGet()
+                        try {
+                            for (event in channel) emit(event)
+                        } finally {
+                            active.decrementAndGet()
+                        }
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+        primaryEvents.trySend(OpenCodeServerEvent.Connected)
+        store.send(HomeConnectionFeature.Action.Task)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(primary))
+        runCurrent()
+        assertEquals(1, active.get())
+        assertEquals(listOf(lan), adoptions.toList())
+
+        // A foreground probe answers with the other address: it comes up beside the live one.
+        probed = alternate
+        store.send(HomeConnectionFeature.Action.SceneBecameActive)
+        runCurrent()
+        assertEquals(listOf(lan, tailnet), subscriptions.toList())
+        assertEquals("The old stream stays up while the trial connects", 2, active.get())
+        assertEquals("Not swapped before the trial answers", listOf(lan), adoptions.toList())
+        assertEquals(lan, store.state.server.url)
+
+        // Once the trial answers, it takes over and the old stream closes.
+        alternateEvents.trySend(OpenCodeServerEvent.Connected)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(alternate))
+        runCurrent()
+        assertEquals("The old stream closed after the swap", 1, active.get())
+        assertEquals(listOf(lan, tailnet), adoptions.toList())
+        assertEquals(tailnet, store.state.server.url)
+        assertTrue(store.state.isEventStreamLive)
+        store.skipInFlightEffects()
+        runCurrent()
+        assertEquals(0, active.get())
+        store.finish()
+    }
+
+    /** A trial that fails never replaces the live stream, and the active address returns to it. */
+    @Test fun aTrialThatFailsLeavesTheLiveStreamAndItsAddressInPlace() = runTest {
+        val primary = saved.at(lan)
+        val alternate = saved.at(tailnet)
+        val adoptions = Collections.synchronizedList(mutableListOf<String>())
+        val active = AtomicInteger(0)
+        val primaryEvents = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
+        val alternateEvents = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
+        var probed = primary
+        val state = HomeConnectionFeature.State(server = saved, isStreaming = true)
+        val store = TestStore(state, HomeConnectionFeature(), this) {
+            this[Clock] = TestClock()
+            this[ServerLinkClient] = this[ServerLinkClient].copy(
+                probe = { probed },
+                adopt = { target -> adoptions += target.url },
+            )
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = { target ->
+                    val channel = if (target.url == lan) primaryEvents else alternateEvents
+                    flow {
+                        active.incrementAndGet()
+                        try {
+                            for (event in channel) emit(event)
+                        } finally {
+                            active.decrementAndGet()
+                        }
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+        primaryEvents.trySend(OpenCodeServerEvent.Connected)
+        store.send(HomeConnectionFeature.Action.Task)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(primary))
+        runCurrent()
+        probed = alternate
+        store.send(HomeConnectionFeature.Action.SceneBecameActive)
+        runCurrent()
+        assertEquals(2, active.get())
+        alternateEvents.close(IOException("Wrong network"))
+        runCurrent()
+        assertEquals("The live stream stays alone", 1, active.get())
+        assertEquals("The active address returns to the live stream", listOf(lan, lan), adoptions.toList())
+        assertEquals(lan, store.state.server.url)
+        assertTrue(store.state.isEventStreamLive)
+        // It keeps delivering events, and no connection loss was reported.
+        primaryEvents.trySend(OpenCodeServerEvent.ExecutionStarted("ses_still_live"))
+        store.receive(HomeConnectionFeature.Action.ServerEvent(OpenCodeServerEvent.ExecutionStarted("ses_still_live")))
+        assertEquals(lan, store.state.server.url)
+        assertEquals(HomeConnectionFeature.State.ConnectionStatus.connected, store.state.connectionStatus)
+        store.skipInFlightEffects()
+        runCurrent()
+        assertEquals(0, active.get())
         store.finish()
     }
 

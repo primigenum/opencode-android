@@ -10,6 +10,7 @@ import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.ServerCapabilities
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -100,6 +101,20 @@ internal class OpenCodeReadCache(private val clock: Clock? = null) {
 
     fun forgetAgentCatalogs(server: String) {
         agentCatalogs.forget(server)
+    }
+
+    private val capabilities = HashMap<String, CatalogValue<ServerCapabilities>>()
+
+    fun serverCapabilities(server: String): ServerCapabilities? = synchronized(lock) {
+        val entry = capabilities[server] ?: return null
+        if (now() - entry.storedAt >= CATALOG_LIFETIME) return null
+        entry.value
+    }
+
+    /** Only known versions are kept: an unreachable or unidentified server is probed again. */
+    fun storeServerCapabilities(capabilities: ServerCapabilities, server: String) {
+        if (!capabilities.isKnown) return
+        synchronized(lock) { this.capabilities[server] = CatalogValue(capabilities, now()) }
     }
 
     private val sessionParents = HashMap<String, HashMap<String, String?>>()

@@ -22,7 +22,7 @@ class LocalNetworkPermission(private val isGranted: () -> Boolean, val openSetti
 
     /** [server] has a local network address and access is off. */
     fun blocks(server: OpenCodeServer): Boolean =
-        !isGranted() && server.candidateURLs.any { ConnectionRoute.of(it) == ConnectionRoute.LocalNetwork }
+        !isGranted() && server.allowedURLs.any { ConnectionRoute.of(it) == ConnectionRoute.LocalNetwork }
 
     fun register(requester: suspend () -> Boolean): () -> Unit {
         synchronized(lock) { this.requester = requester }

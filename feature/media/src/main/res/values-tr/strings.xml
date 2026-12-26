@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s uygulaması</string>
     <string name="media_mcp_app_loading">Uygulama yükleniyor</string>
     <string name="media_mcp_app_failed">%1$s uygulaması gösterilemedi</string>
+    <string name="media_diff_unified">Birleştirilmiş</string>
+    <string name="media_diff_split">Bölünmüş</string>
+    <string name="media_diff_empty">Değişiklik yok</string>
+    <string name="media_diff_no_matches">Eşleşme yok</string>
+    <string name="media_diff_previous_match">Önceki eşleşme</string>
+    <string name="media_diff_next_match">Sonraki eşleşme</string>
 </resources>

@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s հավելված</string>
     <string name="media_mcp_app_loading">Հավելվածը բեռնվում է</string>
     <string name="media_mcp_app_failed">Չհաջողվեց ցուցադրել %1$s հավելվածը</string>
+    <string name="media_diff_unified">Միավորված</string>
+    <string name="media_diff_split">Բաժանված</string>
+    <string name="media_diff_empty">Փոփոխություններ չկան</string>
+    <string name="media_diff_no_matches">Համընկնումներ չկան</string>
+    <string name="media_diff_previous_match">Նախորդ համընկնում</string>
+    <string name="media_diff_next_match">Հաջորդ համընկնում</string>
 </resources>

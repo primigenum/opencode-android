@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s-forrit</string>
     <string name="media_mcp_app_loading">Heintar forrit</string>
     <string name="media_mcp_app_failed">Kundi ikki vísa %1$s-forritið</string>
+    <string name="media_diff_unified">Sameinað</string>
+    <string name="media_diff_split">Býtt</string>
+    <string name="media_diff_empty">Eingar broytingar</string>
+    <string name="media_diff_no_matches">Eingi treff</string>
+    <string name="media_diff_previous_match">Fyrra treff</string>
+    <string name="media_diff_next_match">Næsta treff</string>
 </resources>

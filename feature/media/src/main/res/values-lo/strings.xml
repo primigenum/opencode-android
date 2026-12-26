@@ -199,4 +199,10 @@
     <string name="media_mcp_app_title">ແອັບ %1$s</string>
     <string name="media_mcp_app_loading">ກຳລັງໂຫຼດແອັບ</string>
     <string name="media_mcp_app_failed">ສະແດງແອັບ %1$s ບໍ່ໄດ້</string>
+    <string name="media_diff_unified">ລວມ</string>
+    <string name="media_diff_split">ແບ່ງ</string>
+    <string name="media_diff_empty">ບໍ່ມີການປ່ຽນແປງ</string>
+    <string name="media_diff_no_matches">ບໍ່ພົບຄວາມກົງກັນ</string>
+    <string name="media_diff_previous_match">ຄວາມກົງກັນກ່ອນ</string>
+    <string name="media_diff_next_match">ຄວາມກົງກັນຕໍ່ໄປ</string>
 </resources>

@@ -201,4 +201,10 @@
     <string name="media_mcp_app_title">Aplicación de %1$s</string>
     <string name="media_mcp_app_loading">Cargando aplicación</string>
     <string name="media_mcp_app_failed">No se pudo mostrar la aplicación de %1$s</string>
+    <string name="media_diff_unified">Unificado</string>
+    <string name="media_diff_split">Dividido</string>
+    <string name="media_diff_empty">Sin cambios</string>
+    <string name="media_diff_no_matches">Sin coincidencias</string>
+    <string name="media_diff_previous_match">Coincidencia anterior</string>
+    <string name="media_diff_next_match">Coincidencia siguiente</string>
 </resources>

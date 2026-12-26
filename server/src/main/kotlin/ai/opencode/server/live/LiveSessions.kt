@@ -10,6 +10,7 @@ import ai.opencode.server.SelfViewReceipts
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
+import ai.opencode.server.model.ServerCapability
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
@@ -174,8 +175,13 @@ internal suspend fun requestMoveSession(server: OpenCodeServer, sessionID: Strin
 }
 
 internal suspend fun requestArchiveSession(server: OpenCodeServer, sessionID: String) {
+    val capabilities = requestCapabilities(server)
+    // Servers before 2.1.0 answer 204 and leave the session unarchived; skip the PATCH they can't keep.
+    if (capabilities.isKnown && !capabilities.supports(ServerCapability.SessionArchive)) {
+        throw OpenCodeClientError(localized(R.string.server_error_archiving_unsupported))
+    }
     requestSetArchived(server, sessionID, archived = true)
-    // Servers before 2.1.0 answer 204 and leave the session unarchived.
+    // Unknown versions take the legacy read-back path.
     val session = try {
         request<DataPayload<SessionPayload>>("/api/session/$sessionID", server = server).data
     } catch (error: OpenCodeClientError) {
@@ -184,8 +190,14 @@ internal suspend fun requestArchiveSession(server: OpenCodeServer, sessionID: St
     if (session.time.archived == null) throw OpenCodeClientError(localized(R.string.server_error_archiving_unsupported))
 }
 
-internal suspend fun requestUnarchiveSession(server: OpenCodeServer, sessionID: String) =
+internal suspend fun requestUnarchiveSession(server: OpenCodeServer, sessionID: String) {
+    val capabilities = requestCapabilities(server)
+    // Before 2.1.0 the PATCH answers 204 and leaves the session archived: skip it like archive does.
+    if (capabilities.isKnown && !capabilities.supports(ServerCapability.SessionArchive)) {
+        throw OpenCodeClientError(localized(R.string.server_error_archiving_unsupported))
+    }
     requestSetArchived(server, sessionID, archived = false)
+}
 
 private suspend fun requestSetArchived(server: OpenCodeServer, sessionID: String, archived: Boolean) {
     // Setting it again changes nothing, so a repeat is safe.

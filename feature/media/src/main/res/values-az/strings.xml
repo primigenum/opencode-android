@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s tətbiqi</string>
     <string name="media_mcp_app_loading">Tətbiq yüklənir</string>
     <string name="media_mcp_app_failed">%1$s tətbiqini göstərmək mümkün olmadı</string>
+    <string name="media_diff_unified">Birləşdirilmiş</string>
+    <string name="media_diff_split">Bölünmüş</string>
+    <string name="media_diff_empty">Dəyişiklik yoxdur</string>
+    <string name="media_diff_no_matches">Uyğunluq yoxdur</string>
+    <string name="media_diff_previous_match">Əvvəlki uyğunluq</string>
+    <string name="media_diff_next_match">Növbəti uyğunluq</string>
 </resources>

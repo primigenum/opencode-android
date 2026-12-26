@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">Приложение %1$s</string>
     <string name="media_mcp_app_loading">Зареждане на приложението</string>
     <string name="media_mcp_app_failed">Неуспешно показване на приложението %1$s</string>
+    <string name="media_diff_unified">Обединен</string>
+    <string name="media_diff_split">Разделен</string>
+    <string name="media_diff_empty">Няма промени</string>
+    <string name="media_diff_no_matches">Няма съвпадения</string>
+    <string name="media_diff_previous_match">Предишно съвпадение</string>
+    <string name="media_diff_next_match">Следващо съвпадение</string>
 </resources>

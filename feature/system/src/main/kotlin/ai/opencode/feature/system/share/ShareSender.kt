@@ -164,6 +164,10 @@ class ShareSender(
         data class Paths(val tmp: String)
     }
 
+    /** V2 `GET /api/info` fields the address probe needs to verify who answered. */
+    @Serializable
+    private data class ProbeInfo(val version: String, val pid: Int, val urls: List<String>? = null)
+
     @Serializable
     private data class Written(val data: Payload) {
         @Serializable
@@ -228,6 +232,7 @@ class ShareSender(
             val left = deadline - now()
             if (left <= 500.milliseconds) throw ShareSendFailure.Unreachable
             val url = server.endpoint(path, query) ?: throw ShareSendFailure.Rejected(0)
+            if (server.requiresHTTPS && !url.isHttps) throw ShareSendFailure.Unreachable
             val media = contentType.toMediaType()
             val requestBody = when (body) {
                 Body.None -> null
@@ -252,7 +257,7 @@ class ShareSender(
                 throw cancellation
             } catch (error: Exception) {
                 if (!isConnectionFailure(error)) throw ShareSendFailure.Unreachable
-                if (!triedAlternates && server.candidateURLs.size > 1) {
+                if (!triedAlternates && server.allowedURLs.size > 1) {
                     triedAlternates = true
                     val answering = answeringAddress()
                     if (answering != null) {
@@ -271,7 +276,7 @@ class ShareSender(
     /** The first of the server's other addresses to answer `/api/info`. */
     private suspend fun answeringAddress(): String? {
         val current = server
-        val candidates = current.candidateURLs.filter { it != current.url }
+        val candidates = current.allowedURLs.filter { it != current.url }
         if (candidates.isEmpty()) return null
         return coroutineScope {
             val answers = Channel<String?>(candidates.size)
@@ -282,7 +287,9 @@ class ShareSender(
                         val url = alternate.endpoint("/api/info") ?: return@runCatching null
                         val request = alternate.authorize(Request.Builder().url(url)).build()
                         val response = transport.send(request, PROBE_TIMEOUT)
-                        if (response.status in 200..299) candidate else null
+                        if (response.status !in 200..299) return@runCatching null
+                        val info = runCatching { WireJson.decodeFromString(ProbeInfo.serializer(), response.body.decodeToString()) }.getOrNull()
+                        if (info != null && alternate.identifies(info.urls)) candidate else null
                     }.getOrNull()
                     answers.send(answer)
                 }

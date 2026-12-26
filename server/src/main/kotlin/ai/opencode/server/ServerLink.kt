@@ -288,12 +288,12 @@ class ServerLinkStore(
 
     fun resolve(server: OpenCodeServer): OpenCodeServer {
         val address = synchronized(lock) { active[server.persistenceID] } ?: return server
-        if (address == server.url || address !in server.candidateURLs) return server
+        if (address == server.url || address !in server.allowedURLs) return server
         return server.at(address)
     }
 
     suspend fun route(server: OpenCodeServer): OpenCodeServer {
-        if (server.candidateURLs.size <= 1) return server
+        if (server.allowedURLs.size <= 1) return server
         val key = server.persistenceID
         val known: Boolean
         val racing: Boolean
@@ -351,6 +351,8 @@ class ServerLinkStore(
         }
 
     fun adopt(server: OpenCodeServer) {
+        // An address the server may no longer use (plain HTTP for an HTTPS-only server) is never adopted.
+        if (server.url !in server.allowedURLs) return
         synchronized(lock) {
             val previous = active[server.persistenceID]
             active[server.persistenceID] = server.url
@@ -468,7 +470,7 @@ class ServerLinkStore(
          * winner, a refused sign-in (401) beats an unreachable address, since retrying can't fix it.
          */
         suspend fun race(server: OpenCodeServer, health: suspend (OpenCodeServer) -> Unit, clock: Clock? = null): RaceOutcome {
-            val candidates = server.candidateURLs
+            val candidates = server.allowedURLs
             val first = server.firstAttemptURLs
             val raceClock = NetworkRetry.resolvedClock(clock)
             val started = raceClock.now()

@@ -382,4 +382,125 @@ class EventStreamReconnectTests {
         store.receive(serverConnected)
         assertEquals(2, subscriptions.get())
     }
+
+    @Test
+    fun aShortConnectionDoesNotRestartTheBackoff() = runTest {
+        val clock = TestClock()
+        val subscriptions = AtomicInteger(0)
+        val live = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
+        val state = HomeConnectionFeature.State(server = server, isStreaming = true)
+        val store = TestStore(state, HomeConnectionFeature(), this) {
+            this[Clock] = clock
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = {
+                    when (subscriptions.incrementAndGet()) {
+                        1, 2 -> flow { throw IOException("Offline") }
+                        else -> live.receiveAsFlow()
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(HomeConnectionFeature.Action.NetworkRerouted)
+        store.receive(HomeConnectionFeature.Action.ConnectionLost)
+        // Two failures climb the backoff to its 2 s ceiling.
+        clock.advance(1.seconds)
+        store.receive(HomeConnectionFeature.Action.ConnectionLost)
+        assertEquals(2, subscriptions.get())
+        clock.advance(2.seconds)
+        assertEquals(3, subscriptions.get())
+        live.trySend(OpenCodeServerEvent.Connected)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server))
+        // The stream drops well before the stability window: the 2 s ceiling stays in force.
+        clock.advance(10.seconds)
+        live.close(IOException("The network connection was lost"))
+        store.receive(HomeConnectionFeature.Action.ConnectionLost)
+        clock.advance(990.milliseconds)
+        assertEquals("A short connection must not reset the backoff", 3, subscriptions.get())
+        store.skipInFlightEffects()
+        store.finish()
+    }
+
+    @Test
+    fun aStableConnectionRestartsTheBackoff() = runTest {
+        val clock = TestClock()
+        val subscriptions = AtomicInteger(0)
+        val live = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
+        val state = HomeConnectionFeature.State(server = server, isStreaming = true)
+        val store = TestStore(state, HomeConnectionFeature(), this) {
+            this[Clock] = clock
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = {
+                    when (subscriptions.incrementAndGet()) {
+                        1 -> flow { throw IOException("Offline") }
+                        2 -> live.receiveAsFlow()
+                        else -> flow { kotlinx.coroutines.awaitCancellation() }
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(HomeConnectionFeature.Action.NetworkRerouted)
+        store.receive(HomeConnectionFeature.Action.ConnectionLost)
+        clock.advance(1.seconds)
+        assertEquals(2, subscriptions.get())
+        live.trySend(OpenCodeServerEvent.Connected)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server))
+        // The stream holds past the stability window, then drops.
+        clock.advance(HomeConnectionFeature.stableConnection)
+        live.close(IOException("The network connection was lost"))
+        store.receive(HomeConnectionFeature.Action.ConnectionLost)
+        // Past the fast window an unrestarted backoff would wait 2–4 s; a restarted one waits at
+        // most its first 1 s ceiling.
+        clock.advance(1.seconds)
+        assertEquals("A stable connection resets the backoff", 3, subscriptions.get())
+        store.skipInFlightEffects()
+        store.finish()
+    }
+
+    @Test
+    fun onlyOneStreamLoopIsActiveAcrossRepeatedStartsAndLiveReroutes() = runTest {
+        val clock = TestClock()
+        val subscriptions = AtomicInteger(0)
+        val active = AtomicInteger(0)
+        val state = HomeConnectionFeature.State(server = server, isStreaming = true)
+        val store = TestStore(state, HomeConnectionFeature(), this) {
+            this[Clock] = clock
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                events = {
+                    subscriptions.incrementAndGet()
+                    flow {
+                        active.incrementAndGet()
+                        try {
+                            emit(OpenCodeServerEvent.Connected)
+                            kotlinx.coroutines.awaitCancellation()
+                        } finally {
+                            active.decrementAndGet()
+                        }
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(HomeConnectionFeature.Action.NetworkRerouted)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server))
+        runCurrent()
+        assertEquals(1, active.get())
+        // A repeated task replaces the stream loop instead of adding a second one.
+        store.send(HomeConnectionFeature.Action.Task)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server))
+        runCurrent()
+        assertEquals("Repeated start leaves one loop", 1, active.get())
+        assertEquals(2, subscriptions.get())
+        // A live single-address reroute restarts it; still one at a time.
+        store.send(HomeConnectionFeature.Action.NetworkRerouted)
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server))
+        runCurrent()
+        assertEquals("Live reroute leaves one loop", 1, active.get())
+        assertEquals(3, subscriptions.get())
+        store.skipInFlightEffects()
+        runCurrent()
+        assertEquals(0, active.get())
+        store.finish()
+    }
 }

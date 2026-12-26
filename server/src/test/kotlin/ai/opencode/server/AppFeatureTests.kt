@@ -244,7 +244,7 @@ class AppFeatureTests {
                 "GET /auth/connect/synth_code_2" -> Reply.Json(200, """{"token":"1790000000.synthetic_token_signature"}""")
                 "GET /api/info" -> Reply.Json(
                     200,
-                    """{"version":"2.0.0","pid":1,"urls":["http://127.0.0.1:4096","http://192.168.1.10:4096","$tunnel/"],"paths":{"tmp":"/tmp"}}""",
+                    """{"version":"2.0.0","pid":1,"urls":["http://127.0.0.1:4096","https://192.168.1.10:4096","$tunnel/"],"paths":{"tmp":"/tmp"}}""",
                 )
                 else -> Reply.status(404)
             }
@@ -254,10 +254,73 @@ class AppFeatureTests {
             val link = OpenCodePairingLink.decode("""{"code":"synth_code_2","urls":["${fixture.server.url}"]}""")
             val server = OpenCodeClient.liveValue.redeemPairing(link!!)
             assertEquals(fixture.server.url, server.url)
+            assertTrue("An HTTPS pairing stays HTTPS-only", server.httpsOnly)
             assertEquals(listOf(fixture.server.url), server.preferredURLs)
-            assertEquals("Reported addresses stay as fallbacks, without loopback", listOf("http://192.168.1.10:4096", tunnel), server.alternateURLs)
+            assertEquals("Reported addresses stay as fallbacks, without loopback", listOf("https://192.168.1.10:4096", tunnel), server.alternateURLs)
             // The fixture's name is an internet address, so the LAN one isn't held back; the tunnel is.
-            assertEquals(listOf(fixture.server.url, "http://192.168.1.10:4096"), server.firstAttemptURLs)
+            assertEquals(listOf(fixture.server.url, "https://192.168.1.10:4096"), server.firstAttemptURLs)
+        } finally {
+            fixture.close()
+        }
+    }
+
+    @Test
+    fun anHTTPSPairingNeverUsesOrRedeemsAPlainHTTPAddress() = runTest {
+        val tunnel = "https://k7f3m2qz9x.opentunnel.dev"
+        val httpFixture = WireFixture(scheme = "http") { Reply.Json(200, """{"token":"1790000000.synthetic_token_signature"}""") }
+        val httpsFixture = WireFixture { request ->
+            when (request.route) {
+                "GET /auth/connect/synth_downgrade" -> Reply.Json(200, """{"token":"1790000000.synthetic_token_signature"}""")
+                "GET /api/info" -> Reply.Json(
+                    200,
+                    """{"version":"2.0.0","pid":1,"urls":["http://192.168.1.10:4096","$tunnel/"],"paths":{"tmp":"/tmp"}}""",
+                )
+                else -> Reply.status(404)
+            }
+        }
+        try {
+            val link = OpenCodePairingLink.decode(
+                """{"code":"synth_downgrade","urls":["${httpFixture.server.url}","${httpsFixture.server.url}"]}""",
+            )!!
+            val server = OpenCodeClient.liveValue.redeemPairing(link)
+            assertEquals(httpsFixture.server.url, server.url)
+            assertTrue("A code listing an HTTPS address is redeemed over HTTPS only", server.httpsOnly)
+            assertTrue("The plain-HTTP origin is never redeemed", httpFixture.requests.isEmpty())
+            assertEquals(listOf(tunnel), server.alternateURLs)
+            assertEquals("Plain-HTTP addresses the server reports are dropped", listOf(httpsFixture.server.url, tunnel), server.preferredURLs + server.alternateURLs)
+        } finally {
+            httpFixture.close()
+            httpsFixture.close()
+        }
+    }
+
+    @Test
+    fun anHTTPSOnlyServerNeverProbesACleartextAddress() = runTest {
+        val fixture = WireFixture(scheme = "http") { Reply.Json(200, """{"version":"2.0.0","pid":1,"urls":[],"paths":{"tmp":"/tmp"}}""") }
+        try {
+            val downgraded = OpenCodeServer(
+                url = "https://box.ts.net:4096", username = "opencode", password = "1790000000.token",
+                alternateURLs = listOf(fixture.server.url),
+            ).at(fixture.server.url)
+            val error = expectClientError { OpenCodeClient.liveValue.health(downgraded) }
+            assertEquals("This server requires HTTPS.", error.message)
+            assertTrue("No credentials sent over cleartext", fixture.requests.isEmpty())
+        } finally {
+            fixture.close()
+        }
+    }
+
+    @Test
+    fun aPasswordDoesNotAcceptAForeignServerThatListsOtherAddresses() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"version":"2.0.0","pid":1,"urls":["https://attacker.example:4096"],"paths":{"tmp":"/tmp"}}""") }
+        try {
+            val server = OpenCodeServer(
+                url = fixture.server.url, username = "user", password = "secret",
+                alternateURLs = listOf("https://tailnet.example:4096"),
+            )
+            val error = expectClientError { OpenCodeClient.liveValue.health(server) }
+            assertEquals("A different OpenCode server answered at this address.", error.message)
+            assertEquals(1, fixture.requests.size)
         } finally {
             fixture.close()
         }

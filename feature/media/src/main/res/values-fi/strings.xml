@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s-sovellus</string>
     <string name="media_mcp_app_loading">Ladataan sovellusta</string>
     <string name="media_mcp_app_failed">%1$s-sovellusta ei voitu näyttää</string>
+    <string name="media_diff_unified">Yhdistetty</string>
+    <string name="media_diff_split">Jaettu</string>
+    <string name="media_diff_empty">Ei muutoksia</string>
+    <string name="media_diff_no_matches">Ei osumia</string>
+    <string name="media_diff_previous_match">Edellinen osuma</string>
+    <string name="media_diff_next_match">Seuraava osuma</string>
 </resources>

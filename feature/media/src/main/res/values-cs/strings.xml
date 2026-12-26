@@ -202,4 +202,10 @@
     <string name="media_mcp_app_title">Aplikace %1$s</string>
     <string name="media_mcp_app_loading">Načítání aplikace</string>
     <string name="media_mcp_app_failed">Nepodařilo se zobrazit aplikaci %1$s</string>
+    <string name="media_diff_unified">Sloučené</string>
+    <string name="media_diff_split">Rozdělené</string>
+    <string name="media_diff_empty">Žádné změny</string>
+    <string name="media_diff_no_matches">Žádné shody</string>
+    <string name="media_diff_previous_match">Předchozí shoda</string>
+    <string name="media_diff_next_match">Další shoda</string>
 </resources>
