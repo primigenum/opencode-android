@@ -20,7 +20,6 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.increment
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receive
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveBounded
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveDetail
-import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.snapshot
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.beginAnswering
@@ -51,6 +50,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -275,9 +275,10 @@ class HomeFeatureTestsNavigation {
         // The send runs in the store's effects; pump what they send until the prompt goes out.
         withTimeout(5.seconds) {
             while (sent.value.isEmpty()) {
-                // This TestStore reduces what effects send when asked.
+                // This TestStore reduces what effects send when asked; delay advances virtual time
+                // so the timeout can fire.
                 store.skipReceivedActions()
-                settle(1)
+                delay(1)
             }
         }
         store.skipReceivedActions()
