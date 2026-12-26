@@ -21,8 +21,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Port of iOS `TranscriptListViewController+TextSelection`: the list's side of the reply
- * selection, with autoscroll near the visible edges.
+ * The list's side of the reply selection, with autoscroll near the visible edges.
  */
 internal class TranscriptListSelection(
     private val scroller: TranscriptListScroller,
@@ -85,9 +84,8 @@ internal class TranscriptListSelection(
     }
 
     /**
-     * iOS `beginSelectionScroll`: from a drag's first move until it ends, the list is the
-     * reader's (it doesn't follow) and scrolls every frame the finger is near an edge, even
-     * held still, faster the closer it is.
+     * From a drag's first move until it ends, the list is the reader's (it doesn't follow) and
+     * scrolls every frame the finger is near an edge, even held still, faster the closer it is.
      */
     override fun dragMoved() {
         if (autoscroll?.isActive == true) return
@@ -123,8 +121,8 @@ internal class TranscriptListSelection(
     }
 
     /**
-     * iOS `selectionScrollBounds`: how far the list may scroll from here (px, positive down)
-     * and stay within the reply, [ROOM] past either end.
+     * How far the list may scroll from here (px, positive down) and stay within the reply,
+     * [ROOM] past either end.
      */
     private fun scrollBounds(): ClosedFloatingPointRange<Float> {
         val itemIDs = selection.document?.itemIDs
@@ -148,10 +146,10 @@ internal class TranscriptListSelection(
     }
 
     companion object {
-        /** iOS: an autoscroll keeps this much (dp) of the list past the reply's ends. */
+        /** An autoscroll keeps this much (dp) of the list past the reply's ends. */
         const val ROOM = 24f
 
-        /** iOS clamps a frame's time to 1/30 s, so a hitch doesn't jump the list. */
+        /** A frame's time is clamped to 1/30 s, so a hitch doesn't jump the list. */
         const val MAX_FRAME = 1f / 30f
     }
 }

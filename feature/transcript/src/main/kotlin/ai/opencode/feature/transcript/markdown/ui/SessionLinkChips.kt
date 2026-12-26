@@ -26,8 +26,8 @@ object SessionLinkTunables {
     /** The Tuning Panel sections it registers (the key segment after the group), in order. */
     val sectionTitles = listOf("Session Link")
 
-    /** The chip's corner radius at body size (17 pt); it scales with the text. */
-    val radius = Tunable("transcript.sessionLink.radius", "Chip corner radius (pt at body size)", default = 4.5f, range = 0.0..10.0, step = 0.25)
+    /** The chip's corner radius at body size (17 dp); it scales with the text. */
+    val radius = Tunable("transcript.sessionLink.radius", "Chip corner radius (dp at body size)", default = 4.5f, range = 0.0..10.0, step = 0.25)
     /** The chip's height and how far its centre sits above the baseline, in ems. */
     val height = Tunable("transcript.sessionLink.height", "Chip height (em)", default = 1.16f, range = 0.9..1.3, step = 0.01)
     val rise = Tunable("transcript.sessionLink.rise", "Chip centre above baseline (em)", default = 0.31f, range = 0.2..0.45, step = 0.005)
@@ -38,9 +38,9 @@ object SessionLinkTunables {
         TuningPresets(
             "transcript.sessionLink", "Session Links",
             listOf(
-                TuningPreset("3 pt", radius.preset(3f)),
-                TuningPreset("4.5 pt", radius.preset(4.5f)),
-                TuningPreset("6 pt", radius.preset(6f)),
+                TuningPreset("3 dp", radius.preset(3f)),
+                TuningPreset("4.5 dp", radius.preset(4.5f)),
+                TuningPreset("6 dp", radius.preset(6f)),
             ),
         )
     }

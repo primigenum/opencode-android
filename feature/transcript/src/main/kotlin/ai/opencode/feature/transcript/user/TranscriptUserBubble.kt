@@ -99,11 +99,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.max
 
-/** The bubble's text: body with iOS's 2 pt of line spacing. */
+/** The bubble's text: body with 2 dp of line spacing. */
 internal val UserBubbleTextStyle = OpenCodeTextStyles.body.copy(lineHeight = (22 + UserBubbleFold.lineSpacing).sp)
 
 /**
- * A user message's text bubble (iOS `TranscriptUserBubble`). Holding it lifts it and opens its
+ * A user message's text bubble. Holding it lifts it and opens its
  * menu: Copy and Select (plus Send Now, Move to Queue and Delete while it waits as a steering
  * message) and Revert to Here when allowed, rather than word-by-word selection; Select enters
  * native range selection over the whole text. A failed send's bubble opens Retry, Edit and Delete
@@ -130,7 +130,7 @@ internal fun TranscriptUserBubble(
     val folds = remember { BooleanArray(1) }
     val reduceMotion = rememberReduceMotion()
     val context = LocalTranscriptRowContext.current
-    // A new item, or closing its fold, ends selection (iOS `onChange(of: itemID / isExpanded)`).
+    // A new item, or closing its fold, ends selection.
     LaunchedEffect(itemID) { isSelecting = false }
     LaunchedEffect(fold.isExpanded) { if (!fold.isExpanded) isSelecting = false }
 
@@ -139,7 +139,7 @@ internal fun TranscriptUserBubble(
         isSelecting = true
     }
 
-    // The bubble lifts while its menu is open, as iOS's context menu lifts its preview.
+    // The bubble lifts while its menu is open, as a context menu lifts its preview.
     val lift by animateFloatAsState(if (menu) 1.03f else 1f, if (reduceMotion) Motion.reducedFadeSpec() else Motion.microPop.spec(), label = "lift")
     TrailingFractionLayout(TranscriptMetrics.maximumUserBubbleFraction, modifier) {
         Box {
@@ -256,8 +256,7 @@ private fun UserBubbleFace(
  * A long user message folds: past [overLines] lines its bubble shows [showLines], fading out over
  * its last two into Show More, which opens it in place on the list's disclosure motion (Show Less
  * closes it). Whatever sent it, typed, dictated, or another client's paste. TalkBack reads what
- * the fold lays out: at most [closedCharacters] closed and [openCharacters] open (iOS
- * `UserBubbleFold`).
+ * the fold lays out: at most [closedCharacters] closed and [openCharacters] open.
  */
 object UserBubbleFold {
     const val overLines = 12
@@ -319,7 +318,7 @@ object UserBubbleFold {
 
 /**
  * Lays the text out whole when it fits the limit, otherwise folded with its control: one
- * measurement, so the row's first layout is already its height (iOS `UserBubbleFoldView`).
+ * measurement, so the row's first layout is already its height.
  * Closed, it lays out only [UserBubbleFold.closedLines], ending in an ellipsis below the cut, so its
  * last shown lines fade out mid-sentence; open or opening, it lays out [UserBubbleFold.openCharacters].
  */
@@ -429,7 +428,7 @@ private fun UserBubbleFoldView(
 
 /**
  * A sent message's text with its `@session:<id>` mentions drawn as session chips showing their
- * titles (iOS `SessionMentionText` in the bubble), at the bubble's line spacing; plain text when
+ * titles, at the bubble's line spacing; plain text when
  * it mentions none.
  */
 @Composable
@@ -460,15 +459,15 @@ private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
     ReportsSessionLinks(presented.sessionIDs)
 }
 
-/** iOS's selection settles for this long after Select: a collapse within it is the system's, and is undone. */
+/** The selection settles for this long after Select: a collapse within it is the system's, and is undone. */
 private const val SELECTION_SETTLE_SECONDS = 0.45
 
-/** iOS presents the edit menu over the whole selection this long after Select (`presentMenu: true`). */
+/** The edit menu opens over the whole selection this long after Select. */
 private const val SELECTION_MENU_DELAY_MILLIS = 480L
 
 /**
- * Native range selection over a user bubble after choosing Select from its menu (iOS
- * `UserBubbleSelectableText`): the whole message selected in a read-only field (so the keyboard
+ * Native range selection over a user bubble after choosing Select from its menu: the whole
+ * message selected in a read-only field (so the keyboard
  * stays down), with the system's floating text toolbar over it (Copy, Select All), until the
  * selection collapses, the field loses focus, Back is pressed, or the bubble scrolls off screen.
  * The reader can adjust the range with the platform handles; a Copy plays `tap` (through
@@ -546,7 +545,7 @@ private fun UserBubbleSelectableText(text: String, isPending: Boolean, onCopy: (
                 }
                 .onGloballyPositioned {
                     coordinates = it
-                    // Scrolled off screen: selection ends (iOS observes the list's offset).
+                    // Scrolled off screen: selection ends.
                     val visible = it.boundsInWindow()
                     if (hadFocus && (visible.width <= 0f || visible.height <= 0f)) end()
                 },
@@ -572,7 +571,7 @@ private class UserBubbleSelectionToolbar(private val platform: TextToolbar, priv
         onSelectAllRequested: (() -> Unit)?,
     ) {
         holdsMenu = false
-        // iOS's selection view plays `tap` on Copy.
+        // The selection view plays `tap` on Copy.
         val copy = onCopyRequested?.let { request -> { request(); onCopied() } }
         platform.showMenu(rect, copy, onPasteRequested, onCutRequested, onSelectAllRequested)
     }
@@ -593,7 +592,7 @@ private class UserBubbleSelectionToolbar(private val platform: TextToolbar, priv
     }
 }
 
-/** Back ends the selection (iOS: tapping elsewhere), ahead of the screen's own Back while it's up. */
+/** Back ends the selection (like tapping elsewhere), ahead of the screen's own Back while it's up. */
 @Composable
 private fun SelectionBackHandler(onBack: () -> Unit) {
     val activity = LocalContext.current.findActivity() ?: return
@@ -608,8 +607,7 @@ private fun SelectionBackHandler(onBack: () -> Unit) {
 
 /**
  * A Voice message's bubble, and every user bubble's fill: an agent's reveal lights it on arrival
- * (iOS `VoiceMessageStyle`). The badge on its corner ([VoiceMessageIndicator]) is what sets it
- * apart.
+ * on arrival. The badge on its corner ([VoiceMessageIndicator]) is what sets it apart.
  */
 enum class VoiceMessageStyle {
     /** The user's own bubble: same fill, no outline. */
@@ -622,7 +620,7 @@ enum class VoiceMessageStyle {
     }
 }
 
-/** iOS `VoiceMessageBackground`: the bubble's fill (or outline) and the reveal's light, one layer. */
+/** The bubble's fill (or outline) and the reveal's light, one layer. */
 @Composable
 internal fun Modifier.voiceMessageBackground(
     style: VoiceMessageStyle,
@@ -654,7 +652,7 @@ internal fun Modifier.voiceMessageBackground(
                 drawIntoCanvas { canvas ->
                     canvas.saveLayer(Rect(0f, 0f, size.width, size.height), Paint().apply { alpha = body })
                     drawOutline(outline, colors.userBubble.copy(alpha = colors.userBubble.alpha * fillAlpha))
-                    // Clipped to the bubble's shape, as iOS clips the light (`clipShape`).
+                    // Clipped to the bubble's shape, as the light is clipped.
                     clipPath(Path().apply { addOutline(outline) }) { with(glow.value) { draw(reveal.light, corners, colors.isDark) } }
                     canvas.restore()
                 }

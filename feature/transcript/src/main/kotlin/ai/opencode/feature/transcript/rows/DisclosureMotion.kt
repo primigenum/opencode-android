@@ -10,10 +10,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
- * A row opening or closing (iOS `DisclosureMotion`): opening on `Motion.layout`, closing on its
- * quicker exit (`Motion.collapse`), both critically damped so nothing passes its place and
- * settles back. The disclosure's one curve, shared with bands that draw themselves with the
- * row's edge (`BandMotion`).
+ * A row opening or closing: opening on `Motion.layout`, closing on its quicker exit
+ * (`Motion.collapse`), both critically damped so nothing passes its place and settles back. The
+ * disclosure's one curve, shared with bands that draw themselves with the row's edge
+ * (`BandMotion`).
  */
 object DisclosureMotion {
     fun phase(opening: Boolean): MotionPhase = if (opening) MotionPhase.Enter else MotionPhase.Exit
@@ -24,7 +24,7 @@ object DisclosureMotion {
     /** `spring(duration:bounce: 0)` for [opening]. */
     fun spring(opening: Boolean): MotionSpring = MotionSpring(duration(opening))
 
-    /** The rows moving inside the row, on the same curve (iOS `animation(opening:)`). */
+    /** The rows moving inside the row, on the same curve. */
     fun <T> animation(opening: Boolean): FiniteAnimationSpec<T> = Motion.layout.animation(phase(opening))
 }
 

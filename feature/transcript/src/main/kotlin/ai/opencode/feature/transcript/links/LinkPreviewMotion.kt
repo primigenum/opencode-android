@@ -39,10 +39,9 @@ import kotlin.math.min
 internal fun referenceNow(): Double = AnimationTimeScale.shared.now()
 
 /**
- * Lives with the transcript, not a row's composition (iOS `LinkPreviewRowPresentation`): the
- * list's `LinkPreviewStore` keeps one per row (`presentation(row) { LinkPreviewRowPresentation() }`).
- * Recomposing or disposing a row must neither replay an arrival nor lose the pixels from before
- * metadata landed.
+ * Lives with the transcript, not a row's composition: the list's `LinkPreviewStore` keeps one per
+ * row (`presentation(row) { LinkPreviewRowPresentation() }`). Recomposing or disposing a row must
+ * neither replay an arrival nor lose the pixels from before metadata landed.
  */
 class LinkPreviewRowPresentation {
     data class Layer(val preview: LinkPreview, val opacity: Double)
@@ -85,7 +84,7 @@ class LinkPreviewRowPresentation {
     }
 }
 
-/** One clock for the pixels only (iOS `ArrivingLinkPreview`): layout takes its final size at once. */
+/** One clock for the pixels only: layout takes its final size at once. */
 @Composable
 internal fun ArrivingLinkPreview(preview: LinkPreview, presentation: LinkPreviewRowPresentation) {
     // A preview materialises on `Motion.swap`, out of a subtle blur.
@@ -98,10 +97,10 @@ internal fun ArrivingLinkPreview(preview: LinkPreview, presentation: LinkPreview
 }
 
 /**
- * iOS `TranscriptListViewController+Snapshots`: the reply end the Copy handoff brings as a run
- * finishes is already drawn, but its links are genuinely new. Marks its presentation `arrives`,
- * so they fade in and grow like an image that loaded. Fed every list update from composition,
- * after the controller applied it; a plain object kept by the list.
+ * The reply end the Copy handoff brings as a run finishes is already drawn, but its links are
+ * genuinely new. Marks its presentation `arrives`, so they fade in and grow like an image that
+ * loaded. Fed every list update from composition, after the update applied it; a plain object
+ * kept by the list.
  */
 class LinkPreviewArrivals(private val store: LinkPreviewStore) {
     private var lastSnapshot: TranscriptListSnapshot? = null
@@ -140,8 +139,8 @@ private fun LinkPreviewMaterialisation(change: LinkPreviewRowPresentation.Change
 }
 
 /**
- * Only replaced text fades (iOS `LinkPreviewTextTransition`). A favicon-only update must leave
- * its title and host fully opaque and sharp, including when updates interrupt each other.
+ * Only replaced text fades. A favicon-only update must leave its title and host fully opaque and
+ * sharp, including when updates interrupt each other.
  */
 @Composable
 internal fun LinkPreviewTextTransition(

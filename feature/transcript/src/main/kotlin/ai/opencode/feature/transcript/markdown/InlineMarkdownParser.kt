@@ -39,8 +39,6 @@ object InlineMarkdownParser {
         else -> false
     }
 
-    // MARK: Tree
-
     private const val ROOT = 0
     private const val TEXT = 1
     private const val CODE = 2
@@ -159,8 +157,6 @@ object InlineMarkdownParser {
             return InlineText.coalesced(runs)
         }
 
-        // MARK: Nodes
-
         fun flush() {
             if (buffer.isEmpty()) return
             val last = root.last
@@ -186,8 +182,6 @@ object InlineMarkdownParser {
             buffer.append(text)
         }
 
-        // MARK: Escapes and references
-
         fun backslash() {
             if (pos + 1 < n && isAsciiPunctuation(s[pos + 1])) {
                 buffer.append(s[pos + 1])
@@ -212,8 +206,6 @@ object InlineMarkdownParser {
                 pos++
             }
         }
-
-        // MARK: Code spans
 
         fun backticks() {
             var end = pos
@@ -249,8 +241,6 @@ object InlineMarkdownParser {
             }
             return null
         }
-
-        // MARK: Emphasis
 
         fun delimiterRun() {
             val c = s[pos]
@@ -373,8 +363,6 @@ object InlineMarkdownParser {
             }
             while (delimiters != null && delimiters !== stackBottom) removeDelimiter(delimiters!!)
         }
-
-        // MARK: Links
 
         fun closeBracket() {
             val opener = brackets
@@ -507,8 +495,6 @@ object InlineMarkdownParser {
             return true
         }
 
-        // MARK: Extended autolinks (cmark-gfm extensions/autolink.c)
-
         /** `url_match` at the `:` of `scheme://`: the scheme's letters are the buffer's tail. */
         fun urlAutolink(): Boolean {
             if (brackets != null || n - pos < 4 || s[pos + 1] != '/' || s[pos + 2] != '/') return false
@@ -623,8 +609,6 @@ object InlineMarkdownParser {
             return !isUnicodeWhitespace(cp) && !isUnicodePunctuation(cp)
         }
 
-        // MARK: Flattening
-
         data class Style(
             val emphasized: Boolean = false,
             val strong: Boolean = false,
@@ -648,8 +632,6 @@ object InlineMarkdownParser {
             }
         }
     }
-
-    // MARK: Character classes
 
     private val safeSchemes = setOf("http", "https", "ftp")
 

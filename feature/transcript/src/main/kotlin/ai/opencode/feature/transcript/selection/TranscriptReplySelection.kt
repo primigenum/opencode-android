@@ -145,8 +145,6 @@ class TranscriptReplySelection {
     private var pending: Pending? = null
     private var restoreAttempted = false
 
-    // MARK: Anchors
-
     internal fun register(node: TranscriptSelectionAnchorNode) {
         anchors[node.key] = node
     }
@@ -176,8 +174,6 @@ class TranscriptReplySelection {
         val drawnUpper = leaf.drawnOffset(upper)
         return TextRange(drawnLower, drawnUpper - drawnLower)
     }
-
-    // MARK: Selection
 
     /** The selected range of [document], or null. */
     fun range(): TextRange? {
@@ -308,8 +304,6 @@ class TranscriptReplySelection {
         revision += 1
     }
 
-    // MARK: Hit testing
-
     /** The reply text nearest [point] within reach. */
     fun hit(point: Offset): Hit? {
         val container = container ?: return null
@@ -408,8 +402,6 @@ class TranscriptReplySelection {
         return best
     }
 
-    // MARK: Drags
-
     /** A hold on a word: selects it and sweeps as the finger moves. */
     fun beginSweep(hit: Hit, point: Offset): Boolean {
         adopt(hit.document)
@@ -502,8 +494,6 @@ class TranscriptReplySelection {
         val caret = caret(movesEnd) ?: return Offset.Unspecified
         return Offset(caret.left, caret.center.y)
     }
-
-    // MARK: Geometry
 
     /**
      * One end's caret in the list's space (a zero-width rect over its line), when the reader can
@@ -620,8 +610,6 @@ class TranscriptReplySelection {
 /** The list's reply selection, for the leaves inside its rows to anchor to. */
 val LocalTranscriptReplySelection = staticCompositionLocalOf<TranscriptReplySelection?> { null }
 
-// MARK: Handles
-
 /**
  * Draws the selection's two handles over the list, in Material's teardrop shape and handle
  * colour, under the session header and composer like the text. Redrawn as anchors move, never
@@ -681,8 +669,6 @@ internal class TranscriptReplySelectionOverlayNode(private var selection: Transc
         }
     }
 }
-
-// MARK: Gestures
 
 /**
  * A hold (0.4 s) on reply text selects its word and sweeps as the finger moves; a double tap
@@ -768,8 +754,6 @@ private suspend fun AwaitPointerEventScope.awaitLiftOrMove(id: PointerId, start:
         if ((change.position - start).getDistance() > viewConfiguration.touchSlop) return false
     }
 }
-
-// MARK: Menu
 
 /**
  * The selection's menu: Copy, Quote and Select All in the platform's floating text toolbar, above

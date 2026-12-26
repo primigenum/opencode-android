@@ -105,9 +105,8 @@ object AgentMessageReveal {
 }
 
 /**
- * Port of `ShaderLibrary.agentMessageRevealGlow` (`AgentActivityShaders.metal`): an analytical
- * rounded-rect SDF inner glow, the uniform fill lift and inward exponential edge glow
- * (`exp(-depth / 7)`) in one pass. `radii`: (topLeading, bottomLeading, topTrailing,
+ * An analytical rounded-rect SDF inner glow, the uniform fill lift and inward exponential edge
+ * glow (`exp(-depth / 7)`) in one pass. `radii`: (topLeading, bottomLeading, topTrailing,
  * bottomTrailing) in pixels.
  */
 private const val AGENT_REVEAL_GLOW_AGSL = """
@@ -123,9 +122,9 @@ half4 main(float2 position) {
   if ((fillLift <= 1e-4 && innerGlow <= 1e-4) || size.x <= 0.0 || size.y <= 0.0) {
     return half4(0.0);
   }
-  // The Metal shader works in points; do the same so the 7 pt falloff matches.
-  float2 sizePt = size / density;
-  float2 halfSize = sizePt * 0.5;
+  // Work in dp (divide by density) so the 7 dp falloff matches.
+  float2 sizeDp = size / density;
+  float2 halfSize = sizeDp * 0.5;
   float2 p = position / density - halfSize;
   float r = p.x > 0.0 ? (p.y > 0.0 ? radii.w : radii.z) : (p.y > 0.0 ? radii.y : radii.x);
   r = min(r, min(halfSize.x, halfSize.y));

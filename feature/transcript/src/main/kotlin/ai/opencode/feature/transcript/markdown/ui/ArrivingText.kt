@@ -345,7 +345,7 @@ private object SessionChipMetrics {
     val height: Float get() = SessionLinkTunables.height.value
     val rise: Float get() = SessionLinkTunables.rise.value
     val fill: Float get() = SessionLinkTunables.fill.value.toFloat()
-    /** The chip's corner radius at body size (17 pt); it scales with the text. */
+    /** The chip's corner radius at body size (17 dp); it scales with the text. */
     val radius: Float get() = SessionLinkTunables.radius.value
 }
 

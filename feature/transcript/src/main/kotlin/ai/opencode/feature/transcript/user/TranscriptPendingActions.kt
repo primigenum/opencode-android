@@ -49,8 +49,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.hypot
 
 /**
- * A waiting steering message's actions: its long-press menu and the same names for TalkBack
- * (iOS `TranscriptPendingActions`).
+ * A waiting steering message's actions: its long-press menu and the same names for TalkBack.
  */
 @Stable
 class TranscriptPendingActions(
@@ -87,7 +86,7 @@ class TranscriptPendingActions(
 
 /**
  * Why a send failed, and where its session can move when its folder is gone
- * (`SessionFeature.State.missingFolderMoveTarget`) (iOS `TranscriptSendFailure`).
+ * (`SessionFeature.State.missingFolderMoveTarget`).
  */
 data class TranscriptSendFailure(
     val reason: String,
@@ -99,7 +98,7 @@ data class TranscriptSendFailure(
 
 /**
  * A message whose send failed (`SessionFeature.FailedSend`): what its bubble and the line below
- * it offer (iOS `TranscriptFailedSend`).
+ * it offer.
  */
 @Stable
 class TranscriptFailedSend(
@@ -184,10 +183,7 @@ internal fun UserMenuItem(
     )
 }
 
-/**
- * The glyph a touch smaller and heavier than its word, for the quiet labels above a message
- * (iOS `SmallGlyphLabelStyle`).
- */
+/** The glyph a touch smaller and heavier than its word, for the quiet labels above a message. */
 @Composable
 internal fun SmallGlyphLabel(
     title: String,
@@ -203,10 +199,10 @@ internal fun SmallGlyphLabel(
     }
 }
 
-/** iOS `.imageScale(.small)` beside [style]: about the text's cap height plus a little. */
+/** A glyph about the text's cap height plus a little (0.95× the font size). */
 internal fun smallGlyph(style: TextStyle): Dp = (style.fontSize.value * 0.95f).dp
 
-/** “↗ Steering” or “Queued” above a pending message (iOS `TranscriptPendingLabel`). */
+/** “↗ Steering” or “Queued” above a pending message. */
 @Composable
 internal fun TranscriptPendingLabel(delivery: OpenCodeDelivery, modifier: Modifier = Modifier) {
     SmallGlyphLabel(

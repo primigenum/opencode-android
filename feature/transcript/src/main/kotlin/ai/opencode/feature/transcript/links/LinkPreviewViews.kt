@@ -109,7 +109,7 @@ import kotlin.math.roundToInt
 
 /**
  * Every link under a finished reply, in reading order, as one compact line each (one line for a
- * lone link) (iOS `LinkPreviewReplyEnd`). Past [LinkPreviewEntries.shown] the rest wait behind
+ * lone link). Past [LinkPreviewEntries.shown] the rest wait behind
  * “N more ⌄” at the right end of the Copy row. No nested scroller:
  * the transcript is the only scrolling surface.
  *
@@ -165,8 +165,8 @@ fun LinkPreviewReplyEnd(
 }
 
 /**
- * The links as compact lines between hairlines inset to the text column (iOS
- * `LinkPreviewEntries`): the first [shown], then the rest when the Copy row's chevron opens them,
+ * The links as compact lines between hairlines inset to the text column: the first [shown], then
+ * the rest when the Copy row's chevron opens them,
  * on the transcript's disclosure motion.
  */
 object LinkPreviewEntries {
@@ -212,8 +212,8 @@ fun LinkPreviewEntries(previews: List<LinkPreview>, isOpen: Boolean, presentatio
 }
 
 /**
- * “4 more ⌄” at the right end of the Copy row; open, the chevron alone, turned up (iOS
- * `LinkPreviewMoreButton`). Its label and value say what it does and how many show.
+ * “4 more ⌄” at the right end of the Copy row; open, the chevron alone, turned up. Its label and
+ * value say what it does and how many show.
  */
 @Composable
 fun LinkPreviewMoreButton(count: Int, key: String, entryID: String) {
@@ -271,8 +271,7 @@ fun LinkPreviewMoreButton(count: Int, key: String, entryID: String) {
 
 /**
  * One link; a tap opens it (in the in-app browser when that's on), and a hold previews its full
- * card over the link menu (iOS `LinkPreviewButton` + `LinkPreviewPressStyle`: 0.6 opacity
- * pressed). The menu's actions go to the session as `TranscriptAction.LinkMenu`.
+ * card over the link menu. The menu's actions go to the session as `TranscriptAction.LinkMenu`.
  */
 @Composable
 fun LinkPreviewButton(preview: LinkPreview, label: @Composable () -> Unit) {
@@ -285,11 +284,11 @@ fun LinkPreviewButton(preview: LinkPreview, label: @Composable () -> Unit) {
     Box(
         Modifier
             .transcriptDragSource(TranscriptDragPayload.Url(url), cornerRadius = 8.dp, onLift = {
-                // The hold answers the finger, as the inline links' menu does (iOS: the context menu's own).
+                // The hold answers the finger, as the inline links' menu does.
                 haptics.play(Haptic.tap)
                 menu = true
             })
-            // Android divergence: a ripple answers the press (iOS dims the card to 60 %).
+            // A ripple answers the press.
             .clip(RoundedCornerShape(8.dp))
             .clickable(onClick = open)
             .clearAndSetSemantics {
@@ -318,7 +317,7 @@ fun LinkPreviewButton(preview: LinkPreview, label: @Composable () -> Unit) {
     }
 }
 
-/** The colours a summary paints with (iOS semantic and system colours). */
+/** The colours a summary paints with. */
 @Immutable
 data class LinkPreviewPalette(
     val primary: Color,
@@ -337,7 +336,7 @@ data class LinkPreviewPalette(
                 primary = colors.text,
                 secondary = colors.secondaryText,
                 tertiary = colors.tertiaryText,
-                // UIKit `systemGreen` / `systemPurple`; `destructive` is `systemRed`.
+                // Fixed green and purple for the state marks; `red` follows the theme's destructive.
                 green = if (dark) Color(0.1882f, 0.8196f, 0.3451f) else Color(0.2039f, 0.7804f, 0.349f),
                 purple = if (dark) Color(0.749f, 0.3529f, 0.949f) else Color(0.6863f, 0.3216f, 0.8706f),
                 red = colors.destructive,
@@ -346,18 +345,18 @@ data class LinkPreviewPalette(
     }
 }
 
-/** UIKit `secondarySystemBackground`, the hold card's surface. */
+/** The hold card's surface colour. */
 @Composable
 private fun secondarySystemBackground(): Color =
     if (OpenCodeTheme.colors.isDark) Color(0.1098f, 0.1098f, 0.1176f) else Color(0.949f, 0.949f, 0.9686f)
 
-/** UIKit `tertiarySystemFill`: rgba(118,118,128) at 0.12 light / 0.24 dark. */
+/** A quiet fill: rgba(118,118,128) at 0.12 light / 0.24 dark. */
 @Composable
 private fun tertiarySystemFill(): Color = Color(0.4627f, 0.4627f, 0.502f, if (OpenCodeTheme.colors.isDark) 0.24f else 0.12f)
 
 /**
  * What a link shows, whatever it's drawn as: a site line, a title, one line of facts, and a
- * picture when the page has one (iOS `LinkPreviewSummary`). Before metadata arrives it is what
+ * picture when the page has one. Before metadata arrives it is what
  * the URL already says, in tertiary grey; after a failure, the domain and path.
  */
 class LinkPreviewSummary(preview: LinkPreview, palette: LinkPreviewPalette) {
@@ -510,8 +509,8 @@ class LinkPreviewSummary(preview: LinkPreview, palette: LinkPreviewPalette) {
 }
 
 /**
- * The site line: its icon, the author or site, and a quieter reference (iOS
- * `LinkPreviewSiteLine`). Under the hold preview's picture: the site's icon and who made it.
+ * The site line: its icon, the author or site, and a quieter reference. Under the hold preview's
+ * picture: the site's icon and who made it.
  */
 @Composable
 private fun LinkPreviewSiteLine(preview: LinkPreview, site: String) {
@@ -528,10 +527,9 @@ private fun LinkPreviewSiteLine(preview: LinkPreview, site: String) {
 }
 
 /**
- * A link as one compact line, a size below the reply's prose (iOS `LinkPreviewEntry`): its
- * favicon (GitHub's state glyph in its colour, X's mark, or the site's icon) in a fixed leading
- * column, the title, and one quiet fact at the trailing end (the state in its colour, a diff,
- * the site). At least 44 pt (48 dp) tall.
+ * A link as one compact line, a size below the reply's prose: its favicon (GitHub's state glyph in
+ * its colour, X's mark, or the site's icon) in a fixed leading column, the title, and one quiet
+ * fact at the trailing end (the state in its colour, a diff, the site). At least 48 dp tall.
  */
 object LinkPreviewEntry {
     val iconSide: Float = 20f
@@ -645,8 +643,8 @@ fun LinkPreviewEntry(preview: LinkPreview, change: LinkPreviewRowPresentation.Ch
 }
 
 /**
- * The hold preview card's body for a link without a picture (iOS `LinkPreviewDetail`): its
- * favicon, a quiet site line, a title of up to two lines, and one line of facts.
+ * The hold preview card's body for a link without a picture: its favicon, a quiet site line, a
+ * title of up to two lines, and one line of facts.
  */
 @Composable
 private fun LinkPreviewDetail(preview: LinkPreview) {
@@ -708,8 +706,8 @@ private fun DetailSiteLine(summary: LinkPreviewSummary, palette: LinkPreviewPale
 }
 
 /**
- * A card row's leading mark (iOS `LinkPreviewFavicon`): GitHub's state glyph in its colour, X's
- * mark, or the site's own icon (the globe until it arrives).
+ * A card row's leading mark: GitHub's state glyph in its colour, X's mark, or the site's own icon
+ * (the globe until it arrives).
  */
 @Composable
 private fun LinkPreviewFavicon(preview: LinkPreview, side: Dp, change: LinkPreviewRowPresentation.Change? = null, progress: Double = 1.0) {
@@ -767,7 +765,7 @@ private fun gitHubMark(preview: LinkPreview, palette: LinkPreviewPalette): Pair<
     return null
 }
 
-/** iOS `LinkPreviewFavicon.symbol(_:)`. */
+/** The symbol name for a GitHub state's glyph. */
 internal fun symbol(details: GitHubPreview): String = when (details.kind) {
     GitHubLink.Kind.Repository -> "book.closed"
     GitHubLink.Kind.Commit -> "point.3.connected.trianglepath.dotted"
@@ -784,9 +782,8 @@ internal fun symbol(details: GitHubPreview): String = when (details.kind) {
 }
 
 /**
- * A link's full card, shown over its hold menu (iOS `LinkPreviewCard`): the picture above (a
- * video or a page with an image), the title and site below; or, without a picture, its row with
- * a two-line title.
+ * A link's full card, shown over its hold menu: the picture above (a video or a page with an
+ * image), the title and site below; or, without a picture, its row with a two-line title.
  */
 @Composable
 fun LinkPreviewCard(preview: LinkPreview, modifier: Modifier = Modifier) {
@@ -839,7 +836,7 @@ private fun siteLine(preview: LinkPreview, summary: LinkPreviewSummary): String 
 
 /**
  * A picture across the card's whole width at its aspect ratio, at most [maxHeight] tall
- * (cropped, never narrowed, on a wide column) (iOS `PictureBand`).
+ * (cropped, never narrowed, on a wide column).
  */
 @Composable
 private fun PictureBand(aspect: Float, maxHeight: Dp, content: @Composable () -> Unit) {
@@ -853,7 +850,7 @@ private fun PictureBand(aspect: Float, maxHeight: Dp, content: @Composable () ->
 
 /**
  * A site's icon where the globe sits, in a slot of the same size whether or not it has arrived,
- * so an arrival moves nothing (iOS `SiteIconSlot`). Rounded like the cards; a dark mark gets a
+ * so an arrival moves nothing. Rounded like the cards; a dark mark gets a
  * light plate in dark mode, and a light one a dark plate in light mode, so it never vanishes.
  * [side] is at the default text size and scales with it, unless [scales] is false (inside a
  * favicon slot that has already scaled).
