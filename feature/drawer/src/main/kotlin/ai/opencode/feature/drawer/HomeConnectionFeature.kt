@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.PerfTimeline
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.log.logDescription
 import ai.opencode.core.log.logSummary
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -20,6 +21,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.ServerLinkReset
+import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.retry.NetworkPathClient
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RetryPolicy
@@ -441,7 +443,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                             raceFailed = true
                         } catch (error: Throwable) {
                             if (!currentCoroutineContext().isActive) return@run
-                            log.notice { "No address answered: ${logDescription(error)}" }
+                            log.notice { "No address answered: ${logDescription(error, UrlErrorCode::fromThrowable)}" }
                             raceFailed = true
                         }
                     }
@@ -473,7 +475,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                                 val reason = error.statusCode?.let { "HTTP $it" } ?: error.transport?.rawValue ?: "stream ended"
                                 log.notice { "Stream $outcome: $reason" }
                             } else {
-                                log.notice { "Stream $outcome: ${logDescription(error)}" }
+                                log.notice { "Stream $outcome: ${logDescription(error, UrlErrorCode::fromThrowable)}" }
                             }
                             if (error is OpenCodeClientError && error.statusCode == 401) {
                                 log.error("Stopped: the server rejected the credentials")
@@ -498,7 +500,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     if (!currentCoroutineContext().isActive) return@run
                     // Any other unexpected failure (resolve, invalidate, the clock) is a failed
                     // attempt too: it must reach ConnectionLost and the backoff, never kill the effect.
-                    log.notice { "Stream attempt failed: ${logDescription(error)}" }
+                    log.notice { "Stream attempt failed: ${logDescription(error, UrlErrorCode::fromThrowable)}" }
                     raceFailed = true
                 }
                 try {
@@ -530,7 +532,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     if (!currentCoroutineContext().isActive) return@run
                     // A broken clock or path dependency can't end the loop either: wait the
                     // shortest retry pause before trying again.
-                    log.notice { "Reconnect wait failed: ${logDescription(error)}" }
+                    log.notice { "Reconnect wait failed: ${logDescription(error, UrlErrorCode::fromThrowable)}" }
                     try {
                         clock.sleep(RetryPolicy.stream.baseDelay)
                     } catch (cancellation: CancellationException) {
@@ -561,15 +563,5 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
         /** A stream silent this long has missed its heartbeats (every 15 s). */
         val foregroundSilence: Duration = 20.seconds
-
-        /**
-         * An exception's type and its cause's, never its message (which can carry the URL). Same
-         * rule as `:server`'s internal helper.
-         */
-        private fun logDescription(error: Throwable): String {
-            var description = error::class.java.simpleName
-            error.cause?.let { description += " (${it::class.java.simpleName})" }
-            return description
-        }
     }
 }

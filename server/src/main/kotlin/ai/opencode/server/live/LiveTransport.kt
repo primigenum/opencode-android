@@ -3,6 +3,7 @@ package ai.opencode.server.live
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.log.logDescription as coreLogDescription
 import ai.opencode.core.log.logSummary
 import ai.opencode.core.strings.localized
 import ai.opencode.server.ConnectionFailureDetail
@@ -79,13 +80,7 @@ internal const val CAPABILITIES_HEADER = "X-OpenCode-Capabilities"
 internal fun loggablePath(path: String): String = if (path.startsWith("/auth/")) "/auth/…" else path
 
 /** An exception's `URLError` equivalent and type: never its message, which can carry the URL. */
-internal fun logDescription(error: Throwable): String {
-    if (error is kotlin.coroutines.cancellation.CancellationException) return "cancelled"
-    val type = error::class.java.simpleName
-    var description = UrlErrorCode.fromThrowable(error)?.let { "URLError $it ($type)" } ?: type
-    error.cause?.let { description += " (${it::class.java.simpleName})" }
-    return description
-}
+internal fun logDescription(error: Throwable): String = coreLogDescription(error, UrlErrorCode::fromThrowable)
 
 internal inline fun <reified T> encodedBody(value: T, name: String = "request"): ByteArray =
     try { WireJson.encodeToString(serializer<T>(), value).toByteArray() } catch (_: Exception) {
