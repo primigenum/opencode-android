@@ -22,6 +22,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -68,8 +69,6 @@ class VoiceHapticTests {
         return index / PCM.sampleRate
     }
 
-    // MARK: Sounds
-
     @Test fun envelopeFindsEachCuesAttack() {
         for (cue in listOf(VoiceCallCue.connect, VoiceCallCue.hangUp)) {
             val samples = VoiceCallSoundBank.samples(cue)
@@ -91,8 +90,6 @@ class VoiceHapticTests {
         assertTrue(connect.end > 0.6 && connect.end <= 0.96)
         assertTrue(hangUp.end > 0.3 && hangUp.end <= 0.38)
     }
-
-    // MARK: Connecting
 
     @Test fun ticksLandAtEachTurnaroundAsItsHeard() {
         for (cue in listOf(Cue.sweepRight, Cue.sweepLeft)) {
@@ -134,8 +131,6 @@ class VoiceHapticTests {
             assertTrue(abs(beam.progress - (if (index % 2 == 0) 0f else 1f)) < 1e-3f)
         }
     }
-
-    // MARK: Connect
 
     @Test fun bloomArrivalsMatchTheSweepPositions() {
         for (width in widths) {
@@ -207,8 +202,6 @@ class VoiceHapticTests {
         assertTrue(abs(pattern.sharpness.last().time - VoiceHapticDesign.displayDelay - Scan.bloomDuration.toDouble()) < 1e-6)
     }
 
-    // MARK: Hang-up
-
     @Test fun hangUpLandsAsTheSweepReachesEnd() {
         val cases = listOf(Triple(true, 0f, 0f)) + origins.map { Triple(false, it, 0f) } + launches.map { Triple(false, it.first, it.second) }
         for (width in widths) {
@@ -252,8 +245,6 @@ class VoiceHapticTests {
         assertTrue(muted.sharpness < unmuted.sharpness)
         assertNull(VoiceHapticDesign.control(VoiceCallHaptic.sweepPass))
     }
-
-    // MARK: Playback
 
     @Test fun aLatePatternPlaysWhatIsLeft() {
         val pattern = VoiceHapticDesign.connect(audioDelay = audioDelay, origin = 0f, width = 408f)
@@ -665,11 +656,8 @@ class VoiceCallStartupTests {
             val harness = SoundsHarness(this)
             val sounds = harness.sounds()
             sounds.recordHaptic(VoiceCallHaptic.callStarted)
-            try {
-                sounds.pendingStart<Unit> { throw failure }
-                fail("Expected $failure")
-            } catch (_: Throwable) {
-            }
+            val thrown = runCatching { sounds.pendingStart<Unit> { throw failure } }.exceptionOrNull()
+            assertSame("$failure", failure, thrown)
             assertNull("$failure", sounds.stageElapsed(DotScopeSimulation.Stage.connecting))
             val id = UUID.randomUUID()
             harness.with { sounds.startCallClock(id) {} }

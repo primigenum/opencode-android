@@ -60,13 +60,10 @@ class VoiceFeatureTestsCallLog {
     private fun recorder(directory: File, now: Instant = Instant.EPOCH) =
         VoiceCallLogRecorder(directory = directory, date = DateClient.constant(now), upload = VoiceCallLogUploadClient())
 
-    /** The recorder writes a finished log off the caller's thread; wait for it (bounded). */
+    /** The recorder writes a finished log off the caller's thread; wait for it to reach disk. */
     private fun saved(recorder: VoiceCallLogRecorder): VoiceCallLog? {
-        repeat(400) {
-            recorder.list().firstOrNull()?.let { return it }
-            Thread.sleep(5)
-        }
-        return null
+        recorder.waitForLiveWrites()
+        return recorder.list().firstOrNull()
     }
 
     private fun record(state: State, role: VoiceTranscriptTail.Role, text: String, id: String? = null): State =

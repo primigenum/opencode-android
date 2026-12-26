@@ -50,13 +50,13 @@ class VoiceProgressLineTests {
         call.advance(4_999)
         assertTrue(lines(call).isEmpty())
         call.advance(1)
-        call.waitFor { lines(call).size == 1 }
+        call.until { lines(call).size == 1 }
         // Bound to the delegation, as the Live docs' "still working" update.
         assertEquals(listOf(Line(delegationID = "del_1", content = VoiceProgressLine.instruction(activity = subagent))), lines(call))
         call.advance(19_999)
         assertEquals("Once, then only after a much longer wait", 1, lines(call).size)
         call.advance(1)
-        call.waitFor { lines(call).size == 2 }
+        call.until { lines(call).size == 2 }
         call.advance(120_000)
         assertEquals("Never a third", 2, lines(call).size)
         call.coordinator.end()
@@ -73,7 +73,7 @@ class VoiceProgressLineTests {
         call.advance(2_999)
         assertTrue("Still within the quiet after their words", lines(call).isEmpty())
         call.advance(1)
-        call.waitFor { lines(call).size == 1 }
+        call.until { lines(call).size == 1 }
         assertEquals(listOf(Line(delegationID = "del_1", content = VoiceProgressLine.instruction(activity = null))), lines(call))
         call.coordinator.end()
     }
@@ -88,7 +88,7 @@ class VoiceProgressLineTests {
         call.advance(2_999)
         assertTrue(lines(call).isEmpty())
         call.advance(1)
-        call.waitFor { lines(call).size == 1 }
+        call.until { lines(call).size == 1 }
         call.coordinator.end()
     }
 
@@ -97,7 +97,7 @@ class VoiceProgressLineTests {
         asked(call)
         call.advance(4_000)
         call.coordinator.completeFunction(callID = "del_1", output = "[COMPLETE] Bought both domains.")
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         assertTrue(progressLines(call).isEmpty())
         call.advance(60_000)
         assertEquals(listOf("Bought both domains."), call.spoken())
@@ -128,7 +128,7 @@ class VoiceProgressLineTests {
         assertEquals(0, progressLines(call)["del_1"]?.spoken)
         call.coordinator.releaseHeldForTest()
         call.coordinator.completeFunction(callID = "del_1", output = "[COMPLETE] Bought both domains.")
-        call.waitFor { call.spoken().isNotEmpty() }
+        call.until { call.spoken().isNotEmpty() }
         call.advance(60_000)
         assertEquals(listOf("Bought both domains."), call.spoken())
         call.coordinator.end()
@@ -147,7 +147,7 @@ class VoiceProgressLineTests {
         call.coordinator.noteProgressActivity(callID = "del_1", activity = "running a command")
         call.coordinator.releaseHeldForTest()
         call.advance(250)
-        call.waitFor { statusLines(call).size == 1 }
+        call.until { statusLines(call).size == 1 }
         assertEquals(listOf(VoiceProgressLine.instruction(activity = "running a command")), statusLines(call))
         assertEquals(1, progressLines(call)["del_1"]?.spoken)
         call.coordinator.end()
@@ -159,11 +159,11 @@ class VoiceProgressLineTests {
         asked(call)
         call.advance(4_000)
         call.coordinator.announce("Opened “Upload fixes”.")
-        call.waitFor { call.spoken().size == 1 }
+        call.until { call.spoken().size == 1 }
         call.advance(2_999)
         assertTrue("Due at 5 s, but a notice went out at 4 s", statusLines(call).isEmpty())
         call.advance(1)
-        call.waitFor { statusLines(call).size == 1 }
+        call.until { statusLines(call).size == 1 }
         call.coordinator.end()
     }
 
@@ -175,12 +175,12 @@ class VoiceProgressLineTests {
         call.userSays("and a logo", from = 1_000, to = 1_300)
         call.delegates("del_2", at = 1_300)
         call.advance(4_000)
-        call.waitFor { statusLines(call).size == 1 }
+        call.until { statusLines(call).size == 1 }
         assertEquals("del_1", lines(call).lastOrNull()?.delegationID)
         call.advance(2_999)
         assertEquals("del_2 was due at 6 s, but del_1's line went at 5 s", 1, statusLines(call).size)
         call.advance(1)
-        call.waitFor { statusLines(call).size == 2 }
+        call.until { statusLines(call).size == 2 }
         assertEquals("del_2", lines(call).lastOrNull()?.delegationID)
         call.coordinator.end()
     }

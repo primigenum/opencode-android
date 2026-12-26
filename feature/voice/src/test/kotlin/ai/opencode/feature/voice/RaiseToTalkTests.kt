@@ -318,6 +318,10 @@ class RaiseToTalkTests {
         l.detector.stop()
     }
 
+    /**
+     * Known-fragile: collection depends on the JVM actually clearing the weak reference within
+     * the retry loop, so a GC that never collects can fail it despite the code being correct.
+     */
     @Test fun releasingDetectorWithoutStopDoesNotLeak() {
         val clock = TestClock()
         val weakDetector = raiseAndLowerReleasedDetector(clock)

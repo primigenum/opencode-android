@@ -5,7 +5,6 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.LockIsolated
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.append
-import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import okhttp3.Interceptor
@@ -27,7 +26,7 @@ import kotlin.time.Duration
  * `NetworkRetryTests`).
  */
 internal object VoiceLatencyBudgetTestSupport {
-    /** Sleeps wait their duration, then record it and move time; cancelled sleeps change nothing. */
+    /** Records each sleep and moves time at once; nothing waits. */
     class ScriptedClock : Clock {
         private var time = Duration.ZERO
         private val recorded = mutableListOf<Duration>()
@@ -35,7 +34,6 @@ internal object VoiceLatencyBudgetTestSupport {
         override fun now(): Duration = synchronized(this) { time }
         override suspend fun sleep(duration: Duration) {
             val wait = maxOf(Duration.ZERO, duration)
-            delay(wait)
             synchronized(this) {
                 recorded += wait
                 time += wait
@@ -90,10 +88,13 @@ internal object VoiceLatencyBudgetTestSupport {
             }
         }
 
-        val transport: OpenCodeTransport = OkHttpClient.Builder().addInterceptor(interceptor).build().let { client ->
-            OpenCodeTransport(request = client, measuredRequest = client, longPoll = client, eventStream = client)
-        }
+        private val client: OkHttpClient = OkHttpClient.Builder().addInterceptor(interceptor).build()
 
-        fun close() {}
+        val transport: OpenCodeTransport = OpenCodeTransport(request = client, measuredRequest = client, longPoll = client, eventStream = client)
+
+        fun close() {
+            client.connectionPool.evictAll()
+            client.dispatcher.executorService.shutdown()
+        }
     }
 }

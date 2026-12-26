@@ -63,7 +63,7 @@ class VoiceContextHoldTests {
         call.advance(199)
         assertTrue("Never over the reply", context().isEmpty())
         call.advance(1)
-        call.waitFor { context().isNotEmpty() }
+        call.until { context().isNotEmpty() }
         assertEquals("Sent a quiet window after the reply, not at the limit", listOf("${VoiceInstructions.retargetPrefix} Attached to OPENCODE IOS."), context())
         call.coordinator.end()
     }
@@ -95,14 +95,14 @@ class VoiceContextHoldTests {
 
         // An announcement arrives past `liveAppendReplyWait` (300 ms) while `.context` is still inside its 8 s reply hold.
         call.coordinator.announce("The session “Upload” finished: All green.", sessionID = "ses_upload")
-        call.waitFor { call.spoken() == listOf("The session “Upload” finished: All green.") }
+        call.until { call.spoken() == listOf("The session “Upload” finished: All green.") }
         assertTrue("An announcement must never force-flush held context ahead of liveContextReplyHold", context().isEmpty())
 
         // Context flushes only once its 8 s reply hold expires (7,600 ms remaining).
         call.advance(7_599)
         assertTrue(context().isEmpty())
         call.advance(1)
-        call.waitFor { context() == listOf("${VoiceInstructions.retargetPrefix} Attached to SEER.") }
+        call.until { context() == listOf("${VoiceInstructions.retargetPrefix} Attached to SEER.") }
         call.coordinator.end()
     }
 }

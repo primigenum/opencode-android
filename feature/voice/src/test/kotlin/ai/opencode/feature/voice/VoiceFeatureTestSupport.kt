@@ -16,6 +16,7 @@ import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.runBlocking
@@ -82,7 +83,7 @@ internal object VoiceFeatureTestSupport {
         }
         /** Returns only once the stream finishes. */
         suspend fun awaitFinish() {
-            for (unit in channel) Unit
+            for (unit in channel) {}
         }
         fun yield() {
             channel.trySend(Unit)
@@ -95,14 +96,16 @@ internal object VoiceFeatureTestSupport {
     /** Lets launched effects run. */
     suspend fun settle(times: Int = 50) = repeat(times) { yield() }
 
-    /** Bounded. */
-    suspend fun eventually(limit: Int = 2_000, condition: () -> Boolean) {
+    /** Bounded: true when [condition] held within [limit] attempts. */
+    suspend fun eventually(limit: Int = 2_000, condition: () -> Boolean): Boolean {
         var tries = 0
-        while (!condition() && tries < limit) {
+        while (!condition()) {
+            if (tries >= limit) return false
             yield()
-            if (tries > 200) Thread.sleep(1)
+            if (tries > 200) delay(1)
             tries++
         }
+        return true
     }
 
     /**

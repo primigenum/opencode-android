@@ -26,6 +26,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeUploadEvent
@@ -33,9 +34,12 @@ import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RetryEnvironment
 import ai.opencode.server.retry.RetryPolicy
 import ai.opencode.server.retry.TransportFailure
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.yield
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -51,15 +55,14 @@ import java.util.UUID
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeSource
 
 /**
  * A voice call waits on the delegator's tools and its reply watch, so their network work has one
  * latency budget: optional steps are bounded, required ones share the request policy's window once,
  * and a reply wait's loop is its only retry layer.
  *
- * Bounded optional steps wait in real time (short slices) so the work can finish first; retry
- * waits settle on the scripted clock, recording every wait they complete.
+ * Retry waits and optional deadlines settle on the scripted clock, recording every wait they
+ * complete without sleeping.
  */
 class VoiceLatencyBudgetTests {
     private val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")
@@ -106,12 +109,6 @@ class VoiceLatencyBudgetTests {
 
     private fun JsonObject.string(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
 
-    private suspend fun elapsed(work: suspend () -> Unit): Duration {
-        val start = TimeSource.Monotonic.markNow()
-        work()
-        return start.elapsedNow()
-    }
-
     /** A test container on real time, with the client's transport. */
     private suspend fun <R> real(transport: OpenCodeTransport? = null, block: suspend () -> R): R = withTestDependencies({
         this[Clock] = realTimeClock()
@@ -133,21 +130,20 @@ class VoiceLatencyBudgetTests {
         }
     }
 
-    // MARK: search_sessions
-
     @Test fun drawerMatchesDontWaitForAHangingServerSearch() = voiceTest {
         val client = OpenCodeClient.testValue.copy(searchSessions = { _, _, _ -> hang() })
         val board = VoiceSessionBoard(
             serverID = server.persistenceID, sessions = listOf(ear, docs), busyIDs = emptySet(), attentionIDs = emptySet(),
             unreadIDs = emptySet(), pinnedIDs = emptyList(), attentionDirectories = emptySet(), isLive = true, attentionKnown = true,
         )
+        val clock = ScriptedClock()
         val tools = workspace(client, board = board)
-        var output = ""
-        val took = real { elapsed { output = tools.run(VoiceDelegator.ToolCall("c", "search_sessions", """{"query":"earpiece"}""")) } }
-        assertTrue(output.contains(ear.id))
-        if (System.getenv("CI") != "true") {
-            assertTrue("Took $took: the server's search is extra once the drawer matched", took < 2.seconds)
+        val output = scripted(clock, WireFixture { WireFixture.status(500) }.transport) {
+            tools.run(VoiceDelegator.ToolCall("c", "search_sessions", """{"query":"earpiece"}"""))
         }
+        assertTrue(output.contains(ear.id))
+        // The server's search is extra once the drawer matched: only its scripted deadline passes.
+        assertEquals(listOf(quick.optional), clock.sleeps)
     }
 
     @Test fun withoutDrawerMatchesBothQueriesShareOneBudget() = voiceTest {
@@ -176,8 +172,6 @@ class VoiceLatencyBudgetTests {
         assertEquals(2, fallbacks.value)
     }
 
-    // MARK: create_session
-
     @Test fun aChosenModelThatCouldntBeSetIsReportedNotSkipped() = voiceTest {
         val client = OpenCodeClient.testValue.copy(
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = VoiceFeatureTestSupport.distantPast) },
@@ -200,14 +194,14 @@ class VoiceLatencyBudgetTests {
             switchModel = { _, _, _ -> switched.increment() },
             getSession = { _, _ -> hang() },
         )
-        var result = JsonObject(emptyMap())
-        val took = real { elapsed { result = obj(workspace(client, viewing = docs), "create_session", """{"directory":"/Users/kit/website"}""") } }
+        val clock = ScriptedClock()
+        val result = scripted(clock, WireFixture { WireFixture.status(500) }.transport) {
+            obj(workspace(client, viewing = docs), "create_session", """{"directory":"/Users/kit/website"}""")
+        }
         assertEquals("ses_new", result.string("created"))
         assertNull(result["model_error"])
         assertEquals("No model was known in time; the server's default stands", 0, switched.value)
-        if (System.getenv("CI") != "true") {
-            assertTrue("Took $took", took < 2.seconds)
-        }
+        assertEquals("Both optional reads waited only their scripted deadline", listOf(quick.optional, quick.optional), clock.sleeps)
     }
 
     @Test fun aCreateAndItsModelShareOneBudget() = voiceTest {
@@ -298,8 +292,9 @@ class VoiceLatencyBudgetTests {
     }
 
     @Test fun aPickAppliedBeforeASendSharesTheToolsBudget() = voiceTest {
-        // The screen's pick takes 28 s of the 30 s budget: the prompt gets the
-        // 2 s left (two tries), not a fresh window (five).
+        // The screen's pick takes 28 s of the 30 s budget; the pending-requests
+        // read's scripted deadline takes 0.2 s, so the prompt gets 1.8 s left
+        // (two tries), not a fresh window (five).
         val clock = ScriptedClock()
         val prompts = LockIsolated(0)
         val fixture = WireFixture { request ->
@@ -318,7 +313,8 @@ class VoiceLatencyBudgetTests {
         val opus = OpenCodeModelRef(id = "claude-opus-4-6", providerID = "anthropic", variant = "max")
         val applied = LockIsolated(0)
         val effects = VoiceDelegatorWorkspace.Effects(open = { }, appliedPick = { _, _ -> applied.increment() }, explained = { }, note = { })
-        val tools = workspace(OpenCodeClient.liveValue, viewing = ear, viewingModel = opus, latency = VoiceDelegatorWorkspace.Latency.standard, server = fixture.server, effects = effects)
+        val latency = VoiceDelegatorWorkspace.Latency.standard.copy(optional = 200.milliseconds)
+        val tools = workspace(OpenCodeClient.liveValue, viewing = ear, viewingModel = opus, latency = latency, server = fixture.server, effects = effects)
         val output = scripted(clock, fixture.transport) { tools.run(VoiceDelegator.ToolCall("c", "send_message", """{"text":"Fix it"}""")) }
         assertTrue(output, output.contains("error"))
         assertEquals(2, prompts.value)
@@ -380,8 +376,6 @@ class VoiceLatencyBudgetTests {
         assertEquals(2, prompts.value)
     }
 
-    // MARK: Riding out a drop
-
     /** The tool under the shared policy, on a scripted clock with fixed jitter. */
     private suspend fun riding(tools: VoiceDelegatorWorkspace, fixture: WireFixture, name: String, arguments: String, clock: ScriptedClock = ScriptedClock()): String =
         scripted(clock, fixture.transport) { tools.run(VoiceDelegator.ToolCall("c", name, arguments)) }
@@ -425,7 +419,8 @@ class VoiceLatencyBudgetTests {
         val output = riding(workspace(OpenCodeClient.liveValue, viewing = ear, latency = VoiceDelegatorWorkspace.Latency.standard, server = fixture.server), fixture, "send_message", """{"text":"Fix it"}""", clock = clock)
         assertTrue(output, output.contains("message_id"))
         assertEquals(1, moves.value)
-        assertTrue("Nothing waited ahead of the steer", clock.sleeps.isEmpty())
+        // The only sleep is the pending-requests read's scripted deadline: the steer's move wasn't retried.
+        assertEquals("Nothing waited ahead of the steer", listOf(VoiceDelegatorWorkspace.Latency.standard.optional), clock.sleeps)
     }
 
     @Test fun everyStepOfAToolSharesItsBudget() = voiceTest {
@@ -457,21 +452,20 @@ class VoiceLatencyBudgetTests {
         // inbox shows it did, so it's sent, not a failure to repeat.
         val posted = LockIsolated<String?>(null)
         val fixture = WireFixture { request ->
-            when {
-                request.route == "POST /api/session/ses_ear/background" -> WireFixture.status(204)
-                request.route == "POST /api/session/ses_ear/prompt" -> {
+            when (request.route) {
+                "POST /api/session/ses_ear/background" -> WireFixture.status(204)
+                "POST /api/session/ses_ear/prompt" -> {
                     posted.setValue(runCatching { request.json().string("id") }.getOrNull())
                     WireFixture.timedOut
-                }
-                request.route.startsWith("GET /api/session/ses_ear/message/") -> WireFixture.status(404)
-                request.route == "GET /api/session/ses_ear/inbox" -> {
-                    val id = posted.value ?: ""
-                    WireFixture.json(status = 200, body = """{"data":[{"id":"$id","type":"user","delivery":"steer","payload":{"text":"Fix it"}}]}""")
                 }
                 else -> WireFixture.status(404)
             }
         }
-        val output = riding(workspace(OpenCodeClient.liveValue, viewing = ear, latency = VoiceDelegatorWorkspace.Latency.standard, server = fixture.server), fixture, "send_message", """{"text":"Fix it"}""")
+        val client = OpenCodeClient.liveValue.copy(
+            message = { _, _, _ -> throw OpenCodeClientError(message = "Not found.", statusCode = 404) },
+            pendingInputs = { _, _ -> listOf(OpenCodePendingInput(id = posted.value ?: "", text = "Fix it")) },
+        )
+        val output = riding(workspace(client, viewing = ear, latency = VoiceDelegatorWorkspace.Latency.standard, server = fixture.server), fixture, "send_message", """{"text":"Fix it"}""")
         val result = parse(output)
         assertNull(output, result["error"])
         assertEquals(posted.value, result.string("message_id"))
@@ -483,21 +477,20 @@ class VoiceLatencyBudgetTests {
         // landed: the inbox decides.
         val posted = LockIsolated(listOf<String>())
         val fixture = WireFixture { request ->
-            when {
-                request.route == "POST /api/session/ses_ear/background" -> WireFixture.status(204)
-                request.route == "POST /api/session/ses_ear/prompt" -> {
+            when (request.route) {
+                "POST /api/session/ses_ear/background" -> WireFixture.status(204)
+                "POST /api/session/ses_ear/prompt" -> {
                     posted.append(runCatching { request.json().string("id") }.getOrNull() ?: "")
                     if (posted.value.size == 1) WireFixture.networkConnectionLost else WireFixture.cannotConnectToHost
-                }
-                request.route.startsWith("GET /api/session/ses_ear/message/") -> WireFixture.status(404)
-                request.route == "GET /api/session/ses_ear/inbox" -> {
-                    val id = posted.value.firstOrNull() ?: ""
-                    WireFixture.json(status = 200, body = """{"data":[{"id":"$id","type":"user","delivery":"steer","payload":{"text":"Fix it"}}]}""")
                 }
                 else -> WireFixture.status(404)
             }
         }
-        val output = riding(workspace(OpenCodeClient.liveValue, viewing = ear, latency = VoiceDelegatorWorkspace.Latency.standard, server = fixture.server), fixture, "send_message", """{"text":"Fix it"}""")
+        val client = OpenCodeClient.liveValue.copy(
+            message = { _, _, _ -> throw OpenCodeClientError(message = "Not found.", statusCode = 404) },
+            pendingInputs = { _, _ -> listOf(OpenCodePendingInput(id = posted.value.firstOrNull() ?: "", text = "Fix it")) },
+        )
+        val output = riding(workspace(client, viewing = ear, latency = VoiceDelegatorWorkspace.Latency.standard, server = fixture.server), fixture, "send_message", """{"text":"Fix it"}""")
         val result = parse(output)
         assertEquals(5, posted.value.size)
         assertEquals(1, posted.value.toSet().size)
@@ -531,8 +524,6 @@ class VoiceLatencyBudgetTests {
         assertEquals(true, result.string("error")?.contains("may have arrived"))
     }
 
-    // MARK: send_call_log
-
     @Test fun aHangingLogUploadFallsBackInlineInOnePrompt() = voiceTest {
         val prompts = LockIsolated(listOf<String>())
         val client = OpenCodeClient.testValue.copy(
@@ -545,66 +536,67 @@ class VoiceLatencyBudgetTests {
         )
         val log = VoiceCallLog(id = UUID.randomUUID(), startedAt = date(1_000), title = "Voice lab", engine = "gptLive")
             .let { it.copy(notes = it.notes + VoiceCallLog.Note(id = 1, t = 1.0, kind = VoiceCallLog.Note.Kind.marker, text = "Marker one")) }
-        var result = JsonObject(emptyMap())
-        val took = real { elapsed { result = obj(workspace(client, viewing = ear, callLog = log), "send_call_log", """{"note":"Why did it stall?"}""") } }
+        val clock = ScriptedClock()
+        val result = scripted(clock, WireFixture { WireFixture.status(500) }.transport) {
+            obj(workspace(client, viewing = ear, callLog = log), "send_call_log", """{"note":"Why did it stall?"}""")
+        }
         assertEquals(true, (result["call_log_attached"] as? JsonPrimitive)?.booleanOrNull)
         assertEquals("Sent once, with the log inline", 1, prompts.value.size)
         assertEquals(true, prompts.value.firstOrNull()?.contains("Marker one"))
-        if (System.getenv("CI") != "true") {
-            assertTrue("Took $took", took < 2.seconds)
-        }
+        // The pending-requests read's deadline, then the upload's: past it the log goes inline.
+        assertEquals(listOf(quick.optional, quick.upload), clock.sleeps)
     }
-
-    // MARK: Retargeting a live call
 
     @Test fun aMoveUpdatesTheInstructionsWithoutWaitingForContext() = voiceTest { h ->
         val updates = LockIsolated(listOf<String>())
+        val updated = CompletableDeferred<Unit>()
         val state = h.state { State(server, ear) }.live()
         val store = h.store(state) {
             this[DateClient] = DateClient.constant(Instant.EPOCH)
-            voiceCall { copy(retarget = {}, updateInstructions = { full, _ -> updates.append(full) }) }
+            voiceCall { copy(retarget = {}, updateInstructions = { full, _ -> updates.append(full); updated.complete(Unit) }) }
             voiceWork { copy(recentMessages = { _, _, _ -> hang() }) }
         }
         store.exhaustive = false
-        val took = elapsed {
-            store.send(Action.TargetChanged)
-            for (i in 0 until 200) {
-                if (updates.value.isNotEmpty()) break
-                delay(10.milliseconds)
-            }
-        }
+        store.send(Action.TargetChanged)
+        val done = withTimeoutOrNull(1_500.milliseconds) { updated.await() }
+        assertNotNull("Instructions held back by the hanging context; only $voiceContextDeadline may pass", done)
         assertEquals(1, updates.value.size)
-        if (System.getenv("CI") != "true") {
-            assertTrue("Took $took: context waits at most $voiceContextDeadline", took < 1_500.milliseconds)
-        }
         h.skipInFlightEffects()
     }
 
     @Test fun aNewerMoveCancelsTheOlderOnesUpdate() = voiceTest { h ->
         val updates = LockIsolated(0)
         val reads = LockIsolated(0)
+        val firstRead = CompletableDeferred<Unit>()
+        val releaseFirst = CompletableDeferred<Unit>()
+        val updated = CompletableDeferred<Unit>()
         val state = h.state { State(server, ear) }.live()
         val store = h.store(state) {
             this[DateClient] = DateClient.constant(Instant.EPOCH)
-            voiceCall { copy(retarget = {}, updateInstructions = { _, _ -> updates.increment() }) }
+            voiceCall { copy(retarget = {}, updateInstructions = { _, _ -> updates.increment(); updated.complete(Unit) }) }
             voiceWork {
                 copy(recentMessages = { _, _, _ ->
                     // The first read is slow; the second answers at once.
-                    if (reads.increment() == 1) delay(300.milliseconds)
+                    if (reads.increment() == 1) {
+                        firstRead.complete(Unit)
+                        releaseFirst.await()
+                    }
                     emptyList()
                 })
             }
         }
         store.exhaustive = false
         store.send(Action.TargetChanged)
-        delay(50.milliseconds)
+        withTimeout(1_500.milliseconds) { firstRead.await() }
         store.send(Action.TargetChanged)
-        delay(900.milliseconds)
+        withTimeout(1_500.milliseconds) { updated.await() }
+        // Letting the cancelled read finish changes nothing: only the current
+        // target's instructions go out.
+        releaseFirst.complete(Unit)
+        repeat(10) { yield() }
         assertEquals("Only the current target's instructions go out", 1, updates.value)
         h.skipInFlightEffects()
     }
-
-    // MARK: Reply waits own their retries
 
     @Test fun aWorkWaitsReadsGoOnceEach() = voiceTest { h ->
         val policies = LockIsolated(listOf<RetryPolicy?>())
