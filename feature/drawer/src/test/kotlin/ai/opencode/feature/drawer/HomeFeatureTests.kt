@@ -36,10 +36,7 @@ import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
 import ai.opencode.feature.system.notifications.PushSetting
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
-import ai.opencode.feature.voice.CallVoice
-import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceFeature
-import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -683,20 +680,7 @@ class HomeFeatureTests {
 
         store.send(Action.Settings(HomeSettingsFeature.Action.SidebarToggled)) { it.copy(isSidebarShown = false) }
         assertFalse(h.shared(SharedKeys.sidebarShown))
-        store.send(Action.Settings(HomeSettingsFeature.Action.VoiceModeEnabledChanged(true)))
-        assertTrue(h.shared(SharedKeys.voiceModeEnabled))
-        store.send(Action.Settings(HomeSettingsFeature.Action.RaiseToTalkChanged(true)))
-        assertTrue(h.shared(SharedKeys.raiseToTalk))
-        store.send(Action.Settings(HomeSettingsFeature.Action.VoiceEngineChanged(VoiceEngine.realtime)))
-        assertEquals(VoiceEngine.realtime, h.shared(VoiceSharedKeys.voiceEngine))
-        store.send(Action.Settings(HomeSettingsFeature.Action.CallVoiceChanged(CallVoice.cedar)))
-        assertEquals(CallVoice.cedar, h.shared(VoiceSharedKeys.callVoice))
-        store.send(Action.Settings(HomeSettingsFeature.Action.OpenAIAPIKeyChanged("sk-test")))
-        assertEquals("sk-test", h.shared(SharedKeys.openAIAPIKey))
-        store.send(Action.Settings(HomeSettingsFeature.Action.XaiAPIKeyChanged("xai-test")))
-        assertEquals("xai-test", h.shared(SharedKeys.xaiAPIKey))
-        assertEquals("Each provider keeps its own key", "sk-test", h.shared(SharedKeys.openAIAPIKey))
-        store.send(Action.Settings(HomeSettingsFeature.Action.VerifiedVoiceKeyFingerprintChanged("fp-1")))
-        assertEquals("fp-1", h.shared(SharedKeys.verifiedVoiceKeyFingerprint))
+        store.send(Action.Settings(HomeSettingsFeature.Action.ReturnKeySendsChanged(true)))
+        assertTrue(h.shared(SharedKeys.returnKeySends))
     }
 }

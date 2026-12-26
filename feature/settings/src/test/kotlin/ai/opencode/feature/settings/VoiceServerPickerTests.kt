@@ -227,15 +227,15 @@ class VoiceServerPickerTests {
     }
 
     /**
-     * Home saves Voice Server and asks the server it names whether it brokers calls, keeping the
+     * Voice saves Voice Server and asks the server it names whether it brokers calls, keeping the
      * answer under that server: the chosen one, the connected one once the chosen one is gone, and
      * none for This Phone.
      */
-    @Test fun homeSavesTheChoiceAndAsksTheServerItNames() = runTest {
+    @Test fun savesTheChoiceAndAsksTheServerItNames() = runTest {
         val shared = SettingsTestShared()
         shared.save(listOf(server, studio))
         val asked = Locked(listOf<String>())
-        val store = TestStore(HomeSettingsFeature.State(server = server), HomeSettingsFeature(), this) {
+        val store = TestStore(VoiceSettingsFeature.State(server = server), VoiceSettingsFeature(), this) {
             this[SharedStore] = shared.store
             this[ServerVoiceClient] = ServerVoiceClient(
                 checkSupport = { requested ->
@@ -247,22 +247,22 @@ class VoiceServerPickerTests {
             )
         }
 
-        store.send(HomeSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.of(studio)))
+        store.send(VoiceSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.of(studio)))
         assertEquals(VoiceServerChoice.of(studio), shared.get(VoiceSharedKeys.voiceServerChoice))
-        store.send(HomeSettingsFeature.Action.CheckServerVoiceSupport)
-        store.receive(HomeSettingsFeature.Action.ServerVoiceSupportLoaded(studio.persistenceID, ServerVoiceSupport.supported))
+        store.send(VoiceSettingsFeature.Action.CheckServerVoiceSupport)
+        store.receive(VoiceSettingsFeature.Action.ServerVoiceSupportLoaded(studio.persistenceID, ServerVoiceSupport.supported))
         assertEquals(mapOf(studio.persistenceID to ServerVoiceSupport.supported), shared.get(VoiceSharedKeys.serverVoiceSupportByServer))
 
-        store.send(HomeSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Phone))
+        store.send(VoiceSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Phone))
         assertEquals(VoiceServerChoice.Phone, shared.get(VoiceSharedKeys.voiceServerChoice))
-        store.send(HomeSettingsFeature.Action.CheckServerVoiceSupport)
+        store.send(VoiceSettingsFeature.Action.CheckServerVoiceSupport)
 
         // A pick no longer saved chooses automatically, which reads the connected server's
         // models; one that doesn't answer reads as offline.
-        store.send(HomeSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Saved(serverID = "srv_gone")))
-        store.send(HomeSettingsFeature.Action.CheckServerVoiceSupport)
-        store.receive(HomeSettingsFeature.Action.VoiceModelsLoaded(server.persistenceID, 0, ServerVoiceModelsAnswer.NoAnswer))
-        store.receive(HomeSettingsFeature.Action.ServerVoiceSupportLoaded(server.persistenceID, ServerVoiceSupport.supported))
+        store.send(VoiceSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Saved(serverID = "srv_gone")))
+        store.send(VoiceSettingsFeature.Action.CheckServerVoiceSupport)
+        store.receive(VoiceSettingsFeature.Action.VoiceModelsLoaded(server.persistenceID, 0, ServerVoiceModelsAnswer.NoAnswer))
+        store.receive(VoiceSettingsFeature.Action.ServerVoiceSupportLoaded(server.persistenceID, ServerVoiceSupport.supported))
         assertEquals(listOf(studio.persistenceID, server.persistenceID), asked.value)
         assertEquals(
             mapOf(studio.persistenceID to ServerVoiceSupport.supported, server.persistenceID to ServerVoiceSupport.supported),
