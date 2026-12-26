@@ -139,9 +139,9 @@ fun DrawerListActivityRing(isSpinning: Boolean, opaqueTail: Boolean, modifier: M
 /** Metrics of the project tile. */
 object DrawerListProjectTile {
     /**
-     * The tile's side at the current font scale: a little larger from XXXL. These are the content
-     * size categories' body sizes over Large (17 pt): XXXL 23 (≈1.35), AX Medium 28 (≈1.65), AX
-     * Extra Large 40 (≈2.35).
+     * The tile's side at the current font scale: a little larger from XXXL. Thresholds double
+     * the body sizes over the 17 baseline: XXXL 23 (≈1.35), AX Medium 28 (≈1.65), AX Extra
+     * Large 40 (≈2.35).
      */
     fun side(base: Dp, fontScale: Float): Dp = when {
         fontScale >= 40f / 17f -> base + 4.dp

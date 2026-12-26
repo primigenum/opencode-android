@@ -21,9 +21,9 @@ object CatchUpTunables {
     const val commitFraction = 0.24f
     /** Commit distance cap, so a wide card doesn't need a longer drag than a phone's. */
     const val maxCommitDistance = 120f
-    /** Projection deceleration (per millisecond, `UIScrollView.DecelerationRate.normal`-like). */
+    /** Projection deceleration (per millisecond, exponential decay factor). */
     const val decelerationRate = 0.994f
-    /** Flick velocity (pt/s → dp/s). */
+    /** Flick velocity (dp/s). */
     const val velocityThreshold = 500f
     /** Haptic threshold (× commit). */
     const val hapticThreshold = 1.0f
@@ -33,7 +33,7 @@ object CatchUpTunables {
     // Stack
     /** Back card scale. */
     const val backScale = 0.92f
-    /** Back card offset (pt). */
+    /** Back card offset (dp). */
     const val backOffset = 12f
     /** Back card lift (× height). */
     const val backLiftRatio = 0.04f
@@ -54,8 +54,8 @@ object CatchUpTunables {
 /** Projected-landing math and release decision for Catch Up card swipes. */
 object CatchUpSwipeMath {
     /**
-     * Standard `UIScrollView` projection: distance travelled by [initialVelocity] (units/s) before
-     * coming to rest at [decelerationRate] (per millisecond).
+     * Exponential projection: distance travelled by [initialVelocity] (units/s) before coming to
+     * rest at [decelerationRate] (per millisecond).
      */
     fun project(initialVelocity: Float, decelerationRate: Float = CatchUpTunables.decelerationRate): Float {
         val rate = min(max(decelerationRate, 0.9f), 0.9995f)
@@ -116,7 +116,7 @@ object CatchUpMetrics {
     /** The card with its side insets; the header and footer line up with it. */
     val stageMaxWidth: Dp get() = cardMaxWidth + sideInset * 2
 
-    /** Concentric with the 28 pt composer capsule inset 12 pt from the card's edges (`28 + 12 = 40`). */
+    /** Concentric with the 28 dp composer capsule inset 12 dp from the card's edges (`28 + 12 = 40`). */
     val cornerRadius: Dp get() = CatchUpTunables.cornerRadius.dp
 
     /**

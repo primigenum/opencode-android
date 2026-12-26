@@ -31,8 +31,8 @@ import kotlin.math.abs
 /**
  * A row's lead while the drawer selects: [rest] (the project tile, or the Inbox Sidebar's dot)
  * crossfades and shrinks into the [SelectionCheck], and the lead widens from [restWidth] to
- * [selectWidth]. The held row's check pops in first; the others follow in a wave out from it, one
- * stagger step per row's height away. Leaving plays it back at once. Reduce Motion fades.
+ * [selectWidth]. The held row's check pops in first; the others follow in a stagger out from it,
+ * one step per row's height away. Leaving plays it back at once. Reduce Motion fades.
  */
 @Composable
 internal fun SelectionLead(
@@ -55,7 +55,7 @@ internal fun SelectionLead(
     val rowStep = with(LocalDensity.current) { 48.dp.toPx() }
 
     // The held row is the one chosen as selection begins. Side effects run before any row's
-    // launched effect, so the wave knows where it starts.
+    // launched effect, so the stagger knows where it starts.
     SideEffect {
         if (selecting && !wasSelecting[0] && checked == true) selection?.originY = coordinates[0]?.centerY()
         wasSelecting[0] = selecting

@@ -254,7 +254,7 @@ private fun HomeLayout(
             }
         },
         // The drawer's panel; Home hosts the delete confirmation. The drawer's selection reaches
-        // the rows' checks, which wave out from the held row.
+        // the rows' checks, which stagger out from the held row.
         drawer = {
             CompositionLocalProvider(LocalDrawerSelection provides view.selection) {
                 HomeDrawer(store, view, Modifier.fillMaxSize(), hostsDeleteConfirmation = false)
