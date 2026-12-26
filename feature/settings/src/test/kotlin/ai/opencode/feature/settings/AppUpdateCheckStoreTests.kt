@@ -1,9 +1,11 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.testing.TestIsolationRule
 import android.content.Context
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -14,6 +16,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class AppUpdateCheckStoreTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     @Test fun theLastCheckPersistsAcrossStoreInstances() {
         val context = RuntimeEnvironment.getApplication()
         val preferences = context.getSharedPreferences("app_update", Context.MODE_PRIVATE)
