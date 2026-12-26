@@ -890,12 +890,12 @@ class ServerLinkTests {
     private fun expectTimeout(fixture: WireFixture, deadline: Duration, sendsALine: Boolean) = runBlocking {
         val clock = GateClock()
         val outcome = CompletableDeferred<OpenCodeClientError?>()
-        val sawLine = CompletableDeferred<Unit>()
+        val linesRead = Channel<Unit>(Channel.UNLIMITED)
         val reader = launch(Dispatchers.Default) {
-            // The stream tells the link about each line; the test waits on that, not on a fixed
-            // pause, so a slow machine can't read the first line after time has moved.
+            // The stream tells the link about each line after the watchdog notes it; the test
+            // waits on that, not on a fixed pause, so no line lands after time has moved.
             withDependenciesSuspending({
-                this[ServerLinkClient] = ServerLinkClient.testValue.copy(noteStreamActivity = { sawLine.complete(Unit) })
+                this[ServerLinkClient] = ServerLinkClient.testValue.copy(noteStreamActivity = { linesRead.trySend(Unit) })
             }) {
                 NetworkRetry.clock.withValue(clock) {
                     try {
@@ -911,8 +911,13 @@ class ServerLinkTests {
                 }
             }
         }
-        // Let the request (and its first line, when the fixture sends one) land before time moves.
-        if (sendsALine) withTimeout(5_000) { sawLine.await() } else withTimeout(5_000) { fixture.awaitRequest() }
+        // Let the request and its lines land before time moves. The trailing blank line after the
+        // frame would otherwise re-arm the watchdog's idle deadline at whatever the clock reads.
+        if (sendsALine) {
+            withTimeout(5_000) { repeat(2) { linesRead.receive() } }
+        } else {
+            withTimeout(5_000) { fixture.awaitRequest() }
+        }
         val firstSleep = withTimeout(5_000) { clock.nextSleep() }
         if (sendsALine) {
             // The watchdog wakes at its first deadline and sleeps to the idle one.
