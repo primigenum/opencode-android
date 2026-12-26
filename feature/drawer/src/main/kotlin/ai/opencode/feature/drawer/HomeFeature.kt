@@ -1166,7 +1166,7 @@ private fun HomeFeature.State.syncingOutgoingDetailDraft(targetIsDraft: Boolean 
     if (catchUp != null || !old.readsOnView || old.carriedDictation != null) return this
     val persistence = dependency(ComposerPersistence)
     if (targetIsDraft && old.isDraft) {
-        persistence.clearDraft(server.persistenceID, null, false)
+        persistence.clearDraft(server.persistenceID, null)
         return this
     }
     if (old.sessionComposer.isEmpty) return this
@@ -1225,7 +1225,7 @@ private fun HomeFeature.State.restoringPersistedDraft(
                 persistence.promoteDraftOutboxToSession(server.persistenceID, entry.draftID, created.id)
                 val nilDraft = persistence.loadDraft(server.persistenceID, null)
                 if (nilDraft != null) {
-                    persistence.clearDraft(server.persistenceID, null, false)
+                    persistence.clearDraft(server.persistenceID, null)
                     if (persistence.loadDraft(server.persistenceID, created.id) == null) {
                         persistence.scheduleDraft(server.persistenceID, created.id, null, nilDraft.draft)
                     }

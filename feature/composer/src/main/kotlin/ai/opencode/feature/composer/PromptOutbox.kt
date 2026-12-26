@@ -372,7 +372,11 @@ class PromptOutbox(
         return if (found) stream else null
     }
 
-    /** Waiting to try a send again. Nothing on screen shows it (a retry reads as sent); tests wait on it. */
+    /**
+     * Waiting to try a send again. Nothing on screen shows it (a retry reads as sent); tests wait on it.
+     * Public rather than `internal`: the session module's tests drive it across modules and there are
+     * no test fixtures to share it through.
+     */
     fun isRetrying(messageID: String): Boolean = synchronized(lock) {
         val (key, index) = locate(messageID) ?: return false
         storage.lanes[key]?.items?.get(index)?.phase == Phase.Retrying

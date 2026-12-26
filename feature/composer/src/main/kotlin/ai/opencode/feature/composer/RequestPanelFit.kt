@@ -295,6 +295,3 @@ private class RequestPanelScroll {
     var offset by mutableFloatStateOf(0f)
     var overflow = 0
 }
-
-
-/** Bounds only the vertical extent; the sides stay open for content placed past them. */
