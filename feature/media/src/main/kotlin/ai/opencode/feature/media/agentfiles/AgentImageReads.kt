@@ -72,14 +72,13 @@ object AgentImageHeader {
         else AgentImageSize(width.toDouble(), height.toDouble())
     }
 
-    private val pngSignature = intArrayOf(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)
     private val ihdr = intArrayOf(0x49, 0x48, 0x44, 0x52)
 
     /** `IHDR` follows the 8-byte signature: width and height, big-endian. */
     fun pngSize(data: ByteArray, count: Int = data.size): AgentImageSize? {
         if (count < 24) return null
         fun byte(at: Int) = data[at].toInt() and 0xFF
-        if (pngSignature.indices.any { byte(it) != pngSignature[it] }) return null
+        if (!ImageMimeTypes.isPng(data)) return null
         if (ihdr.indices.any { byte(12 + it) != ihdr[it] }) return null
         fun word(at: Int): Long = (0 until 4).fold(0L) { acc, i -> (acc shl 8) or byte(at + i).toLong() }
         val width = word(16)
@@ -91,7 +90,7 @@ object AgentImageHeader {
     fun jpegSize(data: ByteArray, count: Int = data.size): AgentImageSize? {
         val length = minOf(count, 256 * 1024)
         fun byte(at: Int) = data[at].toInt() and 0xFF
-        if (length <= 4 || byte(0) != 0xFF || byte(1) != 0xD8) return null
+        if (length <= 4 || !ImageMimeTypes.isJpegStart(data)) return null
         var index = 2
         while (index + 9 < length) {
             if (byte(index) != 0xFF) return null
