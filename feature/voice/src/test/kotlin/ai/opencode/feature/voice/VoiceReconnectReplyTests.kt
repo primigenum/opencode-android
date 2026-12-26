@@ -10,11 +10,14 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -27,6 +30,7 @@ import java.time.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 /**
  * A request steered into OPENCODE IOS while it was still answering the one before, then two network
@@ -310,11 +314,21 @@ class VoiceReconnectReplyTests {
         store.exhaustive = false
         store.send(VoiceFeature.Action.CallEvent(VoiceCallEvent.ServerDelegation(callID = "del_1")))
         store.receiveAfterActorWork(::isDelegatorFinished, timeout = 5.seconds)
-        assertTrue(untilAfterActorWork {
-            completed.isNotEmpty() &&
+        val deadline = TimeSource.Monotonic.markNow() + 5.seconds
+        while (true) {
+            store.skipReceivedActions()
+            if (completed.isNotEmpty() &&
                 store.state.replyWatch.watched.any { it.promptID == "msg_steer" } &&
                 store.state.delegatorWork.isEmpty()
-        })
+            ) break
+            if (deadline.hasPassedNow()) {
+                throw AssertionError(
+                    "The reply watch never registered msg_steer: completed=$completed, " +
+                        "watched=${store.state.replyWatch.watched}, delegatorWork=${store.state.delegatorWork}",
+                )
+            }
+            withContext(Dispatchers.Default) { yield() }
+        }
         val note = VoiceDelegator.deliveredBeforeFailure(listOf(VoiceDelegator.SentPrompt(sessionID = ios, title = "OPENCODE IOS", promptID = "msg_steer")))
         assertEquals(listOf(VoiceHandoff.completion(note)), completed)
         assertFalse(completed.any { it.contains("could not take that request") })
