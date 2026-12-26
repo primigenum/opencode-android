@@ -92,16 +92,16 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.min
 import kotlinx.coroutines.delay
 
-// Port of iOS `Session/SessionView+ComposerControls.swift`: the composer's leading and trailing
-// controls, the request bar's controls, the mic's hold-to-dictate wiring and the dictation row.
+// The composer's leading and trailing controls, the request bar's controls, the mic's
+// hold-to-dictate wiring and the dictation row.
 
-/** iOS's 44 pt control slot; Android's targets are 48 dp. */
+/** The composer controls' square slot, in dp (the minimum target). */
 private const val SLOT = 48f
 
 /**
- * iOS `composerLeadingControls(expanded:recording:fading:)`: + (the recording's × while
- * dictating), then the expanded row's agent and model chips, revealed with the keyboard morph's
- * expansion ([ComposerKeyboardReveal]). The secondary mic stays beside Send in either pose.
+ * The composer's leading controls: + (the recording's × while dictating), then the expanded row's
+ * agent and model chips, revealed with the keyboard morph's expansion ([ComposerKeyboardReveal]).
+ * The secondary mic stays beside Send in either pose.
  */
 @Composable
 internal fun SessionComposerEnv.ComposerLeadingControls(expanded: Boolean, recording: Boolean) {
@@ -138,8 +138,8 @@ internal fun SessionComposerEnv.ComposerLeadingControls(expanded: Boolean, recor
 }
 
 /**
- * iOS `ComposerAgentChip` (Agent Selection): the current agent's name, opening a
- * menu of the server's primary agents; mounted as the composer expands, which refreshes the list.
+ * The current agent's name (Agent Selection), opening a menu of the server's primary agents;
+ * mounted as the composer expands, which refreshes the list.
  */
 @Composable
 private fun SessionComposerEnv.AgentButton() {
@@ -162,8 +162,8 @@ private fun SessionComposerEnv.AgentButton() {
 }
 
 /**
- * The model control (iOS `modelButton`): One Picker's [OnePickerChip]; a tap grows One Picker
- * out of the composer, or opens it in a sheet when the morph can't present.
+ * The model control: One Picker's [OnePickerChip]; a tap grows One Picker out of the composer,
+ * or opens it in a sheet when the morph can't present.
  */
 @Composable
 private fun SessionComposerEnv.ModelButton(enabled: Boolean) {
@@ -175,7 +175,7 @@ private fun SessionComposerEnv.ModelButton(enabled: Boolean) {
             state = picker,
             controller = panels?.onePicker ?: unmounted,
             onEvent = { event -> modelPickerAction(event)?.let(store::send) },
-            // iOS `openOnePicker()`: the picker grows out of the composer in the keyboard's place.
+            // The picker grows out of the composer in the keyboard's place.
             onOpen = {
                 if (composerTextTakesDoubleTap()) return@OnePickerChip
                 if (panels != null && panels.canPresentOnePickerMorph) {
@@ -193,15 +193,15 @@ private fun SessionComposerEnv.ModelButton(enabled: Boolean) {
 }
 
 /**
- * iOS `composerTextTakesDoubleTap`: a chip's or the composer's own tap that's really a double
- * tap's second half on the text ([ai.opencode.feature.composer.ComposerSwipeInput.takesDoubleTap]).
+ * A chip's or the composer's own tap that's really a double tap's second half on the text
+ * ([ai.opencode.feature.composer.ComposerSwipeInput.takesDoubleTap]).
  */
 internal fun SessionComposerEnv.composerTextTakesDoubleTap(): Boolean = host.fieldLink.input?.takesDoubleTap() == true
 
 /**
- * iOS `attachmentButton`: :feature:composer's [AttachmentPickerButton]. + opens the attachment
- * menu, which hangs from it; turned 45° it's the menu's close and, on its tinted circle, the
- * recording's × (red while sliding has armed cancel).
+ * :feature:composer's [AttachmentPickerButton]. + opens the attachment menu, which hangs from it;
+ * turned 45° it's the menu's close and, on its tinted circle, the recording's × (red while sliding
+ * has armed cancel).
  */
 @Composable
 private fun SessionComposerEnv.AttachmentButton() {
@@ -222,8 +222,8 @@ private fun SessionComposerEnv.AttachmentButton() {
 }
 
 /**
- * iOS `answerLeadingControls(_:recording:fading:)`: answering a request, your own answer's mark
- * takes +'s place. While dictating, + comes back as the recording's ×.
+ * Answering a request, your own answer's mark takes +'s place. While dictating, + comes back as
+ * the recording's ×.
  */
 @Composable
 internal fun SessionComposerEnv.AnswerLeadingControls(bar: RequestBar, recording: Boolean, rowAlpha: Float) {
@@ -253,7 +253,7 @@ internal fun SessionComposerEnv.AnswerLeadingControls(bar: RequestBar, recording
                                 Modifier
                                     .clickable(
                                         role = Role.Button,
-                                        // iOS `accessibilityHint`: TalkBack's click label.
+                                        // TalkBack's click label.
                                         onClickLabel = when {
                                             draftEmpty -> stringResource(R.string.session_answer_own_type_label)
                                             bar.isCustom -> stringResource(R.string.session_answer_own_clear_label)
@@ -282,8 +282,8 @@ internal fun SessionComposerEnv.AnswerLeadingControls(bar: RequestBar, recording
 }
 
 /**
- * iOS `answerTrailingControls(_:)`: answering a request, the composer's mic, then Send (quiet until
- * the page has an answer), Next on an earlier page, or Deny/Dismiss.
+ * Answering a request: the composer's mic, then Send (quiet until the page has an answer), Next
+ * on an earlier page, or Deny/Dismiss.
  */
 @Composable
 internal fun SessionComposerEnv.AnswerTrailingControls(bar: RequestBar) {
@@ -366,8 +366,8 @@ internal fun SessionComposerEnv.AnswerTrailingControls(bar: RequestBar) {
                             .openCodeTapTarget(accessibility = false)
                             .semantics(mergeDescendants = true) {
                                 contentDescription = if (retries) retryLabel else if (bar.isLast) sendLabel else nextLabel
-                                // iOS `accessibilityHint` on a disabled control: TalkBack reads no click
-                                // label there, so the reason is its state.
+                                // TalkBack reads no click label on a disabled control, so the reason
+                                // is its state.
                                 if (!ready) stateDescription = answerRequiredState
                                 testTag = if (bar.isLast) "request-send" else "request-next"
                             },
@@ -389,7 +389,7 @@ internal fun SessionComposerEnv.AnswerTrailingControls(bar: RequestBar) {
     }
 }
 
-/** iOS `secondaryMicButton`: dictation beside the call or Stop. */
+/** Dictation beside the call or Stop. */
 @Composable
 internal fun SessionComposerEnv.SecondaryMicButton() {
     ComposerHidden(foldsHeldMic) {
@@ -406,9 +406,9 @@ internal fun SessionComposerEnv.SecondaryMicButton() {
 }
 
 /**
- * iOS `holdToDictateButton(label:)`: the mic's touch handling. While recording, the composer row is
- * hidden under [DictationScopeBar], but this stays mounted beneath because it owns the finger until
- * it lifts. TalkBack's activation locks a recording (or, dictating, puts the words in).
+ * The mic's touch handling. While recording, the composer row is hidden under [DictationScopeBar],
+ * but this stays mounted beneath because it owns the finger until it lifts. TalkBack's activation
+ * locks a recording (or, dictating, puts the words in).
  */
 @Composable
 private fun SessionComposerEnv.HoldToDictate(label: String, content: @Composable () -> Unit) {
@@ -433,8 +433,8 @@ private fun SessionComposerEnv.HoldToDictate(label: String, content: @Composable
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 contentDescription = label
-                // iOS `accessibilityHint` “Tap to dictate into your message, or touch and hold to
-                // record and send”: TalkBack voices its own gesture before the click label.
+                // “Tap to dictate into your message, or touch and hold to record and send”:
+                // TalkBack voices its own gesture before the click label.
                 onClick(label = dictateHint) {
                     if (store.state.isDictating) {
                         store.send(Action.dictationInsertTapped)
@@ -450,9 +450,9 @@ private fun SessionComposerEnv.HoldToDictate(label: String, content: @Composable
 }
 
 /**
- * iOS `trailingButton(_:)`: Send (or, mid-run, Steer with a hold for Queue), Stop (held: a call),
- * the mic, or Call. Each control is its own composable, so a press can't change meaning when a
- * run starts or ends under the finger.
+ * The trailing control: Send (or, mid-run, Steer with a hold for Queue), Stop (held: a call), the
+ * mic, or Call. Each control is its own composable, so a press can't change meaning when a run
+ * starts or ends under the finger.
  */
 @Composable
 internal fun SessionComposerEnv.TrailingButton(control: ComposerTrailingControl) {
@@ -465,11 +465,9 @@ internal fun SessionComposerEnv.TrailingButton(control: ComposerTrailingControl)
         steers -> stringResource(R.string.session_steer_message_description)
         else -> control.accessibilityLabel
     }
-    // VoiceOver stays in the trailing slot when the Send just pressed turns into Stop, or
-    // the Stop into Send: iOS swaps the control inside one slot whose accessibility element keeps
-    // its frame (SessionView+ComposerControls.swift:400-447). Here each control is its own node,
-    // so TalkBack lost its focus with the pressed one and fell back to the screen's first element
-    // ("Open sessions"); the control that replaces it within a few seconds takes it instead.
+    // Each control is its own node, so when Send turns into Stop or back TalkBack lost its focus
+    // with the pressed one and fell back to the screen's first element ("Open sessions"); the
+    // control that replaces it within a few seconds takes it instead.
     val kind = when (control) {
         ComposerTrailingControl.Stop -> true
         is ComposerTrailingControl.Send -> false
@@ -513,7 +511,7 @@ internal fun SessionComposerEnv.TrailingButton(control: ComposerTrailingControl)
             steers -> DeliveryMenu(
                 onSend = { sendMessage(if (it == ai.opencode.server.model.OpenCodeDelivery.Queue) Action.QueueTapped else Action.SendTapped) },
                 enabled = !disabled,
-                // iOS `accessibilityHint` “Steers at the next step. Touch and hold to queue after this response.”
+                // “Steers at the next step. Touch and hold to queue after this response.”
                 clickLabel = stringResource(R.string.session_delivery_steer_label),
                 longClickLabel = stringResource(R.string.session_delivery_queue_label),
             ) { menuModifier ->
@@ -558,7 +556,7 @@ internal fun SessionComposerEnv.TrailingButton(control: ComposerTrailingControl)
     }
 }
 
-/** iOS `dictationTrailingControls(_:)`: dictating into the draft (not held): Stop and Send. */
+/** Dictating into the draft (not held): Stop and Send. */
 @Composable
 internal fun SessionComposerEnv.DictationTrailingControls(controls: ComposerControls.DictationControls) {
     if (controls.isCorrection) {

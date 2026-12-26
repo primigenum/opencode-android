@@ -97,7 +97,7 @@ import kotlin.math.max
 // menu is a Material dropdown that runs the Session sheet's actions without opening it
 // (`Action.SessionMenu`).
 
-/** The header's controls: the 44 pt glass circle, as a 48 dp tonal circle (the minimum target). */
+/** The header's controls: a 48 dp tonal circle (the minimum target). */
 internal val headerButtonSize: Dp = max(HeaderBlurTunables.buttonSize.value, 48f).dp
 
 /** The AX sizes start at about 1.65× body. */

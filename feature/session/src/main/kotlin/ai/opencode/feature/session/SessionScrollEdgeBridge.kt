@@ -15,12 +15,11 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * Port of iOS `SessionScrollEdgeBridge` (`Transcript/TranscriptListView.swift`), which the
- * transcript port leaves to the session screen: what the transcript list and the session chrome
- * share without re-rendering the session. The composer's height (the list's bottom inset), how
- * far content has scrolled under the header (the backdrop's reveal), a jump-to-latest request,
- * and when this screen first drew each Working-line event (so a remount never replays Starting
- * Up or a finale). Plain object, not a reducer: values change per frame.
+ * What the transcript list and the session chrome share without re-rendering the session: the
+ * composer's height (the list's bottom inset), how far content has scrolled under the header
+ * (the backdrop's reveal), a jump-to-latest request, and when this screen first drew each
+ * Working-line event (so a remount never replays Starting Up or a finale). Plain object, not a
+ * reducer: values change per frame.
  */
 @Stable
 class SessionScrollEdgeBridge {
@@ -42,7 +41,7 @@ class SessionScrollEdgeBridge {
     /** Bumped to scroll the list to its latest row. */
     var jumpRequest by mutableIntStateOf(0)
 
-    /** iOS `onBorrowedDrag`: drags on the controls over the list (Jump to latest, queued, capsule) scroll it. */
+    /** Drags on the controls over the list (Jump to latest, queued, capsule) scroll it. */
     val borrowedDrag = TranscriptBorrowedDrag()
 
     private val workingRunStamps = HashMap<String, Double>()

@@ -61,7 +61,7 @@ class Vec3(@JvmField val x: Double, @JvmField val y: Double, @JvmField val z: Do
     }
 }
 
-// MARK: Springs (prototypes/ios-kit/spring.js)
+// Springs
 
 data class GyroSpring(val response: Double, val damping: Double) {
     /** Advances a damped oscillator by [t] from displacement [x0] and velocity [v0]. */
@@ -127,7 +127,7 @@ class GyroValue(
     }
 }
 
-// MARK: Constants and helpers
+// Constants and helpers
 
 object Gyro {
     const val TAU = PI * 2
@@ -182,7 +182,7 @@ object Gyro {
     }
 }
 
-// MARK: Unwrapped angle with momentum
+// Unwrapped angle with momentum
 
 class GyroAngle(initial: Double = 0.0) {
     enum class Mode { hold, spin }
@@ -285,7 +285,7 @@ class GyroAngle(initial: Double = 0.0) {
     }
 }
 
-// MARK: Strokes
+// Strokes
 
 enum class GyroAngleKey { theta, e, a, r, phi, psi, psiD, psiG, psiN, rho }
 enum class GyroSpringKey { w, k, pitch, arc, floor, tail, dash, glint, notch, clip, cone }
@@ -385,7 +385,7 @@ data class GyroSpec(
     }
 }
 
-// MARK: Designs
+// Designs
 
 /** One state's design: how it enters, what it does every frame, and how it answers tool calls and output. */
 class GyroDesign(
@@ -404,7 +404,7 @@ class GyroDesign(
     val flash: GyroFlash? = null,
 )
 
-// MARK: The glyph
+// The glyph
 
 class ActivityGyro(op: AgentActivity = AgentActivity.idle, val reduceMotion: Boolean = false, seed: Double = 0.0) {
     enum class Global { body, flash, glow, ring, comet, orange, red, green, blue }
@@ -556,7 +556,7 @@ class ActivityGyro(op: AgentActivity = AgentActivity.idle, val reduceMotion: Boo
         return true
     }
 
-    // MARK: The LED field
+    // The LED field
 
     private class Live(
         val b: GyroStroke, val k: Double, val s: Double, val w: Double, val n: Vec3, val u: Vec3, val v: Vec3,
@@ -904,7 +904,7 @@ class GyroField(
     }
 }
 
-// MARK: Afterglow and flash (`prototypes/activity-glyph/round4.html`)
+// Afterglow and flash (`prototypes/activity-glyph/round4.html`)
 
 /**
  * A phosphor's time constants (seconds): light rises toward the field over [attack] and falls
