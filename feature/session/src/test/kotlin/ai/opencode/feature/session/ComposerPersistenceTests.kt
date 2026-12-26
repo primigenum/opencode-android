@@ -23,6 +23,8 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
+import ai.opencode.feature.session.SessionTestSupport.eventuallyTrue
+import ai.opencode.feature.session.SessionTestSupport.freshHarness
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.settle
@@ -805,23 +807,4 @@ class ComposerPersistenceTests {
         assertEquals(listOf(createdSession.id), postedSessions.value)
     }
 
-    /** Waits (real time, bounded) for a write on the persistence writer's own thread. */
-    private suspend fun eventuallyTrue(condition: () -> Boolean) {
-        repeat(200) {
-            if (condition()) return
-            kotlinx.coroutines.delay(10)
-        }
-    }
-
-    /** A later phase of a test on a fresh [Harness] after the first's effects were skipped. */
-    private suspend fun freshHarness(block: suspend (Harness) -> Unit) {
-        kotlinx.coroutines.coroutineScope {
-            val harness = Harness(this)
-            try {
-                block(harness)
-            } finally {
-                harness.skipInFlightEffects()
-            }
-        }
-    }
 }

@@ -18,9 +18,13 @@ import android.os.Looper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -32,6 +36,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.File
 import java.nio.file.Files
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Android's drop is a `ClipData` the composer sorts in
@@ -45,11 +50,20 @@ import java.nio.file.Files
 class TranscriptDragTests {
     @get:Rule val isolation = TestIsolationRule()
 
+    /** Drains the main looper until [condition] holds, failing the test after 5 seconds. */
     private fun idleUntil(condition: () -> Boolean) {
-        repeat(500) {
-            shadowOf(Looper.getMainLooper()).idle()
-            if (condition()) return
-            Thread.sleep(5)
+        try {
+            runBlocking {
+                withTimeout(5.seconds) {
+                    while (true) {
+                        shadowOf(Looper.getMainLooper()).idle()
+                        if (condition()) return@withTimeout
+                        delay(5)
+                    }
+                }
+            }
+        } catch (_: TimeoutCancellationException) {
+            throw AssertionError("Condition did not hold within 5s")
         }
     }
 

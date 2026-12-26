@@ -134,7 +134,7 @@ Parameterized iOS tests loop over their arguments. Each file's KDoc lists what i
 | `ModelVisibilityTests.swift` | `ModelVisibilityTests.kt` | 5 | Rules → `:server`, Settings → `:feature:settings` Sync b1c67259 (0fbb99f8): the picker tests read One Picker's sections (`OnePickerCatalog.sections`, private `onePickerSections`) in place of the Sheet's. |
 | `VoiceFeatureTests+Screen.swift` (deferred by voice) | `VoiceFeatureTestsScreenSession.kt` | 11 | rest in `:feature:voice`. Sync f657969b: only a `familyPendingRequests` stub and voice-side checks changed (341d1e61, ported in `:feature:voice`). Sync 01eef583 (fe6cd248): `inheritedModel` → `currentModel` set on the draft. |
 | `VoiceFeatureTests.swift`, `VoiceSessionToolsTests.swift`, `FloatingCallStageTests.swift`, `VoiceRouteTests.swift`, `VoiceLiveTests.swift` (deferred by voice) | `VoiceFeatureTestsSession.kt`, `VoiceSessionToolsTestsSession.kt`, `FloatingCallStageTestsSession.kt` (`eachRequestDockingOnTheShowingScreenShrinksTheCall`), `VoiceRouteTestsSession.kt`, `VoiceLiveTestsSession.kt` | 7 | Settings halves → settings, Home halves → drawer Sync b1c67259 (ea61212b): `FloatingCallModelTests.swift` deleted with iOS, and its 2 session halves here. |
-| `ComposerIdentityTests.swift` | `ComposerIdentityTests.kt` | 1 (`pushingAndPoppingSubagentKeepsComposerStructuralIdentity`: Robolectric hosts `SessionView` and compares the text field's semantics node across `isCovered` flips; iOS swaps its refresh action for the flip, here `PreviewStateReplaced`) | – |
+| `ComposerIdentityTests.swift` | `ComposerIdentityTests.kt` | 2 (`pushingAndPoppingSubagentKeepsComposerStructuralIdentity`: Robolectric hosts `SessionView` and compares the text field's semantics node across `isCovered` flips; iOS swaps its refresh action for the flip, here `PreviewStateReplaced`; `activityRecreationDoesNotRestartSessionTaskOrDropVisibility`: Android-only activity lifecycle) | – |
 | `RaiseToTalkTests.swift` (+`Routing`) | `RaiseToTalkTests.kt` | 11 | 27 raise-detector/audio-routing tests → `:feature:voice`, ported there (sync dccec82e added 3 detector tests there) |
 | `CallTriggerTests.swift` | `CallTriggerTests.kt` | 7 | – (`eachTriggerHasItsOwnLogLine` checks the shortcut origin names Android's Assistant instead of Back Tap; `ComposerCallPress.isTap` takes uptime millis) |
 | `IdleVoiceSensorsTests.swift` | `IdleVoiceSensorsTests.kt` | 2 (`startingAPhoneKeyCallWarmsItsConnectionOnce`, sync 911ab132; `aCoveredScreenStartsNoCallFromTheEar`, c056c55c) | warm window → `:feature:voice`, ported there |
@@ -171,7 +171,7 @@ Not ported here (subject is another module): `SubagentStackTests` (`HomeFeature`
 `SessionFeature` test: server decoding and transcript rows). `DiagnosticsRecorderTests.headerResolutionNotifiesObserversWhenChanged`
 (deferred here by core) is n/a: Android records no resolved header style (`devtools.md`).
 
-Total (`./gradlew :feature:session:testDebugUnitTest`): 906 tests, 0 failures.
+Total (`./gradlew :feature:session:testDebugUnitTest`, measured 2026-12-26): 1081 tests across 94 suites, 0 failures, 0 skipped.
 
 Code bugs the ported tests found (each in its own commit): `:server` `decodeTranscript` dropped
 the page's cursor/context capture (`TaskLocal` gains `currentBlocking()`, mirrored by a

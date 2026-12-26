@@ -74,8 +74,9 @@ class ShellGlyphTests {
         assertTrue("$coasting laps while coasting", coasting in 1..3)
         val coastedAt = run.phases.firstOrNull { it.second == ShellPromptGlyph.Phase.coast && it.first > 3.4 }?.first
         val restedAt = run.phases.lastOrNull { it.second == ShellPromptGlyph.Phase.rest }?.first
-        assertNotNull(coastedAt)
-        if (coastedAt != null && restedAt != null) assertTrue(restedAt > coastedAt && restedAt - 3.4 < 4)
+        assertNotNull("coast phase after the burst", coastedAt)
+        assertNotNull("rest phase after coasting", restedAt)
+        assertTrue("rested at $restedAt after coast started at $coastedAt", restedAt!! > coastedAt!! && restedAt - 3.4 < 4)
         assertEquals(ShellPromptGlyph.Phase.rest, run.glyph.phase)
         assertTrue(abs(run.glyph.offset) < 0.01)
     }
