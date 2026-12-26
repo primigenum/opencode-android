@@ -137,27 +137,26 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
-// Port of iOS `Session/SessionView.swift`: the session screen scaffold. The transcript runs
-// full-bleed under the header and the composer; the header's backdrop and controls sit over its
-// top, the composer (`SessionComposer`, SessionView+Composer's port) over its bottom, and the
-// background-work capsule and panel over both. Sheets follow `activePicker`; lifecycle changes
-// reach the reducer as actions (no side effects here), from `SessionLifecycle`
+// The session screen scaffold. The transcript runs full-bleed under the header and the composer;
+// the header's backdrop and controls sit over its top, the composer (`SessionComposer`) over its
+// bottom, and the background-work capsule and panel over both. Sheets follow `activePicker`;
+// lifecycle changes reach the reducer as actions (no side effects here), from `SessionLifecycle`
 // (`SessionViewLifecycle.kt`).
 //
-// iOS's per-view gesture state (the model list, dictation holds, the
-// request panel's room) belongs to the composer and picker views on Android, each in its own file.
+// Per-view gesture state (the model list, dictation holds, the request panel's room) belongs to
+// the composer and picker views, each in its own file.
 
 /**
  * One session screen (or a new session's draft): header, transcript, composer, sheets.
  *
- * @param navigationIcon the drawer button Home supplies (iOS `drawerControl`); unused while
- *   [onBack] or [onCatchUpOpen] is set.
+ * @param navigationIcon the drawer button Home supplies; unused while [onBack] or
+ *   [onCatchUpOpen] is set.
  * @param listContext what Home knows about this session (project, pin, unread, mute).
  * @param onConnectionAction Server Flow: the connection pill was acted on.
  * @param onBack set on a subagent pushed over its parent: the header trades the drawer button for Back.
  * @param onCatchUpOpen set while the session is a catch-up card: the title leaves Catch Up for the session.
- * @param hostedCall the call its root owns, on a pushed subagent (iOS `hostedCall`): its cards and
- *   bar show here, as the screen's own call would.
+ * @param hostedCall the call its root owns, on a pushed subagent: its cards and bar show here,
+ *   as the screen's own call would.
  */
 @Composable
 fun SessionView(
@@ -177,8 +176,8 @@ fun SessionView(
     val goalAnchor = rememberBackgroundWorkAnchor()
     val sideQuestionsAnchor = rememberBackgroundWorkAnchor()
     // What the composer shares with the screen around it (the capsule's place, jump to latest, the + menu).
-    // The pill a session opens with (a cold launch's reconnect) is there from its first frame, as
-    // iOS's is, rather than rising in over the last row a frame later.
+    // The pill a session opens with (a cold launch's reconnect) is there from its first frame,
+    // rather than rising in over the last row a frame later.
     // So is the jump button a recreated screen showed (F-38).
     val composerHost = remember {
         SessionComposerHost().apply {
@@ -236,12 +235,12 @@ fun SessionView(
     val openOtherCapsule: (open: BackgroundWorkAnchor, point: Offset) -> Unit = { open, point ->
         listOf(backgroundWorkAnchor, goalAnchor, sideQuestionsAnchor).firstOrNull { it !== open && it.bounds?.contains(point) == true }?.let(showPanel)
     }
-    // iOS `floatingCallCoverage(sessionLifecycle)`: what the Living Orb's card covers gives way.
+    // What the Living Orb's card covers gives way.
     if (!isInertPreview) {
         SessionFloatingCallCoverage(store, callStore, composerHost, attachmentMenu)
     }
-    // iOS `clearOverClientToolCard()`: an agent's screen request or link came up, so the keyboard
-    // and the composer's panels would stand over its card.
+    // An agent's screen request or link came up, so the keyboard and the composer's panels would
+    // stand over its card.
     val holdsClientToolCard by remember(callStore) { callStore?.let { call -> call.states.map { it.holdsClientToolCard } } ?: flowOf(false) }
         .collectAsState(false)
     LaunchedEffect(holdsClientToolCard) {
@@ -256,11 +255,11 @@ fun SessionView(
         composerHost.modelPanels?.closeModelPanels()
     }
 
-    // iOS `orbClearance`: the room a resting orb takes above the composer, so it covers none of
-    // the transcript's end. Beside the composer's column or dragged well up it makes none; only
-    // the screen showing makes room.
+    // The room a resting orb takes above the composer, so it covers none of the transcript's
+    // end. Beside the composer's column or dragged well up it makes none; only the screen showing
+    // makes room.
     // The composer's frame lives in `orbGeometry` and is read only by `OrbClearance`, during a
-    // call, so the composer riding the keyboard doesn't recompose SessionView (iOS d0b24aaa).
+    // call, so the composer riding the keyboard doesn't recompose SessionView.
     val orbGeometry = remember { OrbClearanceGeometry() }
     OrbClearance(callStore, orbGeometry, isCovered, composerHost)
 
@@ -293,7 +292,6 @@ fun SessionView(
         SessionPermissionPrompts(isCovered)
     }
 
-    SessionMediaHost {
     CompositionLocalProvider(
         LocalAgentActivityScope provides agentScope,
         LocalSessionComposerHost provides composerHost,
@@ -301,9 +299,8 @@ fun SessionView(
         LocalDotScopeCovered provides isCovered,
         LocalSessionAttachmentMenu provides attachmentMenu,
     ) {
-        // The + menu draws above the background-work capsule (iOS: the menu's glass covers it).
-        // iOS `ComposerWindowTouchObserver` on the window: the screen's latest touch-down, for the
-        // model chip's double-tap check.
+        // The + menu draws above the background-work capsule (the menu's surface covers it).
+        // The screen's latest touch-down, for the model chip's double-tap check.
         Box(modifier.composerWindowTouches(composerHost.fieldLink.windowTouches)) {
         BackgroundWorkPresentation(
             anchor = backgroundWorkAnchor,
@@ -327,17 +324,15 @@ fun SessionView(
             inCall = work.inCall,
             transcript = scrollEdgeBridge.borrowedDrag,
             // The capsule draws above the + menu's dismiss area: tapping it closes the menu.
-            // iOS: typing ends, and the capsule draws above the menu's dismiss area: tapping it closes the menu.
             onToggle = {
                 composerHost.dismissComposerKeyboard()
                 attachmentMenu.closeAttachmentMenu()
             },
             onTapElsewhere = { openOtherCapsule(backgroundWorkAnchor, it) },
             // TalkBack reads the header, then the transcript, then the background-work capsule, then
-            // the composer, as VoiceOver reads iOS's top overlay first and the rest top to bottom: the
-            // header draws over the transcript, so it came after it (QA P-06). The group is the
-            // presentation's, not the screen's, so the capsule drawn over the screen sits in it by
-            // its place above the composer (iOS `SessionView+Composer.swift:209-241`), not after
+            // the composer, in top-to-bottom overlay order: the header draws over the transcript, so
+            // it came after it (QA P-06). The group is the presentation's, not the screen's, so the
+            // capsule drawn over the screen sits in it by its place above the composer, not after
             // everything (QA AB-02).
             // The screen leaves the accessibility tree while Session Media covers it.
             modifier = Modifier
@@ -444,8 +439,8 @@ fun SessionView(
                         .windowInsetsPadding(WindowInsets.bottomSafeArea)
                         .imePadding()
                         .padding(bottom = if (onCatchUpOpen == null) 0.dp else CATCH_UP_COMPOSER_CLEARANCE.dp)
-                        // The room between the status bar and the keyboard (iOS `requestPanelInputs.room`):
-                        // the composer never grows past it. Short of room (landscape with the keys up, a
+                        // The room between the status bar and the keyboard: the composer never grows
+                        // past it. Short of room (landscape with the keys up, a
                         // split screen) the header gives way, then the field's lines, then the
                         // attachments (`ComposerFoldLayout`), never the control row.
                         .layout { measurable, constraints ->
@@ -457,10 +452,10 @@ fun SessionView(
                             val placeable = measurable.measure(constraints.copy(maxHeight = room))
                             layout(placeable.width, placeable.height) { placeable.place(0, 0) }
                         }
-                        // The readable column (iOS `readableColumn()`): 720 wide at most, centred.
+                        // The readable column: 720 wide at most, centred.
                         .wrapContentWidth()
                         .widthIn(max = TranscriptMetrics.readableColumnWidth)
-                        // iOS `ComposerKeyboardStepHold`: the composer glides after a docked IME's unanimated step.
+                        // The composer glides after a docked IME's unanimated step.
                         .composerKeyboardStepHold()
                         .onSizeChanged { scrollEdgeBridge.composerHeight = with(density) { it.height.toDp().value } }
                         // The resting orb's room: the transcript's end rises above it.
@@ -500,21 +495,20 @@ fun SessionView(
             SessionAttachmentAlerts(importer)
         }
     }
-    }
 }
 
-/** iOS `CatchUpMetrics.composerClearance.bottom`. */
+/** The composer's clearance in a Catch Up card, in dp. */
 internal const val CATCH_UP_COMPOSER_CLEARANCE = 12f
 
 /**
  * What the composer rests on: the navigation bar, but at least 8 dp. Android-only: some phones
- * (HyperOS with the gesture hint hidden) report a 0 navigation bar, where iOS always has a safe area.
+ * (HyperOS with the gesture hint hidden) report a 0 navigation bar, so the floor keeps the inset.
  */
 internal val WindowInsets.Companion.bottomSafeArea: WindowInsets
     @Composable get() = navigationBars.union(WindowInsets(bottom = 8.dp))
 
 /**
- * iOS's soft scroll edge under the composer: rows fade into the canvas over the corner radius
+ * The soft scroll edge under the composer: rows fade into the canvas over the corner radius
  * below the composer surface's top, so nothing shows around its corners, beside it or under the
  * navigation bar.
  */
@@ -574,15 +568,15 @@ private data class BackgroundWorkModel(
     }
 }
 
-/** iOS `OrbClearanceGeometry`: the composer's frame in the window, in dp, for where the orb rests. */
+/** The composer's frame in the window, in dp, for where the orb rests. */
 private class OrbClearanceGeometry {
     var composer by mutableStateOf(Rect.Zero)
 }
 
 /**
- * iOS `orbClearance`: the room a resting orb takes above the composer, so it covers none of the
- * transcript's end. Beside the composer's column or dragged well up it makes none; only the screen
- * showing makes room. A leaf, so following the composer recomposes only this.
+ * The room a resting orb takes above the composer, so it covers none of the transcript's end.
+ * Beside the composer's column or dragged well up it makes none; only the screen showing makes
+ * room. A leaf, so following the composer recomposes only this.
  */
 @Composable
 private fun OrbClearance(
@@ -620,8 +614,8 @@ private fun Modifier.orbClearancePadding(host: SessionComposerHost): Modifier = 
 }
 
 /**
- * The + menu (iOS `attachmentMenuOverlay`, `toggleAttachmentMenu` and `chooseAttachment`) and what
- * it opens: Photos (the system photo picker), Files (the system document picker), Location (one at
+ * The + menu and what it opens: Photos (the system photo picker), Files (the system document
+ * picker), Location (one at
  * a time), Camera (when the device has one, the composer's full-screen [AttachmentCameraView]) and
  * Paste (while the clipboard holds an image, checked as the menu opens). The menu is a dropdown
  * hanging from the + ([SessionAttachmentDropdown]). It doesn't take focus, so the keyboard stays up
@@ -663,8 +657,7 @@ private fun SessionAttachmentMenu(
     HapticEffect(Haptic.lightTap, opened)
     HapticEffect(Haptic.tap, tapped)
 
-    // iOS `onChange(of: attachmentMenu)`: closed some other way, the keyboard comes back if the
-    // menu kept it.
+    // Closed some other way, the keyboard comes back if the menu kept it.
     var wasOpen by remember { mutableStateOf(isOpen) }
     LaunchedEffect(isOpen) {
         if (isOpen == wasOpen) return@LaunchedEffect
@@ -674,7 +667,7 @@ private fun SessionAttachmentMenu(
         menu.attachmentMenuRestoresFocus = false
         host.focusComposer()
     }
-    // iOS `onChange(of: messageFieldFocused)`: typing takes the menu's place.
+    // Typing takes the menu's place.
     val focused = host.messageFieldFocused
     LaunchedEffect(focused) {
         if (!focused || !menu.plusMenuIsOpen) return@LaunchedEffect
@@ -710,7 +703,7 @@ private fun SessionAttachmentMenu(
 
     fun choose(item: AttachmentMenuItem) {
         if (!menu.plusMenuIsOpen) return
-        // iOS `pasteAttachments`: the keyboard comes back as the menu closes.
+        // Paste: the keyboard comes back as the menu closes.
         if (item == AttachmentMenuItem.Paste) {
             menu.attachmentMenuRestoresFocus = true
             importer.pasteClipboardImages()
@@ -802,8 +795,8 @@ private fun SessionAttachmentDropdown(
 }
 
 /**
- * Behind the composer (iOS the capsule's `.background`): while the + menu is open, or Composer
- * Autocomplete's suggestions are, a tap anywhere else or a downward drag dismisses them.
+ * Behind the composer: while the + menu is open, or Composer Autocomplete's suggestions are, a
+ * tap anywhere else or a downward drag dismisses them.
  */
 @Composable
 private fun SessionComposerDismissArea(store: StoreOf<State, Action>, host: SessionComposerHost) {
@@ -822,9 +815,9 @@ private fun SessionComposerDismissArea(store: StoreOf<State, Action>, host: Sess
 }
 
 /**
- * The room the request panel's cap is made from (iOS `requestPanelInputs.room`): the screen's
- * height between the top safe area and the keyboard (or the bottom safe area). Its own
- * composable, so the keyboard's frames recompose only it.
+ * The room the request panel's cap is made from: the screen's height between the top safe area
+ * and the keyboard (or the bottom safe area). Its own composable, so the keyboard's frames
+ * recompose only it.
  */
 @Composable
 private fun RequestPanelRoomProbe(host: SessionComposerHost, modifier: Modifier) {
@@ -843,9 +836,9 @@ private fun RequestPanelRoomProbe(host: SessionComposerHost, modifier: Modifier)
 /**
  * Registers the screen's location prompt while it's on top, for the + menu's Location
  * ([LocationPermissionPrompt.install]), through an activity-result launcher the screen owns. The
- * microphone (dictation and calls, iOS `requestRecordPermission()` as they start) is asked through
- * the requesters the app's activity registers while it's resumed: a screen registering its own
- * would leave none behind when a pushed subagent's screen went.
+ * microphone (dictation and calls, asked as they start) is asked through the requesters the app's
+ * activity registers while it's resumed: a screen registering its own would leave none behind
+ * when a pushed subagent's screen went.
  */
 @Composable
 private fun SessionPermissionPrompts(isCovered: Boolean) {
@@ -872,14 +865,7 @@ private fun SessionPermissionPrompts(isCovered: Boolean) {
     }
 }
 
-/**
- * Full-screen media over the session (iOS `MediaPresenter`): the app's one root [MediaView]
- * (`AppView`) provides [LocalMediaPresenter]; the session draws inside it.
- */
-@Composable
-private fun SessionMediaHost(content: @Composable () -> Unit) = content()
-
-/** What the composer holds, above its field (iOS `pendingAttachmentsRow`). */
+/** What the composer holds, above its field. */
 @Composable
 private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExpanded: Boolean) {
     val attachments by store.observe { it.pendingAttachments }
@@ -930,9 +916,9 @@ private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExp
 }
 
 /**
- * iOS `presentComposerPhoto(_:)`: a pending photo full screen, paging through the composer's
- * photos, with Remove handing it back (the row reflows on `AttachmentRemoval`'s spring). The
- * keyboard steps aside while it's up and comes back after, if the composer is still this one.
+ * A pending photo full screen, paging through the composer's photos, with Remove handing it back
+ * (the row reflows on `AttachmentRemoval`'s spring). The keyboard steps aside while it's up and
+ * comes back after, if the composer is still this one.
  */
 private fun presentComposerPhoto(
     store: StoreOf<State, Action>,
@@ -976,23 +962,14 @@ private fun presentComposerPhoto(
     }
 }
 
-/** The system share sheet with [text] (iOS `ShareLink`). */
-internal fun shareText(context: android.content.Context, text: String) {
-    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text)
-    try {
-        context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
-    } catch (_: android.content.ActivityNotFoundException) {
-    }
-}
-
 /**
  * The transcript, composed while the screen measures, after the composer and the header: the
  * parent Box measures a `matchParentSize` child after its other children, and their size callbacks
  * have written [SessionScrollEdgeBridge.composerHeight] and the header's height by then. So the
  * list's first frame already rests between them (on a cold launch its bottom inset used to be 0 and
  * its top the default header's for the first frames: the last row sat under the composer, then the
- * list jumped), as iOS lays the composer out before the list. Placement, and so drawing order,
- * stays the parent's child order.
+ * list jumped), matching the composer being laid out before the list. Placement, and so drawing
+ * order, stays the parent's child order.
  */
 @Composable
 private fun BoxScope.ComposedAfterComposer(content: @Composable BoxScope.() -> Unit) {
@@ -1015,9 +992,8 @@ private fun LoadFailure(message: String, onRetry: () -> Unit) {
 }
 
 /**
- * A child store for an optional child state, while it's present (iOS `store.scope(\.x, action: \.x)`
- * returning nil). It keeps the last value while the child leaves, so a closing sheet draws what
- * it had.
+ * A child store for an optional child state, while it's present. It keeps the last value while
+ * the child leaves, so a closing sheet draws what it had.
  */
 @Composable
 internal fun <C : Any, CA> StoreOf<State, Action>.rememberOptionalScope(
@@ -1033,16 +1009,16 @@ internal fun <C : Any, CA> StoreOf<State, Action>.rememberOptionalScope(
 }
 
 /**
- * The sheets over the session (iOS `.sheet(item: $store.activePicker)`, the shell output sheet,
- * and the menu's prompts while the Session sheet isn't showing its own).
+ * The sheets over the session (the shell output sheet, and the menu's prompts while the Session
+ * sheet isn't showing its own).
  */
 @Composable
 private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionListContext) {
     val activePicker by store.observe { it.activePicker }
     val dismiss = { store.send(Action.Binding(BindingAction.ActivePicker(null))) }
 
-    // iOS `onDismiss`: whichever sheet leaves, the Project sheet's folders reset, and the
-    // keyboard the model chip put away comes back.
+    // Whichever sheet leaves, the Project sheet's folders reset, and the keyboard the model chip
+    // put away comes back.
     val panels = LocalSessionComposerHost.current?.modelPanels
     var shownPicker by remember { mutableStateOf(activePicker) }
     LaunchedEffect(activePicker) {
@@ -1075,7 +1051,7 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
                 onDismissRequest = dismiss,
                 providerIcon = { providerID, canonical, size -> ProviderIcon(providerID, Modifier.size(size), canonical) },
                 statusOrb = { status, size ->
-                    // iOS: the session's own activity, drawn like a subagent's elsewhere.
+                    // The session's own activity, drawn like a subagent's elsewhere.
                     val activity = SubagentActivity(
                         sessionID = details.session?.id,
                         phase = if (status == SessionSheetStatus.Idle) SubagentActivity.Phase.idle else SubagentActivity.Phase.running,
@@ -1171,7 +1147,7 @@ private fun sessionSheetDetails(state: State) = SessionSheetDetails(
     sessionCost = state.sessionCost,
 )
 
-/** iOS `.alert("Couldn’t Share Location", …)`: Open Settings when access is off. */
+/** Location access off: Open Settings. */
 @Composable
 private fun LocationErrorAlert(store: StoreOf<State, Action>) {
     val error by store.observe { it.locationError }

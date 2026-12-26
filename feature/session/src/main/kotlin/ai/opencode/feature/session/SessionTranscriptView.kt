@@ -56,7 +56,6 @@ import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import android.content.Context
-import android.content.Intent
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -141,16 +140,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-// Port of iOS `Session/SessionTranscriptView.swift`: the transcript host below the header and
-// above the composer, and the session-owned pieces the transcript draws (the title, the Working
-// line, cached attachment images).
+// The transcript host below the header and above the composer, and the session-owned pieces the
+// transcript draws (the title, the Working line, cached attachment images).
 //
-// iOS hosts its UIKit `TranscriptListView` with a `Configuration` projected from the store
-// through a `ProjectionCache` (the visible window, entries, time stamps, the New divider's
-// placement). Android projects the same `TranscriptConfiguration` here and hands it to
+// The `TranscriptConfiguration` is projected from the store through a `ProjectionCache` (the
+// visible window, entries, time stamps, the New divider's placement) and handed to
 // `:feature:transcript`'s `TranscriptList`; the list's `TranscriptAction`s map to the
-// `SessionFeature` actions of the same names. The Working line and the rows' Session-owned views
-// (Since You Left, the activity orb, provider marks) go in through the list's slots.
+// `SessionFeature` actions of the same names. The Working line and the rows' session-owned views
+// (the activity orb, provider marks) go in through the list's slots.
 
 /**
  * Owns everything below the header and above the composer. The list runs full-bleed under both
@@ -177,8 +174,8 @@ fun SessionTranscriptView(
     val hour24 = remember(context) { DateFormat.is24HourFormat(context) }
     val cache = remember { SessionTranscriptView.ProjectionCache() }
 
-    // iOS projects in `body`: here once per state change, off the cache, so a keystroke that
-    // changes nothing the list draws reuses every list and the configuration compares equal.
+    // The projection runs once per state change, off the cache, so a keystroke that changes
+    // nothing the list draws reuses every list and the configuration compares equal.
     fun project(state: State) = SessionTranscriptView.projection(
         state = state,
         cache = cache,
@@ -222,9 +219,9 @@ fun SessionTranscriptView(
             providerMark = { providerID, markModifier -> ProviderIcon(providerID, markModifier) },
         )
     }
-    // The reader's drag takes the list: the keyboard goes (iOS `scrollViewWillBeginDragging`
-    // calls `dismissKeyboard`), once per gesture. Programmatic scrolls and flings don't count.
-    // A drag borrowed from a pill over the list dismisses the keyboard too (iOS: it begins the list's drag).
+    // The reader's drag takes the list: the keyboard goes once per gesture. Programmatic scrolls
+    // and flings don't count. A drag borrowed from a pill over the list dismisses the keyboard
+    // too: it begins the list's drag.
     SideEffect { scrollEdgeBridge.borrowedDrag.onBegan = { host?.dismissComposerKeyboard() } }
     val dismissOnDrag = remember(host) {
         object : NestedScrollConnection {
@@ -244,7 +241,7 @@ fun SessionTranscriptView(
             }
         }
     }
-    // A new screen starts without the jump button (iOS `resetShowsJumpButton`).
+    // A new screen starts without the jump button.
     DisposableEffect(host) {
         onDispose {
             host?.showsJumpButton = false
@@ -289,17 +286,17 @@ fun SessionTranscriptView(
     }
 }
 
-/** iOS `SessionTranscriptView`'s statics: the projection, its cache, and the Working line's activity. */
+/** The projection, its cache, and the Working line's activity. */
 object SessionTranscriptView {
-    /** What the list draws, and the Working line beside it (iOS `Configuration.working`). */
+    /** What the list draws, and the Working line beside it. */
     @Immutable
     data class Projection(val configuration: TranscriptConfiguration, val working: WorkingActivity?)
 
     /**
-     * iOS `ProjectionCache`: rebuilds each stage of the projection only when its own inputs
-     * change, and patches a streaming reply's last text in place instead of regrouping the
-     * transcript. Lists handed out are never mutated afterwards (a new list replaces a patched
-     * one), so equal-by-reference checks downstream stay sound.
+     * Rebuilds each stage of the projection only when its own inputs change, and patches a
+     * streaming reply's last text in place instead of regrouping the transcript. Lists handed out
+     * are never mutated afterwards (a new list replaces a patched one), so equal-by-reference
+     * checks downstream stay sound.
      */
     class ProjectionCache {
         private data class WindowInputs(
@@ -393,7 +390,7 @@ object SessionTranscriptView {
             locale: Locale = appFormattingLocale(),
             hour24: Boolean? = null,
         ): Pair<List<TranscriptEntry>, NewMessagesPlacement?> {
-            val clock = stampClock(allItems, now, sentNow)
+            val clock = TranscriptTimeStamps.stampClock(allItems, now, sentNow)
             val prevStructural = structuralInputs
             val prevStamp = stampInputs
             val prevFinal = finalInputs
@@ -475,82 +472,11 @@ object SessionTranscriptView {
             }
             return entries to newMessages
         }
-
-        /**
-         * `now` as finely as the stamps tell it apart: they show minutes, and Today becomes
-         * Yesterday on a minute, but a last message with no time of its own, or from a server
-         * clock ahead of the phone's, reads as now and can land on any second.
-         */
-        private fun stampClock(
-            items: List<OpenCodeTranscriptItem>,
-            now: Instant,
-            sentNow: Boolean?,
-        ): Long {
-            val lastPromptIndex = items.indexOfLast { TranscriptEntry.promptID(it) != null }
-            val lastAssistantIndex = items.indexOfLast { isAssistantMessage(it) }
-            val promptSeconds = if (lastPromptIndex >= 0) {
-                val prompt = items[lastPromptIndex]
-                val promptID = TranscriptEntry.promptID(prompt)!!
-                if (itemCreatedAt(prompt) != null) {
-                    false
-                } else {
-                    val time = TranscriptTimeStamps.date(promptID, now)
-                    val readsAsNow = time == null || !time.isBefore(now)
-                    val laterResolvable = (lastPromptIndex + 1 until items.size)
-                        .any { resolvableTime(items[it], now) != null }
-                    readsAsNow && !laterResolvable && sentNow != false
-                }
-            } else {
-                false
-            }
-            val assistantSeconds = if (lastAssistantIndex > lastPromptIndex) {
-                val item = items[lastAssistantIndex]
-                if (itemCreatedAt(item) != null) {
-                    false
-                } else {
-                    val time = TranscriptTimeStamps.date(SessionFeature.messageID(item), now)
-                    time != null && !time.isBefore(now)
-                }
-            } else {
-                false
-            }
-            return if (promptSeconds || assistantSeconds) now.epochSecond else now.epochSecond / 60
-        }
-
-        private fun itemCreatedAt(item: OpenCodeTranscriptItem): Instant? = when (item) {
-            is OpenCodeTranscriptItem.UserText -> item.createdAt
-            is OpenCodeTranscriptItem.UserImages -> item.createdAt
-            is OpenCodeTranscriptItem.UserFiles -> item.createdAt
-            is OpenCodeTranscriptItem.AssistantMarkdown -> item.createdAt
-            is OpenCodeTranscriptItem.Reasoning -> item.createdAt
-            is OpenCodeTranscriptItem.Tool -> item.createdAt
-            is OpenCodeTranscriptItem.RunError -> item.createdAt
-            is OpenCodeTranscriptItem.RunRetry -> item.createdAt
-            else -> null
-        }
-
-        private fun isAssistantMessage(item: OpenCodeTranscriptItem): Boolean = when (item) {
-            is OpenCodeTranscriptItem.AssistantMarkdown,
-            is OpenCodeTranscriptItem.Reasoning,
-            is OpenCodeTranscriptItem.RunError,
-            is OpenCodeTranscriptItem.RunRetry,
-            -> true
-            is OpenCodeTranscriptItem.Tool -> item.call.messageID != null
-            else -> false
-        }
-
-        /** A later row's time only pins the stamp when it doesn't itself read as `now`. */
-        private fun resolvableTime(item: OpenCodeTranscriptItem, now: Instant): Instant? {
-            itemCreatedAt(item)?.let { return it }
-            if (!isAssistantMessage(item)) return null
-            val time = TranscriptTimeStamps.date(SessionFeature.messageID(item), now) ?: return null
-            return time.takeIf { it.isBefore(now) }
-        }
     }
 
     /**
-     * iOS `configuration(using:at:)`: everything the list draws, from the store. [now] is
-     * `AgentActivityClock` seconds (the Working line's clock); time stamps read the wall clock.
+     * Everything the list draws, from the store. [now] is `AgentActivityClock` seconds (the
+     * Working line's clock); time stamps read the wall clock.
      */
     fun projection(
         state: State,
@@ -646,10 +572,10 @@ object SessionTranscriptView {
     }
 
     /**
-     * Maps what a row or the list asks for to the `SessionFeature` action of the same name (iOS
-     * rows send them directly). Share, files and image previews are the screen's: Share opens
-     * the system share sheet with the link; files and images end text focus first, as iOS does
-     * before presenting their viewers (media's [MediaPresenter]: one fullscreen viewer for an image or file, iOS `presentImage` / `presentFile`).
+     * Maps what a row or the list asks for to the `SessionFeature` action of the same name.
+     * Share, files and image previews are the screen's: Share opens the system share sheet with
+     * the link; files and images end text focus first before presenting their viewers (media's
+     * [MediaPresenter]: one fullscreen viewer for an image or file).
      */
     fun handle(
         action: TranscriptAction,
@@ -680,11 +606,7 @@ object SessionTranscriptView {
                 store.send(Action.LinkMenu(action.action, action.url))
                 if (action.action == LinkMenuAction.Share) {
                     val url = OpenCodePairingLink.shareableURL(action.url) ?: return
-                    val send = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, url)
-                    }
-                    context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    shareText(context, url)
                 }
             }
             is TranscriptAction.PreviewImage -> {
@@ -726,7 +648,7 @@ object SessionTranscriptView {
         is TranscriptAction.TranscriptBrowsingChanged -> Action.TranscriptBrowsingChanged(action.isBrowsing)
         is TranscriptAction.NewMessagesPassed -> Action.NewMessagesPassed(action.generation)
         is TranscriptAction.NewMessagesFit -> Action.NewMessagesFit(action.generation)
-        // Since You Left was removed in iOS cd6be7c6; the transcript's action goes with it.
+        // Since You Left is gone, and the transcript's action goes with it.
         TranscriptAction.ShowEarlierTapped -> Action.ShowEarlierTapped
         is TranscriptAction.CopyTextTapped -> Action.CopyTextTapped(action.text)
         is TranscriptAction.QuoteTextTapped -> Action.QuoteTextTapped(action.text)
@@ -735,7 +657,7 @@ object SessionTranscriptView {
         is TranscriptAction.SessionLinksAppeared -> Action.SessionLinksAppeared(action.ids)
         is TranscriptAction.SubagentTapped -> Action.SubagentTapped(action.sessionID)
         TranscriptAction.MoveToBackgroundTapped -> Action.MoveToBackgroundTapped
-        // Move to needs the session's missing-folder move (iOS b629d780), not ported here yet.
+        // Move to runs the session's missing-folder move.
         is TranscriptAction.FailedSendMoveTapped -> Action.FailedSendMoveTapped(action.messageID)
         is TranscriptAction.FailedSendRetryTapped -> Action.FailedSendRetryTapped(action.messageID)
         is TranscriptAction.FailedSendEditTapped -> Action.FailedSendEditTapped(action.messageID)
@@ -831,8 +753,6 @@ object SessionTranscriptView {
     }
 }
 
-// MARK: - Shared pieces
-
 /** What keeps a transcript's list: its visit and session (see `transcriptIdentity`). */
 @Immutable
 data class TranscriptIdentity(val visit: Int, val sessionID: String?)
@@ -850,8 +770,8 @@ val State.transcriptIdentity: TranscriptIdentity
     }
 
 /**
- * Decodes image bytes once and caches the result (iOS `CachedImage`); decoding in a list row
- * would otherwise run on every recomposition. Fills its bounds, cropping. A `media:<hash>`
+ * Decodes image bytes once and caches the result; decoding in a list row would otherwise run on
+ * every recomposition. Fills its bounds, cropping. A `media:<hash>`
  * reference loads from [server]; the view moved down to `:feature:media`, which the composer's
  * queued messages share.
  */
@@ -868,7 +788,7 @@ fun CachedImage(
 ) = ai.opencode.feature.media.CachedImage(id, data, modifier, mediaHash, name, isUnavailable, server, compact)
 
 object CachedImage {
-    /** iOS `CachedImage.decoded(id:data:mediaHash:)`, moved down to `:feature:media` for its resolver. */
+    /** The decoder moved down to `:feature:media` for its resolver. */
     fun decoded(id: String, data: ByteArray, mediaHash: String? = null): ImageBitmap? =
         ai.opencode.feature.media.CachedImage.decoded(id, data, mediaHash)?.asImageBitmap()
 }
@@ -897,7 +817,7 @@ fun SyncingSessionTitle(
         targetState = title,
         modifier = modifier.titleBreathing(isSyncing),
         transitionSpec = {
-            // iOS `.titleRoll` timed by `Motion.swap`; a title swapped in place without animation doesn't move.
+            // The roll is timed by `Motion.swap`; a title swapped in place without animation doesn't move.
             if (!animates) (fadeIn(snap()) togetherWith fadeOut(snap())) using null
             else MotionTransition.roll(MotionRollDirection.Up, reducedMotion, density, Motion.swap).content
         },
@@ -970,7 +890,7 @@ fun WorkingLineRow(
 ) {
     val reduceMotion = rememberReduceMotion()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    // In the list its timeline follows the list's gate (iOS `transcriptTimelineGate`).
+    // In the list its timeline follows the list's gate.
     val active = lifecycle.isAtLeast(Lifecycle.State.RESUMED) && !LocalTranscriptTimelinePaused.current
     val offersMove = activity.finaleStartedAt == null && !activity.needsInput && showsMoveToBackground
     // One clock throughout, so the indicator keeps its identity (and its orb its pose) when the
@@ -1004,8 +924,6 @@ fun WorkingLineRow(
         }
     }
 }
-
-/** SwiftUI `.snappy(duration: 0.35)`. */
 
 /** The copy glyph's centre from the text edge (its slot starts [ReplyCopyGlyph.leading] out). */
 private val COPY_CENTRE = ReplyCopyGlyph.slot / 2 + ReplyCopyGlyph.leading
@@ -1085,8 +1003,7 @@ private fun MoveToBackgroundAction(activity: WorkingActivity, onMove: () -> Unit
     BoxWithConstraints {
         val density = LocalDensity.current
         // Working's footprint (orb slot + its text) and the 12 dp before the action, without a
-        // second animating orb; the title shows only where the whole label fits beside it
-        // (iOS `ViewThatFits`).
+        // second animating orb; the title shows only where the whole label fits beside it.
         val workingText = stringResource(if (activity.needsInput) R.string.session_status_needs_input else R.string.session_status_working)
         val working = remember(workingText, workingStyle, density) {
             measurer.measure(workingText, workingStyle).size.width
@@ -1103,7 +1020,7 @@ private fun MoveToBackgroundAction(activity: WorkingActivity, onMove: () -> Unit
                 .heightIn(min = 48.dp)
                 .clickable(
                     role = Role.Button,
-                    // iOS `accessibilityHint`: TalkBack's click label.
+                    // TalkBack's click label.
                     onClickLabel = moveToBackgroundHint,
                     onClick = onMove,
                 )
