@@ -154,7 +154,7 @@ class VoiceSessionDelegatorServerVoiceTests {
         receive(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended))
     }
 
-    // MARK: - Server Voice × Delegator Matrix, Console Fallback & Reconnect
+    // Server Voice × Delegator Matrix, Console Fallback & Reconnect
 
     @Test fun fourRouteByDelegatorCombinationsConfigurePayloadAndDispatchDelegationsExhaustively() = runBlocking {
         val shared = preserveSettings()

@@ -93,7 +93,7 @@ class WindowRosterTests {
     }
 
     @Test
-    fun anIPhoneSceneDisconnectedAndReconnectedShowsTheApp() {
+    fun aPhoneWindowDisconnectedAndReconnectedShowsTheApp() {
         val roster = WindowRoster(multipleWindows = false)
         val old = Member()
         old.join(roster)
@@ -111,7 +111,7 @@ class WindowRosterTests {
     }
 
     @Test
-    fun anIPhoneSceneReconnectingWithItsOldStateKeepsItsRole() {
+    fun aPhoneWindowReconnectingWithItsOldStateKeepsItsRole() {
         val roster = WindowRoster(multipleWindows = false)
         val window = Member()
         window.join(roster)
@@ -122,7 +122,7 @@ class WindowRosterTests {
     }
 
     @Test
-    fun anIPhoneReloadNeverMakesASecondWindow() {
+    fun aPhoneReloadNeverMakesASecondWindow() {
         val roster = WindowRoster(multipleWindows = false)
         val old = Member()
         old.join(roster)
@@ -149,7 +149,7 @@ class WindowRosterTests {
     }
 
     @Test
-    fun closingTheFirstIPadWindowHandsTheAppWideWorkOver() {
+    fun closingTheFirstTabletWindowHandsTheAppWideWorkOver() {
         val roster = WindowRoster(multipleWindows = true)
         val first = Member()
         val second = Member()
@@ -306,7 +306,7 @@ class AppWideWorkTests {
     }
 
     @Test
-    fun closingAndReopeningTheFirstIPadWindowMovesTheInboxBothWays() {
+    fun closingAndReopeningTheFirstTabletWindowMovesTheInboxBothWays() {
         val roster = WindowRoster(multipleWindows = true)
         val work = AppWideWork(roster)
         val primary = store("primary")
@@ -389,7 +389,7 @@ class AppWideWorkTests {
     }
 
     @Test
-    fun anIPhoneKeepsOneStoreThroughADisconnectAndReturn() {
+    fun aPhoneKeepsOneStoreThroughADisconnectAndReturn() {
         val roster = WindowRoster(multipleWindows = false)
         val work = AppWideWork(roster)
         val primary = store("primary")

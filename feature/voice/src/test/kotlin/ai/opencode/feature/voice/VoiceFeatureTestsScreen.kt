@@ -181,7 +181,7 @@ class VoiceFeatureTestsScreen {
         assertNull("Configured for the draft", store.state.startedTarget?.sessionID)
         store.send(Action.CallEvent(VoiceCallEvent.Connected))
         assertEquals(store.state.target, store.state.startedTarget)
-        eventually { updates.value.isNotEmpty() }
+        assertTrue(eventually { updates.value.isNotEmpty() })
         assertEquals(1, updates.value.size)
         assertEquals(false, updates.value.firstOrNull()?.contains("has not started yet"))
         store.skipReceivedActions()

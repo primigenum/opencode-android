@@ -60,27 +60,25 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /*
- * The transcript's `media:<hash>` tiles (iOS `Media/MediaReferenceClient.swift`'s
- * `UserImageAttachmentTile`, `ToolImageMosaicTile` and `TranscriptMediaFileChip`). They live here,
- * not in `:feature:media`, because they draw with the transcript's corners, cards and drag
- * payloads. Decoding and loading run off the main thread: Android decodes eagerly, where UIKit
- * decodes on draw.
+ * The transcript's `media:<hash>` tiles (`UserImageAttachmentTile`, `ToolImageMosaicTile` and
+ * `TranscriptMediaFileChip`). They live here, not in `:feature:media`, because they draw with the
+ * transcript's corners, cards and drag payloads. Decoding and loading run off the main thread.
  */
 
-/** A tile's spinner: small, as iOS's `ProgressView().controlSize(.small)`. */
+/** A tile's small spinner. */
 @Composable
 private fun TileSpinner() {
     CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = OpenCodeTheme.colors.secondaryText)
 }
 
-/** The image a tile loads (iOS `MediaReferenceResolver.loadImage`), decoded off the main thread. */
+/** The image a tile loads, decoded off the main thread. */
 private suspend fun loadImage(server: OpenCodeServer?, attachment: OpenCodeImageAttachment): MediaImageResult =
     withContext(Dispatchers.Default) { MediaReferenceResolver.loadImage(server, attachment) }
 
 /**
- * One image of a user message's strip (iOS `UserImageAttachmentTile`): inline bytes, a
- * `media:<hash>` reference loaded through the media client, or a clear unavailable state on a
- * 404 or a `[media unavailable: …]` placeholder. A failure that may pass is a tile to tap again.
+ * One image of a user message's strip: inline bytes, a `media:<hash>` reference loaded through
+ * the media client, or a clear unavailable state on a 404 or a `[media unavailable: …]`
+ * placeholder. A failure that may pass is a tile to tap again.
  */
 @Composable
 internal fun UserImageAttachmentTile(
@@ -155,7 +153,7 @@ internal fun UserImageAttachmentTile(
     }
 }
 
-/** iOS `ToolImageMosaicTile`'s statics. */
+/** Static helpers for the tool image mosaic tiles. */
 object ToolImageMosaicTile {
     /**
      * The load task's identity. It includes whether the image is shown, so the task runs again
@@ -167,9 +165,8 @@ object ToolImageMosaicTile {
 }
 
 /**
- * One tile of the tool image mosaic (iOS `ToolImageMosaicTile`): inline bytes, a `media:<hash>`
- * reference, or an unavailable placeholder. [onLoad] reports a loaded image's size, for the
- * mosaic to lay out its shape.
+ * One tile of the tool image mosaic: inline bytes, a `media:<hash>` reference, or an unavailable
+ * placeholder. [onLoad] reports a loaded image's size, for the mosaic to lay out its shape.
  */
 @Composable
 internal fun ToolImageMosaicTile(
@@ -242,8 +239,8 @@ internal fun ToolImageMosaicTile(
 }
 
 /**
- * A non-image `media:<hash>` file, or one the server couldn't send, among a message's file chips
- * (iOS `TranscriptMediaFileChip`). Text it loads becomes a Pasted Text card.
+ * A non-image `media:<hash>` file, or one the server couldn't send, among a message's file chips.
+ * Text it loads becomes a Pasted Text card.
  */
 @Composable
 internal fun TranscriptMediaFileChip(file: OpenCodeTranscriptFile, corners: UserSurfaceCorners) {

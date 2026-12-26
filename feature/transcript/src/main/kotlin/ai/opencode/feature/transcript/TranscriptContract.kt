@@ -13,9 +13,8 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import androidx.compose.runtime.Immutable
 
 /**
- * What a transcript row or the list asks the session to do. iOS rows call
- * `send(SessionFeature.Action)` directly (one module); here `:feature:session` sits above, so
- * the list sends these and `SessionFeature` maps each one to the iOS action of the same name.
+ * What a transcript row or the list asks the session to do. `:feature:session` sits above this
+ * module, so the list sends these and `SessionFeature` maps each one to its own action.
  */
 sealed interface TranscriptAction {
     data object FirstContentFrameRendered : TranscriptAction
@@ -40,13 +39,13 @@ sealed interface TranscriptAction {
     data class PendingInputSendNowTapped(val inputID: String) : TranscriptAction
     data class PendingInputMoveToQueueTapped(val inputID: String) : TranscriptAction
     data class PendingInputCancelTapped(val inputID: String) : TranscriptAction
-    /** A file link or card was tapped (iOS `onOpenFile`): the session opens the media viewer. */
+    /** A file link or card was tapped: the session opens the media viewer. */
     data class OpenFile(val file: AgentFileReference) : TranscriptAction
-    /** An image was tapped (iOS `onPreviewImage`): the session opens the zoom viewer. */
+    /** An image was tapped: the session opens the zoom viewer. */
     data class PreviewImage(val preview: TranscriptImagePreview) : TranscriptAction
     /**
-     * A sent message's Pasted Text card was tapped (iOS `PastedTextCard.open`): the session
-     * presents the Pasted Text viewer, zooming out of the card ([sourceID]).
+     * A sent message's Pasted Text card was tapped: the session presents the Pasted Text viewer,
+     * zooming out of the card ([sourceID]).
      */
     data class OpenPastedText(val text: String, val summary: PastedTextSummary, val sourceID: String) : TranscriptAction
 }
@@ -56,8 +55,8 @@ fun TranscriptAction.linkFile(): AgentFileReference? =
     (this as? TranscriptAction.LinkTapped)?.let { MarkdownLinks.fileReference(it.url) }
 
 /**
- * Value projection of a subagent session for a transcript tool row (iOS `TranscriptSubagent`),
- * so rows render from values without observing the session store.
+ * Value projection of a subagent session for a transcript tool row, so rows render from values
+ * without observing the session store.
  */
 @Immutable
 data class TranscriptSubagent(
@@ -68,7 +67,7 @@ data class TranscriptSubagent(
     val needsInput: Boolean,
 )
 
-/** What a linked session ID resolved to (iOS `SessionLinkTarget`). */
+/** What a linked session ID resolved to. */
 @Immutable
 sealed interface SessionLinkTarget {
     /** Asked for, not answered yet: shows the short ID. */
@@ -78,7 +77,7 @@ sealed interface SessionLinkTarget {
     data object Missing : SessionLinkTarget
 }
 
-/** The New divider, above the first row that arrived while the reader was away (iOS `NewMessagesPlacement`). */
+/** The New divider, above the first row that arrived while the reader was away. */
 @Immutable
 data class NewMessagesPlacement(val entryID: String, val generation: Int) {
     companion object {
@@ -88,9 +87,9 @@ data class NewMessagesPlacement(val entryID: String, val generation: Int) {
 }
 
 /**
- * Everything the list draws (iOS `TranscriptListViewController.Configuration`). The session
- * builds it from its state; the list diffs it. Upward types iOS reads directly (the Working
- * line's `WorkingActivity`, the Since You Left row) come in as [TranscriptSlots] instead.
+ * Everything the list draws. The session builds it from its state; the list diffs it. Rows whose
+ * state lives above this module (the Working line's activity, the Since You Left row) come in as
+ * [TranscriptSlots] instead.
  */
 @Immutable
 data class TranscriptConfiguration(
@@ -111,8 +110,8 @@ data class TranscriptConfiguration(
     val showsEmptyState: Boolean = true,
     val isRunning: Boolean = false,
     /**
-     * iOS `configuration.working?.handsOffToCopy`: the Working line is ending in the reply's copy
-     * button, so the reply end that replaces it is already drawn and doesn't fade in.
+     * The Working line is ending in the reply's copy button, so the reply end that replaces it is
+     * already drawn and doesn't fade in.
      */
     val workingHandsOffToCopy: Boolean = false,
     val hasPendingRequests: Boolean = false,
@@ -138,9 +137,9 @@ data class TranscriptConfiguration(
     val snapshotRevision: Int? = null,
 ) {
     /**
-     * iOS `Configuration.differsOnlyInTailAssistantMarkdown(from:)`: while a run is active, only
-     * the tail `AssistantMarkdown` entry's text changed (same entry ID, same surrounding rows and
-     * list state).
+     * While a run is active, only the tail `AssistantMarkdown` entry's text changed (same entry
+     * ID, same surrounding rows and list state). `snapshotRevision` is deliberately left out: it
+     * is perf-only and moving it doesn't redraw the tail.
      */
     fun differsOnlyInTailAssistantMarkdown(other: TranscriptConfiguration): Boolean {
         if (!isRunning || !other.isRunning || entries.isEmpty() || entries.size != other.entries.size) return false
@@ -150,6 +149,7 @@ data class TranscriptConfiguration(
             isLoadingEarlier != other.isLoadingEarlier ||
             earlierHistoryError != other.earlierHistoryError ||
             isLoading != other.isLoading ||
+            listsAllHistory != other.listsAllHistory ||
             showsEmptyState != other.showsEmptyState ||
             workingHandsOffToCopy != other.workingHandsOffToCopy ||
             hasPendingRequests != other.hasPendingRequests ||

@@ -329,7 +329,7 @@ class LiveDelegationFeatureTests {
         fun isContinued(prompt: String) = prompt.startsWith(VoiceHandoff.continuedHeader + "\n")
 
         store.send(VoiceFeature.Action.Start)
-        waitUntil { calls.isNotEmpty() }
+        assertTrue(waitUntil { calls.isNotEmpty() })
         call().yieldEvent(VoiceCallEvent.Connected)
         store.receive(::isCallEvent) { it.withPhase(VoiceFeature.State.Phase.Live) }
 
@@ -354,7 +354,7 @@ class LiveDelegationFeatureTests {
         store.send(VoiceFeature.Action.EndTapped)
         store.receive(::isDelegateEnded)
         store.send(VoiceFeature.Action.Start)
-        waitUntil { calls.size >= 2 }
+        assertTrue(waitUntil { calls.size >= 2 })
         call().yieldEvent(VoiceCallEvent.Connected)
         store.receive(::isCallEvent)
         assertTrue(isFull(delegate()))
@@ -483,11 +483,11 @@ class LiveDelegationFeatureTests {
         }
         store.exhaustive = false
         store.send(VoiceFeature.Action.TargetChanged)
-        waitUntil { order.contains("read") }
+        assertTrue(waitUntil { order.contains("read") })
         assertEquals("retarget", order.first())
         gate.yieldValue(Unit)
         gate.finish()
-        waitUntil { order.contains("instructions") }
+        assertTrue(waitUntil { order.contains("instructions") })
         assertEquals(listOf("retarget", "read", "instructions"), order)
         store.skipReceivedActions()
     }

@@ -37,6 +37,7 @@ import ai.opencode.feature.settings.SettingsSection
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsText
 import ai.opencode.feature.settings.SettingsValueRow
+import ai.opencode.feature.settings.isAccessibilitySize
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
 import androidx.annotation.StringRes
@@ -125,10 +126,6 @@ private object ConnectionCardMetrics {
     val textInset = 12.dp
     val scopeHeight = 96.dp
 }
-
-/** The largest font scales (1.8× and 2×). */
-@Composable
-private fun isAccessibilitySize(): Boolean = LocalDensity.current.fontScale > 1.5f
 
 /**
  * One monitor per Settings store, shared by the card and the server page pushed from it. Weakly

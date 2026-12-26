@@ -76,8 +76,7 @@ enum class WispOrbChoreo {
         /** `classify_orb_tool_choreo`: the first keyword token in the tool name wins. */
         fun classify(tool: String?): WispOrbChoreo {
             val raw = tool?.trim(' ', '\t')?.takeIf { it.isNotEmpty() } ?: return reasoning
-            val tokens = raw.split { !(it.code < 128 && it.isLetterOrDigit()) }
-            for (token in tokens) {
+            for (token in raw.splitWhere { !(it.code < 128 && it.isLetterOrDigit()) }) {
                 if (token.isEmpty()) continue
                 val word = token.lowercase()
                 if (word in scanWords) return scan
@@ -86,32 +85,26 @@ enum class WispOrbChoreo {
             }
             return reasoning
         }
-
-        private inline fun String.split(isSeparator: (Char) -> Boolean): List<String> {
-            val out = mutableListOf<String>()
-            val current = StringBuilder()
-            for (c in this) {
-                if (isSeparator(c)) {
-                    if (current.isNotEmpty()) out += current.toString()
-                    current.setLength(0)
-                } else {
-                    current.append(c)
-                }
-            }
-            if (current.isNotEmpty()) out += current.toString()
-            return out
-        }
     }
 }
 
-/** A colour (or any three floats). */
+/** A colour (or any three floats), also the cell kernel's Metal `float3`. */
 data class WispVec3(val x: Float, val y: Float, val z: Float) {
     operator fun plus(o: WispVec3) = WispVec3(x + o.x, y + o.y, z + o.z)
     operator fun minus(o: WispVec3) = WispVec3(x - o.x, y - o.y, z - o.z)
     operator fun times(s: Float) = WispVec3(x * s, y * s, z * s)
+    operator fun times(o: WispVec3) = WispVec3(x * o.x, y * o.y, z * o.z)
+    operator fun unaryMinus() = WispVec3(-x, -y, -z)
+    infix fun dot(o: WispVec3) = x * o.x + y * o.y + z * o.z
+    infix fun cross(o: WispVec3) = WispVec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x)
+    val length: Float get() = sqrt(dot(this))
+    fun normalized(): WispVec3 = this * (1 / length)
+    fun max(o: WispVec3) = WispVec3(max(x, o.x), max(y, o.y), max(z, o.z))
+    fun min(o: WispVec3) = WispVec3(min(x, o.x), min(y, o.y), min(z, o.z))
 
     companion object {
         val zero = WispVec3(0f, 0f, 0f)
+        fun all(v: Float) = WispVec3(v, v, v)
     }
 }
 

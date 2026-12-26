@@ -9,6 +9,8 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.SystemRed
+import androidx.compose.ui.graphics.Color
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -35,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -221,8 +222,6 @@ fun AttachmentPickerButton(
         menu()
     }
 }
-
-private val SystemRed = Color(0xFFFF3B30)
 
 /** True on an up, false on a cancel (the gesture moved away or was consumed). */
 private suspend fun AwaitPointerEventScope.waitForUpOrCancellationCompat(): Boolean =

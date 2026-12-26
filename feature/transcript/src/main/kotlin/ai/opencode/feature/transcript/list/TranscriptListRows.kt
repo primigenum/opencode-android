@@ -58,7 +58,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.delay
 
-/** Earlier history: a delayed spinner while paging, the error with Retry, else a 1 dp spacer (iOS `TranscriptHistoryStatusView`). */
+/** Earlier history: a delayed spinner while paging, the error with Retry, else a 1 dp spacer. */
 @Composable
 fun TranscriptHistoryStatusView(isLoading: Boolean, error: String?, retry: () -> Unit, modifier: Modifier = Modifier) {
     val loadingDescription = stringResource(R.string.transcript_history_loading_description)
@@ -81,7 +81,7 @@ fun TranscriptHistoryStatusView(isLoading: Boolean, error: String?, retry: () ->
     }
 }
 
-/** A spinner that only appears once a wait has lasted long enough to notice (iOS `DelayedProgressView`, 400 ms). */
+/** A spinner that only appears once a wait has lasted long enough to notice (400 ms). */
 @Composable
 fun DelayedProgressView(modifier: Modifier = Modifier, delayMillis: Long = 400) {
     var isVisible by remember { mutableStateOf(false) }
@@ -92,7 +92,7 @@ fun DelayedProgressView(modifier: Modifier = Modifier, delayMillis: Long = 400) 
     CircularProgressIndicator(modifier.size(20.dp).alpha(if (isVisible) 1f else 0f), strokeWidth = 2.dp)
 }
 
-/** Tunables for the empty and loading session state (iOS `EmptyStateTunables`), baked defaults. */
+/** Tunables for the empty and loading session state, baked defaults. */
 object EmptyStateTunables {
     /** The Tuning Panel sections it registers (the key segment after the group), in order. */
     val sectionTitles = listOf("Empty")
@@ -107,16 +107,15 @@ object EmptyStateTunables {
 }
 
 /**
- * How long a load waits before the mark shows (iOS `MarkLoadingTunables.appearDelay`). Its fade
- * is `Motion.swap`'s.
+ * How long a load waits before the mark shows. Its fade is `Motion.swap`'s.
  */
 object MarkLoadingTunables {
     const val appearDelay = 0.3
 }
 
 /**
- * Presentation time only (iOS `MarkLoadingTiming`). A null start is a cached transcript: no
- * loading treatment. Times in seconds on the list's clock.
+ * Presentation time only. A null start is a cached transcript: no loading treatment. Times in
+ * seconds on the list's clock.
  */
 data class MarkLoadingTiming(
     val start: Double?,
@@ -136,7 +135,7 @@ data class MarkLoadingTiming(
     }
 }
 
-/** A cosine pulse from full down to the breath trough and back; Reduce Motion holds a steady dim (iOS `LoadingGlyphPulse`). */
+/** A cosine pulse from full down to the breath trough and back; Reduce Motion holds a steady dim. */
 object LoadingGlyphPulse {
     fun excursion(elapsed: Double?): Double {
         val e = elapsed ?: return 0.0
@@ -155,16 +154,16 @@ object LoadingGlyphPulse {
     }
 }
 
-/** The list's monotonic clock in seconds (iOS `AnimationTimeScale.referenceNow`). */
+/** The list's monotonic virtual clock in seconds (`AnimationTimeScale.shared`). */
 fun transcriptNow(): Double = ai.opencode.core.tuning.AnimationTimeScale.shared.now()
 
-/** The pulse runs only while a load shows on screen; under Reduce Motion it stops once in (iOS `MarkLoadingView.isPaused`). */
+/** The pulse runs only while a load shows on screen; under Reduce Motion it stops once in. */
 internal fun markLoadingIsPaused(loadingSince: Double?, isHidden: Boolean, settled: Boolean, reducedMotion: Boolean): Boolean =
     isHidden || loadingSince == null || (settled && reducedMotion)
 
 /**
- * The chat-bubbles glyph, pulsing while waiting inside the delayed fade (iOS `MarkLoadingView`).
- * [isHidden] pauses it (a background scene, a hidden list, an off-screen row).
+ * The chat-bubbles glyph, pulsing while waiting inside the delayed fade. [isHidden] pauses it (a
+ * background scene, a hidden list, an off-screen row).
  */
 @Composable
 fun MarkLoadingView(loadingSince: Double?, isHidden: Boolean = false, modifier: Modifier = Modifier) {
@@ -197,8 +196,8 @@ fun MarkLoadingView(loadingSince: Double?, isHidden: Boolean = false, modifier: 
 }
 
 /**
- * The empty and loading session state (iOS `TranscriptEmptyView`): the pulsing mark while a load
- * shows, the bubble glyph above “No messages yet” once it settles empty, revealed with
+ * The empty and loading session state: the pulsing mark while a load shows, the bubble glyph
+ * above “No messages yet” once it settles empty, revealed with
  * [motionBlurReveal] on the reveal spring (subtitle 0.04 s later). Centred in the fitted viewport
  * height by the list.
  */
@@ -261,8 +260,8 @@ fun TranscriptEmptyView(
 }
 
 /**
- * Pending compaction (iOS `TranscriptQueuedInputView`); plain pending messages render through the
- * user message row, and pending notices fold into Used N groups.
+ * Pending compaction; plain pending messages render through the user message row, and pending
+ * notices fold into Used N groups.
  */
 @Composable
 fun TranscriptQueuedInputView(input: OpenCodeQueuedInput, modifier: Modifier = Modifier) {
@@ -285,7 +284,7 @@ fun TranscriptQueuedInputView(input: OpenCodeQueuedInput, modifier: Modifier = M
 }
 
 /**
- * iOS `TranscriptTimelineGate`: the list's rows' running timelines (`InlineRowPulse`, the
+ * The transcript timeline gate: the list's rows' running timelines (`InlineRowPulse`, the
  * session's `AgentActivityGlyph` and `WorkingLineRow`) stop whenever the reader can't see the
  * list. Plain text and code rows never read it.
  */

@@ -90,7 +90,6 @@ internal fun VoiceProviderSettingsRow(state: VoiceSettingsFeature.State, onClick
 internal fun VoiceProviderDetailPage(store: SettingsStore, opensAccount: Boolean = false) {
     val voice = rememberVoiceStore(store)
     val state = rememberVoiceState(voice)
-    val settings = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     val catalog = state.providerCatalog
     val active = catalog.active
     var showsUnavailable by rememberSaveable { mutableStateOf(false) }
@@ -108,15 +107,15 @@ internal fun VoiceProviderDetailPage(store: SettingsStore, opensAccount: Boolean
     fun use(option: VoiceProviderOption?) {
         if (option == null) {
             if (state.serverVoiceProvider != ServerVoiceProvider.openAI) {
-                settings(HomeSettingsFeature.Action.ServerVoiceProviderChanged(ServerVoiceProvider.openAI))
+                voice.send(VoiceSettingsFeature.Action.ServerVoiceProviderChanged(ServerVoiceProvider.openAI))
             }
-            settings(HomeSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Automatic))
+            voice.send(VoiceSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Automatic))
             return
         }
         if (option.provider != state.serverVoiceProvider) {
-            settings(HomeSettingsFeature.Action.ServerVoiceProviderChanged(option.provider))
+            voice.send(VoiceSettingsFeature.Action.ServerVoiceProviderChanged(option.provider))
         }
-        settings(HomeSettingsFeature.Action.VoiceServerChanged(option.choice))
+        voice.send(VoiceSettingsFeature.Action.VoiceServerChanged(option.choice))
     }
 
     val automaticFooter = stringResource(R.string.settings_voice_provider_automatic_footer, active.placeName)
@@ -203,7 +202,6 @@ internal fun VoiceProviderDetailPage(store: SettingsStore, opensAccount: Boolean
 internal fun VoiceProviderAccountPage(store: SettingsStore) {
     val voice = rememberVoiceStore(store)
     val state = rememberVoiceState(voice)
-    val settings = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     // Picked outright, not by Automatic.
     val isPicked = state.voiceServer == VoiceServerChoice.Phone
     // The key, revealed or about to be, out of every screenshot.
@@ -224,12 +222,12 @@ internal fun VoiceProviderAccountPage(store: SettingsStore) {
             key = "key",
             footer = footerText(keyFooter),
         ) {
-            VoiceKeyEditor(state, voice, settings)
+            VoiceKeyEditor(state, voice)
         }
         if (state.hasOpenAIKey && !isPicked) {
             settingsSection(key = "use") {
                 SettingsButtonRow(stringResource(R.string.settings_voice_account_use_for_calls), onClick = {
-                    settings(HomeSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Phone))
+                    voice.send(VoiceSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Phone))
                 })
             }
         }

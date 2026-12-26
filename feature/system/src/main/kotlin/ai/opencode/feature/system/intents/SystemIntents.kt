@@ -1,8 +1,6 @@
 package ai.opencode.feature.system.intents
 
 import ai.opencode.core.log.SystemActionOrigin
-import ai.opencode.core.strings.localized
-import ai.opencode.feature.system.R
 import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.SystemActionInbox
 import ai.opencode.feature.system.ScopedID
@@ -21,18 +19,12 @@ import kotlin.time.Duration.Companion.seconds
  * capabilities (`res/xml/shortcuts.xml`), Quick Settings tiles and widgets.
  */
 object OpenSessionIntent {
-    val TITLE: String get() = localized(R.string.system_open_session)
-    val DESCRIPTION: String get() = localized(R.string.system_intent_open_session_description)
-
     fun perform(target: SessionEntity) {
         target.action()?.let(SystemActionInbox.shared::post)
     }
 }
 
 object NewSessionIntent {
-    val TITLE: String get() = localized(R.string.system_new_session)
-    val DESCRIPTION: String get() = localized(R.string.system_intent_new_session_description)
-
     fun perform(project: ProjectEntity?) {
         val scoped = project?.let { ScopedID.parse(it.id) }
         SystemActionInbox.shared.post(SystemAction(scoped?.serverKey, SystemAction.Destination.Draft(scoped?.id)))
@@ -41,9 +33,6 @@ object NewSessionIntent {
 
 /** The default: a call in the session you were last looking at. Its Session can instead be New Session or any session. */
 object StartVoiceCallIntent {
-    val TITLE: String get() = localized(R.string.system_intent_start_voice_call_title)
-    val DESCRIPTION: String get() = localized(R.string.system_intent_start_voice_call_description)
-
     fun perform(session: SessionEntity?) {
         (session ?: SessionEntity.lastViewed(null)).action(startsCall = true, origin = SystemActionOrigin.shortcut)?.let(SystemActionInbox.shared::post)
     }
@@ -57,9 +46,6 @@ object StartVoiceCallIntent {
  * does.
  */
 object StartBackgroundVoiceCallIntent {
-    val TITLE: String get() = localized(R.string.system_intent_background_call_title)
-    val DESCRIPTION: String get() = localized(R.string.system_intent_background_call_description)
-
     /** How long the call has to reach Connecting before the app opens instead. */
     val callTimeout: Duration = 8.seconds
 

@@ -309,15 +309,16 @@ class NetworkPathMonitor private constructor(context: Context) {
         fun reroutes(
             updates: Flow<Snapshot>,
             debounce: Duration = rerouteDebounce,
-            clock: Clock = Clock.liveValue,
+            clock: Clock? = null,
         ): Flow<Unit> = channelFlow {
+            val resolvedClock = NetworkRetry.resolvedClock(clock)
             var pending: Job? = null
             var previous: Snapshot? = null
             updates.collect { snapshot ->
                 if (snapshot.isReroute(previous)) {
                     pending?.cancel()
                     pending = launch {
-                        clock.sleep(debounce)
+                        resolvedClock.sleep(debounce)
                         send(Unit)
                     }
                 } else if (snapshot.isOffline) {

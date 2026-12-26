@@ -3,6 +3,8 @@ package ai.opencode.feature.voice
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.dependencies.TestClock
+import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.diagnostics.ProblemReportDevice
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
@@ -104,7 +106,9 @@ class VoiceScreenshotToolTests {
     )
 
     private suspend fun result(workspace: VoiceDelegatorWorkspace, arguments: String): JsonObject {
-        val output = workspace.run(VoiceDelegator.ToolCall(callID = "c", name = "capture_app_screenshot", arguments = arguments))
+        val output = withDependenciesSuspending({ this[Clock] = TestClock() }) {
+            workspace.run(VoiceDelegator.ToolCall(callID = "c", name = "capture_app_screenshot", arguments = arguments))
+        }
         return runCatching { jsonObject(output) }.getOrNull() ?: throw AssertionError(output)
     }
 

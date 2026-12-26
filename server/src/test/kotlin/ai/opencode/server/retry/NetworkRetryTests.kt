@@ -10,6 +10,8 @@ import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeUploadEvent
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import ai.opencode.server.testing.expectThrows
+import ai.opencode.server.testing.use
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
@@ -83,18 +85,6 @@ class ScriptedClock(
             time += wait
         }
     }
-}
-
-/** The error [block] throws, failing the test when it returns. */
-private suspend inline fun <reified T : Throwable> expectThrows(block: suspend () -> Unit): T {
-    try {
-        block()
-    } catch (error: Throwable) {
-        if (error is T) return error
-        throw error
-    }
-    fail("Expected ${T::class.simpleName}")
-    throw IllegalStateException()
 }
 
 class NetworkCorrelationTests {
@@ -181,7 +171,7 @@ class RetryPolicyTests {
         }
         // Validation, auth, missing routes, server bugs, and unreadable replies never do.
         for (error in listOf(400, 401, 403, 404, 409, 422, 500, 501).map { status(it) } +
-            listOf(OpenCodeClientError("The transcript does not match the current OpenCode V2 contract."), OpenCodeClientError.uploadsUnsupported)
+            listOf(OpenCodeClientError.contractMismatch("transcript"), OpenCodeClientError.uploadsUnsupported)
         ) {
             assertEquals("$error", RetryVerdict.Permanent, error.retryVerdict(RequestIdempotency.Idempotent))
             assertEquals("$error", RetryVerdict.Permanent, error.retryVerdict(RequestIdempotency.Unsafe))
@@ -638,8 +628,6 @@ class NetworkRetryWireTests {
                 NetworkRetry.environment.withValue(RetryEnvironment.online()) { operation() }
             }
         }
-
-    private inline fun <T> WireFixture.use(block: (WireFixture) -> T): T = try { block(this) } finally { close() }
 
     @Test
     fun aSendWhoseResponseWasLostIsRetriedUnderItsIDAndAdmittedOnce() = runTest {

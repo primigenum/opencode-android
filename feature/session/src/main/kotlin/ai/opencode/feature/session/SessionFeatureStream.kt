@@ -14,6 +14,7 @@ import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.core.diagnostics.PerfFrameLatency
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
+import ai.opencode.feature.transcript.rows.TranscriptTimeStamps
 import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.model.OpenCodeContextReading
@@ -180,14 +181,10 @@ fun SessionFeature.Companion.preservingInProgressText(
 
 /** The server message an item belongs to. */
 internal fun SessionFeature.Companion.messageID(item: OpenCodeTranscriptItem): String {
-    TranscriptEntry.promptID(item)?.let { return it }
+    TranscriptTimeStamps.messageKey(item)?.let { return it }
     return when (item) {
         is OpenCodeTranscriptItem.Tool ->
-            item.call.messageID ?: item.id.indexOf("-tool-").takeIf { it >= 0 }?.let { item.id.substring(0, it) } ?: item.id
-        is OpenCodeTranscriptItem.AssistantMarkdown ->
-            item.id.lastIndexOf("-text-").takeIf { it >= 0 }?.let { item.id.substring(0, it) } ?: item.id
-        is OpenCodeTranscriptItem.Reasoning ->
-            item.id.lastIndexOf("-reasoning-").takeIf { it >= 0 }?.let { item.id.substring(0, it) } ?: item.id
+            item.id.indexOf("-tool-").takeIf { it >= 0 }?.let { item.id.substring(0, it) } ?: item.id
         // An assistant message's error carries its ID with `-error`; an idle message's is its own.
         is OpenCodeTranscriptItem.RunError -> if (item.error.beforeReply) item.id else item.id.dropLast("-error".length)
         is OpenCodeTranscriptItem.RunRetry -> item.id.dropLast("-retry".length)
@@ -817,9 +814,14 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
     )
 }
 
-/** A failure that isn't one reads as a generic client error. */
-internal fun Throwable.asClientError(): ai.opencode.server.OpenCodeClientError =
-    this as? ai.opencode.server.OpenCodeClientError ?: ai.opencode.server.OpenCodeClientError(message ?: localized(R.string.session_something_went_wrong))
+/**
+ * A failure that isn't one reads as a generic client error. [fallback] is the visible sentence a
+ * caller shows when the failure has no message of its own; the sheet flows keep their own.
+ */
+internal fun Throwable.asClientError(
+    fallback: String = localized(R.string.session_something_went_wrong),
+): ai.opencode.server.OpenCodeClientError =
+    this as? ai.opencode.server.OpenCodeClientError ?: ai.opencode.server.OpenCodeClientError(message ?: fallback)
 
 // region Live projection
 

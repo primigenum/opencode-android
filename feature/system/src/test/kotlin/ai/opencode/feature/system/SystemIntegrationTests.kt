@@ -29,8 +29,8 @@ import kotlinx.coroutines.flow.produceIn
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -293,7 +293,7 @@ class SessionControlTests {
         assertEquals("Last Viewed Session", SessionControlValue.of(SessionEntity.lastViewed(null), SessionDirectory()).title)
         val new = SessionControlValue.of(SessionEntity.newSession(null), SessionDirectory())
         assertEquals("New Session", new.title)
-        assertTrue(new.isNewSession)
+        assertEquals(SessionEntity.NEW_SESSION_ID, new.targetID)
     }
 
     /** Android's `perform` returns the action `SystemActionActivity` posts. */
@@ -373,12 +373,12 @@ class SystemActionTests {
     }
 
     @Test
-    fun aNewListenerReplacesTheOld() = runBlocking {
+    fun aNewListenerReplacesTheOld() = runTest {
         val inbox = SystemActionInbox()
         val first = inbox.actions().produceIn(this)
-        repeat(5) { yield() }
+        runCurrent()
         val second = inbox.actions().produceIn(this)
-        repeat(5) { yield() }
+        runCurrent()
         inbox.post(SystemAction(destination = SystemAction.Destination.LastViewed))
         assertNull(first.receiveCatching().getOrNull())
         assertEquals(SystemAction(destination = SystemAction.Destination.LastViewed), second.receive())

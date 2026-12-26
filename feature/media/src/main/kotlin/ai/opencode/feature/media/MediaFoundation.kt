@@ -19,9 +19,8 @@ import coil3.memory.MemoryCache
 import java.security.MessageDigest
 
 /**
- * The transcript's complete spacing vocabulary (iOS `TranscriptMetrics` in
- * `Transcript/TranscriptEntryView.swift`, at the `TranscriptTunables` defaults it reads: the
- * Tuning Panel isn't ported). Rows own their outer rhythm; renderers only use values from this
+ * The transcript's complete spacing vocabulary (at the tunables' defaults; the Tuning Panel isn't
+ * ported). Rows own their outer rhythm; renderers only use values from this
  * scale so padding never compounds. Lives here because media renderers use it and
  * `:feature:transcript` sits above media; the transcript uses this one.
  */
@@ -58,14 +57,13 @@ object TranscriptMetrics {
     /** A compaction is a context boundary: 24 from its neighbours (`transcript.row.sectionHalf`). */
     val sectionHalf: Dp = 16.dp
 
-    /** iOS `MinimumHitRect.side` (44 pt) → Android's 48 dp minimum target. */
+    /** Android's 48 dp minimum touch target. */
     val minimumHitSide: Dp = 48.dp
 }
 
 /**
- * What the full-screen photo viewer pages through (iOS `TranscriptImagePreview`, now in
- * `Media/TranscriptImageViewer.swift`). Lives in media because the viewer, the image gallery
- * and Mermaid cards build it; the transcript sits above media. A `media:<hash>` page may
+ * What the full-screen photo viewer pages through. Lives in media because the viewer, the image
+ * gallery and Mermaid cards build it; the transcript sits above media. A `media:<hash>` page may
  * arrive without its image: the viewer loads it from [server].
  */
 data class TranscriptImagePreview(val id: String, val pages: List<Page>, val server: OpenCodeServer? = null) {
@@ -127,7 +125,7 @@ data class TranscriptImagePreview(val id: String, val pages: List<Page>, val ser
 
     companion object {
         /**
-         * iOS `init?(attachments:selectedID:label:server:)`: every decodable attachment, and
+         * Every decodable attachment, and
          * every `media:<hash>` or unavailable one (shown loading or unavailable), each named or
          * labelled "label i of n"; `null` when [selectedID] isn't among them.
          */

@@ -3,7 +3,6 @@ package ai.opencode.server.live
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -11,6 +10,8 @@ import ai.opencode.server.R
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.OpenCodeTransport
 import ai.opencode.core.files.AttachmentFileType
+import ai.opencode.core.text.NaturalCompareMode
+import ai.opencode.core.text.compareLocalizedNatural
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeUploadEvent
@@ -21,15 +22,12 @@ import ai.opencode.server.retry.ServerContact
 import ai.opencode.server.retry.TransportFailure
 import ai.opencode.server.internal.UrlParts
 import kotlinx.coroutines.channels.BufferOverflow
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.channelFlow
-import kotlinx.coroutines.isActive
 import okhttp3.HttpUrl
 import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.Request
 import okhttp3.RequestBody
 import okio.BufferedSink
 import okio.source
@@ -160,6 +158,7 @@ private suspend fun performUpload(server: OpenCodeServer, directory: String?, fi
     // as soon as the server answers anything, at whichever address answers then.
     val contact = server.persistenceID
     val link = dependency(ServerLinkClient)
+    val clock = dependency(Clock)
     return NetworkRetry.run(
         NetworkRetry.currentPolicy(RetryPolicy.send),
         idempotency = RequestIdempotency.Idempotent,
@@ -168,7 +167,7 @@ private suspend fun performUpload(server: OpenCodeServer, directory: String?, fi
     ) {
         val target = link.route(server)
         val url = target.endpoint("/api/experimental/fs/write", query) ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
-        val sentAt = Clock.liveValue.now()
+        val sentAt = clock.now()
         try {
             writeUpload(url, file, target, progress)
         } catch (error: OpenCodeClientError) {
@@ -211,32 +210,26 @@ private class ProgressFileBody(private val file: File, private val report: (Long
 }
 
 private suspend fun writeUpload(url: HttpUrl, file: File, server: OpenCodeServer, progress: (Long) -> Unit): String {
-    val builder = Request.Builder().url(url)
-        .post(ProgressFileBody(file, progress))
-        .header("Accept", "application/json")
-    server.authorize(builder)
-    val correlation = NetworkRetry.correlation.current() ?: NetworkRetry.Correlation()
-    val requestID = UUID.randomUUID().toString().uppercase()
-    correlation.identify(builder, requestID)
-    applyCapabilities(builder)
     // An idle interval: a stalled body trips it, a slow but moving one doesn't.
-    val client = dependency(OpenCodeTransport).request.withTimeout(120.seconds)
-    val response = try {
-        client.newCall(builder.build()).awaitResponse()
-    } catch (error: IOException) {
-        val transport = TransportFailure.of(error)
-        if (currentCoroutineContext().isActive) {
-            AppLog.network.notice { "Upload: ${logDescription(error)} → ${transport?.rawValue ?: "not retryable"}" }
-        }
-        // Cancellation carries no transport, so it isn't retried.
-        throw transportError(error, transport)
-    }
-    val status = response.code
-    // A missing route is a bare 404; a missing location carries a tagged error body.
-    if (status == 404 && !response.body.decodeToString().contains("Location")) throw OpenCodeClientError.uploadsUnsupported
-    if (status !in 200..299) throw statusError(status, response.headers["Retry-After"])
-    ServerContact.shared.heard(server.persistenceID)
-    return decodedAs<DataPayload<WrittenFilePayload>>(response.body).data.path
+    val result = attemptHttp(
+        server = server,
+        url = url,
+        method = "POST",
+        path = "/api/experimental/fs/write",
+        body = ProgressFileBody(file, progress),
+        pool = { it.request },
+        timeout = 120.seconds,
+        // Uploads classify transport failures without the route's contact context, announce the
+        // answer without recording its origin, and don't touch the link's answer bookkeeping.
+        contactFailure = false,
+        reportLocationMissing = false,
+        uploadNotFound = true,
+        noteTimeout = false,
+        noteAnswer = false,
+        heardOrigin = false,
+        log = AttemptLog.Upload,
+    )
+    return decodedAs<DataPayload<WrittenFilePayload>>(result.response.body).data.path
 }
 
 internal suspend fun requestListDirectory(server: OpenCodeServer, path: String?): OpenCodeDirectoryListing {
@@ -271,29 +264,6 @@ internal fun directoryListing(location: String, path: String?, entries: List<Pai
     return OpenCodeDirectoryListing(directory, sorted)
 }
 
-/** `localizedStandardCompare`: case-insensitive, digit runs compared by value. */
-internal fun naturalCompare(a: String, b: String, collator: Collator = standardCollator()): Int {
-    var i = 0
-    var j = 0
-    while (i < a.length && j < b.length) {
-        val ca = a[i]
-        val cb = b[j]
-        if (ca.isDigit() && cb.isDigit()) {
-            val startA = i
-            val startB = j
-            while (i < a.length && a[i].isDigit()) i++
-            while (j < b.length && b[j].isDigit()) j++
-            val numberA = a.substring(startA, i).trimStart('0')
-            val numberB = b.substring(startB, j).trimStart('0')
-            if (numberA.length != numberB.length) return numberA.length - numberB.length
-            val compared = numberA.compareTo(numberB)
-            if (compared != 0) return compared
-        } else {
-            val compared = collator.compare(ca.toString(), cb.toString())
-            if (compared != 0) return compared
-            i++
-            j++
-        }
-    }
-    return (a.length - i) - (b.length - j)
-}
+/** `localizedStandardCompare`: case-insensitive, digit runs compared by value (character mode). */
+internal fun naturalCompare(a: String, b: String, collator: Collator = standardCollator()): Int =
+    compareLocalizedNatural(a, b, collator, NaturalCompareMode.Characters)

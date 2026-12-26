@@ -296,8 +296,7 @@ private const val WORDMARK_HEIGHT = 144f
 @Composable
 private fun NotPairedRow(wide: Boolean) {
     val context = LocalContext.current
-    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return HomeWidgetCard {}
-    val open = actionStartActivity(launch)
+    val open = homeWidgetOpenApp(context) ?: return HomeWidgetCard {}
     HomeWidgetCard(GlanceModifier.clickable(open)) {
         if (!wide) {
             Box(modifier = GlanceModifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {

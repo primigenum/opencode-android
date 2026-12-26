@@ -141,7 +141,7 @@ class LiveCallCoordinatorTests {
         call.socket.stallFirstCommentary = true
         // Stalls inside the send, so it isn't awaited.
         launch { call.coordinator.announce("The session “Upload” finished the work you started there. Its reply: All tests pass.", sessionID = "ses_upload") }
-        call.waitFor { call.socket.commentaryEntered == 1 }
+        call.until { call.socket.commentaryEntered == 1 }
         askedForTheRules(call)
         val answering = launch { call.coordinator.completeFunction(callID = "del_rules", output = "[COMPLETE] $rulesAnswer") }
         call.until { call.coordinator.serialized { call.coordinator.sendSlotWaiters.size } == 1 }
@@ -165,13 +165,13 @@ class LiveCallCoordinatorTests {
         val (harness, socket) = call.harness to call.socket
         socket.yieldEvent(LiveServerEvent.SessionClosed(reason = LiveCloseReason.Expired, usageSeconds = 10))
         call.retryDelayPasses()
-        call.waitFor { harness.sockets.size == 2 }
+        call.until { harness.sockets.size == 2 }
         val next = harness.sockets[1]
         next.yieldEvent(LiveServerEvent.SessionStarted(id = "live_2", expiresAt = null))
         call.settle()
         socket.stallFirstCommentary = false
         call.join(answering)
-        call.waitFor { next.commentary().any { it.second.contains("roly-poly") } }
+        call.until { next.commentary().any { it.second.contains("roly-poly") } }
         val sent = next.commentary().firstOrNull { it.second.contains("roly-poly") } ?: throw AssertionError("Expected the answer on the new session")
         assertNull(sent.first)
         assertTrue(sent.second.startsWith("Result of an earlier request"))
@@ -226,7 +226,7 @@ class LiveCallCoordinatorTests {
         assertTrue(LiveContentChunker.commentaryChunks("[COMPLETE] $longAnswer").size > 1)
         socket.stallFirstCommentary = true
         val answering = launch { harness.coordinator.completeFunction(callID = "del_rules", output = "[COMPLETE] $longAnswer") }
-        call.waitFor { socket.commentaryEntered == 1 }
+        call.until { socket.commentaryEntered == 1 }
         harness.coordinator.end()
         if (lateSendFails) socket.failOnCommentaryIndex = 0
         socket.stallFirstCommentary = false
@@ -256,10 +256,10 @@ class LiveCallCoordinatorTests {
         assertTrue(chunks.size > 1)
         socket.stallFirstCommentary = true
         val answering = launch { harness.coordinator.completeFunction(callID = "del_rules", output = output) }
-        call.waitFor { socket.commentaryEntered == 1 }
+        call.until { socket.commentaryEntered == 1 }
         socket.yieldEvent(LiveServerEvent.SessionClosed(reason = LiveCloseReason.Expired, usageSeconds = 10))
         call.retryDelayPasses()
-        call.waitFor { harness.sockets.size == 2 }
+        call.until { harness.sockets.size == 2 }
         val next = harness.sockets[1]
         next.yieldEvent(LiveServerEvent.SessionStarted(id = "live_2", expiresAt = null))
         call.settle()
@@ -271,7 +271,7 @@ class LiveCallCoordinatorTests {
         val delivered = {
             (socket.commentary() + next.commentary()).joinToString("") { it.second.replace(prefix, "") }.filter { !it.isWhitespace() }
         }
-        call.waitFor { delivered().length >= expected.length }
+        call.until { delivered().length >= expected.length }
         call.settle()
         assertEquals("Every part once, in order (lateSendFails: $lateSendFails)", expected, delivered())
         assertEquals(if (lateSendFails) 0 else 1, socket.commentary().size)
@@ -300,10 +300,10 @@ class LiveCallCoordinatorTests {
         assertEquals("Held behind the speech", 0, socket.commentaryEntered)
         call.playbackDrains()
         call.advance(150)
-        call.waitFor { socket.commentaryEntered == 1 }
+        call.until { socket.commentaryEntered == 1 }
         socket.yieldEvent(LiveServerEvent.SessionClosed(reason = LiveCloseReason.Expired, usageSeconds = 10))
         call.retryDelayPasses()
-        call.waitFor { harness.sockets.size == 2 }
+        call.until { harness.sockets.size == 2 }
         val next = harness.sockets[1]
         next.yieldEvent(LiveServerEvent.SessionStarted(id = "live_2", expiresAt = null))
         call.settle()
@@ -311,7 +311,7 @@ class LiveCallCoordinatorTests {
         socket.stallFirstCommentary = false
         val expected = chunks.joinToString("").filter { !it.isWhitespace() }
         val delivered = { next.commentary().joinToString("") { it.second }.filter { !it.isWhitespace() } }
-        call.waitFor { delivered().length >= expected.length }
+        call.until { delivered().length >= expected.length }
         call.settle()
         assertTrue(socket.commentary().isEmpty())
         assertEquals("The beginning first, every part once", expected, delivered())
@@ -407,7 +407,7 @@ class LiveCallCoordinatorTests {
         socket.yieldEvent(LiveServerEvent.OutputTranscriptDelta(delta = "Spinach, carrot", startMilliseconds = 900, endMilliseconds = 1_100))
         assertEquals(VoiceCallEvent.AssistantDelta(itemID = "live-a-1", delta = "Spinach, carrot"), events.next())
         socket.yieldEvent(LiveServerEvent.OutputAudio(pcm = speechPCM, startMilliseconds = 900, endMilliseconds = 1_000))
-        waitUntil { harness.enqueues == 1 }
+        assertTrue(waitUntil { harness.enqueues == 1 })
 
         // User speaks simultaneously while the assistant continues speaking.
         socket.yieldEvent(LiveServerEvent.InputTranscriptDelta(delta = "Start now even though I am talking", startMilliseconds = 1_000, endMilliseconds = 1_400))
@@ -415,7 +415,7 @@ class LiveCallCoordinatorTests {
         socket.yieldEvent(LiveServerEvent.OutputTranscriptDelta(delta = ", tomato, broccoli", startMilliseconds = 1_100, endMilliseconds = 1_500))
         assertEquals(VoiceCallEvent.AssistantDelta(itemID = "live-a-1", delta = ", tomato, broccoli"), events.next())
         socket.yieldEvent(LiveServerEvent.OutputAudio(pcm = speechPCM, startMilliseconds = 1_100, endMilliseconds = 1_200))
-        waitUntil { harness.enqueues == 2 }
+        assertTrue(waitUntil { harness.enqueues == 2 })
 
         // The shared meters aren't checked here: other suites' harnesses reset
         // them in parallel, which made this test flaky. Not flushing is the guarantee.
@@ -469,7 +469,7 @@ class LiveCallCoordinatorTests {
         assertFalse("Voluntary standby rotation waits while a delegation is open", first.closed)
 
         first.yieldEvent(LiveServerEvent.SessionClosed(reason = LiveCloseReason.Expired, usageSeconds = 7_200))
-        waitUntil { first.closed }
+        assertTrue(waitUntil { first.closed })
         assertEquals(listOf("voice_session_expired", "voice_standby_promoted"), harness.voiceEvents)
 
         // Result for `item_del_1` (created on `first`) arrives after the promotion: sent unbound (`delegation_id: null`).
@@ -481,7 +481,7 @@ class LiveCallCoordinatorTests {
         // With no delegations open, the next standby rotates voluntarily at a turn boundary.
         val third = harness.nextOpened()
         third.yieldEvent(LiveServerEvent.SessionStarted(id = "live_3", expiresAt = null))
-        waitUntil { second.closed }
+        assertTrue(waitUntil { second.closed })
         assertEquals(listOf("voice_session_expired", "voice_standby_promoted", "voice_rotation_swapped"), harness.voiceEvents)
 
         harness.coordinator.end()
@@ -517,7 +517,7 @@ class LiveCallCoordinatorTests {
         // t≈120.8 s: the delegator's answer, now a result from the retired session.
         val answer = "Started that in HOME, including checking for reply notifications. The text hasn’t been confirmed sent yet."
         harness.coordinator.completeFunction(callID = "item_home", output = "[COMPLETE] $answer")
-        waitUntil { second.commentary().any { it.second.contains(answer) } }
+        assertTrue(waitUntil { second.commentary().any { it.second.contains(answer) } })
         assertEquals(listOf(LiveCallCoordinator.earlierConnectionLead + answer), second.commentary().map { it.second })
 
         // t≈121–125 s: the user talks over the reply.
@@ -544,7 +544,7 @@ class LiveCallCoordinatorTests {
         third.yieldEvent(LiveServerEvent.InputTranscriptDelta(delta = followUp, startMilliseconds = 100, endMilliseconds = 1_000))
         events.skipUntil(VoiceCallEvent.UserTranscript(itemID = "live-u-3", text = followUp, final = true))
         third.yieldEvent(LiveServerEvent.SessionStarted(id = "live_3", expiresAt = null))
-        waitUntil { third.appends().any { it.first == "thinking" } }
+        assertTrue(waitUntil { third.appends().any { it.first == "thinking" } })
         val catchUp = third.appends().firstOrNull { it.first == "thinking" } ?: throw AssertionError("Expected a catch-up transcript")
         assertEquals(catchUpLead + "\nUser: $followUp", catchUp.second)
         assertTrue(harness.callLogMarkers.contains("Sent catch-up transcript to the voice agent on the new session (1 line)"))
@@ -589,7 +589,7 @@ class LiveCallCoordinatorTests {
             "The session “OPENCODE IOS” finished the work you started there. Tell the user only what's new since you last spoke about it; don't repeat the request or anything you already said, and if nothing is new, say nothing. Its reply: $reply",
         )
         harness.coordinator.announce(notice, sessionID = "ses_ios", promptIDs = listOf("msg_ios"))
-        waitUntil { first.commentary().any { it.second == notice } }
+        assertTrue(waitUntil { first.commentary().any { it.second == notice } })
         assertEquals(listOf(notice), first.commentary().map { it.second })
 
         // t≈216–227 s: its reply, cut off by the next network switch.
@@ -722,7 +722,7 @@ class LiveCallCoordinatorTests {
         first.finish(NetworkConnectionLost())
         assertEquals(VoiceCallEvent.Reconnecting, events.next())
 
-        waitUntil { first.isHeldClosing }
+        assertTrue(waitUntil { first.isHeldClosing })
         harness.coordinator.completeFunction(callID = "item_del_1", output = "[COMPLETE] Fixed it.")
 
         val second = harness.nextOpened()
@@ -777,7 +777,7 @@ class LiveCallCoordinatorTests {
         socket.yieldEvent(LiveServerEvent.OutputTranscriptDelta(delta = "Checking", startMilliseconds = 2_100, endMilliseconds = 2_200))
         assertEquals(VoiceCallEvent.AssistantDelta(itemID = "live-a-1", delta = "Checking"), events.next())
         socket.yieldEvent(LiveServerEvent.OutputAudio(pcm = byteArrayOf(1, 2), startMilliseconds = 2_100, endMilliseconds = 2_200))
-        waitUntil { harness.enqueues == 1 }
+        assertTrue(waitUntil { harness.enqueues == 1 })
         harness.audioEvent(VoiceAudioEvent.playbackDrained)
         socket.yieldEvent(LiveServerEvent.OutputTranscriptDelta(delta = " now.", startMilliseconds = 2_200, endMilliseconds = 2_300))
         assertEquals(VoiceCallEvent.AssistantDelta(itemID = "live-a-1", delta = " now."), events.next())
@@ -976,7 +976,7 @@ class LiveCallCoordinatorTests {
         )
         assertTrue(first.commands.any { it is LiveCommand.AppendInstructions && it.delegationID == null && it.content == "Session changed. Short delta." })
         deadStandby.yieldEvent(LiveServerEvent.SessionClosed(reason = LiveCloseReason.Expired, usageSeconds = 10))
-        waitUntil { deadStandby.closed }
+        assertTrue(waitUntil { deadStandby.closed })
         assertTrue("A standby that closes before promotion is discarded immediately", deadStandby.closed)
 
         // Multi-chunk commentary where chunk 1 succeeds and chunk 2 throws:
@@ -999,20 +999,20 @@ class LiveCallCoordinatorTests {
         assertEquals("Full replacement instructions for future session.start.", second.config.instructions)
         second.yieldEvent(LiveServerEvent.SessionStarted(id = "live_2", expiresAt = null))
         assertEquals(VoiceCallEvent.Reconnected, events.next())
-        waitUntil { second.commands.any { it is LiveCommand.AppendCommentary && it.delegationID == null && it.content.contains(chunk2) } }
+        assertTrue(waitUntil { second.commands.any { it is LiveCommand.AppendCommentary && it.delegationID == null && it.content.contains(chunk2) } })
         val secondCommentary = second.spoken()
         assertEquals(1, secondCommentary.size)
         assertTrue(secondCommentary.first().contains(chunk2))
         assertFalse("Chunk 1 already succeeded and must not be re-sent", secondCommentary.first().contains("First chunk words."))
         val drainMark = "Sent 1 undelivered append to the voice agent on the new session"
-        waitUntil { harness.callLogMarkers.contains(drainMark) }
+        assertTrue(waitUntil { harness.callLogMarkers.contains(drainMark) })
         assertTrue(harness.callLogMarkers.contains(drainMark))
         first.releaseClose()
 
         // `end()` stops audio and finishes the event stream even while `second.close()` is held open.
         second.holdsClose = true
         val endTask = launch { harness.coordinator.end() }
-        waitUntil { harness.audioStopped == 1 }
+        assertTrue(waitUntil { harness.audioStopped == 1 })
         assertEquals("Microphone and speaker stop before socket close completes", 1, harness.audioStopped)
         assertNull("Event stream finishes before socket close completes", events.next())
         second.releaseClose()

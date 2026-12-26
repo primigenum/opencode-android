@@ -375,7 +375,7 @@ private fun prewarmModel(real: SessionSheetDetails) = SessionSheetPrewarmModel(
     context = SessionListContext(isPinned = false),
 )
 
-// MARK: Hero: status orb, title, where it runs
+// Hero: status orb, title, where it runs
 
 @Composable
 private fun Hero(
@@ -512,7 +512,7 @@ private fun DefaultStatusOrb(status: SessionSheetStatus, size: Dp) {
     }
 }
 
-// MARK: Tiles
+// Tiles
 
 @Composable
 private fun Tiles(
@@ -688,7 +688,7 @@ private data class CaptionAutoSize(val min: TextUnit, val max: TextUnit) : TextA
         didOverflowWidth || didOverflowHeight || (lineCount > 0 && isLineEllipsized(lineCount - 1))
 }
 
-// MARK: Model, context, cost
+// Model, context, cost
 
 @Composable
 private fun cardFill(): Color {
@@ -825,7 +825,7 @@ private fun CostRow(details: SessionSheetDetails) {
     }
 }
 
-// MARK: Media
+// Media
 
 @Composable
 private fun MediaCard(onClick: () -> Unit) {
@@ -852,7 +852,7 @@ private fun MediaCard(onClick: () -> Unit) {
     }
 }
 
-// MARK: Delete
+// Delete
 
 @Composable
 private fun DeleteRow(enabled: Boolean, onClick: () -> Unit) {

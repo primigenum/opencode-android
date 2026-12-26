@@ -15,6 +15,7 @@ import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.media.AgentFileChecks
+import ai.opencode.feature.media.AgentImageKey
 import ai.opencode.feature.media.AgentImagePreviews
 import ai.opencode.feature.media.AgentImageRequest
 import ai.opencode.feature.media.CachedImage
@@ -27,7 +28,9 @@ import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import ai.opencode.core.R as CoreR
 import ai.opencode.feature.media.R as MediaR
@@ -792,6 +795,47 @@ private fun SessionMediaMonthLabel(label: String, inset: Dp = 0.dp) {
     )
 }
 
+/** What a session media tile or row reads for one item: its pixels, file state and poster. */
+private class SessionMediaTileState(
+    val content: SessionMedia.Content,
+    val directory: String?,
+    val reference: AgentFileReference?,
+    val imageKey: AgentImageKey?,
+    val cached: Bitmap?,
+    val attachment: OpenCodeImageAttachment?,
+    val imageFileState: SessionMedia.ImageFileState?,
+    val poster: MediaPoster?,
+)
+
+@Composable
+private fun rememberSessionMediaTileState(
+    item: SessionMedia.Item,
+    server: OpenCodeServer,
+    sessionDirectory: String?,
+    previews: AgentImagePreviews,
+    audioPoster: Boolean = false,
+): SessionMediaTileState {
+    val content = item.content
+    val directory = item.directoryOr(sessionDirectory)
+    val reference = (content as? SessionMedia.Content.File)?.reference
+    val imageKey = SessionMedia.imageFileKey(item, server, sessionDirectory)
+    val entry = imageKey?.let { previews.entry(it) }
+    val cached = imageKey?.let(previews::image)
+    // The file as the viewer opens it, never an older read's pixels while it loads.
+    val attachment = SessionMedia.tileAttachment(content, showsFile = cached != null || (imageKey != null && directory != null))
+    // An image file without its own pixels or a read's thumbnail shows its named state, never a generic icon.
+    val imageFileState = if (content is SessionMedia.Content.File && reference?.kind == AgentFileReference.Kind.Image && attachment == null && cached == null) {
+        if (imageKey == null) SessionMedia.ImageFileState.Unavailable else SessionMedia.imageFileState(entry?.phase, hasPixels = false)
+    } else {
+        null
+    }
+    var poster by remember(item.id) { mutableStateOf<MediaPoster?>(null) }
+    if (reference != null && reference.kind.isTimeBased && (audioPoster || reference.kind == AgentFileReference.Kind.Video)) {
+        LaunchedEffect(item.id) { poster = dependency(MediaPosterClient).poster(server, reference, directory) }
+    }
+    return SessionMediaTileState(content, directory, reference, imageKey, cached, attachment, imageFileState, poster)
+}
+
 /**
  * One square tile: an image's own pixels, a video's poster frame with its length, or an audio
  * tile (waveform, name, length). The viewer flies from it and lands back on it.
@@ -805,29 +849,19 @@ private fun SessionMediaTile(
     onOpen: () -> Unit,
 ) {
     val content = item.content
-    val directory = item.directoryOr(sessionDirectory)
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(OpenCodeRadius.sm)
-    val reference = (content as? SessionMedia.Content.File)?.reference
-    val kind = reference?.kind ?: AgentFileReference.Kind.Image
     val title = SessionMedia.title(content)
-    val imageKey = SessionMedia.imageFileKey(item, server, sessionDirectory)
-    val entry = imageKey?.let { previews.entry(it) }
-    val cached = imageKey?.let(previews::image)
-    // The file as the viewer opens it, never an older read's pixels while it loads.
-    val attachment = SessionMedia.tileAttachment(content, showsFile = cached != null || (imageKey != null && directory != null))
-    var poster by remember(item.id) { mutableStateOf<MediaPoster?>(null) }
-    if (reference != null && kind.isTimeBased) {
-        LaunchedEffect(item.id) { poster = dependency(MediaPosterClient).poster(server, reference, directory) }
-    }
-    val frame = poster?.frame
+    val state = rememberSessionMediaTileState(item, server, sessionDirectory, previews, audioPoster = true)
+    val directory = state.directory
+    val reference = state.reference
+    val kind = reference?.kind ?: AgentFileReference.Kind.Image
+    val imageKey = state.imageKey
+    val cached = state.cached
+    val attachment = state.attachment
+    val frame = state.poster?.frame
     val showsMedia = attachment != null || cached != null || frame != null
-    val duration = poster?.durationMs?.let(SessionMedia::durationText)
-    // An image file without its own pixels or a read's thumbnail shows its named state, never a generic icon.
-    val imageFileState = if (content is SessionMedia.Content.File && kind == AgentFileReference.Kind.Image && attachment == null && cached == null) {
-        if (imageKey == null) SessionMedia.ImageFileState.Unavailable else SessionMedia.imageFileState(entry?.phase, hasPixels = false)
-    } else {
-        null
-    }
+    val duration = state.poster?.durationMs?.let(SessionMedia::durationText)
+    val imageFileState = state.imageFileState
     val stateLabel = when (imageFileState) {
         SessionMedia.ImageFileState.Loading -> stringResource(MediaR.string.media_image_loading_state)
         SessionMedia.ImageFileState.Missing -> stringResource(MediaR.string.media_image_not_found)
@@ -911,8 +945,8 @@ private fun SessionMediaImageFilePlaceholder(
 
 /**
  * Nothing at first, so a quick read never flashes a spinner; a slow one shows a small one, faded
- * in (iOS `AgentImageWaiting`). [contentDescription] names the loading state where the caller
- * doesn't carry it elsewhere (the card); null keeps the spinner silent, as the transcript's is.
+ * in. [contentDescription] names the loading state where the caller doesn't carry it elsewhere
+ * (the card); null keeps the spinner silent, as the transcript's is.
  */
 @Composable
 private fun SessionMediaImageSpinner(modifier: Modifier = Modifier, contentDescription: String? = null) {
@@ -1095,7 +1129,6 @@ private fun SessionMediaCard(
     onOpen: () -> Unit,
 ) {
     val content = item.content
-    val directory = item.directoryOr(sessionDirectory)
     val title = SessionMedia.title(content)
     val detail = SessionMedia.detail(content)
     val origin = when (item.origin) {
@@ -1115,17 +1148,13 @@ private fun SessionMediaCard(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val thumbShape = androidx.compose.foundation.shape.RoundedCornerShape(OpenCodeRadius.sm)
-        val reference = (content as? SessionMedia.Content.File)?.reference
-        val imageKey = SessionMedia.imageFileKey(item, server, sessionDirectory)
-        val entry = imageKey?.let { previews.entry(it) }
-        val cached = imageKey?.let(previews::image)
-        val attachment = SessionMedia.tileAttachment(content, showsFile = cached != null || (imageKey != null && directory != null))
-        // An image file without its own pixels or a read's thumbnail shows its named state, never a generic icon.
-        val imageFileState = if (reference?.kind == AgentFileReference.Kind.Image && attachment == null && cached == null) {
-            if (imageKey == null) SessionMedia.ImageFileState.Unavailable else SessionMedia.imageFileState(entry?.phase, hasPixels = false)
-        } else {
-            null
-        }
+        val state = rememberSessionMediaTileState(item, server, sessionDirectory, previews)
+        val directory = state.directory
+        val reference = state.reference
+        val imageKey = state.imageKey
+        val cached = state.cached
+        val attachment = state.attachment
+        val imageFileState = state.imageFileState
         val statusDescription = when (imageFileState) {
             SessionMedia.ImageFileState.Loading -> stringResource(MediaR.string.media_image_loading_state)
             SessionMedia.ImageFileState.Missing -> stringResource(MediaR.string.media_image_not_found)
@@ -1142,10 +1171,7 @@ private fun SessionMediaCard(
                 }
             }
             // A video's row shows the poster its tile does.
-            val video = reference?.takeIf { it.kind == AgentFileReference.Kind.Video }
-            var poster by remember(item.id) { mutableStateOf<MediaPoster?>(null) }
-            if (video != null) LaunchedEffect(item.id) { poster = dependency(MediaPosterClient).poster(server, video, directory) }
-            val frame = poster?.frame
+            val frame = state.poster?.frame
             when {
                 attachment != null -> CachedImage(
                     attachment.id, attachment.data, Modifier.fillMaxSize(),

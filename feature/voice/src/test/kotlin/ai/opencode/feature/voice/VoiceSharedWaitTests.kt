@@ -14,11 +14,12 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -40,10 +41,14 @@ class VoiceSharedWaitTests {
     private class Poll {
         val calls = Locked(listOf<String>())
         val cancelled = Locked(listOf<String>())
-        val outcomes = Locked(mapOf<String, Result<Unit>>())
+        private val outcomes = Locked(mapOf<String, CompletableDeferred<Result<Unit>>>())
 
         fun settle(sessionID: String, result: Result<Unit> = Result.success(Unit)) {
-            outcomes.update { it + (sessionID to result) }
+            val target = outcomes.withValue { map ->
+                val waiting = map[sessionID]?.takeIf { it.isActive } ?: CompletableDeferred()
+                (map + (sessionID to waiting)) to waiting
+            }
+            target.complete(result)
         }
 
         val client: OpenCodeClient
@@ -51,12 +56,12 @@ class VoiceSharedWaitTests {
                 waitForIdle = { _, sessionID ->
                     calls.update { it + sessionID }
                     try {
-                        var outcome = outcomes.value[sessionID]
-                        while (outcome == null) {
-                            delay(5)
-                            outcome = outcomes.value[sessionID]
+                        val outcome = outcomes.withValue { map ->
+                            val existing = map[sessionID]
+                            val target = existing ?: CompletableDeferred()
+                            ((if (existing == null) map + (sessionID to target) else map) to target)
                         }
-                        outcome.getOrThrow()
+                        outcome.await().getOrThrow()
                     } catch (error: CancellationException) {
                         cancelled.update { it + sessionID }
                         throw error
@@ -66,12 +71,15 @@ class VoiceSharedWaitTests {
     }
 
     private suspend fun until(condition: suspend () -> Boolean): Boolean {
-        repeat(500) {
+        repeat(10_000) {
             if (condition()) return true
-            delay(10)
+            yield()
         }
         return condition()
     }
+
+    /** Lets every other coroutine run to its next suspension point before a "doesn't happen" check. */
+    private suspend fun quiesce() = repeat(100) { yield() }
 
     /**
      * The same session ID on two servers: the local server's settlement and
@@ -98,12 +106,12 @@ class VoiceSharedWaitTests {
         local.await()
         assertTrue(localDone.value)
         coordinator.noteSessionSettled(server, "ses_home")
-        delay(100)
+        quiesce()
         assertFalse(remoteDone.value)
         assertEquals(1, coordinator.waiterCount(otherServer, sessionID = "ses_home"))
 
         coordinator.noteActiveSessions(otherServer, setOf("ses_home"))
-        delay(50)
+        quiesce()
         assertFalse(remoteDone.value)
         coordinator.noteSessionSettled(otherServer, "ses_home")
         remote.await()
@@ -117,7 +125,7 @@ class VoiceSharedWaitTests {
         val client = poll.client
         val first = async { coordinator.sharedWaitForIdle(server, sessionID = "ses_home", client = client) }
         val second = async { coordinator.sharedWaitForIdle(server, sessionID = "ses_home", client = client) }
-        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 })
+        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 && poll.calls.value == listOf("ses_home") })
         assertEquals(listOf("ses_home"), poll.calls.value)
 
         poll.settle("ses_home")
@@ -138,7 +146,7 @@ class VoiceSharedWaitTests {
         val client = poll.client
         val first = async { runCatching { coordinator.sharedWaitForIdle(server, sessionID = "ses_home", client = client) } }
         val second = async { runCatching { coordinator.sharedWaitForIdle(server, sessionID = "ses_home", client = client) } }
-        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 })
+        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 && poll.calls.value == listOf("ses_home") })
 
         poll.settle("ses_home", Result.failure(OpenCodeClientError(message = "HTTP 500")))
         val results = listOf(first.await(), second.await())
@@ -153,13 +161,13 @@ class VoiceSharedWaitTests {
         val client = poll.client
         val first = async { coordinator.sharedWaitForIdle(server, sessionID = "ses_home", client = client) }
         val second = async { coordinator.sharedWaitForIdle(server, sessionID = "ses_home", client = client) }
-        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 })
+        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 && poll.calls.value == listOf("ses_home") })
 
         // One leaving returns at once and leaves the other waiting.
         first.cancel()
         assertTrue(runCatching { first.await() }.isFailure)
         assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 1 })
-        delay(50)
+        quiesce()
         assertTrue(poll.cancelled.value.isEmpty())
 
         // The last one leaving stops the poll.
@@ -176,7 +184,7 @@ class VoiceSharedWaitTests {
             coordinator.sharedWaitForIdle(server, sessionID = "ses_home", client = client)
         }
         assertTrue(runCatching { late.await() }.isFailure)
-        delay(50)
+        quiesce()
         assertEquals(listOf("ses_home"), poll.calls.value)
         assertEquals(0, coordinator.openWaitCount())
     }
@@ -222,7 +230,7 @@ class VoiceSharedWaitTests {
             coroutineScope {
                 val reply = async { work.awaitReply(server, "ses_home", "msg_inbox") }
                 val idle = async { work.awaitIdle(server, "ses_home") }
-                assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 })
+                assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 && poll.calls.value == listOf("ses_home") })
                 assertEquals(listOf("ses_home"), poll.calls.value)
                 poll.settle("ses_home")
                 assertEquals("Inbox is clear.", reply.await())
@@ -300,7 +308,7 @@ class VoiceSharedWaitTests {
                 ),
             ),
         )
-        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 })
+        assertTrue(until { coordinator.waiterCount(server, sessionID = "ses_home") == 2 && poll.calls.value == listOf("ses_home") })
         assertEquals(listOf("ses_home"), poll.calls.value)
 
         store.send(VoiceFeature.Action.CallDropped)

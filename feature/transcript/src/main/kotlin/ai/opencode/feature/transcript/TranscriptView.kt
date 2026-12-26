@@ -11,9 +11,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 
 /**
- * The transcript bound to its store: [TranscriptList] drawing [TranscriptFeature.State.configuration].
- * [contentPadding] is the header above and the composer below; [slots] carries the session's
- * Working line.
+ * The transcript bound to [TranscriptFeature]'s store: [TranscriptList] drawing
+ * [TranscriptFeature.State.configuration]. Kept as a named entry point; `:feature:session` calls
+ * [TranscriptList] directly today. [contentPadding] is the header above and the composer below;
+ * [slots] carries the session's Working line.
  */
 @Composable
 fun TranscriptView(

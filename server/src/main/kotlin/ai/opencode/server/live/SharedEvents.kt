@@ -12,14 +12,11 @@ import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
@@ -27,7 +24,6 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.nanoseconds
 
 /**
  * Whether several windows (multi-instance, desktop windowing) share one upstream event stream and
@@ -122,33 +118,16 @@ internal class SharedEventStreams(private val source: (OpenCodeServer) -> Flow<O
  * instead of sending its own, so the list is read once however many windows are open.
  */
 internal class SharedReads<V>(private val joinWindow: Duration = 150.milliseconds) {
-    private class Flight<V>(val started: Duration, val deferred: Deferred<Result<V>>)
-
-    private val lock = Any()
-    private val flights = HashMap<String, Flight<V>>()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private var requests = 0
+    private val flights = ReadFlights<String, Result<V>>(CoroutineScope(SupervisorJob() + Dispatchers.IO))
+    private val policy = ReadFlights.Policy<Result<V>>(joinWindow = joinWindow)
 
     /** Requests sent, for tests and diagnostics. */
-    val sent: Int get() = synchronized(lock) { requests }
+    val sent: Int get() = flights.created
 
-    suspend fun run(key: String, read: suspend () -> V): V {
-        val now = System.nanoTime().nanoseconds
-        val inherited = currentCoroutineContext().minusKey(Job)
-        val flight = synchronized(lock) {
-            flights[key]?.takeIf { now - it.started < joinWindow } ?: Flight(
-                now,
-                // Inherits the first caller's context (dependencies, retry policy), as its own request would.
-                scope.async(inherited) { try { Result.success(read()) } catch (error: OpenCodeClientError) { Result.failure(error) } },
-            ).also {
-                flights[key] = it
-                requests += 1
-            }
-        }
-        val result = flight.deferred.await()
-        synchronized(lock) { if (flights[key] === flight) flights.remove(key) }
-        return result.getOrThrow()
-    }
+    suspend fun run(key: String, read: suspend () -> V): V =
+        flights.run(key, policy) {
+            try { Result.success(read()) } catch (error: OpenCodeClientError) { Result.failure(error) }
+        }.getOrThrow()
 }
 
 private val sharedEventStreams = SharedEventStreams(::subscribeEvents)

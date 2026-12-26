@@ -107,7 +107,8 @@ class PastedTextTests {
 
     @Test
     fun anOpenFoldCutsAHugeMessage() {
-        val huge = "word ".repeat(1_000_000)
+        // 50,005 chars: just over the open fold's limit, so both cuts and the ellipsis are exercised.
+        val huge = "word ".repeat(10_001)
         assertEquals(UserBubbleFold.closedCharacters, UserBubbleFold.shown(huge, isClosed = true).length)
         val open = UserBubbleFold.shown(huge, isClosed = false)
         assertEquals(UserBubbleFold.openCharacters + 1, open.length)

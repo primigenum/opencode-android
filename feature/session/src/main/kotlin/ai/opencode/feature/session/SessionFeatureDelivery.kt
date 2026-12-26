@@ -35,20 +35,23 @@ import kotlin.time.TimeSource
 data class FailedSend(
     val pending: PendingPrompt,
     val reason: String,
+    /**
+     * The session's folder no longer exists on the computer, so every retry fails the same way
+     * until the session moves somewhere that does.
+     */
+    val folderGone: Boolean = false,
+    /** The failure was the move that follows a gone folder; [reason] holds its saved text. */
+    val moveFailed: Boolean = false,
 ) {
     val id: String get() = pending.messageID
 
-    /**
-     * The session's folder no longer exists on the computer, so every
-     * retry fails the same way until the session moves somewhere that does.
-     */
-    val isFolderGone: Boolean get() = reason == OpenCodeClientError.FOLDER_GONE_MESSAGE || reason == moveFailedReason
+    val isFolderGone: Boolean get() = folderGone
 
     /** [reason] as the transcript shows it: the saved English [moveFailedReason] reads in the app's language. */
-    val displayReason: String get() = if (reason == moveFailedReason) localized(R.string.session_move_failed_reason) else reason
+    val displayReason: String get() = if (moveFailed) localized(R.string.session_move_failed_reason) else reason
 
     companion object {
-        /** Saved with the send and compared in [isFolderGone], so it stays English; [displayReason] shows it. */
+        /** Saved with a failed move so its meaning survives without the typed flag; [displayReason] shows it localized. */
         const val moveFailedReason = "Couldn’t move session"
     }
 }

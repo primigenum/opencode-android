@@ -228,6 +228,10 @@ fun VoiceCallLogList(
     }
 }
 
+@Composable
+private fun displayTitle(log: VoiceCallLog): String =
+    if (log.title == VoiceFeature.State.newSessionTitle) stringResource(R.string.voice_session_new_title) else log.title
+
 /** One saved call: its title and when it was, swiped away to delete. */
 @Composable
 private fun VoiceCallLogRow(log: VoiceCallLog, onOpen: () -> Unit, onDelete: () -> Unit, modifier: Modifier = Modifier) {
@@ -257,7 +261,7 @@ private fun VoiceCallLogRow(log: VoiceCallLog, onOpen: () -> Unit, onDelete: () 
                 .testTag("voice-call-log-${log.id.toString().uppercase()}"),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(if (log.title == VoiceFeature.State.newSessionTitle) stringResource(R.string.voice_session_new_title) else log.title, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(displayTitle(log), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 "${VoiceCallLogFormat.startedAt(log)} · ${VoiceCallLogFormat.duration(log.duration)}",
                 style = OpenCodeTextStyles.footnote,
@@ -313,7 +317,7 @@ fun VoiceCallReplayView(log: VoiceCallLog, onBack: () -> Unit, modifier: Modifie
         modifier = modifier,
         topBar = {
             OpenCodeTopBar(
-                title = { Text(if (log.title == VoiceFeature.State.newSessionTitle) stringResource(R.string.voice_session_new_title) else log.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) },
+                title = { Text(displayTitle(log), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) },
                 navigation = { OpenCodeTopBarBackButton(onClick = onBack) },
                 centerTitle = true,
             )

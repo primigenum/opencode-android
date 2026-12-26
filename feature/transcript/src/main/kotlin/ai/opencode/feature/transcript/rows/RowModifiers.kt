@@ -48,15 +48,15 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** iOS `TranscriptMetrics` fonts (`codeFont`, `toolFont`, `metaFont`). */
+/** The transcript's shared text styles: code, tool and meta. */
 object TranscriptFonts {
-    /** Markdown code blocks and request commands: one mono family, sized to sit beside 17 pt body text. */
+    /** Markdown code blocks and request commands: one mono family, sized to sit beside 17 dp body text. */
     val codeFont: TextStyle = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
 
-    /** Denser tool commands, arguments, and output (the desktop app's 13 pt). */
+    /** Denser tool commands, arguments, and output (13 dp). */
     val toolFont: TextStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
 
-    /** Used N, answered question rows, and Working (`metaSize`; 17 pt body by default). */
+    /** Used N, answered question rows, and Working (`metaSize`; 17 dp body by default). */
     @Composable
     fun metaFont(weight: FontWeight = FontWeight.Normal): TextStyle {
         val size = LocalTranscriptLayoutTuning.current.metaSize
@@ -67,13 +67,12 @@ object TranscriptFonts {
 }
 
 /**
- * iOS `dynamicTypeSize.isAccessibilitySize` (AX1 and up, about 1.65× body): rows stack or wrap
- * instead of truncating.
+ * Accessibility text size (about 1.65× body and up): rows stack or wrap instead of truncating.
  */
 @Composable
 internal fun isAccessibilityTextSize(): Boolean = LocalDensity.current.fontScale >= 1.6f
 
-/** iOS `MinimumHitRect`: the view's own rectangle, grown evenly to 44 pt (48 dp) on a short side. */
+/** A view's own rectangle, grown evenly to 48 dp on a short side. */
 object MinimumHitRect {
     val side: Dp = TranscriptMetrics.minimumHitSide
 
@@ -110,9 +109,9 @@ private fun Modifier.expandedTarget(left: Dp, top: Dp, right: Dp, bottom: Dp, ta
     }
 
 /**
- * iOS `rowHitTarget(top:bottom:leading:)`: keeps a quiet row's frame at its text's line box (so
- * gaps around it match the paragraphs') while [target] fills the row's own halves. `leading`
- * keeps the reply copy target within the screen edge. Pass the interaction as [target]:
+ * Keeps a quiet row's frame at its text's line box (so gaps around it match the paragraphs')
+ * while [target] fills the row's own halves. `leading` keeps the reply copy target within the
+ * screen edge. Pass the interaction as [target]:
  * `Modifier.rowHitTarget(target = Modifier.rowClickable { … })`.
  */
 fun Modifier.rowHitTarget(
@@ -123,9 +122,8 @@ fun Modifier.rowHitTarget(
 ): Modifier = expandedTarget(leading, top, TranscriptMetrics.flowHalf, bottom, Modifier.clip(OpenCodeShape.control).then(target))
 
 /**
- * iOS `minimumHitTarget(side:topReach:)`: a 48 × 48 dp target at least (or [side]), grown evenly
- * about the view without moving it or anything beside it. [topReach] caps how far it grows
- * upward; the rest goes below.
+ * A 48 × 48 dp target at least (or [side]), grown evenly about the view without moving it or
+ * anything beside it. [topReach] caps how far it grows upward; the rest goes below.
  */
 fun Modifier.minimumHitTarget(side: Dp = MinimumHitRect.side, topReach: Dp = Dp.Infinity, target: Modifier): Modifier {
     // The content's measure decides the growth; the outer pass reads it after measuring.
@@ -150,16 +148,17 @@ fun Modifier.minimumHitTarget(side: Dp = MinimumHitRect.side, topReach: Dp = Dp.
     }
 }
 
-/** iOS `InlineRowPulse`: a running row's calm pulse, still under Reduce Motion. */
+/** A running row's calm pulse, still under Reduce Motion. */
 object InlineRowPulse {
     /** 1…0 and back over one `AmbientClock` breath, eased. */
     fun level(atSeconds: Double): Double = 1 - AmbientClock.breath(atSeconds)
 
     /**
-     * iOS `AnimationTimeScale.referenceTime(date)`: wall time in `timeIntervalSinceReferenceDate`
-     * seconds (since 2001, so the phase matches iOS), advanced on the slow-mo clock while it's scaled.
+     * Wall time in seconds since the 2001 reference date (a fixed epoch so the phase is stable
+     * across processes), advanced on the slow-mo clock while it's scaled.
      */
     fun referenceSeconds(wallMillis: Long): Double {
+        // The monotonic real clock supplies the slow-mo offset; referenceSeconds stays a pure function of wallMillis + that offset.
         val realSeconds = System.nanoTime() / 1e9
         val virtualAhead = AnimationTimeScale.shared.now(realSeconds) - realSeconds
         return wallMillis / 1000.0 - 978_307_200.0 + virtualAhead
@@ -175,7 +174,7 @@ fun Modifier.inlineRowPulse(isActive: Boolean): Modifier {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(paused) {
         if (paused) return@LaunchedEffect
-        // ~30 Hz like iOS's `TimelineView(.animation(minimumInterval: 1 / 30))`.
+        // ~30 Hz pulse: cheap enough to leave the rest of the frame alone.
         var last = 0L
         while (true) {
             withFrameMillis { frame ->

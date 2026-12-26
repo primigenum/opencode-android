@@ -1,6 +1,7 @@
 package ai.opencode.feature.voice
 
 import ai.opencode.core.dependencies.*
+import ai.opencode.core.log.AppLog
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -316,7 +317,14 @@ abstract class VoiceSessionCoordinator<E, C, A>(
     }
     internal suspend fun prepareStandby() {
         if (finished || standby != null || active == null) return
-        val socket = try { open(true) } catch (error: CancellationException) { throw error } catch (_: Exception) { return }
+        val socket = try {
+            open(true)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            AppLog.voice.notice { "Standby socket open failed (${error.javaClass.simpleName})" }
+            return
+        }
         if (!running() || standby != null || active == null) { discard(socket); return }
         standby = socket
         startSocketEvents(socket)

@@ -257,8 +257,6 @@ class MediaZoomState internal constructor(private val pixelSize: Size) {
         onFrame(frame)
     }
 
-    // MARK: Offsets
-
     private fun offsetRange(scale: Float): Pair<Offset, Offset> {
         val content = Size(fitted.width * scale, fitted.height * scale)
         val insets = MediaZoomGeometry.centeringInsets(content, laidOutSize)
@@ -280,8 +278,6 @@ class MediaZoomState internal constructor(private val pixelSize: Size) {
         contentOffset = offset
         reportZoom()
     }
-
-    // MARK: Gestures
 
     internal fun stopAnimation() {
         animation?.cancel()
@@ -371,8 +367,6 @@ class MediaZoomState internal constructor(private val pixelSize: Size) {
             }
         }
     }
-
-    // MARK: Zooming
 
     /** Zooms in about [point], in page coordinates. */
     internal fun zoomIn(scope: CoroutineScope, point: Offset, reducesMotion: Boolean) {

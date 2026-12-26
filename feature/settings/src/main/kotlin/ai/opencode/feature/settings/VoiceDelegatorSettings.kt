@@ -126,7 +126,6 @@ internal fun VoiceDelegatorSettingsPage(store: SettingsStore) {
 
     fun select(next: VoiceDelegatorChoice) {
         voice.send(VoiceSettingsFeature.Action.VoiceDelegatorChoiceChanged(next))
-        store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.VoiceDelegatorChoiceChanged(next)))
     }
     val modeFooter = stringResource(R.string.settings_delegator_mode_footer)
     val targetHeader = stringResource(R.string.settings_delegator_target_header)

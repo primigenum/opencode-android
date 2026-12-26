@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BorrowedDragVerdictTests {
-    /** Review finding: a sideways drag the drawer or back swipe takes is cancelled with no end; its verdict left the next vertical drag dead. */
+    /** A sideways drag the drawer or back swipe takes is cancelled with no end; it must not decide the next vertical drag. */
     @Test
     fun aCancelledSidewaysDragDoesNotDecideTheNext() {
         val verdict = BorrowedDragVerdict()

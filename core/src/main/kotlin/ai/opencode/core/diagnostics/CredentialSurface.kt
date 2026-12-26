@@ -29,6 +29,13 @@ object CredentialSurface {
         counter(kind).updateAndGet { maxOf(0, it - 1) }
     }
 
+    fun snapshot(): String = "sheets=${sheets.get()},screens=${screens.get()}"
+
+    fun reset() {
+        sheets.set(0)
+        screens.set(0)
+    }
+
     private fun counter(kind: Kind) = when (kind) {
         Kind.sheets -> sheets
         Kind.screens -> screens

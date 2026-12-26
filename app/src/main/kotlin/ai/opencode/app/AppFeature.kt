@@ -347,6 +347,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             return !home.hasLiveCallOrRecording
         }
 
+        /**
+         * Resonance onboarding presented over an existing Home: adding another server keeps that
+         * Home alive underneath, so Cancel or a failed attempt never loses it.
+         */
+        val keepsHomeUnderResonance: Boolean get() = resonance.isPresented && home != null
+
         /** The kept Home shows the switch to [server]. */
         fun showingSwitch(server: OpenCodeServer): State = copy(home = home?.copy(switchingTo = server))
     }
@@ -456,14 +462,21 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 val target = safeTarget(server.url)
                 val chosen = server.name?.trim().orEmpty()
                 val valid = validTarget(server.url) != null
-                val name = if (chosen.isNotEmpty()) chosen else if (valid) server.displayName else localized(R.string.app_server_fallback_name)
+                // The card's name is the display name; the message uses the collision-aware friendly
+                // name, which adds the port when another saved server reads the same.
+                val fallback = localized(R.string.app_server_fallback_name)
+                val named = when {
+                    chosen.isNotEmpty() -> chosen to chosen
+                    valid -> server.displayName to server.friendlyName
+                    else -> fallback to fallback
+                }
                 return FailureContext(
                     phase = phase,
                     target = target,
                     attempt = attempt,
-                    name = if (!valid || name == OpenCodeServer.machineName(target)) null else name,
+                    name = if (!valid || named.first == OpenCodeServer.machineName(target)) null else named.first,
                     details = details.sortedBy { it.endpoint },
-                    friendlyName = if (chosen.isNotEmpty()) chosen else if (valid) server.friendlyName else localized(R.string.app_server_fallback_name),
+                    friendlyName = named.second,
                 )
             }
         }
@@ -687,7 +700,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             if (next.home != null) Reduced(next) else cancelConnection(next)
         }
         Action.PastePairingCodeTapped -> pastePairingCode(state)
-        is Action.PairingCodeScanned -> pairingCodeScanned(state, action.text)
+        is Action.PairingCodeScanned -> pair(state, action.text, tap = true)
         is Action.PairingURLOpened -> {
             LaunchBloomController.completeColdLaunch()
             requestPairing(action.url, state)
@@ -752,7 +765,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         // A server added from the drawer is switched to like a saved one; an edit of the server
         // in use reconnects it, which ends its Home first.
         val target = next.server
-        if (next.resonance.isPresented && next.home != null) {
+        if (next.keepsHomeUnderResonance) {
             return connect(next, keepingHome = true)
         }
         val keepsHome = next.keepsHome(switchingTo = target)
@@ -805,8 +818,6 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         HomeFeature.DelegateAction.AddServerRequested -> Reduced(openAddServerResonance(state))
     }
 
-    // MARK: Notifications and system actions
-
     private fun notificationOpened(state: State, destination: NotificationDestination): Reduced<State, Action> {
         LaunchBloomController.completeColdLaunch()
         if (!destination.isValid) return Reduced(state)
@@ -820,7 +831,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (home != null && homeServer?.persistenceID == destination.serverKey) {
             if (home.sessions.any { it.id == destination.sessionID }) {
                 val opened = next.copy(pendingNotification = null).closingHomeCovers()
-                return Reduced(opened, openSession(opened, destination.sessionID))
+                return Reduced(opened, openSession(destination.sessionID))
             }
             return Reduced(next, loadNotificationSession(destination, homeServer))
         }
@@ -836,7 +847,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             return Reduced(next.copy(notificationError = sessionNoLongerAvailableMessage))
         }
         val inserted = next.insertingSession(session).closingHomeCovers()
-        return Reduced(inserted, openSession(inserted, session.id))
+        return Reduced(inserted, openSession(session.id))
     }
 
     private fun systemActionReceived(state: State, action: SystemAction): Reduced<State, Action> {
@@ -904,11 +915,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             return Reduced(
                 next,
                 Effect.run<Action> { send ->
-                    val result = try {
-                        Result.success(client.getSession(server, sessionID))
-                    } catch (error: OpenCodeClientError) {
-                        Result.failure(error)
-                    }
+                    val result = runClient { client.getSession(server, sessionID) }
                     send(Action.SystemSessionLoaded(action, sessionID, result))
                 }.cancellable(CancelID.SystemSession, cancelInFlight = true),
             )
@@ -919,11 +926,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
     private fun loadNotificationSession(destination: NotificationDestination, server: OpenCodeServer): Effect<Action> {
         val client = dependency(OpenCodeClient)
         return Effect.run<Action> { send ->
-            val result = try {
-                Result.success(client.getSession(server, destination.sessionID))
-            } catch (error: OpenCodeClientError) {
-                Result.failure(error)
-            }
+            val result = runClient { client.getSession(server, destination.sessionID) }
             send(Action.NotificationSessionLoaded(destination, result))
         }.cancellable(CancelID.Notification, cancelInFlight = true)
     }
@@ -939,9 +942,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         return copy(home = home.copy(settings = null, drawerCloseRequests = home.drawerCloseRequests + 1))
     }
 
-    private fun openSession(state: State, sessionID: String): Effect<Action> {
-        return Effect.send(Action.Home(HomeFeature.Action.SessionTapped(sessionID)))
-    }
+    private fun openSession(sessionID: String): Effect<Action> = Effect.send(Action.Home(HomeFeature.Action.SessionTapped(sessionID)))
 
     private fun openInHome(action: SystemAction, destination: SystemAction.Destination): Effect<Action> =
         Effect.send(
@@ -956,10 +957,6 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val pasteboard = dependency(PasteboardClient)
         return Reduced(state, Effect.run { pasteboard.setString(text) })
     }
-
-    // MARK: Pairing
-
-    private fun pairingCodeScanned(state: State, text: String): Reduced<State, Action> = pair(state, text, tap = true)
 
     /**
      * A scanned or pasted code: leave Home and redeem it, or say why it can't pair. [tap] answers
@@ -978,12 +975,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             editingSavedServer = null,
             manualEntryDraft = null,
         )
-        // Adding a server through Resonance keeps the open Home alive underneath so Cancel or failure never loses it.
-        val next = if (cleared.resonance.isPresented && cleared.home != null) {
-            cleared.copy(returnServer = cleared.homeServer)
-        } else {
-            leaveHome(cleared)
-        }
+        val next = preparingPairing(cleared)
         val haptics = dependency(HapticsClient)
         return validatePairing(text).fold(
             onSuccess = { link ->
@@ -1004,7 +996,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val attempt = state.connectionAttempt
         if (attempt?.id != action.attemptID || state.connection != State.Connection.Pairing) return Reduced(state)
         val server = action.result.getOrElse { error ->
-            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+            val clientError = asClientError(error)
             return Reduced(
                 state.copy(
                     connectionAttempt = null,
@@ -1015,17 +1007,15 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val history = shared(SharedKeys.installHistory).value
         val arrival = PairingArrival.of(server, state.knownServers, history)
         val recorded = if (state.resonance.isShowing) state.copy(resonanceRetryArrival = arrival) else state
-        val keepsHome = recorded.resonance.isPresented && recorded.home != null
+        val keepsHome = recorded.keepsHomeUnderResonance
         return connect(recorded.load(server.keepingLocalSettings(state.knownServers)), keepingHome = keepsHome, pairing = arrival)
     }
-
-    // MARK: Connecting
 
     private fun healthResponse(state: State, action: Action.HealthResponse): Reduced<State, Action> {
         val attempt = state.connectionAttempt
         if (attempt?.id != action.attemptID || state.connection != State.Connection.Connecting) return Reduced(state)
         val server = action.result.getOrElse { error ->
-            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+            val clientError = asClientError(error)
             if (attempt.switchesBack) return switchBack(state, after = clientError)
             // A form's attempt fails in the form, over the Home it kept.
             return Reduced(
@@ -1070,11 +1060,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                                 emptyList()
                             }
                         }
-                        val result = try {
-                            Result.success(client.homeSnapshot(server))
-                        } catch (error: OpenCodeClientError) {
-                            Result.failure(error)
-                        }
+                        val result = runClient { client.homeSnapshot(server) }
                         send(Action.HomeResponse(action.attemptID, result, archived.await()))
                     }
                 }.cancellable(CancelID.Home, cancelInFlight = true),
@@ -1087,7 +1073,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (state.connectionAttempt?.id != action.attemptID || loading == null) return Reduced(state)
         val server = loading.server
         val snapshot = action.result.getOrElse { error ->
-            val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+            val clientError = asClientError(error)
             if (state.connectionAttempt?.switchesBack == true) return switchBack(state, after = clientError)
             val message = clientError.message
             val failedState = state.copy(
@@ -1098,7 +1084,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                     context = FailureContext.of(server, FailureContext.Phase.LoadSessions, action.attemptID),
                 ),
             )
-            return Reduced(if (failedState.resonance.isPresented && failedState.home != null) failedState else failedState.withoutHome())
+            return Reduced(if (failedState.keepsHomeUnderResonance) failedState else failedState.withoutHome())
         }
         // An edit is saved only now; until then the original stays saved under its own identity,
         // so a failed read keeps what it had.
@@ -1174,15 +1160,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         next = next.copy(connection = State.Connection.Connecting, connectionGeneration = generation, connectionAttempt = attempt)
         if (!keepingHome) next = next.withoutHome()
         val link = dependency(ServerLinkClient)
-        val localNetwork = dependency(LocalNetworkPermission)
         val health = Effect.run<Action> { send ->
             // Android 17 asks on the first local network connection.
-            if (localNetwork.blocks(attempt.server)) localNetwork.request()
-            val result = try {
-                Result.success(link.probe(attempt.server))
-            } catch (error: OpenCodeClientError) {
-                Result.failure(error)
-            }
+            requestLocalNetworkAccess(attempt.server)
+            val result = runClient { link.probe(attempt.server) }
             send(Action.HealthResponse(attempt.id, result))
         }
         return Reduced(
@@ -1217,3 +1198,20 @@ internal val serverNoLongerSavedMessage: String
     get() = localized(R.string.app_server_no_longer_saved, ThisDevice.name)
 
 internal val sessionNoLongerAvailableMessage: String get() = localized(R.string.app_session_no_longer_available)
+
+/** Runs a client call, turning an [OpenCodeClientError] into a failed [Result]. */
+internal inline fun <T> runClient(call: () -> T): Result<T> = try {
+    Result.success(call())
+} catch (error: OpenCodeClientError) {
+    Result.failure(error)
+}
+
+/** The client error behind a failed result, or the generic unreachable one. */
+internal fun asClientError(error: Throwable): OpenCodeClientError =
+    error as? OpenCodeClientError ?: OpenCodeClientError.unreachable()
+
+/** Android 17 asks for local network access when the first local network connection starts. */
+internal suspend fun requestLocalNetworkAccess(server: OpenCodeServer) {
+    val localNetwork = dependency(LocalNetworkPermission)
+    if (localNetwork.blocks(server)) localNetwork.request()
+}

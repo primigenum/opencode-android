@@ -121,7 +121,7 @@ private fun AppFeature.resonanceRequest(
                     selectServer(
                         state.server,
                         state,
-                        keepingHome = state.resonance.isPresented && state.home != null,
+                        keepingHome = state.keepsHomeUnderResonance,
                         pairing = state.resonanceRetryArrival,
                     )
                 null -> Reduced(state)

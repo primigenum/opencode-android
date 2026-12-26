@@ -3,6 +3,7 @@ package ai.opencode.feature.voice
 import ai.opencode.core.motion.MotionFrameAction
 import ai.opencode.core.store.StoreOf
 import android.os.Looper
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -27,6 +29,10 @@ import ai.opencode.server.model.OpenCodeSession
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getAllSemanticsNodes
+import androidx.compose.ui.semantics.getOrNull
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -214,8 +220,6 @@ class FloatingCallStageTests {
         }
         assertEquals(listOf("tap", "snap"), log.log)
     }
-
-    // MARK: Geometry
 
     private val geometry = FloatingCallStageGeometry(
         screen = Size(440f, 956f),
@@ -581,6 +585,8 @@ class FloatingCallConnectTests {
 @Config(sdk = [35])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class FloatingCallTranscriptTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     private class CaptionStore(initial: VoiceFeature.State) : StoreOf<VoiceFeature.State, VoiceFeature.Action> {
         val flow = MutableStateFlow(initial)
         override val state: VoiceFeature.State get() = flow.value
@@ -592,11 +598,21 @@ class FloatingCallTranscriptTests {
     @Before fun frameRate() = ShadowChoreographer.setFrameDelay(Duration.ofMillis(16))
 
     private var composed: ComposeView? = null
+    private var controller: ActivityController<ComponentActivity>? = null
 
     private fun idle(millis: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis))
 
+    private fun descriptions(view: ComposeView): List<String> {
+        val root = view.getChildAt(0) as? RootForTest ?: return emptyList()
+        return root.semanticsOwner
+            .getAllSemanticsNodes(mergingEnabled = false)
+            .flatMap { it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }
+    }
+
     private fun compose(store: CaptionStore, width: Int): ComposeView {
-        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        this.controller = controller
+        val activity = controller.get()
         val view = ComposeView(activity)
         composed = view
         activity.setContentView(view)
@@ -607,8 +623,13 @@ class FloatingCallTranscriptTests {
         return view
     }
 
-    // The transcript's frame loop waits for the real clock, which Robolectric's frames never reach.
-    @After fun dispose() = composed?.disposeComposition() ?: Unit
+    @After fun dispose() {
+        composed?.disposeComposition()
+        controller?.pause()?.stop()?.destroy()
+        shadowOf(Looper.getMainLooper()).idle()
+        composed = null
+        controller = null
+    }
 
     /**
      * Words arriving after a pause are revealed at once, without suspending; the reveal loop
@@ -616,14 +637,19 @@ class FloatingCallTranscriptTests {
      */
     @Test fun captionsAfterAPauseAreRevealedWithoutHanging() {
         val store = CaptionStore(VoiceFeature.State(VoiceFeatureTestSupport.server, VoiceFeatureTestSupport.session))
-        compose(store, width = 320)
-        // The reveal runs on the real clock: a real pause makes the next words due at once.
-        Thread.sleep(100)
+        val view = compose(store, width = 320)
+        // The transcript reads the host monotonic clock and Compose a virtual frame clock.
+        // Put the virtual clock near the host so waiting for the reveal animation to finish
+        // takes frames instead of millions of virtual seconds.
+        SystemClock.setCurrentTimeMillis(System.nanoTime() / 1_000_000 + 10_000)
+        idle(100)
         store.flow.value = store.flow.value.copy(liveAssistantText = "Checking the upload test now ")
-        idle(50)
-        Thread.sleep(100)
+        idle(1_000)
+        assertTrue(descriptions(view).contains("Checking the upload test now"))
+        idle(100)
         store.flow.value = store.flow.value.copy(liveAssistantText = "Checking the upload test now and the retry test ")
-        idle(50)
+        idle(1_000)
+        assertTrue(descriptions(view).contains("Checking the upload test now and the retry test"))
     }
 
     /** A path or link longer than the line wraps within its own row instead of crashing. */
@@ -632,7 +658,8 @@ class FloatingCallTranscriptTests {
         val store = CaptionStore(
             VoiceFeature.State(VoiceFeatureTestSupport.server, VoiceFeatureTestSupport.session).copy(liveAssistantText = "Open $word please "),
         )
-        compose(store, width = 160)
+        val view = compose(store, width = 160)
         idle(2_000)
+        assertTrue(descriptions(view).any { it.contains("/Users/kit/project/packages/opencode/src/session/") })
     }
 }

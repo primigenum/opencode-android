@@ -2,7 +2,6 @@ package ai.opencode.app
 
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.TestClock
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.session.SessionFeature
@@ -27,14 +26,13 @@ import java.util.UUID
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** Its app tests (MARK: App). */
+/** The call's link tool: its card, refusals and the short wait behind it. */
 class VoiceOpenLinkTests {
     @get:Rule val isolation = TestIsolationRule()
 
@@ -76,23 +74,7 @@ class VoiceOpenLinkTests {
         return copy(home = home.copy(sessionDetail = detail.copy(voice = update(voice))))
     }
 
-    private fun AppFeature.State.withClientTools(update: (ClientToolsFeature.State) -> ClientToolsFeature.State) =
-        copy(clientTools = update(clientTools))
-
-    private fun AppFeature.State.withDelegatorClientTools(update: (ClientToolsFeature.State) -> ClientToolsFeature.State) =
-        copy(delegatorClientTools = update(delegatorClientTools))
-
-    private fun voiceAction(action: VoiceFeature.Action): AppFeature.Action =
-        AppFeature.Action.Home(HomeFeature.Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(action))))
-
-    private fun openLink(action: VoiceOpenLinkFeature.Action): AppFeature.Action = voiceAction(VoiceFeature.Action.OpenLink(action))
-
-    private suspend fun waitFor(condition: () -> Boolean) {
-        for (attempt in 0 until 1_000) {
-            if (condition()) return
-            yield()
-        }
-    }
+    private fun openLink(action: VoiceOpenLinkFeature.Action): AppFeature.Action = voicePresented(VoiceFeature.Action.OpenLink(action))
 
     @Test fun bothSocketsOfferTheLinkAndPutItOnTheCallsCard() = runTest {
         val streams = Locked<Map<String, Channel<ClientToolsEvent>>>(emptyMap())
@@ -217,7 +199,7 @@ class VoiceOpenLinkTests {
 
         // Locked or backgrounded: refused.
         store.send(AppFeature.Action.ForegroundChanged(false)) { it.copy(isInForeground = false) }
-        store.receive(voiceAction(VoiceFeature.Action.AppVisibilityChanged(false))) { it.withVoice { voice -> voice.copy(isAppVisible = false) } }
+        store.receive(voicePresented(VoiceFeature.Action.AppVisibilityChanged(false))) { it.withVoice { voice -> voice.copy(isAppVisible = false) } }
         val background = call.copy(id = JsonRpcID.Number(2))
         events.send(ClientToolsEvent.Call(background))
         store.receive(AppFeature.Action.ClientTools(ClientToolsFeature.Action.Socket(ClientToolsEvent.Call(background))))
@@ -232,7 +214,7 @@ class VoiceOpenLinkTests {
             it.withClientTools { c -> c.copy(target = null, status = ClientToolsFeature.State.Status.Idle, connection = null) }
         }
         store.receive(AppFeature.Action.ClientTools(ClientToolsFeature.Action.Delegate(ClientToolsFeature.DelegateAction.Disconnected(connection))))
-        store.receive(voiceAction(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(connection))))
+        store.receive(voicePresented(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(connection))))
         store.receive(openLink(VoiceOpenLinkFeature.Action.ConnectionClosed(connection)))
         store.finish()
         assertEquals(

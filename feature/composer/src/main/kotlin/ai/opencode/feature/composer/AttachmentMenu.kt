@@ -20,11 +20,16 @@ object AttachmentMenuMotion {
     fun <T> close(reduceMotion: Boolean): FiniteAnimationSpec<T> = Motion.panelClose.animation(reduceMotion = reduceMotion)
 }
 
-/** The video badge's values. Points. */
+/** The video badge's values, in density-independent pixels. */
 object PlusMenuTunables {
     const val VIDEO_BADGE_INSET = 6f
     const val VIDEO_BADGE_RADIUS = 6f
     const val VIDEO_BADGE_OPACITY = 0.58
+    const val VIDEO_BADGE_PLAY = 8f
+    const val VIDEO_BADGE_GAP = 4f
+    const val VIDEO_BADGE_PAD_HORIZONTAL = 6f
+    const val VIDEO_BADGE_PAD_VERTICAL = 3f
+    const val VIDEO_BADGE_TEXT_SIZE = 11f
 }
 
 /**

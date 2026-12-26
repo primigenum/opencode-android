@@ -5,14 +5,11 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Its `ComposerSurface.usesInteractiveGlass` asserts are dropped: Liquid Glass interactivity has no
- * Android counterpart (the composer is an M3 surface).
- */
+/** A swipe-down dismisses the focused composer; a swipe-up focuses the unfocused one. */
 class SessionHeaderStyleTests {
     @Test
-    fun composerGlassIsInteractiveAndSwipeDownDismissesKeyboard() {
-        // A downward swipe >= 18 pt (or a quick downward flick) that is predominantly vertical dismisses the focused composer.
+    fun composerIsInteractiveAndSwipeDownDismissesKeyboard() {
+        // A downward swipe >= 18 dp (or a quick downward flick) that is predominantly vertical dismisses the focused composer.
         assertTrue(ComposerSwipeDown.shouldDismissKeyboard(translation = Offset(0f, 22f), isFocused = true))
         assertTrue(ComposerSwipeDown.shouldDismissKeyboard(translation = Offset(10f, 28f), isFocused = true))
         assertTrue(ComposerSwipeDown.shouldDismissKeyboard(translation = Offset(0f, 12f), predictedEndTranslation = Offset(0f, 80f), isFocused = true))
@@ -23,7 +20,7 @@ class SessionHeaderStyleTests {
         assertFalse("Mic hold owns the touch", ComposerSwipeDown.shouldDismissKeyboard(translation = Offset(0f, 30f), isFocused = true, isHoldingMic = true))
         assertFalse("Multi-line scroll owns the drag", ComposerSwipeDown.shouldDismissKeyboard(translation = Offset(0f, 30f), isFocused = true, isScrollingUp = true))
 
-        // An upward swipe >= 18 pt (or a quick upward flick) on the unfocused composer focuses it.
+        // An upward swipe >= 18 dp (or a quick upward flick) on the unfocused composer focuses it.
         assertTrue(ComposerSwipeDown.shouldFocusKeyboard(translation = Offset(0f, -22f), isFocused = false))
         assertTrue(ComposerSwipeDown.shouldFocusKeyboard(translation = Offset(8f, -26f), isFocused = false))
         assertTrue(ComposerSwipeDown.shouldFocusKeyboard(translation = Offset(0f, -12f), velocityY = -320f, isFocused = false))

@@ -91,8 +91,6 @@ class AppIconBadgeTests {
         }
     }
 
-    // MARK: Pushes while the app isn't live
-
     // Node crypto ECDH/HKDF/AES-GCM vector: private scalars 1 and 2, nonce 00…0b.
     // Synthetic keys only; this also pins UTF-8, padded base64 and wire ordering.
     private val encryptedRef = "12345678-1234-1234-1234-123456789abc"

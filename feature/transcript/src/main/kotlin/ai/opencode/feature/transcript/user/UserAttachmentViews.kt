@@ -4,6 +4,8 @@ import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.SystemBlue
+import ai.opencode.core.ui.SystemRed
 import ai.opencode.core.ui.drawerPanHorizontalScroller
 import ai.opencode.feature.media.mediaZoomSource
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
@@ -223,7 +225,6 @@ internal fun SharedLocationCard(
         stringResource(R.string.transcript_location_description, title)
     }
     val shape = corners.shape(TranscriptMetrics.cardCornerRadius)
-    val blue = Color(0xFF0A84FF)
     Column(
         modifier
             .width(260.dp)
@@ -247,7 +248,7 @@ internal fun SharedLocationCard(
             contentAlignment = Alignment.Center,
         ) {
             Box(Modifier.size(16.dp).background(Color.White, CircleShape))
-            OpenCodeIcon(SFSymbol.MappinCircleFill, contentDescription = null, size = OpenCodeIconSize.large, tint = Color(0xFFFF3B30))
+            OpenCodeIcon(SFSymbol.MappinCircleFill, contentDescription = null, size = OpenCodeIconSize.large, tint = SystemRed)
         }
         Column(
             Modifier
@@ -257,7 +258,7 @@ internal fun SharedLocationCard(
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                OpenCodeIcon("location.fill", contentDescription = null, size = smallGlyph(OpenCodeTextStyles.caption1), tint = blue)
+                OpenCodeIcon("location.fill", contentDescription = null, size = smallGlyph(OpenCodeTextStyles.caption1), tint = SystemBlue)
                 Text(
                     title,
                     style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),

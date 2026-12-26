@@ -24,6 +24,7 @@ import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.HapticsRecorder
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
+import ai.opencode.feature.session.SessionTestSupport.freshHarness
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
@@ -810,7 +811,7 @@ class RunErrorTests {
             assertEquals("msg_earlier", relaunchedState.session?.revertMessageID)
 
             // The relaunched store's effects run in a fresh harness scope (the first was cancelled).
-            sessionTestScopeless(h) { h2 ->
+            freshHarness { h2 ->
                 val relaunchedStore = h2.store(relaunchedState) {
                     this[ComposerPersistence] = relaunchedPersistence
                     this[PromptOutbox] = PromptOutbox()
@@ -821,14 +822,8 @@ class RunErrorTests {
 
                 val expectedRelaunchedFiles = listOf(
                     ComposerFileAttachment(
-                        ComposerStagedFile(
-                            id = expectedFileID,
-                            name = "spec.pdf",
-                            mime = "application/pdf",
-                            size = 0,
-                            url = File(System.getProperty("java.io.tmpdir") ?: "/tmp", "spec.pdf"),
-                        ),
-                        status = ComposerFileAttachment.Status.Uploaded("/project/spec.pdf"),
+                        OpenCodeFileReference(name = "spec.pdf", mime = "application/pdf", path = "/project/spec.pdf"),
+                        id = expectedFileID,
                     ),
                 )
 
@@ -916,7 +911,7 @@ class RunErrorTests {
 
         // 3. `messageReverted` and `lastMessageUndone` are ignored when `isRunning`
         // or when `isUndoingLastMessage` is false.
-        sessionTestScopeless(h) { h2 ->
+        freshHarness { h2 ->
             val runningState = h2.state(failedTurn, draft = "Untouched").copy(isUndoingLastMessage = true, isExternallyActive = true)
             val guardStore = h2.store(runningState)
             val dummyRestored = PendingPrompt(messageID = "msg_ask", text = "Tighten the drawer", attachments = emptyList(), requestEpoch = 0)
@@ -976,15 +971,4 @@ class RunErrorTests {
         return value!!
     }
 
-    /** A fresh [Harness] (own scope and shared store) for a later phase of a test whose first harness's effects were skipped. */
-    private suspend fun sessionTestScopeless(parent: Harness, block: suspend (Harness) -> Unit) {
-        kotlinx.coroutines.coroutineScope {
-            val harness = Harness(this)
-            try {
-                block(harness)
-            } finally {
-                harness.skipInFlightEffects()
-            }
-        }
-    }
 }

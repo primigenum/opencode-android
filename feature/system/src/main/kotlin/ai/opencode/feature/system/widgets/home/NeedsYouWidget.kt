@@ -12,10 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
-import androidx.glance.Image
-import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.Action
@@ -34,12 +31,10 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.layout.size
 import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 
 /** The oldest permission or question waiting for the person, with the buttons that answer it. */
 class NeedsYouWidget : HomeWidget() {
@@ -75,8 +70,8 @@ class NeedsYouWidgetReceiver : GlanceAppWidgetReceiver() {
 
 @Composable
 private fun CaughtUpNarrow(server: HomeWidgetData.Server) {
-    Column(modifier = GlanceModifier.fillMaxSize().padding(PADDING.dp).clickable(openApp(LocalContext.current))) {
-        Mark(16)
+    Column(modifier = GlanceModifier.fillMaxSize().padding(PADDING.dp).clickable(requireNotNull(homeWidgetOpenApp(LocalContext.current)))) {
+        HomeWidgetMark(16.dp)
         Spacer(GlanceModifier.defaultWeight())
         CaughtUpText(server, Alignment.Horizontal.Start)
     }
@@ -87,7 +82,7 @@ private fun CaughtUp(server: HomeWidgetData.Server) {
     val context = LocalContext.current
     val size = LocalSize.current
     Column(
-        modifier = GlanceModifier.fillMaxSize().padding(PADDING.dp).clickable(openApp(context)),
+        modifier = GlanceModifier.fillMaxSize().padding(PADDING.dp).clickable(requireNotNull(homeWidgetOpenApp(context))),
         verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -209,7 +204,7 @@ private fun Waiting(
         if (narrow) {
             Column(modifier = GlanceModifier.fillMaxWidth().clickable(open)) {
                 Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    if (session != null) HomeWidgetProjectBadge(session) else Mark(16)
+                    if (session != null) HomeWidgetProjectBadge(session) else HomeWidgetMark(16.dp)
                     Spacer(GlanceModifier.defaultWeight())
                     if (position != null) Text(position, style = HomeWidgetText.caption(colors.tertiaryText), maxLines = 1)
                 }
@@ -387,21 +382,8 @@ private fun codeColumns(width: Float, scale: Float, label: String?): Int {
     return (room / (CODE_CHARACTER * scale)).toInt()
 }
 
-@Composable
-private fun Mark(size: Int, color: ColorProvider = homeWidgetColors.text) {
-    Image(
-        provider = ImageProvider(R.drawable.ic_opencode_mark),
-        contentDescription = null,
-        modifier = GlanceModifier.size(size.dp),
-        colorFilter = ColorFilter.tint(color),
-    )
-}
-
 private fun openSession(context: Context, ref: String, sessionID: String): Action =
     actionStartActivity(SystemActionActivity.pushIntent(context, ref, sessionID))
-
-private fun openApp(context: Context): Action =
-    actionStartActivity(requireNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName)))
 
 private const val PADDING = 12
 private const val WIDE_WIDTH = 250f

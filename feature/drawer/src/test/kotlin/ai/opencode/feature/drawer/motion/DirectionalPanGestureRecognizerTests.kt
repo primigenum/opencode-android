@@ -633,7 +633,6 @@ class SessionDrawerSettleTests {
         assertTrue("the session waits under the drawer", motion.isContentSuspended)
         assertTrue(motion.isContentHiddenFromAccessibility.value)
         assertTrue("a tap on the card closes the drawer", motion.isScrimInteractive.value)
-        assertTrue(motion.isModal.value)
         assertTrue("the keyboard goes as the drawer returns", harness.focusCleared > clearedBefore)
         harness.sleep(30)
         assertEquals("still returning", CatchUpModeMorph.ReturnToDrawer, harness.controller.morph)

@@ -16,12 +16,13 @@ import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 
 class DictationHoldReportingTests {
     private val server = OpenCodeServer(url = "http://127.0.0.1:9", username = "opencode", password = "pw")
@@ -62,19 +63,23 @@ class DictationHoldReportingTests {
     @Test fun aCallStartsOnlyOnceDictationHasLetGo() = sessionTest { h ->
         val releases = LockIsolated(listOf<DictationHoldRelease>())
         val letGo = CompletableDeferred<Unit>()
+        val entered = CompletableDeferred<Unit>()
         val store = h.store(h.screen()) {
             this[UuidClient] = UuidClient.incrementing()
             this[DictationClient] = DictationClient(
                 holdsAudio = { true },
                 releaseHold = { reason ->
                     val first = releases.withValue { val next = it + reason; next to (next.size == 1) }
-                    if (first) letGo.await()
+                    if (first) {
+                        entered.complete(Unit)
+                        letGo.await()
+                    }
                 },
             )
         }
 
         store.send(Action.VoiceTapped)
-        repeat(500) { if (releases.value.isEmpty()) delay(2) }
+        withTimeout(5.seconds) { entered.await() }
         assertEquals(listOf(DictationHoldRelease.Call), releases.value)
         assertNull("the call started before dictation let go", store.state.voice)
         letGo.complete(Unit)

@@ -37,43 +37,44 @@ object WispOrbTunables {
 
 /** Wisp's `OrbTuning`, read once per frame and clamped to its ranges. */
 data class WispOrbTuning(
-    val diameter: Float = 88f,
-    val restScale: Float = 0.76f,
-    val dotPitch: Float = 2.2f,
-    val dotSize: Float = 0.78f,
-    val glow: Float = 0.42f,
-    val brightness: Float = 1.15f,
-    val contrast: Float = 2.6f,
-    val response: Float = 2.9f,
-    val interference: Float = 0.68f,
-    val phosphor: Float = 0.62f,
-    val coupling: WispOrbCoupling = WispOrbCoupling.harmonicTwist,
-    val gazeBlend: Float = 0.92f,
-    val gazeReachDeg: Float = 40f,
-    val pupilSize: Float = 0.19f,
-    val pupilWell: Float = 0.96f,
-    val irisWidth: Float = 0.30f,
-    val rimGlow: Float = 0.85f,
+    val diameter: Float = WispOrbTunables.diameter.defaultValue.toFloat(),
+    val restScale: Float = WispOrbTunables.restScale.defaultValue.toFloat(),
+    val dotPitch: Float = WispOrbTunables.pitch.defaultValue.toFloat(),
+    val dotSize: Float = WispOrbTunables.dotSize.defaultValue.toFloat(),
+    val glow: Float = WispOrbTunables.glow.defaultValue.toFloat(),
+    val brightness: Float = WispOrbTunables.brightness.defaultValue.toFloat(),
+    val contrast: Float = WispOrbTunables.contrast.defaultValue.toFloat(),
+    val response: Float = WispOrbTunables.response.defaultValue.toFloat(),
+    val interference: Float = WispOrbTunables.interference.defaultValue.toFloat(),
+    val phosphor: Float = WispOrbTunables.phosphor.defaultValue.toFloat(),
+    val coupling: WispOrbCoupling = WispOrbTunables.coupling.defaultValue,
+    val gazeBlend: Float = WispOrbTunables.gazeBlend.defaultValue.toFloat(),
+    val gazeReachDeg: Float = WispOrbTunables.gazeReach.defaultValue.toFloat(),
+    val pupilSize: Float = WispOrbTunables.pupilSize.defaultValue.toFloat(),
+    val pupilWell: Float = WispOrbTunables.pupilWell.defaultValue.toFloat(),
+    val irisWidth: Float = WispOrbTunables.irisWidth.defaultValue.toFloat(),
+    val rimGlow: Float = WispOrbTunables.rimGlow.defaultValue.toFloat(),
 ) {
     fun clamped(): WispOrbTuning {
+        val d = DEFAULT
         fun c(v: Float, lo: Float, hi: Float, fallback: Float) = if (v.isFinite()) min(max(v, lo), hi) else fallback
         return copy(
-            diameter = c(diameter, 32f, 220f, 88f),
-            restScale = c(restScale, 0.55f, 1f, 0.76f),
-            dotPitch = c(dotPitch, 1.2f, 6f, 2.2f),
-            dotSize = c(dotSize, 0.3f, 1.5f, 0.78f),
-            glow = c(glow, 0f, 2f, 0.42f),
-            brightness = c(brightness, 0.2f, 3f, 1.15f),
-            contrast = c(contrast, 0.6f, 6f, 2.6f),
-            response = c(response, 0.2f, 8f, 2.9f),
-            interference = c(interference, 0f, 2.5f, 0.68f),
-            phosphor = c(phosphor, 0.05f, 2f, 0.62f),
-            gazeBlend = c(gazeBlend, 0f, 1f, 0.92f),
-            gazeReachDeg = c(gazeReachDeg, 5f, 75f, 40f),
-            pupilSize = c(pupilSize, 0.06f, 0.42f, 0.19f),
-            pupilWell = c(pupilWell, 0f, 1f, 0.96f),
-            irisWidth = c(irisWidth, 0.04f, 0.6f, 0.30f),
-            rimGlow = c(rimGlow, 0f, 2f, 0.85f),
+            diameter = c(diameter, 32f, 220f, d.diameter),
+            restScale = c(restScale, 0.55f, 1f, d.restScale),
+            dotPitch = c(dotPitch, 1.2f, 6f, d.dotPitch),
+            dotSize = c(dotSize, 0.3f, 1.5f, d.dotSize),
+            glow = c(glow, 0f, 2f, d.glow),
+            brightness = c(brightness, 0.2f, 3f, d.brightness),
+            contrast = c(contrast, 0.6f, 6f, d.contrast),
+            response = c(response, 0.2f, 8f, d.response),
+            interference = c(interference, 0f, 2.5f, d.interference),
+            phosphor = c(phosphor, 0.05f, 2f, d.phosphor),
+            gazeBlend = c(gazeBlend, 0f, 1f, d.gazeBlend),
+            gazeReachDeg = c(gazeReachDeg, 5f, 75f, d.gazeReachDeg),
+            pupilSize = c(pupilSize, 0.06f, 0.42f, d.pupilSize),
+            pupilWell = c(pupilWell, 0f, 1f, d.pupilWell),
+            irisWidth = c(irisWidth, 0.04f, 0.6f, d.irisWidth),
+            rimGlow = c(rimGlow, 0f, 2f, d.rimGlow),
         )
     }
 
@@ -81,6 +82,9 @@ data class WispOrbTuning(
     val columns: Int get() = min(max(ceil(diameter / dotPitch).toInt(), 8), 160)
 
     companion object {
+        /** The declared defaults, from the tunables. */
+        val DEFAULT = WispOrbTuning()
+
         val current: WispOrbTuning
             get() {
                 val t = WispOrbTunables

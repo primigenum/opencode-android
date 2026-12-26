@@ -2,6 +2,7 @@ package ai.opencode.feature.voice
 
 import ai.opencode.core.capture.ScreenCaptureFeedback
 import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.CredentialSurface
@@ -20,7 +21,6 @@ import android.os.Looper
 import android.view.PixelCopy
 import android.view.WindowManager
 import java.io.ByteArrayOutputStream
-import java.time.Instant
 import java.util.UUID
 import kotlin.coroutines.resume
 import kotlin.math.min
@@ -241,8 +241,10 @@ object VoiceAppLog {
     const val fileName = "app-log.txt"
 
     /** The app's recent lines over the diagnostics retention window, oldest first. */
-    fun recentLines(): List<String> =
-        AppLog.recentLines(Instant.now().minusSeconds(DiagnosticsRecorder.DEFAULT_RETENTION_SECONDS.toLong()))
+    fun recentLines(): List<String> {
+        val since = dependency(DateClient).now().minusSeconds(DiagnosticsRecorder.DEFAULT_RETENTION_SECONDS.toLong())
+        return AppLog.recentLines(since)
+    }
 
     fun attachment(lines: List<String>): OpenCodeOutgoingAttachment? {
         val kept = mutableListOf<String>()

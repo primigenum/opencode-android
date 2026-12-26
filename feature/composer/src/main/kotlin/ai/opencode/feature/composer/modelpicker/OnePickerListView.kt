@@ -289,7 +289,7 @@ private fun rememberOnePickerPullDown(listState: LazyListState, actions: OnePick
     return pull
 }
 
-/** Footnote semibold on the 22 pt spine, not pinned. */
+/** Footnote semibold on the 22 dp spine, not pinned. */
 @Composable
 private fun OnePickerSectionHeader(title: String, isFirst: Boolean) {
     Text(

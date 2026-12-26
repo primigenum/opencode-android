@@ -46,7 +46,7 @@ internal object HomeWidgetFixtures {
         session("ses_old", "Rename the theme tokens", "console", 0xFF623BE2, HomeWidgetData.Status.Idle, now - 26 * 60 * MINUTE),
     )
 
-    /** The sessions in issue #287's Sessions mockup. */
+    /** The sessions in the lab's Sessions mockup. */
     private fun mockup(now: Long): List<HomeWidgetData.Session> = listOf(
         session("ses_swipe", "Port Catch Up swipe physics", "android", 0xFF623BE2, HomeWidgetData.Status.NeedsInput, now - MINUTE),
         session("ses_cart", "Fix cart total rounding", "storefront", 0xFFEE7330, HomeWidgetData.Status.Working, now - 2 * MINUTE),

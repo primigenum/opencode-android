@@ -59,8 +59,9 @@ internal fun SessionFeature.reduceRequests(state: State, action: Action): Reduce
             return if (requests != null) {
                 pendingRequestsLoaded(requests, state)
             } else {
-                val error = result.exceptionOrNull() as? OpenCodeClientError
-                    ?: OpenCodeClientError(result.exceptionOrNull()?.message ?: OpenCodeClientError.UNREACHABLE_MESSAGE)
+                val error = result.exceptionOrNull()
+                    ?.let { it as? OpenCodeClientError ?: it.message?.let(::OpenCodeClientError) }
+                    ?: OpenCodeClientError.unreachable()
                 pendingRequestsFailed(error, state)
             }
         }

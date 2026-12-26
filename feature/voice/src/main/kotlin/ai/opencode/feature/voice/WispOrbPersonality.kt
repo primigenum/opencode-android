@@ -175,15 +175,20 @@ class WispAttentiveSim {
         look = arrayOf(WispSpring.at(g.x), WispSpring.at(g.y))
     }
 
-    fun resetStill() {
-        quietSecs = 0f
+    /** Restarts the glance and blink clock, leaving the springs to the caller. */
+    private fun resetGlanceClock() {
         t = 0f
-        mix = WispSpring()
-        perk = WispSpring()
-        look = arrayOf(WispSpring(), WispSpring())
         blinkAge = 1f
         nextBlink = 5.8f
         seq = 0
+    }
+
+    fun resetStill() {
+        quietSecs = 0f
+        resetGlanceClock()
+        mix = WispSpring()
+        perk = WispSpring()
+        look = arrayOf(WispSpring(), WispSpring())
     }
 
     fun onLeaveListening() {
@@ -202,10 +207,7 @@ class WispAttentiveSim {
         quietSecs = if (quiet) min(quietSecs + h, 3_600f) else 0f
         val activeOrCooling = listening || mix.x > 1e-4f || abs(mix.v) > 1e-3f || perk.x > 1e-4f
         if (!activeOrCooling) {
-            t = 0f
-            blinkAge = 1f
-            nextBlink = 5.8f
-            seq = 0
+            resetGlanceClock()
             look = arrayOf(WispSpring.at(0f), WispSpring.at(0f))
             return
         }

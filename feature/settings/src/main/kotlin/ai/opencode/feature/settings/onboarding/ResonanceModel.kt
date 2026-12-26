@@ -3,11 +3,6 @@ package ai.opencode.feature.settings.onboarding
 import ai.opencode.server.OpenCodeServer
 import androidx.compose.ui.geometry.Offset
 
-/**
- * What the Resonance onboarding shows, read from `AppFeature`'s real pairing state
- * (`AppFeature.State.resonanceScreen`): the view draws this and sends actions; it decides
- * nothing itself.
- */
 /** What the Add Server sheet's fields hold. [headerProblem] is why its headers can't be sent, if they can't. */
 data class ResonanceManualEntry(
     val link: String = "",
@@ -18,6 +13,11 @@ data class ResonanceManualEntry(
     val headerProblem: String? = null,
 )
 
+/**
+ * What the Resonance onboarding shows, read from `AppFeature`'s real pairing state
+ * (`AppFeature.State.resonanceScreen`): the view draws this and sends actions; it decides
+ * nothing itself.
+ */
 data class ResonanceScreen(
     val page: Page = Page.Onboarding,
     /** Shown when adding another server with existing saved servers: offers Cancel / Back. */

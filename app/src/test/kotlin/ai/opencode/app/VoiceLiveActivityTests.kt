@@ -11,7 +11,6 @@ import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -38,11 +37,6 @@ class VoiceLiveActivityTests {
     private fun pushRecorder(pushes: Locked<List<VoiceCallActivityAttributes.ContentState?>>) =
         VoiceLiveActivityClient(update = { content, _ -> pushes.update { it + content } }, endAll = {}, commands = { emptyFlow() })
 
-    private suspend fun finish(store: ai.opencode.core.store.TestStore<AppFeature.State, AppFeature.Action>) {
-        repeat(50) { yield() }
-        store.skipReceivedActions()
-    }
-
     @Test
     fun leavingHomeMidCallEndsTheActivity() = runTest {
         val app = shared.run {
@@ -65,7 +59,7 @@ class VoiceLiveActivityTests {
         store.exhaustive = false
 
         store.send(AppFeature.Action.PairingCodeScanned("not a pairing code"))
-        finish(store)
+        finishStore(store)
         assertNull(store.state.home)
         assertEquals(listOf<VoiceCallActivityAttributes.ContentState?>(null), pushes.value)
         effects.skipInFlightEffects()
@@ -82,7 +76,7 @@ class VoiceLiveActivityTests {
         store.exhaustive = false
 
         store.send(AppFeature.Action.PairingCodeScanned("not a pairing code"))
-        finish(store)
+        finishStore(store)
         assertNull(store.state.home)
         assertTrue(pushes.value.isEmpty())
         effects.skipInFlightEffects()

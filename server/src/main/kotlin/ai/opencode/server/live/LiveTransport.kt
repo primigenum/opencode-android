@@ -3,6 +3,7 @@ package ai.opencode.server.live
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.log.logDescription as coreLogDescription
 import ai.opencode.core.log.logSummary
 import ai.opencode.core.strings.localized
 import ai.opencode.server.ConnectionFailureDetail
@@ -79,13 +80,7 @@ internal const val CAPABILITIES_HEADER = "X-OpenCode-Capabilities"
 internal fun loggablePath(path: String): String = if (path.startsWith("/auth/")) "/auth/…" else path
 
 /** An exception's `URLError` equivalent and type: never its message, which can carry the URL. */
-internal fun logDescription(error: Throwable): String {
-    if (error is kotlin.coroutines.cancellation.CancellationException) return "cancelled"
-    val type = error::class.java.simpleName
-    var description = UrlErrorCode.fromThrowable(error)?.let { "URLError $it ($type)" } ?: type
-    error.cause?.let { description += " (${it::class.java.simpleName})" }
-    return description
-}
+internal fun logDescription(error: Throwable): String = coreLogDescription(error, UrlErrorCode::fromThrowable)
 
 internal inline fun <reified T> encodedBody(value: T, name: String = "request"): ByteArray =
     try { WireJson.encodeToString(serializer<T>(), value).toByteArray() } catch (_: Exception) {
@@ -95,7 +90,7 @@ internal inline fun <reified T> encodedBody(value: T, name: String = "request"):
 /** Decodes with a JSON-element walker; any shape mismatch is the V2-contract error. */
 internal fun <T> decoded(data: ByteArray, name: String = "server response", decode: (JsonElement) -> T): T =
     try { decode(WireJson.parseToJsonElement(data.decodeToString())) } catch (_: Exception) {
-        throw OpenCodeClientError("The $name does not match the current OpenCode V2 contract.")
+        throw OpenCodeClientError.contractMismatch(name)
     }
 
 internal fun <T> decoded(data: ByteArray, serializer: KSerializer<T>, name: String = "server response"): T =
@@ -158,7 +153,7 @@ internal fun requestBody(method: String, body: ByteArray?): RequestBody? = when 
 }
 
 /** The status error copy shared by every route. */
-internal fun statusError(
+internal suspend fun statusError(
     status: Int,
     retryAfterHeader: String?,
     locationMissing: Boolean = false,
@@ -172,12 +167,13 @@ internal fun statusError(
     },
     statusCode = status,
     retryAfter = OpenCodeClientError.retryAfter(retryAfterHeader),
+    locationMissing = locationMissing,
 )
 
 /** A transport exception as the client error retries classify. */
 internal fun transportError(error: Throwable, transport: TransportFailure?): OpenCodeClientError {
     // Cancellation (and failures sending again can't fix) carry no transport, so no loop retries them.
-    val failure = transport?.let(OpenCodeClientError::unreachable) ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+    val failure = transport?.let(OpenCodeClientError::unreachable) ?: OpenCodeClientError.unreachable()
     return failure.copy(urlErrorCode = UrlErrorCode.fromThrowable(error), transportException = error::class.java.simpleName)
 }
 
@@ -231,6 +227,7 @@ internal suspend fun perform(
     val url = server.endpoint(path, query) ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
     val contact = server.persistenceID
     val idempotency = idempotency ?: RequestIdempotency.forMethod(method)
+    val clock = dependency(Clock)
     // Only a read that can be sent again is cut off when the link changes: not a send or a reply
     // (whether it acted would be unknown), not a GET that spends something (a pairing code), not
     // a long poll, and not a probe, which tests the one address it was given.
@@ -249,7 +246,7 @@ internal suspend fun perform(
             val epoch = link.epoch()
             val target = if (isConnectionProbe) server else link.route(server)
             val targetURL = target.endpoint(path, query) ?: url
-            val sentAt = Clock.liveValue.now()
+            val sentAt = clock.now()
             try {
                 performOnce(
                     targetURL, path, method, body, timeout, followsRedirects, longPoll, isConnectionProbe,
@@ -294,15 +291,65 @@ private suspend fun performOnce(
     interruptibleSince: ServerLinkEpoch?,
     server: OpenCodeServer,
 ): MeasuredResponse {
+    val result = attemptHttp(
+        server = server,
+        url = url,
+        method = method,
+        path = path,
+        body = requestBody(method, body),
+        pool = { if (longPoll) it.longPoll else it.request },
+        timeout = timeout,
+        followsRedirects = followsRedirects,
+        longPoll = longPoll,
+        isConnectionProbe = isConnectionProbe,
+        interruptibleSince = interruptibleSince,
+    )
+    return MeasuredResponse(result.response.body, result.requestID, result.correlation)
+}
+
+/** How an unsuccessful attempt is logged: route calls, uploads, or nothing (media reports its own). */
+internal enum class AttemptLog { Route, Upload, None }
+
+/** The response one attempt produced, with the request identity that carried it. */
+internal class AttemptResult(val response: RawResponse, val requestID: String, val correlation: NetworkRetry.Correlation)
+
+/**
+ * One HTTP attempt of a route: request identity/correlation, authorization, capabilities, pool
+ * with its timeout and redirect policy, and the shared transport and status error mapping. Every
+ * deliberate difference between routes (pool, timeout, redirects, Accept, streaming body, logs,
+ * upload's 404, timeout and answer bookkeeping) is an explicit parameter.
+ */
+internal suspend fun attemptHttp(
+    server: OpenCodeServer,
+    url: HttpUrl,
+    method: String,
+    path: String,
+    body: RequestBody? = requestBody(method, null),
+    accept: String = "application/json",
+    pool: (OpenCodeTransport) -> OkHttpClient = { it.request },
+    timeout: Duration? = null,
+    followsRedirects: Boolean = true,
+    longPoll: Boolean = false,
+    isConnectionProbe: Boolean = false,
+    interruptibleSince: ServerLinkEpoch? = null,
+    contactFailure: Boolean = true,
+    reportLocationMissing: Boolean = true,
+    uploadNotFound: Boolean = false,
+    noteTimeout: Boolean = true,
+    noteAnswer: Boolean = true,
+    heardOrigin: Boolean = true,
+    log: AttemptLog = AttemptLog.Route,
+): AttemptResult {
     val requestID = UUID.randomUUID().toString().uppercase()
     val correlation = NetworkRetry.correlation.current() ?: NetworkRetry.Correlation()
     val clock = dependency(Clock)
     val started = clock.now()
     val transport = dependency(OpenCodeTransport)
     val link = dependency(ServerLinkClient)
+    val label = "$method ${loggablePath(path)}"
     val builder = Request.Builder().url(url)
-        .method(method, requestBody(method, body))
-        .header("Accept", "application/json")
+        .method(method, body)
+        .header("Accept", accept)
     server.authorize(builder)
     applyCapabilities(builder)
     correlation.identify(builder, requestID)
@@ -311,38 +358,50 @@ private suspend fun performOnce(
     // may be cut off).
     val response = try {
         val send: suspend () -> RawResponse = {
-            val client = (if (longPoll) transport.longPoll else transport.request).withTimeout(timeout, followsRedirects)
+            val base = pool(transport)
+            val client = if (timeout != null) base.withTimeout(timeout, followsRedirects) else base
             client.newCall(builder.build()).awaitResponse()
         }
         if (interruptibleSince != null) untilLinkChanges(interruptibleSince, server, link, send) else send()
     } catch (changed: LinkChanged) {
         AppLog.network.notice {
-            "$method ${loggablePath(path)}: interrupted by a route or pool change after ${(clock.now() - started).logSummary}"
+            "$label: interrupted by a route or pool change after ${(clock.now() - started).logSummary}"
         }
         throw OpenCodeClientError.unreachable(TransportFailure.Interrupted)
     } catch (error: IOException) {
-        val failure = TransportFailure.of(error, url, ServerContact.shared)
-        if (failure == TransportFailure.TimedOut && !longPoll && !isConnectionProbe && !NetworkRetry.environment.current().isOffline()) {
+        val failure = if (contactFailure) TransportFailure.of(error, url, ServerContact.shared) else TransportFailure.of(error)
+        if (noteTimeout && failure == TransportFailure.TimedOut && !longPoll && !isConnectionProbe && !NetworkRetry.environment.current().isOffline()) {
             link.noteTimeout()
         }
         if (currentCoroutineContext().isActive) {
-            AppLog.network.notice {
-                "$method ${loggablePath(path)}: ${logDescription(error)} → ${failure?.rawValue ?: "not retryable"} after ${(clock.now() - started).logSummary}"
+            when (log) {
+                AttemptLog.Route -> AppLog.network.notice {
+                    "$label: ${logDescription(error)} → ${failure?.rawValue ?: "not retryable"} after ${(clock.now() - started).logSummary}"
+                }
+                AttemptLog.Upload -> AppLog.network.notice {
+                    "Upload: ${logDescription(error)} → ${failure?.rawValue ?: "not retryable"}"
+                }
+                AttemptLog.None -> Unit
             }
         }
         throw transportError(error, failure)
     }
     if (response.code !in 200..299) {
-        val locationMissing = OpenCodeClientError.isLocationMissing(response.code, response.body)
-        AppLog.network.notice {
-            "$method ${loggablePath(path)}: HTTP ${response.code}${if (locationMissing) " (location missing)" else ""} after ${(clock.now() - started).logSummary}"
+        if (uploadNotFound && response.code == 404 && !response.body.decodeToString().contains("Location")) {
+            throw OpenCodeClientError.uploadsUnsupported
         }
-        val requestFailure = OpenCodeClientError.requestFailureMessage(response.body)
+        val locationMissing = reportLocationMissing && OpenCodeClientError.isLocationMissing(response.code, response.body)
+        if (log == AttemptLog.Route) {
+            AppLog.network.notice {
+                "$label: HTTP ${response.code}${if (locationMissing) " (location missing)" else ""} after ${(clock.now() - started).logSummary}"
+            }
+        }
+        val requestFailure = if (reportLocationMissing) OpenCodeClientError.requestFailureMessage(response.body) else null
         throw statusError(response.code, response.headers["Retry-After"], locationMissing, requestFailure)
     }
-    ServerContact.shared.heard(server.persistenceID, response.url)
-    link.noteAnswer(if (isConnectionProbe) null else server.persistenceID)
-    return MeasuredResponse(response.body, requestID, correlation)
+    ServerContact.shared.heard(server.persistenceID, if (heardOrigin) response.url else null)
+    if (noteAnswer) link.noteAnswer(if (isConnectionProbe) null else server.persistenceID)
+    return AttemptResult(response, requestID, correlation)
 }
 
 private class LinkChanged : Exception()

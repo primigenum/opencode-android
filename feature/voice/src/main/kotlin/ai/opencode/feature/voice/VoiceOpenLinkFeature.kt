@@ -11,7 +11,6 @@ import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.strings.localized
-import ai.opencode.core.store.cancellable
 import ai.opencode.server.TransportSecurity
 import ai.opencode.server.clienttools.ClientToolCall
 import ai.opencode.server.clienttools.ClientToolResult
@@ -22,7 +21,6 @@ import androidx.core.net.toUri
 import java.net.URI
 import java.util.UUID
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -88,15 +86,13 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
         return when (action) {
             is Action.Requested -> {
                 val call = action.call
-                if (state.pending != null) return Reduced(state, reply(clientTools, call, ClientToolResult.failure(Refusal.busy)))
-                // `AppFeature` refuses a bad link before it gets here; never a card for one.
+                if (state.pending != null) return Reduced(state, VoiceClientToolCard.reply(clientTools, call, Refusal.busy))
+                // `AppFeature` refuses a bad link before it gets here; the check stays for calls that
+                // reach the reducer without that guard (isolated tests and replays).
                 val link = link(call)
-                if (link is Link.Invalid) return Reduced(state, reply(clientTools, call, ClientToolResult.failure(link.failure.message)))
+                if (link is Link.Invalid) return Reduced(state, VoiceClientToolCard.reply(clientTools, call, link.failure.message))
                 AppLog.voice.info { "Open link request shown" }
-                val timeout = Effect.run<Action> { send ->
-                    clock.sleep(TIMEOUT)
-                    send(Action.TimedOut)
-                }.cancellable(CancelID.timeout, cancelInFlight = true)
+                val timeout = VoiceClientToolCard.timeout(clock, CancelID.timeout, Action.TimedOut)
                 Reduced(state.copy(pending = call), timeout)
             }
 
@@ -127,17 +123,19 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
                 AppLog.voice.info { "Open link request declined" }
                 Reduced(
                     state.copy(pending = null),
-                    Effect.merge(Effect.cancel(CancelID.timeout), reply(clientTools, call, ClientToolResult.failure(Refusal.declined))),
+                    VoiceClientToolCard.refuse(clientTools, call, Refusal.declined, CancelID.timeout),
                 )
             }
 
             Action.TimedOut -> {
                 val call = state.pending ?: return Reduced(state)
                 AppLog.voice.info { "Open link request timed out" }
-                Reduced(state.copy(pending = null), reply(clientTools, call, ClientToolResult.failure(Refusal.timedOut)))
+                Reduced(state.copy(pending = null), VoiceClientToolCard.reply(clientTools, call, Refusal.timedOut))
             }
 
-            Action.CallEnded -> endCall(state)
+            Action.CallEnded -> VoiceClientToolCard.endCall<State, Action>(
+                state, state.pending, { it.copy(pending = null) }, Refusal.callEnded, CancelID.timeout,
+            )
 
             is Action.ConnectionClosed -> {
                 if (state.pending?.connection != action.connection) return Reduced(state)
@@ -147,25 +145,9 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
         }
     }
 
-    /**
-     * The call is over: a request still on the card is refused now, in the same pass, so the
-     * reply leaves before the socket does.
-     */
-    fun endCall(state: State): Reduced<State, Action> {
-        val call = state.pending ?: return Reduced(state)
-        val clientTools = dependency(ClientToolsClient)
-        return Reduced(
-            state.copy(pending = null),
-            Effect.merge(Effect.cancel(CancelID.timeout), reply(clientTools, call, ClientToolResult.failure(Refusal.callEnded))),
-        )
-    }
-
-    private fun reply(clientTools: ClientToolsClient, call: ClientToolCall, result: ClientToolResult): Effect<Action> =
-        Effect.run { clientTools.reply(call, result) }
-
     companion object {
         /** How long the card waits for an answer, as a screen request's. */
-        val TIMEOUT: Duration = 60.seconds
+        val TIMEOUT: Duration = VoiceClientToolCard.TIMEOUT
 
         private const val MAX_LENGTH = 8_192
         private val SCHEME = Regex("^[a-z][a-z0-9+.\\-]*$")

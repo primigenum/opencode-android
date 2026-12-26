@@ -59,7 +59,7 @@ import androidx.compose.ui.unit.dp
 import ai.opencode.server.model.OpenCodeRunError
 import java.time.Instant
 
-/** iOS `OpenCodeRunError.Action.symbol` (the model in `:server` carries the titles). */
+/** The action's icon symbol (the model in `:server` carries the titles). */
 val OpenCodeRunError.Action.symbol: String
     get() = when (this) {
         OpenCodeRunError.Action.TryAgain -> "arrow.clockwise"
@@ -72,14 +72,14 @@ val OpenCodeRunError.Action.symbol: String
 private fun menuTitle(action: OpenCodeRunError.Action): String =
     if (action == OpenCodeRunError.Action.Edit) localized(R.string.transcript_run_error_edit_last_message) else action.title
 
-/** iOS `@ScaledMetric(relativeTo: .body)`: [base] dp scaled with the font, like Dynamic Type. */
+/** [base] dp scaled with the user's font scale. */
 @Composable
 internal fun scaledDp(base: Float) = (base * LocalDensity.current.fontScale).dp
 
 /**
- * A run that ended early, in the Working line's place (iOS `RunErrorRow`): a card with what
- * happened and one way forward as its footer row. Holding it shows the raw error and every
- * action. Once the reader prompts again only the message stays. A stop is one quiet line.
+ * A run that ended early, in the Working line's place: a card with what happened and one way
+ * forward as its footer row. Holding it shows the raw error and every action. Once the reader
+ * prompts again only the message stays. A stop is one quiet line.
  */
 @Composable
 fun RunErrorRow(
@@ -110,7 +110,7 @@ fun RunErrorRow(
     Box(
         modifier
             .fillMaxWidth()
-            // iOS `contextMenu`: the hold answers with the menu's tap.
+            // The hold answers with the menu's tap.
             .pointerInput(Unit) {
                 detectTapGestures(onLongPress = {
                     haptics.play(Haptic.tap)
@@ -160,7 +160,7 @@ fun RunErrorRow(
             }
         }
         DropdownMenu(menuOpen, onDismissRequest = { menuOpen = false }) {
-            // iOS `Section(error.details)`: the raw error heads the menu.
+            // The raw error heads the menu.
             Text(
                 error.details,
                 Modifier.padding(horizontal = 16.dp, vertical = 8.dp).width(280.dp),
@@ -225,8 +225,8 @@ private fun RunErrorAction(action: OpenCodeRunError.Action, onClick: () -> Unit)
 }
 
 /**
- * Where an undo or Revert to Here hid messages (iOS `UndoneRow`): “Reverted from here” in one
- * quiet line with Undo trailing, as the TUI's “1 message reverted”.
+ * Where an undo or Revert to Here hid messages: “Reverted from here” in one quiet line with Undo
+ * trailing, as the TUI's “1 message reverted”.
  */
 @Composable
 fun UndoneRow(redo: () -> Unit, modifier: Modifier = Modifier) {
@@ -238,7 +238,7 @@ fun UndoneRow(redo: () -> Unit, modifier: Modifier = Modifier) {
         Row(
             Modifier
                 .alignByBaseline()
-                // iOS `accessibilityHint`: read after the line.
+                // The undo hint reads after the line for TalkBack.
                 .semantics(mergeDescendants = true) { stateDescription = undoHint },
             horizontalArrangement = Arrangement.spacedBy(spacing),
             verticalAlignment = Alignment.CenterVertically,

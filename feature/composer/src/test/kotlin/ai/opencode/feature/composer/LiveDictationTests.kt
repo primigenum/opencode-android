@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -73,6 +74,7 @@ class LiveDictationTests {
         val captures = AtomicInteger(0)
         val micsStopped = AtomicInteger(0)
         val permissionsAsked = AtomicInteger(0)
+        val finishesStarted = AtomicInteger(0)
         val started = Log<Int>()
         val finished = Log<Int>()
 
@@ -128,6 +130,7 @@ class LiveDictationTests {
                 channel
             },
             finish = {
+                finishesStarted.incrementAndGet()
                 finishGate.await()
                 finished.append(id)
                 synchronized(results) { results[id] }?.close(finishError)
@@ -147,25 +150,24 @@ class LiveDictationTests {
     private val background = CoroutineScope(Dispatchers.Default)
 
     private suspend fun until(condition: () -> Boolean) {
-        repeat(500) {
-            if (condition()) return
-            delay(2)
-        }
+        withTimeout(5.seconds) { while (!condition()) delay(1) }
     }
 
     /** A default-start coroutine cancelled before it is dispatched never would. */
     private fun adopt(dictation: LiveDictation, press: Int) =
         background.async(start = CoroutineStart.UNDISPATCHED) { dictation.start(press) }
 
-    /** Lets queued actor work run, for checks that something never happens. */
-    private suspend fun settle() = delay(60)
+    /** Passes through the actor's queue, so queued actor work has run. */
+    private suspend fun settle(dictation: LiveDictation) {
+        dictation.cancel(-1)
+    }
 
     /** Whether a transcript stream has ended, read in the background. */
-    private fun watch(stream: ReceiveChannel<String>): AtomicBoolean {
+    private fun watch(stream: ReceiveChannel<String>, words: Log<String>? = null): AtomicBoolean {
         val ended = AtomicBoolean(false)
         background.launch {
             try {
-                for (ignored in stream) Unit
+                for (word in stream) words?.append(word)
             } catch (_: Throwable) {
             }
             ended.set(true)
@@ -278,7 +280,8 @@ class LiveDictationTests {
         // The stop has turned the first mic off and waits on its model.
         until { fake.micsStopped.get() == 1 }
         val (secondPress, secondStream) = press(dictation)
-        val second = watch(secondStream)
+        val secondWords = Log<String>()
+        val second = watch(secondStream, secondWords)
         until { fake.loadsStarted.get() == 2 }
         fake.loadGate.open()
         stopping.join()
@@ -286,8 +289,11 @@ class LiveDictationTests {
         assertTrue(first.get())
         assertEquals(1, fake.finished.value.size)
         until { fake.started.value.size == 2 }
-        delay(50)
+        settle(dictation)
         assertFalse("the older stop ended the newer recording", second.get())
+        fake.say("still recording", model = 2)
+        until { secondWords.value.isNotEmpty() }
+        assertEquals(listOf("still recording"), secondWords.value)
         dictation.stop(secondPress)
         until { second.get() }
         assertEquals(setOf(1, 2), fake.finished.value.toSet())
@@ -301,7 +307,7 @@ class LiveDictationTests {
         watch(stream)
         until { fake.started.value.size == 1 }
         val stopping = background.launch { dictation.stop(press) }
-        delay(20)
+        until { fake.finishesStarted.get() == 1 }
         fake.owner.incrementAndGet() // a voice call starts
         dictation.cancel(press) // the call's start stops dictation, which is already stopping
         fake.finishGate.open()
@@ -399,13 +405,13 @@ class LiveDictationTests {
         val fake = Fake(loads = false)
         val dictation = LiveDictation(fake.engine)
         val (first, firstStream) = press(dictation)
-        watch(firstStream)
+        val cancelled = watch(firstStream)
         until { fake.loadsStarted.get() == 1 }
         dictation.cancel(first)
-        settle()
+        until { cancelled.get() }
         assertEquals(1, fake.loadsStarted.get())
         fake.loadGate.open()
-        settle()
+        settle(dictation)
         val (second, secondStream) = press(dictation)
         watch(secondStream)
         until { fake.started.value.size == 1 }
@@ -424,7 +430,7 @@ class LiveDictationTests {
         dictation.cancel(first)
         val (second, secondStream) = press(dictation)
         watch(secondStream)
-        settle()
+        settle(dictation)
         assertEquals("The load is still held: no second one starts", 1, fake.loadsStarted.get())
         fake.loadGate.open()
         until { fake.started.value.size == 1 }
@@ -481,7 +487,7 @@ class LiveDictationTests {
             val press = dictation.begin()
             if (end == "stop") dictation.stop(press) else dictation.cancel(press)
             fake.permissionGate.open()
-            settle()
+            settle(dictation)
             assertEquals("$end left the session claimed", 0, fake.claims.get())
             assertEquals("$end left the mic on", 0, fake.captures.get())
             assertCancels(end) { dictation.start(press) }
@@ -502,7 +508,7 @@ class LiveDictationTests {
             if (end == "stop") dictation.stop(press) else dictation.cancel(press)
             fake.permissionGate.open()
             assertCancels(end) { adopting.await() }
-            settle()
+            settle(dictation)
             assertEquals("$end during the prompt claimed the session", 0, fake.claims.get())
             assertEquals("$end during the prompt started the mic", 0, fake.captures.get())
         }
@@ -519,7 +525,7 @@ class LiveDictationTests {
             if (end == "stop") dictation.stop(first) else dictation.cancel(first)
             val stream = dictation.start(second)
             val ended = watch(stream)
-            settle()
+            settle(dictation)
             assertEquals(2, fake.captures.get())
             assertTrue("press 1's late $end stopped press 2's mic", fake.micIsOn)
             assertFalse(ended.get())
@@ -543,7 +549,7 @@ class LiveDictationTests {
         fake.permissionGate.open()
         assertCancels { adopting.await() }
         dictation.cancel(press)
-        settle()
+        settle(dictation)
         assertEquals(0, fake.claims.get())
         assertEquals(0, fake.captures.get())
         assertEquals("dictation deactivated the call's session", 0, fake.releases.get())
@@ -562,7 +568,7 @@ class LiveDictationTests {
         adopting.cancel()
         fake.permissionGate.open()
         adopting.join()
-        settle()
+        settle(dictation)
         assertFalse("the mic outlived its cancelled press", fake.micIsOn)
     }
 

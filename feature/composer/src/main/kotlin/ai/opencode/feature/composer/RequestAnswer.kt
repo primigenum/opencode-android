@@ -153,7 +153,7 @@ class RequestDockFeature<Draft> : Reducer<RequestDockFeature.State<Draft>, Reque
             get() {
                 val id = dockRequestID ?: return null
                 val docked = dockedFormPage
-                if (docked != null && docked.form.fitsDock && docked.field != null) return "${docked.form.id}/${docked.field.key}"
+                if (docked != null && docked.form.fitsDock && docked.field != null) return answerTargetKey(docked.form.id, docked.field.key)
                 return id
             }
 
@@ -182,9 +182,9 @@ class RequestDockFeature<Draft> : Reducer<RequestDockFeature.State<Draft>, Reque
             answerDrafts[target]?.let { return it }
             val docked = dockedFormPage ?: return ""
             val field = docked.field ?: return ""
-            if ("${docked.form.id}/${field.key}" != target) return ""
+            if (answerTargetKey(docked.form.id, field.key) != target) return ""
             val value = formAnswers[docked.form.id]?.get(field.key)
-            if (value is OpenCodeFormValue.Number) return formattedNumber(value.value)
+            if (value is OpenCodeFormValue.Number) return formatRequestNumber(value.value)
             return RequestDockAnswer.customText(value, RequestDockAnswer.options(field))
         }
 
@@ -716,6 +716,9 @@ object RequestReplies {
     }
 }
 
+/** Key of a form field's answer when it is addressed by form and field rather than by request. */
+internal fun answerTargetKey(formID: String, key: String): String = "$formID/$key"
+
 /** Grouped, in the app's formatting locale. */
-private fun formattedNumber(value: Double): String =
+internal fun formatRequestNumber(value: Double): String =
     DecimalFormat("#,##0.######", DecimalFormatSymbols.getInstance(appFormattingLocale())).format(value)

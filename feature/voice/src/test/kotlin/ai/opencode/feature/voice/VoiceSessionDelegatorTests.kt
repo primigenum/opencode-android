@@ -62,7 +62,7 @@ class VoiceSessionDelegatorTests {
 
     private fun isAdmitted(action: VoiceFeature.Action) = action is VoiceFeature.Action.SessionDelegatorAdmitted
 
-    // MARK: - Choice, Route Availability & Wire Helpers
+    // Choice, Route Availability & Wire Helpers
 
     @Test fun choiceRoundTripsWithoutStoringServerURLsAndReportsRouteAvailability() {
         val picked = VoiceDelegatorChoice.PickedSession(
@@ -272,7 +272,7 @@ class VoiceSessionDelegatorTests {
         assertEquals("The session returned a code block in the transcript.", codeOnly)
     }
 
-    // MARK: - Point 1 & 2: Automatic Session, Watermarked Deltas, Context Deduplication & ReplyWatch
+    // Point 1 & 2: Automatic Session, Watermarked Deltas, Context Deduplication & ReplyWatch
 
     @Test fun automaticSessionCreatesVoiceSessionOnceAndSendsWatermarkedDeltasWithDeduplicatedContext() = runBlocking {
         val shared = preserveSettings()
@@ -409,7 +409,7 @@ class VoiceSessionDelegatorTests {
         movedEffects.skipInFlightEffects()
     }
 
-    // MARK: - Point 2 & 6: Superseded Steer Exhaustive State Machine
+    // Point 2 & 6: Superseded Steer Exhaustive State Machine
 
     @Test fun newerSteerSupersedesEarlierDelegationAndSpeaksOnlyCombinedFinalReply() = runBlocking {
         val shared = preserveSettings()
@@ -503,7 +503,7 @@ class VoiceSessionDelegatorTests {
         effects.skipInFlightEffects()
     }
 
-    // MARK: - Point 4 & 5: Live Tool Captions and All Five ios_voice_* Tools
+    // Point 4 & 5: Live Tool Captions and All Five ios_voice_* Tools
 
     @Test fun liveToolCaptionsUpdateStatusAndTargetsWithoutSendingMidTurnThinkingAppends() = runBlocking {
         val shared = preserveSettings()
@@ -644,7 +644,7 @@ class VoiceSessionDelegatorTests {
         effects.skipInFlightEffects()
     }
 
-    // MARK: - Point 6: Cancellation, Reconnect Reconciliation, Deleted Session & Cross-Server Pick
+    // Point 6: Cancellation, Reconnect Reconciliation, Deleted Session & Cross-Server Pick
 
     @Test fun endingCallMidAdmissionCancelsEffectsAndReleasesTailCaptureExhaustively() = runBlocking {
         val shared = preserveSettings()
@@ -885,7 +885,7 @@ class VoiceSessionDelegatorTests {
         deleteEffects.skipInFlightEffects()
     }
 
-    // MARK: - Point 3: GPT-Live Wire Framing & 900 ms Action-Claim Backstop
+    // Point 3: GPT-Live Wire Framing & 900 ms Action-Claim Backstop
 
     @Test fun sessionDelegatorAnswersBoundDelegationWithCommentaryAndUnboundSpeechAndClaimBackstopWithInstructions() = runTest {
         val harness = LiveHarness(

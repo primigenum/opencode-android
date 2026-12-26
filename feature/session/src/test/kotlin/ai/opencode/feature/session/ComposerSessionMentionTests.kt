@@ -23,6 +23,7 @@ import ai.opencode.feature.session.ComposerAutocompleteTestSupport.session
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
+import ai.opencode.feature.session.SessionTestSupport.eventuallyTrue
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.transcript.SessionLinkTarget
@@ -303,7 +304,7 @@ class ComposerSessionMentionTests {
             firstStore.send(Action.SceneEnteredBackground)
 
             val stateFile = File(tempDir, "composer-state.json")
-            repeat(200) { if (!stateFile.exists()) kotlinx.coroutines.delay(10) }
+            eventuallyTrue { stateFile.exists() }
             val frozenSnapshot = stateFile.readBytes()
             val outbox = firstPersistence.loadOutbox(persistenceServer.persistenceID, persistenceSession.id)
             assertEquals("The outbox keeps desktop's token, not the title", listOf(sentText), outbox.map { it.pending.text })

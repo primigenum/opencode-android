@@ -2,6 +2,7 @@ package ai.opencode.feature.system.liveactivity
 
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
@@ -243,7 +244,11 @@ private val sessionActivityStepThrottle: SessionActivityStepThrottle by lazy {
  * Android has no background task to hold: the settle window runs on this object's scope, and a
  * settled run's notification is re-posted not ongoing with [SETTLED_LINGER] as its timeout.
  */
-class LiveSessionActivity internal constructor(private val system: LiveUpdateTracker, private val context: android.content.Context) {
+class LiveSessionActivity internal constructor(
+    private val system: LiveUpdateTracker,
+    private val context: android.content.Context,
+    private val wallClock: DateClient,
+) {
     typealias Content = SessionActivityAttributes.ContentState
 
     sealed interface Request {
@@ -298,7 +303,7 @@ class LiveSessionActivity internal constructor(private val system: LiveUpdateTra
                     runner.stopHeartbeat()
                     return
                 }
-                post(id, content, LiveVoiceActivity.staleDate())
+                post(id, content, LiveVoiceActivity.staleDate(wallClock.now()))
             }
             is Request.FinishSettled -> {
                 val id = request.activityID
@@ -307,7 +312,7 @@ class LiveSessionActivity internal constructor(private val system: LiveUpdateTra
                 if (activityID != id || content == null || !content.phase.isSettled) return
                 activityID = null
                 isDeclined = true
-                post(id, content, Instant.now().plusMillis(SETTLED_LINGER.inWholeMilliseconds), ended = true)
+                post(id, content, wallClock.now().plusMillis(SETTLED_LINGER.inWholeMilliseconds), ended = true)
                 record("session_activity_ended", "id=$id phase=${content.phase.rawValue}")
             }
             is Request.Dismissed -> system.dismissed(request.activityID)
@@ -334,7 +339,7 @@ class LiveSessionActivity internal constructor(private val system: LiveUpdateTra
         val attributes = attributes
         if (isDeclined || content.phase.isSettled || attributes == null) return
         try {
-            val newID = system.request(LiveVoiceActivity.staleDate()) { activityID, timeout ->
+            val newID = system.request(LiveVoiceActivity.staleDate(wallClock.now())) { activityID, timeout ->
                 SessionRunLiveActivity.notification(context, activityID, attributes, content, timeout)
             }
             activityID = newID
@@ -366,7 +371,7 @@ class LiveSessionActivity internal constructor(private val system: LiveUpdateTra
 
     /** A settled run shows until it's dismissed, even if the app is stopped before it ends. */
     private fun staleDate(content: Content): Instant =
-        if (content.phase.isSettled) Instant.now().plusMillis(SETTLED_LINGER.inWholeMilliseconds) else LiveVoiceActivity.staleDate()
+        if (content.phase.isSettled) wallClock.now().plusMillis(SETTLED_LINGER.inWholeMilliseconds) else LiveVoiceActivity.staleDate(wallClock.now())
 
     private fun endEverything() {
         runner.stopHeartbeat()
@@ -393,7 +398,8 @@ class LiveSessionActivity internal constructor(private val system: LiveUpdateTra
 
         internal val shared: LiveSessionActivity by lazy {
             val context = dependency(AppContext).applicationContext
-            LiveSessionActivity(LiveUpdateSystem.sessionRun(context), context)
+            val wallClock = dependency(DateClient)
+            LiveSessionActivity(LiveUpdateSystem.sessionRun(context, wallClock), context, wallClock)
         }
     }
 }

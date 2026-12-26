@@ -138,11 +138,11 @@ private fun Rows(key: String, server: HomeWidgetData.Server, sessions: List<Sess
         }
     }
     val more = sessions.size - count
-    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+    val launch = homeWidgetOpenApp(context)
     if (more > 0 && launch != null) {
         Text(
             localizedPlural(R.plurals.system_home_widget_sessions_more, more, more),
-            modifier = GlanceModifier.fillMaxWidth().height(MORE_HEIGHT).padding(start = 13.dp, top = 6.dp).clickable(actionStartActivity(launch)),
+            modifier = GlanceModifier.fillMaxWidth().height(MORE_HEIGHT).padding(start = 13.dp, top = 6.dp).clickable(launch),
             style = HomeWidgetText.caption(homeWidgetColors.tertiaryText),
             maxLines = 1,
         )
@@ -188,7 +188,7 @@ private fun Compact(key: String, server: HomeWidgetData.Server, sessions: List<S
     if (extra > 0) room -= 10.dp + extraRow * extra
     Column(GlanceModifier.fillMaxSize().clickable(open).padding(start = 13.dp, top = 17.dp, end = 13.dp, bottom = 13.dp)) {
         Row(GlanceModifier.fillMaxWidth().height(20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Mark()
+            HomeWidgetMark()
             Spacer(GlanceModifier.defaultWeight())
             val waiting = sessions.count { it.status == Status.NeedsInput }
             if (server.refreshFailedAt != 0L) {
@@ -388,16 +388,6 @@ private fun asked(server: HomeWidgetData.Server, session: Session): Asked? {
 
 private fun workingNow(server: HomeWidgetData.Server, session: Session, now: Long): Boolean =
     session.status == Status.Working && now - server.workingSeenAt(session) <= SessionsWidget.WORKING_FRESH_MILLIS
-
-@Composable
-private fun Mark() {
-    Image(
-        provider = ImageProvider(R.drawable.ic_opencode_mark),
-        contentDescription = null,
-        modifier = GlanceModifier.size(16.dp),
-        colorFilter = ColorFilter.tint(homeWidgetColors.text),
-    )
-}
 
 @Composable
 private fun IconControl(icon: Int, label: String, onClick: Action) {

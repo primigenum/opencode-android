@@ -32,6 +32,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.OpenCodeTopBarDefaults
+import ai.opencode.core.ui.OverlayBackHandler
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.rememberAppAppearance
 import ai.opencode.feature.media.FullscreenViewerFeature.Action
@@ -107,8 +108,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 
-// MARK: - Photo save
-
 sealed class PhotoSaveClientError : Exception() {
     /** The system refused the write. */
     data object Denied : PhotoSaveClientError()
@@ -158,8 +157,6 @@ class PhotoSaveClient(
     }
 }
 
-// MARK: - Share
-
 /**
  * Shares an image through the system share sheet: written to the cache and offered with
  * `ACTION_SEND` through [MediaFileProvider].
@@ -196,8 +193,6 @@ class ImageShareClient(
     }
 }
 
-// MARK: - Page title
-
 /**
  * A real file or attachment name to show at the top centre when controls are visible, or
  * `null` when [TranscriptImagePreview.Page.label] is a generic accessibility placeholder.
@@ -231,8 +226,6 @@ val TranscriptImagePreview.Page.displayTitle: String?
         }
         return trimmed
     }
-
-// MARK: - Feature
 
 data class DrawingHandOff(val target: String, val image: Bitmap, val drawing: ImageDrawing)
 
@@ -685,8 +678,6 @@ internal fun TranscriptImagePreview.withSelectedStandIn(): TranscriptImagePrevie
     return copy(pages = pages.toMutableList().also { it[index] = standIn })
 }
 
-// MARK: - View
-
 /** The session supplies a snapshot for visual links, resolved relative to the open document. */
 val LocalDocumentVisualGallery = staticCompositionLocalOf<(AgentFileDestination) -> TranscriptImagePreview?> { { null } }
 
@@ -724,7 +715,7 @@ fun FullscreenViewer(
     LaunchedEffect(file, image) {
         if (image != null && page.file != null) store.send(Action.FileImageLoaded(page.file, image))
     }
-    MediaBackHandler(enabled = !root && state.drawing == null) { store.send(Action.BackTapped) }
+    OverlayBackHandler(enabled = !root && state.drawing == null) { store.send(Action.BackTapped) }
 
     // The status bar and the image on screen, before the flight starts; again once a `media:<hash>`
     // page's image arrives.

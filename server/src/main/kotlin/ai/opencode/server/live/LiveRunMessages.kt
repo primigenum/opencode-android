@@ -10,6 +10,7 @@ import ai.opencode.server.internal.str
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeRunMessage
 import ai.opencode.server.model.OpenCodeRunMessagesPage
+import ai.opencode.server.model.TranscriptPartID
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.model.trimmedWhitespace
 import kotlinx.serialization.json.JsonElement
@@ -97,7 +98,7 @@ private class RunMessagePayload(
             val name = part.name
             if (part.type != "tool" || name == null || !name.startsWith("ios_voice_")) return@mapNotNull null
             OpenCodeRunMessage.ToolCall(
-                id = part.id ?: "$id-tool-$index",
+                id = part.id ?: TranscriptPartID.indexedTool(id, index),
                 name = name,
                 input = (part.input ?: OpenCodeJSONValue.Object(emptyMap())).bounded(),
             )

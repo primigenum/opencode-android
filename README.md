@@ -57,7 +57,7 @@ so uninstall the previous debug build before installing the next.
 ## Build
 
 ```sh
-scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
+scripts/check.sh                 # assemble, lint and unit tests for every module (CI runs the same checks as parallel jobs)
 ./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
 scripts/sideload-local.sh        # sideload APK stamped with the installed versionCode (never the next release's); local builds are not published
 ```

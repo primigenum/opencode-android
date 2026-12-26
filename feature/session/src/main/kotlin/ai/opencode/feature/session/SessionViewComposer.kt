@@ -18,6 +18,7 @@ import ai.opencode.core.ui.OpenCodeNoticePresence
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.blockTouches
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.AttachmentMenuAnchors
 import ai.opencode.feature.composer.ComposerAutocompleteAction
@@ -191,15 +192,14 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-// Port of iOS `Session/SessionView+Composer.swift`: the composer area (pills, banners, the composer's
-// surface, the dictation bar) and its presentation rules. The controls live in
-// `SessionViewComposerControls.kt`.
+// The composer area (pills, banners, the composer's surface, the dictation bar) and its
+// presentation rules. The controls live in `SessionViewComposerControls.kt`.
 
 // region Host
 
 /**
- * What the screen around the composer shares with it (iOS reads these from `SessionView`'s other
- * extensions: the transcript's scroll edge, the attachment menu, the model picker's panels).
+ * What the screen around the composer shares with it: the transcript's scroll edge, the
+ * attachment menu, the model picker's panels.
  * VIEW-MAIN and VIEW-PICKERS set them through [LocalSessionComposerHost]; every field defaults to
  * the plain behaviour, so [SessionComposer] works without a host. State-backed: setting a field
  * recomposes only what reads it.
@@ -207,22 +207,22 @@ import kotlinx.coroutines.launch
 @Stable
 class SessionComposerHost {
     internal val sendReset = ComposerSendReset()
-    /** Server Flow: the server dropped; a pill above the composer says so (iOS `listContext.connection`). */
+    /** Server Flow: the server dropped; a pill above the composer says so. */
     var connection: ServerConnectionNotice? by mutableStateOf(null)
-    /** iOS `onConnectionAction`: the connection pill was acted on. */
+    /** The connection pill was acted on. */
     var onConnectionAction: (ServerConnectionNotice.Action) -> Unit by mutableStateOf({})
-    /** iOS `scrollEdgeBridge.showsJumpButton`. */
+    /** Whether the transcript shows its jump-to-latest button. */
     var showsJumpButton by mutableStateOf(false)
     /**
      * Android: the transcript stays invisible while a row saved across process death loads.
      * The jump pill keeps its state but isn't drawn or touchable, so it shows with the rows.
      */
     var veilsJumpButton by mutableStateOf(false)
-    /** iOS `scrollEdgeBridge.jumpRequest += 1`. */
+    /** Asks the transcript to jump to the latest row. */
     var onJumpToLatest: () -> Unit by mutableStateOf({})
-    /** iOS `passesDragsToTranscript(scrollEdgeBridge)`: the transcript a pill's drag scrolls. */
+    /** The transcript a pill's drag scrolls. */
     var borrowedDrag: TranscriptBorrowedDrag? by mutableStateOf(null)
-    /** Where [BackgroundWorkPresentation] draws the capsule (iOS `backgroundActivityAnchor()`). */
+    /** Where [BackgroundWorkPresentation] draws the capsule. */
     var backgroundWorkAnchor: BackgroundWorkAnchor? by mutableStateOf(null)
     /** Where [GoalPresentation] draws the goal capsule. */
     var goalAnchor: BackgroundWorkAnchor? by mutableStateOf(null)
@@ -233,8 +233,8 @@ class SessionComposerHost {
     var isCatchUpCard by mutableStateOf(false)
 
     /**
-     * The resting orb's room above the composer (iOS `orbClearance`), in dp: what stands above
-     * the composer's top (the jump button, a draft's projects) stands above the orb too.
+     * The resting orb's room above the composer, in dp: what stands above the composer's top
+     * (the jump button, a draft's projects) stands above the orb too.
      */
     var orbClearance by mutableFloatStateOf(0f)
     /** The composer surface's top in the window, in px (NaN when it isn't shown), for `SessionBottomScrollEdge`. */
@@ -243,59 +243,59 @@ class SessionComposerHost {
     var surfaceInWindow by mutableStateOf<Rect?>(null)
     /** The quote whose comment panel is open over the composer. */
     var commentingQuoteID by mutableStateOf<String?>(null)
-    /** iOS `toggleAttachmentMenu` (VIEW-PICKERS); null opens nothing. */
+    /** Toggles the attachment menu (VIEW-PICKERS); null opens nothing. */
     var onPlusTapped: (() -> Unit)? by mutableStateOf(null)
-    /** The attachment menu is open (iOS `attachmentMenu != .closed`): + shows open, the composer stays expanded. */
+    /** The attachment menu is open: + shows open, the composer stays expanded. */
     var isAttachmentMenuOpen by mutableStateOf(false)
-    /** iOS `imageImporter.isLoading || fileImporter.isLoading`. */
+    /** Whether any attachment import is running. */
     var isImportingAttachments by mutableStateOf(false)
-    /** iOS `imageImporter.isLoading`: only an image import holds Send and Return-key send. */
+    /** Whether an image import is running: only it holds Send and Return-key send. */
     var isImportingImages by mutableStateOf(false)
-    /** iOS `pendingAttachmentsRow` (VIEW-PICKERS): shown above the field when the composer has attachments. */
+    /** The composer's pending-attachments row (VIEW-PICKERS): shown above the field when the composer has attachments. */
     var pendingAttachmentsRow: (@Composable (composerExpanded: Boolean) -> Unit)? by mutableStateOf(null)
-    /** One Picker's panel (iOS `onePicker`), set by `SessionModelPickerOverlays`. */
+    /** One Picker's panel, set by `SessionModelPickerOverlays`. */
     internal var modelPanels: SessionModelPanels? by mutableStateOf(null)
-    /** Composer Autocomplete's suggestions are open (iOS `autocompleteController.isOpen`), set by the composer. */
+    /** Composer Autocomplete's suggestions are open, set by the composer. */
     internal var autocompleteCovers by mutableStateOf(false)
     /** The pill row gave way to the header in a short window; the background-work capsule goes with it. */
     internal var pillsGiveWay by mutableStateOf(false)
     /**
-     * iOS `floatingCallCovers`: the Living Orb's card or sheet covers the composer, set by
-     * `SessionFloatingCallCoverage`. The composer and its pills hide under it.
+     * The Living Orb's card or sheet covers the composer, set by `SessionFloatingCallCoverage`.
+     * The composer and its pills hide under it.
      */
     internal var floatingCallCovers by mutableStateOf(false)
-    /** iOS `showsAutocomplete`: no request panel holds the composer's glass, so its suggestions can be drawn there. Set by the capsule. */
+    /** No request panel holds the composer's glass, so its suggestions can be drawn there. Set by the capsule. */
     internal var showsAutocomplete by mutableStateOf(true)
-    /** iOS `composerPanelCovers`: a panel grown out of the composer (One Picker, suggestions, a quote's comment panel), or the Living Orb's card, stands over what sits above it. */
+    /** A panel grown out of the composer (One Picker, suggestions, a quote's comment panel), or the Living Orb's card, stands over what sits above it. */
     val composerPanelCovers: Boolean get() = modelPanels?.covers == true || autocompleteCovers || floatingCallCovers || commentingQuoteID != null
     /** One Picker is shown: the composer stays expanded under it. */
     val keepsComposerExpanded: Boolean get() = modelPanels?.keepsComposerExpanded == true
     val keepsDraftProjectsFolded: Boolean get() = modelPanels?.keepsDraftProjectsFolded == true
-    /** A panel or overlay owns downward drags now (iOS `composerSwipeYields`' panels). */
+    /** A panel or overlay owns downward drags now. */
     val swipeYields: Boolean get() = modelPanels?.swipeYields == true
-    /** iOS `UIAccessibility.post(.announcement)`, set by the composer (the view announces). */
+    /** Accessibility announcement, set by the composer (the view announces). */
     internal var announcer: (String) -> Unit = {}
 
-    /** iOS `UIAccessibility.post(notification: .announcement, argument:)`. */
+    /** Announces [text] to accessibility services. */
     fun announce(text: String) = announcer(text)
 
-    /** The screen's imports (iOS `imageImporter`/`fileImporter`): pastes and drops on the field start them. */
+    /** The screen's imports: pastes and drops on the field start them. */
     var importer: SessionAttachmentImporter? by mutableStateOf(null)
     val fieldLink = ai.opencode.feature.composer.ComposerFieldLink()
     /** The composer's frame (root px). */
     val attachmentAnchors = AttachmentMenuAnchors()
     /** The + menu, drawn hanging from the + button; set by the screen's attachment menu. */
     var attachmentDropdown: @Composable () -> Unit by mutableStateOf({})
-    /** iOS `closeAttachmentMenu`: a request docking closes the menu. */
+    /** A request docking closes the attachment menu. */
     var closeAttachmentMenu: () -> Unit = {}
     /**
      * The screen's height between the top safe area and the keyboard (or the bottom safe area),
-     * and the header's height, both dp: the request panel's cap (iOS `requestPanelInputs.room`, `headerHeight`).
+     * and the header's height, both dp: the request panel's cap.
      */
     var availableHeight by mutableFloatStateOf(0f)
     var headerHeight by mutableFloatStateOf(0f)
 
-    /** The message field has the keyboard (iOS `messageFieldFocused`); the field follows it. */
+    /** The message field has the keyboard; the field follows it. */
     var messageFieldFocused by mutableStateOf(false)
         internal set
 
@@ -304,14 +304,14 @@ class SessionComposerHost {
     internal var focusAction: () -> Unit = {}
     internal var dismissAction: () -> Unit = {}
 
-    /** iOS `focusComposer()`. */
+    /** Gives the message field focus and the keyboard. */
     fun focusComposer() {
         // Under the Living Orb's card the field is hidden: it waits for the orb.
         if (floatingCallCovers) return
         focusAction()
     }
 
-    /** iOS `dismissComposerKeyboard()`. */
+    /** Dismisses the composer's keyboard. */
     fun dismissComposerKeyboard() = dismissAction()
 }
 
@@ -322,12 +322,12 @@ val LocalSessionComposerHost = compositionLocalOf<SessionComposerHost?> { null }
 
 // region View state
 
-/** iOS `SessionView`'s composer `@State`s, owned by [SessionComposer]. */
+/** The composer's view state, owned by [SessionComposer]. */
 @Stable
 internal class SessionComposerViewState {
     var showsQueuedMessages by mutableStateOf(false)
     var dictationDrag by mutableStateOf(DictationDrag())
-    /** Root px (iOS `dictationRowSpace`). */
+    /** The mic's frame in root px, for dictation row layout. */
     var dictationMicFrame by mutableStateOf(Rect.Zero)
     var dictationBarFrame by mutableStateOf(Rect.Zero)
     var dictationRetention by mutableStateOf(DictationHoldRetention())
@@ -345,23 +345,23 @@ internal class SessionComposerViewState {
     var requestChromeHeight by mutableFloatStateOf(0f)
     /** Actual room reserved by the capsule this pass; read by its parent after measurement. */
     var requestPanelRoomPx = 0
-    /** iOS `requestPanelHeight`'s model value: the panel's measured height (dp). */
+    /** The request panel's measured height (dp). */
     var requestPanelHeight by mutableFloatStateOf(0f)
     /** The docked question's fold under a finger or settling, which the surface follows frame by frame. */
     val requestPanelGesture = RequestPanelGesture()
-    /** iOS `requestPanelBottom`: the docked panel's bottom edge (root px; NaN without one). */
+    /** The docked panel's bottom edge (root px; NaN without one). */
     var requestPanelBottom = Float.NaN
-    /** iOS `requestPanelHeight` as drawn: animated as iOS's `withAnimation` changes it (dp). */
+    /** The request panel's height as drawn (dp), animated. */
     val requestPanelShown = androidx.compose.animation.core.Animatable(0f)
     /** How much of the panel's height the surface reveals (1 docked or lingering, folding to 0 as it leaves). */
     val requestPanelReveal = androidx.compose.animation.core.Animatable(0f)
     val requestPanelEasing = RequestPanelFit.Easing()
-    /** iOS `requestRoomHeld`, `requestPanelLingers`, `requestPanelIdentity`, `requestPanelLeaveTask`. */
+    /** The request panel's room and leave bookkeeping. */
     var requestRoomHeld by mutableStateOf(false)
     var requestPanelLingers by mutableStateOf(false)
     var requestPanelIdentity by mutableStateOf<SessionFeature.State.TaskIdentity?>(null)
     var requestPanelLeaveJob: Job? = null
-    /** iOS `isImageDropTargeted`. */
+    /** Whether an image drag hovers over the composer. */
     var isImageDropTargeted by mutableStateOf(false)
 }
 
@@ -372,7 +372,7 @@ internal class SessionComposerViewState {
  * The field loses its focus as the old activity's views go, after the first save, so later saves
  * of the same switch keep what that one saw. A field still being restored (its focus not
  * yet back, or its keys not yet up) when the next switch comes keeps it too. Restored only within
- * the same process: after process death iOS starts without the keyboard too.
+ * the same process: after process death it starts without the keyboard too.
  */
 internal class ComposerKeyboardRestore(private val restored: SessionFeature.State.TaskIdentity? = null) {
     var hadKeyboard: () -> Boolean = { false }
@@ -422,12 +422,12 @@ internal class ComposerKeyboardRestore(private val restored: SessionFeature.Stat
     }
 }
 
-/** iOS `composerPresentation`'s tuple. */
+/** The composer's expanded/controls pair. */
 data class ComposerPresentation(val expanded: Boolean, val controls: ComposerControls)
 
 /** What the composer reads from [SessionFeature.State], compared as one value so it recomposes only on change. */
 internal data class ComposerSnapshot(
-    /** iOS `draftShape`: only its edges, so typing doesn't recompose the composer ([ComposerInput] reads the text). */
+    /** Only its edges, so typing doesn't recompose the composer ([ComposerInput] reads the text). */
     val draftShape: DraftShape,
     val isDraft: Boolean,
     val isRunning: Boolean,
@@ -552,7 +552,7 @@ internal data class ComposerSnapshot(
 // endregion
 
 /**
- * iOS `composerArea`: the pill row (background work, queued messages, jump to latest), the request
+ * The composer area: the pill row (background work, queued messages, jump to latest), the request
  * load error banner, a draft's recent projects (an overlay above, never moving the transcript's
  * insets) and the composer itself, with its dictation bar.
  *
@@ -594,7 +594,7 @@ fun SessionComposer(
         showsMic = showsMic,
         autocomplete = autocomplete,
         focus = {
-            // The field follows `messageFieldFocused` (iOS `focusComposer()`); the keyboard comes up even if it already had focus.
+            // The field follows `messageFieldFocused`; the keyboard comes up even if it already had focus.
             host.messageFieldFocused = true
             keyboard?.show()
         },
@@ -627,27 +627,26 @@ fun SessionComposer(
     SideEffect {
         host.autocompleteCovers = autocomplete.isOpen
     }
-    // A request docking, or dictation taking the composer, closes what grew out of it (iOS
-    // `closeModelPanels()` on each).
+    // A request docking, or dictation taking the composer, closes what grew out of it.
     LaunchedEffect(env.docksRequest) { if (env.docksRequest) host.modelPanels?.closeModelPanels() }
 
-    // A share or quote continued in OpenCode lands with the keyboard up (iOS `composerFocusRequest`,
-    // handled here because the composer owns the field). Catch Up's cards never take it.
+    // A share or quote continued in OpenCode lands with the keyboard up (handled here because the
+    // composer owns the field). Catch Up's cards never take it.
     LaunchedEffect(snapshot.navigationID, snapshot.composerFocusRequest) {
         val request = snapshot.navigationID to snapshot.composerFocusRequest
         if (host.isCatchUpCard || snapshot.composerFocusRequest <= 0 || request == view.handledFocusRequest) return@LaunchedEffect
         view.handledFocusRequest = request
         env.focus()
     }
-    // A dark/light or text size switch recreates the activity, where iOS's field only redraws and
-    // keeps the keyboard: the field that had it (a draft, or a question's answer) takes it back once.
+    // A dark/light or text size switch recreates the activity, where the native field only redraws
+    // and keeps the keyboard: the field that had it (a draft, or a question's answer) takes it back once.
     val keyboardRestore = rememberSaveable(saver = ComposerKeyboardRestore.Saver) { ComposerKeyboardRestore() }
     val activity = LocalActivity.current
     val ime = WindowInsets.ime
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
     val drawerHold = LocalDrawerKeyboardSignals.current
-    // iOS keeps the first responder across a trait change with or without the software keyboard.
+    // The field keeps focus across a trait change with or without the software keyboard.
     val typesOnHardwareKeys = configuration.keyboard != Configuration.KEYBOARD_NOKEYS &&
         configuration.hardKeyboardHidden == Configuration.HARDKEYBOARDHIDDEN_NO
     keyboardRestore.hadKeyboard = {
@@ -663,7 +662,7 @@ fun SessionComposer(
         snapshotFlow { host.messageFieldFocused }.first { !it }
         keyboardRestore.isRestoring = false
     }
-    // iOS `resetDictationPresentation()` and the hold's `onChange`.
+    // A new recording resets the composer's presentation.
     val recordingNow = snapshot.isPreparingDictation || snapshot.isDictating || snapshot.dictationHold != null
     LaunchedEffect(recordingNow) { if (recordingNow) host.modelPanels?.closeModelPanels() }
     LaunchedEffect(snapshot.taskIdentity) {
@@ -707,9 +706,8 @@ fun SessionComposer(
 }
 
 /**
- * iOS `currentChipLevelLabel` (`ModelPickerSections.swift`): the level word (“High”, “Default”), or
- * null when the current model has no adjustable variants. Computed here so the composer doesn't
- * depend on the picker's level scale.
+ * The level word (“High”, “Default”), or null when the current model has no adjustable variants.
+ * Computed here so the composer doesn't depend on the picker's level scale.
  */
 private fun chipLevelLabel(state: SessionFeature.State): String? {
     val model = state.currentModelInfo ?: return null
@@ -719,8 +717,8 @@ private fun chipLevelLabel(state: SessionFeature.State): String? {
 }
 
 /**
- * iOS `dictationFoldLanded(recording:)`: the fold toward [recording] has landed, so the controls it
- * hides leave, unless the recording changed again meanwhile.
+ * The fold toward [recording] has landed, so the controls it hides leave, unless the recording
+ * changed again meanwhile.
  */
 internal fun SessionComposerEnv.dictationFoldLanded(recording: Boolean) {
     val current = store.state
@@ -729,7 +727,7 @@ internal fun SessionComposerEnv.dictationFoldLanded(recording: Boolean) {
     view.setSettledRecording(recording, s)
 }
 
-/** iOS `dictationBarLeft()`: the last recording's bar has faded out, so it leaves the tree. */
+/** The last recording's bar has faded out, so it leaves the tree. */
 internal fun SessionComposerEnv.dictationBarLeft() {
     if (store.state.dictationHold != null) return
     if (view.dictationRetention.leavingHold == null) return
@@ -737,14 +735,14 @@ internal fun SessionComposerEnv.dictationBarLeft() {
 }
 
 /**
- * iOS `composerColumnAnimation(opening:)`: a row joining or leaving the composer's column (the
- * pill row, the connection pill, a draft's projects): its height and the column's top move on one
- * spring, `layout` opening and `collapse` closing. Reduce Motion fades.
+ * A row joining or leaving the composer's column (the pill row, the connection pill, a draft's
+ * projects): its height and the column's top move on one spring, opening and closing. Reduce
+ * Motion fades.
  */
 internal fun <T> SessionComposerEnv.composerColumnAnimation(opening: Boolean, visibilityThreshold: T? = null): FiniteAnimationSpec<T> =
     Motion.layout.animation(if (opening) MotionPhase.Enter else MotionPhase.Exit, reducedMotion, visibilityThreshold = visibilityThreshold)
 
-/** iOS `dictationFoldAnimation(recording:)`: the composer folds (`layout` closing) and opens again (`layout`). */
+/** The composer folds when recording and opens again when not. */
 internal fun <T> SessionComposerEnv.dictationFoldAnimation(recording: Boolean): FiniteAnimationSpec<T> =
     Motion.layout.animation(if (recording) MotionPhase.Exit else MotionPhase.Enter, reducedMotion)
 
@@ -753,7 +751,7 @@ internal fun SessionComposerViewState.setSettledRecording(value: Boolean?, s: Co
     dictationRetention = dictationRetention.syncIdentity(s.taskIdentity, s.dictationHold, recording).copy(settledRecording = value)
 }
 
-/** Everything the composer's parts read, gathered once per composition (iOS `SessionView`'s members). */
+/** Everything the composer's parts read, gathered once per composition. */
 internal class SessionComposerEnv(
     val store: StoreOf<SessionFeature.State, SessionFeature.Action>,
     val host: SessionComposerHost,
@@ -767,11 +765,11 @@ internal class SessionComposerEnv(
     val focus: () -> Unit,
     val dismissKeyboard: () -> Unit,
     val scope: kotlinx.coroutines.CoroutineScope,
-    /** iOS `callStore`: the screen's call, or its root's. */
+    /** The screen's call, or its root's. */
     val callStore: VoiceStoreOf? = null,
-    /** iOS `holdsClientToolCard`: an agent's screen request or link waits on the user. */
+    /** An agent's screen request or link waits on the user. */
     val holdsClientToolCard: Boolean = false,
-    /** iOS `callOwnsAudio`: the screen's call (its own or its root's) owns audio. */
+    /** The screen's call (its own or its root's) owns audio. */
     val callOwnsAudio: Boolean = false,
     /** The + menu's state, null outside a session screen. */
     val attachmentMenu: SessionAttachmentMenuState? = null,
@@ -779,12 +777,12 @@ internal class SessionComposerEnv(
     val windowSize: IntSize = IntSize.Zero,
     val onMainSession: (() -> Unit)? = null,
 ) {
-    /** iOS `hasCall`: the screen's own call or its root's. */
+    /** The screen's own call or its root's. */
     val hasCall: Boolean get() = s.hasCall || callStore != null
 
     val messageFieldFocused: Boolean get() = host.messageFieldFocused
 
-    /** iOS `settledRecording`. */
+    /** Whether the dictation fold has settled, or null while it moves. */
     val settledRecording: Boolean? get() = view.dictationRetention.settledRecording(s.dictationHold != null, s.taskIdentity)
 
     /** The recording's hold, or the last one while its bar fades out. */
@@ -798,25 +796,25 @@ internal class SessionComposerEnv(
         visuals = view.dictationHoldVisuals,
     )
 
-    /** iOS `canSend`: mid-run sends steer; Send stays available while files upload. */
+    /** Mid-run sends steer; Send stays available while files upload. */
     val canSend: Boolean get() = s.hasPromptContent && !s.hasFailedFiles
 
     internal val hasComposerAttachments: Boolean
         get() = s.hasNonLocationAttachments || s.wantsLocationAttachment
 
-    /** iOS `callLanding`: a hung-up floating call's shape is still flying into the call button. */
+    /** A hung-up floating call's shape is still flying into the call button. */
     val callLanding: Boolean get() = FloatingCallCenter.shared.isLanding
 
-    /** iOS `docksRequest`: answering a request, its panel grows out of the composer. */
+    /** Answering a request, its panel grows out of the composer. */
     val docksRequest: Boolean get() = s.isAnsweringRequest
 
-    /** iOS `showsVoiceControl`: Voice is set up and no call is running. */
+    /** Voice is set up and no call is running. */
     val showsVoiceControl: Boolean get() = s.isVoiceAvailable && !hasCall
 
-    /** iOS `holdingStopStartsCall`: mid-run, holding Stop starts the call the empty composer would offer. */
+    /** Mid-run, holding Stop starts the call the empty composer would offer. */
     val holdingStopStartsCall: Boolean get() = showsVoiceControl && !s.hasPromptContent && s.isRunning
 
-    /** iOS `composerPresentation`. */
+    /** The composer's expanded pose and controls. */
     val composerPresentation: ComposerPresentation
         get() {
             // A held mic keeps the composer exactly as it was: the touch belongs to the mic button,
@@ -864,8 +862,8 @@ internal class SessionComposerEnv(
         }
 
     /**
-     * iOS `composerPinnedExpanded`: what holds the row open apart from focus (a draft, attachments,
-     * dictation, a panel), so [ComposerKeyboardMorph] moves it on the keyboard's curve.
+     * What holds the row open apart from focus (a draft, attachments, dictation, a panel), so
+     * [ComposerKeyboardMorph] moves it on the keyboard's curve.
      */
     val composerPinnedExpanded: Boolean
         get() {
@@ -877,7 +875,7 @@ internal class SessionComposerEnv(
                 )
         }
 
-    /** iOS `sendMessage(_:)`. */
+    /** Sends the draft (or the keyboard's send), warming the sent photos' thumbnails. */
     fun sendMessage(action: Action = Action.SendTapped) {
         host.fieldLink.input?.flushEdits()
         if (action == Action.ReturnKeyTapped && !canSend) {
@@ -903,13 +901,13 @@ internal class SessionComposerEnv(
         }
     }
 
-    /** iOS `showsDraftProjects`: a draft lists its recent projects above the composer until its first send leaves. */
+    /** A draft lists its recent projects above the composer until its first send leaves. */
     val showsDraftProjects: Boolean get() = s.canChooseProject && !host.isCatchUpCard && !holdsClientToolCard
 
-    /** iOS `showsStarterPrompts`: the first computer's starter prompts stand above the projects until composing. */
+    /** The first computer's starter prompts stand above the projects until composing. */
     val showsStarterPrompts: Boolean get() = s.starterPrompts.isNotEmpty() && !isComposingDraft
 
-    /** iOS `isComposingDraft`: composing, the list folds down to the chosen project. */
+    /** Composing, the list folds down to the chosen project. */
     val isComposingDraft: Boolean
         get() {
             if (s.hasCall) return false
@@ -917,7 +915,7 @@ internal class SessionComposerEnv(
                 s.isFinishingDictation || host.isAttachmentMenuOpen || host.keepsDraftProjectsFolded
         }
 
-    /** iOS `composerSwipeYields(from:)`: a touch another control owns. */
+    /** Whether a touch at [start] belongs to another control. */
     fun composerSwipeYields(start: Offset?): Boolean {
         val panelBottom = if (s.isAnsweringRequest && !view.requestPanelBottom.isNaN()) view.requestPanelBottom else null
         if (
@@ -935,7 +933,7 @@ internal class SessionComposerEnv(
         return mic != Rect.Zero && mic.inflate(4f).contains(start)
     }
 
-    /** iOS `composerSwipeUpBandContains(_:)` (root px). */
+    /** Whether [point] (root px) lies in the swipe-up band. */
     fun composerSwipeUpBandContains(point: Offset): Boolean {
         val rect = view.surfaceBounds
         if (rect == Rect.Zero || !rect.contains(point) || composerSwipeYields(point)) return false
@@ -947,13 +945,13 @@ internal class SessionComposerEnv(
         return false
     }
 
-    /** iOS `focusComposerFromSwipe()` (`performSwipeUpFocus`). */
+    /** Focuses the composer after a swipe up. */
     fun focusComposerFromSwipe() {
         if (messageFieldFocused || host.isCatchUpCard || composerSwipeYields(null) || s.isPreparingDictation || s.isDictating) return
         store.send(Action.ComposerSwipedUp)
     }
 
-    /** iOS `beginDictationHold()`: a new recording's hold starts from nothing, before its bar mounts. */
+    /** A new recording's hold starts from nothing, before its bar mounts. */
     fun beginDictationHold() {
         DictationLatency.mark("press_began")
         val hold = store.state.dictationHold
@@ -983,9 +981,8 @@ internal class SessionComposerEnv(
 
     companion object {
         /**
-         * iOS `SessionView.composerSwipeYields(...)`: a touch another control owns (a held mic, the
-         * attachment menu, a panel grown out of the composer): a downward drag there is that
-         * control's, never the keyboard's dismissal.
+         * A touch another control owns (a held mic, the attachment menu, a panel grown out of the
+         * composer): a downward drag there is that control's, never the keyboard's dismissal.
          */
         fun composerSwipeYields(
             dictationHold: DictationFeature.Hold.Pose? = null,
@@ -1008,8 +1005,8 @@ internal class SessionComposerEnv(
 
 @Composable
 private fun SessionComposerEnv.ComposerArea(modifier: Modifier) {
-    // iOS `composerArea`: only this subtree follows the keyboard's frames. The field's focus
-    // opens the row on the keyboard's spring.
+    // Only this subtree follows the keyboard's frames. The field's focus opens the row on the
+    // keyboard's spring.
     ComposerKeyboardMorph(
         focused = messageFieldFocused,
         expanded = composerPresentation.expanded,
@@ -1024,8 +1021,8 @@ private fun SessionComposerEnv.ComposerArea(modifier: Modifier) {
 @Composable
 private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
     val pillGap = ComposerTunables.pillGap
-    // iOS `composerSideMargin` / `composerKeyboardSideMargin`: with the keys up the composer
-    // widens to the keyboard gap's margin; a Catch Up card keeps its concentric clearance.
+    // With the keys up the composer widens to the keyboard gap's margin; a Catch Up card keeps
+    // its concentric clearance.
     val sides = if (host.isCatchUpCard) {
         ComposerSideMargins(CATCH_UP_COMPOSER_CLEARANCE.dp, CATCH_UP_COMPOSER_CLEARANCE.dp)
     } else {
@@ -1037,7 +1034,7 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
             .fillMaxWidth()
             .layout { measurable, constraints ->
                 val area = measurable.measure(constraints)
-                // iOS chrome = area - (capsule - bar). Read the room actually reserved by
+                // Chrome is the area minus the capsule's room. Read the room actually reserved by
                 // the child in this pass, never a mix of old/new onSizeChanged callbacks.
                 val chrome = Math.round((area.height - view.requestPanelRoomPx).toDp().value).toFloat()
                 if (view.requestChromeHeight != chrome) view.requestChromeHeight = chrome
@@ -1118,7 +1115,7 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
                     }
                 }
                 ServerConnection()
-                // iOS `callRows`: none while a docked request's panel holds the composer's surface.
+                // None while a docked request's panel holds the composer's surface.
                 VoiceCallRowsCard(
                     store = callStore,
                     hidden = docksRequest,
@@ -1132,7 +1129,7 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
     }
 }
 
-/** Server Flow: iOS `ServerConnectionPill` above the capsule while the session's server is away. */
+/** Server Flow: the connection pill above the capsule while the session's server is away. */
 @Composable
 private fun SessionComposerEnv.ServerConnection() {
     OpenCodeNoticePresence(host.connection) { notice ->
@@ -1142,7 +1139,7 @@ private fun SessionComposerEnv.ServerConnection() {
     }
 }
 
-/** iOS `hiddenUnderComposerPanel(_:)`: a panel grown out of the composer stands over this. */
+/** A panel grown out of the composer stands over this. */
 @Composable
 private fun HiddenUnderComposerPanel(covered: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val alpha by animateFloatAsState(if (covered) 0f else 1f, Motion.easeOut(Motion.fadeFast), label = "underPanel")
@@ -1177,8 +1174,8 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
             var listTop by remember { mutableFloatStateOf(Float.POSITIVE_INFINITY) }
             val givesWay = listTop < headerBottom
             val shown by animateFloatAsState(if (givesWay) 0f else 1f, Motion.easeOut(Motion.fadeFast), label = "givesWay")
-            // Faded out, it's measured but not placed, so taps reach the header under it (iOS
-            // `allowsHitTesting(false)`): the draft's title chooses the project there instead.
+            // Faded out, it's measured but not placed, so taps reach the header under it: the
+            // draft's title chooses the project there instead.
             Layout(
                 content = {
                     HiddenUnderComposerPanel(host.composerPanelCovers || givesWay) {
@@ -1397,7 +1394,7 @@ private class PillRowsLength {
     }
 }
 
-/** iOS `backgroundActivity`: the capsule's place in the pill row; [BackgroundWorkPresentation] draws it. */
+/** The capsule's place in the pill row; [BackgroundWorkPresentation] draws it. */
 @Composable
 private fun SessionComposerEnv.BackgroundActivity() {
     val anchor = host.backgroundWorkAnchor
@@ -1425,7 +1422,7 @@ private fun SessionComposerEnv.SideQuestionActivity() {
     SideQuestionCapsuleSpace(if (anchor != null) Modifier.backgroundActivityAnchor(anchor) else Modifier)
 }
 
-/** iOS `queuedActivity`: delivered or sent now, a message lifts out toward the transcript. */
+/** Delivered or sent now, a message lifts out toward the transcript. */
 @Composable
 private fun SessionComposerEnv.QueuedActivity(hasQueued: Boolean) {
     val count = s.queuedMessages.size
@@ -1454,9 +1451,9 @@ private fun SessionComposerEnv.QueuedActivity(hasQueued: Boolean) {
 // region Capsule
 
 /**
- * iOS `composerCapsule`: the composer's surface ([ComposerSurface]). A pending request's panel grows up out of it,
- * drawn above the bar in the room the capsule makes for it (layout-phase top padding),
- * which shrinks with the surface as it folds.
+ * The composer's surface ([ComposerSurface]). A pending request's panel grows up out of it, drawn
+ * above the bar in the room the capsule makes for it (layout-phase top padding), which shrinks
+ * with the surface as it folds.
  */
 @Composable
 private fun SessionComposerEnv.ComposerCapsule() {
@@ -1508,7 +1505,7 @@ private fun SessionComposerEnv.ComposerCapsule() {
             )
             return@Box
         }
-        // iOS `composerSurfacePanel`: the request's panel, else the suggestions, on the surface.
+        // The request's panel, else the suggestions, on the surface.
         val autocompleteHeight = rememberAutocompletePanelHeight(autocomplete)
         // Whole rows up to the header's bottom, else the status bar's, else the window's top.
         val density = LocalDensity.current
@@ -1556,26 +1553,26 @@ private fun SessionComposerEnv.ComposerCapsule() {
     }
 }
 
-/** iOS `holdsRequestPanelRoom`. */
+/** Whether the surface holds room for a docked or held request panel. */
 private val SessionComposerEnv.holdsRequestPanelRoom: Boolean
     get() = docksRequest || (view.requestRoomHeld && view.requestPanelIdentity == s.taskIdentity)
 
-/** iOS `lingersRequestPanel`. */
+/** Whether a leaving request panel lingers while it fades. */
 private val SessionComposerEnv.lingersRequestPanel: Boolean
     get() = docksRequest || (view.requestPanelLingers && view.requestPanelIdentity == s.taskIdentity)
 
 /**
- * iOS `requestPanelMaxHeight`: the tallest the request panel may be so the composer stays under
- * the header, from the room between the top safe area and the keyboard, the header and
- * the composer's chrome outside the panel.
+ * The tallest the request panel may be so the composer stays under the header, from the room
+ * between the top safe area and the keyboard, the header and the composer's chrome outside the
+ * panel.
  */
 private fun SessionComposerEnv.requestPanelCap(): Float? {
     return RequestPanelFit.panelCap(room = host.availableHeight, header = host.headerHeight, chrome = view.requestChromeHeight)
 }
 
 /**
- * iOS `activeRequestPanelHeight`: the panel's room, its height as drawn, never more than the cap the
- * panel is laid out under in this same pass.
+ * The panel's room: its height as drawn, never more than the cap the panel is laid out under in
+ * this same pass.
  */
 private fun SessionComposerEnv.activeRequestPanelHeight(cap: Float?): Float {
     val height = if (docksRequest || view.requestPanelIdentity == s.taskIdentity) view.requestPanelShown.value else 0f
@@ -1583,8 +1580,8 @@ private fun SessionComposerEnv.activeRequestPanelHeight(cap: Float?): Float {
 }
 
 /**
- * iOS's request panel bookkeeping on the capsule: `onAppear`, `onChange(of: docksRequest)`,
- * `requestPanelLeft()` and `resetRequestPanel()` (on another screen in place).
+ * The request panel bookkeeping on the capsule: the initial dock, docking changes, the request
+ * leaving and another screen in place.
  */
 @Composable
 private fun SessionComposerEnv.RequestPanelPresence() {
@@ -1626,10 +1623,9 @@ private fun SessionComposerEnv.RequestPanelPresence() {
 }
 
 /**
- * iOS `requestPanelLeft()`: the request left (answered, withdrawn, or a call took the composer's
- * place). The surface folds over the panel on `panelOpen`'s exit (under Reduce Motion it lingers
- * while the panel fades on the reduced role); once the fold lands, [requestPanelFolded] lets the
- * room go.
+ * The request left (answered, withdrawn, or a call took the composer's place). The surface folds
+ * over the panel on exit (under Reduce Motion it lingers while the panel fades on the reduced
+ * role); once the fold lands, [requestPanelFolded] lets the room go.
  */
 private fun SessionComposerEnv.requestPanelLeft() {
     view.requestPanelLeaveJob?.cancel()
@@ -1650,9 +1646,8 @@ private fun SessionComposerEnv.requestPanelLeft() {
 }
 
 /**
- * iOS `requestPanelFolded(fold:)`: the leaving request's fold has landed. Unless another request
- * docked (iOS `!docksRequest`, read now) or the screen changed meanwhile, its height is
- * forgotten, so the next request grows from nothing.
+ * The leaving request's fold has landed. Unless another request docked or the screen changed
+ * meanwhile, its height is forgotten, so the next request grows from nothing.
  */
 private suspend fun SessionComposerEnv.requestPanelFolded(leaving: SessionFeature.State.TaskIdentity?) {
     if (store.state.isAnsweringRequest || view.requestPanelIdentity != leaving) return
@@ -1663,7 +1658,7 @@ private suspend fun SessionComposerEnv.requestPanelFolded(leaving: SessionFeatur
     view.requestPanelShown.snapTo(0f)
 }
 
-/** iOS `resetRequestPanel()`: another screen in place keeps nothing of the last one's panel. */
+/** Another screen in place keeps nothing of the last one's panel. */
 private fun SessionComposerEnv.resetRequestPanel() {
     view.requestPanelGesture.reset()
     view.requestPanelBottom = Float.NaN
@@ -1683,8 +1678,8 @@ private fun SessionComposerEnv.resetRequestPanel() {
 }
 
 /**
- * The composer's surface (iOS `ComposerSurface`): a request's [panel] on the bar, autocomplete,
- * the composer and the dictation hold layer.
+ * The composer's surface: a request's [panel] on the bar, autocomplete, the composer and the
+ * dictation hold layer.
  */
 @Composable
 private fun SessionComposerEnv.ComposerSurface(
@@ -1702,7 +1697,7 @@ private fun SessionComposerEnv.ComposerSurface(
                 .fillMaxWidth()
                 // Under the Living Orb's card it hides, out of reach and out of TalkBack.
                 .hiddenUnderFloatingCall(host.floatingCallCovers)
-                // iOS `.onDrop(of: TranscriptComposerDrop.acceptedTypes, isTargeted:)`: anywhere on the composer.
+                // Anything dropped anywhere on the composer.
                 .dragAndDropTarget(shouldStartDragAndDrop = { true }, target = dropTarget)
                 .onGloballyPositioned {
                     view.surfaceBounds = it.boundsInRoot()
@@ -1719,7 +1714,7 @@ private fun SessionComposerEnv.ComposerSurface(
         ) {
             Box(Modifier.fillMaxWidth()) { Composer() }
         }
-        // The drop highlight: decoration, taking no touches (iOS accent stroke, 2 pt, on swap).
+        // The drop highlight: decoration, taking no touches (accent stroke, 2 dp, on swap).
         val dropAlpha by animateFloatAsState(
             if (view.isImageDropTargeted) 1f else 0f,
             Motion.swap.animation(if (view.isImageDropTargeted) MotionPhase.Enter else MotionPhase.Exit, reducedMotion),
@@ -1756,7 +1751,7 @@ private fun SessionComposerEnv.ComposerSurface(
 /**
  * The composer's drop target: what's dropped outside the field (whose own receiver takes drops on
  * it first) goes through [SessionAttachmentImporter.handleComposerDrop]; while a drag is over the
- * composer it shows the drop highlight (iOS `isImageDropTargeted`).
+ * composer it shows the drop highlight.
  */
 @Composable
 private fun SessionComposerEnv.rememberComposerDropTarget(): DragAndDropTarget {
@@ -1792,7 +1787,7 @@ private fun SessionComposerEnv.rememberComposerDropTarget(): DragAndDropTarget {
 }
 
 /**
- * iOS `requestPanel(isShown:)`: the docked request's [RequestDockView], capped so the composer
+ * The docked request's [RequestDockView], capped so the composer
  * stays under the header ([RequestPanelFit]), set on the bar by the surface, which reveals it from
  * the bar up and folds back over it while a leaving request fades in place. Arriving, and as pages
  * and choices change, the surface follows its height (eased); a change the keyboard or the cap
@@ -1878,7 +1873,7 @@ private fun SessionComposerEnv.RequestPanelContent(isShown: Boolean, cap: Float?
 }
 
 /**
- * The composer's swipes (iOS's two `simultaneousGesture(DragGesture)`s): a downward drag that began
+ * The composer's swipes: a downward drag that began
  * focused dismisses the keyboard; an upward one over the field's band while unfocused raises it.
  * Read in the final pass, so controls that consumed the touch (a held mic, +) keep it.
  */
@@ -1901,7 +1896,7 @@ private fun Modifier.composerSwipes(envNow: () -> SessionComposerEnv, density: F
                 val translation = (change.position - down.position) / density
                 if (!acted && abs(translation.x) + abs(translation.y) >= 10f) {
                     val velocity = tracker.calculateVelocity()
-                    // UIKit's projection at the normal deceleration rate (≈ v × 0.5 s).
+                    // The platform's normal deceleration rate (≈ v × 0.5 s).
                     val predicted = translation + Offset(velocity.x, velocity.y) / density * 0.5f
                     val focused = env.messageFieldFocused
                     val beganFocused = ownership.beganFocused(start, focused)
@@ -1944,11 +1939,12 @@ private fun Modifier.composerSwipes(envNow: () -> SessionComposerEnv, density: F
 
 // region Composer
 
-/** iOS `composer`: the fold layout of attachments, the field and its controls, and status lines. */
+// The composer: the fold layout of attachments, the field and its controls, and status lines.
+
 /**
- * iOS `composerTapped(recording:)`: a tap on the composer around its text focuses the text.
- * Folded while dictating, the field is out of sight, so the keyboard stays down; a tap that's a
- * double tap's second half on the text does nothing else.
+ * A tap on the composer around its text focuses the text. Folded while dictating, the field is
+ * out of sight, so the keyboard stays down; a tap that's a double tap's second half on the text
+ * does nothing else.
  */
 private fun SessionComposerEnv.composerTapped(recording: Boolean) {
     if (recording) return
@@ -2010,8 +2006,7 @@ private fun SessionComposerEnv.Composer() {
             .clip(RoundedCornerShape(ComposerTunables.cornerRadius.dp))
             .pointerInput(recording) {
                 // Also the gap between the text and the row: Compose hits one point and the
-                // pickers' targets end at the glass's bottom edge, so the gap is this tap's (iOS
-                // `composerTextReach`).
+                // pickers' targets end at the glass's bottom edge, so the gap is this tap's.
                 detectTapGestures {
                     current.composerTapped(recording)
                 }
@@ -2027,8 +2022,7 @@ private fun SessionComposerEnv.Composer() {
                 animatesInput = sendReset.isResetting,
                 scope = cardScope,
             )
-            // iOS `ComposerKeyboardSpacing(top: true, recording:)`: the top inset is taken back as
-            // the row opens, unless folded for dictation.
+            // The top inset is taken back as the row opens, unless folded for dictation.
             .composerKeyboardSpacing(
                 morph,
                 top = true,
@@ -2099,7 +2093,7 @@ private fun SessionComposerEnv.Composer() {
             // the bottom edge where the bar's controls sit.
             Box(contentAlignment = Alignment.BottomStart) {
                 ComposerLayout(
-                    // iOS `KeyboardDrivenComposerLayout`: the row's expansion frame by frame.
+                    // The row's expansion frame by frame.
                     progress = { morph.layoutProgress(inline = bar != null) },
                     inline = bar?.let { ComposerLayoutInline(hasLeading = it is RequestBar.Answer, lineHeight = bodyLine) },
                     inputLineHeight = fieldLine,
@@ -2368,11 +2362,11 @@ private fun Modifier.composerCardHeight(
 @Composable
 private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boolean, bar: RequestBar?) {
     val placeholder = bar?.placeholder ?: stringResource(R.string.session_message_placeholder)
-    // iOS `ComposerFieldScope`: the text is read here alone, so a keystroke recomposes
-    // the field and not the composer around it.
+    // The text is read here alone, so a keystroke recomposes the field and not the composer
+    // around it.
     val draft by store.observe { it.draft }
-    // iOS `KeyboardDrivenTextInset`: the keyboard morph scrubs the expanded top inset (none
-    // inline); without a mounted morph the field follows [expanded].
+    // The keyboard morph scrubs the expanded top inset (none inline); without a mounted morph the
+    // field follows [expanded].
     val topInsetFraction = LocalComposerKeyboardMorph.current?.layoutProgress(inline = bar != null)
     Box(Modifier.onGloballyPositioned { coordinates ->
         val surface = view.surfaceBounds
@@ -2438,8 +2432,8 @@ private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boole
 }
 
 /**
- * iOS `$store.draft` and its `onChange`: vertical fields swallow the send key as a newline; a single
- * appended "\n" is the return key (pastes never match this shape).
+ * A draft edit: vertical fields swallow the send key as a newline; a single appended "\n" is the
+ * return key (pastes never match this shape).
  */
 private fun SessionComposerEnv.onDraftEdited(
     new: String,
@@ -2461,5 +2455,3 @@ private fun SessionComposerEnv.onDraftEdited(
 }
 
 // endregion
-
-/** iOS `.snappy(duration: 0.35)`, without its overshoot: a bounce here bounced the transcript. */

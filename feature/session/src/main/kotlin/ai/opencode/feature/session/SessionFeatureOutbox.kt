@@ -10,6 +10,7 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.composer.ComposerFileAttachment
 import ai.opencode.feature.composer.ComposerQuote
+import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeImageAttachment
@@ -276,7 +277,13 @@ internal fun SessionFeature.retry(failed: FailedSend, state: State): Reduced<Sta
  * The message stays where the reader saw it go, now as a failed bubble: a pending row (steering or
  * queued) becomes one at the end. It stays optimistic, so refreshes carry it until Retry, Edit, or Delete.
  */
-internal fun markFailed(pending: PendingPrompt, reason: String, state: State): State {
+internal fun markFailed(
+    pending: PendingPrompt,
+    reason: String,
+    state: State,
+    folderGone: Boolean = false,
+    moveFailed: Boolean = false,
+): State {
     val id = pending.messageID
     val images = state.queuedInputImages[id]
     var next = state.copy(
@@ -293,7 +300,7 @@ internal fun markFailed(pending: PendingPrompt, reason: String, state: State): S
             ),
         ).retainRenderedWindowStart(previousFirstID).pinBrowsingWindowIfNeeded()
     }
-    val failed = FailedSend(pending, reason)
+    val failed = FailedSend(pending, reason, folderGone = folderGone, moveFailed = moveFailed)
     val index = next.failedSends.indexOfFirst { it.id == id }
     val failedSends = if (index >= 0) next.failedSends.toMutableList().also { it[index] = failed } else next.failedSends + failed
     return next.copy(optimisticPromptIDs = next.optimisticPromptIDs + id, failedSends = failedSends)
@@ -341,7 +348,11 @@ internal fun SessionFeature.restoreFailedSends(state: State): State {
             undeliveredPrompts.resolve(setOf(id))
             promptOutbox.settle(setOf(id))
         } else {
-            next = markFailed(entry.pending, entry.reason, next)
+            // Entries kept by a previous process carry only the reason text, so recover the typed
+            // flags from the stable copy the session saved there.
+            val moveFailed = entry.reason == FailedSend.moveFailedReason
+            val folderGone = moveFailed || entry.reason == OpenCodeClientError.FOLDER_GONE_MESSAGE
+            next = markFailed(entry.pending, entry.reason, next, folderGone = folderGone, moveFailed = moveFailed)
         }
     }
     return next

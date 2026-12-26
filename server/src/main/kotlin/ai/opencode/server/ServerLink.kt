@@ -174,7 +174,7 @@ data class ServerLinkClient(
 class ServerLinkStore(
     private val health: suspend (OpenCodeServer) -> Unit,
     private val resetPools: () -> Unit = {},
-    private val now: () -> Duration = { Clock.liveValue.now() },
+    private val now: () -> Duration = { dependency(Clock).now() },
 ) {
     /** A race: who it authenticated as, and the winning address it settles on. */
     private class Race(val id: UUID, val credentials: Credentials, val result: Deferred<Result<String>>)
@@ -467,10 +467,11 @@ class ServerLinkStore(
          * server wins and the rest are cancelled, so no slower attempt keeps a socket open. With no
          * winner, a refused sign-in (401) beats an unreachable address, since retrying can't fix it.
          */
-        suspend fun race(server: OpenCodeServer, health: suspend (OpenCodeServer) -> Unit): RaceOutcome {
+        suspend fun race(server: OpenCodeServer, health: suspend (OpenCodeServer) -> Unit, clock: Clock? = null): RaceOutcome {
             val candidates = server.candidateURLs
             val first = server.firstAttemptURLs
-            val started = Clock.liveValue.now()
+            val raceClock = NetworkRetry.resolvedClock(clock)
+            val started = raceClock.now()
             val result: Result<OpenCodeServer> = withTimeoutOrNull(raceTimeout) {
                 coroutineScope {
                     val outcomes = Channel<Result<OpenCodeServer>>(Channel.UNLIMITED)
@@ -509,11 +510,11 @@ class ServerLinkStore(
                     for (failure in failures) details += failure.connectionFailures
                     val failure = failures.firstOrNull { it.statusCode == 401 }
                         ?: failures.lastOrNull()
-                        ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+                        ?: OpenCodeClientError.unreachable()
                     Result.failure(failure.copy(connectionFailures = details))
                 }
             } ?: Result.failure(OpenCodeClientError.unreachable(TransportFailure.TimedOut))
-            val milliseconds = (Clock.liveValue.now() - started).inWholeMicroseconds.toDouble() / 1000.0
+            val milliseconds = (raceClock.now() - started).inWholeMicroseconds.toDouble() / 1000.0
             val winner = result.getOrNull()
             val route = if (winner != null) ConnectionRoute.of(winner.url).rawValue else null
             val summary = ServerLinkRace(route, milliseconds.roundToInt(), candidates.size)

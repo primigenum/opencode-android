@@ -190,7 +190,7 @@ class NewSessionDraftTests {
         store.exhaustive = false
         store.send(HomeFeature.Action.WhatsNew(WhatsNewFeature.Action.ButtonTapped))
         store.exhaustive = true
-        val tryIt = SettingsFeature.Action.Delegate(SettingsDelegate.TryWhatsNew(WhatsNewEntry.Destination.Prompt("Try this"), "math-and-diagrams"))
+        val tryIt = SettingsFeature.Action.Delegate(SettingsDelegate.TryWhatsNew(WhatsNewEntry.Destination.Prompt("Try this")))
         store.send(HomeFeature.Action.SettingsScreen(PresentationAction.Presented(tryIt))) {
             it.copy(
                 settings = null,

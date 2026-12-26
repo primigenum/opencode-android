@@ -401,7 +401,7 @@ private fun WhatsNewTryBar(store: SettingsStore, entry: WhatsNewEntry) {
     Surface(color = OpenCodeTheme.colors.groupedCanvas) {
         Box(Modifier.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 8.dp)) {
             val tryIt = {
-                store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(destination, entry.id)))
+                store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(destination)))
             }
             OpenCodePrimaryButton(
                 text = destination.title(voiceAvailable),

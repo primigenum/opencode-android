@@ -84,8 +84,8 @@ class MarkdownStreamStore(
 
     fun clear() = synchronized(lock) { parts.clear() }
 
-    /** The parse cost of the stream that last projected [partID], for guard checks. */
-    fun cost(partID: String): MarkdownStream.Cost? =
+    /** Internal seam: the parse cost of the stream that last projected [partID], for guard checks. */
+    internal fun cost(partID: String): MarkdownStream.Cost? =
         synchronized(lock) { parts[partID]?.slots?.maxByOrNull { it.lastUse }?.stream?.cost }
 
     fun blocks(partID: String, text: String, streaming: Boolean): List<OpenCodeMarkdownBlock> {

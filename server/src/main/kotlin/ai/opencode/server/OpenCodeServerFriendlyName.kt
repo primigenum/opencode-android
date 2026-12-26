@@ -29,13 +29,15 @@ fun OpenCodeServer.friendlyName(among: List<OpenCodeServer>): String {
     return if (collides) "$base · $port" else base
 }
 
+/** The server's reported machine hostname, or null when it didn't give one. */
+internal val OpenCodeServer.reportedHostnameCandidate: String?
+    get() = reportedHostname?.trim()?.takeIf { it.isNotEmpty() }
+
 private val OpenCodeServer.baseFriendlyName: String
     get() {
         val chosen = name?.trim().orEmpty()
         if (chosen.isNotEmpty()) return chosen
-        val reported = reportedHostname?.trim().orEmpty()
-        if (reported.isNotEmpty()) return reported
-        return friendlyServerName(preferredHostname ?: url)
+        return reportedHostnameCandidate ?: friendlyServerName(preferredHostname ?: url)
     }
 
 /** The port of the address in use, or its scheme's. */
@@ -49,21 +51,32 @@ private val OpenCodeServer.port: Int?
         }
     }
 
-/** A friendly name for an address: a URL, `host`, `host:port`, `[v6]:port` or a bare IPv6 address. */
-fun friendlyServerName(address: String): String {
+/**
+ * The host of a URL, `host`, `host:port` or bare IPv6 address, without scheme, brackets or zone.
+ * `UrlParts` reads the host as URLComponents does: `java.net.URI.host` is null for names like
+ * `my_mac`, which would leave the whole address to name the server. An unbracketed IPv6 address
+ * isn't an authority to URLComponents either (no host), so it falls through.
+ */
+internal fun addressHost(address: String): String? {
     val trimmed = address.trim()
-    // `UrlParts` reads the host as URLComponents does: `java.net.URI.host` is null for names
-    // like `my_mac`, which would leave the whole address to name the server. An unbracketed
-    // IPv6 address isn't an authority to URLComponents either (no host), so it falls through.
     val parsed = UrlParts.parse(if (trimmed.contains("://")) trimmed else "http://$trimmed")
         ?.takeUnless { parts ->
             val hostPort = parts.rawAuthority?.substringAfterLast('@') ?: return@takeUnless false
             !hostPort.startsWith('[') && hostPort.count { it == ':' } > 1
         }
         ?.host
-    // A bare IPv6 address doesn't parse as an authority; its colons say what it is.
     var host = (parsed ?: trimmed).trim('[', ']')
     host.indexOf('%').takeIf { it >= 0 }?.let { host = host.substring(0, it) }
+    return host.ifEmpty { null }
+}
+
+/** "my-mac" → "My Mac": words split on `-`/`_`, each capitalized. */
+internal fun titleCaseLabel(label: String): String = label.split('-', '_').filter { it.isNotEmpty() }
+    .joinToString(" ") { it.substring(0, 1).uppercase() + it.substring(1) }
+
+/** A friendly name for an address: a URL, `host`, `host:port`, `[v6]:port` or a bare IPv6 address. */
+fun friendlyServerName(address: String): String {
+    val host = addressHost(address) ?: return localized(R.string.server_friendly_name_fallback)
     if (host.contains(":")) {
         // `fe80::` ends in "fe80".
         val last = host.split(":").lastOrNull { it.isNotEmpty() }.orEmpty()
@@ -73,6 +86,5 @@ fun friendlyServerName(address: String): String {
     val labels = host.split(".").filter { it.isNotEmpty() }
     if (labels.size == 4 && labels.all { label -> label.all(Char::isDigit) }) return localized(R.string.server_friendly_name_numbered, labels[3])
     val first = labels.firstOrNull()?.takeIf { it.isNotEmpty() } ?: return localized(R.string.server_friendly_name_fallback)
-    return first.split('-', '_').filter { it.isNotEmpty() }
-        .joinToString(" ") { it.substring(0, 1).uppercase() + it.substring(1) }
+    return titleCaseLabel(first)
 }

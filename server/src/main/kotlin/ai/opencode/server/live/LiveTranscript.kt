@@ -30,8 +30,11 @@ import ai.opencode.server.model.OpenCodeTranscriptFile
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
 import ai.opencode.server.model.TranscriptNoticeKind
+import ai.opencode.server.model.TranscriptPartID
 import ai.opencode.server.model.bounded
+import ai.opencode.server.model.cleanFileName
 import ai.opencode.server.model.instantFromMillis
+import ai.opencode.server.model.isImageMime
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.model.trimmedWhitespace
 import kotlinx.coroutines.Dispatchers
@@ -199,13 +202,13 @@ internal class ParsedMessageCache {
     }
 }
 
-private fun runErrorText(error: ErrorPayload): String {
+private fun runErrorMessage(error: ErrorPayload): String {
     // Provider errors embed raw JSON; keep only the human-readable prefix.
     val raw = error.message ?: ""
     // The first non-empty one.
     val human = raw.split("{").firstOrNull { it.isNotEmpty() }?.trim(' ', ':') ?: raw
     val kind = error.type ?: "error"
-    return if (human.isEmpty()) "Run failed: $kind" else "Run failed: $kind — $human"
+    return if (human.isEmpty()) kind else "$kind — $human"
 }
 
 private fun runError(error: ErrorPayload, time: MessageTimePayload?, beforeReply: Boolean = false) =
@@ -272,19 +275,19 @@ private fun transcriptItems(message: MessagePayload, createdAt: Instant?): List<
         val parts = (message.content ?: emptyList()).mapNotNull<ContentPartPayload, OpenCodeTranscriptItem> { part ->
             when (part.type) {
                 "text" -> {
-                    val partID = "${message.id}-text-$textOrdinal"
+                    val partID = TranscriptPartID.text(message.id, textOrdinal)
                     textOrdinal += 1
                     val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
                     OpenCodeTranscriptItem.AssistantMarkdown(partID, text, messageID = message.id, createdAt = createdAt)
                 }
                 "reasoning" -> {
-                    val partID = "${message.id}-reasoning-$reasoningOrdinal"
+                    val partID = TranscriptPartID.reasoning(message.id, reasoningOrdinal)
                     reasoningOrdinal += 1
                     val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
                     OpenCodeTranscriptItem.Reasoning(partID, text, messageID = message.id, createdAt = createdAt)
                 }
                 "tool" -> {
-                    val partID = "${message.id}-tool-${part.id ?: "unknown"}"
+                    val partID = TranscriptPartID.tool(message.id, part.id ?: "unknown")
                     val state = part.state
                     OpenCodeTranscriptItem.Tool(
                         partID,
@@ -400,7 +403,7 @@ private fun toolImages(content: List<ToolContentPayload>?, idPrefix: String): Li
         if (images.size >= maxImages) continue
         if (part.type == "text") {
             val placeholder = part.text?.let { OpenCodeMediaReference.unavailablePlaceholder(it) }
-            if (placeholder != null && placeholder.mime.lowercase().startsWith("image/")) {
+            if (placeholder != null && isImageMime(placeholder.mime)) {
                 images += OpenCodeImageAttachment(
                     id = "$idPrefix-image-$index",
                     name = placeholder.name,
@@ -412,14 +415,14 @@ private fun toolImages(content: List<ToolContentPayload>?, idPrefix: String): Li
         }
         if (part.type != "file") continue
         val mime = part.mime ?: continue
-        if (!mime.lowercase().startsWith("image/")) continue
+        if (!isImageMime(mime)) continue
         val uri = part.uri ?: continue
         val hash = OpenCodeMediaReference.hash(uri)
         if (hash != null) {
             images += OpenCodeImageAttachment(
                 id = "$idPrefix-image-$index",
                 mediaHash = hash,
-                name = (part.name ?: "").split("/").lastOrNull { it.isNotEmpty() },
+                name = cleanFileName(part.name),
                 mime = mime,
                 byteCount = part.bytes,
                 pixelWidth = part.width,
@@ -476,7 +479,7 @@ private fun decodeReplyMessage(element: JsonElement): ReplyMessage {
 fun assistantReply(data: ByteArray, afterMessageID: String, acrossSteers: Boolean = false): String? {
     val messages = decoded(data, "transcript") { it.obj().req("data") { d -> d.list(::decodeReplyMessage) } }.asReversed()
     val anchor = messages.indexOfFirst { it.id == afterMessageID }
-    if (anchor < 0) throw OpenCodeClientError("The voice request is no longer in the recent transcript.")
+    if (anchor < 0) throw OpenCodeClientError.transcriptMissing()
     var reply: String? = null
     for (message in messages.drop(anchor + 1)) {
         val parts = (message.parts ?: emptyList()).filter { it.first == "text" }.mapNotNull { it.second }.joinToString("\n")
@@ -489,7 +492,7 @@ fun assistantReply(data: ByteArray, afterMessageID: String, acrossSteers: Boolea
             continue
         }
         if (message.type != "assistant") continue
-        message.error?.let { throw OpenCodeClientError(runErrorText(it)) }
+        message.error?.let { throw OpenCodeClientError.runFailed(runErrorMessage(it)) }
         if (text.isNotEmpty()) reply = text
     }
     return reply

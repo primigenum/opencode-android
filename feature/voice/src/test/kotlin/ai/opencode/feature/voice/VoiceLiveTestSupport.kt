@@ -13,6 +13,7 @@ import ai.opencode.server.OpenCodeServer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
@@ -25,11 +26,14 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.time.Instant
 import kotlin.time.Duration
+import kotlin.time.TimeSource
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
@@ -81,7 +85,7 @@ class EventIterator(flow: Flow<VoiceCallEvent>, scope: CoroutineScope) {
     }
 
     suspend fun next(): VoiceCallEvent? {
-        val result = channel.receiveCatching()
+        val result = withTimeout(10.seconds) { channel.receiveCatching() }
         result.getOrNull()?.let { return it }
         result.exceptionOrNull()?.let { throw it }
         return null
@@ -313,8 +317,6 @@ fun FakeLiveSocket.appends(): List<Pair<String, String>> = commands.mapNotNull {
 /** Spoken commentary only. */
 fun FakeLiveSocket.spoken(): List<String> = commands.mapNotNull { (it as? LiveCommand.AppendCommentary)?.content }
 
-// MARK: VoiceFeature stores
-
 /**
  * One in-memory `@Shared` store for a test: the state's initializer and the store read the
  * same values (each test container would otherwise get its own).
@@ -421,24 +423,24 @@ suspend fun <S, A> TestStore<S, A>.receiveAfterActorWork(
     matches: (A) -> Boolean,
     timeout: Duration = 5.seconds,
 ) {
-    val deadline = System.nanoTime() + timeout.inWholeNanoseconds
+    val deadline = TimeSource.Monotonic.markNow() + timeout
     while (true) {
         try {
             receive(matches, timeout = 1.milliseconds)
             return
         } catch (error: kotlinx.coroutines.TimeoutCancellationException) {
-            if (System.nanoTime() > deadline) throw AssertionError("Timed out waiting for the action", error)
-            Thread.sleep(1)
+            if (deadline.hasPassedNow()) throw AssertionError("Timed out waiting for the action", error)
+            withContext(Dispatchers.Default) { yield() }
         }
     }
 }
 
 /** Real-time polling for an actor's side effect (see [receiveAfterActorWork]). */
 suspend fun untilAfterActorWork(timeout: Duration = 5.seconds, condition: () -> Boolean): Boolean {
-    val deadline = System.nanoTime() + timeout.inWholeNanoseconds
-    while (!condition() && System.nanoTime() < deadline) {
-        Thread.sleep(1)
-        yield()
+    val deadline = TimeSource.Monotonic.markNow() + timeout
+    while (!condition()) {
+        if (deadline.hasPassedNow()) return false
+        withContext(Dispatchers.Default) { yield() }
     }
-    return condition()
+    return true
 }

@@ -33,7 +33,7 @@ fun State.hidingUndone(items: List<OpenCodeTranscriptItem>): List<OpenCodeTransc
 val State.actionableRunErrorID: String?
     get() {
         if (session == null || isRunning || failedSends.isNotEmpty() || queuedInputs.isNotEmpty() || session?.revertMessageID != null) return null
-        val start = items.indexOfLast(::isUserItem).let { if (it >= 0) it + 1 else 0 }
+        val start = items.indexOfLast { TranscriptRunErrorState.isUserItem(it) }.let { if (it >= 0) it + 1 else 0 }
         var found: String? = null
         for (item in items.subList(start, items.size)) {
             when (item) {
@@ -69,7 +69,7 @@ data class EditableMessage(val id: String, val text: String)
  */
 val State.editableLastMessage: EditableMessage?
     get() {
-        val index = items.indexOfLast(::isUserItem)
+        val index = items.indexOfLast { TranscriptRunErrorState.isUserItem(it) }
         if (index < 0) return null
         // An agent's message (a call's delegation, another session's) isn't the reader's to edit.
         val item = items[index] as? OpenCodeTranscriptItem.UserText ?: return null
@@ -89,7 +89,7 @@ val State.editableLastMessage: EditableMessage?
 fun State.restoredPrompt(messageID: String, uuid: UuidClient = dependency(UuidClient)): PendingPrompt? {
     if (messageID in optimisticPromptIDs) return null
     val boundary = session?.revertMessageID
-    val boundaryIndex = boundary?.let { id -> items.indexOfFirst { startsMessage(it, id) } } ?: -1
+    val boundaryIndex = boundary?.let { id -> items.indexOfFirst { TranscriptRunErrorState.startsMessage(it, id) } } ?: -1
     val visible = if (boundaryIndex >= 0) items.subList(0, boundaryIndex) else items
     var matched = false
     var text = ""
@@ -119,7 +119,7 @@ fun State.restoredPrompt(messageID: String, uuid: UuidClient = dependency(UuidCl
         val data = if (image.data.isEmpty()) image.mediaHash?.let(mediaReferences.cachedData) ?: ByteArray(0) else image.data
         if (data.isEmpty() && image.mediaHash == null) return null
         attachments += OpenCodeOutgoingAttachment(
-            id = uuid.next().toString(), data = data, mime = image.mime ?: imageMIME(data),
+            id = uuid.next().toString(), data = data, mime = image.mime ?: TranscriptRunErrorState.imageMIME(data),
             name = image.name, mediaHash = image.mediaHash, byteCount = image.byteCount,
         )
     }
@@ -132,7 +132,7 @@ fun State.restoredPrompt(messageID: String, uuid: UuidClient = dependency(UuidCl
         when {
             pasted != null -> attachments += PastedText.attachment(pasted, id = uuid.next().toString()).withMediaHash(mediaHash)
             path != null -> composerFiles += ComposerFileAttachment(
-                id = uuid.next(), name = file.name, mime = file.mime, size = 0, localPath = path,
+                id = uuid.next(), name = file.name, mime = file.mime, size = 0, localPath = null,
                 status = ComposerFileAttachment.Status.Uploaded(path),
             )
             mediaHash != null -> {
@@ -167,7 +167,7 @@ fun State.settleRevertForNewPrompt(): Pair<State, Effect<SessionFeature.Action>>
 fun State.dropUndone(): State {
     var next = withUndoSnapshot(null)
     val boundary = next.session?.revertMessageID ?: return next
-    val index = next.items.indexOfFirst { startsMessage(it, boundary) }
+    val index = next.items.indexOfFirst { TranscriptRunErrorState.startsMessage(it, boundary) }
     if (index >= 0) {
         val outbox = dependency(PromptOutbox)
         for (id in SessionFeature.promptIDs(next.items.subList(index, next.items.size))) outbox.forgetAdmitted(id)
@@ -189,26 +189,3 @@ fun State.noteOwnSend(): State = copy(
     newMessagesEarlierBaseline = null,
     newMessagesWatched = emptySet(),
 )
-
-private fun startsMessage(item: OpenCodeTranscriptItem, messageID: String): Boolean = when (item) {
-    is OpenCodeTranscriptItem.UserText -> item.id == messageID
-    is OpenCodeTranscriptItem.UserImages -> item.id == "$messageID-images"
-    is OpenCodeTranscriptItem.UserFiles -> item.id == "$messageID-files"
-    else -> false
-}
-
-private fun isUserItem(item: OpenCodeTranscriptItem): Boolean =
-    item is OpenCodeTranscriptItem.UserText || item is OpenCodeTranscriptItem.UserImages || item is OpenCodeTranscriptItem.UserFiles
-
-private fun imageMIME(data: ByteArray): String {
-    fun startsWith(vararg bytes: Int) = data.size >= bytes.size && bytes.indices.all { (data[it].toInt() and 0xff) == bytes[it] }
-    if (startsWith(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)) return "image/png"
-    if (startsWith(0xFF, 0xD8, 0xFF)) return "image/jpeg"
-    if (startsWith(0x47, 0x49, 0x46, 0x38)) return "image/gif"
-    if (data.size >= 12 && startsWith(0x52, 0x49, 0x46, 0x46) &&
-        (data[8].toInt() == 0x57 && data[9].toInt() == 0x45 && data[10].toInt() == 0x42 && data[11].toInt() == 0x50)
-    ) {
-        return "image/webp"
-    }
-    return "image/jpeg"
-}

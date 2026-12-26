@@ -78,7 +78,7 @@ data class PermissionSummary(val text: String, val isCode: Boolean) {
     }
 }
 
-/** `NSString.lastPathComponent`. */
+/** The path's last component; a root with a trailing slash reads `/`. */
 internal fun lastPathComponent(path: String): String {
     val trimmed = path.trimEnd('/')
     if (trimmed.isEmpty()) return if (path.isEmpty()) "" else "/"
@@ -95,18 +95,15 @@ object RequestTunables {
     val buttonRadius = 8.dp
 }
 
-/**
- * Transcript fonts and corner the request panel borrows (the transcript module sits beside this
- * one).
- */
+/** Transcript fonts and corner the request panel borrows from the app's transcript styles. */
 internal object RequestTranscriptMetrics {
-    /** `TranscriptMetrics.toolFont`: footnote, monospaced. */
+    /** Matches `TranscriptFonts.toolFont`: footnote, monospaced. */
     val toolFont: TextStyle get() = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
-    /** `TranscriptMetrics.codeFont`: subheadline, monospaced. */
+    /** Matches `TranscriptFonts.codeFont`: subheadline, monospaced. */
     val codeFont: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
-    /** `TranscriptMetrics.controlCornerRadius`. */
+    /** Matches `TranscriptMetrics.controlCornerRadius`. */
     val controlCornerRadius = 6.dp
-    /** `TranscriptBandStyle.verticalPadding`: from a hairline to the content's first line box. */
+    /** Matches `TranscriptBandStyle.verticalPadding`: from a hairline to the content's first line box. */
     val bandVerticalPadding = 12.dp
 }
 

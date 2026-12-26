@@ -11,7 +11,7 @@ import java.security.MessageDigest
  * the server's persistence ID, so no address ever reaches the system.
  */
 object ShareConversation {
-    /** `SessionDirectory.serverKey(for:)`: the first 6 bytes of SHA-256, as 12 lowercase hex digits. */
+    /** The first 6 bytes of SHA-256, as 12 lowercase hex digits (as `SessionDirectory.serverKey`). */
     fun serverKey(persistenceID: String): String =
         MessageDigest.getInstance("SHA-256").digest(persistenceID.toByteArray(Charsets.UTF_8))
             .take(6).joinToString("") { "%02x".format(it.toInt() and 0xff) }
@@ -37,16 +37,12 @@ object ShareConversation {
      */
     const val CONTINUE_URL = "opencode://share"
 
+    private val continueURI = java.net.URI(CONTINUE_URL)
+
     fun isContinueURL(url: String): Boolean {
         val uri = runCatching { java.net.URI(url) }.getOrNull() ?: return false
-        return uri.scheme?.lowercase() == "opencode" && uri.host?.lowercase() == "share"
+        return uri.scheme?.lowercase() == continueURI.scheme && uri.host?.lowercase() == continueURI.host
     }
-
-    /** The extras key of a share sheet's notification: tapping it opens the session it sent to. */
-    const val NOTIFICATION_KEY = "opencode-share"
-
-    fun notificationPayload(serverKey: String, sessionID: String): Map<String, String> =
-        mapOf("server" to serverKey, "session" to sessionID)
 
     data class Destination(val serverKey: String, val sessionID: String)
 

@@ -62,6 +62,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -248,6 +249,9 @@ class SessionFeatureTestsDictation {
         /** Stops and cancels that have reached the dictation actor. */
         val ended = LockIsolated(0)
 
+        /** Model loads that completed, whether or not a recording started one. */
+        val modelsLoaded = LockIsolated(0)
+
         /** What reached the model, one value per buffer. */
         val heard = LockIsolated(listOf<Short>())
         val modelLoaded = Gate()
@@ -256,9 +260,9 @@ class SessionFeatureTestsDictation {
 
         val micIsOn: Boolean get() = captures.value > micsStopped.value
 
-        val client: DictationClient by lazy {
+        private val live: LiveDictation by lazy {
             val owner = LockIsolated(0)
-            val live = LiveDictation(
+            LiveDictation(
                 DictationEngine(
                     requestPermission = {
                         permitted.await()
@@ -277,6 +281,7 @@ class SessionFeatureTestsDictation {
                     releaseSession = { _, _ -> },
                     loadModel = {
                         modelLoaded.await()
+                        modelsLoaded.increment()
                         DictationModel(
                             start = { input, format ->
                                 modelsStarted.increment()
@@ -309,6 +314,9 @@ class SessionFeatureTestsDictation {
                     },
                 ),
             )
+        }
+
+        val client: DictationClient by lazy {
             DictationClient(
                 prepare = { live.prepare() },
                 begin = { live.begin() },
@@ -324,17 +332,17 @@ class SessionFeatureTestsDictation {
             )
         }
 
+        /** Runs a no-op through the actor, a barrier for work already queued on it. */
+        suspend fun drain() {
+            live.cancel(-1)
+        }
+
         /** The mic hears a buffer whose samples are all `value`. */
         fun hear(value: Short) {
             input.value?.append(DictationBuffer(ShortArray(160) { value }, format))
         }
 
-        suspend fun until(condition: () -> Boolean) {
-            repeat(500) {
-                if (condition()) return
-                delay(2)
-            }
-        }
+        suspend fun until(condition: () -> Boolean) = SessionTestSupport.eventuallyTrue(condition = condition)
     }
 
     /**
@@ -356,6 +364,7 @@ class SessionFeatureTestsDictation {
 
         store.send(Action.micPressCancelled)
         mic.until { mic.micsStopped.value == 1 }
+        assertEquals("The mic stopped exactly once", 1, mic.micsStopped.value)
     }
 
     /**
@@ -409,9 +418,11 @@ class SessionFeatureTestsDictation {
             it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
         }
         mic.until { mic.micsStopped.value == 1 }
+        assertEquals(1, mic.micsStopped.value)
         assertEquals(true, mic.input.value?.isDiscarded)
         mic.modelLoaded.open()
-        delay(50)
+        mic.until { mic.modelsLoaded.value == 1 }
+        mic.drain()
         assertEquals("A discarded press never feeds the model", 0, mic.modelsStarted.value)
         assertTrue(mic.heard.value.isEmpty())
         assertEquals("Check", store.state.draft)
@@ -434,7 +445,7 @@ class SessionFeatureTestsDictation {
             mic.until { mic.ended.value > 0 }
             assertEquals("$end never reached the dictation actor", 1, mic.ended.value)
             mic.permitted.open()
-            delay(80)
+            mic.drain()
             store.skipReceivedActions()
             assertEquals("$end left the session claimed", 0, mic.claims.value)
             assertEquals("$end turned the mic on afterwards", 0, mic.captures.value)
@@ -459,7 +470,8 @@ class SessionFeatureTestsDictation {
         mic.permitted.open()
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         mic.until { mic.captures.value == 1 }
-        delay(50)
+        mic.until { mic.ended.value >= 1 }
+        mic.drain()
         assertEquals("Only the second press records", 1, mic.captures.value)
         assertTrue("The first press's cancel stopped the second's mic", mic.micIsOn)
         assertTrue(store.state.isDictating)
@@ -476,14 +488,14 @@ class SessionFeatureTestsDictation {
         val call = h.state { VoiceFeature.State(state.server, state.session!!) }.withPhase(VoiceFeature.State.Phase.Live)
         state = state.copy(voice = call)
         val store = h.store(state) { this[DictationClient] = mic.client }
-        store.exhaustive = false
 
         store.send(Action.micPressBegan)
         store.send(Action.micTapped)
-        delay(50)
+        store.finish()
         assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
         assertNull(store.state.dictationHold)
         assertEquals(0, mic.claims.value)
+        assertEquals(0, mic.captures.value)
     }
 
     /**
@@ -634,7 +646,12 @@ class SessionFeatureTestsDictation {
         store.exhaustive = false
 
         store.send(Action.Task)
-        repeat(100) { if (!preparing.value) settle(1) }
+        withTimeout(5.seconds) {
+            while (!preparing.value) {
+                settle(1)
+                delay(1)
+            }
+        }
         assertTrue(preparing.value)
         store.send(Action.micPressBegan) {
             it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = ""))
@@ -820,7 +837,12 @@ class SessionFeatureTestsDictation {
         // Stands in for the previous session's refresh, still running under this identity.
         store.send(Action.FamilyRefreshRequested)
         store.send(Action.Task) { it.copy(inheritsLiveWork = false, familyRead = CoalescedRead()) }
-        repeat(100) { if (!familyCancelled.value) settle(1) }
+        withTimeout(5.seconds) {
+            while (!familyCancelled.value) {
+                settle(1)
+                delay(1)
+            }
+        }
         assertTrue(familyCancelled.value)
 
         store.send(Action.FamilyResponse(Result.success(OpenCodeSessionFamily(sessions = listOf(previous), activeSessionIDs = setOf(previous.id)))))

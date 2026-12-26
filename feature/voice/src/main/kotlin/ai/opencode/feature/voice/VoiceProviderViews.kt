@@ -69,6 +69,11 @@ object VoiceProviderTunables {
     }
 }
 
+@Composable
+private fun RegisterVoiceProviderTunables() {
+    SideEffect { VoiceProviderTunables.register() }
+}
+
 /**
  * A logo-free tile: a waveform for OpenAI, a person for your own account, code brackets for
  * OpenCode, a sparkle for Gemini, the device for a server that can't run calls.
@@ -118,7 +123,7 @@ sealed interface VoiceProviderTileKind {
 
 @Composable
 fun VoiceProviderTile(kind: VoiceProviderTileKind, modifier: Modifier = Modifier, size: Double = 36.0) {
-    SideEffect { VoiceProviderTunables.register() }
+    RegisterVoiceProviderTunables()
     val shape = RoundedCornerShape((size * VoiceProviderTunables.cornerRatio.value).dp)
     Box(
         modifier
@@ -181,7 +186,7 @@ fun VoiceProviderStatus(state: VoiceProviderState, modifier: Modifier = Modifier
  */
 @Composable
 fun VoiceConnectingCaption(place: VoiceCallPlace, text: String, modifier: Modifier = Modifier) {
-    SideEffect { VoiceProviderTunables.register() }
+    RegisterVoiceProviderTunables()
     Box(
         modifier
             .fillMaxWidth()
@@ -222,7 +227,7 @@ fun VoiceProviderFailureCard(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    SideEffect { VoiceProviderTunables.register() }
+    RegisterVoiceProviderTunables()
     val badge = VoiceProviderTunables.failureBadge.value
     val offset = VoiceProviderTunables.failureBadgeOffset.value
     val tileSize = VoiceProviderTunables.failureTile.value

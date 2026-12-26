@@ -13,7 +13,7 @@ import org.junit.Test
 class ServerSwitchingTests {
     @get:Rule val isolation = TestIsolationRule()
 
-    // MARK: Names
+    // Names
 
     @Test
     fun friendlyNamesNeverShowAnAddress() {
@@ -143,7 +143,7 @@ class ServerSwitchingTests {
         assertEquals(server.headers, moved.headers)
     }
 
-    // MARK: Headers
+    // Headers
 
     @Test
     fun headersGoOutWithEveryRequestAndThePasswordSuppliesAuthorization() {

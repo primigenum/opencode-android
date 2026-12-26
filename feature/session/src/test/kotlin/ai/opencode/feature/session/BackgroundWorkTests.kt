@@ -7,6 +7,7 @@ import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
@@ -15,6 +16,7 @@ import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
+import ai.opencode.feature.session.SessionTestSupport.settle
 import ai.opencode.feature.session.SessionTestSupport.testServer
 import ai.opencode.feature.session.agentactivity.SideQuestionMark
 import ai.opencode.server.OpenCodeClient
@@ -37,20 +39,21 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -566,8 +569,12 @@ class BackgroundWorkTests {
         assertEquals(mapOf((steer?.id ?: "") to "msg_a-tool-call_1"), store.state.autoBackgroundClaims)
         gate.close()
         // The first send's admission and the steer's move race to the store.
-        repeat(200) { if (calls.value.size < 3) delay(10) }
-        delay(50)
+        withTimeout(5.seconds) {
+            while (calls.value.size < 3) {
+                store.skipReceivedActions()
+                settle(1)
+            }
+        }
         store.skipReceivedActions()
         assertEquals(listOf("prompt:queue:First", "background:ses_bg", "prompt:steer:Second"), calls.value)
         assertTrue(store.state.autoBackgroundClaims.isEmpty())
@@ -1194,31 +1201,39 @@ class BackgroundWorkTests {
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "xxhdpi")
 class BackgroundWorkPanelViewTests {
-    /** A shell whose command's first line is very long lays out. */
+    @get:Rule val isolation = TestIsolationRule()
+
+    /** A shell whose command's first line is very long lays out within the panel's own width cap. */
     @Test fun aShellWithAVeryLongCommandLaysOut() {
         val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         val view = ComposeView(controller.get())
         controller.get().setContentView(view)
         val shell = OpenCodeShell(id = "shell", command = "echo " + "x".repeat(300_000), sessionID = "session")
         var panelWidth = -1
+        // Wider than the panel's cap, so the 360 dp limit enforced by production is what clips it.
         view.setContent {
             OpenCodeAppTheme {
-                Box {
+                Box(Modifier.requiredWidth(600.dp)) {
                     BackgroundWorkPanel(
                         agents = emptyList(),
                         shells = listOf(shell),
                         onOpenSubagent = {},
                         onOpenShell = {},
-                        modifier = Modifier.widthIn(max = 360.dp).onGloballyPositioned { panelWidth = it.size.width },
+                        modifier = Modifier.onGloballyPositioned { panelWidth = it.size.width },
                     )
                 }
             }
         }
-        shadowOf(Looper.getMainLooper()).idle()
-        assertTrue(panelWidth > 0)
-        assertTrue(panelWidth <= (360 * view.resources.displayMetrics.density).toInt())
-        view.disposeComposition()
-        controller.pause().stop().destroy()
-        shadowOf(Looper.getMainLooper()).idle()
+        try {
+            shadowOf(Looper.getMainLooper()).idle()
+            val cap = (360 * view.resources.displayMetrics.density).toInt()
+            assertTrue("panel laid out (width=$panelWidth)", panelWidth > 0)
+            assertTrue("panel width $panelWidth respects the 360 dp cap $cap", panelWidth <= cap)
+            assertTrue("the long command fills the cap (width=$panelWidth, cap=$cap)", panelWidth >= cap - view.resources.displayMetrics.density.toInt())
+        } finally {
+            view.disposeComposition()
+            controller.pause().stop().destroy()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
     }
 }

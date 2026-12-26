@@ -2,7 +2,6 @@ package ai.opencode.feature.session.agentactivity
 
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.sin
 
@@ -67,18 +66,18 @@ class SideQuestionMark(look: Look, val reduceMotion: Boolean = false) {
         val shown = HashMap<ActivityAccent, Double>(weights.size)
         for (a in ActivityAccent.entries) {
             val target = if (a == accent) 1.0 else 0.0
-            weights[a.ordinal] = follow(weights[a.ordinal], target, dt, snap)
+            weights[a.ordinal] = phosphorFollow(weights[a.ordinal], target, dt, snap)
             unsettled = max(unsettled, abs(target - weights[a.ordinal]))
             if (weights[a.ordinal] > 1e-3) shown[a] = weights[a.ordinal]
         }
         val glowTarget = (if (accent == null) 0.12 else 0.3) + 0.4 * flash
-        glow = follow(glow, glowTarget, dt, snap)
+        glow = phosphorFollow(glow, glowTarget, dt, snap)
         unsettled = max(unsettled, abs(glowTarget - glow))
 
         val dots = ArrayList<GyroField.Dot>(cells.size)
         cells.forEachIndexed { i, cell ->
             val target = max(lit(cell.column, cell.row, t), 0.55 * flash)
-            light[i] = follow(light[i], target, dt, snap)
+            light[i] = phosphorFollow(light[i], target, dt, snap)
             unsettled = max(unsettled, abs(target - light[i]))
             dots.add(GyroField.Dot(light = light[i], fresh = 1.0, accent = 1 - flash, size = cell.size))
         }
@@ -102,17 +101,8 @@ class SideQuestionMark(look: Look, val reduceMotion: Boolean = false) {
         Shape.failed -> if (column == 3 && (row in 1..3 || row == 5)) 1.0 else 0.0
     }
 
-    /** A phosphor: quick to light, slower to fade. */
-    private fun follow(value: Double, target: Double, dt: Double, snap: Boolean): Double {
-        if (snap) return target
-        return value + (target - value) * (1 - exp(-dt / (if (target > value) ATTACK else DECAY)))
-    }
-
     companion object {
         /** An answer or a failure has arrived by now. */
         const val ARRIVED = 1.0
-
-        private const val ATTACK = 0.03
-        private const val DECAY = 0.12
     }
 }

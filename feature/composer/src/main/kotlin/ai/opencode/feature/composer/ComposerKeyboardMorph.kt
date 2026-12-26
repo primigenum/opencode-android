@@ -49,18 +49,18 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** iOS `ComposerTunables.keyboard*` (Composer › Keyboard), declared beside the morph as on iOS. */
+/** The keyboard morph's tunables, declared beside the morph. */
 object ComposerKeyboardTunables {
-    /** iOS `ComposerTunables.keyboardChipTravel`: how far (dp) the row's controls rise as they reveal. */
+    /** How far (dp) the row's controls rise as they reveal. */
     val keyboardChipTravel = Tunable("composer.keyboard.chipTravel", "Model reveal travel", default = 6f, range = 0.0..16.0, step = 0.5)
 
-    /** iOS `ComposerTunables.keyboardChipBlur`: the controls' blur (dp) at the start of their reveal. */
+    /** The controls' blur (dp) at the start of their reveal. */
     val keyboardChipBlur = Tunable("composer.keyboard.chipBlur", "Model reveal blur", default = 3f, range = 0.0..4.0, step = 0.25)
 }
 
 /**
- * iOS `ComposerKeyboardPose`: what the composer's row is doing besides following the keyboard.
- * [pinned] (0…1) is how far a draft, a panel or focus holds the row open.
+ * What the composer's row is doing besides following the keyboard. [pinned] (0…1) is how far a
+ * draft, a panel or focus holds the row open.
  */
 @Immutable
 data class ComposerKeyboardPose(
@@ -76,11 +76,9 @@ data class ComposerKeyboardPose(
 }
 
 /**
- * iOS `ComposerKeyboardProgress`: how far the docked keyboard is up, 0…1, frame by frame. iOS
- * samples a marker on the keyboard layout guide with a display link and rides the keys' curve
- * itself for an animated change; Android's `WindowInsets.ime` already moves with the keys
- * (interactive dismissal and reversals included), so [progress] reads it directly. Read it in
- * layout or drawing so a frame only re-lays out what follows the keyboard.
+ * How far the docked keyboard is up, 0…1, frame by frame. `WindowInsets.ime` already moves with
+ * the keys (interactive dismissal and reversals included), so [progress] reads it directly. Read
+ * it in layout or drawing so a frame only re-lays out what follows the keyboard.
  *
  * The keys leave with the app and come back with it: in the background the row holds where it
  * was. While the card lays out without the keyboard (`excludesKeyboard`) the composer rests as
@@ -118,7 +116,7 @@ class ComposerKeyboardProgress internal constructor(
         }
 
     /**
-     * Riding the keyboard's own animation (iOS `isAnimating`), not resting or following a finger.
+     * Riding the keyboard's own animation, not resting or following a finger.
      * Resting on the target is never animating: Compose can leave the source behind after an
      * animation the app controlled (the drawer's keyboard hold), and the row's controls would
      * stay mounted over the field, their touch gate swallowing its taps, for good.
@@ -148,10 +146,7 @@ fun rememberComposerKeyboardProgress(): ComposerKeyboardProgress {
     }
 }
 
-/**
- * The keyboard morph a composer's pieces read (iOS's `ComposerKeyboardProgress` environment
- * object with the `composerKeyboardPose` environment value).
- */
+/** The keyboard morph a composer's pieces read. */
 @Stable
 class ComposerKeyboardMorphState internal constructor(
     val keyboard: ComposerKeyboardProgress,
@@ -167,8 +162,8 @@ class ComposerKeyboardMorphState internal constructor(
 val LocalComposerKeyboardMorph = staticCompositionLocalOf<ComposerKeyboardMorphState?> { null }
 
 /**
- * iOS `ComposerKeyboardMorph`: only this subtree follows the keyboard's frames. Focus is an
- * intent, not a layout clock: it changes before the keys show and after an interactive hide.
+ * Only this subtree follows the keyboard's frames. Focus is an intent, not a layout clock: it
+ * changes before the keys show and after an interactive hide.
  * Gaining focus opens the row on the keyboard's spring from the same frame, whether or not the
  * keyboard follows yet (it lags behind a sheet's dismissal); [pinned] (a draft or a panel holding
  * the row open) moves it on the keyboard's curve too. With [snapsUnpin] the row closes at once
@@ -249,17 +244,16 @@ private suspend fun Animatable<Float, *>.settle(to: Float, spec: FiniteAnimation
 }
 
 /**
- * iOS `KeyboardDrivenComposerLayout`/`KeyboardDrivenTextInset`: the row's expansion frame by
- * frame for the composer's layout and the field's top inset (`topInsetFraction`), 0 inline
- * (answering a request) or outside a morph.
+ * The row's expansion frame by frame for the composer's layout and the field's top inset
+ * (`topInsetFraction`), 0 inline (answering a request) or outside a morph.
  */
 fun ComposerKeyboardMorphState?.layoutProgress(inline: Boolean): Float =
     if (inline || this == null) 0f else expansion
 
 /**
- * iOS `ComposerKeyboardSpacing`: the composer's top padding (`innerVertical`, taken back as the
- * row opens unless folded for dictation, [fold] 0…1 animated with the fold) or its bottom gap
- * (`bottomGap` resting, `keyboardGap` above the keys, on the keyboard's progress). [sides] adds
+ * The composer's top padding (`innerVertical`, taken back as the row opens unless folded for
+ * dictation, [fold] 0…1 animated with the fold) or its bottom gap (`bottomGap` resting,
+ * `keyboardGap` above the keys, on the keyboard's progress). [sides] adds
  * side margins that go from `rest` to `keyboard` on the keyboard's progress, like the bottom gap,
  * or stay at `rest` in a column capped at the readable width; null adds none. Measured frame by
  * frame in layout, so the composer's size follows without recomposing.
@@ -293,12 +287,12 @@ fun Modifier.composerKeyboardSpacing(
     layout(width, height) { placeable.place(side, if (top) pad else 0) }
 }
 
-/** The composer area's side margins at rest and with the keyboard up (iOS `sides`). */
+/** The composer area's side margins at rest and with the keyboard up. */
 data class ComposerSideMargins(val rest: Dp, val keyboard: Dp)
 
 /**
- * iOS `ComposerKeyboardReveal`: the row's controls fade, blur and rise their travel in with the
- * row's expansion, frame by frame (focus or a draft opening the row rises them too, rather than
+ * The row's controls fade, blur and rise their travel in with the row's expansion, frame by
+ * frame (focus or a draft opening the row rises them too, rather than
  * appearing in place). Collapsed and settled they leave composition, and with it TalkBack; they
  * take touches and TalkBack only once the row is nearly open. [recording] fades them out for the
  * dictation bar on [fade]. Under Reduce Motion they only fade, on `Motion.reduced`, and stay
@@ -313,8 +307,8 @@ fun ComposerKeyboardReveal(
     content: @Composable () -> Unit,
 ) {
     val pose = morph.pose
-    // Under Reduce Motion, collapsing: the controls are still fading out (iOS `leaving`),
-    // cleared when the fade completes rather than on a timer.
+    // Under Reduce Motion, collapsing: the controls are still fading out, cleared when the fade
+    // completes rather than on a timer.
     var fadingOut by remember { mutableStateOf(false) }
     val open by remember(morph) { derivedStateOf { morph.expansion > 0f } }
     val nearlyOpen by remember(morph) { derivedStateOf { morph.expansion > 0.95f } }
@@ -335,8 +329,8 @@ fun ComposerKeyboardReveal(
         fadingOut = false
     }
     val interactive = pose.expanded && nearlyOpen && !recording
-    // iOS `.allowsHitTesting(pose.expanded && progress > 0.95 && !recording)`. Shut, the field has
-    // the controls' place, so they let its touches through (still drawn while they fade out under
+    // Interactive only while the row is expanded, nearly open and not recording. Shut, the field
+    // has the controls' place, so they let its touches through (still drawn while they fade out under
     // Reduce Motion). Visible on their way in or out they keep their place, as the model picker's
     // flights read their frames, and only swallow touches.
     val gate = when {
@@ -370,8 +364,8 @@ fun ComposerKeyboardReveal(
 private const val PASS_THROUGH_OFFSET = 1 shl 15
 
 /**
- * iOS `.allowsHitTesting(false)`: what's inside draws where it is but takes no touches, so they
- * reach whatever lies under it, even in a sibling subtree. Compose hit-tests by placement, and a
+ * What's inside draws where it is but takes no touches, so they reach whatever lies under it,
+ * even in a sibling subtree. Compose hit-tests by placement, and a
  * child it hits ends the search among its siblings whether or not it handles the touch, so the
  * content is placed far off and drawn back in place.
  *

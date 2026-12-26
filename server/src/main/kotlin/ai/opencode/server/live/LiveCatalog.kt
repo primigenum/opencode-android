@@ -260,31 +260,53 @@ internal suspend fun requestStartIntegrationCommand(server: OpenCodeServer, inte
     return payload.data.attemptID
 }
 
-internal suspend fun requestIntegrationCommandStatus(server: OpenCodeServer, integrationID: String, attemptID: String): OpenCodeCommandStatus {
+/** The status field shared by OAuth and login-command attempt polls. */
+private fun OAuthStatusPayload.oauthStatus(): OpenCodeOAuthStatus = when (status) {
+    "complete" -> OpenCodeOAuthStatus.Complete
+    "expired" -> OpenCodeOAuthStatus.Expired
+    "failed" -> OpenCodeOAuthStatus.Failed(message ?: "")
+    else -> OpenCodeOAuthStatus.Pending
+}
+
+/** Path of an attempt under a [kind] (`oauth` or `command`) flow. */
+private fun integrationAttemptPath(integrationID: String, attemptID: String, kind: String): String =
+    "/api/integration/${pathComponent(integrationID)}/connect/$kind/${pathComponent(attemptID)}"
+
+/** Polls an attempt of any flow and forgets the model catalogs once it completes. */
+private suspend fun requestIntegrationAttemptStatus(
+    server: OpenCodeServer,
+    integrationID: String,
+    attemptID: String,
+    kind: String,
+): OAuthStatusPayload {
     val payload = request<DataPayload<OAuthStatusPayload>>(
-        "/api/integration/${pathComponent(integrationID)}/connect/command/${pathComponent(attemptID)}",
+        integrationAttemptPath(integrationID, attemptID, kind),
         timeout = 15.seconds,
         server = server,
     )
-    val message = payload.data.message ?: ""
-    val status = when (payload.data.status) {
-        "complete" -> OpenCodeOAuthStatus.Complete
-        "expired" -> OpenCodeOAuthStatus.Expired
-        "failed" -> OpenCodeOAuthStatus.Failed(message)
-        else -> OpenCodeOAuthStatus.Pending
-    }
-    if (status == OpenCodeOAuthStatus.Complete) OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
-    return OpenCodeCommandStatus(status, if (status == OpenCodeOAuthStatus.Pending) message else "")
+    if (payload.data.oauthStatus() == OpenCodeOAuthStatus.Complete) OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
+    return payload.data
 }
 
-internal suspend fun requestCancelIntegrationCommand(server: OpenCodeServer, integrationID: String, attemptID: String) {
+/** Cancels an attempt of any flow (`DELETE …/connect/{kind}/{attempt}`). */
+private suspend fun cancelIntegrationAttempt(server: OpenCodeServer, integrationID: String, attemptID: String, kind: String) {
     perform(
-        "/api/integration/${pathComponent(integrationID)}/connect/command/${pathComponent(attemptID)}",
+        integrationAttemptPath(integrationID, attemptID, kind),
         method = "DELETE",
         timeout = 15.seconds,
         server = server,
     )
 }
+
+internal suspend fun requestIntegrationCommandStatus(server: OpenCodeServer, integrationID: String, attemptID: String): OpenCodeCommandStatus {
+    val data = requestIntegrationAttemptStatus(server, integrationID, attemptID, "command")
+    val message = data.message ?: ""
+    val status = data.oauthStatus()
+    return OpenCodeCommandStatus(status, if (status == OpenCodeOAuthStatus.Pending) message else "")
+}
+
+internal suspend fun requestCancelIntegrationCommand(server: OpenCodeServer, integrationID: String, attemptID: String) =
+    cancelIntegrationAttempt(server, integrationID, attemptID, "command")
 
 /** Makes a saved credential the one its provider uses (`POST /api/credential/{id}/activate`). */
 internal suspend fun requestActivateCredential(server: OpenCodeServer, credentialID: String) {
@@ -343,21 +365,8 @@ internal suspend fun requestStartIntegrationOAuthMethod(
         notice = payload.data.notice ?: "",
     )
 }
-internal suspend fun requestIntegrationOAuthStatus(server: OpenCodeServer, integrationID: String, attemptID: String): OpenCodeOAuthStatus {
-    val payload = request<DataPayload<OAuthStatusPayload>>(
-        "/api/integration/${pathComponent(integrationID)}/connect/oauth/${pathComponent(attemptID)}",
-        timeout = 15.seconds,
-        server = server,
-    )
-    val status = when (payload.data.status) {
-        "complete" -> OpenCodeOAuthStatus.Complete
-        "expired" -> OpenCodeOAuthStatus.Expired
-        "failed" -> OpenCodeOAuthStatus.Failed(payload.data.message ?: "")
-        else -> OpenCodeOAuthStatus.Pending
-    }
-    if (status == OpenCodeOAuthStatus.Complete) OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
-    return status
-}
+internal suspend fun requestIntegrationOAuthStatus(server: OpenCodeServer, integrationID: String, attemptID: String): OpenCodeOAuthStatus =
+    requestIntegrationAttemptStatus(server, integrationID, attemptID, "oauth").oauthStatus()
 
 internal suspend fun requestCompleteIntegrationOAuth(server: OpenCodeServer, integrationID: String, attemptID: String, code: String) {
     perform(
@@ -371,14 +380,8 @@ internal suspend fun requestCompleteIntegrationOAuth(server: OpenCodeServer, int
     OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
 }
 
-internal suspend fun requestCancelIntegrationOAuth(server: OpenCodeServer, integrationID: String, attemptID: String) {
-    perform(
-        "/api/integration/${pathComponent(integrationID)}/connect/oauth/${pathComponent(attemptID)}",
-        method = "DELETE",
-        timeout = 15.seconds,
-        server = server,
-    )
-}
+internal suspend fun requestCancelIntegrationOAuth(server: OpenCodeServer, integrationID: String, attemptID: String) =
+    cancelIntegrationAttempt(server, integrationID, attemptID, "oauth")
 
 internal fun MCPServerPayload.server(): OpenCodeMCPServer {
     val error = status.error ?: ""

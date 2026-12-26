@@ -229,16 +229,19 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                 resolvedAgain()
             }
 
-            suspend fun startWithPhoneKey(context: VoiceInstructions.Context): Flow<VoiceCallEvent> {
-                if (key.isEmpty()) throw RealtimePreflightError.Service(VoiceRoute.Reason.MissingPhoneKey(selectedEngine).message)
-                if (!verified) realtimePreflight.verify(key, selectedEngine.modelID)
-                currentCoroutineContext().ensureActive()
-                val phoneRoute = VoiceRoute.PhoneKey(selectedEngine)
+            suspend fun startPhoneKey(context: VoiceInstructions.Context, phoneRoute: VoiceRoute.PhoneKey): Flow<VoiceCallEvent> {
                 val config = phoneRoute.sessionConfig(
                     voice = voice, context = context, isAtEar = atEarBox.current, server = target.server,
                     unboundSpeechUsesInstructions = usesSessionDelegatorForRoute(phoneRoute),
                 )
                 return voiceCall.start(key, config)
+            }
+
+            suspend fun startWithPhoneKey(context: VoiceInstructions.Context): Flow<VoiceCallEvent> {
+                if (key.isEmpty()) throw RealtimePreflightError.Service(VoiceRoute.Reason.MissingPhoneKey(selectedEngine).message)
+                if (!verified) realtimePreflight.verify(key, selectedEngine.modelID)
+                currentCoroutineContext().ensureActive()
+                return startPhoneKey(context, VoiceRoute.PhoneKey(selectedEngine))
             }
 
             suspend fun startOnServer(route: VoiceRoute, server: OpenCodeServer): Flow<VoiceCallEvent> {
@@ -334,11 +337,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                         is VoiceRoute.PhoneKey -> {
                             preflight?.await()?.let { throw it }
                             currentCoroutineContext().ensureActive()
-                            val config = chosen.sessionConfig(
-                                voice = voice, context = context, isAtEar = atEarBox.current, server = target.server,
-                                unboundSpeechUsesInstructions = usesSessionDelegatorForRoute(chosen),
-                            )
-                            voiceCall.start(key, config)
+                            startPhoneKey(context, chosen)
                         }
                         is VoiceRoute.Unavailable -> throw RealtimePreflightError.Service(chosen.reason.message)
                     }

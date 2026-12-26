@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer.catchup
 
 import ai.opencode.feature.transcript.SessionSeenWatermark
 import ai.opencode.core.dependencies.DependencyValues
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.CatchUpPreviewStores
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.notingUnopenedCopy
@@ -16,6 +17,7 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
@@ -61,6 +63,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class CatchUpPreviewStoresTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     private val server = OpenCodeServer(url = "http://localhost:9", username = "", password = "")
     private fun session(id: String, updated: Long) = OpenCodeSession(
         id = id, serverTitle = id, projectID = "p", directory = "/project",
@@ -195,72 +199,15 @@ class CatchUpPreviewStoresTests {
      */
     @Test
     fun activityRecreationKeepsLiveStreamAndContinuesStreamingReply() {
-        val now = Instant.ofEpochSecond(100)
-        val streaming = session("ses_stream", 20)
-        val snapshot = OpenCodeHomeSnapshot(
-            projects = emptyList(),
-            sessions = listOf(streaming),
-            activeSessionIDs = setOf(streaming.id),
-        )
-        var subscriptions = 0
-        val stream = Channel<OpenCodeServerEvent>(Channel.UNLIMITED)
-        val deps = DependencyValues.testing().let { base ->
-            DependencyValues.withValues(base) {
-                DependencyValues.current
-                    .with(Clock, ImmediateClock())
-                    .with(DateClient, DateClient.constant(now))
-                    .with(HomeSnapshotDate, DateClient.constant(now))
-                    .with(
-                        OpenCodeClient,
-                        DependencyValues.current[OpenCodeClient].copy(
-                            homeSnapshot = { snapshot },
-                            getSession = { _, _ -> streaming },
-                            transcript = { _, _, _ -> emptyList() },
-                            events = {
-                                subscriptions += 1
-                                stream.receiveAsFlow()
-                            },
-                        ),
-                    )
-            }
-        }
-        val initial = DependencyValues.withValues(deps) {
-            val base = HomeFeature.State(server, snapshot)
-            val (next, detail) = base.makeDetail(streaming, cachedItems = emptyList())
-            next.copy(sessionDetail = detail)
-        }
-        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-        val store = Store(initial, HomeFeature(), dependencies = deps, scope = scope)
-        val app = RuntimeEnvironment.getApplication()
-        val callbacks = object : Application.ActivityLifecycleCallbacks {
-            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
-                (activity as? ComponentActivity)?.setContent {
-                    val view = rememberHomeViewState(store, initiallyOpenDrawer = false)
-                    HomeLifecycle(store, view)
-                }
-            }
-            override fun onActivityStarted(activity: Activity) = Unit
-            override fun onActivityResumed(activity: Activity) = Unit
-            override fun onActivityPaused(activity: Activity) = Unit
-            override fun onActivityStopped(activity: Activity) = Unit
-            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
-            override fun onActivityDestroyed(activity: Activity) = Unit
-        }
-        fun pump() = repeat(4) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(20)) }
-        app.registerActivityLifecycleCallbacks(callbacks)
-        val controller = Robolectric.buildActivity(ComponentActivity::class.java)
+        val h = LifecycleHarness().setup()
         try {
-            controller.setup()
-            pump()
-            assertEquals("Initial launch opens exactly one event stream", 1, subscriptions)
+            h.stream.trySend(OpenCodeServerEvent.Connected)
+            h.pump()
 
-            stream.trySend(OpenCodeServerEvent.Connected)
-            pump()
-
-            store.send(
+            h.store.send(
                 HomeFeature.Action.detail(
                     SessionFeature.Action.ContentBatch(
-                        sessionID = streaming.id,
+                        sessionID = h.streaming.id,
                         events = listOf(
                             OpenCodeLiveContentEvent.TextStarted(messageID = "msg_1", ordinal = 0),
                             OpenCodeLiveContentEvent.TextDelta(messageID = "msg_1", ordinal = 0, delta = "Line 1\n"),
@@ -268,41 +215,34 @@ class CatchUpPreviewStoresTests {
                     ),
                 ),
             )
-            pump()
-            assertEquals("Line 1\n", store.state.sessionDetail?.liveText?.get("msg_1-text-0"))
+            h.await("Line 1\n") { h.store.state.sessionDetail?.liveText?.get("msg_1-text-0") == "Line 1\n" }
 
             // Simulate dark/light or font-scale recreation mid-stream.
-            controller.recreate()
-            pump()
-            assertEquals("Activity recreation must not reconnect the event stream", 1, subscriptions)
-            assertEquals("In-flight liveText accumulator survives activity recreation", "Line 1\n", store.state.sessionDetail?.liveText?.get("msg_1-text-0"))
+            h.controller.recreate()
+            h.pump()
+            assertEquals("Activity recreation must not reconnect the event stream", 1, h.subscriptions)
+            assertEquals("In-flight liveText accumulator survives activity recreation", "Line 1\n", h.store.state.sessionDetail?.liveText?.get("msg_1-text-0"))
 
             // Subsequent streamed deltas continue updating the reply immediately instead of freezing.
-            store.send(
+            h.store.send(
                 HomeFeature.Action.detail(
                     SessionFeature.Action.ContentBatch(
-                        sessionID = streaming.id,
+                        sessionID = h.streaming.id,
                         events = listOf(OpenCodeLiveContentEvent.TextDelta(messageID = "msg_1", ordinal = 0, delta = "Line 2")),
                     ),
                 ),
             )
-            pump()
-            val reply = store.state.sessionDetail?.items?.filterIsInstance<OpenCodeTranscriptItem.AssistantMarkdown>()?.singleOrNull()
-            assertEquals("Line 1\nLine 2", reply?.text)
+            h.await("Line 1\nLine 2") {
+                h.store.state.sessionDetail?.items?.filterIsInstance<OpenCodeTranscriptItem.AssistantMarkdown>()?.singleOrNull()?.text == "Line 1\nLine 2"
+            }
 
             // A real background-to-foreground cycle still reconnects the stream.
-            controller.pause().stop()
-            pump()
-            controller.start().resume()
-            pump()
-            assertEquals("Returning from the background reconnects the stream", 2, subscriptions)
+            h.controller.pause().stop()
+            h.pump()
+            h.controller.start().resume()
+            h.await("The stream reconnects") { h.subscriptions == 2 }
         } finally {
-            app.unregisterActivityLifecycleCallbacks(callbacks)
-            controller.pause().stop().destroy()
-            store.close()
-            scope.cancel()
-            stream.close()
-            shadowOf(Looper.getMainLooper()).idle()
+            h.close()
         }
     }
 
@@ -320,8 +260,7 @@ class CatchUpPreviewStoresTests {
             h.controller.recreate()
             h.controller.start().resume()
             h.mountDeferredContent()
-            h.pump()
-            assertEquals("Returning from the background after recreation reconnects the stream", 2, h.subscriptions)
+            h.await("Returning from the background after recreation reconnects the stream") { h.subscriptions == 2 }
         } finally {
             h.close()
         }
@@ -334,8 +273,7 @@ class CatchUpPreviewStoresTests {
             // Recreation while resumed mounts the observer on an already RESUMED lifecycle; the
             // not-yet-live stream makes that pending return observable as a second subscription.
             h.controller.recreate()
-            h.pump()
-            assertEquals("An observer mounted already RESUMED emits the pending return", 2, h.subscriptions)
+            h.await("An observer mounted already RESUMED emits the pending return") { h.subscriptions == 2 }
         } finally {
             h.close()
         }
@@ -355,8 +293,7 @@ class CatchUpPreviewStoresTests {
             h.controller.recreate()
             h.controller.start().resume()
             h.mountDeferredContent()
-            h.pump()
-            assertEquals("A configuration change in the background must not drop the return", 2, h.subscriptions)
+            h.await("A configuration change in the background must not drop the return") { h.subscriptions == 2 }
         } finally {
             h.close()
         }
@@ -484,12 +421,20 @@ class CatchUpPreviewStoresTests {
 
         fun setup(): LifecycleHarness {
             controller.setup()
-            pump()
-            assertEquals("Initial launch opens exactly one event stream", 1, subscriptions)
+            await("Initial launch opens exactly one event stream") { subscriptions == 1 }
             return this
         }
 
         fun pump() = repeat(4) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(20)) }
+
+        /** Pumps frames until [condition] holds, failing the test instead of waiting forever. */
+        fun await(what: String, condition: () -> Boolean) {
+            repeat(50) {
+                if (condition()) return
+                pump()
+            }
+            assertTrue("$what (subscriptions=$subscriptions)", condition())
+        }
 
         fun close() {
             app.unregisterActivityLifecycleCallbacks(callbacks)

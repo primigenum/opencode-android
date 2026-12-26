@@ -76,7 +76,6 @@ class VoiceLiveActivityTests {
         store.skipReceivedActions()
     }
 
-    // MARK: Pushing from Home
 
     @Test fun homePushesOnlyWhenWhatTheActivityShowsChanges() = homeTest { h ->
         h.setShared(SharedKeys.openAIAPIKey, "sk-test")
@@ -152,7 +151,6 @@ class VoiceLiveActivityTests {
         h.skipInFlightEffects()
     }
 
-    // MARK: Commands
 
     @Test fun homeWithoutACallEndsAStrayActivity() = homeTest { h ->
         val pushes = LockIsolated(listOf<VoiceCallActivityAttributes.ContentState?>())
@@ -216,7 +214,6 @@ class VoiceLiveActivityTests {
         h.skipInFlightEffects()
     }
 
-    // MARK: Renames
 
     @Test fun renamingTheCallsSessionRenamesTheCallButPushesNothing() = homeTest { h ->
         val home = h.state {
@@ -259,7 +256,6 @@ class VoiceLiveActivityTests {
         }
     }
 
-    // MARK: Mapping
 
     private val t1: Instant = Instant.ofEpochSecond(1_060)
 

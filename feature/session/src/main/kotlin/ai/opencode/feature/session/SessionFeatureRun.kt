@@ -169,7 +169,7 @@ private fun SessionFeature.promptFailed(
         if (!s.hasPendingLocalPrompt) s = s.copy(isAwaitingReply = false)
         return Reduced(s, publishCache(s))
     }
-    s = markFailed(pending, reason = action.error.message, state = s)
+    s = markFailed(pending, reason = action.error.message, state = s, folderGone = action.error.isLocationMissing)
     // Sends behind it wait for Retry or Delete, so nothing is working.
     if (!s.hasMovingLocalPrompt) s = s.copy(isAwaitingReply = false)
     haptics.play(Haptic.error)

@@ -26,16 +26,17 @@ import kotlin.time.Duration
  * `NetworkRetryTests`).
  */
 internal object VoiceLatencyBudgetTestSupport {
-    /** Sleeps return at once and are recorded; time moves by them and [advance]. */
+    /** Records each sleep and moves time at once; nothing waits. */
     class ScriptedClock : Clock {
         private var time = Duration.ZERO
         private val recorded = mutableListOf<Duration>()
         val sleeps: List<Duration> get() = synchronized(this) { recorded.toList() }
         override fun now(): Duration = synchronized(this) { time }
         override suspend fun sleep(duration: Duration) {
+            val wait = maxOf(Duration.ZERO, duration)
             synchronized(this) {
-                recorded += maxOf(Duration.ZERO, duration)
-                time += maxOf(Duration.ZERO, duration)
+                recorded += wait
+                time += wait
             }
         }
 
@@ -87,10 +88,13 @@ internal object VoiceLatencyBudgetTestSupport {
             }
         }
 
-        val transport: OpenCodeTransport = OkHttpClient.Builder().addInterceptor(interceptor).build().let { client ->
-            OpenCodeTransport(request = client, measuredRequest = client, longPoll = client, eventStream = client)
-        }
+        private val client: OkHttpClient = OkHttpClient.Builder().addInterceptor(interceptor).build()
 
-        fun close() {}
+        val transport: OpenCodeTransport = OpenCodeTransport(request = client, measuredRequest = client, longPoll = client, eventStream = client)
+
+        fun close() {
+            client.connectionPool.evictAll()
+            client.dispatcher.executorService.shutdown()
+        }
     }
 }

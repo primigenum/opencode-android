@@ -6,6 +6,7 @@ import ai.opencode.server.live.request
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import ai.opencode.server.testing.expectClientError
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -22,15 +23,6 @@ class AppFeatureTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
-
-    private suspend fun expectClientError(block: suspend () -> Unit): OpenCodeClientError {
-        try {
-            block()
-        } catch (error: OpenCodeClientError) {
-            return error
-        }
-        throw AssertionError("Expected an OpenCodeClientError")
-    }
 
     @Test
     fun homeCacheWrittenByEarlierBuildsStillDecodes() {

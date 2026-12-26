@@ -290,8 +290,6 @@ class ConnectionHealthTests {
         assertTrue(health.nextWake?.let { near(it, ConnectionHealth.answerDeadline + 0.01) } == true)
     }
 
-    // MARK: Beat shapes
-
     @Test fun fastBeatsAreTallAndCrispSlowOnesLowAndWide() {
         val fast = BeatShape(30)
         val slow = BeatShape(600)
@@ -338,8 +336,6 @@ class ConnectionHealthTests {
         assertTrue(ConnectionTrace.stillBeats(Display(Status.offline), 100.0).isEmpty())
         assertTrue(ConnectionTrace.stillBeats(Display(Status.switching, target = "studio"), 100.0).isEmpty())
     }
-
-    // MARK: Names and routes
 
     @Test fun lookupAddressesAreParsedIPsOnly() {
         fun lookup(url: String): String? = ServerCardName.lookupAddress(OpenCodeServer(url = url, username = "opencode", password = ""))
@@ -388,8 +384,6 @@ class ConnectionHealthTests {
         assertEquals("devbox-01", ServerCardName.machineName(fromReverse = "devbox-01.tail1234.ts.net"))
         assertEquals("rack-2-node-300", ServerCardName.machineName(fromReverse = "rack-2-node-300.lab"))
     }
-
-    // MARK: Presentation
 
     @Test fun statusShowsAGlyphAndTheLiveNumber() {
         val connected = ConnectionStatusPresentation(Display(Status.connected, milliseconds = 38))

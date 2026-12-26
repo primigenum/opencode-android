@@ -1395,8 +1395,14 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             runReplyWatch(watchEffects, next),
         )
         // Refused in this pass, so the reply leaves before the socket closes.
-        val screen = screenRequest.endCall(next.screenRequest)
-        val link = openLink.endCall(next.openLink)
+        val screen = VoiceClientToolCard.endCall<VoiceScreenRequestFeature.State, VoiceScreenRequestFeature.Action>(
+            next.screenRequest, next.screenRequest.pending, { it.copy(pending = null) },
+            VoiceScreenRequestFeature.Refusal.callEnded, VoiceScreenRequestFeature.CancelID.timeout,
+        )
+        val link = VoiceClientToolCard.endCall<VoiceOpenLinkFeature.State, VoiceOpenLinkFeature.Action>(
+            next.openLink, next.openLink.pending, { it.copy(pending = null) },
+            VoiceOpenLinkFeature.Refusal.callEnded, VoiceOpenLinkFeature.CancelID.timeout,
+        )
         val audio = callAudio.endCall(next.callAudio)
         next = next.copy(
             screenRequest = screen.state,

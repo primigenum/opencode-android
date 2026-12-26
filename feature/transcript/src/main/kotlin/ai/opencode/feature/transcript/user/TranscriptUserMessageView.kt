@@ -40,8 +40,8 @@ import androidx.compose.ui.text.style.TextOverflow
 
 /**
  * One user message: its pending label, images, files, a shared location and the text bubble,
- * then a failed send's line or a delivery note (iOS `TranscriptUserMessageView`). A Voice message
- * draws as [TranscriptVoiceMessageView]; an agent's message reveals on arrival.
+ * then a failed send's line or a delivery note. A Voice message draws as
+ * [TranscriptVoiceMessageView]; an agent's message reveals on arrival.
  */
 @Composable
 fun TranscriptUserMessageView(
@@ -62,7 +62,7 @@ fun TranscriptUserMessageView(
     fold: UserBubbleFold.State = UserBubbleFold.State(),
     /** Its place in a run of user messages: one Steering label for the run, and tight corners. */
     run: UserMessageRun = UserMessageRun.alone,
-    /** A shared location's card opens its maps link (iOS `openURL`). */
+    /** A shared location's card opens its maps link. */
     onOpenLink: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -251,7 +251,7 @@ private fun UserMessage(
     }
 }
 
-/** The long-press menu on a waiting steering message that has no text bubble (iOS `PendingAttachmentMenu`). */
+/** The long-press menu on a waiting steering message that has no text bubble. */
 @Composable
 private fun PendingAttachmentMenu(actions: TranscriptPendingActions, modifier: Modifier) {
     var menu by remember { mutableStateOf(false) }

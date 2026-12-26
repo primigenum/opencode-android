@@ -156,7 +156,7 @@ class MotionSystemTests {
 
     /** Compose specs and the solver share the curve's numbers. */
     @Test
-    fun everyRoleDrivesSwiftUIUIKitCoreAnimationAndTheSolverWithTheSameNumbers() {
+    fun everyRoleDrivesComposeAndTheSolverWithTheSameNumbers() {
         for (role in MotionRole.entries) {
             for (phase in MotionPhase.entries) {
                 val curve = role.curve(phase)
@@ -318,13 +318,8 @@ class MotionSystemTests {
         assertEquals(0f, MotionBlurReveal.blurRadius(progress = 0.5f, maxBlur = 14f, reduceMotion = true), 0f)
     }
 
-    /**
-     * Deleted: the `proMotionRange` (`CAFrameRateRange` 80–120) assertions, since Android has no
-     * per-link frame-rate request (the loop runs at the display's refresh rate), and `isRunning`
-     * (the loop is a suspend function that runs until it returns).
-     */
     @Test
-    fun motionDisplayLinkTicksAtProMotionRangeAndStopsOnRequest() = runTest {
+    fun motionFrameLoopTicksAtFrameDurationAndStopsOnRequest() = runTest {
         val clock = object : MonotonicFrameClock {
             var nanos = 1_000_000_000L
             override suspend fun <R> withFrameNanos(onFrame: (frameTimeNanos: Long) -> R): R {
@@ -343,7 +338,7 @@ class MotionSystemTests {
         assertTrue(ticks.all { it.dt > 0 && it.rawFrameDuration >= 1.0 / 240.0 })
     }
 
-    /** Verbatim, as the reference. */
+    /** Independent spring the production solver is compared against. */
     private class FlightSpring(var value: Double, var velocity: Double = 0.0) {
         fun step(toward: Double, omega: Double, zeta: Double, dt: Double) {
             val target = toward

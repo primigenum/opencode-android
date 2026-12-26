@@ -8,12 +8,11 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.scene.ActiveScene
+import ai.opencode.core.ui.findActivity
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.model.OpenCodePageContext
 import android.annotation.SuppressLint
 import android.content.Context
-import android.app.Activity
-import android.content.ContextWrapper
 import android.content.MutableContextWrapper
 import android.content.pm.ApplicationInfo
 import android.content.res.Resources
@@ -42,13 +41,11 @@ import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.util.Locale
 import java.util.UUID
-import kotlin.coroutines.resume
 
 /**
  * The in-app browser's web views, for reducers: read the open page at send, navigate, open a link
@@ -232,7 +229,7 @@ class BrowserWebViews private constructor() {
     suspend fun read(request: PageShareRequest): OpenCodePageContext {
         var context = OpenCodePageContext(url = request.url, title = request.title)
         val webView = entries[request.pageID]?.webView ?: return context
-        val raw = evaluate(webView, "(function(limit) {\n$READER_SCRIPT\n})(${OpenCodePageContext.VISIBLE_TEXT_LIMIT})")
+        val raw = webView.evaluateSuspending("(function(limit) {\n$READER_SCRIPT\n})(${OpenCodePageContext.VISIBLE_TEXT_LIMIT})")
         val result = raw?.let { runCatching { JSONObject(it) }.getOrNull() }
         if (result != null) {
             result.optString("url").takeIf { it.isNotEmpty() && BrowserLinkPolicy.isPublicWebPage(it) }
@@ -591,7 +588,7 @@ class BrowserWebViews private constructor() {
 
         /** A video going full screen: over the whole window. */
         override fun onShowCustomView(view: View, callback: CustomViewCallback) {
-            val activity = activityOf(entry.context.baseContext)
+            val activity = entry.context.baseContext.findActivity()
             if (activity == null || entry.fullscreen != null) {
                 callback.onCustomViewHidden()
                 return
@@ -619,17 +616,8 @@ class BrowserWebViews private constructor() {
         entry.fullscreen = null
         entry.fullscreenCallback = null
         (view.parent as? ViewGroup)?.removeView(view)
-        activityOf(entry.context.baseContext)?.window?.insetsController?.show(WindowInsets.Type.systemBars())
+        entry.context.baseContext.findActivity()?.window?.insetsController?.show(WindowInsets.Type.systemBars())
         callback?.onCustomViewHidden()
-    }
-
-    private fun activityOf(context: Context): Activity? {
-        var current: Context? = context
-        while (current != null) {
-            if (current is Activity) return current
-            current = (current as? ContextWrapper)?.baseContext
-        }
-        return null
     }
 
     /**
@@ -661,12 +649,6 @@ class BrowserWebViews private constructor() {
 
     private fun cancelledFrame(): WebResourceResponse =
         WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
-
-    private suspend fun evaluate(webView: WebView, script: String): String? = suspendCancellableCoroutine { continuation ->
-        webView.evaluateJavascript(script) { value ->
-            if (continuation.isActive) continuation.resume(value?.takeIf { it != "null" })
-        }
-    }
 
     companion object {
         /** Process-wide; reducers reach it only through [PageReaderClient]. */

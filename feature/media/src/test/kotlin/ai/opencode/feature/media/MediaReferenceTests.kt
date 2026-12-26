@@ -386,8 +386,10 @@ class MediaReferenceTests {
         val calls = java.util.concurrent.atomic.AtomicInteger()
         val first = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
         val decode: suspend (File) -> Bitmap? = { calls.incrementAndGet(); gate.await(); first }
-        val readers = (1..4).map { kotlinx.coroutines.GlobalScope.async(kotlinx.coroutines.Dispatchers.IO) { images.decode("s\u0000/a.png", file, decode = decode) } }
-        kotlinx.coroutines.delay(100)
+        // All four callers enter decode before the gate opens, so one decode serves them.
+        val readers = (1..4).map {
+            async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { images.decode("s\u0000/a.png", file, decode = decode) }
+        }
         gate.complete(Unit)
         val results = readers.map { it.await() }
         // Four readers at once: one decode, one bitmap, kept in the shared decoded budget.
@@ -471,15 +473,16 @@ class MediaReferenceTests {
             val copy = AgentFileLoader.cacheURL(server, AgentFileLoader.original(server, reference, "/fixture")!!.cacheKey, reference.name, context.cacheDir)
             AgentFileLoader.store(copy, pngBytes(Bitmap.createBitmap(6, 4, Bitmap.Config.ARGB_8888)), "\"v1\"", null)
             // Never validated in this run (or invalidated since): not fresh.
-            val model = AgentFileViewerModel(reference, server, "/fixture", context = context, images = AgentImageCache(DecodedImageCache(), fileDecoder = ::decodeFile))
+            val images = AgentImageCache(DecodedImageCache(), fileDecoder = ::decodeFile)
+            val identity = AgentImageCache.key(server, reference, "/fixture")!!
+            val model = AgentFileViewerModel(reference, server, "/fixture", context = context, images = images)
             model.open()
             val looper = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
-            var waited = 0
-            while (fixture.requests.isEmpty() || model.phase !is AgentFileViewerModel.Phase.Ready && model.phase !is AgentFileViewerModel.Phase.Failed) {
-                looper.idle(); Thread.sleep(20)
-                if (++waited > 250) break
+            awaitMainLooper(looper, { "stale copy check (phase=${model.phase})" }) {
+                fixture.requests.isNotEmpty() &&
+                    (model.phase is AgentFileViewerModel.Phase.Ready || model.phase is AgentFileViewerModel.Phase.Failed) &&
+                    (reply is ai.opencode.server.testing.WireFixture.Reply.Failure || images.isFresh(identity))
             }
-            repeat(20) { looper.idle(); Thread.sleep(20) }
             val ready = model.phase as? AgentFileViewerModel.Phase.Ready
             assertNotNull("phase ${model.phase}", ready)
             val image = (ready!!.content as AgentFileViewerModel.Content.Image).image
@@ -533,7 +536,12 @@ class MediaReferenceTests {
         settled: (AgentFileViewerModel.Phase) -> Boolean = { true },
     ): Pair<AgentFileViewerModel.Phase, List<ai.opencode.server.testing.WireFixture.Request>> {
         val held = java.util.concurrent.CountDownLatch(1)
-        return ai.opencode.server.testing.WireFixture { held.await(5, java.util.concurrent.TimeUnit.SECONDS); reply }.use { fixture ->
+        val requested = java.util.concurrent.CountDownLatch(1)
+        return ai.opencode.server.testing.WireFixture {
+            requested.countDown()
+            held.await(5, java.util.concurrent.TimeUnit.SECONDS)
+            reply
+        }.use { fixture ->
             val server = fixture.server
             val reference = ai.opencode.server.model.AgentFileReference(path = path)
             val context = org.robolectric.RuntimeEnvironment.getApplication()
@@ -541,18 +549,13 @@ class MediaReferenceTests {
             if (stored) AgentFileLoader.store(copy, "cached notes".toByteArray(), "\"v1\"", null)
             val model = AgentFileViewerModel(reference, server, "/fixture", context = context)
             val looper = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
-            fun waitFor(condition: () -> Boolean) {
-                var waited = 0
-                while (!condition() && ++waited < 250) { looper.idle(); Thread.sleep(20) }
-            }
             model.open()
-            waitFor { fixture.requests.isNotEmpty() }
+            awaitMainLooper(looper, { "first request (phase=${model.phase})" }) { requested.count == 0L }
             // The copy is on screen before the server answers.
             if (stored && reference.kind == ai.opencode.server.model.AgentFileReference.Kind.Text) assertEquals("cached notes", text(model.phase))
             meanwhile(model)
             held.countDown()
-            waitFor { settled(model.phase) }
-            repeat(10) { looper.idle(); Thread.sleep(20) }
+            awaitMainLooper(looper, { "settled phase ${model.phase}" }) { settled(model.phase) }
             val phase = model.phase
             model.release()
             copy.parentFile?.deleteRecursively()
@@ -625,6 +628,22 @@ class MediaReferenceTests {
             assertTrue(store.state.preview.pages[0].image === full)
             assertEquals(requestsBefore, fixture.requests.size)
             previews.close()
+        }
+    }
+
+    /** Runs the main looper until [condition] holds, yielding instead of sleeping. */
+    private fun awaitMainLooper(
+        looper: org.robolectric.shadows.ShadowLooper,
+        what: () -> String,
+        timeoutMillis: Long = 5_000,
+        condition: () -> Boolean,
+    ) {
+        val deadline = System.nanoTime() + timeoutMillis * 1_000_000
+        while (true) {
+            looper.idle()
+            if (condition()) return
+            if (System.nanoTime() - deadline > 0) throw AssertionError("Timed out waiting for ${what()}")
+            Thread.yield()
         }
     }
 

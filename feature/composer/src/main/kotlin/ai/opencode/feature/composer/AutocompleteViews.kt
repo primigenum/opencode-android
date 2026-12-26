@@ -106,8 +106,6 @@ import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.tan
 
-// MARK: - Kind icons
-
 /**
  * Filled wrench (skill), person (subagent), file page (file), speech bubble (session), slash square
  * (command), magnifier (no matches). Every glyph is drawn on a 24 dp grid with even-odd fill at the
@@ -135,7 +133,7 @@ object AutocompleteKindPaths {
     /** The glyph for [kind] on the 24-unit grid, even-odd filled. */
     fun path(kind: AutocompleteItem.Kind): Path = synchronized(cache) { cache.getOrPut(kind) { build(kind) } }
 
-    /** A `CGMutablePath`-like builder that tracks the current point for tangent arcs. */
+    /** A path builder that tracks the current point for tangent arcs. */
     private class Builder(val path: Path = Path()) {
         var cx = 0f
         var cy = 0f
@@ -154,9 +152,8 @@ object AutocompleteKindPaths {
         }
 
         /**
-         * `CGMutablePath.addArc(center:radius:startAngle:endAngle:clockwise:)`: `clockwise = false`
-         * sweeps toward increasing angles, `true` toward decreasing ones. Joins with a line from
-         * the current point.
+         * Adds an arc around ([centerX], [centerY]): `clockwise = false` sweeps toward increasing
+         * angles, `true` toward decreasing ones. Joins with a line from the current point.
          */
         fun arc(centerX: Double, centerY: Double, radius: Double, start: Double, end: Double, clockwise: Boolean) {
             var sweep = end - start
@@ -176,7 +173,7 @@ object AutocompleteKindPaths {
             cy = (centerY + radius * sin(end)).toFloat()
         }
 
-        /** `CGMutablePath.addArc(tangent1End:tangent2End:radius:)`. */
+        /** Adds a corner arc tangent to the line into ([t1x], [t1y]) and the line to ([t2x], [t2y]). */
         fun tangentArc(t1x: Double, t1y: Double, t2x: Double, t2y: Double, radius: Double) {
             val p0x = cx.toDouble()
             val p0y = cy.toDouble()
@@ -335,11 +332,7 @@ object AutocompleteKindPaths {
     }
 }
 
-// MARK: - Shared colours
-
 private fun rgb(r: Int, g: Int, b: Int) = Color(r, g, b)
-
-// MARK: - Panel
 
 /** The panel's height above the composer bar (dp): its rows up to [ComposerAutocompleteTunables.maxRows] and the top inset; 0 when closed. */
 fun autocompletePanelHeight(state: ComposerAutocompleteState): Float {
@@ -617,8 +610,6 @@ private fun TitleAndLabel(
         }
     }
 }
-
-// MARK: - Inline mentions
 
 /**
  * How the draft is drawn while Composer Autocomplete is on: the active trigger tinted and chosen

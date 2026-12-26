@@ -212,7 +212,7 @@ internal data class SnapshotPlan(
             if (size.width <= 0 || size.height <= 0 || !latitude.isFinite() || !longitude.isFinite()) return null
             val lat = latitude.coerceIn(-MAX_LATITUDE, MAX_LATITUDE)
             val tileSize = SharedLocationSnapshots.TILE_SIZE
-            // Points, as MapKit lays the region out; the whole region shows.
+            // The whole region shows across the shorter side.
             val shorterPoints = min(size.width, size.height) / scale.toDouble()
             val metersPerPoint = SharedLocationSnapshots.REGION_METERS / shorterPoints
             val latRadians = lat * PI / 180

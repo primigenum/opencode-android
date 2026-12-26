@@ -377,7 +377,7 @@ class ProjectIconLoader(
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: ResponseTooLarge) {
-                    throw OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+                    throw OpenCodeClientError.unreachable()
                 } catch (error: IOException) {
                     val failure = if (isServerRoute) {
                         TransportFailure.of(error, requestURL, ServerContact.shared)
@@ -385,7 +385,7 @@ class ProjectIconLoader(
                         TransportFailure.of(error)
                     }
                     throw failure?.let(OpenCodeClientError::unreachable)
-                        ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+                        ?: OpenCodeClientError.unreachable()
                 }
                 if (isServerRoute) ServerContact.shared.heard(contact, requestURL)
                 val status = response.statusCode

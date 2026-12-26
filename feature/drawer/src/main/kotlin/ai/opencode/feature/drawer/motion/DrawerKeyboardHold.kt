@@ -77,9 +77,6 @@ class DrawerKeyboardHold(
         /** Shows [shownFraction] of the keys (0 down, 1 up), asking for control on the first call. */
         fun follow(shownFraction: Float)
 
-        /** The card rests mid-hold: the keys end up [shown] or down once control arrives. */
-        fun finish(shown: Boolean)
-
         /**
          * Gives control back now: a controller finishes with the keys [shown] or down, a request
          * still waiting is withdrawn. Returns whether a controller placed the keys.
@@ -451,7 +448,6 @@ class ImeFollower(private val view: View) : DrawerKeyboardHold.Follower {
     private var cancellation: CancellationSignal? = null
     private var requested = false
     private var fraction = 1f
-    private var pendingFinish: Boolean? = null
 
     /** Where keys go if control arrives for a request already given back. */
     private var orphanShown = true
@@ -465,7 +461,6 @@ class ImeFollower(private val view: View) : DrawerKeyboardHold.Follower {
     /** Shows [shownFraction] of the keys (0 down, 1 up). Asks for control on the first call. */
     override fun follow(shownFraction: Float) {
         fraction = shownFraction
-        pendingFinish = null
         controller?.let {
             apply(it)
             return
@@ -477,17 +472,6 @@ class ImeFollower(private val view: View) : DrawerKeyboardHold.Follower {
         val signal = CancellationSignal()
         cancellation = signal
         insetsController.controlWindowInsetsAnimation(WindowInsets.Type.ime(), -1L, LinearInterpolator(), signal, listener)
-    }
-
-    /** The card rests: the keys stay up ([shown]) or go down, and the system has them again. */
-    override fun finish(shown: Boolean) {
-        if (!requested) return
-        val current = controller
-        if (current == null) {
-            pendingFinish = shown
-            return
-        }
-        end(current, shown)
     }
 
     /**
@@ -536,7 +520,6 @@ class ImeFollower(private val view: View) : DrawerKeyboardHold.Follower {
         controller = null
         cancellation = null
         requested = false
-        pendingFinish = null
     }
 
     private val listener = object : WindowInsetsAnimationControlListener {
@@ -547,8 +530,7 @@ class ImeFollower(private val view: View) : DrawerKeyboardHold.Follower {
                 return
             }
             this@ImeFollower.controller = controller
-            val finish = pendingFinish
-            if (finish != null) end(controller, finish) else apply(controller)
+            apply(controller)
         }
 
         override fun onFinished(controller: WindowInsetsAnimationController) {

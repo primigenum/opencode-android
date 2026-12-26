@@ -665,19 +665,17 @@ object AgentActivityShowcase {
 }
 
 /**
- * Debug builds let the session lab hold subagent glyphs in one state, play the showcase, or show a
- * 120 dp preview over the session. Android has no bridge yet, so [handle] is the entry point a
- * debug-only receiver can call with the same command names. Observable for Compose.
+ * Debug scaffold for the session lab: holds subagent glyphs in one state or plays the showcase.
+ * No Android bridge is wired to it yet; [handle] is the command entry point a future debug-only
+ * receiver can call. Observable for Compose.
  */
 object AgentActivityLab {
     var override: AgentActivityOverride? by mutableStateOf<AgentActivityOverride?>(null)
-    var showsPreview: Boolean by mutableStateOf(false)
 
-    /** Commands: a state's raw value holds it, `showcase` plays the showcase, `live` lets go, `preview` toggles the preview. */
+    /** Commands: a state's raw value holds it, `showcase` plays the showcase, `live` lets go. */
     fun handle(command: String, now: Double = AgentActivityClock.now()) {
         when (command) {
             "live" -> override = null
-            "preview" -> showsPreview = !showsPreview
             "showcase" -> override = AgentActivityOverride(AgentActivityOverride.Mode.Showcase, now)
             else -> {
                 val activity = AgentActivity.of(command) ?: return

@@ -97,8 +97,6 @@ class ServerFlowTests {
         ).load(laptop)
     }
 
-    // MARK: Switching
-
     @Test
     fun aSwitchThatAnswersSwapsHomeAndStopsTheTimeout() = runTest {
         val gate = GatedHome()

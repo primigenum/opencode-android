@@ -20,7 +20,6 @@ import ai.opencode.feature.voice.VoiceFeatureTestSupport.setAPIKey
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceCall
 import ai.opencode.feature.voice.VoiceFeatureTestSupport.voiceTest
 import ai.opencode.server.UrlErrorCode
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
@@ -30,7 +29,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -100,26 +98,6 @@ class VoiceResumeTests {
             send = { command -> commands.append(command) },
             close = { close() },
         )
-    }
-
-    /** The call's events: `next()` waits, a failure throws. */
-    internal class EventIterator(flow: Flow<VoiceCallEvent>, scope: CoroutineScope) {
-        private val channel = Channel<Result<VoiceCallEvent?>>(Channel.UNLIMITED)
-
-        init {
-            scope.launch {
-                try {
-                    flow.collect { channel.send(Result.success(it)) }
-                    channel.send(Result.success(null))
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (error: Throwable) {
-                    channel.send(Result.failure(error))
-                }
-            }
-        }
-
-        suspend fun next(): VoiceCallEvent? = withTimeout(10.seconds) { channel.receive() }.getOrThrow()
     }
 
     internal class Harness(timing: VoiceCallTiming) {
@@ -228,6 +206,7 @@ class VoiceResumeTests {
         suspend fun eventually(timeout: Duration = 2.seconds, step: Duration = 5.milliseconds, condition: () -> Boolean) {
             val deadline = System.nanoTime() + timeout.inWholeNanoseconds
             while (!condition() && System.nanoTime() < deadline) delay(step)
+            if (!condition()) throw AssertionError("Condition still false after $timeout")
         }
 
         fun timed(block: suspend CoroutineScope.() -> Unit) = runBlocking {
@@ -366,7 +345,7 @@ class VoiceResumeTests {
         assertEquals(listOf("voice_socket_dropped", "voice_socket_reconnected"), harness.voiceEvents)
         val dropped = harness.socketEvents.value.firstOrNull { it.name == "voice_socket_dropped" }
         assertNotNull(dropped)
-        assertEquals(DiagnosticsErrorCategory.Offline.description, dropped!!.errorCategory)
+        assertEquals(DiagnosticsErrorCategory.Offline, dropped!!.errorCategory)
         assertEquals("domain=NSURLErrorDomain code=-1005 closeCode=0", "domain=${dropped.domain} code=${dropped.code} closeCode=${dropped.closeCode}")
 
         harness.coordinator.end()
@@ -812,7 +791,7 @@ class VoiceResumeFeatureTests {
 
         store.send(Action.Start)
         assertNull("Connecting isn't counted", store.state.connectedAt)
-        VoiceFeatureTestSupport.eventually { calls.value.isNotEmpty() }
+        assertTrue(VoiceFeatureTestSupport.eventually { calls.value.isNotEmpty() })
         now.setValue(date(103))
         calls.value[0].yield(VoiceCallEvent.Connected)
         store.receive(Action.CallEvent::class) { it.live().copy(connectedAt = date(103)) }
@@ -833,7 +812,7 @@ class VoiceResumeFeatureTests {
         // Rejoin is a new call: it counts from its own connection.
         store.send(Action.RejoinTapped)
         store.receive(Action.Start::class) { it.withPhase(State.Phase.Connecting).copy(connectedAt = null) }
-        VoiceFeatureTestSupport.eventually { calls.value.size >= 2 }
+        assertTrue(VoiceFeatureTestSupport.eventually { calls.value.size >= 2 })
         now.setValue(date(200))
         calls.value[1].yield(VoiceCallEvent.Connected)
         store.receive(Action.CallEvent::class) { it.live().copy(connectedAt = date(200)) }

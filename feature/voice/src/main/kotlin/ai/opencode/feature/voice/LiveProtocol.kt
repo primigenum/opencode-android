@@ -114,10 +114,7 @@ enum class VoiceProvider(val rawValue: String) {
     }
 }
 
-/**
- * The SHA-256 fingerprint of a voice key and the model its preflight accepted it for, moved down to
- * Voice because [VoiceEngine.hasVerifiedAPIKey] needs it and Settings sits above Voice.
- */
+/** The SHA-256 fingerprint of a voice key and the model its preflight accepted it for. */
 object VoiceKeyFingerprint {
     fun make(key: String, model: String): String =
         MessageDigest.getInstance("SHA-256").digest("$model:$key".toByteArray()).joinToString("") { "%02x".format(it) }

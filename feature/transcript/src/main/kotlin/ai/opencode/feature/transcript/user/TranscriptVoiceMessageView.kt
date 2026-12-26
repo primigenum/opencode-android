@@ -55,8 +55,8 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.min
 
 /**
- * How a Voice message says it came from Voice (iOS `VoiceMessageIndicator`). [CornerBadge] is
- * the design; [LabelRow] is the fallback: flip [TranscriptVoiceMessage.indicator] to switch.
+ * How a Voice message says it came from Voice. [CornerBadge] is the design; [LabelRow] is the
+ * fallback: flip [TranscriptVoiceMessage.indicator] to switch.
  */
 enum class VoiceMessageIndicator {
     /** A waveform badge on the bubble's top leading corner, like a tapback; the label row only ever holds the pending label. */
@@ -88,7 +88,7 @@ enum class VoiceMessageIndicator {
     }
 }
 
-/** iOS `TranscriptVoiceMessageView.indicator`. */
+/** The Voice indicator style in use. */
 object TranscriptVoiceMessage {
     val indicator = VoiceMessageIndicator.CornerBadge
 }
@@ -96,8 +96,7 @@ object TranscriptVoiceMessage {
 /**
  * The voice agent prompting the session on the user's behalf, in its own framing: the user's
  * bubble ([VoiceMessageStyle]) marked as Voice ([VoiceMessageIndicator]), which is all that sets
- * it apart. The prompt itself (the user's words and the call's transcript) is a long press away
- * (iOS `TranscriptVoiceMessageView`).
+ * it apart. The prompt itself (the user's words and the call's transcript) is a long press away.
  */
 @Composable
 fun TranscriptVoiceMessageView(
@@ -207,7 +206,7 @@ private fun VoiceMessage(
             }
         }
         // The badge overhangs the bubble's top; keep it inside the row, except in a run, where it
-        // overlaps the 4 pt gap like a tapback rather than widening it.
+        // overlaps the 4 dp gap like a tapback rather than widening it.
         TrailingFractionLayout(
             TranscriptMetrics.maximumUserBubbleFraction,
             Modifier.padding(top = badgeRoom),
@@ -259,7 +258,7 @@ private fun VoiceMessage(
 /**
  * A Voice message's mark: a small waveform in a circle on the bubble's top leading corner, like a
  * tapback but quieter, ringed in the transcript's background so it reads against the bubble.
- * Opaque; Increase Contrast adds an edge and darkens the glyph (iOS `VoiceMessageBadge`).
+ * Opaque; Increase Contrast adds an edge and darkens the glyph.
  */
 @Composable
 private fun VoiceMessageBadge(diameter: Dp, modifier: Modifier = Modifier) {
@@ -296,8 +295,8 @@ private object VoiceMessageBadge {
 }
 
 /**
- * The prompt as the session received it, above a Voice message's menu (iOS's context menu
- * preview): the code font, 340 wide, scrolling past 480.
+ * The prompt as the session received it, above a Voice message's menu: the code font, 340 dp
+ * wide, scrolling past 480 dp.
  */
 @Composable
 private fun VoicePromptPreview(prompt: String) {

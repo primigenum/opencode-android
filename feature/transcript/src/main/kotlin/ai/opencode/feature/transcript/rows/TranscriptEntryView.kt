@@ -55,11 +55,11 @@ import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 
 /**
- * iOS `TranscriptEntryView`: every non-user row (assistant Markdown, tools and Used N groups,
- * compaction, notices, model switches, run errors, time stamps, undone, reply end, Since You
- * Left). [rowID] is the row's stable identity (`TranscriptRowIdentityPlan`): it keys a Used N
- * group's disclosure, so the group stays open when a member joins ahead of its first one and its
- * entry ID changes. Rows carry no outer padding: the list applies `rowInsets`.
+ * Every non-user row (assistant Markdown, tools and Used N groups, compaction, notices, model
+ * switches, run errors, time stamps, undone, reply end, Since You Left). [rowID] is the row's
+ * stable identity (`TranscriptRowIdentityPlan`): it keys a Used N group's disclosure, so the
+ * group stays open when a member joins ahead of its first one and its entry ID changes. Rows
+ * carry no outer padding: the list applies `rowInsets`.
  */
 @Composable
 fun TranscriptEntryView(
@@ -79,7 +79,7 @@ fun TranscriptEntryView(
                 val actions: @Composable () -> Unit = {
                     ReplyActions(entry.texts) { context.send(TranscriptAction.CopyTextTapped(it)) }
                 }
-                // The reply's links sit above its Copy row (iOS `LinkPreviewReplyEnd`).
+                // The reply's links sit above its Copy row.
                 LinkPreviewReplyEnd(entry.texts, key = rowID, entryID = entry.id, actions = actions)
             }
         }
@@ -155,9 +155,9 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
 }
 
 /**
- * iOS `compactionView`: a labelled rule like the TUI's: running, completed (with the request's
- * own token usage), provider compaction, cancelled, or failed with its error. A completed local
- * summary expands in place.
+ * A labelled rule like the TUI's: running, completed (with the request's own token usage),
+ * provider compaction, cancelled, or failed with its error. A completed local summary expands in
+ * place.
  */
 @Composable
 private fun CompactionView(entry: TranscriptEntry, id: String, info: OpenCodeCompaction) {

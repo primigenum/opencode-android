@@ -3,7 +3,6 @@
 package ai.opencode.feature.voice
 
 import ai.opencode.feature.voice.WispOrbUniforms.Companion as S
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.atan2
@@ -29,10 +28,10 @@ object WispOrbCells {
     /** Newest [trace] steps of both voices' wave history the lens reads (`WISP_TRACE`). */
     const val trace = 64
 
-    internal const val TAU = 6.28318530718f
-    internal const val PIf = 3.14159265359f
-    internal const val STEP = 1f / 240f
-    internal const val BLEED = 10f
+    internal const val TAU = WispOrb.tau
+    internal const val PIf = WispOrb.tau / 2f
+    internal const val STEP = WispOrb.step
+    internal const val BLEED = WispOrb.bleed
 
     internal val USER_BASE = V3(0.60f, 0.90f, 0.98f)
     internal val USER_CORE = V3(0.96f, 0.99f, 1.00f)
@@ -54,25 +53,8 @@ object WispOrbCells {
     internal val SPIRAL_AXIS_B = V3(0.3124f, 0.8486f, 0.4269f)
     internal val SPIRAL_E1_B = V3(0.9410f, -0.2215f, -0.2558f)
 
-    /** Metal's `float3`, with the few operations the kernel uses. */
-    internal data class V3(val x: Float, val y: Float, val z: Float) {
-        operator fun plus(o: V3) = V3(x + o.x, y + o.y, z + o.z)
-        operator fun minus(o: V3) = V3(x - o.x, y - o.y, z - o.z)
-        operator fun times(s: Float) = V3(x * s, y * s, z * s)
-        operator fun times(o: V3) = V3(x * o.x, y * o.y, z * o.z)
-        operator fun unaryMinus() = V3(-x, -y, -z)
-        infix fun dot(o: V3) = x * o.x + y * o.y + z * o.z
-        infix fun cross(o: V3) = V3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x)
-        val length: Float get() = sqrt(dot(this))
-        fun normalized(): V3 = this * (1 / length)
-        fun max(o: V3) = V3(max(x, o.x), max(y, o.y), max(z, o.z))
-        fun min(o: V3) = V3(min(x, o.x), min(y, o.y), min(z, o.z))
-
-        companion object {
-            val zero = V3(0f, 0f, 0f)
-            fun all(v: Float) = V3(v, v, v)
-        }
-    }
+    /** The kernel's name for the shared 3D vector type. */
+    internal typealias V3 = WispVec3
 
     internal operator fun Float.times(v: V3) = v * this
 
@@ -278,10 +260,10 @@ object WispOrbCells {
         var arg = 0f
         var flat = 0f
         var wave = 0f
-        val anticipate = 0.035f
-        val wakeSpring = 0.36f
-        val wakeWave = 0.52f
-        val sleepWave = 0.68f
+        val anticipate = WispPowerSim.anticipate
+        val wakeSpring = WispPowerSim.wakeSpring
+        val wakeWave = WispPowerSim.wakeWave
+        val sleepWave = WispPowerSim.sleepWave
         if (wakeAge >= 0f) {
             if (wakeAge < anticipate) {
                 val g = clamp(wakeAge / anticipate, 0f, 1f)

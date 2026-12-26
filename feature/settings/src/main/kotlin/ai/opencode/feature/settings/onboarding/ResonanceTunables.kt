@@ -1,7 +1,8 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.core.motion.TunableSpring
+import ai.opencode.core.motion.register
 import ai.opencode.core.tuning.Tunable
-import ai.opencode.core.tuning.TunableSpring
 import ai.opencode.core.tuning.TuningContext
 import ai.opencode.core.tuning.TuningStore
 import androidx.compose.ui.graphics.Color
