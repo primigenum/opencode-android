@@ -132,7 +132,7 @@ fun State.restoredPrompt(messageID: String, uuid: UuidClient = dependency(UuidCl
         when {
             pasted != null -> attachments += PastedText.attachment(pasted, id = uuid.next().toString()).withMediaHash(mediaHash)
             path != null -> composerFiles += ComposerFileAttachment(
-                id = uuid.next(), name = file.name, mime = file.mime, size = 0, localPath = path,
+                id = uuid.next(), name = file.name, mime = file.mime, size = 0, localPath = null,
                 status = ComposerFileAttachment.Status.Uploaded(path),
             )
             mediaHash != null -> {

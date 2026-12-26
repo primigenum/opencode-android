@@ -821,14 +821,8 @@ class RunErrorTests {
 
                 val expectedRelaunchedFiles = listOf(
                     ComposerFileAttachment(
-                        ComposerStagedFile(
-                            id = expectedFileID,
-                            name = "spec.pdf",
-                            mime = "application/pdf",
-                            size = 0,
-                            url = File(System.getProperty("java.io.tmpdir") ?: "/tmp", "spec.pdf"),
-                        ),
-                        status = ComposerFileAttachment.Status.Uploaded("/project/spec.pdf"),
+                        OpenCodeFileReference(name = "spec.pdf", mime = "application/pdf", path = "/project/spec.pdf"),
+                        id = expectedFileID,
                     ),
                 )
 

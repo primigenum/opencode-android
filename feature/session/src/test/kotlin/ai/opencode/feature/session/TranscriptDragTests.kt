@@ -82,7 +82,7 @@ class TranscriptDragTests {
             assertEquals(listOf("report.pdf", "Agent.swift"), staged.map { it.name })
             assertEquals(listOf(pdf.length(), swift.length()), staged.map { it.size })
             assertEquals("Files leave the draft alone", "let x = 1", store.state.draft)
-            DependencyValues.withValues(dependencies) { staged.forEach { ComposerFileStaging.discard(File(it.localPath)) } }
+            DependencyValues.withValues(dependencies) { staged.forEach { file -> file.localPath?.let { ComposerFileStaging.discard(File(it)) } } }
         } finally {
             folder.deleteRecursively()
             store.close()

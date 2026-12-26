@@ -12,8 +12,12 @@ import kotlin.coroutines.resume
 
 /**
  * Requests [permissions] from [activity] and returns once the system answered (on resume, or after
- * [IMMEDIATE_ANSWER_MS] when it answers without a screen). Uses the framework call because
- * `androidx.activity`'s result registry isn't on this module's classpath.
+ * [IMMEDIATE_ANSWER_MS] when it answers without a screen). Called from a non-composable camera
+ * helper with only the Activity and Lifecycle: `androidx.activity` is on the classpath via
+ * `libs.androidx.activity.compose`, but its result registry needs a Compose launcher.
+ *
+ * Residual: the timer assumes a prompt that answers without showing a screen settles within
+ * [IMMEDIATE_ANSWER_MS]; a slow device can resume the caller before the user answers.
  */
 internal suspend fun requestPermissionsAndAwait(activity: Activity, lifecycle: Lifecycle, permissions: Array<String>) {
     withContext(Dispatchers.Main) {

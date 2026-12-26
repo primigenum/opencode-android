@@ -64,7 +64,7 @@ object ComposerPhotoViewer {
     /** Whether the photo is up full screen, its tile standing aside. */
     fun isShowing(id: String): Boolean = MediaZoomSources.shared.isHidden(listOf(mediaID(id)))
 
-    /** Where the tile's × sits: its 44 pt (48 dp) target nudged out past the corner. */
+    /** Where the tile's × sits: its 48 dp target nudged out past the corner. */
     val removeBadgeOffset = DpOffset(8.dp, (-8).dp)
 
     /** The × badge's circle and glyph, inside its [REMOVE_TARGET] dp target. */
@@ -144,15 +144,15 @@ object ComposerPhotoViewer {
     private fun renderVideoDurationBadge(context: Context, duration: String, density: Float, fontScale: Float): Bitmap? {
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = android.graphics.Color.WHITE
-            textSize = 11f * density * fontScale
+            textSize = PlusMenuTunables.VIDEO_BADGE_TEXT_SIZE * density * fontScale
             typeface = Typeface.create(Typeface.DEFAULT, 600, false)
             fontFeatureSettings = "tnum"
         }
         val inset = PlusMenuTunables.VIDEO_BADGE_INSET * density
-        val play = 8f * density
-        val gap = 4f * density
-        val padH = 6f * density
-        val padV = 3f * density
+        val play = PlusMenuTunables.VIDEO_BADGE_PLAY * density
+        val gap = PlusMenuTunables.VIDEO_BADGE_GAP * density
+        val padH = PlusMenuTunables.VIDEO_BADGE_PAD_HORIZONTAL * density
+        val padV = PlusMenuTunables.VIDEO_BADGE_PAD_VERTICAL * density
         val metrics = text.fontMetrics
         val textHeight = metrics.descent - metrics.ascent
         val contentHeight = maxOf(textHeight, play)
@@ -224,7 +224,7 @@ object ComposerPhotoViewer {
             val destination = file.reference?.let { AgentFileDestination(AgentFileReference(it.path), directory) }
             // Upload completion unlinks the staging file. Lease a second name for its inode
             // in the staging root, outside its per-upload folder; never copy the movie.
-            val lease = if (destination == null) leaseMovie(File(file.localPath)) ?: continue else null
+            val lease = if (destination == null) file.localPath?.let { leaseMovie(File(it)) } ?: continue else null
             lease?.let(leases::add)
             // A picked video's frame shows until its movie is ready to play.
             val poster = file.poster?.takeIf { lease != null }

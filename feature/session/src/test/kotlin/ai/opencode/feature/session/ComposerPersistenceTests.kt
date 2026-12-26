@@ -30,6 +30,7 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingRequests
@@ -243,11 +244,9 @@ class ComposerPersistenceTests {
                 .withPendingFiles(
                     listOf(
                         ComposerFileAttachment(
-                            ComposerStagedFile(
-                                id = staged.id, name = staged.name, mime = staged.mime, size = staged.size,
-                                url = File(System.getProperty("java.io.tmpdir") ?: "/tmp", staged.name),
-                            ),
-                            status = ComposerFileAttachment.Status.Uploaded("/tmp/uploaded-notes.txt"),
+                            OpenCodeFileReference(name = staged.name, mime = staged.mime, path = "/tmp/uploaded-notes.txt"),
+                            id = staged.id,
+                            size = staged.size,
                         ),
                     ),
                 )

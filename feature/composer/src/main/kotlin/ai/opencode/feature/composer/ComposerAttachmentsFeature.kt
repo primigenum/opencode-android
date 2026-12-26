@@ -187,11 +187,14 @@ class ComposerAttachmentsFeature : Reducer<ComposerAttachmentsFeature.State, Com
             if (!supportsFileUploads) {
                 return Effect.send(Action.FileUploadFinished(id, Outcome.Failure(OpenCodeClientError.uploadsUnsupported)))
             }
+            val localPath = file.localPath ?: return Effect.send(
+                Action.FileUploadFinished(id, Outcome.Failure(OpenCodeClientError(message = "The file has no local copy."))),
+            )
             val uploadFile = openCodeClient.uploadFile
             return Effect.run<Action> { send ->
                 try {
                     var finished = false
-                    uploadFile(server, directory, File(file.localPath), file.name)
+                    uploadFile(server, directory, File(localPath), file.name)
                         .transformWhile { event ->
                             emit(event)
                             event !is OpenCodeUploadEvent.Finished
@@ -202,7 +205,7 @@ class ComposerAttachmentsFeature : Reducer<ComposerAttachmentsFeature.State, Com
                                 is OpenCodeUploadEvent.Finished -> {
                                     finished = true
                                     // The server has its copy; drop ours even if the session changed.
-                                    withContext(Dispatchers.IO) { ComposerFileStaging.discard(java.io.File(file.localPath)) }
+                                    withContext(Dispatchers.IO) { ComposerFileStaging.discard(java.io.File(localPath)) }
                                     send(Action.FileUploadFinished(id, Outcome.Success(event.path)))
                                 }
                             }
@@ -220,9 +223,13 @@ class ComposerAttachmentsFeature : Reducer<ComposerAttachmentsFeature.State, Com
             }.cancellable(CancelID.Upload(id), cancelInFlight = true)
         }
 
-        fun cancelUpload(id: UUID, discardPath: String): Effect<Action> = Effect.merge(
-            Effect.cancel(CancelID.Upload(id)),
-            Effect.run { withContext(Dispatchers.IO) { ComposerFileStaging.discard(java.io.File(discardPath)) } },
-        )
+        fun cancelUpload(id: UUID, discardPath: String?): Effect<Action> = if (discardPath == null) {
+            Effect.cancel(CancelID.Upload(id))
+        } else {
+            Effect.merge(
+                Effect.cancel(CancelID.Upload(id)),
+                Effect.run { withContext(Dispatchers.IO) { ComposerFileStaging.discard(java.io.File(discardPath)) } },
+            )
+        }
     }
 }
