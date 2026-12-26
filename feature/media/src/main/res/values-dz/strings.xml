@@ -199,4 +199,10 @@
     <string name="media_mcp_app_title">%1$s གློག་རིམ།</string>
     <string name="media_mcp_app_loading">གློག་རིམ་མངོན་གསལ་འབད་དོ།</string>
     <string name="media_mcp_app_failed">%1$s གློག་རིམ་སྟོན་མ་ཚུགས།</string>
+    <string name="media_diff_unified">མཉམ་སྡེབ།</string>
+    <string name="media_diff_split">ཁ་བྲལ།</string>
+    <string name="media_diff_empty">འགྱུར་བ་མི་འདུག</string>
+    <string name="media_diff_no_matches">མཐུན་སྒྲིག་མི་འདུག</string>
+    <string name="media_diff_previous_match">སྔོན་མའི་མཐུན་སྒྲིག</string>
+    <string name="media_diff_next_match">རྗེས་མའི་མཐུན་སྒྲིག</string>
 </resources>

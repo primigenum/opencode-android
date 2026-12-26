@@ -53,11 +53,13 @@ data class SystemAction(
          * `opencode://new-session?server=<key>&project=<id>` and
          * `opencode://open?url=<link>&server=<key>&session=<id>`, where `<key>` may also be an
          * address. `opencode://server/<base64url address>[/session/<id>]` is the web app's session
-         * route. Links only open: a web page must never be able to start a call.
+         * route, and `opencode://threads/<id>` is T3's thread link (see [ThreadLink], no query or
+         * fragment). Links only open: a web page must never be able to start a call.
          */
         fun fromUrl(url: String): SystemAction? {
             val uri = runCatching { URI(url) }.getOrNull() ?: return null
             if (uri.scheme?.lowercase() != URL_SCHEME) return null
+            ThreadLink.sessionID(uri)?.let { return SystemAction(destination = Destination.Session(it)) }
             val query = linkedMapOf<String, String>()
             uri.rawQuery?.split("&")?.forEach { item ->
                 val parts = item.split("=", limit = 2)

@@ -169,6 +169,7 @@ data class OpenCodeServerCapabilities(
     val mcpServers: List<OpenCodeMCPServer>,
     val skills: List<OpenCodeAutocompleteSkill>,
     val accounts: List<OpenCodeAccount>,
+    val capabilities: ServerCapabilities = ServerCapabilities.unknown,
 ) {
     companion object {
         val empty = OpenCodeServerCapabilities(null, emptyList(), emptyList(), emptyList())

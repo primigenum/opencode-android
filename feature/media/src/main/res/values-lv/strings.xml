@@ -201,4 +201,10 @@
     <string name="media_mcp_app_title">%1$s lietotne</string>
     <string name="media_mcp_app_loading">Ielādē lietotni</string>
     <string name="media_mcp_app_failed">Neizdevās parādīt %1$s lietotni</string>
+    <string name="media_diff_unified">Apvienots</string>
+    <string name="media_diff_split">Sadalīts</string>
+    <string name="media_diff_empty">Nav izmaiņu</string>
+    <string name="media_diff_no_matches">Nav atbilstību</string>
+    <string name="media_diff_previous_match">Iepriekšējā atbilstība</string>
+    <string name="media_diff_next_match">Nākamā atbilstība</string>
 </resources>

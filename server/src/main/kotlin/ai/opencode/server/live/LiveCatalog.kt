@@ -25,6 +25,8 @@ import ai.opencode.server.model.OpenCodeOAuthAttempt
 import ai.opencode.server.model.OpenCodeOAuthStatus
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSkillMention
+import ai.opencode.server.model.ServerCapabilities
+import ai.opencode.server.model.ServerVersion
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
 import kotlinx.coroutines.CancellationException
@@ -425,6 +427,7 @@ internal suspend fun requestServerCapabilities(server: OpenCodeServer): OpenCode
             val mcp = async { capturedRequest<LocatedPayload<List<MCPServerPayload>>>("/api/mcp", timeout = 20.seconds, server = server) }
             val skills = async { capturedRequest<LocatedPayload<List<OpenCodeAutocompleteSkill>>>("/api/skill", timeout = 20.seconds, server = server) }
             val integrations = async { capturedRequest<LocatedPayload<List<IntegrationPayload>>>("/api/integration", timeout = 20.seconds, server = server) }
+            val capabilities = async { requestCapabilities(server) }
             val mcpPayload = mcp.await().getOrThrow()
             val skillPayload = skills.await().getOrThrow()
             val integrationPayload = integrations.await().getOrThrow()
@@ -435,6 +438,7 @@ internal suspend fun requestServerCapabilities(server: OpenCodeServer): OpenCode
                     skillPayload.data.sortedWith { a, b -> naturalCompare(a.name, b.name, collator) }
                 },
                 accounts = integrationPayload.data.flatMap { it.accounts() },
+                capabilities = capabilities.await(),
             )
         }
     } catch (error: CancellationException) {
@@ -444,6 +448,53 @@ internal suspend fun requestServerCapabilities(server: OpenCodeServer): OpenCode
     } catch (error: Exception) {
         throw OpenCodeClientError(error.message ?: localized(R.string.server_error_load_server_details))
     }
+}
+
+@Serializable private data class ServerVersionPayload(val version: String? = null, val pid: Int? = null)
+
+@Serializable private data class HealthVersionPayload(val healthy: Boolean? = null, val version: String? = null)
+
+/**
+ * The server's capability table for its version line, cached for 30 s. V2 answers `/api/info` with
+ * a JSON version and pid; V1 serves a page there and reports its version on `/global/health`. An
+ * incomplete JSON answer also falls back to `/global/health`. An unreachable or unknown server
+ * yields [ServerCapabilities.unknown] and isn't cached.
+ */
+internal suspend fun requestCapabilities(server: OpenCodeServer): ServerCapabilities {
+    OpenCodeReadCache.shared.serverCapabilities(server.persistenceID)?.let { return it }
+    val capabilities = try {
+        probeCapabilities(server)
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: OpenCodeClientError) {
+        ServerCapabilities.unknown
+    }
+    if (capabilities.isKnown) OpenCodeReadCache.shared.storeServerCapabilities(capabilities, server.persistenceID)
+    return capabilities
+}
+
+private suspend fun probeCapabilities(server: OpenCodeServer): ServerCapabilities {
+    val info = try {
+        request<ServerVersionPayload>("/api/info", timeout = 5.seconds, retry = RetryPolicy.once, server = server)
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: OpenCodeClientError) {
+        // A transport failure means this server is unreachable: `/global/health` would fail the same way.
+        if (error.transport != null) return ServerCapabilities.unknown
+        null
+    }
+    // A decodable but incomplete answer (no pid or unparseable version) isn't proof of a V2 server.
+    if (info != null && info.pid != null && ServerVersion.parse(info.version) != null) {
+        return ServerCapabilities.forVersion(info.version)
+    }
+    val health = try {
+        request<HealthVersionPayload>("/global/health", timeout = 5.seconds, retry = RetryPolicy.once, server = server)
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: OpenCodeClientError) {
+        null
+    }
+    return ServerCapabilities.forVersion(health?.version)
 }
 
 /** `POST /api/experimental/mcp/{server}/connect` or `/disconnect`. */

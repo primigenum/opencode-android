@@ -27,11 +27,11 @@ class ConnectionErrorReportTests {
     fun connectionFailurePreservesEveryCandidateInStateAndReport() = runTest {
         val server = OpenCodeServer(
             url = "https://studio.test.ts.net:4096", username = "opencode", password = "",
-            alternateURLs = listOf("http://studio.local:4096"),
+            alternateURLs = listOf("https://studio.local:4096"),
         )
         val details = listOf(
             ConnectionFailureDetail(server.url.toHttpUrl(), SocketTimeoutException("timeout"), addresses = listOf("34.117.59.81")),
-            ConnectionFailureDetail("http://studio.local:4096".toHttpUrl(), UnknownHostException("fixture")),
+            ConnectionFailureDetail("https://studio.local:4096".toHttpUrl(), UnknownHostException("fixture")),
         )
         val state = shared.appState().copy(connectionGeneration = 2)
         val store = shared.appStore(state, this) {
@@ -63,7 +63,7 @@ class ConnectionErrorReportTests {
         }
         store.send(AppFeature.Action.HealthResponse(2, Result.failure(OpenCodeClientError.unreachable(TransportFailure.NotSent))))
         val report = store.state.errorReport(appVersion = "1", build = "2", generatedAt = Instant.EPOCH)!!
-        assertTrue(report, report.contains("Candidate 1: UnknownHostException · http://studio.local:4096"))
+        assertTrue(report, report.contains("Candidate 1: UnknownHostException · https://studio.local:4096"))
         assertTrue(report, report.contains("Candidate 2: SocketTimeoutException · https://studio.test.ts.net:4096"))
         assertTrue(report, report.contains("Resolved address (lookup after failure): 34.117.59.81"))
         store.finish()

@@ -42,6 +42,8 @@ internal object PushNotifications {
     /** `Notification.FLAG_LIFETIME_EXTENDED_BY_DIRECT_REPLY`, which is only named from API 35. */
     private const val FLAG_LIFETIME_EXTENDED_BY_DIRECT_REPLY = 0x00010000
     private const val EXTRA_LEAVING = "opencode.push.leaving"
+    /** The ledger key (`<ref>:<id>`) behind a thread-tagged notification, for clears and actions. */
+    internal const val EXTRA_KEY = "opencode.push.key"
     private const val LEAVING_MILLISECONDS = 300L
     private const val CODE_WIDEST_SCREEN_DP = 411
     private const val CODE_MARGIN_DP = 124
@@ -51,7 +53,14 @@ internal object PushNotifications {
     private val lock = Any()
 
     /** What a button needs to find its notification, server and session again. */
-    data class Target(val ref: String, val key: String, val sessionID: String?, val title: String)
+    data class Target(val ref: String, val key: String, val sessionID: String?, val title: String) {
+        /** Same-thread notifications replace each other; other threads keep their own. */
+        val tag: String get() = threadTag(ref, sessionID, key)
+    }
+
+    /** A thread's notification tag; a message without a session keeps its ledger key. */
+    internal fun threadTag(ref: String, sessionID: String?, key: String): String =
+        sessionID?.let { "$ref:thread:$it" } ?: key
 
     /** The envelope's box as a push message; null when it can't be opened or isn't one. */
     fun open(envelope: NotificationContent.Envelope): PushMessage? {
@@ -77,6 +86,7 @@ internal object PushNotifications {
         }
         val shown = PushShown.from(message, codeColumns(context)) ?: return
         val key = "$ref:${message.id ?: message.sessionID ?: message.type}"
+        val tag = threadTag(ref, message.sessionID, key)
         if (!updateLedger(context) { it.message(key, message.time, now) }) {
             AppLog.app.info { "Push type=${message.type} dropped as stale" }
             return
@@ -103,7 +113,7 @@ internal object PushNotifications {
             val request = HomeWidgetData.Request(key, ref, message)
             HomeWidgetStore.update(context) { it.pushed(SessionDirectory.serverKey(server.persistenceID), request, shown.kind, now) }
         }
-        post(context, ref, key, message, shown)
+        post(context, ref, key, tag, message, shown)
     }
 
     /** How many monospaced characters fit across the code block at this screen width and font size. */
@@ -113,13 +123,22 @@ internal object PushNotifications {
         return (width / (CODE_CHARACTER_DP * configuration.fontScale)).toInt().coerceAtLeast(CODE_FEWEST_COLUMNS)
     }
 
-    /** Removes the notifications posted under [keys]; [replied] when a reply typed into one is what it is being removed for. */
+    /**
+     * Removes the notifications posted under [keys] (a thread tag or its ledger key); [replied]
+     * when a reply typed into one is what it is being removed for.
+     */
     fun cancel(context: Context, keys: Set<String>, replied: Boolean = false) {
         if (keys.isEmpty()) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         val active = manager.activeNotifications
+        val leaving = mutableSetOf<String>()
         for (key in keys) {
-            val shown = active.firstOrNull { it.id == SessionPushNotifications.NOTIFICATION_ID && it.tag == key }
+            val shown = active.firstOrNull {
+                it.id == SessionPushNotifications.NOTIFICATION_ID &&
+                    (it.tag == key || it.notification.extras.getString(EXTRA_KEY) == key)
+            }
+            val tag = shown?.tag ?: key
+            leaving += tag
             if (shown != null && shown.notification.extras.getBoolean(EXTRA_LEAVING)) continue
             val kept = shown != null && (shown.notification.flags and FLAG_LIFETIME_EXTENDED_BY_DIRECT_REPLY) != 0
             if (shown != null && (replied || kept)) {
@@ -129,13 +148,13 @@ internal object PushNotifications {
                         .setOnlyAlertOnce(true)
                         .setTimeoutAfter(LEAVING_MILLISECONDS)
                     again.extras.putBoolean(EXTRA_LEAVING, true)
-                    manager.notify(key, SessionPushNotifications.NOTIFICATION_ID, again.build())
+                    manager.notify(tag, SessionPushNotifications.NOTIFICATION_ID, again.build())
                 }
             } else {
-                manager.cancel(key, SessionPushNotifications.NOTIFICATION_ID)
+                manager.cancel(tag, SessionPushNotifications.NOTIFICATION_ID)
             }
         }
-        removeEmptySummaries(context, leaving = keys)
+        removeEmptySummaries(context, leaving = leaving)
     }
 
     /** A project's stack header goes once its last notification has; [leaving] are the ones being removed now. */
@@ -158,14 +177,15 @@ internal object PushNotifications {
     fun showSendFailure(context: Context, target: Target) {
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         SystemNotificationChannels.ensure(context)
-        val builder = NotificationCompat.Builder(context, SystemNotificationChannels.PUSH_ATTENTION)
+        val builder = NotificationCompat.Builder(context, SystemNotificationChannels.AGENT_ALERTS)
             .setSmallIcon(R.drawable.ic_opencode_mark)
             .setContentTitle(target.title)
             .setContentText(localized(R.string.system_push_send_failed))
             .setAutoCancel(true)
             .setContentIntent(openIntent(context, target))
         builder.extras.putString(SessionPushNotifications.EXTRA_SESSION, target.sessionID)
-        runCatching { NotificationManagerCompat.from(context).notify(target.key, SessionPushNotifications.NOTIFICATION_ID, builder.build()) }
+        builder.extras.putString(EXTRA_KEY, target.key)
+        runCatching { NotificationManagerCompat.from(context).notify(target.tag, SessionPushNotifications.NOTIFICATION_ID, builder.build()) }
     }
 
     private fun updateLedger(context: Context, change: (PushLedger) -> Pair<PushLedger, Boolean>): Boolean = synchronized(lock) {
@@ -179,7 +199,7 @@ internal object PushNotifications {
     }
 
     @SuppressLint("MissingPermission")
-    private fun post(context: Context, ref: String, key: String, message: PushMessage, shown: PushShown) {
+    private fun post(context: Context, ref: String, key: String, tag: String, message: PushMessage, shown: PushShown) {
         if (SessionNotifications.shared.isOnScreen(message.sessionID)) return
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         SystemNotificationChannels.ensure(context)
@@ -217,17 +237,18 @@ internal object PushNotifications {
         }
         builder.extras.putString(SessionPushNotifications.EXTRA_SESSION, message.sessionID)
         builder.extras.putString(SessionPushNotifications.EXTRA_STATUS, message.type)
-        runCatching { NotificationManagerCompat.from(context).notify(key, SessionPushNotifications.NOTIFICATION_ID, builder.build()) }
+        builder.extras.putString(EXTRA_KEY, key)
+        runCatching { NotificationManagerCompat.from(context).notify(tag, SessionPushNotifications.NOTIFICATION_ID, builder.build()) }
             .onFailure { AppLog.app.error { "Push notification not posted: ${it::class.java.simpleName}" } }
         AppLog.app.info { "Push type=${message.type} shown actions=${shown.actions.size} rows=${shown.rows.size}" }
-        postSummary(context, key, group, folder, channel)
+        postSummary(context, tag, group, folder, channel)
     }
 
     /** One project's notifications stack under a header once there are two. */
     @SuppressLint("MissingPermission")
-    private fun postSummary(context: Context, key: String, group: String, folder: String?, channel: String) {
+    private fun postSummary(context: Context, tag: String, group: String, folder: String?, channel: String) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
-        val children = mutableSetOf(key)
+        val children = mutableSetOf(tag)
         for (active in manager.activeNotifications) {
             if (active.id != SessionPushNotifications.NOTIFICATION_ID || active.notification.group != group) continue
             if (active.notification.extras.getBoolean(EXTRA_LEAVING)) continue
@@ -378,11 +399,30 @@ internal object PushNotifications {
         return PendingIntent.getActivity(context, 0, launch, flags)
     }
 
-    private fun channel(kind: PushShown.Kind): String = when (kind) {
-        PushShown.Kind.Permission, PushShown.Kind.Question -> SystemNotificationChannels.PUSH_ATTENTION
-        PushShown.Kind.Finished -> SystemNotificationChannels.PUSH_FINISHED
-        PushShown.Kind.Failed -> SystemNotificationChannels.PUSH_FAILED
-        PushShown.Kind.Other -> SystemNotificationChannels.SESSIONS
+    /** T3's two push channels: alerts for what needs you or failed, silent activity for finished turns. */
+    internal fun channel(kind: PushShown.Kind): String = when (kind) {
+        PushShown.Kind.Permission, PushShown.Kind.Question, PushShown.Kind.Failed -> SystemNotificationChannels.AGENT_ALERTS
+        PushShown.Kind.Finished, PushShown.Kind.Other -> SystemNotificationChannels.AGENT_ACTIVITY
+    }
+
+    /**
+     * Removes everything this ref left behind on logout or unpair: its notifications (including
+     * group summaries) and its ledger history. Other servers' notifications and ledger stay.
+     */
+    internal fun forgetServer(context: Context, ref: String) {
+        val prefix = "$ref:"
+        val manager = context.getSystemService(NotificationManager::class.java)
+        if (manager != null) {
+            val children = mutableSetOf<String>()
+            for (notification in manager.activeNotifications) {
+                val tag = notification.tag ?: continue
+                if (!tag.startsWith(prefix)) continue
+                if (notification.id == SessionPushNotifications.NOTIFICATION_ID) children += tag
+                else manager.cancel(tag, notification.id)
+            }
+            cancel(context, children)
+        }
+        updateLedger(context) { ledger -> ledger.forgetting(ref) to false }
     }
 
     /** What a locked phone that hides notification content shows instead. */

@@ -201,4 +201,10 @@
     <string name="media_mcp_app_title">Aplikacija %1$s</string>
     <string name="media_mcp_app_loading">Učitavanje aplikacije</string>
     <string name="media_mcp_app_failed">Nije moguće prikazati aplikaciju %1$s</string>
+    <string name="media_diff_unified">Objedinjeno</string>
+    <string name="media_diff_split">Podijeljeno</string>
+    <string name="media_diff_empty">Nema promjena</string>
+    <string name="media_diff_no_matches">Nema podudaranja</string>
+    <string name="media_diff_previous_match">Prethodno podudaranje</string>
+    <string name="media_diff_next_match">Sljedeće podudaranje</string>
 </resources>

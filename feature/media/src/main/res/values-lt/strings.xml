@@ -202,4 +202,10 @@
     <string name="media_mcp_app_title">%1$s programa</string>
     <string name="media_mcp_app_loading">Įkeliama programa</string>
     <string name="media_mcp_app_failed">Nepavyko parodyti %1$s programos</string>
+    <string name="media_diff_unified">Suvienyta</string>
+    <string name="media_diff_split">Padalyta</string>
+    <string name="media_diff_empty">Pakeitimų nėra</string>
+    <string name="media_diff_no_matches">Atitikmenų nėra</string>
+    <string name="media_diff_previous_match">Ankstesnis atitikmuo</string>
+    <string name="media_diff_next_match">Kitas atitikmuo</string>
 </resources>

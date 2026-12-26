@@ -91,6 +91,17 @@ class AppIconBadgeTests {
         }
     }
 
+    @Test
+    fun forgettingAServerDropsItsMutedSessionsAndKeepsOtherServers() = runTest {
+        withDependenciesSuspending({ this[SharedStore] = SharedStore.inMemory() }) {
+            val notifications = SessionNotifications { _, _ -> }
+            val key = server.persistenceID
+            shared(SharedKeys.mutedSessionKeys).set(setOf("$key|kept", "$key|muted", "other|elsewhere"))
+            notifications.forget(key)
+            assertEquals(setOf("other|elsewhere"), shared(SharedKeys.mutedSessionKeys).value)
+        }
+    }
+
     // Node crypto ECDH/HKDF/AES-GCM vector: private scalars 1 and 2, nonce 00…0b.
     // Synthetic keys only; this also pins UTF-8, padded base64 and wire ordering.
     private val encryptedRef = "12345678-1234-1234-1234-123456789abc"

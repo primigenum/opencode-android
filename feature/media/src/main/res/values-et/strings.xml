@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">Rakendus %1$s</string>
     <string name="media_mcp_app_loading">Rakenduse laadimine</string>
     <string name="media_mcp_app_failed">Rakenduse %1$s kuvamine ebaõnnestus</string>
+    <string name="media_diff_unified">Ühendatud</string>
+    <string name="media_diff_split">Jagatud</string>
+    <string name="media_diff_empty">Muudatusi pole</string>
+    <string name="media_diff_no_matches">Vasteid pole</string>
+    <string name="media_diff_previous_match">Eelmine vaste</string>
+    <string name="media_diff_next_match">Järgmine vaste</string>
 </resources>

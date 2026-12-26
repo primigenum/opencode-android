@@ -35,6 +35,17 @@ data class PushLedger(
         return next.copy(shown = next.shown - key) to true
     }
 
+    /** The ledger without this ref's entries, keeping other servers' history. */
+    fun forgetting(ref: String): PushLedger {
+        val prefix = "$ref:"
+        fun <V> withoutPrefix(entries: Map<String, V>): Map<String, V> = entries.filterKeys { !it.startsWith(prefix) }
+        return PushLedger(
+            shown = withoutPrefix(shown),
+            cleared = withoutPrefix(cleared),
+            written = withoutPrefix(written),
+        )
+    }
+
     private fun pruned(now: Long): PushLedger {
         val stale = written.filterValues { now - it > KEEP_MILLISECONDS }.keys
         if (stale.isEmpty()) return this

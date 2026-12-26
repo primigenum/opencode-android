@@ -19,6 +19,8 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeExportFormat
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.ServerCapabilities
+import ai.opencode.server.model.ServerCapability
 import ai.opencode.server.model.SessionTitle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +48,14 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         val autoRenameFailed: Boolean = false,
         /** The composer's pick waiting for the next send: compaction applies it first, as the TUI does. */
         val pendingModel: OpenCodeModelRef? = null,
-    )
+        /** True when this sheet belongs to a session started by a subagent tool call. */
+        val isSubagent: Boolean = false,
+        /** The server's version table; unknown until [Action.CapabilitiesRequested] resolves it. */
+        val capabilities: ServerCapabilities = ServerCapabilities.unknown,
+    ) {
+        /** A subagent session forks only once the server is known to support it; root sessions fork on any server. */
+        val canFork: Boolean get() = !isSubagent || capabilities.supports(ServerCapability.SubagentFork)
+    }
 
     sealed interface Operation {
         data object Renaming : Operation
@@ -80,6 +89,8 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         data object AutoRenameFailureCleared : Action
         data object CompactTapped : Action
         data class CompactFinished(val error: OpenCodeClientError?, val model: OpenCodeModelRef?) : Action
+        data object CapabilitiesRequested : Action
+        data class CapabilitiesLoaded(val capabilities: ServerCapabilities) : Action
         data object ForkTapped : Action
         data class ForkFinished(val result: Result<OpenCodeSession>) : Action
         data class ExportTapped(val format: OpenCodeExportFormat, val title: String) : Action
@@ -209,8 +220,23 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
                 Reduced(next, Effect.send(Action.Delegate(Delegate.Compacted(action.model))))
             }
 
+            Action.CapabilitiesRequested -> {
+                if (state.capabilities.isKnown) return Reduced(state)
+                val client = dependency(OpenCodeClient)
+                val server = state.server
+                Reduced(
+                    state,
+                    Effect.run { send ->
+                        val capabilities = clientResult { client.capabilities(server) }.getOrElse { ServerCapabilities.unknown }
+                        send(Action.CapabilitiesLoaded(capabilities))
+                    },
+                )
+            }
+
+            is Action.CapabilitiesLoaded -> Reduced(state.copy(capabilities = action.capabilities))
+
             Action.ForkTapped -> {
-                if (state.operation != null) return Reduced(state)
+                if (state.operation != null || !state.canFork) return Reduced(state)
                 val client = dependency(OpenCodeClient)
                 val (server, sessionID) = state.server to state.sessionID
                 Reduced(

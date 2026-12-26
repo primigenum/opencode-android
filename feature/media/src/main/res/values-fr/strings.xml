@@ -201,4 +201,10 @@
     <string name="media_mcp_app_title">Application %1$s</string>
     <string name="media_mcp_app_loading">Chargement de l’application</string>
     <string name="media_mcp_app_failed">Impossible d’afficher l’application %1$s</string>
+    <string name="media_diff_unified">Unifié</string>
+    <string name="media_diff_split">Divisé</string>
+    <string name="media_diff_empty">Aucune modification</string>
+    <string name="media_diff_no_matches">Aucune correspondance</string>
+    <string name="media_diff_previous_match">Correspondance précédente</string>
+    <string name="media_diff_next_match">Correspondance suivante</string>
 </resources>

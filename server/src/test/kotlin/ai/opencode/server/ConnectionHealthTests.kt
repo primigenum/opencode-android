@@ -1,6 +1,7 @@
 package ai.opencode.server
 
 import ai.opencode.core.testing.TestIsolationRule
+import okhttp3.Request
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -82,5 +83,21 @@ class ConnectionHealthTests {
         assertEquals(8, OpenCodeServer.reachabilityRank("not a url"))
         assertTrue(OpenCodeServer.isLoopback("http://[::1]:4096"))
         assertFalse(OpenCodeServer.isLoopback("http://localhost.example.com"))
+    }
+
+    @Test
+    fun httpClientStripsCredentialsFromACleartextAlternateOfAnHTTPSOnlyServer() {
+        val server = OpenCodeServer(
+            url = "https://100.114.13.77:49374", username = "opencode", password = "token",
+            alternateURLs = listOf("http://192.168.1.155:49374"),
+        )
+        val leaked = Request.Builder()
+            .url("http://192.168.1.155:49374/api/info")
+            .header("Authorization", "Bearer leaked")
+            .build()
+        assertEquals(server.basicAuthorization, server.preparedRequest(Request.Builder().url("https://100.114.13.77:49374/api/info").build()).header("Authorization"))
+        assertEquals(null, server.preparedRequest(leaked).header("Authorization"))
+        val elsewhere = Request.Builder().url("https://elsewhere.example/api/info").header("Authorization", "Bearer other").build()
+        assertEquals("Requests elsewhere go out untouched", "Bearer other", server.preparedRequest(elsewhere).header("Authorization"))
     }
 }

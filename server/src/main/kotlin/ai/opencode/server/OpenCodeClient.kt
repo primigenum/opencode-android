@@ -15,6 +15,7 @@ import ai.opencode.server.live.requestCallMCPAppTool
 import ai.opencode.server.live.requestCancelForm
 import ai.opencode.server.live.requestCancelIntegrationOAuth
 import ai.opencode.server.live.requestCancelPendingInput
+import ai.opencode.server.live.requestCapabilities
 import ai.opencode.server.live.requestClearRevert
 import ai.opencode.server.live.requestCommands
 import ai.opencode.server.live.requestCompactSession
@@ -145,6 +146,7 @@ import ai.opencode.server.live.requestRenameCredential
 import ai.opencode.server.live.requestStartIntegrationCommand
 import ai.opencode.server.model.OpenCodeCommandStatus
 import ai.opencode.server.model.OpenCodeFormAnswer
+import ai.opencode.server.model.ServerCapabilities
 
 /**
  * The V2 OpenCode server client: a value of suspend functions, read with
@@ -269,6 +271,8 @@ data class OpenCodeClient(
     val historyPage: suspend (server: OpenCodeServer, sessionID: String, cursor: String?) -> OpenCodeTranscriptPage,
     /** Settings › Developer › Server Details: MCP servers, skills, and sign-ins for the server's own location. */
     val serverCapabilities: suspend (server: OpenCodeServer) -> OpenCodeServerCapabilities,
+    /** The server's version line and capability table, cached 30 s; unknown when it can't be read. */
+    val capabilities: suspend (server: OpenCodeServer) -> ServerCapabilities = { ServerCapabilities.unknown },
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
     /** A resource an MCP App's view reads in a session, such as the view's own HTML: its contents. */
     val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> List<JsonObject>,
@@ -439,6 +443,7 @@ data class OpenCodeClient(
             exportSession = ::requestExportSession,
             historyPage = ::requestHistoryPage,
             serverCapabilities = ::requestServerCapabilities,
+            capabilities = ::requestCapabilities,
             setMCPConnected = ::requestSetMCPConnected,
             mcpAppResource = ::requestMCPAppResource,
             callMCPAppTool = ::requestCallMCPAppTool,
@@ -547,6 +552,7 @@ data class OpenCodeClient(
                     exportSession = { _, _ -> unimplemented("exportSession") },
                     historyPage = { _, _, _ -> unimplemented("historyPage") },
                     serverCapabilities = { OpenCodeServerCapabilities.empty },
+                    capabilities = { ServerCapabilities.unknown },
                     setMCPConnected = { _, _, _ -> },
                     mcpAppResource = { _, _, _, _, _ -> unimplemented("mcpAppResource") },
                     callMCPAppTool = { _, _, _, _, _, _ -> unimplemented("callMCPAppTool") },

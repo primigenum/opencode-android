@@ -199,4 +199,10 @@
     <string name="media_mcp_app_title">%1$sのアプリ</string>
     <string name="media_mcp_app_loading">アプリを読み込み中</string>
     <string name="media_mcp_app_failed">%1$sのアプリを表示できませんでした</string>
+    <string name="media_diff_unified">統合</string>
+    <string name="media_diff_split">分割</string>
+    <string name="media_diff_empty">変更なし</string>
+    <string name="media_diff_no_matches">一致なし</string>
+    <string name="media_diff_previous_match">前の一致</string>
+    <string name="media_diff_next_match">次の一致</string>
 </resources>

@@ -251,6 +251,7 @@ class OpenCodeClientDecodingTests {
         val archived = """{"id":"ses_archived","projectID":"p","title":"Old","location":{"directory":"/project"},"time":{"updated":2000,"archived":1500}}"""
         val fixture = WireFixture { request ->
             when (request.route) {
+                "GET /api/info" -> Reply.Json(200, """{"version":"2.1.0","pid":1}""")
                 "GET /api/session" -> Reply.Json(200, "{\"data\":[$archived]}")
                 "PATCH /api/session/ses_archived" -> Reply.status(204)
                 else -> Reply.status(404)
@@ -269,7 +270,11 @@ class OpenCodeClientDecodingTests {
             assertEquals("old", fixture.requests[1].queryValue("search"))
 
             OpenCodeClient.liveValue.unarchiveSession(fixture.server, "ses_archived")
-            assertEquals(json("""{"archived":false}"""), fixture.requests[2].json())
+            assertEquals(
+                listOf("GET /api/session", "GET /api/session", "GET /api/info", "PATCH /api/session/ses_archived"),
+                fixture.requests.map { it.route },
+            )
+            assertEquals(json("""{"archived":false}"""), fixture.requests[3].json())
         }
     }
 

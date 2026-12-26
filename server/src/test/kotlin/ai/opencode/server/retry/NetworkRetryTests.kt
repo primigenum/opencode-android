@@ -819,22 +819,31 @@ class NetworkRetryWireTests {
         val attempts = AtomicInteger(0)
         WireFixture { request ->
             when {
+                request.route == "GET /api/info" -> Reply.Json(200, """{"version":"2.1.0","pid":1}""")
                 request.route.startsWith("GET") -> Reply.Json(200, sessionReply(archived = true))
                 attempts.incrementAndGet() == 1 -> Reply.Failure(UrlErrorCode.NETWORK_CONNECTION_LOST)
                 else -> Reply.status(204)
             }
         }.use { fixture ->
             retrying { client.archiveSession(fixture.server, "ses_1") }
-            assertEquals(List(2) { "PATCH /api/session/ses_1" } + "GET /api/session/ses_1", fixture.requests.map { it.route })
-            assertEquals("true", fixture.requests[0].json()["archived"]?.jsonPrimitive?.content)
-            assertEquals(1, fixture.requests[0].json().size)
+            assertEquals(
+                listOf("GET /api/info", "PATCH /api/session/ses_1", "PATCH /api/session/ses_1", "GET /api/session/ses_1"),
+                fixture.requests.map { it.route },
+            )
+            val patch = fixture.requests[1]
+            assertEquals("true", patch.json()["archived"]?.jsonPrimitive?.content)
+            assertEquals(1, patch.json().size)
         }
     }
 
     @Test
     fun archivingASessionFailsWhenTheServerLeavesItUnarchived() = runTest {
         WireFixture { request ->
-            if (request.route.startsWith("GET")) Reply.Json(200, sessionReply(archived = false)) else Reply.status(204)
+            when {
+                request.route == "GET /api/info" -> Reply.Json(200, """{"version":"2.1.0","pid":1}""")
+                request.route.startsWith("GET") -> Reply.Json(200, sessionReply(archived = false))
+                else -> Reply.status(204)
+            }
         }.use { fixture ->
             val error = runCatching { client.archiveSession(fixture.server, "ses_1") }.exceptionOrNull()
             assertEquals("This server doesn’t support archiving. Update OpenCode on your computer.", error?.message)
@@ -844,10 +853,124 @@ class NetworkRetryWireTests {
     @Test
     fun archivingASessionSucceedsWhenItCannotBeReadBack() = runTest {
         WireFixture { request ->
-            if (request.route.startsWith("GET")) Reply.Failure(UrlErrorCode.NETWORK_CONNECTION_LOST) else Reply.status(204)
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, """{"version":"2.1.0","pid":1}""")
+                else -> if (request.route.startsWith("GET")) Reply.Failure(UrlErrorCode.NETWORK_CONNECTION_LOST) else Reply.status(204)
+            }
         }.use { fixture ->
             client.archiveSession(fixture.server, "ses_1")
-            assertEquals(listOf("PATCH /api/session/ses_1", "GET /api/session/ses_1"), fixture.requests.map { it.route })
+            assertEquals(listOf("GET /api/info", "PATCH /api/session/ses_1", "GET /api/session/ses_1"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun archivingASessionBefore21FailsWithoutPatching() = runTest {
+        WireFixture { request ->
+            if (request.route == "GET /api/info") Reply.Json(200, """{"version":"2.0.5","pid":1}""") else Reply.status(204)
+        }.use { fixture ->
+            val error = runCatching { client.archiveSession(fixture.server, "ses_1") }.exceptionOrNull()
+            assertEquals("This server doesn’t support archiving. Update OpenCode on your computer.", error?.message)
+            assertEquals(listOf("GET /api/info"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun archivingASessionOnV1FailsWithoutPatching() = runTest {
+        WireFixture { request ->
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, "<!doctype html><html></html>", mapOf("Content-Type" to "text/html"))
+                "GET /global/health" -> Reply.Json(200, """{"healthy":true,"version":"1.18.32"}""")
+                else -> Reply.status(204)
+            }
+        }.use { fixture ->
+            val error = runCatching { client.archiveSession(fixture.server, "ses_1") }.exceptionOrNull()
+            assertEquals("This server doesn’t support archiving. Update OpenCode on your computer.", error?.message)
+            assertEquals(listOf("GET /api/info", "GET /global/health"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun archivingAnUnknownVersionTakesTheLegacyPath() = runTest {
+        WireFixture { request ->
+            when {
+                request.route == "GET /api/info" -> Reply.Json(200, """{"version":"test-current","pid":1}""")
+                request.route == "GET /global/health" -> Reply.Json(200, """{"healthy":true,"version":"test-current"}""")
+                request.route.startsWith("GET") -> Reply.Json(200, sessionReply(archived = true))
+                else -> Reply.status(204)
+            }
+        }.use { fixture ->
+            client.archiveSession(fixture.server, "ses_1")
+            client.archiveSession(fixture.server, "ses_1")
+            assertEquals(
+                listOf(
+                    "GET /api/info", "GET /global/health", "PATCH /api/session/ses_1", "GET /api/session/ses_1",
+                    "GET /api/info", "GET /global/health", "PATCH /api/session/ses_1", "GET /api/session/ses_1",
+                ),
+                fixture.requests.map { it.route },
+            )
+        }
+    }
+
+    @Test
+    fun unarchivingASessionPatchesArchivedFalseOnV21() = runTest {
+        WireFixture { request ->
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, """{"version":"2.1.0","pid":1}""")
+                else -> Reply.status(204)
+            }
+        }.use { fixture ->
+            client.unarchiveSession(fixture.server, "ses_1")
+            assertEquals(listOf("GET /api/info", "PATCH /api/session/ses_1"), fixture.requests.map { it.route })
+            val patch = fixture.requests[1]
+            assertEquals("false", patch.json()["archived"]?.jsonPrimitive?.content)
+            assertEquals(1, patch.json().size)
+        }
+    }
+
+    @Test
+    fun unarchivingASessionBefore21FailsWithoutPatching() = runTest {
+        WireFixture { request ->
+            if (request.route == "GET /api/info") Reply.Json(200, """{"version":"2.0.5","pid":1}""") else Reply.status(204)
+        }.use { fixture ->
+            val error = runCatching { client.unarchiveSession(fixture.server, "ses_1") }.exceptionOrNull()
+            assertEquals("This server doesn’t support archiving. Update OpenCode on your computer.", error?.message)
+            assertEquals(listOf("GET /api/info"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun unarchivingASessionOnV1FailsWithoutPatching() = runTest {
+        WireFixture { request ->
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, "<!doctype html><html></html>", mapOf("Content-Type" to "text/html"))
+                "GET /global/health" -> Reply.Json(200, """{"healthy":true,"version":"1.18.32"}""")
+                else -> Reply.status(204)
+            }
+        }.use { fixture ->
+            val error = runCatching { client.unarchiveSession(fixture.server, "ses_1") }.exceptionOrNull()
+            assertEquals("This server doesn’t support archiving. Update OpenCode on your computer.", error?.message)
+            assertEquals(listOf("GET /api/info", "GET /global/health"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun unarchivingAnUnknownVersionTakesTheLegacyPath() = runTest {
+        WireFixture { request ->
+            when (request.route) {
+                "GET /api/info" -> Reply.Json(200, """{"version":"test-current","pid":1}""")
+                "GET /global/health" -> Reply.Json(200, """{"healthy":true,"version":"test-current"}""")
+                else -> Reply.status(204)
+            }
+        }.use { fixture ->
+            client.unarchiveSession(fixture.server, "ses_1")
+            client.unarchiveSession(fixture.server, "ses_1")
+            assertEquals(
+                listOf(
+                    "GET /api/info", "GET /global/health", "PATCH /api/session/ses_1",
+                    "GET /api/info", "GET /global/health", "PATCH /api/session/ses_1",
+                ),
+                fixture.requests.map { it.route },
+            )
         }
     }
 

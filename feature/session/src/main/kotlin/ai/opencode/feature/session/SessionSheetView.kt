@@ -203,11 +203,15 @@ data class SessionSheetDetails(
     val contextFraction: Double?,
     val contextLimit: Int?,
     val sessionCost: Double?,
+    /** Background agents, shells or scripts are still running for this session. */
+    val hasBackgroundWork: Boolean = false,
+    /** The server holds the session as working while background work resumes (V2 background wait). */
+    val backgroundWait: Boolean = false,
 ) {
     val status: SessionSheetStatus
         get() = when {
             hasPendingRequests -> SessionSheetStatus.Waiting
-            isBusy -> SessionSheetStatus.Working
+            isBusy || (backgroundWait && hasBackgroundWork) -> SessionSheetStatus.Working
             else -> SessionSheetStatus.Idle
         }
 }
@@ -262,6 +266,7 @@ private fun SessionSheetContent(
 ) {
     val state by sheet.collectState()
     val isListRow = context.isPinned != null
+    LaunchedEffect(state.sessionID) { sheet.send(SessionSheetFeature.Action.CapabilitiesRequested) }
     Column(
         Modifier
             .verticalScroll(rememberScrollState())
@@ -371,7 +376,7 @@ private class SessionSheetPrewarmModel(val state: SessionSheetFeature.State, val
 /** A neutral session with the real model, so the warm-up lays out what the sheet will. */
 private fun prewarmModel(real: SessionSheetDetails) = SessionSheetPrewarmModel(
     state = SessionSheetFeature.State(server = OpenCodeServer(url = "", username = "", password = ""), sessionID = ""),
-    details = real.copy(session = null, hasPendingRequests = false, isBusy = false),
+    details = real.copy(session = null, hasPendingRequests = false, isBusy = false, hasBackgroundWork = false, backgroundWait = false),
     context = SessionListContext(isPinned = false),
 )
 
@@ -535,9 +540,11 @@ private fun Tiles(
                 send(SessionSheetFeature.Action.CompactTapped)
             }
         }
-        add {
-            ActionTile(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch, state.operation == SessionSheetFeature.Operation.Forking, isBusy, "fork") {
-                send(SessionSheetFeature.Action.ForkTapped)
+        if (state.canFork) {
+            add {
+                ActionTile(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch, state.operation == SessionSheetFeature.Operation.Forking, isBusy, "fork") {
+                    send(SessionSheetFeature.Action.ForkTapped)
+                }
             }
         }
         add { ExportTile(state.operation is SessionSheetFeature.Operation.Exporting, isBusy) { send(SessionSheetFeature.Action.ExportTapped(it, title ?: untitledSession)) } }

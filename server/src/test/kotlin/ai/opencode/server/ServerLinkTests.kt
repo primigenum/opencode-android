@@ -163,10 +163,16 @@ class ServerLinkTests {
 
     @Test fun aCodeWithOnlyTheTunnelStillLetsADirectAddressWinAtHome() = runTest {
         // The desktop's QR and `opencode pair --remote` name only the tunnel.
-        val pairedByTunnel = pairedByURL.copy(url = tunnel, alternateURLs = listOf(lan, tailnet), preferredURLs = listOf(tunnel))
-        assertEquals(listOf(tunnel, lan, tailnet), pairedByTunnel.firstAttemptURLs)
-        val store = ServerLinkStore(health = { server -> delay(if (server.url == lan) 5.milliseconds else 150.milliseconds) })
-        assertEquals(lan, store.probe(pairedByTunnel).url)
+        val lanTLS = "https://192.168.1.155:49374"
+        val tailnetTLS = "https://100.114.13.77:49374"
+        val pairedByTunnel = pairedByURL.copy(url = tunnel, alternateURLs = listOf(lanTLS, tailnetTLS), preferredURLs = listOf(tunnel))
+        assertEquals(listOf(tunnel, lanTLS, tailnetTLS), pairedByTunnel.firstAttemptURLs)
+        val store = ServerLinkStore(health = { server -> delay(if (server.url == lanTLS) 5.milliseconds else 150.milliseconds) })
+        assertEquals(lanTLS, store.probe(pairedByTunnel).url)
+        // A plain-HTTP direct address is never tried once the server was paired over HTTPS.
+        val pairedWithCleartext = pairedByURL.copy(url = tunnel, alternateURLs = listOf(lan, tailnet), preferredURLs = listOf(tunnel))
+        assertEquals(listOf(tunnel), pairedWithCleartext.allowedURLs)
+        assertEquals(listOf(tunnel), pairedWithCleartext.firstAttemptURLs)
         // A tailnet address the code named holds back both the LAN and the tunnel.
         assertEquals(listOf(tailnet), pairedByURL.firstAttemptURLs)
     }
@@ -582,12 +588,39 @@ class ServerLinkTests {
         // Answering on the tailnet address: no café LAN can stand in for it.
         assertTrue(silent.identifies(open.at(tailnet)))
         assertTrue(ours.identifies(open.at(tailnet)))
-        assertTrue("A password already proves who answered", foreign.identifies(saved))
+        assertFalse("A password doesn't identify a server that lists foreign addresses", foreign.identifies(saved))
+        assertTrue("A password still identifies a server that doesn't list addresses", silent.identifies(saved))
+        assertTrue("Our own listed address identifies the server with a password", ours.identifies(saved))
         assertTrue("One address has nothing to confuse", foreign.identifies(OpenCodeServer(url = lan, username = "opencode", password = "")))
         // Two LAN addresses: the other one counts.
         val twoLAN = OpenCodeServer(url = lan, username = "opencode", password = "", alternateURLs = listOf("http://10.0.0.5:49374"))
         assertTrue(ServerInfoPayload(version = "2", pid = 1, urls = listOf("http://10.0.0.5:49374")).identifies(twoLAN))
         assertFalse(sameLANAddress.identifies(twoLAN))
+        // A server that requires HTTPS rejects an HTTP downgrade whatever it reports.
+        val https = saved.copy(url = "https://192.168.1.155:49374", alternateURLs = listOf("https://100.114.13.77:49374"))
+        assertTrue(https.requiresHTTPS)
+        assertEquals(https.candidateURLs, https.allowedURLs)
+        assertFalse("Cleartext never identifies an HTTPS-only server", ours.identifies(https.at(lan)))
+        val mixed = saved.copy(url = "https://192.168.1.155:49374", alternateURLs = listOf(lan, tailnet))
+        assertEquals("Plain-HTTP alternates are dropped", listOf("https://192.168.1.155:49374"), mixed.allowedURLs)
+        assertFalse("An HTTPS match is required", ServerInfoPayload(version = "2", pid = 1, urls = listOf(tailnet)).identifies(mixed))
+    }
+
+    @Test fun anHTTPSOnlyServerNeverRacesOrAdoptsItsCleartextAddress() = runTest {
+        val httpsTailnet = "https://100.114.13.77:49374"
+        val httpAlternate = "http://192.168.1.155:49374"
+        val server = OpenCodeServer(
+            url = httpsTailnet, username = "opencode", password = "1790000000.token", alternateURLs = listOf(httpAlternate),
+        )
+        assertEquals(listOf(httpsTailnet), server.allowedURLs)
+        val calls = Collections.synchronizedList(mutableListOf<String>())
+        val store = ServerLinkStore(health = { candidate -> calls += candidate.url })
+        assertEquals(httpsTailnet, store.probe(server).url)
+        assertEquals("The plain-HTTP address is never attempted", listOf(httpsTailnet), calls.toList())
+        assertEquals(httpsTailnet, store.route(server).url)
+        assertEquals("The plain-HTTP address is never attempted by a request", listOf(httpsTailnet), calls.toList())
+        store.adopt(server.at(httpAlternate))
+        assertEquals("The plain-HTTP address is never adopted", httpsTailnet, store.resolve(server).url)
     }
 
     @Test fun originsMatchAcrossSpellings() {

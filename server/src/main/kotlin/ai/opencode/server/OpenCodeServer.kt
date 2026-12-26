@@ -49,6 +49,16 @@ data class OpenCodeServer(
      * ([displayName]). Kept apart from [name] so it never passes for one the user chose.
      */
     val reportedHostname: String? = null,
+    /**
+     * Paired over HTTPS, so plain-HTTP addresses are never used for it ([allowedURLs]): a
+     * pairing code that lists an HTTPS address must not later be talked to in cleartext.
+     */
+    val httpsOnly: Boolean = false,
+    /**
+     * The server's saved origin is plain HTTP; an HTTPS alternate winning a race ([at]) doesn't
+     * make it HTTPS-only, so its LAN/tailnet addresses stay usable.
+     */
+    val httpOrigin: Boolean = false,
 ) {
     @Serializable
     data class Header(val name: String, val value: String) {
@@ -77,6 +87,39 @@ data class OpenCodeServer(
     val candidateURLs: List<String> get() = (listOf(url) + alternateURLs).distinct()
 
     /**
+     * Whether this server's origin is HTTPS: paired over HTTPS, or saved with an HTTPS address.
+     * An HTTP-origin server whose HTTPS alternate won a race keeps its cleartext addresses.
+     */
+    val requiresHTTPS: Boolean
+        get() = httpsOnly || (isSecure && !httpOrigin)
+
+    /** The addresses requests may use: every candidate, or only its HTTPS ones when [requiresHTTPS]. */
+    val allowedURLs: List<String>
+        get() = if (requiresHTTPS) candidateURLs.filter(::isHTTPS) else candidateURLs
+
+    /**
+     * Whether an answer of `GET /api/info` listing [listedURLs] identifies this server, with
+     * [url] as the address that answered ([requestHealth]). An HTTP answer never identifies a
+     * server that requires HTTPS. A single address has nothing to confuse. When the answer lists
+     * addresses, one of our allowed ones must be among them — a password proves the server holds
+     * it, not that it is ours. Without a password, an answer on a local network could come from
+     * any OpenCode server that happens to use the same address on whatever network the phone is
+     * on, so it must list one of our other addresses: one off the local network when we have one
+     * (another LAN address could collide too), and it can't stay quiet about its addresses.
+     */
+    fun identifies(listedURLs: List<String>?): Boolean {
+        if (requiresHTTPS && !isSecure) return false
+        if (candidateURLs.size <= 1) return true
+        if (password.isNotEmpty()) return listedURLs.isNullOrEmpty() || overlap(listedURLs, allowedURLs)
+        val others = allowedURLs.filter { it != url }
+        if (!isLocal(url)) {
+            return listedURLs == null || overlap(listedURLs, allowedURLs)
+        }
+        val remote = others.filter { !isLocal(it) }
+        return if (listedURLs == null) remote.isEmpty() else overlap(listedURLs, if (remote.isEmpty()) others else remote)
+    }
+
+    /**
      * This server with [preferred]'s address order, when both list the same addresses. Pairing
      * or the person set that order; which address answered last is runtime state
      * ([ServerLinkClient]) and never reorders it.
@@ -94,11 +137,12 @@ data class OpenCodeServer(
      */
     val firstAttemptURLs: List<String>
         get() {
-            val preferred = candidateURLs.filter { it in preferredURLs }
-            if (preferred.isEmpty()) return candidateURLs
+            val allowed = allowedURLs
+            val preferred = allowed.filter { it in preferredURLs }
+            if (preferred.isEmpty()) return allowed
             val preferredIsDirect = preferred.any { ConnectionRoute.of(it).isDirect }
             val first = mutableListOf<String>()
-            for (candidate in candidateURLs) {
+            for (candidate in allowed) {
                 if (candidate in preferred) {
                     first += candidate
                 } else if (!preferredIsDirect && ConnectionRoute.of(candidate).isDirect) {
@@ -108,7 +152,14 @@ data class OpenCodeServer(
             return first
         }
 
-    fun at(url: String): OpenCodeServer = copy(url = url, alternateURLs = candidateURLs.filter { it != url })
+    fun at(url: String): OpenCodeServer = copy(
+        url = url,
+        alternateURLs = candidateURLs.filter { it != url },
+        // Moving an HTTPS-origin server to cleartext keeps the HTTPS requirement: that's a
+        // downgrade. An HTTP-origin server moving to an HTTPS alternate stays HTTP-origin.
+        httpsOnly = httpsOnly || (!httpOrigin && isSecure && !isHTTPS(url)),
+        httpOrigin = httpOrigin || (!requiresHTTPS && isHTTPS(url)),
+    )
 
     /** "127.0.0.1:4096" — the address in use, without its scheme. */
     val host: String
@@ -160,10 +211,15 @@ data class OpenCodeServer(
         return request
     }
 
-    /** Whether [url] shares scheme, host, and effective port with any of this server's addresses. */
-    fun matchesOrigin(url: String): Boolean {
+    /** Whether [url] shares scheme, host, and effective port with an address requests may use. */
+    fun matchesOrigin(url: String): Boolean = matchesOrigin(url, allowedURLs)
+
+    /** Like [matchesOrigin], over every saved address including ones [requiresHTTPS] forbids. */
+    private fun matchesCandidateOrigin(url: String): Boolean = matchesOrigin(url, candidateURLs)
+
+    private fun matchesOrigin(url: String, candidates: List<String>): Boolean {
         val target = HttpOrigin.of(UrlParts.parse(url) ?: return false) ?: return false
-        return candidateURLs.any { candidate ->
+        return candidates.any { candidate ->
             val parts = UrlParts.parse(candidate.trimmedWhitespace()) ?: return@any false
             HttpOrigin.of(parts) == target
         }
@@ -203,7 +259,7 @@ data class OpenCodeServer(
         return saved.none { supersedes(it) || it.candidateURLs.any(addresses::contains) }
     }
 
-    val isSecure: Boolean get() = url.lowercase().startsWith("https")
+    val isSecure: Boolean get() = isHTTPS(url)
 
     /** Paired via a V2 `opencode pair` link: the password is a signed session token (`<expiry>.<signature>`). */
     val usesPairingToken: Boolean get() = PAIRING_TOKEN.matches(password)
@@ -288,15 +344,27 @@ data class OpenCodeServer(
      * origins, for image loaders and media players. Requests elsewhere go out untouched.
      */
     fun httpClient(base: OkHttpClient): OkHttpClient = base.newBuilder()
-        .addInterceptor(Interceptor { chain ->
-            val request = chain.request()
-            if (!matchesOrigin(request.url)) return@Interceptor chain.proceed(request)
-            chain.proceed(authorize(request.newBuilder()).build())
-        })
+        .addInterceptor(Interceptor { chain -> chain.proceed(preparedRequest(chain.request())) })
         .build()
+
+    /**
+     * The request [httpClient] sends: authorized for an allowed origin; stripped of credentials
+     * for a cleartext address of a server that requires HTTPS, even one the caller set itself;
+     * otherwise untouched.
+     */
+    internal fun preparedRequest(request: Request): Request {
+        if (matchesOrigin(request.url)) return authorize(request.newBuilder()).build()
+        if (requiresHTTPS && !request.url.isHttps && matchesCandidateOrigin(request.url.toString())) {
+            return request.newBuilder().removeHeader("Authorization").build()
+        }
+        return request
+    }
 
     companion object {
         private val PAIRING_TOKEN = Regex("^[0-9]{10,}\\.[A-Za-z0-9_-]{20,}$")
+
+        /** Whether [url] is an HTTPS address (`https://…`, outer whitespace and case ignored). */
+        fun isHTTPS(url: String): Boolean = url.trimmedWhitespace().lowercase().startsWith("https://")
 
         /**
          * "http://100.64.0.3:4096": scheme, host and port, lowercased, with the scheme's default
@@ -538,4 +606,22 @@ data class HostAddress(
             return words.flatMap { listOf((it shr 8) and 0xff, it and 0xff) }
         }
     }
+}
+
+private fun isLocal(url: String): Boolean {
+    val route = ConnectionRoute.of(url)
+    return route == ConnectionRoute.LocalNetwork || route == ConnectionRoute.Loopback
+}
+
+private fun overlap(urls: List<String>, candidates: List<String>): Boolean {
+    val ours = HashSet<String>()
+    for (candidate in candidates) {
+        val origin = OpenCodeServer.origin(candidate) ?: continue
+        ours.add(origin)
+    }
+    for (url in urls) {
+        val origin = OpenCodeServer.origin(url) ?: continue
+        if (origin in ours) return true
+    }
+    return false
 }

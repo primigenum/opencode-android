@@ -1186,6 +1186,39 @@ class SendOutboxTests {
         h.skipInFlightEffects()
     }
 
+    /**
+     * A stream reconnect and a durable-gap invalidation while a prompt's POST is still out only
+     * re-read REST: the outbox keeps owning delivery and never POSTs the prompt twice or mints a
+     * second message ID.
+     */
+    @Test fun reconnectAndInvalidationDoNotResendAPromptStillBeingPosted() = outboxTest { h ->
+        val posts = Posts()
+        val held = Gate()
+        val store = h.store(h.idle(draft = "hello"), posts, post = { _, _ -> held.wait() })
+
+        store.send(Action.SendTapped)
+        settle()
+        assertEquals(listOf(first), posts.ids)
+        assertEquals(listOf(first), store.state.items.map { it.id })
+
+        store.send(Action.EventStreamConnected(server))
+        store.send(Action.MessageInvalidated(session.id))
+        repeat(6) {
+            settle()
+            store.skipReceivedActions()
+        }
+
+        assertEquals("The outbox must not POST the prompt again", 1, posts.count)
+        assertEquals(listOf(first), posts.ids)
+        assertEquals(
+            "REST resync keeps the optimistic prompt and does not add another",
+            listOf(first),
+            store.state.items.map { it.id },
+        )
+        assertTrue(store.state.failedSends.isEmpty())
+        h.skipInFlightEffects()
+    }
+
     // endregion
 
     /** A second phase of a test on a fresh [Harness] (own scope and shared store) after the first's effects were skipped. */

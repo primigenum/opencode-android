@@ -1145,6 +1145,8 @@ private fun sessionSheetDetails(state: State) = SessionSheetDetails(
     contextFraction = state.contextFraction,
     contextLimit = state.contextLimit,
     sessionCost = state.sessionCost,
+    hasBackgroundWork = state.hasBackgroundWork,
+    backgroundWait = state.sessionSheet?.capabilities?.backgroundWait == true,
 )
 
 /** Location access off: Open Settings. */

@@ -200,4 +200,10 @@
     <string name="media_mcp_app_title">%1$s एप</string>
     <string name="media_mcp_app_loading">एप लोड गर्दै</string>
     <string name="media_mcp_app_failed">%1$s एप देखाउन सकिएन</string>
+    <string name="media_diff_unified">एकीकृत</string>
+    <string name="media_diff_split">विभाजित</string>
+    <string name="media_diff_empty">कुनै परिवर्तन छैन</string>
+    <string name="media_diff_no_matches">कुनै मेल छैन</string>
+    <string name="media_diff_previous_match">अघिल्लो मेल</string>
+    <string name="media_diff_next_match">अर्को मेल</string>
 </resources>

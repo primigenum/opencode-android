@@ -799,6 +799,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object NetworkPath : CancelID
         data object ConnectionGrace : CancelID
         data object LiveUpdatesAfterLeaving : CancelID
+        data object RouteProbe : CancelID
         data object SessionActivityWait : CancelID
         data class CachedTranscript(val sessionID: String) : CancelID
         data object LinkedSessionOpen : CancelID

@@ -133,6 +133,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val preferredURLs: List<String> = emptyList(),
         /** The machine's name the server reported at pairing (`OpenCodeServer.reportedHostname`). */
         val reportedHostname: String? = null,
+        /** The paired server requires HTTPS (`OpenCodeServer.httpsOnly`). */
+        val httpsOnly: Boolean = false,
+        /** The server's saved origin is plain HTTP (`OpenCodeServer.httpOrigin`). */
+        val httpOrigin: Boolean = false,
         val isScanningPairingCode: Boolean = false,
         val pendingPairing: PendingPairing? = null,
         val ignoredPendingPairingCount: Int = 0,
@@ -198,6 +202,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                     },
                     preferredURLs = preferredURLs,
                     reportedHostname = reportedHostname,
+                    httpsOnly = httpsOnly,
+                    httpOrigin = httpOrigin,
                 )
             }
 
@@ -271,6 +277,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             alternateURLs = server.alternateURLs,
             preferredURLs = server.preferredURLs,
             reportedHostname = server.reportedHostname,
+            httpsOnly = server.httpsOnly,
+            httpOrigin = server.httpOrigin,
             serverName = server.name ?: "",
             headers = server.headers,
         )
@@ -760,7 +768,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val original = next.editingSavedServer
         // A changed address replaces the old one; stale pairing alternates must not silently
         // reconnect to the address the user just edited.
-        if (original != null && next.serverURL != original.url) next = next.copy(alternateURLs = emptyList(), preferredURLs = emptyList(), reportedHostname = null)
+        if (original != null && next.serverURL != original.url) {
+            next = next.copy(
+                alternateURLs = emptyList(), preferredURLs = emptyList(), reportedHostname = null,
+                httpsOnly = false, httpOrigin = false,
+            )
+        }
         next = next.copy(manualEntryDraft = next.server)
         // A server added from the drawer is switched to like a saved one; an edit of the server
         // in use reconnects it, which ends its Home first.
@@ -1037,9 +1050,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             // remembering this one drops it whatever the sessions' read does.
             val superseded = next.knownServers
                 .filter { server.supersedes(it) && it.persistenceID != server.persistenceID }
-                .map { it.persistenceID }.toSet().sorted()
-            superseded.forEach { id ->
-                val reduced = forgetIdentity(id, next)
+                .distinctBy { it.persistenceID }
+                .sortedBy { it.persistenceID }
+            superseded.forEach { old ->
+                val reduced = forgetIdentity(old, next)
                 next = reduced.state
                 forgotten += reduced.effect
             }
@@ -1092,7 +1106,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         var forgotten: Effect<Action> = Effect.cancel(CancelID.SwitchTimeout)
         next.editingSavedServer?.let { original ->
             if (original.persistenceID != server.persistenceID) {
-                val reduced = forgetIdentity(original.persistenceID, next)
+                val reduced = forgetIdentity(original, next)
                 next = reduced.state
                 forgotten = Effect.merge(forgotten, reduced.effect)
             }

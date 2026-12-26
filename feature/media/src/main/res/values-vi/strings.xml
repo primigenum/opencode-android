@@ -199,4 +199,10 @@
     <string name="media_mcp_app_title">Ứng dụng %1$s</string>
     <string name="media_mcp_app_loading">Đang tải ứng dụng</string>
     <string name="media_mcp_app_failed">Không thể hiển thị ứng dụng %1$s</string>
+    <string name="media_diff_unified">Hợp nhất</string>
+    <string name="media_diff_split">Chia đôi</string>
+    <string name="media_diff_empty">Không có thay đổi</string>
+    <string name="media_diff_no_matches">Không có kết quả khớp</string>
+    <string name="media_diff_previous_match">Kết quả khớp trước</string>
+    <string name="media_diff_next_match">Kết quả khớp tiếp theo</string>
 </resources>

@@ -25,6 +25,8 @@ import kotlin.time.Duration.Companion.seconds
  * server, so its own address list must include one of ours.
  */
 internal suspend fun requestHealth(server: OpenCodeServer) {
+    // Never send credentials to a cleartext address of a server that requires HTTPS.
+    if (server.requiresHTTPS && !server.isSecure) throw OpenCodeClientError("This server requires HTTPS.")
     val info = request<ServerInfoPayload>(
         "/api/info", timeout = ServerLinkStore.probeTimeout, retry = RetryPolicy.once,
         followsRedirects = false, isConnectionProbe = true, server = server,
@@ -34,8 +36,11 @@ internal suspend fun requestHealth(server: OpenCodeServer) {
 
 internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeServer {
     // Which address the phone can reach depends on its network, so every listed one is
-    // tried at once. The code is single-use: at most one redemption succeeds.
-    val candidates = link.redeemOrigins
+    // tried at once. The code is single-use: at most one redemption succeeds. A code that lists
+    // an HTTPS address is redeemed over HTTPS only, and stays HTTPS-only afterwards.
+    val origins = link.redeemOrigins
+    val httpsOnly = origins.any(OpenCodeServer::isHTTPS)
+    val candidates = if (httpsOnly) origins.filter(OpenCodeServer::isHTTPS) else origins
     val outcome: Result<OpenCodeServer> = coroutineScope {
         val results = Channel<Result<OpenCodeServer>>(Channel.UNLIMITED)
         for (origin in candidates) {
@@ -75,20 +80,29 @@ internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeSe
     val reported = info?.urls ?: emptyList()
     // The code's own addresses are preferred: one `opencode pair --url` named is used whenever
     // it answers, even when the tunnel the server also reports answers sooner.
-    val preferred = usableAddresses(candidates)
-    val alternates = usableAddresses(candidates + reported).filter { it != server.url }
+    val preferred = usableAddresses(candidates, httpsOnly)
+    val alternates = usableAddresses(candidates + reported, httpsOnly).filter { it != server.url }
     // The machine's own name, for an unnamed server; a name the link or user gave still wins.
     val hostname = info?.hostname?.let { OpenCodeServer.displayName(fromHostname = it) }
-    return server.copy(alternateURLs = alternates, preferredURLs = preferred, reportedHostname = hostname)
+    return server.copy(
+        alternateURLs = alternates,
+        preferredURLs = preferred,
+        reportedHostname = hostname,
+        httpsOnly = httpsOnly,
+    )
 }
 
-/** Addresses without a trailing slash, loopback or anything that isn't an HTTP(S) address, deduplicated. */
-private fun usableAddresses(addresses: List<String>): List<String> {
+/**
+ * Addresses without a trailing slash, loopback or anything that isn't an HTTP(S) address,
+ * deduplicated; an HTTPS-only pairing also drops plain-HTTP addresses.
+ */
+private fun usableAddresses(addresses: List<String>, httpsOnly: Boolean = false): List<String> {
     val seen = hashSetOf<String>()
     val usable = mutableListOf<String>()
     for (address in addresses) {
         val trimmed = address.trim('/')
         if (OpenCodeServer.isLoopback(trimmed)) continue
+        if (httpsOnly && !OpenCodeServer.isHTTPS(trimmed)) continue
         if (OpenCodeServer(url = trimmed, username = "", password = "").endpoint("/") == null) continue
         if (seen.add(trimmed)) usable += trimmed
     }

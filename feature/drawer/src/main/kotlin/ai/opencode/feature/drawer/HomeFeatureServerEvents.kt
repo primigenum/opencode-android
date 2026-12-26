@@ -136,6 +136,18 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             return Reduced(s, forwardToSession(s, event.sessionID, SessionFeature.Action.MessageInvalidated(event.sessionID)))
         }
 
+        is OpenCodeServerEvent.DurableGap -> {
+            // A durable frame was lost: settle the aggregate from REST instead of applying a
+            // partial stream. Home's snapshot is bounded and debounced; the session's reread is
+            // its bounded page read.
+            val sessionID = event.aggregateID.takeIf { state.knowsSession(it) }
+            val s = if (sessionID != null) state.notingDirtyCachedTranscript(sessionID) else state
+            val refreshed = refreshSnapshot(s)
+            if (sessionID == null) return refreshed
+            val invalidated = forwardToSession(refreshed.state, sessionID, SessionFeature.Action.MessageInvalidated(sessionID))
+            return Reduced(refreshed.state, Effect.merge(refreshed.effect, invalidated))
+        }
+
         is OpenCodeServerEvent.RevertChanged -> {
             val s = state.updatingSession(event.sessionID) { it.copy(revertMessageID = event.messageID) }
                 .updatingSnapshot(event.sessionID) { it.copy(session = it.session.copy(revertMessageID = event.messageID)) }
@@ -474,6 +486,13 @@ internal fun HomeFeature.familyAndListRefresh(state: State): HomeReduced {
 /** Whether the session is Home's open one, at the stack's root or pushed over it. */
 private fun HomeFeature.State.isOnScreen(sessionID: String): Boolean =
     sessionDetail?.session?.id == sessionID || subagentStack.any { it.session?.id == sessionID }
+
+/** Whether Home lists, shows, or has a cached transcript for the session a durable aggregate names. */
+private fun HomeFeature.State.knowsSession(sessionID: String): Boolean =
+    sessions.any { it.id == sessionID } ||
+        sessionDetail?.session?.id == sessionID ||
+        subagentStack.any { it.session?.id == sessionID } ||
+        sessionID in transcriptCache
 
 private fun removingSnapshotQueuedInput(state: State, sessionID: String, inputID: String): State =
     state.updatingSnapshot(sessionID) { snapshot ->

@@ -1,12 +1,15 @@
 package ai.opencode.app
 
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.feature.composer.ComposerPersistenceStorage
 import ai.opencode.feature.composer.DraftState
+import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -42,7 +45,19 @@ class ComposerPersistenceTests {
             assertTrue(blobB.exists())
 
             // Delete `otherServer` via AppFeature.serverDeleted.
-            shared.run { shared(ServerSharedKeys.savedServers).set(listOf(server, otherServer)) }
+            val emptySnapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet())
+            shared.run {
+                shared(ServerSharedKeys.savedServers).set(listOf(server, otherServer))
+                shared(ServerSharedKeys.cachedHomeSnapshots).set(
+                    mapOf(
+                        server.persistenceID to CachedHomeSnapshot(server.persistenceID, emptySnapshot),
+                        otherServer.persistenceID to CachedHomeSnapshot(otherServer.persistenceID, emptySnapshot),
+                    ),
+                )
+                shared(SharedKeys.lastViewedSessionIDs).set(
+                    mapOf(server.persistenceID to "ses_1", otherServer.persistenceID to "ses_other"),
+                )
+            }
             val effects = detachedScope(coroutineContext)
             val store = shared.appStore(shared.appState(), effects) { this[ComposerPersistence] = persistence }
             store.send(AppFeature.Action.ServerDeleted(otherServer))
@@ -55,6 +70,16 @@ class ComposerPersistenceTests {
             assertFalse("Deleted server's attachment blob is cleaned up", blobB.exists())
             assertEquals("Draft in ses_1", persistence.loadDraft(server.persistenceID, "ses_1")?.draft?.text)
             assertTrue("The other server's attachment stays", blobA.exists())
+            assertEquals(
+                "Deleted server's cached Home is dropped",
+                setOf(server.persistenceID),
+                shared.run { shared(ServerSharedKeys.cachedHomeSnapshots).value.keys },
+            )
+            assertEquals(
+                "Deleted server's last viewed session is dropped",
+                mapOf(server.persistenceID to "ses_1"),
+                shared.run { shared(SharedKeys.lastViewedSessionIDs).value },
+            )
         } finally {
             tempDir.deleteRecursively()
         }

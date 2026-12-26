@@ -68,16 +68,9 @@ object SessionPushNotifications {
         PushNotifications.cancel(context, keys)
     }
 
-    /** Every notification of a server that is being removed from the app. */
+    /** Every notification and ledger entry of a server that is being removed from the app. */
     fun removeServer(context: Context, ref: String) {
-        val manager = context.getSystemService(NotificationManager::class.java) ?: return
-        val keys = HashSet<String>()
-        for (notification in manager.activeNotifications) {
-            if (notification.id != NOTIFICATION_ID) continue
-            val key = notification.tag ?: continue
-            if (key.startsWith("$ref:")) keys.add(key)
-        }
-        PushNotifications.cancel(context, keys)
+        PushNotifications.forgetServer(context, ref)
     }
 
     internal const val NOTIFICATION_ID = 4201
