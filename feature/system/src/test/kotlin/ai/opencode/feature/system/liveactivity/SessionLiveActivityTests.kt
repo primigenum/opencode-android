@@ -1,6 +1,7 @@
 package ai.opencode.feature.system.liveactivity
 
 import ai.opencode.core.dependencies.TestClock
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.system.liveactivity.SessionActivityAttributes.ContentState.Phase
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.model.OpenCodeJSONValue
@@ -13,10 +14,12 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
 
 class SessionLiveActivityTests {
+    @get:Rule val isolation = TestIsolationRule()
     private typealias Content = SessionActivityAttributes.ContentState
     private typealias Run = SessionLiveActivity.Run
 

@@ -29,8 +29,8 @@ import kotlinx.coroutines.flow.produceIn
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -373,12 +373,12 @@ class SystemActionTests {
     }
 
     @Test
-    fun aNewListenerReplacesTheOld() = runBlocking {
+    fun aNewListenerReplacesTheOld() = runTest {
         val inbox = SystemActionInbox()
         val first = inbox.actions().produceIn(this)
-        repeat(5) { yield() }
+        runCurrent()
         val second = inbox.actions().produceIn(this)
-        repeat(5) { yield() }
+        runCurrent()
         inbox.post(SystemAction(destination = SystemAction.Destination.LastViewed))
         assertNull(first.receiveCatching().getOrNull())
         assertEquals(SystemAction(destination = SystemAction.Destination.LastViewed), second.receive())

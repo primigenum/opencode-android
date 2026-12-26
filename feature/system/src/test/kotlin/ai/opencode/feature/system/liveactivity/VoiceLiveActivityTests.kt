@@ -14,7 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.take
@@ -22,7 +21,10 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -107,18 +109,17 @@ class VoiceLiveActivityTests {
     }
 
     private suspend fun eventually(condition: () -> Boolean) {
-        repeat(200) {
-            if (condition()) return
-            delay(5)
+        withTimeout(5.seconds) {
+            while (!condition()) yield()
         }
     }
 
-    @Test fun commandsReachEveryListener() = runBlocking {
+    @Test fun commandsReachEveryListener() = runTest {
         val commands = LiveActivityCommands<VoiceCallCommand>()
         val first = async(start = CoroutineStart.UNDISPATCHED) { commands.stream().take(2).toList() }
         val second = async(start = CoroutineStart.UNDISPATCHED) { commands.stream().take(2).toList() }
-        // Each stream registers its listener once collected.
-        repeat(5) { yield() }
+        // Each callbackFlow registers its listener when its producer runs.
+        runCurrent()
         commands.send(VoiceCallCommand.ToggleMute)
         commands.send(VoiceCallCommand.End)
         assertEquals(listOf(VoiceCallCommand.ToggleMute, VoiceCallCommand.End), first.await())
@@ -134,7 +135,9 @@ class VoiceLiveActivityTests {
 
         val received = mutableListOf<VoiceCallCommand>()
         val listener = launch { commands.stream().collect { received += it } }
-        while (!commands.send(VoiceCallCommand.ToggleMute)) yield()
+        withTimeout(5.seconds) {
+            while (!commands.send(VoiceCallCommand.ToggleMute)) yield()
+        }
         commands.perform(VoiceCallCommand.End)
         assertEquals(1, ends.get())
 
@@ -388,23 +391,30 @@ class VoiceLiveActivityTests {
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class VoiceLiveActivityFrameworkTests {
-    @Test fun intentsSendTheirCommand() = runBlocking {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test fun intentsSendTheirCommand() = runTest {
         val context = RuntimeEnvironment.getApplication()
         // The manifest's receiver, registered here (library unit tests don't merge manifests).
+        val receiver = LiveActivityActionReceiver()
         context.registerReceiver(
-            LiveActivityActionReceiver(),
+            receiver,
             IntentFilter().apply {
                 addAction(LiveActivityActionReceiver.ACTION_TOGGLE_MUTE)
                 addAction(LiveActivityActionReceiver.ACTION_END_CALL)
             },
             Context.RECEIVER_NOT_EXPORTED,
         )
-        val commands = async(start = CoroutineStart.UNDISPATCHED) { LiveActivityCommands.voiceCall.stream().take(2).toList() }
-        repeat(5) { yield() }
-        context.sendBroadcast(Intent(LiveActivityActionReceiver.ACTION_TOGGLE_MUTE).setPackage(context.packageName))
-        shadowOf(Looper.getMainLooper()).idle()
-        context.sendBroadcast(Intent(LiveActivityActionReceiver.ACTION_END_CALL).setPackage(context.packageName))
-        shadowOf(Looper.getMainLooper()).idle()
-        assertEquals(listOf(VoiceCallCommand.ToggleMute, VoiceCallCommand.End), commands.await())
+        try {
+            val commands = async(start = CoroutineStart.UNDISPATCHED) { LiveActivityCommands.voiceCall.stream().take(2).toList() }
+            runCurrent()
+            context.sendBroadcast(Intent(LiveActivityActionReceiver.ACTION_TOGGLE_MUTE).setPackage(context.packageName))
+            shadowOf(Looper.getMainLooper()).idle()
+            context.sendBroadcast(Intent(LiveActivityActionReceiver.ACTION_END_CALL).setPackage(context.packageName))
+            shadowOf(Looper.getMainLooper()).idle()
+            assertEquals(listOf(VoiceCallCommand.ToggleMute, VoiceCallCommand.End), commands.await())
+        } finally {
+            context.unregisterReceiver(receiver)
+        }
     }
 }

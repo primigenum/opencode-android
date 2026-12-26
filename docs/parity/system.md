@@ -106,4 +106,4 @@ compares with the JSON `:server`'s internal `promptBody` writes; the app's `cont
 
 Production bugs the ported tests found: none.
 
-Total: 138 `:feature:system` tests, all passing (`./gradlew :feature:system:testDebugUnitTest`).
+Total: 138 `:feature:system` tests across 33 suites, all passing (0 failures, 0 errors, 0 skipped, measured from `feature/system/build/test-results/testDebugUnitTest/*.xml` on 2026-12-26).
