@@ -12,16 +12,18 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.yield
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 /**
  * One in-memory [SharedStore] per test, installed both where a test builds `AppFeature.State()` and
@@ -122,9 +124,9 @@ internal suspend fun finishStore(store: TestStore<AppFeature.State, AppFeature.A
 
 /** Polls by yielding until [condition] holds, failing the test on timeout. */
 internal suspend fun waitFor(condition: () -> Boolean) {
-    val reached = withTimeoutOrNull(5.seconds) {
-        while (!condition()) yield()
-        true
+    val deadline = TimeSource.Monotonic.markNow() + 5.seconds
+    while (!condition()) {
+        if (deadline.hasPassedNow()) throw AssertionError("Timed out waiting for condition")
+        withContext(Dispatchers.Default) { yield() }
     }
-    if (reached == null) throw AssertionError("Timed out waiting for condition")
 }
