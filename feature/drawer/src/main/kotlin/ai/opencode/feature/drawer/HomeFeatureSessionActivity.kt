@@ -84,16 +84,7 @@ val State.sessionActivityRun: SessionLiveActivity.Run?
  * Done preview.
  */
 internal fun markdownProseLines(markdown: String): Sequence<String> =
-    OpenCodeMarkdownBlock.blocks(markdown, inlineCache = null).asSequence().mapNotNull { block ->
-        when (val kind = block.kind) {
-            is OpenCodeMarkdownBlock.Kind.Paragraph -> kind.text.text
-            is OpenCodeMarkdownBlock.Kind.ListItem -> kind.text.text
-            is OpenCodeMarkdownBlock.Kind.NumberedItem -> kind.text.text
-            is OpenCodeMarkdownBlock.Kind.Blockquote -> kind.text.text
-            is OpenCodeMarkdownBlock.Kind.Heading -> kind.text.text
-            else -> null
-        }
-    }
+    OpenCodeMarkdownBlock.blocks(markdown, inlineCache = null).asSequence().mapNotNull { it.kind.proseText() }
 
 /**
  * Whether a fast stream action can change what the followed run shows. Settled, only a missing Done

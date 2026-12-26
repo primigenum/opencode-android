@@ -119,6 +119,8 @@ class ProjectIconRenderTests {
             </svg>
         """.trimIndent()
         assertNotNull(ProjectIcon.fromDataURL(extremeSVG))
+        // Consecutive dots and an exponent in one list share the same scanner rules.
+        assertEquals(listOf(10f, 20f, -5.5f, 0.5f, 1000f), ProjectSVGRasterizer.parseNumbers("10,20 -5.5.5 1e3"))
 
         // 6. Rasters larger than maximumPixels are thumbnailed to it; > 4096 is rejected.
         val png256 = png(256, 256) { canvas ->

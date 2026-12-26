@@ -247,14 +247,7 @@ fun DrawerListView(
         }
     }
 
-    // The header's edge follows how far rows have scrolled beneath the title.
-    LaunchedEffect(listState, headerScroll) {
-        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }.collect { (index, px) ->
-            val fade = max(DrawerTunables.fade.value, 1f)
-            val scrolled = if (index == 0) min(px / density.density, fade) else fade
-            headerScroll.update(((scrolled * 2).roundToInt() / 2f).dp)
-        }
-    }
+    rememberDrawerHeaderScroll(listState, headerScroll, density)
 
     // The drawer doesn't make room for search's keyboard; a drag on the list puts it away.
     val keyboard = LocalSoftwareKeyboardController.current
