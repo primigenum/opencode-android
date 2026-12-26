@@ -1,7 +1,6 @@
 package ai.opencode.feature.session.agentactivity
 
 import kotlin.math.abs
-import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -88,11 +87,11 @@ class GoalTargetGlyph(state: State, val reduceMotion: Boolean = false) {
         val shown = HashMap<ActivityAccent, Double>(weights.size)
         for (a in ActivityAccent.entries) {
             val target = if (a == accent) 1.0 else 0.0
-            weights[a.ordinal] = follow(weights[a.ordinal], target, dt, snap)
+            weights[a.ordinal] = phosphorFollow(weights[a.ordinal], target, dt, snap)
             unsettled = max(unsettled, abs(target - weights[a.ordinal]))
             if (weights[a.ordinal] > 1e-3) shown[a] = weights[a.ordinal]
         }
-        glow = follow(glow, glowTarget, dt, snap)
+        glow = phosphorFollow(glow, glowTarget, dt, snap)
         unsettled = max(unsettled, abs(glowTarget - glow))
 
         val dots = ArrayList<GyroField.Dot>(cells.size)
@@ -110,19 +109,13 @@ class GoalTargetGlyph(state: State, val reduceMotion: Boolean = false) {
                     max(mix(before, after, settle), 0.55 * flash)
                 }
             }
-            light[i] = follow(light[i], target, dt, snap)
+            light[i] = phosphorFollow(light[i], target, dt, snap)
             unsettled = max(unsettled, abs(target - light[i]))
             // A flashing dot leaves its accent for the flash's hot colour and cools back into it.
             dots.add(GyroField.Dot(light = light[i], fresh = 1.0, accent = 1 - flash, size = cell.size))
         }
         settled = unsettled < 0.001
         return GyroField(dots = dots, glow = glow, weights = shown, heat = flash)
-    }
-
-    /** A phosphor: quick to light, slower to fade. */
-    private fun follow(value: Double, target: Double, dt: Double, snap: Boolean): Double {
-        if (snap) return target
-        return value + (target - value) * (1 - exp(-dt / (if (target > value) ATTACK else DECAY)))
     }
 
     private fun mix(a: Double, b: Double, t: Double): Double = a + (b - a) * t
@@ -140,7 +133,5 @@ class GoalTargetGlyph(state: State, val reduceMotion: Boolean = false) {
         const val ARRIVED = 1.5
 
         private const val RIM = 2.8
-        private const val ATTACK = 0.03
-        private const val DECAY = 0.12
     }
 }

@@ -33,6 +33,25 @@ private typealias K = GyroSpringKey
 /** Half away from zero. */
 internal fun roundHalfAway(x: Double): Double = if (x >= 0) floor(x + 0.5) else ceil(x - 0.5)
 
+/** A phosphor's attack and decay time constants (seconds): quick to light, slower to fade. */
+internal const val PHOSPHOR_ATTACK = 0.03
+internal const val PHOSPHOR_DECAY = 0.12
+
+/**
+ * One dot's phosphor step: quick to light, slower to fade. [decay] lets a faster glyph shorten its
+ * afterglow; [snap] moves straight to [target].
+ */
+internal fun phosphorFollow(
+    value: Double,
+    target: Double,
+    dt: Double,
+    snap: Boolean = false,
+    decay: Double = PHOSPHOR_DECAY,
+): Double {
+    if (snap) return target
+    return value + (target - value) * (1 - exp(-dt / (if (target > value) PHOSPHOR_ATTACK else decay)))
+}
+
 /** A 3-vector. */
 class Vec3(@JvmField val x: Double, @JvmField val y: Double, @JvmField val z: Double) {
     fun dot(o: Vec3): Double = x * o.x + y * o.y + z * o.z
