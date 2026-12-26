@@ -65,9 +65,6 @@ class TranscriptTextReveal {
     private val records = HashMap<String, HashMap<Int, Record>>()
     /** The item text last streamed into: only its last block can still grow. */
     private var growingItem: String? = null
-    /** Pieces of streamed text that arrived into blocks already shown, each fading in on its own. */
-    var grownArrivals = 0
-        private set
 
     /** Whether text streamed into [blockID] of [itemID] on screen and it is still the growing tail. */
     fun streamed(itemID: String, blockID: Int): Boolean = records[itemID]?.get(blockID)?.streamed ?: false
@@ -131,7 +128,6 @@ class TranscriptTextReveal {
                 val start = if (stagger > 0) maxOf(now, (record.arrivals.lastOrNull()?.time ?: Double.NEGATIVE_INFINITY) + stagger) else now
                 record.arrivals.add(Arrival(record.length, start, activeDuration))
                 record.streamed = true
-                grownArrivals += 1
             }
             record.length = length
             record.cachedKind = if (useCache) block.kind else null

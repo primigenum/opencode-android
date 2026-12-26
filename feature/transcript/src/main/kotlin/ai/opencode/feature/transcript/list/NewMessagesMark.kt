@@ -85,8 +85,9 @@ data class NewMessagesMark(
         }
 
         /**
-         * Counts the rows the mark's span reads (a turn rebuilt, the own-message check) while a
-         * test holds it, so the test can prove a streamed row doesn't read the transcript again.
+         * Test-only row counter shared with [TranscriptScan]: production scans add to the active
+         * tally while a test holds it, so the test can prove a streamed row doesn't read the
+         * transcript again or a refresh touches only its window.
          */
         class Tally {
             private val value = AtomicInteger(0)
@@ -111,6 +112,7 @@ data class NewMessagesMark(
             }
         }
 
+        /** Counts [rows] walked while a tally is held; a no-op otherwise. */
         fun recordSpan(rows: Int) {
             tally?.add(rows)
         }

@@ -3,7 +3,9 @@ package ai.opencode.feature.transcript.list
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.transcript.markdown.ui.InlineMath
 import ai.opencode.feature.transcript.markdown.ui.MathRenderer
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,6 +32,14 @@ import kotlin.random.Random
 @Config(sdk = [35])
 class TranscriptRenderWorkTests {
     @get:Rule val isolation = TestIsolationRule()
+
+    @Before fun resetRenders() {
+        MathRenderer.rendersForTesting = 0
+    }
+
+    @After fun clearRenders() {
+        MathRenderer.rendersForTesting = 0
+    }
 
     /**
      * A formula drawn in the text is typeset once: asking whether it typesets (building the
