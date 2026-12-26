@@ -2,7 +2,12 @@ package ai.opencode.app
 
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.TestStore
+import ai.opencode.feature.drawer.HomeFeature
+import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.system.clienttools.ClientToolsFeature
+import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -12,6 +17,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -90,3 +96,34 @@ class GatedHome {
 }
 
 val emptySnapshot: OpenCodeHomeSnapshot get() = OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet())
+
+/** Receives the drawer request Home sends when pairing a new computer lands. */
+internal suspend fun receivePairedComputerOpened(store: TestStore<AppFeature.State, AppFeature.Action>) {
+    store.receive(AppFeature.Action.Home(HomeFeature.Action.PairedComputerOpened)) {
+        it.copy(home = it.home?.copy(drawerOpenRequest = it.home?.detailGeneration))
+    }
+}
+
+internal fun AppFeature.State.withClientTools(update: (ClientToolsFeature.State) -> ClientToolsFeature.State): AppFeature.State =
+    copy(clientTools = update(clientTools))
+
+internal fun AppFeature.State.withDelegatorClientTools(update: (ClientToolsFeature.State) -> ClientToolsFeature.State): AppFeature.State =
+    copy(delegatorClientTools = update(delegatorClientTools))
+
+/** The call's own action as Home presents it; distinct from main's [voiceAction]. */
+internal fun voicePresented(action: VoiceFeature.Action): AppFeature.Action =
+    AppFeature.Action.Home(HomeFeature.Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(action))))
+
+/** Pumps the store's effects and drops the actions they received. */
+internal suspend fun finishStore(store: TestStore<AppFeature.State, AppFeature.Action>) {
+    repeat(50) { yield() }
+    store.skipReceivedActions()
+}
+
+/** Polls by yielding until [condition] holds, for up to 1000 turns. */
+internal suspend fun waitFor(condition: () -> Boolean) {
+    for (attempt in 0 until 1_000) {
+        if (condition()) return
+        yield()
+    }
+}

@@ -6,7 +6,6 @@ import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.core.dependencies.TestClock
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeFeature
@@ -70,10 +69,7 @@ class VoiceOpenSessionRaceTests {
         )
     }
 
-    private fun voiceAction(action: VoiceFeature.Action): AppFeature.Action =
-        AppFeature.Action.Home(HomeFeature.Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(action))))
-
-    private fun sse(id: String = "tool_open"): AppFeature.Action = voiceAction(
+    private fun sse(id: String = "tool_open"): AppFeature.Action = voicePresented(
         VoiceFeature.Action.SessionDelegatorReconciledTools(
             listOf(
                 OpenCodeRunMessage.ToolCall(
@@ -192,7 +188,7 @@ class VoiceOpenSessionRaceTests {
         clock.advance(6.seconds)
         store.receive(AppFeature.Action.VoiceOpenSession(VoiceOpenSessionFeature.Action.Replied(call)))
         store.send(AppFeature.Action.Home(HomeFeature.Action.SessionTapped(other.id)))
-        store.receive(voiceAction(VoiceFeature.Action.TargetChanged))
+        store.receive(voicePresented(VoiceFeature.Action.TargetChanged))
         for (gate in gates.value) gate.complete(Unit)
         store.finish()
         store.skipReceivedActions()
@@ -223,7 +219,7 @@ class VoiceOpenSessionRaceTests {
         val effects = detachedScope(coroutineContext)
         val store = store(state, effects, getSession = { _, _ -> target })
         store.send(sse())
-        store.receive(voiceAction(VoiceFeature.Action.TargetChanged))
+        store.receive(voicePresented(VoiceFeature.Action.TargetChanged))
         assertEquals(target.id, store.state.home?.topDetail?.session?.id)
         assertEquals("SSE must retain the reply socket across directories", original, store.state.clientToolsTarget)
         store.send(AppFeature.Action.Home(HomeFeature.Action.SessionDrawerArrived(isOpen = false)))
@@ -245,7 +241,7 @@ class VoiceOpenSessionRaceTests {
         store.send(sse())
         store.settleUntil { started.tryReceive().isSuccess }
         store.send(AppFeature.Action.Home(HomeFeature.Action.SessionTapped(other.id)))
-        store.receive(voiceAction(VoiceFeature.Action.TargetChanged))
+        store.receive(voicePresented(VoiceFeature.Action.TargetChanged))
         gate.complete(Unit)
         store.finish()
         store.skipReceivedActions()

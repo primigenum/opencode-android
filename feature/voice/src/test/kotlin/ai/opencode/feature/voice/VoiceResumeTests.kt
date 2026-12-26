@@ -366,7 +366,7 @@ class VoiceResumeTests {
         assertEquals(listOf("voice_socket_dropped", "voice_socket_reconnected"), harness.voiceEvents)
         val dropped = harness.socketEvents.value.firstOrNull { it.name == "voice_socket_dropped" }
         assertNotNull(dropped)
-        assertEquals(DiagnosticsErrorCategory.Offline.description, dropped!!.errorCategory)
+        assertEquals(DiagnosticsErrorCategory.Offline, dropped!!.errorCategory)
         assertEquals("domain=NSURLErrorDomain code=-1005 closeCode=0", "domain=${dropped.domain} code=${dropped.code} closeCode=${dropped.closeCode}")
 
         harness.coordinator.end()

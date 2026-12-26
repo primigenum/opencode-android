@@ -153,12 +153,6 @@ class PairingOpensDrawerAppTests {
         connectionAttempt = null,
     )
 
-    private suspend fun receivePairedComputerOpened(store: TestStore<AppFeature.State, AppFeature.Action>) {
-        store.receive(AppFeature.Action.Home(HomeFeature.Action.PairedComputerOpened)) {
-            it.copy(home = it.home?.copy(drawerOpenRequest = it.home?.detailGeneration))
-        }
-    }
-
     @Test
     fun pairingANewComputerOpensTheDrawerOnItsSessions() = runTest {
         val snapshot = recentSnapshot

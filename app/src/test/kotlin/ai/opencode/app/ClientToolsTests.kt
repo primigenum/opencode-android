@@ -4,7 +4,6 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.sharing.shared
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.session.SessionFeature
@@ -33,13 +32,12 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 
-/** Its app tests (MARK: App, and the delegator tests under MARK: Transport). */
+/** Its app tests: sockets, routing and the consent cards. */
 class ClientToolsTests {
     @get:Rule val isolation = TestIsolationRule()
 
@@ -73,24 +71,8 @@ class ClientToolsTests {
     private fun AppFeature.State.withHome(update: (HomeFeature.State) -> HomeFeature.State): AppFeature.State =
         copy(home = home?.let(update))
 
-    private fun AppFeature.State.withClientTools(update: (ClientToolsFeature.State) -> ClientToolsFeature.State) =
-        copy(clientTools = update(clientTools))
-
-    private fun AppFeature.State.withDelegatorClientTools(update: (ClientToolsFeature.State) -> ClientToolsFeature.State) =
-        copy(delegatorClientTools = update(delegatorClientTools))
-
-    private fun voiceAction(action: VoiceFeature.Action): AppFeature.Action =
-        AppFeature.Action.Home(HomeFeature.Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(action))))
-
     private fun call(id: Int, tool: ClientTool, on: UUID = connection, sessionID: String? = null, action: String? = null) =
         ClientToolCall(connection = on, id = JsonRpcID.Number(id.toLong()), tool = tool, sessionID = sessionID, action = action)
-
-    private suspend fun waitFor(condition: () -> Boolean) {
-        for (attempt in 0 until 1_000) {
-            if (condition()) return
-            yield()
-        }
-    }
 
     @Test fun theSocketOpensForACallAndClosesWhenItEnds() = runTest {
         val sockets = Locked<List<ClientToolsTarget>>(emptyList())
@@ -136,7 +118,7 @@ class ClientToolsTests {
         waitFor { sockets.value.size >= 2 }
         assertEquals(listOf(text, onCall), sockets.value)
 
-        store.send(voiceAction(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended)))
+        store.send(voicePresented(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended)))
         store.receive({ it is AppFeature.Action.ClientTools && it.action is ClientToolsFeature.Action.TargetChanged }, "targetChanged")
         assertNull(store.state.home?.sessionDetail?.voice)
         assertEquals(text, store.state.clientTools.target)
@@ -179,7 +161,7 @@ class ClientToolsTests {
 
         // In the background the call keeps the socket, but nobody sees a card.
         store.send(AppFeature.Action.ForegroundChanged(false)) { it.copy(isInForeground = false) }
-        store.receive(voiceAction(VoiceFeature.Action.AppVisibilityChanged(false))) {
+        store.receive(voicePresented(VoiceFeature.Action.AppVisibilityChanged(false))) {
             it.withDetail { detail -> detail.copy(voice = detail.voice?.copy(isAppVisible = false)) }
         }
         val background = call(2, ClientTool.voiceRequestScreen, sessionID = "ses_agent")
@@ -196,8 +178,8 @@ class ClientToolsTests {
             it.withClientTools { c -> c.copy(target = null, status = ClientToolsFeature.State.Status.Idle, connection = null) }
         }
         store.receive(AppFeature.Action.ClientTools(ClientToolsFeature.Action.Delegate(ClientToolsFeature.DelegateAction.Disconnected(connection))))
-        store.receive(voiceAction(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(connection))))
-        store.receive(voiceAction(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(connection))))
+        store.receive(voicePresented(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(connection))))
+        store.receive(voicePresented(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(connection))))
         store.finish()
         assertEquals(
             listOf(
@@ -306,7 +288,7 @@ class ClientToolsTests {
         streams.value.getValue(home.directory).send(ClientToolsEvent.Call(control))
         store.receive(AppFeature.Action.DelegatorClientTools(ClientToolsFeature.Action.Socket(ClientToolsEvent.Call(control))))
         store.receive(AppFeature.Action.DelegatorClientTools(ClientToolsFeature.Action.Delegate(ClientToolsFeature.DelegateAction.ToolCalled(control))))
-        store.receive(voiceAction(VoiceFeature.Action.CallAudio(VoiceCallAudioFeature.Action.ControlRequested(control))))
+        store.receive(voicePresented(VoiceFeature.Action.CallAudio(VoiceCallAudioFeature.Action.ControlRequested(control))))
         waitFor { replies.value.size >= 2 }
 
         // Turning experiments off keeps navigation available during the call.
@@ -323,8 +305,8 @@ class ClientToolsTests {
             it.withDelegatorClientTools { c -> c.copy(target = homeNavigation, status = ClientToolsFeature.State.Status.Connecting, connection = null) }
         }
         store.receive(AppFeature.Action.DelegatorClientTools(ClientToolsFeature.Action.Delegate(ClientToolsFeature.DelegateAction.Disconnected(second))))
-        store.receive(voiceAction(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(second))))
-        store.receive(voiceAction(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(second))))
+        store.receive(voicePresented(VoiceFeature.Action.ScreenRequest(VoiceScreenRequestFeature.Action.ConnectionClosed(second))))
+        store.receive(voicePresented(VoiceFeature.Action.OpenLink(VoiceOpenLinkFeature.Action.ConnectionClosed(second))))
         // This test covers routing while the call lives; its two socket streams stay open.
         assertEquals(
             listOf(

@@ -101,8 +101,6 @@ class AppFeatureResonanceTests {
 
     private fun home(): HomeFeature.State = shared.run { HomeFeature.State(paired, emptySnapshot) }
 
-    // MARK: The landing
-
     /**
      * Through the real pairing flow with the onboarding on screen: the camera's lock is the only
      * press-time haptic, and the app's own landing handshake gives way to the onboarding's, so
@@ -201,8 +199,6 @@ class AppFeatureResonanceTests {
         effects.skipInFlightEffects()
     }
 
-    // MARK: When it shows
-
     @Test
     fun resonanceAppearsAsTheFirstRunWithoutASavedServer() = runTest {
         val store = resonanceStore(shared.appState())
@@ -230,8 +226,6 @@ class AppFeatureResonanceTests {
             landed.copy(resonance = ResonanceFeature.State(landing = Landing.Connected)).showsResonance,
         )
     }
-
-    // MARK: The screen
 
     @Test
     fun resonanceScreenFollowsTheFlow() {
@@ -306,8 +300,6 @@ class AppFeatureResonanceTests {
         assertEquals("Why", screen.manualProblem)
         assertEquals("Nothing to paste", screen.scanProblem)
     }
-
-    // MARK: Requests
 
     @Test
     fun resonanceScanOpensTheRealScanner() = runTest {
