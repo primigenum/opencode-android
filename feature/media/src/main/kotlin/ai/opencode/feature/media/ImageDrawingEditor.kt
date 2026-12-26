@@ -81,17 +81,17 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
 /**
- * The opener's prompt (iOS `ImageDrawingFeature.Add`): takes the drawn copy on the main thread and
+ * The opener's prompt: takes the drawn copy on the main thread and
  * answers the media ID of its new thumbnail, or null once it no longer takes attachments.
  */
 typealias ImageDrawingAdd = (OpenCodeOutgoingAttachment) -> String?
 
 /**
- * Draw on Image (iOS `ImageDrawingFeature`): marks up a copy of one image and hands it to the
- * prompt that opened the viewer ([add]). It never sends; the prompt decides whether the copy joins the original or replaces it.
+ * Draw on Image: marks up a copy of one image and hands it to the prompt that opened the viewer
+ * ([add]). It never sends; the prompt decides whether the copy joins the original or replaces it.
  *
- * iOS dismisses itself through `@Dependency(\.dismiss)`; here it asks its presenter with
- * [Action.DelegateAction.Dismiss], and dropping the editor cancels its export.
+ * It asks its presenter to dismiss with [Action.DelegateAction.Dismiss], and dropping the editor
+ * cancels its export.
  */
 class ImageDrawingFeature(private val add: ImageDrawingAdd) : Reducer<ImageDrawingFeature.State, ImageDrawingFeature.Action> {
     /** [image] compares by identity (a `Bitmap` has no value equality). */
@@ -211,7 +211,7 @@ class ImageDrawingFeature(private val add: ImageDrawingAdd) : Reducer<ImageDrawi
 }
 
 /**
- * The editor (iOS `ImageDrawingEditor`): its own full-screen window, so the gallery's paging,
+ * The editor: its own full-screen window, so the gallery's paging,
  * dismiss gestures and Back stay out of drawing. Back is Cancel. One finger draws; two pinch
  * and pan.
  *
@@ -371,7 +371,7 @@ private fun inkName(ink: ImageDrawing.Ink): String = stringResource(
 
 /**
  * Owns touch sampling (historical points included), the live stroke and the zoom; only a finished
- * stroke reaches the reducer ([commit]). A cancelled touch never does (iOS `InkCanvas`). A second
+ * stroke reaches the reducer ([commit]). A cancelled touch never does. A second
  * finger drops the live stroke and pinches and pans instead, until every finger lifts.
  */
 private class InkCanvas(context: Context) : View(context) {

@@ -15,9 +15,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * The composer's image policy (iOS `SharedImageEncoder.maxPixelSize`, `compressionQuality`,
- * `mime`). Lives here because a drawing's export needs it and `:feature:composer`, which owns
- * `SharedImageEncoder`, sits above media.
+ * The composer's image policy (pixel limit, compression quality, MIME type). Lives here because
+ * a drawing's export needs it and `:feature:composer`, which owns `SharedImageEncoder`, sits
+ * above media.
  */
 object PromptImageFormat {
     const val MAX_PIXEL_SIZE = 1568
@@ -27,7 +27,7 @@ object PromptImageFormat {
 
 /**
  * Coordinates are in the upright image's pixels, independent of the screen, its insets and the
- * eventual attachment size (iOS `ImageDrawing`).
+ * eventual attachment size.
  */
 data class ImageDrawing(val ink: Ink = Ink.Red, val strokes: List<Stroke> = emptyList()) {
     enum class Ink(val argb: Int) {
@@ -114,8 +114,7 @@ data class ImageDrawing(val ink: Ink = Ink.Red, val strokes: List<Stroke> = empt
 }
 
 /**
- * Flattens a drawing over its image into the copy Add to Prompt attaches (iOS
- * `ImageDrawingClient`, `@Dependency(\.imageDrawing)`).
+ * Flattens a drawing over its image into the copy Add to Prompt attaches.
  */
 class ImageDrawingClient(
     val flatten: suspend (ImageDrawing, Bitmap, String) -> OpenCodeOutgoingAttachment? = { _, _, _ -> null },

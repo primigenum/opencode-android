@@ -108,8 +108,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 
-// MARK: - Photo save
-
 sealed class PhotoSaveClientError : Exception() {
     /** The system refused the write. */
     data object Denied : PhotoSaveClientError()
@@ -159,8 +157,6 @@ class PhotoSaveClient(
     }
 }
 
-// MARK: - Share
-
 /**
  * Shares an image through the system share sheet: written to the cache and offered with
  * `ACTION_SEND` through [MediaFileProvider].
@@ -197,8 +193,6 @@ class ImageShareClient(
     }
 }
 
-// MARK: - Page title
-
 /**
  * A real file or attachment name to show at the top centre when controls are visible, or
  * `null` when [TranscriptImagePreview.Page.label] is a generic accessibility placeholder.
@@ -232,8 +226,6 @@ val TranscriptImagePreview.Page.displayTitle: String?
         }
         return trimmed
     }
-
-// MARK: - Feature
 
 data class DrawingHandOff(val target: String, val image: Bitmap, val drawing: ImageDrawing)
 
@@ -685,8 +677,6 @@ internal fun TranscriptImagePreview.withSelectedStandIn(): TranscriptImagePrevie
     val standIn = previewStandIn(page, server, previews) ?: return this
     return copy(pages = pages.toMutableList().also { it[index] = standIn })
 }
-
-// MARK: - View
 
 /** The session supplies a snapshot for visual links, resolved relative to the open document. */
 val LocalDocumentVisualGallery = staticCompositionLocalOf<(AgentFileDestination) -> TranscriptImagePreview?> { { null } }

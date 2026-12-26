@@ -113,8 +113,6 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// MARK: - Sources
-
 /**
  * Which corners of a source are rounded: a collage tile rounds only the collage's own. Absolute
  * (not start/end), like the mask and the flight's window frame.
@@ -368,8 +366,6 @@ private fun Modifier.thumbnailSize(image: Bitmap, fits: Boolean, maxHeight: Dp):
     val outerHeight = max(h, constraints.minHeight)
     layout(outerWidth, outerHeight) { placeable.place((outerWidth - w) / 2, (outerHeight - h) / 2) }
 }
-
-// MARK: - Viewer
 
 /**
  * What the presentation needs from the full-screen content, and what the content needs from the
@@ -761,8 +757,6 @@ internal class MediaViewerController(
         if (statusBarLight != light) statusBarLight = light
     }
 
-    // MARK: Placement
-
     /** Where the image rests: where the page lays it out, or else fitted to the screen. */
     private val restingFrame: Rect
         get() {
@@ -855,8 +849,6 @@ internal class MediaViewerController(
         progress = 0f
     }
 
-    // MARK: Open
-
     /** A video waits (up to a second) for its first frame, so it grows out of its source showing it. */
     suspend fun awaitMedia() {
         if (!photos || !state.isVideo) return
@@ -891,8 +883,6 @@ internal class MediaViewerController(
             if (isMedia) setChromeHidden(false)
         }
     }
-
-    // MARK: Drag
 
     private val drag: MediaDismissDrag get() = MediaDismissDrag(screenHeight = bounds.height)
 
@@ -1031,8 +1021,6 @@ internal class MediaViewerController(
         state.chromeHidden = hidden
     }
 
-    // MARK: Close
-
     /**
      * Home into the source, carrying a release's [velocity]. With nowhere to land, media carries
      * on down and fades (panel close), and a document shrinks a little as it fades.
@@ -1079,8 +1067,6 @@ internal class MediaViewerController(
         val frame = placement(if (drawsImage) restingFrame else layerFrame).clip ?: return
         drawBadges(home.badges, frame, progress * progress)
     }
-
-    // MARK: Hand-off
 
     /**
      * A drawn image goes into its composer slot: a copy flies under the editor, which goes once
@@ -1142,8 +1128,6 @@ internal class MediaViewerController(
             finishHome()
         }
     }
-
-    // MARK: Reduce Motion
 
     private fun fadeChanged(distance: Float) {
         lastFadeDistance = distance
@@ -1211,8 +1195,6 @@ internal class MediaViewerController(
         }
     }
 
-    // MARK: Lifecycle
-
     /**
      * The thumbnail comes back under the landed media. A thumbnail redraws on its next frame, so
      * the viewer stays two frames longer: never a frame with neither on screen.
@@ -1235,8 +1217,6 @@ internal class MediaViewerController(
         backdropJob?.cancel()
         if (photos || MediaZoomSources.shared.hiddenID == state.sourceID) MediaZoomSources.shared.hide(null)
     }
-
-    // MARK: Animation
 
     /** One curve of progress 0 → 1 for every property. */
     private suspend fun spring(role: MotionRole, velocity: Float = 0f, phase: MotionPhase = MotionPhase.Enter, update: (Float) -> Unit) {

@@ -22,7 +22,7 @@ import java.util.Collections
 import java.util.WeakHashMap
 
 /**
- * A scrolling list image previews live in (the transcript list; iOS `AgentImageViewport`): what
+ * A scrolling list image previews live in (the transcript list): what
  * part of it the reader sees, and the rows to ease when an image's shape changes. The list
  * provides itself through [LocalAgentImageViewport] and registers with [AgentImageVisibility].
  */
@@ -40,14 +40,14 @@ interface AgentImageViewport {
     fun imageContentRevised(row: Any?)
 }
 
-/** The list the markers below belong to (iOS: the marker's ancestor viewport). */
+/** The list the markers below belong to (the marker's ancestor viewport). */
 val LocalAgentImageViewport = staticCompositionLocalOf<AgentImageViewport?> { null }
 
-/** The list row the markers below are in, so [AgentImageViewport.imageContentRevised] can find it (iOS: the cell above the view). */
+/** The list row the markers below are in, so [AgentImageViewport.imageContentRevised] can find it (the row above the view). */
 val LocalAgentImageRow = staticCompositionLocalOf<Any?> { null }
 
 /**
- * Which image previews are on screen (iOS `AgentImageVisibility`). A reply's blocks are laid out
+ * Which image previews are on screen. A reply's blocks are laid out
  * eagerly in one row, so being composed says nothing: each preview carries a marker
  * ([AgentImageMarker]), and after every scroll and layout (on the next turn of the main loop,
  * never inside one: previews change state the rows observe) its viewport says which markers lie
@@ -185,12 +185,12 @@ class AgentImageVisibility(private val previews: AgentImagePreviews) {
     }
 }
 
-/** The block a gallery is in, keying its laid-out place (iOS `agentImageBlock`). */
+/** The block a gallery is in, keying its laid-out place. */
 val LocalAgentImageBlock = staticCompositionLocalOf<Int?> { null }
 
 /**
- * The place in an image row of a layout that changes the row's height itself (`ToolImageMosaic`;
- * iOS `AgentImageRowAnchor`): [revised] marks the row before it does. Held in `remember`, never
+ * The place in an image row of a layout that changes the row's height itself (`ToolImageMosaic`):
+ * [revised] marks the row before it does. Held in `remember`, never
  * observed; [Placement] records the row it's composed in.
  */
 class AgentImageRowAnchor {
@@ -203,7 +203,7 @@ class AgentImageRowAnchor {
     }
 
     companion object {
-        /** Records the viewport and row the anchor is composed in (iOS `Placement`). */
+        /** Records the viewport and row the anchor is composed in. */
         @Composable
         fun Placement(anchor: AgentImageRowAnchor) {
             val viewport = LocalAgentImageViewport.current
@@ -219,7 +219,7 @@ class AgentImageRowAnchor {
 }
 
 /**
- * Holds a preview's read while it's on screen (iOS `AgentImageMarkerView`). Lives behind the
+ * Holds a preview's read while it's on screen. Lives behind the
  * preview, invisible to touches and accessibility; its window bounds come from the composable.
  */
 class AgentImageMarkerView(
@@ -237,7 +237,7 @@ class AgentImageMarkerView(
         internal set
     var rowKey: Any? = null
         internal set
-    /** Composed and placed (iOS `window != nil`). */
+    /** Composed and placed in a window. */
     var isAttached = false
         private set
     /** Its bounds in window coordinates, unclipped by the list. */
@@ -319,7 +319,7 @@ class AgentImageMarkerView(
 }
 
 /**
- * A preview's marker (iOS `AgentImageMarker`): sized by [modifier] (usually `matchParentSize()`
+ * A preview's marker: sized by [modifier] (usually `matchParentSize()`
  * behind the preview), hidden from accessibility, reading [sighting] while it's on screen.
  */
 @Composable
@@ -347,8 +347,8 @@ fun AgentImageMarker(
 
 /**
  * A marker that only reports whether it's on screen, for other inline media that reuse the
- * transcript's viewport test (iOS `ImageLinkVisibilityMarker`: an `AgentImageMarkerView` without a
- * sighting). [changed] gets the visibility and the marker, whose [AgentImageMarkerView.contentRevised]
+ * transcript's viewport test (an `AgentImageMarkerView` without a sighting). [changed] gets the
+ * visibility and the marker, whose [AgentImageMarkerView.contentRevised]
  * tells the list its row is about to change height.
  */
 @Composable
