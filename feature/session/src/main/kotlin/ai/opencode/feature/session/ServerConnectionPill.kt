@@ -94,6 +94,10 @@ data class ServerConnectionNotice(
          * Null while connected and while the drawer switches servers (the switch is the drawer's to
          * show). Pass Home's displayed status, which reads connected while a reconnect is still in
          * its grace.
+         *
+         * [error] classifies the failure when the caller has the typed error; the drawer's
+         * `ServerConnectionNotice.invoke` still passes only [errorMessage], so that path keeps the
+         * copy check below until it can hand over the error.
          */
         fun of(
             isConnected: Boolean,
@@ -102,16 +106,28 @@ data class ServerConnectionNotice(
             errorMessage: String?,
             serverName: String,
             isSwitching: Boolean,
+            error: OpenCodeClientError? = null,
         ): ServerConnectionNotice? {
             if (isSwitching || isConnected) return null
             if (isReconnecting) return ServerConnectionNotice(Kind.reconnecting, serverName)
             if (credentialsRejected) return ServerConnectionNotice(Kind.signInFailed, serverName)
             // The pill already says the server couldn't be reached, so that message adds nothing as a detail.
-            // The English check covers the other “Couldn’t …” messages; in other languages those show as the detail.
-            val detail = errorMessage?.takeIf {
-                it.isNotEmpty() && it != OpenCodeClientError.UNREACHABLE_MESSAGE && !it.startsWith("Couldn’t")
-            }
+            val message = error?.message ?: errorMessage
+            val detail = message?.takeIf { it.isNotEmpty() && !it.restatesUnreachable(error) }
             return ServerConnectionNotice(Kind.failed, serverName, detail)
+        }
+
+        /**
+         * Whether the failure only restates the pill's title. A typed error says so by its kind;
+         * without one, the drawer's saved English copy (“Couldn’t …” and the unreachable message)
+         * is matched here, and in other languages those show as the detail.
+         */
+        private fun String.restatesUnreachable(error: OpenCodeClientError?): Boolean {
+            if (error != null) {
+                return error.kind == OpenCodeClientError.Kind.Transport ||
+                    error.kind == OpenCodeClientError.Kind.UnclassifiedConnection
+            }
+            return this == OpenCodeClientError.UNREACHABLE_MESSAGE || startsWith("Couldn’t")
         }
     }
 }
