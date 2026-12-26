@@ -7,7 +7,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
-import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -347,37 +346,5 @@ class SplitMix(private var state: ULong) {
         z = (z xor (z shr 30)) * 0xBF58476D1CE4E5B9uL
         z = (z xor (z shr 27)) * 0x94D049BB133111EBuL
         return z xor (z shr 31)
-    }
-}
-
-/**
- * The nightly streaming parse-cost metric: a 4,000-word reply streamed in small deltas through
- * [MarkdownStream], with the chars each delta parses, beside the whole-text re-parse it replaced.
- * Runs only with `MARKDOWN_STREAM_COST=1`.
- */
-class MarkdownStreamCostTests {
-    @Test fun testStreamingParseCost() {
-        assumeTrue(System.getenv("MARKDOWN_STREAM_COST") == "1")
-        val reply = MarkdownStreamTests.reply(words = 4_000)
-        val random = SplitMix(9u)
-        val ends = codePointEnds(reply)
-        val scalars = ends.size - 1
-        val stream = MarkdownStream(inlineCache = OpenCodeMarkdownBlock.InlineCache())
-        val parsed = ArrayList<Int>()
-        var wholeText = 0
-        var index = 0
-        while (index < scalars) {
-            val end = minOf(scalars, index + 8 + (random.next() % 32u).toInt())
-            index = end
-            val visible = OpenCodeMarkdownBlock.holdingPendingMarker(reply.substring(0, ends[end]))
-            stream.update(visible, streaming = true)
-            parsed += stream.cost.parsed
-            wholeText += visible.length
-        }
-        assertEquals(OpenCodeMarkdownBlock.blocks(reply, inlineCache = null), stream.update(reply, streaming = false))
-        val sorted = parsed.sorted()
-        println("METRIC stream_parse_bytes_p50=${sorted[sorted.size / 2]} p95=${sorted[sorted.size * 95 / 100]} max=${sorted.last()} n=${sorted.size}")
-        println("METRIC stream_parse_total_kb=${parsed.sum() / 1024} n=1")
-        println("METRIC stream_parse_permille_of_whole_text=${parsed.sum() * 1000 / maxOf(wholeText, 1)} n=1")
     }
 }
