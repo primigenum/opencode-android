@@ -119,8 +119,6 @@ class SessionLiveActivityTests {
         assertNull(preview(reply("```\nlet x = 1\n```")))
     }
 
-    // MARK: Step throttle
-
     private val attributes = SessionActivityAttributes(serverKey = "0123456789ab", sessionID = "ses_run")
     private val start = working()
 
