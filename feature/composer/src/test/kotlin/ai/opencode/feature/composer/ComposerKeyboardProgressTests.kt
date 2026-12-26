@@ -1,5 +1,6 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.OpenCodeAppTheme
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -12,6 +13,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.SurfaceControl
+import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,13 +35,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -59,6 +64,8 @@ import org.robolectric.shadows.ShadowClipboardManager
 @Config(sdk = [35])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ComposerKeyboardProgressTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     private fun keyboard(source: Int, target: Int, ime: Int, excluded: Boolean = false) = ComposerKeyboardProgress(
         density = mutableStateOf(Density(1f)),
         isActive = mutableStateOf(true),
@@ -91,35 +98,43 @@ class ComposerKeyboardProgressTests {
         for (passes in listOf(true, false)) {
             var fieldTaps = 0
             var chipTaps = 0
-            val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+            val activityController = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+            val activity = activityController.get()
             val view = ComposeView(activity)
             activity.setContentView(view)
-            view.setContent {
-                CompositionLocalProvider(LocalDensity provides Density(1f)) {
-                    Box(Modifier.size(200.dp, 50.dp)) {
-                        // The field, then the controls' row over it, as the composer's layout has them.
-                        Box(Modifier.offset(x = 50.dp).size(150.dp, 50.dp).clickable { fieldTaps++ })
-                        Row(Modifier.fillMaxWidth()) {
-                            Spacer(Modifier.size(50.dp))
-                            Box(if (passes) Modifier.passesTouchesThrough() else Modifier) {
-                                Box(Modifier.size(80.dp, 50.dp).background(Color.Red).clickable { chipTaps++ })
+            try {
+                view.setContent {
+                    CompositionLocalProvider(LocalDensity provides Density(1f)) {
+                        Box(Modifier.size(200.dp, 50.dp)) {
+                            // The field, then the controls' row over it, as the composer's layout has them.
+                            Box(Modifier.offset(x = 50.dp).size(150.dp, 50.dp).clickable { fieldTaps++ })
+                            Row(Modifier.fillMaxWidth()) {
+                                Spacer(Modifier.size(50.dp))
+                                Box(if (passes) Modifier.passesTouchesThrough() else Modifier) {
+                                    Box(Modifier.size(80.dp, 50.dp).background(Color.Red).clickable { chipTaps++ })
+                                }
                             }
                         }
                     }
                 }
+                shadowOf(Looper.getMainLooper()).idle()
+                tap(view, x = 90f, y = 25f)
+                assertEquals("passes=$passes: the field's taps", if (passes) 1 else 0, fieldTaps)
+                assertEquals("passes=$passes: the controls' taps", if (passes) 0 else 1, chipTaps)
+                val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+                view.draw(Canvas(bitmap))
+                assertEquals("passes=$passes: the controls draw in place", android.graphics.Color.RED, bitmap.getPixel(90, 25))
+            } finally {
+                view.disposeComposition()
+                activityController.pause().stop().destroy()
+                shadowOf(Looper.getMainLooper()).idle()
             }
-            shadowOf(Looper.getMainLooper()).idle()
-            tap(view, x = 90f, y = 25f)
-            assertEquals("passes=$passes: the field's taps", if (passes) 1 else 0, fieldTaps)
-            assertEquals("passes=$passes: the controls' taps", if (passes) 0 else 1, chipTaps)
-            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            view.draw(Canvas(bitmap))
-            assertEquals("passes=$passes: the controls draw in place", android.graphics.Color.RED, bitmap.getPixel(90, 25))
         }
     }
 
     @Test fun twoFieldsSurviveTheWindowGainingControlOfTheKeys() {
-        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val activityController = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = activityController.get()
         val view = ComposeView(activity)
         activity.setContentView(view)
         var shows = 0
@@ -137,35 +152,73 @@ class ComposerKeyboardProgressTests {
                 }
             }
         }
-        shadowOf(Looper.getMainLooper()).idle()
-        val controller = view.windowInsetsController!!
-        val listeners = controller.javaClass.getDeclaredField("mControllableInsetsChangedListeners")
-        listeners.isAccessible = true
-        assertEquals(2, (listeners.get(controller) as List<*>).size)
+        try {
+            awaitFocused(view)
+            val controller = view.windowInsetsController!!
+            val listeners = controller.javaClass.getDeclaredField("mControllableInsetsChangedListeners")
+            listeners.isAccessible = true
+            assertEquals(2, (listeners.get(controller) as List<*>).size)
 
-        val ime = android.view.WindowInsets.Type.ime()
-        val imeId = Class.forName("android.view.InsetsSource").getDeclaredField("ID_IME").getInt(null)
-        val stateField = controller.javaClass.getDeclaredField("mState")
-        stateField.isAccessible = true
-        val state = stateField.get(controller)
-        state.javaClass.getMethod("getOrCreateSource", Int::class.java, Int::class.java).invoke(state, imeId, ime)
-        val controlClass = Class.forName("android.view.InsetsSourceControl")
-        val control = controlClass
-            .getConstructor(Int::class.java, Int::class.java, SurfaceControl::class.java, Boolean::class.java, Point::class.java, Insets::class.java)
-            .newInstance(imeId, ime, null, false, Point(), Insets.NONE)
-        val controls = java.lang.reflect.Array.newInstance(controlClass, 1)
-        java.lang.reflect.Array.set(controls, 0, control)
-        val noControls = java.lang.reflect.Array.newInstance(controlClass, 0)
-        val onControlsChanged = controller.javaClass.getMethod("onControlsChanged", controls.javaClass)
-        val showsAfterFocus = shows
-        onControlsChanged.invoke(controller, controls)
-        assertEquals(showsAfterFocus + 1, shows)
-        onControlsChanged.invoke(controller, noControls)
-        onControlsChanged.invoke(controller, controls)
-        assertEquals(showsAfterFocus + 1, shows)
+            val ime = android.view.WindowInsets.Type.ime()
+            val imeId = Class.forName("android.view.InsetsSource").getDeclaredField("ID_IME").getInt(null)
+            val stateField = controller.javaClass.getDeclaredField("mState")
+            stateField.isAccessible = true
+            val state = stateField.get(controller)
+            state.javaClass.getMethod("getOrCreateSource", Int::class.java, Int::class.java).invoke(state, imeId, ime)
+            val controlClass = Class.forName("android.view.InsetsSourceControl")
+            val control = controlClass
+                .getConstructor(Int::class.java, Int::class.java, SurfaceControl::class.java, Boolean::class.java, Point::class.java, Insets::class.java)
+                .newInstance(imeId, ime, null, false, Point(), Insets.NONE)
+            val controls = java.lang.reflect.Array.newInstance(controlClass, 1)
+            java.lang.reflect.Array.set(controls, 0, control)
+            val noControls = java.lang.reflect.Array.newInstance(controlClass, 0)
+            val onControlsChanged = controller.javaClass.getMethod("onControlsChanged", controls.javaClass)
+            val showsAfterFocus = shows
+            onControlsChanged.invoke(controller, controls)
+            assertEquals(showsAfterFocus + 1, shows)
+            onControlsChanged.invoke(controller, noControls)
+            onControlsChanged.invoke(controller, controls)
+            assertEquals(showsAfterFocus + 1, shows)
 
-        view.disposeComposition()
-        assertEquals(0, (listeners.get(controller) as List<*>).size)
+            view.disposeComposition()
+            assertEquals(0, (listeners.get(controller) as List<*>).size)
+        } finally {
+            view.disposeComposition()
+            activityController.pause().stop().destroy()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    /** Pumps frames until the composed field reports the focus through semantics. */
+    private fun awaitFocused(view: ComposeView) {
+        repeat(20) {
+            if (semanticNodes(view).any { it.config.getOrNull(SemanticsProperties.Focused) == true }) return
+            pump(view)
+        }
+        assertTrue(
+            "the focused field took focus",
+            semanticNodes(view).any { it.config.getOrNull(SemanticsProperties.Focused) == true },
+        )
+    }
+
+    private fun semanticNodes(view: ComposeView) =
+        (view.getChildAt(0) as RootForTest).semanticsOwner.getAllSemanticsNodes(mergingEnabled = false)
+
+    /** Runs a frame, settles the looper and lays the view out again. */
+    private fun pump(view: ComposeView) {
+        val main = shadowOf(Looper.getMainLooper())
+        main.idleFor(java.time.Duration.ofMillis(16))
+        main.idle()
+        if (view.width <= 0 || view.height <= 0) return
+        val widthSpec = View.MeasureSpec.makeMeasureSpec(view.width, View.MeasureSpec.EXACTLY)
+        val heightSpec = View.MeasureSpec.makeMeasureSpec(view.height, View.MeasureSpec.EXACTLY)
+        view.forceLayout()
+        view.measure(widthSpec, heightSpec)
+        view.layout(view.left, view.top, view.right, view.bottom)
+        val child = view.getChildAt(0) ?: return
+        child.forceLayout()
+        child.measure(widthSpec, heightSpec)
+        child.layout(0, 0, view.width, view.height)
     }
 
     private fun tap(view: ComposeView, x: Float, y: Float) {
@@ -181,7 +234,8 @@ class ComposerKeyboardProgressTests {
     @Test
     @Config(shadows = [DeadClipboardService::class])
     fun pastingWhileTheClipboardServiceIsDeadDoesNothing() {
-        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val activityController = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val activity = activityController.get()
         val view = ComposeView(activity)
         activity.setContentView(view)
         var text = ""
@@ -190,22 +244,28 @@ class ComposerKeyboardProgressTests {
                 ComposerTextInput(text = text, onTextChange = { text = it }, isFocused = true, onFocusedChange = {}, expanded = false, onImagePaste = {})
             }
         }
-        shadowOf(Looper.getMainLooper()).idle()
-        val paste = (view.getChildAt(0) as RootForTest).semanticsOwner
-            .getAllSemanticsNodes(mergingEnabled = false)
-            .first { SemanticsActions.PasteText in it.config }
-            .config[SemanticsActions.PasteText]
-        var uncaught: Throwable? = null
-        val handler = Thread.getDefaultUncaughtExceptionHandler()
-        Thread.setDefaultUncaughtExceptionHandler { _, e -> uncaught = e }
         try {
-            paste.action!!.invoke()
             shadowOf(Looper.getMainLooper()).idle()
+            val paste = (view.getChildAt(0) as RootForTest).semanticsOwner
+                .getAllSemanticsNodes(mergingEnabled = false)
+                .first { SemanticsActions.PasteText in it.config }
+                .config[SemanticsActions.PasteText]
+            var uncaught: Throwable? = null
+            val handler = Thread.getDefaultUncaughtExceptionHandler()
+            Thread.setDefaultUncaughtExceptionHandler { _, e -> uncaught = e }
+            try {
+                paste.action!!.invoke()
+                shadowOf(Looper.getMainLooper()).idle()
+            } finally {
+                Thread.setDefaultUncaughtExceptionHandler(handler)
+            }
+            assertNull(uncaught)
+            assertEquals("", text)
         } finally {
-            Thread.setDefaultUncaughtExceptionHandler(handler)
+            view.disposeComposition()
+            activityController.pause().stop().destroy()
+            shadowOf(Looper.getMainLooper()).idle()
         }
-        assertNull(uncaught)
-        assertEquals("", text)
     }
 
     @Implements(ClipboardManager::class)

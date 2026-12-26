@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.composer.ComposerAutocompleteFixtures.chip
 import ai.opencode.feature.composer.ComposerAutocompleteFixtures.sampleAgents
 import ai.opencode.feature.composer.ComposerAutocompleteFixtures.sampleCommands
@@ -33,6 +34,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -55,6 +57,8 @@ import kotlin.time.Duration.Companion.milliseconds
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ComposerAutocompleteTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     private val directory = session.directory
 
     private fun TestScope.makeStore(

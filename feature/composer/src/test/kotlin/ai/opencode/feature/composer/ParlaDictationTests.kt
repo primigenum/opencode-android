@@ -11,9 +11,12 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.seconds
 import okhttp3.OkHttpClient
@@ -751,27 +754,24 @@ class ParlaDictationTests {
     }
 
     @Test
-    fun liveDictationInvalidatesTheWarmedModelWhenTheServerURLChanges() = runBlocking {
+    fun liveDictationInvalidatesTheWarmedModelWhenTheServerURLChanges() = runTest {
         val loads = AtomicInteger()
         val started = mutableListOf<Int>()
         val urls = MutableStateFlow("")
-        val dictation = LiveDictation(engine(loads, started), serverURLs = urls)
-        delay(100)
+        val dictation = LiveDictation(engine(loads, started), StandardTestDispatcher(testScheduler), serverURLs = urls)
+        // Let the URL collector read the initial value before the first prepare.
+        runCurrent()
         dictation.prepare()
-        assertEquals(1, loads.get())
+        assertEquals("preparing loads the current server's model once", 1, loads.get())
 
         urls.value = "http://100.64.0.1:8096"
-        var attempts = 0
-        while (loads.get() < 2 && attempts++ < 500) {
-            dictation.prepare()
-            delay(2)
-        }
-        assertEquals(2, loads.get())
+        runCurrent()
+        dictation.prepare()
+        assertEquals("a changed server URL invalidates the warm model and loads the new one", 2, loads.get())
 
         val press = dictation.begin()
         dictation.start(press)
-        attempts = 0
-        while (synchronized(started) { started.isEmpty() } && attempts++ < 500) delay(2)
+        advanceUntilIdle()
         assertEquals(listOf(2), synchronized(started) { started.toList() })
         dictation.cancel(press)
     }

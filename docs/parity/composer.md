@@ -162,7 +162,7 @@ lists them by name. "Dropped" tests can't exist as JVM unit tests. Tests needing
 | `SessionStatePersistenceTests.swift` | `SessionStatePersistenceTests.kt` | 3 of 6 (storage: `savedStateSurvivesARelaunchAndClearsWithItsSession`, `nothingLeftToKeepDropsTheRecord`, `filesWrittenBeforeSessionStatesStillDecode`; the request half is `:feature:session`’s, the Home half `:feature:drawer`’s; fc25a553: the drawer's `aRestoredPick…` also remembers the session model's name) |
 | `PlusMenuTouchLifetimeTests.swift` | – | 0 | – | All 12 n/a: UIKit (the Plus menu's own `UIWindow`, its coordinator, keyboard windows and scenes); Android's + menu is a Material `DropdownMenu`. |
 
-Total (`./gradlew :feature:composer:testDebugUnitTest`): 295 tests, 0 failures.
+Total: 295 `:feature:composer` tests across 39 suites, all passing (0 failures, 0 errors, 0 skipped, measured from `feature/composer/build/test-results/testDebugUnitTest/*.xml` on 2026-12-26).
 
 Composer-named files owned elsewhere: `SessionFeatureTests+Composer/+Dictation/+ModelPicks` (`:feature:session`),
 `ShareComposerTests` (system/drawer; its `SharedComposerDraft`/`PromptOutbox` tests are here), `PairingPasteTests` (`:app`, ported there), `AgentFileTests` (media/transcript),

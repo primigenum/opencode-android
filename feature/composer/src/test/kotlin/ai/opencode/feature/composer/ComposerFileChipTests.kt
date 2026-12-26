@@ -1,5 +1,6 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.OpenCodeAppTheme
 import android.os.Looper
 import android.view.View
@@ -9,6 +10,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -24,6 +26,8 @@ import java.util.UUID
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ComposerFileChipTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     private val statuses = listOf(
         ComposerFileAttachment.Status.Uploading(sent = 60_000),
         ComposerFileAttachment.Status.Uploaded(path = "/srv/quarterly-report.pdf"),

@@ -1,5 +1,6 @@
 package ai.opencode.feature.composer.modelpicker
 
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.composer.ComposerSwipeOwnership
 import ai.opencode.server.model.ModelProviderGroup
 import ai.opencode.server.model.ModelSearch
@@ -13,6 +14,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import kotlin.math.abs
 import org.junit.runner.RunWith
@@ -31,6 +33,8 @@ import kotlin.time.Duration.Companion.milliseconds
 @Config(sdk = [35])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ModelPickerTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     private fun model(modelID: String, providerID: String, name: String, variants: List<String> = emptyList()) =
         OpenCodeModel(modelID = modelID, providerID = providerID, name = name, variants = variants)
 

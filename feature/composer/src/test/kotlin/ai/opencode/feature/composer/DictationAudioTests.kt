@@ -14,6 +14,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -35,6 +36,10 @@ import kotlin.time.Duration.Companion.seconds
  * only checks `prefersNoInterruptionsFromSystemAlerts`).
  */
 class DictationAudioTests {
+    private suspend fun awaitCondition(condition: () -> Boolean) {
+        withTimeout(5.seconds) { while (!condition()) delay(1) }
+    }
+
     class FakeSession : DictationAudioSessionControlling {
         private val lock = Any()
         private val recorded = mutableListOf<String>()
@@ -517,11 +522,11 @@ class DictationAudioTests {
         val press = dictation.begin()
         val stream = dictation.start(press)
         val ended = drain(stream)
-        repeat(500) { if (fake.started.value.isEmpty()) delay(2) }
+        awaitCondition { fake.started.value.isNotEmpty() }
         dictation.ends(press, DictationEnd.Send)
         fake.events.value.first().invoke(DictationCaptureEvent.Interrupted)
         ended.await()
-        repeat(500) { if (fake.releasedEnds.value.isEmpty()) delay(2) }
+        awaitCondition { fake.releasedEnds.value.isNotEmpty() }
         assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
     }
 
@@ -624,10 +629,10 @@ class DictationAudioTests {
         val press = dictation.begin()
         val stream = dictation.start(press)
         val ended = drain(stream)
-        repeat(500) { if (fake.started.value.isEmpty()) delay(2) }
+        awaitCondition { fake.started.value.isNotEmpty() }
         dictation.ends(press, DictationEnd.Insert)
         val stopping = background.launch { dictation.stop(press) }
-        repeat(500) { if (fake.micsStopped.get() == 0) delay(2) }
+        awaitCondition { fake.micsStopped.get() != 0 }
         dictation.cancel(press)
         assertEquals(listOf(DictationEnd.Cancel), fake.releasedEnds.value)
         ended.await()

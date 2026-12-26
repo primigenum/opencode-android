@@ -1,5 +1,6 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -16,6 +17,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -45,6 +47,8 @@ import kotlin.time.Duration.Companion.seconds
 @Config(sdk = [35])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ComposerItemProviderLoaderTests {
+    @get:Rule val isolation = TestIsolationRule()
+
     @After fun tearDown() {
         Dispatchers.resetMain()
     }
@@ -60,7 +64,11 @@ class ComposerItemProviderLoaderTests {
     }
 
     private suspend fun waitForImport(importer: ComposerImageImporter) {
-        while (importer.isLoading) yield()
+        for (attempt in 0 until 1_000) {
+            if (!importer.isLoading) return
+            yield()
+        }
+        throw AssertionError("Image import did not finish")
     }
 
     @Test fun loadsFileBackedAndUIImageProviders() = runTest {
@@ -148,6 +156,7 @@ class ComposerItemProviderLoaderTests {
         importer.start(
             listOf(
                 ComposerImageSource.Loader {
+                    // Virtual time under runTest; the import is cancelled before this fires.
                     delay(10.seconds)
                     byteArrayOf(1)
                 },
