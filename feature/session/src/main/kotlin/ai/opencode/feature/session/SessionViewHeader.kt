@@ -401,6 +401,7 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
     val value = model.contextTokens?.let { SessionContextText.accessibilityValue(it, model.contextLimit) } ?: ""
     var anchorBottom by remember { mutableIntStateOf(0) }
     val view = LocalView.current
+    val talkBackOn = rememberTalkBackOn()
     // TalkBack goes back to More once Session Info, opened from the menu, closes (as VoiceOver
     // returns to the menu's button); otherwise the sheet leaving dropped it into the transcript.
     var returnsFocusAfterInfo by remember { mutableStateOf(false) }
@@ -410,15 +411,15 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
     // button behind an alert; with the keyboard up it landed on the title.
     var returnsFocusAfterDialog by remember { mutableStateOf(false) }
     val showsDialog by store.observe { it.sessionSheet?.let { sheet -> sheet.isRenaming || sheet.confirmsDeletion } == true }
-    LaunchedEffect(showsDialog) {
+    LaunchedEffect(showsDialog, talkBackOn) {
         if (showsDialog || !returnsFocusAfterDialog) return@LaunchedEffect
         returnsFocusAfterDialog = false
-        view.focusMenuButtonForAccessibility(more)
+        view.focusMenuButtonForAccessibility(more, talkBackOn)
     }
-    LaunchedEffect(showsInfo) {
+    LaunchedEffect(showsInfo, talkBackOn) {
         if (showsInfo || !returnsFocusAfterInfo) return@LaunchedEffect
         returnsFocusAfterInfo = false
-        view.focusMenuButtonForAccessibility(more)
+        view.focusMenuButtonForAccessibility(more, talkBackOn)
     }
     Box(Modifier.onGloballyPositioned { anchorBottom = it.boundsInWindow().bottom.toInt() }) {
         OpenCodeIconButton(

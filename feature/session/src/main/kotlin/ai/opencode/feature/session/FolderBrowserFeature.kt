@@ -6,7 +6,6 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.feature.session.sheet.clientResult
-import ai.opencode.feature.session.sheet.asClientError
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeDirectoryListing

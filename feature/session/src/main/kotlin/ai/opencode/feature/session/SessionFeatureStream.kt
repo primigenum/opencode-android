@@ -817,9 +817,14 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
     )
 }
 
-/** A failure that isn't one reads as a generic client error. */
-internal fun Throwable.asClientError(): ai.opencode.server.OpenCodeClientError =
-    this as? ai.opencode.server.OpenCodeClientError ?: ai.opencode.server.OpenCodeClientError(message ?: localized(R.string.session_something_went_wrong))
+/**
+ * A failure that isn't one reads as a generic client error. [fallback] is the visible sentence a
+ * caller shows when the failure has no message of its own; the sheet flows keep their own.
+ */
+internal fun Throwable.asClientError(
+    fallback: String = localized(R.string.session_something_went_wrong),
+): ai.opencode.server.OpenCodeClientError =
+    this as? ai.opencode.server.OpenCodeClientError ?: ai.opencode.server.OpenCodeClientError(message ?: fallback)
 
 // region Live projection
 

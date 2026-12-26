@@ -555,12 +555,7 @@ fun ComposerHidden(
         Modifier
             .alpha(0f)
             .clearAndSetSemantics { }
-            .pointerInput(Unit) {
-                // Swallow everything aimed at the folded control.
-                awaitPointerEventScope {
-                    while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-                }
-            }
+            .blockTouches()
     } else {
         Modifier.alpha(alpha.value)
     }

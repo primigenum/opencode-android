@@ -10,7 +10,6 @@ import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
-import ai.opencode.feature.session.sheet.asClientError
 import ai.opencode.feature.session.sheet.clientError
 import ai.opencode.feature.session.sheet.clientResult
 import ai.opencode.server.OpenCodeClient
@@ -334,7 +333,7 @@ class ShellOutputFeature : Reducer<ShellOutputFeature.State, ShellOutputFeature.
                 } catch (cancellation: CancellationException) {
                     throw cancellation
                 } catch (failure: Exception) {
-                    val error = failure.asClientError()
+                    val error = failure.asClientError(fallback = localized(R.string.session_something_went_wrong_sentence))
                     send(Action.PollFailed(error))
                     if (error.statusCode == 404) return@run
                     failures += 1
