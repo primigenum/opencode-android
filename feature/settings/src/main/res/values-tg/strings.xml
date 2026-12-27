@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Кушодани пайванд</string>
     <string name="settings_connections_form_finished">Ман тамом кардам</string>
     <string name="settings_connections_form_number">Адад лозим аст</string>
+    <string name="settings_server_config_name">Номи конфигуратсия</string>
+    <string name="settings_server_paste_code">Рамзро часбонед</string>
+    <string name="settings_server_sign_in">Ворид шавед</string>
+    <string name="settings_server_needs_auth">Асбобҳо пас аз ворид шудан кор мекунанд. Воридшавӣ %1$s-ро дар браузери шумо мекушояд.</string>
     <string name="settings_connections_connecting">Пайваст шуда истодааст…</string>
     <string name="settings_connections_browser_description">Браузери шумо барои ворид шудан ба %1$s кушода мешавад. Пас аз анҷом ба ин ҷо баргардед.</string>
     <string name="settings_connections_code_description">Браузери шумо барои ворид шудан ба %1$s кушода мешавад. Рамзи авторизатсияро, ки он медиҳад, дар поён часбонед.</string>

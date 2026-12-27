@@ -17,6 +17,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
+import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPageScaffold
 import ai.opencode.feature.settings.SettingsStore
@@ -71,6 +72,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -202,7 +204,7 @@ private fun CodeAlert(instructions: String, send: (ServerDetailsFeature.Action) 
     var code by rememberSaveable { mutableStateOf("") }
     OpenCodeAlertDialog(
         onDismissRequest = { send(ServerDetailsFeature.Action.CodeCancelled) },
-        title = { Text("Paste the Code") },
+        title = { Text(stringResource(R.string.settings_server_paste_code)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (instructions.isNotEmpty()) Text(instructions)
@@ -220,10 +222,10 @@ private fun CodeAlert(instructions: String, send: (ServerDetailsFeature.Action) 
             TextButton(onClick = {
                 send(ServerDetailsFeature.Action.CodeSubmitted(code))
                 code = ""
-            }) { Text("Sign In") }
+            }) { Text(stringResource(R.string.settings_server_sign_in)) }
         },
         dismissButton = {
-            TextButton(onClick = { send(ServerDetailsFeature.Action.CodeCancelled) }) { Text("Cancel") }
+            TextButton(onClick = { send(ServerDetailsFeature.Action.CodeCancelled) }) { Text(stringResource(R.string.settings_connections_cancel)) }
         },
     )
 }

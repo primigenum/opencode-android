@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Öppna länk</string>
     <string name="settings_connections_form_finished">Jag är klar</string>
     <string name="settings_connections_form_number">Ange ett tal</string>
+    <string name="settings_server_config_name">Konfigurationsnamn</string>
+    <string name="settings_server_paste_code">Klistra in koden</string>
+    <string name="settings_server_sign_in">Logga in</string>
+    <string name="settings_server_needs_auth">Verktygen fungerar när du har loggat in. Inloggning öppnar %1$s i din webbläsare.</string>
     <string name="settings_connections_connecting">Ansluter…</string>
     <string name="settings_connections_browser_description">Webbläsaren öppnas så att du kan logga in på %1$s. Kom tillbaka hit när du är klar.</string>
     <string name="settings_connections_code_description">Webbläsaren öppnas så att du kan logga in på %1$s. Klistra in auktoriseringskoden du får nedan.</string>

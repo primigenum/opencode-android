@@ -419,6 +419,7 @@ private fun ShellOutputTextView(text: String, startCursor: Int, isFollowing: Boo
         }
     }
     val style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, fontSize = 13.sp, color = OpenCodeTheme.colors.text)
+    val shellOutputDescription = stringResource(R.string.session_shell_output_description)
     SelectionContainer {
         LazyColumn(
             state = listState,
@@ -438,7 +439,7 @@ private fun ShellOutputTextView(text: String, startCursor: Int, isFollowing: Boo
                     val placeable = measurable.measure(constraints)
                     layout(placeable.width, placeable.height) { placeable.place(0, 0) }
                 }
-                .testTag("shell-output-text").semantics { contentDescription = "Shell output" },
+                .testTag("shell-output-text").semantics { contentDescription = shellOutputDescription },
         ) {
             itemsIndexed(lines, key = { _, line -> line.offset }, contentType = { _, _ -> 0 }) { _, line ->
                 Text(line.text, style = style, softWrap = true)

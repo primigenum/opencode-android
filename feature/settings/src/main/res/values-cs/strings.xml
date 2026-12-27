@@ -164,6 +164,10 @@
     <string name="settings_connections_form_open_link">Otevřít odkaz</string>
     <string name="settings_connections_form_finished">Hotovo</string>
     <string name="settings_connections_form_number">Zadejte číslo</string>
+    <string name="settings_server_config_name">Název konfigurace</string>
+    <string name="settings_server_paste_code">Vložit kód</string>
+    <string name="settings_server_sign_in">Přihlásit se</string>
+    <string name="settings_server_needs_auth">Nástroje fungují po přihlášení. Přihlášení otevře %1$s v prohlížeči.</string>
     <string name="settings_connections_connecting">Připojování…</string>
     <string name="settings_connections_browser_description">Otevře se prohlížeč, abyste se mohli přihlásit k %1$s. Až skončíte, vraťte se sem.</string>
     <string name="settings_connections_code_description">Otevře se prohlížeč, abyste se mohli přihlásit k %1$s. Získaný autorizační kód vložte níže.</string>

@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Bağlantıyı aç</string>
     <string name="settings_connections_form_finished">Bitirdim</string>
     <string name="settings_connections_form_number">Sayı bekleniyor</string>
+    <string name="settings_server_config_name">Yapılandırma Adı</string>
+    <string name="settings_server_paste_code">Kodu yapıştır</string>
+    <string name="settings_server_sign_in">Oturum aç</string>
+    <string name="settings_server_needs_auth">Araçları oturum açtıktan sonra çalışır. Oturum açma, %1$s adresini tarayıcınızda açar.</string>
     <string name="settings_connections_connecting">Bağlanılıyor…</string>
     <string name="settings_connections_browser_description">%1$s hesabınızda oturum açmanız için tarayıcınız açılır. İşiniz bitince buraya dönün.</string>
     <string name="settings_connections_code_description">%1$s hesabınızda oturum açmanız için tarayıcınız açılır. Verilen yetkilendirme kodunu aşağıya yapıştırın.</string>

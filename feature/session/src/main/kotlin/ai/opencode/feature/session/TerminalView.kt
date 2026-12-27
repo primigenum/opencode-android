@@ -331,6 +331,7 @@ private fun TerminalOutput(output: String) {
         if (isFollowing && lines.isNotEmpty()) listState.scrollToItem(lines.lastIndex)
     }
     val style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, fontSize = 13.sp, color = OpenCodeTheme.colors.text)
+    val terminalOutputDescription = stringResource(R.string.session_terminal_output_description)
     Box(Modifier.fillMaxSize()) {
         SelectionContainer {
             LazyColumn(
@@ -339,7 +340,7 @@ private fun TerminalOutput(output: String) {
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("terminal-output")
-                    .semantics { contentDescription = "Terminal output" },
+                    .semantics { contentDescription = terminalOutputDescription },
             ) {
                 itemsIndexed(lines) { _, line ->
                     Text(line, style = style, softWrap = true)

@@ -184,6 +184,7 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dс</string>
+    <string name="voice_call_log_event_seconds">%1$sс</string>
     <string name="voice_call_log_duration_minutes">%1$dд %2$dс</string>
     <string name="voice_replay_to_delegator">→ Супоранда</string>
     <string name="voice_replay_to_voice">→ Овоз</string>

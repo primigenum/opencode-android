@@ -167,6 +167,8 @@
     <string name="session_shell_stop_confirm_title">このシェルを停止しますか？</string>
     <string name="session_shell_stop_confirm_message">コマンドを今すぐ終了します。ここに表示されている出力は、閉じるまで残ります。</string>
     <string name="session_shell_stop">シェルを停止</string>
+    <string name="session_shell_output_description">シェルの出力</string>
+    <string name="session_terminal_output_description">ターミナルの出力</string>
     <string name="session_shell_copy_output">出力をコピー</string>
     <string name="session_shell_share_output">出力を共有</string>
     <string name="session_shell_earlier_output_hidden">以前の出力は非表示</string>

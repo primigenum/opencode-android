@@ -155,6 +155,10 @@
     <string name="settings_connections_form_open_link">လင့်ခ်ဖွင့်ရန်</string>
     <string name="settings_connections_form_finished">ပြီးပါပြီ</string>
     <string name="settings_connections_form_number">ကိန်းဂဏန်း ဖြစ်ရမည်</string>
+    <string name="settings_server_config_name">ဖွဲ့စည်းပုံအမည်</string>
+    <string name="settings_server_paste_code">ကုဒ်ကို ကူးထည့်ပါ</string>
+    <string name="settings_server_sign_in">အကောင့်ဝင်ရန်</string>
+    <string name="settings_server_needs_auth">အကောင့်ဝင်ပြီးနောက် ကိရိယာများ အလုပ်လုပ်ပါမည်။ အကောင့်ဝင်ခြင်းက သင့်ဘရောက်ဇာတွင် %1$s ကို ဖွင့်ပေးပါမည်။</string>
     <string name="settings_connections_connecting">ချိတ်ဆက်နေသည်…</string>
     <string name="settings_connections_browser_description">%1$s သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာပါမည်။ ပြီးပါက ဤနေရာသို့ ပြန်လာပါ။</string>
     <string name="settings_connections_code_description">%1$s သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာပါမည်။ ရရှိလာသော ခွင့်ပြုချက်ကုဒ်ကို အောက်တွင် ကူးထည့်ပါ။</string>

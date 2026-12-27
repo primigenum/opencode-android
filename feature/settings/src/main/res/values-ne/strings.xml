@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">लिङ्क खोल्नुहोस्</string>
     <string name="settings_connections_form_finished">मैले सकें</string>
     <string name="settings_connections_form_number">सङ्ख्या हुनुपर्छ</string>
+    <string name="settings_server_config_name">कन्फिग नाम</string>
+    <string name="settings_server_paste_code">कोड टाँस्नुहोस्</string>
+    <string name="settings_server_sign_in">साइन इन गर्नुहोस्</string>
+    <string name="settings_server_needs_auth">साइन इन गरेपछि यसका उपकरणहरू काम गर्छन्। साइन इनले तपाईंको ब्राउजरमा %1$s खोल्छ।</string>
     <string name="settings_connections_connecting">जडान गर्दै…</string>
     <string name="settings_connections_browser_description">%1$s मा साइन इन गर्न तपाईंको ब्राउजर खुल्नेछ। सकिएपछि यहाँ फर्कनुहोस्।</string>
     <string name="settings_connections_code_description">%1$s मा साइन इन गर्न तपाईंको ब्राउजर खुल्नेछ। त्यहाँ दिइएको प्रमाणीकरण कोड तल टाँस्नुहोस्।</string>

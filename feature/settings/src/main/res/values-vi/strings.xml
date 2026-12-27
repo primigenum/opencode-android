@@ -155,6 +155,10 @@
     <string name="settings_connections_form_open_link">Mở liên kết</string>
     <string name="settings_connections_form_finished">Tôi đã xong</string>
     <string name="settings_connections_form_number">Cần nhập một số</string>
+    <string name="settings_server_config_name">Tên cấu hình</string>
+    <string name="settings_server_paste_code">Dán mã</string>
+    <string name="settings_server_sign_in">Đăng nhập</string>
+    <string name="settings_server_needs_auth">Các công cụ của nó hoạt động sau khi bạn đăng nhập. Đăng nhập sẽ mở %1$s trong trình duyệt của bạn.</string>
     <string name="settings_connections_connecting">Đang kết nối…</string>
     <string name="settings_connections_browser_description">Trình duyệt sẽ mở ra để bạn đăng nhập vào %1$s. Quay lại đây khi bạn đã xong.</string>
     <string name="settings_connections_code_description">Trình duyệt sẽ mở ra để bạn đăng nhập vào %1$s. Dán mã xác thực nhận được vào bên dưới.</string>

@@ -322,7 +322,7 @@ private fun MCPServerTray(
                 }
                 is OpenCodeMCPServer.Status.NeedsAuth -> Text(
                     // Android opens the default browser.
-                    "Its tools work once you sign in. Sign In opens ${brand.name} in your browser.",
+                    stringResource(R.string.settings_server_needs_auth, brand.name),
                     style = SettingsText.title,
                     color = OpenCodeTheme.colors.secondaryText,
                 )
@@ -330,7 +330,7 @@ private fun MCPServerTray(
             }
 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Config Name", style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText)
+                Text(stringResource(R.string.settings_server_config_name), style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText)
                 Spacer(Modifier.weight(1f))
                 Text(
                     mcp.name,
@@ -343,7 +343,7 @@ private fun MCPServerTray(
                 OpenCodeMCPServer.Status.Pending -> OpenCodeSecondaryButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
                     CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(8.dp))
-                    Text("Connecting…")
+                    Text(stringResource(R.string.settings_connections_connecting))
                 }
                 OpenCodeMCPServer.Status.Connected -> OpenCodeSecondaryButton(
                     "Disconnect",

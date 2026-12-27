@@ -164,6 +164,10 @@
     <string name="settings_connections_form_open_link">Odpri povezavo</string>
     <string name="settings_connections_form_finished">Opravljeno</string>
     <string name="settings_connections_form_number">Pričakovano je število</string>
+    <string name="settings_server_config_name">Ime konfiguracije</string>
+    <string name="settings_server_paste_code">Prilepi kodo</string>
+    <string name="settings_server_sign_in">Prijavi se</string>
+    <string name="settings_server_needs_auth">Orodja delujejo po prijavi. Prijava odpre %1$s v vašem brskalniku.</string>
     <string name="settings_connections_connecting">Povezovanje…</string>
     <string name="settings_connections_browser_description">Odprl se bo brskalnik za prijavo v %1$s. Ko končate, se vrnite sem.</string>
     <string name="settings_connections_code_description">Odprl se bo brskalnik za prijavo v %1$s. Spodaj prilepite kodo za overitev, ki jo prejmete.</string>

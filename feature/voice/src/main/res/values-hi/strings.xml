@@ -184,6 +184,7 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d सेकंड</string>
+    <string name="voice_call_log_event_seconds">%1$s सेकंड</string>
     <string name="voice_call_log_duration_minutes">%1$d मिनट %2$d सेकंड</string>
     <string name="voice_replay_to_delegator">→ कार्य सौंपने वाला</string>
     <string name="voice_replay_to_voice">→ आवाज़</string>

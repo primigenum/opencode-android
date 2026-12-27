@@ -161,6 +161,10 @@
     <string name="settings_connections_form_open_link">Abrir enlace</string>
     <string name="settings_connections_form_finished">He terminado</string>
     <string name="settings_connections_form_number">Se esperaba un número</string>
+    <string name="settings_server_config_name">Nombre de configuración</string>
+    <string name="settings_server_paste_code">Pegar el código</string>
+    <string name="settings_server_sign_in">Iniciar sesión</string>
+    <string name="settings_server_needs_auth">Sus herramientas funcionan cuando inicias sesión. Iniciar sesión abre %1$s en tu navegador.</string>
     <string name="settings_connections_connecting">Conectando…</string>
     <string name="settings_connections_browser_description">Se abrirá tu navegador para que inicies sesión en %1$s. Vuelve aquí cuando termines.</string>
     <string name="settings_connections_code_description">Se abrirá tu navegador para que inicies sesión en %1$s. Pega abajo el código de autorización que te muestre.</string>

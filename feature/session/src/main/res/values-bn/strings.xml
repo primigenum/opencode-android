@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">এই শেল বন্ধ করবেন?</string>
     <string name="session_shell_stop_confirm_message">কমান্ডটি এখনই শেষ হবে। এটি বন্ধ না করা পর্যন্ত এখানে দেখানো আউটপুট থাকবে।</string>
     <string name="session_shell_stop">শেল বন্ধ করুন</string>
+    <string name="session_shell_output_description">শেলের আউটপুট</string>
+    <string name="session_terminal_output_description">টার্মিনালের আউটপুট</string>
     <string name="session_shell_copy_output">আউটপুট কপি করুন</string>
     <string name="session_shell_share_output">আউটপুট শেয়ার করুন</string>
     <string name="session_shell_earlier_output_hidden">আগের আউটপুট লুকানো আছে</string>

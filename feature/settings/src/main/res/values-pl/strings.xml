@@ -164,6 +164,10 @@
     <string name="settings_connections_form_open_link">Otwórz link</string>
     <string name="settings_connections_form_finished">Gotowe</string>
     <string name="settings_connections_form_number">Oczekiwano liczby</string>
+    <string name="settings_server_config_name">Nazwa konfiguracji</string>
+    <string name="settings_server_paste_code">Wklej kod</string>
+    <string name="settings_server_sign_in">Zaloguj się</string>
+    <string name="settings_server_needs_auth">Narzędzia działają po zalogowaniu. Logowanie otwiera %1$s w przeglądarce.</string>
     <string name="settings_connections_connecting">Łączenie…</string>
     <string name="settings_connections_browser_description">Otworzy się przeglądarka, w której zalogujesz się do %1$s. Wróć tutaj, gdy skończysz.</string>
     <string name="settings_connections_code_description">Otworzy się przeglądarka, w której zalogujesz się do %1$s. Wklej poniżej otrzymany kod autoryzacji.</string>

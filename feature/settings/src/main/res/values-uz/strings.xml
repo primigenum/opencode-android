@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Havolani ochish</string>
     <string name="settings_connections_form_finished">Tugatdim</string>
     <string name="settings_connections_form_number">Raqam bo‘lishi kerak</string>
+    <string name="settings_server_config_name">Konfiguratsiya nomi</string>
+    <string name="settings_server_paste_code">Kodni joylashtirish</string>
+    <string name="settings_server_sign_in">Kirish</string>
+    <string name="settings_server_needs_auth">Vositalar tizimga kirgandan keyin ishlaydi. Kirish %1$s ni brauzeringizda ochadi.</string>
     <string name="settings_connections_connecting">Ulanmoqda…</string>
     <string name="settings_connections_browser_description">%1$s ga kirish uchun brauzeringiz ochiladi. Tugatgach, bu yerga qayting.</string>
     <string name="settings_connections_code_description">%1$s ga kirish uchun brauzeringiz ochiladi. Berilgan avtorizatsiya kodini quyiga joylashtiring.</string>

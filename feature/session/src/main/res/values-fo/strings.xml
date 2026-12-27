@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">Steðga hesum shelli?</string>
     <string name="session_shell_stop_confirm_message">Skipanin endar nú. Úttakið verður verandi her, til tú letur tað aftur.</string>
     <string name="session_shell_stop">Steðga shelli</string>
+    <string name="session_shell_output_description">Úttak frá shellinum</string>
+    <string name="session_terminal_output_description">Úttak frá terminalinum</string>
     <string name="session_shell_copy_output">Avrita úttak</string>
     <string name="session_shell_share_output">Deil úttak</string>
     <string name="session_shell_earlier_output_hidden">Eldri úttak er fjalt</string>

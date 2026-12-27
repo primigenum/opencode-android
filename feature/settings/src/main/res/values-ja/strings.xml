@@ -155,6 +155,10 @@
     <string name="settings_connections_form_open_link">リンクを開く</string>
     <string name="settings_connections_form_finished">完了しました</string>
     <string name="settings_connections_form_number">数値を入力してください</string>
+    <string name="settings_server_config_name">設定名</string>
+    <string name="settings_server_paste_code">コードを貼り付け</string>
+    <string name="settings_server_sign_in">サインイン</string>
+    <string name="settings_server_needs_auth">サインインするとそのツールを使用できます。サインインすると %1$s がブラウザーで開きます。</string>
     <string name="settings_connections_connecting">接続中…</string>
     <string name="settings_connections_browser_description">ブラウザーが開きます。%1$sにサインインして、完了したらここに戻ってください。</string>
     <string name="settings_connections_code_description">ブラウザーが開きます。%1$sにサインインして、表示された認証コードを下に貼り付けてください。</string>

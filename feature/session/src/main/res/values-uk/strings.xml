@@ -173,6 +173,8 @@
     <string name="session_shell_stop_confirm_title">Зупинити цю команду?</string>
     <string name="session_shell_stop_confirm_message">Виконання команди завершиться зараз. Вивід залишиться тут, доки ви його не закриєте.</string>
     <string name="session_shell_stop">Зупинити команду</string>
+    <string name="session_shell_output_description">Вивід оболонки</string>
+    <string name="session_terminal_output_description">Вивід термінала</string>
     <string name="session_shell_copy_output">Копіювати вивід</string>
     <string name="session_shell_share_output">Поділитися виводом</string>
     <string name="session_shell_earlier_output_hidden">Попередній вивід приховано</string>

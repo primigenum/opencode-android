@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Linki aç</string>
     <string name="settings_connections_form_finished">Bitirdim</string>
     <string name="settings_connections_form_number">Ədəd gözlənilir</string>
+    <string name="settings_server_config_name">Konfiqurasiya adı</string>
+    <string name="settings_server_paste_code">Kodu yapışdır</string>
+    <string name="settings_server_sign_in">Giriş</string>
+    <string name="settings_server_needs_auth">Alətlər siz daxil olduqdan sonra işləyir. Giriş %1$s ünvanını brauzerinizdə açır.</string>
     <string name="settings_connections_connecting">Qoşulur…</string>
     <string name="settings_connections_browser_description">%1$s hesabına daxil olmaq üçün brauzeriniz açılacaq. Bitirdikdən sonra buraya qayıdın.</string>
     <string name="settings_connections_code_description">%1$s hesabına daxil olmaq üçün brauzeriniz açılacaq. Verilən avtorizasiya kodunu aşağıya yapışdırın.</string>

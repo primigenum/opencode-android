@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Холбоос нээх</string>
     <string name="settings_connections_form_finished">Би дуусгасан</string>
     <string name="settings_connections_form_number">Тоо оруулна уу</string>
+    <string name="settings_server_config_name">Тохиргооны нэр</string>
+    <string name="settings_server_paste_code">Кодыг буулгах</string>
+    <string name="settings_server_sign_in">Нэвтрэх</string>
+    <string name="settings_server_needs_auth">Нэвтэрсний дараа хэрэгслүүд ажиллана. Нэвтрэх нь %1$s-г таны хөтөч дээр нээнэ.</string>
     <string name="settings_connections_connecting">Холбож байна…</string>
     <string name="settings_connections_browser_description">%1$s-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Дуусаад энд буцаж ирнэ үү.</string>
     <string name="settings_connections_code_description">%1$s-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Тэндээс өгсөн баталгаажуулалтын кодыг доор буулгана уу.</string>

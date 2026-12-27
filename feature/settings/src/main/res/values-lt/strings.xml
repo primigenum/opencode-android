@@ -164,6 +164,10 @@
     <string name="settings_connections_form_open_link">Atverti nuorodą</string>
     <string name="settings_connections_form_finished">Baigiau</string>
     <string name="settings_connections_form_number">Turi būti skaičius</string>
+    <string name="settings_server_config_name">Konfigūracijos pavadinimas</string>
+    <string name="settings_server_paste_code">Įklijuoti kodą</string>
+    <string name="settings_server_sign_in">Prisijungti</string>
+    <string name="settings_server_needs_auth">Įrankiai veikia prisijungus. Prisijungimas atidaro %1$s naršyklėje.</string>
     <string name="settings_connections_connecting">Jungiamasi…</string>
     <string name="settings_connections_browser_description">Atsidarys naršyklė, kad galėtumėte prisijungti prie %1$s. Baigę grįžkite čia.</string>
     <string name="settings_connections_code_description">Atsidarys naršyklė, kad galėtumėte prisijungti prie %1$s. Žemiau įklijuokite gautą autorizacijos kodą.</string>

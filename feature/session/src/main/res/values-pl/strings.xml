@@ -173,6 +173,8 @@
     <string name="session_shell_stop_confirm_title">Zatrzymać ten terminal?</string>
     <string name="session_shell_stop_confirm_message">Polecenie zakończy się teraz. Wynik pozostanie widoczny do zamknięcia terminala.</string>
     <string name="session_shell_stop">Zatrzymaj terminal</string>
+    <string name="session_shell_output_description">Wynik powłoki</string>
+    <string name="session_terminal_output_description">Wynik terminala</string>
     <string name="session_shell_copy_output">Kopiuj wynik</string>
     <string name="session_shell_share_output">Udostępnij wynik</string>
     <string name="session_shell_earlier_output_hidden">Wcześniejszy wynik ukryty</string>

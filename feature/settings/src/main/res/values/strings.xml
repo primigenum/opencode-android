@@ -331,6 +331,10 @@
     <string name="settings_server_rename_message">Only this %1$s uses the name. Leave it blank for “%2$s”.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Config Name</string>
+    <string name="settings_server_paste_code">Paste the Code</string>
+    <string name="settings_server_sign_in">Sign In</string>
+    <string name="settings_server_needs_auth">Its tools work once you sign in. Sign In opens %1$s in your browser.</string>
 
 
     <!-- Servers section -->

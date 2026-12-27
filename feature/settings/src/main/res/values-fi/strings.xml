@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Avaa linkki</string>
     <string name="settings_connections_form_finished">Valmis</string>
     <string name="settings_connections_form_number">Syötä numero</string>
+    <string name="settings_server_config_name">Määrityksen nimi</string>
+    <string name="settings_server_paste_code">Liitä koodi</string>
+    <string name="settings_server_sign_in">Kirjaudu sisään</string>
+    <string name="settings_server_needs_auth">Työkalut toimivat, kun kirjaudut sisään. Kirjautuminen avaa %1$s selaimessa.</string>
     <string name="settings_connections_connecting">Yhdistetään…</string>
     <string name="settings_connections_browser_description">Selain avautuu, jotta voit kirjautua palveluun %1$s. Palaa tänne, kun olet valmis.</string>
     <string name="settings_connections_code_description">Selain avautuu, jotta voit kirjautua palveluun %1$s. Liitä saamasi valtuutuskoodi alle.</string>

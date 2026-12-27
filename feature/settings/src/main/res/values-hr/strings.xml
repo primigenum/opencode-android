@@ -161,6 +161,10 @@
     <string name="settings_connections_form_open_link">Otvori poveznicu</string>
     <string name="settings_connections_form_finished">Gotovo</string>
     <string name="settings_connections_form_number">Očekuje se broj</string>
+    <string name="settings_server_config_name">Naziv konfiguracije</string>
+    <string name="settings_server_paste_code">Zalijepi kod</string>
+    <string name="settings_server_sign_in">Prijavi se</string>
+    <string name="settings_server_needs_auth">Njegovi alati rade nakon što se prijavite. Prijava otvara %1$s u vašem pregledniku.</string>
     <string name="settings_connections_connecting">Povezivanje…</string>
     <string name="settings_connections_browser_description">Otvorit će se preglednik kako biste se prijavili na %1$s. Vratite se ovamo kada završite.</string>
     <string name="settings_connections_code_description">Otvorit će se preglednik kako biste se prijavili na %1$s. Ispod zalijepite dobiveni kod za autorizaciju.</string>
