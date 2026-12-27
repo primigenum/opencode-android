@@ -466,9 +466,9 @@ class LiveDictation(
         finishing[recording.press] = recording
         try {
             // Android's speech service can hang during install as well as during
-            // recognition, and Parla's upload has its own budget. Both share one
-            // deadline starting at Stop, even before a model has loaded.
-            val finished = withTimeoutOrNull(recording.model?.finishTimeout ?: engine.finishTimeout()) {
+            // recognition, and Parla's fallback upload scales with the audio length.
+            // Both share one deadline starting at Stop, even before a model has loaded.
+            val finished = withTimeoutOrNull(recording.model?.finishBudget() ?: engine.finishTimeout()) {
                 recording.stopCapture()
                 // A model still loading gets everything heard so far.
                 recording.input.end()

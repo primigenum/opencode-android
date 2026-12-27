@@ -59,6 +59,7 @@ class LiveDictationTests {
         private val isInstallFallback: Boolean = false,
         private val finishError: Throwable? = null,
         private val modelFinishTimeout: Duration = 10.seconds,
+        private val modelFinishBudget: Duration? = null,
         private val engineFinishTimeout: () -> Duration = { 10.seconds },
         private val load: suspend (Boolean) -> Unit = {},
     ) {
@@ -121,23 +122,40 @@ class LiveDictationTests {
                 finishTimeout = engineFinishTimeout,
             )
 
-        private fun model(id: Int) = DictationModel(
-            isInstallFallback = isInstallFallback,
-            start = { _, _ ->
+        private fun model(id: Int): DictationModel {
+            val start: suspend (DictationInput, DictationAudioFormat) -> ReceiveChannel<DictationResult> = { _, _ ->
                 val channel = Channel<DictationResult>(Channel.UNLIMITED)
                 synchronized(results) { results[id] = channel }
                 started.append(id)
                 channel
-            },
-            finish = {
+            }
+            val finish: suspend () -> Unit = {
                 finishesStarted.incrementAndGet()
                 finishGate.await()
                 finished.append(id)
                 synchronized(results) { results[id] }?.close(finishError)
-            },
-            cancel = { synchronized(results) { results[id] }?.close() },
-            finishTimeout = modelFinishTimeout,
-        )
+            }
+            val cancel: suspend () -> Unit = { synchronized(results) { results[id] }?.close() }
+            val budget = modelFinishBudget
+            if (budget == null) {
+                return DictationModel(
+                    start = start,
+                    finish = finish,
+                    cancel = cancel,
+                    isInstallFallback = isInstallFallback,
+                    finishTimeout = modelFinishTimeout,
+                )
+            }
+            return object : DictationModel(
+                start = start,
+                finish = finish,
+                cancel = cancel,
+                isInstallFallback = isInstallFallback,
+                finishTimeout = modelFinishTimeout,
+            ) {
+                override fun finishBudget(): Duration = budget
+            }
+        }
 
         fun say(text: String, model: Int, isFinal: Boolean = true, cumulative: Boolean = false) {
             synchronized(results) { results[model] }?.trySend(DictationResult(text, isFinal, cumulative))
@@ -580,6 +598,25 @@ class LiveDictationTests {
         assertEquals(listOf(1), fake.started.value)
         val stopping = launch { dictation.stop(press) }
         testScheduler.advanceTimeBy(9_999)
+        assertFalse(stopping.isCompleted)
+        testScheduler.advanceTimeBy(1)
+        testScheduler.runCurrent()
+        assertTrue(stopping.isCompleted)
+        val failure = stream.receiveCatching().exceptionOrNull()
+        assertTrue("a hanging finish must time out as Timeout: $failure", failure is DictationError.Timeout)
+        assertEquals(listOf(DictationEnd.Failed), fake.releasedEnds.value)
+    }
+
+    @Test fun aModelFinishBudgetOutlivesItsBaseFinishTimeout() = runTest {
+        val fake = Fake(finishes = false, modelFinishTimeout = 1.seconds, modelFinishBudget = 25.seconds)
+        val dictation = LiveDictation(fake.engine, StandardTestDispatcher(testScheduler))
+        val (press, stream) = press(dictation)
+        testScheduler.runCurrent()
+        assertEquals(listOf(1), fake.started.value)
+        val stopping = launch { dictation.stop(press) }
+        testScheduler.advanceTimeBy(1_000)
+        assertFalse("the base timeout must not cut the scaled budget", stopping.isCompleted)
+        testScheduler.advanceTimeBy(23_999)
         assertFalse(stopping.isCompleted)
         testScheduler.advanceTimeBy(1)
         testScheduler.runCurrent()

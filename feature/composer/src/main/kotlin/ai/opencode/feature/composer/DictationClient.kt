@@ -307,7 +307,9 @@ class DictationEngine(
             permission: DictationPermissionClient,
             serverURL: () -> String = { shared(SharedKeys.dictationServerURL).value },
         ): DictationEngine {
-            val speech = SpeechSetup(context.applicationContext)
+            val appContext = context.applicationContext ?: context
+            val speech = SpeechSetup(appContext)
+            val cacheDir = appContext.cacheDir
             val usesParlaServer = { serverURL().trim().isNotEmpty() }
             return DictationEngine(
                 isPermissionGranted = {
@@ -326,7 +328,7 @@ class DictationEngine(
                 loadModel = { install ->
                     val url = serverURL().trim()
                     if (url.isNotEmpty()) {
-                        ParlaDictationModel(ParlaSttClient(baseURL = url))
+                        ParlaDictationModel(ParlaSttClient(baseURL = url), cacheDir)
                     } else {
                         speech.loadedModel(install).model()
                     }
@@ -376,7 +378,10 @@ open class DictationModel(
     val isInstallFallback: Boolean = false,
     /** How long [finish] may take before the press gives up and drops the recording. */
     val finishTimeout: Duration = 10.seconds,
-)
+) {
+    /** The deadline [LiveDictation] gives [finish] for this press; scales when the model does. */
+    open fun finishBudget(): Duration = finishTimeout
+}
 
 /** Where [DictationInput] hands converted audio. */
 interface DictationInputSink {
