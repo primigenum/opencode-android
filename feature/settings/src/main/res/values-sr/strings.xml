@@ -161,6 +161,10 @@
     <string name="settings_connections_form_open_link">Отвори везу</string>
     <string name="settings_connections_form_finished">Готово</string>
     <string name="settings_connections_form_number">Очекује се број</string>
+    <string name="settings_server_config_name">Назив конфигурације</string>
+    <string name="settings_server_paste_code">Налепи код</string>
+    <string name="settings_server_sign_in">Пријави се</string>
+    <string name="settings_server_needs_auth">Алати раде након што се пријавите. Пријава отвара %1$s у вашем прегледачу.</string>
     <string name="settings_connections_connecting">Повезивање…</string>
     <string name="settings_connections_browser_description">Отвориће се прегледач да бисте се пријавили на %1$s. Вратите се овде када завршите.</string>
     <string name="settings_connections_code_description">Отвориће се прегледач да бисте се пријавили на %1$s. Испод налепите код за ауторизацију који добијете.</string>

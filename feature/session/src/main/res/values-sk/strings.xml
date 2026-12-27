@@ -173,6 +173,8 @@
     <string name="session_shell_stop_confirm_title">Zastaviť tento shell?</string>
     <string name="session_shell_stop_confirm_message">Príkaz sa hneď ukončí. Zobrazený výstup tu zostane, kým ho nezavriete.</string>
     <string name="session_shell_stop">Zastaviť shell</string>
+    <string name="session_shell_output_description">Výstup shellu</string>
+    <string name="session_terminal_output_description">Výstup terminálu</string>
     <string name="session_shell_copy_output">Kopírovať výstup</string>
     <string name="session_shell_share_output">Zdieľať výstup</string>
     <string name="session_shell_earlier_output_hidden">Starší výstup je skrytý</string>

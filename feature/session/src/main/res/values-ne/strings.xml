@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">यो शेल रोक्ने?</string>
     <string name="session_shell_stop_confirm_message">आदेश अहिले नै समाप्त हुन्छ। यहाँ देखाइएको आउटपुट तपाईंले बन्द नगरेसम्म रहन्छ।</string>
     <string name="session_shell_stop">शेल रोक्नुहोस्</string>
+    <string name="session_shell_output_description">शेलको आउटपुट</string>
+    <string name="session_terminal_output_description">टर्मिनलको आउटपुट</string>
     <string name="session_shell_copy_output">आउटपुट प्रतिलिपि गर्नुहोस्</string>
     <string name="session_shell_share_output">आउटपुट साझा गर्नुहोस्</string>
     <string name="session_shell_earlier_output_hidden">अघिल्लो आउटपुट लुकाइएको छ</string>

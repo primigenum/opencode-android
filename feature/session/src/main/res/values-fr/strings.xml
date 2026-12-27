@@ -171,6 +171,8 @@
     <string name="session_shell_stop_confirm_title">Arrêter ce shell ?</string>
     <string name="session_shell_stop_confirm_message">La commande s’arrête maintenant. La sortie reste affichée ici jusqu’à la fermeture du panneau.</string>
     <string name="session_shell_stop">Arrêter le shell</string>
+    <string name="session_shell_output_description">Sortie du shell</string>
+    <string name="session_terminal_output_description">Sortie du terminal</string>
     <string name="session_shell_copy_output">Copier la sortie</string>
     <string name="session_shell_share_output">Partager la sortie</string>
     <string name="session_shell_earlier_output_hidden">Sortie précédente masquée</string>

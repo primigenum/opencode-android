@@ -171,6 +171,8 @@
     <string name="session_shell_stop_confirm_title">Oprești acest shell?</string>
     <string name="session_shell_stop_confirm_message">Comanda se oprește acum. Rezultatul afișat aici rămâne până când închizi panoul.</string>
     <string name="session_shell_stop">Oprește shell-ul</string>
+    <string name="session_shell_output_description">Rezultatul shell-ului</string>
+    <string name="session_terminal_output_description">Rezultatul terminalului</string>
     <string name="session_shell_copy_output">Copiază rezultatul</string>
     <string name="session_shell_share_output">Distribuie rezultatul</string>
     <string name="session_shell_earlier_output_hidden">Rezultatele anterioare sunt ascunse</string>

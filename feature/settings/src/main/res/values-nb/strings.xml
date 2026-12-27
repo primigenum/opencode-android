@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Åpne lenke</string>
     <string name="settings_connections_form_finished">Jeg er ferdig</string>
     <string name="settings_connections_form_number">Forventet et tall</string>
+    <string name="settings_server_config_name">Konfigurasjonsnavn</string>
+    <string name="settings_server_paste_code">Lim inn koden</string>
+    <string name="settings_server_sign_in">Logg på</string>
+    <string name="settings_server_needs_auth">Verktøyene virker når du er logget på. Pålogging åpner %1$s i nettleseren din.</string>
     <string name="settings_connections_connecting">Kobler til…</string>
     <string name="settings_connections_browser_description">Nettleseren åpnes slik at du kan logge på %1$s. Kom tilbake hit når du er ferdig.</string>
     <string name="settings_connections_code_description">Nettleseren åpnes slik at du kan logge på %1$s. Lim inn autorisasjonskoden du får nedenfor.</string>

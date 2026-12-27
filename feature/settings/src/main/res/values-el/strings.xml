@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Άνοιγμα συνδέσμου</string>
     <string name="settings_connections_form_finished">Ολοκλήρωσα</string>
     <string name="settings_connections_form_number">Απαιτείται αριθμός</string>
+    <string name="settings_server_config_name">Όνομα διαμόρφωσης</string>
+    <string name="settings_server_paste_code">Επικόλληση κωδικού</string>
+    <string name="settings_server_sign_in">Σύνδεση</string>
+    <string name="settings_server_needs_auth">Τα εργαλεία λειτουργούν αφού συνδεθείτε. Η σύνδεση ανοίγει το %1$s στο πρόγραμμα περιήγησής σας.</string>
     <string name="settings_connections_connecting">Σύνδεση…</string>
     <string name="settings_connections_browser_description">Θα ανοίξει το πρόγραμμα περιήγησης για να συνδεθείτε στο %1$s. Επιστρέψτε εδώ όταν τελειώσετε.</string>
     <string name="settings_connections_code_description">Θα ανοίξει το πρόγραμμα περιήγησης για να συνδεθείτε στο %1$s. Επικολλήστε παρακάτω τον κωδικό εξουσιοδότησης που θα λάβετε.</string>

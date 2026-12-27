@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Baglanyşygy aç</string>
     <string name="settings_connections_form_finished">Tamamladym</string>
     <string name="settings_connections_form_number">San girizilmeli</string>
+    <string name="settings_server_config_name">Konfigurasiýa ady</string>
+    <string name="settings_server_paste_code">Kody goý</string>
+    <string name="settings_server_sign_in">Gir</string>
+    <string name="settings_server_needs_auth">Gurallar giriş edeniňizden soň işleýär. Giriş %1$s sahypasyny brauzeriňizde açýar.</string>
     <string name="settings_connections_connecting">Birikdirilýär…</string>
     <string name="settings_connections_browser_description">%1$s hasabyna girmegiňiz üçin brauzeriňiz açylar. Tamamlanyňyzdan soň bu ýere dolanyň.</string>
     <string name="settings_connections_code_description">%1$s hasabyna girmegiňiz üçin brauzeriňiz açylar. Berlen ygtyýarlandyrma koduny aşakda goýuň.</string>

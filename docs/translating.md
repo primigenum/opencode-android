@@ -71,9 +71,14 @@ The default models need Anomaly Console access. Without it, either:
 
 `scripts/check.sh` runs `python3 scripts/translations.py all` first, so CI fails when a language is
 missing a string, still has a string removed from English, or has placeholders, plurals or
-escaping that don't match the English. The failure lists each problem and the command that fixes
-it. Text that only looks untranslated is a warning. The check needs only Python 3 and takes a
-couple of seconds.
+escaping that don't match the English. The same run checks the Kotlin UI sources: a
+`Text("...")`, `BasicText("...")` or `contentDescription = "..."` with English words instead of
+`stringResource`, or a locale-sensitive `toLowerCase()`/`toUpperCase()`/`capitalize()`/`titlecase()`
+without a `Locale` argument, fails with its file and line (`python3 scripts/translations.py sources`
+runs only this part, and `python3 scripts/translations.py self-test` runs its embedded regression
+cases; comments and string literals never count as calls). The language failure lists each problem
+and the command that fixes it. Text that only looks untranslated is a warning. The check needs only
+Python 3 and takes a couple of seconds.
 
 ## Add a language
 

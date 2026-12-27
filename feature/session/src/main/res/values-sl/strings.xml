@@ -173,6 +173,8 @@
     <string name="session_shell_stop_confirm_title">Ustavim to lupino?</string>
     <string name="session_shell_stop_confirm_message">Ukaz se takoj konča. Prikazani izpis ostane, dokler ne zaprete lupine.</string>
     <string name="session_shell_stop">Ustavi lupino</string>
+    <string name="session_shell_output_description">Izhod lupine</string>
+    <string name="session_terminal_output_description">Izhod terminala</string>
     <string name="session_shell_copy_output">Kopiraj izpis</string>
     <string name="session_shell_share_output">Deli izpis</string>
     <string name="session_shell_earlier_output_hidden">Prejšnji izpis je skrit</string>

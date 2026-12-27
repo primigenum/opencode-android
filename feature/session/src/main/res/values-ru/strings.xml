@@ -173,6 +173,8 @@
     <string name="session_shell_stop_confirm_title">Остановить эту оболочку?</string>
     <string name="session_shell_stop_confirm_message">Выполнение команды прекратится. Вывод останется здесь, пока вы его не закроете.</string>
     <string name="session_shell_stop">Остановить оболочку</string>
+    <string name="session_shell_output_description">Вывод оболочки</string>
+    <string name="session_terminal_output_description">Вывод терминала</string>
     <string name="session_shell_copy_output">Копировать вывод</string>
     <string name="session_shell_share_output">Поделиться выводом</string>
     <string name="session_shell_earlier_output_hidden">Предыдущий вывод скрыт</string>

@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">አገናኝ ክፈት</string>
     <string name="settings_connections_form_finished">ጨርሻለሁ</string>
     <string name="settings_connections_form_number">ቁጥር ይጠበቃል</string>
+    <string name="settings_server_config_name">የውቅር ስም</string>
+    <string name="settings_server_paste_code">ኮዱን ለጥፍ</string>
+    <string name="settings_server_sign_in">መግባት</string>
+    <string name="settings_server_needs_auth">መሳሪያዎቹ ከገቡ በኋላ ይሰራሉ። መግባት %1$sን በአሳሽዎ ይከፍታል።</string>
     <string name="settings_connections_connecting">በመገናኘት ላይ…</string>
     <string name="settings_connections_browser_description">ወደ %1$s መግባት እንዲችሉ አሳሽዎ ይከፈታል። ሲጨርሱ ወደዚህ ይመለሱ።</string>
     <string name="settings_connections_code_description">ወደ %1$s መግባት እንዲችሉ አሳሽዎ ይከፈታል። የሚሰጥዎትን የፈቃድ ኮድ ከታች ይለጥፉ።</string>

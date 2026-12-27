@@ -171,6 +171,8 @@
     <string name="session_shell_stop_confirm_title">Interrompere questa shell?</string>
     <string name="session_shell_stop_confirm_message">Il comando termina subito. L\'output resta visibile qui finché non chiudi la shell.</string>
     <string name="session_shell_stop">Interrompi shell</string>
+    <string name="session_shell_output_description">Output della shell</string>
+    <string name="session_terminal_output_description">Output del terminale</string>
     <string name="session_shell_copy_output">Copia output</string>
     <string name="session_shell_share_output">Condividi output</string>
     <string name="session_shell_earlier_output_hidden">Output precedente nascosto</string>

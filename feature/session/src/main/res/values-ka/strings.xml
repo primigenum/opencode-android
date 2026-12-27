@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">შეჩერდეს ეს გარსი?</string>
     <string name="session_shell_stop_confirm_message">ბრძანება ახლავე დასრულდება. აქ ნაჩვენები შედეგი დახურვამდე დარჩება.</string>
     <string name="session_shell_stop">გარსის შეჩერება</string>
+    <string name="session_shell_output_description">გარსის შედეგი</string>
+    <string name="session_terminal_output_description">ტერმინალის შედეგი</string>
     <string name="session_shell_copy_output">შედეგის კოპირება</string>
     <string name="session_shell_share_output">შედეგის გაზიარება</string>
     <string name="session_shell_earlier_output_hidden">წინა შედეგი დამალულია</string>

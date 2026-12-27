@@ -604,7 +604,7 @@ private fun ReplayEvents(log: VoiceCallLog, playback: VoiceCallReplayPlayback, r
                     verticalAlignment = Alignment.Top,
                 ) {
                     Text(
-                        "%.1fs".format(Locale.ROOT, event.t),
+                        stringResource(R.string.voice_call_log_event_seconds, "%.1f".format(Locale.ROOT, event.t)),
                         style = OpenCodeTextStyles.caption1.copy(fontFeatureSettings = "tnum"),
                         color = OpenCodeTheme.colors.secondaryText,
                         modifier = Modifier.width(44.dp),

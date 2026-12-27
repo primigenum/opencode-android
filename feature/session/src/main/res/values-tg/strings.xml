@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">Ин Shell-ро қатъ мекунед?</string>
     <string name="session_shell_stop_confirm_message">Фармон ҳозир қатъ мешавад. Натиҷаи ин ҷо то пӯшидани он боқӣ мемонад.</string>
     <string name="session_shell_stop">Shell-ро қатъ кунед</string>
+    <string name="session_shell_output_description">Натиҷаи shell</string>
+    <string name="session_terminal_output_description">Натиҷаи терминал</string>
     <string name="session_shell_copy_output">Натиҷаро нусхабардорӣ кунед</string>
     <string name="session_shell_share_output">Натиҷаро мубодила кунед</string>
     <string name="session_shell_earlier_output_hidden">Натиҷаи қаблӣ пинҳон аст</string>

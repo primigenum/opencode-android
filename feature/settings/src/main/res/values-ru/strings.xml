@@ -164,6 +164,10 @@
     <string name="settings_connections_form_open_link">Открыть ссылку</string>
     <string name="settings_connections_form_finished">Готово</string>
     <string name="settings_connections_form_number">Введите число</string>
+    <string name="settings_server_config_name">Имя конфигурации</string>
+    <string name="settings_server_paste_code">Вставить код</string>
+    <string name="settings_server_sign_in">Войти</string>
+    <string name="settings_server_needs_auth">Инструменты работают после входа. Вход откроет %1$s в вашем браузере.</string>
     <string name="settings_connections_connecting">Подключение…</string>
     <string name="settings_connections_browser_description">Откроется браузер для входа в %1$s. Когда закончите, вернитесь сюда.</string>
     <string name="settings_connections_code_description">Откроется браузер для входа в %1$s. Вставьте полученный код авторизации ниже.</string>

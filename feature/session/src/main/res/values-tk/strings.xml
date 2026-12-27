@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">Bu Shell duruzylsynmy?</string>
     <string name="session_shell_stop_confirm_message">Buýruk häzir tamamlanar. Bu ýerde görkezilen netije ony ýapýançaňyz galar.</string>
     <string name="session_shell_stop">Shell-i duruz</string>
+    <string name="session_shell_output_description">Shell-iň çykyşy</string>
+    <string name="session_terminal_output_description">Terminalyň çykyşy</string>
     <string name="session_shell_copy_output">Netijäni göçüriň</string>
     <string name="session_shell_share_output">Netijäni paýlaş</string>
     <string name="session_shell_earlier_output_hidden">Öňki netije gizlenen</string>

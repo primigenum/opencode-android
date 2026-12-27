@@ -155,6 +155,10 @@
     <string name="settings_connections_form_open_link">Buka pautan</string>
     <string name="settings_connections_form_finished">Saya sudah selesai</string>
     <string name="settings_connections_form_number">Nombor diperlukan</string>
+    <string name="settings_server_config_name">Nama konfigurasi</string>
+    <string name="settings_server_paste_code">Tampal kod</string>
+    <string name="settings_server_sign_in">Log masuk</string>
+    <string name="settings_server_needs_auth">Alatnya berfungsi selepas anda log masuk. Log masuk akan membuka %1$s dalam pelayar anda.</string>
     <string name="settings_connections_connecting">Menyambung…</string>
     <string name="settings_connections_browser_description">Pelayar anda akan dibuka supaya anda boleh log masuk ke %1$s. Kembali ke sini apabila selesai.</string>
     <string name="settings_connections_code_description">Pelayar anda akan dibuka supaya anda boleh log masuk ke %1$s. Tampal kod pengesahan yang diberikan di bawah.</string>

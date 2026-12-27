@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">Stop denne shell?</string>
     <string name="session_shell_stop_confirm_message">Kommandoen afsluttes nu. Outputtet bliver vist her, indtil du lukker det.</string>
     <string name="session_shell_stop">Stop shell</string>
+    <string name="session_shell_output_description">Shell-output</string>
+    <string name="session_terminal_output_description">Terminaloutput</string>
     <string name="session_shell_copy_output">Kopier output</string>
     <string name="session_shell_share_output">Del output</string>
     <string name="session_shell_earlier_output_hidden">Tidligere output er skjult</string>

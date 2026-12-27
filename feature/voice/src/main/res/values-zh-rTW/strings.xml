@@ -182,6 +182,7 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d 秒</string>
+    <string name="voice_call_log_event_seconds">%1$s 秒</string>
     <string name="voice_call_log_duration_minutes">%1$d 分 %2$d 秒</string>
     <string name="voice_replay_to_delegator">→ 委派者</string>
     <string name="voice_replay_to_voice">→ 語音</string>

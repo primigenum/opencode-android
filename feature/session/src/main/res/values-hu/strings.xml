@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">Leállítja ezt a shellt?</string>
     <string name="session_shell_stop_confirm_message">A parancs most leáll. Az itt látható kimenet a bezárásig megmarad.</string>
     <string name="session_shell_stop">Shell leállítása</string>
+    <string name="session_shell_output_description">A shell kimenete</string>
+    <string name="session_terminal_output_description">A terminál kimenete</string>
     <string name="session_shell_copy_output">Kimenet másolása</string>
     <string name="session_shell_share_output">Kimenet megosztása</string>
     <string name="session_shell_earlier_output_hidden">Korábbi kimenet elrejtve</string>

@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Отваряне на връзката</string>
     <string name="settings_connections_form_finished">Готово</string>
     <string name="settings_connections_form_number">Очаква се число</string>
+    <string name="settings_server_config_name">Име на конфигурацията</string>
+    <string name="settings_server_paste_code">Поставете кода</string>
+    <string name="settings_server_sign_in">Вход</string>
+    <string name="settings_server_needs_auth">Инструментите работят, след като влезете. Входът отваря %1$s в браузъра ви.</string>
     <string name="settings_connections_connecting">Свързване…</string>
     <string name="settings_connections_browser_description">Браузърът ви ще се отвори, за да влезете в %1$s. Върнете се тук, когато приключите.</string>
     <string name="settings_connections_code_description">Браузърът ви ще се отвори, за да влезете в %1$s. Поставете получения код за удостоверяване по-долу.</string>

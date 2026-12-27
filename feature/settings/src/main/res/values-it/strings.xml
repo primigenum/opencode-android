@@ -161,6 +161,10 @@
     <string name="settings_connections_form_open_link">Apri link</string>
     <string name="settings_connections_form_finished">Ho finito</string>
     <string name="settings_connections_form_number">Inserisci un numero</string>
+    <string name="settings_server_config_name">Nome configurazione</string>
+    <string name="settings_server_paste_code">Incolla il codice</string>
+    <string name="settings_server_sign_in">Accedi</string>
+    <string name="settings_server_needs_auth">I suoi strumenti funzionano dopo l’accesso. Accesso apre %1$s nel tuo browser.</string>
     <string name="settings_connections_connecting">Connessione in corso…</string>
     <string name="settings_connections_browser_description">Si aprirà il browser per accedere a %1$s. Torna qui quando hai finito.</string>
     <string name="settings_connections_code_description">Si aprirà il browser per accedere a %1$s. Incolla qui sotto il codice di autorizzazione ricevuto.</string>

@@ -169,6 +169,8 @@
     <string name="session_shell_stop_confirm_title">Stoppe dette skallet?</string>
     <string name="session_shell_stop_confirm_message">Kommandoen avsluttes nå. Utdataene som vises her, blir værende til du lukker visningen.</string>
     <string name="session_shell_stop">Stopp skall</string>
+    <string name="session_shell_output_description">Utdata fra skallet</string>
+    <string name="session_terminal_output_description">Terminalutdata</string>
     <string name="session_shell_copy_output">Kopier utdata</string>
     <string name="session_shell_share_output">Del utdata</string>
     <string name="session_shell_earlier_output_hidden">Tidligere utdata er skjult</string>

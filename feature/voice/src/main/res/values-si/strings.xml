@@ -184,6 +184,7 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">තත්. %1$d</string>
+    <string name="voice_call_log_event_seconds">තත්. %1$s</string>
     <string name="voice_call_log_duration_minutes">මිනි. %1$d තත්. %2$d</string>
     <string name="voice_replay_to_delegator">→ වැඩ පවරන්නා</string>
     <string name="voice_replay_to_voice">→ හඬ</string>

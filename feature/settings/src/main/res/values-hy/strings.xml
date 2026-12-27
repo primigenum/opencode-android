@@ -158,6 +158,10 @@
     <string name="settings_connections_form_open_link">Բացել հղումը</string>
     <string name="settings_connections_form_finished">Ավարտեցի</string>
     <string name="settings_connections_form_number">Ակնկալվում է թիվ</string>
+    <string name="settings_server_config_name">Կոնֆիգուրացիայի անվանում</string>
+    <string name="settings_server_paste_code">Տեղադրել կոդը</string>
+    <string name="settings_server_sign_in">Մուտք գործել</string>
+    <string name="settings_server_needs_auth">Գործիքները աշխատում են մուտք գործելուց հետո։ Մուտքը %1$s-ը կբացի ձեր դիտարկիչում։</string>
     <string name="settings_connections_connecting">Կապ է հաստատվում…</string>
     <string name="settings_connections_browser_description">Կբացվի ձեր դիտարկիչը, որպեսզի մուտք գործեք %1$s։ Ավարտելուց հետո վերադարձեք այստեղ։</string>
     <string name="settings_connections_code_description">Կբացվի ձեր դիտարկիչը, որպեսզի մուտք գործեք %1$s։ Ստացված նույնականացման կոդը տեղադրեք ստորև։</string>

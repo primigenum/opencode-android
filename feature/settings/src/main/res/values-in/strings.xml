@@ -155,6 +155,10 @@
     <string name="settings_connections_form_open_link">Buka tautan</string>
     <string name="settings_connections_form_finished">Saya sudah selesai</string>
     <string name="settings_connections_form_number">Harus berupa angka</string>
+    <string name="settings_server_config_name">Nama konfigurasi</string>
+    <string name="settings_server_paste_code">Tempel kode</string>
+    <string name="settings_server_sign_in">Masuk</string>
+    <string name="settings_server_needs_auth">Alat-alatnya berfungsi setelah Anda masuk. Masuk akan membuka %1$s di peramban Anda.</string>
     <string name="settings_connections_connecting">Menghubungkan…</string>
     <string name="settings_connections_browser_description">Peramban Anda akan terbuka agar Anda dapat masuk ke %1$s. Kembali ke sini setelah selesai.</string>
     <string name="settings_connections_code_description">Peramban Anda akan terbuka agar Anda dapat masuk ke %1$s. Tempel kode otorisasi yang diberikan di bawah ini.</string>

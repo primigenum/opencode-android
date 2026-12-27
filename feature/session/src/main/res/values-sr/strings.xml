@@ -171,6 +171,8 @@
     <string name="session_shell_stop_confirm_title">Зауставити овај shell?</string>
     <string name="session_shell_stop_confirm_message">Команда се одмах завршава. Приказани излаз остаје док га не затворите.</string>
     <string name="session_shell_stop">Заустави shell</string>
+    <string name="session_shell_output_description">Излаз shell-а</string>
+    <string name="session_terminal_output_description">Излаз терминала</string>
     <string name="session_shell_copy_output">Копирај излаз</string>
     <string name="session_shell_share_output">Подели излаз</string>
     <string name="session_shell_earlier_output_hidden">Ранији излаз је скривен</string>

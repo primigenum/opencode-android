@@ -155,6 +155,10 @@
     <string name="settings_connections_form_open_link">開啟連結</string>
     <string name="settings_connections_form_finished">我已完成</string>
     <string name="settings_connections_form_number">請輸入數字</string>
+    <string name="settings_server_config_name">設定名稱</string>
+    <string name="settings_server_paste_code">貼上代碼</string>
+    <string name="settings_server_sign_in">登入</string>
+    <string name="settings_server_needs_auth">登入後其工具即可使用。登入會在瀏覽器中開啟 %1$s。</string>
     <string name="settings_connections_connecting">連線中…</string>
     <string name="settings_connections_browser_description">瀏覽器將會開啟，讓你登入 %1$s。完成後請返回這裡。</string>
     <string name="settings_connections_code_description">瀏覽器將會開啟，讓你登入 %1$s。請將取得的授權碼貼在下方。</string>

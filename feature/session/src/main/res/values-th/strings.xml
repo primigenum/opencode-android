@@ -167,6 +167,8 @@
     <string name="session_shell_stop_confirm_title">หยุดเชลล์นี้ไหม?</string>
     <string name="session_shell_stop_confirm_message">คำสั่งจะจบทันที ผลลัพธ์ที่แสดงที่นี่จะยังอยู่จนกว่าคุณจะปิด</string>
     <string name="session_shell_stop">หยุดเชลล์</string>
+    <string name="session_shell_output_description">ผลลัพธ์ของเชลล์</string>
+    <string name="session_terminal_output_description">ผลลัพธ์ของเทอร์มินัล</string>
     <string name="session_shell_copy_output">คัดลอกผลลัพธ์</string>
     <string name="session_shell_share_output">แชร์ผลลัพธ์</string>
     <string name="session_shell_earlier_output_hidden">ซ่อนผลลัพธ์ก่อนหน้าอยู่</string>
