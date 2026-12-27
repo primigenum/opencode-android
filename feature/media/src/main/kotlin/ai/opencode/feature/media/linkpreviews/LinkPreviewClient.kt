@@ -382,6 +382,17 @@ class LinkPreviewLoader(
                 var metadata = if (target is LinkPreviewTarget.XPost) XOEmbed.metadata(response.data, target.handle)
                 else source?.metadata(response.data)
                 if (metadata != null) {
+                    val details = metadata.github
+                    if (details != null && source is RichLinkSource.Github) {
+                        val checks = fetchChecks(source.link, details.headSha)
+                        if (checks != null) {
+                            metadata = LinkPreviewMetadata(
+                                kind = metadata.kind, title = metadata.title, handle = metadata.handle,
+                                text = metadata.text, site = metadata.site, icon = metadata.icon,
+                                github = details.copy(checks = checks),
+                            )
+                        }
+                    }
                     // Only constructed first-party URLs, never URLs from response fields. A
                     // refresh whose picture didn't come keeps the last one.
                     metadata = metadata.copy(image = artwork(source?.imageURL, pixels = 960) ?: existing?.metadata?.image)
@@ -410,6 +421,23 @@ class LinkPreviewLoader(
         // Sweeping reads every record: at most every ten minutes.
         if (cache.now() - lastSweep > SWEEP_INTERVAL) sweep()
         return record.result
+    }
+
+    /**
+     * The check runs of a pull request's head commit. Best effort: any failure keeps the pull
+     * request's own metadata, without checks, rather than deferring the whole card.
+     */
+    private suspend fun fetchChecks(link: GitHubLink, headSha: String?): GitHubChecks? {
+        if (link.kind != GitHubLink.Kind.PullRequest || headSha == null) return null
+        val response = try {
+            fetch(link.checksRequest(headSha))
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            return null
+        }
+        if (response.statusCode != 200) return null
+        return GitHubChecks.parse(response.data)
     }
 
     private suspend fun artwork(url: String?, pixels: Int): ByteArray? {

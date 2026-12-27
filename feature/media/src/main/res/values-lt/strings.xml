@@ -163,6 +163,13 @@
     <string name="media_github_state_completed">Atlikta</string>
     <string name="media_github_state_not_planned">Neplanuojama</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Patikros sėkmingos</string>
+    <string name="media_github_checks_failing">Patikros nepavyko</string>
+    <string name="media_github_checks_pending">Patikros laukia</string>
+    <string name="media_github_checks_unknown">Patikros nežinomos</string>
+    <string name="media_github_checks_none">Nėra patikrų</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagrama, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diagramų peržiūra</string>

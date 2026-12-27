@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Përfunduar</string>
     <string name="media_github_state_not_planned">Pa planifikuar</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Kontrollet kaluan</string>
+    <string name="media_github_checks_failing">Kontrollet dështuan</string>
+    <string name="media_github_checks_pending">Kontrollet në pritje</string>
+    <string name="media_github_checks_unknown">Kontrollet e panjohura</string>
+    <string name="media_github_checks_none">Pa kontrolle</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Shikuesi i diagrameve</string>

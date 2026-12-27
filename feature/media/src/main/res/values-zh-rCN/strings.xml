@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">已完成</string>
     <string name="media_github_state_not_planned">不计划处理</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">检查通过</string>
+    <string name="media_github_checks_failing">检查失败</string>
+    <string name="media_github_checks_pending">检查等待中</string>
+    <string name="media_github_checks_unknown">检查未知</string>
+    <string name="media_github_checks_none">无检查</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">图表，%1$s</string>
     <string name="media_mermaid_viewer_screen_title">图表查看器</string>

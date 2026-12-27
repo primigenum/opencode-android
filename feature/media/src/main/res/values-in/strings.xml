@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">Selesai</string>
     <string name="media_github_state_not_planned">Tidak direncanakan</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Pemeriksaan lulus</string>
+    <string name="media_github_checks_failing">Pemeriksaan gagal</string>
+    <string name="media_github_checks_pending">Pemeriksaan tertunda</string>
+    <string name="media_github_checks_unknown">Pemeriksaan tidak diketahui</string>
+    <string name="media_github_checks_none">Tidak ada pemeriksaan</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Penampil diagram</string>

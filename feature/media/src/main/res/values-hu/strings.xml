@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Kész</string>
     <string name="media_github_state_not_planned">Nem tervezett</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Ellenőrzések sikeresek</string>
+    <string name="media_github_checks_failing">Ellenőrzések sikertelenek</string>
+    <string name="media_github_checks_pending">Ellenőrzések folyamatban</string>
+    <string name="media_github_checks_unknown">Ellenőrzések ismeretlenek</string>
+    <string name="media_github_checks_none">Nincsenek ellenőrzések</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diagrammegjelenítő</string>

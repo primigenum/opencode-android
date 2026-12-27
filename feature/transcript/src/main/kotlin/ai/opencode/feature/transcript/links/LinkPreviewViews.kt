@@ -9,6 +9,7 @@ import ai.opencode.core.strings.localizedPlural
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.feature.media.GitHubChecks
 import ai.opencode.feature.media.GitHubLink
 import ai.opencode.feature.media.GitHubPreview
 import ai.opencode.feature.media.LinkPreview
@@ -465,6 +466,13 @@ class LinkPreviewSummary(preview: LinkPreview, palette: LinkPreviewPalette) {
                     withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = stateColor(state, palette))) { append(state.title) }
                 }
             }
+            if (details.kind == GitHubLink.Kind.PullRequest) {
+                details.checks?.let { checks ->
+                    parts += buildAnnotatedString {
+                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = checksColor(checks.state, palette))) { append(checks.state.title) }
+                    }
+                }
+            }
             when (details.kind) {
                 GitHubLink.Kind.PullRequest, GitHubLink.Kind.Commit -> {
                     if (details.kind == GitHubLink.Kind.Commit) details.author?.let { parts += AnnotatedString(it) }
@@ -504,6 +512,12 @@ class LinkPreviewSummary(preview: LinkPreview, palette: LinkPreviewPalette) {
             GitHubPreview.State.Merged, GitHubPreview.State.Completed -> palette.purple
             GitHubPreview.State.Closed -> palette.red
             GitHubPreview.State.Draft, GitHubPreview.State.NotPlanned -> palette.secondary
+        }
+
+        fun checksColor(state: GitHubChecks.State, palette: LinkPreviewPalette): Color = when (state) {
+            GitHubChecks.State.Passing -> palette.green
+            GitHubChecks.State.Failing -> palette.red
+            GitHubChecks.State.Pending, GitHubChecks.State.Unknown, GitHubChecks.State.None -> palette.secondary
         }
     }
 }

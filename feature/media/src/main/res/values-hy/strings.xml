@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Ավարտված</string>
     <string name="media_github_state_not_planned">Չի նախատեսվում</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Ստուգումները անցել են</string>
+    <string name="media_github_checks_failing">Ստուգումները ձախողվել են</string>
+    <string name="media_github_checks_pending">Ստուգումները սպասում են</string>
+    <string name="media_github_checks_unknown">Ստուգումները անհայտ են</string>
+    <string name="media_github_checks_none">Ստուգումներ չկան</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Դիագրամ, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Դիագրամների դիտարկիչ</string>

@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">დასრულებული</string>
     <string name="media_github_state_not_planned">არ იგეგმება</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">შემოწმებები გავიდა</string>
+    <string name="media_github_checks_failing">შემოწმებები ვერ გავიდა</string>
+    <string name="media_github_checks_pending">შემოწმებები მოლოდინშია</string>
+    <string name="media_github_checks_unknown">შემოწმებები უცნობია</string>
+    <string name="media_github_checks_none">შემოწმებები არ არის</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">დიაგრამა, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">დიაგრამის მნახველი</string>

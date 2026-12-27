@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Fullført</string>
     <string name="media_github_state_not_planned">Ikke planlagt</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Sjekker bestått</string>
+    <string name="media_github_checks_failing">Sjekker mislyktes</string>
+    <string name="media_github_checks_pending">Sjekker venter</string>
+    <string name="media_github_checks_unknown">Sjekker ukjente</string>
+    <string name="media_github_checks_none">Ingen sjekker</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diagramvisning</string>

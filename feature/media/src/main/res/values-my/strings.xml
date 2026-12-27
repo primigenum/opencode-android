@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">ပြီးစီးပြီ</string>
     <string name="media_github_state_not_planned">အစီအစဉ် မရှိပါ</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">စစ်ဆေးမှုများ အောင်မြင်သည်</string>
+    <string name="media_github_checks_failing">စစ်ဆေးမှုများ မအောင်မြင်ပါ</string>
+    <string name="media_github_checks_pending">စစ်ဆေးမှုများ စောင့်ဆိုင်းနေသည်</string>
+    <string name="media_github_checks_unknown">စစ်ဆေးမှုများ မသိရပါ</string>
+    <string name="media_github_checks_none">စစ်ဆေးမှု မရှိပါ</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ပုံကြမ်း၊ %1$s</string>
     <string name="media_mermaid_viewer_screen_title">ပုံကြမ်း ကြည့်ရန်</string>

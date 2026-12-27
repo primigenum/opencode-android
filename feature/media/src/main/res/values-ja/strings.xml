@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">完了</string>
     <string name="media_github_state_not_planned">対応予定なし</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">チェック合格</string>
+    <string name="media_github_checks_failing">チェック失敗</string>
+    <string name="media_github_checks_pending">チェック待機中</string>
+    <string name="media_github_checks_unknown">チェック不明</string>
+    <string name="media_github_checks_none">チェックなし</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">図、%1$s</string>
     <string name="media_mermaid_viewer_screen_title">図ビューアー</string>

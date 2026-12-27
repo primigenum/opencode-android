@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Valmis</string>
     <string name="media_github_state_not_planned">Ei suunnitteilla</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Tarkistukset läpäisty</string>
+    <string name="media_github_checks_failing">Tarkistukset epäonnistuivat</string>
+    <string name="media_github_checks_pending">Tarkistukset odottavat</string>
+    <string name="media_github_checks_unknown">Tarkistukset tuntemattomat</string>
+    <string name="media_github_checks_none">Ei tarkistuksia</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Kaavio, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Kaavion katselu</string>

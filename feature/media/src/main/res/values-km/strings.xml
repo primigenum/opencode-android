@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">បានបញ្ចប់</string>
     <string name="media_github_state_not_planned">មិនមានក្នុងផែនការ</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">ការត្រួតពិនិត្យបានជោគជ័យ</string>
+    <string name="media_github_checks_failing">ការត្រួតពិនិត្យបានបរាជ័យ</string>
+    <string name="media_github_checks_pending">ការត្រួតពិនិត្យកំពុងរង់ចាំ</string>
+    <string name="media_github_checks_unknown">ការត្រួតពិនិត្យមិនស្គាល់</string>
+    <string name="media_github_checks_none">គ្មានការត្រួតពិនិត្យ</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ដ្យាក្រាម, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">កម្មវិធីមើលដ្យាក្រាម</string>
