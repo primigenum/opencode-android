@@ -13,9 +13,11 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
+import java.util.concurrent.atomic.AtomicInteger
 
 class EventBatcherTests {
     @get:Rule val isolation = TestIsolationRule()
@@ -151,5 +153,62 @@ class EventBatcherTests {
                 // Expected.
             }
         }
+    }
+
+    @Test
+    fun realCapacityBufferAdmitsEverySlotThenDropsTheNextAndClosesWithOverflow() = runTest {
+        val capacity = EventBatcher.BUFFER_CAPACITY
+        val channel = Channel<OpenCodeServerEvent>(capacity)
+        val waiting = AtomicInteger(0)
+        val emissions = mutableListOf<EventEmission>()
+        val batcher = EventBatcher(
+            scope = backgroundScope,
+            // The live subscription's emit lambda (LiveEvents.eventSource), driven with the real
+            // buffer capacity and no collector.
+            emit = { event ->
+                val queued = waiting.incrementAndGet()
+                val result = channel.trySend(event)
+                when {
+                    result.isSuccess -> EventEmission.Enqueued(remaining = capacity - queued).also(emissions::add)
+                    result.isClosed -> {
+                        waiting.decrementAndGet()
+                        EventEmission.Terminated.also(emissions::add)
+                    }
+                    else -> {
+                        waiting.decrementAndGet()
+                        channel.close(EventStreamOverflow())
+                        EventEmission.Dropped.also(emissions::add)
+                    }
+                }
+            },
+            clock = TestClock(),
+        )
+
+        val admitted = (0 until capacity).map { "ses_$it" }
+        for (session in admitted) batcher.receive(OpenCodeServerEvent.ExecutionStarted(session))
+        assertEquals((capacity - 1 downTo 0).map { EventEmission.Enqueued(remaining = it) }, emissions)
+
+        batcher.receive(OpenCodeServerEvent.ExecutionStarted("ses_overflow"))
+        assertEquals(EventEmission.Dropped, emissions.last())
+        assertEquals(capacity, waiting.get())
+
+        // The dropped event ended the batcher: later events never reach the buffer.
+        batcher.receive(OpenCodeServerEvent.ExecutionStarted("ses_after_overflow"))
+        batcher.flush()
+        assertEquals(capacity + 1, emissions.size)
+
+        val queued = mutableListOf<OpenCodeServerEvent>()
+        while (true) {
+            val next = channel.tryReceive()
+            if (!next.isSuccess) {
+                assertTrue("overflow must close the channel", next.isClosed)
+                assertTrue("closed with ${next.exceptionOrNull()}", next.exceptionOrNull() is EventStreamOverflow)
+                break
+            }
+            queued += next.getOrThrow()
+        }
+        assertEquals(capacity, queued.size)
+        assertTrue(queued.size <= capacity)
+        assertEquals(admitted, queued.map { (it as OpenCodeServerEvent.ExecutionStarted).sessionID })
     }
 }
