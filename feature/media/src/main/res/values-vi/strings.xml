@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">Đã hoàn tất</string>
     <string name="media_github_state_not_planned">Không có kế hoạch</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Kiểm tra đã đạt</string>
+    <string name="media_github_checks_failing">Kiểm tra thất bại</string>
+    <string name="media_github_checks_pending">Kiểm tra đang chờ</string>
+    <string name="media_github_checks_unknown">Kiểm tra không rõ</string>
+    <string name="media_github_checks_none">Không có kiểm tra</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Sơ đồ, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Trình xem sơ đồ</string>

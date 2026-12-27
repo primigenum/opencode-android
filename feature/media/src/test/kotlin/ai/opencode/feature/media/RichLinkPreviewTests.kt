@@ -3,6 +3,7 @@ package ai.opencode.feature.media
 import ai.opencode.core.testing.TestIsolationRule
 import kotlinx.coroutines.test.runTest
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.Request
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -64,6 +65,178 @@ class RichLinkPreviewTests {
             issue.metadata("""{"title":"Old report","state":"closed","state_reason":"not_planned"}""".toByteArray())?.github?.state,
         )
         assertNull(pr.metadata("""{"message":"Not Found"}""".toByteArray()))
+    }
+
+    @Test
+    fun aPullRequestKeepsTheHeadCommitItsChecksAreAskedFor() {
+        val pr = source("https://github.com/acme/widget/pull/42")!!
+        val sha = "0123456789abcdef0123456789abcdef01234567"
+        val metadata = pr.metadata("""{"title":"Retry with jitter","state":"open","head":{"sha":"$sha"}}""".toByteArray())!!
+        assertEquals(sha, metadata.github?.headSha)
+        assertNull("Checks arrive in a later request", metadata.github?.checks)
+        for (bad in listOf("", "abc", sha + "0", "z".repeat(40), "0123456789abcdef0123456789abcdef0123456g")) {
+            val invalid = pr.metadata("""{"title":"Retry","state":"open","head":{"sha":"$bad"}}""".toByteArray())!!
+            assertNull(bad, invalid.github?.headSha)
+        }
+        // An issue's answer never carries a head commit to check.
+        val issue = source("https://github.com/acme/widget/issues/5")!!
+        assertNull(issue.metadata("""{"title":"Old report","state":"open","head":{"sha":"$sha"}}""".toByteArray())?.github?.headSha)
+    }
+
+    @Test
+    fun checksRequestCarriesOnlyTheRepositoryAndHeadCommit() {
+        val link = GitHubLink.of("https://github.com/acme/widget/pull/42")!!
+        val request = link.checksRequest("0123456789abcdef0123456789abcdef01234567")
+        assertEquals(
+            "https://api.github.com/repos/acme/widget/commits/0123456789abcdef0123456789abcdef01234567/check-runs?per_page=100",
+            request.url.toString(),
+        )
+        assertEquals("application/json", request.header("Accept"))
+        assertEquals("OpenCode-Android-LinkPreview", request.header("User-Agent"))
+        assertNull(request.header("Authorization"))
+        assertNull(request.header("Cookie"))
+    }
+
+    @Test
+    fun checkRunsAggregateIntoOneState() {
+        fun checks(json: String): GitHubChecks? = GitHubChecks.parse(json.toByteArray())
+        assertEquals(GitHubChecks(GitHubChecks.State.None), checks("""{"total_count":0,"check_runs":[]}"""))
+        val passing = checks(
+            """{"total_count":3,"check_runs":[{"status":"completed","conclusion":"success"},{"status":"completed","conclusion":"neutral"},{"status":"completed","conclusion":"skipped"}]}""",
+        )!!
+        assertEquals(GitHubChecks.State.Passing, passing.state)
+        assertTrue("${passing.total} ${passing.passed}", passing.total == 3 && passing.passed == 3 && passing.failed == 0 && passing.pending == 0 && passing.unknown == 0)
+        val pending = checks(
+            """{"total_count":2,"check_runs":[{"status":"in_progress","conclusion":null},{"status":"queued","conclusion":null}]}""",
+        )!!
+        assertEquals(GitHubChecks.State.Pending, pending.state)
+        assertEquals(2, pending.pending)
+        // A failure outweighs a run still going.
+        for (conclusion in listOf("failure", "timed_out", "action_required", "startup_failure")) {
+            val failing = checks(
+                """{"total_count":2,"check_runs":[{"status":"completed","conclusion":"$conclusion"},{"status":"in_progress","conclusion":null}]}""",
+            )!!
+            assertEquals(conclusion, GitHubChecks.State.Failing, failing.state)
+            assertTrue("$conclusion ${failing.failed} ${failing.pending}", failing.failed == 1 && failing.pending == 1)
+        }
+        // An unrecognised completed conclusion is unknown, never passed.
+        val cancelled = checks("""{"total_count":1,"check_runs":[{"status":"completed","conclusion":"cancelled"}]}""")!!
+        assertEquals(GitHubChecks.State.Unknown, cancelled.state)
+        assertEquals(1, cancelled.unknown)
+        // A truncated answer cannot claim everything passed.
+        val truncated = checks("""{"total_count":150,"check_runs":[{"status":"completed","conclusion":"success"}]}""")!!
+        assertEquals(GitHubChecks.State.Unknown, truncated.state)
+        assertTrue("${truncated.total} ${truncated.passed} ${truncated.unknown}", truncated.total == 150 && truncated.passed == 1 && truncated.unknown == 149)
+        val truncatedButFailing = checks("""{"total_count":150,"check_runs":[{"status":"completed","conclusion":"failure"}]}""")!!
+        assertEquals(GitHubChecks.State.Failing, truncatedButFailing.state)
+        // Shapes that are not a check-runs answer are rejected, never a pass.
+        assertNull(checks("""{"message":"Not Found"}"""))
+        assertNull(checks("""{"total_count":1}"""))
+        assertNull(checks("not json"))
+    }
+
+    @Test
+    fun aPullRequestLoadsItsHeadCheckRunsInOneFollowUpRequest() = runTest {
+        val sha = "0123456789abcdef0123456789abcdef01234567"
+        val requests = Locked(listOf<Request>())
+        val loader = LinkPreviewLoader(
+            fetch = { request ->
+                requests.update { it + request }
+                when {
+                    request.url.encodedPath.endsWith("/pulls/42") -> LinkPreviewResponse(
+                        """{"title":"Retry with jitter","state":"open","head":{"sha":"$sha"},"additions":10,"deletions":2}""".toByteArray(),
+                        200,
+                    )
+                    request.url.encodedPath.endsWith("/commits/$sha/check-runs") -> LinkPreviewResponse(
+                        """{"total_count":2,"check_runs":[{"status":"completed","conclusion":"success"},{"status":"in_progress","conclusion":null}]}""".toByteArray(),
+                        200,
+                    )
+                    else -> LinkPreviewResponse(ByteArray(0), 404)
+                }
+            },
+            directory = null,
+        )
+        val target = LinkPreviewTarget.of("https://github.com/acme/widget/pull/42")!!
+        val metadata = (loader.load(target) as? LinkPreviewResult.Loaded)?.metadata
+        val details = metadata?.github
+        assertEquals(GitHubPreview.State.Open, details?.state)
+        assertEquals(GitHubChecks.State.Pending, details?.checks?.state)
+        assertTrue("${details?.checks}", details?.checks?.pending == 1 && details?.checks?.passed == 1)
+        assertEquals(2, requests.current.size)
+        assertEquals("https://api.github.com/repos/acme/widget/pulls/42", requests.current[0].url.toString())
+        assertEquals("https://api.github.com/repos/acme/widget/commits/$sha/check-runs?per_page=100", requests.current[1].url.toString())
+        for (request in requests.current) {
+            assertNull(request.header("Authorization"))
+            assertNull(request.header("Cookie"))
+        }
+        // Checks travel in the same cached record: no further requests.
+        assertEquals(metadata, loader.stale(target))
+        loader.load(target)
+        assertEquals(2, requests.current.size)
+    }
+
+    @Test
+    fun failedCheckRunsKeepThePullRequestWithoutChecks() = runTest {
+        val sha = "0123456789abcdef0123456789abcdef01234567"
+        for (failure in listOf(403, 404, 500)) {
+            val requests = Locked(0)
+            val loader = LinkPreviewLoader(
+                fetch = { request ->
+                    requests.update { it + 1 }
+                    when {
+                        request.url.encodedPath.endsWith("/pulls/42") -> LinkPreviewResponse(
+                            """{"title":"Retry with jitter","state":"open","head":{"sha":"$sha"}}""".toByteArray(), 200,
+                        )
+                        else -> LinkPreviewResponse(ByteArray(0), failure)
+                    }
+                },
+                directory = null,
+            )
+            val result = loader.load(LinkPreviewTarget.of("https://github.com/acme/widget/pull/42")!!)
+            val metadata = (result as? LinkPreviewResult.Loaded)?.metadata
+            assertEquals("a $failure on checks is not a deferral", GitHubPreview.State.Open, metadata?.github?.state)
+            assertNull(metadata?.github?.checks)
+            assertEquals(2, requests.current)
+        }
+        val offline = LinkPreviewLoader(
+            fetch = { request ->
+                if (request.url.encodedPath.endsWith("/check-runs")) throw IOException("The Internet connection appears to be offline.")
+                LinkPreviewResponse("""{"title":"Retry","state":"open","head":{"sha":"$sha"}}""".toByteArray(), 200)
+            },
+            directory = null,
+        )
+        val metadata = (offline.load(LinkPreviewTarget.of("https://github.com/acme/widget/pull/42")!!) as? LinkPreviewResult.Loaded)?.metadata
+        assertEquals(GitHubPreview.State.Open, metadata?.github?.state)
+        assertNull(metadata?.github?.checks)
+    }
+
+    @Test
+    fun onlyPullRequestsWithAValidHeadAskForChecks() = runTest {
+        val sha = "0123456789abcdef0123456789abcdef01234567"
+        for (url in listOf("https://github.com/acme/widget/issues/5", "https://github.com/acme/widget")) {
+            val requests = Locked(listOf<Request>())
+            val loader = LinkPreviewLoader(
+                fetch = { request ->
+                    requests.update { it + request }
+                    LinkPreviewResponse("""{"title":"Old report","full_name":"acme/widget","state":"open","head":{"sha":"$sha"}}""".toByteArray(), 200)
+                },
+                directory = null,
+            )
+            val metadata = (loader.load(LinkPreviewTarget.of(url)!!) as? LinkPreviewResult.Loaded)?.metadata
+            assertNull(metadata?.github?.checks)
+            assertEquals(url, 1, requests.current.size)
+        }
+        val requests = Locked(listOf<Request>())
+        val loader = LinkPreviewLoader(
+            fetch = { request ->
+                requests.update { it + request }
+                LinkPreviewResponse("""{"title":"Retry","state":"open","head":{"sha":"not-a-sha"}}""".toByteArray(), 200)
+            },
+            directory = null,
+        )
+        val metadata = (loader.load(LinkPreviewTarget.of("https://github.com/acme/widget/pull/42")!!) as? LinkPreviewResult.Loaded)?.metadata
+        assertNull(metadata?.github?.checks)
+        assertEquals(1, requests.current.size)
     }
 
     @Test

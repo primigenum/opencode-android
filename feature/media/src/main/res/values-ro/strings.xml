@@ -162,6 +162,13 @@
     <string name="media_github_state_completed">Finalizat</string>
     <string name="media_github_state_not_planned">Neplanificat</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Verificări reușite</string>
+    <string name="media_github_checks_failing">Verificări eșuate</string>
+    <string name="media_github_checks_pending">Verificări în așteptare</string>
+    <string name="media_github_checks_unknown">Verificări necunoscute</string>
+    <string name="media_github_checks_none">Fără verificări</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagramă, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Vizualizator de diagrame</string>

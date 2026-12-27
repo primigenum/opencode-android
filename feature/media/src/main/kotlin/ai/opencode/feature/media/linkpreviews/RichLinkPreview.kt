@@ -117,6 +117,10 @@ data class GitHubLink(val repository: String, val kind: Kind, val reference: Str
             Kind.Commit -> "/commits/$reference"
         }
 
+    /** A pull request's head check runs; the sha was validated as hex by [metadata]. */
+    fun checksRequest(sha: String): Request =
+        RichLinkSource.request("https://api.github.com/repos/$repository/commits/$sha/check-runs?per_page=100")
+
     /** What the URL alone says: `acme/widget #1251`, before any metadata. */
     val caption: String get() = GitHubPreview(repository = repository, kind = kind, reference = reference).caption
 
@@ -145,6 +149,7 @@ data class GitHubLink(val repository: String, val kind: Kind, val reference: Str
             else -> null
         }
         val user = value.user ?: value.author ?: value.owner
+        val headSha = value.head?.sha?.takeIf(::isCommitSha)?.lowercase()
         val details = GitHubPreview(
             repository = repository, kind = kind, reference = reference, state = state,
             author = user?.login ?: value.commit?.author?.name,
@@ -152,6 +157,7 @@ data class GitHubLink(val repository: String, val kind: Kind, val reference: Str
             additions = value.additions ?: value.stats?.additions,
             deletions = value.deletions ?: value.stats?.deletions,
             comments = value.comments, stars = value.stargazersCount, language = value.language,
+            headSha = if (kind == Kind.PullRequest) headSha else null,
         )
         return LinkPreviewMetadata(
             kind = LinkPreviewMetadata.Kind.Github,
@@ -182,15 +188,21 @@ data class GitHubLink(val repository: String, val kind: Kind, val reference: Str
         val language: String? = null,
         val commit: Commit? = null,
         val stats: Stats? = null,
+        val head: Head? = null,
     ) {
         @Serializable class User(val login: String)
         @Serializable class Label(val name: String)
         @Serializable class CommitAuthor(val name: String? = null)
         @Serializable class Commit(val message: String, val author: CommitAuthor? = null)
         @Serializable class Stats(val additions: Int? = null, val deletions: Int? = null)
+        @Serializable class Head(val sha: String? = null)
     }
 
     companion object {
+        /** A commit SHA from GitHub's answer, safe to put in a URL path. */
+        private fun isCommitSha(sha: String): Boolean =
+            (sha.length == 40 || sha.length == 64) && sha.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }
+
         private val reservedOwners = setOf(
             "about", "codespaces", "collections", "customer-stories", "discussions", "enterprise",
             "events", "explore", "features", "issues", "login", "marketplace", "new", "notifications",
@@ -231,6 +243,85 @@ data class GitHubLink(val repository: String, val kind: Kind, val reference: Str
     }
 }
 
+/**
+ * A pull request's head commit check runs, only presented: the app never starts or retries them.
+ * Counts cover the runs seen; a truncated answer marks the rest unknown rather than passed.
+ */
+@Serializable
+data class GitHubChecks(
+    val state: State,
+    val total: Int = 0,
+    val passed: Int = 0,
+    val failed: Int = 0,
+    val pending: Int = 0,
+    val unknown: Int = 0,
+) {
+    @Serializable
+    enum class State(val rawValue: String) {
+        @SerialName("Passing") Passing("Passing"),
+        @SerialName("Failing") Failing("Failing"),
+        @SerialName("Pending") Pending("Pending"),
+        @SerialName("Unknown") Unknown("Unknown"),
+        @SerialName("None") None("None");
+
+        /** What the preview shows for the checks; [rawValue] stays the wire value. */
+        val title: String
+            get() = when (this) {
+                Passing -> localized(R.string.media_github_checks_passing)
+                Failing -> localized(R.string.media_github_checks_failing)
+                Pending -> localized(R.string.media_github_checks_pending)
+                Unknown -> localized(R.string.media_github_checks_unknown)
+                None -> localized(R.string.media_github_checks_none)
+            }
+    }
+
+    @Serializable
+    internal class Response(
+        @SerialName("total_count") val totalCount: Int? = null,
+        @SerialName("check_runs") val runs: List<Run>? = null,
+    ) {
+        @Serializable class Run(val status: String? = null, val conclusion: String? = null)
+    }
+
+    companion object {
+        private val passedConclusions = setOf("success", "neutral", "skipped")
+        private val failedConclusions = setOf("failure", "timed_out", "action_required", "startup_failure")
+
+        /** Null when the answer isn't a check-runs list; an empty repository answer is [State.None]. */
+        fun parse(data: ByteArray): GitHubChecks? {
+            if (data.size > 1 shl 20) return null
+            val response = runCatching { LinkPreviewJson.decodeFromString(Response.serializer(), data.decodeToString()) }
+                .getOrNull() ?: return null
+            val runs = response.runs ?: return null
+            val total = max(response.totalCount ?: runs.size, runs.size)
+            if (total == 0) return GitHubChecks(State.None)
+            var passed = 0
+            var failed = 0
+            var pending = 0
+            var unknown = 0
+            for (run in runs) {
+                if (run.status != "completed") {
+                    pending++
+                    continue
+                }
+                when {
+                    run.conclusion in passedConclusions -> passed++
+                    run.conclusion in failedConclusions -> failed++
+                    else -> unknown++
+                }
+            }
+            unknown += total - runs.size
+            val state = when {
+                failed > 0 -> State.Failing
+                unknown > 0 -> State.Unknown
+                pending > 0 -> State.Pending
+                else -> State.Passing
+            }
+            return GitHubChecks(state = state, total = total, passed = passed, failed = failed, pending = pending, unknown = unknown)
+        }
+    }
+}
+
 /** What GitHub's REST answer says about a link. */
 @Serializable
 data class GitHubPreview(
@@ -245,6 +336,9 @@ data class GitHubPreview(
     val comments: Int? = null,
     val stars: Int? = null,
     val language: String? = null,
+    /** A pull request's head commit, used only to ask for its check runs; never shown. */
+    val headSha: String? = null,
+    val checks: GitHubChecks? = null,
 ) {
     @Serializable
     enum class State(val rawValue: String) {

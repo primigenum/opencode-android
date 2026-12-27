@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Bajarildi</string>
     <string name="media_github_state_not_planned">Rejalashtirilmagan</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Tekshiruvlar o‘tdi</string>
+    <string name="media_github_checks_failing">Tekshiruvlar muvaffaqiyatsiz</string>
+    <string name="media_github_checks_pending">Tekshiruvlar kutilmoqda</string>
+    <string name="media_github_checks_unknown">Tekshiruvlar noma’lum</string>
+    <string name="media_github_checks_none">Tekshiruvlar yo‘q</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagramma, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diagramma ko‘ruvchi</string>

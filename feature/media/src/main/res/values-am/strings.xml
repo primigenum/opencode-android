@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">ተጠናቋል</string>
     <string name="media_github_state_not_planned">አልታቀደም</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">ማረጋገጫዎች ተሳክተዋል</string>
+    <string name="media_github_checks_failing">ማረጋገጫዎች አልተሳኩም</string>
+    <string name="media_github_checks_pending">ማረጋገጫዎች በመጠባበቅ ላይ</string>
+    <string name="media_github_checks_unknown">ማረጋገጫዎች አይታወቁም</string>
+    <string name="media_github_checks_none">ምንም ማረጋገጫ የለም</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ንድፍ፣ %1$s</string>
     <string name="media_mermaid_viewer_screen_title">የንድፍ መመልከቻ</string>

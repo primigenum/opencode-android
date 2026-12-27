@@ -71,7 +71,7 @@ data class LinkPreview(
                         // Its title is its caption: say it once, then its stars and language.
                         GitHubLink.Kind.Repository -> listOf(details.caption, repositoryFacts(details))
                         GitHubLink.Kind.Issue, GitHubLink.Kind.PullRequest ->
-                            listOf(details.caption, details.state?.title, display.title)
+                            listOf(details.caption, details.state?.title, details.checks?.state?.title, display.title)
                         GitHubLink.Kind.Commit -> {
                             val additions = details.additions
                             val deletions = details.deletions

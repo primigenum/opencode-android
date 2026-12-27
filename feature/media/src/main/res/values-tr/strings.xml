@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Tamamlandı</string>
     <string name="media_github_state_not_planned">Planlanmadı</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Kontroller geçti</string>
+    <string name="media_github_checks_failing">Kontroller başarısız</string>
+    <string name="media_github_checks_pending">Kontroller bekliyor</string>
+    <string name="media_github_checks_unknown">Kontroller bilinmiyor</string>
+    <string name="media_github_checks_none">Kontrol yok</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diyagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diyagram görüntüleyici</string>

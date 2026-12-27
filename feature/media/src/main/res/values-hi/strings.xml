@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">पूरा हुआ</string>
     <string name="media_github_state_not_planned">योजना में नहीं</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">जाँच पास हुई</string>
+    <string name="media_github_checks_failing">जाँच विफल रही</string>
+    <string name="media_github_checks_pending">जाँच लंबित</string>
+    <string name="media_github_checks_unknown">जाँच अज्ञात</string>
+    <string name="media_github_checks_none">कोई जाँच नहीं</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">आरेख, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">आरेख व्यूअर</string>

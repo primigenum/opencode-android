@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Klart</string>
     <string name="media_github_state_not_planned">Inte planerat</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Kontroller godkända</string>
+    <string name="media_github_checks_failing">Kontroller misslyckades</string>
+    <string name="media_github_checks_pending">Kontroller väntar</string>
+    <string name="media_github_checks_unknown">Kontroller okända</string>
+    <string name="media_github_checks_none">Inga kontroller</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diagramvisare</string>

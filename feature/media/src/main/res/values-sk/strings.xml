@@ -163,6 +163,13 @@
     <string name="media_github_state_completed">Dokončené</string>
     <string name="media_github_state_not_planned">Neplánované</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Kontroly prešli</string>
+    <string name="media_github_checks_failing">Kontroly zlyhali</string>
+    <string name="media_github_checks_pending">Kontroly čakajú</string>
+    <string name="media_github_checks_unknown">Kontroly neznáme</string>
+    <string name="media_github_checks_none">Žiadne kontroly</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Prehliadač diagramov</string>

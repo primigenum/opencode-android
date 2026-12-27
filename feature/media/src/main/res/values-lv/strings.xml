@@ -162,6 +162,13 @@
     <string name="media_github_state_completed">Pabeigts</string>
     <string name="media_github_state_not_planned">Nav plānots</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Pārbaudes izturētas</string>
+    <string name="media_github_checks_failing">Pārbaudes neizdevās</string>
+    <string name="media_github_checks_pending">Pārbaudes gaida</string>
+    <string name="media_github_checks_unknown">Pārbaudes nezināmas</string>
+    <string name="media_github_checks_none">Nav pārbaužu</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagramma, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diagrammu skatītājs</string>

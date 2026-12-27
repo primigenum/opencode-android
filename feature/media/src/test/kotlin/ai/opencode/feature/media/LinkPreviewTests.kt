@@ -169,6 +169,34 @@ class LinkPreviewTests {
     }
 
     @Test
+    fun pullRequestAccessibilityLabelReadsItsChecksWhenKnown() {
+        val target = LinkPreviewTarget.of("https://github.com/acme/widget/pull/1251")!!
+        fun preview(checks: GitHubChecks?) = LinkPreview.of(
+            target,
+            LinkPreviewResult.Loaded(
+                LinkPreviewMetadata(
+                    kind = LinkPreviewMetadata.Kind.Github,
+                    title = "Retry with jitter",
+                    site = "GitHub",
+                    github = GitHubPreview(
+                        repository = "acme/widget", kind = GitHubLink.Kind.PullRequest, reference = "1251",
+                        state = GitHubPreview.State.Open, checks = checks,
+                    ),
+                ),
+            ),
+        )
+        assertEquals("acme/widget #1251, Open, Retry with jitter", preview(null).accessibilityLabel)
+        assertEquals(
+            "acme/widget #1251, Open, Checks passed, Retry with jitter",
+            preview(GitHubChecks(GitHubChecks.State.Passing)).accessibilityLabel,
+        )
+        assertEquals(
+            "acme/widget #1251, Open, Checks failed, Retry with jitter",
+            preview(GitHubChecks(GitHubChecks.State.Failing)).accessibilityLabel,
+        )
+    }
+
+    @Test
     fun plainLinksAreNamedFromTheirPathWhenItReads() {
         fun title(string: String) = LinkPreview.readableTitle(string)
         assertEquals("Background transfers", title("https://docs.example.org/guides/background-transfers"))

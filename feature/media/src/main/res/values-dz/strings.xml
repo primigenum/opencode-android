@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">མཇུག་བསྡུ་ཡོདཔ།</string>
     <string name="media_github_state_not_planned">འཆར་གཞི་མེདཔ།</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">ཞིབ་བཤེར་ཕྱིན་སོང་།</string>
+    <string name="media_github_checks_failing">ཞིབ་བཤེར་ཕམ་སོང་།</string>
+    <string name="media_github_checks_pending">ཞིབ་བཤེར་སྒུག་བཞིན་པ།</string>
+    <string name="media_github_checks_unknown">ཞིབ་བཤེར་མི་ཤེས།</string>
+    <string name="media_github_checks_none">ཞིབ་བཤེར་མེད།</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">རི་མོ་, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">རི་མོ་ལྟ་ཆས།</string>

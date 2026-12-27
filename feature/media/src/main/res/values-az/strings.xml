@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Tamamlandı</string>
     <string name="media_github_state_not_planned">Planlaşdırılmayıb</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Yoxlamalar keçdi</string>
+    <string name="media_github_checks_failing">Yoxlamalar uğursuz oldu</string>
+    <string name="media_github_checks_pending">Yoxlamalar gözlənilir</string>
+    <string name="media_github_checks_unknown">Yoxlamalar naməlum</string>
+    <string name="media_github_checks_none">Yoxlama yoxdur</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diaqram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diaqram baxıcısı</string>

@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">සම්පූර්ණයි</string>
     <string name="media_github_state_not_planned">සැලසුම් කර නැත</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">පරීක්ෂණ සමත් විය</string>
+    <string name="media_github_checks_failing">පරීක්ෂණ අසාර්ථක විය</string>
+    <string name="media_github_checks_pending">පරීක්ෂණ බලාපොරොත්තුවෙන්</string>
+    <string name="media_github_checks_unknown">පරීක්ෂණ නොදන්නා</string>
+    <string name="media_github_checks_none">පරීක්ෂණ නැත</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">රූපසටහන, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">රූපසටහන් දසුන</string>

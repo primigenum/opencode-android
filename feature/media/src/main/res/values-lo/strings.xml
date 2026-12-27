@@ -160,6 +160,13 @@
     <string name="media_github_state_completed">ສຳເລັດແລ້ວ</string>
     <string name="media_github_state_not_planned">ບໍ່ມີແຜນເຮັດ</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">ການກວດສອບຜ່ານແລ້ວ</string>
+    <string name="media_github_checks_failing">ການກວດສອບລົ້ມເຫຼວ</string>
+    <string name="media_github_checks_pending">ການກວດສອບລໍຖ້າ</string>
+    <string name="media_github_checks_unknown">ການກວດສອບບໍ່ຮູ້</string>
+    <string name="media_github_checks_none">ບໍ່ມີການກວດສອບ</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ແຜນວາດ, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">ຕົວເບິ່ງແຜນວາດ</string>

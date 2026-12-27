@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Ολοκληρώθηκε</string>
     <string name="media_github_state_not_planned">Δεν προγραμματίζεται</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Οι έλεγχοι πέρασαν</string>
+    <string name="media_github_checks_failing">Οι έλεγχοι απέτυχαν</string>
+    <string name="media_github_checks_pending">Οι έλεγχοι σε αναμονή</string>
+    <string name="media_github_checks_unknown">Οι έλεγχοι άγνωστοι</string>
+    <string name="media_github_checks_none">Δεν υπάρχουν έλεγχοι</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Διάγραμμα, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Προβολή διαγραμμάτων</string>

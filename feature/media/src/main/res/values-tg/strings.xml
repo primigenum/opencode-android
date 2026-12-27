@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Анҷом ёфт</string>
     <string name="media_github_state_not_planned">Дар нақша нест</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Санҷишҳо гузаштанд</string>
+    <string name="media_github_checks_failing">Санҷишҳо иҷро нашуд</string>
+    <string name="media_github_checks_pending">Санҷишҳо дар интизорӣ</string>
+    <string name="media_github_checks_unknown">Санҷишҳо номаълум</string>
+    <string name="media_github_checks_none">Санҷиш нест</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Диаграмма, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Намоишгари диаграмма</string>

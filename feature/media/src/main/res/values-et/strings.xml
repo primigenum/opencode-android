@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Valmis</string>
     <string name="media_github_state_not_planned">Pole plaanis</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Kontrollid läbitud</string>
+    <string name="media_github_checks_failing">Kontrollid ebaõnnestusid</string>
+    <string name="media_github_checks_pending">Kontrollid ootel</string>
+    <string name="media_github_checks_unknown">Kontrollid teadmata</string>
+    <string name="media_github_checks_none">Kontrollid puuduvad</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagramm, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Diagrammivaatur</string>

@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">সম্পন্ন</string>
     <string name="media_github_state_not_planned">পরিকল্পনায় নেই</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">পরীক্ষা পাস হয়েছে</string>
+    <string name="media_github_checks_failing">পরীক্ষা ব্যর্থ হয়েছে</string>
+    <string name="media_github_checks_pending">পরীক্ষা অপেক্ষমাণ</string>
+    <string name="media_github_checks_unknown">পরীক্ষা অজানা</string>
+    <string name="media_github_checks_none">কোনো পরীক্ষা নেই</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ডায়াগ্রাম, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">ডায়াগ্রাম ভিউয়ার</string>

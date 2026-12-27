@@ -163,6 +163,13 @@
     <string name="media_github_state_completed">Dokončano</string>
     <string name="media_github_state_not_planned">Ni načrtovano</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Preverjanja uspešna</string>
+    <string name="media_github_checks_failing">Preverjanja neuspešna</string>
+    <string name="media_github_checks_pending">Preverjanja v čakanju</string>
+    <string name="media_github_checks_unknown">Preverjanja neznana</string>
+    <string name="media_github_checks_none">Ni preverjanj</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Pregledovalnik diagramov</string>

@@ -163,6 +163,13 @@
     <string name="media_github_state_completed">Ukończono</string>
     <string name="media_github_state_not_planned">Nie planowano</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Sprawdzenia zaliczone</string>
+    <string name="media_github_checks_failing">Sprawdzenia nieudane</string>
+    <string name="media_github_checks_pending">Sprawdzenia oczekują</string>
+    <string name="media_github_checks_unknown">Sprawdzenia nieznane</string>
+    <string name="media_github_checks_none">Brak sprawdzeń</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Diagram, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Przeglądarka diagramów</string>

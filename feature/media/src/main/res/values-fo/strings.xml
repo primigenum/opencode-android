@@ -161,6 +161,13 @@
     <string name="media_github_state_completed">Liðugt</string>
     <string name="media_github_state_not_planned">Ikki ætlað</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">Eftirlit vorðið væl</string>
+    <string name="media_github_checks_failing">Eftirlit miseydnaðist</string>
+    <string name="media_github_checks_pending">Eftirlit bíðar</string>
+    <string name="media_github_checks_unknown">Eftirlit ókent</string>
+    <string name="media_github_checks_none">Einki eftirlit</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">Ritmynd, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">Ritmyndavísari</string>
