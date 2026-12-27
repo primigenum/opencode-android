@@ -1,6 +1,10 @@
 package ai.opencode.feature.composer
 
 import ai.opencode.core.testing.TestIsolationRule
+import java.io.BufferedOutputStream
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Locale
@@ -10,14 +14,19 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.GZIPInputStream
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.JsonPrimitive
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -38,6 +47,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 
 /**
  * The Parla half of dictation: the WAV a press uploads, how the server's answers become the
@@ -46,6 +56,9 @@ import org.junit.Test
 class ParlaDictationTests {
     @get:Rule
     val isolation = TestIsolationRule()
+
+    @get:Rule
+    val temp = TemporaryFolder()
 
     @Test
     fun dictationLanguageFollowsTheDeviceSpanishOrItalian() {
@@ -79,13 +92,14 @@ class ParlaDictationTests {
 
     @Test
     fun parlaModelUploadsWavAndEmitsFinalTextOnFinish() = runBlocking {
-        val router = PartialServer()
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
         router.enqueueJson("""{"text":"hola mundo","engine":"whisper-server","ms":120,"durationS":1.0,"language":"auto"}""")
         router.start()
         try {
+            val dir = cacheDir()
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, dir)
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600) { it.toShort() }, format))
@@ -112,6 +126,7 @@ class ParlaDictationTests {
             assertTrue("the upload carries a WAV", riff >= 0)
             val wav = encodePcm16MonoWav(pcm(1_600) { it.toShort() })
             assertArrayEquals(wav, body.copyOfRange(riff, riff + wav.size))
+            assertTrue("the temp WAV is deleted after finish", wavs(dir).isEmpty())
         } finally {
             router.server.close()
         }
@@ -150,7 +165,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600), format))
@@ -186,7 +201,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             input.end()
@@ -200,8 +215,14 @@ class ParlaDictationTests {
 
     @Test
     fun parlaClientUsesTheDictationBudget() {
-        assertEquals(PARLA_FINISH_TIMEOUT, ParlaDictationModel(ParlaSttClient(baseURL = "https://fedora.tail53af1a.ts.net/parla")).finishTimeout)
+        val model = ParlaDictationModel(
+            ParlaSttClient(baseURL = "https://fedora.tail53af1a.ts.net/parla"),
+            cacheDir(),
+        )
+        assertEquals(PARLA_FINISH_TIMEOUT, model.finishTimeout)
+        assertEquals(PARLA_FINISH_TIMEOUT, model.finishBudget())
         assertEquals(15.seconds, PARLA_FINISH_TIMEOUT)
+        assertEquals(10.seconds, PARLA_FLUSH_TIMEOUT)
         assertEquals(15_000, parlaHTTPClient.readTimeoutMillis)
         assertEquals(15_000, parlaHTTPClient.callTimeoutMillis)
         assertEquals(5_000, parlaHTTPClient.connectTimeoutMillis)
@@ -219,13 +240,15 @@ class ParlaDictationTests {
         val router = PartialServer(socket)
         router.start()
         try {
+            val dir = cacheDir()
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, dir)
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600), format))
             assertNotNull("the partial socket opened", socket.opened.poll(5, TimeUnit.SECONDS))
+            assertEquals("recording writes a temp WAV", 1, wavs(dir).size)
             model.cancel()
             model.finish()
 
@@ -233,9 +256,55 @@ class ParlaDictationTests {
             val end = stream.receiveCatching()
             assertTrue(end.isClosed)
             assertNull(end.exceptionOrNull())
+            assertTrue("cancel deletes the temp WAV", wavs(dir).isEmpty())
             assertTrue("cancel must close the socket", socket.closed.await(5, TimeUnit.SECONDS))
             val messages = drain(socket)
             assertTrue("cancel must not ask the server to finalize", messages.none { it == """{"type":"stop"}""" })
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelCancelAfterInputDiscardDeletesTheTempWavAndRememberedPath() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
+            val model = ParlaDictationModel(client, dir)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.append(DictationBuffer(ShortArray(1_600), format))
+            assertNotNull("the partial socket opened", socket.opened.poll(5, TimeUnit.SECONDS))
+            val live = wavs(dir).single()
+            assertTrue("the live WAV is registered", live.absolutePath in ParlaDictationModel.activeRecordingPaths())
+
+            // LiveDictation.discard() calls input.discard() before model.cancel(): the sink finishes
+            // first, then the cancel must still throw the already finalized WAV away.
+            input.discard()
+            assertTrue("input.discard() finalizes the WAV for a finish", live.exists())
+            model.cancel()
+
+            assertTrue("cancel deletes the WAV even after the input finished", wavs(dir).isEmpty())
+            assertTrue("nothing is left in the cache dir", dir.listFiles().orEmpty().isEmpty())
+            assertFalse(
+                "the cancelled WAV is not kept as an active recording",
+                live.absolutePath in ParlaDictationModel.activeRecordingPaths(),
+            )
+            val end = stream.receiveCatching()
+            assertTrue(end.isClosed)
+            assertNull(end.exceptionOrNull())
+            assertTrue("cancel must close the socket", socket.closed.await(5, TimeUnit.SECONDS))
+            assertTrue("cancel must not ask the server to finalize", drain(socket).none { it == """{"type":"stop"}""" })
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
+
+            // The sweep still collects real orphans once the cancelled path is no longer remembered.
+            val orphan = File(dir, "dictation-orphan.wav").apply { writeBytes(ByteArray(44)) }
+            ParlaDictationModel(client, dir)
+            assertFalse("a new model sweeps real orphans", orphan.exists())
         } finally {
             router.server.close()
         }
@@ -263,7 +332,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             val samples = speech(80)
@@ -280,9 +349,11 @@ class ParlaDictationTests {
             assertEquals(DictationResult("hola, mundo", isFinal = false, cumulative = true), stream.receive())
 
             input.end()
+            socket.endpointFinal = "hola, mundo"
             model.finish()
             assertEquals(DictationResult("hola, mundo", isFinal = true, cumulative = true), stream.receive())
             assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
             assertEquals("""{"type":"stop"}""", socket.awaitMessage())
             assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
             assertEquals(emptyList<String>(), router.apiPaths.toList())
@@ -300,7 +371,8 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/parla").toString(), language = "it")
-            val model = ParlaDictationModel(client)
+            // No final is answered: the flush wait is shortened so the WAV fallback runs promptly.
+            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 200.milliseconds)
             val input = DictationInput()
             val stream = model.start(input, format)
             socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
@@ -314,6 +386,7 @@ class ParlaDictationTests {
             assertEquals(DictationResult("ciao", isFinal = true, cumulative = true), stream.receive())
             assertEquals(listOf("/parla/ws/dictation"), router.wsPaths.toList())
             assertEquals(listOf("/parla/api/stt"), router.apiPaths.toList())
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
             assertEquals("""{"type":"stop"}""", socket.awaitMessage())
         } finally {
             router.server.close()
@@ -386,7 +459,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600), format))
@@ -439,7 +512,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
@@ -462,9 +535,11 @@ class ParlaDictationTests {
             assertNull("no endpoint without new speech", socket.messages.poll(200, TimeUnit.MILLISECONDS))
 
             input.end()
+            socket.endpointFinal = "hola"
             model.finish()
             assertEquals(DictationResult("hola", isFinal = true, cumulative = true), stream.receive())
             assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
             assertEquals("""{"type":"stop"}""", socket.awaitMessage())
             assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
         } finally {
@@ -480,7 +555,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
@@ -512,9 +587,11 @@ class ParlaDictationTests {
             assertArrayEquals(ByteArray(1_600 * 2), (socket.awaitMessage() as ByteString).toByteArray())
 
             input.end()
+            socket.endpointFinal = "hola, mundo"
             model.finish()
             assertEquals(DictationResult("hola, mundo", isFinal = true, cumulative = true), stream.receive())
             assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
             assertEquals("""{"type":"stop"}""", socket.awaitMessage())
             assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
             assertEquals(emptyList<String>(), router.apiPaths.toList())
@@ -532,7 +609,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
@@ -550,6 +627,7 @@ class ParlaDictationTests {
 
             input.append(DictationBuffer(speech(1_600), format))
             input.end()
+            socket.endpointFinal = "hola, mundo. y sigo"
             model.finish()
             assertEquals(DictationResult("hola, mundo. y sigo", isFinal = true, cumulative = true), stream.receive())
             assertTrue(stream.receiveCatching().isClosed)
@@ -587,7 +665,7 @@ class ParlaDictationTests {
                     language = "es",
                     httpClient = httpClient,
                 )
-                val model = ParlaDictationModel(client)
+                val model = ParlaDictationModel(client, cacheDir())
                 val input = DictationInput()
                 val stream = model.start(input, format)
                 val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("$name: partial socket never opened")
@@ -599,6 +677,7 @@ class ParlaDictationTests {
 
                 input.append(DictationBuffer(speech(1_600), format))
                 input.end()
+                socket.endpointFinal = "hola mundo entero"
                 model.finish()
                 assertEquals(name, DictationResult("hola mundo entero", isFinal = true, cumulative = true), stream.receive())
                 val end = stream.receiveCatching()
@@ -620,7 +699,8 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
-            val model = ParlaDictationModel(client)
+            // No final is answered: the flush wait is shortened so the upload failure surfaces promptly.
+            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 200.milliseconds)
             val input = DictationInput()
             val stream = model.start(input, format)
             socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
@@ -630,7 +710,645 @@ class ParlaDictationTests {
             model.finish()
             val failure = stream.receiveCatching().exceptionOrNull()
             assertTrue("$failure", failure is DictationError.ServerError && failure.code == 500)
+            // One retry after the server error, and still no streamed words to keep.
+            assertEquals(listOf("/api/stt", "/api/stt"), router.apiPaths.toList())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelUploadsSegmentedWavsWhenThePartialsSocketDropsMidLongDictation() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.enqueueJson("""{"text":"primera parte"}""")
+        router.enqueueJson("""{"text":"segunda parte"}""")
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            // Even if the close races finish, the short flush wait bounds the path to the fallback.
+            val model = ParlaDictationModel(client, dir, flushTimeout = 300.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+
+            val chunk = speech(16_000)
+            val chunkPcm = pcm(chunk.size) { chunk[it] }
+            val chunks = 32
+            val recorded = ByteArray(chunks * chunkPcm.size)
+            // A long press: 32 s of speech, streamed through the socket until it drops at 12 s.
+            repeat(12) { index ->
+                input.append(DictationBuffer(chunk, format))
+                val frame = (socket.awaitMessage() as ByteString).toByteArray()
+                assertArrayEquals("streamed chunk $index", chunkPcm, frame)
+                System.arraycopy(frame, 0, recorded, index * chunkPcm.size, frame.size)
+            }
+            ws.send("""{"type":"partial","text":"primera parte","seq":1,"ms":10}""")
+            assertEquals(DictationResult("primera parte", isFinal = false, cumulative = true), stream.receive())
+
+            ws.close(1001, "drop")
+            assertTrue("server side of the socket closes", socket.closed.await(5, TimeUnit.SECONDS))
+            repeat(chunks - 12) { index ->
+                input.append(DictationBuffer(chunk, format))
+                System.arraycopy(chunkPcm, 0, recorded, (12 + index) * chunkPcm.size, chunkPcm.size)
+            }
+            input.end()
+            model.finish()
+
+            assertEquals(
+                "the whole recording transcribes through /api/stt in 25 s segments",
+                DictationResult("primera parte segunda parte", isFinal = true, cumulative = true),
+                stream.receive(),
+            )
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals(listOf("/api/stt", "/api/stt"), router.apiPaths.toList())
+            val first = wavFrom(router.server.takeRequestTo("/api/stt"))
+            val second = wavFrom(router.server.takeRequestTo("/api/stt"))
+            assertEquals(44 + 800_000, first.size)
+            assertEquals(44 + 224_000, second.size)
+            assertWav(first, recorded.copyOfRange(0, 800_000))
+            assertWav(second, recorded.copyOfRange(800_000, recorded.size))
+            assertEquals(32 * 16_000 * 2, recorded.size)
+            assertTrue("the temp WAV is deleted after finish", wavs(dir).isEmpty())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelUsesNewFinalAfterEndpointWithoutUploadingWav() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.enqueueJson("""{"text":"no debería subirse"}""")
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, cacheDir())
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+            val voice = speech(1_600)
+            input.append(DictationBuffer(voice, format))
+            assertArrayEquals(pcm(voice.size) { voice[it] }, (socket.awaitMessage() as ByteString).toByteArray())
+            ws.send("""{"type":"partial","text":"hola","seq":1,"ms":10}""")
+            assertEquals(DictationResult("hola", isFinal = false, cumulative = true), stream.receive())
+
+            // Empty and stale/duplicate finals are ignored before the endpoint's own final arrives.
+            socket.onEndpoint = { webSocket ->
+                socket.sendFinal(webSocket, "   ", seq = 4)
+                socket.sendFinal(webSocket, "viejo", seq = 1)
+            }
+            socket.endpointFinal = "hola, mundo"
+            input.end()
+            model.finish()
+
+            assertEquals(DictationResult("hola, mundo", isFinal = true, cumulative = true), stream.receive())
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
+            assertEquals("""{"type":"stop"}""", socket.awaitMessage())
+            assertTrue(socket.closed.await(5, TimeUnit.SECONDS))
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelUploadsSegmentedWavWhenTheEndpointFinalTimesOut() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.enqueueJson("""{"text":"hola completo"}""")
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 250.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+            val voice = speech(1_600)
+            input.append(DictationBuffer(voice, format))
+            assertArrayEquals(pcm(voice.size) { voice[it] }, (socket.awaitMessage() as ByteString).toByteArray())
+            ws.send("""{"type":"partial","text":"hola","seq":1,"ms":10}""")
+            assertEquals(DictationResult("hola", isFinal = false, cumulative = true), stream.receive())
+
+            val startedAt = System.nanoTime()
+            input.end()
+            model.finish()
+            val elapsedMs = (System.nanoTime() - startedAt) / 1_000_000
+            assertTrue("finish must not hang without a final frame: ${elapsedMs}ms", elapsedMs < 3_000)
+
+            // The upload's text replaces the recording; it is never appended to the streamed words.
+            assertEquals(DictationResult("hola completo", isFinal = true, cumulative = true), stream.receive())
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
+            assertEquals("""{"type":"stop"}""", socket.awaitMessage())
             assertEquals(listOf("/api/stt"), router.apiPaths.toList())
+            val request = router.server.takeRequestTo("/api/stt")
+            val body = gunzip(request.body.readByteArray())
+            val text = body.toString(Charsets.ISO_8859_1)
+            val riff = text.indexOf("RIFF")
+            assertTrue("the upload carries a WAV", riff >= 0)
+            val wav = encodePcm16MonoWav(pcm(voice.size) { voice[it] })
+            assertArrayEquals(wav, body.copyOfRange(riff, riff + wav.size))
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelFallsBackToStreamedTextWhenTheFallbackUploadFails() = runBlocking {
+        val failures = listOf(
+            Triple("server", MockResponse().setResponseCode(500).setBody("{}"), 2),
+            Triple("no_speech", MockResponse().setResponseCode(422).setBody("""{"error":{"code":"NO_SPEECH"}}"""), 1),
+            Triple("timeout", MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE), 2),
+        )
+        for ((name, failure, attempts) in failures) {
+            val socket = RecordingSocketListener()
+            val router = PartialServer(socket)
+            router.enqueue(failure)
+            router.start()
+            try {
+                val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+                val httpClient = if (name == "timeout") {
+                    OkHttpClient.Builder()
+                        .connectTimeout(1, TimeUnit.SECONDS)
+                        .readTimeout(100, TimeUnit.MILLISECONDS)
+                        .callTimeout(250, TimeUnit.MILLISECONDS)
+                        .build()
+                } else {
+                    parlaHTTPClient
+                }
+                val client = ParlaSttClient(
+                    baseURL = router.server.url("/").toString(),
+                    language = "es",
+                    httpClient = httpClient,
+                )
+                val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 200.milliseconds)
+                val input = DictationInput()
+                val stream = model.start(input, format)
+                val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("$name: partial socket never opened")
+                assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+                ws.send("""{"type":"partial","text":"hola","seq":1,"ms":10}""")
+                assertEquals(DictationResult("hola", isFinal = false, cumulative = true), stream.receive())
+                input.append(DictationBuffer(speech(1_600), format))
+                input.end()
+                model.finish()
+
+                assertEquals(name, DictationResult("hola", isFinal = true, cumulative = true), stream.receive())
+                val end = stream.receiveCatching()
+                assertTrue("$name: the stream ends cleanly", end.isClosed)
+                assertNull("$name: no error hides the streamed words", end.exceptionOrNull())
+                // A server error or timeout retries once; a 422 no-speech is a final answer.
+                assertEquals("$name: the fallback upload was attempted", List(attempts) { "/api/stt" }, router.apiPaths.toList())
+            } finally {
+                router.server.close()
+            }
+        }
+    }
+
+    @Test
+    fun parlaModelCancelDuringTheFinalFlushUploadsNothing() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.enqueueJson("""{"text":"no debería subirse"}""")
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 5.seconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+            input.append(DictationBuffer(speech(1_600), format))
+            socket.awaitMessage()
+
+            input.end()
+            val finishing = launch(Dispatchers.Default) { model.finish() }
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
+            model.cancel()
+            finishing.join()
+
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("cancel must not upload the WAV", emptyList<String>(), router.apiPaths.toList())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaFinishBudgetScalesWithTheAudioLength() {
+        assertEquals(15.seconds, parlaFinishBudget(0))
+        assertEquals(15.seconds, parlaFinishBudget(-1))
+        assertEquals(25.seconds, parlaFinishBudget(1))
+        assertEquals(25.seconds, parlaFinishBudget(32L * 16_000 * 2))
+        assertEquals(25.seconds, parlaFinishBudget(60L * 16_000 * 2))
+        assertEquals(35.seconds, parlaFinishBudget(60L * 16_000 * 2 + 2))
+        assertEquals(615.seconds, parlaFinishBudget(PARLA_MAX_PCM_BYTES))
+        assertEquals(15.minutes, parlaFinishBudget(Long.MAX_VALUE))
+        assertEquals("60 minutes of 16 kHz mono PCM16", 115_200_000L, PARLA_MAX_PCM_BYTES)
+        assertEquals("25 s of PCM per STT segment", 800_000, PARLA_STT_SEGMENT_BYTES)
+    }
+
+    @Test
+    fun parlaModelScalesItsFinishBudgetWithTheRecordedAudio() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 200.milliseconds)
+            assertEquals(15.seconds, model.finishBudget())
+            val input = DictationInput()
+            model.start(input, format)
+            val chunk = speech(16_000)
+            repeat(32) { input.append(DictationBuffer(chunk, format)) }
+            assertEquals(25.seconds, model.finishBudget())
+            model.cancel()
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelWritesTheRecordingToATempWavAndDeletesItOnFinish() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, dir)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+
+            val voice = speech(16_000)
+            val voicePcm = pcm(voice.size) { voice[it] }
+            repeat(4) {
+                input.append(DictationBuffer(voice, format))
+                socket.awaitMessage()
+            }
+            val files = wavs(dir)
+            assertEquals("one temp WAV while recording", 1, files.size)
+            val partial = files.single().length()
+            assertTrue(
+                "buffered blocks reach the file without waiting for the end: $partial",
+                partial >= 44L + 2 * voicePcm.size && partial < 44L + 4 * voicePcm.size,
+            )
+
+            socket.endpointFinal = "hola"
+            input.end()
+            model.finish()
+            assertEquals(DictationResult("hola", isFinal = true, cumulative = true), stream.receive())
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
+            assertTrue("the temp WAV is deleted after finish", wavs(dir).isEmpty())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelStopsAtTheInjectedCapKeepingTheRecordingFinalized() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val cap = 3L * 16_000 * 2
+            val model = ParlaDictationModel(client, dir, maxBytes = cap)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+            socket.endpointFinal = "hasta el tope"
+
+            val chunk = speech(16_000)
+            val chunkPcm = pcm(chunk.size) { chunk[it] }
+            repeat(3) { index ->
+                input.append(DictationBuffer(chunk, format))
+                assertArrayEquals("chunk $index", chunkPcm, (socket.awaitMessage() as ByteString).toByteArray())
+            }
+            // Reaching the cap commits the tail and finalizes the WAV: no silent truncation.
+            assertEquals("""{"type":"endpoint"}""", socket.awaitMessage())
+            assertEquals(DictationResult("hasta el tope", isFinal = true, cumulative = true), stream.receive())
+            val file = wavs(dir).single()
+            assertEquals(44L + cap, file.length())
+            assertWav(file.readBytes(), chunkPcm + chunkPcm + chunkPcm)
+
+            // Audio past the cap reaches neither the socket nor the WAV.
+            input.append(DictationBuffer(chunk, format))
+            assertNull("no audio past the cap reaches the socket", socket.messages.poll(200, TimeUnit.MILLISECONDS))
+            assertEquals("the WAV stays at the cap", 44L + cap, file.length())
+
+            input.end()
+            model.finish()
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals("the confirmed final needs no upload", emptyList<String>(), router.apiPaths.toList())
+            assertTrue("the temp WAV is deleted after finish", wavs(dir).isEmpty())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelKeepsRecordingPastTwoMinutesAndUploadsItSegmented() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        val segmentBytes = listOf(800_000, 800_000, 800_000, 800_000, 800_000, 160_000)
+        repeat(segmentBytes.size) { router.enqueueJson("""{"text":"parte ${it + 1}"}""") }
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, dir, flushTimeout = 200.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val chunk = speech(16_000)
+            val chunkPcm = pcm(chunk.size) { chunk[it] }
+            // 130 s of speech: past the old 120 s cap, written in blocks and never held whole in RAM.
+            repeat(130) { input.append(DictationBuffer(chunk, format)) }
+            input.end()
+            model.finish()
+
+            val expected = (1..segmentBytes.size).joinToString(" ") { "parte $it" }
+            assertEquals(DictationResult(expected, isFinal = true, cumulative = true), stream.receive())
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals(List(segmentBytes.size) { "/api/stt" }, router.apiPaths.toList())
+            for ((index, size) in segmentBytes.withIndex()) {
+                val wav = wavFrom(router.server.takeRequestTo("/api/stt"))
+                assertEquals("segment $index", 44 + size, wav.size)
+                for (offset in 0 until size step chunkPcm.size) {
+                    assertArrayEquals(
+                        "segment $index sample block at $offset",
+                        chunkPcm,
+                        wav.copyOfRange(44 + offset, 44 + offset + chunkPcm.size),
+                    )
+                }
+            }
+            assertTrue("the temp WAV is deleted after finish", wavs(dir).isEmpty())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelRetriesAFailedSegmentOnce() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.enqueue(MockResponse().setResponseCode(500).setBody("{}"))
+        router.enqueueJson("""{"text":"uno"}""")
+        router.enqueueJson("""{"text":"dos"}""")
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 200.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val chunk = speech(16_000)
+            repeat(32) { input.append(DictationBuffer(chunk, format)) }
+            input.end()
+            model.finish()
+
+            assertEquals(DictationResult("uno dos", isFinal = true, cumulative = true), stream.receive())
+            assertTrue(stream.receiveCatching().isClosed)
+            assertEquals(listOf("/api/stt", "/api/stt", "/api/stt"), router.apiPaths.toList())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelKeepsTheStreamedTextWhenASegmentFailsAfterRetry() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.enqueueJson("""{"text":"uno"}""")
+        router.enqueue(MockResponse().setResponseCode(500).setBody("{}"))
+        router.enqueue(MockResponse().setResponseCode(500).setBody("{}"))
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 200.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+            ws.send("""{"type":"partial","text":"streamed","seq":1,"ms":10}""")
+            assertEquals(DictationResult("streamed", isFinal = false, cumulative = true), stream.receive())
+            val chunk = speech(16_000)
+            repeat(32) { input.append(DictationBuffer(chunk, format)) }
+            input.end()
+            model.finish()
+
+            // The first segment's words are dropped: a partial join would be inconsistent.
+            assertEquals(DictationResult("streamed", isFinal = true, cumulative = true), stream.receive())
+            val end = stream.receiveCatching()
+            assertTrue(end.isClosed)
+            assertNull(end.exceptionOrNull())
+            assertEquals(listOf("/api/stt", "/api/stt", "/api/stt"), router.apiPaths.toList())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelCancelDuringTheSegmentedFallbackUploadsNothingElse() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, dir, flushTimeout = 200.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val chunk = speech(16_000)
+            repeat(32) { input.append(DictationBuffer(chunk, format)) }
+            input.end()
+            val finishing = launch(Dispatchers.Default) { model.finish() }
+            router.server.takeRequestTo("/api/stt")
+            model.cancel()
+            finishing.join()
+
+            val end = stream.receiveCatching()
+            assertTrue(end.isClosed)
+            assertNull(end.exceptionOrNull())
+            assertEquals("no retry or next segment after cancel", listOf("/api/stt"), router.apiPaths.toList())
+            assertTrue("the temp WAV is deleted on cancel", wavs(dir).isEmpty())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelSweepsOrphanedRecordingsButKeepsLiveOnes() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val orphan = File(dir, "dictation-orphan.wav").apply { writeBytes(ByteArray(44)) }
+            val other = File(dir, "other.wav").apply { writeBytes(ByteArray(8)) }
+            val model = ParlaDictationModel(client, dir, flushTimeout = 200.milliseconds)
+            assertFalse("orphaned dictation WAVs are swept on creation", orphan.exists())
+            assertTrue("unrelated files stay", other.exists())
+
+            val input = DictationInput()
+            model.start(input, format)
+            input.append(DictationBuffer(speech(1_600), format))
+            val live = wavs(dir).single()
+            // A second model in the same cache dir must not sweep a live recording's WAV.
+            ParlaDictationModel(client, dir)
+            assertTrue("the live recording's WAV survives another model", live.exists())
+            model.cancel()
+            assertFalse("cancel deletes the live recording", live.exists())
+            assertTrue("unrelated files stay", other.exists())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelRegistersTheTempWavBeforeCreatingItSoASweepSkipsIt() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.enqueueJson("""{"text":"hola","engine":"whisper-server","ms":50,"durationS":0.1,"language":"es"}""")
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            var survived: Boolean? = null
+            val model = ParlaDictationModel(
+                client,
+                dir,
+                flushTimeout = 200.milliseconds,
+                openOutput = { target ->
+                    val stream = FileOutputStream(target)
+                    // A second model sweeps the same cache dir right as this file is being opened.
+                    ParlaDictationModel(client, dir)
+                    survived = target.exists()
+                    BufferedOutputStream(stream, 64 * 1024)
+                },
+            )
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.append(DictationBuffer(speech(1_600), format))
+            val live = wavs(dir).single()
+            assertEquals("a sweep during the open must keep the new recording", true, survived)
+            assertTrue("the live WAV survives the sweep", live.exists())
+            assertTrue(live.absolutePath in ParlaDictationModel.activeRecordingPaths())
+            input.end()
+            model.finish()
+
+            assertEquals(DictationResult("hola", isFinal = true, cumulative = true), stream.receive())
+            assertTrue("finish deletes the temp WAV", wavs(dir).isEmpty())
+            assertFalse(live.absolutePath in ParlaDictationModel.activeRecordingPaths())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelFailsCleanlyWhenTheCacheDirectoryIsUnusable() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.start()
+        try {
+            val notADirectory = temp.newFile("cache-file")
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, notADirectory, flushTimeout = 200.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.append(DictationBuffer(speech(1_600), format))
+            input.end()
+            model.finish()
+
+            val failure = stream.receiveCatching().exceptionOrNull()
+            assertTrue("a recording that can't be saved fails explicitly: $failure", failure is DictationError.CaptureFailed)
+            assertEquals("no upload without a recording", emptyList<String>(), router.apiPaths.toList())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelKeepsTheStreamedTextWhenTheRecordingCannotBeSaved() = runBlocking {
+        val socket = RecordingSocketListener()
+        val router = PartialServer(socket)
+        router.start()
+        try {
+            val notADirectory = temp.newFile("cache-file")
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, notADirectory, flushTimeout = 200.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            val ws = socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
+            assertEquals("""{"type":"start","language":"es"}""", socket.awaitMessage())
+            ws.send("""{"type":"partial","text":"hola","seq":1,"ms":10}""")
+            assertEquals(DictationResult("hola", isFinal = false, cumulative = true), stream.receive())
+            input.append(DictationBuffer(speech(1_600), format))
+            input.end()
+            model.finish()
+
+            assertEquals(DictationResult("hola", isFinal = true, cumulative = true), stream.receive())
+            val end = stream.receiveCatching()
+            assertTrue(end.isClosed)
+            assertNull(end.exceptionOrNull())
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    @Test
+    fun parlaModelHandlesADiskWriteFailureWithoutCrashing() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(
+                client,
+                dir,
+                flushTimeout = 200.milliseconds,
+                openOutput = { target ->
+                    object : FileOutputStream(target) {
+                        private var writes = 0
+                        override fun write(buffer: ByteArray) {
+                            // The header lands; the first PCM block hits a full disk.
+                            if (++writes > 1) throw IOException("No space left on device")
+                            super.write(buffer)
+                        }
+                    }
+                },
+            )
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.append(DictationBuffer(speech(1_600), format))
+            input.end()
+            model.finish()
+
+            val failure = stream.receiveCatching().exceptionOrNull()
+            assertTrue("a full disk fails explicitly: $failure", failure is DictationError.CaptureFailed)
+            assertEquals(emptyList<String>(), router.apiPaths.toList())
+            assertTrue("the failed recording is deleted", dir.listFiles().orEmpty().isEmpty())
         } finally {
             router.server.close()
         }
@@ -783,7 +1501,7 @@ class ParlaDictationTests {
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto")
-            val model = ParlaDictationModel(client)
+            val model = ParlaDictationModel(client, cacheDir())
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600), format))
@@ -793,6 +1511,31 @@ class ParlaDictationTests {
         } finally {
             router.server.close()
         }
+    }
+
+    private fun cacheDir(): File = temp.newFolder()
+
+    private fun wavs(dir: File): List<File> =
+        dir.listFiles().orEmpty().filter { it.isFile && it.name.startsWith("dictation-") && it.name.endsWith(".wav") }
+
+    private fun wavFrom(request: RecordedRequest): ByteArray {
+        val body = gunzip(request.body.readByteArray())
+        val riff = body.toString(Charsets.ISO_8859_1).indexOf("RIFF")
+        assertTrue("the upload carries a WAV", riff >= 0)
+        val pcmBytes = ByteBuffer.wrap(body).order(ByteOrder.LITTLE_ENDIAN).getInt(riff + 40)
+        return body.copyOfRange(riff, riff + 44 + pcmBytes)
+    }
+
+    private fun assertWav(wav: ByteArray, expectedPcm: ByteArray) {
+        assertEquals(44 + expectedPcm.size, wav.size)
+        assertEquals("RIFF", String(wav, 0, 4, Charsets.US_ASCII))
+        assertEquals("WAVE", String(wav, 8, 4, Charsets.US_ASCII))
+        assertEquals("data", String(wav, 36, 4, Charsets.US_ASCII))
+        val header = ByteBuffer.wrap(wav).order(ByteOrder.LITTLE_ENDIAN)
+        assertEquals(36 + expectedPcm.size, header.getInt(4))
+        assertEquals(16_000, header.getInt(24))
+        assertEquals(expectedPcm.size, header.getInt(40))
+        assertArrayEquals(expectedPcm, wav.copyOfRange(44, wav.size))
     }
 
     private fun drain(socket: RecordingSocketListener): List<String> {
@@ -855,12 +1598,30 @@ class ParlaDictationTests {
         val messages = LinkedBlockingQueue<Any>()
         val closed = CountDownLatch(1)
 
+        /** When set, an `endpoint` from the client is answered with a final frame carrying this text. */
+        @Volatile
+        var endpointFinal: String? = null
+
+        /** Extra responses to an `endpoint` frame, run before [endpointFinal]. */
+        @Volatile
+        var onEndpoint: ((WebSocket) -> Unit)? = null
+
+        private val nextFinalSeq = AtomicInteger(1000)
+
         override fun onOpen(webSocket: WebSocket, response: Response) {
             opened.add(webSocket)
         }
 
         override fun onMessage(webSocket: WebSocket, text: String) {
             messages.add(text)
+            if (text == """{"type":"endpoint"}""") {
+                onEndpoint?.invoke(webSocket)
+                endpointFinal?.let { sendFinal(webSocket, it) }
+            }
+        }
+
+        fun sendFinal(webSocket: WebSocket, text: String, seq: Int = nextFinalSeq.getAndIncrement()) {
+            webSocket.send("""{"type":"final","text":${JsonPrimitive(text)},"seq":$seq,"ms":5}""")
         }
 
         override fun onMessage(webSocket: WebSocket, bytes: ByteString) {
