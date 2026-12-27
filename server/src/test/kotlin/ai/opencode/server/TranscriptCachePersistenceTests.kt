@@ -3,7 +3,10 @@ package ai.opencode.server
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.model.OpenCodeCompaction
 import ai.opencode.server.model.OpenCodeImageAttachment
+import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeToolBounds
+import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -155,6 +158,146 @@ class TranscriptCachePersistenceTests {
         val decoded = decoder.decodeFromString(CachedTranscriptSnapshots.serializer(), data.decodeToString())
 
         assertTrue(decoded.entries.isEmpty())
+    }
+
+    @Test
+    fun transcriptPersistenceCutsARealisticWindowAtTheBudgetAndKeepsTheRestExact() {
+        val serverID = "server"
+        val image = OpenCodeImageAttachment(
+            id = "img_small",
+            data = ByteArray(4_096) { (it % 251).toByte() },
+            name = "shot.png",
+            mime = "image/png",
+            byteCount = 4_096,
+            pixelWidth = 64,
+            pixelHeight = 64,
+        )
+        val markdown = markdownText(2_000)
+        val toolOutput = toolOutputText()
+        val hugeMarkdown = markdownText(250_000)
+        val base = Instant.parse("2026-12-20T00:00:00Z")
+
+        // Index 0 is the oldest and deliberately oversized; upsertEntries orders newest first, so
+        // the oversized entry is last in the list encodedForPersistence walks.
+        val updates = (0 until CachedTranscriptSnapshots.MAXIMUM_ENTRIES).map { index ->
+            val huge = index == 0
+            realisticTranscriptEntry(
+                index = index,
+                updatedAt = base.plusSeconds(index * 86_400L),
+                markdown = if (huge) hugeMarkdown else markdown,
+                toolOutput = toolOutput,
+                image = image,
+            )
+        }
+        val snapshot = CachedTranscriptSnapshots().upsertEntries(serverID, updates)
+        assertEquals(CachedTranscriptSnapshots.MAXIMUM_ENTRIES, snapshot.entries.size)
+        assertTrue(snapshot.entries.all { it.items.size == 30 })
+        assertEquals(updates.last().sessionID, snapshot.entries.first().sessionID)
+        assertEquals(updates.first().sessionID, snapshot.entries.last().sessionID)
+
+        val expected = retainedWithinBudget(snapshot)
+        assertEquals(CachedTranscriptSnapshots.MAXIMUM_ENTRIES - 1, expected.size)
+        assertTrue("the budget must cut the oversized oldest entry", expected.size < snapshot.entries.size)
+        assertEquals(updates.last().sessionID, expected.first().sessionID)
+        assertTrue(expected.none { it.sessionID == updates.first().sessionID })
+
+        val data = requireNotNull(snapshot.encodedForPersistence())
+        assertTrue("encoded ${data.size} bytes exceeds MAXIMUM_BYTES", data.size <= CachedTranscriptSnapshots.MAXIMUM_BYTES)
+        val decoded = CachedTranscriptSnapshots.persistenceJson.decodeFromString(
+            CachedTranscriptSnapshots.serializer(),
+            data.decodeToString(),
+        )
+        assertEquals(expected, decoded.entries)
+        assertEquals(snapshot.entries.take(expected.size), decoded.entries)
+        assertEquals(data.decodeToString(), CachedTranscriptSnapshots.persistenceJson.encodeToString(decoded))
+        val keptTool = decoded.entries.first().items.filterIsInstance<OpenCodeTranscriptItem.Tool>().first()
+        assertEquals(toolOutput, keptTool.call.output.single())
+    }
+
+    private fun toolOutputText(fill: Int = OpenCodeToolBounds.TEXT_LIMIT - 64): String = buildString {
+        var line = 0
+        while (length < fill) {
+            append("line ${line++}: the check reported a mismatch in the rendered transcript row.\n")
+        }
+    }.take(fill)
+
+    private fun markdownText(target: Int): String = buildString {
+        append("# Result summary\n\n")
+        var section = 0
+        while (length < target) {
+            append("## Section ${section++}\n\n")
+            append("- The transcript row keeps its **Markdown** and list structure.\n")
+            append("- Values stay exact through the JSON cache.\n\n")
+            append("```kotlin\nval step = $section\n```\n\n")
+        }
+    }.take(target)
+
+    private fun realisticTranscriptEntry(
+        index: Int,
+        updatedAt: Instant,
+        markdown: String,
+        toolOutput: String,
+        image: OpenCodeImageAttachment,
+    ): CachedTranscriptSnapshots.Entry {
+        val items = mutableListOf<OpenCodeTranscriptItem>()
+        for (turn in 0 until 10) {
+            val messageID = "msg_${index}_$turn"
+            val at = updatedAt.minusSeconds((10 - turn) * 60L)
+            items += OpenCodeTranscriptItem.UserText(
+                id = "${messageID}_user",
+                text = "Prompt $turn for session $index: summarize the failing check and the next step.",
+                createdAt = at,
+            )
+            items += OpenCodeTranscriptItem.AssistantMarkdown(
+                id = "${messageID}_assistant",
+                text = markdown,
+                messageID = messageID,
+                createdAt = at.plusSeconds(5),
+            )
+            items += OpenCodeTranscriptItem.Tool(
+                id = "${messageID}_tool",
+                call = OpenCodeToolCall(
+                    callID = "call_${index}_$turn",
+                    messageID = messageID,
+                    name = "shell",
+                    status = OpenCodeToolCall.Status.Completed,
+                    input = OpenCodeJSONValue.Object(mapOf("command" to OpenCodeJSONValue.Str("bun run check"))),
+                    output = listOf(toolOutput),
+                    metadata = mapOf("exit" to OpenCodeJSONValue.Number(0.0)),
+                    images = if (turn == 0) listOf(image) else null,
+                    startedAt = at.plusSeconds(6),
+                    completedAt = at.plusSeconds(9),
+                ),
+                createdAt = at.plusSeconds(10),
+            )
+        }
+        return CachedTranscriptSnapshots.Entry(
+            serverID = "server",
+            sessionID = "ses_$index",
+            updatedAt = updatedAt,
+            items = items,
+        )
+    }
+
+    /** The prefix `encodedForPersistence` retains: entries whose joined bytes stay within the cap. */
+    private fun retainedWithinBudget(snapshot: CachedTranscriptSnapshots): List<CachedTranscriptSnapshots.Entry> {
+        val empty = CachedTranscriptSnapshots.persistenceJson.encodeToString(
+            CachedTranscriptSnapshots.serializer(),
+            CachedTranscriptSnapshots(entries = emptyList()),
+        ).toByteArray()
+        var bytes = empty.size.toLong()
+        val retained = mutableListOf<CachedTranscriptSnapshots.Entry>()
+        for (entry in snapshot.entries.take(CachedTranscriptSnapshots.MAXIMUM_ENTRIES)) {
+            val separator = if (retained.isEmpty()) 0L else 1L
+            val encoded = CachedTranscriptSnapshots.persistenceJson.encodeToString(
+                CachedTranscriptSnapshots.Entry.serializer(),
+                entry,
+            ).toByteArray().size.toLong()
+            if (bytes + separator + encoded > CachedTranscriptSnapshots.MAXIMUM_BYTES) break
+            retained += entry
+            bytes += separator + encoded
+        }
+        return retained
     }
 
     private fun prefetchSnapshot(text: String) = CachedTranscriptSnapshots(
