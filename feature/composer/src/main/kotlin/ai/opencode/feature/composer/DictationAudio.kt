@@ -909,7 +909,7 @@ object LiveCapture {
         audioManager.registerAudioRecordingCallback(recordings, main)
 
         val running = Running(
-            record = record,
+            record = AudioRecordCapture(record),
             onStop = {
                 DictationRecordingService.stop(appContext)
                 audio.recordingStopped(recording)
@@ -935,8 +935,8 @@ object LiveCapture {
     }
 
     /** The recorder, its read loop and observers, stopped once. */
-    class Running(
-        private val record: AudioRecord,
+    internal class Running(
+        private val record: CaptureRecorder,
         private val onStop: () -> Unit,
         private val removeObservers: () -> Unit,
     ) {
@@ -958,6 +958,7 @@ object LiveCapture {
                     input = input,
                     isStopped = { synchronized(lock) { stopped } },
                     read = { buffer -> record.read(buffer, 0, buffer.size, AudioRecord.READ_BLOCKING) },
+                    drain = { buffer -> record.read(buffer, 0, buffer.size, AudioRecord.READ_NON_BLOCKING) },
                     onDead = onDead,
                     onFailed = onFailed,
                 )
@@ -967,20 +968,48 @@ object LiveCapture {
             }
         }
 
+        /**
+         * Stops the mic once. Returns only after the reader finished its in-flight
+         * read and drained the audio already captured into [DictationInput], so a
+         * caller that ends the input right after never races a late append.
+         */
         fun stop() {
-            synchronized(lock) {
+            val reader = synchronized(lock) {
                 if (stopped) return
                 stopped = true
+                thread
             }
             removeObservers()
-            runCatching { record.stop() }
-            thread?.join(500)
+            // Stopping the recorder before the reader drains would throw away
+            // frames it already captured; let it finish first.
+            reader?.join(500)
+            if (reader?.isAlive == true) {
+                // Still stuck in a read (no audio arrived): stopping unblocks it.
+                runCatching { record.stop() }
+                reader.join(100)
+            }
             record.release()
             DictationAudioSession.isRecording = false
             onStop()
             DictationLevels.set(0f)
         }
     }
+}
+
+/** The recorder calls the read loop uses, standing in for [AudioRecord] in tests. */
+internal interface CaptureRecorder {
+    fun read(buffer: ShortArray, offsetInSamples: Int, sizeInSamples: Int, readMode: Int): Int
+    fun stop()
+    fun release()
+}
+
+private class AudioRecordCapture(private val record: AudioRecord) : CaptureRecorder {
+    override fun read(buffer: ShortArray, offsetInSamples: Int, sizeInSamples: Int, readMode: Int): Int =
+        record.read(buffer, offsetInSamples, sizeInSamples, readMode)
+
+    override fun stop() = record.stop()
+
+    override fun release() = record.release()
 }
 
 private fun recorderError(error: Exception): DictationError =
@@ -1012,34 +1041,50 @@ internal fun startAudioRecorder(
     }
 }
 
-/** Reads [input] until the capture stops or the recorder fails, reporting why the loop ended. */
+/**
+ * Reads [input] until the capture stops or the recorder fails, reporting why
+ * the loop ended. After a stop, [drain] reads whatever the recorder already
+ * captured (its internal buffer and a short clip's partial block) until it
+ * comes back empty, errors included: the recording is over either way.
+ */
 internal fun readCaptureLoop(
     frames: Int,
     format: DictationAudioFormat,
     input: DictationInput,
     isStopped: () -> Boolean,
     read: (ShortArray) -> Int,
+    drain: (ShortArray) -> Int,
     onDead: () -> Unit,
     onFailed: () -> Unit,
 ) {
     val buffer = ShortArray(frames * format.channelCount)
     var firstAudio = true
+    fun deliver(count: Int) {
+        val samples = buffer.copyOf(count)
+        DictationLevels.update(samples)
+        input.append(DictationBuffer(samples, format))
+        if (firstAudio) {
+            firstAudio = false
+            DictationLatency.mark("first_audio")
+        }
+    }
     while (!isStopped()) {
         val read = read(buffer)
         if (read > 0) {
-            val samples = buffer.copyOf(read)
-            DictationLevels.update(samples)
-            input.append(DictationBuffer(samples, format))
-            if (firstAudio) {
-                firstAudio = false
-                DictationLatency.mark("first_audio")
-            }
+            deliver(read)
         } else if (read == AudioRecord.ERROR_DEAD_OBJECT) {
             if (!isStopped()) onDead()
             break
         } else if (read < 0) {
             if (!isStopped()) onFailed()
             break
+        }
+    }
+    if (isStopped()) {
+        while (true) {
+            val read = drain(buffer)
+            if (read <= 0) break
+            deliver(read)
         }
     }
 }
