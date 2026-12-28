@@ -130,6 +130,7 @@ class AgentImageCache(
          * scaled up. Main thread.
          */
         fun fullResolutionPreview(previews: AgentImagePreviews, key: AgentImageKey): Bitmap? {
+            if (previews.maxPixelSize < AgentImagePreviews.MAX_PIXEL_SIZE) return null
             val image = previews.image(key) ?: return null
             val size = previews.entry(key).size ?: return null
             val width = kotlin.math.round(size.width).toInt()

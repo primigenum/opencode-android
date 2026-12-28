@@ -1,5 +1,6 @@
 package ai.opencode.feature.media
 
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.model.AgentFileReference
 import android.graphics.Bitmap
@@ -32,6 +33,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -77,7 +79,7 @@ internal object AgentImageFixtures {
         }
     }
 
-    val decoder: AgentImageDecoder = { bitmap(it) }
+    val decoder: AgentImageDecoder = { data, _ -> bitmap(data) }
 }
 
 /** Lets the previews' tasks run until [condition] holds (iOS `settle`). */
@@ -323,10 +325,12 @@ internal fun TestScope.makePreviews(
     sleep: AgentImageSleep = {},
     prober: AgentImageProber? = null,
     dispatcher: CoroutineDispatcher = StandardTestDispatcher(testScheduler),
+    maxPixelSize: Int = AgentImagePreviews.MAX_PIXEL_SIZE,
+    decoder: AgentImageDecoder = AgentImageFixtures.decoder,
 ): AgentImagePreviews = if (prober != null) {
-    AgentImagePreviews(sizes = sizes, loader = loader.load, decoder = AgentImageFixtures.decoder, sleep = sleep, prober = prober, pathUpdates = { emptyFlow() }, dispatcher = dispatcher)
+    AgentImagePreviews(sizes = sizes, loader = loader.load, maxPixelSize = maxPixelSize, decoder = decoder, sleep = sleep, prober = prober, pathUpdates = { emptyFlow() }, dispatcher = dispatcher)
 } else {
-    AgentImagePreviews(sizes = sizes, loader = loader.load, decoder = AgentImageFixtures.decoder, sleep = sleep, pathUpdates = { emptyFlow() }, dispatcher = dispatcher)
+    AgentImagePreviews(sizes = sizes, loader = loader.load, maxPixelSize = maxPixelSize, decoder = decoder, sleep = sleep, pathUpdates = { emptyFlow() }, dispatcher = dispatcher)
 }
 
 /**
@@ -364,9 +368,13 @@ class AgentImagePreviewReadTests {
         }
     }
 
-    private fun TestScope.harness(sleep: AgentImageSleep = {}): Harness {
+    private fun TestScope.harness(
+        sleep: AgentImageSleep = {},
+        maxPixelSize: Int = AgentImagePreviews.MAX_PIXEL_SIZE,
+        decoder: AgentImageDecoder = AgentImageFixtures.decoder,
+    ): Harness {
         val loader = ManualImageLoader()
-        return Harness(loader, makePreviews(loader, sleep = sleep))
+        return Harness(loader, makePreviews(loader, sleep = sleep, maxPixelSize = maxPixelSize, decoder = decoder))
     }
 
     private fun file(data: ByteArray, tag: String? = null) = AgentImageResponse.File(data, AgentImageValidators(entityTag = tag))
@@ -491,6 +499,137 @@ class AgentImagePreviewReadTests {
             settle()
             previews.trimMemory()
             assertNull("off screen, only the cache kept it", previews.image(key))
+            previews.close()
+        }
+    }
+
+    @Test
+    fun gridThumbnailsDecodeAt512WhilePreviewsAndTheViewerKeep2048() = runTest {
+        val decodedCaps = ArrayList<Int>()
+        val loader = ManualImageLoader()
+        fun previews(maxPixelSize: Int) = AgentImagePreviews(
+            sizes = AgentImageSizeCache.inMemory,
+            loader = loader.load,
+            maxPixelSize = maxPixelSize,
+            decoder = { data, cap ->
+                decodedCaps += cap
+                AgentImageFixtures.bitmap(data)
+            },
+            sleep = {},
+            pathUpdates = { emptyFlow() },
+            dispatcher = StandardTestDispatcher(testScheduler),
+        )
+        val thumbnails = previews(AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE)
+        val full = previews(AgentImagePreviews.MAX_PIXEL_SIZE)
+        val tile = AgentImageSighting(AgentImageKey("s", "/game/tile.png"), "session-media")
+        thumbnails.show(tile, request("tile.png"))
+        settle { loader.waiting.any { it.request.request.url.encodedPath.endsWith("tile.png") } }
+        loader.take("tile.png")!!.resume(file(AgentImageFixtures.red))
+        settle { thumbnails.entry(tile.key).phase == AgentImagePreviews.Phase.Loaded }
+        val preview = AgentImageSighting(AgentImageKey("s", "/game/full.png"), "reply-1")
+        full.show(preview, request("full.png"))
+        settle { loader.waiting.any { it.request.request.url.encodedPath.endsWith("full.png") } }
+        loader.take("full.png")!!.resume(file(AgentImageFixtures.blue))
+        settle { full.entry(preview.key).phase == AgentImagePreviews.Phase.Loaded }
+        assertEquals("grid tiles ask 512 and previews/viewer ask 2048", listOf(512, 2048), decodedCaps)
+        assertEquals(512, dependency(AgentImageThumbnails).maxPixelSize)
+        assertEquals(2048, dependency(AgentImagePreviews).maxPixelSize)
+        thumbnails.close()
+        full.close()
+    }
+
+    @Test
+    fun seventyFiveGridThumbnailsFitTheCacheBudgetAndOnlyVisibleOnesStayPinned() = runTest {
+        val perThumbnail = AgentImagePreviews.bitmapBytes(AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE)
+        assertEquals("a square 512 px ARGB_8888 bitmap takes 1 MiB", 1_048_576L, perThumbnail)
+        assertTrue(
+            "75 worst-case thumbnails fit the 96 MiB thumbnail cache",
+            perThumbnail * 75 <= AgentImagePreviews.CACHE_BYTES.toLong(),
+        )
+        with(harness(maxPixelSize = AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE)) {
+            val onScreen = sighting("on-screen.png", "session-media")
+            val offScreen = sighting("off-screen.png", "session-media")
+            show("on-screen.png", "session-media")
+            answer("on-screen.png", file(AgentImageFixtures.red))
+            previews.prefetch(offScreen, request("off-screen.png"))
+            settle { loader.count == 2 }
+            loader.take("off-screen.png")!!.resume(file(AgentImageFixtures.blue))
+            settle { previews.entry(offScreen.key).phase == AgentImagePreviews.Phase.Loaded }
+            previews.trimMemory()
+            assertTrue("only the visible tile stays pinned", previews.image(onScreen.key) === red)
+            assertNull("an offscreen prefetched thumbnail isn't pinned", previews.image(offScreen.key))
+            previews.close()
+        }
+    }
+
+    @Test
+    fun aThumbnailNeverSatisfiesFullResolutionPreview() = runTest {
+        val thumbnailBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
+        val fullBitmap = Bitmap.createBitmap(1024, 1024, Bitmap.Config.ARGB_8888)
+        val thumbnailLoader = ManualImageLoader()
+        val thumbnails = AgentImagePreviews(
+            sizes = AgentImageSizeCache.inMemory,
+            loader = thumbnailLoader.load,
+            maxPixelSize = AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE,
+            decoder = { _, _ -> thumbnailBitmap },
+            sleep = {},
+            pathUpdates = { emptyFlow() },
+            dispatcher = StandardTestDispatcher(testScheduler),
+        )
+        val big = AgentImageSighting(AgentImageKey("s", "/game/big.png"), "session-media")
+        thumbnails.show(big, request("big.png"))
+        settle { thumbnailLoader.waiting.any { it.request.request.url.encodedPath.endsWith("big.png") } }
+        thumbnailLoader.take("big.png")!!.resume(file(AgentImageFixtures.png(1024, 1024)))
+        settle { thumbnails.entry(big.key).phase == AgentImagePreviews.Phase.Loaded }
+        assertSame(thumbnailBitmap, thumbnails.image(big.key))
+        assertNull("a 512 px thumbnail never qualifies", AgentImageCache.fullResolutionPreview(thumbnails, big.key))
+
+        val mainLoader = ManualImageLoader()
+        val full = AgentImagePreviews(
+            sizes = AgentImageSizeCache.inMemory,
+            loader = mainLoader.load,
+            maxPixelSize = AgentImagePreviews.MAX_PIXEL_SIZE,
+            decoder = { _, _ -> fullBitmap },
+            sleep = {},
+            pathUpdates = { emptyFlow() },
+            dispatcher = StandardTestDispatcher(testScheduler),
+        )
+        assertNull("only that thumbnail is resident", AgentImageCache.fullResolutionPreview(full, big.key))
+        full.show(AgentImageSighting(big.key, "reply-1"), request("big.png"))
+        settle { mainLoader.waiting.any { it.request.request.url.encodedPath.endsWith("big.png") } }
+        mainLoader.take("big.png")!!.resume(file(AgentImageFixtures.png(1024, 1024)))
+        settle { full.entry(big.key).phase == AgentImagePreviews.Phase.Loaded }
+        assertSame(fullBitmap, AgentImageCache.fullResolutionPreview(full, big.key))
+
+        // Even a tiny original whose thumbnail kept all its pixels isn't the viewer's full-resolution preview.
+        val tiny = AgentImageSighting(AgentImageKey("s", "/game/tiny.png"), "session-media")
+        thumbnails.show(tiny, request("tiny.png"))
+        settle { thumbnailLoader.waiting.any { it.request.request.url.encodedPath.endsWith("tiny.png") } }
+        thumbnailLoader.take("tiny.png")!!.resume(file(AgentImageFixtures.png(300, 300)))
+        settle { thumbnails.entry(tiny.key).phase == AgentImagePreviews.Phase.Loaded }
+        assertNull("a thumbnail cache never passes for full-resolution", AgentImageCache.fullResolutionPreview(thumbnails, tiny.key))
+        thumbnails.close()
+        full.close()
+    }
+
+    @Test
+    fun aVisibleTileKeepsItsThumbnailThroughTrimMemoryAndReleasesAfterTheDelay() = runTest {
+        val gate = Gate()
+        with(harness(sleep = { gate.wait() }, maxPixelSize = AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE)) {
+            val tile = sighting("thumb.png", "session-media")
+            show("thumb.png", "session-media")
+            answer("thumb.png", file(AgentImageFixtures.red))
+            previews.trimMemory()
+            assertTrue("a composed tile keeps its bitmap on trim", previews.image(tile.key) === red)
+            previews.trimMemory()
+            assertNotNull("repeated trims leave it pinned while composed", previews.image(tile.key))
+            previews.hide(tile)
+            previews.trimMemory()
+            assertTrue("still held during the release delay", previews.image(tile.key) === red)
+            gate.open()
+            settle()
+            previews.trimMemory()
+            assertNull("released after the delay", previews.image(tile.key))
             previews.close()
         }
     }

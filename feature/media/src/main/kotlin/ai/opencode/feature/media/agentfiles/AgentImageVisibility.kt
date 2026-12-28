@@ -328,10 +328,13 @@ fun AgentImageMarker(
     request: AgentImageRequest,
     modifier: Modifier = Modifier,
     onVisibilityChange: ((Boolean) -> Unit)? = null,
+    previews: AgentImagePreviews? = null,
 ) {
     val viewport = LocalAgentImageViewport.current
     val row = LocalAgentImageRow.current
-    val marker = remember { AgentImageMarkerView(dependency(AgentImagePreviews), dependency(AgentImageVisibility)) }
+    val marker = remember(previews) {
+        AgentImageMarkerView(previews ?: dependency(AgentImagePreviews), dependency(AgentImageVisibility))
+    }
     DisposableEffect(marker) {
         marker.attach()
         onDispose { marker.dismantle() }

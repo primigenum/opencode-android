@@ -10,6 +10,7 @@ import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.CancelID
 import ai.opencode.feature.session.SessionFeature.State.EarlierHistory
+import ai.opencode.feature.session.SessionFeature.State.SessionMediaLiveRefresh
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
@@ -82,6 +83,8 @@ internal fun SessionFeature.reduceHistory(
     Action.SessionMediaLoadEarlierTapped -> sessionMediaLoadEarlier(state)
 
     Action.SessionMediaLoadMoreTapped -> sessionMediaLoadMore(state)
+
+    is Action.SessionMediaLiveRefreshDue -> sessionMediaLiveRefreshDue(state, action.generation)
 
     is Action.SessionMediaWindowResponse -> sessionMediaWindowResponse(state, action)
 
@@ -171,7 +174,11 @@ private fun SessionFeature.scanningSessionMedia(
     val windows = state.sessionMediaWindows.value
     val root = session.toMediaSource()
     return Reduced(
-        state.copy(sessionMediaWindowGeneration = generation, sessionMediaWindowLoading = true),
+        state.copy(
+            sessionMediaWindowGeneration = generation,
+            sessionMediaWindowLoading = true,
+            sessionMediaLiveRefresh = SessionMediaLiveRefresh(generation = state.sessionMediaLiveRefresh.generation + 1),
+        ),
         Effect.run<Action> { send ->
             val history = SessionMediaHistory(historyPage, descendants)
             var scan = history.refresh(server, root, windows, now)
@@ -192,6 +199,7 @@ private fun SessionFeature.sessionMediaLoadMore(state: SessionFeature.State): Re
         return Reduced(state)
     }
     val generation = state.sessionMediaWindowGeneration + 1
+    val live = state.sessionMediaLiveRefresh
     val server = state.server
     val historyPage = openCodeClient.historyPage
     val descendants = openCodeClient.sessionDescendants
@@ -199,7 +207,18 @@ private fun SessionFeature.sessionMediaLoadMore(state: SessionFeature.State): Re
     val root = session.toMediaSource()
     val now = date.now()
     return Reduced(
-        state.copy(sessionMediaWindowGeneration = generation, sessionMediaWindowLoading = true),
+        state.copy(
+            sessionMediaWindowGeneration = generation,
+            sessionMediaWindowLoading = true,
+            // Widening cancels a live pass in flight or a debounce still sleeping; if one was
+            // scheduled, running or pending, one live pass follows this response so the new head
+            // is not missed.
+            sessionMediaLiveRefresh = SessionMediaLiveRefresh(
+                generation = live.generation + 1,
+                isPending = live.isScheduled || live.isInFlight || live.isPending,
+                forceRootHead = live.forceRootHead,
+            ),
+        ),
         Effect.run<Action> { send ->
             val history = SessionMediaHistory(historyPage, descendants)
             var scan = history.loadMore(server, root, windows, shown = window.items, now = now, family = window.family)
@@ -214,6 +233,120 @@ private fun SessionFeature.sessionMediaLoadMore(state: SessionFeature.State): Re
     )
 }
 
+/**
+ * Whether [this] is a root change that can add media while the Media page is open.
+ */
+internal val RefreshReason.triggersSessionMediaLive: Boolean
+    get() = this is RefreshReason.Settlement || this == RefreshReason.Invalidation || this == RefreshReason.RunState
+
+/**
+ * Asks the open Media window for a live pass. Only with the page open and a window to keep;
+ * while another scan runs the events collapse into a single pending pass, otherwise a short
+ * trailing debounce reschedules until the burst quiets.
+ */
+internal fun SessionFeature.requestSessionMediaLiveRefresh(
+    state: SessionFeature.State,
+    forceRootHead: Boolean,
+): Reduced<SessionFeature.State, Action> {
+    if (state.session == null || state.sessionMediaFilter == null || state.sessionMediaWindow == null) {
+        return Reduced(state)
+    }
+    val live = state.sessionMediaLiveRefresh
+    val force = live.forceRootHead || forceRootHead
+    if (state.sessionMediaWindowLoading || live.isInFlight) {
+        // One pending pass covers every event that lands while the scan runs.
+        return Reduced(state.copy(sessionMediaLiveRefresh = live.copy(isPending = true, forceRootHead = force)))
+    }
+    return scheduleSessionMediaLive(state, live.generation, forceRootHead = force)
+}
+
+private fun SessionFeature.scheduleSessionMediaLive(
+    state: SessionFeature.State,
+    generation: Int,
+    forceRootHead: Boolean,
+): Reduced<SessionFeature.State, Action> {
+    val next = generation + 1
+    val clock = clock
+    return Reduced(
+        state.copy(
+            sessionMediaLiveRefresh = SessionMediaLiveRefresh(
+                generation = next,
+                isScheduled = true,
+                forceRootHead = forceRootHead,
+            ),
+        ),
+        Effect.run<Action> { send ->
+            clock.sleep(SessionFeature.sessionMediaLiveRefreshDelay)
+            send(Action.SessionMediaLiveRefreshDue(next))
+        }.cancellable(CancelID.SessionMediaScan, cancelInFlight = true),
+    )
+}
+
+private fun SessionFeature.sessionMediaLiveRefreshDue(
+    state: SessionFeature.State,
+    generation: Int,
+): Reduced<SessionFeature.State, Action> {
+    val live = state.sessionMediaLiveRefresh
+    if (!live.isScheduled || live.generation != generation) return Reduced(state)
+    val session = state.session
+    val window = state.sessionMediaWindow
+    if (session == null || state.sessionMediaFilter == null || window == null) {
+        return Reduced(state.copy(sessionMediaLiveRefresh = SessionMediaLiveRefresh(generation = live.generation + 1)))
+    }
+    if (state.sessionMediaWindowLoading || live.isInFlight) {
+        return Reduced(state.copy(sessionMediaLiveRefresh = live.copy(isScheduled = false, isPending = true)))
+    }
+    val windowGeneration = state.sessionMediaWindowGeneration + 1
+    val server = state.server
+    val historyPage = openCodeClient.historyPage
+    val descendants = openCodeClient.sessionDescendants
+    val windows = state.sessionMediaWindows.value
+    val root = session.toMediaSource()
+    val now = date.now()
+    val forceRootHead = live.forceRootHead
+    val shown = window.items
+    return Reduced(
+        state.copy(
+            sessionMediaWindowGeneration = windowGeneration,
+            sessionMediaLiveRefresh = SessionMediaLiveRefresh(generation = live.generation, isInFlight = true),
+        ),
+        Effect.run<Action> { send ->
+            val history = SessionMediaHistory(historyPage, descendants)
+            val scan = try {
+                history.refreshLive(
+                    server = server,
+                    root = root,
+                    windows = windows,
+                    shown = shown,
+                    now = now,
+                    family = null,
+                    forceRootHead = forceRootHead,
+                )
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (_: Throwable) {
+                window.copy(items = shown, failed = true, canLoadMore = false)
+            }
+            if (!currentCoroutineContext().isActive) return@run
+            send(Action.SessionMediaWindowResponse(session.id, windowGeneration, scan, hadPrevious = true, live = true))
+        }.cancellable(CancelID.SessionMediaScan, cancelInFlight = true),
+    )
+}
+
+private fun SessionFeature.persistSessionMediaSnapshots(
+    state: SessionFeature.State,
+    action: Action.SessionMediaWindowResponse,
+    scan: SessionMediaScan,
+) {
+    val now = date.now().toEpochMilli()
+    val sources = scan.snapshots.ifEmpty { mapOf(action.sessionID to scan.snapshot) }
+    val keyed = LinkedHashMap<String, SessionMediaSnapshot>()
+    for ((sessionID, snapshot) in sources) {
+        keyed[sessionMediaWindowKey(state.server.persistenceID, sessionID)] = snapshot
+    }
+    state.sessionMediaWindows.update { it.storing(keyed, now) }
+}
+
 private fun SessionFeature.sessionMediaWindowResponse(
     state: SessionFeature.State,
     action: Action.SessionMediaWindowResponse,
@@ -223,18 +356,42 @@ private fun SessionFeature.sessionMediaWindowResponse(
         return Reduced(state)
     }
     val scan = action.scan
+    val live = state.sessionMediaLiveRefresh
+    if (action.live) {
+        // A failed live pass changes nothing: the shown window and its snapshots stay intact and
+        // no loading state was ever set for it.
+        val next = if (scan.failed) {
+            state
+        } else {
+            persistSessionMediaSnapshots(state, action, scan)
+            state.copy(sessionMediaWindow = scan)
+        }
+        return finishSessionMediaWindow(next, live)
+    }
     // A failed scan over an older window keeps its items but moves its anchor: saving it would
     // hide media until the anchor ages out.
     if (!scan.failed || !action.hadPrevious) {
-        val now = date.now().toEpochMilli()
-        val sources = scan.snapshots.ifEmpty { mapOf(action.sessionID to scan.snapshot) }
-        val keyed = LinkedHashMap<String, SessionMediaSnapshot>()
-        for ((sessionID, snapshot) in sources) {
-            keyed[sessionMediaWindowKey(state.server.persistenceID, sessionID)] = snapshot
-        }
-        state.sessionMediaWindows.update { it.storing(keyed, now) }
+        persistSessionMediaSnapshots(state, action, scan)
     }
-    return Reduced(state.copy(sessionMediaWindow = scan, sessionMediaWindowLoading = false))
+    return finishSessionMediaWindow(
+        state.copy(sessionMediaWindow = scan, sessionMediaWindowLoading = false),
+        live,
+    )
+}
+
+/** Clears the live pass after a window scan and resumes one pending pass if events arrived. */
+private fun SessionFeature.finishSessionMediaWindow(
+    state: SessionFeature.State,
+    live: SessionMediaLiveRefresh,
+): Reduced<SessionFeature.State, Action> {
+    if (live.isPending) {
+        return scheduleSessionMediaLive(state, live.generation, forceRootHead = live.forceRootHead)
+    }
+    return Reduced(
+        state.copy(
+            sessionMediaLiveRefresh = SessionMediaLiveRefresh(generation = live.generation + 1),
+        ),
+    )
 }
 
 private fun earlierPhase(state: SessionFeature.State): String = when (state.earlierHistory) {

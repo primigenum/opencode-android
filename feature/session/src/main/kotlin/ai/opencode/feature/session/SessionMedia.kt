@@ -249,9 +249,33 @@ object SessionMedia {
         else String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60)
     }
 
-    /** A month of the Media grid: its label (null for items with no time) and its items, newest first. */
+    /**
+     * A month of the Media grid: its label (null for items with no time), its items, newest
+     * first, and the calendar month it covers (null when undated) for a stable key.
+     */
     @Immutable
-    data class Month(val label: String?, val items: List<Item>)
+    data class Month(val label: String?, val items: List<Item>, val yearMonth: YearMonth? = null) {
+        /** Stable across insertions above: `month-<year>-<monthValue>`, or `month-undated`. */
+        val key: String get() = monthKey(yearMonth)
+    }
+
+    /** The key of a calendar month run, independent of its position in the list. */
+    fun monthKey(month: YearMonth?): String = month?.let { "month-$it" } ?: "month-undated"
+
+    /**
+     * Stable Lazy keys for [months]. A calendar month can appear in two non-adjacent runs when a
+     * new older item is prepended above a newer window; the second run gets a suffix so Compose
+     * keys stay unique while a new month inserted above leaves existing keys unchanged.
+     */
+    fun monthKeys(months: List<Month>): List<String> {
+        val seen = HashMap<String, Int>()
+        return months.map { month ->
+            val base = month.key
+            val count = (seen[base] ?: 0) + 1
+            seen[base] = count
+            if (count == 1) base else "$base-$count"
+        }
+    }
 
     /** [items] (newest first) in runs by calendar month. */
     fun months(items: List<Item>, now: Instant, zone: ZoneId = ZoneId.systemDefault(), locale: Locale = appFormattingLocale()): List<Month> {
@@ -265,12 +289,12 @@ object SessionMedia {
                 run += item
                 continue
             }
-            if (started) months += Month(current?.let { monthLabel(it, now, zone, locale) }, run)
+            if (started) months += Month(current?.let { monthLabel(it, now, zone, locale) }, run, current)
             current = month
             run = mutableListOf(item)
             started = true
         }
-        if (started) months += Month(current?.let { monthLabel(it, now, zone, locale) }, run)
+        if (started) months += Month(current?.let { monthLabel(it, now, zone, locale) }, run, current)
         return months
     }
 
@@ -413,6 +437,43 @@ internal fun sessionMediaLastVisibleIndex(shown: List<SessionMedia.Item>, visibl
         val id = key as? String ?: return@mapNotNull null
         positions[id]
     }.maxOrNull() ?: -1
+}
+
+/** How many items past the visible range Session Media prefetches toward older items. */
+internal const val SessionMediaPrefetchAhead = 12
+/** How many items before the visible range Session Media prefetches toward newer items. */
+internal const val SessionMediaPrefetchBehind = 6
+/** Hard ceiling on Session Media prefetch targets, whatever the visible range. */
+internal const val SessionMediaPrefetchMaximum = 24
+
+/**
+ * The items Session Media may prefetch around [visibleKeys] in [shown] (newest first): the visible
+ * items plus [behind] newer and [ahead] older ones, never more than [maximum]. Keys that aren't
+ * item ids (month headers, the footer, anything else) are ignored; no visible item means no
+ * prefetch.
+ */
+internal fun sessionMediaPrefetchRange(
+    shown: List<SessionMedia.Item>,
+    visibleKeys: List<Any>,
+    ahead: Int = SessionMediaPrefetchAhead,
+    behind: Int = SessionMediaPrefetchBehind,
+    maximum: Int = SessionMediaPrefetchMaximum,
+): List<SessionMedia.Item> {
+    if (shown.isEmpty() || visibleKeys.isEmpty() || maximum <= 0) return emptyList()
+    val positions = shown.withIndex().associate { (index, item) -> item.id to index }
+    var first = Int.MAX_VALUE
+    var last = -1
+    for (key in visibleKeys) {
+        val index = (key as? String)?.let(positions::get) ?: continue
+        if (index < first) first = index
+        if (index > last) last = index
+    }
+    if (last < 0) return emptyList()
+    val start = maxOf(0, first - behind.coerceAtLeast(0))
+    val end = minOf(shown.lastIndex, last + ahead.coerceAtLeast(0))
+    if (end < start) return emptyList()
+    val count = minOf(end - start + 1, maximum)
+    return List(count) { offset -> shown[start + offset] }
 }
 
 /** The row's real timestamp when the server sent one. */
