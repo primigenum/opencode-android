@@ -6,6 +6,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.SharedComposerDraft
+import ai.opencode.server.model.OpenCodeSession
 import java.time.Instant
 
 // The composer's dictation. `raiseToTalkGrace` stays in `State`'s companion (`SessionFeature.kt`).
@@ -39,9 +40,38 @@ val State.hasLiveDictation: Boolean get() = dictation.hasLive
 /** Recording, or finalizing its last words, in this screen's composer. */
 val State.hasLiveDictationHere: Boolean get() = dictationIsHere && dictation.hasLive
 
-/** A send from another recording whose session is this screen's. */
+/** Whether [sending]'s delivery origin is this screen: its session, or for a draft the lane it sent from. */
+fun State.isDeliveryOrigin(sending: DictationFeature.Sending): Boolean {
+    val sessionID = sending.sessionID
+    if (sessionID != null) return sessionID == session?.id
+    if (session != null) return false
+    // A draft holds its sending only while it has that lane: a new draft with no lane yet is not
+    // the origin of a job another draft minted for its own.
+    return sending.draftID == null || outboxDraftID == sending.draftID
+}
+
+/** A draft lane's open jobs become the created session's: they deliver and keep their words there. */
+fun State.migratingDraftSendings(draftID: String?, session: OpenCodeSession): State {
+    if (draftID == null || dictation.sendings.none { it.sessionID == null && it.draftID == draftID }) return this
+    return withSendingDictations(
+        dictation.sendings.map { sending ->
+            if (sending.sessionID == null && sending.draftID == draftID) {
+                sending.copy(
+                    sessionID = session.id,
+                    // The shadow send builds the origin screen from this; without it a job from another
+                    // screen has no origin to deliver to and its words would fall back to a draft.
+                    origin = sending.origin?.takeIf { it.id == session.id } ?: session,
+                )
+            } else {
+                sending
+            }
+        },
+    )
+}
+
+/** The latest send from another recording whose session is this screen's. */
 val State.sendingDictationHere: DictationFeature.Sending?
-    get() = sendingDictation?.takeIf { dictationIsHere && it.sessionID == session?.id }
+    get() = sendingDictations.lastOrNull { isDeliveryOrigin(it) }
 
 /** Raise to Talk never starts a call while the mic records or finalizes a message, nor within the grace after one ends. */
 fun State.dictationBlocksRaise(now: () -> Instant = { dependency(DateClient).now() }): Boolean = dictation.blocksRaise(now)
@@ -86,14 +116,14 @@ fun State.rebaseDictation(typed: String): State {
 
 val State.carriedDictation: DictationFeature.Carried?
     get() {
-        if (!dictation.hasLive && sendingDictation == null) return null
+        if (!dictation.hasLive && dictation.sendings.isEmpty()) return null
         return DictationFeature.Carried(
             phase = dictation.phase,
             recording = dictationRecording,
             press = dictationPress,
             hold = dictation.hold,
             transcript = dictation.transcript(draft),
-            sending = sendingDictation,
+            sendings = dictation.sendings,
             isAnswer = isAnsweringRequest && hasLiveDictationHere,
             isCorrection = dictation.isCorrection,
             origin = dictation.origin ?: DictationFeature.Origin(session?.id),
@@ -122,7 +152,9 @@ fun State.keepAsDraft(kept: DraftState): State {
 
 /** Takes over a recording from the screen this one replaces. */
 fun State.adoptDictation(carried: DictationFeature.Carried): State {
-    var next = withDictationRecording(carried.recording).withDictationPress(carried.press).withSendingDictation(carried.sending)
+    var next = withDictationRecording(carried.recording)
+        .withDictationPress(carried.press)
+        .withSendingDictations(carried.sendings)
     if (carried.isCorrection) next = next.withDictationIsCorrection(false).withDictationCorrectionTranscript("")
     if (carried.phase == DictationFeature.Phase.Idle) return next
     if (carried.isAnswer || carried.isCorrection) {
@@ -164,7 +196,8 @@ fun State.adoptDictation(carried: DictationFeature.Carried): State {
 }
 
 /** A dictated message on its way to Send: a request arriving meanwhile waits for it. */
-val State.dictationSendPending: Boolean get() = dictation.sendPending
+val State.dictationSendPending: Boolean
+    get() = dictation.sendPending || dictation.sendings.any { isDeliveryOrigin(it) }
 fun State.withDictationSendPending(value: Boolean): State = updateDictation { it.copy(sendPending = value) }
 /** An answer's recording carried here from the screen it answered on, to stop as this screen's task starts. */
 val State.discardedDictation: DictationFeature.Discarded? get() = dictation.discarded

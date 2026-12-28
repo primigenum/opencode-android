@@ -52,7 +52,7 @@ internal fun SessionFeature.stopDraft(state: State): Reduced<State, Action> {
     return when (val decision = promptOutbox.stopDraft(PromptOutbox.Lane.Draft(draftID), state.server.persistenceID)) {
         is PromptOutbox.DraftStop.Created -> Reduced(
             state,
-            Effect.concatenate(Effect.send(Action.SessionCreated(decision.session)), Effect.send(Action.InterruptTapped)),
+            Effect.concatenate(Effect.send(Action.SessionCreated(decision.session, draftID = draftID)), Effect.send(Action.InterruptTapped)),
         )
         is PromptOutbox.DraftStop.Cancelled -> {
             var next = state.copy(outboxDraftID = null)
@@ -112,7 +112,7 @@ internal fun SessionFeature.restoreOutbox(state: State): Reduced<State, Action> 
         next = shown
         // Waiting behind a failed or stopped send, nothing is working.
         if (!entry.isBlocked) next = next.copy(isAwaitingReply = true)
-        effects += follow(statuses, restored, next.server)
+        effects += follow(statuses, restored, next.server, draftID)
     }
     promptOutbox.startIfNeeded(lane, next.server.persistenceID)
     return Reduced(next, Effect.merge(effects))
@@ -183,7 +183,7 @@ private fun showRestored(pending: PendingPrompt, admission: State.PromptState.Ad
  * one of its own sends to the session the draft is creating (which this screen may not have heard of yet).
  */
 internal fun SessionFeature.Companion.ownsDelivery(sessionID: String?, messageID: String, state: State): Boolean {
-    sessionID ?: return true
+    if (sessionID == null) return state.session == null && state.promptStates[messageID] != null
     state.session?.id?.let { return it == sessionID }
     return state.promptStates[messageID] != null
 }

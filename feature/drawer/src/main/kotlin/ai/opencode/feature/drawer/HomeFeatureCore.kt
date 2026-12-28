@@ -150,6 +150,7 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
 
     is Action.VoiceCallCommandReceived,
     is Action.DictationCommandReceived,
+    is Action.DictationSendingCancelled,
     is Action.SharesReceived,
     is Action.SystemActionOpened,
     is Action.SystemPublishRequested,

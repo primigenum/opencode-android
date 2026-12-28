@@ -74,7 +74,9 @@ class SessionFeatureTestsRecordingLock {
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         first.trySend("first message")
         store.receive(Action.dictationUpdated("first message"))
-        store.send(Action.micPressReleased) { it.withDictationPhase(finishing(OpenCodeDelivery.Steer)) }
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals("Hey first message", store.state.sendingDictation?.draft?.text)
 
         store.send(Action.micPressBegan) {
             it.withDictationPhase(DictationFeature.Phase.Preparing)
@@ -252,10 +254,12 @@ class SessionFeatureTestsRecordingLock {
         val recording = h.lockedRecording(state, words = "the failing", final = "the failing test suite")
         val store = recording.store
         assertEquals("Check", store.state.draft, "Recording keeps its words off the draft")
-        store.send(Action.dictationSendTapped) { it.withDictationPhase(finishing(OpenCodeDelivery.Steer)) }
+        store.send(Action.dictationSendTapped)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals("Check the failing", store.state.sendingDictation?.draft?.text)
+        assertEquals("", store.state.draft)
+        assertNull(store.state.dictationHold)
         store.receive(::isDictationStopped, "dictationStopped")
-        assertEquals("the failing test suite", store.state.dictationBarTranscript)
-        store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer))
         assertEquals("", store.state.dictationBarTranscript)
         store.finish()
         assertEquals(listOf(SentPrompt("Check the failing test suite", 1, OpenCodeDelivery.Steer)), recording.sent.value)
@@ -270,7 +274,9 @@ class SessionFeatureTestsRecordingLock {
             sessionTest { h ->
                 val recording = h.lockedRecording(h.makeState(isRunning = true), words = "Also check", final = "Also check the docs")
                 val store = recording.store
-                store.send(action) { it.withDictationPhase(finishing(delivery)) }
+                store.send(action)
+                assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+                assertEquals(delivery, store.state.sendingDictation?.delivery)
                 store.receive(::isDictationStopped, "dictationStopped")
                 store.finish()
                 assertEquals(listOf(SentPrompt("Also check the docs", 0, delivery)), recording.sent.value)
@@ -301,7 +307,9 @@ class SessionFeatureTestsRecordingLock {
         val recording = h.lockedRecording(h.makeState(), words = "Rename", final = null, finishesOnStop = false)
         val store = recording.store
         store.send(Action.dictationInsertTapped) { it.withDictationPhase(finishing(null)) }
-        store.send(Action.dictationSendTapped) { it.withDictationPhase(finishing(OpenCodeDelivery.Steer)) }
+        store.send(Action.dictationSendTapped)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals("Rename", store.state.sendingDictation?.draft?.text)
         recording.feed.trySend("Rename the tab")
         recording.feed.close()
         store.receive(::isDictationStopped, "dictationStopped")
@@ -436,17 +444,23 @@ class SessionFeatureTestsRecordingLock {
     }
 
     /**
-     * The touch is cancelled while the scene is merely inactive, before it reaches the background.
-     * If that ever ends as a release, the send still waits on the engine, and leaving downgrades it
-     * to Stop.
+     * A message let go to send keeps going when the app goes to the background: its detached job
+     * still delivers the final words to the session it was sent in.
      */
     @Test
-    fun backgroundingMidHoldNeverSends() = sessionTest { h ->
+    fun backgroundingAfterSendStillDeliversToTheOrigin() = sessionTest { h ->
         val feed = Channel<String>(Channel.UNLIMITED)
+        val sent = LockIsolated<List<String>>(emptyList())
         val store = h.store(h.makeState(draft = "Check")) {
+            this[UuidClient] = UuidClient.incrementing()
             this[DictationClient] = DictationClient(start = { feed }, stop = {})
             this[OpenCodeClient] = this[OpenCodeClient].copy(
-                sendPrompt = { _, _, _, _, _, _, _ -> issue("Leaving the app must not send a dictation") },
+                sendPrompt = { _, _, text, _, _, _, _ -> sent.append(text) },
+                waitForIdle = { _, _ -> },
+                getSession = { _, _ -> testSession() },
+                transcript = { _, _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
             )
         }
         store.exhaustive = false
@@ -454,14 +468,24 @@ class SessionFeatureTestsRecordingLock {
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         feed.trySend("the failing")
         store.receive(::isDictationUpdated, "dictationUpdated")
-        store.send(Action.micPressReleased) { it.withDictationPhase(finishing(OpenCodeDelivery.Steer)) }
-        store.send(Action.SceneEnteredBackground) { it.withDictationPhase(finishing(null)) }
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals("Check the failing", store.state.sendingDictation?.draft?.text)
+        store.send(Action.SceneEnteredBackground)
+        assertEquals(1, store.state.sendingDictations.size)
         feed.trySend("the failing test suite")
         feed.close()
         store.receive(::isDictationStopped, "dictationStopped")
+        withTimeout(5.seconds) {
+            while (sent.value.isEmpty()) {
+                store.skipReceivedActions()
+                delay(10)
+            }
+        }
+        assertEquals(listOf("Check the failing test suite"), sent.value)
+        assertEquals("", store.state.draft)
+        assertTrue(store.state.sendingDictations.isEmpty())
         store.finish()
-        assertEquals("Check the failing test suite", store.state.draft)
-        assertTrue(store.state.items.isEmpty())
     }
 
     @Test
@@ -515,7 +539,9 @@ class SessionFeatureTestsRecordingLock {
 
         store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Preparing) }
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
-        store.send(Action.dictationSendTapped) { it.withDictationPhase(finishing(OpenCodeDelivery.Steer)) }
+        store.send(Action.dictationSendTapped)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals(1, store.state.sendingDictations.size)
         store.receive(Action.dictationStopped(errorMessage = denied)) {
             it.withDictationPhase(DictationFeature.Phase.Idle).withDictationError(denied)
         }

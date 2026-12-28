@@ -23,9 +23,10 @@ object DictationLiveActivity {
 
     /**
      * The part of the screen's recording the Live Update shows; observing only this keeps every
-     * transcript update from re-running the mapping.
+     * transcript update from re-running the mapping. [sending] is the delivery job finalizing after
+     * Send, null while the microphone is recording.
      */
-    data class Recording(val title: String, val serverID: String)
+    data class Recording(val title: String, val serverID: String, val sending: Int? = null)
 
     /**
      * Only a hands-free recording (locked, or TalkBack's tap to dictate) once the mic is live:
@@ -48,10 +49,16 @@ object DictationLiveActivity {
         return Recording(title, serverID)
     }
 
+    /** A delivery job being finalized after Send, outside a live recording. */
+    fun sending(title: String?, serverID: String, recording: Int): Recording {
+        val resolved = title?.takeIf { it.isNotEmpty() } ?: localized(R.string.system_recording_new_session)
+        return Recording(resolved, serverID, sending = recording)
+    }
+
     /** The timer counts from when the Live Update first had a recording to show, and carries across a session switch. */
     fun content(recording: Recording?, previous: Content?, now: Instant): Content? {
         recording ?: return null
-        return Content(recording.title, previous?.startedAt ?: now)
+        return Content(recording.title, previous?.startedAt ?: now, recording.sending)
     }
 }
 

@@ -36,6 +36,7 @@ import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.distantPast
+import ai.opencode.feature.session.SessionTestSupport.eventuallyTrue
 import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
@@ -96,7 +97,9 @@ class SessionFeatureTestsDictation {
     @Test fun dictationSendWaitsForFinalTranscript() = sessionTest { h ->
         val session = testSession(directory = "/tmp/demo")
         val feed = Channel<String>(Channel.UNLIMITED)
+        val outbox = PromptOutbox()
         val store = h.store(h.makeState(session = session)) {
+            this[PromptOutbox] = outbox
             this[DictationClient] = DictationClient(
                 start = { feed },
                 stop = {
@@ -109,17 +112,44 @@ class SessionFeatureTestsDictation {
         store.exhaustive = false
 
         store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Preparing) }
-        store.send(Action.dictationSendTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
-        store.receive(Action.dictationUpdated("Send all final words")) {
-            it.withDraft("Send all final words").copy(draftFromDictation = true)
+        store.send(Action.dictationSendTapped)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals(0, store.state.sendingDictation?.recording)
+        assertEquals("", store.state.sendingDictation?.draft?.text)
+        store.receive(Action.dictationUpdated("Send all final words"))
+        assertEquals("Send all final words", store.state.sendingDictation?.draft?.text)
+        assertEquals("", store.state.draft)
+        assertEquals("", store.state.dictationBarTranscript)
+        store.receive(Action.dictationStopped(errorMessage = null))
+        assertEquals("", store.state.draft)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        val pending = outbox.capturedPrompt(testServer.persistenceID, session.id)
+        assertEquals("Send all final words", pending.text)
+        assertTrue(pending.dictated)
+    }
+
+    @Test fun aDraftSendDetachesIntoItsOwnDraftLane() = sessionTest { h ->
+        val project = OpenCodeProject(id = "proj", name = "Project", directory = "/work")
+        val state = h.state {
+            State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                .withDraft("Typed first")
+                .withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer))
         }
-        store.receive(Action.dictationStopped(errorMessage = null)) { it.withDictationPhase(DictationFeature.Phase.Idle) }
-        store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer)) {
-            it.copy(
-                optimisticPromptIDs = setOf(sentID),
-                items = listOf(OpenCodeTranscriptItem.UserText(id = sentID, text = "Send all final words")),
-            ).withDraft("")
-        }
+        val store = h.store(state)
+        store.exhaustive = false
+
+        store.send(Action.dictationSendTapped)
+
+        val job = store.state.sendingDictation
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertNull(store.state.dictationHold)
+        assertEquals("", store.state.draft)
+        assertNull(job?.sessionID)
+        assertEquals("Typed first", job?.draft?.text)
+        val lane = store.state.outboxDraftID
+        assertTrue("A detached draft send names its draft lane at once", lane != null)
+        assertEquals(lane, job?.draftID)
+        store.finish()
     }
 
     @Test fun heldMicKeepsWordsOffTheDraftAndSendsOnRelease() = sessionTest { h ->
@@ -147,21 +177,22 @@ class SessionFeatureTestsDictation {
         store.receive(Action.dictationUpdated("Rename the")) { it.withHoldText("Rename the") }
         assertEquals("", store.state.draft)
         assertEquals("Rename the", store.state.dictationBarTranscript)
-        store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
-        store.receive(Action.dictationUpdated("Rename the tab bar")) { it.withHoldText("Rename the tab bar") }
-        assertEquals("Rename the tab bar", store.state.dictationBarTranscript)
-        store.receive(Action.dictationStopped(errorMessage = null)) {
-            it.withDictationPhase(DictationFeature.Phase.Idle).withDictationHold(null)
-                .withDraft("Rename the tab bar").copy(draftFromDictation = true)
-        }
-        assertEquals("Rename the tab bar", store.state.dictationBarTranscript)
-        store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer)) {
-            it.copy(
-                optimisticPromptIDs = setOf(sentID),
-                items = listOf(OpenCodeTranscriptItem.UserText(id = sentID, text = "Rename the tab bar")),
-            ).withDraft("")
-        }
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertNull(store.state.dictationHold)
+        assertEquals("", store.state.draft)
         assertEquals("", store.state.dictationBarTranscript)
+        assertEquals("Rename the", store.state.sendingDictation?.draft?.text)
+        assertEquals(OpenCodeDelivery.Steer, store.state.sendingDictation?.delivery)
+        feed.trySend("Rename the tab bar")
+        store.receive(Action.dictationUpdated("Rename the tab bar"))
+        assertEquals("", store.state.draft)
+        assertEquals("", store.state.dictationBarTranscript)
+        assertEquals("Rename the tab bar", store.state.sendingDictation?.draft?.text)
+        feed.close()
+        store.receive(Action.dictationStopped(errorMessage = null))
+        assertEquals("", store.state.dictationBarTranscript)
+        assertTrue(store.state.sendingDictations.isEmpty())
         val pending = outbox.capturedPrompt(testServer.persistenceID, store.state.session!!.id)
         assertEquals("Rename the tab bar", pending.text)
         assertTrue("A message sent from the hold was dictated", pending.dictated)
@@ -182,11 +213,12 @@ class SessionFeatureTestsDictation {
             it.withDictationPhase(DictationFeature.Phase.Preparing).withDictationHold(DictationFeature.Hold(text = "Typed"))
         }
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
-        store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals("Typed", store.state.sendingDictation?.draft?.text)
         store.receive(Action.dictationStopped(errorMessage = null))
         assertFalse("A hold without words doesn't mark the typed draft", store.state.draftFromDictation)
-
-        store.receive(Action.DeferredSendReady(OpenCodeDelivery.Steer))
+        assertTrue(store.state.sendingDictations.isEmpty())
         val pending = outbox.capturedPrompt(testServer.persistenceID, session.id)
         assertEquals("Typed", pending.text)
         assertFalse(pending.dictated)
@@ -390,9 +422,12 @@ class SessionFeatureTestsDictation {
         mic.until { mic.heard.value.size == 3 }
         assertEquals(listOf<Short>(1, 2, 3), mic.heard.value)
 
-        store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals(1, store.state.sendingDictations.size)
         store.receive({ it is Action.Dictation && it.action is DictationFeature.Action.Stopped }, "dictationStopped")
         assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertTrue(store.state.sendingDictations.isEmpty())
         assertEquals(1, mic.micsStopped.value)
     }
 
@@ -675,11 +710,7 @@ class SessionFeatureTestsDictation {
      * its words, and when the engine stops the words land in the first
      * session's draft without touching the one on screen.
      */
-    @Test fun aFamilySwitchCarriesTheRecordingWithoutSending() {
-        for (released in listOf(false, true)) aFamilySwitchCarriesTheRecordingWithoutSending(released)
-    }
-
-    private fun aFamilySwitchCarriesTheRecordingWithoutSending(released: Boolean) = sessionTest { h ->
+    @Test fun aFamilySwitchCarriesTheRecordingWithoutSending() = sessionTest { h ->
         val root = testSession(id = "ses_root", title = "Root")
         val child = testSession(id = "ses_child", title = "Child", updatedAt = distantPast, parentID = root.id)
         val persistence = ComposerPersistence.inMemory()
@@ -708,9 +739,6 @@ class SessionFeatureTestsDictation {
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         feed.trySend("the failing")
         store.receive(Action.dictationUpdated("the failing"))
-        if (released) {
-            store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
-        }
         store.send(Action.FamilyPicked(child.id))
         assertEquals(child, store.state.session)
         assertEquals("Root typed", store.withDependencies { store.state.familyDrafts[root.id]?.text })
@@ -722,21 +750,17 @@ class SessionFeatureTestsDictation {
         // The recording carries on for the root.
         assertEquals(true, store.state.dictation.hold?.isLocked)
         assertEquals("Root typed the failing", store.state.dictation.hold?.text)
-        if (released) {
-            assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.dictation.phase)
-        } else {
-            assertEquals(DictationFeature.Phase.Recording, store.state.dictation.phase)
-            store.send(Action.micPressReleased)
-            assertEquals("lifting after the switch sends nothing", DictationFeature.Phase.Recording, store.state.dictation.phase)
-            store.send(Action.dictationInsertTapped)
-            assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.dictation.phase)
-        }
+        assertEquals(DictationFeature.Phase.Recording, store.state.dictation.phase)
+        store.send(Action.micPressReleased)
+        assertEquals("lifting after the switch sends nothing", DictationFeature.Phase.Recording, store.state.dictation.phase)
+        store.send(Action.dictationInsertTapped)
+        assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.dictation.phase)
         feed.trySend("the failing test")
         feed.close()
         store.receive({ it is Action.Dictation && it.action is DictationFeature.Action.Stopped }, "dictationStopped")
         assertEquals(DictationFeature.Phase.Idle, store.state.dictation.phase)
         assertNull(store.state.dictation.hold)
-        assertEquals("released=$released", "Child typed", store.state.draft)
+        assertEquals("Child typed", store.state.draft)
         store.receive(
             { action ->
                 val delegate = (action as? Action.Delegate)?.delegate as? SessionFeature.Delegate.KeepDraft
@@ -747,17 +771,77 @@ class SessionFeatureTestsDictation {
         h.skipInFlightEffects()
     }
 
-    /**
-     * A message let go to send whose last words are still landing while the
-     * next recording runs goes out only while the user is here to see it, in
-     * the session it was sent in. Leaving the app, Stop on the Live Activity,
-     * or a switch to a subagent leaves its words as a draft instead.
-     */
-    @Test fun aFinalizingMessageNeverSendsUnseen() {
-        for (path in listOf("background", "activityStop", "familySwitch")) aFinalizingMessageNeverSendsUnseen(path)
+    @Test fun aFamilySwitchAfterSendDeliversToTheOriginSession() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val child = testSession(id = "ses_child", title = "Child", updatedAt = distantPast, parentID = root.id)
+        val persistence = ComposerPersistence.inMemory()
+        val withPersistence = h.values.update { this[ComposerPersistence] = persistence }
+        val state = DependencyValues.withValues(withPersistence) {
+            h.makeState(session = root, draft = "Root typed")
+                .copy(familySessions = listOf(root, child))
+                .settingFamilyDraft(child.id, DraftState(text = "Child typed"))
+        }
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val sent = LockIsolated<List<Pair<String, String>>>(emptyList())
+        val store = h.store(state) {
+            this[ComposerPersistence] = persistence
+            this[DictationClient] = DictationClient(start = { feed }, stop = {})
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, sessionID, text, _, _, _, _ -> sent.append(sessionID to text) },
+                waitForIdle = { _, _ -> },
+                getSession = { _, id -> if (id == child.id) child else root },
+                transcript = { _, _, _ -> emptyList() },
+                runningShells = { _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.micPressBegan)
+        store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
+        feed.trySend("the failing")
+        store.receive(Action.dictationUpdated("the failing"))
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertNull(store.state.dictationHold)
+        assertEquals("", store.state.draft)
+        assertEquals(root.id, store.state.sendingDictation?.sessionID)
+        assertEquals("Root typed the failing", store.state.sendingDictation?.draft?.text)
+
+        store.send(Action.FamilyPicked(child.id))
+        assertEquals(child, store.state.session)
+        assertEquals("Child typed", store.state.draft)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertNull(store.state.dictationHold)
+        assertEquals(listOf(root.id), store.state.sendingDictations.map { it.sessionID })
+
+        feed.trySend("the failing test")
+        feed.close()
+        store.receive({ it is Action.Dictation && it.action is DictationFeature.Action.Stopped }, "dictationStopped")
+        withTimeout(5.seconds) {
+            while (sent.value.isEmpty()) {
+                store.skipReceivedActions()
+                delay(10)
+            }
+        }
+        assertEquals(listOf(root.id to "Root typed the failing test"), sent.value)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        assertEquals("Child typed", store.state.draft)
+        assertEquals("", store.withDependencies { store.state.familyDrafts[root.id]?.text } ?: "")
+        h.skipInFlightEffects()
     }
 
-    private fun aFinalizingMessageNeverSendsUnseen(path: String) = sessionTest { h ->
+    /**
+     * A message let go to send whose last words are still landing while the
+     * next recording runs goes to the session it was sent in even when the user
+     * leaves the app, stops from the Live Activity, or switches to a subagent.
+     */
+    @Test fun aDetachedMessageSendsUnseenToItsOrigin() {
+        for (path in listOf("background", "activityStop", "familySwitch")) aDetachedMessageSendsUnseenToItsOrigin(path)
+    }
+
+    private fun aDetachedMessageSendsUnseenToItsOrigin(path: String) = sessionTest { h ->
         val root = testSession(id = "ses_root", title = "Root")
         val child = testSession(id = "ses_child", title = "Child", updatedAt = distantPast, parentID = root.id)
         val persistence = ComposerPersistence.inMemory()
@@ -765,11 +849,13 @@ class SessionFeatureTestsDictation {
         val first = Channel<String>(Channel.UNLIMITED)
         val second = Channel<String>(Channel.UNLIMITED)
         val streams = LockIsolated(listOf<ReceiveChannel<String>>(first, second))
+        val sent = LockIsolated<List<Pair<String, String>>>(emptyList())
         val store = h.store(state) {
             this[ComposerPersistence] = persistence
             this[DictationClient] = DictationClient(start = { streams.withValue { it.drop(1) to it.first() } })
             this[OpenCodeClient] = this[OpenCodeClient].copy(
-                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A finalizing message must not send unseen ($path)") },
+                sendPrompt = { _, sessionID, text, _, _, _, _ -> sent.append(sessionID to text) },
+                waitForIdle = { _, _ -> },
                 getSession = { _, id -> if (id == child.id) child else root },
                 transcript = { _, _, _ -> emptyList() },
                 runningShells = { _, _ -> emptyList() },
@@ -783,7 +869,8 @@ class SessionFeatureTestsDictation {
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
         first.trySend("first message")
         store.receive(Action.dictationUpdated("first message"))
-        store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
         store.send(Action.micPressBegan)
         store.receive(Action.dictationReady)
         assertEquals(root.id, store.state.sendingDictation?.sessionID)
@@ -796,16 +883,525 @@ class SessionFeatureTestsDictation {
             "activityStop" -> store.send(Action.dictationStopRequested)
             else -> store.send(Action.FamilyPicked(child.id))
         }
+        assertEquals(path, root.id, store.state.sendingDictation?.sessionID)
         first.trySend("first message, all of it")
         first.close()
         store.receive(Action.dictationStopped(errorMessage = null, recording = 0))
         assertNull(path, store.state.sendingDictation)
-        if (path == "familySwitch") {
-            assertEquals(path, "first message, all of it", store.withDependencies { store.state.familyDrafts[root.id]?.text })
-            assertEquals(path, "", store.state.draft)
-        } else {
-            assertEquals(path, "first message, all of it", store.state.draft)
+        withTimeout(5.seconds) {
+            while (sent.value.isEmpty()) {
+                store.skipReceivedActions()
+                delay(10)
+            }
         }
+        assertEquals(path, listOf(root.id to "first message, all of it"), sent.value)
+        h.skipInFlightEffects()
+    }
+
+    private fun isKeepDraft(action: Action, target: SharedDraftTarget, text: String): Boolean {
+        val delegate = (action as? Action.Delegate)?.delegate as? SessionFeature.Delegate.KeepDraft ?: return false
+        return delegate.target == target && delegate.draft.text == text
+    }
+
+    private fun mutableJob(
+        recording: Int,
+        text: String,
+        sessionID: String? = null,
+        origin: ai.opencode.server.model.OpenCodeSession? = null,
+        draftProject: OpenCodeProject? = null,
+        draftID: String? = null,
+        mintsDraftLane: Boolean = false,
+        press: Int = 0,
+        base: String = "",
+    ): DictationFeature.Sending = DictationFeature.Sending(
+        recording = recording,
+        press = press,
+        draft = DraftState(text = text),
+        delivery = OpenCodeDelivery.Steer,
+        base = base,
+        sessionID = sessionID,
+        origin = origin,
+        draftProject = draftProject,
+        draftID = draftID,
+        mintsDraftLane = mintsDraftLane,
+    )
+
+    /**
+     * A failed send from a draft's outbox lane keeps its words for that lane, never for the
+     * draft on screen: the screen's typed text, error and bar stay untouched.
+     */
+    @Test fun aFailedDraftLaneJobKeepsItsWordsForItsLane() = sessionTest { h ->
+        val project = OpenCodeProject(id = "proj", name = "Project", directory = "/work")
+        val job = mutableJob(recording = 5, text = "Typed in lane A", draftProject = project, draftID = "draft-a")
+        val state = h.state {
+            State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                .copy(outboxDraftID = "draft-b")
+                .withDraft("Typed in lane B")
+                .withSendingDictations(listOf(job))
+        }
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed job must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = "Couldn’t reach the dictation server.", recording = 5))
+
+        assertEquals("Typed in lane B", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        store.receive(
+            { action -> isKeepDraft(action, SharedDraftTarget.Draft("draft-a"), "Typed in lane A") },
+            "the failed lane's words wait for that lane",
+        )
+        h.skipInFlightEffects()
+    }
+
+    /** A failed job of the lane this screen is on goes back into its own composer, marked as dictated. */
+    @Test fun aFailedDraftLaneJobKeepsItsWordsInItsOwnLaneComposer() = sessionTest { h ->
+        val project = OpenCodeProject(id = "proj", name = "Project", directory = "/work")
+        val job = mutableJob(recording = 5, text = "Lane words", draftProject = project, draftID = "draft-a")
+        val state = h.state {
+            State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                .copy(outboxDraftID = "draft-a")
+                .withSendingDictations(listOf(job))
+        }
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed job must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = "Couldn’t reach the dictation server.", recording = 5))
+
+        assertEquals("Lane words", store.state.draft)
+        assertTrue(store.state.draftFromDictation)
+        assertEquals("Couldn’t reach the dictation server.", store.state.dictationError)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A failed draft lane's job while a session is on screen leaves the session's composer alone: a
+     * lane job's words wait for its lane, a plain new-session draft's wait for a fresh draft.
+     */
+    @Test fun aFailedDraftJobNeverLandsInTheActiveSessionComposer() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val laneJob = mutableJob(recording = 3, text = "Lane words", draftID = "draft-a")
+        val mintedJob = mutableJob(recording = 4, text = "Plain draft words", draftID = "draft-minted", mintsDraftLane = true)
+        val state = h.makeState(session = root, draft = "Root typed").withSendingDictations(listOf(laneJob, mintedJob))
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed job must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = "Couldn’t reach the dictation server.", recording = 3))
+        assertEquals("Root typed", store.state.draft)
+        assertNull(store.state.dictationError)
+        store.receive(
+            { action -> isKeepDraft(action, SharedDraftTarget.Draft("draft-a"), "Lane words") },
+            "the lane's words wait for the lane",
+        )
+
+        store.send(Action.dictationStopped(errorMessage = "Couldn’t reach the dictation server.", recording = 4))
+        assertEquals("Root typed", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        store.receive(
+            { action -> isKeepDraft(action, SharedDraftTarget.NewSession, "Plain draft words") },
+            "a plain draft's words wait for a new draft",
+        )
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * Cancel on the delivery notification discards the job's press (its upload stops and the temp
+     * WAV is deleted) and removes the job; no prompt is posted and a late stop is ignored.
+     */
+    @Test fun cancelSendingDiscardsItsPressWithoutPostingOrTouchingTheDraft() = sessionTest { h ->
+        val session = testSession()
+        val job = mutableJob(recording = 5, text = "Typed words", sessionID = session.id, origin = session, press = 9, base = "Typed ")
+        val state = h.makeState(session = session, draft = "Mine").withSendingDictations(listOf(job))
+        val cancelled = LockIsolated(listOf<Int>())
+        val store = h.store(state) {
+            this[DictationClient] = DictationClient(cancel = { cancelled.append(it) })
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A cancelled job must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.Dictation(DictationFeature.Action.CancelSending(5)))
+        eventuallyTrue("the job's press is discarded") { cancelled.value == listOf(9) }
+        assertTrue(store.state.sendingDictations.isEmpty())
+        assertEquals("Mine", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertNull(store.state.dictationNotice)
+
+        store.send(Action.dictationStopped(errorMessage = null, recording = 5))
+        assertTrue("a late stop never brings the cancelled job back", store.state.sendingDictations.isEmpty())
+        assertEquals("Mine", store.state.draft)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A delivery job whose engine heard no speech keeps the typed base in the origin draft with
+     * the quiet notice; nothing is posted and the words are not marked as dictated.
+     */
+    @Test fun aNoSpeechSendingReturnsTheBaseToTheDraftWithTheQuietNotice() = sessionTest { h ->
+        val session = testSession()
+        val job = mutableJob(recording = 5, text = "Typed ", sessionID = session.id, origin = session, base = "Typed ")
+        val state = h.makeState(session = session, draft = "").withSendingDictations(listOf(job))
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed dictation must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech, recording = 5))
+        assertEquals("Typed ", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)
+        assertFalse(store.state.draftFromDictation)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        h.skipInFlightEffects()
+    }
+
+    /** A delivery job that failed with no final words restores its typed base and shows the error. */
+    @Test fun aFailedSendingWithoutFinalWordsReturnsTheBaseToTheDraftWithTheError() = sessionTest { h ->
+        val session = testSession()
+        val job = mutableJob(recording = 5, text = "Typed ", sessionID = session.id, origin = session, base = "Typed ")
+        val state = h.makeState(session = session, draft = "").withSendingDictations(listOf(job))
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed dictation must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = "boom", recording = 5))
+        assertEquals("Typed ", store.state.draft)
+        assertEquals("boom", store.state.dictationError)
+        assertNull(store.state.dictationNotice)
+        assertFalse(store.state.draftFromDictation)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A delivery job of another screen that fails without final words sends its base back to that
+     * origin's draft and never injects words, an error or a notice into the active screen.
+     */
+    @Test fun aFailedSendingOnAnotherScreenKeepsItsBaseThereWithoutTouchingTheActiveSession() = sessionTest { h ->
+        val origin = testSession(id = "ses_origin", title = "Origin")
+        val active = testSession(id = "ses_active", title = "Active")
+        val job = mutableJob(recording = 5, text = "Typed base ", sessionID = origin.id, origin = origin, base = "Typed base ")
+        val state = h.makeState(session = active, draft = "Mine").withSendingDictations(listOf(job))
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed dictation must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = "boom", recording = 5))
+        assertEquals("Mine", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertNull(store.state.dictationNotice)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        store.receive(
+            { action -> isKeepDraft(action, SharedDraftTarget.Session(origin.id), "Typed base ") },
+            "the origin's base waits in its draft",
+        )
+        h.skipInFlightEffects()
+    }
+
+    /** A send belongs to the screen of its session, or for a draft to the lane it was sent from. */
+    @Test fun aSendIsHereOnlyOnTheScreenItBelongsTo() = sessionTest { h ->
+        val project = OpenCodeProject(id = "proj", name = "Project", directory = "/work")
+        val root = testSession(id = "ses_root", title = "Root")
+        val other = testSession(id = "ses_other", title = "Other")
+        val laneJob = mutableJob(recording = 3, text = "Lane words", draftID = "draft-a")
+        val mintedJob = mutableJob(recording = 4, text = "Minted words", draftID = "draft-minted", mintsDraftLane = true)
+        val sessionJob = mutableJob(recording = 5, text = "Session words", sessionID = root.id)
+
+        fun draftScreen(lane: String, job: DictationFeature.Sending): State = h.state {
+            State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                .copy(outboxDraftID = lane)
+                .withSendingDictations(listOf(job))
+        }
+
+        val laneA = draftScreen("draft-a", laneJob)
+        assertEquals(laneJob, laneA.sendingDictationHere)
+        assertTrue(laneA.dictationSendPending)
+        val laneB = draftScreen("draft-b", laneJob)
+        assertNull(laneB.sendingDictationHere)
+        assertFalse(laneB.dictationSendPending)
+
+        val mintedHere = draftScreen("draft-minted", mintedJob)
+        assertEquals(mintedJob, mintedHere.sendingDictationHere)
+        assertTrue(mintedHere.dictationSendPending)
+        val mintedElsewhere = draftScreen("draft-b", mintedJob)
+        assertNull(mintedElsewhere.sendingDictationHere)
+        assertFalse(mintedElsewhere.dictationSendPending)
+
+        val rootWithLane = h.makeState(session = root).withSendingDictations(listOf(laneJob))
+        assertNull(rootWithLane.sendingDictationHere)
+        assertFalse(rootWithLane.dictationSendPending)
+        val rootWithOwn = h.makeState(session = root).withSendingDictations(listOf(sessionJob))
+        assertEquals(sessionJob, rootWithOwn.sendingDictationHere)
+        assertTrue(rootWithOwn.dictationSendPending)
+        val otherSession = h.makeState(session = other).withSendingDictations(listOf(sessionJob))
+        assertNull(otherSession.sendingDictationHere)
+        assertFalse(otherSession.dictationSendPending)
+    }
+
+    /** A send from another screen's lane or session never blocks voice correction here. */
+    @Test fun anotherScreensSendDoesNotBlockVoiceCorrectionHere() {
+        for (case in listOf("draft lane", "session")) sessionTest { h ->
+            val project = OpenCodeProject(id = "proj", name = "Project", directory = "/work")
+            val root = testSession(id = "ses_root", title = "Root")
+            val other = testSession(id = "ses_other", title = "Other")
+            val job = mutableJob(recording = 3, text = "Elsewhere", sessionID = other.id)
+            val state = if (case == "draft lane") {
+                h.state {
+                    State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                        .copy(outboxDraftID = "draft-b")
+                        .withDraft("hello there world")
+                        .withSendingDictations(listOf(mutableJob(recording = 3, text = "Lane words", draftID = "draft-a")))
+                }
+            } else {
+                h.makeState(session = root, draft = "hello there world").withSendingDictations(listOf(job))
+            }
+            val store = h.correctionStore(state)
+
+            store.send(Action.voiceCorrectionTapped(TextSpan(6, 11)))
+
+            assertTrue(case, store.state.isVoiceCorrecting)
+            h.skipInFlightEffects()
+        }
+    }
+
+    /**
+     * A delivery job from another session ending sends in the background: it must not cancel a
+     * revert staged from this screen.
+     */
+    @Test fun anotherSessionsSendDoesNotCancelAnUndoInFlight() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val other = testSession(id = "ses_other", title = "Other")
+        val items = listOf(
+            OpenCodeTranscriptItem.UserText(id = "msg_last", text = "Last words"),
+            OpenCodeTranscriptItem.AssistantMarkdown(id = "msg_last-text-0", text = "Reply"),
+        )
+        val job = mutableJob(recording = 7, text = "Other screen's words", sessionID = other.id, origin = other)
+        val state = h.makeState(session = root, cachedItems = items).withSendingDictations(listOf(job))
+        val stageGate = CompletableDeferred<Unit>()
+        val store = h.store(state) {
+            this[PromptOutbox] = PromptOutbox(scope = h.scope)
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                stageRevert = { _, _, _ -> stageGate.await() },
+                sendPrompt = { _, _, _, _, _, _, _ -> awaitCancellation() },
+                waitForIdle = { _, _ -> },
+                getSession = { _, id -> if (id == other.id) other else root },
+                transcript = { _, _, _ -> emptyList() },
+                runningShells = { _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.RevertToHereTapped("msg_last"))
+        assertTrue(store.state.isUndoingLastMessage)
+        store.send(Action.dictationStopped(errorMessage = null, recording = 7))
+        assertTrue("A shadow send must not cancel the revert in flight", store.state.isUndoingLastMessage)
+        assertTrue(store.state.sendingDictations.isEmpty())
+
+        stageGate.complete(Unit)
+        store.receive(Action.MessageReverted::class, timeout = 5.seconds)
+        assertFalse(store.state.isUndoingLastMessage)
+        assertEquals("Last words", store.state.draft)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A new draft that adopts the carried dictation from a draft whose plain send minted its lane
+     * is not that job's origin: it shows no send pending and takes none of the job's words or error.
+     */
+    @Test fun aNewDraftNeverInheritsAMintedLanesSending() = sessionTest { h ->
+        val project = OpenCodeProject(id = "proj", name = "Project", directory = "/work")
+        val job = mutableJob(recording = 7, text = "Minted words", draftID = "minted-lane", mintsDraftLane = true)
+        val source = h.state {
+            State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                .copy(outboxDraftID = "minted-lane")
+                .withSendingDictations(listOf(job))
+        }
+        val carried = source.carriedDictation ?: throw AssertionError("The draft carries its open sending")
+        val next = h.state {
+            State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                .withDraft("Typed in the new draft")
+                .adoptDictation(carried)
+        }
+        assertEquals("Typed in the new draft", next.draft)
+        assertNull(next.sendingDictationHere)
+        assertFalse(next.dictationSendPending)
+
+        val store = h.store(next) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed job must not send") },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.dictationStopped(errorMessage = "boom", recording = 7))
+
+        assertEquals("Typed in the new draft", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        store.receive(
+            { action -> isKeepDraft(action, SharedDraftTarget.NewSession, "Minted words") },
+            "a minted lane's failed job waits for a new draft",
+        )
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * Once a draft lane's first prompt creates its session, a later job of that lane keeps its
+     * words and error in that session's composer instead of waiting for the lane that no longer exists.
+     */
+    private fun aLaneSendAfterSessionCreatedKeepsItsWordsInThatSession(mintsDraftLane: Boolean) = sessionTest { h ->
+        val project = OpenCodeProject(id = "proj", name = "Project", directory = "/work")
+        val lane = if (mintsDraftLane) "minted-lane" else "lane-a"
+        val created = testSession(id = "ses_new", title = "New")
+        val job = mutableJob(recording = 8, text = "Second dictation", draftID = lane, mintsDraftLane = mintsDraftLane)
+        val state = h.state {
+            State.draft(server = testServer, draftProject = project, projects = listOf(project))
+                .copy(outboxDraftID = lane)
+                .withDraft("Typed here")
+                .withSendingDictations(listOf(job))
+        }
+        val persistence = ComposerPersistence.inMemory()
+        val store = h.store(state) {
+            this[ComposerPersistence] = persistence
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed job must not send") },
+                waitForIdle = { _, _ -> },
+                getSession = { _, _ -> created },
+                transcript = { _, _, _ -> emptyList() },
+                runningShells = { _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.SessionCreated(created, draftID = lane))
+        assertEquals(created, store.state.session)
+        assertNull(store.state.outboxDraftID)
+        assertEquals("Typed here", store.state.draft)
+        assertEquals(listOf(created.id), store.state.sendingDictations.map { it.sessionID })
+        assertTrue(store.state.dictationSendPending)
+
+        store.send(Action.dictationStopped(errorMessage = "boom", recording = 8))
+        assertEquals("Typed here\n\nSecond dictation", store.state.draft)
+        assertEquals("boom", store.state.dictationError)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aLaneSendAfterItsSessionWasCreatedKeepsWordsAndErrorInThatSession() {
+        aLaneSendAfterSessionCreatedKeepsItsWordsInThatSession(mintsDraftLane = false)
+        aLaneSendAfterSessionCreatedKeepsItsWordsInThatSession(mintsDraftLane = true)
+    }
+
+    /**
+     * The lane's session is created while another screen is active: the lane's later job becomes
+     * that session's, so its failed words wait for that session and never land here.
+     */
+    @Test fun aLaneSendWhoseSessionWasCreatedOnAnotherScreenWaitsForThatSession() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val created = testSession(id = "ses_new", title = "New")
+        val job = mutableJob(recording = 8, text = "Second dictation", draftID = "lane-a")
+        val state = h.makeState(session = root, draft = "Root typed").withSendingDictations(listOf(job))
+        val persistence = ComposerPersistence.inMemory()
+        val store = h.store(state) {
+            this[ComposerPersistence] = persistence
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, _, _, _, _ -> throw AssertionError("A failed job must not send") },
+                waitForIdle = { _, _ -> },
+                getSession = { _, _ -> root },
+                transcript = { _, _, _ -> emptyList() },
+                runningShells = { _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.SessionCreated(created, messageID = "msg_elsewhere", draftID = "lane-a"))
+        assertEquals(root, store.state.session)
+        assertEquals("Root typed", store.state.draft)
+        assertNull(store.state.sendingDictationHere)
+        assertFalse(store.state.dictationSendPending)
+        assertEquals(listOf(created.id), store.state.sendingDictations.map { it.sessionID })
+
+        store.send(Action.dictationStopped(errorMessage = "boom", recording = 8))
+        assertEquals("Root typed", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertTrue(store.state.sendingDictations.isEmpty())
+        store.receive(
+            { action -> isKeepDraft(action, SharedDraftTarget.Session(created.id), "Second dictation") },
+            "words wait for the created session",
+        )
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A lane's later job whose session was created on another screen sends to that session when its
+     * last words land: the shadow send carries the created session as its origin and posts there.
+     */
+    @Test fun aLaneSendWhoseSessionWasCreatedOnAnotherScreenSendsToThatSession() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val created = testSession(id = "ses_new", title = "New")
+        val job = mutableJob(recording = 8, text = "Second dictation", draftID = "lane-a")
+        val state = h.makeState(session = root, draft = "Root typed").withSendingDictations(listOf(job))
+        val persistence = ComposerPersistence.inMemory()
+        val sent = LockIsolated<List<Pair<String, String>>>(emptyList())
+        val store = h.store(state) {
+            this[ComposerPersistence] = persistence
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, sessionID, text, _, _, _, _ -> sent.append(sessionID to text) },
+                waitForIdle = { _, _ -> },
+                getSession = { _, id -> if (id == created.id) created else root },
+                transcript = { _, _, _ -> emptyList() },
+                runningShells = { _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.SessionCreated(created, messageID = "msg_elsewhere", draftID = "lane-a"))
+        assertEquals(listOf(created.id), store.state.sendingDictations.map { it.sessionID })
+        assertEquals(created, store.state.sendingDictations.single().origin)
+
+        store.send(Action.dictationStopped(errorMessage = null, recording = 8))
+        withTimeout(5.seconds) {
+            while (sent.value.isEmpty()) {
+                store.skipReceivedActions()
+                delay(10)
+            }
+        }
+        assertEquals(listOf(created.id to "Second dictation"), sent.value)
+        assertEquals("Root typed", store.state.draft)
+        assertNull(store.state.dictationError)
+        assertTrue(store.state.sendingDictations.isEmpty())
         h.skipInFlightEffects()
     }
 
@@ -914,7 +1510,9 @@ class SessionFeatureTestsDictation {
 
         store.send(Action.micPressBegan)
         store.receive(Action.dictationReady) { it.withDictationPhase(DictationFeature.Phase.Recording) }
-        store.send(Action.micPressReleased) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
+        store.send(Action.micPressReleased)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals(1, store.state.sendingDictations.size)
         store.send(Action.dictationStopped(errorMessage = null, notice = DictationFeature.Notice.NoSpeech))
 
         assertEquals(DictationFeature.Notice.NoSpeech, store.state.dictationNotice)

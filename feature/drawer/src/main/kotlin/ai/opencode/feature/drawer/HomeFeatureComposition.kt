@@ -19,6 +19,8 @@ import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.composer.DictationClient
 import ai.opencode.feature.composer.DictationFeature
+import ai.opencode.feature.composer.DictationRecordingServiceClient
+import ai.opencode.feature.composer.DictationServiceState
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
 import ai.opencode.feature.media.PageReaderClient
 import ai.opencode.feature.drawer.notices.DeliveredNotificationsClient
@@ -438,16 +440,20 @@ private fun Reducer<State, Action>.homeChildrenObservers(feature: HomeFeature): 
             if (content == state.voiceCallActivity) Reduced(state) else Reduced(state.copy(voiceCallActivity = content))
         }
         // The recording's ongoing notification follows it across sessions, pushed only when what it
-        // shows changes. A call starting stops the recording, and the call's own takes over.
-        .onChange({ state ->
-            val detail = state.recordingDetail
-            liveActivityRecording(detail, state.dictationOriginTitle(detail))
-        }) { _, recording, state ->
+        // shows changes. A call starting stops the recording, and the call's own takes over. A
+        // delivery job finalizing after Send shows there too, with its session and Cancel.
+        .onChange({ it.dictationLiveActivity() }) { _, recording, state ->
             val content = DictationLiveActivity.content(recording, state.dictationActivity, dependency(DateClient).now())
             if (content == state.dictationActivity) return@onChange Reduced(state)
             val attributes = recording?.let { DictationActivityAttributes(serverID = it.serverID) }
             val client = dependency(DictationLiveActivityClient)
             Reduced(state.copy(dictationActivity = content), Effect.run { client.update(content, attributes) })
+        }
+        // The foreground service stays up while a recording is live or a delivery job finalizes,
+        // and stops once neither is left (completed, failed or cancelled).
+        .onChange({ it.dictationServiceState() }) { _, presence, state ->
+            val client = dependency(DictationRecordingServiceClient)
+            Reduced(state, Effect.run { client.update(presence) })
         }
         // A run a send started follows its session's state here, from wherever it changes (stream,
         // snapshots, the open screen, the background wait).
@@ -489,6 +495,46 @@ internal fun liveActivityRecording(detail: SessionFeature.State?, title: String?
         sessionTitle = title,
         serverID = detail?.server?.id ?: "",
     )
+
+/** The delivery job whose finalization or upload is still in flight, if any. */
+internal fun State.dictationSending(): DictationFeature.Sending? {
+    for (child in subagentStack.asReversed()) {
+        child.dictation.sendings.lastOrNull()?.let { return it }
+    }
+    return sessionDetail?.dictation?.sendings?.lastOrNull()
+}
+
+/** The session title a delivery job belongs to, wherever Home has it. Null for a draft. */
+internal fun State.dictationSendingTitle(job: DictationFeature.Sending): String? {
+    val sessionID = job.sessionID ?: return null
+    job.origin?.takeIf { it.id == sessionID }?.title?.takeIf { it.isNotEmpty() }?.let { return it }
+    sessions.firstOrNull { it.id == sessionID }?.title?.takeIf { it.isNotEmpty() }?.let { return it }
+    sessionSnapshots[sessionID]?.session?.title?.takeIf { it.isNotEmpty() }?.let { return it }
+    sessionDetail?.takeIf { it.session?.id == sessionID }?.session?.title?.takeIf { it.isNotEmpty() }?.let { return it }
+    sessionDetail?.familySessions?.firstOrNull { it.id == sessionID }?.title?.takeIf { it.isNotEmpty() }?.let { return it }
+    for (child in subagentStack.asReversed()) {
+        child.session?.takeIf { it.id == sessionID }?.title?.takeIf { it.isNotEmpty() }?.let { return it }
+        child.familySessions.firstOrNull { it.id == sessionID }?.title?.takeIf { it.isNotEmpty() }?.let { return it }
+    }
+    return null
+}
+
+/** What the dictation Live Update shows: a live hands-free recording, else a finalizing delivery job. */
+internal fun State.dictationLiveActivity(): DictationLiveActivity.Recording? {
+    val detail = recordingDetail
+    liveActivityRecording(detail, dictationOriginTitle(detail))?.let { return it }
+    val job = dictationSending() ?: return null
+    return DictationLiveActivity.sending(dictationSendingTitle(job), detail?.server?.id ?: server.id, job.recording)
+}
+
+/** Whether the microphone service is up for a live recording or a finalizing delivery job. */
+internal fun State.dictationServiceState(): DictationServiceState? {
+    if (sessionDetail?.hasLiveDictation == true || subagentStack.any { it.hasLiveDictation }) {
+        return DictationServiceState.Recording
+    }
+    val job = dictationSending() ?: return null
+    return DictationServiceState.Sending(dictationSendingTitle(job), job.recording)
+}
 
 /** The title of the session a screen's recording belongs to, even while another session is on screen. */
 internal fun State.dictationOriginTitle(detail: SessionFeature.State?): String? {

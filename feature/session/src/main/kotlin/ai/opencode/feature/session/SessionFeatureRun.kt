@@ -122,14 +122,24 @@ private fun SessionFeature.sessionCreated(
     state: SessionFeature.State,
     action: Action.SessionCreated,
 ): Reduced<SessionFeature.State, Action> {
+    // A draft lane's open delivery jobs belong to the session that lane just created, even when
+    // that arrives on another screen: their words and errors follow the job to that session.
+    val migrated = state.migratingDraftSendings(action.draftID, action.session)
     // Heard once; a draft's Stop may already have moved here.
-    if (state.session?.id == action.session.id) return Reduced(state)
+    if (migrated.session?.id == action.session.id) return Reduced(migrated)
+    // A send from another screen created it: this screen isn't that session, only the outbox lane moves.
+    val ownSend = action.messageID == null || migrated.promptStates[action.messageID] != null
+    val sessionOnScreen = migrated.session == null || migrated.session.id == action.session.id
+    if (!ownSend || !sessionOnScreen) {
+        if (action.draftID != null) composerPersistence.promoteDraftOutboxToSession(migrated.server.persistenceID, action.draftID, action.session.id)
+        return Reduced(migrated)
+    }
     // A draft's first prompt names its session until the server does.
     val session = action.session.learningFirstPrompt(
-        if (state.session == null) SessionTitle.firstPrompt(state.items, reachesStart = state.earlierHistory == SessionFeature.State.EarlierHistory.Exhausted) else null,
+        if (migrated.session == null) SessionTitle.firstPrompt(migrated.items, reachesStart = migrated.earlierHistory == SessionFeature.State.EarlierHistory.Exhausted) else null,
     )
-    val draftID = state.outboxDraftID
-    var s = state
+    val draftID = action.draftID ?: migrated.outboxDraftID
+    var s = state.migratingDraftSendings(draftID, session)
     if (s.session == null) s = s.copy(draftBecameSessionID = session.id, initialTranscriptIsFresh = true)
     s = s.copy(outboxDraftID = null, session = session, familySessions = listOf(session), familyRootID = session.id)
     composerPersistence.promoteDraftOutboxToSession(s.server.persistenceID, draftID, session.id)

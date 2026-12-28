@@ -460,7 +460,13 @@ class ComposerPersistenceTests {
 
         draftCreatedStore.send(detail(setDraft("First prompt in new session")))
         draftCreatedStore.send(detail(SessionFeature.Action.SendTapped))
-        draftCreatedStore.receiveBounded({ it.detailAction == SessionFeature.Action.SessionCreated(createdSession) }, "sessionCreated")
+        draftCreatedStore.receiveBounded(
+            {
+                val created = it.detailAction as? SessionFeature.Action.SessionCreated
+                created?.session == createdSession && created.messageID != null && created.draftID != null
+            },
+            "sessionCreated",
+        )
         assertEquals(createdSession.id, draftCreatedStore.state.sessionDetail?.session?.id)
         assertNull("sessionCreated clears outboxDraftID", draftCreatedStore.state.sessionDetail?.outboxDraftID)
         draftCreatedStore.receiveBounded({ it.detailAction is SessionFeature.Action.PromptAdmitted }, "promptAdmitted")
@@ -559,5 +565,27 @@ class ComposerPersistenceTests {
         assertEquals("Unread child card draft", subagentCatchUpStore.state.sessionDetail?.draft)
         subagentCatchUpStore.send(detail(SessionFeature.Action.FamilyPicked(unreadSession.id)))
         assertEquals("Earlier unread root draft\n\nUnread root card draft", subagentCatchUpStore.state.sessionDetail?.draft)
+    }
+
+    /** A failed send's words kept for a draft's outbox lane wait for the draft that opens that lane. */
+    @Test
+    fun aFailedDraftLanesWordsWaitForTheDraftThatOpensItsLane() = runTest {
+        val world = World(ComposerPersistence.inMemory())
+        val home = world.state {
+            HomeFeature.State(server, OpenCodeHomeSnapshot(projects = listOf(project), sessions = emptyList(), activeSessionIDs = emptySet()))
+        }
+        world.state { home.sharedDrafts[SharedDraftTarget.Draft("draft_a")] = SharedComposerDraft(text = "Failed lane words") }
+
+        val (afterOther, otherDraft) = world.state { home.makeDraft(outboxDraftID = "draft_b") }
+        assertEquals("Another draft keeps none of the failed lane's words", "", otherDraft.draft)
+        assertEquals(
+            "Failed lane words",
+            world.state { afterOther.sharedDrafts[SharedDraftTarget.Draft("draft_a")]?.text },
+        )
+
+        val (afterLane, laneDraft) = world.state { afterOther.makeDraft(outboxDraftID = "draft_a") }
+        assertEquals("draft_a", laneDraft.outboxDraftID)
+        assertEquals("Failed lane words", laneDraft.draft)
+        assertNull(world.state { afterLane.sharedDrafts[SharedDraftTarget.Draft("draft_a")] })
     }
 }

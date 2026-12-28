@@ -339,11 +339,17 @@ class SharedDrafts(
 
     val keys: Set<SharedDraftTarget> get() = persistence.sharedDrafts(serverID).keys
 
-    operator fun get(target: SharedDraftTarget): SharedComposerDraft? =
-        persistence.sharedDraft(serverID, target.sessionID)
+    operator fun get(target: SharedDraftTarget): SharedComposerDraft? = when (target) {
+        is SharedDraftTarget.Draft -> persistence.laneSharedDraft(serverID, target.id)
+        else -> persistence.sharedDraft(serverID, target.sessionID)
             ?: if (target in liveTargets) null else persistence.loadDraft(serverID, target.sessionID)?.let(::SharedComposerDraft)
+    }
 
     operator fun set(target: SharedDraftTarget, value: SharedComposerDraft?) {
+        if (target is SharedDraftTarget.Draft) {
+            persistence.setLaneSharedDraft(serverID, target.id, value)
+            return
+        }
         val project = if (target == SharedDraftTarget.NewSession) {
             value?.projectID?.let { id -> projects.firstOrNull { it.id == id } }
         } else {
@@ -354,11 +360,15 @@ class SharedDrafts(
 
     /** What a new share appends to. */
     fun getOrDefault(target: SharedDraftTarget, defaultValue: () -> SharedComposerDraft): SharedComposerDraft {
+        if (target is SharedDraftTarget.Draft) return persistence.laneSharedDraft(serverID, target.id) ?: defaultValue()
         val existing = persistence.sharedDraftForAppend(serverID, target.sessionID, target in liveTargets)
         return if (existing.isEmpty) defaultValue() else existing
     }
 
-    fun removeValue(target: SharedDraftTarget): SharedComposerDraft? = persistence.takeSharedDraft(serverID, target.sessionID)
+    fun removeValue(target: SharedDraftTarget): SharedComposerDraft? = when (target) {
+        is SharedDraftTarget.Draft -> persistence.takeLaneSharedDraft(serverID, target.id)
+        else -> persistence.takeSharedDraft(serverID, target.sessionID)
+    }
 }
 
 /** A New Session draft keeps its project. */

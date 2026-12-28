@@ -8,6 +8,7 @@ import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.drawable.IconCompat
 import java.time.Instant
@@ -21,6 +22,7 @@ import kotlin.time.Duration
 object LiveUpdateNotifications {
     const val VOICE_CALL_ID = 4101
     const val DICTATION_ID = 4102
+    private const val SENDING_NOTIFICATION = "ai.opencode.dictation.SENDING_NOTIFICATION"
 
     /**
      * One state of the call, after staleness (an activity the app stopped refreshing reads as
@@ -45,9 +47,9 @@ object LiveUpdateNotifications {
             }
     }
 
-    data class RecordingDisplay(val title: String, val startedAt: Instant, val isRecording: Boolean) {
+    data class RecordingDisplay(val title: String, val startedAt: Instant, val isRecording: Boolean, val sending: Int? = null) {
         constructor(content: DictationActivityAttributes.ContentState, isStale: Boolean = false) :
-            this(content.title, content.startedAt, !isStale)
+            this(content.title, content.startedAt, !isStale, content.sending)
     }
 
     /**
@@ -105,14 +107,16 @@ object LiveUpdateNotifications {
     }
 
     /**
-     * A hands-free recording while the app is away: a still mic, the session the words go to,
-     * how long it has been recording, and Stop, which puts the words in that session's draft.
-     * No transcript: the lock screen is for anyone to see.
+     * A hands-free recording while the app is away (a still mic, the session the words go to, how
+     * long it has been recording, and Stop, which puts the words in that session's draft), or a
+     * delivery job finalizing (its session, “Sending”, and Cancel, which drops the job and its
+     * WAV without posting). No transcript: the lock screen is for anyone to see.
      */
     fun dictation(context: Context, activityID: String, content: DictationActivityAttributes.ContentState, timeout: Duration): Notification {
         SystemNotificationChannels.ensure(context)
         val recording = RecordingDisplay(content)
-        return NotificationCompat.Builder(context, SystemNotificationChannels.DICTATION)
+        val sending = recording.sending
+        val builder = NotificationCompat.Builder(context, SystemNotificationChannels.DICTATION)
             .setSmallIcon(SFSymbol.MicFill.drawable)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -121,22 +125,39 @@ object LiveUpdateNotifications {
             .setOngoing(true)
             .setRequestPromotedOngoing(true)
             .setContentTitle(recording.title)
-            .setContentText(if (recording.isRecording) context.getString(R.string.system_recording_active) else context.getString(R.string.system_recording_stopped))
-            .setWhen(recording.startedAt.toEpochMilli())
-            .setShowWhen(true)
-            .setUsesChronometer(recording.isRecording)
             .setContentIntent(openApp(context))
             .setDeleteIntent(LiveActivityActionReceiver.dismissed(context, LiveActivityActionReceiver.Kind.Dictation, activityID))
             .setTimeoutAfter(timeout.inWholeMilliseconds)
             .setStyle(NotificationCompat.ProgressStyle().setProgressIndeterminate(true).setStyledByProgress(false))
-            .addAction(
-                NotificationCompat.Action.Builder(
-                    IconCompat.createWithResource(context, SFSymbol.StopFill.drawable),
-                    context.getString(R.string.system_recording_stop),
-                    LiveActivityActionReceiver.command(context, LiveActivityActionReceiver.ACTION_STOP_DICTATION),
-                ).build(),
-            )
-            .build()
+        if (sending != null) {
+            builder
+                // Shared with DictationRecordingService: a sending notification is never reused as recording.
+                .addExtras(Bundle().apply { putBoolean(SENDING_NOTIFICATION, true) })
+                .setContentText(context.getString(R.string.system_share_sending_description))
+                .setShowWhen(false)
+                .setUsesChronometer(false)
+                .addAction(
+                    NotificationCompat.Action.Builder(
+                        IconCompat.createWithResource(context, SFSymbol.Xmark.drawable),
+                        context.getString(android.R.string.cancel),
+                        LiveActivityActionReceiver.cancelDictation(context, sending),
+                    ).build(),
+                )
+        } else {
+            builder
+                .setContentText(if (recording.isRecording) context.getString(R.string.system_recording_active) else context.getString(R.string.system_recording_stopped))
+                .setWhen(recording.startedAt.toEpochMilli())
+                .setShowWhen(true)
+                .setUsesChronometer(recording.isRecording)
+                .addAction(
+                    NotificationCompat.Action.Builder(
+                        IconCompat.createWithResource(context, SFSymbol.StopFill.drawable),
+                        context.getString(R.string.system_recording_stop),
+                        LiveActivityActionReceiver.command(context, LiveActivityActionReceiver.ACTION_STOP_DICTATION),
+                    ).build(),
+                )
+        }
+        return builder.build()
     }
 
     /** Tapping a Live Update opens the app. */

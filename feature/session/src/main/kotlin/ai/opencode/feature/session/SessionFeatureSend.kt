@@ -303,12 +303,17 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
     }
 }
 
+/** The model and agent a send applies, captured by its origin instead of read from the live composer. */
+internal data class SendPicks(val model: OpenCodeModelRef?, val agent: String?)
+
 /** Sends the composer's draft, or answers the docked request when the bar holds it. */
 internal fun SessionFeature.sendComposer(
     delivery: OpenCodeDelivery,
     state: State,
     isDeferred: Boolean = false,
     keepsDictation: Boolean = false,
+    shadow: Boolean = false,
+    picks: SendPicks? = null,
 ): Reduced<State, Action> {
     var next = state.withDictationSendPending(false)
     // The bar is a pending request's answer: Send answers it.
@@ -322,7 +327,7 @@ internal fun SessionFeature.sendComposer(
     if (isConnectText(next.draft)) {
         next = forgetSharedSend(next).withSendAfterUploads(null).withDictationError(null)
         next = next.copy(autocomplete = next.autocomplete.clearForSend()).withDraft("")
-        if (!isDeferred) haptics.play(Haptic.tap)
+        if (!isDeferred && !shadow) haptics.play(Haptic.tap)
         var stopDictating: Effect<Action> = Effect.none()
         if (!keepsDictation) {
             val stopped = stopDictation(next)
@@ -368,7 +373,7 @@ internal fun SessionFeature.sendComposer(
     val command = (autocompleteResolution as? ComposerAutocompleteDraftResolution.Command)?.execution
     if (isSideQuestion) {
         if (text.isEmpty() && attachments.isEmpty() && files.isEmpty() && quotes.isEmpty()) {
-            haptics.play(Haptic.error)
+            if (!shadow) haptics.play(Haptic.error)
             return Reduced(forgetSharedSend(next))
         }
     } else if (!next.hasPromptContent) {
@@ -376,26 +381,26 @@ internal fun SessionFeature.sendComposer(
     }
     if (next.session == null && next.draftProject == null) return Reduced(forgetSharedSend(next).openProjectPicker())
     if (command?.name == compactCommand && next.session == null) {
-        haptics.play(Haptic.error)
+        if (!shadow) haptics.play(Haptic.error)
         return Reduced(next)
     }
     val sideQuestionSession = next.session?.id
     if (isSideQuestion && sideQuestionSession == null) {
-        haptics.play(Haptic.error)
+        if (!shadow) haptics.play(Haptic.error)
         return Reduced(next)
     }
     if (files.any { it.isFailed }) {
         next = forgetSharedSend(next).withSendAfterUploads(null)
-        haptics.play(Haptic.error)
+        if (!shadow) haptics.play(Haptic.error)
         return Reduced(next)
     }
     if (files.any { it.isUploading }) {
         // The message goes as soon as the last upload lands.
-        if (!isDeferred) haptics.play(Haptic.tap)
+        if (!isDeferred && !shadow) haptics.play(Haptic.tap)
         return Reduced(next.withSendAfterUploads(delivery))
     }
     next = next.withSendAfterUploads(null)
-    if (!isDeferred) {
+    if (!isDeferred && !shadow) {
         haptics.play(Haptic.tap)
         playSendSound(next)
     }
@@ -424,9 +429,9 @@ internal fun SessionFeature.sendComposer(
         val draftDirectory = next.draftProject?.directory
         val clientSessionID: String? = if (existingSessionID == null) next.sharedSessionID ?: next.callSessionID ?: serverID.sessionID() else null
         next = next.copy(sharedSessionID = null)
-        val (settled, cancelRevert) = next.settleRevertForNewPrompt()
+        val (settled, cancelRevert) = if (shadow) next to Effect.none() else next.settleRevertForNewPrompt()
         next = settled.noteOwnSend().supersedeRunWork()
-        val windowReset = if (next.browsingWindowStartID != null) scheduleWindowReset(next) else Effect.none()
+        val windowReset = if (!shadow && next.browsingWindowStartID != null) scheduleWindowReset(next) else Effect.none()
         next = next.copy(browsingWindowStartID = null, isAwaitingReply = true)
         val server = next.server
         val client = openCodeClient
@@ -435,7 +440,7 @@ internal fun SessionFeature.sendComposer(
             next,
             Effect.merge(
                 stopDictating,
-                Effect.cancel(SessionFeature.CancelID.AutocompleteAutoRun),
+                if (shadow) Effect.none() else Effect.cancel(SessionFeature.CancelID.AutocompleteAutoRun),
                 cancelRevert,
                 windowReset,
                 Effect.run<Action> { send ->
@@ -502,10 +507,16 @@ internal fun SessionFeature.sendComposer(
         isRetry = false,
         dictated = dictated,
         state = next,
+        picks = picks,
+        shadow = shadow,
     )
     return Reduced(
         submitted.state,
-        Effect.merge(stopDictating, Effect.cancel(SessionFeature.CancelID.AutocompleteAutoRun), submitted.effect),
+        Effect.merge(
+            stopDictating,
+            if (shadow) Effect.none() else Effect.cancel(SessionFeature.CancelID.AutocompleteAutoRun),
+            submitted.effect,
+        ),
     )
 }
 
@@ -516,7 +527,7 @@ internal fun SessionFeature.sendComposer(
 internal fun SessionFeature.keepUnsent(sending: DictationFeature.Sending, state: State): Reduced<State, Action> {
     // The held words were dictated, so the draft they land in remembers that; a hold that added
     // nothing leaves the typed text unmarked.
-    if (sending.sessionID == state.session?.id) {
+    if (state.isDeliveryOrigin(sending)) {
         val next = state.keepAsDraft(sending.draft)
         val dictated = sending.draft.text.trimEnd() != sending.base.trimEnd()
         return Reduced(if (dictated) next.copy(draftFromDictation = true) else next)
@@ -526,7 +537,13 @@ internal fun SessionFeature.keepUnsent(sending: DictationFeature.Sending, state:
         val merged = (state.familyDrafts[target] ?: DraftState()).appending(sending.draft)
         return Reduced(state.settingFamilyDraft(target, merged))
     }
-    val draftTarget = if (target == null) SharedDraftTarget.NewSession else SharedDraftTarget.Session(target)
+    val draftID = sending.draftID
+    val draftTarget = when {
+        target != null -> SharedDraftTarget.Session(target)
+        // A plain new-session draft's lane was minted for this job and has no screen of its own.
+        sending.mintsDraftLane || draftID == null -> SharedDraftTarget.NewSession
+        else -> SharedDraftTarget.Draft(draftID)
+    }
     return Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.KeepDraft(draftTarget, SharedComposerDraft(composer = sending.draft)))))
 }
 
@@ -598,6 +615,8 @@ internal fun SessionFeature.submit(
     isRetry: Boolean,
     dictated: Boolean = false,
     state: State,
+    picks: SendPicks? = null,
+    shadow: Boolean = false,
 ): Reduced<State, Action> {
     var next = state
     val target: SessionFeature.SendTarget
@@ -610,13 +629,15 @@ internal fun SessionFeature.submit(
         target = SessionFeature.SendTarget.NewSession(directory)
     }
     // A new prompt makes a staged undo final on the server, which drops what it hid: they go here
-    // too, rather than coming back with the next read.
-    val (settled, cancelRevert) = next.settleRevertForNewPrompt()
+    // too, rather than coming back with the next read. A shadow send belongs to another screen: it
+    // must not cancel a revert in flight here.
+    val (settled, cancelRevert) = if (shadow) next to Effect.none() else next.settleRevertForNewPrompt()
     // Like a chat app, sending reads everything above it.
     next = settled.noteOwnSend()
     // The composer's model as it is now, even for a retry: a pick made since the send failed goes with it.
-    val model = next.sendModel
-    val agent = if (next.agentSelection.isEnabled.value) next.sendAgent else null
+    // A delivery job brings the picks captured on its origin instead.
+    val model = if (picks != null) picks.model else next.sendModel
+    val agent = if (picks != null) picks.agent else if (next.agentSelection.isEnabled.value) next.sendAgent else null
     // Every send before the session exists goes to the one its first send creates.
     val lane: PromptOutbox.Lane
     val current = next.session
@@ -682,12 +703,13 @@ internal fun SessionFeature.submit(
         next,
         Effect.merge(
             cancelRevert,
-            if (wasBrowsing && !isRetry) scheduleWindowReset(next) else Effect.none(),
+            if (!shadow && wasBrowsing && !isRetry) scheduleWindowReset(next) else Effect.none(),
             deliver(
                 pending = pending, target = target, lane = lane, server = next.server,
                 reconcileFirst = isRetry, backgroundKey = backgroundKey,
                 // A call's or share sheet's session being made here: the send creates that one.
                 newSessionID = newSessionID ?: if (next.session == null) next.callSessionID else null,
+                draftID = (lane as? PromptOutbox.Lane.Draft)?.id,
             ),
         ),
     )
@@ -747,6 +769,7 @@ internal fun SessionFeature.deliver(
     reconcileFirst: Boolean = false,
     backgroundKey: String? = null,
     newSessionID: String? = null,
+    draftID: String? = null,
 ): Effect<Action> {
     val job = SessionFeature.deliveryJob(
         target = target, server = server, reconcileFirst = reconcileFirst,
@@ -767,11 +790,16 @@ internal fun SessionFeature.deliver(
         pending, lane, server.persistenceID,
         backgroundKey = backgroundKey, newSessionID = newSessionID, directory = directory, job = job,
     )
-    return follow(statuses, pending, server)
+    return follow(statuses, pending, server, draftID)
 }
 
 /** Reports a send's progress to this screen. Leaving the screen stops only the reporting: the outbox delivers it regardless. */
-internal fun SessionFeature.follow(statuses: Flow<PromptOutbox.Status>, pending: PendingPrompt, server: OpenCodeServer): Effect<Action> {
+internal fun SessionFeature.follow(
+    statuses: Flow<PromptOutbox.Status>,
+    pending: PendingPrompt,
+    server: OpenCodeServer,
+    draftID: String? = null,
+): Effect<Action> {
     val client = openCodeClient
     val messageID = pending.messageID
     val requestEpoch = pending.requestEpoch
@@ -797,13 +825,13 @@ internal fun SessionFeature.follow(statuses: Flow<PromptOutbox.Status>, pending:
         val sessionID: String
         when (val result = outcome.outcome) {
             is DeliveryOutcome.Failed -> {
-                result.created?.let { send(Action.SessionCreated(it)) }
+                result.created?.let { send(Action.SessionCreated(it, messageID = messageID, draftID = draftID)) }
                 send(Action.PromptFailed(result.sessionID, result.error, latest))
                 return@run
             }
             is DeliveryOutcome.Withdrawn -> return@run
             is DeliveryOutcome.Sent -> {
-                result.created?.let { send(Action.SessionCreated(it)) }
+                result.created?.let { send(Action.SessionCreated(it, messageID = messageID, draftID = draftID)) }
                 result.appliedModel?.let { send(Action.ModelApplied(result.sessionID, it)) }
                 result.appliedAgent?.let { send(Action.AgentApplied(result.sessionID, it)) }
                 sessionID = result.sessionID

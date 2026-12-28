@@ -228,8 +228,20 @@ val State.dictationRecording: Int get() = dictation.recording
 fun State.withDictationRecording(value: Int): State = updateDictation { it.copy(recording = value) }
 val State.dictationPress: Int get() = dictation.press
 fun State.withDictationPress(value: Int): State = updateDictation { it.copy(press = value) }
-val State.sendingDictation: DictationFeature.Sending? get() = dictation.sending
-fun State.withSendingDictation(value: DictationFeature.Sending?): State = updateDictation { it.copy(sending = value) }
+val State.sendingDictations: List<DictationFeature.Sending> get() = dictation.sendings
+fun State.withSendingDictations(value: List<DictationFeature.Sending>): State = updateDictation { it.copy(sendings = value) }
+val State.sendingDictation: DictationFeature.Sending? get() = dictation.sendings.lastOrNull()
+fun State.withSendingDictation(value: DictationFeature.Sending?): State = updateDictation {
+    if (value == null) {
+        it.copy(sendings = emptyList())
+    } else {
+        val index = it.sendings.indexOfFirst { sending -> sending.recording == value.recording }
+        if (index >= 0) it.copy(sendings = it.sendings.toMutableList().also { list -> list[index] = value })
+        else it.copy(sendings = it.sendings + value)
+    }
+}
+fun State.removeSendingDictation(recording: Int): State =
+    updateDictation { it.copy(sendings = it.sendings.filterNot { sending -> sending.recording == recording }) }
 val State.dictationEndedAt: Instant? get() = dictation.endedAt
 fun State.withDictationEndedAt(value: Instant?): State = updateDictation { it.copy(endedAt = value) }
 val State.dictationHold: DictationFeature.Hold? get() = if (dictationIsHere) dictation.hold else null

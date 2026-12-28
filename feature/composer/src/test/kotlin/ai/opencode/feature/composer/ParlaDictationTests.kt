@@ -771,10 +771,11 @@ class ParlaDictationTests {
         router.enqueue(MockResponse().setResponseCode(500).setBody("{}"))
         router.start()
         try {
+            val dir = cacheDir()
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
             val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
             // No final is answered: the flush wait is shortened so the upload failure surfaces promptly.
-            val model = ParlaDictationModel(client, cacheDir(), flushTimeout = 200.milliseconds)
+            val model = ParlaDictationModel(client, dir, flushTimeout = 200.milliseconds)
             val input = DictationInput()
             val stream = model.start(input, format)
             socket.opened.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("partial socket never opened")
@@ -786,6 +787,7 @@ class ParlaDictationTests {
             assertTrue("$failure", failure is DictationError.ServerError && failure.code == 500)
             // One retry after the server error, and still no streamed words to keep.
             assertEquals(listOf("/api/stt", "/api/stt"), router.apiPaths.toList())
+            assertTrue("a failed upload leaves no temp WAV behind", wavs(dir).isEmpty())
         } finally {
             router.server.close()
         }
@@ -1263,6 +1265,46 @@ class ParlaDictationTests {
             assertNull(end.exceptionOrNull())
             assertEquals("no retry or next segment after cancel", listOf("/api/stt"), router.apiPaths.toList())
             assertTrue("the temp WAV is deleted on cancel", wavs(dir).isEmpty())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    /**
+     * A delivery job still uploading keeps its WAV through another model's orphan sweep; once
+     * cancelled the WAV goes, and a WAV whose process died is cleaned by the next start.
+     */
+    @Test
+    fun parlaModelSweepKeepsTheTempWavOfAJobBeingFinalizedAndSweepsALostOne() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+        router.start()
+        try {
+            val dir = cacheDir()
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val client = ParlaSttClient(baseURL = router.server.url("/").toString(), language = "es")
+            val model = ParlaDictationModel(client, dir, flushTimeout = 200.milliseconds)
+            val input = DictationInput()
+            val stream = model.start(input, format)
+            input.append(DictationBuffer(speech(1_600), format))
+            input.end()
+            val finishing = launch(Dispatchers.Default) { model.finish() }
+            router.server.takeRequestTo("/api/stt")
+            val live = wavs(dir).single()
+            assertTrue(live.absolutePath in ParlaDictationModel.activeRecordingPaths())
+
+            ParlaDictationModel(client, dir)
+            assertTrue("the live job's WAV survives another model's sweep", live.exists())
+
+            model.cancel()
+            finishing.join()
+            assertTrue("cancelling closes the stream without error", stream.receiveCatching().isClosed)
+            assertFalse("cancel deletes the job's WAV", live.exists())
+
+            val lost = File(dir, "dictation-lost-job.wav").apply { writeBytes(ByteArray(44)) }
+            ParlaDictationModel(client, dir)
+            assertFalse("the next start sweeps a lost job's WAV", lost.exists())
+            assertTrue(wavs(dir).isEmpty())
         } finally {
             router.server.close()
         }
