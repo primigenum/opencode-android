@@ -593,7 +593,7 @@ class ComposerPersistenceTests {
             messageID = firstID, text = "Start in second project", attachments = emptyList(), files = emptyList(),
             wasRunning = false, delivery = OpenCodeDelivery.Steer, requestEpoch = 1, model = null,
         )
-        firstStore.receive(Action.SessionCreated(createdSession)) {
+        firstStore.receive(Action.SessionCreated(createdSession, messageID = firstID, draftID = firstID)) {
             it.copy(
                 draftBecameSessionID = createdSession.id,
                 session = createdSession,
@@ -659,7 +659,7 @@ class ComposerPersistenceTests {
             relaunchedStore.receive(Action.AgentsRequested)
             relaunchedStore.receiveNoCommands()
 
-            relaunchedStore.receive(Action.SessionCreated(createdSession)) {
+            relaunchedStore.receive(Action.SessionCreated(createdSession, messageID = firstID, draftID = firstID)) {
                 it.copy(
                     draftBecameSessionID = createdSession.id,
                     initialTranscriptIsFresh = true,
@@ -737,7 +737,7 @@ class ComposerPersistenceTests {
 
         // Let firstStore finish cleanly, then restore the mid-send snapshot where `createdSession` was persisted.
         sendGate.open()
-        firstStore.receive(Action.SessionCreated(createdSession)) {
+        firstStore.receive(Action.SessionCreated(createdSession, messageID = firstID, draftID = firstID)) {
             it.copy(
                 draftBecameSessionID = createdSession.id,
                 initialTranscriptIsFresh = true,

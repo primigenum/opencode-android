@@ -26,6 +26,12 @@ class LiveActivityActionReceiver : BroadcastReceiver() {
                     ACTION_END_CALL -> LiveActivityCommands.voiceCall.perform(VoiceCallCommand.End)
                     ACTION_TOGGLE_MUTE -> LiveActivityCommands.voiceCall.perform(VoiceCallCommand.ToggleMute)
                     ACTION_STOP_DICTATION -> LiveActivityCommands.dictation.perform(DictationCommand.Stop)
+                    ACTION_CANCEL_DICTATION -> {
+                        val recording = intent.getIntExtra(EXTRA_RECORDING, -1)
+                        if (recording >= 0) {
+                            LiveActivityCommands.dictation.perform(DictationCommand.CancelSending(recording))
+                        }
+                    }
                     ACTION_DISMISSED -> {
                         val kind = intent.getStringExtra(EXTRA_KIND)?.let { name -> Kind.entries.firstOrNull { it.name == name } }
                         val id = intent.getStringExtra(EXTRA_ID)
@@ -42,9 +48,11 @@ class LiveActivityActionReceiver : BroadcastReceiver() {
         const val ACTION_END_CALL = "ai.opencode.mobilecode.live.END_CALL"
         const val ACTION_TOGGLE_MUTE = "ai.opencode.mobilecode.live.TOGGLE_MUTE"
         const val ACTION_STOP_DICTATION = "ai.opencode.mobilecode.live.STOP_DICTATION"
+        const val ACTION_CANCEL_DICTATION = "ai.opencode.mobilecode.live.CANCEL_DICTATION"
         const val ACTION_DISMISSED = "ai.opencode.mobilecode.live.DISMISSED"
         private const val EXTRA_KIND = "kind"
         private const val EXTRA_ID = "id"
+        private const val EXTRA_RECORDING = "recording"
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         private val mutableDismissals = MutableSharedFlow<Dismissal>(extraBufferCapacity = 8)
@@ -56,6 +64,16 @@ class LiveActivityActionReceiver : BroadcastReceiver() {
             PendingIntent.getBroadcast(
                 context, action.hashCode(),
                 Intent(context, LiveActivityActionReceiver::class.java).setAction(action),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+
+        /** Cancel for one delivery job; the data and request code keep jobs' buttons distinct. */
+        fun cancelDictation(context: Context, recording: Int): PendingIntent =
+            PendingIntent.getBroadcast(
+                context, ACTION_CANCEL_DICTATION.hashCode() xor recording,
+                Intent(context, LiveActivityActionReceiver::class.java).setAction(ACTION_CANCEL_DICTATION)
+                    .setData(Uri.parse("opencode-live://dictation/cancel/$recording"))
+                    .putExtra(EXTRA_RECORDING, recording),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
 

@@ -753,6 +753,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         ) : Action
         data class VoiceCallCommandReceived(val command: VoiceCallCommand) : Action
         data class DictationCommandReceived(val command: DictationCommand) : Action
+        /** Cancel on the recording service's sending notification. */
+        data class DictationSendingCancelled(val recording: Int) : Action
         /** Shortcuts, a launcher action or a link, for this server; `AppFeature` has fetched any session the list lacked. */
         data class SystemActionOpened(
             val destination: SystemAction.Destination,
@@ -793,6 +795,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object DeletionError : CancelID
         data object VoiceCallCommands : CancelID
         data object DictationCommands : CancelID
+        data object DictationServiceCommands : CancelID
         data object UnsentDrafts : CancelID
         data object SnapshotRetry : CancelID
         data object LastKnownActivity : CancelID
@@ -921,10 +924,15 @@ fun HomeFeature.State.absorbingSharedDrafts(): HomeFeature.State {
         s.subagentStack.firstOrNull { it.navigationID == child.navigationID }?.let { s.syncAbsorbedDraft(it) }
     }
     val detail = s.sessionDetail ?: return s
-    val key = SharedDraftTarget(detail.session?.id)
+    val key = when {
+        detail.session != null -> SharedDraftTarget.Session(detail.session!!.id)
+        detail.outboxDraftID != null -> SharedDraftTarget.Draft(detail.outboxDraftID!!)
+        else -> SharedDraftTarget.NewSession
+    }
     val target = s.shareNavigationTarget
     if (target != null) {
-        if (key != target || detail.isDraft != (target == SharedDraftTarget.NewSession)) return s
+        val targetIsDraft = target == SharedDraftTarget.NewSession || target is SharedDraftTarget.Draft
+        if (key != target || detail.isDraft != targetIsDraft) return s
         s = s.copy(shareNavigationTarget = null)
     }
     val shared = s.sharedDrafts.removeValue(key) ?: return s
@@ -1040,8 +1048,17 @@ fun HomeFeature.State.makeDraft(
         current.retargetToDraft(directory = callDirectory, model = draft.currentModel, reason = transition.reason)
     }
     draft = s.finishingDetailTransition(draft, voice, transition.keepsIdentity)
-    val (restored, withDraft) = s.restoringPersistedDraft(draft, preservesExplicitProject = directory != null)
+    val (restored, restoredDraft) = s.restoringPersistedDraft(draft, preservesExplicitProject = directory != null)
     s = restored
+    var withDraft = restoredDraft
+    // Words a failed send kept for this unsent draft's lane wait for the screen that opens it.
+    if (outboxDraftID != null) {
+        val shared = s.sharedDrafts.removeValue(SharedDraftTarget.Draft(outboxDraftID))
+        if (shared != null) {
+            withDraft = withDraft.absorb(shared)
+            s.syncAbsorbedDraft(withDraft)
+        }
+    }
     return s to withDraft
 }
 

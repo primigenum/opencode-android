@@ -13,6 +13,8 @@ import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.hasLiveDictation
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.session.isVoiceAvailable
+import ai.opencode.feature.composer.DictationFeature
+import ai.opencode.feature.composer.DictationRecordingServiceClient
 import ai.opencode.feature.system.liveactivity.DictationCommand
 import ai.opencode.feature.system.liveactivity.DictationLiveActivityClient
 import ai.opencode.feature.system.liveactivity.VoiceCallCommand
@@ -72,22 +74,23 @@ internal fun HomeFeature.reduceSystem(state: State, action: Action): HomeReduced
         }
     }
 
-    is Action.DictationCommandReceived -> {
-        val child = state.subagentStack.lastOrNull { it.hasLiveDictation }
-        when {
-            child != null -> when (action.command) {
-                DictationCommand.Stop -> Reduced(state, Effect.send(Action.SubagentStack(child.navigationID, SessionFeature.Action.dictationStopRequested)))
-            }
-            state.sessionDetail?.hasLiveDictation != true -> {
-                // No recording owns the notification the tap came from.
-                val client = dependency(DictationLiveActivityClient)
-                Reduced(state.copy(dictationActivity = null), Effect.run { client.update(null, null) })
-            }
-            else -> when (action.command) {
-                DictationCommand.Stop -> Reduced(state, Effect.send(Action.detail(SessionFeature.Action.dictationStopRequested)))
+    is Action.DictationCommandReceived -> when (val command = action.command) {
+        DictationCommand.Stop -> {
+            val child = state.subagentStack.lastOrNull { it.hasLiveDictation }
+            when {
+                child != null -> Reduced(state, Effect.send(Action.SubagentStack(child.navigationID, SessionFeature.Action.dictationStopRequested)))
+                state.sessionDetail?.hasLiveDictation != true -> {
+                    // No recording owns the notification the tap came from.
+                    val client = dependency(DictationLiveActivityClient)
+                    Reduced(state.copy(dictationActivity = null), Effect.run { client.update(null, null) })
+                }
+                else -> Reduced(state, Effect.send(Action.detail(SessionFeature.Action.dictationStopRequested)))
             }
         }
+        is DictationCommand.CancelSending -> cancelDictationSending(state, command.recording)
     }
+
+    is Action.DictationSendingCancelled -> cancelDictationSending(state, action.recording)
 
     is Action.SharesReceived -> sharesReceived(state, action.shares)
 
@@ -104,6 +107,42 @@ internal fun HomeFeature.reduceSystem(state: State, action: Action): HomeReduced
     }
 
     else -> Reduced(state)
+}
+
+/**
+ * Cancel on the recording service's or the Live Update's sending notification: the job's own
+ * screen discards its press (no POST, WAV removed) and removes it, which stops the service and
+ * notification. A notification no job owns is retired here.
+ */
+private fun HomeFeature.cancelDictationSending(state: State, recording: Int): HomeReduced {
+    val child = state.subagentStack.lastOrNull { screen -> screen.sendingDictations.any { it.recording == recording } }
+    if (child != null) {
+        return Reduced(
+            state,
+            Effect.send(
+                Action.SubagentStack(
+                    child.navigationID,
+                    SessionFeature.Action.Dictation(DictationFeature.Action.CancelSending(recording)),
+                ),
+            ),
+        )
+    }
+    if (state.sessionDetail?.sendingDictations?.any { it.recording == recording } == true) {
+        return Reduced(
+            state,
+            Effect.send(Action.detail(SessionFeature.Action.Dictation(DictationFeature.Action.CancelSending(recording)))),
+        )
+    }
+    var next = state
+    var effect: Effect<Action> = Effect.none()
+    if (state.dictationActivity?.sending == recording) {
+        next = next.copy(dictationActivity = null)
+        val client = dependency(DictationLiveActivityClient)
+        effect = Effect.merge(effect, Effect.run { client.update(null, null) })
+    }
+    val service = dependency(DictationRecordingServiceClient)
+    effect = Effect.merge(effect, Effect.run { service.update(next.dictationServiceState()) })
+    return Reduced(next, effect)
 }
 
 private fun HomeFeature.sharesReceived(state: State, shares: List<ReceivedShare>): HomeReduced {
@@ -129,6 +168,7 @@ private fun HomeFeature.sharesReceived(state: State, shares: List<ReceivedShare>
             if (s.sessionDetail?.isDraft != true) s = s.openingDraft(reason = "something was shared to the app")
             Reduced(s)
         }
+        is SharedDraftTarget.Draft -> Reduced(s)
     }
 }
 

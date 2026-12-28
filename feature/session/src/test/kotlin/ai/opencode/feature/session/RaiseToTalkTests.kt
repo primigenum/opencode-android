@@ -170,11 +170,13 @@ class RaiseToTalkTests {
         assertNull(store.state.voice)
         assertEquals(DictationFeature.Phase.Recording, store.state.dictationPhase)
 
-        // Let go to send, last words still finalizing: still nothing.
-        store.send(Action.dictationSendTapped) { it.withDictationPhase(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer)) }
+        // Let go to send, last words still finalizing in its delivery job: still nothing.
+        store.send(Action.dictationSendTapped)
+        assertEquals(DictationFeature.Phase.Idle, store.state.dictationPhase)
+        assertEquals(1, store.state.sendingDictations.size)
         store.send(Action.RaisedToEar)
         assertNull(store.state.voice)
-        assertTrue(store.state.isFinishingDictation)
+        assertTrue(store.state.dictationBlocksRaise { java.time.Instant.EPOCH })
 
         h.skipInFlightEffects()
         assertEquals("The raise never cancelled the recording", 0, cancels.value)

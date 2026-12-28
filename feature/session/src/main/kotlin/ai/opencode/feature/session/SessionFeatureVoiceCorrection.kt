@@ -142,7 +142,7 @@ private fun findAllReplaceMatches(draft: String, scope: TextSpan, target: String
 }
 
 internal fun SessionFeature.startVoiceCorrection(state: State, selection: TextSpan?): Reduced<State, Action> {
-    if (state.hasLiveDictation || state.sendingDictation != null || state.callOwnsAudio) return Reduced(state)
+    if (state.hasLiveDictation || state.dictationSendPending || state.callOwnsAudio) return Reduced(state)
     val captured = validSpan(selection, state.draft.length)
     haptics.play(Haptic.tap)
     val started = DictationFeature.start(
@@ -364,6 +364,6 @@ internal fun SessionFeature.undoVoiceCorrection(state: State, extra: Effect<Acti
 }
 
 internal fun SessionFeature.voiceCorrectionUndoTapped(state: State): Reduced<State, Action> {
-    if (!state.dictationIsHere || state.hasLiveDictation || state.sendingDictation != null) return Reduced(state)
+    if (!state.dictationIsHere || state.hasLiveDictation || state.dictationSendPending) return Reduced(state)
     return undoVoiceCorrection(state.clearVoiceCorrectionSelection())
 }

@@ -140,10 +140,15 @@ data class SharedComposerDraft(
 /** Which composer a share lands in. */
 sealed interface SharedDraftTarget {
     data class Session(val id: String) : SharedDraftTarget
+    /** An unsent draft lane (`outboxDraftID`); words wait for that lane's screen. */
+    data class Draft(val id: String) : SharedDraftTarget
     data object NewSession : SharedDraftTarget
 
     val sessionID: String?
         get() = (this as? Session)?.id
+
+    val draftID: String?
+        get() = (this as? Draft)?.id
 
     companion object {
         operator fun invoke(sessionID: String?): SharedDraftTarget = sessionID?.let(::Session) ?: NewSession

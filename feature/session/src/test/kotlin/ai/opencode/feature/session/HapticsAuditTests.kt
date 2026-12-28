@@ -255,7 +255,7 @@ class HapticsAuditTests {
         store.send(Action.micPressLocked)
         val since = Since(log)
         store.send(Action.dictationSendTapped)
-        store.receive(Action.DeferredSendReady::class)
+        store.receive({ it is Action.Dictation && it.action is DictationFeature.Action.Stopped }, "dictationStopped")
         assertEquals(listOf("tap"), since.names)
         h.skipInFlightEffects()
     }

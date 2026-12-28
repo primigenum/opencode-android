@@ -769,7 +769,7 @@ private fun SessionAttachmentDropdown(
     val expanded = menu.plusMenuIsOpen
     val supportsFileUploads by store.observe { it.supportsFileUploads }
     val wantsLocation by store.observe { it.pendingLocation != null || it.isLocating }
-    val dictationIdle by store.observe { !it.hasLiveDictation && it.sendingDictation == null && !it.callOwnsAudio }
+    val dictationIdle by store.observe { !it.hasLiveDictation && !it.dictationSendPending && !it.callOwnsAudio }
     val showsMic by remember { shared(SharedKeys.dictation).flow }.collectAsState(shared(SharedKeys.dictation).value)
     val packageManager = LocalContext.current.packageManager
     val hasCamera = remember(packageManager) { packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }

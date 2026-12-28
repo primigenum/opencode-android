@@ -911,7 +911,8 @@ object LiveCapture {
         val running = Running(
             record = AudioRecordCapture(record),
             onStop = {
-                DictationRecordingService.stop(appContext)
+                // The foreground service stays up while the recording's delivery job finalizes or
+                // uploads its WAV; Home stops it once no recording or sending job is left.
                 audio.recordingStopped(recording)
             },
             removeObservers = {

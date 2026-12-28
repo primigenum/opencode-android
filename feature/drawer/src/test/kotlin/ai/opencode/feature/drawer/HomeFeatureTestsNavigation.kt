@@ -569,12 +569,12 @@ class HomeFeatureTestsNavigation {
     }
 
     /**
-     * A recording let go to send in the first session that is still finalizing when the screen
-     * moves on turns into a draft in the first session: it never sends to the next session and
-     * keeps its words in the first's draft.
+     * A message let go to send in the first session keeps following it when the screen moves on:
+     * its last words land in that session and go out there, not into the next session, and no
+     * words are left in the first session's draft.
      */
     @Test
-    fun aMessageFinishingToSendWhenLeavingKeepsItsWordsInTheOriginDraft() = homeTest { h ->
+    fun aMessageFinishingToSendWhenLeavingDeliversToItsOrigin() = homeTest { h ->
         val first = OpenCodeSession(id = "ses_first", serverTitle = "First", projectID = "p", directory = "/work", updatedAt = date(2_000))
         val second = OpenCodeSession(id = "ses_second", serverTitle = "Second", projectID = "p", directory = "/work", updatedAt = date(1_000))
         val state = h.state {
@@ -612,34 +612,35 @@ class HomeFeatureTestsNavigation {
         feed.trySend("first words")
         store.receiveBounded(dictationUpdated("first words"), "dictationUpdated(first words)")
         store.send(detail(SessionFeature.Action.micPressReleased))
-        assertEquals(DictationFeature.Phase.Finishing(send = OpenCodeDelivery.Steer), store.state.sessionDetail?.dictationPhase)
+        assertEquals(DictationFeature.Phase.Idle, store.state.sessionDetail?.dictationPhase)
+        assertNull(store.state.sessionDetail?.dictationHold)
+        assertEquals("", store.state.sessionDetail?.draft)
+        assertEquals("Typed in first first words", store.state.sessionDetail?.dictation?.sendings?.lastOrNull()?.draft?.text)
+        assertEquals(first.id, store.state.sessionDetail?.dictation?.sendings?.lastOrNull()?.sessionID)
 
         store.send(Action.SessionTapped(second.id))
         assertEquals(second, store.state.sessionDetail?.session)
         assertEquals("", store.state.sessionDetail?.draft)
         assertEquals(false, store.state.sessionDetail?.isDictating)
         assertNull(store.state.sessionDetail?.dictationHold)
-        assertEquals(DictationFeature.Phase.Finishing(send = null), store.state.sessionDetail?.dictation?.phase)
+        assertEquals(DictationFeature.Phase.Idle, store.state.sessionDetail?.dictation?.phase)
+        assertEquals(listOf(first.id), store.state.sessionDetail?.dictation?.sendings?.map { it.sessionID })
 
         feed.trySend("first words, all of it")
         feed.close()
         store.receiveBounded(dictation { it is DictationFeature.Action.Stopped }, "dictationStopped")
-        store.receiveBounded(
-            { action ->
-                val delegate = (action.detailAction as? SessionFeature.Action.Delegate)?.delegate as? SessionFeature.Delegate.KeepDraft
-                delegate?.target == SharedDraftTarget.Session(first.id) && delegate.draft.text == "first words, all of it"
-            },
-            "delegate.keepDraft(first)",
-        )
-        assertEquals(
-            "Typed in first\n\nfirst words, all of it",
-            store.withDependencies { store.state.sharedDrafts[SharedDraftTarget.Session(first.id)]?.text },
-        )
+        withTimeout(5.seconds) {
+            while (sent.value.isEmpty()) {
+                store.skipReceivedActions()
+                delay(1)
+            }
+        }
+        assertEquals(listOf(Sent(first.id, "Typed in first first words, all of it")), sent.value)
         assertEquals("", store.state.sessionDetail?.draft)
-        assertTrue("A message finishing to send must not go out to the next session", sent.value.isEmpty())
 
         store.send(Action.SessionTapped(first.id))
-        assertEquals("Typed in first\n\nfirst words, all of it", store.state.sessionDetail?.draft)
+        assertEquals(first, store.state.sessionDetail?.session)
+        assertEquals("", store.state.sessionDetail?.draft)
         h.skipInFlightEffects()
     }
 

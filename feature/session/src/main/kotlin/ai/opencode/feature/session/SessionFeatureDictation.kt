@@ -1,5 +1,7 @@
 package ai.opencode.feature.session
 
+import ai.opencode.feature.composer.ComposerAttachmentsFeature
+import ai.opencode.feature.composer.ComposerAutocompleteState
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.SharedComposerDraft
 import ai.opencode.feature.composer.SharedDraftTarget
@@ -14,7 +16,10 @@ import ai.opencode.feature.session.SessionFeature.CancelID
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.DictationHoldRelease
+import ai.opencode.feature.composer.RequestDockFeature
+import ai.opencode.feature.composer.isConnectText
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeSession
 
 // The mic and dictation. `:feature:composer`'s `DictationFeature` owns the recording's state; this
 // file is the session's glue.
@@ -28,7 +33,7 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
     val dictationAction = (action as? Action.Dictation)?.action ?: return null
     return when (dictationAction) {
         DictationFeature.Action.MicTapped -> {
-            if (!state.dictationIsHere && (state.hasLiveDictation || state.sendingDictation != null)) {
+            if (!state.dictationIsHere && state.hasLiveDictation) {
                 Reduced(state)
             } else if (state.isDictating) {
                 haptics.play(Haptic.tap)
@@ -75,13 +80,14 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
             }
         }
 
+        DictationFeature.Action.SendTapped -> dictationSendTapped(state, OpenCodeDelivery.Steer)
+        DictationFeature.Action.QueueTapped -> dictationSendTapped(state, OpenCodeDelivery.Queue)
+
         is DictationFeature.Action.MicPressArmed,
         DictationFeature.Action.MicPressInterrupted,
         DictationFeature.Action.MicPressLocked,
         DictationFeature.Action.InsertTapped,
         DictationFeature.Action.StopRequested,
-        DictationFeature.Action.SendTapped,
-        DictationFeature.Action.QueueTapped,
         DictationFeature.Action.Ready,
         -> Reduced(state)
 
@@ -113,15 +119,29 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
             }
         }
 
-        is DictationFeature.Action.Stopped ->
-            if (dictationAction.recording != state.dictationRecording) {
-                sendingDictationStopped(dictationAction.errorMessage, dictationAction.recording, state)
-            } else if (state.dictation.isCorrection) {
-                voiceCorrectionStopped(dictationAction.errorMessage, dictationAction.notice, state)
-            } else {
-                dictationStopped(dictationAction.errorMessage, dictationAction.notice, state)
+        is DictationFeature.Action.Stopped -> {
+            val job = state.sendingDictations.firstOrNull { it.recording == dictationAction.recording }
+            when {
+                job != null -> deliveryStopped(dictationAction.errorMessage, dictationAction.notice, job, state)
+                dictationAction.recording != state.dictationRecording -> Reduced(state)
+                state.dictation.isCorrection -> voiceCorrectionStopped(dictationAction.errorMessage, dictationAction.notice, state)
+                else -> dictationStopped(dictationAction.errorMessage, dictationAction.notice, state)
             }
+        }
+
+        is DictationFeature.Action.CancelSending -> cancelDictationSending(state, dictationAction.recording)
     }
+}
+
+/**
+ * Cancel on the delivery notification: the job leaves state before its last words land, so no
+ * prompt is posted, and its press is discarded (the upload stops and the temp WAV is deleted).
+ */
+private fun SessionFeature.cancelDictationSending(state: State, recording: Int): Reduced<State, Action> {
+    val job = state.sendingDictations.firstOrNull { it.recording == recording } ?: return Reduced(state)
+    var next = state.removeSendingDictation(recording)
+    if (next.isVoiceAvailable) next = next.withDictationEndedAt(date.now())
+    return Reduced(next, Effect.run { dictation.cancel(job.press) })
 }
 
 /** The quiet notice's auto-dismiss; replacing or clearing the notice cancels it first. */
@@ -136,31 +156,17 @@ internal fun SessionFeature.scheduleNoticeExpiry(recording: Int): Effect<Action>
 private fun SessionFeature.micPressBegan(state: State): Reduced<State, Action> {
     // A call owns the audio session while it lasts.
     if (state.isDictating || state.callOwnsAudio) return Reduced(state)
-    if (!state.dictationIsHere && (state.hasLiveDictation || state.sendingDictation != null)) return Reduced(state)
+    if (!state.dictationIsHere && state.hasLiveDictation) return Reduced(state)
     var next = state
     val phase = next.dictationPhase
     if (phase is DictationFeature.Phase.Finishing) {
         // Let go to send and pressed again before its last words landed: that message finalizes
-        // and goes out on its own, with its draft, and this press records the next one into an
-        // empty composer.
+        // and goes out on its own, as a delivery job with its draft, and this press records the
+        // next one into an empty composer.
         val send = phase.send
-        val hold = next.dictationHold
-        if (send == null || hold == null || next.sendingDictation != null || next.isAnsweringRequest ||
-            next.pendingFiles.any { it.isUploading }
-        ) {
-            return Reduced(next)
-        }
-        val draft = next.draftState.copy(text = hold.text)
-        next = next.withSendingDictation(
-            DictationFeature.Sending(
-                recording = next.dictationRecording,
-                draft = draft,
-                delivery = send,
-                base = next.dictationBase,
-                sessionID = next.session?.id,
-            ),
-        )
-        next = next.withDictationRecording(next.dictationRecording + 1).withDraftState(DraftState())
+        if (send == null || next.isAnsweringRequest) return Reduced(next)
+        val detached = detachDictationSend(next, send) ?: return Reduced(next)
+        next = detached.state
     }
     haptics.play(Haptic.tap)
     val start = startDictation(next)
@@ -193,7 +199,82 @@ private fun SessionFeature.micPressReleased(state: State): Reduced<State, Action
     }
     if (state.dictationPhase != DictationFeature.Phase.Recording) return Reduced(state)
     haptics.play(Haptic.tap)
-    return finishDictation(state, send = OpenCodeDelivery.Steer)
+    val finishing = finishDictation(state, send = OpenCodeDelivery.Steer)
+    val detached = detachDictationSend(finishing.state, OpenCodeDelivery.Steer)
+    return if (detached == null) finishing else Reduced(detached.state, Effect.merge(finishing.effect, detached.effect))
+}
+
+/** The bar's Send or Queue: a recording let go to send becomes a delivery job and the screen goes idle. */
+private fun SessionFeature.dictationSendTapped(state: State, delivery: OpenCodeDelivery): Reduced<State, Action> =
+    detachDictationSend(state, delivery) ?: Reduced(state)
+
+/**
+ * Takes a recording let go to send out of the composer and bar at once: its delivery job keeps
+ * following the origin session, recording and final words on its own. Null when the send stays in
+ * place as before: it answers a request, has files uploading or failed, is a connect command,
+ * belongs to another screen, or the screen can't send.
+ */
+private fun SessionFeature.detachDictationSend(state: State, delivery: OpenCodeDelivery): Reduced<State, Action>? {
+    val dictation = state.dictation
+    if (dictation.phase != DictationFeature.Phase.Finishing(send = delivery)) return null
+    if (!state.dictationIsHere || state.isAnsweringRequest || state.isSubagentSession) return null
+    if (dictation.isCorrection) return null
+    val hold = state.dictationHold
+    val draft = state.draftState.copy(text = hold?.text ?: state.draft)
+    if (isConnectText(draft.text)) return null
+    if (state.pendingFiles.any { it.isUploading || it.isFailed }) return null
+    val originID = dictation.origin?.sessionID ?: state.session?.id
+    val origin = when {
+        originID == null -> null
+        state.session?.id == originID -> state.session
+        else -> state.familySessions.firstOrNull { it.id == originID }
+    }
+    // A draft has no session yet: its outbox lane is named before the first prompt exists, so
+    // jobs detached from it share one lane and don't each create a session.
+    val mintsDraftLane = state.session == null && state.outboxDraftID == null
+    val draftLaneID = state.outboxDraftID ?: if (state.session == null) serverID.messageID() else null
+    val job = DictationFeature.Sending(
+        recording = dictation.recording,
+        press = dictation.press,
+        draft = draft,
+        delivery = delivery,
+        base = dictation.base,
+        sessionID = originID,
+        origin = origin,
+        model = state.sendModel,
+        agent = if (state.agentSelection.isEnabled.value) state.sendAgent else null,
+        draftProject = state.draftProject,
+        draftID = draftLaneID,
+        mintsDraftLane = mintsDraftLane,
+        wasRunning = state.isRunning,
+        sharedMessageID = state.sharedMessageID,
+        sharedSessionID = state.sharedSessionID,
+    )
+    val emptied = state.updateDictation {
+        it.copy(
+            phase = DictationFeature.Phase.Idle,
+            hold = null,
+            origin = null,
+            detachedTranscript = null,
+            isCorrection = false,
+            correctionTranscript = "",
+            base = "",
+            error = null,
+            notice = null,
+            noticeCount = null,
+            sendPending = false,
+            recording = it.recording + 1,
+            sendings = it.sendings + job,
+        )
+    }.withDraftState(DraftState())
+    val next = emptied.copy(
+        voiceCorrection = VoiceCorrection(),
+        sharedMessageID = null,
+        sharedSessionID = null,
+        outboxDraftID = if (state.session == null) draftLaneID else state.outboxDraftID,
+        composerAttachments = emptied.composerAttachments.copy(sendAfterUploads = null),
+    )
+    return Reduced(next)
 }
 
 private fun SessionFeature.sceneEnteredBackground(state: State): Reduced<State, Action> {
@@ -215,37 +296,152 @@ private fun SessionFeature.sceneEnteredBackground(state: State): Reduced<State, 
     )
     // (Send Now's wake read comes back with the return's run-state read.) Background audio keeps
     // the mic and the speech model running, so leaving changes nothing: the words keep collecting
-    // and the bar is as it was on return. Only a send can't happen from here: if one was still
-    // waiting on its last words, they land in the draft.
+    // and the bar is as it was on return. Delivery jobs already sent from the bar keep going to
+    // their origin; only a legacy in-place finishing send falls back to the draft.
     next = next.updateDictation { it.enterBackground() }
     return Reduced(next, Effect.merge(stopsReads, syncAndFlushPersistedComposer(next)))
 }
 
-/** A recording let go to send while a newer one records: its last words landed. */
-private fun SessionFeature.sendingDictationStopped(errorMessage: String?, recording: Int, state: State): Reduced<State, Action> {
-    val sending = state.sendingDictation
-    if (sending == null || sending.recording != recording) return Reduced(state)
-    var next = state.withSendingDictation(null)
+/**
+ * A delivery job ended: its last words landed or the engine failed. It goes to the session whose
+ * job it is, whether that screen is the one on view or another; a failure or a refused send keeps
+ * its words in the origin's draft.
+ */
+private fun SessionFeature.deliveryStopped(
+    errorMessage: String?,
+    notice: DictationFeature.Notice?,
+    job: DictationFeature.Sending,
+    state: State,
+): Reduced<State, Action> {
+    var next = state.removeSendingDictation(job.recording)
     if (next.isVoiceAvailable) next = next.withDictationEndedAt(date.now())
-    if (errorMessage != null) {
-        haptics.play(Haptic.error)
-        return Reduced(next)
+    val originIsHere = next.isDeliveryOrigin(job)
+    var effects: Effect<Action> = Effect.none()
+    if (originIsHere && !next.dictation.hasLive) {
+        if (errorMessage != null) {
+            haptics.play(Haptic.error)
+            next = next.withDictationError(errorMessage).withDictationNotice(null)
+            effects = Effect.merge(effects, Effect.cancel(CancelID.DictationNotice))
+        } else if (notice != null) {
+            next = next.withDictationError(null).withDictationNotice(notice)
+            effects = Effect.merge(effects, scheduleNoticeExpiry(next.dictationRecording))
+        }
     }
-    // Sent only into the session it was sent in, while the user is here to see it; otherwise its
-    // words wait as a draft in that session. A request holding the composer can't take a message:
-    // it waits as one.
-    if (sending.sessionID != next.session?.id || !next.isSceneActive || sending.keepsAsDraft || next.isAnsweringRequest) {
-        return keepUnsent(sending, next)
+    val content = job.draft
+    val hasContent = content.text.isNotBlank() || content.attachments.isNotEmpty() || content.files.isNotEmpty() ||
+        content.location != null || content.quotes.isNotEmpty()
+    if (!hasContent) return Reduced(next, effects)
+    // No final words (an error, or the engine heard no speech): the typed base goes back to the
+    // origin's draft and never posts as if dictated.
+    if (errorMessage != null || notice == DictationFeature.Notice.NoSpeech) {
+        val kept = keepUnsent(job, next)
+        return Reduced(kept.state, Effect.merge(effects, kept.effect))
     }
-    // Sent through the composer's own path, with the newer recording's composer set aside and left running.
-    val composer = next.draftState
-    val composerIsDictated = next.draftFromDictation
-    val dictated = sending.draft.text.trimEnd() != sending.base.trimEnd()
+    val origin = job.origin?.takeIf { it.id == job.sessionID }
+        ?: next.familySessions.firstOrNull { it.id == job.sessionID }
+    if ((job.sessionID != null && origin == null) || origin?.parentID != null) {
+        val kept = keepUnsent(job, next)
+        return Reduced(kept.state, Effect.merge(effects, kept.effect))
+    }
+    if (originIsHere && next.isAnsweringRequest) {
+        val kept = keepUnsent(job, next)
+        return Reduced(kept.state, Effect.merge(effects, kept.effect))
+    }
+    val dictated = job.draft.text.trimEnd() != job.base.trimEnd()
+    if (originIsHere) {
+        val before = next.promptStates.keys
+        val composer = next
+            .withDraftState(job.draft, dictated = dictated)
+            .copy(sharedMessageID = job.sharedMessageID, sharedSessionID = job.sharedSessionID)
+        val sent = sendComposer(
+            job.delivery, composer, isDeferred = true, keepsDictation = true,
+            picks = SendPicks(job.model, job.agent),
+        )
+        val accepted = sent.state.promptStates.keys.any { it !in before }
+        if (!accepted) {
+            val kept = keepUnsent(job, next)
+            return Reduced(kept.state, Effect.merge(effects, kept.effect))
+        }
+        // The job's words left the composer; whatever was typed or recorded since stays.
+        val merged = sent.state.copy(
+            draft = next.draft,
+            draftFromDictation = next.draftFromDictation,
+            nonSendNewlineDraft = next.nonSendNewlineDraft,
+            autocomplete = next.autocomplete,
+            composerAttachments = next.composerAttachments,
+            voiceCorrection = next.voiceCorrection,
+            sharedMessageID = next.sharedMessageID,
+            sharedSessionID = next.sharedSessionID,
+        )
+        return Reduced(merged, Effect.merge(effects, sent.effect))
+    }
+    // The origin is another screen: a throwaway state of that session sends it, so the live screen
+    // keeps its own composer, recording and transcript untouched.
+    val shadow = shadowDeliveryState(next, job, origin, dictated)
     val sent = sendComposer(
-        sending.delivery, isDeferred = true, keepsDictation = true,
-        state = next.withDraftState(sending.draft, dictated = dictated),
+        job.delivery, shadow, isDeferred = true, keepsDictation = true, shadow = true,
+        picks = SendPicks(job.model, job.agent),
     )
-    return Reduced(sent.state.withDraftState(composer, dictated = composerIsDictated), sent.effect)
+    if (sent.state.promptStates.isEmpty()) {
+        val kept = keepUnsent(job, next)
+        return Reduced(kept.state, Effect.merge(effects, kept.effect))
+    }
+    return Reduced(next, Effect.merge(effects, sent.effect))
+}
+
+/** A minimal state of the job's origin session, so the send runs its normal path without touching this screen. */
+private fun SessionFeature.shadowDeliveryState(
+    state: State,
+    job: DictationFeature.Sending,
+    origin: OpenCodeSession?,
+    dictated: Boolean,
+): State {
+    val base = state.copy(
+        session = origin,
+        familySessions = if (origin != null) listOf(origin) else emptyList(),
+        familyRootID = origin?.id,
+        items = emptyList(),
+        isLoading = false,
+        isAwaitingReply = false,
+        isExternallyActive = job.wasRunning,
+        isUndoingLastMessage = false,
+        pendingModel = job.model,
+        currentModel = job.model,
+        draftProject = job.draftProject,
+        outboxDraftID = job.draftID,
+        sharedMessageID = job.sharedMessageID,
+        sharedSessionID = job.sharedSessionID,
+        sharedSend = null,
+        requestDock = RequestDockFeature.State(),
+        voice = null,
+        voiceCorrection = VoiceCorrection(),
+        autocomplete = ComposerAutocompleteState(),
+        composerAttachments = ComposerAttachmentsFeature.State(),
+        dictation = DictationFeature.State(),
+        browsingWindowStartID = null,
+        promptStates = emptyMap(),
+        queuedInputs = emptyList(),
+        pendingPromptPositions = emptyMap(),
+        queuedInputImages = emptyMap(),
+        cancelledInputIDs = emptySet(),
+        sentDeliveries = emptyMap(),
+        deliveryOverrides = emptyMap(),
+        failedSends = emptyList(),
+        movingFailedSendID = null,
+        optimisticPromptIDs = emptySet(),
+        echoedPromptIDs = emptySet(),
+        pendingNoticeIDs = emptySet(),
+        queuedPicks = emptyMap(),
+        callSessionID = null,
+        draftBecameSessionID = null,
+        promotedPromptIDs = emptyList(),
+        agentSelection = state.agentSelection.copy(queuedPicks = emptyMap()),
+    ).withDraftState(job.draft, dictated = dictated)
+    return base.copy(
+        sharedMessageID = job.sharedMessageID,
+        sharedSessionID = job.sharedSessionID,
+        composerAttachments = base.composerAttachments.copy(sendAfterUploads = null, unstartedUploadIDs = emptyList()),
+    )
 }
 
 /** The live recording ended: its words land, and a send waiting on them goes. */

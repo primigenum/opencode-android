@@ -9,6 +9,9 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodeProject
+import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.currentCoroutineContext
@@ -40,14 +43,32 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
 
     data class Sending(
         val recording: Int,
+        /** The client press that produced the WAV, so Cancel can discard it before the POST. */
+        val press: Int = 0,
         /** The draft it sends; this reducer only rewrites its text. */
         val draft: DraftState,
         val delivery: OpenCodeDelivery,
         val base: String = "",
         /** The session it was sent in; null for a draft. It goes out only there. */
         val sessionID: String? = null,
-        /** Stopped from the notification, or the app left: its words wait as a draft instead of sending. */
-        val keepsAsDraft: Boolean = false,
+        /**
+         * The origin screen's session, copied when the job leaves its screen: sends from another
+         * screen build a throwaway origin state from it, so the job follows the origin immutably.
+         */
+        val origin: OpenCodeSession? = null,
+        /** The model and agent the send applies, captured with the job. */
+        val model: OpenCodeModelRef? = null,
+        val agent: String? = null,
+        /** A draft origin's project and outbox lane, when it has no session yet. */
+        val draftProject: OpenCodeProject? = null,
+        val draftID: String? = null,
+        /** [draftID] was minted at detach for a plain new-session draft, not an existing unsent lane. */
+        val mintsDraftLane: Boolean = false,
+        /** Whether the origin was running when the job was created (a shadow send's run state). */
+        val wasRunning: Boolean = false,
+        /** A share sheet's IDs for this send, kept off the composer once the job takes them. */
+        val sharedMessageID: String? = null,
+        val sharedSessionID: String? = null,
     )
 
     data class Hold(
@@ -93,8 +114,8 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val press: Int,
         val hold: Hold?,
         val transcript: String,
-        /** An earlier recording still finalizing for the session it was sent in. */
-        val sending: Sending?,
+        /** Earlier recordings still finalizing for the session they were sent in. */
+        val sendings: List<Sending> = emptyList(),
         /** It was answering a pending request here: it ends with this screen instead of following to the next. */
         val isAnswer: Boolean = false,
         /** A voice-correction recording: it never lands in the draft and is dropped across screens. */
@@ -113,15 +134,14 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         /** What was typed before the recording, spaced for its words to follow. */
         val base: String = "",
         /**
-         * Which recording the dictation events belong to. A press while the last
-         * recording finalizes to send starts a new one; the last keeps finalizing
-         * as [sending] and goes out on its own.
+         * Which recording the dictation events belong to. A recording let go to send leaves
+         * its delivery job in [sendings] and bumps this, so the next recording starts a new one.
          */
         val recording: Int = 0,
         /** The client's token for the live recording's press, so a late stop or cancel only ends its own press. */
         val press: Int = 0,
-        /** A recording let go to send whose last words are still finalizing while a newer press records. */
-        val sending: Sending? = null,
+        /** Recordings let go to send whose last words are still finalizing; each goes out on its own. */
+        val sendings: List<Sending> = emptyList(),
         /** When the last recording ended (sent, stopped, cancelled or yielded), for Raise to Talk's grace after it. */
         val endedAt: Instant? = null,
         /**
@@ -149,6 +169,11 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         val correctionTranscript: String = "",
         val noticeCount: Int? = null,
     ) {
+        /** The latest delivery job, for callers that only expect one. */
+        val sending: Sending? get() = sendings.lastOrNull()
+
+        fun withSendings(value: List<Sending>): State = copy(sendings = value)
+
         /** Whether this recording is shown on [sessionID]'s screen (a draft is null). */
         fun visibleOn(sessionID: String?): Boolean = origin == null || origin.sessionID == sessionID
 
@@ -164,7 +189,7 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
          * message, nor within [RAISE_TO_TALK_GRACE] after one ends.
          */
         fun blocksRaise(now: () -> Instant): Boolean {
-            if (hasLive || sending != null) return true
+            if (hasLive || sendings.isNotEmpty()) return true
             val ended = endedAt ?: return false
             return Duration.between(ended, now()).toMillis() < RAISE_TO_TALK_GRACE.toMillis()
         }
@@ -199,10 +224,10 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         }
 
         fun enterBackground(): State {
-            var next = this
             val phase = phase
-            if (phase is Phase.Finishing && phase.send != null) next = next.copy(phase = Phase.Finishing(send = null))
-            return next.copy(sending = next.sending?.copy(keepsAsDraft = true))
+            // Delivery jobs belong to their origin and keep going; only the legacy in-place
+            // finalizing (a request's answer) stays a draft.
+            return if (phase is Phase.Finishing && phase.send != null) copy(phase = Phase.Finishing(send = null)) else this
         }
 
         companion object {
@@ -251,6 +276,9 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
         /** Stop on the dictation notification: finish into the draft, never send. */
         data object StopRequested : Action
 
+        /** Cancel on the delivery notification: discard this job before it posts. */
+        data class CancelSending(val recording: Int) : Action
+
         /** Tapped × on the composer's error or notice. */
         data object ErrorDismissed : Action
 
@@ -293,14 +321,13 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
             }
 
             Action.StopRequested -> {
-                val next = state.copy(sending = state.sending?.copy(keepsAsDraft = true))
                 // Stop on the notification: like the bar's Stop, the words go to the
-                // draft; a send still waiting on its last words doesn't happen.
-                val phase = next.phase
+                // draft. Delivery jobs already sent aren't touched.
+                val phase = state.phase
                 if (phase is Phase.Finishing && phase.send != null) {
-                    return Reduced(next.copy(phase = Phase.Finishing(send = null)), ends(next.press, DictationEnd.Insert, dictation))
+                    return Reduced(state.copy(phase = Phase.Finishing(send = null)), ends(state.press, DictationEnd.Insert, dictation))
                 }
-                return finish(next, send = null, dictation = dictation)
+                return finish(state, send = null, dictation = dictation)
             }
 
             Action.SendTapped, Action.QueueTapped -> {
@@ -329,9 +356,12 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
 
             is Action.Updated -> {
                 if (action.recording != state.recording) {
-                    val sending = state.sending
-                    if (sending != null && sending.recording == action.recording) {
-                        return Reduced(state.copy(sending = sending.copy(draft = sending.draft.copy(text = sending.base + action.transcript))))
+                    val index = state.sendings.indexOfFirst { it.recording == action.recording }
+                    if (index >= 0) {
+                        val sending = state.sendings[index]
+                        return Reduced(state.withSendings(state.sendings.toMutableList().also {
+                            it[index] = sending.copy(draft = sending.draft.copy(text = sending.base + action.transcript))
+                        }))
                     }
                 }
                 if (action.recording == state.recording && state.isCorrection) {
@@ -348,6 +378,9 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
 
             Action.MicTapped, Action.MicPressBegan, Action.MicPressReleased, Action.MicPressCancelled ->
                 return Reduced(state)
+
+            // Delivery jobs live in the session's state; this reducer only mirrors their text.
+            is Action.CancelSending -> return Reduced(state)
         }
     }
 

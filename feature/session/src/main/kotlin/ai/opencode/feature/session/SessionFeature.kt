@@ -674,7 +674,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             val error: OpenCodeClientError,
             val restoring: OpenCodeDelivery? = null,
         ) : Action
-        data class SessionCreated(val session: OpenCodeSession) : Action
+        /** [messageID] and [draftID] name the send that created it, so another screen's create isn't adopted. */
+        data class SessionCreated(val session: OpenCodeSession, val messageID: String? = null, val draftID: String? = null) : Action
         /** The empty session a call started on a draft asked for. */
         data class CallSessionResponse(val result: Result<OpenCodeSession>) : Action
         data class PromptFailed(val sessionID: String?, val error: OpenCodeClientError, val pending: PendingPrompt) : Action

@@ -43,6 +43,7 @@ internal class ComposerPersistenceWriter(
         var cleanedAttachmentIDs: Set<UUID>? = null
         val inMemoryFiles = HashMap<DraftKey, List<ComposerFileAttachment>>()
         val waitingShares = HashMap<DraftKey, SharedComposerDraft>()
+        val laneShares = HashMap<Pair<String, String>, SharedComposerDraft>()
     }
 
     private class Snapshot(
@@ -74,7 +75,9 @@ internal class ComposerPersistenceWriter(
 
     fun sharedDrafts(serverID: String): Map<SharedDraftTarget, SharedComposerDraft> = synchronized(lock) {
         ensureLoaded()
-        state.waitingShares.filterKeys { it.serverID == serverID }.mapKeys { SharedDraftTarget(it.key.sessionID) }
+        val waiting = state.waitingShares.filterKeys { it.serverID == serverID }.mapKeys { SharedDraftTarget(it.key.sessionID) }
+        val lanes = state.laneShares.filterKeys { it.first == serverID }.mapKeys { SharedDraftTarget.Draft(it.key.second) }
+        waiting + lanes
     }
 
     fun sharedDraft(serverID: String, sessionID: String?): SharedComposerDraft? = synchronized(lock) {
@@ -106,6 +109,21 @@ internal class ComposerPersistenceWriter(
     fun takeSharedDraft(serverID: String, sessionID: String?): SharedComposerDraft? = synchronized(lock) {
         ensureLoaded()
         state.waitingShares.remove(DraftKey(serverID, sessionID))
+    }
+
+    fun laneSharedDraft(serverID: String, draftID: String): SharedComposerDraft? = synchronized(lock) {
+        state.laneShares[serverID to draftID]
+    }
+
+    fun setLaneSharedDraft(serverID: String, draftID: String, shared: SharedComposerDraft?) {
+        synchronized(lock) {
+            val key = serverID to draftID
+            if (shared == null || shared.isEmpty) state.laneShares.remove(key) else state.laneShares[key] = shared
+        }
+    }
+
+    fun takeLaneSharedDraft(serverID: String, draftID: String): SharedComposerDraft? = synchronized(lock) {
+        state.laneShares.remove(serverID to draftID)
     }
 
     fun parkDraft(serverID: String, sessionID: String?, project: OpenCodeProject?, composer: DraftState) {
@@ -358,6 +376,7 @@ internal class ComposerPersistenceWriter(
             val current = ensureLoaded()
             state.inMemoryFiles.keys.removeAll { it.serverID == serverID }
             state.waitingShares.keys.removeAll { it.serverID == serverID }
+            state.laneShares.keys.removeAll { it.first == serverID }
             val drafts = current.drafts.filterNot { it.serverID == serverID }
             val outbox = current.outbox.filterNot { it.serverID == serverID }
             val undelivered = current.undelivered.filterNot { it.serverID == serverID }

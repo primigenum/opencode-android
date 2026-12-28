@@ -15,6 +15,7 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.composer.ComposerPersistence
+import ai.opencode.feature.composer.DictationRecordingServiceClient
 import ai.opencode.feature.composer.unsentDrafts
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.sessionComposer
@@ -66,6 +67,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
         // The call's and the recording's ongoing-notification buttons.
         val voiceLiveActivity = dependency(VoiceLiveActivityClient)
         val dictationLiveActivity = dependency(DictationLiveActivityClient)
+        val dictationService = dependency(DictationRecordingServiceClient)
         Reduced(
             load.state,
             Effect.merge(
@@ -74,6 +76,8 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
                     .cancellable(HomeFeature.CancelID.VoiceCallCommands, cancelInFlight = true),
                 Effect.run<Action> { send -> dictationLiveActivity.commands().collect { send(Action.DictationCommandReceived(it)) } }
                     .cancellable(HomeFeature.CancelID.DictationCommands, cancelInFlight = true),
+                Effect.run<Action> { send -> dictationService.cancels().collect { send(Action.DictationSendingCancelled(it)) } }
+                    .cancellable(HomeFeature.CancelID.DictationServiceCommands, cancelInFlight = true),
                 Effect.run<Action> { send -> composerPersistence.outboxChanges.collect { send(Action.UnsentDraftsChanged) } }
                     .cancellable(HomeFeature.CancelID.UnsentDrafts, cancelInFlight = true),
             ),
