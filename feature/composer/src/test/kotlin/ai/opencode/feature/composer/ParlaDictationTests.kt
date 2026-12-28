@@ -1,6 +1,7 @@
 package ai.opencode.feature.composer
 
 import ai.opencode.core.testing.TestIsolationRule
+import android.media.AudioRecord
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -12,6 +13,7 @@ import java.util.Collections
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.Dispatchers
@@ -25,6 +27,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonPrimitive
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -126,6 +129,77 @@ class ParlaDictationTests {
             assertTrue("the upload carries a WAV", riff >= 0)
             val wav = encodePcm16MonoWav(pcm(1_600) { it.toShort() })
             assertArrayEquals(wav, body.copyOfRange(riff, riff + wav.size))
+            assertTrue("the temp WAV is deleted after finish", wavs(dir).isEmpty())
+        } finally {
+            router.server.close()
+        }
+    }
+
+    /**
+     * A press stopped while its capture thread still waits for the mic: the only
+     * (partial) block is released during the stop and must reach the uploaded WAV
+     * before LiveDictation ends the input, never closing as DictationNoSpeech.
+     */
+    @Test
+    fun aTailBlockArrivingDuringStopIsUploadedAndNotDroppedByInputEnd() = runBlocking {
+        val router = PartialServer(wsResponse = MockResponse().setResponseCode(500))
+        router.enqueueJson(
+            """{"text":"cola completa","engine":"whisper-server","ms":120,"durationS":1.0,"language":"auto"}""",
+        )
+        router.start()
+        try {
+            val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+            val dir = cacheDir()
+            val tail = ShortArray(800) { 4_000.toShort() }
+            val recorder = TailRecorder(tail)
+            val connected = CountDownLatch(1)
+            val stopWaiting = CountDownLatch(1)
+            val model = ParlaDictationModel(
+                ParlaSttClient(baseURL = router.server.url("/").toString(), language = "auto"),
+                dir,
+            )
+            val engine = DictationEngine(
+                isPermissionGranted = { true },
+                requestPermission = { true },
+                claimSession = { 1 },
+                sessionOwner = { 1 },
+                startCapture = { input, _ ->
+                    val running = LiveCapture.Running(recorder, onStop = {}, removeObservers = { stopWaiting.countDown() })
+                    running.startReading(
+                        frames = 1024,
+                        format = format,
+                        input = input,
+                        onDead = {},
+                        onFailed = {},
+                    )
+                    DictationCapture(format = format, stop = running::stop)
+                },
+                releaseSession = { _, _ -> },
+                loadModel = {
+                    object : DictationModel(
+                        start = { input, fmt -> model.start(input, fmt).also { connected.countDown() } },
+                        finish = { model.finish() },
+                        cancel = { model.cancel() },
+                        finishTimeout = model.finishTimeout,
+                    ) {
+                        override fun finishBudget(): Duration = model.finishBudget()
+                    }
+                },
+            )
+            val dictation = LiveDictation(engine)
+            val press = dictation.begin()
+            val stream = dictation.start(press)
+            assertTrue("capture never blocked in its first read", recorder.inRead.await(5, TimeUnit.SECONDS))
+            assertTrue("the model never connected the input", connected.await(5, TimeUnit.SECONDS))
+            val stopping = launch(Dispatchers.Default) { dictation.stop(press) }
+            assertTrue("stop never reached the drain wait", stopWaiting.await(5, TimeUnit.SECONDS))
+            recorder.releaseRead.countDown()
+            stopping.join()
+            assertEquals("cola completa", stream.receive())
+            assertTrue(stream.receiveCatching().isClosed)
+
+            val request = router.server.takeRequestTo("/api/stt")
+            assertWav(wavFrom(request), pcm(tail.size) { tail[it] })
             assertTrue("the temp WAV is deleted after finish", wavs(dir).isEmpty())
         } finally {
             router.server.close()
@@ -1558,6 +1632,31 @@ class ParlaDictationTests {
         override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
             webSocket.close(code, reason)
         }
+    }
+
+    /** A fake recorder blocked in its first read until the stop releases the clip's only block. */
+    private class TailRecorder(private val tail: ShortArray) : CaptureRecorder {
+        val inRead = CountDownLatch(1)
+        val releaseRead = CountDownLatch(1)
+        @Volatile private var stopped = false
+        private val delivered = AtomicBoolean(false)
+
+        override fun read(buffer: ShortArray, offsetInSamples: Int, sizeInSamples: Int, readMode: Int): Int {
+            if (readMode == AudioRecord.READ_NON_BLOCKING) return 0
+            inRead.countDown()
+            releaseRead.await(5, TimeUnit.SECONDS)
+            // Stopping the recorder before the reader drains would discard the tail.
+            if (stopped || !delivered.compareAndSet(false, true)) return 0
+            tail.copyInto(buffer, offsetInSamples)
+            return tail.size
+        }
+
+        override fun stop() {
+            stopped = true
+            releaseRead.countDown()
+        }
+
+        override fun release() = Unit
     }
 
     private class PartialServer(

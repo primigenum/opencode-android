@@ -469,6 +469,8 @@ class LiveDictation(
             // recognition, and Parla's fallback upload scales with the audio length.
             // Both share one deadline starting at Stop, even before a model has loaded.
             val finished = withTimeoutOrNull(recording.model?.finishBudget() ?: engine.finishTimeout()) {
+                // stopCapture() drains the recorder before returning: the last
+                // captured block is already in the input when it ends here.
                 recording.stopCapture()
                 // A model still loading gets everything heard so far.
                 recording.input.end()

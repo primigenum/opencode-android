@@ -20,6 +20,9 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import java.util.Collections
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.junit.Test
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -728,6 +731,7 @@ class DictationAudioTests {
                 if (result > 0) buffer.fill(7)
                 result
             },
+            drain = { _ -> 0 },
             onDead = { dead++ },
             onFailed = { failed++ },
         )
@@ -745,6 +749,7 @@ class DictationAudioTests {
             input = DictationInput(),
             isStopped = { stopped },
             read = { _ -> deadReads.removeFirst() },
+            drain = { _ -> 0 },
             onDead = { dead++ },
             onFailed = { failed++ },
         )
@@ -763,11 +768,287 @@ class DictationAudioTests {
                 stopped = true
                 AudioRecord.ERROR_BAD_VALUE
             },
+            drain = { _ -> 0 },
             onDead = { dead++ },
             onFailed = { failed++ },
         )
         assertEquals(0, dead)
         assertEquals(0, failed)
+    }
+
+    @Test fun aStoppedCaptureDrainsPendingBlocksAndIgnoresDrainErrors() {
+        val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+        fun sinkInto(target: MutableList<ShortArray>) = object : DictationInputSink {
+            override fun yield(samples: ShortArray) {
+                synchronized(target) { target += samples }
+            }
+
+            override fun finish() = Unit
+        }
+
+        // Pending tail: a full drain block, a partial block, then a dead-object read that must
+        // end the drain quietly (no onDead/onFailed, nothing read after it).
+        val received = mutableListOf<ShortArray>()
+        val input = DictationInput()
+        input.connect(BufferConverter(format, format), sinkInto(received))
+        var stopped = false
+        val drained = ArrayDeque(listOf(4, 3, AudioRecord.ERROR_DEAD_OBJECT, 5))
+        var dead = 0
+        var failed = 0
+        readCaptureLoop(
+            frames = 4,
+            format = format,
+            input = input,
+            isStopped = { stopped },
+            read = { buffer ->
+                stopped = true
+                buffer.fill(1)
+                4
+            },
+            drain = { buffer ->
+                val result = drained.removeFirst()
+                if (result > 0) buffer.fill(9, 0, result)
+                result
+            },
+            onDead = { dead++ },
+            onFailed = { failed++ },
+        )
+        input.end()
+        assertEquals(0, dead)
+        assertEquals(0, failed)
+        assertEquals(listOf(4, 4, 3), received.map { it.size })
+        assertTrue(received[0].all { it == 1.toShort() })
+        assertTrue(received[1].all { it == 9.toShort() })
+        assertTrue(received[2].all { it == 9.toShort() })
+        assertTrue("drain stopped at the error", drained.size == 1)
+
+        // A bad-value read during drain is quiet too.
+        val other = mutableListOf<ShortArray>()
+        val otherInput = DictationInput()
+        otherInput.connect(BufferConverter(format, format), sinkInto(other))
+        stopped = false
+        dead = 0
+        failed = 0
+        val badDrain = ArrayDeque(listOf(2, AudioRecord.ERROR_BAD_VALUE))
+        readCaptureLoop(
+            frames = 4,
+            format = format,
+            input = otherInput,
+            isStopped = { stopped },
+            read = { buffer ->
+                stopped = true
+                buffer.fill(3)
+                4
+            },
+            drain = { buffer ->
+                val result = badDrain.removeFirst()
+                if (result > 0) buffer.fill(8, 0, result)
+                result
+            },
+            onDead = { dead++ },
+            onFailed = { failed++ },
+        )
+        otherInput.end()
+        assertEquals(0, dead)
+        assertEquals(0, failed)
+        assertEquals(listOf(4, 2), other.map { it.size })
+        assertTrue(other[1].all { it == 8.toShort() })
+    }
+
+    @Test fun aShortClipPartialBlockReachesTheInputBeforeEnd() {
+        val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+        val input = DictationInput()
+        val received = mutableListOf<ShortArray>()
+        input.connect(BufferConverter(format, format), object : DictationInputSink {
+            override fun yield(samples: ShortArray) {
+                received += samples
+            }
+
+            override fun finish() = Unit
+        })
+        var stopped = false
+        readCaptureLoop(
+            frames = 1024,
+            format = format,
+            input = input,
+            isStopped = { stopped },
+            read = { buffer ->
+                // The whole clip is shorter than one buffer: a single 17-frame read.
+                stopped = true
+                buffer.fill(5, 0, 17)
+                17
+            },
+            drain = { _ -> 0 },
+            onDead = {},
+            onFailed = {},
+        )
+        input.end()
+        assertEquals(listOf(17), received.map { it.size })
+        assertTrue(received.single().all { it == 5.toShort() })
+    }
+
+    @Test fun stopWaitsForTheLastBlockBeforeReleaseAndIsIdempotent() {
+        val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+        val input = DictationInput()
+        val received = mutableListOf<ShortArray>()
+        input.connect(BufferConverter(format, format), object : DictationInputSink {
+            override fun yield(samples: ShortArray) {
+                synchronized(received) { received += samples }
+            }
+
+            override fun finish() = Unit
+        })
+        val recorder = BlockingRecorder()
+        var removedObservers = 0
+        var onStops = 0
+        var yieldsBeforeOnStop = -1
+        val running = LiveCapture.Running(
+            record = recorder,
+            onStop = {
+                onStops++
+                yieldsBeforeOnStop = synchronized(received) { received.size }
+            },
+            removeObservers = { removedObservers++ },
+        )
+        running.startReading(
+            frames = 4,
+            format = format,
+            input = input,
+            onDead = { recorder.events += "onDead" },
+            onFailed = { recorder.events += "onFailed" },
+        )
+        assertTrue("capture thread never reached its in-flight read", recorder.inSecondRead.await(5, TimeUnit.SECONDS))
+        val stopping = Thread { running.stop() }.apply { start() }
+        Thread.sleep(100)
+        assertTrue("stop() returned while the reader still owed a block", stopping.isAlive)
+        assertEquals("recorder released before the reader drained", 0, recorder.released)
+        assertEquals("onStop ran before the reader drained", 0, onStops)
+        recorder.releaseSecondRead.countDown()
+        stopping.join(5_000)
+        assertFalse("stop() did not return", stopping.isAlive)
+        assertEquals(listOf(4, 3, 2), synchronized(received) { received.map { it.size } })
+        assertTrue(received[2].all { it == 3.toShort() })
+        assertEquals(1, removedObservers)
+        assertEquals(1, onStops)
+        assertEquals(3, yieldsBeforeOnStop)
+        assertEquals(1, recorder.released)
+        val releaseAt = recorder.events.indexOf("record.release")
+        val drainAt = recorder.events.indexOf("drain=2")
+        assertTrue("release must come after the drain: ${recorder.events}", drainAt >= 0 && releaseAt > drainAt)
+        val eventsAfterFirstStop = recorder.events.toList()
+
+        // Calling stop again changes nothing.
+        running.stop()
+        assertEquals(1, removedObservers)
+        assertEquals(1, onStops)
+        assertEquals(1, recorder.released)
+        assertEquals(eventsAfterFirstStop, recorder.events.toList())
+    }
+
+    @Test fun stopUnblocksAReaderStuckInReadAfterTheTimeout() {
+        val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+        val input = DictationInput()
+        val recorder = StuckRecorder()
+        var onStops = 0
+        val running = LiveCapture.Running(
+            record = recorder,
+            onStop = { onStops++ },
+            removeObservers = {},
+        )
+        running.startReading(
+            frames = 4,
+            format = format,
+            input = input,
+            onDead = {},
+            onFailed = {},
+        )
+        assertTrue(recorder.inRead.await(5, TimeUnit.SECONDS))
+        val stopping = Thread { running.stop() }.apply { start() }
+        stopping.join(5_000)
+        assertFalse("stop() never returned", stopping.isAlive)
+        assertEquals("record.stop() must unblock the reader", 1, recorder.stopCalls)
+        assertEquals(1, recorder.released)
+        assertEquals(1, onStops)
+    }
+
+    /**
+     * A fake recorder whose second blocking read is in flight when stop() lands,
+     * followed by a drain with one partial block.
+     */
+    private class BlockingRecorder : CaptureRecorder {
+        val events = Collections.synchronizedList(mutableListOf<String>())
+        val inSecondRead = CountDownLatch(1)
+        val releaseSecondRead = CountDownLatch(1)
+        @Volatile var released = 0
+        private var reads = 0
+        private var drained = false
+
+        override fun read(buffer: ShortArray, offsetInSamples: Int, sizeInSamples: Int, readMode: Int): Int {
+            if (readMode == AudioRecord.READ_NON_BLOCKING) {
+                val count = synchronized(this) {
+                    if (drained) 0 else {
+                        drained = true
+                        2
+                    }
+                }
+                events += "drain=$count"
+                if (count > 0) buffer.fill(3, offsetInSamples, offsetInSamples + count)
+                return count
+            }
+            val index = synchronized(this) { reads++ }
+            return when (index) {
+                0 -> {
+                    buffer.fill(1, offsetInSamples, offsetInSamples + 4)
+                    events += "read0=4"
+                    4
+                }
+                1 -> {
+                    inSecondRead.countDown()
+                    releaseSecondRead.await(5, TimeUnit.SECONDS)
+                    buffer.fill(2, offsetInSamples, offsetInSamples + 3)
+                    events += "read1=3"
+                    3
+                }
+                else -> {
+                    events += "read2=0"
+                    0
+                }
+            }
+        }
+
+        override fun stop() {
+            events += "record.stop"
+            releaseSecondRead.countDown()
+        }
+
+        override fun release() {
+            released++
+            events += "record.release"
+        }
+    }
+
+    /** A fake recorder whose blocking read never returns until stop() unblocks it. */
+    private class StuckRecorder : CaptureRecorder {
+        val inRead = CountDownLatch(1)
+        private val unblocked = CountDownLatch(1)
+        @Volatile var stopCalls = 0
+        @Volatile var released = 0
+
+        override fun read(buffer: ShortArray, offsetInSamples: Int, sizeInSamples: Int, readMode: Int): Int {
+            if (readMode == AudioRecord.READ_NON_BLOCKING) return 0
+            inRead.countDown()
+            unblocked.await(5, TimeUnit.SECONDS)
+            return 0
+        }
+
+        override fun stop() {
+            stopCalls++
+            unblocked.countDown()
+        }
+
+        override fun release() {
+            released++
+        }
     }
 
     private val background = CoroutineScope(Dispatchers.Default)
