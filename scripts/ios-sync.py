@@ -18,8 +18,13 @@ commit recorded in docs/parity/sync.json. A sync moves that commit forward:
   advance              once `check` passes at the target with nothing waiting, make the target
                        the synced commit
 
-The iOS checkout is $OPENCODE_IOS, else /Users/vogel/dev/opencode-ios, else ../opencode-ios.
+The iOS history comes from the repo that sync.json's `repo` names:
+  anomalyco/opencode-mobile  a clone in $OPENCODE_IOS, else opencode-mobile beside this
+                             checkout or beside the main checkout (for a worktree), with the
+                             iOS app in ios/
+  anomalyco/opencode-ios     a clone in $OPENCODE_IOS, else opencode-ios beside this checkout
 It is only read (`git show`, `git diff`, `git log`); fetch it yourself before `plan`.
+iOS paths are always relative to the iOS app (OpenCode/...), in the monorepo too.
 """
 
 from __future__ import annotations
@@ -40,6 +45,7 @@ SYNC_JSON = PARITY / "sync.json"
 SOURCE_ROOTS = ("OpenCode/", "OpenCodeShare/", "OpenCodeWidgets/", "OpenCodeNotifications/")
 SOURCE_EXT = (".swift", ".metal")
 TESTS_ROOT = "OpenCodeTests/"
+MONOREPO = "anomalyco/opencode-mobile"
 
 # Which parity file owns a new iOS file, by folder (first match wins).
 OWNERS = [
@@ -76,12 +82,44 @@ def die(msg: str) -> None:
 # --- iOS checkout -------------------------------------------------------------------------------
 
 
+def main_checkout() -> Path | None:
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+    return Path(out).parent.parent if out else None
+
+
 def ios_dir() -> Path:
-    for candidate in (os.environ.get("OPENCODE_IOS"), "/Users/vogel/dev/opencode-ios", str(ROOT.parent / "opencode-ios")):
-        if candidate and (Path(candidate) / ".git").exists():
+    folder = ios_folder()
+    if folder:
+        sibling = ROOT.parent / "opencode-mobile"
+        main = main_checkout()
+        candidates = [
+            os.environ.get("OPENCODE_IOS"),
+            str(sibling),
+            str(main / "opencode-mobile") if main else None,
+            str(ROOT.parent),
+        ]
+        hint = f"clone anomalyco/opencode-mobile to {sibling} or set OPENCODE_IOS to a clone of it"
+    else:
+        sibling = ROOT.parent / "opencode-ios"
+        candidates = [os.environ.get("OPENCODE_IOS"), str(sibling)]
+        hint = f"clone anomalyco/opencode-ios to {sibling} or set OPENCODE_IOS to a clone of it"
+    # A bare .git is not enough (the workspace is a repo too): the app must be there.
+    for candidate in candidates:
+        if candidate and (Path(candidate) / ".git").exists() and (Path(candidate) / folder / "OpenCode").is_dir():
             return Path(candidate)
-    die("no iOS checkout: set OPENCODE_IOS to a clone of anomalyco/opencode-ios")
+    die(f"no iOS checkout: {hint}")
     raise AssertionError
+
+
+def ios_folder() -> str:
+    """Where the iOS app sits in ios_dir(): "ios/" in the monorepo, "" in an opencode-ios clone."""
+    return "ios/" if load_sync()["repo"] == MONOREPO else ""
 
 
 def git(*args: str) -> str:
@@ -105,7 +143,7 @@ def is_test(path: str) -> bool:
 
 
 def tree(commit: str) -> list[str]:
-    return git("ls-tree", "-r", "--name-only", commit).splitlines()
+    return git("ls-tree", "-r", "--name-only", f"{commit}:{ios_folder()}").splitlines()
 
 
 _line_cache: dict[tuple[str, str], int] = {}
@@ -114,7 +152,7 @@ _line_cache: dict[tuple[str, str], int] = {}
 def line_count(commit: str, path: str) -> int:
     key = (commit, path)
     if key not in _line_cache:
-        blob = subprocess.run(["git", "-C", str(ios_dir()), "show", f"{commit}:{path}"], check=True, capture_output=True).stdout
+        blob = subprocess.run(["git", "-C", str(ios_dir()), "show", f"{commit}:{ios_folder()}{path}"], check=True, capture_output=True).stdout
         _line_cache[key] = blob.count(b"\n")
     return _line_cache[key]
 
@@ -130,14 +168,14 @@ class Change:
 
 def changes(base: str, head: str) -> list[Change]:
     out: dict[str, Change] = {}
-    for line in git("diff", "--name-status", "-M", base, head).splitlines():
+    for line in git("diff", "--name-status", "-M", f"--relative={ios_folder()}", base, head).splitlines():
         parts = line.split("\t")
         kind = parts[0][0]
         if kind == "R":
             out[parts[2]] = Change("R", parts[2], old=parts[1])
         else:
             out[parts[1]] = Change(kind, parts[1])
-    for line in git("diff", "--numstat", "-M", base, head).splitlines():
+    for line in git("diff", "--numstat", "-M", f"--relative={ios_folder()}", base, head).splitlines():
         added, removed, path = line.split("\t", 2)
         if " => " in path:  # rename: {a => b}/c or a => b
             m = re.match(r"(.*)\{(.*) => (.*)\}(.*)", path)
@@ -148,7 +186,16 @@ def changes(base: str, head: str) -> list[Change]:
 
 
 def commits_touching(base: str, head: str, *paths: str) -> list[str]:
-    return git("log", "--no-merges", "--format=%h %s", f"{base}..{head}", "--", *paths).splitlines()
+    repo_paths = [ios_folder() + p for p in paths]
+    return git("log", "--no-merges", "--format=%h %s", f"{base}..{head}", "--", *repo_paths).splitlines()
+
+
+def commit_count(base: str, head: str) -> int:
+    """Non-merge commits in base..head; in the monorepo, only the ones that touch ios/."""
+    args = ["rev-list", "--count", "--no-merges", f"{base}..{head}"]
+    if ios_folder():
+        args += ["--", ios_folder()]
+    return int(git(*args))
 
 
 # --- sync.json ----------------------------------------------------------------------------------
@@ -306,8 +353,8 @@ def owner(path: str) -> str:
 def guess_test_owner(base: str, head: str, test_path: str) -> str:
     """The parity file whose sources changed most often in the commits that touched a test."""
     votes: Counter[str] = Counter()
-    for line in git("log", "--no-merges", "--format=%H", f"{base}..{head}", "--", test_path).splitlines():
-        for path in git("show", "--name-only", "--format=", line).splitlines():
+    for line in git("log", "--no-merges", "--format=%H", f"{base}..{head}", "--", ios_folder() + test_path).splitlines():
+        for path in git("show", "--name-only", "--format=", f"--relative={ios_folder()}", line).splitlines():
             if is_source(path):
                 votes[owner(path)] += 1
     return votes.most_common(1)[0][0] if votes else "?"
@@ -329,7 +376,7 @@ def cmd_status(args) -> None:
     by_path = defaultdict(list)
     for r in rows:
         by_path[r.path].append(r)
-    count = int(git("rev-list", "--count", "--no-merges", f"{base}..{head}"))
+    count = commit_count(base, head)
     print(f"iOS {short(base)}..{short(head)}: {count} commits")
     per_doc: dict[str, Counter] = defaultdict(Counter)
     tests = Counter()
@@ -358,7 +405,7 @@ def cmd_plan(args) -> None:
     test_docs = defaultdict(set)
     for t in test_rows:
         test_docs[t.name].add(t.doc)
-    count = int(git("rev-list", "--count", "--no-merges", f"{base}..{head}"))
+    count = commit_count(base, head)
     sections: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     other: Counter[str] = Counter()
 
@@ -395,12 +442,16 @@ def cmd_plan(args) -> None:
             top = "/".join(c.path.split("/")[:2]) if "/" in c.path else c.path
             other[top] += 1
 
+    if ios_folder():
+        by_hand = f"git diff {short(base)} {short(head)} -- {ios_folder()}<path>"
+    else:
+        by_hand = f"git -C $OPENCODE_IOS diff {short(base)} {short(head)} -- <path>"
     out = [
         f"# iOS sync {short(base)} → {short(head)}",
         "",
-        f"anomalyco/opencode-ios `{base}` → `{head}`: {count} commits. Generated by",
+        f"{load_sync()['repo']} `{base}` → `{head}`: {count} commits. Generated by",
         "`scripts/ios-sync.py plan`; tick items as they land. Read each file's diff with",
-        f"`scripts/ios-sync.py diff <ios path>` (or `git -C $OPENCODE_IOS diff {short(base)} {short(head)} -- <path>`).",
+        f"`scripts/ios-sync.py diff <ios path>` (or `{by_hand}`).",
         "",
     ]
     for doc in sorted(sections):
@@ -493,7 +544,7 @@ def cmd_diff(args) -> None:
         print(f"## {path}: iOS commits {short(base)}..{short(head)}")
         print("\n".join(commits_touching(base, head, path)) or "(none)")
         print()
-        sys.stdout.write(git("diff", "-M", base, head, "--", path))
+        sys.stdout.write(git("diff", "-M", f"--relative={ios_folder()}", base, head, "--", ios_folder() + path))
 
 
 def check(at: str) -> tuple[list[str], list[str], Counter]:
@@ -558,7 +609,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("status", "plan", "stale"):
         s = sub.add_parser(name)
-        s.add_argument("--to", help="iOS commit to sync to (default: the target, else origin/main)")
+        s.add_argument("--to", help="iOS commit to sync to (default: the target, else origin/<branch in sync.json>)")
     d = sub.add_parser("diff")
     d.add_argument("paths", nargs="+")
     d.add_argument("--to")
