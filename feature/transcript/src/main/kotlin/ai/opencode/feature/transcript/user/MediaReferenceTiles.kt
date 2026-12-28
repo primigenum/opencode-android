@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.user
 
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.FileAttachmentCard
@@ -17,7 +18,6 @@ import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.mediaZoomSource
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
-import ai.opencode.feature.transcript.rows.JustifiedImageRows
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeTranscriptFile
@@ -49,12 +49,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -153,7 +153,7 @@ internal fun UserImageAttachmentTile(
     }
 }
 
-/** Static helpers for the tool image mosaic tiles. */
+/** Static helpers for the tool image tiles. */
 object ToolImageMosaicTile {
     /**
      * The load task's identity. It includes whether the image is shown, so the task runs again
@@ -164,10 +164,7 @@ object ToolImageMosaicTile {
         "${server?.persistenceID ?: ""}|${hash ?: ""}#$attempt|$hasImage"
 }
 
-/**
- * One tile of the tool image mosaic: inline bytes, a `media:<hash>` reference, or an unavailable
- * placeholder. [onLoad] reports a loaded image's size, for the mosaic to lay out its shape.
- */
+/** One tile of a tool group's image strip: inline bytes, a `media:<hash>` reference, or an unavailable placeholder. */
 @Composable
 internal fun ToolImageMosaicTile(
     attachment: OpenCodeImageAttachment,
@@ -175,7 +172,7 @@ internal fun ToolImageMosaicTile(
     index: Int,
     total: Int,
     onPreview: (String) -> Unit,
-    onLoad: (IntSize) -> Unit = {},
+    modifier: Modifier = Modifier,
 ) {
     val server = LocalTranscriptRowContext.current.server
     var loadedImage by remember(attachment.id) { mutableStateOf<Bitmap?>(null) }
@@ -184,11 +181,11 @@ internal fun ToolImageMosaicTile(
     val isUnavailable = attachment.isUnavailable ||
         retryState.failure == MediaAttachmentFailure.Unavailable ||
         MediaReferenceResolver.isUnavailable(attachment, server)
-    val radius = JustifiedImageRows.cornerRadius.dp
+    val radius = OpenCodeRadius.tile
     val shape = RoundedCornerShape(radius)
     // Keeps a white image's edge visible on a white transcript.
     val separator = OpenCodeTheme.colors.border.let { it.copy(alpha = it.alpha * 0.6f) }
-    val framed = Modifier.fillMaxSize().clip(shape).border(0.5.dp, separator, shape)
+    val framed = modifier.fillMaxSize().clip(shape).border(0.5.dp, separator, shape)
     when {
         isUnavailable -> MediaAttachmentUnavailableView(attachment.name, framed)
         retryState.isTransientFailure && resolved == null ->
@@ -209,6 +206,7 @@ internal fun ToolImageMosaicTile(
                     .clearAndSetSemantics {
                         contentDescription = openDescription
                         role = Role.Button
+                        onClick { onPreview(attachment.id); true }
                     },
                 contentAlignment = Alignment.Center,
             ) {
@@ -219,18 +217,10 @@ internal fun ToolImageMosaicTile(
                 }
             }
             LaunchedEffect(ToolImageMosaicTile.loadKey(server, attachment.mediaHash, retryState.attempt, resolved != null)) {
-                if (attachment.mediaHash == null) return@LaunchedEffect
-                // Shown warm: the mosaic keeps the shape for when the caches are emptied.
-                if (resolved != null) {
-                    onLoad(IntSize(resolved.width, resolved.height))
-                    return@LaunchedEffect
-                }
+                if (attachment.mediaHash == null || resolved != null) return@LaunchedEffect
                 retryState = retryState.beginLoad()
                 when (val result = loadImage(server, attachment)) {
-                    is MediaImageResult.Success -> {
-                        loadedImage = result.image
-                        onLoad(IntSize(result.image.width, result.image.height))
-                    }
+                    is MediaImageResult.Success -> loadedImage = result.image
                     is MediaImageResult.Failure -> retryState = retryState.copy(failure = result.failure)
                 }
             }
