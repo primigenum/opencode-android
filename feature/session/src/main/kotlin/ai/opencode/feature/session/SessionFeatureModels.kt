@@ -147,7 +147,11 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
     is Action.FamilyPicked -> familyPicked(action.sessionID, state)
 
     // Subagents starting in a burst each ask. Shells and jobs aren't family: a new stream relists them.
-    Action.FamilyRefreshRequested -> refreshFamily(state, coalescing = true)
+    Action.FamilyRefreshRequested -> {
+        val family = refreshFamily(state, coalescing = true)
+        val live = requestSessionMediaLiveRefresh(family.state, forceRootHead = false)
+        Reduced(live.state, Effect.merge(family.effect, live.effect))
+    }
 
     is Action.ShellsResponse -> {
         val listed = action.result.getOrNull()
@@ -205,6 +209,7 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
                         sessionMediaWindow = null,
                         sessionMediaWindowLoading = false,
                         sessionMediaWindowGeneration = state.sessionMediaWindowGeneration + 1,
+                        sessionMediaLiveRefresh = State.SessionMediaLiveRefresh(generation = state.sessionMediaLiveRefresh.generation + 1),
                     ),
                     Effect.cancel(CancelID.SessionMediaScan),
                 )
@@ -239,6 +244,8 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             sessionMediaNothingNew = false,
             sessionMediaWindowLoading = false,
             sessionMediaWindowGeneration = state.sessionMediaWindowGeneration + 1,
+            // Closing cancels the debounce and any live scan in flight; the shared CancelID covers both.
+            sessionMediaLiveRefresh = State.SessionMediaLiveRefresh(generation = state.sessionMediaLiveRefresh.generation + 1),
         ),
         Effect.cancel(CancelID.SessionMediaScan),
     )
@@ -345,6 +352,10 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
         newMessagesFitThrough = null,
         sessionMediaWindow = null,
         sessionMediaWindowLoading = false,
+        // Leaving cancels SessionMediaScan: drop an active live debounce or pass so it cannot linger.
+        sessionMediaLiveRefresh = state.sessionMediaLiveRefresh.takeUnless {
+            it.isScheduled || it.isInFlight || it.isPending
+        } ?: State.SessionMediaLiveRefresh(generation = state.sessionMediaLiveRefresh.generation + 1),
     )
     next = cacheFamilyTranscript(next.itemsWithoutFailedSends, current.id, next)
     // A recording follows the screen, as across Home's switches: what was typed beside it stays in

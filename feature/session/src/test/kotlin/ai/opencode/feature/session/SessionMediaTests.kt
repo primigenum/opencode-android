@@ -32,6 +32,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -366,6 +367,56 @@ class SessionMediaTests {
         assertEquals(2, sessionMediaLastVisibleIndex(shown, listOf("month-x", ids[2], ids[0])))
         assertEquals(-1, sessionMediaLastVisibleIndex(shown, listOf("month-0", "window-footer", 7)))
         assertEquals(-1, sessionMediaLastVisibleIndex(emptyList(), listOf("window-footer")))
+    }
+
+    private fun prefetchItems(count: Int): List<SessionMedia.Item> = (0 until count).map { index ->
+        SessionMedia.Item(
+            id = "media:prefetch-$index",
+            content = Content.Image(OpenCodeImageAttachment("prefetch-$index", byteArrayOf(1))),
+            origin = Origin.agent,
+            row = index,
+            date = Instant.ofEpochSecond(10_000L - index),
+        )
+    }
+
+    @Test fun prefetchRangeIsBoundedToVisibleItemsAndMargin() {
+        val shown = prefetchItems(75)
+        val ids = shown.map { it.id }
+        val topKeys = listOf<Any>("month-0-2026", ids[0], ids[11], "window-footer")
+        val top = sessionMediaPrefetchRange(shown, topKeys)
+        assertEquals("visible plus margin, not the whole window", SessionMediaPrefetchMaximum, top.size)
+        assertEquals(ids.take(SessionMediaPrefetchMaximum), top.map { it.id })
+        assertFalse(top.any { it.id == ids.last() })
+
+        val wide = prefetchItems(125)
+        val wideIds = wide.map { it.id }
+        val wideTop = sessionMediaPrefetchRange(wide, wideIds.take(12))
+        assertTrue(wideTop.size <= SessionMediaPrefetchMaximum)
+        assertEquals(wideIds.take(SessionMediaPrefetchMaximum), wideTop.map { it.id })
+        assertFalse("a 125-item window is never prefetched whole", wideTop.any { it.id == wideIds.last() })
+
+        val scrolledKeys = ids.subList(40, 52)
+        val scrolled = sessionMediaPrefetchRange(shown, scrolledKeys)
+        assertTrue(scrolled.size <= SessionMediaPrefetchMaximum)
+        assertNotEquals(top.map { it.id }, scrolled.map { it.id })
+        assertTrue(scrolled.map { it.id }.contains(ids[46]))
+        assertFalse(scrolled.map { it.id }.contains(ids[0]))
+    }
+
+    @Test fun prefetchRangeHandlesShortListsHeadersFootersAndTheHardCap() {
+        val short = prefetchItems(3)
+        val shortIds = short.map { it.id }
+        val keys = listOf<Any>("month-0-2026", "window-footer", 42) + shortIds
+        assertEquals(shortIds, sessionMediaPrefetchRange(short, keys).map { it.id })
+        assertTrue(sessionMediaPrefetchRange(short, listOf("month-0-2026", "window-footer", 42)).isEmpty())
+        assertTrue(sessionMediaPrefetchRange(emptyList(), keys).isEmpty())
+        assertEquals(shortIds, sessionMediaPrefetchRange(short, listOf(shortIds[1], "month-x")).map { it.id })
+
+        val long = prefetchItems(75)
+        val visible = long.map { it.id }.take(40)
+        val capped = sessionMediaPrefetchRange(long, visible)
+        assertEquals(SessionMediaPrefetchMaximum, capped.size)
+        assertTrue(sessionMediaPrefetchRange(long, visible, maximum = 5).size <= 5)
     }
 
     @Test fun mediaLayoutDefaultsToTilesAndIsKeptAcrossTabsAndReopening() = sessionTest { h ->

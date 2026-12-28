@@ -89,6 +89,7 @@ import ai.opencode.server.retry.NetworkPathClient
 import java.time.Instant
 import java.util.UUID
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import ai.opencode.feature.transcript.list.NewMessagesFold
 import ai.opencode.feature.transcript.list.NewMessagesEarlierBaseline
@@ -341,6 +342,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionMediaWindowLoading: Boolean = false,
         /** Bumped per scan: a response of a superseded or cancelled scan is dropped. */
         val sessionMediaWindowGeneration: Int = 0,
+        /** Session Media's live refresh while the page is open: one scan at a time, one pending pass. */
+        val sessionMediaLiveRefresh: SessionMediaLiveRefresh = SessionMediaLiveRefresh(),
         /** Media windows per session, kept across launches. */
         val sessionMediaWindows: Shared<SessionMediaWindows> = shared(SharedKeys.sessionMediaWindows),
         /** Media as tiles or a list; kept while the screen lives, across the viewer, tabs and reopening. */
@@ -409,6 +412,20 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         )
 
         // region Nested types
+
+        /** Live refresh bookkeeping for the open Media window. */
+        data class SessionMediaLiveRefresh(
+            /** The debounce pass this generation identifies; a stale due action is ignored. */
+            val generation: Int = 0,
+            /** A live scan is in flight. */
+            val isInFlight: Boolean = false,
+            /** Events arrived while a scan ran: one pass runs after it. */
+            val isPending: Boolean = false,
+            /** The debounce sleep for [generation] is armed. */
+            val isScheduled: Boolean = false,
+            /** A root event asked the next pass to read the root's head even if its cache still matches. */
+            val forceRootHead: Boolean = false,
+        )
 
         /** The title's syncing cue while a page read runs. */
         data class ResyncState(
@@ -830,6 +847,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object SessionMediaLoadEarlierTapped : Action
         /** Media's "Load more media": widens the window past what it shows. */
         data object SessionMediaLoadMoreTapped : Action
+        /** The Media window's live debounce elapsed; a newer generation supersedes it. */
+        data class SessionMediaLiveRefreshDue(val generation: Int) : Action
         /** A window scan's outcome; older generations are dropped. */
         data class SessionMediaWindowResponse(
             val sessionID: String,
@@ -837,6 +856,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             val scan: SessionMediaScan,
             /** A window was already shown or cached: a failed scan must not be saved over it. */
             val hadPrevious: Boolean,
+            /** A live incremental pass over the shown window, not an opening or Load More scan. */
+            val live: Boolean = false,
         ) : Action
         /** Media's Tiles / List switch. */
         data class SessionMediaLayoutPicked(val layout: SessionMedia.Layout) : Action
@@ -1070,6 +1091,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val windowResetDelay = 2.seconds
         /** How long a quiet dictation notice (no speech) stays over the composer. */
         val dictationNoticeDuration = 4.seconds
+        /** Trailing quiet time before a live Session Media scan runs, so one turn's events coalesce. */
+        val sessionMediaLiveRefreshDelay = 400.milliseconds
         /** What Try Again sends after a run error: V2 has no retry of its own. */
         const val tryAgainPrompt = "Continue"
 

@@ -601,7 +601,7 @@ class MediaReferenceTests {
             val previews = AgentImagePreviews(
                 sizes = AgentImageSizeCache.inMemory,
                 loader = { _, _, _ -> AgentImageResponse.File(pngBytes(full), AgentImageValidators(entityTag = "\"v1\"")) },
-                decoder = { small },
+                decoder = { _, _ -> small },
                 sleep = {},
                 shouldDeferPrefetch = { false },
                 pathUpdates = { kotlinx.coroutines.flow.emptyFlow() },

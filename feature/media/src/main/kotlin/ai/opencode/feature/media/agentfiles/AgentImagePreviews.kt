@@ -72,7 +72,9 @@ class AgentImagePreviews(
     private val loader: AgentImageLoader = { request, validators, onSize ->
         AgentImageDownload.load(request, validators, MAX_BYTES, onSize = onSize)
     },
-    private val decoder: AgentImageDecoder = { decode(it, MAX_PIXEL_SIZE) },
+    /** Longest side kept by [decoder]: full-size previews keep [MAX_PIXEL_SIZE], grid thumbnails [GRID_THUMBNAIL_PIXEL_SIZE]. */
+    internal val maxPixelSize: Int = MAX_PIXEL_SIZE,
+    private val decoder: AgentImageDecoder = { data, maxPixelSize -> decode(data, maxPixelSize) },
     private val sleep: AgentImageSleep = { delay(it) },
     private val prober: AgentImageProber = { request, tag -> AgentImageProbe.load(request, tag) },
     private val shouldDeferPrefetch: () -> Boolean = { false },
@@ -169,7 +171,7 @@ class AgentImagePreviews(
      */
     var onLayoutChange: ((AgentImageKey) -> Unit)? = null
 
-    private val images = object : LruCache<String, Bitmap>(96 * 1024 * 1024) {
+    private val images = object : LruCache<String, Bitmap>(CACHE_BYTES) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
     }
     /** Pixels on screen now: the cache may let go of anything else. */
@@ -750,7 +752,7 @@ class AgentImagePreviews(
                 // No validators were sent, so a 304 confirms nothing to cache: drop it like a failure.
                 AgentImageResponse.NotModified -> revertPrefetchLoad(key)
                 is AgentImageResponse.File -> {
-                    val image = decoder(response.data)
+                    val image = decoder(response.data, maxPixelSize)
                     if (!isCurrentPrefetch(key, id)) return
                     if (image == null) {
                         forget(key)
@@ -923,7 +925,7 @@ class AgentImagePreviews(
                     mutate(key) { it.copy(rechecking = false) }
                 }
                 is AgentImageResponse.File -> {
-                    val image = decoder(response.data)
+                    val image = decoder(response.data, maxPixelSize)
                     if (image == null) {
                         if (!isCurrent(key, id)) return requeue(key, sightings)
                         forget(key)
@@ -1058,6 +1060,13 @@ class AgentImagePreviews(
         const val PREFETCH_READS = 1
         /** Decoded at most this many pixels on the long side: sharp full screen. */
         const val MAX_PIXEL_SIZE = 2048
+        /** Decoded at most this many pixels on the long side: Session Media grid and list thumbnails. */
+        const val GRID_THUMBNAIL_PIXEL_SIZE = 512
+        /** Pixels each previews instance may keep: separate from the other size's cache. */
+        internal const val CACHE_BYTES = 96 * 1024 * 1024
+
+        /** Conservative bytes for a square ARGB_8888 bitmap decoded at [pixelSize] on the long side. */
+        internal fun bitmapBytes(pixelSize: Int): Long = pixelSize.toLong() * pixelSize.toLong() * 4L
         /** A read nobody waits on stops this long after, so a row recomposed mid-scroll doesn't restart it. */
         val RELEASE_DELAY: Duration = 500.milliseconds
         /** Waits before another try at a read that failed on the way. */
@@ -1076,12 +1085,18 @@ class AgentImagePreviews(
         const val MAXIMUM_DEFERRED_KEYS = 64
         const val MAXIMUM_CONSTRAINED_RETRIES = 3
 
-        override val liveValue: AgentImagePreviews by lazy {
+        override val liveValue: AgentImagePreviews by lazy { live(MAX_PIXEL_SIZE) }
+
+        /** Inert: reads nothing, probes nothing, keeps shapes in memory. */
+        override val testValue: AgentImagePreviews get() = inert(MAX_PIXEL_SIZE)
+
+        internal fun live(maxPixelSize: Int): AgentImagePreviews {
             val context = runCatching { dependency(AppContext) }.getOrNull()
             val power = context?.getSystemService(PowerManager::class.java)
             val files = dependency(AgentImageCache)
             val writes = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-            AgentImagePreviews(
+            return AgentImagePreviews(
+                maxPixelSize = maxPixelSize,
                 shouldDeferPrefetch = { NetworkPathMonitor.shared?.shouldDeferLargePrefetch == true },
                 isLowPowerModeEnabled = { power?.isPowerSaveMode == true },
                 shared = { key, data, validators ->
@@ -1140,16 +1155,15 @@ class AgentImagePreviews(
             }
         }
 
-        /** Inert: reads nothing, probes nothing, keeps shapes in memory. */
-        override val testValue: AgentImagePreviews
-            get() = AgentImagePreviews(
-                sizes = AgentImageSizeCache.inMemory,
-                loader = { _, _, _ -> throw AgentImageDownload.FailureException(AgentImageDownload.Failure.Failed) },
-                decoder = { null },
-                prober = { _, _ -> AgentImageProbeResult.Unknown },
-                pathUpdates = { emptyFlow() },
-                dispatcher = Dispatchers.Unconfined,
-            )
+        internal fun inert(maxPixelSize: Int): AgentImagePreviews = AgentImagePreviews(
+            sizes = AgentImageSizeCache.inMemory,
+            maxPixelSize = maxPixelSize,
+            loader = { _, _, _ -> throw AgentImageDownload.FailureException(AgentImageDownload.Failure.Failed) },
+            decoder = { _, _ -> null },
+            prober = { _, _ -> AgentImageProbeResult.Unknown },
+            pathUpdates = { emptyFlow() },
+            dispatcher = Dispatchers.Unconfined,
+        )
 
         /**
          * When the pixels of a decided batch's [index]th tile may begin to fade in: the shared
@@ -1200,6 +1214,17 @@ class AgentImagePreviews(
 }
 
 typealias AgentImageLoader = suspend (AgentImageRequest, AgentImageValidators?, (AgentImageSize) -> Unit) -> AgentImageResponse
-typealias AgentImageDecoder = suspend (ByteArray) -> Bitmap?
+typealias AgentImageDecoder = suspend (ByteArray, Int) -> Bitmap?
 typealias AgentImageSleep = suspend (Duration) -> Unit
 typealias AgentImageProber = suspend (AgentImageRequest, String?) -> AgentImageProbeResult
+
+/**
+ * Session Media's grid and list thumbnails: the same read and visibility behaviour as
+ * [AgentImagePreviews], decoded at most [AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE] on the long
+ * side into their own cache, so they never stand in for the full-size previews the transcript and
+ * viewer share.
+ */
+object AgentImageThumbnails : DependencyKey<AgentImagePreviews> {
+    override val liveValue: AgentImagePreviews by lazy { AgentImagePreviews.live(AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE) }
+    override val testValue: AgentImagePreviews get() = AgentImagePreviews.inert(AgentImagePreviews.GRID_THUMBNAIL_PIXEL_SIZE)
+}

@@ -245,7 +245,9 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
         val family = action.result.getOrNull()
         val applied = if (family != null) {
             // Only the last answer of a queued run makes the family fresh.
-            familyResponse(family, finished, isLatest = !queued)
+            val response = familyResponse(family, finished, isLatest = !queued)
+            val live = requestSessionMediaLiveRefresh(response.state, forceRootHead = false)
+            Reduced(live.state, Effect.merge(response.effect, live.effect))
         } else {
             val error = action.result.exceptionOrNull()
             val summary = (error as? OpenCodeClientError)?.logSummary ?: error?.let { it::class.java.simpleName } ?: "client error"
@@ -279,7 +281,13 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
             familyRunChanges = state.familyRunChanges + (sessionID to action.isRunning),
             activeFamilySessionIDs = if (action.isRunning) state.activeFamilySessionIDs + sessionID else state.activeFamilySessionIDs - sessionID,
         )
-        if (next.session?.id != sessionID) Reduced(next) else Reduced(next, Effect.send(Action.ExternalRunStateChanged(action.isRunning)))
+        val changed = if (next.session?.id != sessionID) {
+            Reduced(next)
+        } else {
+            Reduced(next, Effect.send(Action.ExternalRunStateChanged(action.isRunning)))
+        }
+        val live = requestSessionMediaLiveRefresh(changed.state, forceRootHead = false)
+        Reduced(live.state, Effect.merge(changed.effect, live.effect))
     }
 
     is Action.FamilySessionRenamed -> {

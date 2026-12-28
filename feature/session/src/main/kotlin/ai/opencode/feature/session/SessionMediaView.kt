@@ -17,7 +17,7 @@ import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImageKey
 import ai.opencode.feature.media.AgentImagePreviews
-import ai.opencode.feature.media.AgentImageRequest
+import ai.opencode.feature.media.AgentImageThumbnails
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.LocalMediaPresenter
 import ai.opencode.feature.media.MermaidTheme
@@ -332,7 +332,8 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
     val model by store.observe(SessionMediaModel::from)
     val layout by store.observe { it.sessionMediaLayout }
     val checks = remember { dependency(AgentFileChecks) }
-    val previews = remember { dependency(AgentImagePreviews) }
+    // Grid and list tiles keep their own 512 px cache, apart from full-size previews and the viewer.
+    val previews = remember { dependency(AgentImageThumbnails) }
     val now = remember(model.items) { dependency(DateClient).now() }
     val all by remember(model.items, model.server, model.directory, now) {
         derivedStateOf { SessionMedia.collect(model.items, model.directory, now) { checks.shown(model.server, model.directory, it) } }
@@ -397,23 +398,36 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
             store.send(Action.SessionMediaLoadMoreTapped)
         }
     }
-    // Once the window is wider than its first page, the margin is read ahead at low priority in
-    // list order (newest first), so tiles entering the screen find their pixels already cached.
-    val prefetchTargets = remember(
+    // Once the window is wider than its first page, only the visible range plus a bounded margin
+    // is read ahead at low priority; scrolling recomputes it and cancels what left.
+    val prefetchActive = remember(previews) { linkedSetOf<AgentImageSighting>() }
+    LaunchedEffect(
+        previews,
         filter,
+        layout,
         model.windowMode,
         model.windowItems.size,
         model.server,
         model.directory,
         windowShown,
     ) {
+        fun cancelAll() {
+            prefetchActive.forEach { previews.cancelPrefetch(it) }
+            prefetchActive.clear()
+        }
         if (filter != SessionMedia.Filter.media ||
             model.windowMode != SessionMediaWindowMode.window ||
             model.windowItems.size <= SessionMediaWindows.maximumItems
         ) {
-            emptyList<Pair<AgentImageSighting, AgentImageRequest>>()
-        } else {
-            windowShown.mapNotNull { item ->
+            cancelAll()
+            return@LaunchedEffect
+        }
+        val visibleKeys = when (layout) {
+            SessionMedia.Layout.tiles -> snapshotFlow { gridState.layoutInfo.visibleItemsInfo.map { it.key } }
+            SessionMedia.Layout.list -> snapshotFlow { mediaListState.layoutInfo.visibleItemsInfo.map { it.key } }
+        }
+        visibleKeys.collect { keys ->
+            val targets = sessionMediaPrefetchRange(windowShown, keys).mapNotNull { item ->
                 val reference = (item.content as? SessionMedia.Content.File)?.reference ?: return@mapNotNull null
                 if (reference.kind != AgentFileReference.Kind.Image) return@mapNotNull null
                 val imageKey = SessionMedia.imageFileKey(item, model.server, model.directory) ?: return@mapNotNull null
@@ -421,16 +435,13 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
                 val request = model.server.fileReadRequest(target) ?: return@mapNotNull null
                 AgentImageSighting(imageKey, "session-media") to SessionMedia.tileImageRequest(request)
             }
-        }
-    }
-    val prefetchActive = remember(previews) { linkedSetOf<AgentImageSighting>() }
-    LaunchedEffect(previews, prefetchTargets) {
-        val wanted = prefetchTargets.mapTo(HashSet()) { it.first }
-        val leaving = prefetchActive.filter { it !in wanted }
-        leaving.forEach { previews.cancelPrefetch(it) }
-        prefetchActive.removeAll(leaving.toSet())
-        prefetchTargets.forEach { (sighting, request) ->
-            if (prefetchActive.add(sighting)) previews.prefetch(sighting, request)
+            val wanted = targets.mapTo(HashSet()) { it.first }
+            val leaving = prefetchActive.filter { it !in wanted }
+            leaving.forEach { previews.cancelPrefetch(it) }
+            prefetchActive.removeAll(leaving.toSet())
+            targets.forEach { (sighting, request) ->
+                if (prefetchActive.add(sighting)) previews.prefetch(sighting, request)
+            }
         }
     }
     DisposableEffect(previews) {
@@ -536,8 +547,9 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
                                     state = mediaListState,
                                     contentPadding = PaddingValues(start = side, end = side, bottom = bottom + 24.dp),
                                 ) {
+                                    val monthKeys = SessionMedia.monthKeys(months)
                                     for ((index, month) in months.withIndex()) {
-                                        month.label?.let { label -> stickyHeader(key = "month-$index-$label", contentType = "month") { SessionMediaMonthLabel(label) } }
+                                        month.label?.let { label -> stickyHeader(key = monthKeys[index], contentType = "month") { SessionMediaMonthLabel(label) } }
                                         items(month.items, key = { it.id }, contentType = { "card" }) { item ->
                                             SessionMediaCard(item, model.server, model.directory, previews, onOpen = { open(item) })
                                         }
@@ -754,10 +766,11 @@ private fun SessionMediaGrid(
         horizontalArrangement = Arrangement.spacedBy(SessionMediaTileGutter),
         verticalArrangement = Arrangement.spacedBy(SessionMediaTileGutter),
     ) {
+        val monthKeys = SessionMedia.monthKeys(months)
         for ((index, month) in months.withIndex()) {
             val label = month.label
             if (label != null) {
-                stickyHeader(key = "month-$index-$label", contentType = "month") { _ -> SessionMediaMonthLabel(label, inset = SessionMediaGridInset) }
+                stickyHeader(key = monthKeys[index], contentType = "month") { _ -> SessionMediaMonthLabel(label, inset = SessionMediaGridInset) }
             }
             gridItems(month.items, key = { it.id }, contentType = { "tile" }) { item ->
                 SessionMediaTile(item, model.server, model.directory, previews, onOpen = { open(item) })
@@ -885,9 +898,14 @@ private fun SessionMediaTile(
             }
             .testTag("session-media-tile"),
     ) {
-        if (imageKey != null && cached == null && directory != null) {
+        if (imageKey != null && directory != null) {
             server.fileReadRequest(reference?.target(directory) ?: return@Box)?.let { request ->
-                AgentImageMarker(AgentImageSighting(imageKey, "session-media"), SessionMedia.tileImageRequest(request), Modifier.fillMaxSize())
+                AgentImageMarker(
+                    AgentImageSighting(imageKey, "session-media"),
+                    SessionMedia.tileImageRequest(request),
+                    Modifier.fillMaxSize(),
+                    previews = previews,
+                )
             }
         }
         when {
@@ -1165,9 +1183,14 @@ private fun SessionMediaCard(
             Modifier.size(48.dp).clip(thumbShape).background(OpenCodeTheme.colors.inlineCodeFill, thumbShape),
             contentAlignment = Alignment.Center,
         ) {
-            if (imageKey != null && cached == null && directory != null) {
+            if (imageKey != null && directory != null) {
                 reference?.target(directory)?.let { server.fileReadRequest(it) }?.let { request ->
-                    AgentImageMarker(AgentImageSighting(imageKey, "session-media"), SessionMedia.tileImageRequest(request), Modifier.fillMaxSize())
+                    AgentImageMarker(
+                        AgentImageSighting(imageKey, "session-media"),
+                        SessionMedia.tileImageRequest(request),
+                        Modifier.fillMaxSize(),
+                        previews = previews,
+                    )
                 }
             }
             // A video's row shows the poster its tile does.

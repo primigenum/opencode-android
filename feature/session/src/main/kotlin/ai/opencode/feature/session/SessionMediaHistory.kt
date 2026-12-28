@@ -188,6 +188,31 @@ class SessionMediaHistory(
         addItems = SessionMediaWindows.loadMoreItems,
     )
 
+    /**
+     * The open window's live pass: reads only changed sources' new heads (and brand-new sources)
+     * and prepends genuinely new refs above [shown]. Cached sources and all buffers behind them
+     * are never read, the window keeps its size ([shown]), and a failed root leaves [shown] as is.
+     */
+    suspend fun refreshLive(
+        server: OpenCodeServer,
+        root: SessionMediaSource,
+        windows: SessionMediaWindows = SessionMediaWindows(),
+        shown: List<SessionMediaRef>,
+        now: Instant = Instant.now(),
+        family: SessionMediaFamily? = null,
+        forceRootHead: Boolean = false,
+    ): SessionMediaScan = scan(
+        server = server,
+        family = resolveFamily(server, root, family),
+        windows = windows,
+        now = now,
+        shown = shown,
+        loadMore = false,
+        addItems = 0,
+        live = true,
+        forceRootHead = forceRootHead,
+    )
+
     /** Widens the combined window by the next 50 items by default, advancing only needed cursors. */
     suspend fun loadMore(
         server: OpenCodeServer,
@@ -221,26 +246,39 @@ class SessionMediaHistory(
         shown: List<SessionMediaRef>,
         loadMore: Boolean,
         addItems: Int,
+        live: Boolean = false,
+        forceRootHead: Boolean = false,
     ): SessionMediaScan {
         val nowMillis = now.toEpochMilli()
         val signature = family.signature
         val sources = family.sources.distinctBy { it.sessionID }
         val rootSource = sources.first()
         val works = sources.map { source ->
-            initWork(server.persistenceID, source, source.sessionID == rootSource.sessionID, windows, nowMillis)
+            initWork(
+                server.persistenceID,
+                source,
+                source.sessionID == rootSource.sessionID,
+                windows,
+                nowMillis,
+                forceRootHead = forceRootHead,
+            )
         }
         val rootWork = works.first()
-        if (!loadMore && works.all { it.mode == SourceMode.Cached } && rootWork.previous?.familySignature == signature && !rootWork.failed) {
+        val allCached = works.all { it.mode == SourceMode.Cached }
+        if (live && allCached && rootWork.previous?.familySignature == signature && !rootWork.failed) {
+            return cachedScan(family, signature, works, nowMillis, shown = shown, live = true)
+        }
+        if (!live && !loadMore && allCached && rootWork.previous?.familySignature == signature && !rootWork.failed) {
             return cachedScan(family, signature, works, nowMillis)
         }
 
         var totalPages = 0
         var rootFailed = rootWork.failed
         val pageBudget = pagesPerOperation(works.size)
-        val target = if (loadMore) {
-            maxOf(SessionMediaWindows.maximumItems, shown.size + addItems)
-        } else {
-            SessionMediaWindows.maximumItems
+        val target = when {
+            loadMore -> maxOf(SessionMediaWindows.maximumItems, shown.size + addItems)
+            live -> maxOf(SessionMediaWindows.maximumItems, shown.size)
+            else -> SessionMediaWindows.maximumItems
         }
 
         suspend fun fetch(requests: List<Pair<SourceWork, PageRequest>>) {
@@ -283,6 +321,11 @@ class SessionMediaHistory(
             val eligible = works.mapNotNull { work ->
                 val request = work.nextRequest() ?: return@mapNotNull null
                 if (work.pagesRead >= maximumPagesPerSource) return@mapNotNull null
+                // Live reads changed sources' new heads and brand-new sources only: cached
+                // sources and deeper pages are reused from their snapshots, never re-read.
+                if (live && (work.mode == SourceMode.Cached || (work.mode == SourceMode.Incremental && request.kind != RequestKind.Head))) {
+                    return@mapNotNull null
+                }
                 if (canPruneFrontier(work, request, merged, target)) return@mapNotNull null
                 work to request
             }.sortedWith(
@@ -307,8 +350,8 @@ class SessionMediaHistory(
         }
         val rootSnapshot = snapshots.getValue(rootSource.sessionID)
         val merged = mergeSources(works)
-        val items = merged.take(target)
         val failed = rootWork.failed
+        val items = if (live) liveWindowItems(works, merged, shown, failed) else merged.take(target)
         return SessionMediaScan(
             items = items,
             snapshot = rootSnapshot,
@@ -325,6 +368,7 @@ class SessionMediaHistory(
         isRoot: Boolean,
         windows: SessionMediaWindows,
         nowMillis: Long,
+        forceRootHead: Boolean = false,
     ): SourceWork {
         val key = sessionMediaWindowKey(serverID, source.sessionID)
         val matched = windows.matching(key, nowMillis)
@@ -338,6 +382,12 @@ class SessionMediaHistory(
             exact.familySignature == null
         }
         if (exact != null && exactReusable) {
+            // A root event can arrive before the session's updatedAt is refreshed in state: walk
+            // only the new head back to the cached anchor instead of trusting the cache as fresh.
+            // An empty cached snapshot has no anchor, but its head still has to be read.
+            if (isRoot && forceRootHead) {
+                return incrementalWork(source, isRoot, exact)
+            }
             return SourceWork(source, isRoot, SourceMode.Cached, exact).apply {
                 items += exact.retainedItems()
                 newestMessageID = exact.newestMessageID
@@ -360,21 +410,7 @@ class SessionMediaHistory(
                 if (isRoot) candidate.familySignature != null else candidate.familySignature == null
         }
         if (sameIdentity != null) {
-            return SourceWork(source, isRoot, SourceMode.Incremental, sameIdentity).apply {
-                newestMessageID = sameIdentity.newestMessageID
-                nextCursor = sameIdentity.nextCursor
-                exhausted = sameIdentity.exhausted
-                failed = false
-                revertBoundaryReached = sameIdentity.revertBoundaryReached
-                oldestReadMillis = sameIdentity.oldestReadMillis
-                headDone = false
-                headFirstPage = false
-                headCursor = null
-                headAnchor = sameIdentity.newestMessageID
-                headBoundaryReached = false
-                firstPageDone = false
-                started = true
-            }
+            return incrementalWork(source, isRoot, sameIdentity)
         }
         return SourceWork(source, isRoot, SourceMode.Full, null).apply {
             headDone = true
@@ -383,17 +419,36 @@ class SessionMediaHistory(
         }
     }
 
+    private fun incrementalWork(source: SessionMediaSource, isRoot: Boolean, previous: SessionMediaSnapshot): SourceWork =
+        SourceWork(source, isRoot, SourceMode.Incremental, previous).apply {
+            newestMessageID = previous.newestMessageID
+            nextCursor = previous.nextCursor
+            exhausted = previous.exhausted
+            failed = false
+            revertBoundaryReached = previous.revertBoundaryReached
+            oldestReadMillis = previous.oldestReadMillis
+            headDone = false
+            headFirstPage = false
+            headCursor = null
+            headAnchor = previous.newestMessageID
+            headBoundaryReached = false
+            firstPageDone = false
+            started = true
+        }
+
     private fun cachedScan(
         family: SessionMediaFamily,
         signature: String,
         works: List<SourceWork>,
         nowMillis: Long,
+        shown: List<SessionMediaRef> = emptyList(),
+        live: Boolean = false,
     ): SessionMediaScan {
         val snapshots = LinkedHashMap<String, SessionMediaSnapshot>()
         for (work in works) snapshots[work.source.sessionID] = work.toSnapshot(signature, nowMillis)
         val rootSnapshot = snapshots.getValue(family.root.sessionID)
         val merged = mergeSources(works)
-        val items = merged.take(SessionMediaWindows.maximumItems)
+        val items = if (live) liveWindowItems(works, merged, shown, rootFailed = false) else merged.take(SessionMediaWindows.maximumItems)
         return SessionMediaScan(
             items = items,
             snapshot = rootSnapshot,
@@ -402,6 +457,25 @@ class SessionMediaHistory(
             snapshots = snapshots,
             family = family,
         )
+    }
+
+    /**
+     * Live fusion: genuinely new refs (not in [shown] nor in any source's previous buffer) go on
+     * top in merged newest-first order; [shown] stays untouched below so existing ids, order and
+     * rows survive. A failed root leaves the previous window as it was.
+     */
+    private fun liveWindowItems(
+        works: List<SourceWork>,
+        merged: List<SessionMediaRef>,
+        shown: List<SessionMediaRef>,
+        rootFailed: Boolean,
+    ): List<SessionMediaRef> {
+        if (rootFailed) return shown
+        val shownIDs = shown.mapTo(HashSet()) { it.id }
+        val previousIDs = HashSet<String>()
+        for (work in works) work.previous?.items?.forEach { previousIDs += it.id }
+        val fresh = merged.filter { it.id !in shownIDs && it.id !in previousIDs }
+        return fresh + shown
     }
 
     private fun applySuccess(work: SourceWork, request: PageRequest, page: OpenCodeTranscriptPage, now: Instant) {
@@ -603,8 +677,12 @@ class SessionMediaHistory(
     }
 
     private fun mergeSources(works: List<SourceWork>): List<SessionMediaRef> {
+        // Canonical source order (root, then session ID) keeps equal-timestamp ties deterministic
+        // regardless of the order the family listed descendants in. The sort below is stable, so
+        // each source's own newest-first order still wins within it.
+        val ordered = works.sortedWith(compareBy<SourceWork> { if (it.isRoot) 0 else 1 }.thenBy { it.source.sessionID })
         val chosen = LinkedHashMap<String, SessionMediaRef>()
-        for (work in works) {
+        for (work in ordered) {
             for (ref in work.items) {
                 if (!ref.isMedia()) continue
                 val existing = chosen[ref.id]

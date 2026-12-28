@@ -224,7 +224,12 @@ internal fun SessionFeature.reduceStream(
         else Reduced(state, Effect.send(Action.RefreshRequested(RefreshReason.Invalidation)))
     is Action.RefreshRequested -> {
         val refreshed = refreshRequested(state, action.reason)
-        Reduced(refreshed.state, Effect.merge(refreshed.effect, recheckFiles(state, action.reason)))
+        val live = if (action.reason.triggersSessionMediaLive) {
+            requestSessionMediaLiveRefresh(refreshed.state, forceRootHead = true)
+        } else {
+            Reduced(refreshed.state)
+        }
+        Reduced(live.state, Effect.merge(refreshed.effect, recheckFiles(state, action.reason), live.effect))
     }
     is Action.RefreshResponse -> refreshResponse(state, action)
     is Action.SceneActiveChanged -> sceneActiveChanged(state, action.isActive)
