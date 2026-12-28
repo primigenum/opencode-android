@@ -53,6 +53,7 @@ import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.feature.voice.VoiceServerChoice
 import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.media.MediaReferenceClient
+import ai.opencode.feature.media.SaveMessage
 import ai.opencode.feature.voice.ServerVoiceModelsAnswer
 import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.feature.voice.VoiceEngine
@@ -352,6 +353,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionMediaEarlier: SessionMedia.EarlierSearch? = null,
         /** The last Load Earlier ended with nothing new for its tab, and more history remains. */
         val sessionMediaNothingNew: Boolean = false,
+        /** Session Media's selected item IDs, in the order picked; empty when not selecting. */
+        val sessionMediaSelection: List<String> = emptyList(),
+        /** The last Session Media export's notice while the page is open; null when none. */
+        val sessionMediaNotice: SaveMessage? = null,
         /** The server's folders, browsed from the Project sheet (`@Presents`). */
         val folderBrowser: FolderBrowserFeature.State? = null,
         /** What the latest reply filled; null when unknown or nothing fills it. */
@@ -861,6 +866,18 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         ) : Action
         /** Media's Tiles / List switch. */
         data class SessionMediaLayoutPicked(val layout: SessionMedia.Layout) : Action
+        /** Long-pressing a Media item enters selection mode with it picked. */
+        data class SessionMediaItemLongPressed(val id: String) : Action
+        /** Tapping a Media item while selecting toggles it. */
+        data class SessionMediaItemSelectionToggled(val id: String) : Action
+        data object SessionMediaSelectionCleared : Action
+        /** Sharing the selected Media items; the UI resolves them from what the tab shows. */
+        data class SessionMediaSelectionShareTapped(val items: List<SessionMedia.Item>) : Action
+        /** Saving the selected images and video to Photos; the UI resolves them from what the tab shows. */
+        data class SessionMediaSelectionSaveTapped(val items: List<SessionMedia.Item>) : Action
+        /** A selection export finished; null means it succeeded without needing a notice. */
+        data class SessionMediaSelectionExportFinished(val message: SaveMessage?) : Action
+        data object SessionMediaNoticeDismissed : Action
         data object SessionMediaDismissed : Action
         /** A header-menu item: the Session sheet's action without opening it. */
         data class SessionMenu(val action: SessionSheetFeature.Action) : Action
@@ -1108,6 +1125,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceDictation,
             SessionFeature::reduceRunLifecycle,
             SessionFeature::reduceModelsAndFamily,
+            SessionFeature::reduceSessionMediaSelection,
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
             SessionFeature::reduceGoal,

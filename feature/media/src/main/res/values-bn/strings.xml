@@ -213,4 +213,20 @@
     <string name="media_diff_no_matches">কোনো মিল নেই</string>
     <string name="media_diff_previous_match">আগের মিল</string>
     <string name="media_diff_next_match">পরের মিল</string>
+    <string name="media_save_succeeded">Saved to Photos</string>
+    <string name="media_save_failed_title">Couldn’t Save</string>
+    <string name="media_share_failed_title">Couldn’t Share</string>
+    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
+    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
+    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
+    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
+    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
+    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
+    <string name="media_export_failed_title">Couldn’t Export</string>
+    <string name="media_export_failed_detail">Try again.</string>
+    <string name="media_more_actions_description">More Actions</string>
+    <string name="media_copy_image">Copy Image</string>
+    <string name="media_copy_path">Copy Path</string>
+    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
+    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
 </resources>

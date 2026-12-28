@@ -201,7 +201,11 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             Reduced(state)
         } else {
             haptics.play(Haptic.tap)
-            val opened = state.copy(sessionMediaFilter = SessionMedia.Filter.media)
+            val opened = state.copy(
+                sessionMediaFilter = SessionMedia.Filter.media,
+                sessionMediaSelection = emptyList(),
+                sessionMediaNotice = null,
+            )
             if (session.revertMessageID != null) {
                 // An undone turn hides media: the tab falls back to the transcript, no scan.
                 Reduced(
@@ -224,7 +228,15 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             Reduced(state)
         } else {
             haptics.play(Haptic.selection)
-            Reduced(state.copy(sessionMediaFilter = action.filter, sessionMediaEarlier = null, sessionMediaNothingNew = false))
+            Reduced(
+                state.copy(
+                    sessionMediaFilter = action.filter,
+                    sessionMediaEarlier = null,
+                    sessionMediaNothingNew = false,
+                    sessionMediaSelection = emptyList(),
+                    sessionMediaNotice = null,
+                ),
+            )
         }
     }
 
@@ -242,6 +254,8 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             sessionMediaFilter = null,
             sessionMediaEarlier = null,
             sessionMediaNothingNew = false,
+            sessionMediaSelection = emptyList(),
+            sessionMediaNotice = null,
             sessionMediaWindowLoading = false,
             sessionMediaWindowGeneration = state.sessionMediaWindowGeneration + 1,
             // Closing cancels the debounce and any live scan in flight; the shared CancelID covers both.

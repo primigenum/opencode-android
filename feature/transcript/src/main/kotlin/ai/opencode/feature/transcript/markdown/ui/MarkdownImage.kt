@@ -2,20 +2,34 @@ package ai.opencode.feature.transcript.markdown.ui
 
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.haptics.Haptic
+import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.media.AgentFileDestination
 import ai.opencode.feature.media.AgentImagePlan
 import ai.opencode.feature.media.AgentImageRowAnchor
 import ai.opencode.feature.media.AgentImageStatusCard
 import ai.opencode.feature.media.DecodedImageCache
+import ai.opencode.feature.media.MediaClipboardClient
+import ai.opencode.feature.media.MediaExportError
+import ai.opencode.feature.media.MediaExportItem
+import ai.opencode.feature.media.MediaExportNotice
+import ai.opencode.feature.media.MediaExportRunner
+import ai.opencode.feature.media.MediaExportSupport
+import ai.opencode.feature.media.MediaShareClient
 import ai.opencode.feature.media.MediaThumbnail
+import ai.opencode.feature.media.PhotoSaveClient
 import ai.opencode.feature.media.R as MediaR
+import ai.opencode.feature.media.SaveMessage
 import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.liftMenuProperties
+import ai.opencode.feature.media.withinNodeLimit
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
 import ai.opencode.feature.transcript.TranscriptAction
@@ -50,6 +64,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,11 +74,15 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -74,7 +93,10 @@ import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.toBitmap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -168,6 +190,76 @@ fun MarkdownImage(
     when (val load = state) {
         is ImageLoad.Loaded -> {
             val label = alt.ifEmpty { imageLabel }
+            val haptics = remember { dependency(HapticsClient) }
+            val clipboard = remember { dependency(MediaClipboardClient) }
+            val photos = remember { dependency(PhotoSaveClient) }
+            val shareClient = remember { dependency(MediaShareClient) }
+            val scope = rememberCoroutineScope()
+            var menu by remember { mutableStateOf(false) }
+            var notice by remember { mutableStateOf<SaveMessage?>(null) }
+            LaunchedEffect(notice) {
+                if (notice != null) {
+                    delay(3_000)
+                    notice = null
+                }
+            }
+            val bitmap = load.image.asAndroidBitmap()
+            val preview = remember(cacheKey, bitmap, label, alt) {
+                TranscriptImagePreview(cacheKey, bitmap, label, labelIsPlaceholder = alt.isEmpty())
+            }
+            val page = remember(cacheKey, bitmap, label, alt, fallbackFile, directory) {
+                TranscriptImagePreview.Page(
+                    id = cacheKey,
+                    image = bitmap,
+                    label = label,
+                    name = fallbackFile?.name ?: alt.takeIf { it.isNotBlank() },
+                    labelIsPlaceholder = alt.isEmpty(),
+                    file = fallbackFile?.let { AgentFileDestination(it, directory) },
+                )
+            }
+            val pathToCopy = remember(page) { MediaExportSupport.copyPathFor(page) }
+            val openLabel = stringResource(R.string.transcript_image_open)
+            val moreLabel = stringResource(MediaR.string.media_more_actions_description)
+            val copyImageLabel = stringResource(MediaR.string.media_copy_image)
+            val copyPathLabel = stringResource(MediaR.string.media_copy_path)
+            val saveLabel = stringResource(MediaR.string.media_viewer_save_to_photos_description)
+            val shareLabel = stringResource(CoreR.string.common_share)
+            val open: () -> Unit = { send(TranscriptAction.PreviewImage(preview)) }
+            fun show(message: SaveMessage?) {
+                if (message != null) {
+                    notice = message
+                    haptics.play(if (message is SaveMessage.Saved) Haptic.success else Haptic.error)
+                }
+            }
+            suspend fun runExport(action: suspend (MediaExportItem?) -> SaveMessage?) {
+                val message = try {
+                    action(MediaExportSupport.itemFor(page, server = server, context = context))
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Throwable) {
+                    SaveMessage.Failed(MediaExportError.from(error))
+                }
+                show(message)
+            }
+            val copyImage: () -> Unit = {
+                menu = false
+                scope.launch { runExport { item -> MediaExportRunner.copyImage(item, clipboard) } }
+            }
+            val savePhoto: () -> Unit = {
+                menu = false
+                scope.launch { runExport { item -> MediaExportRunner.save(listOfNotNull(item), photos) } }
+            }
+            val share: () -> Unit = {
+                menu = false
+                scope.launch { runExport { item -> MediaExportRunner.share(listOfNotNull(item), shareClient) } }
+            }
+            val copyPath: () -> Unit = {
+                menu = false
+                pathToCopy?.let { path ->
+                    clipboard.copyText(path)
+                    haptics.play(Haptic.tap)
+                }
+            }
             Box(
                 modifier
                     .fillMaxWidth()
@@ -181,15 +273,74 @@ fun MarkdownImage(
                             directory = directory,
                         ),
                         cornerRadius = TranscriptMetrics.cardCornerRadius,
+                        onLift = {
+                            haptics.play(Haptic.tap)
+                            menu = true
+                        },
+                        onDragStart = { menu = false },
                     )
                     .clip(shape)
                     .background(colors.userBubble, shape)
-                    .clickable { send(TranscriptAction.PreviewImage(TranscriptImagePreview(cacheKey, load.image.asAndroidBitmap(), label, labelIsPlaceholder = alt.isEmpty()))) }
-                    .semantics { contentDescription = openDescription },
+                    .clickable(onClick = open)
+                    .clearAndSetSemantics {
+                        contentDescription = openDescription
+                        testTag = "markdown-image"
+                        onClick { open(); true }
+                        onLongClick(label = moreLabel) {
+                            haptics.play(Haptic.tap)
+                            menu = true
+                            true
+                        }
+                        customActions = buildList {
+                            add(CustomAccessibilityAction(copyImageLabel) { copyImage(); true })
+                            add(CustomAccessibilityAction(saveLabel) { savePhoto(); true })
+                            add(CustomAccessibilityAction(shareLabel) { share(); true })
+                            if (pathToCopy != null) add(CustomAccessibilityAction(copyPathLabel) { copyPath(); true })
+                        }.withinNodeLimit()
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 MediaThumbnail(load.image.asAndroidBitmap(), listOf(cacheKey), Modifier.heightIn(max = 360.dp).graphicsLayer { alpha = pixels.value },
                     fits = true, maxHeight = 360.dp, cornerRadius = TranscriptMetrics.cardCornerRadius)
+                if (menu) {
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, properties = liftMenuProperties()) {
+                        DropdownMenuItem(
+                            text = { Text(openLabel) },
+                            leadingIcon = { OpenCodeIcon(SFSymbol.DocTextMagnifyingglass, contentDescription = null) },
+                            onClick = { menu = false; open() },
+                            modifier = Modifier.testTag("markdown-image-open"),
+                        )
+                        DropdownMenuItem(
+                            text = { Text(copyImageLabel) },
+                            leadingIcon = { OpenCodeIcon(SFSymbol.DocOnDoc, contentDescription = null) },
+                            onClick = copyImage,
+                            modifier = Modifier.testTag("markdown-image-copy-image"),
+                        )
+                        DropdownMenuItem(
+                            text = { Text(saveLabel) },
+                            leadingIcon = { OpenCodeIcon(SFSymbol.Photo, contentDescription = null) },
+                            onClick = savePhoto,
+                            modifier = Modifier.testTag("markdown-image-save"),
+                        )
+                        DropdownMenuItem(
+                            text = { Text(shareLabel) },
+                            leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = null) },
+                            onClick = share,
+                            modifier = Modifier.testTag("markdown-image-share"),
+                        )
+                        if (pathToCopy != null) {
+                            DropdownMenuItem(
+                                text = { Text(copyPathLabel) },
+                                leadingIcon = { OpenCodeIcon(SFSymbol.Link, contentDescription = null) },
+                                onClick = copyPath,
+                                modifier = Modifier.testTag("markdown-image-copy-path"),
+                            )
+                        }
+                    }
+                }
+                notice?.let { message ->
+                    MediaExportNotice(message, Modifier.align(Alignment.BottomCenter).padding(8.dp).testTag("markdown-image-notice"))
+                }
             }
         }
         ImageLoad.Failed -> FailedImageCard(
@@ -265,8 +416,14 @@ private sealed interface ImageLoad {
 @Composable
 private fun FailedImageCard(name: String, fallbackFile: AgentFileReference?, onRetry: () -> Unit, modifier: Modifier) {
     val colors = OpenCodeTheme.colors
-    val send = LocalTranscriptRowContext.current.send
+    val context = LocalTranscriptRowContext.current
+    val send = context.send
+    val haptics = remember { dependency(HapticsClient) }
+    val clipboard = remember { dependency(MediaClipboardClient) }
     var menu by remember { mutableStateOf(false) }
+    val pathToCopy = remember(fallbackFile, context.directory) {
+        fallbackFile?.let { ref -> ref.target(context.directory)?.absolutePath ?: ref.path }
+    }
     val shape = RoundedCornerShape(TranscriptMetrics.cardCornerRadius)
     val loadFailed = stringResource(R.string.transcript_image_load_failed)
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
@@ -277,7 +434,14 @@ private fun FailedImageCard(name: String, fallbackFile: AgentFileReference?, onR
                 .clip(shape)
                 .background(colors.userBubble, shape)
                 // TalkBack reads “Double-tap to try again”.
-                .combinedClickable(onClickLabel = stringResource(R.string.transcript_image_retry_click_label), onClick = onRetry, onLongClick = { menu = true })
+                .combinedClickable(
+                    onClickLabel = stringResource(R.string.transcript_image_retry_click_label),
+                    onClick = onRetry,
+                    onLongClick = {
+                        haptics.play(Haptic.tap)
+                        menu = true
+                    },
+                )
                 .semantics {
                     contentDescription = name
                     stateDescription = loadFailed
@@ -305,6 +469,18 @@ private fun FailedImageCard(name: String, fallbackFile: AgentFileReference?, onR
                     text = { Text(stringResource(R.string.transcript_image_open)) },
                     leadingIcon = { OpenCodeIcon(SFSymbol.DocTextMagnifyingglass, contentDescription = null) },
                     onClick = { menu = false; send(TranscriptAction.OpenFile(fallbackFile)) },
+                )
+            }
+            if (pathToCopy != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(MediaR.string.media_copy_path)) },
+                    leadingIcon = { OpenCodeIcon(SFSymbol.Link, contentDescription = null) },
+                    onClick = {
+                        menu = false
+                        clipboard.copyText(pathToCopy)
+                        haptics.play(Haptic.tap)
+                    },
+                    modifier = Modifier.testTag("markdown-image-failed-copy-path"),
                 )
             }
         }

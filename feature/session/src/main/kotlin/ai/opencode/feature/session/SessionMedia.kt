@@ -228,6 +228,16 @@ object SessionMedia {
         is Content.Link -> Filter.links
     }
 
+    /** Whether [item] can be shared as an exported media item (images, video, audio and files). */
+    fun isShareable(item: Item): Boolean = item.content is Content.Image || item.content is Content.File
+
+    /** Whether [item] can be saved to Photos: only images and video, never audio or documents. */
+    fun isSavable(item: Item): Boolean = when (val content = item.content) {
+        is Content.Image -> true
+        is Content.File -> content.reference.kind == AgentFileReference.Kind.Image || content.reference.kind == AgentFileReference.Kind.Video
+        is Content.PastedText, is Content.Link -> false
+    }
+
     fun filtered(items: List<Item>, filter: Filter): List<Item> = items.filter { it.filter == filter }
 
     /**
@@ -320,7 +330,8 @@ object SessionMedia {
         return TranscriptImagePreview(id, pages, server)
     }
 
-    private fun page(item: Item, directory: String?): TranscriptImagePreview.Page? = when (val content = item.content) {
+    /** The export page for [item]; null for links and pasted text, which aren't media exports. */
+    internal fun page(item: Item, directory: String?): TranscriptImagePreview.Page? = when (val content = item.content) {
         is Content.Image -> {
             val image = content.attachment
             val bytes = MediaReferenceResolver.resolvedData(image)

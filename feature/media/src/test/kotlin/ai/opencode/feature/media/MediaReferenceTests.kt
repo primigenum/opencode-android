@@ -6,9 +6,17 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.live.MediaReferenceFetch
+import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeImageAttachment
+import android.content.ActivityNotFoundException
+import android.content.ContentValues
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.net.Uri
+import android.os.TransactionTooLargeException
+import android.provider.MediaStore
+import androidx.core.content.IntentCompat
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
@@ -22,13 +30,16 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.zip.CRC32
 
 /** Robolectric's native graphics decode the sample PNG. */
 @RunWith(RobolectricTestRunner::class)
@@ -259,7 +270,7 @@ class MediaReferenceTests {
         }
 
         // Saving an unavailable page is a no-op.
-        store.send(FullscreenViewerFeature.Action.SaveTapped)
+        store.send(FullscreenViewerFeature.Action.SaveTapped())
         store.finish()
     }
 
@@ -730,26 +741,56 @@ class MediaReferenceTests {
     @Test
     fun saveAndShareExportTheOriginalNeverTheThumbnail() = runTest {
         val thumbnail = Bitmap.createBitmap(2, 1, Bitmap.Config.ARGB_8888)
-        val pending = TranscriptImagePreview.Page("photo", thumbnail, "Photo", original = png(40, 20))
+        val originalBytes = png(40, 20)
+        val pending = TranscriptImagePreview.Page("photo", thumbnail, "Photo", original = originalBytes)
         val broken = TranscriptImagePreview.Page("broken", thumbnail, "Broken", original = byteArrayOf(0), originalFailed = true)
-        val saved = Collections.synchronizedList(mutableListOf<Bitmap>())
-        val shared = Collections.synchronizedList(mutableListOf<Bitmap>())
+        val saved = Collections.synchronizedList(mutableListOf<Pair<MediaExportItem, ExportMetadataPolicy>>())
+        val shared = Collections.synchronizedList(mutableListOf<List<MediaExportItem>>())
         val store = TestStore(FullscreenViewerFeature.State(TranscriptImagePreview(pending.id, listOf(pending, broken))), FullscreenViewerFeature(), this) {
-            this[PhotoSaveClient] = PhotoSaveClient(saveImage = { saved += it })
-            this[ImageShareClient] = ImageShareClient(share = { image, _ -> shared += image })
+            this[PhotoSaveClient] = PhotoSaveClient(save = { item, policy -> saved += item to policy })
+            this[MediaShareClient] = MediaShareClient(share = { items, _ -> shared += items })
         }
-        store.send(FullscreenViewerFeature.Action.SaveTapped) { it.copy(isSaving = true) }
-        store.receive(FullscreenViewerFeature.Action.SaveFinished(true)) { it.copy(isSaving = false) }
+        store.send(FullscreenViewerFeature.Action.SaveTapped()) { it.copy(isSaving = true) }
+        store.receive(FullscreenViewerFeature.Action.SaveFinished(true)) {
+            it.copy(isSaving = false, saveMessage = SaveMessage.Saved)
+        }
         store.send(FullscreenViewerFeature.Action.ShareTapped())
         assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { shared.size == 1 })
-        assertEquals(listOf(40 to 20, 40 to 20), (saved + shared).map { it.width to it.height })
+        assertEquals(1, saved.size)
+        assertEquals(1, shared.size)
+        val savedItem = saved[0].first
+        val sharedItem = shared[0].first()
+        assertEquals(MediaExportKind.Image, savedItem.kind)
+        assertEquals("image/png", savedItem.mime)
+        assertEquals(ExportMetadataPolicy.Sanitized, saved[0].second)
+        assertArrayEquals(originalBytes, (savedItem.payload as? MediaExportPayload.Bytes)?.data)
+        assertArrayEquals(originalBytes, (sharedItem.payload as? MediaExportPayload.Bytes)?.data)
+        assertNull(savedItem.fallback)
+        assertNull(sharedItem.fallback)
 
         store.send(FullscreenViewerFeature.Action.PageSelected("broken")) { it.copy(selectedID = "broken") }
-        store.send(FullscreenViewerFeature.Action.SaveTapped) { it.copy(isSaving = true) }
-        store.receive(FullscreenViewerFeature.Action.SaveFinished(false)) { it.copy(isSaving = false) }
+        store.send(FullscreenViewerFeature.Action.SaveTapped()) { it.copy(isSaving = true, saveMessage = null) }
+        var failure: MediaExportError? = null
+        store.receive(
+            matches = { action ->
+                (action as? FullscreenViewerFeature.Action.SaveFinished)?.takeIf { !it.saved }?.also { failure = it.error } != null
+            },
+            description = "SaveFinished(failed)",
+        ) {
+            it.copy(isSaving = false, saveMessage = SaveMessage.Failed(requireNotNull(failure)))
+        }
         store.send(FullscreenViewerFeature.Action.ShareTapped())
+        var shareFailure: MediaExportError? = null
+        store.receive(
+            matches = { action ->
+                (action as? FullscreenViewerFeature.Action.ShareFailed)?.let { shareFailure = it.error; true } ?: false
+            },
+            description = "ShareFailed",
+        ) { it.copy(shareError = requireNotNull(shareFailure)) }
         store.finish()
-        assertEquals(2, saved.size + shared.size)
+        assertEquals(1, saved.size)
+        assertEquals(1, shared.size)
+        assertTrue(shareFailure is MediaExportError.Failed)
     }
 
     private fun FullscreenViewerFeature.State.withPage(
@@ -757,4 +798,729 @@ class MediaReferenceTests {
         update: (TranscriptImagePreview.Page) -> TranscriptImagePreview.Page,
     ): FullscreenViewerFeature.State =
         copy(preview = preview.copy(pages = preview.pages.toMutableList().also { it[index] = update(it[index]) }))
+}
+
+private fun testLe16(value: Int) = byteArrayOf((value and 0xFF).toByte(), ((value shr 8) and 0xFF).toByte())
+private fun testLe32(value: Int) = byteArrayOf(
+    (value and 0xFF).toByte(),
+    ((value shr 8) and 0xFF).toByte(),
+    ((value shr 16) and 0xFF).toByte(),
+    ((value shr 24) and 0xFF).toByte(),
+)
+private fun testBe32(value: Int) = byteArrayOf(
+    ((value shr 24) and 0xFF).toByte(),
+    ((value shr 16) and 0xFF).toByte(),
+    ((value shr 8) and 0xFF).toByte(),
+    (value and 0xFF).toByte(),
+)
+private fun testReadLe16(data: ByteArray, offset: Int): Int =
+    (data[offset].toInt() and 0xFF) or ((data[offset + 1].toInt() and 0xFF) shl 8)
+private fun testReadLe32(data: ByteArray, offset: Int): Int =
+    (data[offset].toInt() and 0xFF) or ((data[offset + 1].toInt() and 0xFF) shl 8) or
+        ((data[offset + 2].toInt() and 0xFF) shl 16) or ((data[offset + 3].toInt() and 0xFF) shl 24)
+private fun testReadBe32(data: ByteArray, offset: Int): Int =
+    ((data[offset].toInt() and 0xFF) shl 24) or ((data[offset + 1].toInt() and 0xFF) shl 16) or
+        ((data[offset + 2].toInt() and 0xFF) shl 8) or (data[offset + 3].toInt() and 0xFF)
+
+/** Little-endian TIFF with orientation, a marker description and a non-empty GPS IFD. */
+private fun tiffWithGps(orientation: Int = 6, marker: String = "SECRET_GPS_TEST"): ByteArray {
+    val markerBytes = marker.toByteArray(Charsets.US_ASCII) + byteArrayOf(0)
+    val gpsOffset = 50
+    val markerOffset = gpsOffset + 18
+    val out = ByteArrayOutputStream()
+    out.write("II".toByteArray(Charsets.US_ASCII))
+    out.write(testLe16(42))
+    out.write(testLe32(8))
+    out.write(testLe16(3))
+    out.write(testLe16(0x0112)); out.write(testLe16(3)); out.write(testLe32(1)); out.write(testLe16(orientation)); out.write(testLe16(0))
+    out.write(testLe16(0x010E)); out.write(testLe16(2)); out.write(testLe32(markerBytes.size)); out.write(testLe32(markerOffset))
+    out.write(testLe16(0x8825)); out.write(testLe16(4)); out.write(testLe32(1)); out.write(testLe32(gpsOffset))
+    out.write(testLe32(0))
+    out.write(testLe16(1))
+    out.write(testLe16(0x0001)); out.write(testLe16(2)); out.write(testLe32(2))
+    out.write("N\u0000".toByteArray(Charsets.US_ASCII)); out.write(byteArrayOf(0, 0))
+    out.write(testLe32(0))
+    out.write(markerBytes)
+    return out.toByteArray()
+}
+
+private fun tiffWithoutGps(orientation: Int = 6): ByteArray {
+    val out = ByteArrayOutputStream()
+    out.write("II".toByteArray(Charsets.US_ASCII))
+    out.write(testLe16(42))
+    out.write(testLe32(8))
+    out.write(testLe16(1))
+    out.write(testLe16(0x0112)); out.write(testLe16(3)); out.write(testLe32(1)); out.write(testLe16(orientation)); out.write(testLe16(0))
+    out.write(testLe32(0))
+    return out.toByteArray()
+}
+
+private fun jpegBytes(tiff: ByteArray, icc: ByteArray? = null, xmp: String? = null): ByteArray {
+    val out = ByteArrayOutputStream()
+    out.write(byteArrayOf(0xFF.toByte(), 0xD8.toByte()))
+    fun segment(marker: Int, payload: ByteArray) {
+        out.write(0xFF); out.write(marker)
+        val length = payload.size + 2
+        out.write((length shr 8) and 0xFF); out.write(length and 0xFF)
+        out.write(payload)
+    }
+    segment(0xE1, "Exif\u0000\u0000".toByteArray(Charsets.US_ASCII) + tiff)
+    icc?.let { segment(0xE2, it) }
+    xmp?.let { segment(0xE1, it.toByteArray(Charsets.UTF_8)) }
+    out.write(byteArrayOf(0xFF.toByte(), 0xDA.toByte(), 0x00, 0x02, 0x11, 0x22, 0xFF.toByte(), 0xD9.toByte()))
+    return out.toByteArray()
+}
+
+private fun jpegExifTiff(jpeg: ByteArray): ByteArray? {
+    if (jpeg.size < 4 || jpeg[0] != 0xFF.toByte() || jpeg[1] != 0xD8.toByte()) return null
+    val header = "Exif\u0000\u0000".toByteArray(Charsets.US_ASCII)
+    var pos = 2
+    while (pos + 4 <= jpeg.size) {
+        if (jpeg[pos] != 0xFF.toByte()) return null
+        val marker = jpeg[pos + 1].toInt() and 0xFF
+        if (marker == 0xDA || marker == 0xD9) return null
+        val length = ((jpeg[pos + 2].toInt() and 0xFF) shl 8) or (jpeg[pos + 3].toInt() and 0xFF)
+        val payload = pos + 4
+        val end = pos + 2 + length
+        if (end > jpeg.size) return null
+        if (marker == 0xE1 && end - payload >= header.size && header.indices.all { jpeg[payload + it] == header[it] }) {
+            return jpeg.copyOfRange(payload + header.size, end)
+        }
+        pos = end
+    }
+    return null
+}
+
+private fun tiffTags(tiff: ByteArray): Map<Int, ByteArray>? {
+    if (tiff.size < 10 || tiff[0] != 'I'.code.toByte() || tiff[1] != 'I'.code.toByte()) return null
+    val count = testReadLe16(tiff, 8)
+    val tags = linkedMapOf<Int, ByteArray>()
+    for (index in 0 until count) {
+        val entry = 10 + index * 12
+        if (entry + 12 > tiff.size) break
+        tags[testReadLe16(tiff, entry)] = tiff.copyOfRange(entry, entry + 12)
+    }
+    return tags
+}
+
+private fun orientationOf(tiff: ByteArray): Int? = tiffTags(tiff)?.get(0x0112)?.let { testReadLe16(it, 8) }
+
+private fun pngWithChunks(extra: List<Pair<String, ByteArray>>): ByteArray {
+    val out = ByteArrayOutputStream()
+    out.write(byteArrayOf(0x89.toByte(), 'P'.code.toByte(), 'N'.code.toByte(), 'G'.code.toByte(), 0x0D, 0x0A, 0x1A, 0x0A))
+    fun chunk(type: String, payload: ByteArray) {
+        val typeBytes = type.toByteArray(Charsets.US_ASCII)
+        out.write(testBe32(payload.size)); out.write(typeBytes); out.write(payload)
+        val crc = CRC32().apply {
+            update(typeBytes)
+            update(payload)
+        }.value.toInt()
+        out.write(testBe32(crc))
+    }
+    chunk("IHDR", ByteArray(13))
+    extra.forEach { (type, payload) -> chunk(type, payload) }
+    chunk("IEND", ByteArray(0))
+    return out.toByteArray()
+}
+
+private fun pngChunkPayload(png: ByteArray, type: String): ByteArray? {
+    var pos = 8
+    while (pos + 12 <= png.size) {
+        val length = testReadBe32(png, pos)
+        if (length < 0 || pos + 12 + length > png.size) return null
+        if (String(png, pos + 4, 4, Charsets.US_ASCII) == type) return png.copyOfRange(pos + 8, pos + 8 + length)
+        pos += 12 + length
+    }
+    return null
+}
+
+private fun webpBytes(exif: ByteArray?, xmp: String?): ByteArray {
+    val out = ByteArrayOutputStream()
+    out.write("RIFF".toByteArray(Charsets.US_ASCII))
+    out.write(testLe32(0))
+    out.write("WEBP".toByteArray(Charsets.US_ASCII))
+    fun chunk(fourcc: String, payload: ByteArray) {
+        out.write(fourcc.toByteArray(Charsets.US_ASCII))
+        out.write(testLe32(payload.size))
+        out.write(payload)
+        if (payload.size % 2 == 1) out.write(0)
+    }
+    chunk("VP8X", ByteArray(10).apply { this[0] = 0x0C })
+    exif?.let { chunk("EXIF", it) }
+    xmp?.let { chunk("XMP ", it.toByteArray(Charsets.UTF_8)) }
+    chunk("VP8 ", byteArrayOf(1, 2, 3, 4))
+    val bytes = out.toByteArray()
+    val riffSize = bytes.size - 8
+    bytes[4] = (riffSize and 0xFF).toByte()
+    bytes[5] = ((riffSize shr 8) and 0xFF).toByte()
+    bytes[6] = ((riffSize shr 16) and 0xFF).toByte()
+    bytes[7] = ((riffSize shr 24) and 0xFF).toByte()
+    return bytes
+}
+
+private fun webpChunks(data: ByteArray): List<Pair<String, ByteArray>> {
+    val chunks = mutableListOf<Pair<String, ByteArray>>()
+    var pos = 12
+    while (pos + 8 <= data.size) {
+        val fourcc = String(data, pos, 4, Charsets.US_ASCII)
+        val length = testReadLe32(data, pos + 4)
+        if (length < 0 || pos + 8 + length > data.size) break
+        chunks += fourcc to data.copyOfRange(pos + 8, pos + 8 + length)
+        pos += 8 + length + (length and 1)
+    }
+    return chunks
+}
+
+private fun bytesItem(name: String, data: ByteArray, mime: String = "image/png") =
+    MediaExportItem(name, mime, MediaExportKind.Image, MediaExportPayload.Bytes(data))
+
+private fun isoBox(type: String, payload: ByteArray): ByteArray {
+    val out = ByteArrayOutputStream()
+    out.write(testBe32(8 + payload.size))
+    out.write(type.toByteArray(Charsets.US_ASCII))
+    out.write(payload)
+    return out.toByteArray()
+}
+
+private fun heifContainer(brand: String, metadata: ByteArray? = null): ByteArray {
+    val ftypPayload = brand.toByteArray(Charsets.US_ASCII) + ByteArray(4) + brand.toByteArray(Charsets.US_ASCII)
+    val out = ByteArrayOutputStream()
+    out.write(isoBox("ftyp", ftypPayload))
+    if (metadata != null) out.write(isoBox("mdat", metadata))
+    return out.toByteArray()
+}
+
+private fun zlibCompressed(bytes: ByteArray): ByteArray {
+    val deflater = java.util.zip.Deflater()
+    try {
+        deflater.setInput(bytes)
+        deflater.finish()
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(512)
+        while (!deflater.finished()) {
+            val count = deflater.deflate(buffer)
+            out.write(buffer, 0, count)
+        }
+        return out.toByteArray()
+    } finally {
+        deflater.end()
+    }
+}
+
+private fun hexString(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it.toInt() and 0xFF) }
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class MediaExportTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test
+    fun jpegGpsIsStrippedWhileOrientationAndIccSurvive() {
+        val icc = "ICC_PROFILE\u0000ICC_SECRET_TEST".toByteArray(Charsets.US_ASCII)
+        val original = jpegBytes(
+            tiffWithGps(),
+            icc = icc,
+            xmp = "http://ns.adobe.com/xap/1.0/\u0000<x:xmpmeta exif:GPSLatitude=\"10,20\"/>",
+        )
+        val result = MediaMetadataSanitizer.sanitize(original, "image/jpeg", ExportMetadataPolicy.Sanitized)
+        assertTrue(result.changed)
+        assertEquals("image/jpeg", result.mime)
+        val cleaned = requireNotNull(result.bytes)
+        val text = String(cleaned, Charsets.ISO_8859_1)
+        assertFalse(text.contains("SECRET_GPS_TEST"))
+        assertFalse(text.contains("GPSLatitude"))
+        assertTrue(text.contains("ICC_SECRET_TEST"))
+        val tiff = requireNotNull(jpegExifTiff(cleaned))
+        val tags = requireNotNull(tiffTags(tiff))
+        assertEquals(6, orientationOf(tiff))
+        assertFalse(tags.containsKey(0x8825))
+        assertFalse(tags.containsKey(0x010E))
+    }
+
+    @Test
+    fun jpegWithoutGpsIsLeftUntouched() {
+        val original = jpegBytes(tiffWithoutGps(orientation = 3))
+        val result = MediaMetadataSanitizer.sanitize(original, "image/jpeg", ExportMetadataPolicy.Sanitized)
+        assertFalse(result.changed)
+        assertNull(result.bytes)
+        assertEquals(3, orientationOf(requireNotNull(jpegExifTiff(original))))
+    }
+
+    @Test
+    fun pngExifAndTextGpsAreStripped() {
+        val original = pngWithChunks(
+            listOf(
+                "eXIf" to tiffWithGps(),
+                "tEXt" to "Location\u0000gpslatitude=10".toByteArray(Charsets.ISO_8859_1),
+            ),
+        )
+        val result = MediaMetadataSanitizer.sanitize(original, "image/png", ExportMetadataPolicy.Sanitized)
+        assertTrue(result.changed)
+        val cleaned = requireNotNull(result.bytes)
+        val text = String(cleaned, Charsets.ISO_8859_1)
+        assertFalse(text.contains("SECRET_GPS_TEST"))
+        assertFalse(text.contains("gpslatitude"))
+        val tiff = requireNotNull(pngChunkPayload(cleaned, "eXIf"))
+        assertEquals(6, orientationOf(tiff))
+        assertFalse(requireNotNull(tiffTags(tiff)).containsKey(0x8825))
+    }
+
+    @Test
+    fun webpExifGpsIsStrippedAndFlagsUpdated() {
+        val original = webpBytes(tiffWithGps(), "http://ns.adobe.com/xap/1.0/\u0000exif:GPSLatitude=10")
+        val result = MediaMetadataSanitizer.sanitize(original, "image/webp", ExportMetadataPolicy.Sanitized)
+        assertTrue(result.changed)
+        val cleaned = requireNotNull(result.bytes)
+        assertEquals(cleaned.size - 8, testReadLe32(cleaned, 4))
+        val chunks = webpChunks(cleaned)
+        assertFalse(chunks.any { it.first == "XMP " })
+        val exif = requireNotNull(chunks.firstOrNull { it.first == "EXIF" }?.second)
+        assertEquals(6, orientationOf(exif))
+        assertFalse(requireNotNull(tiffTags(exif)).containsKey(0x8825))
+        assertFalse(String(cleaned, Charsets.ISO_8859_1).contains("SECRET_GPS_TEST"))
+        val vp8x = requireNotNull(chunks.firstOrNull { it.first == "VP8X" }?.second)
+        assertEquals(0, vp8x[0].toInt() and 0x04)
+        assertTrue(vp8x[0].toInt() and 0x08 != 0)
+    }
+
+    @Test
+    fun heicAndAvifWithoutGpsAreUntouchedAndWithGpsAreNeverLeaked() {
+        val heic = heifContainer("heic")
+        assertEquals("image/heic", MediaMimeSniff.sniff(heic, "x.heic"))
+        val cleanHeic = MediaMetadataSanitizer.sanitize(heic, "image/heic", ExportMetadataPolicy.Sanitized)
+        assertNull(cleanHeic.bytes)
+        assertFalse(cleanHeic.changed)
+        assertEquals("image/heic", cleanHeic.mime)
+
+        val avif = heifContainer("avif")
+        assertEquals("image/avif", MediaMimeSniff.sniff(avif, null))
+        val cleanAvif = MediaMetadataSanitizer.sanitize(avif, "image/avif", ExportMetadataPolicy.Sanitized)
+        assertNull(cleanAvif.bytes)
+        assertFalse(cleanAvif.changed)
+        assertEquals("image/avif", cleanAvif.mime)
+
+        val gpsHeic = heifContainer("heic", "Exif\u0000\u0000".toByteArray(Charsets.US_ASCII) + tiffWithGps())
+        assertEquals(
+            MediaExportError.MetadataUnsupported,
+            runCatching { MediaMetadataSanitizer.sanitize(gpsHeic, "image/heic", ExportMetadataPolicy.Sanitized) }.exceptionOrNull(),
+        )
+        val gpsAvif = heifContainer("avif", "Exif\u0000\u0000".toByteArray(Charsets.US_ASCII) + tiffWithGps())
+        assertEquals(
+            MediaExportError.MetadataUnsupported,
+            runCatching { MediaMetadataSanitizer.sanitize(gpsAvif, "image/avif", ExportMetadataPolicy.Sanitized) }.exceptionOrNull(),
+        )
+        val original = MediaMetadataSanitizer.sanitize(gpsAvif, "image/avif", ExportMetadataPolicy.OriginalWithMetadata)
+        assertNull(original.bytes)
+        assertFalse(original.changed)
+        assertEquals("image/avif", original.mime)
+    }
+
+    @Test
+    fun tiffGpsIsNeverPassedThroughAndCleanTiffIsUntouched() {
+        val clean = tiffWithoutGps(orientation = 6)
+        assertEquals("image/tiff", MediaMimeSniff.sniff(clean, null))
+        assertEquals("image/tiff", MediaMimeSniff.sniff(byteArrayOf('M'.code.toByte(), 'M'.code.toByte(), 0, 42), null))
+        val untouched = MediaMetadataSanitizer.sanitize(clean, "image/tiff", ExportMetadataPolicy.Sanitized)
+        assertFalse(untouched.changed)
+        assertNull(untouched.bytes)
+        assertEquals("image/tiff", untouched.mime)
+
+        val gps = tiffWithGps()
+        assertEquals(
+            MediaExportError.MetadataUnsupported,
+            runCatching { MediaMetadataSanitizer.sanitize(gps, "image/tiff", ExportMetadataPolicy.Sanitized) }.exceptionOrNull(),
+        )
+        val original = MediaMetadataSanitizer.sanitize(gps, "image/tiff", ExportMetadataPolicy.OriginalWithMetadata)
+        assertNull(original.bytes)
+        assertFalse(original.changed)
+        assertEquals("image/tiff", original.mime)
+    }
+
+    @Test
+    fun pngCompressedAndRawProfileGpsAreRemovedWhileIccSurvives() {
+        val icc = "ICC_PROFILE\u0000ICC_SECRET_TEST".toByteArray(Charsets.ISO_8859_1)
+        val rawProfileTiff = "Exif\u0000\u0000".toByteArray(Charsets.US_ASCII) + tiffWithGps()
+        val rawProfileText = "\nexif\n${rawProfileTiff.size}\n${hexString(rawProfileTiff)}"
+        val original = pngWithChunks(
+            listOf(
+                "iCCP" to icc,
+                "tEXt" to ("Raw profile type exif\u0000$rawProfileText").toByteArray(Charsets.ISO_8859_1),
+                "tEXt" to "Author\u0000Alice".toByteArray(Charsets.ISO_8859_1),
+                "zTXt" to (
+                    "Comment\u0000\u0000".toByteArray(Charsets.ISO_8859_1) +
+                        zlibCompressed("gpslatitude=10".toByteArray(Charsets.ISO_8859_1))
+                    ),
+                "iTXt" to (
+                    "Note\u0000\u0001\u0000\u0000\u0000".toByteArray(Charsets.ISO_8859_1) +
+                        zlibCompressed("GPSLongitude=20".toByteArray(Charsets.ISO_8859_1))
+                    ),
+            ),
+        )
+        val result = MediaMetadataSanitizer.sanitize(original, "image/png", ExportMetadataPolicy.Sanitized)
+        assertTrue(result.changed)
+        val cleaned = requireNotNull(result.bytes)
+        val text = String(cleaned, Charsets.ISO_8859_1)
+        assertTrue(text.contains("ICC_SECRET_TEST"))
+        assertTrue(text.contains("Author"))
+        assertFalse(text.contains("Raw profile"))
+        assertFalse(text.contains("gpslatitude"))
+        assertFalse(text.contains(hexString("SECRET_GPS_TEST".toByteArray(Charsets.US_ASCII))))
+        assertNull(pngChunkPayload(cleaned, "zTXt"))
+        assertNull(pngChunkPayload(cleaned, "iTXt"))
+        val exif = requireNotNull(pngChunkPayload(cleaned, "eXIf"))
+        assertEquals(6, orientationOf(exif))
+        assertFalse(requireNotNull(tiffTags(exif)).containsKey(0x8825))
+    }
+
+    @Test
+    fun preparerKeepsOriginalsIdenticalWhenNoSanitizingIsNeeded() = runTest {
+        val png = pngWithChunks(emptyList())
+        val sanitized = MediaExportPreparer.prepare(
+            MediaExportItem("photo.png", "image/png", MediaExportKind.Image, MediaExportPayload.Bytes(png)),
+            ExportMetadataPolicy.Sanitized,
+        )
+        assertArrayEquals(png, sanitized.bytes)
+        assertEquals("photo.png", sanitized.name)
+        assertEquals("image/png", sanitized.mime)
+
+        val gif = "GIF89a1234".toByteArray(Charsets.US_ASCII)
+        val gifPrepared = MediaExportPreparer.prepare(
+            MediaExportItem("anim.gif", "image/gif", MediaExportKind.Image, MediaExportPayload.Bytes(gif)),
+            ExportMetadataPolicy.Sanitized,
+        )
+        assertArrayEquals(gif, gifPrepared.bytes)
+
+        val heic = heifContainer("heic")
+        val heicPrepared = MediaExportPreparer.prepare(
+            MediaExportItem("photo.heic", "image/heic", MediaExportKind.Image, MediaExportPayload.Bytes(heic)),
+            ExportMetadataPolicy.Sanitized,
+        )
+        assertArrayEquals(heic, heicPrepared.bytes)
+        assertEquals("photo.heic", heicPrepared.name)
+        assertEquals("image/heic", heicPrepared.mime)
+
+        val jpegGps = jpegBytes(tiffWithGps())
+        val original = MediaExportPreparer.prepare(
+            MediaExportItem("photo.jpg", "image/jpeg", MediaExportKind.Image, MediaExportPayload.Bytes(jpegGps)),
+            ExportMetadataPolicy.OriginalWithMetadata,
+        )
+        assertArrayEquals(jpegGps, original.bytes)
+
+        val cleaned = MediaExportPreparer.prepare(
+            MediaExportItem("photo.jpg", "image/jpeg", MediaExportKind.Image, MediaExportPayload.Bytes(jpegGps)),
+            ExportMetadataPolicy.Sanitized,
+        )
+        val cleanedBytes = requireNotNull(cleaned.bytes)
+        assertFalse(cleanedBytes.contentEquals(jpegGps))
+        assertFalse(String(cleanedBytes, Charsets.ISO_8859_1).contains("SECRET_GPS_TEST"))
+    }
+
+    @Test
+    fun namingAndMimeSniffFollowTheExportRules() {
+        assertEquals("photo.jpg", MediaExportNaming.withExtension("photo", "image/jpeg"))
+        assertEquals("photo.jpg", MediaExportNaming.withExtension("photo.png", "image/jpeg"))
+        assertEquals("photo (2).png", MediaExportNaming.uniqueName("photo.png") { it == "photo.png" })
+        assertEquals("photo.png", MediaExportNaming.uniqueName("photo.png") { false })
+        assertEquals("photo.jpg", MediaExportNaming.replaceExtension("photo.heic", "image/jpeg"))
+        assertEquals("Image", MediaExportNaming.defaultBase(MediaExportKind.Image))
+        assertEquals("png", MediaExportNaming.extensionForMime("image/png"))
+        assertEquals("image/jpeg", MediaMimeSniff.sniff(byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0), null))
+        assertEquals(
+            "image/png",
+            MediaMimeSniff.sniff(byteArrayOf(0x89.toByte(), 'P'.code.toByte(), 'N'.code.toByte(), 'G'.code.toByte(), 0x0D, 0x0A, 0x1A, 0x0A), null),
+        )
+        assertEquals("image/gif", MediaMimeSniff.sniff("GIF89a....".toByteArray(Charsets.US_ASCII), null))
+        assertEquals("image/webp", MediaMimeSniff.sniff("RIFF0000WEBP".toByteArray(Charsets.US_ASCII), null))
+        assertEquals("application/pdf", MediaMimeSniff.sniff("%PDF-1.7".toByteArray(Charsets.US_ASCII), null))
+        assertEquals("image/svg+xml", MediaMimeSniff.sniff("<svg xmlns=\"x\"/>".toByteArray(Charsets.US_ASCII), null))
+        assertEquals("image/jpeg", MediaMimeSniff.sniff(byteArrayOf(1), "photo.jpg"))
+        assertNull(MediaMimeSniff.sniff(byteArrayOf(1), "photo.unknown"))
+    }
+
+    @Test
+    fun concurrentSharesStageInSeparateDirectoriesAndExpireOldOnes() = runTest {
+        val root = temporaryDirectory("media-share-stage")
+        val legacy = temporaryDirectory("media-share-legacy").apply { mkdirs() }
+        try {
+            val old = File(root, "old-op").apply { mkdirs(); File(this, "stale.png").writeBytes(byteArrayOf(1)) }
+            old.setLastModified(0L)
+            val legacyOld = File(legacy, "old-movie").apply { mkdirs(); File(this, "a.mp4").writeBytes(byteArrayOf(2)) }
+            legacyOld.setLastModified(0L)
+            val stager = MediaShareStager(
+                root = root,
+                uriForFile = { Uri.fromFile(it) },
+                openInput = { null },
+                clock = { 10_000L },
+                ttlMillis = 5_000L,
+                legacyRoot = legacy,
+            )
+            val png = pngWithChunks(emptyList())
+            val first = async { stager.stage(listOf(bytesItem("Photo.png", png), bytesItem("Photo.png", png)), ExportMetadataPolicy.Sanitized) }
+            val second = async { stager.stage(listOf(bytesItem("Other.png", png)), ExportMetadataPolicy.Sanitized) }
+            val a = first.await()
+            val b = second.await()
+            assertTrue(a.directory != b.directory)
+            assertTrue(a.directory.isDirectory && b.directory.isDirectory)
+            assertFalse(old.exists())
+            assertFalse(legacyOld.exists())
+            assertEquals(setOf("Photo.png", "Photo (2).png"), a.directory.list()!!.toSet())
+            assertEquals(2, a.uris.size)
+            assertArrayEquals(png, File(a.directory, "Photo.png").readBytes())
+            assertEquals(Uri.fromFile(File(a.directory, "Photo.png")), a.uris.first())
+        } finally {
+            root.deleteRecursively()
+            legacy.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun stagingFailureRemovesOnlyItsDirectory() = runTest {
+        val root = temporaryDirectory("media-share-fail")
+        try {
+            val stager = MediaShareStager(root, { Uri.fromFile(it) }, { null })
+            val item = MediaExportItem(
+                "x.png",
+                "image/png",
+                MediaExportKind.Image,
+                payload = MediaExportPayload.LocalUri(Uri.parse("content://fixture/missing")),
+            )
+            assertNotNull(runCatching { stager.stage(listOf(item), ExportMetadataPolicy.Sanitized) }.exceptionOrNull())
+            assertTrue(root.listFiles().orEmpty().isEmpty())
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun shareIntentsCarryEveryUriWithReadGrant() {
+        val uriA = Uri.parse("content://ai.opencode.media.files/media-share/a/Photo.jpg")
+        val uriB = Uri.parse("content://ai.opencode.media.files/media-share/a/Other.png")
+        val resolver = RuntimeEnvironment.getApplication().contentResolver
+
+        val single = MediaShareIntents.build(listOf(uriA), listOf("image/jpeg"), resolver)
+        assertEquals(Intent.ACTION_SEND, single.action)
+        assertEquals("image/jpeg", single.type)
+        assertEquals(uriA, IntentCompat.getParcelableExtra(single, Intent.EXTRA_STREAM, Uri::class.java))
+        assertEquals(1, single.clipData?.itemCount)
+        assertEquals(uriA, single.clipData?.getItemAt(0)?.uri)
+        assertTrue(single.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+        assertNull(single.getStringArrayExtra(Intent.EXTRA_MIME_TYPES))
+
+        val multiple = MediaShareIntents.build(listOf(uriA, uriB), listOf("image/jpeg", "image/png"))
+        assertEquals(Intent.ACTION_SEND_MULTIPLE, multiple.action)
+        assertEquals("image/*", multiple.type)
+        assertEquals(
+            listOf(uriA, uriB),
+            IntentCompat.getParcelableArrayListExtra(multiple, Intent.EXTRA_STREAM, Uri::class.java),
+        )
+        assertEquals(listOf("image/jpeg", "image/png"), multiple.getStringArrayExtra(Intent.EXTRA_MIME_TYPES)?.toList())
+        assertEquals(2, multiple.clipData?.itemCount)
+        assertEquals(uriB, multiple.clipData?.getItemAt(1)?.uri)
+
+        val mixed = MediaShareIntents.build(listOf(uriA, uriB), listOf("image/jpeg", "video/mp4"))
+        assertEquals("*/*", mixed.type)
+        assertEquals(listOf("image/jpeg", "video/mp4"), mixed.getStringArrayExtra(Intent.EXTRA_MIME_TYPES)?.toList())
+
+        assertEquals(
+            MediaExportError.TooMany,
+            runCatching {
+                MediaShareIntents.build(List(MAX_SHARE_ITEMS + 1) { uriA }, List(MAX_SHARE_ITEMS + 1) { "image/jpeg" })
+            }.exceptionOrNull(),
+        )
+    }
+
+    @Test
+    fun shareSenderMapsFailuresCleansUpAndRefusesTooMany() = runTest {
+        val root = temporaryDirectory("media-share-sender")
+        val png = pngWithChunks(emptyList())
+        val item = bytesItem("Photo.png", png)
+        try {
+            fun sender(fail: Throwable?): Pair<MediaShareSender, Locked<Intent?>> {
+                val started = Locked<Intent?>(null)
+                val stager = MediaShareStager(root, { Uri.fromFile(it) }, { null })
+                return MediaShareSender(
+                    stager = stager,
+                    start = { intent ->
+                        if (fail != null) throw fail
+                        started.set(intent)
+                    },
+                ) to started
+            }
+
+            val (noApp, _) = sender(ActivityNotFoundException())
+            assertEquals(
+                MediaExportError.NoApp,
+                runCatching { noApp.share(listOf(item), ExportMetadataPolicy.OriginalWithMetadata) }.exceptionOrNull(),
+            )
+            assertTrue(root.listFiles().orEmpty().isEmpty())
+
+            val (tooLarge, _) = sender(TransactionTooLargeException())
+            assertEquals(
+                MediaExportError.TooLarge,
+                runCatching { tooLarge.share(listOf(item), ExportMetadataPolicy.OriginalWithMetadata) }.exceptionOrNull(),
+            )
+            assertTrue(root.listFiles().orEmpty().isEmpty())
+
+            val (wrappedTooLarge, _) = sender(RuntimeException("Failure from system", TransactionTooLargeException()))
+            assertEquals(
+                MediaExportError.TooLarge,
+                runCatching { wrappedTooLarge.share(listOf(item), ExportMetadataPolicy.OriginalWithMetadata) }.exceptionOrNull(),
+            )
+            assertTrue(root.listFiles().orEmpty().isEmpty())
+
+            val (ok, started) = sender(null)
+            ok.share(listOf(item), ExportMetadataPolicy.OriginalWithMetadata)
+            val chooser = requireNotNull(started.current)
+            assertEquals(Intent.ACTION_CHOOSER, chooser.action)
+            assertTrue(chooser.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+            assertTrue(chooser.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+            val inner = IntentCompat.getParcelableExtra(chooser, Intent.EXTRA_INTENT, Intent::class.java)
+            assertEquals(Intent.ACTION_SEND, inner?.action)
+            assertEquals(1, root.listFiles().orEmpty().count { it.isDirectory })
+
+            val (never, neverStarted) = sender(null)
+            assertEquals(
+                MediaExportError.TooMany,
+                runCatching {
+                    never.share(List(MAX_SHARE_ITEMS + 1) { item }, ExportMetadataPolicy.Sanitized)
+                }.exceptionOrNull(),
+            )
+            assertNull(neverStarted.current)
+            assertEquals(1, root.listFiles().orEmpty().count { it.isDirectory })
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun mediaStoreSaverUsesPendingRollbackAndCollectionPaths() = runTest {
+        val uri = Uri.parse("content://media/external/images/media/42")
+        val inserted = mutableListOf<Pair<Uri, ContentValues>>()
+        val updated = mutableListOf<Pair<Uri, ContentValues>>()
+        val deleted = mutableListOf<Uri>()
+        val output = ByteArrayOutputStream()
+        val saver = MediaStoreSaver(
+            insert = { collection, values -> inserted += collection to values; uri },
+            update = { target, values -> updated += target to values },
+            delete = { target -> deleted += target },
+            openOutput = { output },
+            openInput = { null },
+            exists = { _, name, _ -> name == "Photo.png" },
+        )
+        val bytes = byteArrayOf(1, 2, 3, 4)
+        saver.save(PreparedExport(bytes = bytes, name = "Photo.png", mime = "image/png", kind = MediaExportKind.Image))
+        assertEquals(1, inserted.size)
+        val (collection, values) = inserted.single()
+        assertEquals(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), collection)
+        assertEquals("Photo (2).png", values.getAsString(MediaStore.MediaColumns.DISPLAY_NAME))
+        assertEquals("image/png", values.getAsString(MediaStore.MediaColumns.MIME_TYPE))
+        assertEquals("Pictures/OpenCode", values.getAsString(MediaStore.MediaColumns.RELATIVE_PATH))
+        assertEquals(1, values.getAsInteger(MediaStore.MediaColumns.IS_PENDING))
+        assertArrayEquals(bytes, output.toByteArray())
+        assertEquals(0, updated.single().second.getAsInteger(MediaStore.MediaColumns.IS_PENDING))
+        assertTrue(deleted.isEmpty())
+
+        inserted.clear()
+        updated.clear()
+        deleted.clear()
+        val failing = MediaStoreSaver(
+            insert = { extraCollection, extraValues -> inserted += extraCollection to extraValues; uri },
+            update = { target, extraValues -> updated += target to extraValues },
+            delete = { target -> deleted += target },
+            openOutput = { null },
+            openInput = { null },
+            exists = { _, _, _ -> false },
+        )
+        val failure = runCatching {
+            failing.save(PreparedExport(bytes = bytes, name = "Video.mp4", mime = "video/mp4", kind = MediaExportKind.Video))
+        }.exceptionOrNull()
+        assertTrue(failure is MediaExportError)
+        assertEquals(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), inserted.single().first)
+        assertEquals("Movies/OpenCode", inserted.single().second.getAsString(MediaStore.MediaColumns.RELATIVE_PATH))
+        assertEquals(listOf(uri), deleted)
+        assertTrue(updated.isEmpty())
+
+        val sourceOutput = ByteArrayOutputStream()
+        val fromUri = MediaStoreSaver(
+            insert = { _, _ -> uri },
+            update = { _, _ -> },
+            delete = {},
+            openOutput = { sourceOutput },
+            openInput = { ByteArrayInputStream(byteArrayOf(9, 8, 7)) },
+            exists = { _, _, _ -> false },
+        )
+        fromUri.save(
+            PreparedExport(
+                sourceUri = Uri.parse("content://fixture/source"),
+                name = "Clip.mp4",
+                mime = "video/mp4",
+                kind = MediaExportKind.Video,
+            ),
+        )
+        assertArrayEquals(byteArrayOf(9, 8, 7), sourceOutput.toByteArray())
+
+        val denied = MediaStoreSaver(
+            insert = { _, _ -> throw SecurityException("no access") },
+            update = { _, _ -> },
+            delete = {},
+            openOutput = { null },
+            openInput = { null },
+            exists = { _, _, _ -> false },
+        )
+        assertEquals(
+            MediaExportError.Denied,
+            runCatching {
+                denied.save(PreparedExport(bytes = bytes, name = "a.png", mime = "image/png", kind = MediaExportKind.Image))
+            }.exceptionOrNull(),
+        )
+    }
+
+    @Test
+    fun imageClipAndCopyPathForDescribeWhatIsCopied() {
+        val resolver = RuntimeEnvironment.getApplication().contentResolver
+        val uri = Uri.parse("content://ai.opencode.media.files/media-share/op/Photo.jpg")
+        val clip = imageClip(resolver, "Photo.jpg", uri)
+        assertEquals("Photo.jpg", clip.description.label)
+        assertEquals(uri, clip.getItemAt(0).uri)
+
+        val destination = AgentFileDestination(AgentFileReference(path = "shots/diagram.png"), "/workspace")
+        assertEquals(
+            File("/workspace/shots/diagram.png").absolutePath,
+            MediaExportSupport.copyPathFor(TranscriptImagePreview.Page(destination)),
+        )
+        assertEquals(
+            "media:abc",
+            MediaExportSupport.copyPathFor(TranscriptImagePreview.Page("media", stubBitmap(), "x", mediaHash = "abc")),
+        )
+        assertNull(MediaExportSupport.copyPathFor(TranscriptImagePreview.Page("inline", stubBitmap(), "Photo")))
+    }
+
+    @Test
+    fun mediaExportManifestAddsNoStoragePermissions() {
+        val manifest = findModuleFile("feature/media/src/main/AndroidManifest.xml", "src/main/AndroidManifest.xml")
+        val text = manifest.readText()
+        listOf(
+            "READ_EXTERNAL_STORAGE",
+            "WRITE_EXTERNAL_STORAGE",
+            "READ_MEDIA_IMAGES",
+            "READ_MEDIA_VIDEO",
+            "READ_MEDIA_VISUAL_USER_SELECTED",
+            "ACCESS_MEDIA_LOCATION",
+            "MANAGE_EXTERNAL_STORAGE",
+        ).forEach { permission -> assertFalse("unexpected $permission", text.contains(permission)) }
+        assertFalse(text.contains("<uses-permission"))
+    }
+
+    private fun findModuleFile(projectPath: String, modulePath: String): File {
+        var directory: File? = File(System.getProperty("user.dir")!!).absoluteFile
+        while (directory != null) {
+            val projected = File(directory, projectPath)
+            if (projected.isFile) return projected
+            val local = File(directory, modulePath)
+            if (directory.name == "media" && local.isFile) return local
+            directory = directory.parentFile
+        }
+        throw AssertionError("Couldn't find $projectPath above ${System.getProperty("user.dir")}")
+    }
 }

@@ -3,6 +3,7 @@ package ai.opencode.feature.media
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.strings.localized
 import ai.opencode.core.testing.TestIsolationRule
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -172,18 +173,24 @@ class FullscreenViewerFeatureTests {
                 TranscriptImagePreview.Page(id = "img-2", image = second, label = "Tool image 2 of 2"),
             ),
         )
-        val savedImages = Locked(listOf<android.graphics.Bitmap>())
-        val sharedLabels = Locked(listOf<String>())
+        val savedItems = Locked(listOf<MediaExportItem>())
+        val savedPolicies = Locked(listOf<ExportMetadataPolicy>())
+        val sharedItems = Locked(listOf<List<MediaExportItem>>())
+        val sharedPolicies = Locked(listOf<ExportMetadataPolicy>())
         val haptics = Locked(listOf<Haptic>())
         val shouldFail = Locked(false)
 
         val store = TestStore(FullscreenViewerFeature.State(preview), FullscreenViewerFeature(), this) {
             this[HapticsClient] = HapticsClient(play = { haptic -> haptics.update { it + haptic } })
-            this[PhotoSaveClient] = PhotoSaveClient(saveImage = { image ->
-                if (shouldFail.current) throw PhotoSaveClientError.Denied
-                savedImages.update { it + image }
+            this[PhotoSaveClient] = PhotoSaveClient(save = { item, policy ->
+                if (shouldFail.current) throw MediaExportError.Denied
+                savedItems.update { it + item }
+                savedPolicies.update { it + policy }
             })
-            this[ImageShareClient] = ImageShareClient(share = { _, label -> sharedLabels.update { it + label } })
+            this[MediaShareClient] = MediaShareClient(share = { items, policy ->
+                sharedItems.update { it + listOf(items) }
+                sharedPolicies.update { it + policy }
+            })
         }
 
         assertEquals(null, store.state.selectedPage?.displayTitle)
@@ -191,19 +198,139 @@ class FullscreenViewerFeatureTests {
         assertEquals("lab-iso.png", TranscriptImagePreview.Page(id = "file-1", image = first, label = "lab-iso.png").displayTitle)
         assertEquals(null, TranscriptImagePreview.Page(id = "diag-1", image = first, label = "Diagram, Flowchart").displayTitle)
 
-        store.send(FullscreenViewerFeature.Action.SaveTapped) { it.copy(isSaving = true) }
-        store.receive(FullscreenViewerFeature.Action.SaveFinished(true)) { it.copy(isSaving = false) }
-        assertEquals(1, savedImages.current.size)
-        assertTrue(savedImages.current.first() === second)
+        store.send(FullscreenViewerFeature.Action.SaveTapped()) { it.copy(isSaving = true) }
+        store.receive(FullscreenViewerFeature.Action.SaveFinished(true)) {
+            it.copy(isSaving = false, saveMessage = SaveMessage.Saved)
+        }
+        assertEquals(1, savedItems.current.size)
+        assertTrue(savedItems.current.first().fallback === second)
+        assertEquals(listOf(ExportMetadataPolicy.Sanitized), savedPolicies.current)
         assertEquals(listOf(Haptic.success), haptics.current)
 
         shouldFail.set(true)
-        store.send(FullscreenViewerFeature.Action.SaveTapped) { it.copy(isSaving = true) }
-        store.receive(FullscreenViewerFeature.Action.SaveFinished(false)) { it.copy(isSaving = false) }
+        store.send(FullscreenViewerFeature.Action.SaveTapped()) { it.copy(isSaving = true, saveMessage = null) }
+        store.receive(FullscreenViewerFeature.Action.SaveFinished(false, MediaExportError.Denied)) {
+            it.copy(isSaving = false, saveMessage = SaveMessage.Failed(MediaExportError.Denied))
+        }
         assertEquals(listOf(Haptic.success, Haptic.error), haptics.current)
 
         store.send(FullscreenViewerFeature.Action.ShareTapped())
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { sharedItems.current.isNotEmpty() })
+        assertEquals(1, sharedItems.current.size)
+        assertTrue(sharedItems.current.first().first().fallback === second)
+        assertEquals(listOf(ExportMetadataPolicy.Sanitized), sharedPolicies.current)
         store.finish()
-        assertEquals(listOf("Tool image 2 of 2"), sharedLabels.current)
+    }
+
+    @Test
+    fun copyAndOriginalActionsUseTheExpectedPolicyAndDismissNotices() = runTest {
+        val image = stubBitmap()
+        val preview = TranscriptImagePreview(
+            id = "img-1",
+            pages = listOf(TranscriptImagePreview.Page(id = "img-1", image = image, label = "Photo", mediaHash = "abc")),
+        )
+        val savedPolicies = Locked(listOf<ExportMetadataPolicy>())
+        val sharedPolicies = Locked(listOf<ExportMetadataPolicy>())
+        val copiedImages = Locked(listOf<Pair<MediaExportKind, ExportMetadataPolicy>>())
+        val copiedText = Locked(listOf<String>())
+        val store = TestStore(FullscreenViewerFeature.State(preview), FullscreenViewerFeature(), this) {
+            this[PhotoSaveClient] = PhotoSaveClient(save = { _, policy -> savedPolicies.update { it + policy } })
+            this[MediaShareClient] = MediaShareClient(share = { _, policy -> sharedPolicies.update { it + policy } })
+            this[MediaClipboardClient] = MediaClipboardClient(
+                copyImage = { item, policy -> copiedImages.update { it + (item.kind to policy) } },
+                copyText = { text -> copiedText.update { it + text } },
+            )
+        }
+
+        assertEquals("media:abc", MediaExportSupport.copyPathFor(store.state.selectedPage!!))
+        store.send(FullscreenViewerFeature.Action.CopyPathTapped("media:abc"))
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { copiedText.current == listOf("media:abc") })
+
+        store.send(FullscreenViewerFeature.Action.CopyImageTapped(original = true))
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { copiedImages.current.isNotEmpty() })
+        store.send(FullscreenViewerFeature.Action.SaveTapped(original = true)) { it.copy(isSaving = true) }
+        store.receive(FullscreenViewerFeature.Action.SaveFinished(true)) {
+            it.copy(isSaving = false, saveMessage = SaveMessage.Saved)
+        }
+        store.send(FullscreenViewerFeature.Action.ShareTapped(original = true))
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { sharedPolicies.current.isNotEmpty() })
+
+        assertEquals(
+            listOf(MediaExportKind.Image to ExportMetadataPolicy.OriginalWithMetadata),
+            copiedImages.current,
+        )
+        assertEquals(listOf(ExportMetadataPolicy.OriginalWithMetadata), savedPolicies.current)
+        assertEquals(listOf(ExportMetadataPolicy.OriginalWithMetadata), sharedPolicies.current)
+
+        store.send(FullscreenViewerFeature.Action.ShareFailed(MediaExportError.NoApp)) {
+            it.copy(shareError = MediaExportError.NoApp)
+        }
+        store.send(FullscreenViewerFeature.Action.ShareErrorDismissed) { it.copy(shareError = null) }
+        store.send(FullscreenViewerFeature.Action.SaveMessageDismissed) { it.copy(saveMessage = null) }
+        store.finish()
+    }
+
+    @Test
+    fun unavailablePagesDoNotOfferShareOrCopyImage() {
+        assertFalse(MediaExportSupport.canSharePage(
+            TranscriptImagePreview.Page(id = "missing", image = null, label = "Photo", mediaHash = "abc", isUnavailable = true)
+        ))
+        assertFalse(MediaExportSupport.canSharePage(
+            TranscriptImagePreview.Page(id = "failed", image = null, label = "Photo", mediaHash = "abc", loadFailed = true)
+        ))
+        assertFalse(MediaExportSupport.canSharePage(
+            TranscriptImagePreview.Page(id = "broken", image = null, label = "Broken", original = byteArrayOf(0), originalFailed = true)
+        ))
+        // A reference still loading can succeed, and a decoded bitmap is worth a share; a failure reports an error.
+        assertTrue(MediaExportSupport.canSharePage(
+            TranscriptImagePreview.Page(id = "loading", image = null, label = "Photo", mediaHash = "abc")
+        ))
+        assertTrue(MediaExportSupport.canSharePage(
+            TranscriptImagePreview.Page(id = "broken-image", image = stubBitmap(), label = "Broken", original = byteArrayOf(0), originalFailed = true)
+        ))
+    }
+
+    @Test
+    fun unavailablePagesReportShareAndCopyErrorsInsteadOfDoingNothing() = runTest {
+        val missing = TranscriptImagePreview.Page(id = "missing", image = null, label = "Photo", mediaHash = "abc", isUnavailable = true)
+        val failed = TranscriptImagePreview.Page(id = "failed", image = null, label = "Photo", mediaHash = "def", loadFailed = true)
+        val preview = TranscriptImagePreview(id = missing.id, pages = listOf(missing, failed))
+        val shared = Locked(listOf<List<MediaExportItem>>())
+        val copied = Locked(listOf<MediaExportItem>())
+        val haptics = Locked(listOf<Haptic>())
+        val store = TestStore(FullscreenViewerFeature.State(preview), FullscreenViewerFeature(), this) {
+            this[MediaShareClient] = MediaShareClient(share = { items, _ -> shared.update { it + listOf(items) } })
+            this[MediaClipboardClient] = MediaClipboardClient(copyImage = { item, _ -> copied.update { it + item } })
+            this[HapticsClient] = HapticsClient(play = { haptic -> haptics.update { it + haptic } })
+        }
+        val shareTitle = store.withDependencies { localized(R.string.media_share_failed_title) }
+        val exportTitle = store.withDependencies { localized(R.string.media_export_failed_title) }
+        val detail = store.withDependencies { localized(R.string.media_export_failed_detail) }
+
+        var error: MediaExportError? = null
+        store.send(FullscreenViewerFeature.Action.ShareTapped())
+        store.receive(
+            matches = { action ->
+                (action as? FullscreenViewerFeature.Action.ShareFailed)?.let { error = it.error; true } ?: false
+            },
+            description = "ShareFailed",
+        ) { it.copy(shareError = requireNotNull(error)) }
+        assertEquals(MediaExportError.Failed(shareTitle, detail), error)
+        store.send(FullscreenViewerFeature.Action.ShareErrorDismissed) { it.copy(shareError = null) }
+
+        store.send(FullscreenViewerFeature.Action.PageSelected(failed.id)) { it.copy(selectedID = failed.id) }
+        store.send(FullscreenViewerFeature.Action.CopyImageTapped())
+        error = null
+        store.receive(
+            matches = { action ->
+                (action as? FullscreenViewerFeature.Action.ShareFailed)?.let { error = it.error; true } ?: false
+            },
+            description = "ShareFailed",
+        ) { it.copy(shareError = requireNotNull(error)) }
+        assertEquals(MediaExportError.Failed(exportTitle, detail), error)
+        store.finish()
+        assertTrue(shared.current.isEmpty())
+        assertTrue(copied.current.isEmpty())
+        assertEquals(listOf(Haptic.error, Haptic.error), haptics.current)
     }
 }

@@ -20,6 +20,7 @@ import ai.opencode.feature.media.AgentImagePreviews
 import ai.opencode.feature.media.AgentImageThumbnails
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.LocalMediaPresenter
+import ai.opencode.feature.media.MediaExportNotice
 import ai.opencode.feature.media.MermaidTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.mediaZoomSource
@@ -66,6 +67,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.asImageBitmap
@@ -75,8 +78,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -127,6 +132,7 @@ import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.SFSymbol
 import androidx.activity.BackEventCompat
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -157,6 +163,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.ui.unit.lerp
+import androidx.compose.foundation.shape.CircleShape
 
 /** What the Media tab shows while its window is, or isn't, there. */
 internal enum class SessionMediaWindowMode {
@@ -257,6 +264,9 @@ private data class SessionMediaModel(
 @Composable
 internal fun SessionMediaPage(store: StoreOf<State, Action>, modifier: Modifier = Modifier) {
     val filter by store.observe { it.sessionMediaFilter }
+    val selection by store.observe { it.sessionMediaSelection }
+    val notice by store.observe { it.sessionMediaNotice }
+    val selecting = selection.isNotEmpty()
     val reducedMotion = rememberReduceMotion()
     val host = LocalSessionComposerHost.current
     val isOpen = filter != null
@@ -265,7 +275,13 @@ internal fun SessionMediaPage(store: StoreOf<State, Action>, modifier: Modifier 
     var backEdge by remember { mutableIntStateOf(BackEventCompat.EDGE_LEFT) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(isOpen) { if (isOpen) backProgress.snapTo(0f) }
-    PredictiveBackHandler(enabled = isOpen) { events ->
+    LaunchedEffect(notice) {
+        if (notice != null) {
+            delay(3_000)
+            store.send(Action.SessionMediaNoticeDismissed)
+        }
+    }
+    PredictiveBackHandler(enabled = isOpen && !selecting) { events ->
         try {
             events.collect { event ->
                 backEdge = event.swipeEdge
@@ -277,6 +293,7 @@ internal fun SessionMediaPage(store: StoreOf<State, Action>, modifier: Modifier 
             throw cancel
         }
     }
+    BackHandler(enabled = isOpen && selecting) { store.send(Action.SessionMediaSelectionCleared) }
     val density = LocalDensity.current
     val slidePx = with(density) { PageTransitions.SlideDistance.roundToPx() }
     val leanPx = with(density) { PageTransitions.BackPreviewShift.toPx() }
@@ -323,6 +340,14 @@ internal fun SessionMediaPage(store: StoreOf<State, Action>, modifier: Modifier 
                 },
         ) {
             SessionMediaContent(store, lastFilter[0])
+            notice?.let { message ->
+                MediaExportNotice(
+                    message,
+                    Modifier.align(Alignment.BottomCenter)
+                        .padding(start = 16.dp, end = 16.dp, bottom = 96.dp)
+                        .testTag("session-media-notice"),
+                )
+            }
         }
     }
 }
@@ -331,6 +356,9 @@ internal fun SessionMediaPage(store: StoreOf<State, Action>, modifier: Modifier 
 private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMedia.Filter) {
     val model by store.observe(SessionMediaModel::from)
     val layout by store.observe { it.sessionMediaLayout }
+    val selection by store.observe { it.sessionMediaSelection }
+    val selectedIds = remember(selection) { selection.toSet() }
+    val selecting = selection.isNotEmpty()
     val checks = remember { dependency(AgentFileChecks) }
     // Grid and list tiles keep their own 512 px cache, apart from full-size previews and the viewer.
     val previews = remember { dependency(AgentImageThumbnails) }
@@ -368,6 +396,8 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
         SessionMediaWindowMode.loading -> emptyList()
         SessionMediaWindowMode.fallback -> SessionMedia.filtered(all, SessionMedia.Filter.media)
     }
+    val selectedItems = if (selecting) mediaShown.filter { it.id in selectedIds } else emptyList()
+    val selectedSavable = selectedItems.filter(SessionMedia::isSavable)
     // The viewer pages over what the tab shows: the window's own list when it is the one shown.
     val open = rememberSessionMediaOpener(store) { mediaShown }
     val tabs = SessionMedia.Filter.entries
@@ -459,16 +489,62 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
             .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } }
             .testTag("session-media"),
     ) {
-        OpenCodeTopBar(
-            title = { Text(stringResource(R.string.session_media_title), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) },
-            navigation = { OpenCodeTopBarBackButton(onClick = { store.send(Action.SessionMediaDismissed) }) },
-            actions = {
-                if (filter == SessionMedia.Filter.media) {
-                    SessionMediaLayoutAction(layout, onPick = { store.send(Action.SessionMediaLayoutPicked(it)) })
-                }
-            },
-            hairline = false,
-        )
+        if (selecting) {
+            OpenCodeTopBar(
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            stringResource(R.string.session_project_selected_description),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.semantics { heading() }.testTag("session-media-selection-title"),
+                        )
+                        Text(
+                            selection.size.toString(),
+                            style = OpenCodeTextStyles.caption1.copy(fontFeatureSettings = "tnum"),
+                            color = OpenCodeTheme.colors.tertiaryText,
+                            maxLines = 1,
+                        )
+                    }
+                },
+                navigation = {
+                    OpenCodeTopBarBackButton(
+                        onClick = { store.send(Action.SessionMediaSelectionCleared) },
+                        modifier = Modifier.testTag("session-media-selection-back"),
+                    )
+                },
+                actions = {
+                    OpenCodeIconButton(
+                        SFSymbol.SquareAndArrowUp,
+                        contentDescription = stringResource(CoreR.string.common_share),
+                        onClick = { store.send(Action.SessionMediaSelectionShareTapped(selectedItems)) },
+                        style = OpenCodeIconButtonStyle.Standard,
+                        enabled = selectedItems.isNotEmpty(),
+                        modifier = Modifier.testTag("session-media-share-selected"),
+                    )
+                    OpenCodeIconButton(
+                        SFSymbol.Photo,
+                        contentDescription = stringResource(MediaR.string.media_viewer_save_to_photos_description),
+                        onClick = { store.send(Action.SessionMediaSelectionSaveTapped(selectedItems)) },
+                        style = OpenCodeIconButtonStyle.Standard,
+                        enabled = selectedSavable.isNotEmpty(),
+                        modifier = Modifier.testTag("session-media-save-selected"),
+                    )
+                },
+                hairline = false,
+            )
+        } else {
+            OpenCodeTopBar(
+                title = { Text(stringResource(R.string.session_media_title), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) },
+                navigation = { OpenCodeTopBarBackButton(onClick = { store.send(Action.SessionMediaDismissed) }) },
+                actions = {
+                    if (filter == SessionMedia.Filter.media) {
+                        SessionMediaLayoutAction(layout, onPick = { store.send(Action.SessionMediaLayoutPicked(it)) })
+                    }
+                },
+                hairline = false,
+            )
+        }
         SessionMediaFilters(
             pager = pager,
             counts = mapOf(
@@ -505,6 +581,10 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
                     when (layout) {
                         SessionMedia.Layout.tiles -> SessionMediaGrid(
                             months, model, previews, side, bottom, gridState, shown, open,
+                            selected = selectedIds,
+                            selecting = selecting,
+                            onLongPress = { store.send(Action.SessionMediaItemLongPressed(it.id)) },
+                            onToggle = { store.send(Action.SessionMediaItemSelectionToggled(it.id)) },
                             onLoadMore = { store.send(Action.SessionMediaLoadMoreTapped) },
                             footer = windowFooter,
                         )
@@ -551,7 +631,14 @@ private fun SessionMediaContent(store: StoreOf<State, Action>, filter: SessionMe
                                     for ((index, month) in months.withIndex()) {
                                         month.label?.let { label -> stickyHeader(key = monthKeys[index], contentType = "month") { SessionMediaMonthLabel(label) } }
                                         items(month.items, key = { it.id }, contentType = { "card" }) { item ->
-                                            SessionMediaCard(item, model.server, model.directory, previews, onOpen = { open(item) })
+                                            SessionMediaCard(
+                                                item, model.server, model.directory, previews,
+                                                onOpen = { open(item) },
+                                                selected = item.id in selectedIds,
+                                                selecting = selecting,
+                                                onLongPress = { store.send(Action.SessionMediaItemLongPressed(item.id)) },
+                                                onToggle = { store.send(Action.SessionMediaItemSelectionToggled(item.id)) },
+                                            )
                                         }
                                     }
                                     if (pageFilter == SessionMedia.Filter.media) item(key = "window-footer") { windowFooter() }
@@ -723,6 +810,10 @@ private fun SessionMediaGrid(
     grid: LazyGridState,
     shown: List<SessionMedia.Item>,
     open: (SessionMedia.Item) -> Unit,
+    selected: Set<String>,
+    selecting: Boolean,
+    onLongPress: (SessionMedia.Item) -> Unit,
+    onToggle: (SessionMedia.Item) -> Unit,
     onLoadMore: () -> Unit,
     footer: @Composable () -> Unit,
 ) {
@@ -773,7 +864,14 @@ private fun SessionMediaGrid(
                 stickyHeader(key = monthKeys[index], contentType = "month") { _ -> SessionMediaMonthLabel(label, inset = SessionMediaGridInset) }
             }
             gridItems(month.items, key = { it.id }, contentType = { "tile" }) { item ->
-                SessionMediaTile(item, model.server, model.directory, previews, onOpen = { open(item) })
+                SessionMediaTile(
+                    item, model.server, model.directory, previews,
+                    onOpen = { open(item) },
+                    selected = item.id in selected,
+                    selecting = selecting,
+                    onLongPress = { onLongPress(item) },
+                    onToggle = { onToggle(item) },
+                )
             }
         }
         item(key = "window-footer", span = { GridItemSpan(maxLineSpan) }) { footer() }
@@ -851,8 +949,10 @@ private fun rememberSessionMediaTileState(
 
 /**
  * One square tile: an image's own pixels, a video's poster frame with its length, or an audio
- * tile (waveform, name, length). The viewer flies from it and lands back on it.
+ * tile (waveform, name, length). The viewer flies from it and lands back on it. Holding it enters
+ * selection mode; while selecting, a tap toggles it instead of opening the viewer.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SessionMediaTile(
     item: SessionMedia.Item,
@@ -860,6 +960,10 @@ private fun SessionMediaTile(
     sessionDirectory: String?,
     previews: AgentImagePreviews,
     onOpen: () -> Unit,
+    selected: Boolean = false,
+    selecting: Boolean = false,
+    onLongPress: () -> Unit = {},
+    onToggle: () -> Unit = onOpen,
 ) {
     val content = item.content
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(OpenCodeRadius.sm)
@@ -883,6 +987,10 @@ private fun SessionMediaTile(
     }
     val description = listOfNotNull(title, SessionMedia.detail(content), duration, stateLabel).joinToString(", ")
     val openLabel = stringResource(R.string.session_media_open_click_label)
+    val selectLabel = stringResource(R.string.session_folder_select)
+    val selectedLabel = stringResource(R.string.session_project_selected_description)
+    val clickLabel = if (selecting) null else openLabel
+    val click = if (selecting) onToggle else onOpen
     val audio = kind == AgentFileReference.Kind.Audio
     Box(
         Modifier
@@ -891,10 +999,13 @@ private fun SessionMediaTile(
             .background(if (audio) OpenCodeTheme.colors.link.copy(alpha = 0.14f) else OpenCodeTheme.colors.inlineCodeFill, shape)
             .then(if (showsMedia) Modifier else Modifier.openCodeHairline(shape))
             .mediaZoomSource(SessionMedia.zoomSourceID(item), OpenCodeRadius.sm, showsMedia = showsMedia, preferred = true)
-            .clickable(onClickLabel = openLabel, onClick = onOpen)
+            .combinedClickable(onClickLabel = clickLabel, onClick = click, onLongClick = onLongPress)
             .clearAndSetSemantics {
                 contentDescription = description
                 role = Role.Button
+                if (selecting && selected) stateDescription = selectedLabel
+                onClick(label = clickLabel) { click(); true }
+                onLongClick(label = if (selecting) null else selectLabel) { onLongPress(); true }
             }
             .testTag("session-media-tile"),
     ) {
@@ -933,6 +1044,25 @@ private fun SessionMediaTile(
             audio -> SessionMediaBadge("music.note", duration, Modifier.align(Alignment.BottomStart))
             kind == AgentFileReference.Kind.Video -> SessionMediaBadge("play.fill", duration, Modifier.align(Alignment.BottomStart))
         }
+        if (selecting) {
+            SessionMediaSelectionBadge(selected, Modifier.align(Alignment.TopEnd))
+        }
+    }
+}
+
+/** The check circle shown on a tile or row while Session Media selects. */
+@Composable
+private fun SessionMediaSelectionBadge(selected: Boolean, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .padding(6.dp)
+            .size(22.dp)
+            .clip(CircleShape)
+            .background(if (selected) OpenCodeTheme.colors.accent else Color.Black.copy(alpha = 0.35f))
+            .border(1.5.dp, Color.White, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (selected) OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 14.dp, tint = Color.White)
     }
 }
 
@@ -1136,8 +1266,9 @@ private fun SessionMediaFilters(
 /**
  * One row of a Material list: a leading thumbnail, the title with what it is and who shared it
  * under it, full width with a ripple. Links end in an open-externally mark; other rows, like
- * Material list rows, carry no chevron.
+ * Material list rows, carry no chevron. Holding a Media row enters selection mode.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SessionMediaCard(
     item: SessionMedia.Item,
@@ -1145,6 +1276,10 @@ private fun SessionMediaCard(
     sessionDirectory: String?,
     previews: AgentImagePreviews,
     onOpen: () -> Unit,
+    selected: Boolean = false,
+    selecting: Boolean = false,
+    onLongPress: (() -> Unit)? = null,
+    onToggle: (() -> Unit)? = null,
 ) {
     val content = item.content
     val title = SessionMedia.title(content)
@@ -1154,12 +1289,25 @@ private fun SessionMediaCard(
         SessionMedia.Origin.agent -> stringResource(R.string.session_media_origin_agent)
     }
     val clickLabel = if (item.isLink) stringResource(R.string.session_media_open_link_click_label) else stringResource(R.string.session_media_open_click_label)
+    val selectLabel = stringResource(R.string.session_folder_select)
+    val selectedLabel = stringResource(R.string.session_project_selected_description)
+    val click = if (selecting && onToggle != null) onToggle else onOpen
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 72.dp)
             .mediaZoomSource(SessionMedia.zoomSourceID(item), preferred = true)
-            .clickable(onClickLabel = clickLabel, onClick = onOpen)
+            .combinedClickable(
+                onClickLabel = if (selecting) null else clickLabel,
+                onClick = click,
+                onLongClick = onLongPress,
+            )
+            .semantics {
+                if (selecting && selected) stateDescription = selectedLabel
+                if (onLongPress != null) {
+                    onLongClick(label = if (selecting) null else selectLabel) { onLongPress(); true }
+                }
+            }
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .testTag("session-media-item"),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -1228,6 +1376,9 @@ private fun SessionMediaCard(
         }
         if (item.isLink) {
             OpenCodeIcon("arrow.up.right", contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.secondaryText)
+        }
+        if (selecting) {
+            SessionMediaSelectionBadge(selected)
         }
     }
 }
