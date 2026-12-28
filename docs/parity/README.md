@@ -1,7 +1,7 @@
 # Parity tracking
 
-The Android app started as a port of the iOS app (`/Users/vogel/dev/opencode-ios`) and may now
-differ from it on purpose. These files map each iOS source file to its Android counterpart, so a
+The Android app started as a port of the iOS app (now in the `anomalyco/opencode-mobile` monorepo
+under `ios/`) and may now differ from it on purpose. These files map each iOS source file to its Android counterpart, so a
 change on one side can be compared with the other. When comparing, read the Swift; iOS docs drift.
 
 Each area has one file listing **every** iOS source file it owns:
@@ -49,10 +49,13 @@ Each area has one file listing **every** iOS source file it owns:
 
 [sync.json](sync.json) records the iOS commit these tables describe (`synced`) and, during a
 sync, the commit being caught up to (`target`). The first port was taken from iOS `062f3732`
-(2026-10-24); every Lines count in these tables matched that commit exactly.
-`scripts/ios-sync.py` (iOS checkout in `$OPENCODE_IOS`) moves it forward:
+(2026-10-24); every Lines count in these tables matched that commit exactly. iOS moved into the
+`anomalyco/opencode-mobile` monorepo under `ios/`; its history before the import is gone, so
+`synced` is the import commit `6b2a21db` (2026-12-03) and the tables were reconciled to it in one
+pass. `scripts/ios-sync.py` finds the monorepo checkout in `$OPENCODE_IOS`, `../opencode-mobile`
+or a sibling of the main checkout, and moves it forward:
 
-1. `scripts/ios-sync.py status --to origin/main`: what changed, per area.
+1. `scripts/ios-sync.py status --to origin/dev`: what changed, per area.
 2. `scripts/ios-sync.py plan --to <sha>` writes `sync/<from>-<to>.md`: every changed iOS file
    with its diff size, the iOS commits that touched it and the Kotlin it maps to, plus the iOS
    tests to port. Port from the net diff (`scripts/ios-sync.py diff <ios path>`), not commit by
@@ -74,7 +77,7 @@ under the same name; anything not ported anywhere is listed as deleted with its 
 2026-10-26 by matching every iOS test name against the Kotlin test functions: 2,858 iOS tests ported,
 268 deleted, none unaccounted for.
 
-Synced to iOS fc25a553 (2026-11-02): iOS has 3,539 tests; 3,228 have a Kotlin test of the same
+At the fc25a553 sync (2026-11-02, before the monorepo move): iOS has 3,539 tests; 3,228 have a Kotlin test of the same
 name and 311 don't. The 74 that were ported at 062f3732 and have no Kotlin test now were all deleted
 from iOS too. The 53 new iOS tests (since 062f3732) without a Kotlin test of the same name are each
 named with a reason in their module's Tests row or in the sync plans under `sync/`. The first three
