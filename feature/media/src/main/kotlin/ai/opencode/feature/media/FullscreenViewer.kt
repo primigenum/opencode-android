@@ -1,10 +1,7 @@
 package ai.opencode.feature.media
 
 import ai.opencode.core.R as CoreR
-import ai.opencode.core.dependencies.AppContext
-import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.log.AppLog
@@ -22,11 +19,14 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.core.store.collectState
 import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.scope
+import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
+import ai.opencode.core.ui.OpenCodeNotice
+import ai.opencode.core.ui.OpenCodeNoticeTone
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
@@ -36,14 +36,9 @@ import ai.opencode.core.ui.OverlayBackHandler
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.rememberAppAppearance
 import ai.opencode.feature.media.FullscreenViewerFeature.Action
-import android.content.ClipData
-import android.content.ContentValues
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.os.Environment
-import android.provider.MediaStore
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -66,6 +61,8 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -100,98 +97,10 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference.Kind
 import androidx.compose.runtime.staticCompositionLocalOf
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlin.math.min
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
-
-sealed class PhotoSaveClientError : Exception() {
-    /** The system refused the write. */
-    data object Denied : PhotoSaveClientError()
-}
-
-/**
- * Saves an image to the photo library. Android: a MediaStore insert into Pictures, which needs no
- * permission at this app's minimum SDK (35; `WRITE_EXTERNAL_STORAGE` only mattered on Android 9 and
- * earlier).
- */
-class PhotoSaveClient(
-    val saveImage: suspend (Bitmap) -> Unit = {},
-) {
-    companion object Key : DependencyKey<PhotoSaveClient> {
-        override val liveValue: PhotoSaveClient by lazy {
-            PhotoSaveClient(saveImage = { image -> saveToPictures(dependency(AppContext), image) })
-        }
-        override val testValue: PhotoSaveClient = PhotoSaveClient()
-
-        private suspend fun saveToPictures(context: Context, image: Bitmap) = withContext(Dispatchers.IO) {
-            val resolver = context.contentResolver
-            val png = image.hasAlpha()
-            val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-            val values = ContentValues().apply {
-                put(MediaStore.Images.Media.DISPLAY_NAME, "IMG_$stamp.${if (png) "png" else "jpg"}")
-                put(MediaStore.Images.Media.MIME_TYPE, if (png) "image/png" else "image/jpeg")
-                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
-                put(MediaStore.Images.Media.IS_PENDING, 1)
-            }
-            val collection = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-            val uri = try {
-                resolver.insert(collection, values)
-            } catch (_: SecurityException) {
-                throw PhotoSaveClientError.Denied
-            } ?: throw PhotoSaveClientError.Denied
-            try {
-                resolver.openOutputStream(uri)?.use { stream ->
-                    val written = image.compress(if (png) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 95, stream)
-                    check(written) { "compress failed" }
-                } ?: error("no output stream")
-                resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
-            } catch (error: Throwable) {
-                runCatching { resolver.delete(uri, null, null) }
-                throw error
-            }
-        }
-    }
-}
-
-/**
- * Shares an image through the system share sheet: written to the cache and offered with
- * `ACTION_SEND` through [MediaFileProvider].
- */
-class ImageShareClient(
-    val share: suspend (Bitmap, String) -> Unit = { _, _ -> },
-) {
-    companion object Key : DependencyKey<ImageShareClient> {
-        override val liveValue: ImageShareClient by lazy {
-            ImageShareClient(share = { image, label -> shareImage(dependency(AppContext), image, label) })
-        }
-        override val testValue: ImageShareClient = ImageShareClient()
-
-        private suspend fun shareImage(context: Context, image: Bitmap, label: String) {
-            val file = withContext(Dispatchers.IO) {
-                val directory = File(context.cacheDir, MediaFileProvider.SHARE_DIRECTORY)
-                directory.deleteRecursively()
-                directory.mkdirs()
-                val base = AttachmentFileType.sanitizedName(label.trim().ifEmpty { "Image" }).take(80)
-                val file = File(directory, "$base.png")
-                file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                file
-            }
-            val uri = FileProvider.getUriForFile(context, MediaFileProvider.authority(context), file)
-            val send = Intent(Intent.ACTION_SEND).apply {
-                type = "image/png"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                clipData = ClipData.newRawUri(null, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-            val chooser = Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            context.startActivity(chooser)
-        }
-    }
-}
 
 /**
  * A real file or attachment name to show at the top centre when controls are visible, or
@@ -229,6 +138,12 @@ val TranscriptImagePreview.Page.displayTitle: String?
 
 data class DrawingHandOff(val target: String, val image: Bitmap, val drawing: ImageDrawing)
 
+/** What the viewer tells the person about the last save, shown as an accessible notice. */
+sealed interface SaveMessage {
+    data object Saved : SaveMessage
+    data class Failed(val error: MediaExportError) : SaveMessage
+}
+
 /** [addDrawing] is the opener's prompt, for a viewer that [State.allowsDrawing]. */
 class FullscreenViewerFeature(
     addDrawing: ImageDrawingAdd? = null,
@@ -238,10 +153,11 @@ class FullscreenViewerFeature(
         val selectedID: String = preview.id,
         val coveredDocument: DocumentReturn? = null,
         val filePath: List<TranscriptImagePreview.Page> = emptyList(),
-        val shareError: AgentFileError? = null,
+        val shareError: MediaExportError? = null,
         val noAppOpens: Boolean = false,
         val isShowingControls: Boolean = true,
         val isSaving: Boolean = false,
+        val saveMessage: SaveMessage? = null,
         val isDismissed: Boolean = false,
         /** Pages can be taken out (a composer's pending photos). */
         val allowsRemove: Boolean = false,
@@ -270,11 +186,14 @@ class FullscreenViewerFeature(
         data class NeighbourPrepared(val pageID: String, val image: Bitmap) : Action
         data object ImageTapped : Action
         data object CloseTapped : Action
-        data object SaveTapped : Action
-        data class SaveFinished(val saved: Boolean) : Action
-        data class ShareTapped(val file: AgentFileViewerModel? = null) : Action
-        data class ShareFailed(val error: AgentFileError) : Action
+        data class SaveTapped(val file: AgentFileViewerModel? = null, val original: Boolean = false) : Action
+        data class SaveFinished(val saved: Boolean, val error: MediaExportError? = null) : Action
+        data object SaveMessageDismissed : Action
+        data class ShareTapped(val file: AgentFileViewerModel? = null, val original: Boolean = false) : Action
+        data class ShareFailed(val error: MediaExportError) : Action
         data object ShareErrorDismissed : Action
+        data class CopyImageTapped(val file: AgentFileViewerModel? = null, val original: Boolean = false) : Action
+        data class CopyPathTapped(val path: String) : Action
         data class OpenFile(val file: AgentFileDestination, val gallery: TranscriptImagePreview? = null) : Action
         data object BackTapped : Action
         data object SourceTapped : Action
@@ -402,28 +321,45 @@ class FullscreenViewerFeature(
 
         Action.CloseTapped -> Reduced(state.copy(isDismissed = true, drawing = null), Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID))))
 
-        Action.SaveTapped -> {
+        is Action.SaveTapped -> {
             val page = state.selectedPage
-            val image = page?.image
-            if (state.isSaving || page == null || page.isVideo || page.file != null || image == null) {
+            val model = action.file
+            val supported = page != null && !page.isUnavailable && !page.loadFailed && when {
+                page.file != null -> {
+                    val destination = page.file
+                    model != null && model.reference == destination.reference && model.directory == destination.directory &&
+                        (destination.reference.kind == Kind.Image || destination.reference.kind == Kind.Video)
+                }
+                page.videoURL != null -> true
+                else -> !page.isVideo && page.image != null
+            }
+            if (state.isSaving || state.isDismissed || state.isDiscarded || !supported) {
                 Reduced(state)
             } else {
                 val photoSave = dependency(PhotoSaveClient)
-                val export = exportedImage(page, image)
+                val policy = exportPolicy(action.original)
+                val server = state.preview.server
                 Reduced(
-                    state.copy(isSaving = true),
+                    state.copy(isSaving = true, saveMessage = null),
                     Effect.run { send ->
-                        val saved = try {
-                            photoSave.saveImage(checkNotNull(export()))
-                            true
+                        val failure = try {
+                            val item = MediaExportSupport.itemFor(page, server = server, fileModel = model)
+                            if (item == null || item.kind == MediaExportKind.Document) {
+                                MediaExportError.Failed(
+                                    localized(R.string.media_save_failed_title),
+                                    localized(R.string.media_export_failed_detail),
+                                )
+                            } else {
+                                photoSave.save(item, policy)
+                                null
+                            }
                         } catch (cancellation: kotlinx.coroutines.CancellationException) {
                             throw cancellation
                         } catch (error: Throwable) {
-                            val code = if (error is PhotoSaveClientError.Denied) 0 else -1
-                            AppLog.app.error { "Photo save failed: ${error::class.java.name} code=$code" }
-                            false
+                            AppLog.app.error { "Media save failed: ${error::class.java.name}" }
+                            MediaExportError.from(error)
                         }
-                        send(Action.SaveFinished(saved))
+                        send(Action.SaveFinished(failure == null, failure))
                     },
                 )
             }
@@ -431,34 +367,68 @@ class FullscreenViewerFeature(
 
         is Action.SaveFinished -> {
             dependency(HapticsClient).play(if (action.saved) Haptic.success else Haptic.error)
-            Reduced(state.copy(isSaving = false))
+            val failure = action.error ?: MediaExportError.Failed(
+                localized(R.string.media_save_failed_title),
+                localized(R.string.media_export_failed_detail),
+            )
+            Reduced(state.copy(
+                isSaving = false,
+                saveMessage = if (action.saved) SaveMessage.Saved else SaveMessage.Failed(failure),
+            ))
         }
 
-        is Action.ShareFailed -> Reduced(state.copy(shareError = action.error))
+        Action.SaveMessageDismissed -> Reduced(state.copy(saveMessage = null))
+
+        is Action.ShareFailed -> {
+            dependency(HapticsClient).play(Haptic.error)
+            Reduced(state.copy(shareError = action.error))
+        }
         Action.ShareErrorDismissed -> Reduced(state.copy(shareError = null))
         is Action.ShareTapped -> {
             val page = state.selectedPage
-            val image = page?.image
             val model = action.file
-            if (state.isDismissed || state.isDiscarded) Reduced(state)
-            else if (model != null && page?.file == AgentFileDestination(model.reference, model.directory)) {
-                val share = dependency(AgentFileShareClient)
+            if (state.isDismissed || state.isDiscarded || page == null) Reduced(state)
+            else {
+                val share = dependency(MediaShareClient)
+                val policy = exportPolicy(action.original)
+                val server = state.preview.server
                 Reduced(state, Effect.run<Action>(onError = { error, send ->
-                    send(Action.ShareFailed(error as? AgentFileError ?: AgentFileError.network(error)))
-                }) { _ -> model.exportFile()?.let { share.share(it, model.reference.mime) } }.cancellable(ExportSlot))
-            } else if (page?.videoURL != null && page.file == null) {
-                val share = dependency(LocalMovieShareClient)
-                Reduced(state, Effect.run<Action>(onError = { error, send -> send(Action.ShareFailed(AgentFileError.network(error))) }) {
-                    share.share(page.videoURL, page.name ?: page.label)
+                    send(Action.ShareFailed(MediaExportError.from(error)))
+                }) { send ->
+                    val item = MediaExportSupport.itemFor(page, server = server, fileModel = model)
+                    if (item != null) share.share(listOf(item), policy)
+                    else send(Action.ShareFailed(MediaExportError.Failed(
+                        localized(R.string.media_share_failed_title),
+                        localized(R.string.media_export_failed_detail),
+                    )))
                 }.cancellable(ExportSlot, cancelInFlight = true))
-            } else if (page == null || page.isVideo || page.file != null || image == null) {
-                Reduced(state)
-            } else {
-                val imageShare = dependency(ImageShareClient)
-                val export = exportedImage(page, image)
-                Reduced(state, Effect.run { _ -> export()?.let { imageShare.share(it, page.label) } })
             }
         }
+
+        is Action.CopyImageTapped -> {
+            val page = state.selectedPage
+            val model = action.file
+            if (state.isDismissed || state.isDiscarded || page == null) Reduced(state)
+            else {
+                val clipboard = dependency(MediaClipboardClient)
+                val policy = exportPolicy(action.original)
+                val server = state.preview.server
+                Reduced(state, Effect.run<Action>(onError = { error, send ->
+                    send(Action.ShareFailed(MediaExportError.from(error)))
+                }) { send ->
+                    val item = MediaExportSupport.itemFor(page, server = server, fileModel = model)
+                    if (item != null && item.kind == MediaExportKind.Image) clipboard.copyImage(item, policy)
+                    else send(Action.ShareFailed(MediaExportError.Failed(
+                        localized(R.string.media_export_failed_title),
+                        localized(R.string.media_export_failed_detail),
+                    )))
+                }.cancellable(ExportSlot, cancelInFlight = true))
+            }
+        }
+
+        is Action.CopyPathTapped -> Reduced(state, Effect.run { _ ->
+            runCatching { dependency(MediaClipboardClient).copyText(action.path) }
+        })
 
         Action.RemoveTapped -> {
             val index = state.preview.pages.indexOfFirst { it.id == state.selectedID }
@@ -627,16 +597,12 @@ class FullscreenViewerFeature(
         server?.let { AgentImageCache.key(it, file.reference, file.directory) }
 
 
-    /** What Save and Share export: the original, decoded off the main thread while only its thumbnail is on screen. */
-    private fun exportedImage(page: TranscriptImagePreview.Page, image: Bitmap): suspend () -> Bitmap? {
-        val original = page.original.takeIf { !page.hasDecodedOriginal } ?: return { image }
-        val decodeContext = dependency(VisualDecodeContext)
-        return { withContext(decodeContext) { decodeBitmap(original) } }
-    }
-
     private fun decodeBitmap(data: ByteArray): Bitmap? =
         if (data.isEmpty()) null else BitmapFactory.decodeByteArray(data, 0, data.size)
 }
+
+private fun exportPolicy(original: Boolean): ExportMetadataPolicy =
+    if (original) ExportMetadataPolicy.OriginalWithMetadata else ExportMetadataPolicy.Sanitized
 
 /**
  * [page] showing its file's shared preview (the transcript card's) at the file's own
@@ -852,12 +818,29 @@ fun FullscreenViewer(
                     )
                 }
             }
+            state.saveMessage?.let { message ->
+                val error = (message as? SaveMessage.Failed)?.error
+                val saved = message is SaveMessage.Saved
+                OpenCodeNotice(
+                    title = if (saved) stringResource(R.string.media_save_succeeded) else error?.title ?: stringResource(R.string.media_save_failed_title),
+                    detail = if (saved) null else error?.detail,
+                    tone = if (saved) OpenCodeNoticeTone.attention else OpenCodeNoticeTone.failure,
+                    symbol = if (saved) SFSymbol.CheckmarkCircleFill else SFSymbol.ExclamationmarkCircleFill,
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 104.dp).testTag("media-save-feedback"),
+                )
+            }
         }
     }
     if (!root && file?.reference?.kind?.isMedia == true) {
         OpenCodeTheme(theme = rememberAppAppearance().theme, appearance = AppearanceColorScheme.Dark, content = body)
     } else body()
 
+    LaunchedEffect(state.saveMessage) {
+        if (state.saveMessage != null) {
+            delay(3_000)
+            store.send(Action.SaveMessageDismissed)
+        }
+    }
     if (captureFailed) {
         val dismiss = { captureFailed = false }
         OpenCodeAlertDialog(onDismissRequest = dismiss, title = { Text(stringResource(R.string.media_video_capture_failed_title)) },
@@ -865,7 +848,7 @@ fun FullscreenViewer(
     }
     state.shareError?.let { error ->
         val dismiss = { store.send(Action.ShareErrorDismissed) }
-        OpenCodeAlertDialog(onDismissRequest = dismiss, title = { Text(stringResource(R.string.media_file_share_failed_title)) }, text = { Text(error.detail) },
+        OpenCodeAlertDialog(onDismissRequest = dismiss, title = { Text(error.title) }, text = { Text(error.detail) },
             confirmButton = { TextButton(onClick = dismiss) { Text(stringResource(CoreR.string.common_ok)) } })
     }
 
@@ -967,9 +950,22 @@ private fun ViewerActions(
         OpenCodeIconButton(SFSymbol.Pencil, stringResource(R.string.media_drawing_draw_on_image_description), onDraw, Modifier.testTag("image-gallery-draw"),
             style = OpenCodeIconButtonStyle.Standard, enabled = if (page.isVideo) canCapture else page.image != null && !page.originalPending && !page.originalFailed && !page.loadFailed)
     }
-    if (file == null && !page.isVideo) {
-        OpenCodeIconButton(SFSymbol.SquareAndArrowDown, stringResource(R.string.media_viewer_save_to_photos_description), { send(Action.SaveTapped) }, Modifier.testTag("image-gallery-save"),
-            style = OpenCodeIconButtonStyle.Standard, enabled = !state.isSaving && page.image != null)
+    val inlineImage = file == null && !page.isVideo
+    val inlineVideo = file == null && page.videoURL != null
+    val fileImage = file != null && content is AgentFileViewerModel.Content.Image
+    val fileVideo = file != null && content is AgentFileViewerModel.Content.Player && !content.isAudio
+    val showsSave = inlineImage || inlineVideo || fileImage || fileVideo
+    val canSharePage = file != null || MediaExportSupport.canSharePage(page)
+    val canSavePage = if (inlineImage) page.image != null else true
+    if (showsSave) {
+        OpenCodeIconButton(
+            SFSymbol.SquareAndArrowDown,
+            stringResource(R.string.media_viewer_save_to_photos_description),
+            { send(Action.SaveTapped(file)) },
+            Modifier.testTag(if (file == null) "image-gallery-save" else "agent-file-save"),
+            style = OpenCodeIconButtonStyle.Standard,
+            enabled = !state.isSaving && file?.shareProgress == null && canSavePage,
+        )
     }
     val progress = file?.shareProgress
     if (progress != null) {
@@ -983,7 +979,57 @@ private fun ViewerActions(
     } else if (file == null || content != null) {
         OpenCodeIconButton(SFSymbol.SquareAndArrowUp, stringResource(CoreR.string.common_share), { send(Action.ShareTapped(file)) },
             Modifier.testTag(if (file == null) "image-gallery-share" else "agent-file-share"),
-            style = OpenCodeIconButtonStyle.Standard, enabled = file != null || page.videoURL != null || (!page.isVideo && page.image != null))
+            style = OpenCodeIconButtonStyle.Standard, enabled = canSharePage)
+    }
+    val copyPath = MediaExportSupport.copyPathFor(page)
+    val imagePage = !page.isVideo && (file == null || content is AgentFileViewerModel.Content.Image)
+    val canCopyImage = imagePage && canSharePage
+    val canShareOriginal = imagePage && canSharePage && (file == null || content != null)
+    if (canCopyImage || copyPath != null || canShareOriginal) {
+        var menuOpen by remember { mutableStateOf(false) }
+        Box {
+            OpenCodeIconButton(
+                SFSymbol.Ellipsis,
+                stringResource(R.string.media_more_actions_description),
+                { menuOpen = true },
+                Modifier.testTag(if (file == null) "image-gallery-more" else "agent-file-more"),
+                style = OpenCodeIconButtonStyle.Standard,
+            )
+            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                if (canCopyImage) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.media_copy_image)) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.DocOnDoc, null) },
+                        onClick = { menuOpen = false; send(Action.CopyImageTapped(file)) },
+                        modifier = Modifier.testTag("media-copy-image"),
+                    )
+                }
+                if (copyPath != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.media_copy_path)) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.Link, null) },
+                        onClick = { menuOpen = false; send(Action.CopyPathTapped(copyPath)) },
+                        modifier = Modifier.testTag("media-copy-path"),
+                    )
+                }
+                if (imagePage && showsSave) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.media_save_original_with_metadata)) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.Photo, null) },
+                        onClick = { menuOpen = false; send(Action.SaveTapped(file, original = true)) },
+                        modifier = Modifier.testTag("media-save-original"),
+                    )
+                }
+                if (canShareOriginal) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.media_share_original_with_metadata)) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, null) },
+                        onClick = { menuOpen = false; send(Action.ShareTapped(file, original = true)) },
+                        modifier = Modifier.testTag("media-share-original"),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -1091,6 +1137,8 @@ internal fun rememberTalkBackEnabled(): Boolean {
 class MediaFileProvider : FileProvider(R.xml.media_file_paths) {
     companion object {
         const val SHARE_DIRECTORY = "media-share"
+        /** The old per-share movie cache, cleaned by TTL after the unified staging moved to [SHARE_DIRECTORY]. */
+        const val LEGACY_SHARE_DIRECTORY = "movie-share"
         fun authority(context: Context): String = "${context.packageName}.media.files"
     }
 }
