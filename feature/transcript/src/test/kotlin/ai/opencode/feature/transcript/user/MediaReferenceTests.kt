@@ -5,8 +5,8 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 /**
- * `toolMosaicTakesALoadedShapeRevisesItsRowAndKeepsItThroughAPurge` hosts the mosaic in a window;
- * its shape logic is `TranscriptLayoutTests`' `ToolImageMosaic.aspects`/`change`.
+ * `toolMosaicTakesALoadedShapeRevisesItsRowAndKeepsItThroughAPurge` hosted the justified mosaic;
+ * the fixed tool image strip keeps only the tile load key.
  */
 class MediaReferenceTests {
     private val hashA = "a1".repeat(32)

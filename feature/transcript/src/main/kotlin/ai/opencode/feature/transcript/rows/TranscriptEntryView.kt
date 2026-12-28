@@ -4,6 +4,7 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.appFormattingLocale
+import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
@@ -74,7 +75,16 @@ fun TranscriptEntryView(
         when (entry) {
             is TranscriptEntry.Single -> ItemView(entry, entry.item, rowID, props, part)
             is TranscriptEntry.UserGroup -> Unit
-            is TranscriptEntry.ToolGroup -> InlineToolGroupView(entry, rowID, entry.tools, props.subagents)
+            is TranscriptEntry.ToolGroup -> Column {
+                InlineToolGroupView(entry, rowID, entry.tools, props.subagents)
+                val images = entry.toolImageAttachments
+                if (images.isNotEmpty()) {
+                    val toolImageLabel = stringResource(R.string.transcript_tool_image)
+                    ToolImageStrip(images, Modifier.padding(top = TranscriptMetrics.clustered)) { id ->
+                        TranscriptImagePreview.fromAttachments(images, id, toolImageLabel, context.server)?.let { context.send(TranscriptAction.PreviewImage(it)) }
+                    }
+                }
+            }
             is TranscriptEntry.ReplyEnd -> {
                 val actions: @Composable () -> Unit = {
                     ReplyActions(entry.texts) { context.send(TranscriptAction.CopyTextTapped(it)) }

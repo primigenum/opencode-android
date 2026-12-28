@@ -11,7 +11,6 @@ import ai.opencode.feature.media.AgentFileCards
 import ai.opencode.feature.media.DiffDocument
 import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.media.DiffViewerView
-import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.mcpapp.McpAppView
 import ai.opencode.feature.transcript.InlineRowMetrics
@@ -85,6 +84,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -242,7 +242,6 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     val tools = remember(items) { InlineToolRow.flattened(items) }
     val disclosure = context.disclosure
     val groupStartsOpen = disclosure.verbosity != TranscriptVerbosity.Low
-    val images = entry.toolImageAttachments
     val header = InlineToolGroupHeader(tools)
     val rows = InlineToolRow.rows(tools)
     val thought = rows.singleOrNull()?.takeIf { it.kind is InlineToolRow.Kind.Thought }
@@ -262,7 +261,6 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     }
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
-    val toolImageLabel = stringResource(R.string.transcript_tool_image)
     Column {
         InlineToolGroupHeaderLabel(
             header,
@@ -280,11 +278,6 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
                         },
                 ),
         )
-        if (images.isNotEmpty()) {
-            ToolImageMosaic(images, Modifier.padding(top = TranscriptMetrics.clustered)) { id ->
-                TranscriptImagePreview.fromAttachments(images, id, toolImageLabel, context.server)?.let { context.send(TranscriptAction.PreviewImage(it)) }
-            }
-        }
         val server = context.server
         val sessionID = context.sessionID
         if (server != null && sessionID != null) {
@@ -304,7 +297,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
         val kind = thought?.kind as? InlineToolRow.Kind.Thought
         val hasBody = kind == null || InlineToolRow.thoughtBody(kind.text, kind.inProgress).isNotEmpty()
-        DisclosedBand(isExpanded && hasBody) {
+        DisclosedBand(isExpanded && hasBody, tag = "tool-group-band") {
             Column {
                 val loneNotice = rows.size == 1 && rows[0].kind is InlineToolRow.Kind.Notice
                 for (row in rows) InlineToolRowView(entry, row, subagents, loneNotice = loneNotice, isAlone = thought != null)
@@ -916,8 +909,9 @@ private fun InlineQuestionLine(line: InlineQuestion.Line) {
  * row's own disclosure spring ([BandClock]), drawn below the row while it closes.
  */
 @Composable
-private fun DisclosedBand(isOpen: Boolean, content: @Composable () -> Unit) {
-    BandClock(isOpen, Modifier.fillMaxWidth()) {
+private fun DisclosedBand(isOpen: Boolean, tag: String? = null, content: @Composable () -> Unit) {
+    val modifier = Modifier.fillMaxWidth().then(if (tag == null) Modifier else Modifier.semantics { testTag = tag })
+    BandClock(isOpen, modifier) {
         TranscriptBand(verticalPadding = InlineRowMetrics.bandPadding) { Column { content() } }
     }
 }
