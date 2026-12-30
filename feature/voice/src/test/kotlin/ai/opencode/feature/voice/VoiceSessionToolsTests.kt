@@ -670,7 +670,7 @@ class VoiceModelToolsTests {
     }
 
     /** The waiting agent goes before the model, with the same prompts. */
-    @Test fun aPromptAppliesTheWaitingAgentBeforeTheModel() = runBlocking {
+    @Test fun aPromptAppliesTheWaitingAgentBeforeTheModel() = toolTest {
         val calls = Calls()
         val pick = OpenCodeModelRef(id = "gpt-5.5", providerID = "openai", variant = "xhigh")
         val tools = workspace(calls, viewing = fable, viewingModel = pick, viewingAgent = "plan")
@@ -687,7 +687,7 @@ class VoiceModelToolsTests {
         assertEquals(listOf("ses_fable agent plan", "ses_fable openai/gpt-5.5 xhigh", "prompt ses_fable"), sent.switched.value)
     }
 
-    @Test fun aSessionCreatedFromADraftStartsAsItsAgent() = runBlocking {
+    @Test fun aSessionCreatedFromADraftStartsAsItsAgent() = toolTest {
         val create = """{"directory":"/Users/kit/opencode-ios","text":"Fix it"}"""
         val gpt = OpenCodeModelRef(id = "gpt-5.5", providerID = "openai", variant = "low")
         val calls = Calls()
