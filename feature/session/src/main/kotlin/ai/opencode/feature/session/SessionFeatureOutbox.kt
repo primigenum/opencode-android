@@ -55,7 +55,7 @@ internal fun SessionFeature.stopDraft(state: State): Reduced<State, Action> {
             Effect.concatenate(Effect.send(Action.SessionCreated(decision.session, draftID = draftID)), Effect.send(Action.InterruptTapped)),
         )
         is PromptOutbox.DraftStop.Cancelled -> {
-            var next = state.copy(outboxDraftID = null)
+            var next = if (state.failedSends.isEmpty()) state.copy(outboxDraftID = null) else state
             if (decision.pendings.isEmpty()) return Reduced(next)
             haptics.play(Haptic.cancel)
             for (pending in decision.pendings.asReversed()) {
@@ -103,38 +103,39 @@ internal fun SessionFeature.restoreOutbox(state: State): Reduced<State, Action> 
         next = showRestored(pending, State.PromptState.Admission.admitted, next).first
     }
     val effects = ArrayList<Effect<Action>>()
-    for (entry in contents.unsent) {
-        val pending = entry.pending
+    for (pending in contents.unsent) {
         val id = pending.messageID
         if (next.promptStates[id] != null || next.failedSends.withID(id) != null || next.queuedInputs.any { it.id == id }) continue
         val statuses = promptOutbox.statuses(id) ?: continue
         val (shown, restored) = showRestored(pending, State.PromptState.Admission.sent, next)
         next = shown
-        // Waiting behind a failed or stopped send, nothing is working.
-        if (!entry.isBlocked) next = next.copy(isAwaitingReply = true)
+        next = next.copy(isAwaitingReply = true)
         effects += follow(statuses, restored, next.server, draftID)
     }
-    promptOutbox.startIfNeeded(lane, next.server.persistenceID)
+    startOutboxIfNeeded(next)
     return Reduced(next, Effect.merge(effects))
 }
 
+/** Gives this session's (or draft's) lane a worker whenever sends wait in it: on restore, reconnect, and return to the foreground. */
+internal fun SessionFeature.startOutboxIfNeeded(state: State) {
+    val session = state.session
+    val draftID = state.outboxDraftID
+    val lane: PromptOutbox.Lane = when {
+        session != null -> PromptOutbox.Lane.Session(session.id)
+        draftID != null -> PromptOutbox.Lane.Draft(draftID)
+        else -> return
+    }
+    promptOutbox.startIfNeeded(lane, state.server.persistenceID)
+}
+
 /** Keeps a mid-run send in `queuedInputs` (steering in the transcript, queued in the pill) with its position, predecessor ordering, and images. */
-internal fun enqueueRunningPrompt(pending: PendingPrompt, state: State, isRetry: Boolean = false): State {
+internal fun enqueueRunningPrompt(pending: PendingPrompt, state: State): State {
     val id = pending.messageID
     val input = OpenCodePendingInput(
         id = id, text = pending.text, delivery = pending.delivery, files = pending.files.mapNotNull { it.reference },
         inlineFiles = SessionFeature.inlineFiles(id, pending.attachments), quotes = pending.quotes.map { it.quote },
     )
-    var next = state
-    // A retry goes ahead of the sends that waited behind it, as it's delivered.
-    val behind = if (isRetry) {
-        next.queuedInputs.indexOfFirst { it.id != id && next.promptStates[it.id]?.admission == State.PromptState.Admission.sent }
-    } else {
-        -1
-    }
-    val queued = next.queuedInputs.toMutableList()
-    if (behind >= 0) queued.add(behind, input) else queued += input
-    next = next.copy(queuedInputs = queued)
+    var next = state.copy(queuedInputs = state.queuedInputs + input)
     next = next.copy(
         pendingPromptPositions = next.pendingPromptPositions + (
             id to State.PendingPromptPosition(
@@ -259,8 +260,7 @@ internal fun SessionFeature.Companion.inlineFiles(messageID: String, attachments
     }
 
 /**
- * Sends a failed message again from its own place in the outbox, ahead of the sends that waited
- * behind it. In an idle session its bubble stays where it is; mid-run it becomes a pending row again.
+ * Sends a failed message again at the end of its outbox lane under its original ID. In an idle session its bubble stays where it is; mid-run it becomes a pending row again.
  */
 internal fun SessionFeature.retry(failed: FailedSend, state: State): Reduced<State, Action> {
     val next = removeFailedSend(failed.id, state, leavesOutbox = false, keepsBubble = !state.isRunning)
@@ -306,7 +306,7 @@ internal fun markFailed(
     return next.copy(optimisticPromptIDs = next.optimisticPromptIDs + id, failedSends = failedSends)
 }
 
-/** Retry, Edit, and Delete all take the failed bubble away first. Edit and Delete also take it out of the outbox, so the sends behind it go on. */
+/** Retry, Edit, and Delete all take the failed bubble away first. Edit and Delete also take it out of the outbox. */
 internal fun SessionFeature.removeFailedSend(id: String, state: State, leavesOutbox: Boolean = true, keepsBubble: Boolean = false): State {
     var next = state.copy(failedSends = state.failedSends.filterNot { it.id == id })
     if (next.movingFailedSendID == id) next = next.copy(movingFailedSendID = null)

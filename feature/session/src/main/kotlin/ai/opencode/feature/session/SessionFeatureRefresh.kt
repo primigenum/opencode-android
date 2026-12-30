@@ -498,7 +498,6 @@ internal fun SessionFeature.settleFailedSends(messageIDs: Set<String>, state: Se
     if (messageIDs.isEmpty()) return state
     undeliveredPrompts.resolve(messageIDs)
     val s = if (state.failedSends.any { it.id in messageIDs }) state.copy(failedSends = state.failedSends.filter { it.id !in messageIDs }) else state
-    // A failed send the server had after all no longer holds back the rest.
     promptOutbox.settle(messageIDs)
     return s
 }

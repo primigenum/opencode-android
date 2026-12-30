@@ -200,7 +200,7 @@ internal fun SessionFeature.reducePendingInputs(state: State, action: Action): R
             // A queued message sent now goes back to the pill until the inbox read says otherwise.
             action.restoring?.let { next = restorePendingInputDelivery(it, action.inputID, next) }
             if (action.generation == next.runWorkGeneration && !next.isExternallyActive &&
-                !(next.isSubmittingPrompt && next.failedSends.isEmpty())
+                !next.isSubmittingPrompt
             ) {
                 next = next.copy(isAwaitingReply = false)
             }
@@ -325,7 +325,7 @@ internal fun SessionFeature.reducePendingInputs(state: State, action: Action): R
             // waits for the reader. Only a send still on its way keeps the session working. All in
             // this one action, so a run Stop ended leaves the Working line at once, as the stream's end does.
             var next = state.supersedeRunWork().copy(isExternallyActive = false)
-            if (!(next.isSubmittingPrompt && next.failedSends.isEmpty())) next = next.copy(isAwaitingReply = false)
+            if (!next.isSubmittingPrompt) next = next.copy(isAwaitingReply = false)
             return Reduced(
                 next,
                 Effect.merge(
