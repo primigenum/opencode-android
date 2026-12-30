@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Lidhja zanore nuk u vendos dot.</string>
     <string name="voice_error_safety_filter">Një filtër sigurie e përfundoi thirrjen zanore.</string>
     <string name="voice_error_audio_reset">Sistemi e rivendosi audion. Nise sërish thirrjen.</string>
+    <string name="voice_error_call_start_failed">Thirrja zanore nuk u nis dot</string>
+    <string name="voice_error_call_continue_failed">Thirrja zanore nuk u vazhdua dot</string>
     <string name="voice_error_missing_phone_key">Shto tastin tënd API të %1$s te cilësimet për të përdorur zërin.</string>
 
     <!-- Voice accents -->

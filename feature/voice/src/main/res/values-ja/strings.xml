@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">音声接続を確立できませんでした。</string>
     <string name="voice_error_safety_filter">安全フィルターにより音声通話が終了しました。</string>
     <string name="voice_error_audio_reset">システムにより音声がリセットされました。通話を開始し直してください。</string>
+    <string name="voice_error_call_start_failed">音声通話を開始できませんでした</string>
+    <string name="voice_error_call_continue_failed">音声通話を続行できませんでした</string>
     <string name="voice_error_missing_phone_key">音声を使うには、設定で%1$sのAPIキーを追加してください。</string>
 
     <!-- Voice accents -->

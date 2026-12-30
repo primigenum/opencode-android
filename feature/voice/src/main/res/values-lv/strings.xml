@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">Neizdevās izveidot balss savienojumu.</string>
     <string name="voice_error_safety_filter">Drošības filtrs pārtrauca balss zvanu.</string>
     <string name="voice_error_audio_reset">Sistēma atiestatīja audio. Sāc zvanu vēlreiz.</string>
+    <string name="voice_error_call_start_failed">Neizdevās sākt balss zvanu</string>
+    <string name="voice_error_call_continue_failed">Neizdevās turpināt balss zvanu</string>
     <string name="voice_error_missing_phone_key">Iestatījumos pievieno savu %1$s API atslēgu, lai izmantotu balsi.</string>
 
     <!-- Voice accents -->

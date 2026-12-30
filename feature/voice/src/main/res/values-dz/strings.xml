@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">སྐད་ཀྱི་མཐུད་ལམ་གཞི་སྒྲིག་འབད་མ་ཚུགས།</string>
     <string name="voice_error_safety_filter">ཉེན་སྲུང་ཚགས་མ་གིས་སྐད་ཀྱི་བོད་བརྡ་མཇུག་བསྡུ་ཡོདཔ།</string>
     <string name="voice_error_audio_reset">ལམ་ལུགས་ཀྱིས་སྒྲ་སླར་སྒྲིག་འབད་ཡོདཔ། བོད་བརྡ་ལོག་འགོ་བཙུགས།</string>
+    <string name="voice_error_call_start_failed">སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགས་མ་ཚུགས།</string>
+    <string name="voice_error_call_continue_failed">སྐད་ཀྱི་བོད་བརྡ་འཕྲོ་མཐུད་མ་ཚུགས།</string>
     <string name="voice_error_missing_phone_key">སྐད་ལག་ལེན་འཐབ་ནི་ལུ་ སྒྲིག་སྟངས་ནང་ཁྱོད་ཀྱི་ %1$s APIལྡེ་མིག་ཁ་སྐོང་འབད།</string>
 
     <!-- Voice accents -->

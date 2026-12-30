@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Гласовата връзка не можа да бъде установена.</string>
     <string name="voice_error_safety_filter">Филтър за безопасност прекрати гласовото обаждане.</string>
     <string name="voice_error_audio_reset">Системата нулира аудиото. Започнете обаждането отново.</string>
+    <string name="voice_error_call_start_failed">Неуспешно започване на гласовото обаждане</string>
+    <string name="voice_error_call_continue_failed">Неуспешно продължаване на гласовото обаждане</string>
     <string name="voice_error_missing_phone_key">Добавете своя API ключ за %1$s в Настройки, за да използвате гласа.</string>
 
     <!-- Voice accents -->

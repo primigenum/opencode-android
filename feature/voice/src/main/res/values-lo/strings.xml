@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">ຕັ້ງຄ່າການເຊື່ອມຕໍ່ສຽງບໍ່ໄດ້.</string>
     <string name="voice_error_safety_filter">ຕົວກັ່ນຕອງຄວາມປອດໄພໄດ້ຢຸດການໂທດ້ວຍສຽງ.</string>
     <string name="voice_error_audio_reset">ລະບົບໄດ້ຣີເຊັດສຽງ. ເລີ່ມການໂທໃໝ່.</string>
+    <string name="voice_error_call_start_failed">ເລີ່ມການໂທດ້ວຍສຽງບໍ່ໄດ້</string>
+    <string name="voice_error_call_continue_failed">ສືບຕໍ່ການໂທດ້ວຍສຽງບໍ່ໄດ້</string>
     <string name="voice_error_missing_phone_key">ເພີ່ມລະຫັດ API %1$s ຂອງເຈົ້າໃນການຕັ້ງຄ່າເພື່ອໃຊ້ສຽງ.</string>
 
     <!-- Voice accents -->

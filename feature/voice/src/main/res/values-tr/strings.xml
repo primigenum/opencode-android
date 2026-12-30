@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Ses bağlantısı kurulamadı.</string>
     <string name="voice_error_safety_filter">Bir güvenlik filtresi sesli aramayı sonlandırdı.</string>
     <string name="voice_error_audio_reset">Ses sistem tarafından sıfırlandı. Aramayı yeniden başlatın.</string>
+    <string name="voice_error_call_start_failed">Sesli arama başlatılamadı</string>
+    <string name="voice_error_call_continue_failed">Sesli aramaya devam edilemedi</string>
     <string name="voice_error_missing_phone_key">Sesi kullanmak için Ayarlar\'dan %1$s API anahtarınızı ekleyin.</string>
 
     <!-- Voice accents -->

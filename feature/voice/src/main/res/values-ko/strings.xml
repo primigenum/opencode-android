@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">음성 연결을 설정할 수 없어요.</string>
     <string name="voice_error_safety_filter">안전 필터가 음성 통화를 종료했어요.</string>
     <string name="voice_error_audio_reset">시스템에서 오디오를 초기화했어요. 통화를 다시 시작하세요.</string>
+    <string name="voice_error_call_start_failed">음성 통화를 시작할 수 없어요</string>
+    <string name="voice_error_call_continue_failed">음성 통화를 계속할 수 없어요</string>
     <string name="voice_error_missing_phone_key">음성 기능을 사용하려면 설정에서 내 %1$s API 키를 추가하세요.</string>
 
     <!-- Voice accents -->

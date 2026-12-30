@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">No se pudo establecer la conexión de voz.</string>
     <string name="voice_error_safety_filter">Un filtro de seguridad finalizó la llamada de voz.</string>
     <string name="voice_error_audio_reset">El sistema restableció el audio. Inicia la llamada de nuevo.</string>
+    <string name="voice_error_call_start_failed">No se pudo iniciar la llamada de voz</string>
+    <string name="voice_error_call_continue_failed">No se pudo continuar la llamada de voz</string>
     <string name="voice_error_missing_phone_key">Añade tu clave API de %1$s en Ajustes para usar la voz.</string>
 
     <!-- Voice accents -->

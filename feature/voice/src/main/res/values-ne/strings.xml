@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">भ्वाइस जडान सेटअप गर्न सकिएन।</string>
     <string name="voice_error_safety_filter">सुरक्षा फिल्टरले आवाज कल अन्त्य गर्‍यो।</string>
     <string name="voice_error_audio_reset">प्रणालीले अडियो रिसेट गर्‍यो। कल फेरि सुरु गर्नुहोस्।</string>
+    <string name="voice_error_call_start_failed">आवाज कल सुरु गर्न सकिएन</string>
+    <string name="voice_error_call_continue_failed">आवाज कल जारी राख्न सकिएन</string>
     <string name="voice_error_missing_phone_key">भ्वाइस प्रयोग गर्न सेटिङहरूमा आफ्नो %1$s API कुञ्जी थप्नुहोस्।</string>
 
     <!-- Voice accents -->

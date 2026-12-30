@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Kunde inte upprätta röstanslutningen.</string>
     <string name="voice_error_safety_filter">Ett säkerhetsfilter avslutade röstsamtalet.</string>
     <string name="voice_error_audio_reset">Systemet återställde ljudet. Starta samtalet igen.</string>
+    <string name="voice_error_call_start_failed">Kunde inte starta röstsamtalet</string>
+    <string name="voice_error_call_continue_failed">Kunde inte fortsätta röstsamtalet</string>
     <string name="voice_error_missing_phone_key">Lägg till din API-nyckel för %1$s i inställningarna för att använda röst.</string>
 
     <!-- Voice accents -->

@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">Conexiunea vocală nu a putut fi stabilită.</string>
     <string name="voice_error_safety_filter">Un filtru de siguranță a încheiat apelul vocal.</string>
     <string name="voice_error_audio_reset">Sistemul a resetat sunetul. Pornește din nou apelul.</string>
+    <string name="voice_error_call_start_failed">Nu s-a putut porni apelul vocal</string>
+    <string name="voice_error_call_continue_failed">Nu s-a putut continua apelul vocal</string>
     <string name="voice_error_missing_phone_key">Adaugă cheia ta API %1$s în Setări pentru a folosi vocea.</string>
 
     <!-- Voice accents -->

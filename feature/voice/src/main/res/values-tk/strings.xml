@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Ses baglanyşygyny gurup bolmady.</string>
     <string name="voice_error_safety_filter">Howpsuzlyk süzgüji sesli jaňy tamamlady.</string>
     <string name="voice_error_audio_reset">Ulgam ses sazlamalaryny täzeden düzdi. Jaňy täzeden başlaň.</string>
+    <string name="voice_error_call_start_failed">Sesli jaňy başladyp bolmady</string>
+    <string name="voice_error_call_continue_failed">Sesli jaňy dowam etdirip bolmady</string>
     <string name="voice_error_missing_phone_key">Sesi ulanmak üçin Sazlamalarda %1$s API açaryňyzy goşuň.</string>
 
     <!-- Voice accents -->

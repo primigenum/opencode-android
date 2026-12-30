@@ -539,6 +539,49 @@ class VoiceProviderTests {
     }
 
     /**
+     * A raw exception never reaches the card or the call bar: it becomes plain
+     * words, while voice errors keep their own.
+     */
+    @Test fun rawExceptionsBecomePlainWordsWhileVoiceErrorsKeepTheirs() = runBlocking {
+        assertEquals("Couldn’t start the voice call", VoiceCallUserMessage.message(IllegalStateException("startRecording() called on an uninitialized AudioRecord."), didConnect = false))
+        assertEquals("Couldn’t continue the voice call", VoiceCallUserMessage.message(IllegalStateException("raw"), didConnect = true))
+        assertEquals("No connection.", VoiceCallUserMessage.message(java.net.ConnectException("Failed to connect to /10.0.2.2:4151"), didConnect = false))
+        assertEquals("The voice connection was lost.", VoiceCallUserMessage.message(java.net.SocketException("Connection reset"), didConnect = true))
+        assertEquals(VoiceAudioError.microphoneDenied.message, VoiceCallUserMessage.message(VoiceAudioError.microphoneDenied, didConnect = false))
+        assertEquals(ServerVoiceError.unsupportedServerNotice, VoiceCallUserMessage.message(ServerVoiceError.UnsupportedRoute, didConnect = false))
+
+        val shared = reset()
+        shared.save(listOf(server))
+        shared.savePhoneKey()
+        shared.know(support = mapOf(server.persistenceID to ServerVoiceSupport.unsupported))
+        val effects = detachedScope(coroutineContext)
+        val store = TestStore(
+            shared.run { VoiceFeature.State(server, session) }, VoiceFeature(), effects,
+            callDependencies(
+                shared, at = 6_000,
+                checkSupport = { ServerVoiceSupport.unsupported },
+                start = { _, _ -> throw IllegalStateException("startRecording() called on an uninitialized AudioRecord.") },
+                end = {},
+            ),
+        )
+        store.send(VoiceFeature.Action.Start) {
+            it.copy(
+                diagnosesFailure = true,
+                startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
+                activeRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive),
+                activeVoice = CallVoice.marin,
+                callPresenceID = presenceID,
+            )
+        }
+        store.receive(VoiceFeature.Action.CallEnded(errorMessage = "Couldn’t start the voice call")) {
+            it.withPhase(VoiceFeature.State.Phase.Failed("Couldn’t start the voice call"))
+        }
+        assertEquals("Couldn’t start the voice call", store.state.failureDiagnosis?.sentence)
+        store.skipReceivedActions()
+        effects.skipInFlightEffects()
+    }
+
+    /**
      * A Grok call's plain card: Check API Key opens Settings › Voice, where
      * its xAI key lives.
      */

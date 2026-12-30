@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Δεν ήταν δυνατή η δημιουργία φωνητικής σύνδεσης.</string>
     <string name="voice_error_safety_filter">Ένα φίλτρο ασφαλείας τερμάτισε τη φωνητική κλήση.</string>
     <string name="voice_error_audio_reset">Το σύστημα έκανε επαναφορά του ήχου. Ξεκινήστε ξανά την κλήση.</string>
+    <string name="voice_error_call_start_failed">Αδυναμία έναρξης της φωνητικής κλήσης</string>
+    <string name="voice_error_call_continue_failed">Αδυναμία συνέχισης της φωνητικής κλήσης</string>
     <string name="voice_error_missing_phone_key">Προσθέστε το API κλειδί σας για το %1$s στις Ρυθμίσεις για χρήση φωνής.</string>
 
     <!-- Voice accents -->

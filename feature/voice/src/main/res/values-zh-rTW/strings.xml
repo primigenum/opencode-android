@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">無法建立語音連線。</string>
     <string name="voice_error_safety_filter">安全篩選機制已結束語音通話。</string>
     <string name="voice_error_audio_reset">系統已重設音訊。請重新開始通話。</string>
+    <string name="voice_error_call_start_failed">無法開始語音通話</string>
+    <string name="voice_error_call_continue_failed">無法繼續語音通話</string>
     <string name="voice_error_missing_phone_key">請在設定中新增你的 %1$s API 金鑰，以使用語音功能。</string>
 
     <!-- Voice accents -->

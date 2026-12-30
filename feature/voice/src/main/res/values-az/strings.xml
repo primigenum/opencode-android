@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Səs əlaqəsini qurmaq mümkün olmadı.</string>
     <string name="voice_error_safety_filter">Təhlükəsizlik filtri səsli zəngi bitirdi.</string>
     <string name="voice_error_audio_reset">Səs sistem tərəfindən sıfırlandı. Zəngi yenidən başladın.</string>
+    <string name="voice_error_call_start_failed">Səsli zəngi başlatmaq mümkün olmadı</string>
+    <string name="voice_error_call_continue_failed">Səsli zəngi davam etdirmək mümkün olmadı</string>
     <string name="voice_error_missing_phone_key">Səsdən istifadə etmək üçün Tənzimləmələrdə %1$s API açarınızı əlavə edin.</string>
 
     <!-- Voice accents -->

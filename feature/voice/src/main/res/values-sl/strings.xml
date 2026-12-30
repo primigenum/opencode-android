@@ -156,6 +156,8 @@
     <string name="voice_error_connection_setup">Glasovne povezave ni bilo mogoče vzpostaviti.</string>
     <string name="voice_error_safety_filter">Varnostni filter je končal glasovni klic.</string>
     <string name="voice_error_audio_reset">Sistem je ponastavil zvok. Znova začnite klic.</string>
+    <string name="voice_error_call_start_failed">Glasovnega klica ni bilo mogoče začeti</string>
+    <string name="voice_error_call_continue_failed">Glasovnega klica ni bilo mogoče nadaljevati</string>
     <string name="voice_error_missing_phone_key">Za glasovne pogovore v nastavitvah dodajte svoj ključ API za %1$s.</string>
 
     <!-- Voice accents -->

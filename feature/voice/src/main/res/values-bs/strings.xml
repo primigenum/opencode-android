@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">Nije moguće uspostaviti vezu za glasovni poziv.</string>
     <string name="voice_error_safety_filter">Sigurnosni filter je završio glasovni poziv.</string>
     <string name="voice_error_audio_reset">Sistem je resetovao zvuk. Pokreni poziv ponovo.</string>
+    <string name="voice_error_call_start_failed">Nije moguće pokrenuti glasovni poziv</string>
+    <string name="voice_error_call_continue_failed">Nije moguće nastaviti glasovni poziv</string>
     <string name="voice_error_missing_phone_key">Dodaj svoj %1$s API ključ u postavkama za glasovne pozive.</string>
 
     <!-- Voice accents -->

@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">Impossible d’établir la connexion vocale.</string>
     <string name="voice_error_safety_filter">Un filtre de sécurité a mis fin à l’appel vocal.</string>
     <string name="voice_error_audio_reset">Le système a réinitialisé l’audio. Relancez l’appel.</string>
+    <string name="voice_error_call_start_failed">Impossible de démarrer l’appel vocal</string>
+    <string name="voice_error_call_continue_failed">Impossible de continuer l’appel vocal</string>
     <string name="voice_error_missing_phone_key">Ajoutez votre clé API %1$s dans les paramètres pour utiliser la voix.</string>
 
     <!-- Voice accents -->

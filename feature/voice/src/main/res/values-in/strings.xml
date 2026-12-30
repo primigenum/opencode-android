@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">Gagal menyiapkan koneksi suara.</string>
     <string name="voice_error_safety_filter">Filter keamanan mengakhiri panggilan suara.</string>
     <string name="voice_error_audio_reset">Audio diatur ulang oleh sistem. Mulai panggilan lagi.</string>
+    <string name="voice_error_call_start_failed">Gagal memulai panggilan suara</string>
+    <string name="voice_error_call_continue_failed">Gagal melanjutkan panggilan suara</string>
     <string name="voice_error_missing_phone_key">Tambahkan kunci API %1$s Anda di pengaturan untuk menggunakan suara.</string>
 
     <!-- Voice accents -->

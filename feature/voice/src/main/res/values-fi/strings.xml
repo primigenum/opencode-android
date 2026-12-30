@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Ääniyhteyden muodostus epäonnistui.</string>
     <string name="voice_error_safety_filter">Turvasuodatin päätti äänipuhelun.</string>
     <string name="voice_error_audio_reset">Järjestelmä nollasi äänen. Aloita puhelu uudelleen.</string>
+    <string name="voice_error_call_start_failed">Äänipuhelun aloittaminen epäonnistui</string>
+    <string name="voice_error_call_continue_failed">Äänipuhelun jatkaminen epäonnistui</string>
     <string name="voice_error_missing_phone_key">Lisää %1$s-API-avaimesi asetuksissa, jotta voit käyttää ääntä.</string>
 
     <!-- Voice accents -->

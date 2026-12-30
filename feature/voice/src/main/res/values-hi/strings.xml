@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">वॉइस कनेक्शन सेट अप नहीं हो सका।</string>
     <string name="voice_error_safety_filter">सुरक्षा फ़िल्टर ने वॉइस कॉल खत्म कर दी।</string>
     <string name="voice_error_audio_reset">सिस्टम ने ऑडियो रीसेट कर दिया। कॉल फिर से शुरू करें।</string>
+    <string name="voice_error_call_start_failed">वॉइस कॉल शुरू नहीं हो सकी</string>
+    <string name="voice_error_call_continue_failed">वॉइस कॉल जारी नहीं रखी जा सकी</string>
     <string name="voice_error_missing_phone_key">वॉइस का उपयोग करने के लिए सेटिंग्स में अपनी %1$s API कुंजी जोड़ें।</string>
 
     <!-- Voice accents -->

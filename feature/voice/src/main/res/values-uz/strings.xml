@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Ovozli ulanishni o‘rnatib bo‘lmadi.</string>
     <string name="voice_error_safety_filter">Xavfsizlik filtri ovozli qo‘ng‘iroqni tugatdi.</string>
     <string name="voice_error_audio_reset">Tizim audioni qayta tikladi. Qo‘ng‘iroqni qayta boshlang.</string>
+    <string name="voice_error_call_start_failed">Ovozli qo‘ng‘iroqni boshlab bo‘lmadi</string>
+    <string name="voice_error_call_continue_failed">Ovozli qo‘ng‘iroqni davom ettirib bo‘lmadi</string>
     <string name="voice_error_missing_phone_key">Ovozdan foydalanish uchun sozlamalarda %1$s API kalitingizni qo‘shing.</string>
 
     <!-- Voice accents -->

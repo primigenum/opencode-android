@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Ekki tókst að koma á raddtengingu.</string>
     <string name="voice_error_safety_filter">Öryggissía lauk raddsímtalinu.</string>
     <string name="voice_error_audio_reset">Kerfið endurstillti hljóðið. Byrjaðu símtalið aftur.</string>
+    <string name="voice_error_call_start_failed">Ekki tókst að hefja raddsímtalið</string>
+    <string name="voice_error_call_continue_failed">Ekki tókst að halda áfram með raddsímtalið</string>
     <string name="voice_error_missing_phone_key">Bættu við %1$s API lyklinum þínum í stillingum til að nota raddsamtöl.</string>
 
     <!-- Voice accents -->

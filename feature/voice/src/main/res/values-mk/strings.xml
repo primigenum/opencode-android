@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Не успеа воспоставувањето на гласовната врска.</string>
     <string name="voice_error_safety_filter">Безбедносен филтер го заврши гласовниот повик.</string>
     <string name="voice_error_audio_reset">Системот го ресетираше аудиото. Започни го повикот повторно.</string>
+    <string name="voice_error_call_start_failed">Не успеа започнувањето на гласовниот повик</string>
+    <string name="voice_error_call_continue_failed">Не успеа продолжувањето на гласовниот повик</string>
     <string name="voice_error_missing_phone_key">Додади го твојот клуч API за %1$s во Поставки за да користиш глас.</string>
 
     <!-- Voice accents -->

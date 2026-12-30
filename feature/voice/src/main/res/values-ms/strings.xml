@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">Sambungan suara tidak dapat disediakan.</string>
     <string name="voice_error_safety_filter">Penapis keselamatan menamatkan panggilan suara.</string>
     <string name="voice_error_audio_reset">Audio ditetapkan semula oleh sistem. Mulakan panggilan semula.</string>
+    <string name="voice_error_call_start_failed">Tidak dapat memulakan panggilan suara</string>
+    <string name="voice_error_call_continue_failed">Tidak dapat meneruskan panggilan suara</string>
     <string name="voice_error_missing_phone_key">Tambah kunci API %1$s anda dalam Tetapan untuk menggunakan Suara.</string>
 
     <!-- Voice accents -->

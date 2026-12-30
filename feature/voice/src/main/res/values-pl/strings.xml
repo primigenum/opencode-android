@@ -156,6 +156,8 @@
     <string name="voice_error_connection_setup">Nie udało się nawiązać połączenia głosowego.</string>
     <string name="voice_error_safety_filter">Filtr bezpieczeństwa zakończył rozmowę głosową.</string>
     <string name="voice_error_audio_reset">System zresetował dźwięk. Rozpocznij rozmowę ponownie.</string>
+    <string name="voice_error_call_start_failed">Nie udało się rozpocząć rozmowy głosowej</string>
+    <string name="voice_error_call_continue_failed">Nie udało się kontynuować rozmowy głosowej</string>
     <string name="voice_error_missing_phone_key">Dodaj swój klucz API %1$s w ustawieniach, aby używać głosu.</string>
 
     <!-- Voice accents -->

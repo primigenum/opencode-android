@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">အသံချိတ်ဆက်မှုကို မတည်ဆောက်နိုင်ပါ။</string>
     <string name="voice_error_safety_filter">ဘေးကင်းရေး စစ်ထုတ်မှုက အသံခေါ်ဆိုမှုကို အဆုံးသတ်လိုက်သည်။</string>
     <string name="voice_error_audio_reset">စနစ်က အသံကို ပြန်လည်သတ်မှတ်လိုက်သည်။ ခေါ်ဆိုမှုကို ပြန်စတင်ပါ။</string>
+    <string name="voice_error_call_start_failed">အသံခေါ်ဆိုမှုကို မစတင်နိုင်ပါ</string>
+    <string name="voice_error_call_continue_failed">အသံခေါ်ဆိုမှုကို ဆက်မလုပ်နိုင်ပါ</string>
     <string name="voice_error_missing_phone_key">အသံကို သုံးရန် ဆက်တင်များတွင် သင့် %1$s API သော့ကို ထည့်ပါ။</string>
 
     <!-- Voice accents -->

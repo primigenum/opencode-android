@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Kundi ikki seta raddsambandið upp.</string>
     <string name="voice_error_safety_filter">Eitt trygdarfiltur endaði raddsamrøðuna.</string>
     <string name="voice_error_audio_reset">Skipanin nullstillaði ljóðið. Byrja samrøðuna aftur.</string>
+    <string name="voice_error_call_start_failed">Kundi ikki byrja raddsamrøðuna</string>
+    <string name="voice_error_call_continue_failed">Kundi ikki halda fram við raddsamrøðuni</string>
     <string name="voice_error_missing_phone_key">Legg tín %1$s API lykil afturat í innstillingum fyri at brúka rødd.</string>
 
     <!-- Voice accents -->

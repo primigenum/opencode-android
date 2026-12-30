@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">ตั้งค่าการเชื่อมต่อเสียงไม่ได้</string>
     <string name="voice_error_safety_filter">ตัวกรองความปลอดภัยยุติการโทรด้วยเสียง</string>
     <string name="voice_error_audio_reset">ระบบรีเซ็ตเสียงแล้ว โปรดเริ่มโทรอีกครั้ง</string>
+    <string name="voice_error_call_start_failed">เริ่มโทรด้วยเสียงไม่ได้</string>
+    <string name="voice_error_call_continue_failed">โทรด้วยเสียงต่อไม่ได้</string>
     <string name="voice_error_missing_phone_key">เพิ่มคีย์ API %1$s ของคุณในการตั้งค่าเพื่อใช้เสียง</string>
 
     <!-- Voice accents -->

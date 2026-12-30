@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Häälühendust ei saanud luua.</string>
     <string name="voice_error_safety_filter">Turvafilter lõpetas häälkõne.</string>
     <string name="voice_error_audio_reset">Süsteem lähtestas heli. Alusta kõnet uuesti.</string>
+    <string name="voice_error_call_start_failed">Häälkõne alustamine ebaõnnestus</string>
+    <string name="voice_error_call_continue_failed">Häälkõne jätkamine ebaõnnestus</string>
     <string name="voice_error_missing_phone_key">Hääle kasutamiseks lisa seadetes oma %1$s API klahv.</string>
 
     <!-- Voice accents -->

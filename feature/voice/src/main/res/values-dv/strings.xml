@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">އަޑު ގުޅުން ސެޓަޕް ނުކުރެވުނެވެ.</string>
     <string name="voice_error_safety_filter">ރައްކާތެރިކަމުގެ ފިލްޓަރަކުން އަޑު ކޯލް ނިންމާލައިފިއެވެ.</string>
     <string name="voice_error_audio_reset">ސިސްޓަމުން އޯޑިއޯ ރީސެޓް ކޮށްފިއެވެ. އަލުން ކޯލް ފަށާށެވެ.</string>
+    <string name="voice_error_call_start_failed">އަޑު ކޯލް ނުފެށުނު</string>
+    <string name="voice_error_call_continue_failed">އަޑު ކޯލް ކުރިއަށް ނުގެންދެވުނު</string>
     <string name="voice_error_missing_phone_key">އަޑު ބޭނުންކުރުމަށް ސެޓިންގްސްގައި ތިބާގެ %1$s API ކީ އިތުރުކުރާށެވެ.</string>
 
     <!-- Voice accents -->

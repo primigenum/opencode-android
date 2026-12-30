@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">Không thể thiết lập kết nối thoại.</string>
     <string name="voice_error_safety_filter">Bộ lọc an toàn đã kết thúc cuộc gọi thoại.</string>
     <string name="voice_error_audio_reset">Hệ thống đã đặt lại âm thanh. Hãy bắt đầu lại cuộc gọi.</string>
+    <string name="voice_error_call_start_failed">Không thể bắt đầu cuộc gọi thoại</string>
+    <string name="voice_error_call_continue_failed">Không thể tiếp tục cuộc gọi thoại</string>
     <string name="voice_error_missing_phone_key">Thêm khóa API %1$s của bạn trong Cài đặt để dùng giọng nói.</string>
 
     <!-- Voice accents -->

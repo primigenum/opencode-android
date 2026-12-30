@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">وائس کنکشن سیٹ اپ نہیں ہو سکا۔</string>
     <string name="voice_error_safety_filter">سیفٹی فلٹر نے وائس کال ختم کر دی۔</string>
     <string name="voice_error_audio_reset">سسٹم نے آڈیو ری سیٹ کر دیا۔ کال دوبارہ شروع کریں۔</string>
+    <string name="voice_error_call_start_failed">وائس کال شروع نہیں ہو سکی</string>
+    <string name="voice_error_call_continue_failed">وائس کال جاری نہیں رکھی جا سکی</string>
     <string name="voice_error_missing_phone_key">آواز استعمال کرنے کے لیے ترتیبات میں اپنی %1$s API کلید شامل کریں۔</string>
 
     <!-- Voice accents -->
