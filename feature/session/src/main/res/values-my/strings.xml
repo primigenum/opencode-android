@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">ဒီပရောဂျက်က ဘာလုပ်တာလဲ?</string>
     <string name="session_starter_code_tour">ကုဒ်အကြောင်း အကျဉ်းချုပ် ရှင်းပြပါ</string>
     <string name="session_starter_recent_changes">ဒီမှာ မကြာသေးခင်က ဘာတွေ ပြောင်းထားလဲ?</string>
+    <string name="session_starter_get_set_up">OpenCode စနစ်ထည့်သွင်းဖို့ ကူညီပေးပါ</string>
+    <string name="session_starter_what_can_you_do">ဘာတွေ ကူညီပေးနိုင်လဲ?</string>
+    <string name="session_starter_organize_plan">စာရင်း ဒါမှမဟုတ် အစီအစဉ်တစ်ခု စနစ်တကျ စီစဉ်ဖို့ ကူညီပေးပါ</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ရလဒ်ကို ပြန်မဖွင့်နိုင်ပါ</string>

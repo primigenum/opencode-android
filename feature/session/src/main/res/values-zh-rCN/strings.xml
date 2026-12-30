@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">这个项目是做什么的？</string>
     <string name="session_starter_code_tour">带我快速了解一下代码</string>
     <string name="session_starter_recent_changes">最近有哪些改动？</string>
+    <string name="session_starter_get_set_up">帮我设置 OpenCode</string>
+    <string name="session_starter_what_can_you_do">你能帮我做什么？</string>
+    <string name="session_starter_organize_plan">帮我整理一份清单或计划</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">无法刷新输出</string>

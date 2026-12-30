@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Mire való ez a projekt?</string>
     <string name="session_starter_code_tour">Mutasd be röviden a kódot</string>
     <string name="session_starter_recent_changes">Mi változott itt mostanában?</string>
+    <string name="session_starter_get_set_up">Segíts az OpenCode beállításában</string>
+    <string name="session_starter_what_can_you_do">Miben tudsz segíteni?</string>
+    <string name="session_starter_organize_plan">Segíts rendszerezni egy listát vagy tervet</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nem sikerült frissíteni a kimenetet</string>

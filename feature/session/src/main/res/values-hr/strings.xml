@@ -327,6 +327,9 @@
     <string name="session_starter_project_purpose">Čemu služi ovaj projekt?</string>
     <string name="session_starter_code_tour">Ukratko me provedi kroz kod</string>
     <string name="session_starter_recent_changes">Što se ovdje nedavno promijenilo?</string>
+    <string name="session_starter_get_set_up">Pomozi mi postaviti OpenCode</string>
+    <string name="session_starter_what_can_you_do">U čemu mi možeš pomoći?</string>
+    <string name="session_starter_organize_plan">Pomozi mi organizirati popis ili plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nije moguće osvježiti izlaz</string>

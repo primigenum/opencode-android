@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Bu loyiha nima qiladi?</string>
     <string name="session_starter_code_tour">Kodni qisqacha tushuntirib bering</string>
     <string name="session_starter_recent_changes">Yaqinda bu yerda nima o‘zgardi?</string>
+    <string name="session_starter_get_set_up">OpenCode’ni sozlashda yordam bering</string>
+    <string name="session_starter_what_can_you_do">Menga nimada yordam bera olasiz?</string>
+    <string name="session_starter_organize_plan">Ro‘yxat yoki rejani tartibga solishda yordam bering</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Natijani yangilab bo‘lmadi</string>

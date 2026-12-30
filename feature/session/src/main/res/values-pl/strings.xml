@@ -337,6 +337,9 @@
     <string name="session_starter_project_purpose">Do czego służy ten projekt?</string>
     <string name="session_starter_code_tour">Krótko oprowadź mnie po kodzie</string>
     <string name="session_starter_recent_changes">Co się tu ostatnio zmieniło?</string>
+    <string name="session_starter_get_set_up">Pomóż mi skonfigurować OpenCode</string>
+    <string name="session_starter_what_can_you_do">W czym możesz mi pomóc?</string>
+    <string name="session_starter_organize_plan">Pomóż mi uporządkować listę lub plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nie udało się odświeżyć wyniku</string>

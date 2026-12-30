@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">මේ ව්යාපෘතියෙන් මොකක්ද කරන්නේ?</string>
     <string name="session_starter_code_tour">කේතය ගැන කෙටි හැඳින්වීමක් දෙන්න</string>
     <string name="session_starter_recent_changes">මෑතකදී මෙහි වෙනස් වුණේ මොනවාද?</string>
+    <string name="session_starter_get_set_up">OpenCode සකසා ගැනීමට මට උදව් කරන්න</string>
+    <string name="session_starter_what_can_you_do">ඔබට මට උදව් කළ හැක්කේ මොනවාටද?</string>
+    <string name="session_starter_organize_plan">ලැයිස්තුවක් හෝ සැලැස්මක් සංවිධානය කිරීමට මට උදව් කරන්න</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ප්‍රතිදානය නැවුම් කිරීමට නොහැකි විය</string>

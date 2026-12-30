@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">ໂຄງການນີ້ເຮັດຫຍັງ?</string>
     <string name="session_starter_code_tour">ຊ່ວຍອະທິບາຍພາບລວມຂອງໂຄດໃຫ້ຟັງແບບສັ້ນໆ</string>
     <string name="session_starter_recent_changes">ມີຫຍັງປ່ຽນແປງຢູ່ນີ້ແດ່ໃນຊ່ວງຜ່ານມາ?</string>
+    <string name="session_starter_get_set_up">ຊ່ວຍຂ້ອຍຕັ້ງຄ່າໃຊ້ງານ OpenCode ແດ່</string>
+    <string name="session_starter_what_can_you_do">ເຈົ້າຊ່ວຍຫຍັງຂ້ອຍໄດ້ແດ່?</string>
+    <string name="session_starter_organize_plan">ຊ່ວຍຂ້ອຍຈັດລະບຽບລາຍການ ຫຼື ແຜນການແດ່</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ອັບເດດຜົນລັບບໍ່ໄດ້</string>

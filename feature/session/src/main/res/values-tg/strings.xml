@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Ин лоиҳа чӣ кор мекунад?</string>
     <string name="session_starter_code_tour">Кодро кӯтоҳ шинос кунед</string>
     <string name="session_starter_recent_changes">Ба наздикӣ дар ин ҷо чӣ тағйир ёфт?</string>
+    <string name="session_starter_get_set_up">Ба ман дар танзими OpenCode кумак кунед</string>
+    <string name="session_starter_what_can_you_do">Ба ман дар чӣ кумак карда метавонед?</string>
+    <string name="session_starter_organize_plan">Ба ман дар тартиб додани рӯйхат ё нақша кумак кунед</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Натиҷа навсозӣ нашуд</string>

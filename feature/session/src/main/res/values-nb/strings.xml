@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Hva gjør dette prosjektet?</string>
     <string name="session_starter_code_tour">Gi meg en rask gjennomgang av koden</string>
     <string name="session_starter_recent_changes">Hva har endret seg her i det siste?</string>
+    <string name="session_starter_get_set_up">Hjelp meg med å sette opp OpenCode</string>
+    <string name="session_starter_what_can_you_do">Hva kan du hjelpe meg med?</string>
+    <string name="session_starter_organize_plan">Hjelp meg med å organisere en liste eller plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunne ikke oppdatere utdata</string>

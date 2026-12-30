@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">이 프로젝트는 어떤 일을 하나요?</string>
     <string name="session_starter_code_tour">코드 구조를 간단히 설명해 주세요</string>
     <string name="session_starter_recent_changes">최근에 무엇이 바뀌었나요?</string>
+    <string name="session_starter_get_set_up">OpenCode 설정을 도와주세요</string>
+    <string name="session_starter_what_can_you_do">무엇을 도와줄 수 있나요?</string>
+    <string name="session_starter_organize_plan">목록이나 계획 정리를 도와주세요</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">출력을 새로고침할 수 없어요</string>

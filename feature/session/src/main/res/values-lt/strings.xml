@@ -337,6 +337,9 @@
     <string name="session_starter_project_purpose">Kam skirtas šis projektas?</string>
     <string name="session_starter_code_tour">Trumpai supažindink su kodu</string>
     <string name="session_starter_recent_changes">Kas čia neseniai pasikeitė?</string>
+    <string name="session_starter_get_set_up">Padėk man pradėti naudotis OpenCode</string>
+    <string name="session_starter_what_can_you_do">Kuo gali man padėti?</string>
+    <string name="session_starter_organize_plan">Padėk man susidėlioti sąrašą ar planą</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepavyko atnaujinti išvesties</string>

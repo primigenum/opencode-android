@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">Apa fungsi projek ini?</string>
     <string name="session_starter_code_tour">Terangkan kod ini secara ringkas</string>
     <string name="session_starter_recent_changes">Apa yang berubah di sini baru-baru ini?</string>
+    <string name="session_starter_get_set_up">Bantu saya sediakan OpenCode</string>
+    <string name="session_starter_what_can_you_do">Apa yang boleh anda bantu saya?</string>
+    <string name="session_starter_organize_plan">Bantu saya susun senarai atau rancangan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Tidak dapat menyegarkan output</string>

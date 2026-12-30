@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">โปรเจกต์นี้ทำอะไร?</string>
     <string name="session_starter_code_tour">ช่วยอธิบายภาพรวมของโค้ดสั้น ๆ</string>
     <string name="session_starter_recent_changes">ช่วงนี้มีอะไรเปลี่ยนไปบ้าง?</string>
+    <string name="session_starter_get_set_up">ช่วยตั้งค่า OpenCode หน่อย</string>
+    <string name="session_starter_what_can_you_do">คุณช่วยอะไรได้บ้าง?</string>
+    <string name="session_starter_organize_plan">ช่วยจัดระเบียบรายการหรือแผนงานหน่อย</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">รีเฟรชผลลัพธ์ไม่ได้</string>

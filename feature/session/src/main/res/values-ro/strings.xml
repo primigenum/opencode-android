@@ -327,6 +327,9 @@
     <string name="session_starter_project_purpose">Ce face acest proiect?</string>
     <string name="session_starter_code_tour">Prezintă-mi pe scurt codul</string>
     <string name="session_starter_recent_changes">Ce s-a schimbat aici recent?</string>
+    <string name="session_starter_get_set_up">Ajută-mă să configurez OpenCode</string>
+    <string name="session_starter_what_can_you_do">Cu ce mă poți ajuta?</string>
+    <string name="session_starter_organize_plan">Ajută-mă să organizez o listă sau un plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nu s-a putut actualiza rezultatul</string>

@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Энэ төсөл юу хийдэг вэ?</string>
     <string name="session_starter_code_tour">Кодыг товч тайлбарлаад өгөөч</string>
     <string name="session_starter_recent_changes">Сүүлийн үед энд юу өөрчлөгдсөн бэ?</string>
+    <string name="session_starter_get_set_up">OpenCode-ийг тохируулахад туслаач</string>
+    <string name="session_starter_what_can_you_do">Надад юунд тусалж чадах вэ?</string>
+    <string name="session_starter_organize_plan">Жагсаалт эсвэл төлөвлөгөө цэгцлэхэд туслаач</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Гаралтыг шинэчилж чадсангүй</string>

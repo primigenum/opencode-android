@@ -337,6 +337,9 @@
     <string name="session_starter_project_purpose">Na čo slúži tento projekt?</string>
     <string name="session_starter_code_tour">Stručne ma preveď kódom</string>
     <string name="session_starter_recent_changes">Čo sa tu nedávno zmenilo?</string>
+    <string name="session_starter_get_set_up">Pomôž mi nastaviť OpenCode</string>
+    <string name="session_starter_what_can_you_do">S čím mi môžeš pomôcť?</string>
+    <string name="session_starter_organize_plan">Pomôž mi usporiadať zoznam alebo plán</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepodarilo sa obnoviť výstup</string>

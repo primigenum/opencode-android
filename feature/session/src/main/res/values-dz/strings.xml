@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">ལས་འགུལ་འདི་གིས་ག་ཅི་འབདཝ་ཨིན་ན?</string>
     <string name="session_starter_code_tour">ཨང་རྟགས་ཀྱི་ངོ་སྤྲོད་མདོར་བསྡུས་ཅིག་འབད་གནང་།</string>
     <string name="session_starter_recent_changes">འཕྲལ་ཁམས་ཅིག་ཁར་ནཱ་ག་ཅི་བསྒྱུར་བཅོས་འབད་ཡི?</string>
+    <string name="session_starter_get_set_up">ང་ལུ་ OpenCode གཞི་སྒྲིག་འབད་ནི་ལུ་གྲོགས་རམ་འབད་གནང་།</string>
+    <string name="session_starter_what_can_you_do">ཁྱོད་ཀྱིས་ང་ལུ་ག་ཅི་གི་ཐད་ལུ་གྲོགས་རམ་འབད་ཚུགས?</string>
+    <string name="session_starter_organize_plan">ང་ལུ་ཐོ་ཡང་ན་འཆར་གཞི་ཅིག་བཀོད་སྒྲིག་འབད་ནི་ལུ་གྲོགས་རམ་འབད་གནང་།</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ཐོན་འབྲས་ཡང་བསྐྱར་མངོན་གསལ་འབད་མ་ཚུགས།</string>

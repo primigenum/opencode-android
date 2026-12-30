@@ -307,6 +307,9 @@
     <string name="session_starter_project_purpose">Dự án này làm gì?</string>
     <string name="session_starter_code_tour">Giới thiệu sơ lược cho tôi về mã nguồn</string>
     <string name="session_starter_recent_changes">Gần đây có gì thay đổi ở đây?</string>
+    <string name="session_starter_get_set_up">Giúp tôi thiết lập OpenCode</string>
+    <string name="session_starter_what_can_you_do">Bạn có thể giúp tôi việc gì?</string>
+    <string name="session_starter_organize_plan">Giúp tôi sắp xếp danh sách hoặc kế hoạch</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Không thể làm mới kết quả</string>

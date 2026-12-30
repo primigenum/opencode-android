@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Bu taslama näme edýär?</string>
     <string name="session_starter_code_tour">Kody gysgaça düşündir</string>
     <string name="session_starter_recent_changes">Ýakynda bu ýerde näme üýtgedi?</string>
+    <string name="session_starter_get_set_up">OpenCode-y sazlamaga kömek ediň</string>
+    <string name="session_starter_what_can_you_do">Maňa nämede kömek edip bilersiňiz?</string>
+    <string name="session_starter_organize_plan">Sanaw ýa-da meýilnama tertipleşdirmäge kömek ediň</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Netijäni täzeläp bolmady</string>

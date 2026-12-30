@@ -17,6 +17,7 @@ import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
 import ai.opencode.feature.drawer.persistingSnapshot
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.session.firstHomeSessionStarters
 import ai.opencode.feature.session.firstSessionStarters
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
@@ -201,6 +202,22 @@ class FirstComputerPairingTests {
             it.copy(home = it.home?.copy(drawerOpenRequest = it.home?.detailGeneration))
         }
         assertEquals(emptyList<String>(), store.state.home?.sessionDetail?.starterPrompts)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aBrandNewHomeOnlyComputerWithNoSessionsOpensAReadyHomeDraftWithStarters() = runTest {
+        val snapshot = OpenCodeHomeSnapshot(projects = listOf(project("/home/exedev", name = "Home")), sessions = emptyList(), activeSessionIDs = emptySet())
+        val gates = Gates()
+        val store = pairingStore(snapshot = snapshot, gates = gates)
+        pairAndLand(store, gates, snapshot, arrival = PairingArrival.firstComputer)
+        store.exhaustive = false
+        store.receive(AppFeature.Action.Home(HomeFeature.Action.FirstComputerPaired))
+        val detail = store.state.home?.sessionDetail
+        assertEquals(true, detail?.isDraft)
+        assertEquals("/home/exedev", detail?.draftProject?.directory)
+        assertEquals(SessionFeature.State.firstHomeSessionStarters, detail?.starterPrompts)
+        assertNull(store.state.home?.drawerOpenRequest)
         effects.skipInFlightEffects()
     }
 

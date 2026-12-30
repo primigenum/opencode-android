@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">ይህ ፕሮጀክት ምን ይሠራል?</string>
     <string name="session_starter_code_tour">ኮዱን በአጭሩ አስተዋውቀኝ</string>
     <string name="session_starter_recent_changes">በቅርቡ እዚህ ምን ተቀየረ?</string>
+    <string name="session_starter_get_set_up">OpenCodeን እንዳዋቅር እርዳኝ</string>
+    <string name="session_starter_what_can_you_do">በምን ልትረዳኝ ትችላለህ?</string>
+    <string name="session_starter_organize_plan">ዝርዝር ወይም እቅድ እንዳደራጅ እርዳኝ</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ውጤቱን ማደስ አልተቻለም</string>

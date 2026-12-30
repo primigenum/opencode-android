@@ -327,6 +327,9 @@
     <string name="session_starter_project_purpose">Què fa aquest projecte?</string>
     <string name="session_starter_code_tour">Fes-me una visita ràpida pel codi</string>
     <string name="session_starter_recent_changes">Què ha canviat aquí últimament?</string>
+    <string name="session_starter_get_set_up">Ajuda\'m a configurar OpenCode</string>
+    <string name="session_starter_what_can_you_do">En què em pots ajudar?</string>
+    <string name="session_starter_organize_plan">Ajuda\'m a organitzar una llista o un pla</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">No s\'ha pogut actualitzar la sortida</string>

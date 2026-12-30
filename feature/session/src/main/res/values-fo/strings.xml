@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Hvat ger henda verkætlanin?</string>
     <string name="session_starter_code_tour">Gev mær eitt skjótt yvirlit yvir koduna</string>
     <string name="session_starter_recent_changes">Hvat er broytt her í seinastuni?</string>
+    <string name="session_starter_get_set_up">Hjálp mær at seta OpenCode upp</string>
+    <string name="session_starter_what_can_you_do">Hvat kanst tú hjálpa mær við?</string>
+    <string name="session_starter_organize_plan">Hjálp mær at skipa ein lista ella eina ætlan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kundi ikki dagføra úttakið</string>

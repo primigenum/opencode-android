@@ -337,6 +337,9 @@
     <string name="session_starter_project_purpose">Що робить цей проєкт?</string>
     <string name="session_starter_code_tour">Коротко ознайом мене з кодом</string>
     <string name="session_starter_recent_changes">Що тут змінилося останнім часом?</string>
+    <string name="session_starter_get_set_up">Допоможи налаштувати OpenCode</string>
+    <string name="session_starter_what_can_you_do">Чим ти можеш допомогти?</string>
+    <string name="session_starter_organize_plan">Допоможи впорядкувати список або план</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Не вдалося оновити вивід</string>

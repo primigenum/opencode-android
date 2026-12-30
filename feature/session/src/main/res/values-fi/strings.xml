@@ -317,6 +317,9 @@
     <string name="session_starter_project_purpose">Mitä tämä projekti tekee?</string>
     <string name="session_starter_code_tour">Esittele koodi lyhyesti</string>
     <string name="session_starter_recent_changes">Mitä täällä on viime aikoina muutettu?</string>
+    <string name="session_starter_get_set_up">Auta ottamaan OpenCode käyttöön</string>
+    <string name="session_starter_what_can_you_do">Missä voit auttaa minua?</string>
+    <string name="session_starter_organize_plan">Auta jäsentämään lista tai suunnitelma</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Tulosteen päivitys epäonnistui</string>
