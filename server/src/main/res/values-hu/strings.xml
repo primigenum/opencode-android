@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">Nem sikerült betölteni a kiszolgáló adatait</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Kérjen új kódot az OpenCode Desktop Beállítások › Párosítás menüjében, vagy futtassa az `opencode pair --remote` parancsot.</string>
+    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. A párosítási linkek egyszer használhatók és gyorsan lejárnak – az Üzenetek vagy a Slack linkelőnézetei is elhasználhatják őket. Kérjen új kódot az OpenCode Desktop Beállítások › Párosítás menüjében, vagy futtassa az `opencode pair --remote` parancsot.</string>
     <string name="server_error_pairing_unsupported">Nem sikerült a párosítás, mert ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az asztali OpenCode-ot vagy a CLI-t a számítógépén, vagy adja meg a kiszolgálót kézzel.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

@@ -1010,10 +1010,16 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (attempt?.id != action.attemptID || state.connection != State.Connection.Pairing) return Reduced(state)
         val server = action.result.getOrElse { error ->
             val clientError = asClientError(error)
+            // A spent or unsupported code fails the same way again, so Try Again opens the scanner instead.
+            val status = clientError.statusCode
+            val terminal = status != null && status in 400..499 && status != 408 && status != 429
+            val resonance = if (terminal) state.resonance.copy(retryLink = null) else state.resonance
             return Reduced(
                 state.copy(
                     connectionAttempt = null,
                     connection = failed(clientError, attempt.server, FailureContext.of(attempt.server, FailureContext.Phase.Pair, action.attemptID, clientError.connectionFailures)),
+                    resonance = resonance,
+                    resonanceRetryArrival = if (terminal) null else state.resonanceRetryArrival,
                 ),
             )
         }

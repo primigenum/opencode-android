@@ -125,7 +125,7 @@
     <string name="server_error_load_server_details">Podrobnosti strežnika ni bilo mogoče naložiti</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ta koda za seznanjanje je potekla ali je bila že uporabljena. Pridobite novo kodo v razdelku Nastavitve › Seznanjanje v OpenCode Desktop ali zaženite `opencode pair --remote`.</string>
+    <string name="server_error_pairing_expired">Ta koda za seznanjanje je potekla ali je bila že uporabljena. Povezave za seznanjanje delujejo le enkrat in hitro potečejo – predogledi povezav v Sporočilih ali Slacku jih lahko porabijo. Pridobite novo kodo v razdelku Nastavitve › Seznanjanje v OpenCode Desktop ali zaženite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Seznanjanje ni uspelo, ker ta strežnik ne podpira povezav za seznanjanje. Posodobite OpenCode Desktop ali CLI na računalniku ali pa strežnik vnesite ročno.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

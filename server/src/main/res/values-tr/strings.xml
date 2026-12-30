@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">Sunucu ayrıntıları yüklenemedi</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu veya kod zaten kullanıldı. OpenCode Masaüstü\'nde Ayarlar › Eşleştirme bölümünden yeni bir kod alın veya `opencode pair --remote` komutunu çalıştırın.</string>
+    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu veya kod zaten kullanıldı. Eşleştirme bağlantıları tek kullanımlıktır ve süresi çabuk dolar; Mesajlar veya Slack\'teki bağlantı önizlemeleri bunları tüketebilir. OpenCode Masaüstü\'nde Ayarlar › Eşleştirme bölümünden yeni bir kod alın veya `opencode pair --remote` komutunu çalıştırın.</string>
     <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemediği için eşleştirilemedi. Bilgisayarınızda OpenCode Masaüstü veya CLI sürümünü güncelleyin ya da sunucuyu elle girin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

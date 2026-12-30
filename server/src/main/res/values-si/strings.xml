@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">සේවාදායක විස්තර පූරණය කිරීමට නොහැකි විය</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම වෙතින් නව කේතයක් ලබා ගන්න, නැතහොත් `opencode pair --remote` ධාවනය කරන්න.</string>
+    <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. යුගල කිරීමේ සබැඳි එක් වරක් පමණක් ක්‍රියා කරන අතර ඉක්මනින් කල් ඉකුත් වේ—Messages හෝ Slack හි සබැඳි පෙරදසුන් මගින් ඒවා භාවිත වී අවසන් විය හැක. OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම වෙතින් නව කේතයක් ලබා ගන්න, නැතහොත් `opencode pair --remote` ධාවනය කරන්න.</string>
     <string name="server_error_pairing_unsupported">මෙම සේවාදායකය යුගල කිරීමේ සබැඳි සඳහා සහාය නොදක්වන බැවින් යුගල කිරීමට නොහැකි විය. ඔබේ පරිගණකයේ OpenCode ඩෙස්ක්ටොප් හෝ CLI යාවත්කාලීන කරන්න, නැතහොත් සේවාදායකය අතින් ඇතුළත් කරන්න.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">Serverdetails konnten nicht geladen werden</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Hol dir einen neuen Code unter Einstellungen › Kopplung in OpenCode Desktop oder führe `opencode pair --remote` aus.</string>
+    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Kopplungslinks gelten nur einmal und laufen schnell ab – Linkvorschauen in Nachrichten oder Slack können sie schon verbrauchen. Hol dir einen neuen Code unter Einstellungen › Kopplung in OpenCode Desktop oder führe `opencode pair --remote` aus.</string>
     <string name="server_error_pairing_unsupported">Kopplung fehlgeschlagen, da dieser Server keine Kopplungslinks unterstützt. Aktualisiere OpenCode Desktop oder die CLI auf deinem Computer oder gib den Server manuell ein.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

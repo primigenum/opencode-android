@@ -119,7 +119,7 @@
     <string name="server_error_load_server_details">Impossible de charger les détails du serveur</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ce code de couplage a expiré ou a déjà été utilisé. Obtenez un nouveau code depuis Paramètres › Couplage dans OpenCode Desktop ou exécutez `opencode pair --remote`.</string>
+    <string name="server_error_pairing_expired">Ce code de couplage a expiré ou a déjà été utilisé. Les liens de couplage ne fonctionnent qu’une fois et expirent vite : les aperçus de liens dans Messages ou Slack peuvent les consommer. Obtenez un nouveau code depuis Paramètres › Couplage dans OpenCode Desktop ou exécutez `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Impossible d’effectuer le couplage, car ce serveur ne prend pas en charge les liens d’appairage. Mettez à jour OpenCode Desktop ou CLI sur votre ordinateur, ou ajoutez le serveur manuellement.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

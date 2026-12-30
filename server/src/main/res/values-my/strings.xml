@@ -107,7 +107,7 @@
     <string name="server_error_load_server_details">ဆာဗာအသေးစိတ်ကို မတင်နိုင်ပါ</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ဤတွဲချိတ်ကုဒ်သည် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် အသုံးပြုပြီးသား ဖြစ်နေပါသည်။ OpenCode ဒက်စ်တော့ရှိ ဆက်တင်များ › တွဲချိတ်ခြင်း မှ ကုဒ်အသစ်ယူပါ သို့မဟုတ် `opencode pair --remote` ကို လုပ်ဆောင်ပါ။</string>
+    <string name="server_error_pairing_expired">ဤတွဲချိတ်ကုဒ်သည် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် အသုံးပြုပြီးသား ဖြစ်နေပါသည်။ တွဲချိတ်လင့်ခ်များကို တစ်ကြိမ်သာ သုံးနိုင်ပြီး အမြန်သက်တမ်းကုန်တတ်သည်—Messages သို့မဟုတ် Slack ရှိ လင့်ခ်အစမ်းကြည့်ရှုခြင်းကြောင့် သုံးပြီးသား ဖြစ်သွားနိုင်သည်။ OpenCode ဒက်စ်တော့ရှိ ဆက်တင်များ › တွဲချိတ်ခြင်း မှ ကုဒ်အသစ်ယူပါ သို့မဟုတ် `opencode pair --remote` ကို လုပ်ဆောင်ပါ။</string>
     <string name="server_error_pairing_unsupported">ဤဆာဗာသည် Pairing လင့်ခ်များကို မပံ့ပိုးသောကြောင့် မတွဲချိတ်နိုင်ပါ။ သင့်ကွန်ပျူတာရှိ OpenCode Desktop သို့မဟုတ် CLI ကို အပ်ဒိတ်လုပ်ပါ၊ သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင် ရိုက်ထည့်ပါ။</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

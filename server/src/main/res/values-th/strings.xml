@@ -107,7 +107,7 @@
     <string name="server_error_load_server_details">โหลดรายละเอียดเซิร์ฟเวอร์ไม่ได้</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือถูกใช้ไปแล้ว รับรหัสใหม่ได้จาก การตั้งค่า › การจับคู่ ใน OpenCode Desktop หรือเรียกใช้ `opencode pair --remote`</string>
+    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือถูกใช้ไปแล้ว ลิงก์จับคู่ใช้ได้ครั้งเดียวและหมดอายุเร็ว ตัวอย่างลิงก์ใน Messages หรือ Slack อาจทำให้ลิงก์ถูกใช้ไปก่อนได้ รับรหัสใหม่ได้จาก การตั้งค่า › การจับคู่ ใน OpenCode Desktop หรือเรียกใช้ `opencode pair --remote`</string>
     <string name="server_error_pairing_unsupported">จับคู่ไม่ได้เพราะเซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenCode Desktop หรือ CLI บนคอมพิวเตอร์ของคุณ หรือป้อนข้อมูลเซิร์ฟเวอร์ด้วยตนเอง</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

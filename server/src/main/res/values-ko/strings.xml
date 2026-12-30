@@ -107,7 +107,7 @@
     <string name="server_error_load_server_details">서버 세부 정보를 불러올 수 없어요</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">이 페어링 코드는 만료됐거나 이미 사용됐어요. OpenCode 데스크톱의 설정 › 페어링에서 새 코드를 받거나 `opencode pair --remote`를 실행하세요.</string>
+    <string name="server_error_pairing_expired">이 페어링 코드는 만료됐거나 이미 사용됐어요. 페어링 링크는 한 번만 사용할 수 있고 금방 만료돼요. 메시지나 Slack의 링크 미리보기만으로도 사용될 수 있어요. OpenCode 데스크톱의 설정 › 페어링에서 새 코드를 받거나 `opencode pair --remote`를 실행하세요.</string>
     <string name="server_error_pairing_unsupported">이 서버는 페어링 링크를 지원하지 않아 페어링할 수 없어요. 컴퓨터에서 OpenCode 데스크톱이나 CLI를 업데이트하거나 서버를 직접 입력해 주세요.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

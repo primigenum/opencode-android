@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">Αδυναμία φόρτωσης στοιχείων διακομιστή</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Λάβετε νέο κωδικό από τις Ρυθμίσεις › Ζευγοποίηση στο OpenCode Desktop ή εκτελέστε `opencode pair --remote`.</string>
+    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Οι σύνδεσμοι ζευγοποίησης λειτουργούν μία φορά και λήγουν γρήγορα — οι προεπισκοπήσεις συνδέσμων στα Μηνύματα ή στο Slack μπορεί να τους χρησιμοποιήσουν. Λάβετε νέο κωδικό από τις Ρυθμίσεις › Ζευγοποίηση στο OpenCode Desktop ή εκτελέστε `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Δεν ήταν δυνατή η ζευγοποίηση επειδή αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenCode Desktop ή το CLI στον υπολογιστή σας, ή εισαγάγετε τον διακομιστή χειροκίνητα.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

@@ -107,7 +107,7 @@
     <string name="server_error_load_server_details">Không thể tải thông tin máy chủ</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Mã ghép cặp này đã hết hạn hoặc đã được dùng. Lấy mã mới từ Cài đặt › Ghép cặp trong OpenCode Desktop hoặc chạy `opencode pair --remote`.</string>
+    <string name="server_error_pairing_expired">Mã ghép cặp này đã hết hạn hoặc đã được dùng. Liên kết ghép cặp chỉ dùng được một lần và nhanh hết hạn—bản xem trước liên kết trong Tin nhắn hoặc Slack có thể dùng mất lượt. Lấy mã mới từ Cài đặt › Ghép cặp trong OpenCode Desktop hoặc chạy `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Không thể ghép cặp vì máy chủ này không hỗ trợ liên kết ghép cặp. Cập nhật OpenCode Desktop hoặc CLI trên máy tính của bạn, hoặc nhập máy chủ thủ công.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

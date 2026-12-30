@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">Ekki tókst að hlaða upplýsingum um netþjón</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Þessi pörunarkóði er útrunninn eða hefur þegar verið notaður. Sæktu nýjan kóða í Stillingar › Pörun í OpenCode-tölvuforritinu eða keyrðu `opencode pair --remote`.</string>
+    <string name="server_error_pairing_expired">Þessi pörunarkóði er útrunninn eða hefur þegar verið notaður. Pörunartenglar virka bara einu sinni og renna fljótt út – forskoðun tengla í Skilaboðum eða Slack getur notað þá. Sæktu nýjan kóða í Stillingar › Pörun í OpenCode-tölvuforritinu eða keyrðu `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Ekki tókst að para því þessi netþjónn styður ekki pörunartengla. Uppfærðu OpenCode-tölvuforritið eða CLI á tölvunni þinni, eða skráðu netþjóninn handvirkt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

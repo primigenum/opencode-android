@@ -107,7 +107,7 @@
     <string name="server_error_load_server_details">无法加载服务器详情</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配对码已过期或已被使用。请在 OpenCode 桌面端的“设置 › 配对”中获取新配对码，或运行 `opencode pair --remote`。</string>
+    <string name="server_error_pairing_expired">此配对码已过期或已被使用。配对链接仅限使用一次且很快过期，信息或 Slack 中的链接预览可能会将其用掉。请在 OpenCode 桌面端的“设置 › 配对”中获取新配对码，或运行 `opencode pair --remote`。</string>
     <string name="server_error_pairing_unsupported">无法配对，因为此服务器不支持配对链接。请在电脑上更新 OpenCode 桌面端或 CLI，或手动输入服务器。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

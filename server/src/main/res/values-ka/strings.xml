@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">სერვერის დეტალები ვერ ჩაიტვირთა</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">დაწყვილების ეს კოდი ვადაგასულია ან უკვე გამოყენებულია. მიიღეთ ახალი კოდი OpenCode დესკტოპში (პარამეტრები › დაწყვილება) ან გაუშვით `opencode pair --remote`.</string>
+    <string name="server_error_pairing_expired">დაწყვილების ეს კოდი ვადაგასულია ან უკვე გამოყენებულია. დაწყვილების ბმულები ერთჯერადია და ვადა მალე გასდის — Messages-ში ან Slack-ში ბმულების გადახედვამ შეიძლება ისინი გამოიყენოს. მიიღეთ ახალი კოდი OpenCode დესკტოპში (პარამეტრები › დაწყვილება) ან გაუშვით `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">დაწყვილება ვერ მოხერხდა, რადგან ამ სერვერს დაწყვილების ბმულების მხარდაჭერა არ აქვს. განაახლეთ OpenCode Desktop ან CLI თქვენს კომპიუტერზე, ან სერვერი ხელით შეიყვანეთ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

@@ -113,7 +113,7 @@
     <string name="server_error_load_server_details">Չհաջողվեց բեռնել սերվերի մանրամասները</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Զուգակցման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Ստացեք նոր կոդ OpenCode Դեսքթոփի «Կարգավորումներ › Զուգակցում» բաժնից կամ գործարկեք `opencode pair --remote`։</string>
+    <string name="server_error_pairing_expired">Զուգակցման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Զուգակցման հղումները գործում են մեկ անգամ և արագ են ժամկետանց դառնում — Messages-ում կամ Slack-ում հղումների նախադիտումը կարող է սպառել դրանք։ Ստացեք նոր կոդ OpenCode Դեսքթոփի «Կարգավորումներ › Զուգակցում» բաժնից կամ գործարկեք `opencode pair --remote`։</string>
     <string name="server_error_pairing_unsupported">Չհաջողվեց զուգակցել, քանի որ այս սերվերը չի աջակցում զուգակցման հղումներին։ Ձեր համակարգչում թարմացրեք OpenCode Դեսքթոփը կամ CLI-ն, կամ մուտքագրեք սերվերը ձեռքով։</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
