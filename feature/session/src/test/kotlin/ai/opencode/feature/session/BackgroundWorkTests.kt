@@ -6,6 +6,9 @@ import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.Reducer
+import ai.opencode.core.store.Store
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.OpenCodeAppTheme
@@ -39,12 +42,19 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -1076,7 +1086,7 @@ class BackgroundWorkTests {
         val failed = pending.copy(isFailed = true, failure = "Down", isUnread = true)
         val store = h.store(h.state().copy(sideQuestions = listOf(pending)))
         store.send(Action.SideQuestionFinished("q", answer = null, failure = "Down")) { it.copy(sideQuestions = listOf(failed)) }
-        assertEquals(SideQuestionMark.Shape.failed, store.state.sideQuestions.summary?.look?.shape)
+        assertEquals(SideQuestionMark.Shape.failed, store.state.sideQuestions.look?.shape)
         val retry = failed.copy(isFailed = false, isUnread = false)
         store.send(Action.SideQuestionRetryTapped("q")) { it.copy(sideQuestions = listOf(retry)) }
         store.receive(Action.Delegate(SessionFeature.Delegate.AnswerSideQuestion(session.id, retry)))
@@ -1234,6 +1244,55 @@ class BackgroundWorkPanelViewTests {
         } finally {
             view.disposeComposition()
             controller.pause().stop().destroy()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    /** 1 subagent and 2 shells beside a goal and a side question: too wide in full, so they say less and all of it stays on screen. */
+    @Test @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun theCapsulesShortenToStayOnOneRow() {
+        val child = OpenCodeSession(id = "ses_child", serverTitle = "Child", projectID = "p", directory = "/project", parentID = session.id, updatedAt = Instant.EPOCH)
+        val shells = listOf("sh_1", "sh_2").map { OpenCodeShell(id = it, command = "bun dev", sessionID = session.id, isListed = true) }
+        val full = SessionFeature.State.session(server, session, cachedItems = emptyList(), isRunning = false).copy(
+            familySessions = listOf(session, child),
+            activeFamilySessionIDs = setOf(child.id),
+            shells = shells,
+            goal = OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Active),
+            sideQuestions = listOf(SideQuestion(id = "q", question = "Why?", askedAt = 0.seconds)),
+        )
+        assertEquals(1, full.activeSubagents.size)
+        assertEquals(2, full.backgroundShells.size)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        val store = Store(full, Reducer<SessionFeature.State, Action> { state, _ -> Reduced(state) }, scope = scope)
+        val background = BackgroundWorkAnchor()
+        val goal = BackgroundWorkAnchor()
+        val sideQuestions = BackgroundWorkAnchor()
+        val host = SessionComposerHost()
+        host.backgroundWorkAnchor = background
+        host.goalAnchor = goal
+        host.sideQuestionsAnchor = sideQuestions
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val view = ComposeView(controller.get())
+        controller.get().setContentView(view)
+        try {
+            view.setContent {
+                OpenCodeAppTheme {
+                    CompositionLocalProvider(LocalSessionComposerHost provides host) {
+                        // Robolectric's letters are far narrower than a phone's, so the row is too.
+                        Box(Modifier.padding(end = 144.dp)) { SessionComposer(store) }
+                    }
+                }
+            }
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            assertEquals(CapsuleFit.short, background.fit)
+            assertTrue(background.bounds!!.right < goal.bounds!!.left)
+            assertTrue(goal.bounds!!.right < sideQuestions.bounds!!.left)
+            assertEquals(background.bounds!!.top, sideQuestions.bounds!!.top)
+            assertTrue(sideQuestions.bounds!!.right <= sideQuestions.row!!.right)
+        } finally {
+            view.disposeComposition()
+            controller.pause().stop().destroy()
+            scope.cancel()
             shadowOf(Looper.getMainLooper()).idle()
         }
     }

@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">የሼሉን ውጤት አሳይ</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">ግቡን አሳይ</string>
+    <string name="session_goal_capsule">ግብ</string>
     <string name="session_goal_following">ግቡን በመከተል ላይ</string>
     <string name="session_goal_paused">ግቡ ለአፍታ ቆሟል</string>
     <string name="session_goal_reached">ግቡ ላይ ተደርሷል</string>
@@ -232,6 +233,10 @@
     <plurals name="session_background_work_script_count">
         <item quantity="one">%1$d ስክሪፕት</item>
         <item quantity="other">%1$d ስክሪፕቶች</item>
+    </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d የዳራ ሥራ</item>
+        <item quantity="other">%1$d የዳራ ሥራዎች</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d ሰከ</string>

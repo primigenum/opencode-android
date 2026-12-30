@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">शेलको आउटपुट देखाउनुहोस्</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">लक्ष्य देखाउनुहोस्</string>
+    <string name="session_goal_capsule">लक्ष्य</string>
     <string name="session_goal_following">लक्ष्य पछ्याउँदै</string>
     <string name="session_goal_paused">लक्ष्य रोकिएको</string>
     <string name="session_goal_reached">लक्ष्य पूरा भयो</string>
@@ -232,6 +233,10 @@
     <plurals name="session_background_work_script_count">
         <item quantity="one">%1$d स्क्रिप्ट</item>
         <item quantity="other">%1$d स्क्रिप्टहरू</item>
+    </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d पृष्ठभूमिमा</item>
+        <item quantity="other">%1$d पृष्ठभूमिमा</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d से.</string>

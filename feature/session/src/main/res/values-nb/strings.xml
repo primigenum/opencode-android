@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Vis utdata fra skallet</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Vis målet</string>
+    <string name="session_goal_capsule">Mål</string>
     <string name="session_goal_following">Følger målet</string>
     <string name="session_goal_paused">Målet er på pause</string>
     <string name="session_goal_reached">Målet er nådd</string>
@@ -232,6 +233,10 @@
     <plurals name="session_background_work_script_count">
         <item quantity="one">%1$d skript</item>
         <item quantity="other">%1$d skript</item>
+    </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d i bakgrunnen</item>
+        <item quantity="other">%1$d i bakgrunnen</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>

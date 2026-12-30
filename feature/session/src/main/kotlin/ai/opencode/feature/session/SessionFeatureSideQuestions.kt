@@ -48,17 +48,10 @@ data class SideQuestion(
         }
 }
 
-/**
- * A session's side questions together, as their capsule shows them.
- *
- * @param newest the last question asked.
- * @param unread how many answers and failures haven't been shown.
- */
-data class SideQuestionSummary(val look: SideQuestionMark.Look, val newest: String, val unread: Int)
-
-val List<SideQuestion>.summary: SideQuestionSummary?
+/** A session's side questions together, as their capsule shows them. */
+val List<SideQuestion>.look: SideQuestionMark.Look?
     get() {
-        val newest = lastOrNull() ?: return null
+        if (isEmpty()) return null
         val hasUnreadAnswer = any { it.isUnread && it.answer != null }
         val shape = when {
             any { it.isAnswering } -> SideQuestionMark.Shape.answering
@@ -66,7 +59,7 @@ val List<SideQuestion>.summary: SideQuestionSummary?
             all { it.isFailed } || any { it.isFailed && it.isUnread } -> SideQuestionMark.Shape.failed
             else -> SideQuestionMark.Shape.answered
         }
-        return SideQuestionSummary(SideQuestionMark.Look(shape, hasUnreadAnswer), newest.id, count { it.isUnread })
+        return SideQuestionMark.Look(shape, hasUnreadAnswer)
     }
 
 /** How many questions a session keeps. A panel with more has no room left for an answer. */

@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Uitvoer van de shell tonen</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Doel tonen</string>
+    <string name="session_goal_capsule">Doel</string>
     <string name="session_goal_following">Bezig met doel</string>
     <string name="session_goal_paused">Doel gepauzeerd</string>
     <string name="session_goal_reached">Doel bereikt</string>
@@ -232,6 +233,10 @@
     <plurals name="session_background_work_script_count">
         <item quantity="one">%1$d script</item>
         <item quantity="other">%1$d scripts</item>
+    </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d achtergrondtaak</item>
+        <item quantity="other">%1$d achtergrondtaken</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>

@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Εμφάνιση εξόδου του κελύφους</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Εμφάνιση στόχου</string>
+    <string name="session_goal_capsule">Στόχος</string>
     <string name="session_goal_following">Παρακολούθηση στόχου</string>
     <string name="session_goal_paused">Στόχος σε παύση</string>
     <string name="session_goal_reached">Ο στόχος επιτεύχθηκε</string>
@@ -232,6 +233,10 @@
     <plurals name="session_background_work_script_count">
         <item quantity="one">%1$d σενάριο</item>
         <item quantity="other">%1$d σενάρια</item>
+    </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d στο παρασκήνιο</item>
+        <item quantity="other">%1$d στο παρασκήνιο</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d δ.</string>

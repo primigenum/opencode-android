@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Sýna úttak skeljarinnar</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Sýna markmiðið</string>
+    <string name="session_goal_capsule">Markmið</string>
     <string name="session_goal_following">Fylgir markmiði</string>
     <string name="session_goal_paused">Markmið í hléi</string>
     <string name="session_goal_reached">Markmiði náð</string>
@@ -232,6 +233,10 @@
     <plurals name="session_background_work_script_count">
         <item quantity="one">%1$d skrifta</item>
         <item quantity="other">%1$d skriftur</item>
+    </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d í bakgrunni</item>
+        <item quantity="other">%1$d í bakgrunni</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d sek.</string>
