@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Samband við %1$s</string>
-    <string name="app_pairing_invalid_code">Hetta er ikki ein OpenCode-paringarkota. Koyr opencode pair --remote á telduni, og skanna so QR-kotuna ella set leinkjuna inn, sum verður víst.</string>
+    <string name="app_pairing_invalid_code">Hetta er ikki ein OpenCode-paringarkota. Opna Innstillingar › Paring í OpenCode Desktop ella koyr opencode pair --remote, og skanna síðani QR-kotuna ella set leinkjuna inn.</string>
     <string name="app_pairing_unusable_address">Kundi ikki brúka „%1$s“ úr hesi paringarkotuni: hon %2$s.</string>
-    <string name="app_pairing_loopback">Hesin ambætarin lurtar bara á localhost, so hesin %1$s fær ikki samband við hann. Koyr heldur opencode pair --remote á telduni; tað riggar á øllum netum.</string>
+    <string name="app_pairing_loopback">Tann ambætarin lurtar bara á localhost, so tín %1$s fær ikki samband við hann. Opna Innstillingar › Paring í OpenCode Desktop ella koyr opencode pair --remote fyri at fáa samband frá øllum netum.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Ambætarin, tú deildi til, er ikki longur goymdur á hesum tólinum. Fá samband við hann aftur, og deil so av nýggjum.</string>

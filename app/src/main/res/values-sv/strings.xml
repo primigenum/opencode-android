@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ansluten till %1$s</string>
-    <string name="app_pairing_invalid_code">Det är ingen parkopplingskod för OpenCode. Kör opencode pair --remote på datorn och skanna sedan QR-koden eller klistra in länken som visas.</string>
+    <string name="app_pairing_invalid_code">Det är ingen parkopplingskod för OpenCode. Öppna Inställningar › Parkoppling i OpenCode Desktop eller kör opencode pair --remote och skanna sedan QR-koden eller klistra in länken.</string>
     <string name="app_pairing_unusable_address">Kunde inte använda ”%1$s” från parkopplingskoden eftersom den %2$s.</string>
-    <string name="app_pairing_loopback">Servern lyssnar bara på localhost, så denna %1$s kan inte nå den. Kör i stället opencode pair --remote på datorn. Det fungerar från alla nätverk.</string>
+    <string name="app_pairing_loopback">Den servern lyssnar bara på localhost, så denna %1$s kan inte nå den. Öppna Inställningar › Parkoppling i OpenCode Desktop eller kör opencode pair --remote för att ansluta från vilket nätverk som helst.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Servern du delade till är inte längre sparad på den här enheten. Anslut till den igen och dela sedan på nytt.</string>

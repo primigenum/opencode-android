@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">সার্ভারের বিস্তারিত লোড করা যায়নি</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">এই পেয়ারিং কোডের মেয়াদ শেষ হয়েছে বা এটি আগেই ব্যবহার করা হয়েছে। আবার `opencode pair --remote` চালান।</string>
-    <string name="server_error_pairing_unsupported">এই সার্ভার পেয়ারিং লিঙ্ক সমর্থন করে না। কম্পিউটারে OpenCode আপডেট করুন, অথবা সার্ভারের তথ্য নিজে লিখুন।</string>
+    <string name="server_error_pairing_expired">এই পেয়ারিং কোডের মেয়াদ শেষ হয়ে গেছে বা এটি ইতিমধ্যে ব্যবহার করা হয়েছে। OpenCode ডেস্কটপের সেটিংস › পেয়ারিং থেকে নতুন কোড নিন অথবা `opencode pair --remote` চালান।</string>
+    <string name="server_error_pairing_unsupported">পেয়ার করা যায়নি কারণ এই সার্ভার পেয়ারিং লিঙ্ক সমর্থন করে না। আপনার কম্পিউটারে OpenCode ডেস্কটপ বা CLI আপডেট করুন, অথবা সার্ভারটি ম্যানুয়ালি লিখুন।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">একটি বৈধ HTTP বা HTTPS সার্ভার URL লিখুন।</string>

@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connectat a %1$s</string>
-    <string name="app_pairing_invalid_code">Això no és un codi d\'aparellament d\'OpenCode. Executa opencode pair --remote a l\'ordinador i escaneja el codi QR o enganxa l\'enllaç que mostra.</string>
+    <string name="app_pairing_invalid_code">Això no és un codi d\'aparellament d\'OpenCode. Obre Configuració › Aparellament a OpenCode Desktop o executa opencode pair --remote, i després escaneja el codi QR o enganxa l\'enllaç.</string>
     <string name="app_pairing_unusable_address">No s\'ha pogut fer servir «%1$s» d\'aquest codi d\'aparellament: %2$s.</string>
-    <string name="app_pairing_loopback">Aquest servidor només escolta a localhost i aquest %1$s no hi pot accedir. Executa opencode pair --remote a l\'ordinador per connectar-t\'hi des de qualsevol xarxa.</string>
+    <string name="app_pairing_loopback">Aquest servidor només escolta a localhost, així que no hi pots accedir des de %1$s. Obre Configuració › Aparellament a OpenCode Desktop o executa opencode pair --remote per connectar-t\'hi des de qualsevol xarxa.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">El servidor on has compartit ja no està desat en aquest dispositiu. Torna a connectar-t\'hi i a compartir.</string>

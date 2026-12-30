@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-თან კავშირი დამყარებულია</string>
-    <string name="app_pairing_invalid_code">ეს OpenCode-ის დაწყვილების კოდი არ არის. კომპიუტერზე გაუშვით opencode pair --remote, შემდეგ დაასკანირეთ მისი QR კოდი ან ჩასვით მიღებული ბმული.</string>
+    <string name="app_pairing_invalid_code">ეს არ არის OpenCode-ის დაწყვილების კოდი. OpenCode Desktop-ში გახსენით პარამეტრები › დაწყვილება ან გაუშვით opencode pair --remote, შემდეგ დაასკანირეთ QR კოდი ან ჩასვით ბმული.</string>
     <string name="app_pairing_unusable_address">დაწყვილების კოდიდან „%1$s“ ვერ გამოვიყენეთ: ის %2$s.</string>
-    <string name="app_pairing_loopback">ეს სერვერი მხოლოდ localhost-ზე იღებს კავშირებს, ამიტომ ეს %1$s მას ვერ უკავშირდება. კომპიუტერზე გაუშვით opencode pair --remote — ის ნებისმიერი ქსელიდან მუშაობს.</string>
+    <string name="app_pairing_loopback">ის სერვერი მხოლოდ localhost-ზეა ხელმისაწვდომი, ამიტომ ეს %1$s მას ვერ უკავშირდება. OpenCode Desktop-ში გახსენით პარამეტრები › დაწყვილება ან გაუშვით opencode pair --remote, რომ ნებისმიერი ქსელიდან დაუკავშირდეთ.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">სერვერი, რომელზეც გააზიარეთ, ამ მოწყობილობაზე აღარ არის შენახული. ხელახლა დაუკავშირდით და კვლავ გააზიარეთ.</string>

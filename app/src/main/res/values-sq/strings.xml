@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">U lidh me %1$s</string>
-    <string name="app_pairing_invalid_code">Ky nuk është kod çiftimi i OpenCode. Ekzekuto opencode pair --remote në kompjuter, pastaj skano kodin QR ose ngjit lidhjen që shfaqet.</string>
+    <string name="app_pairing_invalid_code">Ky nuk është kod çiftimi i OpenCode. Hap Cilësimet › Çiftimi në OpenCode Desktop ose ekzekuto opencode pair --remote, pastaj skano kodin QR ose ngjit lidhjen.</string>
     <string name="app_pairing_unusable_address">Nuk u përdor dot adresa “%1$s” nga ky kod çiftimi: ajo %2$s.</string>
-    <string name="app_pairing_loopback">Ky server pranon lidhje vetëm në localhost, ndaj ky %1$s nuk mund të lidhet me të. Ekzekuto opencode pair --remote në kompjuter, që të mund të lidhesh nga çdo rrjet.</string>
+    <string name="app_pairing_loopback">Ai server dëgjon vetëm në localhost, kështu që ky %1$s nuk mund ta arrijë. Hap Cilësimet › Çiftimi në OpenCode Desktop ose ekzekuto opencode pair --remote për t’u lidhur nga çdo rrjet.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveri ku ndave artikujt nuk është më i ruajtur në këtë pajisje. Lidhu sërish me të, pastaj ndaji përsëri.</string>

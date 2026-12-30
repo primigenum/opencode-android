@@ -119,8 +119,8 @@
     <string name="server_error_load_server_details">No se pudieron cargar los detalles del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Este código de emparejamiento ha caducado o ya se ha usado. Ejecuta `opencode pair --remote` de nuevo.</string>
-    <string name="server_error_pairing_unsupported">Este servidor no admite enlaces de emparejamiento. Actualiza OpenCode en tu ordenador o añade el servidor manualmente.</string>
+    <string name="server_error_pairing_expired">Este código de emparejamiento caducó o ya se usó. Obtén un código nuevo en Ajustes › Emparejamiento de OpenCode Desktop o ejecuta `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">No se pudo emparejar porque este servidor no admite enlaces de emparejamiento. Actualiza OpenCode Desktop o la CLI en tu equipo, o introduce el servidor manualmente.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introduce una URL de servidor HTTP o HTTPS válida.</string>

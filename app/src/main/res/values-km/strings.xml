@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">បានភ្ជាប់ទៅ %1$s</string>
-    <string name="app_pairing_invalid_code">នេះមិនមែនជាកូដផ្គូផ្គង OpenCode ទេ។ ដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នក រួចស្កេនកូដ QR ឬបិទភ្ជាប់តំណដែលវាបង្ហាញ។</string>
+    <string name="app_pairing_invalid_code">នោះមិនមែនជាកូដផ្គូផ្គង OpenCode ទេ។ បើក ការកំណត់ › ការផ្គូផ្គង ក្នុង OpenCode ដេស្កតុប ឬដំណើរការ opencode pair --remote រួចស្កេនកូដ QR ឬបិទភ្ជាប់តំណ។</string>
     <string name="app_pairing_unusable_address">មិនអាចប្រើ “%1$s” ពីកូដផ្គូផ្គងនេះបានទេ៖ វា%2$s។</string>
-    <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះទទួលការតភ្ជាប់តែលើ localhost ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅវាបានទេ។ សូមដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នកជំនួសវិញ ដើម្បីភ្ជាប់ពីបណ្តាញណាក៏បាន។</string>
+    <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះទទួលការភ្ជាប់តែលើ localhost ប៉ុណ្ណោះ ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅបានទេ។ បើក ការកំណត់ › ការផ្គូផ្គង ក្នុង OpenCode ដេស្កតុប ឬដំណើរការ opencode pair --remote ដើម្បីភ្ជាប់ពីបណ្តាញណាក៏បាន។</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ម៉ាស៊ីនមេដែលអ្នកបានចែករំលែកទៅ លែងត្រូវបានរក្សាទុកលើឧបករណ៍នេះហើយ។ ភ្ជាប់ទៅវាម្តងទៀត រួចចែករំលែកម្តងទៀត។</string>

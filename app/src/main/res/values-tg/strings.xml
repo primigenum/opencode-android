@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ба %1$s пайваст шуд</string>
-    <string name="app_pairing_invalid_code">Ин рамзи ҷуфткунии OpenCode нест. Дар компютери худ opencode pair --remote-ро иҷро кунед, сипас рамзи QR-и онро скан кунед ё истиноди нишон додаашро часбонед.</string>
+    <string name="app_pairing_invalid_code">Ин рамзи ҷуфткунии OpenCode нест. Дар OpenCode Десктоп «Танзимотҳо › Ҷуфткунӣ»-ро кушоед ё фармони «opencode pair --remote»-ро иҷро кунед, сипас рамзи QR-ро скан кунед ё пайвандро часбонед.</string>
     <string name="app_pairing_unusable_address">Истифодаи «%1$s» аз ин рамзи ҷуфткунӣ нашуд: он %2$s.</string>
-    <string name="app_pairing_loopback">Он сервер танҳо дар localhost пайваст қабул мекунад, бинобар ин ин %1$s ба он пайваст шуда наметавонад. Ба ҷояш дар компютери худ opencode pair --remote-ро иҷро кунед — он аз ҳар шабака кор мекунад.</string>
+    <string name="app_pairing_loopback">Он сервер танҳо дар localhost пайвастҳоро қабул мекунад, аз ин рӯ ин %1$s ба он дастрасӣ надорад. Барои пайваст шудан аз дилхоҳ шабака, дар OpenCode Десктоп «Танзимотҳо › Ҷуфткунӣ»-ро кушоед ё фармони «opencode pair --remote»-ро иҷро кунед.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервере, ки ба он мавод фиристодед, дигар дар ин дастгоҳ захира нест. Ба он аз нав пайваст шавед ва маводро дубора фиристед.</string>

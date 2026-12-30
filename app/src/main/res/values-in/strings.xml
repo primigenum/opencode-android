@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Terhubung ke %1$s</string>
-    <string name="app_pairing_invalid_code">Itu bukan kode pemasangan OpenCode. Jalankan opencode pair --remote di komputer Anda, lalu pindai kode QR atau tempel tautan yang ditampilkan.</string>
+    <string name="app_pairing_invalid_code">Itu bukan kode pemasangan OpenCode. Buka Pengaturan › Pemasangan di OpenCode Desktop atau jalankan opencode pair --remote, lalu pindai kode QR atau tempel tautannya.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” dari kode pemasangan ini: alamat tersebut %2$s.</string>
-    <string name="app_pairing_loopback">Server itu hanya menerima koneksi di localhost, jadi %1$s ini tidak dapat mengaksesnya. Jalankan opencode pair --remote di komputer Anda agar bisa diakses dari jaringan mana pun.</string>
+    <string name="app_pairing_loopback">Server itu hanya menerima koneksi di localhost, jadi %1$s ini tidak bisa menjangkaunya. Buka Pengaturan › Pemasangan di OpenCode Desktop atau jalankan opencode pair --remote untuk terhubung dari jaringan mana pun.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Server tujuan berbagi tidak lagi tersimpan di perangkat ini. Hubungkan kembali, lalu bagikan lagi.</string>

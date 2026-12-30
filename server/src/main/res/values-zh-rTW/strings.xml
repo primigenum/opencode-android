@@ -107,8 +107,8 @@
     <string name="server_error_load_server_details">無法載入伺服器詳細資訊</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配對碼已過期或已使用。請重新執行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 OpenCode，或手動輸入伺服器資訊。</string>
+    <string name="server_error_pairing_expired">此配對碼已過期或已被使用。請在 OpenCode 桌面版的「設定 › 配對」取得新的配對碼，或執行 `opencode pair --remote`。</string>
+    <string name="server_error_pairing_unsupported">無法配對，因為此伺服器不支援配對連結。請更新電腦上的 OpenCode 桌面版或 CLI，或手動輸入伺服器資訊。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 伺服器 URL。</string>

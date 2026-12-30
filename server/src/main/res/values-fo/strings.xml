@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Kundi ikki lesa ambætaraupplýsingar inn</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Henda paringarkodan er útgingin ella longu brúkt. Koyr `opencode pair --remote` aftur.</string>
-    <string name="server_error_pairing_unsupported">Hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode á telduni, ella skriva ambætaran inn manuelt.</string>
+    <string name="server_error_pairing_expired">Henda paringarkotan er gingin út ella er longu brúkt. Fá eina nýggja kotu undir Innstillingar › Paring í OpenCode Desktop ella koyr `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Kundi ikki para, tí hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode Desktop ella CLI á telduni hjá tær, ella skriva ambætaran inn við hond.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>

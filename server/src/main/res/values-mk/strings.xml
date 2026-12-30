@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Не успеа вчитувањето на деталите за серверот</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Кодот за спарување истече или веќе е искористен. Изврши `opencode pair --remote` повторно.</string>
-    <string name="server_error_pairing_unsupported">Овој сервер не поддржува врски за спарување. Ажурирај го OpenCode на компјутерот или внеси го серверот рачно.</string>
+    <string name="server_error_pairing_expired">Овој код за спарување истече или веќе е искористен. Земи нов код од Поставки › Спарување во OpenCode Desktop или изврши `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Не успеа спарувањето бидејќи овој сервер не поддржува врски за спарување. Ажурирај го OpenCode Desktop или CLI на твојот компјутер, или внеси го серверот рачно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Внеси важечки HTTP или HTTPS URL на серверот.</string>

@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ལུ་མཐུད་ཡོདཔ།</string>
-    <string name="app_pairing_invalid_code">འདི་ OpenCode ཆ་སྒྲིག་ཨང་རྟགས་མེན་པས། ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ་ཏེ་ དེའི་ QR ཨང་རྟགས་པར་བཤུས་ ཡང་ན་ དེ་གིས་སྟོན་མི་འབྲེལ་མཐུད་སྦྱར།</string>
+    <string name="app_pairing_invalid_code">འདི་ OpenCode ཆ་སྒྲིག་ཨང་རྟགས་མེན། OpenCode ཌེཀསི་ཊོཔ་ནང་སྒྲིག་སྟངས་ཚུ་ › ཆ་སྒྲིག་འབད་དོ་ཁ་ཕྱེ་ཡང་ན་ opencode pair --remote གཡོག་བཀོལ། དེ་ལས་ QR ཨང་རྟགས་པར་བཤུས་ཡང་ན་འབྲེལ་མཐུད་སྦྱར།</string>
     <string name="app_pairing_unusable_address">ཆ་སྒྲིག་ཨང་རྟགས་འདི་ནང་གི་ “%1$s” ལག་ལེན་འཐབ་མ་ཚུགས། རྒྱུ་མཚན་: %2$s</string>
-    <string name="app_pairing_loopback">སར་བར་འདི་ localhost ལས་རྐྱངམ་ཅིག་མཐུད་བཏུབ་ལས་ %1$s འདི་གིས་མཐུད་མི་ཚུགས། དེ་གི་ཚབ་ལུ་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ། འདི་ཡོངས་འབྲེལ་གང་རུང་ལས་ལཱ་འབད་བཏུབ།</string>
+    <string name="app_pairing_loopback">སར་བར་དེ་ localhost གུ་རྐྱངམ་ཅིག་ཉན་དོ་ཡོདཔ་ལས་ %1$s འདི་གིས་དེ་ལུ་འབྲེལ་བ་འཐབ་མི་ཚུགས། ཡོངས་འབྲེལ་ག་འདི་ལས་འབད་རུང་མཐུད་ནིའི་དོན་ལུ་ OpenCode ཌེཀསི་ཊོཔ་ནང་སྒྲིག་སྟངས་ཚུ་ › ཆ་སྒྲིག་འབད་དོ་ཁ་ཕྱེ་ཡང་ན་ opencode pair --remote གཡོག་བཀོལ།</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ཁྱོད་ཀྱིས་བགོ་བཤའ་རྐྱབ་སའི་སར་བར་འདི་ ཐབས་འཕྲུལ་འདི་ནང་ད་མེདཔ་ཨིན། དེ་ལུ་ལོག་མཐུད་དེ་ ལོག་བགོ་བཤའ་རྐྱབས།</string>

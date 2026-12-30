@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Połączono z %1$s</string>
-    <string name="app_pairing_invalid_code">To nie jest kod parowania OpenCode. Uruchom opencode pair --remote na komputerze, a następnie zeskanuj wyświetlony kod QR lub wklej podany link.</string>
+    <string name="app_pairing_invalid_code">To nie jest kod parowania OpenCode. Otwórz Ustawienia › Parowanie w OpenCode Desktop lub uruchom opencode pair --remote, a następnie zeskanuj kod QR lub wklej link.</string>
     <string name="app_pairing_unusable_address">Nie można użyć adresu „%1$s” z tego kodu parowania: %2$s.</string>
-    <string name="app_pairing_loopback">Ten serwer nasłuchuje tylko na localhost, więc urządzenie %1$s nie może się z nim połączyć. Zamiast tego uruchom na komputerze opencode pair --remote — działa z dowolnej sieci.</string>
+    <string name="app_pairing_loopback">Ten serwer nasłuchuje tylko na localhost, więc ten %1$s nie może się z nim połączyć. Otwórz Ustawienia › Parowanie w OpenCode Desktop lub uruchom opencode pair --remote, aby połączyć się z dowolnej sieci.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serwer, na który udostępniono dane, nie jest już zapisany na tym urządzeniu. Połącz się z nim ponownie i spróbuj udostępnić jeszcze raz.</string>

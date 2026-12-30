@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Serwer maglumatlaryny ýükläp bolmady</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu jübütleme kodunyň möhleti gutardy ýa-da ol eýýäm ulanyldy. `opencode pair --remote` buýrugyny täzeden işlediň.</string>
-    <string name="server_error_pairing_unsupported">Bu serwer jübütleme baglanyşyklaryny goldamaýar. Kompýuteriňizdäki OpenCode programmasyny täzeläň ýa-da serweri el bilen giriziň.</string>
+    <string name="server_error_pairing_expired">Bu jübütleşdiriş kodunyň möhleti gutardy ýa-da ol eýýäm ulanyldy. OpenCode Desktop-da Sazlamalar › Jübütleşdiriş bölüminden täze kod alyň ýa-da `opencode pair --remote` buýrugyny işlediň.</string>
+    <string name="server_error_pairing_unsupported">Bu serwer jübütleme baglanyşyklaryny goldamaýandygy sebäpli jübütleşip bolmady. Kompýuteriňizde OpenCode Desktop ýa-da CLI-ni täzeläň, ýa-da serweri el bilen giriziň.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Dogry HTTP ýa-da HTTPS serwer URL salgysyny giriziň.</string>

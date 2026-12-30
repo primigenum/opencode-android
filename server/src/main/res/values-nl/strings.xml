@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Servergegevens laden mislukt</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Deze koppelcode is verlopen of al gebruikt. Voer `opencode pair --remote` opnieuw uit.</string>
-    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppellinks. Werk OpenCode op je computer bij of voer de server handmatig in.</string>
+    <string name="server_error_pairing_expired">Deze koppelcode is verlopen of al gebruikt. Haal een nieuwe code op via Instellingen › Koppelen in OpenCode Desktop of voer `opencode pair --remote` uit.</string>
+    <string name="server_error_pairing_unsupported">Kon niet koppelen omdat deze server geen koppelingslinks ondersteunt. Werk OpenCode Desktop of de CLI op je computer bij, of voer de server handmatig in.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Voer een geldige HTTP- of HTTPS-server-URL in.</string>

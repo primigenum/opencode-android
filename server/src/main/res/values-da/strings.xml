@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Kunne ikke indlæse serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Denne parringskode er udløbet eller allerede brugt. Kør `opencode pair --remote` igen.</string>
-    <string name="server_error_pairing_unsupported">Denne server understøtter ikke parringslinks. Opdater OpenCode på din computer, eller tilføj serveren manuelt.</string>
+    <string name="server_error_pairing_expired">Denne parringskode er udløbet eller allerede brugt. Hent en ny kode under Indstillinger › Parring i OpenCode Desktop eller kør `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Kunne ikke parre, fordi denne server ikke understøtter parringslinks. Opdater OpenCode Desktop eller CLI på din computer, eller indtast serveren manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Indtast en gyldig HTTP- eller HTTPS-URL til serveren.</string>

@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">सर्वर का विवरण लोड नहीं हो सका</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">यह पेयरिंग कोड समाप्त हो गया है या पहले इस्तेमाल हो चुका है। `opencode pair --remote` फिर से चलाएँ।</string>
-    <string name="server_error_pairing_unsupported">यह सर्वर पेयरिंग लिंक का समर्थन नहीं करता। अपने कंप्यूटर पर OpenCode अपडेट करें या सर्वर मैन्युअल रूप से दर्ज करें।</string>
+    <string name="server_error_pairing_expired">यह पेयरिंग कोड समाप्त हो गया है या पहले ही उपयोग किया जा चुका है। OpenCode डेस्कटॉप में सेटिंग्स › पेयरिंग से नया कोड लें या `opencode pair --remote` चलाएँ।</string>
+    <string name="server_error_pairing_unsupported">पेयर नहीं हो सका क्योंकि यह सर्वर पेयरिंग लिंक का समर्थन नहीं करता है। अपने कंप्यूटर पर OpenCode डेस्कटॉप या CLI अपडेट करें, या सर्वर मैन्युअल रूप से दर्ज करें।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP या HTTPS सर्वर URL दर्ज करें।</string>

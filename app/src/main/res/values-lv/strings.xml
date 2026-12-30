@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Savienojums ar %1$s izveidots</string>
-    <string name="app_pairing_invalid_code">Tas nav OpenCode pāra izveides kods. Datorā palaid opencode pair --remote, tad skenē parādīto QR kodu vai ielīmē izvadīto saiti.</string>
+    <string name="app_pairing_invalid_code">Tas nav OpenCode savienošanas kods. OpenCode datora lietotnē atver Iestatījumi › Savienošana pārī vai palaid opencode pair --remote, tad noskenē QR kodu vai ielīmē saiti.</string>
     <string name="app_pairing_unusable_address">Neizdevās izmantot adresi “%1$s” no šī pāra izveides koda: tā %2$s.</string>
-    <string name="app_pairing_loopback">Šis serveris pieņem savienojumus tikai localhost adresē, tāpēc no šī %1$s tam nevar piekļūt. Datorā palaid opencode pair --remote, kas ļauj pievienoties no jebkura tīkla.</string>
+    <string name="app_pairing_loopback">Tas serveris ir pieejams tikai uz localhost, tāpēc šis %1$s tam nevar piekļūt. OpenCode datora lietotnē atver Iestatījumi › Savienošana pārī vai palaid opencode pair --remote, lai pievienotos no jebkura tīkla.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveris, uz kuru kopīgoji, vairs nav saglabāts šajā ierīcē. Pievienojies tam vēlreiz, tad kopīgo vēlreiz.</string>

@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Povezano s %1$s</string>
-    <string name="app_pairing_invalid_code">To nije kod za uparivanje za OpenCode. Pokrenite opencode pair --remote na računalu, zatim skenirajte QR kod ili zalijepite ispisanu vezu.</string>
+    <string name="app_pairing_invalid_code">To nije OpenCode kod za uparivanje. Otvorite Postavke › Uparivanje u aplikaciji OpenCode Desktop ili pokrenite opencode pair --remote, pa skenirajte QR kod ili zalijepite poveznicu.</string>
     <string name="app_pairing_unusable_address">Nije moguće upotrijebiti „%1$s” iz ovog koda za uparivanje: %2$s.</string>
-    <string name="app_pairing_loopback">Taj poslužitelj prihvaća veze samo na localhost, pa mu uređaj %1$s ne može pristupiti. Umjesto toga pokrenite opencode pair --remote na računalu za pristup s bilo koje mreže.</string>
+    <string name="app_pairing_loopback">Taj poslužitelj sluša samo na adresi localhost, pa mu ovaj %1$s ne može pristupiti. Otvorite Postavke › Uparivanje u aplikaciji OpenCode Desktop ili pokrenite opencode pair --remote za povezivanje s bilo koje mreže.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Poslužitelj na koji ste dijelili više nije spremljen na ovom uređaju. Ponovno se povežite s njim pa ponovno podijelite.</string>

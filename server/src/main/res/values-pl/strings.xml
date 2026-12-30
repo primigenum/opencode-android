@@ -125,8 +125,8 @@
     <string name="server_error_load_server_details">Nie udało się wczytać szczegółów serwera</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Uruchom ponownie `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ten serwer nie obsługuje linków parowania. Zaktualizuj OpenCode na komputerze lub dodaj serwer ręcznie.</string>
+    <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Uzyskaj nowy kod w sekcji Ustawienia › Parowanie w OpenCode Desktop albo uruchom `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Nie udało się sparować, bo ten serwer nie obsługuje linków parowania. Zaktualizuj OpenCode Desktop lub CLI na komputerze albo wpisz adres serwera ręcznie.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Wpisz prawidłowy adres URL serwera HTTP lub HTTPS.</string>

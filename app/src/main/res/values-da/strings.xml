@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Forbundet til %1$s</string>
-    <string name="app_pairing_invalid_code">Det er ikke en OpenCode-parringskode. Kør opencode pair --remote på din computer, og scan QR-koden, eller indsæt det link, kommandoen viser.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en OpenCode-parringskode. Åbn Indstillinger › Parring i OpenCode Desktop eller kør opencode pair --remote, og scan derefter QR-koden eller indsæt linket.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruge “%1$s” fra denne parringskode, fordi den %2$s.</string>
-    <string name="app_pairing_loopback">Serveren lytter kun på localhost, så denne %1$s kan ikke nå den. Kør i stedet opencode pair --remote på din computer. Det virker fra alle netværk.</string>
+    <string name="app_pairing_loopback">Den server lytter kun på localhost, så denne %1$s kan ikke nå den. Åbn Indstillinger › Parring i OpenCode Desktop eller kør opencode pair --remote for at forbinde fra ethvert netværk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren, du delte til, er ikke længere gemt på denne enhed. Forbind til den igen, og del igen.</string>

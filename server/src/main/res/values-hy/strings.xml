@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Չհաջողվեց բեռնել սերվերի մանրամասները</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Զույգագրման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Կրկին գործարկեք `opencode pair --remote`։</string>
-    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զույգագրման հղումներին։ Թարմացրեք OpenCode-ը համակարգչում կամ ձեռքով մուտքագրեք սերվերը։</string>
+    <string name="server_error_pairing_expired">Զուգակցման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Ստացեք նոր կոդ OpenCode Դեսքթոփի «Կարգավորումներ › Զուգակցում» բաժնից կամ գործարկեք `opencode pair --remote`։</string>
+    <string name="server_error_pairing_unsupported">Չհաջողվեց զուգակցել, քանի որ այս սերվերը չի աջակցում զուգակցման հղումներին։ Ձեր համակարգչում թարմացրեք OpenCode Դեսքթոփը կամ CLI-ն, կամ մուտքագրեք սերվերը ձեռքով։</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS URL։</string>

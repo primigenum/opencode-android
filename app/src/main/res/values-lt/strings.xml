@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Prisijungta prie %1$s</string>
-    <string name="app_pairing_invalid_code">Tai nėra OpenCode susiejimo kodas. Kompiuteryje paleiskite opencode pair --remote, tada nuskaitykite QR kodą arba įklijuokite parodytą nuorodą.</string>
+    <string name="app_pairing_invalid_code">Tai ne OpenCode susiejimo kodas. Atidarykite Nustatymai › Susiejimas programoje OpenCode Desktop arba paleiskite opencode pair --remote, tada nuskaitykite QR kodą arba įklijuokite nuorodą.</string>
     <string name="app_pairing_unusable_address">Nepavyko naudoti „%1$s“ iš šio susiejimo kodo: %2$s.</string>
-    <string name="app_pairing_loopback">Šis serveris priima ryšius tik per localhost, todėl šis įrenginys (%1$s) jo nepasiekia. Kompiuteryje paleiskite opencode pair --remote – taip prisijungsite iš bet kurio tinklo.</string>
+    <string name="app_pairing_loopback">Tas serveris priima ryšius tik iš localhost, todėl jūsų %1$s negali jo pasiekti. Atidarykite Nustatymai › Susiejimas programoje OpenCode Desktop arba paleiskite opencode pair --remote, kad galėtumėte prisijungti iš bet kurio tinklo.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveris, į kurį bendrinote, nebėra išsaugotas šiame įrenginyje. Prisijunkite prie jo iš naujo ir bendrinkite dar kartą.</string>

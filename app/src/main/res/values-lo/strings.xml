@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ເຊື່ອມຕໍ່ກັບ %1$s ແລ້ວ</string>
-    <string name="app_pairing_invalid_code">ນັ້ນບໍ່ແມ່ນລະຫັດຈັບຄູ່ OpenCode. ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າ ແລ້ວສະແກນ QR code ຫຼື ວາງລິ້ງທີ່ສະແດງຂຶ້ນ.</string>
+    <string name="app_pairing_invalid_code">ນັ້ນບໍ່ແມ່ນລະຫັດຈັບຄູ່ຂອງ OpenCode. ເປີດ ການຕັ້ງຄ່າ › ການຈັບຄູ່ ໃນ OpenCode ເດັສທັອບ ຫຼື ແລ່ນ opencode pair --remote ແລ້ວສະແກນລະຫັດ QR ຫຼື ວາງລິ້ງ.</string>
     <string name="app_pairing_unusable_address">ໃຊ້ “%1$s” ຈາກລະຫັດຈັບຄູ່ນີ້ບໍ່ໄດ້: ມັນ%2$s.</string>
-    <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ຜ່ານ localhost ເທົ່ານັ້ນ, %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ໃຫ້ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າແທນ ເພື່ອໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
+    <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ສະເພາະໃນ localhost ດັ່ງນັ້ນ %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ເປີດ ການຕັ້ງຄ່າ › ການຈັບຄູ່ ໃນ OpenCode ເດັສທັອບ ຫຼື ແລ່ນ opencode pair --remote ເພື່ອເຊື່ອມຕໍ່ຈາກທຸກເຄືອຂ່າຍ.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ເຊີບເວີທີ່ເຈົ້າແບ່ງປັນໄປຫາບໍ່ໄດ້ບັນທຶກໄວ້ໃນອຸປະກອນນີ້ແລ້ວ. ເຊື່ອມຕໍ່ອີກຄັ້ງ ແລ້ວແບ່ງປັນໃໝ່.</string>

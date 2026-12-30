@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ilə bağlantı quruldu</string>
-    <string name="app_pairing_invalid_code">Bu, OpenCode cütləşdirmə kodu deyil. Kompüterinizdə opencode pair --remote əmrini işlədin, sonra QR kodunu skan edin və ya göstərilən linki yapışdırın.</string>
+    <string name="app_pairing_invalid_code">Bu, OpenCode cütləşdirmə kodu deyil. OpenCode Desktop-da Tənzimləmələr › Cütləşdirmə bölməsini açın və ya opencode pair --remote əmrini işə salın, sonra QR kodu skan edin və ya linki yapışdırın.</string>
     <string name="app_pairing_unusable_address">Bu cütləşdirmə kodundakı “%1$s” istifadə edilə bilmədi: bu ünvan %2$s.</string>
-    <string name="app_pairing_loopback">Bu server yalnız localhost üzərindən bağlantı qəbul edir, ona görə də bu %1$s ona qoşula bilmir. Əvəzində kompüterinizdə opencode pair --remote əmrini işlədin. Bu üsul istənilən şəbəkədən işləyir.</string>
+    <string name="app_pairing_loopback">Həmin server yalnız localhost-da dinləyir, buna görə bu %1$s ona qoşula bilmir. İstənilən şəbəkədən qoşulmaq üçün OpenCode Desktop-da Tənzimləmələr › Cütləşdirmə bölməsini açın və ya opencode pair --remote əmrini işə salın.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Paylaşdığınız server artıq bu cihazda saxlanılmır. Ona yenidən qoşulun, sonra yenidən paylaşın.</string>

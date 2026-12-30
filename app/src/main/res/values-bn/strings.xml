@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-এর সাথে সংযুক্ত হয়েছে</string>
-    <string name="app_pairing_invalid_code">এটি OpenCode পেয়ারিং কোড নয়। কম্পিউটারে opencode pair --remote চালান, তারপর এর QR কোড স্ক্যান করুন বা দেখানো লিঙ্ক পেস্ট করুন।</string>
+    <string name="app_pairing_invalid_code">এটি OpenCode পেয়ারিং কোড নয়। OpenCode ডেস্কটপে সেটিংস › পেয়ারিং খুলুন বা opencode pair --remote চালান, তারপর QR কোড স্ক্যান করুন বা লিঙ্ক পেস্ট করুন।</string>
     <string name="app_pairing_unusable_address">এই পেয়ারিং কোডের “%1$s” ব্যবহার করা যায়নি: %2$s।</string>
-    <string name="app_pairing_loopback">সার্ভারটি শুধু localhost-এ সংযোগ গ্রহণ করে, তাই এই %1$s থেকে এতে সংযোগ করা যায় না। এর বদলে কম্পিউটারে opencode pair --remote চালান, যা যেকোনো নেটওয়ার্ক থেকে কাজ করে।</string>
+    <string name="app_pairing_loopback">ওই সার্ভারটি শুধু localhost-এ সংযোগ নেয়, তাই এই %1$s থেকে সেটিতে পৌঁছানো যাচ্ছে না। যেকোনো নেটওয়ার্ক থেকে সংযোগ করতে OpenCode ডেস্কটপে সেটিংস › পেয়ারিং খুলুন বা opencode pair --remote চালান।</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">যে সার্ভারে শেয়ার করেছেন, সেটি এই ডিভাইসে আর সংরক্ষিত নেই। আবার সংযোগ করে শেয়ার করুন।</string>

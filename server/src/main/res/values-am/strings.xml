@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">የአገልጋዩን ዝርዝሮች መጫን አልተቻለም</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፏል ወይም አስቀድሞ ጥቅም ላይ ውሏል። `opencode pair --remote` እንደገና አሂድ።</string>
-    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን አይደግፍም። በኮምፒውተርህ ላይ OpenCodeን አዘምን ወይም አገልጋዩን በእጅ አስገባ።</string>
+    <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፎበታል ወይም አስቀድሞ ጥቅም ላይ ውሏል። በOpenCode ዴስክቶፕ ውስጥ ከቅንብሮች › ማጣመር አዲስ ኮድ ያግኙ ወይም `opencode pair --remote` ያሂዱ።</string>
+    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን ስለማይደግፍ ማጣመር አልተቻለም። በኮምፒውተርዎ ላይ OpenCode ዴስክቶፕን ወይም CLIን አዘምን፣ ወይም አገልጋዩን በእጅ አስገባ።</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ URL አስገባ።</string>

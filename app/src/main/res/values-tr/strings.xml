@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ile bağlantı kuruldu</string>
-    <string name="app_pairing_invalid_code">Bu bir OpenCode eşleştirme kodu değil. Bilgisayarınızda opencode pair --remote komutunu çalıştırın, ardından QR kodunu tarayın veya çıkan bağlantıyı yapıştırın.</string>
+    <string name="app_pairing_invalid_code">Bu bir OpenCode eşleştirme kodu değil. OpenCode Masaüstü\'nde Ayarlar › Eşleştirme\'yi açın veya opencode pair --remote komutunu çalıştırın, ardından QR kodunu tarayın ya da bağlantıyı yapıştırın.</string>
     <string name="app_pairing_unusable_address">Bu eşleştirme kodundaki “%1$s” kullanılamadı: %2$s.</string>
-    <string name="app_pairing_loopback">Bu sunucu yalnızca localhost üzerinden bağlantı kabul ediyor, bu yüzden bu %1$s sunucuya erişemiyor. Bunun yerine bilgisayarınızda her ağdan bağlantı sağlayan opencode pair --remote komutunu çalıştırın.</string>
+    <string name="app_pairing_loopback">O sunucu yalnızca localhost üzerinde dinliyor, dolayısıyla bu %1$s ona ulaşamıyor. Herhangi bir ağdan bağlanmak için OpenCode Masaüstü\'nde Ayarlar › Eşleştirme\'yi açın veya opencode pair --remote komutunu çalıştırın.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Paylaşım yaptığınız sunucu artık bu cihazda kayıtlı değil. Sunucuya yeniden bağlanıp tekrar paylaşın.</string>

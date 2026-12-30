@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Server tafsilotlarini yuklab bo‘lmadi</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu ulash kodining muddati tugagan yoki u allaqachon ishlatilgan. `opencode pair --remote` buyrug‘ini qayta ishga tushiring.</string>
-    <string name="server_error_pairing_unsupported">Bu server ulash havolalarini qo‘llamaydi. Kompyuteringizdagi OpenCode ilovasini yangilang yoki serverni qo‘lda kiriting.</string>
+    <string name="server_error_pairing_expired">Bu juftlash kodining muddati tugagan yoki u allaqachon ishlatilgan. OpenCode Desktop’dagi Sozlamalar › Juftlash bo‘limidan yangi kod oling yoki `opencode pair --remote` buyrug‘ini ishga tushiring.</string>
+    <string name="server_error_pairing_unsupported">Bu server ulash havolalarini qo‘llab-quvvatlamagani uchun juftlab bo‘lmadi. Kompyuteringizda OpenCode Desktop yoki CLI’ni yangilang yoki serverni qo‘lda kiriting.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Serverning yaroqli HTTP yoki HTTPS URL manzilini kiriting.</string>

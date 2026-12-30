@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Tengt við %1$s</string>
-    <string name="app_pairing_invalid_code">Þetta er ekki OpenCode pörunarkóði. Keyrðu opencode pair --remote á tölvunni þinni og skannaðu svo QR kóðann eða límdu tengilinn sem birtist.</string>
+    <string name="app_pairing_invalid_code">Þetta er ekki OpenCode-pörunarkóði. Opnaðu Stillingar › Pörun í OpenCode-tölvuforritinu eða keyrðu opencode pair --remote og skannaðu síðan QR-kóðann eða límdu tengilinn.</string>
     <string name="app_pairing_unusable_address">Ekki tókst að nota „%1$s“ úr þessum pörunarkóða: það %2$s.</string>
-    <string name="app_pairing_loopback">Þessi netþjónn hlustar aðeins á localhost, svo þetta tæki (%1$s) nær ekki sambandi við hann. Keyrðu frekar opencode pair --remote á tölvunni þinni. Það virkar á hvaða neti sem er.</string>
+    <string name="app_pairing_loopback">Sá netþjónn hlustar aðeins á localhost, þannig að þessi %1$s nær ekki sambandi við hann. Opnaðu Stillingar › Pörun í OpenCode-tölvuforritinu eða keyrðu opencode pair --remote til að tengjast frá hvaða neti sem er.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Netþjónninn sem þú deildir með er ekki lengur vistaður á þessu tæki. Tengstu honum aftur og deildu svo aftur.</string>

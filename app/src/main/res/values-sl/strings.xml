@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Povezava s strežnikom %1$s je vzpostavljena</string>
-    <string name="app_pairing_invalid_code">To ni koda za seznanjanje OpenCode. V računalniku zaženite opencode pair --remote, nato skenirajte prikazano QR kodo ali prilepite izpisano povezavo.</string>
+    <string name="app_pairing_invalid_code">To ni koda za seznanjanje OpenCode. Odprite Nastavitve › Seznanjanje v OpenCode Desktop ali zaženite opencode pair --remote in nato skenirajte kodo QR ali prilepite povezavo.</string>
     <string name="app_pairing_unusable_address">Naslova »%1$s« iz te kode za seznanjanje ni mogoče uporabiti, ker %2$s.</string>
-    <string name="app_pairing_loopback">Ta strežnik posluša le na lokalnem gostitelju, zato naprava %1$s ne more dostopati do njega. V računalniku raje zaženite opencode pair --remote, ki deluje iz katerega koli omrežja.</string>
+    <string name="app_pairing_loopback">Ta strežnik posluša samo na naslovu localhost, zato ga ta %1$s ne more doseči. Odprite Nastavitve › Seznanjanje v OpenCode Desktop ali zaženite opencode pair --remote za povezavo iz katerega koli omrežja.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Strežnik, v katerega ste delili vsebino, ni več shranjen v tej napravi. Znova se povežite z njim in ponovite deljenje.</string>

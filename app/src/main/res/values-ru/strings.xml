@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Подключено к %1$s</string>
-    <string name="app_pairing_invalid_code">Это не код сопряжения OpenCode. Запустите opencode pair --remote на компьютере, затем отсканируйте QR-код или вставьте ссылку из вывода команды.</string>
+    <string name="app_pairing_invalid_code">Это не код сопряжения OpenCode. Откройте Настройки › Сопряжение в OpenCode Desktop или выполните opencode pair --remote, затем отсканируйте QR-код или вставьте ссылку.</string>
     <string name="app_pairing_unusable_address">Не удалось использовать «%1$s» из этого кода сопряжения: адрес %2$s.</string>
-    <string name="app_pairing_loopback">Сервер принимает подключения только на localhost, поэтому с устройства %1$s к нему не подключиться. Вместо этого запустите opencode pair --remote на компьютере — так можно подключиться из любой сети.</string>
+    <string name="app_pairing_loopback">Сервер слушает только localhost, поэтому этот %1$s не может к нему подключиться. Откройте Настройки › Сопряжение в OpenCode Desktop или выполните opencode pair --remote, чтобы подключаться из любой сети.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервер, на который вы отправили данные, больше не сохранён на этом устройстве. Подключитесь к нему снова и повторите отправку.</string>

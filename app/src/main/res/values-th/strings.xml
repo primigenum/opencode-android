@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">เชื่อมต่อกับ %1$s แล้ว</string>
-    <string name="app_pairing_invalid_code">นี่ไม่ใช่รหัสจับคู่ OpenCode เรียกใช้ opencode pair --remote บนคอมพิวเตอร์ แล้วสแกนรหัส QR หรือวางลิงก์ที่แสดง</string>
+    <string name="app_pairing_invalid_code">นี่ไม่ใช่รหัสจับคู่ของ OpenCode เปิด การตั้งค่า › การจับคู่ ใน OpenCode Desktop หรือเรียกใช้ opencode pair --remote แล้วสแกนรหัส QR หรือวางลิงก์</string>
     <string name="app_pairing_unusable_address">ใช้ “%1$s” จากรหัสจับคู่นี้ไม่ได้ เนื่องจาก%2$s</string>
-    <string name="app_pairing_loopback">เซิร์ฟเวอร์นั้นรับการเชื่อมต่อผ่าน localhost เท่านั้น %1$sเครื่องนี้จึงเชื่อมต่อไม่ได้ ให้เรียกใช้ opencode pair --remote บนคอมพิวเตอร์แทน ซึ่งใช้ได้จากทุกเครือข่าย</string>
+    <string name="app_pairing_loopback">เซิร์ฟเวอร์นั้นรับการเชื่อมต่อเฉพาะบน localhost ดังนั้น %1$s เครื่องนี้จึงเข้าถึงไม่ได้ เปิด การตั้งค่า › การจับคู่ ใน OpenCode Desktop หรือเรียกใช้ opencode pair --remote เพื่อเชื่อมต่อจากเครือข่ายใดก็ได้</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">เซิร์ฟเวอร์ที่คุณแชร์ไปไม่ได้บันทึกไว้ในอุปกรณ์นี้แล้ว เชื่อมต่ออีกครั้ง แล้วลองแชร์ใหม่</string>

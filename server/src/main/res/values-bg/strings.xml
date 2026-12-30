@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Неуспешно зареждане на данните за сървъра</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Изпълнете `opencode pair --remote` отново.</string>
-    <string name="server_error_pairing_unsupported">Този сървър не поддържа връзки за сдвояване. Актуализирайте OpenCode на компютъра си или въведете сървъра ръчно.</string>
+    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Вземете нов код от Настройки › Сдвояване в OpenCode Десктоп или изпълнете `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Неуспешно сдвояване, защото този сървър не поддържа връзки за сдвояване. Актуализирайте OpenCode Десктоп или CLI на компютъра си или въведете сървъра ръчно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Въведете валиден HTTP или HTTPS URL на сървъра.</string>
