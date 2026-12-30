@@ -1002,9 +1002,10 @@ internal fun <C : Any, CA> StoreOf<State, Action>.rememberOptionalScope(
 ): StoreOf<C, CA>? {
     val present by observe { state(it) != null }
     if (!present) return null
+    val initial = state(this.state) ?: return null
     return remember(this) {
-        var last: C? = null
-        scope({ parent -> (state(parent) ?: last ?: error("rememberOptionalScope read before its state appeared")).also { last = it } }, action)
+        var last = initial
+        scope({ parent -> (state(parent) ?: last).also { last = it } }, action)
     }
 }
 
