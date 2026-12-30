@@ -12,6 +12,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -36,6 +37,7 @@ import java.io.File
 import java.time.Duration
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 /**
  * Runs under Robolectric (native graphics) so `loadsFileBackedAndUIImageProviders` reads real
@@ -83,12 +85,19 @@ class ComposerItemProviderLoaderTests {
         return ComposerImageImporter(this)
     }
 
+    /**
+     * The importer's encoder runs on `Dispatchers.Default`, real work off the test dispatcher; a
+     * fixed number of `yield()`s is a millisecond spin under `runTest` that loses whenever that
+     * background work is slow (loaded CI), so wait on the condition with a real-time bound while
+     * letting the test dispatcher drain its queued continuations.
+     */
     private suspend fun waitForImport(importer: ComposerImageImporter) {
-        for (attempt in 0 until 1_000) {
-            if (!importer.isLoading) return
+        val deadline = TimeSource.Monotonic.markNow() + 10.seconds
+        while (importer.isLoading) {
+            if (deadline.hasPassedNow()) throw AssertionError("Image import did not finish within 10s")
             yield()
+            withContext(Dispatchers.Default) { delay(1) }
         }
-        throw AssertionError("Image import did not finish")
     }
 
     @Test fun loadsFileBackedAndUIImageProviders() = runTest {
@@ -252,6 +261,24 @@ class ComposerItemProviderLoaderTests {
         gate.complete(Unit)
         repeat(10) { yield() }
         assertEquals(0, completions)
+    }
+
+    /** Background encoding slower than a yield spin must still be awaited, not timed out. */
+    @Test fun waitForImportWaitsForSlowBackgroundProcessing() = runTest {
+        val importer = importer()
+        val added = mutableListOf<OpenCodeOutgoingAttachment>()
+        importer.start(
+            listOf(ComposerImageSource.Data(byteArrayOf(1))),
+            process = { data, id ->
+                withContext(Dispatchers.Default) { delay(100) }
+                attachment(data, id)
+            },
+            onAttachment = { added += it },
+        )
+        waitForImport(importer)
+
+        assertEquals(1, added.size)
+        assertEquals("image/test", added.single().mime)
     }
 
     @Test fun attachmentCallbackCanEndTheImport() = runTest {
