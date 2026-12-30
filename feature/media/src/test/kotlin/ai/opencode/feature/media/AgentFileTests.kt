@@ -5,7 +5,10 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.AgentFileReference
+import ai.opencode.server.model.OpenCodeJSONValue
+import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptFile
+import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.retry.ServerContact
@@ -571,11 +574,46 @@ class AgentFileCheckTests {
     }
 
     @Test
-    fun missingPathIsMissingWithoutALookup() = runTest {
+    fun relativePathInASubfolderResolvesToIt() = runTest {
         val finds = mutableListOf<String>()
-        assertEquals(AgentFileChecks.Result.Missing, check("recordings/take.mp4", 404, finds))
-        assertTrue(finds.isEmpty())
+        val result = check("src/a.ts", 404, finds, listOf("pkg/src/a.ts", "pkg/src/a.tsx", "pkg/libsrc/a.ts"))
+        assertEquals(AgentFileChecks.Result.Found(file("pkg/src/a.ts")), result)
+        assertEquals(listOf("src/a.ts"), finds)
+        assertEquals(AgentFileChecks.Result.Missing, check("src/a.ts", 404, matches = listOf("a/src/a.ts", "b/src/a.ts")))
     }
+
+    @Test
+    fun aRelativePathIsFoundWhereTheSessionsToolsWorked() {
+        val items = listOf(
+            toolItem("bash", "workdir" to "/tmp/proj"),
+            toolItem("read", "filePath" to "/work/app/pkg/src/b.ts:12"),
+        )
+        val toolPaths = AgentFileChecks.toolPaths(items, directory)
+        assertEquals(
+            listOf(AgentFileChecks.ToolPath("/work/app/pkg/src/b.ts"), AgentFileChecks.ToolPath("/tmp/proj", isFolder = true)),
+            toolPaths,
+        )
+        val there = setOf("/tmp/proj/src/a.ts", "/work/app/pkg/src/b.ts")
+        val checks = AgentFileChecks(checker = { _, _, reference ->
+            if (reference.path in there) AgentFileChecks.Result.Found(reference) else AgentFileChecks.Result.Missing
+        }, dispatcher = Dispatchers.Unconfined)
+        checks.watch(server, directory, listOf(file("src/a.ts"), file("src/b.ts"), file("src/c.ts")), toolPaths = toolPaths)
+        assertEquals(file("/tmp/proj/src/a.ts"), checks.shown(server, directory, file("src/a.ts")))
+        assertEquals(file("/work/app/pkg/src/b.ts"), checks.shown(server, directory, file("src/b.ts")))
+        assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, file("src/c.ts")))
+    }
+
+    private fun toolItem(name: String, input: Pair<String, String>) = OpenCodeTranscriptItem.Tool(
+        name,
+        OpenCodeToolCall(
+            callID = name,
+            name = name,
+            status = OpenCodeToolCall.Status.Completed,
+            input = OpenCodeJSONValue.Object(mapOf(input.first to OpenCodeJSONValue.Str(input.second))),
+            output = emptyList(),
+            metadata = emptyMap(),
+        ),
+    )
 
     @Test
     fun fileAtTheRootOrAnErrorKeepsTheCard() = runTest {

@@ -11,6 +11,7 @@ import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImageGallery
 import ai.opencode.feature.media.CheckedAgentFiles
 import ai.opencode.feature.media.LocalAgentFileFolders
+import ai.opencode.feature.media.LocalAgentFileToolPaths
 import ai.opencode.feature.media.LocalLinkPreviewRevision
 import ai.opencode.feature.media.LocalLinkPreviewStore
 import ai.opencode.feature.media.MermaidDiagramCard
@@ -349,10 +350,11 @@ internal fun checkedFileLinks(inline: InlineText): InlineText {
     }
     if (files.isEmpty()) return inline
     val folders = LocalAgentFileFolders.current
+    val toolPaths = LocalAgentFileToolPaths.current
     if (directory != null) {
         val generation = checks.generation(server, directory)
-        DisposableEffect(server, directory, files, folders, generation) {
-            val release = checks.watch(server, directory, files.map { it.second }, folders)
+        DisposableEffect(server, directory, files, folders, toolPaths, generation) {
+            val release = checks.watch(server, directory, files.map { it.second }, folders, toolPaths)
             onDispose { release() }
         }
     }

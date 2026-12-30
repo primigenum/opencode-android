@@ -7,6 +7,7 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.MachinePath
+import ai.opencode.server.model.OpenCodeTranscriptItem
 import android.util.JsonReader
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -56,6 +57,9 @@ class AgentFileChecks(
         /** Not checked yet, so whether it's there isn't known. */
         data object Pending : Status
     }
+
+    /** A file the session's tools used, or a folder its shell commands ran in ([isFolder]), as an absolute path. */
+    data class ToolPath(val path: String, val isFolder: Boolean = false)
 
     /** [folders]: the folders the reply names, where a bare name that isn't in the session folder is looked for. */
     data class FileKey(val server: String, val directory: String, val path: String, val folders: List<String> = emptyList())
@@ -113,9 +117,16 @@ class AgentFileChecks(
 
     /**
      * Checks [references] that need it while they're on screen. Returns the release: a check still
-     * waiting its turn when nothing watches it any more is skipped.
+     * waiting its turn when nothing watches it any more is skipped. A relative path that isn't at
+     * the session root is also looked for where [toolPaths] say it may be.
      */
-    fun watch(server: OpenCodeServer, directory: String, references: List<AgentFileReference>, folders: List<String> = emptyList()): () -> Unit {
+    fun watch(
+        server: OpenCodeServer,
+        directory: String,
+        references: List<AgentFileReference>,
+        folders: List<String> = emptyList(),
+        toolPaths: List<ToolPath> = emptyList(),
+    ): () -> Unit {
         val checker = checker ?: return {}
         val watched = mutableListOf<FileKey>()
         for (reference in references) {
@@ -132,7 +143,7 @@ class AgentFileChecks(
                     while (key in watchers && isStale(key, server, directory)) {
                         val generation = generation(server, directory)
                         val result = try {
-                            checkIn(key.folders, checker, server, directory, reference)
+                            checkIn(key.folders, toolTargets(reference, directory, toolPaths), checker, server, directory, reference)
                         } catch (error: CancellationException) {
                             throw error
                         } catch (error: Exception) {
@@ -152,8 +163,18 @@ class AgentFileChecks(
         }
     }
 
-    /** A bare name that isn't in the session folder is the file of that name in the one of [folders] that has it. */
-    private suspend fun checkIn(folders: List<String>, checker: AgentFileChecker, server: OpenCodeServer, directory: String, reference: AgentFileReference): Result {
+    /**
+     * A bare name that isn't in the session folder is the file of that name in the one of [folders]
+     * that has it. Otherwise the first of [targets] that's there.
+     */
+    private suspend fun checkIn(
+        folders: List<String>,
+        targets: List<String>,
+        checker: AgentFileChecker,
+        server: OpenCodeServer,
+        directory: String,
+        reference: AgentFileReference,
+    ): Result {
         val result = checker(server, directory, reference)
         if (result != Result.Missing) return result
         var match: Result = Result.Missing
@@ -163,7 +184,12 @@ class AgentFileChecks(
             if (match != Result.Missing) return Result.Missing
             match = found
         }
-        return match
+        if (match != Result.Missing) return match
+        for (target in targets) {
+            val found = checker(server, directory, reference.copy(path = target))
+            if (found != Result.Missing) return found
+        }
+        return Result.Missing
     }
 
     /** Not checked yet, or missing when the folder has changed since. */
@@ -192,6 +218,7 @@ class AgentFileChecks(
     companion object Key : DependencyKey<AgentFileChecks> {
         const val CONCURRENT_CHECKS = 4
         private const val FIND_LIMIT = 50
+        private const val MAX_TOOL_TARGETS = 2
 
         /** Every file with a path on the server. */
         fun checks(reference: AgentFileReference, directory: String): Boolean = reference.target(directory) != null
@@ -200,10 +227,86 @@ class AgentFileChecks(
         fun isBareName(path: String): Boolean =
             !path.contains('/') && !path.contains('\\') && !path.startsWith("~")
 
+        /** A path the agent wrote from the session folder, such as `src/a.ts` or a bare name. */
+        fun isRelative(reference: AgentFileReference): Boolean {
+            if (reference.media != null || MachinePath.parse(reference.path) != null) return false
+            val path = reference.path.replace('\\', '/')
+            if (path.isEmpty() || path == ".." || path.startsWith("../")) return false
+            if (path.startsWith("/") || path.startsWith("~")) return false
+            return !AgentFileReference.isWindowsAbsolute(path)
+        }
+
+        /** `./src\\a.ts` → `src/a.ts`. */
+        private fun relativePath(path: String): String {
+            var result = path.replace('\\', '/')
+            while (result.startsWith("./")) result = result.drop(2)
+            return result
+        }
+
+        /** The files the session's tools read or wrote and the folders its shell commands ran in, newest first. */
+        fun toolPaths(items: List<OpenCodeTranscriptItem>, directory: String?): List<ToolPath> {
+            val paths = mutableListOf<ToolPath>()
+            fun add(raw: String, isFolder: Boolean) {
+                val trimmed = raw.trim()
+                if (trimmed.isEmpty() || trimmed.contains('*')) return
+                val path = if (isFolder) trimmed else AgentFileReference.withLocation(trimmed)?.path ?: trimmed
+                val absolute = AgentFileReference(path).target(directory)?.absolutePath ?: return
+                val toolPath = ToolPath(absolute, isFolder)
+                if (toolPath !in paths) paths += toolPath
+            }
+            for (item in items.asReversed()) {
+                if (item is OpenCodeTranscriptItem.UserFiles) {
+                    for (file in item.files) {
+                        val path = file.path ?: continue
+                        add(path, isFolder = false)
+                    }
+                }
+                if (item !is OpenCodeTranscriptItem.Tool) continue
+                val input = item.call.input.obj ?: continue
+                val name = item.call.name.lowercase()
+                val isShell = name == "bash" || name == "shell"
+                val keys = if (isShell) listOf("workdir", "cwd", "directory") else listOf("filePath", "path", "file_path")
+                for (key in keys) {
+                    val value = input[key]?.string ?: continue
+                    add(value, isFolder = isShell)
+                }
+            }
+            return paths
+        }
+
+        /**
+         * Where a relative [reference] that isn't at the session root may be: a file a tool used
+         * whose path ends with it, or the same path in a folder a shell command ran in. At most two,
+         * those inside the session folder first.
+         */
+        fun toolTargets(reference: AgentFileReference, directory: String, toolPaths: List<ToolPath>): List<String> {
+            if (!isRelative(reference)) return emptyList()
+            val relative = relativePath(reference.path)
+            if (relative.isEmpty()) return emptyList()
+            val tried = reference.target(directory)?.absolutePath
+            val inside = mutableListOf<String>()
+            val outside = mutableListOf<String>()
+            for (toolPath in toolPaths) {
+                val path = if (toolPath.isFolder) {
+                    toolPath.path.trimEnd('/') + "/" + relative
+                } else if (toolPath.path.endsWith("/$relative")) {
+                    toolPath.path
+                } else {
+                    continue
+                }
+                val target = AgentFileReference(path).target(directory) ?: continue
+                val absolute = target.absolutePath
+                if (absolute == tried || absolute in inside || absolute in outside) continue
+                if (AgentImagePlan.isInside(target, directory)) inside += absolute else outside += absolute
+            }
+            return (inside + outside).take(MAX_TOOL_TARGETS)
+        }
+
         /**
          * One read of the file's first bytes, or of its folder's listing for a file outside
-         * [directory]. A bare name that isn't at the root is looked up by its exact name; it resolves
-         * only when one file has it. A failure other than a 404 keeps the file.
+         * [directory]. A relative path that isn't at the root, such as `src/a.ts` from a subfolder,
+         * is looked up by name; it resolves only when one file's path ends with it. A failure other
+         * than a 404 keeps the file.
          */
         suspend fun check(
             server: OpenCodeServer,
@@ -227,12 +330,13 @@ class AgentFileChecks(
                 AgentFileLoader.probe(request, server, client = client)
                 return Result.Found(reference)
             } catch (error: AgentFileError.NotFound) {
-                if (!isBareName(reference.path)) return Result.Missing
+                if (!isRelative(reference)) return Result.Missing
             } catch (error: AgentFileError) {
                 return Result.Found(reference)
             }
+            val relative = relativePath(reference.path)
             val files = try {
-                dependency(OpenCodeClient).findFiles(server, directory, reference.name, FIND_LIMIT)
+                dependency(OpenCodeClient).findFiles(server, directory, relative, FIND_LIMIT)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
@@ -241,7 +345,8 @@ class AgentFileChecks(
             }
             var match: String? = null
             for (file in files) {
-                if (file.name != reference.name) continue
+                val path = relativePath(file.relativePath)
+                if (path != relative && !path.endsWith("/$relative")) continue
                 if (match != null) return Result.Missing
                 match = file.relativePath
             }
@@ -304,6 +409,9 @@ typealias AgentFileChecker = suspend (OpenCodeServer, String, AgentFileReference
 /** The folders a reply names in its text. */
 val LocalAgentFileFolders = compositionLocalOf<List<String>> { emptyList() }
 
+/** The files the session's tools used and the folders its shell commands ran in. */
+val LocalAgentFileToolPaths = compositionLocalOf<List<AgentFileChecks.ToolPath>> { emptyList() }
+
 @Composable
 fun CheckedAgentFiles(
     files: List<AgentFileReference>,
@@ -313,6 +421,7 @@ fun CheckedAgentFiles(
 ) {
     val checks = remember { dependency(AgentFileChecks) }
     val folders = LocalAgentFileFolders.current
+    val toolPaths = LocalAgentFileToolPaths.current
     val shown = checks.shown(server, directory, files, folders)
     Box(Modifier.fillMaxWidth()) {
         if (shown.isNotEmpty()) content(shown)
@@ -331,8 +440,8 @@ fun CheckedAgentFiles(
         if (LocalAgentImageViewport.current != null) {
             AgentImageVisibilityMarker(Modifier.matchParentSize()) { isVisible, _ -> visible = isVisible }
         }
-        DisposableEffect(watches, server, directory, needed, folders, generation) {
-            val release = if (watches) checks.watch(server, directory, needed, folders) else null
+        DisposableEffect(watches, server, directory, needed, folders, toolPaths, generation) {
+            val release = if (watches) checks.watch(server, directory, needed, folders, toolPaths) else null
             onDispose { release?.invoke() }
         }
     }
