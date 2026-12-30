@@ -93,7 +93,7 @@ import kotlin.math.min
 
 internal object SideQuestionMetrics {
     val head = 44.dp
-    val leading = 14.dp
+    val leading = BackgroundWorkTunables.glyphLeading.dp
     val glyphGap = 10.dp
 
     /** An answer's edge softens where more of it waits. */
@@ -391,7 +391,7 @@ private fun SideQuestionRow(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(max = bodyMax)
-                        .padding(start = SideQuestionMetrics.leading + GOAL_GLYPH_SIZE + SideQuestionMetrics.glyphGap, end = SideQuestionMetrics.leading, bottom = 12.dp),
+                        .padding(start = SideQuestionMetrics.leading, end = SideQuestionMetrics.leading, bottom = 12.dp),
                 ) {
                     when (shape) {
                         SideQuestionMark.Shape.answering -> Text(

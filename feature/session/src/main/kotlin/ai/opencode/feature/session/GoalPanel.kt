@@ -188,7 +188,7 @@ private fun GoalPanel(
             Modifier
                 .weight(1f, fill = false)
                 .verticalScroll(scrollState)
-                .padding(start = SideQuestionMetrics.leading + GOAL_GLYPH_SIZE + SideQuestionMetrics.glyphGap, end = SideQuestionMetrics.leading, bottom = 12.dp),
+                .padding(start = SideQuestionMetrics.leading, end = SideQuestionMetrics.leading, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(goal.objective, color = colors.text, style = OpenCodeTextStyles.subheadline)
