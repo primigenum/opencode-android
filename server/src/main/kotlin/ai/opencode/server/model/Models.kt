@@ -28,23 +28,31 @@ data class OpenCodeProject(
      * `C:\Users\kit`): where sessions land when no project was chosen, not a project someone
      * works in.
      */
-    val isHomeFolder: Boolean
-        get() {
-            var parts = directory.replace('\\', '/').split('/').filter { it.isNotEmpty() }.map { it.lowercase() }
-            parts.firstOrNull()?.let { drive -> if (drive.length == 2 && drive.endsWith(":")) parts = parts.drop(1) }
+    val isHomeFolder: Boolean get() = pathParts(directory).isEmpty() || isUserHomeFolder(directory)
+
+    companion object {
+        private val nonPersonalHomeFolders = setOf("shared", "public", "guest", "default", "all users")
+
+        /** A person's home folder (`/Users/kit`, `/home/kit`, `/root`, `~`, `C:\Users\kit`), not the computer's root or a shared account folder. */
+        fun isUserHomeFolder(directory: String): Boolean {
+            val parts = pathParts(directory)
             return when (parts.size) {
-                0 -> true
                 1 -> parts[0] == "root" || parts[0] == "~"
-                2 -> parts[0] == "users" || parts[0] == "home" || parts == listOf("var", "root")
+                2 -> parts == listOf("var", "root") || ((parts[0] == "users" || parts[0] == "home") && parts[1] !in nonPersonalHomeFolders)
                 else -> false
             }
         }
 
-    companion object {
+        private fun pathParts(directory: String): List<String> {
+            var parts = directory.replace('\\', '/').split('/').filter { it.isNotEmpty() }.map { it.lowercase() }
+            parts.firstOrNull()?.let { drive -> if (drive.length == 2 && drive.endsWith(":")) parts = parts.drop(1) }
+            return parts
+        }
+
         /** A folder chosen on the server: the known project at that directory, or one named by the folder. */
         fun folder(directory: String, projects: List<OpenCodeProject>): OpenCodeProject {
             projects.firstOrNull { it.directory == directory }?.let { return it }
-            val name = ProjectMark.folderName(directory)
+            val name = ProjectMark.displayName(null, null, directory)
             return OpenCodeProject("folder:$directory", name.ifEmpty { directory }, directory)
         }
     }

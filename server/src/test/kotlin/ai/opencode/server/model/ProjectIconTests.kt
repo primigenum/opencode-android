@@ -5,6 +5,7 @@ import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.live.decodeStreamFrame
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -36,6 +37,30 @@ class ProjectIconTests {
         assertEquals("rewrite", ProjectMark.displayName(name = null, repository = "github.com:acme/team-board.git", canonical = "/src/rewrite/"))
         assertEquals("rewrite", ProjectMark.displayName(name = null, repository = null, canonical = "/src/rewrite/"))
         assertEquals("scrawl", ProjectMark.displayName(name = null, repository = null, canonical = "/Users/kit/code/open-source/scrawl"))
+        // User home folders display "Home" instead of raw Unix usernames when unnamed and without a repo.
+        for (home in listOf("/home/exedev", "/home/ubuntu/", "/Users/kit", "/root", "/var/root", "~", "C:\\Users\\kit")) {
+            assertEquals(home, "Home", ProjectMark.displayName(name = null, repository = null, canonical = home))
+            assertEquals(home, "Home", OpenCodeProject.folder(home, emptyList()).name)
+        }
+        // Explicit names and git remotes still override "Home".
+        assertEquals("Sandbox", ProjectMark.displayName(name = "Sandbox", repository = null, canonical = "/home/exedev"))
+        assertEquals("dotfiles", ProjectMark.displayName(name = null, repository = "dotfiles", canonical = "/home/exedev"))
+        // Shared/system account directories under /Users or /home keep their real names.
+        for ((path, expected) in listOf(
+            "/Users/Shared" to "Shared",
+            "/Users/Guest" to "Guest",
+            "/home/public" to "public",
+            "C:\\Users\\Public" to "Public",
+            "C:\\Users\\Default" to "Default",
+            "C:\\Users\\All Users" to "All Users",
+        )) {
+            assertEquals(path, expected, ProjectMark.displayName(name = null, repository = null, canonical = path))
+            assertFalse(path, OpenCodeProject.isUserHomeFolder(path))
+        }
+        // Bare filesystem roots stay literal rather than claiming to be "Home".
+        assertEquals("/", ProjectMark.displayName(name = null, repository = null, canonical = "/"))
+        assertEquals("/", OpenCodeProject.folder("/", emptyList()).name)
+        assertEquals("C:", ProjectMark.displayName(name = null, repository = null, canonical = "C:\\"))
 
         // Org prefixes (`opencode-`, `anomaly-`) strip only when followed by a disambiguating suffix.
         assertEquals("O", ProjectMark.initial("opencode"))

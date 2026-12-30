@@ -180,6 +180,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Projekt</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Domov</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Súbor</string>

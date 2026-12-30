@@ -32,6 +32,14 @@ class ProjectIconTests {
     @get:Rule val isolation = TestIsolationRule()
 
     @Test
+    fun unlistedHomeFolderSessionShowsHome() {
+        val session = OpenCodeSession(
+            id = "s", serverTitle = "s", projectID = "global", directory = "/home/exedev", updatedAt = Instant.EPOCH,
+        )
+        assertEquals("Home", OpenCodeProject.resolved(session, emptyList()).name)
+    }
+
+    @Test
     fun homeFeatureAppliesProjectUpdatedEvent() = runTest {
         val server = OpenCodeServer(url = "https://box.example.com:4096", username = "opencode", password = "secret")
         val initialProject = OpenCodeProject(id = "prj_1", name = "voice-control", directory = "/code/voice-control")
