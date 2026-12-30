@@ -338,6 +338,19 @@ class WireRequestTests {
     }
 
     @Test
+    fun defaultDirectoryReadsTheServersLocation() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"directory":"/root/work","project":{"id":"global","directory":"/root/work"}}""") }
+        withFixture(fixture) {
+            assertEquals("/root/work", OpenCodeClient.liveValue.defaultDirectory(fixture.server))
+            assertEquals("GET /api/location", fixture.requests.single().route)
+        }
+        val failing = WireFixture { Reply.status(404) }
+        withFixture(failing) {
+            assertNull(OpenCodeClient.liveValue.defaultDirectory(failing.server))
+        }
+    }
+
+    @Test
     fun generatePostsThePromptToTheSession() = runTest {
         val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"Because the mock was stale.","tokens":{"input":9,"output":5},"cost":0.001}}""") }
         withFixture(fixture) {

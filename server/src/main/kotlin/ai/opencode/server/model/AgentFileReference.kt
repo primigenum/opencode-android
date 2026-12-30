@@ -24,6 +24,9 @@ data class AgentFileReference(
     /** The card the viewer zooms out of and back into. */
     val zoomSourceID: String get() = "file:$path"
 
+    /** `~`, `~/a.pdf` or `~\a.pdf`: inside the server's home folder. */
+    val isTildePath: Boolean get() = path == "~" || path.startsWith("~/") || path.startsWith("~\\")
+
     val name: String
         get() = media?.name ?: path.split('/', '\\').lastOrNull { it.isNotEmpty() } ?: path
 
@@ -111,13 +114,14 @@ data class AgentFileReference(
         val machinePath: MachinePath? = null,
     )
 
-    fun target(directory: String?): Target? {
+    /** [serverHome]: the server's home folder, for a `~/` path when [directory] isn't inside it. */
+    fun target(directory: String?, serverHome: String? = null): Target? {
         if (media != null) return null
         MachinePath.parse(path)?.let { return it.target() }
-        if (isWindowsAbsolute(path) || (directory != null && isWindowsAbsolute(directory))) return windowsTarget(directory)
+        if (isWindowsAbsolute(path) || (directory != null && isWindowsAbsolute(directory))) return windowsTarget(directory, serverHome)
         var path = this.path
         if (path.startsWith("~/") || path == "~") {
-            val home = home(directory) ?: return null
+            val home = home(directory) ?: serverHome ?: return null
             path = home + path.drop(1)
         }
         if (!path.startsWith("/")) {
@@ -142,11 +146,11 @@ data class AgentFileReference(
      * separator. A file inside the session reads from the session's location exactly as the
      * server spelled it, so it never starts another location for the same folder.
      */
-    private fun windowsTarget(directory: String?): Target? {
+    private fun windowsTarget(directory: String?, serverHome: String?): Target? {
         var path = this.path.replace('\\', '/')
         val base = directory?.let(::normalizedWindows)
         if (path.startsWith("~/") || path == "~") {
-            val home = home(directory) ?: return null
+            val home = home(directory) ?: serverHome ?: return null
             path = home + path.drop(1)
         } else if (path.startsWith("/") && base != null) {
             // `\tmp\a.log` is on the session's drive.
@@ -277,8 +281,8 @@ data class AgentFileReference(
             AttachmentFileType.fileExtension(name) in setOf("json", "map", "log", "lock", "env")
 
         /**
-         * `/Users/kit`, `/home/kit`, or (on Windows) `C:/Users/kit` from a session directory;
-         * the server's info doesn't report a home folder.
+         * `/Users/kit`, `/home/kit`, `/root`, `/var/root`, or (on Windows) `C:/Users/kit` from a
+         * session directory; the server's info doesn't report a home folder.
          */
         fun home(directory: String?): String? {
             if (directory == null) return null
@@ -290,6 +294,8 @@ data class AgentFileReference(
                 return "${parts[0]}/${parts[1]}/${parts[2]}"
             }
             val parts = directory.split('/').filter { it.isNotEmpty() }
+            if (parts.firstOrNull() == "root") return "/root"
+            if (parts.size >= 2 && parts[0] == "var" && parts[1] == "root") return "/var/root"
             if (parts.size < 2 || parts[0] !in setOf("Users", "home")) return null
             return "/${parts[0]}/${parts[1]}"
         }

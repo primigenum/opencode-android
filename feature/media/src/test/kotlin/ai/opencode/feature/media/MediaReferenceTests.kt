@@ -571,6 +571,32 @@ class MediaReferenceTests {
         assertEquals("new notes", text(changed))
     }
 
+    @Test
+    fun aHomePathOutsideAHomeFolderOpensFromTheServersHome() {
+        ai.opencode.server.testing.WireFixture { ai.opencode.server.testing.WireFixture.Reply.Json(200, "notes") }.use { fixture ->
+            val context = org.robolectric.RuntimeEnvironment.getApplication()
+            val reference = ai.opencode.server.model.AgentFileReference(path = "~/notes.txt")
+            // The session is in /srv/app; the server's default folder is in /root.
+            val client = ai.opencode.server.OpenCodeClient.testValue.copy(defaultDirectory = { "/root/work" })
+            val model = AgentFileViewerModel(reference, fixture.server, "/srv/app", context = context, client = client)
+            val looper = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+            model.open()
+            var waited = 0
+            while (model.phase !is AgentFileViewerModel.Phase.Ready && model.phase !is AgentFileViewerModel.Phase.Failed && ++waited < 250) {
+                looper.idle()
+                Thread.sleep(20)
+            }
+            assertEquals("notes", text(model.phase))
+            assertEquals("~", model.locationLabel)
+            for (request in fixture.requests) {
+                assertEquals("GET /api/fs/read/notes.txt", request.route)
+                assertEquals("/root", request.queryValue("location[directory]"))
+            }
+            model.release()
+            AgentFileLoader.cacheURL(fixture.server, "/root/notes.txt", reference.name, context.cacheDir).parentFile?.deleteRecursively()
+        }
+    }
+
     private fun text(phase: AgentFileViewerModel.Phase): String? =
         ((phase as? AgentFileViewerModel.Phase.Ready)?.content as? AgentFileViewerModel.Content.Text)?.document?.text
 
