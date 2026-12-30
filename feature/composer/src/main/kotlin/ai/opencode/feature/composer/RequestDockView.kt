@@ -999,7 +999,7 @@ private class DockScope(
                 }
             },
         ) {
-            Header(caption, spoken, closes = false)
+            Header(caption, spoken, closes = dock.requestFailures[permission.id]?.isSettled == true)
             SummaryRow(permission, command, expanded)
             if (expanded) {
                 val entrance = rememberEntrance(animate = true, slide = false)
@@ -1076,7 +1076,8 @@ private class DockScope(
     @Composable
     fun PermissionButtons(permission: OpenCodePermissionRequest) {
         val busy = responding(permission.id)
-        val actionsEnabled = enabled && !busy
+        val settled = dock.requestFailures[permission.id]?.isSettled == true
+        val actionsEnabled = enabled && !busy && !settled
         val save = permission.save?.takeIf { it.isNotEmpty() }
         val showScopeText = stringResource(R.string.composer_request_show_scope_action)
         // Side by side, one size, while the titles fit; stacked at larger sizes.

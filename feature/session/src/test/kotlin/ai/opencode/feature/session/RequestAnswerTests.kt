@@ -29,6 +29,7 @@ import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingRequests
+import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeUploadEvent
@@ -755,6 +756,36 @@ class RequestAnswerTests {
         assertTrue(store.state.formRequests.isEmpty())
         assertTrue(store.state.requestDock.requestFailures.isEmpty())
         assertEquals(0, dismissals.value)
+    }
+
+    @Test fun settledPermissionStaysUntilDismissedLocallyWithNoSecondPost() = sessionTest { h ->
+        val replies = LockIsolated(0)
+        val initial = h.state { h.state(permissions = listOf(shell)).copy(familySessions = listOf(session)) }
+        val store = h.store(initial) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, _, _, _ ->
+                    replies.withValue { Pair(it + 1, Unit) }
+                    throw OpenCodeClientError(message = "No longer waiting", statusCode = 404, requestSettled = true)
+                },
+                familyPendingRequests = { _, _, _ -> empty },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Once))
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        store.receive(Action.PendingRequestsResponse::class)
+        assertEquals(listOf(shell.id), store.state.permissionRequests.map { it.id })
+        assertEquals("No longer waiting", store.state.requestErrors[shell.id])
+        assertEquals(RequestDockFeature.State.RequestFailure.Settled, store.state.requestDock.requestFailures[shell.id])
+        assertEquals(RequestBar.Decline(RequestBar.Verb.Dismiss), store.state.requestBar)
+        // Allow Once sends nothing once settled.
+        store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Once))
+        assertEquals(1, replies.value)
+        // × clears it here, with no second POST.
+        store.send(Action.requestDismissTapped)
+        assertTrue(store.state.permissionRequests.isEmpty())
+        assertTrue(shell.id in store.state.requestDock.completedRequestIDs)
+        assertEquals(1, replies.value)
     }
 
     @Test fun aFoldedFormsValidationErrorUnfoldsIt() = sessionTest { h ->
