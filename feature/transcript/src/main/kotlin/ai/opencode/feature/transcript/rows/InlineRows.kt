@@ -47,11 +47,15 @@ data class InlineToolRow(
         }
 
     val detail: String?
-        get() = when (kind) {
-            is Kind.Tool -> detail(kind.call)
-            is Kind.Reads -> kind.calls.mapNotNull(::detail).joinToString(", ").nonEmpty
-            is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty ?: noticeSummary(kind.body)
-            is Kind.Thought -> if (kind.inProgress) summaryTitle(kind.text) else thoughtTitle(kind.text)
+        get() {
+            val raw = when (kind) {
+                is Kind.Tool -> detail(kind.call)
+                is Kind.Reads -> kind.calls.mapNotNull(::detail).joinToString(", ").nonEmpty
+                is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty ?: noticeSummary(kind.body)
+                is Kind.Thought -> if (kind.inProgress) summaryTitle(kind.text) else thoughtTitle(kind.text)
+            } ?: return null
+            if (raw.length <= DETAIL_LIMIT) return raw
+            return raw.take(DETAIL_LIMIT - 1) + "…"
         }
 
     /** Only commands are mono. */
@@ -96,6 +100,7 @@ data class InlineToolRow(
         private const val REPEAT_COUNT = "repeatCount"
 
         private const val FLATTEN_LIMIT = 10
+        private const val DETAIL_LIMIT = 1_000
 
         /**
          * A Code Mode script as the tools it called. An edit that changed a file becomes that file's

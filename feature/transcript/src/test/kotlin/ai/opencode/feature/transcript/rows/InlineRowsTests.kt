@@ -468,6 +468,21 @@ class InlineRowsTests {
         assertEquals("Used 1 tool, Denied", header.spoken)
     }
 
+    @Test fun longDetailIsCapped() {
+        val exact = "a".repeat(1_000)
+        val over = "a".repeat(5_000)
+        val rows = InlineToolRow.rows(listOf(
+            tool("t1", call("shell", mapOf("command" to str(exact)))),
+            tool("t2", call("shell", mapOf("command" to str(over)))),
+            OpenCodeTranscriptItem.Reasoning("r1", over),
+        ))
+        assertEquals(exact, rows[0].detail)
+        val expected = "a".repeat(999) + "…"
+        assertEquals(expected, rows[1].detail)
+        assertEquals(expected, rows[2].detail)
+        assertEquals(expected, InlineToolGroupHeader(listOf(OpenCodeTranscriptItem.Reasoning("r1", over))).detail)
+    }
+
     // aLostEdgeCountsFromTheRequest: dropped. It probes the CALayer edge band a reused or
     // scrolled-away cell can lose mid-motion (`attachEdge`, `motion(_:)`); Android's disclosure is the
     // row's own height spring and clip (no cell reuse, no edge layer), see docs/parity/transcript.md.
