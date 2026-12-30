@@ -51,7 +51,6 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">הצג תצוגה מקדימה</string>
     <string name="media_file_show_source_description">הצג מקור</string>
-    <string name="media_file_markdown_too_large">מוצג מקור — הקובץ הזה גדול או מורכב מדי לתצוגה מקדימה</string>
     <string name="media_file_unwrap_lines_description">ללא גלישת שורות</string>
     <string name="media_file_wrap_lines_description">גלישת שורות</string>
     <string name="media_file_start_pip_description">הפעל תמונה בתוך תמונה</string>

@@ -51,7 +51,6 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">نمایش پیش‌نمایش</string>
     <string name="media_file_show_source_description">نمایش منبع</string>
-    <string name="media_file_markdown_too_large">در حال نمایش منبع — این فایل برای پیش‌نمایش بیش از حد بزرگ یا پیچیده است</string>
     <string name="media_file_unwrap_lines_description">بدون شکستن خطوط</string>
     <string name="media_file_wrap_lines_description">شکستن خطوط</string>
     <string name="media_file_start_pip_description">شروع تصویر در تصویر</string>

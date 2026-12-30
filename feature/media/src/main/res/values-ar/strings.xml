@@ -51,7 +51,6 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">إظهار المعاينة</string>
     <string name="media_file_show_source_description">إظهار المصدر</string>
-    <string name="media_file_markdown_too_large">جارٍ عرض المصدر — هذا الملف كبير جدًا أو معقّد للمعاينة</string>
     <string name="media_file_unwrap_lines_description">عدم التفاف الأسطر</string>
     <string name="media_file_wrap_lines_description">التفاف الأسطر</string>
     <string name="media_file_start_pip_description">بدء وضع صورة داخل صورة</string>

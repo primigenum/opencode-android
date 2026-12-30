@@ -51,7 +51,6 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">پیش نظارہ وکھاؤ</string>
     <string name="media_file_show_source_description">سورس وکھاؤ</string>
-    <string name="media_file_markdown_too_large">سورس وکھایا جا رہیا اے—ایہہ فائل پیش نظارے لئی بہت وڈی یا پیچیدہ اے</string>
     <string name="media_file_unwrap_lines_description">سطراں نہ لپیٹو</string>
     <string name="media_file_wrap_lines_description">سطراں لپیٹو</string>
     <string name="media_file_start_pip_description">پکچر ان پکچر شروع کرو</string>

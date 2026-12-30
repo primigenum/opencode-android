@@ -51,7 +51,6 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">ޕްރިވިއު ދައްކާ</string>
     <string name="media_file_show_source_description">ސޯސް ދައްކާ</string>
-    <string name="media_file_markdown_too_large">ސޯސް ދައްކަނީ—ޕްރިވިއު ކުރުމަށް މި ފައިލް މާ ބޮޑު ނުވަތަ އުނދަގޫ</string>
     <string name="media_file_unwrap_lines_description">ލައިން ރެޕްނުކުރާ</string>
     <string name="media_file_wrap_lines_description">ލައިން ރެޕްކުރާ</string>
     <string name="media_file_start_pip_description">ޕިކްޗަރ އިން ޕިކްޗަރ ފަށާ</string>
