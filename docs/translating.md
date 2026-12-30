@@ -29,14 +29,14 @@ Serbian is in Cyrillic, as on desktop.
 
 ## Translate with a model
 
-`scripts/translate.py` fills in missing strings with a model through `opencode run`
-([install OpenCode](https://opencode.ai)). By default it uses the Anomaly Console models
-(`opencode/…`), and deletes each call's session once it has the answer:
+`scripts/translate.py` calls OpenCode’s stateless text generation API through `opencode api`
+([install OpenCode](https://opencode.ai)). It uses Anomaly Console models (`opencode/…`) by
+default. Translating and reviewing don’t create sessions:
 
 ```sh
 python3 scripts/translate.py all          # every language, only strings with no translation
 python3 scripts/translate.py de fr        # some languages
-python3 scripts/translate.py --review de  # a second model checks and fixes existing text
+python3 scripts/translate.py --review de  # check and fix existing text
 python3 scripts/translate.py all --redo session_shell_stop  # translate a changed string again
 python3 scripts/translations.py all       # then check every language
 ```
@@ -61,8 +61,8 @@ To fix one string by hand, edit the `values-<code>` file directly; the scripts o
 
 The default models need Anomaly Console access. Without it, either:
 
-- pick your own model: any `provider/model` that `opencode run -m` accepts, with `--model` for
-  translating and `--review-model` for reviewing (`opencode models` lists yours), for example
+- pick a model from `opencode models` with `--model` for translating or `--review-model` for
+  reviewing. Both accept `provider/model` or `provider/model#variant`, for example
   `python3 scripts/translate.py all --model <provider>/<model>`; or
 - leave the new strings untranslated and say so in the pull request, and a maintainer will
   translate them.

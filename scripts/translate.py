@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fills in missing translations with a model, then has a second model review them.
+"""Fills in missing translations with a model, or reviews them with --review.
 
 Usage:
   scripts/translate.py de fr          translates what `values-de` and `values-fr` are missing
@@ -17,24 +17,21 @@ session, agent and model may then differ from the desktop app. Every answer is c
 scripts/translations.py checks the files; a string that fails is asked for again, and left out
 if it still fails.
 
-Models run through `opencode run` (install it from https://opencode.ai). The defaults use the
-Anomaly Console provider (`opencode/…`). Without Console access, pass any model `opencode run -m`
-accepts: `--model <provider/model>` to translate, `--review-model <provider/model>` to review.
+Requires OpenCode with the text generation API (https://opencode.ai). The defaults use the
+Anomaly Console provider (`opencode/…`). For another provider, pass `provider/model` or
+`provider/model#variant` to `--model` for translation or `--review-model` for review.
 Or leave the strings for a maintainer to translate; CI flags them as missing.
 """
 import argparse
 import json
-import os
 import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from xml.sax.saxutils import escape
 
 from translations import (
@@ -115,15 +112,6 @@ placeholders (%1$s, %d, %%) stay as written; keep every placeholder in your fix.
 Reply with only one JSON object, no code fences and no commentary, mapping each wrong string's
 name to its corrected translation (for a plural, an object of quantity -> translation). Reply
 {{}} if nothing is wrong."""
-
-AGENT = """---
-description: Translates the OpenCode Android app's strings
-mode: primary
-permission:
-  "*": deny
----
-You translate and review user interface text. Reply with only the JSON the request asks for.
-"""
 
 print_lock = threading.Lock()
 
@@ -287,33 +275,21 @@ def relevant_terms(terms, chunk_text, limit):
     return picked
 
 
-def call_model(model, prompt, workdir):
-    """Sends one prompt through `opencode run` and returns the JSON object it answers with."""
-    command = ["opencode", "run", "--agent", "translator", "--archived", "--format", "json", "-m", model]
+def call_model(model, prompt):
+    body = json.dumps({"model": model, "prompt": prompt}, ensure_ascii=False)
     result = subprocess.run(
-        command + ["Follow the instructions below."],
-        input=prompt,
+        ["opencode", "api", "post", "/api/experimental/generate/text", "--data", body],
         capture_output=True,
         text=True,
-        cwd=workdir,
-        # OpenCode takes the project directory from PWD, which `cwd` alone doesn't change.
-        env={**os.environ, "PWD": workdir},
         timeout=900,
     )
-    output = ""
-    session = None
-    for line in result.stdout.splitlines():
-        event = json.loads(line)
-        session = event["sessionID"]
-        if event["type"] == "text":
-            output += event["part"]["text"]
-    if session:
-        # A one-off call shouldn't stay in the person's session list.
-        subprocess.run(["opencode", "session", "delete", session], capture_output=True)
+    if result.returncode:
+        raise ValueError(f"{result.stderr.strip()} {result.stdout[:300]}")
+    output = json.loads(result.stdout)["data"]["text"]
     start = output.find("{")
     end = output.rfind("}")
     if start < 0 or end < start:
-        raise ValueError(f"no JSON in the answer: {result.stdout[-300:]!r} {result.stderr[-300:]!r}")
+        raise ValueError(f"no JSON in the answer: {output[-300:]!r}")
     return json.loads(output[start : end + 1])
 
 
@@ -402,7 +378,7 @@ def build_prompt(rules, language, chunk, english, context, terms, guidance, exis
     return "\n\n".join(parts)
 
 
-def translate_file(language, english_path, terms, guidance, model, workdir, review, redo):
+def translate_file(language, english_path, terms, guidance, model, review, redo):
     qualifier, code, tag, name, script = language
     english = read_strings(english_path)
     path = translated_path(english_path, qualifier)
@@ -433,7 +409,7 @@ def translate_file(language, english_path, terms, guidance, model, workdir, revi
             review_of = translations if review else None
             prompt = build_prompt(rules, language, chunk, english, context, terms, guidance, existing, review_of)
             try:
-                answer = call_model(model, prompt, workdir)
+                answer = call_model(model, prompt)
             except Exception as error:
                 log(f"{qualifier} {relative}: request failed ({error}); will retry")
                 if not review:
@@ -476,7 +452,7 @@ def has_desktop():
     return True
 
 
-def run_language(language, use_desktop, model, workdir, review, redo):
+def run_language(language, use_desktop, model, review, redo):
     qualifier, code = language[0], language[1]
     terms = {}
     guidance = ""
@@ -487,7 +463,7 @@ def run_language(language, use_desktop, model, workdir, review, redo):
             log(f"{qualifier}: no desktop translations found at {DESKTOP_URL}")
     total = 0
     for english_path in ordered_files():
-        total += translate_file(language, english_path, terms, guidance, model, workdir, review, redo)
+        total += translate_file(language, english_path, terms, guidance, model, review, redo)
     log(f"{qualifier}: {'fixed' if review else 'translated'} {total} strings")
 
 
@@ -505,7 +481,14 @@ def main():
         languages = LANGUAGES
     else:
         languages = [language_info(qualifier) for qualifier in args.languages]
-    model = args.review_model if args.review else args.model
+    ref = args.review_model if args.review else args.model
+    match = re.fullmatch(r"([^/#]+)/([^#]+)(?:#([^#]+))?", ref)
+    if not match:
+        parser.error("expected provider/model or provider/model#variant")
+    provider, name, variant = match.groups()
+    model = {"providerID": provider, "id": name}
+    if variant:
+        model["variant"] = variant
     if shutil.which("opencode") is None:
         print("opencode isn't installed; get it from https://opencode.ai (docs/translating.md).")
         return 1
@@ -516,18 +499,12 @@ def main():
               "Check the connection to GitHub and run again; if it keeps failing, the files may have "
               "moved and DESKTOP_URL or DESKTOP_FOLDERS in this script need updating.")
 
-    with tempfile.TemporaryDirectory(prefix="translate-") as workdir:
-        agent = Path(workdir) / ".opencode" / "agent" / "translator.md"
-        agent.parent.mkdir(parents=True)
-        agent.write_text(AGENT)
-        # OpenCode reads project agents only inside a repository.
-        subprocess.run(["git", "init", "-q", workdir], check=True)
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            futures = []
-            for language in languages:
-                futures.append(pool.submit(run_language, language, use_desktop, model, workdir, args.review, set(args.redo)))
-            for future in futures:
-                future.result()
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        futures = []
+        for language in languages:
+            futures.append(pool.submit(run_language, language, use_desktop, model, args.review, set(args.redo)))
+        for future in futures:
+            future.result()
     return 0
 
 
