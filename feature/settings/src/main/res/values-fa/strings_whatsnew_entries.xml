@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">در مرورگر خود وارد شوید، یک کلید API ذخیره کنید، یا از حسابی که از قبل روی سرور OpenCode شما وارد شده است استفاده کنید.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">از /connect شروع کنید تا بلافاصله پس از اتصال، یکی از مدل‌های جدید را انتخاب کنید. هر زمان خواستید حساب‌ها را عوض کنید، تغییر نام دهید یا حذف کنید.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">در ویرایشگر پیام /connect را بنویسید و یک ارائه‌دهنده انتخاب کنید</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">جلسه‌ای را که در آن بودید باز می‌کند. در تنظیمات › جلسات، «جلسه جدید» یا یک جلسه مشخص را انتخاب کنید.</string>
 </resources>

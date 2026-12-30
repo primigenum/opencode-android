@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Сессийн жагсаалт</string>
     <string name="settings_sessions_group_by">Бүлэглэх</string>
     <string name="settings_sessions_open_sessions">Нээлттэй сессүүд</string>
+    <string name="settings_sessions_open_at_launch">Эхлэхэд нээх</string>
+    <string name="settings_sessions_open_at_launch_new_session">Шинэ сесс</string>
+    <string name="settings_sessions_open_at_launch_last_session">Сүүлийн сесс</string>
+    <string name="settings_sessions_open_at_launch_footer">Аппыг нээхэд эсвэл хэсэг хугацааны дараа буцаж ороход харуулах зүйл. Сессийн цэсээс «Эхлэхэд нээх»-ийг сонгож тухайн сессийг тохируулж болно.</string>
     <string name="settings_sessions_open_sessions_footer">Нээлттэй сессүүд нь таны нээсэн сессүүдийг хаах хүртэл жагсаалтын эхэнд байлгана.</string>
     <string name="settings_sessions_servers_header">Сесс харуулах серверүүд</string>
     <string name="settings_sessions_servers_footer">Сессийн жагсаалтад таны бусад серверийн сессүүд мөн харагдана. Аль нэгийг нь нээхэд тухайн сервер рүү шилжинэ.</string>

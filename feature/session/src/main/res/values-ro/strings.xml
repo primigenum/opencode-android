@@ -80,6 +80,7 @@
     <string name="session_unread">Necitită</string>
     <string name="session_mute">Dezactivează notificările</string>
     <string name="session_muted">Cu notificările oprite</string>
+    <string name="session_open_at_launch">Deschide la pornire</string>
     <string name="session_compact">Compactează</string>
     <string name="session_fork">Derivează</string>
     <string name="session_toggle_on_description">Activat</string>

@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Zoznam relácií</string>
     <string name="settings_sessions_group_by">Zoskupiť podľa</string>
     <string name="settings_sessions_open_sessions">Otvorené relácie</string>
+    <string name="settings_sessions_open_at_launch">Otvoriť pri spustení</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nová relácia</string>
+    <string name="settings_sessions_open_at_launch_last_session">Posledná relácia</string>
+    <string name="settings_sessions_open_at_launch_footer">Čo aplikácia zobrazí, keď ju otvoríte alebo sa po čase vrátite. Reláciu vyberiete cez Otvoriť pri spustení v jej ponuke.</string>
     <string name="settings_sessions_open_sessions_footer">Možnosť Otvorené relácie udržiava relácie, ktoré otvoríte, na začiatku zoznamu, kým ich nezavriete.</string>
     <string name="settings_sessions_servers_header">Zobraziť relácie z</string>
     <string name="settings_sessions_servers_footer">Zoznam relácií zobrazuje aj relácie z vašich ostatných serverov. Keď niektorú otvoríte, prepnete sa na jej server.</string>

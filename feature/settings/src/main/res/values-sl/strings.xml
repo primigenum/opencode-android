@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Seznam sej</string>
     <string name="settings_sessions_group_by">Združi po</string>
     <string name="settings_sessions_open_sessions">Odprte seje</string>
+    <string name="settings_sessions_open_at_launch">Odpri ob zagonu</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova seja</string>
+    <string name="settings_sessions_open_at_launch_last_session">Zadnja seja</string>
+    <string name="settings_sessions_open_at_launch_footer">Kaj aplikacija prikaže, ko jo odprete ali se po daljšem času vrnete vanjo. Izberite sejo z možnostjo »Odpri ob zagonu« v njenem meniju.</string>
     <string name="settings_sessions_open_sessions_footer">Možnost Odprte seje obdrži seje, ki jih odprete, na vrhu seznama, dokler jih ne zaprete.</string>
     <string name="settings_sessions_servers_header">Prikaži seje s strežnikov</string>
     <string name="settings_sessions_servers_footer">Seznam sej prikazuje tudi seje z vaših drugih strežnikov. Če katero odprete, preklopite na njen strežnik.</string>

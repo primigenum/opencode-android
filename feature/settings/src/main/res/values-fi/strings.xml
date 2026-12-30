@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Istuntoluettelo</string>
     <string name="settings_sessions_group_by">Ryhmittele</string>
     <string name="settings_sessions_open_sessions">Avoimet istunnot</string>
+    <string name="settings_sessions_open_at_launch">Avaa käynnistettäessä</string>
+    <string name="settings_sessions_open_at_launch_new_session">Uusi istunto</string>
+    <string name="settings_sessions_open_at_launch_last_session">Viimeisin istunto</string>
+    <string name="settings_sessions_open_at_launch_footer">Mitä sovellus näyttää, kun avaat sen tai palaat tauon jälkeen. Valitse istunto sen valikosta kohdasta Avaa käynnistettäessä.</string>
     <string name="settings_sessions_open_sessions_footer">Avoimet istunnot -asetus pitää avaamasi istunnot luettelon yläosassa, kunnes suljet ne.</string>
     <string name="settings_sessions_servers_header">Näytä istunnot palvelimilta</string>
     <string name="settings_sessions_servers_footer">Istuntoluettelossa näkyvät myös muiden palvelintesi istunnot. Istunnon avaaminen vaihtaa sen palvelimelle.</string>

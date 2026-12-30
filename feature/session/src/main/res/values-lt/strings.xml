@@ -80,6 +80,7 @@
     <string name="session_unread">Neperskaitytas</string>
     <string name="session_mute">Nutildyti</string>
     <string name="session_muted">Nutildytas</string>
+    <string name="session_open_at_launch">Atidaryti paleidžiant</string>
     <string name="session_compact">Glaudinti seansą</string>
     <string name="session_fork">Atskirti į naują seansą</string>
     <string name="session_toggle_on_description">Įjungta</string>

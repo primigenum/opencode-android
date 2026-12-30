@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">اپنے براؤزر میں سائن ان کریں، API کلید محفوظ کریں، یا وہ لاگ ان استعمال کریں جو پہلے سے آپ کے OpenCode سرور پر موجود ہے۔</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">منسلک کرنے کے فوراً بعد نئے ماڈلز میں سے ایک منتخب کرنے کے لیے /connect سے شروع کریں۔ کسی بھی وقت اکاؤنٹس بدلیں، ان کا نام تبدیل کریں یا انہیں ہٹائیں۔</string>
     <string name="settings_whatsnew_entry_connect_providers_example">کمپوزر میں /connect ٹائپ کریں اور ایک فراہم کنندہ منتخب کریں</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">وہی سیشن کھولتا ہے جس میں آپ تھے۔ ترتیبات › سیشنز میں نیا سیشن یا کوئی مخصوص سیشن منتخب کریں۔</string>
 </resources>

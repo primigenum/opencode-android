@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Đăng nhập trong trình duyệt, lưu khóa API hoặc dùng thông tin đăng nhập đã có trên máy chủ OpenCode của bạn.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Bắt đầu từ /connect để chọn một trong các mô hình mới ngay sau khi kết nối. Chuyển, đổi tên hoặc xóa tài khoản bất cứ lúc nào.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Nhập /connect trong khung soạn thảo và chọn nhà cung cấp</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Mở lại phiên bạn đang xem. Chọn Phiên mới hoặc một phiên cụ thể trong Cài đặt › Phiên.</string>
 </resources>

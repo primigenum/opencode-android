@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sesjonsliste</string>
     <string name="settings_sessions_group_by">Grupper etter</string>
     <string name="settings_sessions_open_sessions">Åpne sesjoner</string>
+    <string name="settings_sessions_open_at_launch">Åpne ved oppstart</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ny sesjon</string>
+    <string name="settings_sessions_open_at_launch_last_session">Siste sesjon</string>
+    <string name="settings_sessions_open_at_launch_footer">Hva appen viser når du åpner den, eller kommer tilbake etter en stund. Velg en sesjon med Åpne ved oppstart i menyen til sesjonen.</string>
     <string name="settings_sessions_open_sessions_footer">Åpne sesjoner holder sesjonene du åpner øverst i listen til du lukker dem.</string>
     <string name="settings_sessions_servers_header">Vis sesjoner fra</string>
     <string name="settings_sessions_servers_footer">Sesjonslisten viser også sesjoner fra de andre serverne dine. Når du åpner en, bytter du til serveren den tilhører.</string>

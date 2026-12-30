@@ -80,6 +80,7 @@
     <string name="session_unread">Sin leer</string>
     <string name="session_mute">Silenciar</string>
     <string name="session_muted">Silenciada</string>
+    <string name="session_open_at_launch">Abrir al iniciar</string>
     <string name="session_compact">Compactar</string>
     <string name="session_fork">Bifurcar</string>
     <string name="session_toggle_on_description">Activado</string>

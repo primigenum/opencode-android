@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Συνδεθείτε από το πρόγραμμα περιήγησής σας, αποθηκεύστε ένα API κλειδί ή χρησιμοποιήστε στοιχεία σύνδεσης που υπάρχουν ήδη στον διακομιστή σας OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Ξεκινήστε από το /connect για να επιλέξετε ένα από τα νέα μοντέλα αμέσως μετά τη σύνδεση. Αλλάξτε, μετονομάστε ή αφαιρέστε λογαριασμούς όποτε θέλετε.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Πληκτρολογήστε /connect στο πεδίο σύνταξης και επιλέξτε πάροχο</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Ανοίγει τη συνεδρία στην οποία ήσασταν. Επιλέξτε «Νέα συνεδρία» ή μια συγκεκριμένη συνεδρία στις Ρυθμίσεις › Συνεδρίες.</string>
 </resources>

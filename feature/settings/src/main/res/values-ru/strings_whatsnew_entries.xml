@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Войдите через браузер, сохраните ключ API или используйте данные для входа, которые уже есть на вашем сервере OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Начните с /connect, чтобы сразу после подключения выбрать одну из новых моделей. Переключайте, переименовывайте или удаляйте аккаунты в любой момент.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Введите /connect в поле ввода и выберите провайдера</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Открывает сессию, на которой вы остановились. Выберите «Новая сессия» или конкретную сессию в разделе Настройки › Сессии.</string>
 </resources>

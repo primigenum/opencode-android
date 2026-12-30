@@ -80,6 +80,7 @@
     <string name="session_unread">I palexuar</string>
     <string name="session_mute">Hesht</string>
     <string name="session_muted">Pa zë</string>
+    <string name="session_open_at_launch">Hap në nisje</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Degëzo</string>
     <string name="session_toggle_on_description">Aktivizuar</string>

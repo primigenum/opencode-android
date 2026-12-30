@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Seansiloend</string>
     <string name="settings_sessions_group_by">Rühmita</string>
     <string name="settings_sessions_open_sessions">Avatud seansid</string>
+    <string name="settings_sessions_open_at_launch">Ava käivitamisel</string>
+    <string name="settings_sessions_open_at_launch_new_session">Uus seanss</string>
+    <string name="settings_sessions_open_at_launch_last_session">Viimane seanss</string>
+    <string name="settings_sessions_open_at_launch_footer">Mida rakendus näitab, kui selle avad või mõne aja pärast tagasi tuled. Vali seanss selle menüüst valikuga „Ava käivitamisel“.</string>
     <string name="settings_sessions_open_sessions_footer">„Avatud seansid“ hoiab seansid, mille avad, loendi ülaosas, kuni need sulged.</string>
     <string name="settings_sessions_servers_header">Näita seansse serveritest</string>
     <string name="settings_sessions_servers_footer">Seansiloend näitab ka sinu teiste serverite seansse. Seansi avamisel minnakse üle selle serverile.</string>

@@ -80,6 +80,7 @@
     <string name="session_unread">Ulæst</string>
     <string name="session_mute">Slå notifikationer fra</string>
     <string name="session_muted">Lydløs</string>
+    <string name="session_open_at_launch">Åbn ved opstart</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Forgren</string>
     <string name="session_toggle_on_description">Til</string>

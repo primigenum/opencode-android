@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">Danh sách phiên</string>
     <string name="settings_sessions_group_by">Nhóm theo</string>
     <string name="settings_sessions_open_sessions">Phiên đang mở</string>
+    <string name="settings_sessions_open_at_launch">Mở khi khởi động</string>
+    <string name="settings_sessions_open_at_launch_new_session">Phiên mới</string>
+    <string name="settings_sessions_open_at_launch_last_session">Phiên gần nhất</string>
+    <string name="settings_sessions_open_at_launch_footer">Nội dung hiển thị khi bạn mở ứng dụng hoặc quay lại sau một lúc. Chọn một phiên bằng mục Mở khi khởi động trong menu của phiên đó.</string>
     <string name="settings_sessions_open_sessions_footer">Phiên đang mở giữ các phiên bạn mở ở đầu danh sách cho đến khi bạn đóng chúng.</string>
     <string name="settings_sessions_servers_header">Hiển thị phiên từ</string>
     <string name="settings_sessions_servers_footer">Danh sách phiên cũng hiển thị phiên từ các máy chủ khác của bạn. Mở một phiên sẽ chuyển sang máy chủ của phiên đó.</string>

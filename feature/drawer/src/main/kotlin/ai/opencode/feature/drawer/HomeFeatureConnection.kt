@@ -7,6 +7,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
@@ -610,9 +611,9 @@ internal fun State.appLeft(at: Instant): State {
 }
 
 /**
- * Back from the background: after [HomeFeature.newSessionAfterAway], a session on screen gives way
- * to a new one. A live call or recording keeps its screen, and anything opened on the way back (a
- * notification, a link) wins.
+ * Back from the background: after [HomeFeature.newSessionAfterAway], the screen gives way to what
+ * Open at Launch asks for: the chosen session, or a new one under New Session. A live call or
+ * recording keeps its screen, and anything opened on the way back (a notification, a link) wins.
  */
 internal fun State.returnedToApp(now: Instant): State {
     if (isWindowLocal) return this
@@ -624,10 +625,18 @@ internal fun State.returnedToApp(now: Instant): State {
     if (leftGeneration != detailGeneration) return s
     if (selectedTranscriptFetch != null || pendingSubagentPush != null) return s
     val detail = sessionDetail ?: return s
-    if (detail.isDraft || detail.voice?.phase?.isTerminal == false || detail.carriedDictation != null) return s
+    if (detail.voice?.phase?.isTerminal == false || detail.carriedDictation != null) return s
     if (subagentStack.any { it.carriedDictation != null }) return s
+    val (checked, chosen) = s.checkingOpenAtLaunchSession()
+    if (chosen != null) {
+        // Already there, or words waiting in a new session: it stays.
+        if (detail.session?.id == chosen.id || (detail.isDraft && detail.hasPromptContent)) return checked
+        AppLog.app.info { "away ${Duration.between(leftAt, now).seconds}s opens the open at launch session" }
+        return checked.leavingCatchUp().openingAtLaunch(chosen, reason = "you came back after a while")
+    }
+    if (checked.openAtLaunch != OpenAtLaunch.NewSession || detail.isDraft) return checked
     AppLog.app.info { "away ${Duration.between(leftAt, now).seconds}s opens a new session" }
-    return s.leavingCatchUp().openingDraft(reason = "you came back after a while")
+    return checked.leavingCatchUp().openingDraft(reason = "you came back after a while")
 }
 
 internal fun State.forgettingAppLeft(): State {

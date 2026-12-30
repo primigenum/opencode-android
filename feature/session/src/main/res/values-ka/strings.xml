@@ -80,6 +80,7 @@
     <string name="session_unread">წაუკითხავი</string>
     <string name="session_mute">დადუმება</string>
     <string name="session_muted">დადუმებული</string>
+    <string name="session_open_at_launch">გაშვებისას გახსნა</string>
     <string name="session_compact">კომპაქტური</string>
     <string name="session_fork">განშტოება</string>
     <string name="session_toggle_on_description">ჩართული</string>

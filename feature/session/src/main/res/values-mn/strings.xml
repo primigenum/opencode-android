@@ -80,6 +80,7 @@
     <string name="session_unread">Уншаагүй</string>
     <string name="session_mute">Мэдэгдлийг хаах</string>
     <string name="session_muted">Мэдэгдлийг хаасан</string>
+    <string name="session_open_at_launch">Эхлэхэд нээх</string>
     <string name="session_compact">Хураангуй</string>
     <string name="session_fork">Салаалах</string>
     <string name="session_toggle_on_description">Асаалттай</string>

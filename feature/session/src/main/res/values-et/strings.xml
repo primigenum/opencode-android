@@ -80,6 +80,7 @@
     <string name="session_unread">Lugemata</string>
     <string name="session_mute">Vaigista</string>
     <string name="session_muted">Vaigistatud</string>
+    <string name="session_open_at_launch">Ava käivitamisel</string>
     <string name="session_compact">Kompaktne</string>
     <string name="session_fork">Hargne</string>
     <string name="session_toggle_on_description">Sees</string>

@@ -80,6 +80,7 @@
     <string name="session_unread">Ungelesen</string>
     <string name="session_mute">Stummschalten</string>
     <string name="session_muted">Stummgeschaltet</string>
+    <string name="session_open_at_launch">Beim Start öffnen</string>
     <string name="session_compact">Komprimieren</string>
     <string name="session_fork">Abzweigen</string>
     <string name="session_toggle_on_description">Ein</string>

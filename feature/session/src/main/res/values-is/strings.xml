@@ -80,6 +80,7 @@
     <string name="session_unread">Ólesið</string>
     <string name="session_mute">Þagga</string>
     <string name="session_muted">Þögguð</string>
+    <string name="session_open_at_launch">Opna við ræsingu</string>
     <string name="session_compact">Þjappa</string>
     <string name="session_fork">Kvísla</string>
     <string name="session_toggle_on_description">Kveikt</string>

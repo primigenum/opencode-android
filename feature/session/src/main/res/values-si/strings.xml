@@ -80,6 +80,7 @@
     <string name="session_unread">නොකියවූ</string>
     <string name="session_mute">නිහඬ කරන්න</string>
     <string name="session_muted">නිහඬ කළ</string>
+    <string name="session_open_at_launch">ආරම්භයේදී විවෘත කරන්න</string>
     <string name="session_compact">සංක්ෂිප්ත</string>
     <string name="session_fork">ෆෝක් කරන්න</string>
     <string name="session_toggle_on_description">සක්‍රියයි</string>

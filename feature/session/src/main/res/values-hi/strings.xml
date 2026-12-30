@@ -80,6 +80,7 @@
     <string name="session_unread">न पढ़े गए</string>
     <string name="session_mute">म्यूट करें</string>
     <string name="session_muted">म्यूट</string>
+    <string name="session_open_at_launch">शुरुआत में खोलें</string>
     <string name="session_compact">संक्षिप्त</string>
     <string name="session_fork">फ़ोर्क करें</string>
     <string name="session_toggle_on_description">चालू</string>

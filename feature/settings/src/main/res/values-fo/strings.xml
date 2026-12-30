@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Setulisti</string>
     <string name="settings_sessions_group_by">Bólka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>
+    <string name="settings_sessions_open_at_launch">Opna við byrjan</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nýggj seta</string>
+    <string name="settings_sessions_open_at_launch_last_session">Seinasta seta</string>
+    <string name="settings_sessions_open_at_launch_footer">Hvat forritið vísir, tá ið tú opnar tað ella kemur aftur eftir eina løtu. Brúka “Opna við byrjan” í valmyndini hjá eini setu fyri at velja hana.</string>
     <string name="settings_sessions_open_sessions_footer">Opnar setur heldur setunum, sum tú opnar, ovast á listanum, til tú letur tær aftur.</string>
     <string name="settings_sessions_servers_header">Vís setur frá</string>
     <string name="settings_sessions_servers_footer">Setulistin vísir eisini setur frá tínum øðrum ambætarum. Opnar tú eina, verður skift til ambætaran hjá henni.</string>

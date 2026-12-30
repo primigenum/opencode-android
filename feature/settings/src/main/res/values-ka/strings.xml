@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">სესიების სია</string>
     <string name="settings_sessions_group_by">დაჯგუფება</string>
     <string name="settings_sessions_open_sessions">გახსნილი სესიები</string>
+    <string name="settings_sessions_open_at_launch">გაშვებისას გახსნა</string>
+    <string name="settings_sessions_open_at_launch_new_session">ახალი სესია</string>
+    <string name="settings_sessions_open_at_launch_last_session">ბოლო სესია</string>
+    <string name="settings_sessions_open_at_launch_footer">რას აჩვენებს აპი გახსნისას ან გარკვეული დროის შემდეგ დაბრუნებისას. სესიის ასარჩევად მის მენიუში გამოიყენეთ „გაშვებისას გახსნა“.</string>
     <string name="settings_sessions_open_sessions_footer">„გახსნილი სესიები“ თქვენ მიერ გახსნილ სესიებს სიის თავში ტოვებს, სანამ არ დახურავთ.</string>
     <string name="settings_sessions_servers_header">სესიების ჩვენება სერვერებიდან</string>
     <string name="settings_sessions_servers_footer">სესიების სიაში თქვენი სხვა სერვერების სესიებიც გამოჩნდება. რომელიმეს გახსნისას მის სერვერზე გადაერთვებით.</string>

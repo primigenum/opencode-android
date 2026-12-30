@@ -80,6 +80,7 @@
     <string name="session_unread">Olvasatlan</string>
     <string name="session_mute">Némítás</string>
     <string name="session_muted">Némított</string>
+    <string name="session_open_at_launch">Megnyitás indításkor</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Elágazás</string>
     <string name="session_toggle_on_description">Bekapcsolva</string>

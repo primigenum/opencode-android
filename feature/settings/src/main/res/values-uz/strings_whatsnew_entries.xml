@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Brauzer orqali kiring, API kalitini saqlang yoki OpenCode serveringizda allaqachon mavjud kirish ma’lumotlaridan foydalaning.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Ulangach darhol yangi modellardan birini tanlash uchun /connect buyrug‘idan boshlang. Hisoblarni istalgan vaqtda almashtiring, nomini o‘zgartiring yoki olib tashlang.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Xabar yozish maydonida /connect deb yozing va provayderni tanlang</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Oxirgi kirgan sessiyangizni ochadi. Sozlamalar › Seanslar bo‘limida «Yangi sessiya» yoki muayyan sessiyani tanlang.</string>
 </resources>

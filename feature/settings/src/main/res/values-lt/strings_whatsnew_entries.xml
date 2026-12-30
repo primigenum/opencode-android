@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Prisijunkite naršyklėje, išsaugokite API raktą arba naudokite prisijungimą, kuris jau yra jūsų OpenCode serveryje.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Pradėkite nuo /connect, kad prijungę iškart galėtumėte pasirinkti vieną iš naujų modelių. Bet kada perjunkite, pervardykite arba pašalinkite paskyras.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Įveskite /connect rašymo lauke ir pasirinkite teikėją</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Atidaro seansą, kuriame buvote. Pasirinkite „Naujas seansas“ arba konkretų seansą skiltyje Nustatymai › Sesijos.</string>
 </resources>

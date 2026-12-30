@@ -80,6 +80,7 @@
     <string name="session_unread">ຍັງບໍ່ອ່ານ</string>
     <string name="session_mute">ປິດສຽງ</string>
     <string name="session_muted">ປິດສຽງໄວ້</string>
+    <string name="session_open_at_launch">ເປີດຕອນເປີດແອັບ</string>
     <string name="session_compact">ກະທັດຮັດ</string>
     <string name="session_fork">ແຍກເຊດຊັນ</string>
     <string name="session_toggle_on_description">ເປີດ</string>

@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Log masuk dalam pelayar anda, simpan kunci API, atau gunakan log masuk yang sedia ada pada pelayan OpenCode anda.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Mulakan dari /connect untuk memilih salah satu model baharu sejurus selepas menyambung. Tukar akaun, tukar nama atau alih keluar pada bila-bila masa.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Taip /connect dalam ruang karang dan pilih penyedia</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Membuka sesi yang anda gunakan sebelum ini. Pilih Sesi baharu atau sesi tertentu dalam Tetapan › Sesi.</string>
 </resources>

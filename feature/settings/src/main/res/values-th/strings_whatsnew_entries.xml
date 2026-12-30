@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">ลงชื่อเข้าใช้ในเบราว์เซอร์ บันทึกคีย์ API หรือใช้ข้อมูลการลงชื่อเข้าใช้ที่มีอยู่แล้วบนเซิร์ฟเวอร์ OpenCode ของคุณ</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">เริ่มจาก /connect เพื่อเลือกโมเดลใหม่ได้ทันทีหลังเชื่อมต่อ สลับบัญชี เปลี่ยนชื่อ หรือเอาออกได้ทุกเมื่อ</string>
     <string name="settings_whatsnew_entry_connect_providers_example">พิมพ์ /connect ในช่องเขียนข้อความแล้วเลือกผู้ให้บริการ</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">เปิดเซสชันที่คุณเปิดค้างไว้ เลือก “เซสชันใหม่” หรือเซสชันที่ต้องการได้ในการตั้งค่า › เซสชัน</string>
 </resources>

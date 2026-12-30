@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">세션 목록</string>
     <string name="settings_sessions_group_by">그룹화 기준</string>
     <string name="settings_sessions_open_sessions">열린 세션</string>
+    <string name="settings_sessions_open_at_launch">시작 시 열기</string>
+    <string name="settings_sessions_open_at_launch_new_session">새 세션</string>
+    <string name="settings_sessions_open_at_launch_last_session">마지막 세션</string>
+    <string name="settings_sessions_open_at_launch_footer">앱을 열거나 자리를 비웠다가 돌아왔을 때 표시되는 화면이에요. 세션 메뉴에서 \'시작 시 열기\'를 선택해 원하는 세션을 지정할 수 있어요.</string>
     <string name="settings_sessions_open_sessions_footer">열린 세션은 내가 연 세션을 닫을 때까지 목록 맨 위에 유지해요.</string>
     <string name="settings_sessions_servers_header">세션을 표시할 서버</string>
     <string name="settings_sessions_servers_footer">세션 목록에 다른 서버의 세션도 표시돼요. 세션을 열면 해당 서버로 전환돼요.</string>

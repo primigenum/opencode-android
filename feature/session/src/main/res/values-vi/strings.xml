@@ -80,6 +80,7 @@
     <string name="session_unread">Chưa đọc</string>
     <string name="session_mute">Tắt thông báo</string>
     <string name="session_muted">Đã tắt thông báo</string>
+    <string name="session_open_at_launch">Mở khi khởi động</string>
     <string name="session_compact">Nhỏ gọn</string>
     <string name="session_fork">Tách nhánh</string>
     <string name="session_toggle_on_description">Bật</string>

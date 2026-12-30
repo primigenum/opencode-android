@@ -80,6 +80,7 @@
     <string name="session_unread">Ólisið</string>
     <string name="session_mute">Sløkk fráboðanir</string>
     <string name="session_muted">Fráboðanir sløktar</string>
+    <string name="session_open_at_launch">Opna við byrjan</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Greina</string>
     <string name="session_toggle_on_description">Tendrað</string>

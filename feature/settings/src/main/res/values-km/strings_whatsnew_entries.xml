@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">ចូលគណនីក្នុងកម្មវិធីរុករករបស់អ្នក រក្សាទុកសោ API ឬប្រើការចូលគណនីដែលមានស្រាប់នៅលើម៉ាស៊ីនមេ OpenCode របស់អ្នក។</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">ចាប់ផ្ដើមពី /connect ដើម្បីជ្រើសរើសម៉ូដែលថ្មីណាមួយភ្លាមៗបន្ទាប់ពីភ្ជាប់។ ប្តូរ ប្តូរឈ្មោះ ឬដកគណនីចេញបានគ្រប់ពេល។</string>
     <string name="settings_whatsnew_entry_connect_providers_example">វាយ /connect ក្នុងប្រអប់សរសេរ ហើយជ្រើសរើសអ្នកផ្តល់សេវា</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">បើកសម័យដែលអ្នកបានប្រើចុងក្រោយ។ ជ្រើសរើស «សម័យថ្មី» ឬសម័យជាក់លាក់មួយក្នុង ការកំណត់ › សម័យ។</string>
 </resources>

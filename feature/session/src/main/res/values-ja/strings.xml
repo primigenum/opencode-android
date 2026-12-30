@@ -80,6 +80,7 @@
     <string name="session_unread">未読</string>
     <string name="session_mute">ミュート</string>
     <string name="session_muted">ミュート中</string>
+    <string name="session_open_at_launch">起動時に開く</string>
     <string name="session_compact">コンパクト</string>
     <string name="session_fork">フォーク</string>
     <string name="session_toggle_on_description">オン</string>

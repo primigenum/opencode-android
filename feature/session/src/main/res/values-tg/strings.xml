@@ -80,6 +80,7 @@
     <string name="session_unread">Нохонда</string>
     <string name="session_mute">Огоҳиҳоро хомӯш кунед</string>
     <string name="session_muted">Бе огоҳӣ</string>
+    <string name="session_open_at_launch">Ҳангоми оғоз кушодан</string>
     <string name="session_compact">Фишурда</string>
     <string name="session_fork">Шоха созед</string>
     <string name="session_toggle_on_description">Фаъол</string>

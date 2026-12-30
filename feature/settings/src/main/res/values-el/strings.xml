@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Λίστα συνεδριών</string>
     <string name="settings_sessions_group_by">Ομαδοποίηση κατά</string>
     <string name="settings_sessions_open_sessions">Ανοιχτές συνεδρίες</string>
+    <string name="settings_sessions_open_at_launch">Άνοιγμα κατά την εκκίνηση</string>
+    <string name="settings_sessions_open_at_launch_new_session">Νέα συνεδρία</string>
+    <string name="settings_sessions_open_at_launch_last_session">Τελευταία συνεδρία</string>
+    <string name="settings_sessions_open_at_launch_footer">Τι εμφανίζει η εφαρμογή όταν την ανοίγετε ή επιστρέφετε μετά από κάποια ώρα. Επιλέξτε μια συνεδρία με το «Άνοιγμα κατά την εκκίνηση» στο μενού της.</string>
     <string name="settings_sessions_open_sessions_footer">Η επιλογή «Ανοιχτές συνεδρίες» διατηρεί τις συνεδρίες που ανοίγετε στην κορυφή της λίστας μέχρι να τις κλείσετε.</string>
     <string name="settings_sessions_servers_header">Εμφάνιση συνεδριών από</string>
     <string name="settings_sessions_servers_footer">Η λίστα συνεδριών εμφανίζει επίσης συνεδρίες από τους άλλους διακομιστές σας. Αν ανοίξετε μία, γίνεται εναλλαγή στον διακομιστή της.</string>

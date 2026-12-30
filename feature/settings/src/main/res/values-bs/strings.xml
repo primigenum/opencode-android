@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Lista sesija</string>
     <string name="settings_sessions_group_by">Grupiši po</string>
     <string name="settings_sessions_open_sessions">Otvorene sesije</string>
+    <string name="settings_sessions_open_at_launch">Otvori pri pokretanju</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova sesija</string>
+    <string name="settings_sessions_open_at_launch_last_session">Posljednja sesija</string>
+    <string name="settings_sessions_open_at_launch_footer">Šta aplikacija prikazuje kad je otvoriš ili se vratiš nakon nekog vremena. Odaberi sesiju opcijom Otvori pri pokretanju u njenom meniju.</string>
     <string name="settings_sessions_open_sessions_footer">Opcija Otvorene sesije drži sesije koje otvoriš na vrhu liste dok ih ne zatvoriš.</string>
     <string name="settings_sessions_servers_header">Prikaži sesije sa</string>
     <string name="settings_sessions_servers_footer">Lista sesija prikazuje i sesije s tvojih ostalih servera. Otvaranjem neke od njih prebacuješ se na njen server.</string>

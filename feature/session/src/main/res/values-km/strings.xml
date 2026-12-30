@@ -80,6 +80,7 @@
     <string name="session_unread">មិនទាន់អាន</string>
     <string name="session_mute">បិទការជូនដំណឹង</string>
     <string name="session_muted">បានបិទការជូនដំណឹង</string>
+    <string name="session_open_at_launch">បើកពេលចាប់ផ្តើម</string>
     <string name="session_compact">បង្រួម</string>
     <string name="session_fork">បំបែកទៅសម័យថ្មី</string>
     <string name="session_toggle_on_description">បើក</string>

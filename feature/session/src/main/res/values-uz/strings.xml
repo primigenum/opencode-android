@@ -80,6 +80,7 @@
     <string name="session_unread">O‘qilmagan</string>
     <string name="session_mute">Bildirishnomalarni o‘chirish</string>
     <string name="session_muted">Bildirishnomalar o‘chirilgan</string>
+    <string name="session_open_at_launch">Ishga tushganda ochish</string>
     <string name="session_compact">Ixcham</string>
     <string name="session_fork">Tarmoqlash</string>
     <string name="session_toggle_on_description">Yoqilgan</string>

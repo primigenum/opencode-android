@@ -80,6 +80,7 @@
     <string name="session_unread">Okunmamış</string>
     <string name="session_mute">Sessize al</string>
     <string name="session_muted">Sessize alındı</string>
+    <string name="session_open_at_launch">Açılışta aç</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Dallandır</string>
     <string name="session_toggle_on_description">Açık</string>

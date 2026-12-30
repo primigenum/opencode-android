@@ -80,6 +80,7 @@
     <string name="session_unread">Непрочитано</string>
     <string name="session_mute">Утишај</string>
     <string name="session_muted">Утишано</string>
+    <string name="session_open_at_launch">Отвори при покретању</string>
     <string name="session_compact">Цомпацт</string>
     <string name="session_fork">Нова грана</string>
     <string name="session_toggle_on_description">Укључено</string>

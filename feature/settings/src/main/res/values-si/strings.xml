@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">සැසි ලැයිස්තුව</string>
     <string name="settings_sessions_group_by">සමූහගත කරන්න</string>
     <string name="settings_sessions_open_sessions">විවෘත සැසි</string>
+    <string name="settings_sessions_open_at_launch">ආරම්භයේදී විවෘත කරන්න</string>
+    <string name="settings_sessions_open_at_launch_new_session">නව සැසිය</string>
+    <string name="settings_sessions_open_at_launch_last_session">අවසන් සැසිය</string>
+    <string name="settings_sessions_open_at_launch_footer">ඔබ යෙදුම විවෘත කරන විට හෝ ටික වේලාවකට පසු ආපසු එන විට පෙන්වන දේ. සැසියක මෙනුවේ ඇති “ආරම්භයේදී විවෘත කරන්න” මඟින් සැසියක් තෝරන්න.</string>
     <string name="settings_sessions_open_sessions_footer">විවෘත සැසි මඟින් ඔබ විවෘත කරන සැසි, ඒවා වසන තෙක් ලැයිස්තුවේ ඉහළින් තබා ගනී.</string>
     <string name="settings_sessions_servers_header">සැසි පෙන්වන සේවාදායකයන්</string>
     <string name="settings_sessions_servers_footer">සැසි ලැයිස්තුවේ ඔබේ අනෙක් සේවාදායකයන්ගේ සැසි ද පෙන්වයි. ඉන් එකක් විවෘත කළ විට එහි සේවාදායකයට මාරු වේ.</string>

@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Lista e sesioneve</string>
     <string name="settings_sessions_group_by">Grupo sipas</string>
     <string name="settings_sessions_open_sessions">Sesionet e hapura</string>
+    <string name="settings_sessions_open_at_launch">Hap në nisje</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesion i ri</string>
+    <string name="settings_sessions_open_at_launch_last_session">Sesioni i fundit</string>
+    <string name="settings_sessions_open_at_launch_footer">Çfarë tregon aplikacioni kur e hap ose kthehesh pas një kohe. Zgjidh një sesion me \"Hap në nisje\" në menynë e tij.</string>
     <string name="settings_sessions_open_sessions_footer">“Sesionet e hapura” i mban në krye të listës sesionet që hap, derisa t\'i mbyllësh.</string>
     <string name="settings_sessions_servers_header">Trego sesionet nga</string>
     <string name="settings_sessions_servers_footer">Lista e sesioneve tregon edhe sesione nga serverët e tu të tjerë. Kur hap një sesion, kalon te serveri i tij.</string>

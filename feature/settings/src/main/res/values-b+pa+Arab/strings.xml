@@ -84,6 +84,10 @@
     <string name="settings_sessions_list_header">سیشن دی فہرست</string>
     <string name="settings_sessions_group_by">گروپ کرو</string>
     <string name="settings_sessions_open_sessions">کھلے سیشن</string>
+    <string name="settings_sessions_open_at_launch">لانچ تے کھولو</string>
+    <string name="settings_sessions_open_at_launch_new_session">نواں سیشن</string>
+    <string name="settings_sessions_open_at_launch_last_session">آخری سیشن</string>
+    <string name="settings_sessions_open_at_launch_footer">جدوں تسیں ایپ کھولو یا کجھ دیر بعد واپس آؤ تاں ایپ کیہ وکھاؤندی اے۔ کسے سیشن نوں اوہدے مینو وچ \"لانچ تے کھولو\" نال چنو۔</string>
     <string name="settings_sessions_open_sessions_footer">کھلے سیشن تہاڈے کھولے ہوئے سیشناں نوں فہرست دے اُتے رکھدا اے جدوں تک تسیں اوہناں نوں بند نئیں کردے۔</string>
     <string name="settings_sessions_servers_header">ایہناں توں سیشن وکھاؤ</string>
     <string name="settings_sessions_servers_footer">سیشن دی فہرست تہاڈے ہور سرورز دے سیشن وی وکھاندی اے۔ کسے نوں کھولن نال تسیں اوس دے سرور تے چلے جاؤ گے۔</string>

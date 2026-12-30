@@ -85,6 +85,10 @@
     <string name="settings_sessions_list_header">רשימת הפעלות</string>
     <string name="settings_sessions_group_by">קיבוץ לפי</string>
     <string name="settings_sessions_open_sessions">הפעלות פתוחות</string>
+    <string name="settings_sessions_open_at_launch">פתח בהפעלת האפליקציה</string>
+    <string name="settings_sessions_open_at_launch_new_session">הפעלה חדשה</string>
+    <string name="settings_sessions_open_at_launch_last_session">ההפעלה האחרונה</string>
+    <string name="settings_sessions_open_at_launch_footer">מה שהאפליקציה מציגה כשאתה פותח אותה או חוזר אליה אחרי זמן מה. בחר הפעלה באמצעות \"פתח בהפעלת האפליקציה\" בתפריט שלה.</string>
     <string name="settings_sessions_open_sessions_footer">האפשרות \"הפעלות פתוחות\" משאירה את ההפעלות שפתחת בראש הרשימה עד שתסגור אותן.</string>
     <string name="settings_sessions_servers_header">הצג הפעלות מ-</string>
     <string name="settings_sessions_servers_footer">רשימת ההפעלות מציגה גם הפעלות מהשרתים האחרים שלך. פתיחת הפעלה תעבור לשרת שלה.</string>

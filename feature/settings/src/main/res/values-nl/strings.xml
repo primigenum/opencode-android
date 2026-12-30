@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessielijst</string>
     <string name="settings_sessions_group_by">Groeperen op</string>
     <string name="settings_sessions_open_sessions">Open sessies</string>
+    <string name="settings_sessions_open_at_launch">Openen bij opstarten</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nieuwe sessie</string>
+    <string name="settings_sessions_open_at_launch_last_session">Laatste sessie</string>
+    <string name="settings_sessions_open_at_launch_footer">Wat de app laat zien als je hem opent of na een tijdje terugkomt. Kies een sessie via Openen bij opstarten in het sessiemenu.</string>
     <string name="settings_sessions_open_sessions_footer">Met Open sessies blijven de sessies die je opent bovenaan de lijst staan tot je ze sluit.</string>
     <string name="settings_sessions_servers_header">Sessies tonen van</string>
     <string name="settings_sessions_servers_footer">De sessielijst toont ook sessies van je andere servers. Als je er een opent, wissel je naar die server.</string>

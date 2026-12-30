@@ -79,6 +79,7 @@
     <string name="session_unread">ނުކިޔާ</string>
     <string name="session_mute">މިއުޓް ކުރާ</string>
     <string name="session_muted">މިއުޓްކޮށްފައި</string>
+    <string name="session_open_at_launch">ފެށޭއިރު ހުޅުވުން</string>
     <string name="session_compact">ކުރުކުރާ</string>
     <string name="session_fork">ފޯކް ކުރާ</string>
     <string name="session_toggle_on_description">އޮން</string>

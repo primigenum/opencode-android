@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">Senarai sesi</string>
     <string name="settings_sessions_group_by">Kumpulkan mengikut</string>
     <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_at_launch">Buka semasa dilancarkan</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesi baharu</string>
+    <string name="settings_sessions_open_at_launch_last_session">Sesi terakhir</string>
+    <string name="settings_sessions_open_at_launch_footer">Apa yang dipaparkan aplikasi apabila anda membukanya, atau kembali selepas beberapa lama. Pilih sesi menggunakan Buka semasa dilancarkan dalam menunya.</string>
     <string name="settings_sessions_open_sessions_footer">Sesi terbuka mengekalkan sesi yang anda buka di bahagian atas senarai sehingga anda menutupnya.</string>
     <string name="settings_sessions_servers_header">Tunjukkan sesi dari</string>
     <string name="settings_sessions_servers_footer">Senarai sesi juga menunjukkan sesi dari pelayan anda yang lain. Membuka satu sesi akan beralih ke pelayannya.</string>

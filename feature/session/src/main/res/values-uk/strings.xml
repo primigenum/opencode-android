@@ -80,6 +80,7 @@
     <string name="session_unread">Непрочитані</string>
     <string name="session_mute">Вимкнути сповіщення</string>
     <string name="session_muted">Сповіщення вимкнено</string>
+    <string name="session_open_at_launch">Відкривати під час запуску</string>
     <string name="session_compact">Стиснути</string>
     <string name="session_fork">Відгалузити</string>
     <string name="session_toggle_on_description">Увімкнено</string>

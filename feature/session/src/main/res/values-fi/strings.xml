@@ -80,6 +80,7 @@
     <string name="session_unread">Lukematon</string>
     <string name="session_mute">Mykistä</string>
     <string name="session_muted">Mykistetty</string>
+    <string name="session_open_at_launch">Avaa käynnistettäessä</string>
     <string name="session_compact">Tiivistä</string>
     <string name="session_fork">Haarauta</string>
     <string name="session_toggle_on_description">Käytössä</string>

@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">セッション一覧</string>
     <string name="settings_sessions_group_by">グループ化</string>
     <string name="settings_sessions_open_sessions">開いているセッション</string>
+    <string name="settings_sessions_open_at_launch">起動時に開く</string>
+    <string name="settings_sessions_open_at_launch_new_session">新しいセッション</string>
+    <string name="settings_sessions_open_at_launch_last_session">前回のセッション</string>
+    <string name="settings_sessions_open_at_launch_footer">アプリを開いたときや、しばらく離れて戻ったときに表示する画面です。セッションのメニューにある「起動時に開く」から、開くセッションを選べます。</string>
     <string name="settings_sessions_open_sessions_footer">「開いているセッション」は、開いたセッションを閉じるまで一覧の上部に表示し続けます。</string>
     <string name="settings_sessions_servers_header">セッションの表示元</string>
     <string name="settings_sessions_servers_footer">他のサーバーのセッションもセッション一覧に表示されます。開くとそのサーバーに切り替わります。</string>

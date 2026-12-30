@@ -80,6 +80,7 @@
     <string name="session_unread">Ongelezen</string>
     <string name="session_mute">Dempen</string>
     <string name="session_muted">Gedempt</string>
+    <string name="session_open_at_launch">Openen bij opstarten</string>
     <string name="session_compact">Comprimeren</string>
     <string name="session_fork">Afsplitsen</string>
     <string name="session_toggle_on_description">Aan</string>

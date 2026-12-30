@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Seznam relací</string>
     <string name="settings_sessions_group_by">Seskupit podle</string>
     <string name="settings_sessions_open_sessions">Otevřené relace</string>
+    <string name="settings_sessions_open_at_launch">Otevřít při spuštění</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nová relace</string>
+    <string name="settings_sessions_open_at_launch_last_session">Poslední relace</string>
+    <string name="settings_sessions_open_at_launch_footer">Co aplikace zobrazí, když ji otevřete nebo se po delší době vrátíte. Relaci vyberete volbou Otevřít při spuštění v její nabídce.</string>
     <string name="settings_sessions_open_sessions_footer">Funkce Otevřené relace ponechá relace, které otevřete, nahoře v seznamu, dokud je nezavřete.</string>
     <string name="settings_sessions_servers_header">Zobrazit relace ze serverů</string>
     <string name="settings_sessions_servers_footer">Seznam relací zobrazuje i relace z vašich ostatních serverů. Když některou otevřete, přepnete se na její server.</string>

@@ -80,6 +80,7 @@
     <string name="session_unread">མ་ལྷགཔ།</string>
     <string name="session_mute">བརྡ་བསྐུལ་བཀག</string>
     <string name="session_muted">བརྡ་བསྐུལ་བཀག་ཡོདཔ།</string>
+    <string name="session_open_at_launch">འགོ་འབྱེད་སྐབས་ཁ་ཕྱེ།</string>
     <string name="session_compact">བསྡུ་སྒྲིག།</string>
     <string name="session_fork">ཕོརཀ།</string>
     <string name="session_toggle_on_description">ཨཱོན།</string>

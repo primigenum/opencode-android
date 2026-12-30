@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">ເຂົ້າສູ່ລະບົບໃນເບຣາວເຊີ, ບັນທຶກລະຫັດ API ຫຼື ໃຊ້ຂໍ້ມູນເຂົ້າສູ່ລະບົບທີ່ມີຢູ່ແລ້ວໃນເຊີບເວີ OpenCode ຂອງເຈົ້າ.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">ເລີ່ມຈາກ /connect ເພື່ອເລືອກຕົວແບບໃໝ່ໄດ້ທັນທີຫຼັງຈາກເຊື່ອມຕໍ່. ສະຫຼັບ, ປ່ຽນຊື່ ຫຼື ເອົາບັນຊີອອກໄດ້ທຸກເວລາ.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">ພິມ /connect ໃນຊ່ອງຂຽນຂໍ້ຄວາມ ແລ້ວເລືອກຜູ້ໃຫ້ບໍລິການ</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">ເປີດເຊດຊັນທີ່ເຈົ້າໃຊ້ຢູ່. ເລືອກ ເຊດຊັນໃໝ່ ຫຼື ເຊດຊັນສະເພາະໄດ້ໃນ ການຕັ້ງຄ່າ › ເຊດຊັນ.</string>
 </resources>

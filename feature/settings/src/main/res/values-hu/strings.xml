@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Munkamenetlista</string>
     <string name="settings_sessions_group_by">Csoportosítás</string>
     <string name="settings_sessions_open_sessions">Nyitott munkamenetek</string>
+    <string name="settings_sessions_open_at_launch">Megnyitás indításkor</string>
+    <string name="settings_sessions_open_at_launch_new_session">Új munkamenet</string>
+    <string name="settings_sessions_open_at_launch_last_session">Legutóbbi munkamenet</string>
+    <string name="settings_sessions_open_at_launch_footer">Ezt mutatja az alkalmazás megnyitáskor, vagy ha egy idő után visszatér. Egy adott munkamenetet a menüjében a Megnyitás indításkor lehetőséggel választhat ki.</string>
     <string name="settings_sessions_open_sessions_footer">A Nyitott munkamenetek a lista tetején tartja a megnyitott munkameneteket, amíg be nem zárja őket.</string>
     <string name="settings_sessions_servers_header">Munkamenetek megjelenítése innen</string>
     <string name="settings_sessions_servers_footer">A munkamenetlista a többi szerver munkameneteit is megjeleníti. Ha megnyit egyet, átvált a hozzá tartozó szerverre.</string>

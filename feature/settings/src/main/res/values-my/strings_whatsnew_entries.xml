@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">သင့်ဘရောက်ဇာတွင် အကောင့်ဝင်ပါ၊ API သော့ သိမ်းဆည်းပါ၊ သို့မဟုတ် သင့် OpenCode ဆာဗာတွင် ရှိပြီးသား အကောင့်ကို သုံးပါ။</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">ချိတ်ဆက်ပြီးသည်နှင့် မော်ဒယ်အသစ်များထဲမှ တစ်ခုကို ချက်ချင်းရွေးရန် /connect မှ စတင်ပါ။ အကောင့်များကို အချိန်မရွေး ပြောင်းလဲ၊ အမည်ပြောင်း သို့မဟုတ် ဖယ်ရှားနိုင်ပါသည်။</string>
     <string name="settings_whatsnew_entry_connect_providers_example">စာရေးကွက်တွင် /connect ရိုက်ထည့်ပြီး ဝန်ဆောင်မှုပေးသူတစ်ခု ရွေးပါ</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">သင် ရှိနေခဲ့သော စက်ရှင်ကို ဖွင့်ပေးသည်။ ဆက်တင်များ › ဆက်ရှင်များတွင် စက်ရှင်အသစ် သို့မဟုတ် သီးခြား စက်ရှင်တစ်ခုကို ရွေးပါ။</string>
 </resources>

@@ -80,6 +80,7 @@
     <string name="session_unread">မဖတ်ရသေး</string>
     <string name="session_mute">အသိပေးချက် ပိတ်ပါ</string>
     <string name="session_muted">အကြောင်းကြားချက် ပိတ်ထားသည်</string>
+    <string name="session_open_at_launch">စတင်ချိန်တွင် ဖွင့်ရန်</string>
     <string name="session_compact">ကျစ်လျစ်သော</string>
     <string name="session_fork">စက်ရှင်ခွဲပါ</string>
     <string name="session_toggle_on_description">ဖွင့်</string>

@@ -79,6 +79,7 @@
     <string name="session_unread">غير مقروءة</string>
     <string name="session_mute">كتم</string>
     <string name="session_muted">مكتومة</string>
+    <string name="session_open_at_launch">فتح عند بدء التشغيل</string>
     <string name="session_compact">إيجاز</string>
     <string name="session_fork">تفريع</string>
     <string name="session_toggle_on_description">تشغيل</string>

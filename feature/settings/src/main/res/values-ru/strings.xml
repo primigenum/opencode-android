@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Список сессий</string>
     <string name="settings_sessions_group_by">Группировка</string>
     <string name="settings_sessions_open_sessions">Открытые сессии</string>
+    <string name="settings_sessions_open_at_launch">Открывать при запуске</string>
+    <string name="settings_sessions_open_at_launch_new_session">Новая сессия</string>
+    <string name="settings_sessions_open_at_launch_last_session">Последняя сессия</string>
+    <string name="settings_sessions_open_at_launch_footer">Что приложение показывает при открытии или возвращении после перерыва. Выбрать сессию можно через «Открывать при запуске» в её меню.</string>
     <string name="settings_sessions_open_sessions_footer">Параметр «Открытые сессии» оставляет сессии, которые вы открываете, вверху списка, пока вы их не закроете.</string>
     <string name="settings_sessions_servers_header">Показывать сессии с серверов</string>
     <string name="settings_sessions_servers_footer">В списке сессий также отображаются сессии с других ваших серверов. При открытии одной из них вы переключитесь на её сервер.</string>

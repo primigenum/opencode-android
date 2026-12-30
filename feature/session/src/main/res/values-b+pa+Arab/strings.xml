@@ -79,6 +79,7 @@
     <string name="session_unread">اَن پڑھے</string>
     <string name="session_mute">خاموش کرو</string>
     <string name="session_muted">خاموش</string>
+    <string name="session_open_at_launch">لانچ تے کھولو</string>
     <string name="session_compact">مختصر کرو</string>
     <string name="session_fork">فورک کرو</string>
     <string name="session_toggle_on_description">چالو</string>

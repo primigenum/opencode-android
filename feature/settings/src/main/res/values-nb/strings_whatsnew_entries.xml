@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Logg på i nettleseren, lagre en API-nøkkel eller bruk en pålogging som allerede finnes på OpenCode-serveren din.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Start fra /connect for å velge en av de nye modellene rett etter tilkobling. Bytt konto, gi kontoer nytt navn eller fjern dem når som helst.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Skriv /connect i skrivefeltet og velg en leverandør</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Åpner sesjonen du var i. Velg Ny sesjon eller en bestemt sesjon i Innstillinger › Sesjoner.</string>
 </resources>

@@ -80,6 +80,7 @@
     <string name="session_unread">Nelasīta</string>
     <string name="session_mute">Apklusināt</string>
     <string name="session_muted">Apklusināta</string>
+    <string name="session_open_at_launch">Atvērt palaižot</string>
     <string name="session_compact">Saspiest</string>
     <string name="session_fork">Atzarot</string>
     <string name="session_toggle_on_description">Ieslēgts</string>

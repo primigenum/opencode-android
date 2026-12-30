@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">सेशन सूची</string>
     <string name="settings_sessions_group_by">समूहित करें</string>
     <string name="settings_sessions_open_sessions">खुले सेशन</string>
+    <string name="settings_sessions_open_at_launch">शुरुआत में खोलें</string>
+    <string name="settings_sessions_open_at_launch_new_session">नया सेशन</string>
+    <string name="settings_sessions_open_at_launch_last_session">पिछला सेशन</string>
+    <string name="settings_sessions_open_at_launch_footer">ऐप खोलने या कुछ समय बाद वापस आने पर क्या दिखाई दे। किसी सेशन के मेन्यू से “शुरुआत में खोलें” चुनकर उसे सेट करें।</string>
     <string name="settings_sessions_open_sessions_footer">खुले सेशन से आपके खोले हुए सेशन तब तक सूची में सबसे ऊपर रहते हैं, जब तक आप उन्हें बंद न करें।</string>
     <string name="settings_sessions_servers_header">इन सर्वर के सेशन दिखाएँ</string>
     <string name="settings_sessions_servers_footer">सेशन सूची में आपके अन्य सर्वर के सेशन भी दिखते हैं। कोई सेशन खोलने पर आप उसके सर्वर पर स्विच हो जाते हैं।</string>

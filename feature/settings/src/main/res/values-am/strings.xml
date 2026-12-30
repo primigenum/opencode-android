@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">የክፍለ ጊዜ ዝርዝር</string>
     <string name="settings_sessions_group_by">በቡድን አደራጅ</string>
     <string name="settings_sessions_open_sessions">ክፍት ክፍለ ጊዜዎች</string>
+    <string name="settings_sessions_open_at_launch">ሲጀምር ክፈት</string>
+    <string name="settings_sessions_open_at_launch_new_session">አዲስ ክፍለ ጊዜ</string>
+    <string name="settings_sessions_open_at_launch_last_session">የመጨረሻው ክፍለ ጊዜ</string>
+    <string name="settings_sessions_open_at_launch_footer">መተግበሪያውን ሲከፍቱ ወይም ቆይተው ሲመለሱ የሚታየው። በምናሌው ውስጥ ባለው «ሲጀምር ክፈት» አማራጭ ክፍለ ጊዜ ይምረጡ።</string>
     <string name="settings_sessions_open_sessions_footer">ክፍት ክፍለ ጊዜዎች የሚከፍቷቸውን ክፍለ ጊዜዎች እስኪዘጓቸው ድረስ በዝርዝሩ አናት ላይ ያቆያል።</string>
     <string name="settings_sessions_servers_header">ክፍለ ጊዜዎችን ከሚከተሉት አሳይ</string>
     <string name="settings_sessions_servers_footer">የክፍለ ጊዜ ዝርዝሩ የሌሎች አገልጋዮችዎን ክፍለ ጊዜዎችም ያሳያል። አንዱን መክፈት ወደ አገልጋዩ ይቀይራል።</string>

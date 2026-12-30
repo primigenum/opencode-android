@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Listă de sesiuni</string>
     <string name="settings_sessions_group_by">Grupează după</string>
     <string name="settings_sessions_open_sessions">Sesiuni deschise</string>
+    <string name="settings_sessions_open_at_launch">Deschide la pornire</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesiune nouă</string>
+    <string name="settings_sessions_open_at_launch_last_session">Ultima sesiune</string>
+    <string name="settings_sessions_open_at_launch_footer">Ce afișează aplicația când o deschizi sau când revii după un timp. Alege o sesiune cu „Deschide la pornire” din meniul ei.</string>
     <string name="settings_sessions_open_sessions_footer">„Sesiuni deschise” păstrează sesiunile pe care le deschizi în partea de sus a listei până le închizi.</string>
     <string name="settings_sessions_servers_header">Afișează sesiuni de pe</string>
     <string name="settings_sessions_servers_footer">Lista de sesiuni afișează și sesiuni de pe celelalte servere ale tale. Când deschizi una, treci pe serverul ei.</string>

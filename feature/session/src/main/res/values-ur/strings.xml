@@ -79,6 +79,7 @@
     <string name="session_unread">نہ پڑھا ہوا</string>
     <string name="session_mute">خاموش کریں</string>
     <string name="session_muted">خاموش</string>
+    <string name="session_open_at_launch">آغاز پر کھولیں</string>
     <string name="session_compact">مختصر کریں</string>
     <string name="session_fork">فورک کریں</string>
     <string name="session_toggle_on_description">آن</string>

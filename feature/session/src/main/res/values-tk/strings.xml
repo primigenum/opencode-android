@@ -80,6 +80,7 @@
     <string name="session_unread">Okalmadyk</string>
     <string name="session_mute">Duýduryşlary öçür</string>
     <string name="session_muted">Bildirişleri öçürilen</string>
+    <string name="session_open_at_launch">Açylyşda aç</string>
     <string name="session_compact">Ykjam</string>
     <string name="session_fork">Şahalandyr</string>
     <string name="session_toggle_on_description">Işledilen</string>

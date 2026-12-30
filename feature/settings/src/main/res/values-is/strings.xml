@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Setulisti</string>
     <string name="settings_sessions_group_by">Flokka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>
+    <string name="settings_sessions_open_at_launch">Opna við ræsingu</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ný seta</string>
+    <string name="settings_sessions_open_at_launch_last_session">Síðasta seta</string>
+    <string name="settings_sessions_open_at_launch_footer">Það sem forritið sýnir þegar þú opnar það eða kemur aftur eftir nokkurn tíma. Veldu setu með „Opna við ræsingu“ í valmynd hennar.</string>
     <string name="settings_sessions_open_sessions_footer">„Opnar setur“ heldur setunum sem þú opnar efst á listanum þar til þú lokar þeim.</string>
     <string name="settings_sessions_servers_header">Sýna setur frá</string>
     <string name="settings_sessions_servers_footer">Setulistinn sýnir líka setur frá öðrum netþjónum þínum. Ef þú opnar eina er skipt yfir á netþjón hennar.</string>

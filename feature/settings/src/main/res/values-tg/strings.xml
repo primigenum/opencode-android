@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Рӯйхати сессияҳо</string>
     <string name="settings_sessions_group_by">Гурӯҳбандӣ аз рӯи</string>
     <string name="settings_sessions_open_sessions">Сессияҳои кушода</string>
+    <string name="settings_sessions_open_at_launch">Ҳангоми оғоз кушодан</string>
+    <string name="settings_sessions_open_at_launch_new_session">Сеанси нав</string>
+    <string name="settings_sessions_open_at_launch_last_session">Сеанси охирин</string>
+    <string name="settings_sessions_open_at_launch_footer">Он чӣ барнома ҳангоми кушодан ё пас аз муддате баргаштан нишон медиҳад. Сеансро тавассути «Ҳангоми оғоз кушодан» дар менюи он интихоб кунед.</string>
     <string name="settings_sessions_open_sessions_footer">«Сессияҳои кушода» сессияҳоеро, ки мекушоед, то пӯшидани онҳо дар болои рӯйхат нигоҳ медорад.</string>
     <string name="settings_sessions_servers_header">Намоиши сессияҳо аз</string>
     <string name="settings_sessions_servers_footer">Рӯйхати сессияҳо инчунин сессияҳои серверҳои дигари шуморо нишон медиҳад. Бо кушодани яке аз онҳо ба сервери он мегузаред.</string>

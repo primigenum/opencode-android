@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">اپنے براؤزر وچ سائن ان کرو، API کلید محفوظ کرو، یا اوہ لاگ ان ورتو جہڑا پہلاں ای تہاڈے OpenCode سرور تے موجود اے۔</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">جڑن توں فوراً بعد نویں ماڈلاں وچوں کوئی اک چنن لئی /connect توں شروع کرو۔ کسے وی ویلے اکاؤنٹ بدلو، ناں بدلو یا ہٹاؤ۔</string>
     <string name="settings_whatsnew_entry_connect_providers_example">کمپوزر وچ /connect لکھو تے کوئی پرووائیڈر چنو</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">اوہ سیشن کھولدا اے جس وچ تسیں سی۔ ترتیبات › سیشن وچ نواں سیشن یا کوئی خاص سیشن چنو۔</string>
 </resources>

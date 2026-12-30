@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">התחבר בדפדפן, שמור מפתח API או השתמש בהתחברות שכבר קיימת בשרת OpenCode שלך.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">התחל מ-/connect כדי לבחור אחד מהמודלים החדשים מיד אחרי החיבור. תוכל להחליף, לשנות שם או להסיר חשבונות בכל עת.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">הקלד /connect בתיבת הכתיבה ובחר ספק</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">פותח את ההפעלה שהיית בה. בחר ״הפעלה חדשה״ או הפעלה מסוימת בהגדרות › הפעלות.</string>
 </resources>

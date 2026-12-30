@@ -80,6 +80,7 @@
     <string name="session_unread">Nieprzeczytane</string>
     <string name="session_mute">Wycisz</string>
     <string name="session_muted">Wyciszone</string>
+    <string name="session_open_at_launch">Otwieraj przy starcie</string>
     <string name="session_compact">Kompaktuj</string>
     <string name="session_fork">Rozwidlij</string>
     <string name="session_toggle_on_description">Włączone</string>

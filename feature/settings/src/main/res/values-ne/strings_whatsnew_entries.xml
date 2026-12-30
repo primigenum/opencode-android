@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">आफ्नो ब्राउजरमा साइन इन गर्नुहोस्, API कुञ्जी बचत गर्नुहोस् वा तपाईंको OpenCode सर्भरमा पहिले नै रहेको लगइन प्रयोग गर्नुहोस्।</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">जडान गरेलगत्तै नयाँ मोडेलहरूमध्ये एउटा छान्न /connect बाट सुरु गर्नुहोस्। खाताहरू जुनसुकै बेला बदल्नुहोस्, पुन: नामाकरण गर्नुहोस् वा हटाउनुहोस्।</string>
     <string name="settings_whatsnew_entry_connect_providers_example">सन्देश लेखनमा /connect टाइप गर्नुहोस् र प्रदायक छान्नुहोस्</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">तपाईं हुनुभएको सत्र खोल्छ। सेटिङहरू › सत्रहरूमा नयाँ सत्र वा कुनै निश्चित सत्र छान्नुहोस्।</string>
 </resources>

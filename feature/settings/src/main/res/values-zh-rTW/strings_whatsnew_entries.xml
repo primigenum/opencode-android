@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">在瀏覽器中登入、儲存 API 金鑰，或使用 OpenCode 伺服器上現有的登入資訊。</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">從 /connect 開始，連線後就能立即選擇新模型。隨時都能切換、重新命名或移除帳戶。</string>
     <string name="settings_whatsnew_entry_connect_providers_example">在輸入區輸入 /connect 並選擇提供者</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">開啟你上次所在的工作階段。可在「設定 › 工作階段」中選擇「新增工作階段」或指定工作階段。</string>
 </resources>

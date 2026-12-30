@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessiýa sanawy</string>
     <string name="settings_sessions_group_by">Toparlamak</string>
     <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>
+    <string name="settings_sessions_open_at_launch">Açylyşda aç</string>
+    <string name="settings_sessions_open_at_launch_new_session">Täze sessiýa</string>
+    <string name="settings_sessions_open_at_launch_last_session">Soňky sessiýa</string>
+    <string name="settings_sessions_open_at_launch_footer">Programmany açanyňyzda ýa-da biraz wagtdan soň dolananyňyzda näme görkezilýändigi. Sessiýany menýusyndaky «Açylyşda aç» arkaly saýlaň.</string>
     <string name="settings_sessions_open_sessions_footer">«Açyk sessiýalar» açan sessiýalaryňyzy olary ýapýançaňyz sanawyň ýokarsynda saklaýar.</string>
     <string name="settings_sessions_servers_header">Sessiýalary görkeziljek serwerler</string>
     <string name="settings_sessions_servers_footer">Sessiýa sanawy beýleki serwerleriňizdäki sessiýalary hem görkezýär. Birini açsaňyz, onuň serwerine geçilýär.</string>

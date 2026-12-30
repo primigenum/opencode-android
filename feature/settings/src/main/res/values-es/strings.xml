@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Lista de sesiones</string>
     <string name="settings_sessions_group_by">Agrupar por</string>
     <string name="settings_sessions_open_sessions">Sesiones abiertas</string>
+    <string name="settings_sessions_open_at_launch">Abrir al iniciar</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nueva sesión</string>
+    <string name="settings_sessions_open_at_launch_last_session">Última sesión</string>
+    <string name="settings_sessions_open_at_launch_footer">Lo que muestra la aplicación al abrirla o volver tras un tiempo. Elige una sesión con «Abrir al iniciar» en su menú.</string>
     <string name="settings_sessions_open_sessions_footer">Sesiones abiertas mantiene las sesiones que abres al principio de la lista hasta que las cierras.</string>
     <string name="settings_sessions_servers_header">Mostrar sesiones de</string>
     <string name="settings_sessions_servers_footer">La lista de sesiones también muestra sesiones de tus otros servidores. Al abrir una, se cambia a su servidor.</string>

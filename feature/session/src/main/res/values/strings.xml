@@ -81,6 +81,7 @@
     <string name="session_unread">Unread</string>
     <string name="session_mute">Mute</string>
     <string name="session_muted">Muted</string>
+    <string name="session_open_at_launch">Open at Launch</string>
     <string name="session_compact">Compact</string>
     <string name="session_fork">Fork</string>
     <string name="session_toggle_on_description">On</string>

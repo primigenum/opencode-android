@@ -84,6 +84,10 @@
     <string name="settings_sessions_list_header">ސެޝަން ލިސްޓް</string>
     <string name="settings_sessions_group_by">ގްރޫޕްކުރާ ގޮތް</string>
     <string name="settings_sessions_open_sessions">ހުޅުވާފައިވާ ސެޝަންތައް</string>
+    <string name="settings_sessions_open_at_launch">ފެށޭއިރު ހުޅުވުން</string>
+    <string name="settings_sessions_open_at_launch_new_session">އައު ސެޝަން</string>
+    <string name="settings_sessions_open_at_launch_last_session">އެންމެ ފަހު ސެޝަން</string>
+    <string name="settings_sessions_open_at_launch_footer">އެޕް ހުޅުވާއިރު، ނުވަތަ އިރުކޮޅެއް ފަހުން އަނބުރާ އަންނައިރު ދައްކާނެ އެއްޗެއް. ސެޝަނެއް ހޮވަން، އެ ސެޝަންގެ މެނޫއިން \"ފެށޭއިރު ހުޅުވުން\" ޚިޔާރުކުރާ.</string>
     <string name="settings_sessions_open_sessions_footer">\"ހުޅުވާފައިވާ ސެޝަންތައް\" އިން ތިބާ ހުޅުވާ ސެޝަންތައް ބަންދުކުރަންދެން ލިސްޓުގެ އެންމެ މަތީގައި ބަހައްޓައެވެ.</string>
     <string name="settings_sessions_servers_header">ސެޝަންތައް ދައްކާ ސަރވަރތައް</string>
     <string name="settings_sessions_servers_footer">ސެޝަން ލިސްޓުގައި ތިބާގެ އެހެން ސަރވަރތަކުގެ ސެޝަންތައް ވެސް ދައްކާނެއެވެ. އޭގެން ސެޝަނެއް ހުޅުވުމުން އެ ސަރވަރަށް ބަދަލުވާނެއެވެ.</string>

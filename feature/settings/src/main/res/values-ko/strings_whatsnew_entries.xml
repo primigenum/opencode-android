@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">브라우저에서 로그인하거나, API 키를 저장하거나, OpenCode 서버에 이미 있는 로그인 정보를 사용할 수 있어요.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">/connect에서 시작하면 연결 직후 새 모델 중 하나를 바로 선택할 수 있어요. 언제든지 계정을 전환하거나, 이름을 바꾸거나, 제거할 수 있어요.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">입력창에 /connect를 입력하고 프로바이더를 선택해 보세요</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">보던 세션을 열어요. 설정 › 세션에서 새 세션이나 특정 세션을 선택할 수 있어요.</string>
 </resources>

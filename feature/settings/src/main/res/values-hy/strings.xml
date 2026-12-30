@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Նիստերի ցուցակ</string>
     <string name="settings_sessions_group_by">Խմբավորել ըստ</string>
     <string name="settings_sessions_open_sessions">Բաց նիստեր</string>
+    <string name="settings_sessions_open_at_launch">Բացել մեկնարկին</string>
+    <string name="settings_sessions_open_at_launch_new_session">Նոր նիստ</string>
+    <string name="settings_sessions_open_at_launch_last_session">Վերջին նիստը</string>
+    <string name="settings_sessions_open_at_launch_footer">Այն, ինչ հավելվածը ցույց է տալիս, երբ բացում եք այն կամ որոշ ժամանակ անց վերադառնում։ Նիստ ընտրելու համար դրա մենյուում սեղմեք «Բացել մեկնարկին»։</string>
     <string name="settings_sessions_open_sessions_footer">«Բաց նիստեր»-ը ձեր բացած նիստերը պահում է ցուցակի վերևում, մինչև դրանք փակեք։</string>
     <string name="settings_sessions_servers_header">Որտեղից ցույց տալ նիստերը</string>
     <string name="settings_sessions_servers_footer">Նիստերի ցուցակում երևում են նաև ձեր մյուս սերվերների նիստերը։ Որևէ մեկը բացելիս կանցնեք դրա սերվերին։</string>

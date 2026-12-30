@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessiya siyahısı</string>
     <string name="settings_sessions_group_by">Qruplaşdır</string>
     <string name="settings_sessions_open_sessions">Açıq sessiyalar</string>
+    <string name="settings_sessions_open_at_launch">Açılışda aç</string>
+    <string name="settings_sessions_open_at_launch_new_session">Yeni sessiya</string>
+    <string name="settings_sessions_open_at_launch_last_session">Son sessiya</string>
+    <string name="settings_sessions_open_at_launch_footer">Tətbiqi açdıqda və ya bir müddət sonra qayıtdıqda nə göstəriləcəyi. Sessiya seçmək üçün onun menyusundan «Açılışda aç» seçin.</string>
     <string name="settings_sessions_open_sessions_footer">Açıq sessiyalar seçimi açdığınız sessiyaları bağlayana qədər siyahının yuxarısında saxlayır.</string>
     <string name="settings_sessions_servers_header">Sessiyaları buradan göstər</string>
     <string name="settings_sessions_servers_footer">Sessiya siyahısı digər serverlərinizdəki sessiyaları da göstərir. Birini açdıqda onun serverinə keçilir.</string>

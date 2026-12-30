@@ -80,6 +80,7 @@
     <string name="session_unread">Nepřečtené</string>
     <string name="session_mute">Ztlumit</string>
     <string name="session_muted">Ztlumené</string>
+    <string name="session_open_at_launch">Otevřít při spuštění</string>
     <string name="session_compact">Kompaktní</string>
     <string name="session_fork">Vytvořit větev</string>
     <string name="session_toggle_on_description">Zapnuto</string>

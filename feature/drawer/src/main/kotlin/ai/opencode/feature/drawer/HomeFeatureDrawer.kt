@@ -257,6 +257,12 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             )
         }
 
+        is Action.ToggleOpenAtLaunch -> {
+            if (state.sessions.none { it.id == action.sessionID }) return Reduced(state)
+            haptics.play(Haptic.selection)
+            return Reduced(state.togglingOpenAtLaunch(action.sessionID))
+        }
+
         is Action.MovePinUp -> {
             val ids = state.pinnedSessions.map { it.id }
             val index = ids.indexOf(action.sessionID)

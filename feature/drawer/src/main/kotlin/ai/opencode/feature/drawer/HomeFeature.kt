@@ -6,6 +6,7 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.feature.transcript.SessionSeenWatermarks
 import ai.opencode.feature.transcript.sessionSeenWatermarks
 import ai.opencode.core.sharing.shared
@@ -155,6 +156,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val mutedSessionKeys: Set<String> = emptySet(),
         /** Mirror of `SharedKeys.hiddenSessionKeys`. */
         val hiddenSessionKeys: Set<String> = emptySet(),
+        /** Mirror of `SharedKeys.openAtLaunchChoices`. */
+        val openAtLaunchChoices: Map<String, OpenAtLaunch> = emptyMap(),
         /** Mirror of `SharedKeys.sidebarShown`: beside a wide window's sidebar, whether it shows. */
         val isSidebarShown: Boolean = true,
         /**
@@ -580,6 +583,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
                     manuallyUnreadSessionKeys = shared(SharedKeys.manuallyUnreadSessionKeys).value,
                     mutedSessionKeys = shared(SharedKeys.mutedSessionKeys).value,
                     hiddenSessionKeys = shared(SharedKeys.hiddenSessionKeys).value,
+                    openAtLaunchChoices = shared(SharedKeys.openAtLaunchChoices).value,
                     isSidebarShown = shared(SharedKeys.sidebarShown).value,
                     showsWhatsNewButton = WhatsNewFeature.State().showsButton,
                     initializedInboxServerIDs = shared(SharedKeys.initializedInboxServerIDs).value,
@@ -712,6 +716,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class NewSessionInProjectTapped(val directory: String) : Action
         data class ToggleMute(val sessionID: String) : Action
         data class ToggleHidden(val sessionID: String) : Action
+        /** The session menu's Open at Launch. */
+        data class ToggleOpenAtLaunch(val sessionID: String) : Action
         data class MovePinUp(val sessionID: String) : Action
         data class MovePinDown(val sessionID: String) : Action
         data class DrawerPinZoneCrossed(val entered: Boolean) : Action
@@ -963,18 +969,22 @@ internal fun HomeFeature.State.syncAbsorbedDraft(detail: SessionFeature.State) {
     dependency(ComposerPersistence).syncAbsorbedDraft(server.persistenceID, detail.session, detail.draftProject, detail.sessionComposer)
 }
 
-/** Opens the remembered session for this server, else a draft. */
+/** Opens what Open at Launch asks for: after time away the chosen session or a new one, else the remembered session, else a draft. */
 fun HomeFeature.State.restoringInitialSession(): HomeFeature.State {
-    if (!isWindowLocal && wasAwayLongEnoughForNewSession(dependency(AppAwayDate).now())) return openingDraft(reason = "you came back after a while")
-    val rememberedID = lastViewedSessionIDs[server.persistenceID]
+    val awayLong = !isWindowLocal && wasAwayLongEnoughForNewSession(dependency(AppAwayDate).now())
+    val (checked, chosen) = checkingOpenAtLaunchSession()
+    if (awayLong && chosen != null) return checked.openingAtLaunch(chosen, reason = "you came back after a while")
+    if (awayLong && checked.openAtLaunch == OpenAtLaunch.NewSession) return checked.openingDraft(reason = "you came back after a while")
+    val rememberedID = checked.lastViewedSessionIDs[server.persistenceID]
     val session = rememberedID?.let { id -> sessions.firstOrNull { it.id == id } }
     if (session != null) {
-        return markingReadLocally(session).let {
+        return checked.markingReadLocally(session).let {
             it.openingDetail(session, cachedItems = it.cachedTranscriptItems(session), reason = "the app restored it")
         }
     }
     // An unloaded list can't say the session is gone.
-    val s = if (snapshotLoaded) updatingLastViewedSessionIDs { it - server.persistenceID } else this
+    val s = if (snapshotLoaded) checked.updatingLastViewedSessionIDs { it - server.persistenceID } else checked
+    if (chosen != null) return s.openingAtLaunch(chosen, reason = "the app opened it at launch")
     return s.openingDraft(reason = "the app restored a draft")
 }
 

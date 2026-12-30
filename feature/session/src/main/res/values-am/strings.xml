@@ -80,6 +80,7 @@
     <string name="session_unread">ያልተነበቡ</string>
     <string name="session_mute">ድምፅ አጥፋ</string>
     <string name="session_muted">ድምፀ ከል የተደረገ</string>
+    <string name="session_open_at_launch">ሲጀምር ክፈት</string>
     <string name="session_compact">የታመቀ</string>
     <string name="session_fork">ቅርንጫፍ ፍጠር</string>
     <string name="session_toggle_on_description">በርቷል</string>

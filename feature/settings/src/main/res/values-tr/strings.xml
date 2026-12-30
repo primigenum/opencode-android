@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Oturum listesi</string>
     <string name="settings_sessions_group_by">Gruplama</string>
     <string name="settings_sessions_open_sessions">Açık oturumlar</string>
+    <string name="settings_sessions_open_at_launch">Açılışta aç</string>
+    <string name="settings_sessions_open_at_launch_new_session">Yeni oturum</string>
+    <string name="settings_sessions_open_at_launch_last_session">Son oturum</string>
+    <string name="settings_sessions_open_at_launch_footer">Uygulamayı açtığınızda veya bir süre sonra geri döndüğünüzde ne gösterileceğini belirler. Bir oturumu menüsündeki Açılışta aç ile seçin.</string>
     <string name="settings_sessions_open_sessions_footer">Açık oturumlar, açtığınız oturumları kapatana kadar listenin en üstünde tutar.</string>
     <string name="settings_sessions_servers_header">Oturumları şuradan göster</string>
     <string name="settings_sessions_servers_footer">Oturum listesi diğer sunucularınızdaki oturumları da gösterir. Birini açtığınızda o sunucuya geçilir.</string>

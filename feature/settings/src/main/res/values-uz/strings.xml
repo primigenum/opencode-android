@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessiyalar ro‘yxati</string>
     <string name="settings_sessions_group_by">Guruhlash</string>
     <string name="settings_sessions_open_sessions">Ochiq sessiyalar</string>
+    <string name="settings_sessions_open_at_launch">Ishga tushganda ochish</string>
+    <string name="settings_sessions_open_at_launch_new_session">Yangi sessiya</string>
+    <string name="settings_sessions_open_at_launch_last_session">Oxirgi sessiya</string>
+    <string name="settings_sessions_open_at_launch_footer">Ilovani ochganingizda yoki bir muddatdan so‘ng qaytganingizda nima ko‘rsatilishi. Sessiyani menyusidagi «Ishga tushganda ochish» orqali tanlang.</string>
     <string name="settings_sessions_open_sessions_footer">“Ochiq sessiyalar” siz ochgan sessiyalarni yopmaguningizcha ro‘yxat yuqorisida saqlab turadi.</string>
     <string name="settings_sessions_servers_header">Sessiyalar ko‘rsatiladigan serverlar</string>
     <string name="settings_sessions_servers_footer">Sessiyalar ro‘yxatida boshqa serverlaringizdagi sessiyalar ham ko‘rsatiladi. Ulardan birini ochsangiz, uning serveriga o‘tiladi.</string>

@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">सत्र सूची</string>
     <string name="settings_sessions_group_by">समूहबद्ध गर्ने आधार</string>
     <string name="settings_sessions_open_sessions">खुला सत्रहरू</string>
+    <string name="settings_sessions_open_at_launch">सुरुमा खोल्नुहोस्</string>
+    <string name="settings_sessions_open_at_launch_new_session">नयाँ सत्र</string>
+    <string name="settings_sessions_open_at_launch_last_session">पछिल्लो सत्र</string>
+    <string name="settings_sessions_open_at_launch_footer">तपाईंले खोल्दा वा केही समयपछि फर्कँदा एपले देखाउने कुरा। कुनै सत्रको मेनुमा रहेको ‘सुरुमा खोल्नुहोस्’ बाट त्यो सत्र छान्नुहोस्।</string>
     <string name="settings_sessions_open_sessions_footer">खुला सत्रहरूले तपाईंले खोल्नुभएका सत्रहरूलाई बन्द नगरेसम्म सूचीको शीर्षमा राख्छ।</string>
     <string name="settings_sessions_servers_header">सत्रहरू कहाँबाट देखाउने</string>
     <string name="settings_sessions_servers_footer">सत्र सूचीमा तपाईंका अन्य सर्भरका सत्रहरू पनि देखिन्छन्। कुनै सत्र खोल्दा त्यसको सर्भरमा स्विच हुन्छ।</string>

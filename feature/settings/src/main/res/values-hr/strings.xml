@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Popis sesija</string>
     <string name="settings_sessions_group_by">Grupiraj po</string>
     <string name="settings_sessions_open_sessions">Otvorene sesije</string>
+    <string name="settings_sessions_open_at_launch">Otvori pri pokretanju</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova sesija</string>
+    <string name="settings_sessions_open_at_launch_last_session">Zadnja sesija</string>
+    <string name="settings_sessions_open_at_launch_footer">Što aplikacija prikazuje kad je otvorite ili se vratite nakon nekog vremena. Odaberite sesiju opcijom Otvori pri pokretanju u njezinom izborniku.</string>
     <string name="settings_sessions_open_sessions_footer">Opcija Otvorene sesije drži sesije koje otvorite na vrhu popisa dok ih ne zatvorite.</string>
     <string name="settings_sessions_servers_header">Prikaži sesije s poslužitelja</string>
     <string name="settings_sessions_servers_footer">Popis sesija prikazuje i sesije s vaših ostalih poslužitelja. Otvaranjem sesije prebacujete se na njezin poslužitelj.</string>

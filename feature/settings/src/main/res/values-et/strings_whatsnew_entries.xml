@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Logi brauseris sisse, salvesta API klahv või kasuta sisselogimist, mis on juba sinu OpenCode\'i serveris.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Alusta käsuga /connect, et valida kohe pärast ühendamist üks uutest mudelitest. Kontosid saad igal ajal vahetada, ümber nimetada või eemaldada.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Kirjuta sõnumiredaktorisse /connect ja vali pakkuja</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Avab seansi, kus viimati olid. Vali „Uus seanss“ või kindel seanss menüüst Seaded › Seansid.</string>
 </resources>

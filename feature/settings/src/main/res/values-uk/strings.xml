@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Список сесій</string>
     <string name="settings_sessions_group_by">Групувати за</string>
     <string name="settings_sessions_open_sessions">Відкриті сесії</string>
+    <string name="settings_sessions_open_at_launch">Відкривати під час запуску</string>
+    <string name="settings_sessions_open_at_launch_new_session">Нова сесія</string>
+    <string name="settings_sessions_open_at_launch_last_session">Остання сесія</string>
+    <string name="settings_sessions_open_at_launch_footer">Що показує застосунок, коли ви його відкриваєте або повертаєтеся після перерви. Виберіть сесію через «Відкривати під час запуску» в її меню.</string>
     <string name="settings_sessions_open_sessions_footer">Параметр «Відкриті сесії» залишає сесії, які ви відкриваєте, вгорі списку, доки ви їх не закриєте.</string>
     <string name="settings_sessions_servers_header">Показувати сесії із серверів</string>
     <string name="settings_sessions_servers_footer">Список сесій також показує сесії з інших ваших серверів. Якщо відкрити одну з них, ви перемкнетеся на її сервер.</string>

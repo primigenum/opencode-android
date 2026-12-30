@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Llista de sessions</string>
     <string name="settings_sessions_group_by">Agrupa per</string>
     <string name="settings_sessions_open_sessions">Sessions obertes</string>
+    <string name="settings_sessions_open_at_launch">Obre a l\'inici</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova sessió</string>
+    <string name="settings_sessions_open_at_launch_last_session">Última sessió</string>
+    <string name="settings_sessions_open_at_launch_footer">El que mostra l\'aplicació quan l\'obres o hi tornes després d\'una estona. Tria una sessió amb Obre a l\'inici al seu menú.</string>
     <string name="settings_sessions_open_sessions_footer">«Sessions obertes» manté les sessions que obres a dalt de la llista fins que les tanquis.</string>
     <string name="settings_sessions_servers_header">Mostra les sessions de</string>
     <string name="settings_sessions_servers_footer">La llista de sessions també mostra sessions dels teus altres servidors. Si n\'obres una, es canvia al seu servidor.</string>

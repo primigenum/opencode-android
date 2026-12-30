@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">在浏览器中登录、保存 API 密钥，或使用 OpenCode 服务器上已有的登录信息。</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">从 /connect 开始，连接后即可直接选择新模型。随时可以切换、重命名或移除账户。</string>
     <string name="settings_whatsnew_entry_connect_providers_example">在输入框中输入 /connect 并选择提供商</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">打开你上次所在的会话。可在“设置 › 会话”中选择“新建会话”或指定会话。</string>
 </resources>

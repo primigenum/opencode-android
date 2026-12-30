@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Zaloguj się w przeglądarce, zapisz klucz API lub użyj danych logowania zapisanych już na swoim serwerze OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Zacznij od /connect, aby od razu po połączeniu wybrać jeden z nowych modeli. W każdej chwili możesz przełączać konta, zmieniać ich nazwy lub je usuwać.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Wpisz /connect w polu wiadomości i wybierz dostawcę</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Otwiera ostatnio używaną sesję. Wybierz „Nowa sesja” lub konkretną sesję w Ustawieniach › Sesje.</string>
 </resources>

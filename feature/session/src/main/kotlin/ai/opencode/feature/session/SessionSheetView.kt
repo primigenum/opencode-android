@@ -137,6 +137,8 @@ data class SessionListContext(
     val isUnread: Boolean = false,
     /** Kept out of Catch Up and unread badges. */
     val isMuted: Boolean = false,
+    /** Settings › Sessions › Open at Launch names this session. */
+    val isOpenAtLaunch: Boolean = false,
     /** Another session needs input or is unread: the drawer button shows it. */
     val elsewhere: DrawerBadge? = null,
     /** Server Flow: the server dropped; a pill above the composer says so. */

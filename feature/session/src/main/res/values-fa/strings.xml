@@ -79,6 +79,7 @@
     <string name="session_unread">خوانده‌نشده</string>
     <string name="session_mute">بی‌صدا کردن</string>
     <string name="session_muted">بی‌صدا</string>
+    <string name="session_open_at_launch">باز کردن هنگام اجرا</string>
     <string name="session_compact">فشرده‌سازی</string>
     <string name="session_fork">ایجاد انشعاب</string>
     <string name="session_toggle_on_description">روشن</string>

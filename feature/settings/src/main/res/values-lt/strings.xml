@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Seansų sąrašas</string>
     <string name="settings_sessions_group_by">Grupuoti pagal</string>
     <string name="settings_sessions_open_sessions">Atidaryti seansai</string>
+    <string name="settings_sessions_open_at_launch">Atidaryti paleidžiant</string>
+    <string name="settings_sessions_open_at_launch_new_session">Naujas seansas</string>
+    <string name="settings_sessions_open_at_launch_last_session">Paskutinis seansas</string>
+    <string name="settings_sessions_open_at_launch_footer">Ką programa rodo ją atidarius arba grįžus po kurio laiko. Seansą galite nustatyti jo meniu pasirinkę „Atidaryti paleidžiant“.</string>
     <string name="settings_sessions_open_sessions_footer">Parinktis „Atidaryti seansai“ laiko jūsų atidarytus seansus sąrašo viršuje, kol jų neuždarysite.</string>
     <string name="settings_sessions_servers_header">Rodyti seansus iš</string>
     <string name="settings_sessions_servers_footer">Seansų sąraše taip pat rodomi seansai iš kitų jūsų serverių. Atidarius seansą perjungiama į jo serverį.</string>

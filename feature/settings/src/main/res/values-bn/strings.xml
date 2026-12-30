@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">সেশন তালিকা</string>
     <string name="settings_sessions_group_by">গোষ্ঠীবদ্ধ করুন</string>
     <string name="settings_sessions_open_sessions">খোলা সেশন</string>
+    <string name="settings_sessions_open_at_launch">শুরুতে খুলুন</string>
+    <string name="settings_sessions_open_at_launch_new_session">নতুন সেশন</string>
+    <string name="settings_sessions_open_at_launch_last_session">সর্বশেষ সেশন</string>
+    <string name="settings_sessions_open_at_launch_footer">অ্যাপ খুললে বা কিছু সময় পর ফিরে এলে এটি যা দেখাবে। কোনো সেশনের মেনু থেকে ‘শুরুতে খুলুন’ ব্যবহার করে একটি সেশন বেছে নিন।</string>
     <string name="settings_sessions_open_sessions_footer">খোলা সেশন চালু থাকলে আপনি যে সেশনগুলো খোলেন, বন্ধ না করা পর্যন্ত সেগুলো তালিকার ওপরে থাকে।</string>
     <string name="settings_sessions_servers_header">যেখান থেকে সেশন দেখাবেন</string>
     <string name="settings_sessions_servers_footer">সেশন তালিকায় আপনার অন্যান্য সার্ভারের সেশনও দেখানো হয়। কোনোটি খুললে সেটির সার্ভারে সুইচ হয়।</string>

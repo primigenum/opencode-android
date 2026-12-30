@@ -84,6 +84,10 @@
     <string name="settings_sessions_list_header">سیشنز کی فہرست</string>
     <string name="settings_sessions_group_by">گروپ بندی</string>
     <string name="settings_sessions_open_sessions">کھلے سیشنز</string>
+    <string name="settings_sessions_open_at_launch">آغاز پر کھولیں</string>
+    <string name="settings_sessions_open_at_launch_new_session">نیا سیشن</string>
+    <string name="settings_sessions_open_at_launch_last_session">آخری سیشن</string>
+    <string name="settings_sessions_open_at_launch_footer">جب آپ ایپ کھولیں یا کچھ دیر بعد واپس آئیں تو کیا دکھایا جائے۔ کسی سیشن کو اس کے مینو میں \"آغاز پر کھولیں\" سے منتخب کریں۔</string>
     <string name="settings_sessions_open_sessions_footer">کھلے سیشنز آپ کے کھولے گئے سیشنز کو فہرست میں سب سے اوپر رکھتا ہے جب تک آپ انہیں بند نہ کر دیں۔</string>
     <string name="settings_sessions_servers_header">ان سے سیشنز دکھائیں</string>
     <string name="settings_sessions_servers_footer">سیشنز کی فہرست میں آپ کے دیگر سرورز کے سیشنز بھی دکھائے جاتے ہیں۔ کسی کو کھولنے سے آپ اس کے سرور پر منتقل ہو جاتے ہیں۔</string>

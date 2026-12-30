@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Liste des sessions</string>
     <string name="settings_sessions_group_by">Regrouper par</string>
     <string name="settings_sessions_open_sessions">Sessions ouvertes</string>
+    <string name="settings_sessions_open_at_launch">Ouvrir au lancement</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nouvelle session</string>
+    <string name="settings_sessions_open_at_launch_last_session">Dernière session</string>
+    <string name="settings_sessions_open_at_launch_footer">Ce que l’application affiche quand vous l’ouvrez ou y revenez après un moment. Choisissez une session avec « Ouvrir au lancement » dans son menu.</string>
     <string name="settings_sessions_open_sessions_footer">« Sessions ouvertes » garde les sessions que vous ouvrez en haut de la liste jusqu’à ce que vous les fermiez.</string>
     <string name="settings_sessions_servers_header">Afficher les sessions de</string>
     <string name="settings_sessions_servers_footer">La liste des sessions affiche aussi celles de vos autres serveurs. En ouvrir une fait basculer vers son serveur.</string>

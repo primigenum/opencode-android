@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Rita inn í kaganum, goym ein API lykil ella brúka eina innritan, sum longu er á tínum OpenCode-ambætara.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Byrja við /connect fyri at velja eitt av nýggju modellunum, beint eftir at tú hevur sett samband. Skift, umnevna ella tak kontur burtur nær sum helst.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Skriva /connect í skriviteiginum og vel ein veitara</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Opnar setuna, tú vart í. Vel Nýggj setan ella eina ávísa setu í Innstillingar › Setur.</string>
 </resources>

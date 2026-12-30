@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Prihláste sa v prehliadači, uložte API kľúč alebo použite prihlásenie, ktoré už je na vašom serveri OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Začnite príkazom /connect a hneď po pripojení si vyberte jeden z nových modelov. Účty môžete kedykoľvek prepnúť, premenovať alebo odstrániť.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Napíšte /connect do editora správ a vyberte poskytovateľa</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Otvorí reláciu, v ktorej ste boli. Vyberte možnosť Nová relácia alebo konkrétnu reláciu v časti Nastavenia › Relácie.</string>
 </resources>

@@ -80,6 +80,7 @@
     <string name="session_unread">Չընթերցված</string>
     <string name="session_mute">Լռեցնել</string>
     <string name="session_muted">Լռեցված</string>
+    <string name="session_open_at_launch">Բացել մեկնարկին</string>
     <string name="session_compact">Կոմպակտ</string>
     <string name="session_fork">Ստեղծել ճյուղ</string>
     <string name="session_toggle_on_description">Միացված</string>

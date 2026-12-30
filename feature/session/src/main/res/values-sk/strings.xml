@@ -80,6 +80,7 @@
     <string name="session_unread">Neprečítané</string>
     <string name="session_mute">Stlmiť</string>
     <string name="session_muted">Stlmené</string>
+    <string name="session_open_at_launch">Otvoriť pri spustení</string>
     <string name="session_compact">Zhutniť</string>
     <string name="session_fork">Vytvoriť vetvu</string>
     <string name="session_toggle_on_description">Zapnuté</string>

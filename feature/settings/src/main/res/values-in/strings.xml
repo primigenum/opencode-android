@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">Daftar sesi</string>
     <string name="settings_sessions_group_by">Kelompokkan menurut</string>
     <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_at_launch">Buka saat dimulai</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesi baru</string>
+    <string name="settings_sessions_open_at_launch_last_session">Sesi terakhir</string>
+    <string name="settings_sessions_open_at_launch_footer">Yang ditampilkan aplikasi saat Anda membukanya, atau kembali setelah beberapa lama. Pilih sesi melalui Buka saat dimulai di menunya.</string>
     <string name="settings_sessions_open_sessions_footer">Sesi terbuka menjaga sesi yang Anda buka tetap di bagian atas daftar sampai Anda menutupnya.</string>
     <string name="settings_sessions_servers_header">Tampilkan sesi dari</string>
     <string name="settings_sessions_servers_footer">Daftar sesi juga menampilkan sesi dari server Anda yang lain. Membuka salah satunya akan beralih ke servernya.</string>

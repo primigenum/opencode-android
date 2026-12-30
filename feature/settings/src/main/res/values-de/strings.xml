@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sitzungsliste</string>
     <string name="settings_sessions_group_by">Gruppieren nach</string>
     <string name="settings_sessions_open_sessions">Offene Sitzungen</string>
+    <string name="settings_sessions_open_at_launch">Beim Start öffnen</string>
+    <string name="settings_sessions_open_at_launch_new_session">Neue Sitzung</string>
+    <string name="settings_sessions_open_at_launch_last_session">Letzte Sitzung</string>
+    <string name="settings_sessions_open_at_launch_footer">Was die App anzeigt, wenn du sie öffnest oder nach einiger Zeit zurückkehrst. Wähle eine Sitzung über „Beim Start öffnen“ in ihrem Menü aus.</string>
     <string name="settings_sessions_open_sessions_footer">Mit „Offene Sitzungen“ bleiben Sitzungen, die du öffnest, oben in der Liste, bis du sie schließt.</string>
     <string name="settings_sessions_servers_header">Sitzungen anzeigen von</string>
     <string name="settings_sessions_servers_footer">Die Sitzungsliste zeigt auch Sitzungen deiner anderen Server an. Beim Öffnen wird zum jeweiligen Server gewechselt.</string>

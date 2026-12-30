@@ -80,6 +80,7 @@
     <string name="session_unread">Neprebrano</string>
     <string name="session_mute">Utišaj</string>
     <string name="session_muted">Utišano</string>
+    <string name="session_open_at_launch">Odpri ob zagonu</string>
     <string name="session_compact">Kompakten</string>
     <string name="session_fork">Odcepi</string>
     <string name="session_toggle_on_description">Vklopljeno</string>

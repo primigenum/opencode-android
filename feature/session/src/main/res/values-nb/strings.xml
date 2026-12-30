@@ -80,6 +80,7 @@
     <string name="session_unread">Ulest</string>
     <string name="session_mute">Demp</string>
     <string name="session_muted">Dempet</string>
+    <string name="session_open_at_launch">Åpne ved oppstart</string>
     <string name="session_compact">Komprimer</string>
     <string name="session_fork">Forgren</string>
     <string name="session_toggle_on_description">På</string>

@@ -80,6 +80,7 @@
     <string name="session_unread">Belum dibaca</string>
     <string name="session_mute">Senyapkan</string>
     <string name="session_muted">Disenyapkan</string>
+    <string name="session_open_at_launch">Buka semasa dilancarkan</string>
     <string name="session_compact">Padat</string>
     <string name="session_fork">Cabang</string>
     <string name="session_toggle_on_description">Dihidupkan</string>

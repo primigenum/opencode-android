@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">قائمة الجلسات</string>
     <string name="settings_sessions_group_by">التجميع حسب</string>
     <string name="settings_sessions_open_sessions">الجلسات المفتوحة</string>
+    <string name="settings_sessions_open_at_launch">فتح عند بدء التشغيل</string>
+    <string name="settings_sessions_open_at_launch_new_session">جلسة جديدة</string>
+    <string name="settings_sessions_open_at_launch_last_session">آخر جلسة</string>
+    <string name="settings_sessions_open_at_launch_footer">ما يعرضه التطبيق عند فتحه أو العودة إليه بعد فترة. اختر جلسة عبر «فتح عند بدء التشغيل» في قائمتها.</string>
     <string name="settings_sessions_open_sessions_footer">يبقي خيار «الجلسات المفتوحة» الجلسات التي تفتحها في أعلى القائمة حتى تغلقها.</string>
     <string name="settings_sessions_servers_header">إظهار الجلسات من</string>
     <string name="settings_sessions_servers_footer">تعرض قائمة الجلسات أيضًا الجلسات من خوادمك الأخرى، وعند فتح أي جلسة يتم التبديل إلى خادمها.</string>

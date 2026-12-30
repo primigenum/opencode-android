@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Список со сесии</string>
     <string name="settings_sessions_group_by">Групирај по</string>
     <string name="settings_sessions_open_sessions">Отворени сесии</string>
+    <string name="settings_sessions_open_at_launch">Отвори при стартување</string>
+    <string name="settings_sessions_open_at_launch_new_session">Нова сесија</string>
+    <string name="settings_sessions_open_at_launch_last_session">Последна сесија</string>
+    <string name="settings_sessions_open_at_launch_footer">Што прикажува апликацијата кога ќе ја отвориш или ќе се вратиш по некое време. Избери сесија со „Отвори при стартување“ во нејзиното мени.</string>
     <string name="settings_sessions_open_sessions_footer">Опцијата „Отворени сесии“ ги држи сесиите што ќе ги отвориш на врвот од списокот додека не ги затвориш.</string>
     <string name="settings_sessions_servers_header">Прикажи сесии од</string>
     <string name="settings_sessions_servers_footer">Списокот со сесии прикажува и сесии од твоите други сервери. Отворањето на некоја од нив префрла на нејзиниот сервер.</string>

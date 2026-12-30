@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">ބްރައުޒާއިން ސައިން އިން ވޭ، API ކީއެއް ރައްކާކުރޭ، ނުވަތަ OpenCode ސަރވަރގައި މިހާރު ވެސް ހުރި ލޮގިންއެއް ބޭނުންކުރޭ.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">ގުޅުވުމާ އެކު އައު މޮޑެލްތަކުން މޮޑެލެއް ހޮވަން /connect އިން ފަށާ. ކޮންމެ ވަގުތަކު ވެސް އެކައުންޓްތައް ސްވިޗްކޮށް، ނަން ބަދަލުކޮށް ނުވަތަ ނައްތާލެވޭނެ.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">ކޮމްޕޯޒަރގައި /connect ޖަހާފައި ޕްރޮވައިޑަރެއް ހޮވާ</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">ތިބާ ހުރި ސެޝަން ހުޅުވޭނެ. ސެޓިންގްސް › ސެޝަންތަކުން އައު ސެޝަން ނުވަތަ ވަކި ސެޝަނެއް ހޮވާ.</string>
 </resources>

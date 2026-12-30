@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Prijavite se v brskalniku, shranite ključ API ali uporabite prijavo, ki je že na vašem strežniku OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Začnite z ukazom /connect in takoj po povezavi izberite enega od novih modelov. Račune lahko kadar koli zamenjate, preimenujete ali odstranite.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Vnesite /connect v urejevalnik sporočil in izberite ponudnika</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Odpre sejo, v kateri ste bili. V razdelku Nastavitve › Seje izberite možnost Nova seja ali določeno sejo.</string>
 </resources>

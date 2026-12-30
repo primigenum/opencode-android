@@ -80,6 +80,7 @@
     <string name="session_unread">Oläst</string>
     <string name="session_mute">Tysta</string>
     <string name="session_muted">Tystad</string>
+    <string name="session_open_at_launch">Öppna vid start</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Förgrena</string>
     <string name="session_toggle_on_description">På</string>

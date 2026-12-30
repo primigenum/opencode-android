@@ -80,6 +80,7 @@
     <string name="session_unread">Sense llegir</string>
     <string name="session_mute">Silencia</string>
     <string name="session_muted">Silenciada</string>
+    <string name="session_open_at_launch">Obre a l\'inici</string>
     <string name="session_compact">Compacte</string>
     <string name="session_fork">Bifurca</string>
     <string name="session_toggle_on_description">Activat</string>

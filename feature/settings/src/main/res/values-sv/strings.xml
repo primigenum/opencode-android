@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessionslista</string>
     <string name="settings_sessions_group_by">Gruppera efter</string>
     <string name="settings_sessions_open_sessions">Öppna sessioner</string>
+    <string name="settings_sessions_open_at_launch">Öppna vid start</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ny session</string>
+    <string name="settings_sessions_open_at_launch_last_session">Senaste sessionen</string>
+    <string name="settings_sessions_open_at_launch_footer">Vad appen visar när du öppnar den eller kommer tillbaka efter ett tag. Välj en session med Öppna vid start i dess meny.</string>
     <string name="settings_sessions_open_sessions_footer">Öppna sessioner håller sessionerna du öppnar högst upp i listan tills du stänger dem.</string>
     <string name="settings_sessions_servers_header">Visa sessioner från</string>
     <string name="settings_sessions_servers_footer">Sessionslistan visar även sessioner från dina andra servrar. När du öppnar en byter du till dess server.</string>
