@@ -44,6 +44,7 @@
     <string name="drawer_mark_as_unread">ނުކިޔާ ކަމަށް ފާހަގަކުރާ</string>
     <string name="drawer_mute">މިއުޓް ކުރާ</string>
     <string name="drawer_unmute">އަންމިއުޓް ކުރާ</string>
+    <string name="drawer_hide">ފޮރުވާ</string>
     <string name="drawer_unhide">ފޮރުވުން ނަގާ</string>
     <string name="drawer_move_up">މައްޗަށް ގެންދާ</string>
     <string name="drawer_move_down">ތިރިއަށް ގެންދާ</string>

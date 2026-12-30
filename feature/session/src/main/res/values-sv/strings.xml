@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Stoppa det här skalet?</string>
     <string name="session_shell_stop_confirm_message">Kommandot avslutas nu. Det som visas här finns kvar tills du stänger skalet.</string>
     <string name="session_shell_stop">Stoppa skal</string>
+    <string name="session_shell_copy_output">Kopiera utdata</string>
     <string name="session_shell_output_description">Skalets utdata</string>
     <string name="session_terminal_output_description">Terminalens utdata</string>
-    <string name="session_shell_copy_output">Kopiera utdata</string>
     <string name="session_shell_share_output">Dela utdata</string>
     <string name="session_shell_earlier_output_hidden">Tidigare utdata dolda</string>
     <string name="session_shell_showing_last_output">Visar de sista 4 MB</string>

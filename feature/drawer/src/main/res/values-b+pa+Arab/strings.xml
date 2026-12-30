@@ -44,6 +44,7 @@
     <string name="drawer_mark_as_unread">اَن پڑھیا نشان لاؤ</string>
     <string name="drawer_mute">خاموش کرو</string>
     <string name="drawer_unmute">خاموشی ختم کرو</string>
+    <string name="drawer_hide">لُکاؤ</string>
     <string name="drawer_unhide">وکھاؤ</string>
     <string name="drawer_move_up">اُتے لے جاؤ</string>
     <string name="drawer_move_down">تھلے لے جاؤ</string>

@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Opna tengil</string>
     <string name="settings_connections_form_finished">Ég hef lokið þessu</string>
     <string name="settings_connections_form_number">Þarf að vera tala</string>
-    <string name="settings_server_config_name">Heiti stillingar</string>
-    <string name="settings_server_paste_code">Líma kóðann</string>
-    <string name="settings_server_sign_in">Skrá inn</string>
-    <string name="settings_server_needs_auth">Verkfærin virka eftir innskráningu. Innskráning opnar %1$s í vafranum þínum.</string>
     <string name="settings_connections_connecting">Tengist…</string>
     <string name="settings_connections_browser_description">Vafrinn opnast svo þú getir skráð þig inn á %1$s. Komdu aftur hingað þegar því er lokið.</string>
     <string name="settings_connections_code_description">Vafrinn opnast svo þú getir skráð þig inn á %1$s. Límdu auðkenningarkóðann sem þú færð hér að neðan.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Aðeins þetta %1$s notar nafnið. Hafðu reitinn auðan til að nota „%2$s“.</string>
     <string name="settings_server_status">Staða</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Heiti stillingar</string>
+    <string name="settings_server_paste_code">Líma kóðann</string>
+    <string name="settings_server_sign_in">Skrá inn</string>
+    <string name="settings_server_needs_auth">Verkfærin virka eftir innskráningu. Innskráning opnar %1$s í vafranum þínum.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Netþjónar</string>

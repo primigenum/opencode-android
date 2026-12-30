@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">ހިނގަމުން</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <string name="session_subagent_main_session">މައި ސެޝަން</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">ހިނގަމުންދާ ސަބްއޭޖެންޓްތަކާއި، ސްކްރިޕްޓްތަކާއި ޝެލްތައް ދައްކާ</string>
@@ -140,6 +141,12 @@
         <item quantity="other">ކިއޫގައި ހުރި %1$d މެސެޖް</item>
     </plurals>
     <string name="session_dictation_preparing">އަޑުން ލިޔަން ތައްޔާރުވަނީ…</string>
+    <string name="session_voice_correction_preparing">އަޑުން ރަނގަޅުކުރުމަށް ތައްޔާރުވަމުން…</string>
+    <string name="session_voice_correction_listening">ރަނގަޅުކުރާނެ ގޮތް ބުނެލާށެވެ</string>
+    <string name="session_voice_correction_applying">ރަނގަޅުކުރަމުން…</string>
+    <string name="session_voice_correction_stop_description">ހުއްޓާލައި ރަނގަޅުކުރުން ތަންފީޒުކުރާ</string>
+    <string name="session_voice_correction_cancel_description">ރަނގަޅުކުރުން ކެންސަލްކުރާ</string>
+    <string name="session_voice_correction_undo">އަންޑޯ</string>
     <string name="session_message_placeholder">މެސެޖް</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">އަނބުރާ މައި ސެޝަނަށް</string>
@@ -165,13 +172,17 @@
     <string name="session_shell_stop_confirm_message">ކޮމާންޑް މިހާރު ނިމޭނެ. ތިބާ ބަންދުކުރަންދެން މިތަނުގައި ދައްކާ އައުޓްޕުޓް ހުންނާނެ.</string>
     <string name="session_shell_stop">ޝެލް ހުއްޓާލާ</string>
     <string name="session_shell_copy_output">އައުޓްޕުޓް ކޮޕީކުރާ</string>
+    <string name="session_shell_output_description">ޝެލް އައުޓްޕުޓް</string>
+    <string name="session_terminal_output_description">ޓާމިނަލް އައުޓްޕުޓް</string>
     <string name="session_shell_share_output">އައުޓްޕުޓް ހިއްސާކުރާ</string>
     <string name="session_shell_earlier_output_hidden">ކުރީގެ އައުޓްޕުޓް ފޮރުވާފައި</string>
     <string name="session_shell_showing_last_output">އެންމެ ފަހުގެ 4 MB ދައްކަނީ</string>
     <string name="session_shell_load_earlier">ކުރީގެ ބައި ލޯޑްކުރާ</string>
     <string name="session_shell_output_unavailable_title">އައުޓްޕުޓް ލިބެން ނެތް</string>
     <string name="session_shell_output_unavailable_message">މި ޝެލްގެ އައުޓްޕުޓް މިހާރު ސަރވަރުގައި ނެތް.</string>
+    <string name="session_shell_no_output_yet_title">އަދި އައުޓްޕުޓެއް ނެތެވެ</string>
     <string name="session_shell_no_output_title">އައުޓްޕުޓެއް ނެތް</string>
+    <string name="session_shell_no_output_yet_message">ކޮމާންޑްގެ އައުޓްޕުޓް ލިޔެމުންދާއިރު މިތާ ފެންނާނެއެވެ.</string>
     <string name="session_shell_status_stopping">ހުއްޓާލަމުން…</string>
     <string name="session_shell_status_unavailable">ލިބެން ނެތް</string>
     <string name="session_shell_status_interrupted">މެދުކެނޑިއްޖެ</string>
@@ -345,4 +356,7 @@
     <string name="session_media_loading_earlier">ލޯޑްވަމުން…</string>
     <string name="session_media_earlier_failed">ކުރީގެ މެސެޖުތައް ލޯޑް ނުކުރެވުނު. ގުޅުން ޗެކްކޮށްފައި އަލުން ޖައްސަވާ.</string>
     <string name="session_media_earlier_nothing_new">ދެންމެ ލޯޑްކުރި މެސެޖުތަކުގައި އައު އެއްޗެއް ނެތް. ކުރީގެ މެސެޖުތަކުގައި އިތުރަށް ހުރެދާނެ.</string>
+    <string name="session_media_load_more_images">އިތުރު މީޑިއާ ލޯޑްކުރާ</string>
+    <string name="session_media_looking_for_images">މީޑިއާ ހޯދަމުން…</string>
+    <string name="session_media_window_failed">މީޑިއާ ލޯޑް ނުކުރެވުނެވެ. ގުޅުން ޗެކްކޮށް، އަލުން ޖައްސަވާ.</string>
 </resources>

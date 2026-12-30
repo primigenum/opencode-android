@@ -184,8 +184,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dវិ.</string>
-    <string name="voice_call_log_event_seconds">%1$sវិ.</string>
     <string name="voice_call_log_duration_minutes">%1$dនា. %2$dវិ.</string>
+    <string name="voice_call_log_event_seconds">%1$sវិ.</string>
     <string name="voice_replay_to_delegator">→ អ្នកផ្ទេរការងារ</string>
     <string name="voice_replay_to_voice">→ សំឡេង</string>
     <string name="voice_replay_audio">សំឡេង</string>

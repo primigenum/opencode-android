@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Kas peatada see shell?</string>
     <string name="session_shell_stop_confirm_message">Käsk lõpeb kohe. Siin kuvatud väljund jääb alles, kuni selle sulged.</string>
     <string name="session_shell_stop">Peata shell</string>
+    <string name="session_shell_copy_output">Kopeeri väljund</string>
     <string name="session_shell_output_description">Shelli väljund</string>
     <string name="session_terminal_output_description">Terminali väljund</string>
-    <string name="session_shell_copy_output">Kopeeri väljund</string>
     <string name="session_shell_share_output">Jaga väljundit</string>
     <string name="session_shell_earlier_output_hidden">Varasem väljund on peidetud</string>
     <string name="session_shell_showing_last_output">Kuvatakse viimast 4 MB</string>

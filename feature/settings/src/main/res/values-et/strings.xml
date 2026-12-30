@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Ava link</string>
     <string name="settings_connections_form_finished">Valmis</string>
     <string name="settings_connections_form_number">Peab olema arv</string>
-    <string name="settings_server_config_name">Konfiguratsiooni nimi</string>
-    <string name="settings_server_paste_code">Kleebi kood</string>
-    <string name="settings_server_sign_in">Logi sisse</string>
-    <string name="settings_server_needs_auth">Tööriistad töötavad pärast sisselogimist. Sisselogimine avab %1$s brauseris.</string>
     <string name="settings_connections_connecting">Ühendamine…</string>
     <string name="settings_connections_browser_description">Avaneb brauser, et saaksid %1$s kontole sisse logida. Kui oled valmis, tule siia tagasi.</string>
     <string name="settings_connections_code_description">Avaneb brauser, et saaksid %1$s kontole sisse logida. Kleebi saadud autoriseerimiskood siia alla.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Nime kasutab ainult see %1$s. Jäta tühjaks, et kasutada nime „%2$s“.</string>
     <string name="settings_server_status">Olek</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfiguratsiooni nimi</string>
+    <string name="settings_server_paste_code">Kleebi kood</string>
+    <string name="settings_server_sign_in">Logi sisse</string>
+    <string name="settings_server_needs_auth">Tööriistad töötavad pärast sisselogimist. Sisselogimine avab %1$s brauseris.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serverid</string>

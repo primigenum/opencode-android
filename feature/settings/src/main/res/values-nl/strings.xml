@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Link openen</string>
     <string name="settings_connections_form_finished">Ik ben klaar</string>
     <string name="settings_connections_form_number">Getal verwacht</string>
-    <string name="settings_server_config_name">Configuratienaam</string>
-    <string name="settings_server_paste_code">Code plakken</string>
-    <string name="settings_server_sign_in">Aanmelden</string>
-    <string name="settings_server_needs_auth">De tools werken zodra je bent aangemeld. Aanmelden opent %1$s in je browser.</string>
     <string name="settings_connections_connecting">Verbinding maken…</string>
     <string name="settings_connections_browser_description">Je browser wordt geopend zodat je je kunt aanmelden bij %1$s. Kom hier terug als je klaar bent.</string>
     <string name="settings_connections_code_description">Je browser wordt geopend zodat je je kunt aanmelden bij %1$s. Plak de autorisatiecode die je krijgt hieronder.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Alleen deze %1$s gebruikt de naam. Laat leeg voor ‘%2$s’.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Configuratienaam</string>
+    <string name="settings_server_paste_code">Code plakken</string>
+    <string name="settings_server_sign_in">Aanmelden</string>
+    <string name="settings_server_needs_auth">De tools werken zodra je bent aangemeld. Aanmelden opent %1$s in je browser.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servers</string>

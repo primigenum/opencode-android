@@ -65,6 +65,9 @@
     <string name="settings_sessions_composer_header">ویرایشگر پیام</string>
     <string name="settings_sessions_return_key_sends">ارسال با کلید Enter</string>
     <string name="settings_sessions_dictation">تایپ صوتی</string>
+    <string name="settings_sessions_dictation_server_header">سرور تایپ صوتی</string>
+    <string name="settings_sessions_dictation_server_hint">برای استفاده از تشخیص‌دهنده گفتار سیستم، خالی بگذارید.</string>
+    <string name="settings_sessions_dictation_server_invalid">URL معتبر سرور را وارد کنید، یا برای استفاده از تشخیص‌دهنده سیستم خالی بگذارید.</string>
     <string name="settings_sessions_transcript_header">متن گفتگو</string>
     <string name="settings_sessions_verbosity">میزان جزئیات</string>
     <string name="settings_sessions_verbosity_low">کم</string>
@@ -95,6 +98,25 @@
         <item quantity="one">نمایش همه %1$d سرور</item>
         <item quantity="other">نمایش همه %1$d سرور</item>
     </plurals>
+
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">تشخیص‌ها</string>
+    <string name="settings_diagnostics_status_header">وضعیت</string>
+    <string name="settings_diagnostics_app_title">برنامه</string>
+    <string name="settings_diagnostics_engine_title">موتور تایپ صوتی</string>
+    <string name="settings_diagnostics_engine_system">سیستم</string>
+    <string name="settings_diagnostics_engine_off">خاموش</string>
+    <string name="settings_diagnostics_copy">کپی</string>
+    <string name="settings_diagnostics_share">اشتراک‌گذاری تشخیص‌ها</string>
+    <string name="settings_diagnostics_copied">کپی شد</string>
+    <string name="settings_diagnostics_export_failed">ساخت فایل تشخیص‌ها ممکن نشد.</string>
+    <string name="settings_diagnostics_log_header">گزارش برنامه</string>
+    <string name="settings_diagnostics_log_empty">خطی از گزارش اخیر وجود ندارد.</string>
+    <string name="settings_diagnostics_events_header">خط زمانی</string>
+    <string name="settings_diagnostics_events_empty">رویداد ثبت‌شده‌ای وجود ندارد.</string>
+    <string name="settings_diagnostics_loading">در حال بارگیری…</string>
+
+    <!-- Diagnostics -->
 
     <!-- Connections -->
     <string name="settings_connections_title">اتصال‌ها</string>
@@ -262,6 +284,17 @@
     <string name="settings_app_version">نسخه %1$s (%2$s)</string>
     <string name="settings_app_version_commit">نسخه %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">به‌روزرسانی</string>
+    <string name="settings_update_checking">در حال بررسی به‌روزرسانی‌ها…</string>
+    <string name="settings_update_up_to_date">شما از آخرین نسخه استفاده می‌کنید.</string>
+    <string name="settings_update_available">نسخه %1$s در دسترس است.</string>
+    <string name="settings_update_downloading">در حال دانلود… %1$d%%</string>
+    <string name="settings_update_ready">به‌روزرسانی برای نصب آماده است.</string>
+    <string name="settings_update_allow_installs">در تنظیمات به OpenCode اجازه دهید برنامه‌ها را نصب کند، سپس دوباره تلاش کنید.</string>
+    <string name="settings_update_failed">تکمیل به‌روزرسانی ممکن نشد.</string>
+    <string name="settings_update_install">نصب</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">نمایش سرور</string>
     <string name="settings_connection_milliseconds">%1$d میلی‌ثانیه</string>
@@ -292,6 +325,10 @@
     <string name="settings_server_rename_message">فقط این %1$s از این نام استفاده می‌کند. برای استفاده از «%2$s» آن را خالی بگذارید.</string>
     <string name="settings_server_status">وضعیت</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d میلی‌ثانیه</string>
+    <string name="settings_server_config_name">نام پیکربندی</string>
+    <string name="settings_server_paste_code">کد را بچسبانید</string>
+    <string name="settings_server_sign_in">ورود</string>
+    <string name="settings_server_needs_auth">ابزارهایش پس از ورود شما کار می‌کنند. «ورود» %1$s را در مرورگر شما باز می‌کند.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">سرورها</string>

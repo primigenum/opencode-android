@@ -187,6 +187,7 @@
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d ސިކުންތު</string>
     <string name="voice_call_log_duration_minutes">%1$d މިނެޓު %2$d ސިކުންތު</string>
+    <string name="voice_call_log_event_seconds">%1$s ސެކުންޑް</string>
     <string name="voice_replay_to_delegator">← ޑެލިގޭޓަރ</string>
     <string name="voice_replay_to_voice">← އަޑު</string>
     <string name="voice_replay_audio">އޯޑިއޯ</string>

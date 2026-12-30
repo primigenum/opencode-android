@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Deze shell stoppen?</string>
     <string name="session_shell_stop_confirm_message">De opdracht stopt meteen. De uitvoer blijft hier staan tot je dit venster sluit.</string>
     <string name="session_shell_stop">Shell stoppen</string>
+    <string name="session_shell_copy_output">Uitvoer kopiëren</string>
     <string name="session_shell_output_description">Uitvoer van de shell</string>
     <string name="session_terminal_output_description">Terminaluitvoer</string>
-    <string name="session_shell_copy_output">Uitvoer kopiëren</string>
     <string name="session_shell_share_output">Uitvoer delen</string>
     <string name="session_shell_earlier_output_hidden">Eerdere uitvoer verborgen</string>
     <string name="session_shell_showing_last_output">Laatste 4 MB wordt getoond</string>

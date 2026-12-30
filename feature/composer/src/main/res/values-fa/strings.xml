@@ -41,6 +41,7 @@
     <string name="composer_pasted_text_wrap_description">شکستن خطوط</string>
 
     <!-- Permission request -->
+    <string name="composer_request_scope_title">دیگر برای این‌ها نمی‌پرسد</string>
     <string name="composer_request_always_allow">همیشه اجازه دهید</string>
 
     <!-- Queued messages -->
@@ -79,6 +80,7 @@
     <string name="composer_request_summary_hide_action">پنهان کردن جزئیات</string>
     <string name="composer_request_summary_show_command_action">نمایش دستور کامل</string>
     <string name="composer_request_summary_show_details_action">نمایش جزئیات کامل</string>
+    <string name="composer_request_show_scope_action">نمایش مواردی که دیگر نمی‌پرسد</string>
     <string name="composer_request_allow_once">یک بار اجازه دهید</string>
     <string name="composer_request_sending_description">در حال ارسال</string>
 
@@ -156,6 +158,7 @@
     <string name="composer_attachment_menu_files">فایل‌ها</string>
     <string name="composer_attachment_menu_location">مکان</string>
     <string name="composer_attachment_menu_paste">چسباندن</string>
+    <string name="composer_attachment_menu_correct_by_voice">اصلاح با صدا</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">جلسه جدید</string>
     <string name="composer_autocomplete_skill">مهارت</string>
@@ -184,6 +187,20 @@
     <string name="composer_dictation_locale_unsupported">تایپ صوتی هنوز برای زبان شما در دسترس نیست.</string>
     <string name="composer_dictation_audio_unavailable">تایپ صوتی نتوانست جلسه صوتی را شروع کند.</string>
     <string name="composer_dictation_recognizer_failed">تبدیل تایپ صوتی به متن ممکن نشد</string>
+    <string name="composer_dictation_invalid_server_url">URL سرور تایپ صوتی معتبر نیست. آن را در تنظیمات بررسی کنید.</string>
+    <string name="composer_dictation_server_unreachable">اتصال به سرور تایپ صوتی ممکن نشد.</string>
+    <string name="composer_dictation_server_error">سرور تایپ صوتی با خطا پاسخ داد (%1$d).</string>
+    <string name="composer_dictation_timeout">پاسخ سرور تایپ صوتی بیش از حد طول کشید.</string>
+    <string name="composer_dictation_capture_failed">ضبط صدا برای تایپ صوتی ممکن نشد.</string>
+    <string name="composer_dictation_no_speech">گفتاری تشخیص داده نشد</string>
+    <string name="composer_dictation_correction_applied">اصلاح اعمال شد</string>
+    <string name="composer_dictation_correction_applied_count">اصلاح اعمال شد (%1$d)</string>
+    <string name="composer_dictation_correction_undone">اصلاح واگرد شد</string>
+    <string name="composer_dictation_correction_ambiguous">تشخیص داده نشد چه چیزی باید تغییر کند. چیزی تغییر نکرد.</string>
+    <string name="composer_dictation_correction_no_target">ابتدا متن را انتخاب کنید یا چیزی را با تایپ صوتی وارد کنید.</string>
+    <string name="composer_dictation_correction_empty">هیچ اصلاحی شنیده نشد. چیزی تغییر نکرد.</string>
+    <string name="composer_dictation_correction_no_undo">چیزی برای واگرد نیست.</string>
+    <string name="composer_dictation_correction_unchanged">چیزی برای تغییر نیست.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">در حال بارگذاری، %1$s</string>

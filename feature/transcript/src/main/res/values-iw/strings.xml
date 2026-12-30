@@ -110,6 +110,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">בחר</string>
     <string name="transcript_goal_label">יעד</string>
+    <string name="transcript_session_origin_label">מהפעלה אחרת</string>
     <string name="transcript_pending_send_now">שלח עכשיו</string>
     <string name="transcript_pending_move_to_queue">העבר לתור</string>
     <string name="transcript_message_revert_to_here">שחזר לכאן</string>

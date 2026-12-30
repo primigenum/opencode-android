@@ -169,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">Hentikan shell ini?</string>
     <string name="session_shell_stop_confirm_message">Arahan akan tamat sekarang. Output di sini kekal sehingga anda menutupnya.</string>
     <string name="session_shell_stop">Henti shell</string>
+    <string name="session_shell_copy_output">Salin output</string>
     <string name="session_shell_output_description">Keluaran shell</string>
     <string name="session_terminal_output_description">Keluaran terminal</string>
-    <string name="session_shell_copy_output">Salin output</string>
     <string name="session_shell_share_output">Kongsi output</string>
     <string name="session_shell_earlier_output_hidden">Output terdahulu disembunyikan</string>
     <string name="session_shell_showing_last_output">Memaparkan 4 MB terakhir</string>

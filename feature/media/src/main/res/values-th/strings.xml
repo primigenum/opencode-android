@@ -66,6 +66,25 @@
     <string name="media_file_no_app_message">ไม่มีแอปบนอุปกรณ์นี้ที่เปิดไฟล์นี้ได้ แชร์ไฟล์เพื่อบันทึกหรือส่งไปที่อื่น</string>
     <string name="media_file_pdf_page_description">หน้า %1$d จาก %2$d</string>
 
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">Saved to Photos</string>
+    <string name="media_save_failed_title">Couldn’t Save</string>
+    <string name="media_share_failed_title">Couldn’t Share</string>
+    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
+    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
+    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
+    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
+    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
+    <string name="media_export_failed_title">Couldn’t Export</string>
+    <string name="media_export_failed_detail">Try again.</string>
+    <string name="media_more_actions_description">More Actions</string>
+    <string name="media_copy_image">Copy Image</string>
+    <string name="media_copy_path">Copy Path</string>
+    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
+    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
+
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">ไม่พบไฟล์</string>
     <string name="media_file_error_open_failed_title">เปิดไฟล์ไม่ได้</string>
@@ -204,31 +223,15 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">เพิ่ม: %1$s</string>
     <string name="media_diff_removed_description">ลบ: %1$s</string>
-
-    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
-    <string name="media_mcp_app_title">แอป %1$s</string>
-    <string name="media_mcp_app_loading">กำลังโหลดแอป</string>
-    <string name="media_mcp_app_failed">แสดงแอป %1$s ไม่ได้</string>
     <string name="media_diff_unified">รวม</string>
     <string name="media_diff_split">แยก</string>
     <string name="media_diff_empty">ไม่มีการเปลี่ยนแปลง</string>
     <string name="media_diff_no_matches">ไม่พบรายการที่ตรงกัน</string>
     <string name="media_diff_previous_match">รายการที่ตรงกันก่อนหน้า</string>
     <string name="media_diff_next_match">รายการที่ตรงกันถัดไป</string>
-    <string name="media_save_succeeded">Saved to Photos</string>
-    <string name="media_save_failed_title">Couldn’t Save</string>
-    <string name="media_share_failed_title">Couldn’t Share</string>
-    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
-    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
-    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
-    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
-    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
-    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
-    <string name="media_export_failed_title">Couldn’t Export</string>
-    <string name="media_export_failed_detail">Try again.</string>
-    <string name="media_more_actions_description">More Actions</string>
-    <string name="media_copy_image">Copy Image</string>
-    <string name="media_copy_path">Copy Path</string>
-    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
-    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">แอป %1$s</string>
+    <string name="media_mcp_app_loading">กำลังโหลดแอป</string>
+    <string name="media_mcp_app_failed">แสดงแอป %1$s ไม่ได้</string>
 </resources>

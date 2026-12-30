@@ -66,6 +66,25 @@
     <string name="media_file_no_app_message">ایس ڈیوائس تے کوئی وی ایپ ایہہ فائل نئیں کھول سکدی۔ اینوں محفوظ کرن یا کتے ہور گھلن لئی سانجھا کرو۔</string>
     <string name="media_file_pdf_page_description">صفحہ %2$d وچوں %1$d</string>
 
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">تصویراں وچ محفوظ</string>
+    <string name="media_save_failed_title">محفوظ نئیں ہو سکیا</string>
+    <string name="media_share_failed_title">سانجھا نئیں ہو سکیا</string>
+    <string name="media_export_denied_detail">سسٹم نے تصویراں دی لائبریری تک رسائی توں انکار کر دتا۔</string>
+    <string name="media_export_no_app_detail">ایس ڈیوائس تے کوئی وی ایپ ایہہ شیئر نئیں لے سکدی۔</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">تسیں اک واری وچ %1$d تک شیواں شیئر کر سکدے او۔</string>
+    <string name="media_export_too_large_detail">ایہہ شیئر کسی ہور ایپ نوں دین لئی بہت وڈا اے۔</string>
+    <string name="media_export_metadata_unsupported_title">مقام نئیں ہٹایا جا سکیا</string>
+    <string name="media_export_metadata_unsupported_detail">ایس تصویر دا میٹاڈیٹا ایتھے محفوظ طریقے نال نئیں ہٹایا جا سکدا۔ جے وصول کرن والے تے بھروسا اے تے میٹاڈیٹا والی اصل تصویر شیئر کرو۔</string>
+    <string name="media_export_failed_title">برآمد نئیں ہو سکیا</string>
+    <string name="media_export_failed_detail">فیر کوشش کرو۔</string>
+    <string name="media_more_actions_description">ہور کارروائیاں</string>
+    <string name="media_copy_image">تصویر کاپی کرو</string>
+    <string name="media_copy_path">راہ کاپی کرو</string>
+    <string name="media_save_original_with_metadata">اصل تصویر میٹاڈیٹا نال محفوظ کرو</string>
+    <string name="media_share_original_with_metadata">اصل تصویر میٹاڈیٹا نال سانجھی کرو</string>
+
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">فائل نئیں لبھی</string>
     <string name="media_file_error_open_failed_title">فائل نئیں کھل سکی</string>
@@ -164,6 +183,13 @@
     <string name="media_github_state_completed">پورا ہو گیا</string>
     <string name="media_github_state_not_planned">منصوبے وچ نئیں</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">چیک پاس ہو گئے</string>
+    <string name="media_github_checks_failing">چیک ناکام ہو گئے</string>
+    <string name="media_github_checks_pending">چیک اڈیک وچ</string>
+    <string name="media_github_checks_unknown">چیک نامعلوم</string>
+    <string name="media_github_checks_none">کوئی چیک نئیں</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ڈایاگرام، %1$s</string>
     <string name="media_mermaid_viewer_screen_title">ڈایاگرام ویور</string>
@@ -198,6 +224,12 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">شامل کیتا گیا: %1$s</string>
     <string name="media_diff_removed_description">ہٹا دتا گیا: %1$s</string>
+    <string name="media_diff_unified">متحد</string>
+    <string name="media_diff_split">ونڈیا ہویا</string>
+    <string name="media_diff_empty">کوئی تبدیلی نئیں</string>
+    <string name="media_diff_no_matches">کوئی میل نئیں</string>
+    <string name="media_diff_previous_match">پچھلا میل</string>
+    <string name="media_diff_next_match">اگلا میل</string>
 
     <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
     <string name="media_mcp_app_title">%1$s ایپ</string>

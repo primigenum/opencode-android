@@ -119,6 +119,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">تحديد</string>
     <string name="transcript_goal_label">الهدف</string>
+    <string name="transcript_session_origin_label">من جلسة أخرى</string>
     <string name="transcript_pending_send_now">إرسال الآن</string>
     <string name="transcript_pending_move_to_queue">نقل إلى قائمة الانتظار</string>
     <string name="transcript_message_revert_to_here">التراجع إلى هنا</string>

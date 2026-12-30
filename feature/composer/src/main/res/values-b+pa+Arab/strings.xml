@@ -41,6 +41,7 @@
     <string name="composer_pasted_text_wrap_description">سطراں لپیٹو</string>
 
     <!-- Permission request -->
+    <string name="composer_request_scope_title">ایہدے لئی فیر نئیں پچھاں گے</string>
     <string name="composer_request_always_allow">ہمیشہ اجازت دیو</string>
 
     <!-- Queued messages -->
@@ -79,6 +80,7 @@
     <string name="composer_request_summary_hide_action">تفصیلاں لُکاؤ</string>
     <string name="composer_request_summary_show_command_action">پوری کمانڈ وکھاؤ</string>
     <string name="composer_request_summary_show_details_action">پوریاں تفصیلاں وکھاؤ</string>
+    <string name="composer_request_show_scope_action">وکھاؤ کہ فیر کیہ نئیں پچھیا جائے گا</string>
     <string name="composer_request_allow_once">اک واری اجازت دیو</string>
     <string name="composer_request_sending_description">گھلیا جا رہیا اے</string>
 
@@ -156,6 +158,7 @@
     <string name="composer_attachment_menu_files">فائلاں</string>
     <string name="composer_attachment_menu_location">مقام</string>
     <string name="composer_attachment_menu_paste">چپکاؤ</string>
+    <string name="composer_attachment_menu_correct_by_voice">آواز نال درستی کرو</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">نواں سیشن</string>
     <string name="composer_autocomplete_skill">ہنر</string>
@@ -184,6 +187,20 @@
     <string name="composer_dictation_locale_unsupported">تہاڈی بولی لئی ڈکٹیشن ہلے دستیاب نئیں اے۔</string>
     <string name="composer_dictation_audio_unavailable">ڈکٹیشن آڈیو سیشن شروع نئیں کر سکیا۔</string>
     <string name="composer_dictation_recognizer_failed">ڈکٹیشن نوں لکھت وچ نئیں بدلیا جا سکیا</string>
+    <string name="composer_dictation_invalid_server_url">ڈکٹیشن سرور دا URL درست نئیں۔ ایہنوں ترتیبات وچ چیک کرو۔</string>
+    <string name="composer_dictation_server_unreachable">ڈکٹیشن سرور نال رابطہ نئیں ہو سکیا۔</string>
+    <string name="composer_dictation_server_error">ڈکٹیشن سرور نے غلطی نال جواب دتا (%1$d)۔</string>
+    <string name="composer_dictation_timeout">ڈکٹیشن سرور نے جواب دین وچ بہت دیر لائی۔</string>
+    <string name="composer_dictation_capture_failed">ڈکٹیشن لئی آڈیو ریکارڈ نئیں کیتا جا سکیا۔</string>
+    <string name="composer_dictation_no_speech">کوئی آواز نئیں سنی گئی</string>
+    <string name="composer_dictation_correction_applied">درستی لاگو ہو گئی</string>
+    <string name="composer_dictation_correction_applied_count">درستی لاگو ہو گئی (%1$d)</string>
+    <string name="composer_dictation_correction_undone">درستی کالعدم ہو گئی</string>
+    <string name="composer_dictation_correction_ambiguous">پتہ نئیں لگا کیہ بدلنا اے۔ کجھ نئیں بدلیا۔</string>
+    <string name="composer_dictation_correction_no_target">پہلاں متن چنو یا کجھ بول کے لکھواؤ۔</string>
+    <string name="composer_dictation_correction_empty">کوئی درستی نئیں سنی گئی۔ کجھ نئیں بدلیا۔</string>
+    <string name="composer_dictation_correction_no_undo">کالعدم کرن لئی کجھ نئیں۔</string>
+    <string name="composer_dictation_correction_unchanged">بدلن لئی کجھ نئیں۔</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">اپ لوڈ ہو رہیا اے، %1$s</string>

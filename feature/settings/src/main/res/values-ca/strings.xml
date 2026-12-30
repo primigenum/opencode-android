@@ -165,10 +165,6 @@
     <string name="settings_connections_form_open_link">Obre l\'enllaç</string>
     <string name="settings_connections_form_finished">He acabat</string>
     <string name="settings_connections_form_number">S\'esperava un número</string>
-    <string name="settings_server_config_name">Nom de la configuració</string>
-    <string name="settings_server_paste_code">Enganxa el codi</string>
-    <string name="settings_server_sign_in">Inicia la sessió</string>
-    <string name="settings_server_needs_auth">Les eines funcionen després d’iniciar la sessió. Inicia la sessió obre %1$s al navegador.</string>
     <string name="settings_connections_connecting">S\'està connectant…</string>
     <string name="settings_connections_browser_description">S\'obrirà el navegador perquè puguis iniciar la sessió a %1$s. Torna aquí quan hagis acabat.</string>
     <string name="settings_connections_code_description">S\'obrirà el navegador perquè puguis iniciar la sessió a %1$s. Enganxa aquí sota el codi d\'autorització que et doni.</string>
@@ -334,6 +330,10 @@
     <string name="settings_server_rename_message">Només aquest %1$s fa servir el nom. Deixa\'l en blanc per fer servir «%2$s».</string>
     <string name="settings_server_status">Estat</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Nom de la configuració</string>
+    <string name="settings_server_paste_code">Enganxa el codi</string>
+    <string name="settings_server_sign_in">Inicia la sessió</string>
+    <string name="settings_server_needs_auth">Les eines funcionen després d’iniciar la sessió. Inicia la sessió obre %1$s al navegador.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servidors</string>

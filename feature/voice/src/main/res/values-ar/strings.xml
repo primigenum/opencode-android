@@ -195,6 +195,7 @@
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d ث</string>
     <string name="voice_call_log_duration_minutes">%1$d د %2$d ث</string>
+    <string name="voice_call_log_event_seconds">%1$s ث</string>
     <string name="voice_replay_to_delegator">← المفوّض</string>
     <string name="voice_replay_to_voice">← الصوت</string>
     <string name="voice_replay_audio">صوت</string>

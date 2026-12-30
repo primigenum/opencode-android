@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Да се запре оваа школка?</string>
     <string name="session_shell_stop_confirm_message">Наредбата завршува веднаш. Прикажаниот излез останува тука додека не го затвориш.</string>
     <string name="session_shell_stop">Запри ја школката</string>
+    <string name="session_shell_copy_output">Копирај излез</string>
     <string name="session_shell_output_description">Излез од школката</string>
     <string name="session_terminal_output_description">Излез од терминалот</string>
-    <string name="session_shell_copy_output">Копирај излез</string>
     <string name="session_shell_share_output">Сподели излез</string>
     <string name="session_shell_earlier_output_hidden">Претходниот излез е скриен</string>
     <string name="session_shell_showing_last_output">Се прикажуваат последните 4 MB</string>

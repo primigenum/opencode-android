@@ -65,6 +65,9 @@
     <string name="settings_sessions_composer_header">کمپوزر</string>
     <string name="settings_sessions_return_key_sends">Return کنجی نال گھلو</string>
     <string name="settings_sessions_dictation">بول کے لکھوانا</string>
+    <string name="settings_sessions_dictation_server_header">بول کے لکھوانے دا سرور</string>
+    <string name="settings_sessions_dictation_server_hint">سسٹم سپیچ ریکگنائزر ورتن لئی خالی چھڈو۔</string>
+    <string name="settings_sessions_dictation_server_invalid">درست سرور URL درج کرو، یا سسٹم ریکگنائزر ورتن لئی خالی چھڈو۔</string>
     <string name="settings_sessions_transcript_header">ٹرانسکرپٹ</string>
     <string name="settings_sessions_verbosity">تفصیل دی سطح</string>
     <string name="settings_sessions_verbosity_low">گھٹ</string>
@@ -95,6 +98,25 @@
         <item quantity="one">سارا %1$d سرور وکھاؤ</item>
         <item quantity="other">سارے %1$d سرورز وکھاؤ</item>
     </plurals>
+
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">تشخیص</string>
+    <string name="settings_diagnostics_status_header">حالت</string>
+    <string name="settings_diagnostics_app_title">ایپ</string>
+    <string name="settings_diagnostics_engine_title">بول کے لکھوانے دا انجن</string>
+    <string name="settings_diagnostics_engine_system">سسٹم</string>
+    <string name="settings_diagnostics_engine_off">بند</string>
+    <string name="settings_diagnostics_copy">کاپی کرو</string>
+    <string name="settings_diagnostics_share">تشخیص سانجھی کرو</string>
+    <string name="settings_diagnostics_copied">کاپی کیتا گیا</string>
+    <string name="settings_diagnostics_export_failed">تشخیص دی فائل نئیں بنا سکی۔</string>
+    <string name="settings_diagnostics_log_header">ایپ لاگ</string>
+    <string name="settings_diagnostics_log_empty">کوئی حالیہ لاگ لائن نئیں۔</string>
+    <string name="settings_diagnostics_events_header">ٹائم لائن</string>
+    <string name="settings_diagnostics_events_empty">کوئی واقعہ ریکارڈ نئیں ہویا۔</string>
+    <string name="settings_diagnostics_loading">لوڈ ہو رہیا اے…</string>
+
+    <!-- Diagnostics -->
 
     <!-- Connections -->
     <string name="settings_connections_title">کنکشنز</string>
@@ -262,6 +284,17 @@
     <string name="settings_app_version">ورژن %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ورژن %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">اپ ڈیٹ</string>
+    <string name="settings_update_checking">اپ ڈیٹاں چیک ہو رہیاں نیں…</string>
+    <string name="settings_update_up_to_date">تسیں تازہ ترین ورژن تے او۔</string>
+    <string name="settings_update_available">ورژن %1$s دستیاب اے۔</string>
+    <string name="settings_update_downloading">ڈاؤن لوڈ کر رہیا اے… %1$d%%</string>
+    <string name="settings_update_ready">اپ ڈیٹ انسٹال کرن لئی تیار اے۔</string>
+    <string name="settings_update_allow_installs">ترتیبات وچ OpenCode نوں ایپاں انسٹال کرن دی اجازت دیو، فیر کوشش کرو۔</string>
+    <string name="settings_update_failed">اپ ڈیٹ مکمل نئیں ہو سکی۔</string>
+    <string name="settings_update_install">انسٹال کرو</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">سرور وکھاؤ</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -292,6 +325,10 @@
     <string name="settings_server_rename_message">ایہہ ناں صرف ایہہ %1$s ورتدا اے۔ “%2$s” لئی ایہنوں خالی چھڈ دیو۔</string>
     <string name="settings_server_status">حالت</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">ترتیب دا ناں</string>
+    <string name="settings_server_paste_code">کوڈ چپکاؤ</string>
+    <string name="settings_server_sign_in">سائن ان کرو</string>
+    <string name="settings_server_needs_auth">جدوں تسیں سائن ان کرو گے، ایہدے ٹول کم کرن گے۔ سائن ان تہاڈے براؤزر وچ %1$s کھولدا اے۔</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">سرورز</string>

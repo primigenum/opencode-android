@@ -169,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">停止此 Shell？</string>
     <string name="session_shell_stop_confirm_message">命令會立即結束。此處的輸出會保留，直到你關閉為止。</string>
     <string name="session_shell_stop">停止 Shell</string>
+    <string name="session_shell_copy_output">複製輸出</string>
     <string name="session_shell_output_description">Shell 的輸出</string>
     <string name="session_terminal_output_description">終端機輸出</string>
-    <string name="session_shell_copy_output">複製輸出</string>
     <string name="session_shell_share_output">分享輸出</string>
     <string name="session_shell_earlier_output_hidden">較早的輸出已隱藏</string>
     <string name="session_shell_showing_last_output">顯示最後 4 MB 的輸出</string>

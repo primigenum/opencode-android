@@ -45,6 +45,7 @@
     <string name="drawer_mark_as_unread">סמן כלא נקרא</string>
     <string name="drawer_mute">השתק</string>
     <string name="drawer_unmute">בטל השתקה</string>
+    <string name="drawer_hide">הסתר</string>
     <string name="drawer_unhide">בטל הסתרה</string>
     <string name="drawer_move_up">הזז למעלה</string>
     <string name="drawer_move_down">הזז למטה</string>

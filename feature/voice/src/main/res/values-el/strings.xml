@@ -186,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dδ</string>
-    <string name="voice_call_log_event_seconds">%1$sδ</string>
     <string name="voice_call_log_duration_minutes">%1$dλ %2$dδ</string>
+    <string name="voice_call_log_event_seconds">%1$sδ</string>
     <string name="voice_replay_to_delegator">→ Αναθέτης</string>
     <string name="voice_replay_to_voice">→ Φωνή</string>
     <string name="voice_replay_audio">Ήχος</string>

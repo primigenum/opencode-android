@@ -44,6 +44,7 @@
     <string name="drawer_mark_as_unread">نہ پڑھا ہوا نشان زد کریں</string>
     <string name="drawer_mute">خاموش کریں</string>
     <string name="drawer_unmute">خاموشی ختم کریں</string>
+    <string name="drawer_hide">چھپائیں</string>
     <string name="drawer_unhide">دوبارہ دکھائیں</string>
     <string name="drawer_move_up">اوپر منتقل کریں</string>
     <string name="drawer_move_down">نیچے منتقل کریں</string>

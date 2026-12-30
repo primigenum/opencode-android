@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">ბმულის გახსნა</string>
     <string name="settings_connections_form_finished">დავასრულე</string>
     <string name="settings_connections_form_number">საჭიროა რიცხვი</string>
-    <string name="settings_server_config_name">კონფიგურაციის სახელი</string>
-    <string name="settings_server_paste_code">კოდის ჩასმა</string>
-    <string name="settings_server_sign_in">შესვლა</string>
-    <string name="settings_server_needs_auth">ინსტრუმენტები შესვლის შემდეგ მუშაობს. შესვლა გახსნის %1$s-ს თქვენს ბრაუზერში.</string>
     <string name="settings_connections_connecting">მიმდინარეობს დაკავშირება…</string>
     <string name="settings_connections_browser_description">ბრაუზერი გაიხსნება %1$s-ში შესასვლელად. დასრულების შემდეგ აქ დაბრუნდით.</string>
     <string name="settings_connections_code_description">ბრაუზერი გაიხსნება %1$s-ში შესასვლელად. მიღებული ავტორიზაციის კოდი ქვემოთ ჩასვით.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">ეს სახელი მხოლოდ ამ %1$s-ზე გამოიყენება. „%2$s“-ის გამოსაყენებლად დატოვეთ ცარიელი.</string>
     <string name="settings_server_status">სტატუსი</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d მწმ</string>
+    <string name="settings_server_config_name">კონფიგურაციის სახელი</string>
+    <string name="settings_server_paste_code">კოდის ჩასმა</string>
+    <string name="settings_server_sign_in">შესვლა</string>
+    <string name="settings_server_needs_auth">ინსტრუმენტები შესვლის შემდეგ მუშაობს. შესვლა გახსნის %1$s-ს თქვენს ბრაუზერში.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">სერვერები</string>

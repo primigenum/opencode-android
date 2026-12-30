@@ -66,6 +66,25 @@
     <string name="media_file_no_app_message">މި ފައިލް ހުޅުވޭނެ އެޕެއް މި ޑިވައިސްގައި ނެތް. ރައްކާކުރަން ނުވަތަ އެހެން ތަނަކަށް ފޮނުވަން ހިއްސާކުރޭ.</string>
     <string name="media_file_pdf_page_description">%2$d ގެ ތެރެއިން %1$d ވަނަ ޞަފްޙާ</string>
 
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">ފޮޓޯތަކަށް ރައްކާކުރެވިއްޖެ</string>
+    <string name="media_save_failed_title">ރައްކާ ނުކުރެވުނު</string>
+    <string name="media_share_failed_title">ހިއްސާ ނުކުރެވުނު</string>
+    <string name="media_export_denied_detail">ސިސްޓަމުން ފޮޓޯ ލައިބްރަރީއަށް އެކްސެސް ދިނުން މަނާކޮށްފައިވެއެވެ.</string>
+    <string name="media_export_no_app_detail">މި ޑިވައިސްގައި މި ހިއްސާ ލިބިގަންނަން އެޕެއް ނެތެވެ.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">އެއްފަހަރުން %1$d އަށްވުރެ ގިނަ އެއްޗެއް ހިއްސާނުކުރެވޭނެއެވެ.</string>
+    <string name="media_export_too_large_detail">މި ހިއްސާ އަނެއް އެޕަކަށް ދޭން މާ ބޮޑެވެ.</string>
+    <string name="media_export_metadata_unsupported_title">ސަރަހައްދު ނައްތާނުލެވުނު</string>
+    <string name="media_export_metadata_unsupported_detail">މި ފޮޓޯގެ މެޓަޑޭޓާ މިތަނުގައި ސަލާމަތުން ނުނެގެވެއެވެ. ލިބޭ މީހާއަށް އިތުބާރުކުރާނަމަ، މެޓަޑޭޓާއާއެކު އަސްލު ފޮޓޯ ހިއްސާކުރާށެވެ.</string>
+    <string name="media_export_failed_title">އެކްސްޕޯޓް ނުކުރެވުނު</string>
+    <string name="media_export_failed_detail">އަލުން ޖައްސަވާ</string>
+    <string name="media_more_actions_description">އިތުރު އެކްޝަންތައް</string>
+    <string name="media_copy_image">ފޮޓޯ ކޮޕީކުރާ</string>
+    <string name="media_copy_path">ޕާތު ކޮޕީކުރާ</string>
+    <string name="media_save_original_with_metadata">މެޓަޑޭޓާއާއެކު އަސްލު ފޮޓޯ ރައްކާކުރާ</string>
+    <string name="media_share_original_with_metadata">މެޓަޑޭޓާއާއެކު އަސްލު ފޮޓޯ ހިއްސާކުރާ</string>
+
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">ފައިލް ނުފެނުނު</string>
     <string name="media_file_error_open_failed_title">ފައިލް ނުހުޅުވުނު</string>
@@ -164,6 +183,13 @@
     <string name="media_github_state_completed">ނިމިއްޖެ</string>
     <string name="media_github_state_not_planned">ރާވާފައި ނެތް</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">ޗެކްތައް ފާސްވެއްޖެ</string>
+    <string name="media_github_checks_failing">ޗެކްތައް ނާކާމިޔާބުވެއްޖެ</string>
+    <string name="media_github_checks_pending">ޗެކްތައް އިންތިޒާރުގައި</string>
+    <string name="media_github_checks_unknown">ޗެކްތައް ނޭނގެއެވެ</string>
+    <string name="media_github_checks_none">ޗެކެއް ނެތެވެ</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ޑައިގްރާމް، %1$s</string>
     <string name="media_mermaid_viewer_screen_title">ޑައިގްރާމް ވިއުއަރ</string>
@@ -198,6 +224,12 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">އިތުރުކުރި: %1$s</string>
     <string name="media_diff_removed_description">ނައްތާލި: %1$s</string>
+    <string name="media_diff_unified">ޔުނިފައިޑް</string>
+    <string name="media_diff_split">ބައިކުރުން</string>
+    <string name="media_diff_empty">އެއްވެސް ބަދަލެއް ނާދެއެވެ</string>
+    <string name="media_diff_no_matches">ދިމާވާއެއްޗެއް ނެތް</string>
+    <string name="media_diff_previous_match">ކުރީ މެޗެވެ</string>
+    <string name="media_diff_next_match">ދެން މެޗް</string>
 
     <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
     <string name="media_mcp_app_title">%1$s އެޕް</string>

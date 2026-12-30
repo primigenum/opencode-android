@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Bu Shell to‘xtatilsinmi?</string>
     <string name="session_shell_stop_confirm_message">Buyruq hozir to‘xtaydi. Bu yerdagi natija uni yopmaguningizcha qoladi.</string>
     <string name="session_shell_stop">Shellni to‘xtatish</string>
+    <string name="session_shell_copy_output">Natijani nusxalash</string>
     <string name="session_shell_output_description">Shell natijasi</string>
     <string name="session_terminal_output_description">Terminal natijasi</string>
-    <string name="session_shell_copy_output">Natijani nusxalash</string>
     <string name="session_shell_share_output">Natijani ulashish</string>
     <string name="session_shell_earlier_output_hidden">Oldingi natija yashirilgan</string>
     <string name="session_shell_showing_last_output">Oxirgi 4 MB ko‘rsatilmoqda</string>

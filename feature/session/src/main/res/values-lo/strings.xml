@@ -169,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">ຢຸດ shell ນີ້ບໍ?</string>
     <string name="session_shell_stop_confirm_message">ຄຳສັ່ງຈະຢຸດດຽວນີ້. ຜົນລັບທີ່ສະແດງຢູ່ນີ້ຈະຍັງຢູ່ຈົນກວ່າເຈົ້າຈະປິດ.</string>
     <string name="session_shell_stop">ຢຸດ shell</string>
+    <string name="session_shell_copy_output">ສຳເນົາຜົນລັບ</string>
     <string name="session_shell_output_description">ຜົນລັບຂອງ shell</string>
     <string name="session_terminal_output_description">ຜົນລັບຂອງເທີມິນອນ</string>
-    <string name="session_shell_copy_output">ສຳເນົາຜົນລັບ</string>
     <string name="session_shell_share_output">ແບ່ງປັນຜົນລັບ</string>
     <string name="session_shell_earlier_output_hidden">ຜົນລັບກ່ອນໜ້າຖືກເຊື່ອງໄວ້</string>
     <string name="session_shell_showing_last_output">ສະແດງ 4 MB ສຸດທ້າຍ</string>

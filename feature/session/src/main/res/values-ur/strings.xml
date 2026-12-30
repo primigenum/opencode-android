@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">جاری ہے</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <string name="session_subagent_main_session">مرکزی سیشن</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">جاری ذیلی ایجنٹس، اسکرپٹس اور شیلز دکھائیں</string>
@@ -140,6 +141,12 @@
         <item quantity="other">قطار میں شامل %1$d پیغامات</item>
     </plurals>
     <string name="session_dictation_preparing">بول کر لکھنے کی تیاری ہو رہی ہے…</string>
+    <string name="session_voice_correction_preparing">آواز سے درستی کی تیاری ہو رہی ہے…</string>
+    <string name="session_voice_correction_listening">اپنی درستی بولیں</string>
+    <string name="session_voice_correction_applying">درستی لاگو ہو رہی ہے…</string>
+    <string name="session_voice_correction_stop_description">روکیں اور درستی لاگو کریں</string>
+    <string name="session_voice_correction_cancel_description">درستی منسوخ کریں</string>
+    <string name="session_voice_correction_undo">کالعدم کریں</string>
     <string name="session_message_placeholder">پیغام</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">مرکزی سیشن پر واپس جائیں</string>
@@ -165,13 +172,17 @@
     <string name="session_shell_stop_confirm_message">کمانڈ ابھی ختم ہو جائے گی۔ یہاں دکھایا گیا آؤٹ پٹ آپ کے بند کرنے تک موجود رہے گا۔</string>
     <string name="session_shell_stop">شیل روکیں</string>
     <string name="session_shell_copy_output">آؤٹ پٹ کاپی کریں</string>
+    <string name="session_shell_output_description">شیل کا آؤٹ پٹ</string>
+    <string name="session_terminal_output_description">ٹرمینل کا آؤٹ پٹ</string>
     <string name="session_shell_share_output">آؤٹ پٹ کا اشتراک کریں</string>
     <string name="session_shell_earlier_output_hidden">پچھلا آؤٹ پٹ پوشیدہ ہے</string>
     <string name="session_shell_showing_last_output">آخری 4 MB دکھایا جا رہا ہے</string>
     <string name="session_shell_load_earlier">پچھلا لوڈ کریں</string>
     <string name="session_shell_output_unavailable_title">آؤٹ پٹ دستیاب نہیں</string>
     <string name="session_shell_output_unavailable_message">سرور کے پاس اب اس شیل کا آؤٹ پٹ موجود نہیں ہے۔</string>
+    <string name="session_shell_no_output_yet_title">ابھی تک کوئی آؤٹ پٹ نہیں</string>
     <string name="session_shell_no_output_title">کوئی آؤٹ پٹ نہیں</string>
+    <string name="session_shell_no_output_yet_message">کمانڈ جیسے جیسے آؤٹ پٹ لکھتی جائے گی، وہ یہاں دکھائی دیتا جائے گا۔</string>
     <string name="session_shell_status_stopping">روکا جا رہا ہے…</string>
     <string name="session_shell_status_unavailable">دستیاب نہیں</string>
     <string name="session_shell_status_interrupted">روک دیا گیا</string>
@@ -345,4 +356,7 @@
     <string name="session_media_loading_earlier">لوڈ ہو رہا ہے…</string>
     <string name="session_media_earlier_failed">پچھلے پیغامات لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="session_media_earlier_nothing_new">ابھی لوڈ ہوئے پیغامات میں یہاں کچھ نیا نہیں ہے۔ پچھلے پیغامات میں مزید ہو سکتا ہے۔</string>
+    <string name="session_media_load_more_images">مزید میڈیا لوڈ کریں</string>
+    <string name="session_media_looking_for_images">میڈیا تلاش کیا جا رہا ہے…</string>
+    <string name="session_media_window_failed">میڈیا لوڈ نہیں ہو سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
 </resources>

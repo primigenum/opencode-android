@@ -44,6 +44,7 @@
     <string name="drawer_mark_as_unread">علامت‌گذاری به‌عنوان خوانده‌نشده</string>
     <string name="drawer_mute">بی‌صدا کردن</string>
     <string name="drawer_unmute">باصدا کردن</string>
+    <string name="drawer_hide">پنهان کردن</string>
     <string name="drawer_unhide">نمایش دوباره</string>
     <string name="drawer_move_up">انتقال به بالا</string>
     <string name="drawer_move_down">انتقال به پایین</string>

@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Åbn link</string>
     <string name="settings_connections_form_finished">Jeg er færdig</string>
     <string name="settings_connections_form_number">Forventede et tal</string>
-    <string name="settings_server_config_name">Konfigurationsnavn</string>
-    <string name="settings_server_paste_code">Indsæt koden</string>
-    <string name="settings_server_sign_in">Log ind</string>
-    <string name="settings_server_needs_auth">Værktøjerne virker, når du er logget ind. Login åbner %1$s i din browser.</string>
     <string name="settings_connections_connecting">Opretter forbindelse…</string>
     <string name="settings_connections_browser_description">Din browser åbner, så du kan logge ind på %1$s. Vend tilbage hertil, når du er færdig.</string>
     <string name="settings_connections_code_description">Din browser åbner, så du kan logge ind på %1$s. Indsæt den godkendelseskode, du får, nedenfor.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Kun denne %1$s bruger navnet. Lad feltet stå tomt for at bruge ”%2$s”.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigurationsnavn</string>
+    <string name="settings_server_paste_code">Indsæt koden</string>
+    <string name="settings_server_sign_in">Log ind</string>
+    <string name="settings_server_needs_auth">Værktøjerne virker, når du er logget ind. Login åbner %1$s i din browser.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servere</string>

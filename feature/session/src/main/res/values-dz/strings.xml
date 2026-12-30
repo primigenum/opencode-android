@@ -169,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">ཤལ་འདི་བཀག་ནི་ཨིན་ན?</string>
     <string name="session_shell_stop_confirm_message">བརྡ་བཀོད་ད་ལྟོ་རང་མཇུག་བསྡུ་འོང་། ནཱ་སྟོན་ཡོད་མི་ཐོན་འབྲས་འདི་ ཁྱོད་ཀྱིས་ཁ་མ་བསྡམས་ཚུན་སྡོད་འོང་།</string>
     <string name="session_shell_stop">ཤལ་བཀག</string>
+    <string name="session_shell_copy_output">ཐོན་འབྲས་འདྲ་བཤུས།</string>
     <string name="session_shell_output_description">ཤལ་གྱི་ཐོན་འབྲས།</string>
     <string name="session_terminal_output_description">ཊར་མི་ནལ་གྱི་ཐོན་འབྲས།</string>
-    <string name="session_shell_copy_output">ཐོན་འབྲས་འདྲ་བཤུས།</string>
     <string name="session_shell_share_output">ཐོན་འབྲས་བགོ་བཤའ་རྐྱབས།</string>
     <string name="session_shell_earlier_output_hidden">ཧེ་མའི་ཐོན་འབྲས་སྦ་ཡོདཔ།</string>
     <string name="session_shell_showing_last_output">མཇུག་གི་ 4 MB སྟོན་དོ།</string>

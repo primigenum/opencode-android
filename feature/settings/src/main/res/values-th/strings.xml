@@ -159,10 +159,6 @@
     <string name="settings_connections_form_open_link">เปิดลิงก์</string>
     <string name="settings_connections_form_finished">เสร็จแล้ว</string>
     <string name="settings_connections_form_number">ต้องเป็นตัวเลข</string>
-    <string name="settings_server_config_name">ชื่อการกำหนดค่า</string>
-    <string name="settings_server_paste_code">วางรหัส</string>
-    <string name="settings_server_sign_in">ลงชื่อเข้าใช้</string>
-    <string name="settings_server_needs_auth">เครื่องมือจะทำงานหลังจากคุณลงชื่อเข้าใช้ ลงชื่อเข้าใช้จะเปิด %1$s ในเบราว์เซอร์ของคุณ</string>
     <string name="settings_connections_connecting">กำลังเชื่อมต่อ…</string>
     <string name="settings_connections_browser_description">เบราว์เซอร์จะเปิดขึ้นเพื่อให้คุณลงชื่อเข้าใช้ %1$s เมื่อเสร็จแล้วให้กลับมาที่นี่</string>
     <string name="settings_connections_code_description">เบราว์เซอร์จะเปิดขึ้นเพื่อให้คุณลงชื่อเข้าใช้ %1$s วางรหัสการอนุญาตที่ได้รับลงด้านล่าง</string>
@@ -324,6 +320,10 @@
     <string name="settings_server_rename_message">ชื่อนี้ใช้เฉพาะบน %1$s เครื่องนี้ เว้นว่างไว้เพื่อใช้ “%2$s”</string>
     <string name="settings_server_status">สถานะ</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d มิลลิวินาที</string>
+    <string name="settings_server_config_name">ชื่อการกำหนดค่า</string>
+    <string name="settings_server_paste_code">วางรหัส</string>
+    <string name="settings_server_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="settings_server_needs_auth">เครื่องมือจะทำงานหลังจากคุณลงชื่อเข้าใช้ ลงชื่อเข้าใช้จะเปิด %1$s ในเบราว์เซอร์ของคุณ</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">เซิร์ฟเวอร์</string>

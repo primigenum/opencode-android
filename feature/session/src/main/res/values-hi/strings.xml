@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">यह शेल रोकें?</string>
     <string name="session_shell_stop_confirm_message">कमांड अभी बंद हो जाएगी। यहाँ दिख रहा आउटपुट तब तक रहेगा जब तक आप इसे बंद नहीं करते।</string>
     <string name="session_shell_stop">शेल रोकें</string>
+    <string name="session_shell_copy_output">आउटपुट कॉपी करें</string>
     <string name="session_shell_output_description">शेल का आउटपुट</string>
     <string name="session_terminal_output_description">टर्मिनल का आउटपुट</string>
-    <string name="session_shell_copy_output">आउटपुट कॉपी करें</string>
     <string name="session_shell_share_output">आउटपुट शेयर करें</string>
     <string name="session_shell_earlier_output_hidden">पहले का आउटपुट छिपा है</string>
     <string name="session_shell_showing_last_output">आखिरी 4 MB दिखाए जा रहे हैं</string>

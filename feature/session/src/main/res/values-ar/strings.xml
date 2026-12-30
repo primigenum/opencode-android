@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">قيد التشغيل</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <string name="session_subagent_main_session">الجلسة الرئيسية</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">إظهار الوكلاء الفرعيين والنصوص البرمجية وعمليات shell قيد التشغيل</string>
@@ -148,6 +149,12 @@
         <item quantity="other">%1$d رسالة في قائمة الانتظار</item>
     </plurals>
     <string name="session_dictation_preparing">جارٍ تجهيز الإملاء…</string>
+    <string name="session_voice_correction_preparing">جارٍ إعداد التصحيح الصوتي…</string>
+    <string name="session_voice_correction_listening">انطق تصحيحك</string>
+    <string name="session_voice_correction_applying">جارٍ تطبيق التصحيح…</string>
+    <string name="session_voice_correction_stop_description">إيقاف التصحيح وتطبيقه</string>
+    <string name="session_voice_correction_cancel_description">إلغاء التصحيح</string>
+    <string name="session_voice_correction_undo">تراجع</string>
     <string name="session_message_placeholder">رسالة</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">العودة إلى الجلسة الرئيسية</string>
@@ -173,13 +180,17 @@
     <string name="session_shell_stop_confirm_message">سينتهي الأمر الآن. ستبقى المخرجات المعروضة هنا حتى تغلقها.</string>
     <string name="session_shell_stop">إيقاف عملية shell</string>
     <string name="session_shell_copy_output">نسخ المخرجات</string>
+    <string name="session_shell_output_description">مخرجات Shell</string>
+    <string name="session_terminal_output_description">مخرجات المحطة الطرفية</string>
     <string name="session_shell_share_output">مشاركة المخرجات</string>
     <string name="session_shell_earlier_output_hidden">المخرجات السابقة مخفية</string>
     <string name="session_shell_showing_last_output">عرض آخر 4 ميغابايت</string>
     <string name="session_shell_load_earlier">تحميل السابق</string>
     <string name="session_shell_output_unavailable_title">المخرجات غير متاحة</string>
     <string name="session_shell_output_unavailable_message">لم يعد الخادم يحتفظ بمخرجات عملية shell هذه.</string>
+    <string name="session_shell_no_output_yet_title">لا توجد مخرجات بعد</string>
     <string name="session_shell_no_output_title">لا توجد مخرجات</string>
+    <string name="session_shell_no_output_yet_message">تظهر المخرجات هنا أثناء كتابة الأمر لها.</string>
     <string name="session_shell_status_stopping">جارٍ الإيقاف…</string>
     <string name="session_shell_status_unavailable">غير متاح</string>
     <string name="session_shell_status_interrupted">تمت المقاطعة</string>
@@ -389,4 +400,7 @@
     <string name="session_media_loading_earlier">جارٍ التحميل…</string>
     <string name="session_media_earlier_failed">تعذّر تحميل الرسائل السابقة. تحقّق من اتصالك وحاول مرة أخرى.</string>
     <string name="session_media_earlier_nothing_new">لا يوجد جديد هنا في الرسائل التي تم تحميلها للتو. قد تحتوي الرسائل الأقدم على المزيد.</string>
+    <string name="session_media_load_more_images">تحميل المزيد من الوسائط</string>
+    <string name="session_media_looking_for_images">جارٍ البحث عن الوسائط…</string>
+    <string name="session_media_window_failed">تعذّر تحميل الوسائط. تحقق من اتصالك وحاول مرة أخرى.</string>
 </resources>

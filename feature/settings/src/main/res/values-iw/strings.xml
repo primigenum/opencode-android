@@ -66,6 +66,9 @@
     <string name="settings_sessions_composer_header">תיבת כתיבה</string>
     <string name="settings_sessions_return_key_sends">מקש Enter שולח</string>
     <string name="settings_sessions_dictation">הכתבה</string>
+    <string name="settings_sessions_dictation_server_header">שרת הכתבה</string>
+    <string name="settings_sessions_dictation_server_hint">השאר ריק כדי להשתמש בזיהוי הדיבור של המערכת.</string>
+    <string name="settings_sessions_dictation_server_invalid">הזן כתובת URL תקינה של שרת, או השאר ריק כדי להשתמש בזיהוי הדיבור של המערכת.</string>
     <string name="settings_sessions_transcript_header">תמליל</string>
     <string name="settings_sessions_verbosity">פירוט</string>
     <string name="settings_sessions_verbosity_low">נמוך</string>
@@ -97,6 +100,25 @@
         <item quantity="two">הצג את %1$d השרתים</item>
         <item quantity="other">הצג את כל %1$d השרתים</item>
     </plurals>
+
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">אבחון</string>
+    <string name="settings_diagnostics_status_header">מצב</string>
+    <string name="settings_diagnostics_app_title">אפליקציה</string>
+    <string name="settings_diagnostics_engine_title">מנוע הכתבה</string>
+    <string name="settings_diagnostics_engine_system">מערכת</string>
+    <string name="settings_diagnostics_engine_off">כבוי</string>
+    <string name="settings_diagnostics_copy">העתק</string>
+    <string name="settings_diagnostics_share">שתף אבחון</string>
+    <string name="settings_diagnostics_copied">הועתק</string>
+    <string name="settings_diagnostics_export_failed">לא ניתן ליצור את קובץ האבחון.</string>
+    <string name="settings_diagnostics_log_header">יומן האפליקציה</string>
+    <string name="settings_diagnostics_log_empty">אין שורות יומן אחרונות.</string>
+    <string name="settings_diagnostics_events_header">ציר זמן</string>
+    <string name="settings_diagnostics_events_empty">אין אירועים מתועדים.</string>
+    <string name="settings_diagnostics_loading">טוען…</string>
+
+    <!-- Diagnostics -->
 
     <!-- Connections -->
     <string name="settings_connections_title">חיבורים</string>
@@ -266,6 +288,17 @@
     <string name="settings_app_version">גרסה %1$s (%2$s)</string>
     <string name="settings_app_version_commit">גרסה %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">עדכון</string>
+    <string name="settings_update_checking">בודק עדכונים…</string>
+    <string name="settings_update_up_to_date">יש לך את הגרסה העדכנית ביותר.</string>
+    <string name="settings_update_available">גרסה %1$s זמינה.</string>
+    <string name="settings_update_downloading">מוריד… %1$d%%</string>
+    <string name="settings_update_ready">העדכון מוכן להתקנה.</string>
+    <string name="settings_update_allow_installs">אפשר ל-OpenCode להתקין אפליקציות בהגדרות, ואז נסה שוב.</string>
+    <string name="settings_update_failed">לא ניתן להשלים את העדכון.</string>
+    <string name="settings_update_install">התקן</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">הצג את השרת</string>
     <string name="settings_connection_milliseconds">%1$d מ״ש</string>
@@ -297,6 +330,10 @@
     <string name="settings_server_rename_message">רק ה%1$s הזה משתמש בשם. השאר ריק עבור \"%2$s\".</string>
     <string name="settings_server_status">מצב</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d מ״ש</string>
+    <string name="settings_server_config_name">שם התצורה</string>
+    <string name="settings_server_paste_code">הדבק את הקוד</string>
+    <string name="settings_server_sign_in">התחבר</string>
+    <string name="settings_server_needs_auth">הכלים של השרת יעבדו לאחר שתתחבר. ההתחברות פותחת את %1$s בדפדפן.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">שרתים</string>

@@ -66,6 +66,25 @@
     <string name="media_file_no_app_message">اس ڈیوائس پر کوئی بھی ایپ یہ فائل نہیں کھول سکتی۔ اسے محفوظ کرنے یا کہیں اور بھیجنے کے لیے اشتراک کریں۔</string>
     <string name="media_file_pdf_page_description">صفحہ %1$d از %2$d</string>
 
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">تصاویر میں محفوظ ہو گیا</string>
+    <string name="media_save_failed_title">محفوظ نہیں ہو سکا</string>
+    <string name="media_share_failed_title">اشتراک نہیں ہو سکا</string>
+    <string name="media_export_denied_detail">سسٹم نے تصاویر کی لائبریری تک رسائی سے انکار کر دیا۔</string>
+    <string name="media_export_no_app_detail">اس ڈیوائس پر کوئی ایپ اس اشتراک کو وصول نہیں کر سکتی۔</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">آپ ایک وقت میں زیادہ سے زیادہ %1$d آئٹمز کا اشتراک کر سکتے ہیں۔</string>
+    <string name="media_export_too_large_detail">یہ اشتراک اتنا بڑا ہے کہ کسی دوسری ایپ کو نہیں دیا جا سکتا۔</string>
+    <string name="media_export_metadata_unsupported_title">مقام نہیں ہٹایا جا سکا</string>
+    <string name="media_export_metadata_unsupported_detail">اس تصویر سے میٹا ڈیٹا یہاں محفوظ طریقے سے نہیں ہٹایا جا سکتا۔ اگر آپ وصول کنندہ پر بھروسہ کرتے ہیں تو اصل تصویر میٹا ڈیٹا سمیت شیئر کریں۔</string>
+    <string name="media_export_failed_title">برآمد نہیں ہو سکا</string>
+    <string name="media_export_failed_detail">دوبارہ کوشش کریں۔</string>
+    <string name="media_more_actions_description">مزید کارروائیاں</string>
+    <string name="media_copy_image">تصویر کاپی کریں</string>
+    <string name="media_copy_path">راستہ کاپی کریں</string>
+    <string name="media_save_original_with_metadata">میٹا ڈیٹا سمیت اصل تصویر محفوظ کریں</string>
+    <string name="media_share_original_with_metadata">میٹا ڈیٹا سمیت اصل تصویر شیئر کریں</string>
+
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">فائل نہیں ملی</string>
     <string name="media_file_error_open_failed_title">فائل نہیں کھل سکی</string>
@@ -164,6 +183,13 @@
     <string name="media_github_state_completed">مکمل</string>
     <string name="media_github_state_not_planned">منصوبہ بند نہیں</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">چیکس پاس ہو گئے</string>
+    <string name="media_github_checks_failing">چیکس ناکام ہو گئے</string>
+    <string name="media_github_checks_pending">چیکس زیرِ التوا ہیں</string>
+    <string name="media_github_checks_unknown">چیکس کا نتیجہ نامعلوم</string>
+    <string name="media_github_checks_none">کوئی چیک نہیں</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">ڈایاگرام، %1$s</string>
     <string name="media_mermaid_viewer_screen_title">ڈایاگرام ویور</string>
@@ -198,6 +224,12 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">شامل کیا گیا: %1$s</string>
     <string name="media_diff_removed_description">ہٹا دیا گیا: %1$s</string>
+    <string name="media_diff_unified">یکجا</string>
+    <string name="media_diff_split">منقسم</string>
+    <string name="media_diff_empty">کوئی تبدیلی نہیں۔</string>
+    <string name="media_diff_no_matches">کوئی مماثلت نہیں</string>
+    <string name="media_diff_previous_match">پچھلی مماثلت</string>
+    <string name="media_diff_next_match">اگلی مماثلت</string>
 
     <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
     <string name="media_mcp_app_title">%1$s ایپ</string>

@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Diese Shell stoppen?</string>
     <string name="session_shell_stop_confirm_message">Der Befehl wird jetzt beendet. Die Ausgabe bleibt sichtbar, bis du die Ansicht schließt.</string>
     <string name="session_shell_stop">Shell stoppen</string>
+    <string name="session_shell_copy_output">Ausgabe kopieren</string>
     <string name="session_shell_output_description">Shell-Ausgabe</string>
     <string name="session_terminal_output_description">Terminalausgabe</string>
-    <string name="session_shell_copy_output">Ausgabe kopieren</string>
     <string name="session_shell_share_output">Ausgabe teilen</string>
     <string name="session_shell_earlier_output_hidden">Frühere Ausgabe ausgeblendet</string>
     <string name="session_shell_showing_last_output">Die letzten 4 MB werden angezeigt</string>

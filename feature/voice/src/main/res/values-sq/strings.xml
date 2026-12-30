@@ -186,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>
-    <string name="voice_call_log_event_seconds">%1$ss</string>
     <string name="voice_call_log_duration_minutes">%1$dm %2$ds</string>
+    <string name="voice_call_log_event_seconds">%1$ss</string>
     <string name="voice_replay_to_delegator">→ Deleguesi</string>
     <string name="voice_replay_to_voice">→ Zëri</string>
     <string name="voice_replay_audio">Audio</string>

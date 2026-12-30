@@ -159,10 +159,6 @@
     <string name="settings_connections_form_open_link">打开链接</string>
     <string name="settings_connections_form_finished">我已完成</string>
     <string name="settings_connections_form_number">请输入数字</string>
-    <string name="settings_server_config_name">配置名称</string>
-    <string name="settings_server_paste_code">粘贴代码</string>
-    <string name="settings_server_sign_in">登录</string>
-    <string name="settings_server_needs_auth">登录后其工具即可使用。登录会在浏览器中打开 %1$s。</string>
     <string name="settings_connections_connecting">正在连接…</string>
     <string name="settings_connections_browser_description">将打开浏览器供你登录 %1$s。完成后返回此处。</string>
     <string name="settings_connections_code_description">将打开浏览器供你登录 %1$s。请将获得的授权码粘贴到下方。</string>
@@ -324,6 +320,10 @@
     <string name="settings_server_rename_message">此名称仅在此 %1$s 上使用。留空则使用“%2$s”。</string>
     <string name="settings_server_status">状态</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d 毫秒</string>
+    <string name="settings_server_config_name">配置名称</string>
+    <string name="settings_server_paste_code">粘贴代码</string>
+    <string name="settings_server_sign_in">登录</string>
+    <string name="settings_server_needs_auth">登录后其工具即可使用。登录会在浏览器中打开 %1$s。</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">服务器</string>

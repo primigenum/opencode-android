@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">ይህ ሼል ይቁም?</string>
     <string name="session_shell_stop_confirm_message">ትዕዛዙ አሁን ይቆማል። እዚህ የሚታየው ውጤት እስኪዘጉት ድረስ ይቆያል።</string>
     <string name="session_shell_stop">ሼል አቁም</string>
+    <string name="session_shell_copy_output">ውጤቱን ኮፒ አድርግ</string>
     <string name="session_shell_output_description">የሼል ውጤት</string>
     <string name="session_terminal_output_description">የተርሚናል ውጤት</string>
-    <string name="session_shell_copy_output">ውጤቱን ኮፒ አድርግ</string>
     <string name="session_shell_share_output">ውጤቱን አጋራ</string>
     <string name="session_shell_earlier_output_hidden">የቀደመው ውጤት ተደብቋል</string>
     <string name="session_shell_showing_last_output">የመጨረሻውን 4 ሜባ በማሳየት ላይ</string>

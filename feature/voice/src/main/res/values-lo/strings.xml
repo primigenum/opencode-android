@@ -184,8 +184,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d ວິ</string>
-    <string name="voice_call_log_event_seconds">%1$s ວິ</string>
     <string name="voice_call_log_duration_minutes">%1$d ນາທີ %2$d ວິ</string>
+    <string name="voice_call_log_event_seconds">%1$s ວິ</string>
     <string name="voice_replay_to_delegator">→ ຕົວມອບໝາຍວຽກ</string>
     <string name="voice_replay_to_voice">→ ສຽງ</string>
     <string name="voice_replay_audio">ສຽງ</string>

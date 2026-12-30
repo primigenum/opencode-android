@@ -168,10 +168,6 @@
     <string name="settings_connections_form_open_link">Atverti nuorodą</string>
     <string name="settings_connections_form_finished">Baigiau</string>
     <string name="settings_connections_form_number">Turi būti skaičius</string>
-    <string name="settings_server_config_name">Konfigūracijos pavadinimas</string>
-    <string name="settings_server_paste_code">Įklijuoti kodą</string>
-    <string name="settings_server_sign_in">Prisijungti</string>
-    <string name="settings_server_needs_auth">Įrankiai veikia prisijungus. Prisijungimas atidaro %1$s naršyklėje.</string>
     <string name="settings_connections_connecting">Jungiamasi…</string>
     <string name="settings_connections_browser_description">Atsidarys naršyklė, kad galėtumėte prisijungti prie %1$s. Baigę grįžkite čia.</string>
     <string name="settings_connections_code_description">Atsidarys naršyklė, kad galėtumėte prisijungti prie %1$s. Žemiau įklijuokite gautą autorizacijos kodą.</string>
@@ -339,6 +335,10 @@
     <string name="settings_server_rename_message">Šį pavadinimą naudoja tik %1$s. Palikite tuščią, jei norite naudoti „%2$s“.</string>
     <string name="settings_server_status">Būsena</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigūracijos pavadinimas</string>
+    <string name="settings_server_paste_code">Įklijuoti kodą</string>
+    <string name="settings_server_sign_in">Prisijungti</string>
+    <string name="settings_server_needs_auth">Įrankiai veikia prisijungus. Prisijungimas atidaro %1$s naršyklėje.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serveriai</string>

@@ -107,6 +107,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">ހޮވާ</string>
     <string name="transcript_goal_label">ލަނޑުދަނޑި</string>
+    <string name="transcript_session_origin_label">އެހެން ސެޝަނަކުން</string>
     <string name="transcript_pending_send_now">މިހާރު ފޮނުވާ</string>
     <string name="transcript_pending_move_to_queue">ކިއޫއަށް ލާ</string>
     <string name="transcript_message_revert_to_here">މި ހިސާބަށް އަނބުރާ ގެންދާ</string>

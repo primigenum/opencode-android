@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Lat leinki upp</string>
     <string name="settings_connections_form_finished">Eg havi gjørt tað</string>
     <string name="settings_connections_form_number">Væntaði eitt tal</string>
-    <string name="settings_server_config_name">Navn á konfigureringini</string>
-    <string name="settings_server_paste_code">Set inn kotuna</string>
-    <string name="settings_server_sign_in">Rita inn</string>
-    <string name="settings_server_needs_auth">Amboðini virka, tá tú hevur ritað inn. Innritan opnar %1$s í tínum letri.</string>
     <string name="settings_connections_connecting">Fær samband…</string>
     <string name="settings_connections_browser_description">Kagin letur upp, so tú kanst rita inn á %1$s. Kom aftur higar, tá tað er liðugt.</string>
     <string name="settings_connections_code_description">Kagin letur upp, so tú kanst rita inn á %1$s. Set góðkenningarkotuna, tú fært, inn niðanfyri.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Bert hesin %1$s brúkar navnið. Lat standa tómt fyri at brúka „%2$s“.</string>
     <string name="settings_server_status">Støða</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Navn á konfigureringini</string>
+    <string name="settings_server_paste_code">Set inn kotuna</string>
+    <string name="settings_server_sign_in">Rita inn</string>
+    <string name="settings_server_needs_auth">Amboðini virka, tá tú hevur ritað inn. Innritan opnar %1$s í tínum letri.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Ambætarar</string>

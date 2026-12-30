@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">මෙම ෂෙල් එක නවත්වන්නද?</string>
     <string name="session_shell_stop_confirm_message">විධානය දැන් අවසන් වේ. මෙහි පෙන්වන ප්‍රතිදානය ඔබ එය වසන තෙක් පවතී.</string>
     <string name="session_shell_stop">ෂෙල් නවත්වන්න</string>
+    <string name="session_shell_copy_output">ප්‍රතිදානය පිටපත් කරන්න</string>
     <string name="session_shell_output_description">ෂෙල් ප්‍රතිදානය</string>
     <string name="session_terminal_output_description">ටර්මිනල් ප්‍රතිදානය</string>
-    <string name="session_shell_copy_output">ප්‍රතිදානය පිටපත් කරන්න</string>
     <string name="session_shell_share_output">ප්‍රතිදානය බෙදාගන්න</string>
     <string name="session_shell_earlier_output_hidden">පෙර ප්‍රතිදානය සඟවා ඇත</string>
     <string name="session_shell_showing_last_output">අවසන් 4 MB පෙන්වයි</string>

@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Hap lidhjen</string>
     <string name="settings_connections_form_finished">Përfundova</string>
     <string name="settings_connections_form_number">Pritej një numër</string>
-    <string name="settings_server_config_name">Emri i konfigurimit</string>
-    <string name="settings_server_paste_code">Ngjit kodin</string>
-    <string name="settings_server_sign_in">Hyr</string>
-    <string name="settings_server_needs_auth">Mjetet e tij funksionojnë pasi të hysh. Hyrja hap %1$s në shfletuesin tënd.</string>
     <string name="settings_connections_connecting">Po lidhet…</string>
     <string name="settings_connections_browser_description">Shfletuesi yt hapet që të hysh në %1$s. Kthehu këtu kur të përfundosh.</string>
     <string name="settings_connections_code_description">Shfletuesi yt hapet që të hysh në %1$s. Ngjit më poshtë kodin e autorizimit që të jep.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Vetëm ky %1$s e përdor emrin. Lëre bosh për “%2$s”.</string>
     <string name="settings_server_status">Statusi</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Emri i konfigurimit</string>
+    <string name="settings_server_paste_code">Ngjit kodin</string>
+    <string name="settings_server_sign_in">Hyr</string>
+    <string name="settings_server_needs_auth">Mjetet e tij funksionojnë pasi të hysh. Hyrja hap %1$s në shfletuesin tënd.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serverët</string>

@@ -107,6 +107,7 @@
     <!-- Message menus -->
     <string name="transcript_message_select">منتخب کریں</string>
     <string name="transcript_goal_label">ہدف</string>
+    <string name="transcript_session_origin_label">دوسرے سیشن سے</string>
     <string name="transcript_pending_send_now">ابھی بھیجیں</string>
     <string name="transcript_pending_move_to_queue">قطار میں منتقل کریں</string>
     <string name="transcript_message_revert_to_here">یہاں واپس جائیں</string>

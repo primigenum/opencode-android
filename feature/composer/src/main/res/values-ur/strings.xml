@@ -41,6 +41,7 @@
     <string name="composer_pasted_text_wrap_description">سطریں لپیٹیں</string>
 
     <!-- Permission request -->
+    <string name="composer_request_scope_title">جن کے لیے دوبارہ نہیں پوچھا جائے گا</string>
     <string name="composer_request_always_allow">ہمیشہ اجازت دیں</string>
 
     <!-- Queued messages -->
@@ -79,6 +80,7 @@
     <string name="composer_request_summary_hide_action">تفصیلات چھپائیں</string>
     <string name="composer_request_summary_show_command_action">مکمل کمانڈ دکھائیں</string>
     <string name="composer_request_summary_show_details_action">مکمل تفصیلات دکھائیں</string>
+    <string name="composer_request_show_scope_action">دکھائیں کہ کس کے لیے دوبارہ نہیں پوچھا جائے گا</string>
     <string name="composer_request_allow_once">ایک بار اجازت دیں</string>
     <string name="composer_request_sending_description">بھیجا جا رہا ہے</string>
 
@@ -156,6 +158,7 @@
     <string name="composer_attachment_menu_files">فائلیں</string>
     <string name="composer_attachment_menu_location">مقام</string>
     <string name="composer_attachment_menu_paste">چسپاں کریں</string>
+    <string name="composer_attachment_menu_correct_by_voice">آواز سے درست کریں</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">نیا سیشن</string>
     <string name="composer_autocomplete_skill">ہنر</string>
@@ -184,6 +187,20 @@
     <string name="composer_dictation_locale_unsupported">آپ کی زبان کے لیے ڈکٹیشن ابھی دستیاب نہیں ہے۔</string>
     <string name="composer_dictation_audio_unavailable">ڈکٹیشن آڈیو سیشن شروع نہیں کر سکا۔</string>
     <string name="composer_dictation_recognizer_failed">ڈکٹیشن کو متن میں تبدیل نہیں کیا جا سکا</string>
+    <string name="composer_dictation_invalid_server_url">ڈکٹیشن سرور کا URL درست نہیں ہے۔ اسے ترتیبات میں چیک کریں۔</string>
+    <string name="composer_dictation_server_unreachable">ڈکٹیشن سرور سے رابطہ نہیں ہو سکا۔</string>
+    <string name="composer_dictation_server_error">ڈکٹیشن سرور نے خرابی کے ساتھ جواب دیا (%1$d)۔</string>
+    <string name="composer_dictation_timeout">ڈکٹیشن سرور نے جواب دینے میں بہت زیادہ وقت لیا۔</string>
+    <string name="composer_dictation_capture_failed">ڈکٹیشن کے لیے آڈیو ریکارڈ نہیں ہو سکی۔</string>
+    <string name="composer_dictation_no_speech">کوئی آواز نہیں سنائی دی</string>
+    <string name="composer_dictation_correction_applied">درستی لاگو ہو گئی</string>
+    <string name="composer_dictation_correction_applied_count">درستی لاگو ہو گئی (%1$d)</string>
+    <string name="composer_dictation_correction_undone">درستی واپس لے لی گئی</string>
+    <string name="composer_dictation_correction_ambiguous">سمجھ نہیں آیا کہ کیا تبدیل کرنا ہے۔ کچھ تبدیل نہیں ہوا۔</string>
+    <string name="composer_dictation_correction_no_target">پہلے متن منتخب کریں یا کچھ بول کر لکھیں۔</string>
+    <string name="composer_dictation_correction_empty">کوئی درستی سننے میں نہیں آئی۔ کچھ تبدیل نہیں ہوا۔</string>
+    <string name="composer_dictation_correction_no_undo">کالعدم کرنے کے لیے کچھ نہیں۔</string>
+    <string name="composer_dictation_correction_unchanged">تبدیل کرنے کے لیے کچھ نہیں۔</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">اپ لوڈ ہو رہا ہے، %1$s</string>

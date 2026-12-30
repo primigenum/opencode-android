@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Отвори врска</string>
     <string name="settings_connections_form_finished">Завршив</string>
     <string name="settings_connections_form_number">Се очекува број</string>
-    <string name="settings_server_config_name">Име на конфигурацијата</string>
-    <string name="settings_server_paste_code">Залепи го кодот</string>
-    <string name="settings_server_sign_in">Најави се</string>
-    <string name="settings_server_needs_auth">Алатките работат откако ќе се најавиш. Најавата отвора %1$s во твојот прелистувач.</string>
     <string name="settings_connections_connecting">Се поврзува…</string>
     <string name="settings_connections_browser_description">Ќе се отвори прелистувачот за да се најавиш на %1$s. Врати се тука кога ќе завршиш.</string>
     <string name="settings_connections_code_description">Ќе се отвори прелистувачот за да се најавиш на %1$s. Подолу залепи го кодот за авторизација што ќе го добиеш.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Името се користи само на овој %1$s. Остави празно за „%2$s“.</string>
     <string name="settings_server_status">Статус</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Име на конфигурацијата</string>
+    <string name="settings_server_paste_code">Залепи го кодот</string>
+    <string name="settings_server_sign_in">Најави се</string>
+    <string name="settings_server_needs_auth">Алатките работат откако ќе се најавиш. Најавата отвора %1$s во твојот прелистувач.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Сервери</string>

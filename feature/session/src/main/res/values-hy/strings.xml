@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Կանգնեցնե՞լ այս Shell-ը։</string>
     <string name="session_shell_stop_confirm_message">Հրամանը կավարտվի հիմա։ Այստեղ ցուցադրված արտածումը կմնա, մինչև փակեք այն։</string>
     <string name="session_shell_stop">Կանգնեցնել Shell-ը</string>
+    <string name="session_shell_copy_output">Պատճենել արտածումը</string>
     <string name="session_shell_output_description">Shell-ի ելք</string>
     <string name="session_terminal_output_description">Տերմինալի ելք</string>
-    <string name="session_shell_copy_output">Պատճենել արտածումը</string>
     <string name="session_shell_share_output">Կիսվել արտածմամբ</string>
     <string name="session_shell_earlier_output_hidden">Նախորդ արտածումը թաքցված է</string>
     <string name="session_shell_showing_last_output">Ցուցադրվում է վերջին 4 ՄԲ-ը</string>

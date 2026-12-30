@@ -66,6 +66,25 @@
     <string name="media_file_no_app_message">אין במכשיר הזה אפליקציה שיכולה לפתוח את הקובץ. שתף אותו כדי לשמור או לשלוח למקום אחר.</string>
     <string name="media_file_pdf_page_description">עמוד %1$d מתוך %2$d</string>
 
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">נשמר בתמונות</string>
+    <string name="media_save_failed_title">לא ניתן לשמור</string>
+    <string name="media_share_failed_title">לא ניתן לשתף</string>
+    <string name="media_export_denied_detail">המערכת סירבה לאפשר גישה לספריית התמונות.</string>
+    <string name="media_export_no_app_detail">אין אפליקציה במכשיר הזה שיכולה לקבל את התוכן המשותף.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">אפשר לשתף עד %1$d פריטים בבת אחת.</string>
+    <string name="media_export_too_large_detail">השיתוף גדול מדי להעברה לאפליקציה אחרת.</string>
+    <string name="media_export_metadata_unsupported_title">לא ניתן להסיר מיקום</string>
+    <string name="media_export_metadata_unsupported_detail">לא ניתן להסיר בבטחה את המטא-נתונים מהתמונה הזו כאן. שתף את המקור עם המטא-נתונים אם אתה סומך על הנמען.</string>
+    <string name="media_export_failed_title">לא ניתן לייצא</string>
+    <string name="media_export_failed_detail">נסה שוב.</string>
+    <string name="media_more_actions_description">פעולות נוספות</string>
+    <string name="media_copy_image">העתק תמונה</string>
+    <string name="media_copy_path">העתק נתיב</string>
+    <string name="media_save_original_with_metadata">שמור את המקור עם מטא-נתונים</string>
+    <string name="media_share_original_with_metadata">שתף את המקור עם מטא-נתונים</string>
+
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">הקובץ לא נמצא</string>
     <string name="media_file_error_open_failed_title">לא ניתן לפתוח את הקובץ</string>
@@ -165,6 +184,13 @@
     <string name="media_github_state_completed">הושלם</string>
     <string name="media_github_state_not_planned">לא מתוכנן</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">הבדיקות עברו</string>
+    <string name="media_github_checks_failing">הבדיקות נכשלו</string>
+    <string name="media_github_checks_pending">הבדיקות ממתינות</string>
+    <string name="media_github_checks_unknown">מצב הבדיקות לא ידוע</string>
+    <string name="media_github_checks_none">אין בדיקות</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">דיאגרמה, %1$s</string>
     <string name="media_mermaid_viewer_screen_title">מציג דיאגרמות</string>
@@ -199,6 +225,12 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">נוסף: %1$s</string>
     <string name="media_diff_removed_description">הוסר: %1$s</string>
+    <string name="media_diff_unified">מאוחד</string>
+    <string name="media_diff_split">מפוצל</string>
+    <string name="media_diff_empty">אין שינויים</string>
+    <string name="media_diff_no_matches">אין התאמות</string>
+    <string name="media_diff_previous_match">התוצאה הקודמת</string>
+    <string name="media_diff_next_match">התוצאה הבאה</string>
 
     <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
     <string name="media_mcp_app_title">אפליקציית %1$s</string>

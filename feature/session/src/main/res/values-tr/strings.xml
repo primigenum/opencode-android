@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Bu kabuk durdurulsun mu?</string>
     <string name="session_shell_stop_confirm_message">Komut hemen sonlanır. Buradaki çıktı, siz kapatana kadar kalır.</string>
     <string name="session_shell_stop">Kabuğu durdur</string>
+    <string name="session_shell_copy_output">Çıktıyı kopyala</string>
     <string name="session_shell_output_description">Kabuğun çıktısı</string>
     <string name="session_terminal_output_description">Terminalin çıktısı</string>
-    <string name="session_shell_copy_output">Çıktıyı kopyala</string>
     <string name="session_shell_share_output">Çıktıyı paylaş</string>
     <string name="session_shell_earlier_output_hidden">Önceki çıktı gizlendi</string>
     <string name="session_shell_showing_last_output">Son 4 MB gösteriliyor</string>

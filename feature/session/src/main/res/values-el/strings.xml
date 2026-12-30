@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Διακοπή αυτού του κελύφους;</string>
     <string name="session_shell_stop_confirm_message">Η εντολή τερματίζεται τώρα. Η έξοδος που εμφανίζεται εδώ παραμένει μέχρι να την κλείσετε.</string>
     <string name="session_shell_stop">Διακοπή κελύφους</string>
+    <string name="session_shell_copy_output">Αντιγραφή εξόδου</string>
     <string name="session_shell_output_description">Έξοδος κελύφους</string>
     <string name="session_terminal_output_description">Έξοδος τερματικού</string>
-    <string name="session_shell_copy_output">Αντιγραφή εξόδου</string>
     <string name="session_shell_share_output">Κοινοποίηση εξόδου</string>
     <string name="session_shell_earlier_output_hidden">Η προηγούμενη έξοδος είναι κρυμμένη</string>
     <string name="session_shell_showing_last_output">Εμφανίζονται τα τελευταία 4 MB</string>

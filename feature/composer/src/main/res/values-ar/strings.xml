@@ -41,6 +41,7 @@
     <string name="composer_pasted_text_wrap_description">التفاف الأسطر</string>
 
     <!-- Permission request -->
+    <string name="composer_request_scope_title">لن يسأل مرة أخرى عن</string>
     <string name="composer_request_always_allow">السماح دائمًا</string>
 
     <!-- Queued messages -->
@@ -87,6 +88,7 @@
     <string name="composer_request_summary_hide_action">إخفاء التفاصيل</string>
     <string name="composer_request_summary_show_command_action">إظهار الأمر بالكامل</string>
     <string name="composer_request_summary_show_details_action">إظهار التفاصيل الكاملة</string>
+    <string name="composer_request_show_scope_action">إظهار ما لن يُطلب مرة أخرى</string>
     <string name="composer_request_allow_once">السماح مرة واحدة</string>
     <string name="composer_request_sending_description">جارٍ الإرسال</string>
 
@@ -168,6 +170,7 @@
     <string name="composer_attachment_menu_files">الملفات</string>
     <string name="composer_attachment_menu_location">الموقع</string>
     <string name="composer_attachment_menu_paste">لصق</string>
+    <string name="composer_attachment_menu_correct_by_voice">تصحيح بالصوت</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">جلسة جديدة</string>
     <string name="composer_autocomplete_skill">مهارة</string>
@@ -196,6 +199,20 @@
     <string name="composer_dictation_locale_unsupported">الإملاء غير متاح للغتك بعد.</string>
     <string name="composer_dictation_audio_unavailable">تعذّر بدء جلسة صوتية للإملاء.</string>
     <string name="composer_dictation_recognizer_failed">تعذّر تحويل الإملاء إلى نص</string>
+    <string name="composer_dictation_invalid_server_url">عنوان URL لخادم الإملاء غير صالح. تحقق منه في الإعدادات.</string>
+    <string name="composer_dictation_server_unreachable">تعذّر الوصول إلى خادم الإملاء.</string>
+    <string name="composer_dictation_server_error">ردّ خادم الإملاء بخطأ (%1$d).</string>
+    <string name="composer_dictation_timeout">استغرق خادم الإملاء وقتًا طويلًا للرد.</string>
+    <string name="composer_dictation_capture_failed">تعذّر التقاط الصوت للإملاء.</string>
+    <string name="composer_dictation_no_speech">لم يُكتشف أي كلام</string>
+    <string name="composer_dictation_correction_applied">تم تطبيق التصحيح</string>
+    <string name="composer_dictation_correction_applied_count">تم تطبيق التصحيح (%1$d)</string>
+    <string name="composer_dictation_correction_undone">تم التراجع عن التصحيح</string>
+    <string name="composer_dictation_correction_ambiguous">تعذّر تحديد ما يجب تغييره. لم يتغير شيء.</string>
+    <string name="composer_dictation_correction_no_target">حدد نصًا أو أملي شيئًا أولًا.</string>
+    <string name="composer_dictation_correction_empty">لم يُسمع أي تصحيح. لم يتغير شيء.</string>
+    <string name="composer_dictation_correction_no_undo">لا يوجد شيء للتراجع عنه.</string>
+    <string name="composer_dictation_correction_unchanged">لا يوجد شيء لتغييره.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">جارٍ الرفع، %1$s</string>

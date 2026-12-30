@@ -165,10 +165,6 @@
     <string name="settings_connections_form_open_link">Atvērt saiti</string>
     <string name="settings_connections_form_finished">Esmu pabeidzis</string>
     <string name="settings_connections_form_number">Jāievada skaitlis</string>
-    <string name="settings_server_config_name">Konfigurācijas nosaukums</string>
-    <string name="settings_server_paste_code">Ielīmēt kodu</string>
-    <string name="settings_server_sign_in">Pierakstīties</string>
-    <string name="settings_server_needs_auth">Rīki darbojas pēc pierakstīšanās. Pierakstīšanās atver %1$s pārlūkprogrammā.</string>
     <string name="settings_connections_connecting">Veido savienojumu…</string>
     <string name="settings_connections_browser_description">Atvērsies pārlūkprogramma, lai varētu pierakstīties %1$s. Kad būsi pabeidzis, atgriezies šeit.</string>
     <string name="settings_connections_code_description">Atvērsies pārlūkprogramma, lai varētu pierakstīties %1$s. Ielīmē zemāk saņemto autorizācijas kodu.</string>
@@ -334,6 +330,10 @@
     <string name="settings_server_rename_message">Nosaukums tiek izmantots tikai šajā ierīcē (%1$s). Atstāj tukšu, lai izmantotu “%2$s”.</string>
     <string name="settings_server_status">Statuss</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigurācijas nosaukums</string>
+    <string name="settings_server_paste_code">Ielīmēt kodu</string>
+    <string name="settings_server_sign_in">Pierakstīties</string>
+    <string name="settings_server_needs_auth">Rīki darbojas pēc pierakstīšanās. Pierakstīšanās atver %1$s pārlūkprogrammā.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serveri</string>

@@ -66,6 +66,25 @@
     <string name="media_file_no_app_message">هیچ برنامه‌ای در این دستگاه نمی‌تواند این فایل را باز کند. برای ذخیره یا ارسال به جای دیگر، آن را به اشتراک بگذارید.</string>
     <string name="media_file_pdf_page_description">صفحه %1$d از %2$d</string>
 
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">در عکس‌ها ذخیره شد</string>
+    <string name="media_save_failed_title">ذخیره ممکن نشد</string>
+    <string name="media_share_failed_title">اشتراک‌گذاری ممکن نشد</string>
+    <string name="media_export_denied_detail">سیستم اجازه دسترسی به کتابخانه عکس را نداد.</string>
+    <string name="media_export_no_app_detail">هیچ برنامه‌ای در این دستگاه نمی‌تواند این اشتراک را دریافت کند.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">می‌توانید هم‌زمان حداکثر %1$d مورد را به اشتراک بگذارید.</string>
+    <string name="media_export_too_large_detail">این اشتراک‌گذاری برای ارسال به برنامه دیگر بیش از حد بزرگ است.</string>
+    <string name="media_export_metadata_unsupported_title">حذف مکان ممکن نشد</string>
+    <string name="media_export_metadata_unsupported_detail">این تصویر را نمی‌توان اینجا به‌طور ایمن پاک‌سازی کرد. اگر به گیرنده اعتماد دارید، نسخه اصلی را با فراداده به اشتراک بگذارید.</string>
+    <string name="media_export_failed_title">خروجی گرفتن ممکن نشد</string>
+    <string name="media_export_failed_detail">تلاش دوباره.</string>
+    <string name="media_more_actions_description">کارهای بیشتر</string>
+    <string name="media_copy_image">کپی تصویر</string>
+    <string name="media_copy_path">کپی مسیر</string>
+    <string name="media_save_original_with_metadata">ذخیره نسخه اصلی با فراداده</string>
+    <string name="media_share_original_with_metadata">اشتراک‌گذاری نسخه اصلی با فراداده</string>
+
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">فایل یافت نشد</string>
     <string name="media_file_error_open_failed_title">باز کردن فایل ممکن نشد</string>
@@ -164,6 +183,13 @@
     <string name="media_github_state_completed">تکمیل‌شده</string>
     <string name="media_github_state_not_planned">برنامه‌ریزی‌نشده</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">بررسی‌ها موفق</string>
+    <string name="media_github_checks_failing">بررسی‌ها ناموفق</string>
+    <string name="media_github_checks_pending">بررسی‌ها در انتظار</string>
+    <string name="media_github_checks_unknown">وضعیت بررسی‌ها ناشناخته</string>
+    <string name="media_github_checks_none">بررسی‌ای وجود ندارد</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">نمودار، %1$s</string>
     <string name="media_mermaid_viewer_screen_title">نمایشگر نمودار</string>
@@ -198,6 +224,12 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">اضافه شد: %1$s</string>
     <string name="media_diff_removed_description">حذف شد: %1$s</string>
+    <string name="media_diff_unified">متحد</string>
+    <string name="media_diff_split">تقسیم کنید</string>
+    <string name="media_diff_empty">بدون تغییر</string>
+    <string name="media_diff_no_matches">موردی یافت نشد</string>
+    <string name="media_diff_previous_match">مسابقه قبلی</string>
+    <string name="media_diff_next_match">مسابقه بعدی</string>
 
     <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
     <string name="media_mcp_app_title">برنامه %1$s</string>

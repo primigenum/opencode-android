@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Të ndalet kjo guaskë?</string>
     <string name="session_shell_stop_confirm_message">Komanda përfundon tani. Rezultati i shfaqur këtu mbetet derisa ta mbyllësh.</string>
     <string name="session_shell_stop">Ndalo guaskën</string>
+    <string name="session_shell_copy_output">Kopjo rezultatin</string>
     <string name="session_shell_output_description">Dalja e guaskës</string>
     <string name="session_terminal_output_description">Dalja e terminalit</string>
-    <string name="session_shell_copy_output">Kopjo rezultatin</string>
     <string name="session_shell_share_output">Ndaj rezultatin</string>
     <string name="session_shell_earlier_output_hidden">Rezultati i mëparshëm është fshehur</string>
     <string name="session_shell_showing_last_output">Po shfaqen 4 MB e fundit</string>

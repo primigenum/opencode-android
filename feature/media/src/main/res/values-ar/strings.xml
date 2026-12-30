@@ -66,6 +66,25 @@
     <string name="media_file_no_app_message">لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الملف. شاركه لحفظه أو إرساله إلى مكان آخر.</string>
     <string name="media_file_pdf_page_description">الصفحة %1$d من %2$d</string>
 
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">تم الحفظ في الصور</string>
+    <string name="media_save_failed_title">تعذّر الحفظ</string>
+    <string name="media_share_failed_title">تعذّرت المشاركة</string>
+    <string name="media_export_denied_detail">رفض النظام السماح بالوصول إلى مكتبة الصور.</string>
+    <string name="media_export_no_app_detail">لا يوجد تطبيق على هذا الجهاز يمكنه استلام المشاركة.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">يمكنك مشاركة ما يصل إلى %1$d من العناصر في المرة الواحدة.</string>
+    <string name="media_export_too_large_detail">حجم المشاركة كبير جدًا لنقلها إلى تطبيق آخر.</string>
+    <string name="media_export_metadata_unsupported_title">تعذّرت إزالة الموقع</string>
+    <string name="media_export_metadata_unsupported_detail">لا يمكن إزالة البيانات الوصفية من هذه الصورة بأمان هنا. شارك النسخة الأصلية مع البيانات الوصفية إذا كنت تثق بالمستلم.</string>
+    <string name="media_export_failed_title">تعذّر التصدير</string>
+    <string name="media_export_failed_detail">حاول مرة أخرى.</string>
+    <string name="media_more_actions_description">مزيد من الإجراءات</string>
+    <string name="media_copy_image">نسخ الصورة</string>
+    <string name="media_copy_path">نسخ المسار</string>
+    <string name="media_save_original_with_metadata">حفظ النسخة الأصلية مع البيانات الوصفية</string>
+    <string name="media_share_original_with_metadata">مشاركة النسخة الأصلية مع البيانات الوصفية</string>
+
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">الملف غير موجود</string>
     <string name="media_file_error_open_failed_title">تعذّر فتح الملف</string>
@@ -168,6 +187,13 @@
     <string name="media_github_state_completed">مكتمل</string>
     <string name="media_github_state_not_planned">غير مخطط له</string>
 
+    <!-- GitHub link previews: a pull request’s check runs -->
+    <string name="media_github_checks_passing">نجحت الفحوصات</string>
+    <string name="media_github_checks_failing">فشلت الفحوصات</string>
+    <string name="media_github_checks_pending">الفحوصات معلّقة</string>
+    <string name="media_github_checks_unknown">الفحوصات غير معروفة</string>
+    <string name="media_github_checks_none">لا توجد فحوصات</string>
+
     <!-- Mermaid diagram -->
     <string name="media_mermaid_preview_label">مخطط، %1$s</string>
     <string name="media_mermaid_viewer_screen_title">عارض المخططات</string>
@@ -202,6 +228,12 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">مضاف: %1$s</string>
     <string name="media_diff_removed_description">محذوف: %1$s</string>
+    <string name="media_diff_unified">موحد</string>
+    <string name="media_diff_split">منقسم</string>
+    <string name="media_diff_empty">لا توجد تغييرات</string>
+    <string name="media_diff_no_matches">لا توجد مطابقات</string>
+    <string name="media_diff_previous_match">المطابقة السابقة</string>
+    <string name="media_diff_next_match">المطابقة التالية</string>
 
     <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
     <string name="media_mcp_app_title">تطبيق %1$s</string>

@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Холбоос нээх</string>
     <string name="settings_connections_form_finished">Би дуусгасан</string>
     <string name="settings_connections_form_number">Тоо оруулна уу</string>
-    <string name="settings_server_config_name">Тохиргооны нэр</string>
-    <string name="settings_server_paste_code">Кодыг буулгах</string>
-    <string name="settings_server_sign_in">Нэвтрэх</string>
-    <string name="settings_server_needs_auth">Нэвтэрсний дараа хэрэгслүүд ажиллана. Нэвтрэх нь %1$s-г таны хөтөч дээр нээнэ.</string>
     <string name="settings_connections_connecting">Холбож байна…</string>
     <string name="settings_connections_browser_description">%1$s-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Дуусаад энд буцаж ирнэ үү.</string>
     <string name="settings_connections_code_description">%1$s-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Тэндээс өгсөн баталгаажуулалтын кодыг доор буулгана уу.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Энэ нэрийг зөвхөн энэ %1$s ашиглана. “%2$s” нэрийг ашиглах бол хоосон үлдээнэ үү.</string>
     <string name="settings_server_status">Төлөв</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+    <string name="settings_server_config_name">Тохиргооны нэр</string>
+    <string name="settings_server_paste_code">Кодыг буулгах</string>
+    <string name="settings_server_sign_in">Нэвтрэх</string>
+    <string name="settings_server_needs_auth">Нэвтэрсний дараа хэрэгслүүд ажиллана. Нэвтрэх нь %1$s-г таны хөтөч дээр нээнэ.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Серверүүд</string>

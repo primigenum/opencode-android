@@ -65,6 +65,9 @@
     <string name="settings_sessions_composer_header">ކޮމްޕޯޒަރ</string>
     <string name="settings_sessions_return_key_sends">ރިޓާން ކީއިން ފޮނުވާ</string>
     <string name="settings_sessions_dictation">އަޑުން ލިޔުން</string>
+    <string name="settings_sessions_dictation_server_header">އަޑުން ލިޔުމުގެ ސަރވަރ</string>
+    <string name="settings_sessions_dictation_server_hint">ސިސްޓަމްގެ އަޑުދެނެގަންނަ ގޮތް ބޭނުންކުރުމަށް މިތަން ހުސްކޮށްލާ.</string>
+    <string name="settings_sessions_dictation_server_invalid">ސަރވަރުގެ ސައްހަ URL އެއް ޖަހާ، ނޫނީ ސިސްޓަމްގެ އަޑުދެނެގަންނަ ގޮތް ބޭނުންކުރުމަށް މިތަން ހުސްކޮށްލާ.</string>
     <string name="settings_sessions_transcript_header">ޓްރާންސްކްރިޕްޓް</string>
     <string name="settings_sessions_verbosity">ތަފްޞީލު މިންވަރު</string>
     <string name="settings_sessions_verbosity_low">ދަށް</string>
@@ -95,6 +98,25 @@
         <item quantity="one">ހުރިހާ %1$d ސަރވަރ ދައްކާ</item>
         <item quantity="other">ހުރިހާ %1$d ސަރވަރ ދައްކާ</item>
     </plurals>
+
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">ޑައިގްނޮސްޓިކްސް</string>
+    <string name="settings_diagnostics_status_header">ސްޓޭޓަސް</string>
+    <string name="settings_diagnostics_app_title">އެޕް</string>
+    <string name="settings_diagnostics_engine_title">އަޑުން ލިޔުމުގެ އިންޖީނު</string>
+    <string name="settings_diagnostics_engine_system">ސިސްޓަމް</string>
+    <string name="settings_diagnostics_engine_off">އޮފް</string>
+    <string name="settings_diagnostics_copy">ކޮޕީ</string>
+    <string name="settings_diagnostics_share">ޑައިގްނޮސްޓިކްސް ހިއްސާކުރާ</string>
+    <string name="settings_diagnostics_copied">ކޮޕީކޮށްފައި</string>
+    <string name="settings_diagnostics_export_failed">ޑައިގްނޮސްޓިކްސް ފައިލް ހަދައިނުލެވުނު.</string>
+    <string name="settings_diagnostics_log_header">އެޕް ލޮގް</string>
+    <string name="settings_diagnostics_log_empty">ފަހުގެ ލޮގް ލައިންތަކެއް ނެތެވެ.</string>
+    <string name="settings_diagnostics_events_header">ޓައިމްލައިން</string>
+    <string name="settings_diagnostics_events_empty">ރެކޯޑްކޮށްފައިވާ ހަރަކާތްތަކެއް ނެތެވެ.</string>
+    <string name="settings_diagnostics_loading">ލޯޑްވަމުން…</string>
+
+    <!-- Diagnostics -->
 
     <!-- Connections -->
     <string name="settings_connections_title">ގުޅުންތައް</string>
@@ -262,6 +284,17 @@
     <string name="settings_app_version">ވާޝަން %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ވާޝަން %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">އަޕްޑޭޓް</string>
+    <string name="settings_update_checking">އަޕްޑޭޓްތައް ޗެކް ކުރަމުން…</string>
+    <string name="settings_update_up_to_date">ތިބާ މިހުރީ އެންމެ ފަހުގެ ވާޝަނުގައެވެ.</string>
+    <string name="settings_update_available">ވާޝަން %1$s ލިބެންހުރެއެވެ.</string>
+    <string name="settings_update_downloading">ޑައުންލޯޑް ކުރަމުން… %1$d%%</string>
+    <string name="settings_update_ready">އަޕްޑޭޓް އިންސްޓޯލް ކުރުމަށް ތައްޔާރުވެއެވެ.</string>
+    <string name="settings_update_allow_installs">ސެޓިންގްސްގައި OpenCode އަށް އެޕްތައް އިންސްޓޯލް ކުރުމުގެ ހުއްދަ ދީ، ދެން އަލުން ޖައްސަވާ.</string>
+    <string name="settings_update_failed">އަޕްޑޭޓް ނިންމައިނުލެވުނު.</string>
+    <string name="settings_update_install">އިންސްޓޯލް ކުރާ</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">ސަރވަރ ދައްކާ</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -292,6 +325,10 @@
     <string name="settings_server_rename_message">މި ނަން ބޭނުންކުރާނީ ހަމައެކަނި މި %1$s ގައި. “%2$s” ބޭނުންކުރަން ހުސްކޮށް ދޫކޮށްލާ.</string>
     <string name="settings_server_status">ސްޓޭޓަސް</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">ކޮންފިގްގެ ނަން</string>
+    <string name="settings_server_paste_code">ކޯޑް ޕޭސްޓް ކުރާ</string>
+    <string name="settings_server_sign_in">ސައިން އިން</string>
+    <string name="settings_server_needs_auth">ސައިން އިންވެއްޖެނަމަ އޭގެ ޓޫލްތައް މަސައްކަތްކުރާނެއެވެ. ސައިން އިން ކުރުމުން %1$s ތިބާގެ ބްރައުޒަރުގައި ހުޅުވާނެއެވެ.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">ސަރވަރތައް</string>

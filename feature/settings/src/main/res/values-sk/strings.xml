@@ -168,10 +168,6 @@
     <string name="settings_connections_form_open_link">Otvoriť odkaz</string>
     <string name="settings_connections_form_finished">Hotovo</string>
     <string name="settings_connections_form_number">Očakáva sa číslo</string>
-    <string name="settings_server_config_name">Názov konfigurácie</string>
-    <string name="settings_server_paste_code">Prilepiť kód</string>
-    <string name="settings_server_sign_in">Prihlásiť sa</string>
-    <string name="settings_server_needs_auth">Nástroje fungujú po prihlásení. Prihlásenie otvorí %1$s v prehliadači.</string>
     <string name="settings_connections_connecting">Pripájanie…</string>
     <string name="settings_connections_browser_description">Otvorí sa prehliadač, kde sa prihlásite do %1$s. Po dokončení sa vráťte sem.</string>
     <string name="settings_connections_code_description">Otvorí sa prehliadač, kde sa prihlásite do %1$s. Získaný autorizačný kód prilepte nižšie.</string>
@@ -339,6 +335,10 @@
     <string name="settings_server_rename_message">Názov sa používa iba na zariadení %1$s. Ak ho necháte prázdny, použije sa „%2$s“.</string>
     <string name="settings_server_status">Stav</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Názov konfigurácie</string>
+    <string name="settings_server_paste_code">Prilepiť kód</string>
+    <string name="settings_server_sign_in">Prihlásiť sa</string>
+    <string name="settings_server_needs_auth">Nástroje fungujú po prihlásení. Prihlásenie otvorí %1$s v prehliadači.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servery</string>

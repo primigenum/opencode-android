@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">लिंक खोलें</string>
     <string name="settings_connections_form_finished">मैंने पूरा कर लिया</string>
     <string name="settings_connections_form_number">संख्या अपेक्षित है</string>
-    <string name="settings_server_config_name">कॉन्फ़िग नाम</string>
-    <string name="settings_server_paste_code">कोड पेस्ट करें</string>
-    <string name="settings_server_sign_in">साइन इन करें</string>
-    <string name="settings_server_needs_auth">साइन इन करने पर इसके टूल काम करते हैं। साइन इन आपके ब्राउज़र में %1$s खोलता है।</string>
     <string name="settings_connections_connecting">कनेक्ट हो रहा है…</string>
     <string name="settings_connections_browser_description">%1$s में साइन इन करने के लिए आपका ब्राउज़र खुलेगा। पूरा होने पर यहाँ वापस आएँ।</string>
     <string name="settings_connections_code_description">%1$s में साइन इन करने के लिए आपका ब्राउज़र खुलेगा। वहाँ से मिला प्रमाणीकरण कोड नीचे पेस्ट करें।</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">यह नाम केवल इस %1$s पर दिखेगा। “%2$s” के लिए खाली छोड़ें।</string>
     <string name="settings_server_status">स्थिति</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">कॉन्फ़िग नाम</string>
+    <string name="settings_server_paste_code">कोड पेस्ट करें</string>
+    <string name="settings_server_sign_in">साइन इन करें</string>
+    <string name="settings_server_needs_auth">साइन इन करने पर इसके टूल काम करते हैं। साइन इन आपके ब्राउज़र में %1$s खोलता है।</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">सर्वर</string>

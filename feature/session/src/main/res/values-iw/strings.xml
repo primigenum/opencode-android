@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">פועל</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <string name="session_subagent_main_session">הפעלה ראשית</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">הצג סוכני משנה, סקריפטים ומעטפות פועלים</string>
@@ -142,6 +143,12 @@
         <item quantity="other">%1$d הודעות בתור</item>
     </plurals>
     <string name="session_dictation_preparing">מכין הכתבה…</string>
+    <string name="session_voice_correction_preparing">מכין תיקון קולי…</string>
+    <string name="session_voice_correction_listening">אמר את התיקון</string>
+    <string name="session_voice_correction_applying">מיישם את התיקון…</string>
+    <string name="session_voice_correction_stop_description">עצור והחל את התיקון</string>
+    <string name="session_voice_correction_cancel_description">בטל תיקון</string>
+    <string name="session_voice_correction_undo">בטל</string>
     <string name="session_message_placeholder">הודעה</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">חזרה להפעלה הראשית</string>
@@ -167,13 +174,17 @@
     <string name="session_shell_stop_confirm_message">הפקודה תסתיים עכשיו. הפלט שמוצג כאן יישאר עד שתסגור אותו.</string>
     <string name="session_shell_stop">עצור מעטפת</string>
     <string name="session_shell_copy_output">העתק פלט</string>
+    <string name="session_shell_output_description">פלט מעטפת</string>
+    <string name="session_terminal_output_description">פלט מסוף</string>
     <string name="session_shell_share_output">שתף פלט</string>
     <string name="session_shell_earlier_output_hidden">פלט קודם מוסתר</string>
     <string name="session_shell_showing_last_output">מציג את 4 MB האחרונים</string>
     <string name="session_shell_load_earlier">טען פלט קודם</string>
     <string name="session_shell_output_unavailable_title">הפלט לא זמין</string>
     <string name="session_shell_output_unavailable_message">לשרת כבר אין את הפלט של המעטפת הזו.</string>
+    <string name="session_shell_no_output_yet_title">אין עדיין פלט</string>
     <string name="session_shell_no_output_title">אין פלט</string>
+    <string name="session_shell_no_output_yet_message">הפלט יופיע כאן בזמן שהפקודה כותבת אותו.</string>
     <string name="session_shell_status_stopping">עוצר…</string>
     <string name="session_shell_status_unavailable">לא זמין</string>
     <string name="session_shell_status_interrupted">נקטע</string>
@@ -356,4 +367,7 @@
     <string name="session_media_loading_earlier">טוען…</string>
     <string name="session_media_earlier_failed">לא ניתן לטעון הודעות קודמות. בדוק את החיבור ונסה שוב.</string>
     <string name="session_media_earlier_nothing_new">אין כאן שום דבר חדש בהודעות שנטענו כרגע. ייתכן שיש עוד בהודעות קודמות.</string>
+    <string name="session_media_load_more_images">טען עוד מדיה</string>
+    <string name="session_media_looking_for_images">מחפש מדיה…</string>
+    <string name="session_media_window_failed">לא ניתן לטעון את המדיה. בדוק את החיבור שלך ונסה שוב.</string>
 </resources>

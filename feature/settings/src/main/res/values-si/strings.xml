@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">සබැඳිය විවෘත කරන්න</string>
     <string name="settings_connections_form_finished">මම අවසන් කළා</string>
     <string name="settings_connections_form_number">අංකයක් අපේක්ෂා කෙරේ</string>
-    <string name="settings_server_config_name">වින්‍යාස නම</string>
-    <string name="settings_server_paste_code">කේතය අලවන්න</string>
-    <string name="settings_server_sign_in">පුරනය වන්න</string>
-    <string name="settings_server_needs_auth">ඔබ පුරනය වූ පසු මෙවලම් ක්‍රියා කරයි. පුරනය වීම ඔබේ බ්‍රවුසරයේ %1$s විවෘත කරයි.</string>
     <string name="settings_connections_connecting">සම්බන්ධ වෙමින්…</string>
     <string name="settings_connections_browser_description">ඔබට %1$s වෙත පුරනය වීමට හැකි වන පරිදි ඔබේ බ්‍රවුසරය විවෘත වේ. අවසන් වූ පසු මෙහි ආපසු එන්න.</string>
     <string name="settings_connections_code_description">ඔබට %1$s වෙත පුරනය වීමට හැකි වන පරිදි ඔබේ බ්‍රවුසරය විවෘත වේ. එය ලබා දෙන අවසර කේතය පහතින් අලවන්න.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">මෙම නම භාවිත වන්නේ මෙම %1$s තුළ පමණි. “%2$s” සඳහා හිස්ව තබන්න.</string>
     <string name="settings_server_status">තත්ත්වය</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">වින්‍යාස නම</string>
+    <string name="settings_server_paste_code">කේතය අලවන්න</string>
+    <string name="settings_server_sign_in">පුරනය වන්න</string>
+    <string name="settings_server_needs_auth">ඔබ පුරනය වූ පසු මෙවලම් ක්‍රියා කරයි. පුරනය වීම ඔබේ බ්‍රවුසරයේ %1$s විවෘත කරයි.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">සේවාදායකයන්</string>

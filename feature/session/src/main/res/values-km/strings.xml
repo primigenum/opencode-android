@@ -169,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">ឈប់សែលនេះ?</string>
     <string name="session_shell_stop_confirm_message">ពាក្យបញ្ជានឹងបញ្ចប់ឥឡូវនេះ។ លទ្ធផលនៅទីនេះនឹងនៅដដែលរហូតដល់អ្នកបិទវា។</string>
     <string name="session_shell_stop">ឈប់សែល</string>
+    <string name="session_shell_copy_output">ចម្លងលទ្ធផល</string>
     <string name="session_shell_output_description">លទ្ធផលរបស់សែល</string>
     <string name="session_terminal_output_description">លទ្ធផលរបស់ព្រីនធ័រ</string>
-    <string name="session_shell_copy_output">ចម្លងលទ្ធផល</string>
     <string name="session_shell_share_output">ចែករំលែកលទ្ធផល</string>
     <string name="session_shell_earlier_output_hidden">លទ្ធផលមុនត្រូវបានលាក់</string>
     <string name="session_shell_showing_last_output">កំពុងបង្ហាញ 4 MB ចុងក្រោយ</string>

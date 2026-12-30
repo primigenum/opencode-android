@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">در حال اجرا</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <string name="session_subagent_main_session">جلسه اصلی</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">نمایش عامل‌های فرعی، اسکریپت‌ها و پوسته‌های در حال اجرا</string>
@@ -140,6 +141,12 @@
         <item quantity="other">%1$d پیام در صف</item>
     </plurals>
     <string name="session_dictation_preparing">در حال آماده‌سازی تایپ صوتی…</string>
+    <string name="session_voice_correction_preparing">در حال آماده‌سازی اصلاح صوتی…</string>
+    <string name="session_voice_correction_listening">اصلاح خود را بگویید</string>
+    <string name="session_voice_correction_applying">در حال اعمال اصلاح…</string>
+    <string name="session_voice_correction_stop_description">توقف و اعمال اصلاح</string>
+    <string name="session_voice_correction_cancel_description">لغو اصلاح</string>
+    <string name="session_voice_correction_undo">واگرد</string>
     <string name="session_message_placeholder">پیام</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">بازگشت به جلسه اصلی</string>
@@ -165,13 +172,17 @@
     <string name="session_shell_stop_confirm_message">دستور همین الان متوقف می‌شود. خروجی نمایش‌داده‌شده تا وقتی آن را نبندید اینجا می‌ماند.</string>
     <string name="session_shell_stop">توقف پوسته</string>
     <string name="session_shell_copy_output">کپی خروجی</string>
+    <string name="session_shell_output_description">خروجی پوسته</string>
+    <string name="session_terminal_output_description">خروجی ترمینال</string>
     <string name="session_shell_share_output">اشتراک‌گذاری خروجی</string>
     <string name="session_shell_earlier_output_hidden">خروجی قبلی پنهان است</string>
     <string name="session_shell_showing_last_output">نمایش ۴ مگابایت آخر</string>
     <string name="session_shell_load_earlier">بارگیری بخش قبلی</string>
     <string name="session_shell_output_unavailable_title">خروجی در دسترس نیست</string>
     <string name="session_shell_output_unavailable_message">سرور دیگر خروجی این پوسته را ندارد.</string>
+    <string name="session_shell_no_output_yet_title">هنوز خروجی‌ای نیست</string>
     <string name="session_shell_no_output_title">بدون خروجی</string>
+    <string name="session_shell_no_output_yet_message">خروجی هنگام نوشتن دستور، اینجا نمایش داده می‌شود.</string>
     <string name="session_shell_status_stopping">در حال توقف…</string>
     <string name="session_shell_status_unavailable">در دسترس نیست</string>
     <string name="session_shell_status_interrupted">قطع شد</string>
@@ -345,4 +356,7 @@
     <string name="session_media_loading_earlier">در حال بارگیری…</string>
     <string name="session_media_earlier_failed">بارگیری پیام‌های قبلی ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="session_media_earlier_nothing_new">در پیام‌هایی که تازه بارگیری شدند مورد جدیدی نیست. ممکن است در پیام‌های قبلی موارد بیشتری باشد.</string>
+    <string name="session_media_load_more_images">بارگیری رسانه‌های بیشتر</string>
+    <string name="session_media_looking_for_images">در حال جست‌وجوی رسانه…</string>
+    <string name="session_media_window_failed">بارگیری رسانه ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
 </resources>

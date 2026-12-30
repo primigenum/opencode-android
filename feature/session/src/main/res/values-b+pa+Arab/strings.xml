@@ -2,6 +2,7 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">چل رہیا اے</string>
+    <!-- The live PTY terminal (Android-only); the label is technical and stays untranslated. -->
     <string name="session_subagent_main_session">مین سیشن</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">چل رہے سب ایجنٹ، سکرپٹ تے شیل وکھاؤ</string>
@@ -140,6 +141,12 @@
         <item quantity="other">قطار چ %1$d سنیہے</item>
     </plurals>
     <string name="session_dictation_preparing">بول کے لکھوان دی تیاری ہو رہی اے…</string>
+    <string name="session_voice_correction_preparing">آواز نال درستی تیار ہو رہی اے…</string>
+    <string name="session_voice_correction_listening">اپنی درستی بولو</string>
+    <string name="session_voice_correction_applying">درستی لاگو کیتی جا رہی اے…</string>
+    <string name="session_voice_correction_stop_description">روکو تے درستی لاگو کرو</string>
+    <string name="session_voice_correction_cancel_description">درستی منسوخ کرو</string>
+    <string name="session_voice_correction_undo">کالعدم کرو</string>
     <string name="session_message_placeholder">سنیہا</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">مین سیشن تے واپس جاؤ</string>
@@ -165,13 +172,17 @@
     <string name="session_shell_stop_confirm_message">کمانڈ ہنے مُک جاوے گی۔ ایتھے وکھایا گیا آؤٹ پٹ اودوں تیکر رہے گا جدوں تیکر تسیں ایہنوں بند نئیں کردے۔</string>
     <string name="session_shell_stop">شیل روکو</string>
     <string name="session_shell_copy_output">آؤٹ پٹ کاپی کرو</string>
+    <string name="session_shell_output_description">شیل دا آؤٹ پٹ</string>
+    <string name="session_terminal_output_description">ٹرمینل دا آؤٹ پٹ</string>
     <string name="session_shell_share_output">آؤٹ پٹ سانجھا کرو</string>
     <string name="session_shell_earlier_output_hidden">پہلاں دا آؤٹ پٹ لُکیا ہویا اے</string>
     <string name="session_shell_showing_last_output">آخری 4 MB وکھایا جا رہیا اے</string>
     <string name="session_shell_load_earlier">پہلاں دا لوڈ کرو</string>
     <string name="session_shell_output_unavailable_title">آؤٹ پٹ دستیاب نئیں</string>
     <string name="session_shell_output_unavailable_message">سرور کول ہن ایس شیل دا آؤٹ پٹ نئیں اے۔</string>
+    <string name="session_shell_no_output_yet_title">ہلے کوئی آؤٹ پٹ نئیں</string>
     <string name="session_shell_no_output_title">کوئی آؤٹ پٹ نئیں</string>
+    <string name="session_shell_no_output_yet_message">کمانڈ جیویں لکھدی اے، آؤٹ پٹ ایتھے وکھدا اے۔</string>
     <string name="session_shell_status_stopping">رُک رہیا اے…</string>
     <string name="session_shell_status_unavailable">دستیاب نئیں</string>
     <string name="session_shell_status_interrupted">رُک گیا</string>
@@ -345,4 +356,7 @@
     <string name="session_media_loading_earlier">لوڈ ہو رہیا اے…</string>
     <string name="session_media_earlier_failed">پہلاں دے سنیہے لوڈ نئیں ہو سکے۔ اپنا کنکشن چیک کرو تے فیر کوشش کرو۔</string>
     <string name="session_media_earlier_nothing_new">ہنے لوڈ ہوئے سنیہیاں وچ ایتھے کجھ نواں نئیں۔ پہلاں والیاں وچ ہور ہو سکدا اے۔</string>
+    <string name="session_media_load_more_images">ہور میڈیا لوڈ کرو</string>
+    <string name="session_media_looking_for_images">میڈیا لبھیا جا رہیا اے…</string>
+    <string name="session_media_window_failed">میڈیا لوڈ نئیں ہو سکیا۔ اپنا کنکشن چیک کرو تے فیر کوشش کرو۔</string>
 </resources>

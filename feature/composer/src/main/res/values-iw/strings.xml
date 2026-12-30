@@ -41,6 +41,7 @@
     <string name="composer_pasted_text_wrap_description">גלישת שורות</string>
 
     <!-- Permission request -->
+    <string name="composer_request_scope_title">לא לשאול שוב עבור</string>
     <string name="composer_request_always_allow">אפשר תמיד</string>
 
     <!-- Queued messages -->
@@ -81,6 +82,7 @@
     <string name="composer_request_summary_hide_action">הסתר את הפרטים</string>
     <string name="composer_request_summary_show_command_action">הצג את הפקודה המלאה</string>
     <string name="composer_request_summary_show_details_action">הצג את הפרטים המלאים</string>
+    <string name="composer_request_show_scope_action">הצג מה לא יישאל שוב</string>
     <string name="composer_request_allow_once">אפשר פעם אחת</string>
     <string name="composer_request_sending_description">שולח</string>
 
@@ -159,6 +161,7 @@
     <string name="composer_attachment_menu_files">קבצים</string>
     <string name="composer_attachment_menu_location">מיקום</string>
     <string name="composer_attachment_menu_paste">הדבק</string>
+    <string name="composer_attachment_menu_correct_by_voice">תקן בקול</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">הפעלה חדשה</string>
     <string name="composer_autocomplete_skill">מיומנות</string>
@@ -187,6 +190,20 @@
     <string name="composer_dictation_locale_unsupported">הכתבה עדיין לא זמינה בשפה שלך.</string>
     <string name="composer_dictation_audio_unavailable">ההכתבה לא הצליחה להפעיל את האודיו.</string>
     <string name="composer_dictation_recognizer_failed">לא ניתן לתמלל את ההכתבה</string>
+    <string name="composer_dictation_invalid_server_url">כתובת URL של שרת ההכתבה אינה תקינה. בדוק אותה בהגדרות.</string>
+    <string name="composer_dictation_server_unreachable">לא ניתן להגיע לשרת ההכתבה.</string>
+    <string name="composer_dictation_server_error">שרת ההכתבה החזיר שגיאה (%1$d).</string>
+    <string name="composer_dictation_timeout">שרת ההכתבה לא הגיב בזמן.</string>
+    <string name="composer_dictation_capture_failed">לא ניתן להקליט אודיו להכתבה.</string>
+    <string name="composer_dictation_no_speech">לא זוהה דיבור</string>
+    <string name="composer_dictation_correction_applied">התיקון בוצע</string>
+    <string name="composer_dictation_correction_applied_count">התיקון בוצע (%1$d)</string>
+    <string name="composer_dictation_correction_undone">התיקון בוטל</string>
+    <string name="composer_dictation_correction_ambiguous">לא ניתן להבין מה לשנות. שום דבר לא השתנה.</string>
+    <string name="composer_dictation_correction_no_target">בחר טקסט או הכתב משהו קודם.</string>
+    <string name="composer_dictation_correction_empty">לא נשמע תיקון. שום דבר לא השתנה.</string>
+    <string name="composer_dictation_correction_no_undo">אין מה לבטל.</string>
+    <string name="composer_dictation_correction_unchanged">אין מה לשנות.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">מעלה, %1$s</string>

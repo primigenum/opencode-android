@@ -171,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Bu Shell dayandırılsın?</string>
     <string name="session_shell_stop_confirm_message">Əmr indi dayandırılacaq. Burada göstərilən çıxış siz bağlayanadək qalacaq.</string>
     <string name="session_shell_stop">Shell-i dayandır</string>
+    <string name="session_shell_copy_output">Çıxışı kopyala</string>
     <string name="session_shell_output_description">Shell çıxışı</string>
     <string name="session_terminal_output_description">Terminal çıxışı</string>
-    <string name="session_shell_copy_output">Çıxışı kopyala</string>
     <string name="session_shell_share_output">Çıxışı paylaş</string>
     <string name="session_shell_earlier_output_hidden">Əvvəlki çıxış gizlədilib</string>
     <string name="session_shell_showing_last_output">Son 4 MB göstərilir</string>

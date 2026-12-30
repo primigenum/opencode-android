@@ -159,10 +159,6 @@
     <string name="settings_connections_form_open_link">ເປີດລິ້ງ</string>
     <string name="settings_connections_form_finished">ຂ້ອຍເຮັດສຳເລັດແລ້ວ</string>
     <string name="settings_connections_form_number">ຕ້ອງເປັນຕົວເລກ</string>
-    <string name="settings_server_config_name">ຊື່ການຕັ້ງຄ່າ</string>
-    <string name="settings_server_paste_code">ວາງລະຫັດ</string>
-    <string name="settings_server_sign_in">ເຂົ້າສູ່ລະບົບ</string>
-    <string name="settings_server_needs_auth">ເຄື່ອງມືຂອງມັນເຮັດວຽກຫຼັງຈາກເຈົ້າເຂົ້າສູ່ລະບົບ. ການເຂົ້າສູ່ລະບົບຈະເປີດ %1$s ໃນເບຣາວເຊີຂອງເຈົ້າ.</string>
     <string name="settings_connections_connecting">ກຳລັງເຊື່ອມຕໍ່…</string>
     <string name="settings_connections_browser_description">ເບຣາວເຊີຂອງເຈົ້າຈະເປີດຂຶ້ນເພື່ອໃຫ້ເຈົ້າເຂົ້າສູ່ລະບົບ %1$s ເມື່ອສຳເລັດແລ້ວໃຫ້ກັບມາທີ່ນີ້</string>
     <string name="settings_connections_code_description">ເບຣາວເຊີຂອງເຈົ້າຈະເປີດຂຶ້ນເພື່ອໃຫ້ເຈົ້າເຂົ້າສູ່ລະບົບ %1$s ແລ້ວວາງລະຫັດຢືນຢັນທີ່ໄດ້ຮັບລົງດ້ານລຸ່ມ</string>
@@ -324,6 +320,10 @@
     <string name="settings_server_rename_message">ຊື່ນີ້ໃຊ້ສະເພາະໃນ %1$s ນີ້. ປະວ່າງໄວ້ເພື່ອໃຊ້ “%2$s”.</string>
     <string name="settings_server_status">ສະຖານະ</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">ຊື່ການຕັ້ງຄ່າ</string>
+    <string name="settings_server_paste_code">ວາງລະຫັດ</string>
+    <string name="settings_server_sign_in">ເຂົ້າສູ່ລະບົບ</string>
+    <string name="settings_server_needs_auth">ເຄື່ອງມືຂອງມັນເຮັດວຽກຫຼັງຈາກເຈົ້າເຂົ້າສູ່ລະບົບ. ການເຂົ້າສູ່ລະບົບຈະເປີດ %1$s ໃນເບຣາວເຊີຂອງເຈົ້າ.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">ເຊີບເວີ</string>

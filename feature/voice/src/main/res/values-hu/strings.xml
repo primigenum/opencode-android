@@ -186,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d mp</string>
-    <string name="voice_call_log_event_seconds">%1$s mp</string>
     <string name="voice_call_log_duration_minutes">%1$d p %2$d mp</string>
+    <string name="voice_call_log_event_seconds">%1$s mp</string>
     <string name="voice_replay_to_delegator">→ Delegáló</string>
     <string name="voice_replay_to_voice">→ Hang</string>
     <string name="voice_replay_audio">Hang</string>

@@ -69,6 +69,9 @@
     <string name="settings_sessions_composer_header">المحرّر</string>
     <string name="settings_sessions_return_key_sends">الإرسال بمفتاح الإدخال</string>
     <string name="settings_sessions_dictation">الإملاء</string>
+    <string name="settings_sessions_dictation_server_header">خادم الإملاء</string>
+    <string name="settings_sessions_dictation_server_hint">اتركه فارغًا لاستخدام مُعرّف الكلام في النظام.</string>
+    <string name="settings_sessions_dictation_server_invalid">أدخل عنوان URL صالحًا للخادم، أو اتركه فارغًا لاستخدام مُعرّف النظام.</string>
     <string name="settings_sessions_transcript_header">السجل النصي</string>
     <string name="settings_sessions_verbosity">مستوى التفاصيل</string>
     <string name="settings_sessions_verbosity_low">منخفض</string>
@@ -103,6 +106,25 @@
         <item quantity="many">إظهار كل الخوادم (%1$d)</item>
         <item quantity="other">إظهار كل الخوادم (%1$d)</item>
     </plurals>
+
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">التشخيص</string>
+    <string name="settings_diagnostics_status_header">الحالة</string>
+    <string name="settings_diagnostics_app_title">التطبيق</string>
+    <string name="settings_diagnostics_engine_title">محرّك الإملاء</string>
+    <string name="settings_diagnostics_engine_system">النظام</string>
+    <string name="settings_diagnostics_engine_off">إيقاف</string>
+    <string name="settings_diagnostics_copy">نسخ</string>
+    <string name="settings_diagnostics_share">مشاركة التشخيص</string>
+    <string name="settings_diagnostics_copied">تم النسخ</string>
+    <string name="settings_diagnostics_export_failed">تعذّر إنشاء ملف التشخيص.</string>
+    <string name="settings_diagnostics_log_header">سجل التطبيق</string>
+    <string name="settings_diagnostics_log_empty">لا توجد أسطر سجل حديثة.</string>
+    <string name="settings_diagnostics_events_header">المخطط الزمني</string>
+    <string name="settings_diagnostics_events_empty">لا توجد أحداث مسجّلة.</string>
+    <string name="settings_diagnostics_loading">جارٍ التحميل…</string>
+
+    <!-- Diagnostics -->
 
     <!-- Connections -->
     <string name="settings_connections_title">الاتصالات</string>
@@ -278,6 +300,17 @@
     <string name="settings_app_version">الإصدار %1$s (%2$s)</string>
     <string name="settings_app_version_commit">الإصدار %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">تحديث</string>
+    <string name="settings_update_checking">جارٍ التحقق من التحديثات…</string>
+    <string name="settings_update_up_to_date">أنت تستخدم أحدث إصدار.</string>
+    <string name="settings_update_available">الإصدار %1$s متاح.</string>
+    <string name="settings_update_downloading">جارٍ التنزيل… %1$d%%</string>
+    <string name="settings_update_ready">التحديث جاهز للتثبيت.</string>
+    <string name="settings_update_allow_installs">اسمح لـ OpenCode بتثبيت التطبيقات في الإعدادات، ثم حاول مرة أخرى.</string>
+    <string name="settings_update_failed">تعذّر إكمال التحديث.</string>
+    <string name="settings_update_install">تثبيت</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">إظهار الخادم</string>
     <string name="settings_connection_milliseconds">%1$d مللي ثانية</string>
@@ -312,6 +345,10 @@
     <string name="settings_server_rename_message">يُستخدم هذا الاسم على هذا %1$s فقط. اتركه فارغًا لاستخدام «%2$s».</string>
     <string name="settings_server_status">الحالة</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d مللي ثانية</string>
+    <string name="settings_server_config_name">اسم التكوين</string>
+    <string name="settings_server_paste_code">لصق الكود</string>
+    <string name="settings_server_sign_in">تسجيل الدخول</string>
+    <string name="settings_server_needs_auth">تعمل أدواته بمجرد تسجيل الدخول. يفتح خيار تسجيل الدخول %1$s في متصفحك.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">الخوادم</string>

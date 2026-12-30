@@ -48,6 +48,7 @@
     <string name="drawer_mark_as_unread">تعليم كغير مقروءة</string>
     <string name="drawer_mute">كتم</string>
     <string name="drawer_unmute">إلغاء الكتم</string>
+    <string name="drawer_hide">إخفاء</string>
     <string name="drawer_unhide">إظهار</string>
     <string name="drawer_move_up">نقل لأعلى</string>
     <string name="drawer_move_down">نقل لأسفل</string>

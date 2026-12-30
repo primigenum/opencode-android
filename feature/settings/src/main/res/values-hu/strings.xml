@@ -162,10 +162,6 @@
     <string name="settings_connections_form_open_link">Link megnyitása</string>
     <string name="settings_connections_form_finished">Végeztem</string>
     <string name="settings_connections_form_number">Számot adjon meg</string>
-    <string name="settings_server_config_name">Konfiguráció neve</string>
-    <string name="settings_server_paste_code">Kód beillesztése</string>
-    <string name="settings_server_sign_in">Bejelentkezés</string>
-    <string name="settings_server_needs_auth">Eszközei bejelentkezés után működnek. A bejelentkezés megnyitja a %1$s címet a böngészőben.</string>
     <string name="settings_connections_connecting">Csatlakozás…</string>
     <string name="settings_connections_browser_description">Megnyílik a böngésző a bejelentkezéshez (%1$s). Ha végzett, térjen vissza ide.</string>
     <string name="settings_connections_code_description">Megnyílik a böngésző a bejelentkezéshez (%1$s). Illessze be alább a kapott hitelesítési kódot.</string>
@@ -329,6 +325,10 @@
     <string name="settings_server_rename_message">Csak ez a %1$s használja a nevet. A „%2$s” névhez hagyja üresen.</string>
     <string name="settings_server_status">Állapot</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfiguráció neve</string>
+    <string name="settings_server_paste_code">Kód beillesztése</string>
+    <string name="settings_server_sign_in">Bejelentkezés</string>
+    <string name="settings_server_needs_auth">Eszközei bejelentkezés után működnek. A bejelentkezés megnyitja a %1$s címet a böngészőben.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Szerverek</string>

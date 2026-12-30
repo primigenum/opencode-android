@@ -65,6 +65,9 @@
     <string name="settings_sessions_composer_header">کمپوزر</string>
     <string name="settings_sessions_return_key_sends">ریٹرن کلید سے بھیجیں</string>
     <string name="settings_sessions_dictation">بول کر لکھنا</string>
+    <string name="settings_sessions_dictation_server_header">ڈکٹیشن سرور</string>
+    <string name="settings_sessions_dictation_server_hint">خالی چھوڑیں تو سسٹم کا اسپیچ ریکگنائزر استعمال ہوگا۔</string>
+    <string name="settings_sessions_dictation_server_invalid">درست سرور URL درج کریں، یا سسٹم ریکگنائزر استعمال کرنے کے لیے خالی چھوڑ دیں۔</string>
     <string name="settings_sessions_transcript_header">ٹرانسکرپٹ</string>
     <string name="settings_sessions_verbosity">تفصیل کی سطح</string>
     <string name="settings_sessions_verbosity_low">کم</string>
@@ -95,6 +98,25 @@
         <item quantity="one">تمام %1$d سرور دکھائیں</item>
         <item quantity="other">تمام %1$d سرورز دکھائیں</item>
     </plurals>
+
+    <!-- Diagnostics -->
+    <string name="settings_diagnostics_title">ڈائیگناسٹکس</string>
+    <string name="settings_diagnostics_status_header">حالت</string>
+    <string name="settings_diagnostics_app_title">ایپ</string>
+    <string name="settings_diagnostics_engine_title">ڈکٹیشن انجن</string>
+    <string name="settings_diagnostics_engine_system">سسٹم</string>
+    <string name="settings_diagnostics_engine_off">آف</string>
+    <string name="settings_diagnostics_copy">کاپی کریں</string>
+    <string name="settings_diagnostics_share">ڈائیگناسٹکس کا اشتراک کریں</string>
+    <string name="settings_diagnostics_copied">کاپی ہو گیا</string>
+    <string name="settings_diagnostics_export_failed">ڈائیگناسٹکس فائل نہیں بن سکی۔</string>
+    <string name="settings_diagnostics_log_header">ایپ لاگ</string>
+    <string name="settings_diagnostics_log_empty">کوئی حالیہ لاگ لائن نہیں۔</string>
+    <string name="settings_diagnostics_events_header">ٹائم لائن</string>
+    <string name="settings_diagnostics_events_empty">کوئی ریکارڈ شدہ ایونٹ نہیں۔</string>
+    <string name="settings_diagnostics_loading">لوڈ ہو رہا ہے…</string>
+
+    <!-- Diagnostics -->
 
     <!-- Connections -->
     <string name="settings_connections_title">کنکشنز</string>
@@ -262,6 +284,17 @@
     <string name="settings_app_version">ورژن %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ورژن %1$s (%2$s) · %3$s</string>
 
+    <!-- Settings › Update (the in-app sideload updater) -->
+    <string name="settings_update_title">اپ ڈیٹ</string>
+    <string name="settings_update_checking">اپ ڈیٹس چیک ہو رہی ہیں…</string>
+    <string name="settings_update_up_to_date">آپ تازہ ترین ورژن پر ہیں۔</string>
+    <string name="settings_update_available">ورژن %1$s دستیاب ہے۔</string>
+    <string name="settings_update_downloading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
+    <string name="settings_update_ready">اپ ڈیٹ انسٹال کے لیے تیار ہے۔</string>
+    <string name="settings_update_allow_installs">ترتیبات میں OpenCode کو ایپس انسٹال کرنے کی اجازت دیں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="settings_update_failed">اپ ڈیٹ مکمل نہیں ہو سکی۔</string>
+    <string name="settings_update_install">انسٹال کریں</string>
+
     <!-- Connection card -->
     <string name="settings_connection_show_server_label">سرور دکھائیں</string>
     <string name="settings_connection_milliseconds">%1$d ms</string>
@@ -292,6 +325,10 @@
     <string name="settings_server_rename_message">یہ نام صرف یہ %1$s استعمال کرتا ہے۔ “%2$s” کے لیے اسے خالی چھوڑ دیں۔</string>
     <string name="settings_server_status">حالت</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">ترتیب کا نام</string>
+    <string name="settings_server_paste_code">کوڈ چسپاں کریں</string>
+    <string name="settings_server_sign_in">سائن ان کریں</string>
+    <string name="settings_server_needs_auth">سائن ان کرنے کے بعد اس کے ٹولز کام کرتے ہیں۔ سائن ان کرنے پر %1$s آپ کے براؤزر میں کھلتا ہے۔</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">سرورز</string>

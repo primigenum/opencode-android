@@ -41,6 +41,7 @@
     <string name="composer_pasted_text_wrap_description">ލައިން ރެޕްކުރާ</string>
 
     <!-- Permission request -->
+    <string name="composer_request_scope_title">އަލުން ސުވާލު ނުކުރާނެ</string>
     <string name="composer_request_always_allow">އަބަދުވެސް ހުއްދަ ދީ</string>
 
     <!-- Queued messages -->
@@ -79,6 +80,7 @@
     <string name="composer_request_summary_hide_action">ތަފްޞީލު ފޮރުވާ</string>
     <string name="composer_request_summary_show_command_action">މުޅި ކޮމާންޑް ދައްކާ</string>
     <string name="composer_request_summary_show_details_action">ފުރިހަމަ ތަފްޞީލު ދައްކާ</string>
+    <string name="composer_request_show_scope_action">އަލުން ސުވާލު ނުކުރާނެ ކަންކަން ދައްކާ</string>
     <string name="composer_request_allow_once">އެއްފަހަރު ހުއްދަ ދީ</string>
     <string name="composer_request_sending_description">ފޮނުވަމުން</string>
 
@@ -156,6 +158,7 @@
     <string name="composer_attachment_menu_files">ފައިލްތައް</string>
     <string name="composer_attachment_menu_location">ސަރަހައްދު</string>
     <string name="composer_attachment_menu_paste">ޕޭސްޓް</string>
+    <string name="composer_attachment_menu_correct_by_voice">އަޑުން ރަނގަޅުކުރާ</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">އައު ސެޝަން</string>
     <string name="composer_autocomplete_skill">ހުނަރު</string>
@@ -184,6 +187,20 @@
     <string name="composer_dictation_locale_unsupported">ތިބާގެ ބަހަށް އަޑުން ލިޔުން އަދި ލިބެން ނެތް.</string>
     <string name="composer_dictation_audio_unavailable">އަޑުން ލިޔުމަށް އޯޑިއޯ ސެޝަނެއް ނުފެށުނު.</string>
     <string name="composer_dictation_recognizer_failed">އަޑު ލިޔުމަށް ބަދަލު ނުކުރެވުނު</string>
+    <string name="composer_dictation_invalid_server_url">އަޑުން ލިޔުމުގެ ސަރވަރގެ URL ރަނގަޅެއް ނޫނެވެ. ސެޓިންގްސްގައި ޗެކްކުރާށެވެ.</string>
+    <string name="composer_dictation_server_unreachable">އަޑުން ލިޔުމުގެ ސަރވަރަށް ގުޅެވެއްނުނު.</string>
+    <string name="composer_dictation_server_error">އަޑުން ލިޔުމުގެ ސަރވަރުން ގޯހަކާއެކު ޖަވާބުދިނެވެ (%1$d).</string>
+    <string name="composer_dictation_timeout">އަޑުން ލިޔުމުގެ ސަރވަރު ޖަވާބުދިނުމަށް ވަރަށް ގިނައިރުވެއްޖެއެވެ.</string>
+    <string name="composer_dictation_capture_failed">އަޑުން ލިޔުމަށް އޯޑިއޯ ނަގައިނުލެވުނެވެ.</string>
+    <string name="composer_dictation_no_speech">އަޑެއް ނުފެނުނެވެ</string>
+    <string name="composer_dictation_correction_applied">ރަނގަޅުކުރެވިއްޖެ</string>
+    <string name="composer_dictation_correction_applied_count">ރަނގަޅުކުރެވިއްޖެ (%1$d)</string>
+    <string name="composer_dictation_correction_undone">ރަނގަޅުކުރުން އަނބުރާލެވިއްޖެ</string>
+    <string name="composer_dictation_correction_ambiguous">ކޮން ކަމެއް ބަދަލުކުރަންވީތޯ ނޭނގުނެވެ. އެއްވެސް ބަދަލެއް ނުވިއެވެ.</string>
+    <string name="composer_dictation_correction_no_target">ފުރަތަމަ ލިޔުން ހޮވާށެވެ، ނުވަތަ އަޑުން ކަމެއް ލިޔާށެވެ.</string>
+    <string name="composer_dictation_correction_empty">ރަނގަޅުކުރުމެއް ނީވެއެވެ. އެއްވެސް ބަދަލެއް ނުވިއެވެ.</string>
+    <string name="composer_dictation_correction_no_undo">އަންޑޯކުރާނެ އެއްޗެއް ނެތެވެ.</string>
+    <string name="composer_dictation_correction_unchanged">ބަދަލުކުރާނެ އެއްޗެއް ނެތެވެ.</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">އަޕްލޯޑްކުރަމުން، %1$s</string>

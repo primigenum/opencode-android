@@ -168,10 +168,6 @@
     <string name="settings_connections_form_open_link">Відкрити посилання</string>
     <string name="settings_connections_form_finished">Готово</string>
     <string name="settings_connections_form_number">Введіть число</string>
-    <string name="settings_server_config_name">Назва конфігурації</string>
-    <string name="settings_server_paste_code">Вставити код</string>
-    <string name="settings_server_sign_in">Увійти</string>
-    <string name="settings_server_needs_auth">Інструменти працюють після входу. Вхід відкриває %1$s у вашому браузері.</string>
     <string name="settings_connections_connecting">Підключення…</string>
     <string name="settings_connections_browser_description">Відкриється браузер, щоб ви могли увійти в %1$s. Поверніться сюди, коли завершите.</string>
     <string name="settings_connections_code_description">Відкриється браузер, щоб ви могли увійти в %1$s. Вставте отриманий код авторизації нижче.</string>
@@ -339,6 +335,10 @@
     <string name="settings_server_rename_message">Ця назва діє лише на цьому %1$s. Залиште поле порожнім для «%2$s».</string>
     <string name="settings_server_status">Стан</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+    <string name="settings_server_config_name">Назва конфігурації</string>
+    <string name="settings_server_paste_code">Вставити код</string>
+    <string name="settings_server_sign_in">Увійти</string>
+    <string name="settings_server_needs_auth">Інструменти працюють після входу. Вхід відкриває %1$s у вашому браузері.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Сервери</string>
