@@ -87,11 +87,15 @@ import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.PlatformTextInputInterceptor
+import androidx.compose.ui.platform.PlatformTextInputMethodRequest
+import androidx.compose.ui.platform.PlatformTextInputSession
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -613,6 +617,25 @@ fun ComposerTextInput(
     // same process.
     val savedSelection = rememberSaveable(saver = ComposerSavedSelection.Saver) { ComposerSavedSelection() }
     val state = remember { TextFieldState(text, savedSelection.restored(text) ?: TextRange(text.length)) }
+    // IME spelling marks survive Compose's stateless connection (which drops the payload's spans
+    // in commitText and on finishComposingText) through this holder and the proxy around it.
+    val imeSpellMarks = remember { ImeSpellMarks() }
+    val currentImeState by rememberUpdatedState(state)
+    val imeInterceptor = remember(imeSpellMarks) {
+        object : PlatformTextInputInterceptor {
+            override suspend fun interceptStartInputMethod(
+                request: PlatformTextInputMethodRequest,
+                nextHandler: PlatformTextInputSession,
+            ): Nothing = nextHandler.startInputMethod(
+                PlatformTextInputMethodRequest { attributes ->
+                    ImeSpanTrackingConnection(request.createInputConnection(attributes), imeSpellMarks, currentImeState)
+                },
+            )
+        }
+    }
+    DisposableEffect(imeSpellMarks) {
+        onDispose { imeSpellMarks.clear() }
+    }
     LaunchedEffect(state) {
         // The draft can reach a recreated field a moment after it composes (its caret then at the end).
         withTimeoutOrNull(SELECTION_RESTORE_MILLIS) {
@@ -683,8 +706,13 @@ fun ComposerTextInput(
             syncFromParent()
         }
     }
-    LaunchedEffect(state) {
-        snapshotFlow { state.text.toString() }.collect { newText -> publishEdit(newText) }
+    LaunchedEffect(state, imeSpellMarks) {
+        snapshotFlow { state.text.toString() }.collect { newText ->
+            // Edits outside the proxied IME calls (paste, dictation, send clear, hardware keys)
+            // move or drop the marks as the text changes.
+            imeSpellMarks.reconcile(newText)
+            publishEdit(newText)
+        }
     }
 
     // Moving the caret off the end is reading or editing earlier text.
@@ -771,6 +799,22 @@ fun ComposerTextInput(
     }
 
     val styling = autocompleteBridge?.let { rememberAutocompleteTextStyling(it, state.text.toString()) }
+    val autocompleteOutput = rememberUpdatedState(
+        autocompleteBridge?.takeIf { styling != null }?.outputTransformation
+    )
+    val dangerColor = OpenCodeTheme.colors.danger
+    // One transformation instance for the field's lifetime: changing its identity makes
+    // BasicTextField recreate its TransformedTextFieldState and restart the input session, which
+    // would close the connection holding the marks. The marks and the autocomplete transform are
+    // read as Compose state inside transformOutput, so a new capture repaints without touching the
+    // text, the caret, or the session.
+    val outputTransformation = remember(imeSpellMarks, dangerColor) {
+        ComposerImeOutputTransformation(
+            autocomplete = { autocompleteOutput.value },
+            marks = { imeSpellMarks.marks },
+            danger = dangerColor,
+        )
+    }
 
     // Under the open drawer no edit reaches the composer.
     val holdTransformation = remember {
@@ -1209,73 +1253,77 @@ fun ComposerTextInput(
         CompositionLocalProvider(
             LocalWindowInfo provides coverableWindowInfo,
             LocalTextContextMenuToolbarProvider provides toolbar,
-        ) { BasicTextField(
-            state = state,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = appliedTopInset)
-                .focusRequester(focusRequester)
-                .drawerKeyboardField(fieldKey)
-                .onFocusChanged { focus ->
-                    if (focus.isFocused && (controller.isSuppressingFocusAfterSwipe || currentRefusesFocus?.invoke() == true)) {
-                        // The touch that just dismissed the keyboard doesn't bring it back.
-                        focusManager.clearFocus()
-                        return@onFocusChanged
-                    }
-                    hasFocus = focus.isFocused
-                    if (focus.isFocused != currentIsFocused) currentOnFocusedChange(focus.isFocused)
-                }
-                .onPreviewKeyEvent { event ->
-                    if (held) return@onPreviewKeyEvent event.key == Key.Enter || event.key == Key.NumPadEnter
-                    if (currentBridge?.handleKeyEvent(event) == true) return@onPreviewKeyEvent true
-                    val isReturn = event.key == Key.Enter || event.key == Key.NumPadEnter
-                    if (!isReturn) return@onPreviewKeyEvent false
-                    when {
-                        event.isMetaPressed || event.isCtrlPressed -> {
-                            if (event.type == KeyEventType.KeyDown) onCommandReturn?.invoke()
-                            true
+        ) {
+            InterceptPlatformTextInput(imeInterceptor) {
+                BasicTextField(
+                    state = state,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = appliedTopInset)
+                        .focusRequester(focusRequester)
+                        .drawerKeyboardField(fieldKey)
+                        .onFocusChanged { focus ->
+                            if (focus.isFocused && (controller.isSuppressingFocusAfterSwipe || currentRefusesFocus?.invoke() == true)) {
+                                // The touch that just dismissed the keyboard doesn't bring it back.
+                                focusManager.clearFocus()
+                                return@onFocusChanged
+                            }
+                            hasFocus = focus.isFocused
+                            if (focus.isFocused != currentIsFocused) currentOnFocusedChange(focus.isFocused)
                         }
-                        event.isShiftPressed -> {
-                            if (event.type == KeyEventType.KeyDown) insertNonSendNewline()
-                            true
+                        .onPreviewKeyEvent { event ->
+                            if (held) return@onPreviewKeyEvent event.key == Key.Enter || event.key == Key.NumPadEnter
+                            if (currentBridge?.handleKeyEvent(event) == true) return@onPreviewKeyEvent true
+                            val isReturn = event.key == Key.Enter || event.key == Key.NumPadEnter
+                            if (!isReturn) return@onPreviewKeyEvent false
+                            when {
+                                event.isMetaPressed || event.isCtrlPressed -> {
+                                    if (event.type == KeyEventType.KeyDown) onCommandReturn?.invoke()
+                                    true
+                                }
+                                event.isShiftPressed -> {
+                                    if (event.type == KeyEventType.KeyDown) insertNonSendNewline()
+                                    true
+                                }
+                                else -> false
+                            }
                         }
-                        else -> false
-                    }
-                }
-                .contentReceiver(receiveContent)
-                .semantics { contentDescription = accessibilityLabel },
-            inputTransformation = inputTransformation,
-            outputTransformation = autocompleteBridge?.takeIf { styling != null }?.outputTransformation,
-            textStyle = textStyle.copy(color = OpenCodeTheme.colors.text),
-            cursorBrush = SolidColor(OpenCodeTheme.colors.accent),
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.Sentences,
-                imeAction = if (returnKeySends) ImeAction.Send else ImeAction.Default,
-            ),
-            onKeyboardAction = KeyboardActionHandler {
-                if (held) return@KeyboardActionHandler
-                val bridge = currentBridge
-                if (bridge != null && bridge.isEnabled && bridge.isOpen && bridge.hasSelectableRow) {
-                    bridge.onConfirmSelection?.invoke()
-                    return@KeyboardActionHandler
-                }
-                // The Send key is Return: a newline the parent reads as `old + "\n"`.
-                state.edit { replaceSelection("\n") }
-            },
-            lineLimits = TextFieldLineLimits.MultiLine(),
-            onTextLayout = { getResult ->
-                val result = getResult()
-                // The field calls this from its own measure, which observes every state read here:
-                // `layoutTick += 1` reads before it writes, so the write invalidated the field's
-                // measure, which called this again — a relayout and redraw every frame for as long
-                // as the screen stayed up (60 fps idle, found against a live server). Only the
-                // layout result is the field's input; the rest is bookkeeping for other readers.
-                Snapshot.withoutReadObservation {
-                    controller.layout = result
-                    controller.layoutTick += 1
-                }
-            },
-        ) }
+                        .contentReceiver(receiveContent)
+                        .semantics { contentDescription = accessibilityLabel },
+                    inputTransformation = inputTransformation,
+                    outputTransformation = outputTransformation,
+                    textStyle = textStyle.copy(color = OpenCodeTheme.colors.text),
+                    cursorBrush = SolidColor(OpenCodeTheme.colors.accent),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Sentences,
+                        imeAction = if (returnKeySends) ImeAction.Send else ImeAction.Default,
+                    ),
+                    onKeyboardAction = KeyboardActionHandler {
+                        if (held) return@KeyboardActionHandler
+                        val bridge = currentBridge
+                        if (bridge != null && bridge.isEnabled && bridge.isOpen && bridge.hasSelectableRow) {
+                            bridge.onConfirmSelection?.invoke()
+                            return@KeyboardActionHandler
+                        }
+                        // The Send key is Return: a newline the parent reads as `old + "\n"`.
+                        state.edit { replaceSelection("\n") }
+                    },
+                    lineLimits = TextFieldLineLimits.MultiLine(),
+                    onTextLayout = { getResult ->
+                        val result = getResult()
+                        // The field calls this from its own measure, which observes every state read here:
+                        // `layoutTick += 1` reads before it writes, so the write invalidated the field's
+                        // measure, which called this again — a relayout and redraw every frame for as long
+                        // as the screen stayed up (60 fps idle, found against a live server). Only the
+                        // layout result is the field's input; the rest is bookkeeping for other readers.
+                        Snapshot.withoutReadObservation {
+                            controller.layout = result
+                            controller.layoutTick += 1
+                        }
+                    },
+                )
+            }
+        }
     }
 }
 

@@ -2,6 +2,7 @@ package ai.opencode.feature.composer
 
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
+import android.os.Looper
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -29,8 +30,10 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
+import androidx.compose.runtime.snapshots.Snapshot
 import java.io.ByteArrayInputStream
 import java.io.File
+import java.time.Duration
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 
@@ -51,6 +54,23 @@ class ComposerItemProviderLoaderTests {
 
     @After fun tearDown() {
         Dispatchers.resetMain()
+        drainComposeSnapshotDispatch()
+    }
+
+    /**
+     * The importer writes Compose state (its job/loading fields) from Main; once Compose is
+     * mounted in this Robolectric sandbox, Compose's GlobalSnapshotManager wakes on that write via
+     * AndroidUiDispatcher.Main and posts a dispatch to the main looper. Robolectric discards queued
+     * messages when it resets the looper between tests, leaving the dispatcher's "scheduled" flags
+     * stuck for every later Compose test in this sandbox, so run the due posts and frames here.
+     */
+    private fun drainComposeSnapshotDispatch() {
+        val main = shadowOf(Looper.getMainLooper())
+        repeat(4) {
+            Snapshot.sendApplyNotifications()
+            main.idleFor(Duration.ofMillis(16))
+            main.idle()
+        }
     }
 
     private fun attachment(data: ByteArray, id: UUID) = OpenCodeOutgoingAttachment(id = id.toString(), data = data, mime = "image/test")
