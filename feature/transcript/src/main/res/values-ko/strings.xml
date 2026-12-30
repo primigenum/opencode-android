@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">첨부 이미지 %2$d개 중 %1$d번째 열기</string>
     <string name="transcript_attached_image">첨부 이미지</string>
     <string name="transcript_tool_image_open_numbered_description">도구 이미지 %2$d개 중 %1$d번째 열기</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">이미지 %1$d개 더 보기</item>
+    </plurals>
     <string name="transcript_media_unavailable">미디어 사용 불가</string>
     <string name="transcript_attached_file_description">첨부 파일 %1$s</string>
 

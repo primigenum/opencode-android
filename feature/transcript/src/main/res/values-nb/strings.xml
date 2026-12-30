@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Åpne vedlagt bilde %1$d av %2$d</string>
     <string name="transcript_attached_image">Vedlagt bilde</string>
     <string name="transcript_tool_image_open_numbered_description">Åpne verktøybilde %1$d av %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Vis %1$d bilde til</item>
+        <item quantity="other">Vis %1$d bilder til</item>
+    </plurals>
     <string name="transcript_media_unavailable">Medier ikke tilgjengelige</string>
     <string name="transcript_attached_file_description">Vedlagt fil %1$s</string>
 

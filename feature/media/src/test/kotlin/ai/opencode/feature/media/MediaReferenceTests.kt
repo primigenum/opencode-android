@@ -698,6 +698,22 @@ class MediaReferenceTests {
     }
 
     @Test
+    fun aMosaicTileDecodesSmallerAndCachesApartFromTheRowThumbnail() {
+        val data = png(5120, 2880)
+        withDependencies({ this[DecodedImageCache] = DecodedImageCache() }) {
+            val tile = requireNotNull(CachedImage.thumbnail("shot", data, mosaic = true))
+            assertEquals(640 to 360, tile.width to tile.height)
+            assertTrue(CachedImage.cachedThumbnail("shot", mosaic = true) === tile)
+            // A lone image, and the viewer's first frame, keep the sharper thumbnail.
+            assertNull(CachedImage.cachedThumbnail("shot"))
+            assertEquals(1600 to 900, requireNotNull(CachedImage.thumbnail("shot", data)).let { it.width to it.height })
+            // A tall tile keeps a short edge a square crop can use.
+            val tall = requireNotNull(CachedImage.thumbnail("tall", png(1000, 3000), mosaic = true))
+            assertEquals(320 to 960, tall.width to tall.height)
+        }
+    }
+
+    @Test
     fun aTallThumbnailKeepsItsShortEdgeForASquareCrop() {
         withDependencies({ this[DecodedImageCache] = DecodedImageCache() }) {
             val tall = requireNotNull(CachedImage.thumbnail("tall", png(1000, 6000)))

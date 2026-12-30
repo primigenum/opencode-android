@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">%2$d ekli görselden %1$d. görseli aç</string>
     <string name="transcript_attached_image">Ekli görsel</string>
     <string name="transcript_tool_image_open_numbered_description">%2$d araç görselinden %1$d. görseli aç</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">%1$d görsel daha göster</item>
+        <item quantity="other">%1$d görsel daha göster</item>
+    </plurals>
     <string name="transcript_media_unavailable">Medya mevcut değil</string>
     <string name="transcript_attached_file_description">Ekli dosya: %1$s</string>
 

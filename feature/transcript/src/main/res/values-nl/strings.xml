@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Bijgevoegde afbeelding %1$d van %2$d openen</string>
     <string name="transcript_attached_image">Bijgevoegde afbeelding</string>
     <string name="transcript_tool_image_open_numbered_description">Afbeelding %1$d van %2$d van hulpmiddel openen</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Nog %1$d afbeelding tonen</item>
+        <item quantity="other">Nog %1$d afbeeldingen tonen</item>
+    </plurals>
     <string name="transcript_media_unavailable">Media niet beschikbaar</string>
     <string name="transcript_attached_file_description">Bijgevoegd bestand %1$s</string>
 

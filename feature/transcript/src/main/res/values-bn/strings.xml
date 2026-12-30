@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">%2$dটি সংযুক্ত ছবির মধ্যে %1$d নম্বরটি খুলুন</string>
     <string name="transcript_attached_image">সংযুক্ত ছবি</string>
     <string name="transcript_tool_image_open_numbered_description">টুলের %2$dটি ছবির মধ্যে %1$d নম্বরটি খুলুন</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">আরও %1$dটি ছবি দেখান</item>
+        <item quantity="other">আরও %1$dটি ছবি দেখান</item>
+    </plurals>
     <string name="transcript_media_unavailable">মিডিয়া উপলব্ধ নয়</string>
     <string name="transcript_attached_file_description">সংযুক্ত ফাইল %1$s</string>
 

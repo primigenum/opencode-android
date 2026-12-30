@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">ເປີດຮູບພາບທີ່ແນບ %1$d ຈາກ %2$d</string>
     <string name="transcript_attached_image">ຮູບພາບທີ່ແນບ</string>
     <string name="transcript_tool_image_open_numbered_description">ເປີດຮູບພາບຈາກເຄື່ອງມື %1$d ຈາກ %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">ສະແດງອີກ %1$d ຮູບ</item>
+    </plurals>
     <string name="transcript_media_unavailable">ສື່ບໍ່ພ້ອມໃຊ້ງານ</string>
     <string name="transcript_attached_file_description">ໄຟລ໌ທີ່ແນບ %1$s</string>
 

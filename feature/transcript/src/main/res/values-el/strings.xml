@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Άνοιγμα συνημμένης εικόνας %1$d από %2$d</string>
     <string name="transcript_attached_image">Συνημμένη εικόνα</string>
     <string name="transcript_tool_image_open_numbered_description">Άνοιγμα εικόνας εργαλείου %1$d από %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Εμφάνιση %1$d ακόμη εικόνας</item>
+        <item quantity="other">Εμφάνιση %1$d ακόμη εικόνων</item>
+    </plurals>
     <string name="transcript_media_unavailable">Μη διαθέσιμα πολυμέσα</string>
     <string name="transcript_attached_file_description">Συνημμένο αρχείο %1$s</string>
 

@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Əlavə edilmiş %2$d şəkildən %1$d nömrəlini aç</string>
     <string name="transcript_attached_image">Əlavə edilmiş şəkil</string>
     <string name="transcript_tool_image_open_numbered_description">Alətin %2$d şəklindən %1$d nömrəlini aç</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Daha %1$d şəkil göstər</item>
+        <item quantity="other">Daha %1$d şəkil göstər</item>
+    </plurals>
     <string name="transcript_media_unavailable">Media əlçatan deyil</string>
     <string name="transcript_attached_file_description">Əlavə edilmiş fayl: %1$s</string>
 

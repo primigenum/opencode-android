@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">ပူးတွဲပုံ %2$d ပုံအနက် ပုံ %1$d ကို ဖွင့်ပါ</string>
     <string name="transcript_attached_image">ပူးတွဲပုံ</string>
     <string name="transcript_tool_image_open_numbered_description">ကိရိယာမှ ပုံ %2$d ပုံအနက် ပုံ %1$d ကို ဖွင့်ပါ</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">နောက်ထပ် ပုံ %1$d ပုံ ပြပါ</item>
+    </plurals>
     <string name="transcript_media_unavailable">မီဒီယာ မရရှိနိုင်ပါ</string>
     <string name="transcript_attached_file_description">ပူးတွဲဖိုင် %1$s</string>
 

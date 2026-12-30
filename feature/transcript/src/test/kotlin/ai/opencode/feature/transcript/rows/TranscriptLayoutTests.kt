@@ -34,6 +34,17 @@ import org.junit.Test
  */
 class TranscriptLayoutTests {
     @Test
+    fun toolImageStripCapsOversizedRunsAndPreservesSmallOnes() {
+        assertEquals(0, ToolImageStrip.visibleCount(0))
+        assertEquals(1, ToolImageStrip.visibleCount(1))
+        assertEquals(4, ToolImageStrip.visibleCount(4))
+        assertEquals(12, ToolImageStrip.visibleCount(12))
+        assertEquals(12, ToolImageStrip.visibleCount(13))
+        assertEquals(12, ToolImageStrip.visibleCount(30))
+        assertEquals(3, ToolImageStrip.visibleCount(8, limit = 3))
+    }
+
+    @Test
     fun aMarkdownImageOutsideTheFolderWaitsForATap() {
         val server = OpenCodeServer(url = "https://example.invalid", username = "user", password = "secret")
         val directory = "/work/repo"

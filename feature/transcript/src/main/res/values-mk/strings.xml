@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Отвори ја приложената слика %1$d од %2$d</string>
     <string name="transcript_attached_image">Приложена слика</string>
     <string name="transcript_tool_image_open_numbered_description">Отвори ја сликата од алатката %1$d од %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Прикажи уште %1$d слика</item>
+        <item quantity="other">Прикажи уште %1$d слики</item>
+    </plurals>
     <string name="transcript_media_unavailable">Медиумот е недостапен</string>
     <string name="transcript_attached_file_description">Приложена датотека %1$s</string>
 

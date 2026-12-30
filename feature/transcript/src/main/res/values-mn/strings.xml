@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Хавсаргасан %2$d зургийн %1$d-р зургийг нээх</string>
     <string name="transcript_attached_image">Хавсаргасан зураг</string>
     <string name="transcript_tool_image_open_numbered_description">Хэрэгслийн %2$d зургийн %1$d-р зургийг нээх</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Нэмж %1$d зураг харуулах</item>
+        <item quantity="other">Нэмж %1$d зураг харуулах</item>
+    </plurals>
     <string name="transcript_media_unavailable">Медиа ашиглах боломжгүй</string>
     <string name="transcript_attached_file_description">Хавсаргасан файл %1$s</string>
 

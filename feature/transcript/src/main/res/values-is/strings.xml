@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Opna meðfylgjandi mynd %1$d af %2$d</string>
     <string name="transcript_attached_image">Meðfylgjandi mynd</string>
     <string name="transcript_tool_image_open_numbered_description">Opna mynd úr verkfæri %1$d af %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Sýna %1$d mynd í viðbót</item>
+        <item quantity="other">Sýna %1$d myndir í viðbót</item>
+    </plurals>
     <string name="transcript_media_unavailable">Margmiðlun ekki tiltæk</string>
     <string name="transcript_attached_file_description">Meðfylgjandi skrá %1$s</string>
 

@@ -462,15 +462,17 @@ object CachedImage {
 
     /**
      * [decoded] at the size rows and tiles show: at most 1600 px on the long edge, unless that
-     * leaves the short edge under 800 px, so a square crop stays sharp. A smaller image is its original.
+     * leaves the short edge under 800 px, so a square crop stays sharp. A [mosaic] tile (one of
+     * several tool images) is smaller: at most 640 px, unless that leaves the short edge under
+     * 320 px, and never over 1600 px. A smaller image is its original.
      */
-    fun thumbnail(id: String, data: ByteArray, mediaHash: String? = null): Bitmap? {
-        cachedThumbnail(id, mediaHash)?.let { return it }
+    fun thumbnail(id: String, data: ByteArray, mediaHash: String? = null, mosaic: Boolean = false): Bitmap? {
+        cachedThumbnail(id, mediaHash, mosaic)?.let { return it }
         val resolved = if (data.isEmpty()) MediaReferenceResolver.cachedData(mediaHash) else data
         if (resolved == null || resolved.isEmpty()) return null
         val size = pixelSize(resolved) ?: return null
         val long = max(size.width, size.height)
-        val target = thumbnailLongEdge(size.width, size.height)
+        val target = thumbnailLongEdge(size.width, size.height, mosaic)
         if (target >= long) return decoded(id, resolved, mediaHash)
         var sample = 1
         while (long / (sample * 2) >= target) sample *= 2
@@ -481,14 +483,19 @@ object CachedImage {
             Bitmap.createScaledBitmap(sampled, max(1, (sampled.width * scale).roundToInt()), max(1, (sampled.height * scale).roundToInt()), true)
         }
         if (image !== sampled) sampled.recycle()
-        dependency(DecodedImageCache).insert(image, "thumb:" + key(id, mediaHash))
+        dependency(DecodedImageCache).insert(image, thumbnailKey(id, mediaHash, mosaic))
         return image
     }
 
-    private fun thumbnailLongEdge(width: Double, height: Double): Double {
+    private fun thumbnailLongEdge(width: Double, height: Double, mosaic: Boolean): Double {
         val long = max(width, height)
+        if (mosaic) return min(long, min(1600.0, max(640.0, ceil(320 * long / min(width, height)))))
         return min(long, max(1600.0, ceil(800 * long / min(width, height))))
     }
+
+    /** Mosaic tiles cache apart, so a lone image and the viewer keep the sharper thumbnail. */
+    private fun thumbnailKey(id: String, mediaHash: String?, mosaic: Boolean): String =
+        (if (mosaic) "thumb-tile:" else "thumb:") + key(id, mediaHash)
 
     /** The encoded image's pixel size, read from its header alone. */
     fun pixelSize(data: ByteArray): AgentImageSize? {
@@ -506,12 +513,12 @@ object CachedImage {
      * [thumbnail]'s cache hit alone, without decoding: what a tile shows on its first frame while it
      * decodes off the main thread.
      */
-    fun cachedThumbnail(id: String, mediaHash: String? = null): Bitmap? {
-        dependency(DecodedImageCache).image("thumb:" + key(id, mediaHash))?.let { return it }
+    fun cachedThumbnail(id: String, mediaHash: String? = null, mosaic: Boolean = false): Bitmap? {
+        dependency(DecodedImageCache).image(thumbnailKey(id, mediaHash, mosaic))?.let { return it }
         val original = cached(id, mediaHash) ?: return null
         val width = original.width.toDouble()
         val height = original.height.toDouble()
-        return original.takeIf { thumbnailLongEdge(width, height) >= max(width, height) }
+        return original.takeIf { thumbnailLongEdge(width, height, mosaic) >= max(width, height) }
     }
 
     private fun key(id: String, mediaHash: String?): String = mediaHash?.let { "media:$it" } ?: "attachment:$id"
@@ -546,21 +553,21 @@ object MediaReferenceResolver {
     fun resolvedData(attachment: OpenCodeImageAttachment): ByteArray? =
         attachment.data.takeIf { it.isNotEmpty() } ?: cachedData(attachment.mediaHash)
 
-    fun thumbnail(attachment: OpenCodeImageAttachment): Bitmap? =
-        CachedImage.thumbnail(attachment.id, attachment.data, attachment.mediaHash)
+    fun thumbnail(attachment: OpenCodeImageAttachment, mosaic: Boolean = false): Bitmap? =
+        CachedImage.thumbnail(attachment.id, attachment.data, attachment.mediaHash, mosaic)
 
     suspend fun loadData(server: OpenCodeServer, hash: String): MediaReferenceLoadResult =
         dependency(MediaReferenceClient).load(server, hash)
 
     /** The attachment's image, or why there is none. */
-    suspend fun loadImage(server: OpenCodeServer?, attachment: OpenCodeImageAttachment): MediaImageResult {
+    suspend fun loadImage(server: OpenCodeServer?, attachment: OpenCodeImageAttachment, mosaic: Boolean = false): MediaImageResult {
         if (attachment.isUnavailable) return MediaImageResult.Failure(MediaAttachmentFailure.Unavailable)
-        thumbnail(attachment)?.let { return MediaImageResult.Success(it) }
+        thumbnail(attachment, mosaic)?.let { return MediaImageResult.Success(it) }
         val hash = attachment.mediaHash
         if (server == null || hash == null) return MediaImageResult.Failure(MediaAttachmentFailure.Unavailable)
         return when (val result = dependency(MediaReferenceClient).load(server, hash)) {
             is MediaReferenceLoadResult.Loaded ->
-                CachedImage.thumbnail(attachment.id, result.data, hash)?.let { MediaImageResult.Success(it) }
+                CachedImage.thumbnail(attachment.id, result.data, hash, mosaic)?.let { MediaImageResult.Success(it) }
                     ?: MediaImageResult.Failure(MediaAttachmentFailure.Failed)
             MediaReferenceLoadResult.Unavailable -> MediaImageResult.Failure(MediaAttachmentFailure.Unavailable)
             is MediaReferenceLoadResult.Failed -> MediaImageResult.Failure(MediaAttachmentFailure.Failed)

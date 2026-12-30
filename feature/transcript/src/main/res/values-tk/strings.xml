@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Goşulan %2$d suratdan %1$d-njisini açyň</string>
     <string name="transcript_attached_image">Goşulan surat</string>
     <string name="transcript_tool_image_open_numbered_description">Guralyň %2$d suratyndan %1$d-njisini açyň</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Ýene %1$d surat görkez</item>
+        <item quantity="other">Ýene %1$d surat görkez</item>
+    </plurals>
     <string name="transcript_media_unavailable">Media elýeterli däl</string>
     <string name="transcript_attached_file_description">Goşulan faýl: %1$s</string>
 

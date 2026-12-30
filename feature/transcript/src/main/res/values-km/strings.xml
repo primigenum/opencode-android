@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">បើករូបភាពដែលបានភ្ជាប់ទី %1$d ក្នុងចំណោម %2$d</string>
     <string name="transcript_attached_image">រូបភាពដែលបានភ្ជាប់</string>
     <string name="transcript_tool_image_open_numbered_description">បើករូបភាពពីឧបករណ៍ទី %1$d ក្នុងចំណោម %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">បង្ហាញរូបភាព %1$d ទៀត</item>
+    </plurals>
     <string name="transcript_media_unavailable">មិនមានមេឌៀ</string>
     <string name="transcript_attached_file_description">ឯកសារដែលបានភ្ជាប់ %1$s</string>
 

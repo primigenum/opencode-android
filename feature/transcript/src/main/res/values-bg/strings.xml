@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Отворете прикачено изображение %1$d от %2$d</string>
     <string name="transcript_attached_image">Прикачено изображение</string>
     <string name="transcript_tool_image_open_numbered_description">Отворете изображение %1$d от %2$d от инструмента</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Покажи още %1$d изображение</item>
+        <item quantity="other">Покажи още %1$d изображения</item>
+    </plurals>
     <string name="transcript_media_unavailable">Мултимедията е недостъпна</string>
     <string name="transcript_attached_file_description">Прикачен файл %1$s</string>
 

@@ -51,6 +51,16 @@ class SessionVisualMediaTests {
         assertEquals(hash, preview.pages[3].mediaHash)
     }
 
+    @Test fun hiddenImagesKeepTheirPositionInTheGroupedMosaic() {
+        val first = OpenCodeImageAttachment("first", mediaHash = hash)
+        val hidden = OpenCodeImageAttachment("hidden", mediaHash = "c".repeat(64))
+        val items = listOf(tool("one", listOf(first)), tool("two", listOf(hidden)))
+        val opening = TranscriptImagePreview.fromAttachments(listOf(first, hidden), first.id, "Tool image", server)!!
+        val page = SessionVisualMedia.preview(opening, items, server, dir).pages.last()
+        assertEquals(opening.pages.last().label, page.label)
+        assertEquals(hidden.mediaHash, page.mediaHash)
+    }
+
     @Test fun resolvesLinksAgainstTheDocumentWithoutRedirectingSiblingFiles() {
         val items = listOf(tool("clip.mp4"))
         fun open(path: String) = SessionVisualMedia.preview(AgentFileDestination(AgentFileReference(path), "$dir/docs"), items, server, dir)

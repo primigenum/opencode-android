@@ -101,6 +101,12 @@
     <string name="transcript_attached_image_open_numbered_description">Atidaryti pridėtą vaizdą %1$d iš %2$d</string>
     <string name="transcript_attached_image">Pridėtas vaizdas</string>
     <string name="transcript_tool_image_open_numbered_description">Atidaryti įrankio vaizdą %1$d iš %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Rodyti dar %1$d vaizdą</item>
+        <item quantity="few">Rodyti dar %1$d vaizdus</item>
+        <item quantity="many">Rodyti dar %1$d vaizdo</item>
+        <item quantity="other">Rodyti dar %1$d vaizdų</item>
+    </plurals>
     <string name="transcript_media_unavailable">Medija nepasiekiama</string>
     <string name="transcript_attached_file_description">Pridėtas failas %1$s</string>
 

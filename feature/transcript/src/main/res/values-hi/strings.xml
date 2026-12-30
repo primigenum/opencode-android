@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">%2$d में से %1$dवीं संलग्न छवि खोलें</string>
     <string name="transcript_attached_image">संलग्न छवि</string>
     <string name="transcript_tool_image_open_numbered_description">टूल की %2$d छवियों में से %1$dवीं खोलें</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">%1$d और छवि दिखाएँ</item>
+        <item quantity="other">%1$d और छवियाँ दिखाएँ</item>
+    </plurals>
     <string name="transcript_media_unavailable">मीडिया उपलब्ध नहीं</string>
     <string name="transcript_attached_file_description">संलग्न फ़ाइल %1$s</string>
 
