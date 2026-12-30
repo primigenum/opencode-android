@@ -1,5 +1,7 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
@@ -8,9 +10,12 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.CancelID
+import ai.opencode.feature.session.SessionFeature.Delegate
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.agentactivity.SideQuestionMark
 import ai.opencode.feature.session.sheet.clientError
+import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeGeneration
 import kotlin.time.Duration
 
@@ -86,17 +91,19 @@ internal fun SessionFeature.askSideQuestion(
         // One already read goes before one still waiting to be read.
         val dropped = questions.firstOrNull { !it.isAnswering && !it.isUnread } ?: questions.first()
         questions = questions - dropped
-        forget = Effect.cancel(CancelID.SideQuestion(dropped.id))
+        if (dropped.isAnswering) forget = Effect.send(Action.Delegate(Delegate.CancelSideQuestion(dropped.id)))
     }
     val next = state.copy(sideQuestions = questions)
-    return Reduced(next, Effect.merge(alongside, forget, answerSideQuestion(next, sessionID, added)))
+    return Reduced(next, Effect.merge(alongside, forget, answerSideQuestion(sessionID, added)))
 }
 
-private fun SessionFeature.answerSideQuestion(state: State, sessionID: String, question: SideQuestion): Effect<Action> {
-    val server = state.server
-    val client = openCodeClient
+private fun answerSideQuestion(sessionID: String, question: SideQuestion): Effect<Action> =
+    Effect.send(Action.Delegate(Delegate.AnswerSideQuestion(sessionID, question)))
+
+fun Delegate.AnswerSideQuestion.answer(server: OpenCodeServer): Effect<Action.SideQuestionFinished> {
+    val client = dependency(OpenCodeClient)
     val prompt = requireNotNull(question.prompt)
-    return Effect.run<Action> { send ->
+    return Effect.run<Action.SideQuestionFinished> { send ->
         var answer: String? = null
         val error = clientError { answer = client.generate(server, sessionID, prompt) }
         if (error != null) AppLog.network.notice { "Couldn’t answer a side question: ${error.logSummary}" }
@@ -109,22 +116,20 @@ private fun State.updatingSideQuestion(id: String, update: (SideQuestion) -> Sid
     return if (questions == sideQuestions) this else copy(sideQuestions = questions)
 }
 
-internal fun SessionFeature.reduceSideQuestions(state: State, action: Action): Reduced<State, Action>? = when (action) {
-    is Action.SideQuestionFinished -> {
-        val question = state.sideQuestions.firstOrNull { it.id == action.id }
-        if (question == null) {
-            Reduced(state)
-        } else {
-            val answer = action.answer?.trim().orEmpty()
-            val settled = if (action.failure == null && answer.isNotEmpty()) {
-                question.copy(answer = answer, prompt = null, failure = null, seconds = (clock.now() - question.askedAt).inWholeSeconds, isUnread = true)
-            } else {
-                haptics.play(Haptic.error)
-                question.copy(isFailed = true, failure = action.failure ?: localized(R.string.session_btw_empty), isUnread = true)
-            }
-            Reduced(state.updatingSideQuestion(question.id) { settled })
-        }
+fun SideQuestion.finished(result: Action.SideQuestionFinished): SideQuestion {
+    val answer = result.answer?.trim().orEmpty()
+    if (result.failure != null || answer.isEmpty()) {
+        return copy(isFailed = true, failure = result.failure ?: localized(R.string.session_btw_empty), isUnread = true)
     }
+    return copy(answer = answer, prompt = null, failure = null, seconds = (dependency(Clock).now() - askedAt).inWholeSeconds, isUnread = true)
+}
+
+internal fun SessionFeature.reduceSideQuestions(state: State, action: Action): Reduced<State, Action>? = when (action) {
+    is Action.SideQuestionFinished -> Reduced(state.updatingSideQuestion(action.id) {
+        val settled = it.finished(action)
+        if (settled.isFailed) haptics.play(Haptic.error)
+        settled
+    })
 
     is Action.SideQuestionRead -> Reduced(state.updatingSideQuestion(action.id) { it.copy(isUnread = false) })
 
@@ -136,7 +141,7 @@ internal fun SessionFeature.reduceSideQuestions(state: State, action: Action): R
         } else {
             haptics.play(Haptic.tap)
             val again = question.copy(askedAt = clock.now(), isFailed = false, isUnread = false)
-            Reduced(state.updatingSideQuestion(question.id) { again }, answerSideQuestion(state, sessionID, again))
+            Reduced(state.updatingSideQuestion(question.id) { again }, answerSideQuestion(sessionID, again))
         }
     }
 
@@ -155,7 +160,7 @@ internal fun SessionFeature.reduceSideQuestions(state: State, action: Action): R
         haptics.play(Haptic.tap)
         Reduced(
             state.copy(sideQuestions = state.sideQuestions.filterNot { it.id == action.id }),
-            Effect.cancel(CancelID.SideQuestion(action.id)),
+            Effect.send(Action.Delegate(Delegate.CancelSideQuestion(action.id))),
         )
     }
 

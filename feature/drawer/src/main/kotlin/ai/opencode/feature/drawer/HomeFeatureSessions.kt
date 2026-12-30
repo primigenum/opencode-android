@@ -7,6 +7,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.map
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.composer.SharedComposerDraft
@@ -246,6 +247,11 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
 }
 
 private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFeature.Delegate): HomeReduced = when (delegate) {
+    is SessionFeature.Delegate.AnswerSideQuestion -> Reduced(
+        state,
+        delegate.answer(state.server).map { Action.SideQuestionFinished(delegate.sessionID, it) },
+    )
+    is SessionFeature.Delegate.CancelSideQuestion -> Reduced(state, Effect.cancel(SessionFeature.CancelID.SideQuestion(delegate.id)))
     is SessionFeature.Delegate.OpenSession -> openSessionFromDelegate(state, delegate)
     is SessionFeature.Delegate.OpenSubagent -> {
         // A Catch Up card swaps its family in place: its swipe is the deck's, so nothing is pushed over it.

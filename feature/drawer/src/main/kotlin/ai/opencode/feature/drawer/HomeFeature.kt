@@ -726,6 +726,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class DefaultDirectoryLoaded(val directory: String) : Action
         data class ActiveAncestryResolved(val parents: Map<String, String>) : Action
         data class AttentionRefreshed(val sessionIDs: Set<String>) : Action
+        data class SideQuestionFinished(val sessionID: String, val result: SessionFeature.Action.SideQuestionFinished) : Action
         /** The open session's own actions (`ifLet`); Home matches them after the screen has reduced them. */
         data class SessionDetail(val action: PresentationAction<SessionFeature.Action>) : Action
         /** A pushed subagent's own actions, by its `navigationID` (`forEach`). */

@@ -39,8 +39,7 @@ fun SessionFeature.SwitchSnapshot.Companion.from(state: State): SessionFeature.S
         shells = state.shells,
         jobs = state.jobs,
         goal = state.goal,
-        // Leaving stops the requests still out, so those questions come back as failed, with Retry.
-        sideQuestions = state.sideQuestions.map { if (it.isAnswering) it.copy(isFailed = true, isUnread = true) else it },
+        sideQuestions = state.sideQuestions,
         permissions = state.permissionRequests,
         forms = state.formRequests,
         formAnswers = state.formAnswers,

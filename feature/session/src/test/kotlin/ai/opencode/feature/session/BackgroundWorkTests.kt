@@ -1074,17 +1074,18 @@ class BackgroundWorkTests {
         val prompt = OpenCodeGeneration("Why?", listOf(OpenCodeOutgoingAttachment(data = byteArrayOf(1), mime = "image/png")))
         val pending = asked.copy(prompt = prompt)
         val failed = pending.copy(isFailed = true, failure = "Down", isUnread = true)
-        val store = h.store(h.state().copy(sideQuestions = listOf(pending))) {
-            this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, retry -> assertEquals(prompt, retry); "The port." })
-        }
+        val store = h.store(h.state().copy(sideQuestions = listOf(pending)))
         store.send(Action.SideQuestionFinished("q", answer = null, failure = "Down")) { it.copy(sideQuestions = listOf(failed)) }
         assertEquals(SideQuestionMark.Shape.failed, store.state.sideQuestions.summary?.look?.shape)
-        store.send(Action.SideQuestionRetryTapped("q")) { it.copy(sideQuestions = listOf(failed.copy(isFailed = false, isUnread = false))) }
-        store.receive(Action.SideQuestionFinished("q", answer = "The port.", failure = null)) {
+        val retry = failed.copy(isFailed = false, isUnread = false)
+        store.send(Action.SideQuestionRetryTapped("q")) { it.copy(sideQuestions = listOf(retry)) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.AnswerSideQuestion(session.id, retry)))
+        store.send(Action.SideQuestionFinished("q", answer = "The port.", failure = null)) {
             it.copy(sideQuestions = listOf(asked.copy(answer = "The port.", isUnread = true)))
         }
         store.send(Action.SideQuestionRead("q")) { it.copy(sideQuestions = listOf(asked.copy(answer = "The port."))) }
         store.send(Action.SideQuestionForgetTapped("q")) { it.copy(sideQuestions = emptyList()) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.CancelSideQuestion("q")))
     }
 
     @Test fun jobUpdatesDuringAListOutliveIt() = sessionTest { h ->

@@ -467,7 +467,6 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
     return Reduced(
         watchdog.state,
         Effect.merge(
-            Effect.merge(state.sideQuestions.map { Effect.cancel(CancelID.SideQuestion(it.id)) }),
             Effect.cancel(CancelID.EarlierHistory),
             Effect.cancel(CancelID.PromptEcho),
             Effect.cancel(CancelID.InboxFetch),

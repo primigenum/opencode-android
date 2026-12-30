@@ -156,6 +156,13 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.SystemPublishRequested,
     -> reduceSystem(state, action)
 
+    is Action.SideQuestionFinished -> {
+        val s = state.updatingSnapshot(action.sessionID) { snapshot ->
+            snapshot.copy(sideQuestions = snapshot.sideQuestions.map { if (it.id == action.result.id) it.finished(action.result) else it })
+        }
+        Reduced(s, forwardToSession(s, action.sessionID, action.result))
+    }
+
     is Action.SessionDetail -> when (val presentation = action.action) {
         is PresentationAction.Presented -> reduceSessionDetail(state, presentation.action)
         PresentationAction.Dismiss -> Reduced(state)

@@ -3,6 +3,7 @@ package ai.opencode.feature.drawer
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.Harness
@@ -33,6 +34,7 @@ import ai.opencode.feature.session.questionPageIndices
 import ai.opencode.feature.session.selectedRequestID
 import ai.opencode.feature.session.withAnswerDrafts
 import ai.opencode.feature.session.withCompletedRequestIDs
+import ai.opencode.feature.session.withDraft
 import ai.opencode.feature.session.withFormAnswers
 import ai.opencode.feature.session.withFormRequests
 import ai.opencode.feature.session.withPermissionRequests
@@ -59,6 +61,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -110,6 +113,29 @@ class SessionSwitchTests {
         familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
         pendingInputs = { _, _ -> emptyList() },
     )
+
+    @Test
+    fun aSideQuestionCanFinishWhileAnotherSessionIsOpen() = homeTest { h ->
+        val answer = CompletableDeferred<String>()
+        val home = h.homeState().updatingDetail { it.withPermissionRequests(emptyList()).withDraft("/btw Why?") }
+        val store = h.store(home) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[Clock] = ImmediateClock()
+            this[OpenCodeClient] = pendingClient().copy(generate = { _, _, _ -> answer.await() })
+        }
+        store.exhaustive = false
+        store.send(detail(SessionFeature.Action.SendTapped))
+        store.send(Action.SessionTapped("other"))
+        assertTrue(store.state.sessionSnapshots.getValue("root").sideQuestions.single().isAnswering)
+        answer.complete("The port was busy.")
+        store.skipReceivedActions()
+        assertTrue(store.state.sessionDetail!!.sideQuestions.isEmpty())
+        store.send(Action.SessionTapped("root"))
+        val question = store.state.sessionDetail!!.sideQuestions.single()
+        assertEquals("The port was busy.", question.answer)
+        assertTrue(question.isUnread)
+        assertNull(question.prompt)
+    }
 
     @Test
     fun switchBackSeedsFirstStateAndAuthoritativeRefreshRemovesEndedWork() {
