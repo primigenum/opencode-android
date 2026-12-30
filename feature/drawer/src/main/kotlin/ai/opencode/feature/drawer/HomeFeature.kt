@@ -1117,6 +1117,17 @@ fun HomeFeature.State.notingModel(model: OpenCodeModelRef, sessionID: String, re
     }
 }
 
+/** The server has [agent] for [sessionID]: the list, the pushed subagents and its snapshot say so. */
+internal fun HomeFeature.State.notingAgent(agent: String, sessionID: String): HomeFeature.State =
+    updatingSession(sessionID) { it.copy(agent = agent) }
+        .updatingSubagents { it.agentApplied(agent, sessionID) }
+        .updatingSnapshot(sessionID) { snapshot ->
+            snapshot.copy(
+                session = snapshot.session.copy(agent = agent),
+                family = snapshot.family.map { if (it.id == sessionID) it.copy(agent = agent) else it },
+            )
+        }
+
 internal data class DetailTransition(
     val navID: Int,
     val visit: Int,

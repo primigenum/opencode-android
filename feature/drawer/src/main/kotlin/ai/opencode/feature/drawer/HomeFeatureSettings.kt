@@ -135,6 +135,9 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 presented.action.switchesOffSessionLiveActivity -> stopSessionActivity(state)
                 presented.action is HomeSettingsFeature.Action.ShowThinkingChanged -> Reduced(state, rereadTranscripts(state))
                 presented.action is HomeSettingsFeature.Action.SessionListGroupingChanged -> Reduced(state.copy(drawerProject = null, drawerProjectServer = null))
+                // A live call's next request goes by these.
+                presented.action is HomeSettingsFeature.Action.AgentSelectionChanged || presented.action is HomeSettingsFeature.Action.DefaultAgentChanged ->
+                    Reduced(state.updatingDetail { it.syncVoiceTarget(state.topDetail) })
                 else -> Reduced(state)
             }
         is SettingsFeature.Action.Delegate -> when (val delegate = presented.action) {

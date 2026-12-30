@@ -83,6 +83,7 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
     )
     val target = next.target.copy(
         model = next.pendingModel,
+        agent = next.pendingAgent,
         newSessionID = if (next.isOnDraft) next.draftSessionID else null,
     )
     val voiceWork = dependency(VoiceWorkClient)
@@ -114,12 +115,18 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
         // the session; nothing is left to adopt, wait for, or speak.
         if (isCancelled()) return@run
         if (created != null) send(VoiceFeature.Action.SessionStarted(callID = callID, session = created))
-        // Refused, the model stays waiting on the session (a draft's, on the
-        // one it just created) and nothing was sent.
+        // Refused, the agent or model stays waiting on the session (a draft's,
+        // on the one it just created) and nothing was sent.
+        admission.agentError?.let { error ->
+            send(VoiceFeature.Action.WorkFailed(callID = callID, message = "Couldn’t switch agent: ${error.message}"))
+            return@run
+        }
         admission.modelError?.let { error ->
             send(VoiceFeature.Action.WorkFailed(callID = callID, message = "Couldn’t switch model: ${error.message}"))
             return@run
         }
+        val agent = target.agent
+        if (agent != null && sessionID != null) send(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.AgentApplied(sessionID, agent)))
         val model = target.model
         if (model != null && sessionID != null) send(VoiceFeature.Action.PendingModelApplied(sessionID = sessionID, model = model))
         if (isCancelled() || sessionID == null || promptID == null) return@run
@@ -197,8 +204,10 @@ internal fun VoiceFeature.delegateToDelegator(
         viewing = viewing,
         draftDirectory = next.target.directory,
         draftModel = if (next.isOnDraft) next.pendingModel else null,
+        draftAgent = if (next.isOnDraft) next.pendingAgent else null,
         draftSessionID = if (next.isOnDraft) next.draftSessionID else null,
         viewingModel = if (next.isOnDraft) null else next.pendingModel,
+        viewingAgent = if (next.isOnDraft) null else next.pendingAgent,
         transcriptDelta = capture.lines,
         explained = explained,
         pinned = pinnedOrder.toSet(),
@@ -250,6 +259,8 @@ internal fun VoiceFeature.delegateToDelegator(
                 switchedModel = { sessionID, model -> send(VoiceFeature.Action.DelegatorSwitchedModel(sessionID, model)) },
                 appliedPick = { sessionID, model -> send(VoiceFeature.Action.PendingModelApplied(sessionID, model)) },
                 keptPick = { sessionID, model -> send(VoiceFeature.Action.DelegatorKeptPick(sessionID, model)) },
+                appliedAgent = { sessionID, agent -> send(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.AgentApplied(sessionID, agent))) },
+                keptAgent = { sessionID, agent -> send(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.AgentWaiting(sessionID, agent))) },
                 settledRequest = { sessionID -> send(VoiceFeature.Action.DelegatorSettledRequest(sessionID)) },
                 endCall = { send(VoiceFeature.Action.DelegatorRequestedEnd) },
                 setUserLooking = { looking -> send(VoiceFeature.Action.DelegatorNotedLooking(looking)) },

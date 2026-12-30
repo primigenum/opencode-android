@@ -151,10 +151,6 @@ internal fun SessionFeature.reduceAgents(state: State, action: Action): Reduced<
     else -> Reduced(state)
 }
 
-/** The pick a send would apply now, while Agent Selection is on. */
-internal fun SessionFeature.waitingAgent(state: State): String? =
-    if (state.agentSelection.isEnabled.value) state.sendAgent else null
-
 /** A queued send's message started with its agent still waiting. */
 internal fun SessionFeature.applyDueAgentPick(state: State): Reduced<State, Action> {
     val agent = state.queuedAgentPickDue ?: return Reduced(state)
@@ -224,6 +220,11 @@ fun State.agentApplied(agent: String, sessionID: String): State {
     }
     val session = next.session
     if (session != null && session.id == sessionID && session.agent != agent) next = next.copy(session = session.copy(agent = agent))
+    // A call on a family member off screen holds its own copy.
+    val voice = next.voice
+    if (voice != null && voice.target.sessionID == sessionID && voice.pendingAgent == agent) {
+        next = next.copy(voice = voice.copy(pendingAgent = null))
+    }
     return next
 }
 
@@ -296,5 +297,8 @@ val State.sendAgent: String?
         val picked = sessionAgents[session.id] ?: return null
         return if (picked != session.agent) picked else null
     }
+
+/** The pick a send or a call's request would apply now, while Agent Selection is on. */
+val State.waitingAgent: String? get() = if (agentSelection.isEnabled.value) sendAgent else null
 
 // endregion

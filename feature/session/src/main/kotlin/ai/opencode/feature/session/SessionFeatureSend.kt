@@ -636,7 +636,7 @@ internal fun SessionFeature.submit(
     // The composer's model as it is now, even for a retry: a pick made since the send failed goes with it.
     // A delivery job brings the picks captured on its origin instead.
     val model = if (picks != null) picks.model else next.sendModel
-    val agent = if (picks != null) picks.agent else if (next.agentSelection.isEnabled.value) next.sendAgent else null
+    val agent = if (picks != null) picks.agent else next.waitingAgent
     // Every send before the session exists goes to the one its first send creates.
     val lane: PromptOutbox.Lane
     val current = next.session

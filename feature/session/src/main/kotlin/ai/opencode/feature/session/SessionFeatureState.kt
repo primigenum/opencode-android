@@ -458,12 +458,23 @@ val State.voiceCompaction: VoiceFeature.State.CompactionMark?
         return completedCompactionMark
     }
 
-/** Projects this screen's (or [targetScreen]'s) model pick, request state, and compaction onto the active call. */
+/** Whether the call on this screen's session or draft holds another waiting agent than the screen's. */
+val State.voiceAgentIsStale: Boolean
+    get() {
+        val voice = voice ?: return false
+        return voice.target.sessionID == session?.id && voice.pendingAgent != waitingAgent
+    }
+
+/** Projects this screen's (or [targetScreen]'s) model and agent picks, request state, and compaction onto the active call. */
 fun State.syncVoiceTarget(targetScreen: State? = null): State {
     val target = targetScreen ?: this
     var voice = voice ?: return this
     if (voice.target.sessionID != target.session?.id) return this
-    voice = voice.copy(pendingModel = target.sendModel, targetNeedsInput = target.hasPendingRequests)
+    voice = voice.copy(
+        pendingModel = target.sendModel,
+        pendingAgent = target.waitingAgent,
+        targetNeedsInput = target.hasPendingRequests,
+    )
     target.completedCompactionMark?.let { mark -> voice = voice.copy(compactions = voice.compactions + (mark.sessionID to mark.compactionID)) }
     return copy(voice = voice)
 }

@@ -411,6 +411,12 @@ class SubagentStackTests {
         assertEquals(newerModel.ref, store.state.sessions.firstOrNull { it.id == "child" }?.model)
         assertEquals(staleModel.ref, store.state.sessionDetail?.familyPendingModels?.get(child.id))
 
+        // The call takes the pushed subagent's waiting agent the same way.
+        store.send(Action.SubagentStack(firstChildID, SessionFeature.Action.AgentPicked("plan")))
+        assertEquals("plan", store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(Action.SubagentStack(firstChildID, SessionFeature.Action.AgentApplied(sessionID = "child", agent = "plan")))
+        assertNull(store.state.sessionDetail?.voice?.pendingAgent)
+
         // Popping and re-pushing the subagent uses its snapshot (currentModel == newerModel.ref,
         // pendingModel == null) instead of restoring parent.familyPendingModels[child.id].
         store.send(Action.SubagentsPopped(0))

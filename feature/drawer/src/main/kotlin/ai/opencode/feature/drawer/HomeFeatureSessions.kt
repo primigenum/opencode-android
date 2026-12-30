@@ -60,6 +60,7 @@ internal fun HomeFeature.reduceSubagent(state: State, id: Int, action: SessionFe
             else Reduced(state.notingModel(model, sessionID).updatingDetail { it.modelApplied(model, sessionID) })
         }
         is SessionFeature.Action.ModelPicked, is SessionFeature.Action.ModelPickedWithLevel, is SessionFeature.Action.VariantPicked,
+        is SessionFeature.Action.AgentPicked, is SessionFeature.Action.AgentApplied,
         is SessionFeature.Action.PendingRequestsResponse, is SessionFeature.Action.RequestDock,
         -> Reduced(state.syncingTopSubagentVoiceTarget(id))
         is SessionFeature.Action.ViewAcknowledged -> Reduced(state.notingViewAcknowledged(action.sessionID, action.idle))
@@ -69,7 +70,7 @@ internal fun HomeFeature.reduceSubagent(state: State, id: Int, action: SessionFe
     }
 }
 
-/** The call on the root follows the model pick and requests of the subagent on top. */
+/** The call on the root follows the model and agent picks and requests of the subagent on top. */
 private fun State.syncingTopSubagentVoiceTarget(id: Int): State {
     if (subagentStack.lastOrNull()?.navigationID != id) return this
     val detail = subagentStack.last()
@@ -119,6 +120,7 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
                 is VoiceFeature.DelegateAction.PromptAdmitted ->
                     Reduced(state, forwardToSubagents(state, delegate.sessionID, SessionFeature.Action.VoicePromptAdmitted(delegate.sessionID)))
                 is VoiceFeature.DelegateAction.PendingModelApplied -> Reduced(state.notingModel(delegate.model, delegate.sessionID))
+                is VoiceFeature.DelegateAction.AgentApplied -> Reduced(state.notingAgent(delegate.agent, delegate.sessionID))
                 is VoiceFeature.DelegateAction.ModelSwitched -> {
                     val sessionID = delegate.sessionID ?: return Reduced(state)
                     Reduced(state.notingModel(delegate.model, sessionID, replacesPick = true))

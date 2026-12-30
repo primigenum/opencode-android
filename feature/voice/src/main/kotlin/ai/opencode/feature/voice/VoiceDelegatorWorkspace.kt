@@ -70,6 +70,8 @@ class VoiceDelegatorWorkspace(
         /** The draft's folder and model while no session is open. */
         val draftDirectory: String,
         val draftModel: OpenCodeModelRef?,
+        /** The draft's agent, applied before its model; null with Agent Selection off. */
+        val draftAgent: String? = null,
         /**
          * The session the screen is already creating in the draft's folder
          * (a client-minted ID): the first session created there is that one.
@@ -80,6 +82,8 @@ class VoiceDelegatorWorkspace(
          * send there, as a typed send would apply it.
          */
         val viewingModel: OpenCodeModelRef? = null,
+        /** An agent picked there that waits the same way. */
+        val viewingAgent: String? = null,
         val transcriptDelta: List<String>,
         /** Sessions that already have the long handoff header this call. */
         val explained: Set<String>,
@@ -177,6 +181,9 @@ class VoiceDelegatorWorkspace(
          * waits on the session's screen for the next send.
          */
         val keptPick: suspend (sessionID: String, model: OpenCodeModelRef) -> Unit = { _, _ -> },
+        /** The same two for the agent. */
+        val appliedAgent: suspend (sessionID: String, agent: String) -> Unit = { _, _ -> },
+        val keptAgent: suspend (sessionID: String, agent: String) -> Unit = { _, _ -> },
         /**
          * A permission or question was answered or dismissed: the screens
          * read their requests again rather than wait for the server's event.
@@ -230,6 +237,9 @@ class VoiceDelegatorWorkspace(
      * A prompt applies its session's first; `switch_model` replaces it.
      */
     private val pendingPicks = HashMap<String, OpenCodeModelRef>()
+
+    /** Agents waiting the same way. */
+    private val pendingAgents = HashMap<String, String>()
     private var usedDraftSessionID = false
     private val explained = LinkedHashSet(start.explained)
 
@@ -241,7 +251,9 @@ class VoiceDelegatorWorkspace(
     init {
         val id = start.viewing?.id
         val model = start.viewingModel
+        val agent = start.viewingAgent
         if (id != null && model != null) pendingPicks[id] = model
+        if (id != null && agent != null) pendingAgents[id] = agent
     }
 
     val tools: VoiceDelegatorTools
@@ -575,6 +587,12 @@ class VoiceDelegatorWorkspace(
                 val session = target(arguments)
                 val messageID = string(arguments, "message_id")
                 // A steer applies a waiting pick first, as a typed Send Now does.
+                val agent = pendingAgents[session.id]
+                if (agent != null) {
+                    switchPendingAgent(agent, session.id)
+                    pendingAgents.remove(session.id)
+                    effects.appliedAgent(session.id, agent)
+                }
                 val pick = pendingPicks[session.id]
                 if (pick != null) {
                     switchPendingPick(pick, session.id)
@@ -747,6 +765,7 @@ class VoiceDelegatorWorkspace(
         val budget = RetryBudget(start.latency.total)
         val directory = string(arguments, "directory")
         val model = newSessionModel(directory, budget)
+        val agent = if (viewing == null) start.draftAgent else null
         var sessionID = dependency(ServerIDClient).sessionID()
         val draftSessionID = start.draftSessionID
         if (!usedDraftSessionID && draftSessionID != null && directory == start.draftDirectory) {
@@ -756,6 +775,19 @@ class VoiceDelegatorWorkspace(
         val created = budget.required { client.createSession(server, directory, sessionID) }
         var session = created
         val result = linkedMapOf<String, Any?>("created" to created.id, "project" to folder(created.directory))
+        var appliedAgent: String? = null
+        var refusedAgent: String? = null
+        if (agent != null) {
+            try {
+                budget.required { client.switchAgent(server, created.id, agent) }
+                appliedAgent = agent
+            } catch (error: OpenCodeClientError) {
+                // As a refused model below.
+                refusedAgent = agent
+                pendingAgents[created.id] = agent
+                result["agent_error"] = "The session was created, but its agent couldn’t be set, so nothing was sent to it: ${error.message}"
+            }
+        }
         var appliedModel: OpenCodeModelRef? = null
         var refusedModel: OpenCodeModelRef? = null
         if (model != null) {
@@ -777,11 +809,12 @@ class VoiceDelegatorWorkspace(
         budget.optional(start.latency.optional) { client.getSession(server, created.id) }?.let { session = it }
         // What was set, even when the fresh read was skipped or lagged it.
         if (appliedModel != null) session = session.copy(model = appliedModel)
+        if (appliedAgent != null) session = session.copy(agent = appliedAgent)
         open(session)
-        if (refusedModel != null) {
-            effects.keptPick(created.id, refusedModel)
-            return json(result)
-        }
+        if (appliedAgent != null) effects.appliedAgent(created.id, appliedAgent)
+        if (refusedAgent != null) effects.keptAgent(created.id, refusedAgent)
+        if (refusedModel != null) effects.keptPick(created.id, refusedModel)
+        if (refusedAgent != null || refusedModel != null) return json(result)
         val text = arguments.string("text")
         if (!text.isNullOrEmpty()) {
             // The session exists and is on screen whatever happens to its first
@@ -1045,12 +1078,17 @@ class VoiceDelegatorWorkspace(
             screenshotAttached = attachments.any { it.mime.startsWith("image/") },
             appLogAttached = attachments.any { it.name == VoiceAppLog.fileName },
         )
-        // Like a typed send: the session's waiting pick goes just before the
+        // Like a typed send: the session's waiting agent and pick go just before the
         // prompt, within the tool's budget, and a refused one sends nothing. A
         // queued message leaves it waiting, as a typed queued send does: it
         // mustn't switch the run it waits behind.
         val server = start.server
-        val pick = if (delivery == OpenCodeDelivery.Queue && !isNewSession) null else pendingPicks[session.id]
+        val waitsBehindRun = delivery == OpenCodeDelivery.Queue && !isNewSession
+        val agent = if (waitsBehindRun) null else pendingAgents[session.id]
+        val pick = if (waitsBehindRun) null else pendingPicks[session.id]
+        if (agent != null) {
+            budget.required { switchPendingAgent(agent, session.id) }
+        }
         if (pick != null) {
             budget.required { switchPendingPick(pick, session.id) }
         }
@@ -1059,7 +1097,11 @@ class VoiceDelegatorWorkspace(
         val promptID = budget.required {
             client.sendPromptConfirming(server, session.id, text, delivery, files = files.toList(), attachments = attachments, readBack = start.latency.optional)
         }
-        // The pick waits until a prompt that carried it was taken.
+        // Each waits until a prompt that carried it was taken.
+        if (agent != null) {
+            pendingAgents.remove(session.id)
+            effects.appliedAgent(session.id, agent)
+        }
         if (pick != null) {
             pendingPicks.remove(session.id)
             effects.appliedPick(session.id, pick)
@@ -1134,6 +1176,14 @@ class VoiceDelegatorWorkspace(
     }
 
     private data class NewSessionModel(val ref: OpenCodeModelRef, val chosen: Boolean)
+
+    private suspend fun switchPendingAgent(agent: String, sessionID: String) {
+        try {
+            client.switchAgent(start.server, sessionID, agent)
+        } catch (error: OpenCodeClientError) {
+            throw error.copy(message = "Couldn’t switch agent: ${error.message}")
+        }
+    }
 
     private suspend fun switchPendingPick(pick: OpenCodeModelRef, sessionID: String) {
         try {

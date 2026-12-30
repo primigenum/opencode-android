@@ -40,6 +40,8 @@ import ai.opencode.feature.session.withFormRequests
 import ai.opencode.feature.session.withPermissionRequests
 import ai.opencode.feature.session.withQuestionPageIndices
 import ai.opencode.feature.session.withSelectedRequestID
+import ai.opencode.feature.settings.HomeSettingsFeature
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -430,6 +432,37 @@ class SessionSwitchTests {
         store.send(Action.SessionTapped("root"))
         assertEquals(switched, store.state.sessionDetail?.currentModel)
         assertNull(store.state.sessionDetail?.pendingModel)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A call that moves takes each session's own waiting agent, and one applied in a session left
+     * behind isn't waiting there on return. Turning Agent Selection off leaves it nothing to send.
+     */
+    @Test
+    fun aMovedCallTakesEachSessionsOwnAgent() = homeTest { h ->
+        val home = h.update(h.withLiveCall(h.homeState())) { it.showingSettings() }
+        val store = h.store(home) {
+            this[DateClient] = DateClient.constant(date(100))
+            this[Clock] = ImmediateClock()
+        }
+        store.exhaustive = false
+        store.send(detail(SessionFeature.Action.AgentPicked("plan")))
+        assertEquals("plan", store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(Action.SessionTapped("other"))
+        assertEquals("other", store.state.sessionDetail?.voice?.target?.sessionID)
+        assertNull(store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(voiceDelegate(VoiceFeature.DelegateAction.AgentApplied(sessionID = "root", agent = "plan")))
+        assertEquals("plan", store.state.sessions.first { it.id == "root" }.agent)
+        store.send(Action.SessionTapped("root"))
+        assertEquals("plan", store.state.sessionDetail?.session?.agent)
+        assertNull(store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(detail(SessionFeature.Action.AgentPicked("build")))
+        assertEquals("build", store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(
+            Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AgentSelectionChanged(false)))),
+        )
+        assertNull(store.state.sessionDetail?.voice?.pendingAgent)
         h.skipInFlightEffects()
     }
 
