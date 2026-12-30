@@ -15,13 +15,18 @@ import ai.opencode.feature.transcript.TranscriptFontWeight
 import ai.opencode.feature.transcript.TranscriptLayoutTuning
 import ai.opencode.feature.transcript.TranscriptTunables
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock.Kind
+import ai.opencode.feature.transcript.markdown.ui.InlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.InlineMath
 import ai.opencode.feature.transcript.markdown.ui.MarkdownPresentation
+import ai.opencode.feature.transcript.markdown.ui.mapOffset
 import ai.opencode.feature.transcript.markdown.ui.stripSyntheticIsolates
 import ai.opencode.feature.transcript.markdown.ui.syntheticIsolateOffsets
 import ai.opencode.feature.transcript.markdown.ui.MarkdownStyle
 import ai.opencode.feature.transcript.markdown.ui.PresentationOptions
 import ai.opencode.feature.transcript.markdown.ui.TranscriptTextReveal
+import ai.opencode.feature.transcript.selection.TranscriptSelectionLeaf
+import ai.opencode.feature.transcript.selection.TranscriptSelectionLeafKey
+import ai.opencode.feature.transcript.selection.TranscriptSelectionText
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -622,6 +627,36 @@ class MarkdownBlockTests {
         val shown = present(table.rows[0][0], markdownStyle(standardColors))
         assertEquals("x ".repeat(2_000).trim(), shown.text)
         assertEquals(200, codeSpans(shown).size)
+    }
+
+    @Test fun longWordsBreakAtHairSpacesThatCopiesLeaveOut() {
+        val word = "a1".repeat(2_500)
+        val shownByMarkdown = mapOf(
+            "x $word" to "x $word",
+            "x `$word`" to "x $word",
+            "x https://example.com/$word y" to "x \u2060example.com/$word y",
+            "x \$\\undefinedcommand $word\$" to "x \$\\undefinedcommand $word\$",
+        )
+        for ((markdown, expected) in shownByMarkdown) {
+            val inline = (OpenCodeMarkdownBlock.blocks(markdown).single().kind as Kind.Paragraph).text
+            val presented = MarkdownPresentation.present(
+                inline,
+                PresentationOptions(Color.Black, OpenCodeTextStyles.body.fontSize, linkStyle = InlineLinkStyle.Address),
+                markdownStyle(standardColors),
+                targets = emptyMap(),
+                density = Density(1f),
+                links = null,
+                siteIcon = { null },
+            )
+            val shown = presented.text.text
+            assertEquals(2, shown.count { it == '\u200A' })
+            assertTrue(shown.split(' ', '\u200A').all { it.length <= 2_001 })
+            assertTrue(codeSpans(presented.text).size <= 1)
+            assertEquals(shown.length, presented.edits.mapOffset(inline.text.length))
+            assertEquals(expected, stripSyntheticIsolates(shown, shown, presented.syntheticIsolateOffsets()))
+            val leaf = TranscriptSelectionText.leaf(TranscriptSelectionLeafKey("m1", 0), TranscriptSelectionLeaf.Role.Prose, 0, presented)
+            assertEquals(expected.replace("\u2060", ""), leaf.text)
+        }
     }
 
     @Test fun breakTagsOutsideTablesStayLiteral() {

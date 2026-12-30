@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.text.BreakIterator
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -150,6 +151,8 @@ object MarkdownPresentation {
     private val plainRun = InlineRun("")
     private const val wordJoiner = "\u2060"
     private const val maxStyledRuns = 200
+    private const val maxWordLength = 2_000
+    private const val hairSpace = '\u200A'
     /** No-break padding in the surrounding font: the glyph sits in a figure space. */
     const val chipLeadingPad = SessionLinkText.leadingPad
     const val chipTrailingPad = SessionLinkText.trailingPad
@@ -168,7 +171,7 @@ object MarkdownPresentation {
         val shaped = capStyledRuns(breakJoinerRuns(inline))
         // Plain prose has no links, chips or math to present. Keep it span-free rather than
         // building groups and an empty SpanStyle over every run; Text supplies its base style.
-        if (shaped.runs.all { it.sameAttributes(plainRun) }) {
+        if (longWordBreaks(shaped.text).isEmpty() && shaped.runs.all { it.sameAttributes(plainRun) }) {
             return PresentedText.plain(AnnotatedString(shaped.text))
         }
         val colors = style.colors
@@ -197,6 +200,22 @@ object MarkdownPresentation {
             edits += TextEdit(offset, 0, 1)
         }
 
+        /** Appends [run] and returns where its hair spaces went, in its own characters. */
+        fun AnnotatedString.Builder.appendRun(run: InlineRun, linked: Boolean): List<Int> {
+            val wordBreaks = longWordBreaks(run.text)
+            withStyle(runStyle(run, options, style, linked)) {
+                var start = 0
+                for (end in wordBreaks) {
+                    append(run.text.substring(start, end))
+                    atomics += AtomicRun(length, length + 1, "")
+                    append(hairSpace)
+                    start = end
+                }
+                append(run.text.substring(start))
+            }
+            return wordBreaks
+        }
+
         fun AnnotatedString.Builder.endCodeIsolate(offset: Int) {
             if (!inCodeIsolate) return
             emitIsolate('\u2069', offset)
@@ -212,7 +231,7 @@ object MarkdownPresentation {
             } else {
                 endCodeIsolate(offset)
             }
-            appendRun(run, options, style, linked)
+            for (wordBreak in appendRun(run, linked)) edits += TextEdit(offset + wordBreak, 0, 1)
         }
 
         val text = buildAnnotatedString {
@@ -267,8 +286,9 @@ object MarkdownPresentation {
                                 val written = group.runs.joinToString("") { it.text }
                                 val shown = if (written == url && !isOpen) displayed(url, options.linkStyle) else null
                                 if (shown != null) {
-                                    appendRun(group.runs.first().copy(text = shown), options, style, linked = true)
-                                    edits += TextEdit(originalOffset, groupLength, shown.length)
+                                    val start = length
+                                    appendRun(group.runs.first().copy(text = shown), linked = true)
+                                    edits += TextEdit(originalOffset, groupLength, length - start)
                                 } else {
                                     var runOffset = originalOffset
                                     for (run in group.runs) {
@@ -300,7 +320,9 @@ object MarkdownPresentation {
                             val rendered = MathRenderer.render(run.text, sizePx, delimiter == MathSyntax.Delimiter.DoubleDollar)
                             if (rendered == null) {
                                 // Source jlatexmath can't typeset reads as code, as written.
-                                appendRun(run.copy(text = delimiter.open + run.text + delimiter.close), options, style, linked = false)
+                                val start = length
+                                appendRun(run.copy(text = delimiter.open + run.text + delimiter.close), linked = false)
+                                edits += TextEdit(runOffset, run.text.length, length - start)
                             } else {
                                 hasMath = true
                                 val id = "math:$groupIndex:$runIndex"
@@ -360,6 +382,26 @@ object MarkdownPresentation {
         if (styled <= maxStyledRuns) return inline
         return InlineText.coalesced(runs)
     }
+
+    /** Android's line breaker rescans a line's whole word, so an unbroken text is quadratic; a hair space ends the word. */
+    private fun longWordBreaks(text: String): List<Int> {
+        val characters by lazy { BreakIterator.getCharacterInstance().apply { setText(text) } }
+        val breaks = mutableListOf<Int>()
+        var wordStart = 0
+        for (i in text.indices) {
+            if (endsWord(text[i])) {
+                wordStart = i + 1
+            } else if (i - wordStart >= maxWordLength && characters.isBoundary(i)) {
+                breaks += i
+                wordStart = i
+            }
+        }
+        return breaks
+    }
+
+    /** The characters minikin ends a word at, and the newline that ends its paragraph. */
+    private fun endsWord(char: Char): Boolean =
+        char == ' ' || char == '\n' || char in '\u2000'..'\u200A' || char == '\u3000' || char in '\u3400'..'\u9FFF'
 
     private fun breakJoinerRuns(text: String): String {
         if (!hasJoinerRun(text)) return text
@@ -470,7 +512,7 @@ object MarkdownPresentation {
      * task) dims its code too; bold lifts to full primary over softened prose; links take the
      * link tint from their annotation.
      */
-    private fun AnnotatedString.Builder.appendRun(run: InlineRun, options: PresentationOptions, style: MarkdownStyle, linked: Boolean) {
+    private fun runStyle(run: InlineRun, options: PresentationOptions, style: MarkdownStyle, linked: Boolean): SpanStyle {
         val colors = style.colors
         val color = when {
             run.code && !linked -> if (options.secondary) colors.secondaryText else colors.strongText
@@ -480,7 +522,7 @@ object MarkdownPresentation {
             else -> Color.Unspecified
         }
         val heading = options.headingLevel
-        val span = SpanStyle(
+        return SpanStyle(
             color = color,
             fontWeight = when {
                 run.code && heading != null -> FontWeight.SemiBold
@@ -494,7 +536,6 @@ object MarkdownPresentation {
             background = if (run.code) colors.inlineCodeFill else Color.Unspecified,
             textDecoration = if (run.strikethrough) TextDecoration.LineThrough else null,
         )
-        withStyle(span) { append(run.text) }
     }
 
     /**

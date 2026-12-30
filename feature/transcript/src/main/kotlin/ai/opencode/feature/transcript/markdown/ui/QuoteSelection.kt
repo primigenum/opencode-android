@@ -84,7 +84,7 @@ internal fun PresentedText.syntheticIsolateOffsets(): IntArray {
     for (atomic in atomics) {
         if (atomic.text.isEmpty() && atomic.end == atomic.start + 1 && atomic.start in drawn.indices) {
             val c = drawn[atomic.start]
-            if (c == '\u2066' || c == '\u2068' || c == '\u2069') {
+            if (c == '\u2066' || c == '\u2068' || c == '\u2069' || c == '\u200A') {
                 result.add(atomic.start)
             }
         }
