@@ -7,6 +7,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.scene.ActiveScene
 import ai.opencode.devtools.DevTools
 import ai.opencode.feature.media.AgentImageSizeCache
+import ai.opencode.feature.media.MediaReferenceClient
 import ai.opencode.feature.session.AgentActivityLedger
 import ai.opencode.feature.transcript.markdown.withMarkdownStream
 import ai.opencode.server.EventBatcherHooks
@@ -141,6 +142,7 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         launchScope.launch(Dispatchers.IO) { voiceCallLog.recoverInterrupted() }
         // Remembered image shapes are read off the main thread.
         AgentImageSizeCache.live.warm()
+        MediaReferenceClient.warmLiveSizes()
         launchScope.launch {
             AppPhases.phases().collect { phase ->
                 if (phase == AppPhase.Background) launch(Dispatchers.IO) { voiceCallLog.persistOpenCalls() }

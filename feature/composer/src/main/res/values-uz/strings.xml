@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode uchun mikrofonga ruxsat berilmagan. Sozlamalarda ruxsat bering.</string>
     <string name="composer_dictation_locale_unsupported">Tilingiz uchun ovozli kiritish hali mavjud emas.</string>
     <string name="composer_dictation_audio_unavailable">Ovozli kiritish audio sessiyani boshlay olmadi.</string>
-    <string name="composer_dictation_recognizer_failed">Ovozni matnga aylantirib bo‘lmadi (xato %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Ovozni matnga aylantirib bo‘lmadi</string>
     <string name="composer_dictation_invalid_server_url">Ovozli kiritish serveri URL manzili yaroqli emas. Uni Sozlamalarda tekshiring.</string>
     <string name="composer_dictation_server_unreachable">Ovozli kiritish serveriga bog‘lanib bo‘lmadi.</string>
     <string name="composer_dictation_server_error">Ovozli kiritish serveri xato bilan javob qaytardi (%1$d).</string>

@@ -14,6 +14,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.provider.Settings
 import androidx.core.net.toUri
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -449,6 +450,8 @@ fun voiceFailureDisplayText(message: String): String {
         "The voice connection couldn't be set up." -> return localized(R.string.voice_error_connection_setup)
         "A safety filter ended the voice call." -> return localized(R.string.voice_error_safety_filter)
         "Audio was reset by the system. Start the call again." -> return localized(R.string.voice_error_audio_reset)
+        VoiceCallUserMessage.callStartFallback -> return localized(R.string.voice_error_call_start_failed)
+        VoiceCallUserMessage.callContinueFallback -> return localized(R.string.voice_error_call_continue_failed)
     }
     for (engine in VoiceEngine.entries) {
         if (message == VoiceRoute.Reason.MissingPhoneKey(engine).message) {
@@ -466,6 +469,26 @@ fun voiceFailureDisplayText(message: String): String {
     val xAIStatus = httpStatusCode(message, "xAI couldn’t verify this key (HTTP ", ").")
     if (xAIStatus != null) return localized(R.string.voice_error_xai_verify_http, xAIStatus)
     return message
+}
+
+/** The failure a call shows for [error]: a voice error's own text, or plain words for a raw exception, whose class is logged instead. */
+object VoiceCallUserMessage {
+    const val callStartFallback = "Couldn’t start the voice call"
+    const val callContinueFallback = "Couldn’t continue the voice call"
+
+    fun message(error: Throwable, didConnect: Boolean): String {
+        if (error is VoiceAudioError || error is ServerVoiceError || error is RealtimePreflightError ||
+            error is RealtimeClientError || error is LiveRTCRejected
+        ) {
+            val message = error.message
+            if (!message.isNullOrBlank()) return message
+        }
+        AppLog.voice.error { "Voice call failed${if (didConnect) " after connecting" else " to start"}: ${error.javaClass.name}" }
+        if (error is IOException) {
+            return if (didConnect) "The voice connection was lost." else RealtimePreflightError.NoConnection.message
+        }
+        return if (didConnect) callContinueFallback else callStartFallback
+    }
 }
 
 /** The status code in `<prefix><code><suffix>`, or null when [message] isn't in that shape. */

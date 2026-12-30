@@ -119,8 +119,8 @@
     <string name="server_error_load_server_details">Não foi possível carregar os detalhes do servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Este código de emparelhamento expirou ou já foi usado. Execute `opencode pair --remote` novamente.</string>
-    <string name="server_error_pairing_unsupported">Este servidor não aceita links de emparelhamento. Atualize o OpenCode no computador ou adicione o servidor manualmente.</string>
+    <string name="server_error_pairing_expired">Este código de emparelhamento expirou ou já foi usado. Links de emparelhamento só funcionam uma vez e expiram rápido — prévias de links no Mensagens ou no Slack podem consumi-los. Obtenha um novo código em Configurações › Emparelhamento no OpenCode Desktop ou execute `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Não foi possível emparelhar porque este servidor não suporta links de emparelhamento. Atualize o OpenCode Desktop ou a CLI no seu computador, ou adicione o servidor manualmente.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Digite uma URL HTTP ou HTTPS válida para o servidor.</string>
@@ -171,6 +171,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Projeto</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Pasta pessoal</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Arquivo</string>

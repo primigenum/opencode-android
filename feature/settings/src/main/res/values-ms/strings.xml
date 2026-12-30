@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">Senarai sesi</string>
     <string name="settings_sessions_group_by">Kumpulkan mengikut</string>
     <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_at_launch">Buka semasa dilancarkan</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesi baharu</string>
+    <string name="settings_sessions_open_at_launch_last_session">Sesi terakhir</string>
+    <string name="settings_sessions_open_at_launch_footer">Apa yang dipaparkan aplikasi apabila anda membukanya, atau kembali selepas beberapa lama. Pilih sesi menggunakan Buka semasa dilancarkan dalam menunya.</string>
     <string name="settings_sessions_open_sessions_footer">Sesi terbuka mengekalkan sesi yang anda buka di bahagian atas senarai sehingga anda menutupnya.</string>
     <string name="settings_sessions_servers_header">Tunjukkan sesi dari</string>
     <string name="settings_sessions_servers_footer">Senarai sesi juga menunjukkan sesi dari pelayan anda yang lain. Membuka satu sesi akan beralih ke pelayannya.</string>
@@ -155,10 +159,6 @@
     <string name="settings_connections_form_open_link">Buka pautan</string>
     <string name="settings_connections_form_finished">Saya sudah selesai</string>
     <string name="settings_connections_form_number">Nombor diperlukan</string>
-    <string name="settings_server_config_name">Nama konfigurasi</string>
-    <string name="settings_server_paste_code">Tampal kod</string>
-    <string name="settings_server_sign_in">Log masuk</string>
-    <string name="settings_server_needs_auth">Alatnya berfungsi selepas anda log masuk. Log masuk akan membuka %1$s dalam pelayar anda.</string>
     <string name="settings_connections_connecting">Menyambung…</string>
     <string name="settings_connections_browser_description">Pelayar anda akan dibuka supaya anda boleh log masuk ke %1$s. Kembali ke sini apabila selesai.</string>
     <string name="settings_connections_code_description">Pelayar anda akan dibuka supaya anda boleh log masuk ke %1$s. Tampal kod pengesahan yang diberikan di bawah.</string>
@@ -320,6 +320,10 @@
     <string name="settings_server_rename_message">Hanya %1$s ini menggunakan nama ini. Biarkan kosong untuk “%2$s”.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Nama konfigurasi</string>
+    <string name="settings_server_paste_code">Tampal kod</string>
+    <string name="settings_server_sign_in">Log masuk</string>
+    <string name="settings_server_needs_auth">Alatnya berfungsi selepas anda log masuk. Log masuk akan membuka %1$s dalam pelayar anda.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Pelayan</string>

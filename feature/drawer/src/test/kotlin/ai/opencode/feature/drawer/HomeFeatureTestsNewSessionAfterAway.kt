@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer
 
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.withDependencies
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.composer.DictationFeature
@@ -29,6 +30,7 @@ class HomeFeatureTestsNewSessionAfterAway {
         val server = OpenCodeServer(url = "https://saved.example", username = "", password = "")
         val session = OpenCodeSession(id = "ses_open", serverTitle = "Open", projectID = "p", directory = "/p", updatedAt = Instant.now())
         h.setShared(SharedKeys.lastViewedSessionIDs, mapOf(server.persistenceID to session.id))
+        h.setShared(SharedKeys.openAtLaunchChoices, mapOf(server.persistenceID to OpenAtLaunch.NewSession))
         val state = h.state { HomeFeature.State(server, snapshot(listOf(session))) }
         return state to session
     }

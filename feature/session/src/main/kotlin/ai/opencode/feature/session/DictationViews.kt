@@ -82,6 +82,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -93,6 +94,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import kotlin.math.min
@@ -313,10 +315,12 @@ fun DictationScopeBar(
         val recent = lockedAt >= 0 && android.os.SystemClock.uptimeMillis() - lockedAt < TAP_GUARD_MILLIS
         if (p.lockedBySliding || !recent) action()
     }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val slot = DictationBarPose.slot
     val leadingInset = if (p.isHolding) 84f else 6 + slot + 2
+    val edgeDistance = if (micCenter == null) 0f else if (rtl) micCenter.x else width - micCenter.x
     val trailingInset = if (p.isHolding && micCenter != null && width > 0) {
-        max(6f, width - micCenter.x + 48 - min(0f, p.follow.x))
+        max(6f, edgeDistance + 48 - min(0f, p.follow.x))
     } else {
         6 + slot * 2 + DictationBarPose.spacing + 2
     }
@@ -332,7 +336,7 @@ fun DictationScopeBar(
             .onSizeChanged { width = it.width / density.density },
     ) {
         DotScopeView(
-            mode = DotScopeMode.Dictation(leadingInset, trailingInset, DictationLevelSource),
+            mode = if (rtl) DotScopeMode.Dictation(trailingInset, leadingInset, DictationLevelSource) else DotScopeMode.Dictation(leadingInset, trailingInset, DictationLevelSource),
             // 6 dp past the bar on every side, as its insets count.
             modifier = Modifier.matchParentSize().outset(6.dp).alpha(scopeAlpha),
         )
@@ -668,8 +672,11 @@ fun DictationHoldLayer(
         label = "lockArmed",
     )
     // The mic's centre (dp, in this layer); before it's measured, the bar's trailing slot.
+    val overlayRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val followSign = if (overlayRtl) -1f else 1f
     val center = with(density) {
-        val c = if (micFrame == Rect.Zero) Offset(barFrame.right - (DictationBarPose.slot / 2).dp.toPx(), barFrame.center.y) else micFrame.center
+        val fallbackX = if (overlayRtl) barFrame.left + (DictationBarPose.slot / 2).dp.toPx() else barFrame.right - (DictationBarPose.slot / 2).dp.toPx()
+        val c = if (micFrame == Rect.Zero) Offset(fallbackX, barFrame.center.y) else micFrame.center
         Offset((c.x - origin.x) / this.density, (c.y - origin.y) / this.density)
     }
     val lockY = center.y - DictationBarPose.holdDiameter / 2 - 30 - DictationBarPose.targetDiameter / 2
@@ -722,7 +729,7 @@ fun DictationHoldLayer(
                 place(0, center.x, center.y - DictationBarPose.holdDiameter / 2 - 15 + followY * 0.5f)
                 place(1, center.x, lockY)
             }
-            place(2, center.x + followX, center.y + followY + sentRise)
+            place(2, center.x + followX * followSign, center.y + followY + sentRise)
         }
     }
 }

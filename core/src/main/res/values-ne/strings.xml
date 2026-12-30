@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">ध्वनि प्रभावहरू</string>
     <string name="core_experiment_server_address_links_title">सर्भर ठेगानाअनुसार लिङ्क खोल्नुहोस्</string>
     <string name="core_experiment_in_app_browser_title">एपभित्रको ब्राउजर</string>
+    <string name="core_experiment_media_carousel_title">मिडिया क्यारोसेल</string>
     <string name="core_experiment_since_you_left_title">तपाईं गएपछि</string>
     <string name="core_experiment_session_switcher_title">सत्र बदल्ने सुविधा</string>
     <string name="core_experiment_server_title_switch_title">शीर्षक नै स्विच</string>

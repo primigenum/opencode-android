@@ -105,7 +105,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -220,16 +219,11 @@ fun SessionView(
     val goal by store.observe { it.goal }
     val isSendingGoalCommand by store.observe { it.isSendingGoalCommand }
     val sideQuestions by store.observe { it.sideQuestions }
-    // A sideways drag on a capsule scrolls the pill row, unless a panel stands on it.
-    val pillDrag = composerHost.pillScroll.drag(isEnabled = !showsBackgroundWork && !showsGoal && !showsSideQuestions)
-    val pillScope = rememberCoroutineScope()
-    val pillReduceMotion = rememberReduceMotion()
-    // One panel at a time, and its capsule comes all the way into the row.
+    // One panel at a time.
     val showPanel: (BackgroundWorkAnchor) -> Unit = { anchor ->
         showsBackgroundWork = anchor === backgroundWorkAnchor
         showsGoal = anchor === goalAnchor
         showsSideQuestions = anchor === sideQuestionsAnchor
-        composerHost.pillScroll.reveal(anchor, pillScope, pillReduceMotion)
     }
     // A tap on another capsule while a panel is open closes that panel and opens the capsule's.
     val openOtherCapsule: (open: BackgroundWorkAnchor, point: Offset) -> Unit = { open, point ->
@@ -316,7 +310,6 @@ fun SessionView(
             probe = work.probe,
             isPresented = showsBackgroundWork,
             onPresentedChange = { if (it) showPanel(backgroundWorkAnchor) else showsBackgroundWork = false },
-            capsuleModifier = pillDrag,
             onOpenSubagent = { store.send(Action.SubagentTapped(it)) },
             onOpenShell = { store.send(Action.ShellOutputTapped(it)) },
             isCovered = composerHost.composerPanelCovers || composerHost.pillsGiveWay,
@@ -347,7 +340,6 @@ fun SessionView(
                 isPresented = showsGoal,
                 onPresentedChange = { if (it) showPanel(goalAnchor) else showsGoal = false },
                 onCommand = { store.send(Action.GoalCommandTapped(it)) },
-                capsuleModifier = pillDrag,
                 isCovered = composerHost.composerPanelCovers || composerHost.pillsGiveWay,
                 isPaused = isTranscriptCovered,
                 inCall = work.inCall,
@@ -368,7 +360,6 @@ fun SessionView(
                 onRetry = { store.send(Action.SideQuestionRetryTapped(it)) },
                 onCopy = { store.send(Action.SideQuestionCopyTapped(it)) },
                 onForget = { store.send(Action.SideQuestionForgetTapped(it)) },
-                capsuleModifier = pillDrag,
                 isCovered = composerHost.composerPanelCovers || composerHost.pillsGiveWay,
                 isPaused = isTranscriptCovered,
                 inCall = work.inCall,
@@ -1002,9 +993,10 @@ internal fun <C : Any, CA> StoreOf<State, Action>.rememberOptionalScope(
 ): StoreOf<C, CA>? {
     val present by observe { state(it) != null }
     if (!present) return null
+    val initial = state(this.state) ?: return null
     return remember(this) {
-        var last: C? = null
-        scope({ parent -> (state(parent) ?: last ?: error("rememberOptionalScope read before its state appeared")).also { last = it } }, action)
+        var last = initial
+        scope({ parent -> (state(parent) ?: last).also { last = it } }, action)
     }
 }
 

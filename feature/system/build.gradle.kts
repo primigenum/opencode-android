@@ -4,6 +4,10 @@ plugins {
 
 android {
     namespace = "ai.opencode.feature.system"
+    testOptions {
+        // Activities and notifications read the app language string from their context.
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 // The graph is acyclic: media, voice, system < transcript, composer, settings < session < drawer <

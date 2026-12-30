@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">सत्र सूची</string>
     <string name="settings_sessions_group_by">समूहबद्ध गर्ने आधार</string>
     <string name="settings_sessions_open_sessions">खुला सत्रहरू</string>
+    <string name="settings_sessions_open_at_launch">सुरुमा खोल्नुहोस्</string>
+    <string name="settings_sessions_open_at_launch_new_session">नयाँ सत्र</string>
+    <string name="settings_sessions_open_at_launch_last_session">पछिल्लो सत्र</string>
+    <string name="settings_sessions_open_at_launch_footer">तपाईंले खोल्दा वा केही समयपछि फर्कँदा एपले देखाउने कुरा। कुनै सत्रको मेनुमा रहेको ‘सुरुमा खोल्नुहोस्’ बाट त्यो सत्र छान्नुहोस्।</string>
     <string name="settings_sessions_open_sessions_footer">खुला सत्रहरूले तपाईंले खोल्नुभएका सत्रहरूलाई बन्द नगरेसम्म सूचीको शीर्षमा राख्छ।</string>
     <string name="settings_sessions_servers_header">सत्रहरू कहाँबाट देखाउने</string>
     <string name="settings_sessions_servers_footer">सत्र सूचीमा तपाईंका अन्य सर्भरका सत्रहरू पनि देखिन्छन्। कुनै सत्र खोल्दा त्यसको सर्भरमा स्विच हुन्छ।</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">लिङ्क खोल्नुहोस्</string>
     <string name="settings_connections_form_finished">मैले सकें</string>
     <string name="settings_connections_form_number">सङ्ख्या हुनुपर्छ</string>
-    <string name="settings_server_config_name">कन्फिग नाम</string>
-    <string name="settings_server_paste_code">कोड टाँस्नुहोस्</string>
-    <string name="settings_server_sign_in">साइन इन गर्नुहोस्</string>
-    <string name="settings_server_needs_auth">साइन इन गरेपछि यसका उपकरणहरू काम गर्छन्। साइन इनले तपाईंको ब्राउजरमा %1$s खोल्छ।</string>
     <string name="settings_connections_connecting">जडान गर्दै…</string>
     <string name="settings_connections_browser_description">%1$s मा साइन इन गर्न तपाईंको ब्राउजर खुल्नेछ। सकिएपछि यहाँ फर्कनुहोस्।</string>
     <string name="settings_connections_code_description">%1$s मा साइन इन गर्न तपाईंको ब्राउजर खुल्नेछ। त्यहाँ दिइएको प्रमाणीकरण कोड तल टाँस्नुहोस्।</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">यो नाम यही %1$s मा मात्र प्रयोग हुन्छ। “%2$s” प्रयोग गर्न खाली छोड्नुहोस्।</string>
     <string name="settings_server_status">स्थिति</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d मिलिसेकेन्ड</string>
+    <string name="settings_server_config_name">कन्फिग नाम</string>
+    <string name="settings_server_paste_code">कोड टाँस्नुहोस्</string>
+    <string name="settings_server_sign_in">साइन इन गर्नुहोस्</string>
+    <string name="settings_server_needs_auth">साइन इन गरेपछि यसका उपकरणहरू काम गर्छन्। साइन इनले तपाईंको ब्राउजरमा %1$s खोल्छ।</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">सर्भरहरू</string>

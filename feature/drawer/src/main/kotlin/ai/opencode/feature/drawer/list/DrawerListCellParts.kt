@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextDirection
 import kotlin.math.ceil
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.graphics.asImageBitmap
@@ -488,7 +489,7 @@ private fun FadingTitle(
     // Written in measure, read in draw: an overflow change only redraws.
     val overflows = remember { mutableStateOf(false) }
     Layout(
-        content = { Text(text = text, style = style, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible) },
+        content = { Text(text = text, style = style.copy(textDirection = if (titleRTL) TextDirection.Rtl else TextDirection.Ltr), color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible) },
         modifier = modifier
             .clipToBounds()
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }

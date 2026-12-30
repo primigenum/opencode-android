@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ከ%1$s ጋር ተገናኝቷል</string>
-    <string name="app_pairing_invalid_code">ይህ የOpenCode ማጣመሪያ ኮድ አይደለም። በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፣ ከዚያ የQR ኮዱን ይቃኙ ወይም የሚያሳየውን አገናኝ ይለጥፉ።</string>
+    <string name="app_pairing_invalid_code">ያ የOpenCode የማጣመሪያ ኮድ አይደለም። በOpenCode ዴስክቶፕ ውስጥ ቅንብሮች › ማጣመር ክፈት ወይም opencode pair --remote አሂድ፣ ከዚያ የQR ኮዱን ቃኝ ወይም አገናኙን ለጥፍ።</string>
     <string name="app_pairing_unusable_address">ከዚህ የማጣመሪያ ኮድ “%1$s”ን መጠቀም አልተቻለም፦ %2$s።</string>
-    <string name="app_pairing_loopback">ይህ አገልጋይ በlocalhost ብቻ ስለሚያዳምጥ፣ ይህ %1$s ሊደርስበት አይችልም። በምትኩ በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፤ ይህ ከማንኛውም አውታረ መረብ ይሠራል።</string>
+    <string name="app_pairing_loopback">ያ አገልጋይ በlocalhost ላይ ብቻ ግንኙነት ስለሚቀበል፣ ይህ %1$s ሊደርስበት አይችልም። ከማንኛውም አውታረ መረብ ለመገናኘት በOpenCode ዴስክቶፕ ውስጥ ቅንብሮች › ማጣመር ክፈት ወይም opencode pair --remote አሂድ።</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ያጋሩለት አገልጋይ ከእንግዲህ በዚህ መሣሪያ ላይ አልተቀመጠም። እንደገና ያገናኙት፣ ከዚያ እንደገና ያጋሩ።</string>

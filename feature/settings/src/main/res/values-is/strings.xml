@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Setulisti</string>
     <string name="settings_sessions_group_by">Flokka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>
+    <string name="settings_sessions_open_at_launch">Opna við ræsingu</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ný seta</string>
+    <string name="settings_sessions_open_at_launch_last_session">Síðasta seta</string>
+    <string name="settings_sessions_open_at_launch_footer">Það sem forritið sýnir þegar þú opnar það eða kemur aftur eftir nokkurn tíma. Veldu setu með „Opna við ræsingu“ í valmynd hennar.</string>
     <string name="settings_sessions_open_sessions_footer">„Opnar setur“ heldur setunum sem þú opnar efst á listanum þar til þú lokar þeim.</string>
     <string name="settings_sessions_servers_header">Sýna setur frá</string>
     <string name="settings_sessions_servers_footer">Setulistinn sýnir líka setur frá öðrum netþjónum þínum. Ef þú opnar eina er skipt yfir á netþjón hennar.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Opna tengil</string>
     <string name="settings_connections_form_finished">Ég hef lokið þessu</string>
     <string name="settings_connections_form_number">Þarf að vera tala</string>
-    <string name="settings_server_config_name">Heiti stillingar</string>
-    <string name="settings_server_paste_code">Líma kóðann</string>
-    <string name="settings_server_sign_in">Skrá inn</string>
-    <string name="settings_server_needs_auth">Verkfærin virka eftir innskráningu. Innskráning opnar %1$s í vafranum þínum.</string>
     <string name="settings_connections_connecting">Tengist…</string>
     <string name="settings_connections_browser_description">Vafrinn opnast svo þú getir skráð þig inn á %1$s. Komdu aftur hingað þegar því er lokið.</string>
     <string name="settings_connections_code_description">Vafrinn opnast svo þú getir skráð þig inn á %1$s. Límdu auðkenningarkóðann sem þú færð hér að neðan.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Aðeins þetta %1$s notar nafnið. Hafðu reitinn auðan til að nota „%2$s“.</string>
     <string name="settings_server_status">Staða</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Heiti stillingar</string>
+    <string name="settings_server_paste_code">Líma kóðann</string>
+    <string name="settings_server_sign_in">Skrá inn</string>
+    <string name="settings_server_needs_auth">Verkfærin virka eftir innskráningu. Innskráning opnar %1$s í vafranum þínum.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Netþjónar</string>

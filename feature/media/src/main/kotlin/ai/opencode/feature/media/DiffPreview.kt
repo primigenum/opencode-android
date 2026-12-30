@@ -9,44 +9,50 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /** A unified diff's changed lines, tinted, without the file headers. A line that doesn't fit is cut unless [wraps]. */
 @Composable
 fun DiffPreview(lines: List<DiffPreviewLines.Line>, modifier: Modifier = Modifier, wraps: Boolean = false) {
     val colors = OpenCodeTheme.colors
-    Column(modifier) {
-        for (line in lines) {
-            val (foreground, fill) = when (line.kind) {
-                DiffPreviewLines.Kind.Added -> colors.diffAddedText to colors.diffAddedFill
-                DiffPreviewLines.Kind.Removed -> colors.diffRemovedText to colors.diffRemovedFill
-                DiffPreviewLines.Kind.Context -> colors.text to Color.Transparent
-                DiffPreviewLines.Kind.Hunk -> colors.secondaryText to Color.Transparent
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(modifier) {
+            for (line in lines) {
+                val (foreground, fill) = when (line.kind) {
+                    DiffPreviewLines.Kind.Added -> colors.diffAddedText to colors.diffAddedFill
+                    DiffPreviewLines.Kind.Removed -> colors.diffRemovedText to colors.diffRemovedFill
+                    DiffPreviewLines.Kind.Context -> colors.text to Color.Transparent
+                    DiffPreviewLines.Kind.Hunk -> colors.secondaryText to Color.Transparent
+                }
+                val body = line.text.drop(1)
+                val spoken = when (line.kind) {
+                    DiffPreviewLines.Kind.Added -> stringResource(R.string.media_diff_added_description, body)
+                    DiffPreviewLines.Kind.Removed -> stringResource(R.string.media_diff_removed_description, body)
+                    DiffPreviewLines.Kind.Context, DiffPreviewLines.Kind.Hunk -> body
+                }
+                Text(
+                    line.text.ifEmpty { " " },
+                    style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr),
+                    color = foreground,
+                    maxLines = if (wraps) Int.MAX_VALUE else 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(fill)
+                        .padding(horizontal = 6.dp)
+                        .semantics { contentDescription = spoken },
+                )
             }
-            val body = line.text.drop(1)
-            val spoken = when (line.kind) {
-                DiffPreviewLines.Kind.Added -> stringResource(R.string.media_diff_added_description, body)
-                DiffPreviewLines.Kind.Removed -> stringResource(R.string.media_diff_removed_description, body)
-                DiffPreviewLines.Kind.Context, DiffPreviewLines.Kind.Hunk -> body
-            }
-            Text(
-                line.text.ifEmpty { " " },
-                style = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace),
-                color = foreground,
-                maxLines = if (wraps) Int.MAX_VALUE else 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(fill)
-                    .padding(horizontal = 6.dp)
-                    .semantics { contentDescription = spoken },
-            )
         }
     }
 }

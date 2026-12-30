@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">စက်ရှင်စာရင်း</string>
     <string name="settings_sessions_group_by">အုပ်စုဖွဲ့ရန်</string>
     <string name="settings_sessions_open_sessions">ဖွင့်ထားသော စက်ရှင်များ</string>
+    <string name="settings_sessions_open_at_launch">စတင်ချိန်တွင် ဖွင့်ရန်</string>
+    <string name="settings_sessions_open_at_launch_new_session">စက်ရှင်အသစ်</string>
+    <string name="settings_sessions_open_at_launch_last_session">နောက်ဆုံးစက်ရှင်</string>
+    <string name="settings_sessions_open_at_launch_footer">အက်ပ်ကို ဖွင့်ချိန် သို့မဟုတ် အတန်ကြာပြီးမှ ပြန်ဝင်လာချိန်တွင် ပြသမည့်အရာ ဖြစ်သည်။ စက်ရှင်မီနူးရှိ “စတင်ချိန်တွင် ဖွင့်ရန်” ဖြင့် စက်ရှင်တစ်ခု ရွေးပါ။</string>
     <string name="settings_sessions_open_sessions_footer">ဖွင့်ထားသော စက်ရှင်များသည် သင်ဖွင့်သည့် စက်ရှင်များကို မပိတ်မချင်း စာရင်းအပေါ်ဆုံးတွင် ထားပေးသည်။</string>
     <string name="settings_sessions_servers_header">စက်ရှင်များ ပြမည့် ဆာဗာများ</string>
     <string name="settings_sessions_servers_footer">စက်ရှင်စာရင်းတွင် သင့်အခြားဆာဗာများမှ စက်ရှင်များကိုလည်း ပြသသည်။ တစ်ခုကို ဖွင့်လိုက်လျှင် ၎င်း၏ ဆာဗာသို့ ပြောင်းသွားမည်။</string>
@@ -155,10 +159,6 @@
     <string name="settings_connections_form_open_link">လင့်ခ်ဖွင့်ရန်</string>
     <string name="settings_connections_form_finished">ပြီးပါပြီ</string>
     <string name="settings_connections_form_number">ကိန်းဂဏန်း ဖြစ်ရမည်</string>
-    <string name="settings_server_config_name">ဖွဲ့စည်းပုံအမည်</string>
-    <string name="settings_server_paste_code">ကုဒ်ကို ကူးထည့်ပါ</string>
-    <string name="settings_server_sign_in">အကောင့်ဝင်ရန်</string>
-    <string name="settings_server_needs_auth">အကောင့်ဝင်ပြီးနောက် ကိရိယာများ အလုပ်လုပ်ပါမည်။ အကောင့်ဝင်ခြင်းက သင့်ဘရောက်ဇာတွင် %1$s ကို ဖွင့်ပေးပါမည်။</string>
     <string name="settings_connections_connecting">ချိတ်ဆက်နေသည်…</string>
     <string name="settings_connections_browser_description">%1$s သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာပါမည်။ ပြီးပါက ဤနေရာသို့ ပြန်လာပါ။</string>
     <string name="settings_connections_code_description">%1$s သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာပါမည်။ ရရှိလာသော ခွင့်ပြုချက်ကုဒ်ကို အောက်တွင် ကူးထည့်ပါ။</string>
@@ -320,6 +320,10 @@
     <string name="settings_server_rename_message">ဤ %1$s တွင်သာ ဤအမည်ကို သုံးမည်။ “%2$s” ကို သုံးရန် အလွတ်ထားပါ။</string>
     <string name="settings_server_status">အခြေအနေ</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">ဖွဲ့စည်းပုံအမည်</string>
+    <string name="settings_server_paste_code">ကုဒ်ကို ကူးထည့်ပါ</string>
+    <string name="settings_server_sign_in">အကောင့်ဝင်ရန်</string>
+    <string name="settings_server_needs_auth">အကောင့်ဝင်ပြီးနောက် ကိရိယာများ အလုပ်လုပ်ပါမည်။ အကောင့်ဝင်ခြင်းက သင့်ဘရောက်ဇာတွင် %1$s ကို ဖွင့်ပေးပါမည်။</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">ဆာဗာများ</string>

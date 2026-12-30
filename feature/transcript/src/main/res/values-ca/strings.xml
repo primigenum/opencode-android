@@ -99,6 +99,11 @@
     <string name="transcript_attached_image_open_numbered_description">Obre la imatge adjunta %1$d de %2$d</string>
     <string name="transcript_attached_image">Imatge adjunta</string>
     <string name="transcript_tool_image_open_numbered_description">Obre la imatge de l\'eina %1$d de %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Mostra %1$d imatge més</item>
+        <item quantity="many">Mostra %1$d d\'imatges més</item>
+        <item quantity="other">Mostra %1$d imatges més</item>
+    </plurals>
     <string name="transcript_media_unavailable">Contingut multimèdia no disponible</string>
     <string name="transcript_attached_file_description">Fitxer adjunt %1$s</string>
 

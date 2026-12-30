@@ -110,6 +110,7 @@ fun CatchUpStack(
     val reducedMotion = rememberReduceMotion()
     val colors = OpenCodeTheme.colors
     val isDark = colors.isDark
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val focusManager = LocalFocusManager.current
     val density = LocalDensity.current
     val insets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
@@ -135,6 +136,7 @@ fun CatchUpStack(
     SideEffect {
         controller.reducedMotion = reducedMotion
         controller.isDark = isDark
+        controller.isRtl = isRtl
         controller.endEditing = { focusManager.clearFocus() }
         proxy?.dismiss = dismissCard
         proxy?.undo = undoCard
@@ -206,7 +208,7 @@ fun CatchUpStack(
                 Box(
                     Modifier
                         .matchParentSize()
-                        .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+                        .then(if (isExiting) Modifier else Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } })
                         .drawBehind {
                             drawRect(Color.Black.copy(alpha = controller.previewDim))
                             drawRoundRect(
@@ -254,7 +256,7 @@ fun CatchUpStack(
                             )
                         },
                 )
-                if (!controller.isContentEnabled) {
+                if (!isExiting && !controller.isContentEnabled) {
                     // Touches stop here; the stack's pan still sees them.
                     Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } })
                 }
@@ -294,8 +296,8 @@ private suspend fun PointerInputScope.catchUpPanGestures(
         val scrollers = if (regions != null && pan != null && pan.isAttached) regions.scrollersAt(pan, down.position) else emptyList()
         val origin = DirectionalPan.CardSwipeOrigin(
             onCard = true,
-            scrollerOwnsRightwardDrag = scrollers.any { if (rtl) it.canScrollForward() else it.canScrollBackward() },
-            scrollerOwnsLeftwardDrag = scrollers.any { if (rtl) it.canScrollBackward() else it.canScrollForward() },
+            scrollerOwnsRightwardDrag = scrollers.any { it.ownsRightwardDrag() },
+            scrollerOwnsLeftwardDrag = scrollers.any { it.ownsLeftwardDrag() },
         )
         var last: PointerInputChange = down
         var travelled: Offset

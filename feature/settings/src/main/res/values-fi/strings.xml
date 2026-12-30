@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Istuntoluettelo</string>
     <string name="settings_sessions_group_by">Ryhmittele</string>
     <string name="settings_sessions_open_sessions">Avoimet istunnot</string>
+    <string name="settings_sessions_open_at_launch">Avaa käynnistettäessä</string>
+    <string name="settings_sessions_open_at_launch_new_session">Uusi istunto</string>
+    <string name="settings_sessions_open_at_launch_last_session">Viimeisin istunto</string>
+    <string name="settings_sessions_open_at_launch_footer">Mitä sovellus näyttää, kun avaat sen tai palaat tauon jälkeen. Valitse istunto sen valikosta kohdasta Avaa käynnistettäessä.</string>
     <string name="settings_sessions_open_sessions_footer">Avoimet istunnot -asetus pitää avaamasi istunnot luettelon yläosassa, kunnes suljet ne.</string>
     <string name="settings_sessions_servers_header">Näytä istunnot palvelimilta</string>
     <string name="settings_sessions_servers_footer">Istuntoluettelossa näkyvät myös muiden palvelintesi istunnot. Istunnon avaaminen vaihtaa sen palvelimelle.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Avaa linkki</string>
     <string name="settings_connections_form_finished">Valmis</string>
     <string name="settings_connections_form_number">Syötä numero</string>
-    <string name="settings_server_config_name">Määrityksen nimi</string>
-    <string name="settings_server_paste_code">Liitä koodi</string>
-    <string name="settings_server_sign_in">Kirjaudu sisään</string>
-    <string name="settings_server_needs_auth">Työkalut toimivat, kun kirjaudut sisään. Kirjautuminen avaa %1$s selaimessa.</string>
     <string name="settings_connections_connecting">Yhdistetään…</string>
     <string name="settings_connections_browser_description">Selain avautuu, jotta voit kirjautua palveluun %1$s. Palaa tänne, kun olet valmis.</string>
     <string name="settings_connections_code_description">Selain avautuu, jotta voit kirjautua palveluun %1$s. Liitä saamasi valtuutuskoodi alle.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Vain tämä %1$s käyttää nimeä. Jätä tyhjäksi, niin käytetään nimeä ”%2$s”.</string>
     <string name="settings_server_status">Tila</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Määrityksen nimi</string>
+    <string name="settings_server_paste_code">Liitä koodi</string>
+    <string name="settings_server_sign_in">Kirjaudu sisään</string>
+    <string name="settings_server_needs_auth">Työkalut toimivat, kun kirjaudut sisään. Kirjautuminen avaa %1$s selaimessa.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Palvelimet</string>

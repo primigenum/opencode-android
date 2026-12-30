@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Angehängtes Bild %1$d von %2$d öffnen</string>
     <string name="transcript_attached_image">Angehängtes Bild</string>
     <string name="transcript_tool_image_open_numbered_description">Tool-Bild %1$d von %2$d öffnen</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">%1$d weiteres Bild anzeigen</item>
+        <item quantity="other">%1$d weitere Bilder anzeigen</item>
+    </plurals>
     <string name="transcript_media_unavailable">Medien nicht verfügbar</string>
     <string name="transcript_attached_file_description">Angehängte Datei %1$s</string>
 

@@ -42,6 +42,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
@@ -57,6 +58,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -71,7 +73,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -298,9 +302,11 @@ private fun MermaidCode(source: String, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth().background(OpenCodeTheme.colors.codeBand)) {
         HorizontalDivider(thickness = 0.5.dp, color = OpenCodeTheme.colors.border)
         val scroll = rememberScrollState()
-        Box(Modifier.drawerPanHorizontalScroller(scroll).horizontalScroll(scroll).padding(horizontal = TranscriptMetrics.contentGutter, vertical = 12.dp)) {
-            SelectionContainer {
-                Text(highlighted, style = codeStyle(), color = OpenCodeTheme.colors.text)
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Box(Modifier.drawerPanHorizontalScroller(scroll).horizontalScroll(scroll).padding(horizontal = TranscriptMetrics.contentGutter, vertical = 12.dp)) {
+                SelectionContainer {
+                    Text(highlighted, style = codeStyle(), color = OpenCodeTheme.colors.text)
+                }
             }
         }
         HorizontalDivider(thickness = 0.5.dp, color = OpenCodeTheme.colors.border)
@@ -309,7 +315,7 @@ private fun MermaidCode(source: String, modifier: Modifier = Modifier) {
 
 /** Subheadline, monospaced. */
 @Composable
-private fun codeStyle() = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
+private fun codeStyle() = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
 
 /** A diagram's Mermaid source, highlighted and selectable. */
 @Composable
@@ -337,21 +343,23 @@ private fun MermaidSourceView(source: String, viewer: MediaViewerState) {
                 )
                 TextButton(onClick = { viewer.dismiss() }) { Text(stringResource(CoreR.string.common_done)) }
             }
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .horizontalScroll(rememberScrollState())
-                    .testTag("mermaid-source"),
-            ) {
-                SelectionContainer {
-                    Text(
-                        highlighted,
-                        style = codeStyle(),
-                        color = OpenCodeTheme.colors.text,
-                        softWrap = false,
-                        modifier = Modifier.padding(TranscriptMetrics.contentGutter),
-                    )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .horizontalScroll(rememberScrollState())
+                        .testTag("mermaid-source"),
+                ) {
+                    SelectionContainer {
+                        Text(
+                            highlighted,
+                            style = codeStyle(),
+                            color = OpenCodeTheme.colors.text,
+                            softWrap = false,
+                            modifier = Modifier.padding(TranscriptMetrics.contentGutter),
+                        )
+                    }
                 }
             }
         }

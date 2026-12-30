@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -60,6 +61,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -141,13 +143,13 @@ private fun FramePoseShape(pose: OnePickerSimulation.FramePose) = RoundedCornerS
 fun OnePickerGlassBackdrop(controller: OnePickerController, modifier: Modifier = Modifier) {
     if (!controller.isShown) return
     val color = OnePickerSurfaceDefaults.color
-    Box(modifier.fillMaxSize().semantics { hideFromAccessibility() }) {
+    Box(modifier.fillMaxSize().semantics { hideFromAccessibility() }, contentAlignment = AbsoluteAlignment.TopLeft) {
         val pose = controller.motion.pose
         val rect = pose.rect
         val shape = FramePoseShape(pose)
         Box(
             Modifier
-                .offset { IntOffset(rect.left.dp.roundToPx(), rect.top.dp.roundToPx()) }
+                .absoluteOffset { IntOffset(rect.left.dp.roundToPx(), rect.top.dp.roundToPx()) }
                 .requiredSize(rect.width.dp, rect.height.dp)
                 .graphicsLayer { alpha = pose.glassOpacity.toFloat().coerceIn(0f, 1f) }
                 .shadow(OpenCodeSurfaces.popoverShadow, shape, clip = false)
@@ -239,6 +241,7 @@ fun OnePickerSurface(
             // it reads in its own leaf, so a morph frame skips the panel (catalog, list actions,
             // footer) and only resizes it.
             val morph = remember(controller) { { OnePickerPanelMorph(controller.motion.pose, controller) } }
+            Box(Modifier.fillMaxSize(), contentAlignment = AbsoluteAlignment.TopLeft) {
             OnePickerPanelPlacement(controller) {
                 OnePickerPanelContent(
                     state = state,
@@ -250,6 +253,7 @@ fun OnePickerSurface(
                     onDismiss = onDismiss,
                     onPickModelAndClose = onPickModelAndClose,
                 )
+            }
             }
         }
     }
@@ -278,7 +282,7 @@ private fun OnePickerPanelPlacement(
 
     Box(
         Modifier
-            .offset { IntOffset(rect.left.dp.roundToPx(), rect.top.dp.roundToPx()) }
+            .absoluteOffset { IntOffset(rect.left.dp.roundToPx(), rect.top.dp.roundToPx()) }
             .requiredSize(rect.width.dp, rect.height.dp)
             .excludedFromDrawerPan(controller.isShown)
             .clip(shape)

@@ -529,7 +529,7 @@ class TerminalFeatureTests {
         val locales = resources.listFiles().orEmpty()
             .filter { it.isDirectory && it.name.startsWith("values") }
             .sortedBy { it.name }
-        assertEquals("Every locale keeps its strings file", 57, locales.size)
+        assertEquals("Every locale keeps its strings file", 63, locales.size)
         val builder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
 
         for (locale in locales) {

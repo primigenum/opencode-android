@@ -58,8 +58,8 @@ sealed interface DeliveryOutcome {
  * Sends from this phone waiting for the server, in the order they were made. Each session (or
  * draft) is one lane that delivers one message at a time, so the server admits them in order. It
  * lives for the app's lifetime in its own scope, so leaving a session or the app doesn't stop a
- * lane. A send that fails for good, or that Stop holds back, holds the sends behind it until it's
- * retried or deleted. The retry loop itself is the session's delivery job; this class only orders,
+ * lane. A send that fails for good, or that Stop holds back, is held as a failed send without
+ * blocking the sends after it; Retry moves it to the end of its lane. The retry loop itself is the session's delivery job; this class only orders,
  * holds and reports.
  */
 class PromptOutbox(
@@ -278,8 +278,8 @@ class PromptOutbox(
     }
 
     /**
-     * Adds a send to the end of its lane, or, for a held send being retried, puts it back in
-     * its own place. Call it in the order the sends were made. The flow reports the send
+     * Adds a send to the end of its lane, or, for a held send being retried, moves it to the
+     * end of its lane under its original ID. Call it in the order the sends were made. The flow reports the send
      * until it settles.
      */
     fun enqueue(
@@ -298,22 +298,21 @@ class PromptOutbox(
             storage.generation += 1
             val explicitSessionID = (lane as? Lane.Session)?.id
             val explicitDraftID = (lane as? Lane.Draft)?.id
-            val key: String
+            var key = resolve(lane, serverKey)
+            var retry: NetworkRetry.ManualOperation? = null
             val located = locate(id)
             if (located != null) {
-                key = located.first
-                val index = located.second
-                val laneState = storage.lanes.getValue(key)
-                if (laneState.items[index].phase == Phase.Held) {
-                    val operation = laneState.items[index].networkOperation
-                    operation.retried()
-                    laneState.items[index] = Item(
-                        pending = pending, job = job, phase = Phase.Waiting,
-                        backgroundKey = backgroundKey, generation = storage.generation, networkOperation = operation,
-                    )
+                val (oldKey, index) = located
+                val items = storage.lanes.getValue(oldKey).items
+                if (items[index].phase == Phase.Held) {
+                    retry = items.removeAt(index).networkOperation
+                    retry.retried()
+                    if (oldKey != key) prune(oldKey)
+                } else {
+                    key = oldKey
                 }
-            } else {
-                key = resolve(lane, serverKey)
+            }
+            if (located == null || retry != null) {
                 if (storage.lanes[key] == null) {
                     // A draft lane creates its session under this ID; one the share sheet may
                     // already have made (`newSessionID`) is found, not made twice.
@@ -327,8 +326,10 @@ class PromptOutbox(
                     if (lane is Lane.Draft) state.isDraft = true
                     storage.lanes[key] = state
                 }
-                storage.lanes[key]?.items?.add(
-                    Item(pending = pending, job = job, phase = Phase.Waiting, backgroundKey = backgroundKey, generation = storage.generation),
+                storage.lanes.getValue(key).items += Item(
+                    pending = pending, job = job, phase = Phase.Waiting,
+                    backgroundKey = backgroundKey, generation = storage.generation,
+                    networkOperation = retry ?: NetworkRetry.ManualOperation(),
                 )
             }
             val state = storage.lanes[key]
@@ -382,15 +383,9 @@ class PromptOutbox(
         storage.lanes[key]?.items?.get(index)?.phase == Phase.Retrying
     }
 
-    data class Entry(
-        val pending: PendingPrompt,
-        /** Waits behind a send that failed or was stopped. */
-        val isBlocked: Boolean,
-    )
-
     data class Contents(
         /** Still on their way, in order, without any held ([UndeliveredPrompts] keeps those as failed sends) or deleted. */
-        val unsent: List<Entry> = emptyList(),
+        val unsent: List<PendingPrompt> = emptyList(),
         /** Admitted in the last couple of minutes, oldest first: a screen that opens before the transcript has them still shows them. */
         val admitted: List<PendingPrompt> = emptyList(),
     )
@@ -410,15 +405,10 @@ class PromptOutbox(
     fun contents(serverKey: String, lane: Lane): Contents = synchronized(lock) {
         expireAdmitted()
         val laneState = storage.lanes[resolve(lane, serverKey)] ?: return Contents()
-        val unsent = mutableListOf<Entry>()
-        var blocked = false
+        val unsent = mutableListOf<PendingPrompt>()
         for (item in laneState.items) {
-            if (item.phase == Phase.Held) {
-                blocked = true
-                continue
-            }
-            if (item.cancelled) continue
-            unsent += Entry(item.pending, blocked)
+            if (item.phase == Phase.Held || item.cancelled) continue
+            unsent += item.pending
         }
         val admitted = if (lane is Lane.Session) {
             laneState.admitted.filter { it.sessionID == lane.id }.map { it.pending }
@@ -467,11 +457,6 @@ class PromptOutbox(
         synchronized(lock) {
             for (lane in storage.lanes.values) lane.admitted = lane.admitted.filterNot { it.pending.messageID == messageID }
         }
-    }
-
-    /** A send failed or was stopped in this lane, so later sends wait. */
-    fun isHeld(lane: Lane, serverKey: String): Boolean = synchronized(lock) {
-        storage.lanes[resolve(lane, serverKey)]?.items?.any { it.phase == Phase.Held } == true
     }
 
     /**
@@ -600,7 +585,7 @@ class PromptOutbox(
         return decision
     }
 
-    /** Failed sends the server turns out to have after all no longer hold their lanes. */
+    /** Failed sends the server turns out to have after all leave the outbox. */
     fun settle(messageIDs: Set<String>) {
         if (messageIDs.isEmpty()) return
         val (held, persistence) = synchronized(lock) {
@@ -733,17 +718,18 @@ class PromptOutbox(
         info?.let { (persistence, serverKey, draftID) -> persistence.noteDraftSessionCreated(serverKey, draftID, session) }
     }
 
-    /** The lane's first send, if it's waiting (with the lane's created session ID and new session ID); otherwise the worker stops. */
+    /** The lane's first waiting send, skipping held ones (with the lane's created session ID and new session ID); otherwise the worker stops. */
     private fun next(key: String): Pair<Item, Pair<String?, String>>? = synchronized(lock) {
         val lane = storage.lanes[key]
-        val head = lane?.items?.firstOrNull()
-        if (lane == null || head == null || head.phase != Phase.Waiting) {
+        val index = lane?.items?.indexOfFirst { it.phase == Phase.Waiting } ?: -1
+        if (lane == null || index < 0) {
             lane?.isWorking = false
             prune(key)
             return null
         }
-        lane.items[0] = head.copy(phase = Phase.Posting)
-        head to (lane.createdSessionID to lane.newSessionID)
+        val item = lane.items[index]
+        lane.items[index] = item.copy(phase = Phase.Posting)
+        item to (lane.createdSessionID to lane.newSessionID)
     }
 
     private fun pending(messageID: String): PendingPrompt? = synchronized(lock) {
@@ -865,10 +851,10 @@ class PromptOutbox(
         )
     }
 
-    /** Marks the lane as worked on if its first send is ready and no worker runs; the caller then starts one. */
+    /** Marks the lane as worked on if any send is waiting and no worker runs; the caller then starts one. */
     private fun claimWorker(key: String): String? {
         val lane = storage.lanes[key] ?: return null
-        if (lane.isWorking || lane.items.firstOrNull()?.phase != Phase.Waiting) return null
+        if (lane.isWorking || lane.items.none { it.phase == Phase.Waiting }) return null
         lane.isWorking = true
         return key
     }

@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">ལཱ་ཡུན་ %1$d བཏོན་གཏང་མ་ཚུགས།</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” གི་མིང་བསྒྱུར་མ་ཚུགས།</string>
     <string name="drawer_archive_error">“%1$s” གཏན་མཛོད་ནང་བཙུགས་མ་ཚུགས།</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">ལཱ་ཡུན་ %1$d གཏན་མཛོད་ནང་བཙུགས་མ་ཚུགས།</item>

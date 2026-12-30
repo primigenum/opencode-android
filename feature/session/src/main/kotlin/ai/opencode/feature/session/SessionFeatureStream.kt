@@ -288,6 +288,7 @@ private fun SessionFeature.eventStreamConnected(
     action: Action.EventStreamConnected,
 ): Reduced<SessionFeature.State, Action> {
     var s = state.copy(server = action.server, streamIsHealthy = true)
+    startOutboxIfNeeded(s)
     val support = s.voice?.serverVoiceSupport
     if (support != null && support != ServerVoiceSupport.unknown) {
         s = s.copy(voice = s.voice?.copy(serverVoiceSupport = ServerVoiceSupport.unknown))
@@ -627,6 +628,7 @@ private fun SessionFeature.sceneActiveChanged(state: SessionFeature.State, isAct
     if (isActive) s = s.copy(isBackgrounded = false)
     if (s.watchesTranscript) s = s.absorbFittingNewMessages()
     if (!returning) return Reduced(s)
+    startOutboxIfNeeded(s)
     // Polls stopped for the background, not for a glance at the notification shade.
     var polls: Effect<Action> = Effect.none()
     if (wasBackgrounded) {

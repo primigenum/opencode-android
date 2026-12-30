@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Բացել կցված պատկեր %1$d-ը՝ %2$d-ից</string>
     <string name="transcript_attached_image">Կցված պատկեր</string>
     <string name="transcript_tool_image_open_numbered_description">Բացել գործիքի պատկեր %1$d-ը՝ %2$d-ից</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Ցույց տալ ևս %1$d պատկեր</item>
+        <item quantity="other">Ցույց տալ ևս %1$d պատկեր</item>
+    </plurals>
     <string name="transcript_media_unavailable">Մեդիան հասանելի չէ</string>
     <string name="transcript_attached_file_description">Կցված ֆայլ՝ %1$s</string>
 

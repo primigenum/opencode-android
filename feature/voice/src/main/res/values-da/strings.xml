@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Taleforbindelsen kunne ikke oprettes.</string>
     <string name="voice_error_safety_filter">Et sikkerhedsfilter afsluttede stemmeopkaldet.</string>
     <string name="voice_error_audio_reset">Systemet nulstillede lyden. Start opkaldet igen.</string>
+    <string name="voice_error_call_start_failed">Kunne ikke starte stemmeopkaldet</string>
+    <string name="voice_error_call_continue_failed">Kunne ikke fortsætte stemmeopkaldet</string>
     <string name="voice_error_missing_phone_key">Tilføj din %1$s API-nøgle i indstillingerne for at bruge tale.</string>
 
     <!-- Voice accents -->
@@ -184,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
-    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_call_log_duration_minutes">%1$d min %2$d s</string>
+    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_replay_to_delegator">→ Delegator</string>
     <string name="voice_replay_to_voice">→ Stemme</string>
     <string name="voice_replay_audio">Lyd</string>

@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">Conexiunea vocală nu a putut fi stabilită.</string>
     <string name="voice_error_safety_filter">Un filtru de siguranță a încheiat apelul vocal.</string>
     <string name="voice_error_audio_reset">Sistemul a resetat sunetul. Pornește din nou apelul.</string>
+    <string name="voice_error_call_start_failed">Nu s-a putut porni apelul vocal</string>
+    <string name="voice_error_call_continue_failed">Nu s-a putut continua apelul vocal</string>
     <string name="voice_error_missing_phone_key">Adaugă cheia ta API %1$s în Setări pentru a folosi vocea.</string>
 
     <!-- Voice accents -->
@@ -186,8 +188,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
-    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_call_log_duration_minutes">%1$d min %2$d s</string>
+    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_replay_to_delegator">→ Delegator</string>
     <string name="voice_replay_to_voice">→ Voce</string>
     <string name="voice_replay_audio">Audio</string>

@@ -150,6 +150,8 @@
     <string name="voice_error_connection_setup">Sambungan suara tidak dapat disediakan.</string>
     <string name="voice_error_safety_filter">Penapis keselamatan menamatkan panggilan suara.</string>
     <string name="voice_error_audio_reset">Audio ditetapkan semula oleh sistem. Mulakan panggilan semula.</string>
+    <string name="voice_error_call_start_failed">Tidak dapat memulakan panggilan suara</string>
+    <string name="voice_error_call_continue_failed">Tidak dapat meneruskan panggilan suara</string>
     <string name="voice_error_missing_phone_key">Tambah kunci API %1$s anda dalam Tetapan untuk menggunakan Suara.</string>
 
     <!-- Voice accents -->
@@ -182,8 +184,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
-    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_call_log_duration_minutes">%1$d min %2$d s</string>
+    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_replay_to_delegator">→ Pendelegasi</string>
     <string name="voice_replay_to_voice">→ Suara</string>
     <string name="voice_replay_audio">Audio</string>

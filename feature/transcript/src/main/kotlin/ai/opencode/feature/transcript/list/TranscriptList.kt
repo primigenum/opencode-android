@@ -10,9 +10,11 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.drawerPanSelectionHandles
+import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImageViewport
 import ai.opencode.feature.media.AgentImageVisibility
 import ai.opencode.feature.media.LinkPreviewStore
+import ai.opencode.feature.media.LocalAgentFileToolPaths
 import ai.opencode.feature.media.LocalAgentImageRow
 import ai.opencode.feature.media.LocalAgentImageViewport
 import ai.opencode.feature.media.LocalLinkPreviewRevision
@@ -26,9 +28,11 @@ import ai.opencode.feature.transcript.NewMessagesPlacement
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptConfiguration
 import ai.opencode.feature.transcript.TranscriptDisclosureState
+import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.TranscriptLayoutTuning
 import ai.opencode.feature.transcript.TranscriptRowContext
 import ai.opencode.feature.transcript.TranscriptTunables
+import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.feature.transcript.links.LinkPreviewArrivals
 import ai.opencode.feature.transcript.markdown.MarkdownStreamClient
 import ai.opencode.feature.transcript.markdown.ui.LocalInlineLinkStyle
@@ -624,10 +628,24 @@ private fun TranscriptListContent(
             .collect { imageVisibility.setNeedsUpdate() }
     }
 
+    val toolPaths = remember(configuration.entries, configuration.directory) {
+        val items = mutableListOf<OpenCodeTranscriptItem>()
+        for (entry in configuration.entries) {
+            when (entry) {
+                is TranscriptEntry.Single -> items += entry.item
+                is TranscriptEntry.UserGroup -> items += entry.items
+                is TranscriptEntry.ToolGroup -> items += entry.tools
+                is TranscriptEntry.ReplyEnd -> Unit
+            }
+        }
+        AgentFileChecks.toolPaths(items, configuration.directory)
+    }
+
     val gutter = layoutTuning.contentGutter.dp
     CompositionLocalProvider(
         LocalAgentImageViewport provides imageViewport,
         LocalTranscriptRowContext provides rowContext,
+        LocalAgentFileToolPaths provides toolPaths,
         LocalTranscriptLayoutTuning provides layoutTuning,
         LocalTranscriptTextReveal provides textReveal,
         LocalLinkPreviewStore provides linkPreviews,

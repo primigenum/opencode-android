@@ -97,6 +97,11 @@ class AgentFileReferenceTests {
         )
         assertEquals("/Users/kit/Downloads/a.pdf", AgentFileReference("~/Downloads/a.pdf").target(directory)?.absolutePath)
         assertNull("No home to expand", AgentFileReference("~/a.pdf").target("/srv/app"))
+        // The server's home, asked for when the session folder isn't in one.
+        assertEquals(target("/root", "a.pdf", "/root/a.pdf"), AgentFileReference("~/a.pdf").target("/srv/app", serverHome = "/root"))
+        assertEquals("/home/kit/a.pdf", AgentFileReference("~/a.pdf").target("/home/kit/app", serverHome = "/root")?.absolutePath)
+        assertEquals("/root/a.pdf", AgentFileReference("~/a.pdf").target("/root/app")?.absolutePath)
+        assertEquals("/var/root/a.pdf", AgentFileReference("~/a.pdf").target("/var/root/app")?.absolutePath)
         assertNull(AgentFileReference("a.pdf").target(null))
         // A prefix that isn't a folder boundary is outside.
         assertEquals("/Users/kit/code/app2", AgentFileReference("/Users/kit/code/app2/a.md").target(directory)?.location)

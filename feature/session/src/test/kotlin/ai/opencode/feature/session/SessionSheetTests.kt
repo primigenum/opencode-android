@@ -7,8 +7,15 @@ import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.Reducer
+import ai.opencode.core.store.Store
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.store.collectState
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.core.ui.OpenCodeAppTheme
+import ai.opencode.feature.composer.OpenCodeBottomSheet
+import ai.opencode.feature.composer.OpenCodeSheetHost
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.SessionTestSupport.Harness
@@ -39,8 +46,24 @@ import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.ServerCapabilities
 import ai.opencode.server.testing.WireFixture
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.BroadcastFrameClock
+import androidx.compose.runtime.Recomposer
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -51,6 +74,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.robolectric.Robolectric
+import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
@@ -1021,5 +1046,57 @@ class SessionSheetFrameworkTests {
         assertEquals("32% used of 400.000 tokens", SessionContextText.accessibilityValue(tokens = 128_000, limit = 400_000, locale = german))
         val arabic = ai.opencode.core.ui.appFormattingLocale(java.util.Locale.forLanguageTag("ar"))
         assertEquals("53,200 tokens", SessionContextText.summary(tokens = 53_200, limit = null, locale = arabic))
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class, ExperimentalMaterial3Api::class)
+    @Test fun optionalScopeKeepsInitialStateWhenClearedBeforeSheetHostComposes() = runTest {
+        val server = OpenCodeServer(url = "http://localhost:9", username = "", password = "")
+        val initialSheet = SessionSheetFeature.State(server = server, sessionID = "ses_sheet")
+        val initial = State.draft(server, null, emptyList()).copy(sessionSheet = initialSheet)
+        val storeScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        val store = Store(
+            initial,
+            Reducer<State, Action> { current, action ->
+                if (action is Action.PreviewStateReplaced) Reduced(action.state) else Reduced(current)
+            },
+            scope = storeScope,
+        )
+        val clock = BroadcastFrameClock()
+        val recomposer = Recomposer(coroutineContext + clock)
+        val recomposeJob = launch(clock) { recomposer.runRecomposeAndApplyChanges() }
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java)
+        var observed: SessionSheetFeature.State? = null
+        try {
+            controller.setup()
+            controller.get().setContent(recomposer) {
+                OpenCodeAppTheme {
+                    OpenCodeSheetHost {
+                        val sheet = store.rememberOptionalScope({ it.sessionSheet }, Action::SessionSheet)
+                        if (sheet != null) {
+                            OpenCodeBottomSheet(
+                                onDismissRequest = {},
+                                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                            ) {
+                                observed = sheet.collectState().value
+                            }
+                        }
+                    }
+                }
+            }
+            runCurrent()
+            store.send(Action.PreviewStateReplaced(store.state.copy(sessionSheet = null)))
+            Snapshot.sendApplyNotifications()
+            runCurrent()
+            clock.sendFrame(16_000_000L)
+            runCurrent()
+            assertEquals(initialSheet, observed)
+        } finally {
+            recomposer.cancel()
+            recomposeJob.cancel()
+            controller.pause().stop().destroy()
+            store.close()
+            storeScope.cancel()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
     }
 }

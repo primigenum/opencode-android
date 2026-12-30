@@ -21,22 +21,22 @@ Each module has its English text in `src/main/res/values/`:
 
 ## Languages
 
-The app is translated into the languages the OpenCode desktop app supports, except the
-right-to-left ones. `LANGUAGES` in `scripts/translations.py` lists them with their folder
-qualifiers. A few differ from the desktop's codes: `zh-rCN` and `zh-rTW` (desktop `zh`, `zht`),
-`pt-rBR` (`br`), `nb` (`no`) and `in` (Indonesian, `id`: Android's folder name is the old code).
-Serbian is in Cyrillic, as on desktop.
+The app is translated into the languages the OpenCode desktop app supports. `LANGUAGES` in
+`scripts/translations.py` lists them with their folder qualifiers. A few differ from the desktop's
+codes: `zh-rCN` and `zh-rTW` (desktop `zh`, `zht`), `pt-rBR` (`br`), `nb` (`no`), `in`
+(Indonesian, `id`) and `iw` (Hebrew, `he`: Android's folder names use the old codes), and
+`b+pa+Arab` (Punjabi in Shahmukhi, `pa`). Serbian is in Cyrillic, as on desktop.
 
 ## Translate with a model
 
-`scripts/translate.py` fills in missing strings with a model through `opencode run`
-([install OpenCode](https://opencode.ai)). By default it uses the Anomaly Console models
-(`opencode/…`), and deletes each call's session once it has the answer:
+`scripts/translate.py` calls OpenCode’s stateless text generation API through `opencode api`
+([install OpenCode](https://opencode.ai)). It uses Anomaly Console models (`opencode/…`) by
+default. Translating and reviewing don’t create sessions:
 
 ```sh
 python3 scripts/translate.py all          # every language, only strings with no translation
 python3 scripts/translate.py de fr        # some languages
-python3 scripts/translate.py --review de  # a second model checks and fixes existing text
+python3 scripts/translate.py --review de  # check and fix existing text
 python3 scripts/translate.py all --redo session_shell_stop  # translate a changed string again
 python3 scripts/translations.py all       # then check every language
 ```
@@ -61,8 +61,8 @@ To fix one string by hand, edit the `values-<code>` file directly; the scripts o
 
 The default models need Anomaly Console access. Without it, either:
 
-- pick your own model: any `provider/model` that `opencode run -m` accepts, with `--model` for
-  translating and `--review-model` for reviewing (`opencode models` lists yours), for example
+- pick a model from `opencode models` with `--model` for translating or `--review-model` for
+  reviewing. Both accept `provider/model` or `provider/model#variant`, for example
   `python3 scripts/translate.py all --model <provider>/<model>`; or
 - leave the new strings untranslated and say so in the pull request, and a maintainer will
   translate them.
@@ -127,4 +127,3 @@ screens (Developer Mode, diagnostics, playgrounds) and brand names.
 - Text already held in app state when the language changes (an open alert, a loaded list) keeps
   the old language until that state is rebuilt or the app restarts.
 - Voice calls transcribe and speak English only.
-- Right-to-left layout hasn't been checked.

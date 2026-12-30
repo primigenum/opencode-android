@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Sesiju saraksts</string>
     <string name="settings_sessions_group_by">Grupēt pēc</string>
     <string name="settings_sessions_open_sessions">Atvērtās sesijas</string>
+    <string name="settings_sessions_open_at_launch">Atvērt palaižot</string>
+    <string name="settings_sessions_open_at_launch_new_session">Jauna sesija</string>
+    <string name="settings_sessions_open_at_launch_last_session">Pēdējā sesija</string>
+    <string name="settings_sessions_open_at_launch_footer">Ko lietotne rāda, kad to atver vai atgriezies pēc pārtraukuma. Izvēlies sesiju, tās izvēlnē atlasot «Atvērt palaižot».</string>
     <string name="settings_sessions_open_sessions_footer">“Atvērtās sesijas” patur sesijas, kuras atver, saraksta augšpusē, līdz tās aizver.</string>
     <string name="settings_sessions_servers_header">Rādīt sesijas no</string>
     <string name="settings_sessions_servers_footer">Sesiju sarakstā redzamas arī sesijas no citiem taviem serveriem. Atverot kādu no tām, pārslēgsies uz attiecīgo serveri.</string>
@@ -161,10 +165,6 @@
     <string name="settings_connections_form_open_link">Atvērt saiti</string>
     <string name="settings_connections_form_finished">Esmu pabeidzis</string>
     <string name="settings_connections_form_number">Jāievada skaitlis</string>
-    <string name="settings_server_config_name">Konfigurācijas nosaukums</string>
-    <string name="settings_server_paste_code">Ielīmēt kodu</string>
-    <string name="settings_server_sign_in">Pierakstīties</string>
-    <string name="settings_server_needs_auth">Rīki darbojas pēc pierakstīšanās. Pierakstīšanās atver %1$s pārlūkprogrammā.</string>
     <string name="settings_connections_connecting">Veido savienojumu…</string>
     <string name="settings_connections_browser_description">Atvērsies pārlūkprogramma, lai varētu pierakstīties %1$s. Kad būsi pabeidzis, atgriezies šeit.</string>
     <string name="settings_connections_code_description">Atvērsies pārlūkprogramma, lai varētu pierakstīties %1$s. Ielīmē zemāk saņemto autorizācijas kodu.</string>
@@ -330,6 +330,10 @@
     <string name="settings_server_rename_message">Nosaukums tiek izmantots tikai šajā ierīcē (%1$s). Atstāj tukšu, lai izmantotu “%2$s”.</string>
     <string name="settings_server_status">Statuss</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigurācijas nosaukums</string>
+    <string name="settings_server_paste_code">Ielīmēt kodu</string>
+    <string name="settings_server_sign_in">Pierakstīties</string>
+    <string name="settings_server_needs_auth">Rīki darbojas pēc pierakstīšanās. Pierakstīšanās atver %1$s pārlūkprogrammā.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serveri</string>

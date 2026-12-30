@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">No se pudo establecer la conexión de voz.</string>
     <string name="voice_error_safety_filter">Un filtro de seguridad finalizó la llamada de voz.</string>
     <string name="voice_error_audio_reset">El sistema restableció el audio. Inicia la llamada de nuevo.</string>
+    <string name="voice_error_call_start_failed">No se pudo iniciar la llamada de voz</string>
+    <string name="voice_error_call_continue_failed">No se pudo continuar la llamada de voz</string>
     <string name="voice_error_missing_phone_key">Añade tu clave API de %1$s en Ajustes para usar la voz.</string>
 
     <!-- Voice accents -->
@@ -186,8 +188,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
-    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_call_log_duration_minutes">%1$d min %2$d s</string>
+    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_replay_to_delegator">→ Delegador</string>
     <string name="voice_replay_to_voice">→ Voz</string>
     <string name="voice_replay_audio">Audio</string>

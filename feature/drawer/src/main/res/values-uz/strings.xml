@@ -148,6 +148,7 @@
         <item quantity="one">%1$d ta sessiyani o‘chirib bo‘lmadi</item>
         <item quantity="other">%1$d ta sessiyani o‘chirib bo‘lmadi</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” nomini o‘zgartirib bo‘lmadi</string>
     <string name="drawer_archive_error">“%1$s”ni arxivlab bo‘lmadi</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d ta sessiyani arxivlab bo‘lmadi</item>

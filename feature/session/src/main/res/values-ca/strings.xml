@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Mostra la sortida de l\'intèrpret d\'ordres</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Mostra l\'objectiu</string>
+    <string name="session_goal_capsule">Objectiu</string>
     <string name="session_goal_following">Seguint l\'objectiu</string>
     <string name="session_goal_paused">Objectiu en pausa</string>
     <string name="session_goal_reached">Objectiu assolit</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Sense llegir</string>
     <string name="session_mute">Silencia</string>
     <string name="session_muted">Silenciada</string>
+    <string name="session_open_at_launch">Obre a l\'inici</string>
     <string name="session_compact">Compacte</string>
     <string name="session_fork">Bifurca</string>
     <string name="session_toggle_on_description">Activat</string>
@@ -171,9 +173,9 @@
     <string name="session_shell_stop_confirm_title">Vols aturar aquest intèrpret d\'ordres?</string>
     <string name="session_shell_stop_confirm_message">L\'ordre s\'atura ara. La sortida es manté aquí fins que la tanquis.</string>
     <string name="session_shell_stop">Atura l\'intèrpret d\'ordres</string>
+    <string name="session_shell_copy_output">Copia la sortida</string>
     <string name="session_shell_output_description">Sortida de l’intèrpret d’ordres</string>
     <string name="session_terminal_output_description">Sortida del terminal</string>
-    <string name="session_shell_copy_output">Copia la sortida</string>
     <string name="session_shell_share_output">Comparteix la sortida</string>
     <string name="session_shell_earlier_output_hidden">Sortida anterior oculta</string>
     <string name="session_shell_showing_last_output">Es mostren els últims 4 MB</string>
@@ -241,6 +243,11 @@
         <item quantity="many">%1$d scripts</item>
         <item quantity="other">%1$d scripts</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d en segon pla</item>
+        <item quantity="many">%1$d en segon pla</item>
+        <item quantity="other">%1$d en segon pla</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d s</string>
     <string name="session_background_work_elapsed_minutes">%1$d min %2$s s</string>
@@ -288,6 +295,7 @@
     <string name="session_undo_message_failed">No s\'ha pogut desfer el missatge: %1$s</string>
     <string name="session_revert_failed">No s\'ha pogut revertir</string>
     <string name="session_revert_failed_details">No s\'ha pogut revertir: %1$s</string>
+    <string name="session_request_reply_refused">El servidor ha rebutjat aquesta resposta</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">No s\'ha pogut canviar el nom de la sessió</string>
@@ -327,6 +335,9 @@
     <string name="session_starter_project_purpose">Què fa aquest projecte?</string>
     <string name="session_starter_code_tour">Fes-me una visita ràpida pel codi</string>
     <string name="session_starter_recent_changes">Què ha canviat aquí últimament?</string>
+    <string name="session_starter_get_set_up">Ajuda\'m a configurar OpenCode</string>
+    <string name="session_starter_what_can_you_do">En què em pots ajudar?</string>
+    <string name="session_starter_organize_plan">Ajuda\'m a organitzar una llista o un pla</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">No s\'ha pogut actualitzar la sortida</string>

@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Oturum listesi</string>
     <string name="settings_sessions_group_by">Gruplama</string>
     <string name="settings_sessions_open_sessions">Açık oturumlar</string>
+    <string name="settings_sessions_open_at_launch">Açılışta aç</string>
+    <string name="settings_sessions_open_at_launch_new_session">Yeni oturum</string>
+    <string name="settings_sessions_open_at_launch_last_session">Son oturum</string>
+    <string name="settings_sessions_open_at_launch_footer">Uygulamayı açtığınızda veya bir süre sonra geri döndüğünüzde ne gösterileceğini belirler. Bir oturumu menüsündeki Açılışta aç ile seçin.</string>
     <string name="settings_sessions_open_sessions_footer">Açık oturumlar, açtığınız oturumları kapatana kadar listenin en üstünde tutar.</string>
     <string name="settings_sessions_servers_header">Oturumları şuradan göster</string>
     <string name="settings_sessions_servers_footer">Oturum listesi diğer sunucularınızdaki oturumları da gösterir. Birini açtığınızda o sunucuya geçilir.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Bağlantıyı aç</string>
     <string name="settings_connections_form_finished">Bitirdim</string>
     <string name="settings_connections_form_number">Sayı bekleniyor</string>
-    <string name="settings_server_config_name">Yapılandırma Adı</string>
-    <string name="settings_server_paste_code">Kodu yapıştır</string>
-    <string name="settings_server_sign_in">Oturum aç</string>
-    <string name="settings_server_needs_auth">Araçları oturum açtıktan sonra çalışır. Oturum açma, %1$s adresini tarayıcınızda açar.</string>
     <string name="settings_connections_connecting">Bağlanılıyor…</string>
     <string name="settings_connections_browser_description">%1$s hesabınızda oturum açmanız için tarayıcınız açılır. İşiniz bitince buraya dönün.</string>
     <string name="settings_connections_code_description">%1$s hesabınızda oturum açmanız için tarayıcınız açılır. Verilen yetkilendirme kodunu aşağıya yapıştırın.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Bu ad yalnızca bu %1$s üzerinde kullanılır. “%2$s” için boş bırakın.</string>
     <string name="settings_server_status">Durum</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Yapılandırma Adı</string>
+    <string name="settings_server_paste_code">Kodu yapıştır</string>
+    <string name="settings_server_sign_in">Oturum aç</string>
+    <string name="settings_server_needs_auth">Araçları oturum açtıktan sonra çalışır. Oturum açma, %1$s adresini tarayıcınızda açar.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Sunucular</string>

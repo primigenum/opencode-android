@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Elenco sessioni</string>
     <string name="settings_sessions_group_by">Raggruppa per</string>
     <string name="settings_sessions_open_sessions">Sessioni aperte</string>
+    <string name="settings_sessions_open_at_launch">Apri all\'avvio</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nuova sessione</string>
+    <string name="settings_sessions_open_at_launch_last_session">Ultima sessione</string>
+    <string name="settings_sessions_open_at_launch_footer">Cosa mostra l\'app quando la apri o torni dopo un po\'. Scegli una sessione con Apri all\'avvio nel suo menu.</string>
     <string name="settings_sessions_open_sessions_footer">Sessioni aperte mantiene in cima all\'elenco le sessioni che apri finché non le chiudi.</string>
     <string name="settings_sessions_servers_header">Mostra sessioni da</string>
     <string name="settings_sessions_servers_footer">L\'elenco delle sessioni mostra anche quelle degli altri tuoi server. Aprendone una passi al relativo server.</string>
@@ -161,10 +165,6 @@
     <string name="settings_connections_form_open_link">Apri link</string>
     <string name="settings_connections_form_finished">Ho finito</string>
     <string name="settings_connections_form_number">Inserisci un numero</string>
-    <string name="settings_server_config_name">Nome configurazione</string>
-    <string name="settings_server_paste_code">Incolla il codice</string>
-    <string name="settings_server_sign_in">Accedi</string>
-    <string name="settings_server_needs_auth">I suoi strumenti funzionano dopo l’accesso. Accesso apre %1$s nel tuo browser.</string>
     <string name="settings_connections_connecting">Connessione in corso…</string>
     <string name="settings_connections_browser_description">Si aprirà il browser per accedere a %1$s. Torna qui quando hai finito.</string>
     <string name="settings_connections_code_description">Si aprirà il browser per accedere a %1$s. Incolla qui sotto il codice di autorizzazione ricevuto.</string>
@@ -330,6 +330,10 @@
     <string name="settings_server_rename_message">Il nome vale solo su questo %1$s. Lascia vuoto per usare “%2$s”.</string>
     <string name="settings_server_status">Stato</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Nome configurazione</string>
+    <string name="settings_server_paste_code">Incolla il codice</string>
+    <string name="settings_server_sign_in">Accedi</string>
+    <string name="settings_server_needs_auth">I suoi strumenti funzionano dopo l’accesso. Accesso apre %1$s nel tuo browser.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Server</string>

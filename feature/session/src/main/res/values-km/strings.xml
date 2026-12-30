@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">បង្ហាញលទ្ធផលរបស់សែល</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">បង្ហាញគោលដៅ</string>
+    <string name="session_goal_capsule">គោលដៅ</string>
     <string name="session_goal_following">កំពុងធ្វើតាមគោលដៅ</string>
     <string name="session_goal_paused">បានផ្អាកគោលដៅ</string>
     <string name="session_goal_reached">បានដល់គោលដៅ</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">មិនទាន់អាន</string>
     <string name="session_mute">បិទការជូនដំណឹង</string>
     <string name="session_muted">បានបិទការជូនដំណឹង</string>
+    <string name="session_open_at_launch">បើកពេលចាប់ផ្តើម</string>
     <string name="session_compact">បង្រួម</string>
     <string name="session_fork">បំបែកទៅសម័យថ្មី</string>
     <string name="session_toggle_on_description">បើក</string>
@@ -167,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">ឈប់សែលនេះ?</string>
     <string name="session_shell_stop_confirm_message">ពាក្យបញ្ជានឹងបញ្ចប់ឥឡូវនេះ។ លទ្ធផលនៅទីនេះនឹងនៅដដែលរហូតដល់អ្នកបិទវា។</string>
     <string name="session_shell_stop">ឈប់សែល</string>
+    <string name="session_shell_copy_output">ចម្លងលទ្ធផល</string>
     <string name="session_shell_output_description">លទ្ធផលរបស់សែល</string>
     <string name="session_terminal_output_description">លទ្ធផលរបស់ព្រីនធ័រ</string>
-    <string name="session_shell_copy_output">ចម្លងលទ្ធផល</string>
     <string name="session_shell_share_output">ចែករំលែកលទ្ធផល</string>
     <string name="session_shell_earlier_output_hidden">លទ្ធផលមុនត្រូវបានលាក់</string>
     <string name="session_shell_showing_last_output">កំពុងបង្ហាញ 4 MB ចុងក្រោយ</string>
@@ -225,6 +227,9 @@
     <plurals name="session_background_work_script_count">
         <item quantity="other">ស្គ្រីប %1$d</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="other">%1$d នៅផ្ទៃខាងក្រោយ</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d វិនាទី</string>
     <string name="session_background_work_elapsed_minutes">%1$d នាទី %2$s វិនាទី</string>
@@ -272,6 +277,7 @@
     <string name="session_undo_message_failed">មិនអាចមិនធ្វើសារនេះវិញបាន៖ %1$s</string>
     <string name="session_revert_failed">មិនអាចត្រឡប់វិញបាន</string>
     <string name="session_revert_failed_details">មិនអាចត្រឡប់វិញបាន៖ %1$s</string>
+    <string name="session_request_reply_refused">ម៉ាស៊ីនមេបានបដិសេធការឆ្លើយតបនេះ</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">មិនអាចប្តូរឈ្មោះសម័យបាន</string>
@@ -307,6 +313,9 @@
     <string name="session_starter_project_purpose">តើគម្រោងនេះធ្វើអ្វី?</string>
     <string name="session_starter_code_tour">ជួយណែនាំខ្ញុំអំពីកូដនេះដោយសង្ខេប</string>
     <string name="session_starter_recent_changes">តើថ្មីៗនេះមានអ្វីផ្លាស់ប្តូរនៅទីនេះ?</string>
+    <string name="session_starter_get_set_up">ជួយខ្ញុំរៀបចំ OpenCode</string>
+    <string name="session_starter_what_can_you_do">តើអ្នកអាចជួយខ្ញុំអ្វីបានខ្លះ?</string>
+    <string name="session_starter_organize_plan">ជួយខ្ញុំរៀបចំបញ្ជី ឬផែនការ</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">មិនអាចធ្វើឱ្យលទ្ធផលថ្មីឡើងវិញបាន</string>

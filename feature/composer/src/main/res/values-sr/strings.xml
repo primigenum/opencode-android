@@ -189,7 +189,7 @@
     <string name="composer_dictation_microphone_denied">Приступ микрофону је искључен за OpenCode. Омогућите га у подешавањима.</string>
     <string name="composer_dictation_locale_unsupported">Диктирање још није доступно за ваш језик.</string>
     <string name="composer_dictation_audio_unavailable">Није могуће покренути аудио сесију за диктирање.</string>
-    <string name="composer_dictation_recognizer_failed">Није могуће претворити диктат у текст (грешка %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Није могуће претворити диктат у текст</string>
     <string name="composer_dictation_invalid_server_url">URL сервера за диктирање није важећи. Проверите га у подешавањима.</string>
     <string name="composer_dictation_server_unreachable">Није могуће повезати се са сервером за диктирање.</string>
     <string name="composer_dictation_server_error">Сервер за диктирање вратио је грешку (%1$d).</string>

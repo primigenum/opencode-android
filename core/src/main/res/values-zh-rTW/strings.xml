@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">音效</string>
     <string name="core_experiment_server_address_links_title">依伺服器 URL 開啟連結</string>
     <string name="core_experiment_in_app_browser_title">應用程式內瀏覽器</string>
+    <string name="core_experiment_media_carousel_title">媒體輪播</string>
     <string name="core_experiment_since_you_left_title">離開後的動態</string>
     <string name="core_experiment_session_switcher_title">工作階段切換器</string>
     <string name="core_experiment_server_title_switch_title">標題就是切換鈕</string>

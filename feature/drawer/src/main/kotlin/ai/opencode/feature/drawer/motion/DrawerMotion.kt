@@ -359,10 +359,11 @@ class DrawerMotionState(
         apply(dragStartOffset)
         val target = if (isPresented) newWidth else 0f
         if (isDragging) {
-            // The recognizer is re-enabled, which cancels the pan.
+            // iOS re-enables the recognizer, which cancels the pan. Settle directly rather than
+            // calling cancelDrag(), which would consume ignoresDragUntilItEnds and skip settling.
             ignoresDragUntilItEnds = true
             isDragging = false
-            cancelDrag()
+            settle(target, animated = true)
         } else if (wasAnimating) {
             settle(target, animated = true)
         } else if (catchingUp) {
@@ -446,6 +447,10 @@ class DrawerMotionState(
      */
     fun setPresented(presented: Boolean, animated: Boolean = true) {
         if (presented == isPresented) return
+        if (isDragging) {
+            ignoresDragUntilItEnds = true
+            isDragging = false
+        }
         presentedState.value = presented
         if (presented) callbacks.onCommitted()
         if (!presented) keyboardHold?.setDrawerSearching(false)
@@ -465,6 +470,10 @@ class DrawerMotionState(
 
     /** Hands the card from the finger (or a tap) to the spring, which keeps the finger's velocity. */
     fun settle(target: Float, animated: Boolean, velocity: Float = 0f) {
+        if (!animated && isDragging) {
+            ignoresDragUntilItEnds = true
+            isDragging = false
+        }
         stopAnimationAtCurrentOffset()
         if (target > 0) holdKeyboardIfShut() else keyboardHold?.bringKeysBack()
         if (!animated || reducedMotion) {

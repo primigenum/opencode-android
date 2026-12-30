@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">បញ្ជីសម័យ</string>
     <string name="settings_sessions_group_by">ដាក់ជាក្រុមតាម</string>
     <string name="settings_sessions_open_sessions">សម័យដែលបើក</string>
+    <string name="settings_sessions_open_at_launch">បើកពេលចាប់ផ្តើម</string>
+    <string name="settings_sessions_open_at_launch_new_session">សម័យថ្មី</string>
+    <string name="settings_sessions_open_at_launch_last_session">សម័យចុងក្រោយ</string>
+    <string name="settings_sessions_open_at_launch_footer">អ្វីដែលកម្មវិធីបង្ហាញពេលអ្នកបើកវា ឬត្រឡប់មកវិញបន្ទាប់ពីចាកចេញមួយរយៈ។ ជ្រើសរើសសម័យដោយប្រើ «បើកពេលចាប់ផ្តើម» ក្នុងម៉ឺនុយរបស់វា។</string>
     <string name="settings_sessions_open_sessions_footer">«សម័យដែលបើក» រក្សាសម័យដែលអ្នកបើកនៅផ្នែកខាងលើនៃបញ្ជី រហូតដល់អ្នកបិទវា។</string>
     <string name="settings_sessions_servers_header">បង្ហាញសម័យពី</string>
     <string name="settings_sessions_servers_footer">បញ្ជីសម័យក៏បង្ហាញសម័យពីម៉ាស៊ីនមេផ្សេងទៀតរបស់អ្នកដែរ។ ការបើកសម័យណាមួយនឹងប្តូរទៅម៉ាស៊ីនមេរបស់វា។</string>
@@ -155,10 +159,6 @@
     <string name="settings_connections_form_open_link">បើកតំណ</string>
     <string name="settings_connections_form_finished">ខ្ញុំបានបញ្ចប់</string>
     <string name="settings_connections_form_number">ត្រូវតែជាលេខ</string>
-    <string name="settings_server_config_name">ឈ្មោះការកំណត់រចនាសម្ព័ន្ធ</string>
-    <string name="settings_server_paste_code">បិទភ្ជាប់លេខកូដ</string>
-    <string name="settings_server_sign_in">ចូលគណនី</string>
-    <string name="settings_server_needs_auth">ឧបករណ៍របស់វាដំណើរការបន្ទាប់ពីអ្នកចូលគណនី។ ចូលគណនីនឹងបើក %1$s នៅក្នុងកម្មវិធីរុករករបស់អ្នក។</string>
     <string name="settings_connections_connecting">កំពុងភ្ជាប់…</string>
     <string name="settings_connections_browser_description">កម្មវិធីរុករករបស់អ្នកនឹងបើកឡើង ដើម្បីឱ្យអ្នកចូលគណនី %1$s។ សូមត្រឡប់មកទីនេះវិញពេលអ្នកធ្វើរួច។</string>
     <string name="settings_connections_code_description">កម្មវិធីរុករករបស់អ្នកនឹងបើកឡើង ដើម្បីឱ្យអ្នកចូលគណនី %1$s។ សូមបិទភ្ជាប់លេខកូដអនុញ្ញាតដែលវាផ្តល់ឱ្យនៅខាងក្រោម។</string>
@@ -320,6 +320,10 @@
     <string name="settings_server_rename_message">មានតែ %1$s នេះប៉ុណ្ណោះដែលប្រើឈ្មោះនេះ។ ទុកទទេដើម្បីប្រើ “%2$s”។</string>
     <string name="settings_server_status">ស្ថានភាព</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">ឈ្មោះការកំណត់រចនាសម្ព័ន្ធ</string>
+    <string name="settings_server_paste_code">បិទភ្ជាប់លេខកូដ</string>
+    <string name="settings_server_sign_in">ចូលគណនី</string>
+    <string name="settings_server_needs_auth">ឧបករណ៍របស់វាដំណើរការបន្ទាប់ពីអ្នកចូលគណនី។ ចូលគណនីនឹងបើក %1$s នៅក្នុងកម្មវិធីរុករករបស់អ្នក។</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">ម៉ាស៊ីនមេ</string>

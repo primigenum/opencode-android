@@ -93,7 +93,7 @@ import kotlin.math.min
 
 internal object SideQuestionMetrics {
     val head = 44.dp
-    val leading = 14.dp
+    val leading = BackgroundWorkTunables.glyphLeading.dp
     val glyphGap = 10.dp
 
     /** An answer's edge softens where more of it waits. */
@@ -102,11 +102,11 @@ internal object SideQuestionMetrics {
 }
 
 @get:StringRes
-private val SideQuestionSummary.label: Int
+private val SideQuestionMark.Look.label: Int
     get() = when {
-        look.shape == SideQuestionMark.Shape.answering -> R.string.session_btw_summary_answering
-        look.shape == SideQuestionMark.Shape.failed -> R.string.session_btw_summary_failed
-        look.isUnread -> R.string.session_btw_summary_unread
+        shape == SideQuestionMark.Shape.answering -> R.string.session_btw_summary_answering
+        shape == SideQuestionMark.Shape.failed -> R.string.session_btw_summary_failed
+        isUnread -> R.string.session_btw_summary_unread
         else -> R.string.session_btw_summary
     }
 
@@ -168,7 +168,6 @@ fun SideQuestionPresentation(
     onCopy: (String) -> Unit,
     onForget: (String) -> Unit,
     modifier: Modifier = Modifier,
-    capsuleModifier: Modifier = Modifier,
     isCovered: Boolean = false,
     isPaused: Boolean = false,
     inCall: Boolean = false,
@@ -182,13 +181,13 @@ fun SideQuestionPresentation(
         value = questions.takeIf { it.isNotEmpty() },
         isPresented = isPresented,
         onPresentedChange = onPresentedChange,
-        summary = { shown -> shown.summary?.let { localized(it.label) } ?: "" },
+        summary = { shown -> shown.look?.let { localized(it.label) } ?: "" },
         showLabel = stringResource(R.string.session_btw_show_label),
         capsuleTag = "side-questions-capsule",
         panelTag = "side-questions-panel",
         capsule = { shown ->
             SideQuestionCapsuleLabel(Modifier.clearAndSetSemantics { }) {
-                val look = shown.summary?.look
+                val look = shown.look
                 if (look != null) SideQuestionGlyph(look, key = sessionID?.let { "btw|$it" }, isPaused = isPaused)
             }
         },
@@ -208,7 +207,6 @@ fun SideQuestionPresentation(
             )
         },
         modifier = modifier,
-        capsuleModifier = capsuleModifier,
         isCovered = isCovered,
         inCall = inCall,
         transcript = transcript,
@@ -391,7 +389,7 @@ private fun SideQuestionRow(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(max = bodyMax)
-                        .padding(start = SideQuestionMetrics.leading + GOAL_GLYPH_SIZE + SideQuestionMetrics.glyphGap, end = SideQuestionMetrics.leading, bottom = 12.dp),
+                        .padding(start = SideQuestionMetrics.leading, end = SideQuestionMetrics.leading, bottom = 12.dp),
                 ) {
                     when (shape) {
                         SideQuestionMark.Shape.answering -> Text(

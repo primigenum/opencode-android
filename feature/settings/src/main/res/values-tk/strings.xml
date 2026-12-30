@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessiýa sanawy</string>
     <string name="settings_sessions_group_by">Toparlamak</string>
     <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>
+    <string name="settings_sessions_open_at_launch">Açylyşda aç</string>
+    <string name="settings_sessions_open_at_launch_new_session">Täze sessiýa</string>
+    <string name="settings_sessions_open_at_launch_last_session">Soňky sessiýa</string>
+    <string name="settings_sessions_open_at_launch_footer">Programmany açanyňyzda ýa-da biraz wagtdan soň dolananyňyzda näme görkezilýändigi. Sessiýany menýusyndaky «Açylyşda aç» arkaly saýlaň.</string>
     <string name="settings_sessions_open_sessions_footer">«Açyk sessiýalar» açan sessiýalaryňyzy olary ýapýançaňyz sanawyň ýokarsynda saklaýar.</string>
     <string name="settings_sessions_servers_header">Sessiýalary görkeziljek serwerler</string>
     <string name="settings_sessions_servers_footer">Sessiýa sanawy beýleki serwerleriňizdäki sessiýalary hem görkezýär. Birini açsaňyz, onuň serwerine geçilýär.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Baglanyşygy aç</string>
     <string name="settings_connections_form_finished">Tamamladym</string>
     <string name="settings_connections_form_number">San girizilmeli</string>
-    <string name="settings_server_config_name">Konfigurasiýa ady</string>
-    <string name="settings_server_paste_code">Kody goý</string>
-    <string name="settings_server_sign_in">Gir</string>
-    <string name="settings_server_needs_auth">Gurallar giriş edeniňizden soň işleýär. Giriş %1$s sahypasyny brauzeriňizde açýar.</string>
     <string name="settings_connections_connecting">Birikdirilýär…</string>
     <string name="settings_connections_browser_description">%1$s hasabyna girmegiňiz üçin brauzeriňiz açylar. Tamamlanyňyzdan soň bu ýere dolanyň.</string>
     <string name="settings_connections_code_description">%1$s hasabyna girmegiňiz üçin brauzeriňiz açylar. Berlen ygtyýarlandyrma koduny aşakda goýuň.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Bu ady diňe şu %1$s ulanýar. “%2$s” üçin boş goýuň.</string>
     <string name="settings_server_status">Ýagdaý</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigurasiýa ady</string>
+    <string name="settings_server_paste_code">Kody goý</string>
+    <string name="settings_server_sign_in">Gir</string>
+    <string name="settings_server_needs_auth">Gurallar giriş edeniňizden soň işleýär. Giriş %1$s sahypasyny brauzeriňizde açýar.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serwerler</string>

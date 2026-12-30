@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Uitvoer van de shell tonen</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Doel tonen</string>
+    <string name="session_goal_capsule">Doel</string>
     <string name="session_goal_following">Bezig met doel</string>
     <string name="session_goal_paused">Doel gepauzeerd</string>
     <string name="session_goal_reached">Doel bereikt</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Ongelezen</string>
     <string name="session_mute">Dempen</string>
     <string name="session_muted">Gedempt</string>
+    <string name="session_open_at_launch">Openen bij opstarten</string>
     <string name="session_compact">Comprimeren</string>
     <string name="session_fork">Afsplitsen</string>
     <string name="session_toggle_on_description">Aan</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Deze shell stoppen?</string>
     <string name="session_shell_stop_confirm_message">De opdracht stopt meteen. De uitvoer blijft hier staan tot je dit venster sluit.</string>
     <string name="session_shell_stop">Shell stoppen</string>
+    <string name="session_shell_copy_output">Uitvoer kopiëren</string>
     <string name="session_shell_output_description">Uitvoer van de shell</string>
     <string name="session_terminal_output_description">Terminaluitvoer</string>
-    <string name="session_shell_copy_output">Uitvoer kopiëren</string>
     <string name="session_shell_share_output">Uitvoer delen</string>
     <string name="session_shell_earlier_output_hidden">Eerdere uitvoer verborgen</string>
     <string name="session_shell_showing_last_output">Laatste 4 MB wordt getoond</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d script</item>
         <item quantity="other">%1$d scripts</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d achtergrondtaak</item>
+        <item quantity="other">%1$d achtergrondtaken</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>
     <string name="session_background_work_elapsed_minutes">%1$dm %2$ss</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Bericht ongedaan maken mislukt: %1$s</string>
     <string name="session_revert_failed">Terugdraaien mislukt</string>
     <string name="session_revert_failed_details">Terugdraaien mislukt: %1$s</string>
+    <string name="session_request_reply_refused">De server heeft deze reactie geweigerd</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sessie hernoemen mislukt</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Wat doet dit project?</string>
     <string name="session_starter_code_tour">Geef me een korte rondleiding door de code</string>
     <string name="session_starter_recent_changes">Wat is hier onlangs veranderd?</string>
+    <string name="session_starter_get_set_up">Help me OpenCode in te stellen</string>
+    <string name="session_starter_what_can_you_do">Waarmee kun je me helpen?</string>
+    <string name="session_starter_organize_plan">Help me een lijst of plan te ordenen</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Uitvoer vernieuwen mislukt</string>

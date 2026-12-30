@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">ការចូលប្រើមីក្រូហ្វូនសម្រាប់ OpenCode ត្រូវបានបិទ។ សូមបើកវាក្នុងការកំណត់។</string>
     <string name="composer_dictation_locale_unsupported">មិនទាន់អាចបញ្ចូលអត្ថបទដោយសំឡេងជាភាសារបស់អ្នកបានទេ។</string>
     <string name="composer_dictation_audio_unavailable">ការបញ្ចូលអត្ថបទដោយសំឡេងមិនអាចចាប់ផ្តើមសម័យសំឡេងបានទេ។</string>
-    <string name="composer_dictation_recognizer_failed">មិនអាចបម្លែងសំឡេងទៅជាអត្ថបទបាន (កំហុស %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">មិនអាចបម្លែងសំឡេងទៅជាអត្ថបទបាន</string>
     <string name="composer_dictation_invalid_server_url">URL ម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងមិនត្រឹមត្រូវទេ។ ពិនិត្យវាក្នុងការកំណត់។</string>
     <string name="composer_dictation_server_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងបានទេ។</string>
     <string name="composer_dictation_server_error">ម៉ាស៊ីនមេបញ្ចូលដោយសំឡេងបានឆ្លើយតបដោយមានកំហុស (%1$d)។</string>

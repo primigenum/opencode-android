@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Хөтөч дээрээ нэвтэрч, API түлхүүр хадгалж эсвэл OpenCode сервер дээрээ аль хэдийн байгаа нэвтрэх мэдээллийг ашиглаж болно.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">/connect командаар эхэлж, холбосны дараа шинэ загваруудаас шууд сонгоорой. Бүртгэлүүдээ хүссэн үедээ сольж, нэрийг нь өөрчилж эсвэл арилгаж болно.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Мессеж бичих хэсэгт /connect гэж бичээд үйлчилгээ үзүүлэгч сонгоорой</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Таны байсан сессийг нээнэ. Тохиргоо › Хурал хэсгээс «Шинэ сесс» эсвэл тодорхой сесс сонгоорой.</string>
 </resources>

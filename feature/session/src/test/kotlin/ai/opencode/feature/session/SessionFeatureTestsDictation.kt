@@ -1827,7 +1827,7 @@ class SessionFeatureTestsDictation {
 
     private fun PromptOutbox.capturedPrompt(serverKey: String, sessionID: String): PendingPrompt {
         val contents = contents(serverKey, sessionID)
-        return (contents.unsent.map { it.pending } + contents.admitted).single()
+        return (contents.unsent + contents.admitted).single()
     }
 
     @Test fun dictationMarksTheDraftAndTypingClaimsIt() = sessionTest { h ->

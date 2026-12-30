@@ -101,6 +101,12 @@
     <string name="transcript_attached_image_open_numbered_description">Otwórz załączony obraz %1$d z %2$d</string>
     <string name="transcript_attached_image">Załączony obraz</string>
     <string name="transcript_tool_image_open_numbered_description">Otwórz obraz z narzędzia %1$d z %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Pokaż jeszcze %1$d obraz</item>
+        <item quantity="few">Pokaż jeszcze %1$d obrazy</item>
+        <item quantity="many">Pokaż jeszcze %1$d obrazów</item>
+        <item quantity="other">Pokaż jeszcze %1$d obrazów</item>
+    </plurals>
     <string name="transcript_media_unavailable">Multimedia niedostępne</string>
     <string name="transcript_attached_file_description">Załączony plik %1$s</string>
 

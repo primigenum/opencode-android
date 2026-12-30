@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Seznam sej</string>
     <string name="settings_sessions_group_by">Združi po</string>
     <string name="settings_sessions_open_sessions">Odprte seje</string>
+    <string name="settings_sessions_open_at_launch">Odpri ob zagonu</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova seja</string>
+    <string name="settings_sessions_open_at_launch_last_session">Zadnja seja</string>
+    <string name="settings_sessions_open_at_launch_footer">Kaj aplikacija prikaže, ko jo odprete ali se po daljšem času vrnete vanjo. Izberite sejo z možnostjo »Odpri ob zagonu« v njenem meniju.</string>
     <string name="settings_sessions_open_sessions_footer">Možnost Odprte seje obdrži seje, ki jih odprete, na vrhu seznama, dokler jih ne zaprete.</string>
     <string name="settings_sessions_servers_header">Prikaži seje s strežnikov</string>
     <string name="settings_sessions_servers_footer">Seznam sej prikazuje tudi seje z vaših drugih strežnikov. Če katero odprete, preklopite na njen strežnik.</string>
@@ -164,10 +168,6 @@
     <string name="settings_connections_form_open_link">Odpri povezavo</string>
     <string name="settings_connections_form_finished">Opravljeno</string>
     <string name="settings_connections_form_number">Pričakovano je število</string>
-    <string name="settings_server_config_name">Ime konfiguracije</string>
-    <string name="settings_server_paste_code">Prilepi kodo</string>
-    <string name="settings_server_sign_in">Prijavi se</string>
-    <string name="settings_server_needs_auth">Orodja delujejo po prijavi. Prijava odpre %1$s v vašem brskalniku.</string>
     <string name="settings_connections_connecting">Povezovanje…</string>
     <string name="settings_connections_browser_description">Odprl se bo brskalnik za prijavo v %1$s. Ko končate, se vrnite sem.</string>
     <string name="settings_connections_code_description">Odprl se bo brskalnik za prijavo v %1$s. Spodaj prilepite kodo za overitev, ki jo prejmete.</string>
@@ -335,6 +335,10 @@
     <string name="settings_server_rename_message">Ime velja le za ta %1$s. Pusti prazno za »%2$s«.</string>
     <string name="settings_server_status">Stanje</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Ime konfiguracije</string>
+    <string name="settings_server_paste_code">Prilepi kodo</string>
+    <string name="settings_server_sign_in">Prijavi se</string>
+    <string name="settings_server_needs_auth">Orodja delujejo po prijavi. Prijava odpre %1$s v vašem brskalniku.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Strežniki</string>

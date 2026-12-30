@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Downloading to share</string>
     <string name="media_file_confirm_large_message">This file is %1$s. Download it to view it on this device?</string>
     <string name="media_file_download">Download</string>
+    <string name="media_file_save_to_downloads">Save to Downloads</string>
+    <string name="media_file_saved_to_downloads">Saved to Downloads</string>
+    <string name="media_file_save_failed">Couldn’t save the file to Downloads.</string>
     <string name="media_file_open_in_another_app">Open in Another App</string>
     <string name="media_file_no_app_message">No app on this device can open this file. Share it to save it or send it elsewhere.</string>
     <string name="media_file_pdf_page_description">Page %1$d of %2$d</string>

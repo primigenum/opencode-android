@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Дууны эффект</string>
     <string name="core_experiment_server_address_links_title">Холбоосыг серверийн хаягаар нээх</string>
     <string name="core_experiment_in_app_browser_title">Апп доторх хөтөч</string>
+    <string name="core_experiment_media_carousel_title">Медиа карусель</string>
     <string name="core_experiment_since_you_left_title">Таныг гарснаас хойш</string>
     <string name="core_experiment_session_switcher_title">Сесс сэлгэгч</string>
     <string name="core_experiment_server_title_switch_title">Гарчгаар сэлгэх</string>

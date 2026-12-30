@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Serveri üksikasjade laadimine ebaõnnestus</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">See sidumiskood on aegunud või juba kasutatud. Käivita uuesti `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">See server ei toeta sidumislinke. Uuenda arvutis OpenCode\'i või sisesta server käsitsi.</string>
+    <string name="server_error_pairing_expired">See sidumiskood on aegunud või juba kasutatud. Sidumislingid töötavad ühe korra ja aeguvad kiiresti – Sõnumite või Slacki lingieelvaated võivad need ära kasutada. Hangi uus kood OpenCode\'i töölauarakenduse jaotisest Seaded › Sidumine või käivita `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Sidumine ebaõnnestus, sest see server ei toeta sidumislinke. Uuenda oma arvutis OpenCode\'i töölauarakendust või CLI-d või sisesta server käsitsi.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Sisesta kehtiv serveri HTTP- või HTTPS-URL.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Projekt</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Kodu</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Fail</string>

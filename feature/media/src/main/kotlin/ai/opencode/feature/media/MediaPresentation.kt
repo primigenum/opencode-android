@@ -1245,10 +1245,11 @@ internal class MediaViewerController(
 }
 
 private fun DrawScope.drawBadges(badges: List<Pair<MediaFlightAccessory, ImageBitmap>>, frame: Rect, alpha: Float) {
+    val rtl = layoutDirection == LayoutDirection.Rtl
     for ((badge, image) in badges) {
         val x = when (badge.corner) {
-            MediaFlightAccessory.Corner.TopTrailing -> frame.right - image.width + badge.offset.x
-            MediaFlightAccessory.Corner.BottomLeading -> frame.left + badge.offset.x
+            MediaFlightAccessory.Corner.TopTrailing -> if (rtl) frame.left - badge.offset.x else frame.right - image.width + badge.offset.x
+            MediaFlightAccessory.Corner.BottomLeading -> if (rtl) frame.right - image.width - badge.offset.x else frame.left + badge.offset.x
         }
         val y = when (badge.corner) {
             MediaFlightAccessory.Corner.TopTrailing -> frame.top + badge.offset.y

@@ -62,17 +62,16 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             if (pending != null && next.models.isNotEmpty() && !SessionFeature.catalog(next.models, offers = pending)) {
                 next = next.copy(pendingModel = null, currentModel = next.session?.model ?: catalog.defaultModel?.ref)
             }
-            if (next.session == null && next.agentSelection.defaultModel != catalog.defaultModel) {
-                next = next.copy(agentSelection = next.agentSelection.copy(defaultModel = catalog.defaultModel))
+            if (next.agentSelection.defaultModel != catalog.defaultModel || next.agentSelection.configuredModel != catalog.configuredModel) {
+                next = next.copy(
+                    agentSelection = next.agentSelection.copy(defaultModel = catalog.defaultModel, configuredModel = catalog.configuredModel),
+                )
             }
             // Until the catalog lands a draft has no model, and a send leaves the choice to the server.
-            if (next.currentModel == null) {
-                val model = if (next.session == null) {
-                    next.draftDefaultModel
-                } else {
-                    catalog.defaultModel?.ref
-                }
-                next = next.copy(currentModel = model)
+            if (next.session == null) {
+                next = next.choosingDraftModel()
+            } else if (next.currentModel == null) {
+                next = next.copy(currentModel = catalog.defaultModel?.ref)
             }
             Reduced(next)
         } else {
@@ -337,6 +336,8 @@ private fun SessionFeature.sessionSheetDelegate(delegate: SessionSheetFeature.De
         SessionSheetFeature.Delegate.TogglePin -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.TogglePin(sessionID))))
         SessionSheetFeature.Delegate.ToggleRead -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.ToggleRead(sessionID))))
         SessionSheetFeature.Delegate.ToggleMute -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.ToggleMute(sessionID))))
+        SessionSheetFeature.Delegate.ToggleOpenAtLaunch ->
+            Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.ToggleOpenAtLaunch(sessionID))))
 
         SessionSheetFeature.Delegate.DeleteSession -> {
             val next = if (state.activePicker == State.ActivePicker.session) state.copy(activePicker = null) else state
@@ -467,7 +468,6 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
     return Reduced(
         watchdog.state,
         Effect.merge(
-            Effect.merge(state.sideQuestions.map { Effect.cancel(CancelID.SideQuestion(it.id)) }),
             Effect.cancel(CancelID.EarlierHistory),
             Effect.cancel(CancelID.PromptEcho),
             Effect.cancel(CancelID.InboxFetch),

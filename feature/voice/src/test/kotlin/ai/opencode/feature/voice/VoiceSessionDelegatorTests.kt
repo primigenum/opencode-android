@@ -26,6 +26,7 @@ import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeRunMessage
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeSession
@@ -701,6 +702,34 @@ class VoiceSessionDelegatorTests {
         admissionGate.complete(Unit)
         store.finish()
         effects.skipInFlightEffects()
+    }
+
+    /** Viewed Session runs in the session on screen, so it takes the agent and model waiting there, as a typed send does. */
+    @Test fun viewedSessionAppliesTheScreensPicksBeforeItsPrompt() = runBlocking {
+        val calls = Locked(listOf<String>())
+        val model = OpenCodeModelRef(id = "claude-opus-5-6", providerID = "opencode")
+        val admission = VoiceFeatureTestSupport.withTestDependencies({
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                switchAgent = { _, id, agent -> calls.update { it + "agent $id $agent" } },
+                switchModel = { _, id, ref -> calls.update { it + "model $id ${ref.id}" } },
+                moveToBackground = { _, _ -> },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
+                sendDeliveredPrompt = { _, id, _, _ -> calls.update { it + "prompt $id" }; "msg_1" },
+            )
+        }) {
+            VoiceSessionDelegator.Client.live().submit(
+                VoiceSessionDelegator.Submission(
+                    server = server, choice = VoiceDelegatorChoice.ViewedSession, viewing = session, draftDirectory = session.directory,
+                    draftSessionID = null, preferredVoiceModel = model, viewedAgent = "plan",
+                    cachedAutomaticSessionID = null, provisionalAutomaticSessionID = null, messageID = "msg_1",
+                    deltaLines = listOf("User: Fix it"), promisedClaim = null, contextLine = "", lastContextBySession = emptyMap(),
+                    explainedSessionIDs = emptySet(), deletedSessionIDs = emptySet(),
+                ),
+            )
+        }
+        assertEquals(listOf("agent ses_view plan", "model ses_view claude-opus-5-6", "prompt ses_view"), calls.value)
+        assertEquals("plan", admission.appliedAgent)
+        assertEquals(model, admission.appliedModel)
     }
 
     @Test fun sseReconnectMidTurnReconcilesMissedPhoneToolEffectsFromRESTWithoutDuplicates() = runBlocking {

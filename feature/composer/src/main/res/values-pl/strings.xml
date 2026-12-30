@@ -192,7 +192,7 @@
     <string name="composer_dictation_microphone_denied">Dostęp do mikrofonu dla OpenCode jest wyłączony. Włącz go w ustawieniach.</string>
     <string name="composer_dictation_locale_unsupported">Dyktowanie nie jest jeszcze dostępne w twoim języku.</string>
     <string name="composer_dictation_audio_unavailable">Nie udało się rozpocząć sesji audio do dyktowania.</string>
-    <string name="composer_dictation_recognizer_failed">Nie udało się zapisać dyktowanego tekstu (błąd %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Nie udało się zapisać dyktowanego tekstu</string>
     <string name="composer_dictation_invalid_server_url">Adres URL serwera dyktowania jest nieprawidłowy. Sprawdź go w ustawieniach.</string>
     <string name="composer_dictation_server_unreachable">Nie udało się połączyć z serwerem dyktowania.</string>
     <string name="composer_dictation_server_error">Serwer dyktowania zwrócił błąd (%1$d).</string>

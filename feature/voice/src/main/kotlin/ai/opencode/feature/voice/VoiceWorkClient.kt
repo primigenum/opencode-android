@@ -94,6 +94,8 @@ data class VoiceWorkTarget(
      * carries one.
      */
     val model: OpenCodeModelRef? = null,
+    /** Set only on a submission: the agent applied before the model. */
+    val agent: String? = null,
     /**
      * Set only on a submission from a draft whose session the screen is
      * already creating: creating it again finds that one.
@@ -104,13 +106,15 @@ data class VoiceWorkTarget(
 data class VoiceWorkAdmission(
     /**
      * Null when nothing was sent: the draft's session was created, but its
-     * model couldn't be set ([modelError]).
+     * agent or model couldn't be set ([agentError], [modelError]).
      */
     val promptID: String?,
     /** The session this request created, when the target was a draft. */
     val createdSession: OpenCodeSession? = null,
     /** The submission's model was refused, so its prompt wasn't sent. */
     val modelError: OpenCodeClientError? = null,
+    /** The submission's agent was refused, so its prompt wasn't sent. */
+    val agentError: OpenCodeClientError? = null,
 )
 
 /**
@@ -441,7 +445,7 @@ class VoiceWorkClient(
                 submit = { target, text ->
                     val client = dependency(OpenCodeClient)
                     // One budget for the delegation, as for a delegator tool: creating,
-                    // the model, and the prompt retry within what's left of it.
+                    // the agent, the model, and the prompt retry within what's left of it.
                     val budget = RetryBudget(VoiceDelegatorWorkspace.Latency.standard.total)
                     var created: OpenCodeSession? = null
                     val sessionID: String
@@ -458,11 +462,20 @@ class VoiceWorkClient(
                         created = session
                         sessionID = session.id
                     }
-                    // Like a typed send: the model (a draft's, or a pick since the last
-                    // send) goes just before the prompt, and a refused one sends nothing.
+                    // Like a typed send: the agent, then the model (a draft's, or a pick since
+                    // the last send) go just before the prompt, and a refused one sends nothing.
+                    val agent = target.agent
                     val model = target.model
                     var refused: VoiceWorkAdmission? = null
-                    if (model != null) {
+                    if (agent != null) {
+                        try {
+                            budget.required { client.switchAgent(target.server, sessionID, agent) }
+                        } catch (error: OpenCodeClientError) {
+                            if (created == null) throw error.copy(message = "Couldn’t switch agent: ${error.message}")
+                            refused = VoiceWorkAdmission(promptID = null, createdSession = created, agentError = error)
+                        }
+                    }
+                    if (model != null && refused == null) {
                         try {
                             budget.required { client.switchModel(target.server, sessionID, model) }
                         } catch (error: OpenCodeClientError) {

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">לא ניתן להוסיף פריטים משותפים</string>
+    <string name="app_alert_open_session_failed_title">לא ניתן לפתוח את ההפעלה</string>
+    <string name="app_alert_pairing_failed_title">לא ניתן לצמד לשרת</string>
+    <string name="app_pairing_confirm">צימוד</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">שרתים</string>
+    <string name="app_servers_back_description">חזרה אל %1$s</string>
+    <string name="app_server_fallback_name">שרת</string>
+    <string name="app_connection_intro_returning">המשך מהמקום שבו הפסקת, או בצע צימוד עם מחשב נוסף.</string>
+    <string name="app_connection_enter_manually">הזן שרת ידנית</string>
+    <string name="app_connection_scan_pairing_code">סרוק קוד צימוד</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">מתחבר</string>
+    <string name="app_servers_edit_description">עריכת %1$s</string>
+    <string name="app_servers_remove_description">הסרת %1$s</string>
+    <string name="app_servers_remove_confirm_title">להסיר את %1$s?</string>
+    <string name="app_servers_remove_confirm_message">פעולה זו תמחק את הכתובת והסיסמה מ%1$s זה. ההפעלות בשרת לא יושפעו.</string>
+    <string name="app_servers_remove_confirm">הסר שרת</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">שלב: %1$s</string>
+    <string name="app_error_server">שרת: %1$s</string>
+    <string name="app_error_attempt">ניסיון: %1$d</string>
+    <string name="app_error_copy_report">העתק דוח שגיאה</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">שרת חדש</string>
+    <string name="app_server_form_edit_title">ערוך שרת</string>
+    <string name="app_server_form_name">שם</string>
+    <string name="app_server_form_address">כתובת שרת</string>
+    <string name="app_server_form_username">שם משתמש</string>
+    <string name="app_server_form_password">סיסמה</string>
+    <string name="app_server_form_hide_password_description">הסתר סיסמה</string>
+    <string name="app_server_form_show_password_description">הצג סיסמה</string>
+    <string name="app_server_form_connect">התחבר</string>
+    <string name="app_server_form_save_and_connect">שמור והתחבר</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">כותרות</string>
+    <string name="app_server_form_header_name">שם</string>
+    <string name="app_server_form_header_name_description">שם כותרת %1$d</string>
+    <string name="app_server_form_header_value">ערך</string>
+    <string name="app_server_form_header_value_description">ערך כותרת %1$d</string>
+    <string name="app_server_form_header_remove_description">הסרת כותרת %1$d</string>
+    <string name="app_server_form_header_add">הוסף כותרת</string>
+    <string name="app_server_form_headers_detail">נשלחות בכל בקשה, עבור proxy שלפני השרת, כמו Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">\"%1$s\" אינו שם כותרת תקין</string>
+    <string name="app_server_form_header_invalid_value">הערך של %1$s לא יכול להכיל מעבר שורה</string>
+    <string name="app_server_form_name_placeholder">אופציונלי</string>
+    <string name="app_connection_progress_pairing">מבצע צימוד</string>
+    <string name="app_connection_progress_connecting">מתחבר</string>
+    <string name="app_connection_progress_loading_sessions">טוען הפעלות</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">לבצע צימוד עם %1$s?</string>
+    <string name="app_pairing_confirm_try_one">OpenCode ינסה את %1$s ויעבור לכתובת הראשונה שתגיב.</string>
+    <string name="app_pairing_confirm_pair_one">OpenCode יבצע צימוד עם %1$s ויעבור אליו.</string>
+    <string name="app_pairing_confirm_try_two">OpenCode ינסה את %1$s ואת %2$s ויעבור לכתובת הראשונה שתגיב.</string>
+    <string name="app_pairing_confirm_try_many">OpenCode ינסה את %1$s ואת %2$s ויעבור לכתובת הראשונה שתגיב.</string>
+    <string name="app_pairing_confirm_replaces">%1$s ייתכן שפרטי ההתחברות השמורים עבור %2$s יוחלפו.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">צימוד</string>
+    <string name="app_error_phase_connect">התחברות</string>
+    <string name="app_error_phase_load_sessions">טעינת הפעלות</string>
+    <string name="app_error_candidate_detail">מועמד %1$d: %2$s</string>
+    <string name="app_error_invalid_address">לא זמין (כתובת לא תקינה)</string>
+    <string name="app_error_title_pair">לא ניתן לבצע צימוד</string>
+    <string name="app_error_title_load_sessions">לא ניתן לטעון את ההפעלות</string>
+    <string name="app_error_title_connect">לא ניתן להתחבר אל %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">לא ניתן להתחבר אל %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">השרת</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">שם</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">הלוח שלך ריק</string>
+    <string name="app_paste_not_a_pairing_link">זה לא קישור צימוד</string>
+    <string name="app_server_no_longer_saved">השרת הזה כבר לא שמור ב%1$s זה. התחבר אליו שוב כדי לפתוח את ההפעלה.</string>
+    <string name="app_session_no_longer_available">ייתכן שהיא נמחקה, או שהשרת לא זמין.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">מחובר אל %1$s</string>
+    <string name="app_pairing_invalid_code">זה לא קוד צימוד של OpenCode. פתח את הגדרות ‹ צימוד ב-OpenCode Desktop או הרץ opencode pair --remote, ואז סרוק את קוד ה-QR או הדבק את הקישור.</string>
+    <string name="app_pairing_unusable_address">לא ניתן להשתמש בכתובת \"%1$s\" מקוד הצימוד הזה: היא %2$s.</string>
+    <string name="app_pairing_loopback">השרת הזה מאזין רק ב-localhost, ולכן %1$s זה לא יכול לגשת אליו. פתח את הגדרות ‹ צימוד ב-OpenCode Desktop או הרץ opencode pair --remote כדי להתחבר מכל רשת.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">השרת ששיתפת אליו כבר לא שמור במכשיר הזה. התחבר אליו שוב, ואז שתף שוב.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">שימוש אחרון</string>
+    <string name="app_server_form_hint_new">הדבק את הקישור שהפקודה `opencode pair --remote` מדפיסה כדי לבצע צימוד, או השתמש בכתובת ובסיסמה ששרת OpenCode שלך פועל איתן. שם המשתמש הוא בדרך כלל opencode.</string>
+    <string name="app_server_form_hint_edit_paired">השינויים נשמרים ברגע שהשרת הזה מתחבר. השרת הזה צומד, ולכן הסיסמה שלו היא אסימון הפעלה; סרוק קוד צימוד חדש במקום לשנות אותה.</string>
+    <string name="app_server_form_hint_edit">השינויים נשמרים ברגע שהשרת הזה מתחבר.</string>
+</resources>

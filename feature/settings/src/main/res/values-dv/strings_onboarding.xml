@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New -->
+    <string name="settings_whatsnew_developer_updates">ޑިވެލޮޕަރ އަޕްޑޭޓްތައް</string>
+    <string name="settings_whatsnew_smaller_changes">ކުދި ބަދަލުތައް</string>
+    <string name="settings_whatsnew_title">އައު ކަންކަން</string>
+    <string name="settings_whatsnew_options_description">އައު ކަންކަމުގެ އޮޕްޝަންތައް</string>
+    <string name="settings_whatsnew_show_in_drawer">ޑްރޯވަރގައި ދައްކާ</string>
+    <string name="settings_whatsnew_new_state">އައު</string>
+
+    <!-- What’s New: WhatsNewActions -->
+    <string name="settings_whatsnew_action_new_session">އައު ސެޝަން</string>
+    <string name="settings_whatsnew_action_try_it">ތަޖުރިބާކޮށްލާ</string>
+    <string name="settings_whatsnew_action_try_it_hint">ޕްރޮމްޕްޓް ލިޔެފައިވާ އައު ސެޝަނެއް ހުޅުވާ</string>
+    <string name="settings_whatsnew_action_choose_model">މޮޑެލެއް ހޮވާ</string>
+    <string name="settings_whatsnew_action_start_call">ކޯލެއް ފަށާ</string>
+    <string name="settings_whatsnew_action_set_up_voice">އަޑު ސެޓަޕް ކުރާ</string>
+    <string name="settings_whatsnew_action_manage_servers">ސަރވަރތައް މެނޭޖްކުރާ</string>
+    <string name="settings_whatsnew_action_open_page">%1$s ހުޅުވާ</string>
+    <string name="settings_whatsnew_page_servers">ސަރވަރތައް</string>
+    <string name="settings_resonance_clipboard_empty">ތިބާގެ ކްލިޕްބޯޑުގައި އެއްޗެއް ނެތް</string>
+    <string name="settings_resonance_link_problem">ސެޓިންގްސް ← ޕެއަރިންގ ނުވަތަ opencode pair --remote އިން ލިބޭ ފުރިހަމަ ޕެއަރިންގ ލިންކެއް ޖަހާ.</string>
+    <string name="settings_resonance_title">ތިބާގެ ކޮމްޕިއުޓަރާ ޕެއަރ ކުރާ</string>
+    <string name="settings_resonance_mode_label">OpenCode ހިންގާ ތަން</string>
+    <string name="settings_resonance_mode_desktop">ޑެސްކްޓޮޕް</string>
+    <string name="settings_resonance_mode_cli">CLI</string>
+    <string name="settings_resonance_desktop_step_open">ތިބާގެ ކޮމްޕިއުޓަރުގައި **OpenCode** ހުޅުވާ</string>
+    <string name="settings_resonance_desktop_step_settings">**ސެޓިންގްސް ← ޕެއަރިންގ** އަށް ވަދޭ</string>
+    <string name="settings_resonance_desktop_step_pair">**ޑިވައިސް ޕެއަރ ކުރާ** އަށް ކްލިކް ކުރާ</string>
+    <string name="settings_resonance_cli_step_run">ތިބާގެ ޓާމިނަލްގައި ހިންގާ</string>
+    <string name="settings_resonance_cli_step_scan">އޭގެން ދައްކާ QR ކޯޑް ސްކޭން ކުރާ</string>
+    <string name="settings_resonance_step">%1$d، %2$s</string>
+    <string name="settings_resonance_copy_command">%1$s ކޮޕީކުރާ</string>
+    <string name="settings_resonance_scan_code">ކޯޑް ސްކޭން ކުރާ</string>
+    <string name="settings_resonance_add_manually">ސަރވަރ އަމިއްލައަށް އިތުރުކުރާ</string>
+    <string name="settings_resonance_scan_hint">ކޮމްޕިއުޓަރުގައިވާ ކޯޑަށް އަމާޒުކުރާ</string>
+    <string name="settings_resonance_paste_link">ލިންކް ޕޭސްޓް ކުރާ</string>
+    <string name="settings_resonance_no_camera_title">ކެމެރާ ލިބެން ނެތް</string>
+    <string name="settings_resonance_camera_off_title">ކެމެރާގެ ހުއްދަ އޮފްވެފައި</string>
+    <string name="settings_resonance_camera_off_message">ޕެއަރިންގ ކޯޑް ސްކޭން ކުރުމަށް ސެޓިންގްސްއިން ކެމެރާގެ ހުއްދަ ދީ، ނުވަތަ އޭގެ ބަދަލުގައި ލިންކް ޕޭސްޓް ކުރާ.</string>
+    <string name="settings_resonance_no_camera_message">ތިބާގެ ކޮމްޕިއުޓަރުގައި `opencode pair --remote` އިން ދައްކާ ލިންކް ކޮޕީކޮށް، މިތަނުގައި ޕޭސްޓް ކުރާ.</string>
+    <string name="settings_resonance_pairing">ޕެއަރ ކުރަމުން…</string>
+    <string name="settings_resonance_connected">ގުޅިފައިވަނީ\n%1$s</string>
+    <string name="settings_resonance_failure_title">ޕެއަރ ނުކުރެވުނު</string>
+    <string name="settings_resonance_copy_error_report">އެރަރ ރިޕޯޓް ކޮޕީކުރާ</string>
+    <string name="settings_resonance_add_server">ސަރވަރ އިތުރުކުރާ</string>
+    <string name="settings_resonance_link_header">ޕެއަރިންގ ލިންކް</string>
+    <string name="settings_resonance_link_hint">ޑެސްކްޓޮޕްގެ **ސެޓިންގްސް ← ޕެއަރިންގ** އިން ކޮޕީކުރާ، ނުވަތަ `opencode pair --remote` ހިންގާ.</string>
+    <string name="settings_resonance_name_header">ސަރވަރގެ ނަން (އިޚްތިޔާރީ)</string>
+    <string name="settings_resonance_name_label">ސަރވަރގެ ނަން</string>
+    <string name="settings_resonance_paste">ޕޭސްޓް</string>
+    <string name="settings_resonance_pasted">ޕޭސްޓްވެއްޖެ</string>
+    <string name="settings_resonance_connect">ގުޅުވުން</string>
+    <string name="settings_resonance_address_header">ސަރވަރގެ އެޑްރެސް</string>
+    <string name="settings_resonance_password_header">ޕާސްވޯޑް</string>
+    <string name="settings_resonance_hide_password">ޕާސްވޯޑް ފޮރުވާ</string>
+    <string name="settings_resonance_show_password">ޕާސްވޯޑް ދައްކާ</string>
+    <string name="settings_resonance_password_hint">އެ ބެލުމަށް، ސަރވަރ ހުންނަ ކޮމްޕިއުޓަރުގައި `opencode service get password` ހިންގާ.</string>
+    <string name="settings_resonance_address_problem">ޞައްޙަ HTTP ނުވަތަ HTTPS ސަރވަރ އެޑްރެހެއް ޖަހާ.</string>
+    <string name="settings_resonance_no_link_prompt">ޕެއަރިންގ ލިންކެއް ނެތް؟</string>
+    <string name="settings_resonance_enter_address">ސަރވަރ އެޑްރެހެއް ޖަހާ</string>
+    <string name="settings_resonance_have_link_prompt">ޕެއަރިންގ ލިންކެއް އެބައޮތް؟</string>
+    <string name="settings_resonance_use_link">ޕެއަރިންގ ލިންކް ބޭނުންކުރާ</string>
+    <string name="settings_resonance_username_header">ޔޫޒަރނޭމް</string>
+    <string name="settings_resonance_headers_header">ހެޑަރތައް</string>
+    <string name="settings_resonance_header_name">ނަން</string>
+    <string name="settings_resonance_header_name_description">ހެޑަރ %1$d ގެ ނަން</string>
+    <string name="settings_resonance_header_value">ވެލިއު</string>
+    <string name="settings_resonance_header_value_description">ހެޑަރ %1$d ގެ ވެލިއު</string>
+    <string name="settings_resonance_header_remove_description">ހެޑަރ %1$d ނައްތާލާ</string>
+    <string name="settings_resonance_header_add">ހެޑަރ އިތުރުކުރާ</string>
+    <string name="settings_resonance_headers_detail">ސަރވަރގެ ކުރިމަތީގައި ހުންނަ Cloudflare Access ފަދަ ޕްރޮކްސީއަކަށް، ކޮންމެ ރިކުއެސްޓަކާއެކު ފޮނުވޭނެ.</string>
+    <string name="settings_resonance_pair">ޕެއަރ ކުރުން</string>
+</resources>

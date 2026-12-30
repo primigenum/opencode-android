@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Inicia la sessió al navegador, desa una tecla API o fes servir un inici de sessió que ja tinguis al teu servidor OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Comença des de /connect per triar un dels models nous just després de connectar-te. Canvia de compte, canvia\'n el nom o elimina\'n en qualsevol moment.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Escriu /connect al redactor i tria un proveïdor</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Obre la sessió on eres. Tria Nova sessió o una sessió concreta a Configuració › Sessions.</string>
 </resources>

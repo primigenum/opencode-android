@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Rodyti apvalkalo išvestį</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Rodyti tikslą</string>
+    <string name="session_goal_capsule">Tikslas</string>
     <string name="session_goal_following">Siekiama tikslo</string>
     <string name="session_goal_paused">Tikslas pristabdytas</string>
     <string name="session_goal_reached">Tikslas pasiektas</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Neperskaitytas</string>
     <string name="session_mute">Nutildyti</string>
     <string name="session_muted">Nutildytas</string>
+    <string name="session_open_at_launch">Atidaryti paleidžiant</string>
     <string name="session_compact">Glaudinti seansą</string>
     <string name="session_fork">Atskirti į naują seansą</string>
     <string name="session_toggle_on_description">Įjungta</string>
@@ -173,9 +175,9 @@
     <string name="session_shell_stop_confirm_title">Stabdyti šį apvalkalą?</string>
     <string name="session_shell_stop_confirm_message">Komanda bus nutraukta dabar. Čia rodoma išvestis liks, kol uždarysite apvalkalą.</string>
     <string name="session_shell_stop">Stabdyti apvalkalą</string>
+    <string name="session_shell_copy_output">Kopijuoti išvestį</string>
     <string name="session_shell_output_description">Apvalkalo išvestis</string>
     <string name="session_terminal_output_description">Terminalo išvestis</string>
-    <string name="session_shell_copy_output">Kopijuoti išvestį</string>
     <string name="session_shell_share_output">Bendrinti išvestį</string>
     <string name="session_shell_earlier_output_hidden">Ankstesnė išvestis paslėpta</string>
     <string name="session_shell_showing_last_output">Rodomi paskutiniai 4 MB</string>
@@ -249,6 +251,12 @@
         <item quantity="many">%1$d scenarijaus</item>
         <item quantity="other">%1$d scenarijų</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d fone</item>
+        <item quantity="few">%1$d fone</item>
+        <item quantity="many">%1$d fone</item>
+        <item quantity="other">%1$d fone</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d s</string>
     <string name="session_background_work_elapsed_minutes">%1$d min. %2$s s</string>
@@ -296,6 +304,7 @@
     <string name="session_undo_message_failed">Nepavyko anuliuoti žinutės: %1$s</string>
     <string name="session_revert_failed">Nepavyko grąžinti</string>
     <string name="session_revert_failed_details">Nepavyko grąžinti: %1$s</string>
+    <string name="session_request_reply_refused">Serveris atmetė šį atsakymą</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nepavyko pervardyti seanso</string>
@@ -337,6 +346,9 @@
     <string name="session_starter_project_purpose">Kam skirtas šis projektas?</string>
     <string name="session_starter_code_tour">Trumpai supažindink su kodu</string>
     <string name="session_starter_recent_changes">Kas čia neseniai pasikeitė?</string>
+    <string name="session_starter_get_set_up">Padėk man pradėti naudotis OpenCode</string>
+    <string name="session_starter_what_can_you_do">Kuo gali man padėti?</string>
+    <string name="session_starter_organize_plan">Padėk man susidėlioti sąrašą ar planą</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepavyko atnaujinti išvesties</string>

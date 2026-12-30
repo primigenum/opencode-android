@@ -17,15 +17,15 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentDisplayName
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeModel
+import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
-import ai.opencode.server.model.model
-import ai.opencode.server.model.savedLevel
+import ai.opencode.server.model.offered
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlin.time.Duration.Companion.seconds
 
 // Agent Selection (`SharedKeys.agentSelection`): the composer's agent menu. A pick is
-// remembered per session (`sessionAgents`) and, like a model pick, applied (`POST …/agent`) just
+// remembered per session (`sessionAgents`, with each agent's model in `sessionAgentModels`) and, like a model pick, applied (`POST …/agent`) just
 // before the next send; a draft starts with its pick, else the Settings default (`defaultAgentID`).
 
 /** Agent Selection's part of the session's state. */
@@ -42,12 +42,17 @@ data class AgentSelectionState(
      * composer expands) asks only for another folder's.
      */
     val listedDirectory: ListedDirectory? = null,
-    /** The server's default model, for a draft whose agent names none. */
+    /** The server's default model. */
     val defaultModel: OpenCodeModel? = null,
-    /** A draft's hand-picked model for each agent it was picked under, brought back when that agent is picked again. */
+    /** The `model` the person's OpenCode config sets. */
+    val configuredModel: OpenCodeModelRef? = null,
+    /** The model a draft took by itself (`agentDefaultModel`): any other on it was picked by hand. */
+    val automaticModel: OpenCodeModelRef? = null,
+    /** The hand-picked model each agent left in a draft goes back to. A session's are in `sessionAgentModels`. */
     val draftModelPicks: Map<String, OpenCodeModelRef> = emptyMap(),
     val isEnabled: Shared<Boolean> = shared(SharedKeys.agentSelection),
     val sessionAgents: Shared<Map<String, String>> = shared(AgentPickerSharedKeys.sessionAgents),
+    val sessionAgentModels: Shared<Map<String, Map<String, OpenCodeModelRef>>> = shared(AgentPickerSharedKeys.sessionAgentModels),
     val defaultAgentID: Shared<String> = shared(AgentPickerSharedKeys.defaultAgentID),
     val knownPrimaryAgents: Shared<List<OpenCodeAutocompleteAgent>> = shared(AgentPickerSharedKeys.knownPrimaryAgents),
 )
@@ -136,13 +141,9 @@ internal fun SessionFeature.reduceAgents(state: State, action: Action): Reduced<
             Reduced(state)
         } else {
             haptics.play(Haptic.selection)
-            val session = state.session
-            if (session != null) {
-                state.agentSelection.sessionAgents.update { it + (session.id to id) }
-                Reduced(state)
-            } else {
-                Reduced(state.pickingDraftAgent(id))
-            }
+            // The agent is saved at once, so its waiting model is too: a killed app brings both back.
+            val persistence = composerPersistence
+            Reduced(state.pickingAgent(id), Effect.run { persistence.flush() })
         }
     }
 
@@ -150,10 +151,6 @@ internal fun SessionFeature.reduceAgents(state: State, action: Action): Reduced<
 
     else -> Reduced(state)
 }
-
-/** The pick a send would apply now, while Agent Selection is on. */
-internal fun SessionFeature.waitingAgent(state: State): String? =
-    if (state.agentSelection.isEnabled.value) state.sendAgent else null
 
 /** A queued send's message started with its agent still waiting. */
 internal fun SessionFeature.applyDueAgentPick(state: State): Reduced<State, Action> {
@@ -179,10 +176,12 @@ internal fun SessionFeature.applyQueuedAgentPick(agent: String, sessionID: Strin
     }
 }
 
-/** A draft's pick (or the default it started with) becomes its session's. */
+/** A draft's pick (or the default it started with) and its agents' models become its session's. */
 internal fun SessionFeature.adoptDraftAgent(sessionID: String, state: State): State {
     val picked = state.draftAgent
-    val next = state.withDraftAgent(null)
+    val models = state.agentSelection.draftModelPicks
+    if (models.isNotEmpty()) state.agentSelection.sessionAgentModels.update { it + (sessionID to models) }
+    val next = state.copy(agentSelection = state.agentSelection.copy(draftAgent = null, draftModelPicks = emptyMap()))
     if (!next.agentSelection.isEnabled.value) return next
     val agent = picked ?: next.defaultAgentID.ifEmpty { null } ?: return next
     if (next.sessionAgents[sessionID] != agent) {
@@ -194,12 +193,8 @@ internal fun SessionFeature.adoptDraftAgent(sessionID: String, state: State): St
 // region `SessionFeature.State` members
 
 val State.primaryAgents: List<OpenCodeAutocompleteAgent> get() = agentSelection.primaryAgents
-fun State.withPrimaryAgents(value: List<OpenCodeAutocompleteAgent>): State {
-    val next = copy(agentSelection = agentSelection.copy(primaryAgents = value))
-    val model = currentModel
-    if (session != null || model == null || model != draftDefaultModel) return next
-    return next.copy(currentModel = next.draftDefaultModel)
-}
+fun State.withPrimaryAgents(value: List<OpenCodeAutocompleteAgent>): State =
+    copy(agentSelection = agentSelection.copy(primaryAgents = value)).choosingDraftModel()
 
 val State.draftAgent: String? get() = agentSelection.draftAgent
 fun State.withDraftAgent(value: String?): State = copy(agentSelection = agentSelection.copy(draftAgent = value))
@@ -224,6 +219,11 @@ fun State.agentApplied(agent: String, sessionID: String): State {
     }
     val session = next.session
     if (session != null && session.id == sessionID && session.agent != agent) next = next.copy(session = session.copy(agent = agent))
+    // A call on a family member off screen holds its own copy.
+    val voice = next.voice
+    if (voice != null && voice.target.sessionID == sessionID && voice.pendingAgent == agent) {
+        next = next.copy(voice = voice.copy(pendingAgent = null))
+    }
     return next
 }
 
@@ -245,48 +245,54 @@ val State.currentAgentName: String
     }
 
 /**
- * The agent a draft's first send runs as. With Agent Selection off none is sent, so it's the
+ * The agent the next send runs as. With Agent Selection off a draft sends none, so it's the
  * server's default, which the server lists first.
  */
-private val State.draftModelAgent: OpenCodeAutocompleteAgent?
+private val State.modelAgent: OpenCodeAutocompleteAgent?
     get() {
         val id = if (agentSelection.isEnabled.value) currentAgentID else primaryAgents.firstOrNull()?.id
         return primaryAgents.firstOrNull { it.id == id }
     }
 
-/**
- * A draft's model until a hand pick: its agent's model when the server offers it, else the
- * server's default. The level last picked for the model wins over the agent's.
- */
-internal val State.draftDefaultModel: OpenCodeModelRef?
+/** The agent's model until a hand pick: its own when the server offers it, else the one a new session starts on. */
+private val State.agentDefaultModel: OpenCodeModelRef?
     get() {
         val levels = modelVariants.value
-        val configured = draftModelAgent?.model
-        if (configured != null) {
-            val model = models.model(configured)
-            if (model != null) {
-                val level = if (levels[model.id] == null && configured.variant in model.variants) configured.variant else model.savedLevel(levels)
-                return model.ref(level)
-            }
-        }
-        val fallback = agentSelection.defaultModel ?: return null
-        val model = models.model(fallback.ref) ?: fallback
-        return model.ref(model.savedLevel(levels))
+        val own = models.offered(modelAgent?.model, levels)
+        if (own != null) return own
+        return OpenCodeModelCatalog(models, agentSelection.defaultModel, agentSelection.configuredModel).newSessionModel(levels, recentModelIDs.value)
     }
 
-/** A draft's agent pick: the model picked by hand for the last agent is kept for it, and the new agent's comes back. */
-private fun State.pickingDraftAgent(id: String): State {
-    var picks = agentSelection.draftModelPicks
+/** A draft without a hand pick follows its agent, the catalog and the recents as they arrive. */
+internal fun State.choosingDraftModel(): State {
+    if (session != null || currentModel != agentSelection.automaticModel) return this
+    val model = agentDefaultModel
+    return copy(currentModel = model, agentSelection = agentSelection.copy(automaticModel = model))
+}
+
+/**
+ * The model follows the agent: the last agent's is kept for it (a draft's only when picked by
+ * hand), and the new agent's comes back. In a session it waits for the next send, as a hand pick does.
+ */
+private fun State.pickingAgent(id: String): State {
+    val session = session
+    var picks = if (session == null) agentSelection.draftModelPicks else agentSelection.sessionAgentModels.value[session.id].orEmpty()
     val previous = currentAgentID
     val model = currentModel
     if (previous != null) {
-        picks = if (model != null && model != draftDefaultModel) picks + (previous to model) else picks - previous
+        val keepsModel = model != null && (session != null || model != agentSelection.automaticModel)
+        picks = if (keepsModel) picks + (previous to model) else picks - previous
     }
-    val next = withDraftAgent(id)
-    return next.copy(
-        currentModel = picks[id] ?: next.draftDefaultModel,
-        agentSelection = next.agentSelection.copy(draftModelPicks = picks),
-    )
+    // A model saved for the agent may have gone from the server since.
+    val saved = picks[id]?.takeIf { models.isEmpty() || SessionFeature.catalog(models, offers = it) }
+    if (session == null) {
+        val draft = copy(currentModel = saved, agentSelection = agentSelection.copy(draftAgent = id, draftModelPicks = picks, automaticModel = null))
+        return if (saved == null) draft.choosingDraftModel() else draft
+    }
+    agentSelection.sessionAgents.update { it + (session.id to id) }
+    agentSelection.sessionAgentModels.update { it + (session.id to picks) }
+    val picked = saved ?: agentDefaultModel ?: return this
+    return copy(currentModel = picked, pendingModel = if (picked == session.model) null else picked)
 }
 
 /** The agent a send applies first, or null when the session already has it. */
@@ -296,5 +302,8 @@ val State.sendAgent: String?
         val picked = sessionAgents[session.id] ?: return null
         return if (picked != session.agent) picked else null
     }
+
+/** The pick a send or a call's request would apply now, while Agent Selection is on. */
+val State.waitingAgent: String? get() = if (agentSelection.isEnabled.value) sendAgent else null
 
 // endregion

@@ -139,6 +139,25 @@ class TranscriptCachePersistenceTests {
     }
 
     @Test
+    fun transcriptPersistenceKeepsSmallerEntriesAfterAnOversizedOne() {
+        fun entry(sessionID: String, text: String) = CachedTranscriptSnapshots.Entry(
+            serverID = "server",
+            sessionID = sessionID,
+            updatedAt = date(1),
+            items = listOf(OpenCodeTranscriptItem.UserText(id = "m_$sessionID", text = text)),
+        )
+        val entries = listOf(
+            entry("ses_small_first", "first"),
+            entry("ses_big", "x".repeat(CachedTranscriptSnapshots.MAXIMUM_BYTES)),
+            entry("ses_small_last", "last"),
+        )
+        val data = requireNotNull(CachedTranscriptSnapshots(entries = entries).encodedForPersistence())
+        val decoded = decoder.decodeFromString(CachedTranscriptSnapshots.serializer(), data.decodeToString())
+
+        assertEquals(listOf("ses_small_first", "ses_small_last"), decoded.entries.map { it.sessionID })
+    }
+
+    @Test
     fun transcriptPersistenceSkipsAnOversizedEntryWithoutEncodingAllOfIt() {
         val text = "x".repeat(16_000_000)
         val items = (0 until 64).map { index -> OpenCodeTranscriptItem.Info(id = "m_$index", text = text) }

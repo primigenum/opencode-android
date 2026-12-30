@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Seansiloend</string>
     <string name="settings_sessions_group_by">Rühmita</string>
     <string name="settings_sessions_open_sessions">Avatud seansid</string>
+    <string name="settings_sessions_open_at_launch">Ava käivitamisel</string>
+    <string name="settings_sessions_open_at_launch_new_session">Uus seanss</string>
+    <string name="settings_sessions_open_at_launch_last_session">Viimane seanss</string>
+    <string name="settings_sessions_open_at_launch_footer">Mida rakendus näitab, kui selle avad või mõne aja pärast tagasi tuled. Vali seanss selle menüüst valikuga „Ava käivitamisel“.</string>
     <string name="settings_sessions_open_sessions_footer">„Avatud seansid“ hoiab seansid, mille avad, loendi ülaosas, kuni need sulged.</string>
     <string name="settings_sessions_servers_header">Näita seansse serveritest</string>
     <string name="settings_sessions_servers_footer">Seansiloend näitab ka sinu teiste serverite seansse. Seansi avamisel minnakse üle selle serverile.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Ava link</string>
     <string name="settings_connections_form_finished">Valmis</string>
     <string name="settings_connections_form_number">Peab olema arv</string>
-    <string name="settings_server_config_name">Konfiguratsiooni nimi</string>
-    <string name="settings_server_paste_code">Kleebi kood</string>
-    <string name="settings_server_sign_in">Logi sisse</string>
-    <string name="settings_server_needs_auth">Tööriistad töötavad pärast sisselogimist. Sisselogimine avab %1$s brauseris.</string>
     <string name="settings_connections_connecting">Ühendamine…</string>
     <string name="settings_connections_browser_description">Avaneb brauser, et saaksid %1$s kontole sisse logida. Kui oled valmis, tule siia tagasi.</string>
     <string name="settings_connections_code_description">Avaneb brauser, et saaksid %1$s kontole sisse logida. Kleebi saadud autoriseerimiskood siia alla.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Nime kasutab ainult see %1$s. Jäta tühjaks, et kasutada nime „%2$s“.</string>
     <string name="settings_server_status">Olek</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfiguratsiooni nimi</string>
+    <string name="settings_server_paste_code">Kleebi kood</string>
+    <string name="settings_server_sign_in">Logi sisse</string>
+    <string name="settings_server_needs_auth">Tööriistad töötavad pärast sisselogimist. Sisselogimine avab %1$s brauseris.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serverid</string>

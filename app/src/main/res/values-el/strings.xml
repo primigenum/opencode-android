@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Έγινε σύνδεση με %1$s</string>
-    <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης OpenCode. Εκτελέστε opencode pair --remote στον υπολογιστή σας και σαρώστε τον κωδικό QR ή επικολλήστε τον σύνδεσμο που εμφανίζεται.</string>
+    <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης του OpenCode. Ανοίξτε Ρυθμίσεις › Ζευγοποίηση στο OpenCode Desktop ή εκτελέστε opencode pair --remote και μετά σαρώστε τον κωδικό QR ή επικολλήστε τον σύνδεσμο.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
-    <string name="app_pairing_loopback">Αυτός ο διακομιστής δέχεται συνδέσεις μόνο στο localhost, οπότε αυτό το %1$s δεν μπορεί να συνδεθεί. Εκτελέστε αντί γι’ αυτό opencode pair --remote στον υπολογιστή σας, για σύνδεση από οποιοδήποτε δίκτυο.</string>
+    <string name="app_pairing_loopback">Αυτός ο διακομιστής ακούει μόνο στο localhost, οπότε αυτό το %1$s δεν έχει πρόσβαση σε αυτόν. Ανοίξτε Ρυθμίσεις › Ζευγοποίηση στο OpenCode Desktop ή εκτελέστε opencode pair --remote για να συνδεθείτε από οποιοδήποτε δίκτυο.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Ο διακομιστής στον οποίο κάνατε κοινοποίηση δεν είναι πλέον αποθηκευμένος σε αυτή τη συσκευή. Συνδεθείτε ξανά και επαναλάβετε την κοινοποίηση.</string>

@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Koblet til %1$s</string>
-    <string name="app_pairing_invalid_code">Dette er ikke en sammenkoblingskode for OpenCode. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken som vises.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en sammenkoblingskode for OpenCode. Åpne Innstillinger › Sammenkobling i OpenCode-skrivebordsappen eller kjør opencode pair --remote, og skann så QR-koden eller lim inn lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
-    <string name="app_pairing_loopback">Denne serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Kjør heller opencode pair --remote på datamaskinen. Det fungerer fra alle nettverk.</string>
+    <string name="app_pairing_loopback">Den serveren lytter bare på localhost, så den kan ikke nås fra %1$s. Åpne Innstillinger › Sammenkobling i OpenCode-skrivebordsappen eller kjør opencode pair --remote for å koble til fra alle nettverk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren du delte til, er ikke lenger lagret på denne enheten. Koble til den igjen, og del på nytt.</string>

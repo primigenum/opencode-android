@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Поврзано со %1$s</string>
-    <string name="app_pairing_invalid_code">Тоа не е код за спарување со OpenCode. Изврши opencode pair --remote на компјутерот, па скенирај го QR кодот или залепи ја прикажаната врска.</string>
+    <string name="app_pairing_invalid_code">Тоа не е код за спарување за OpenCode. Отвори Поставки › Спарување во OpenCode Десктоп или изврши opencode pair --remote, па скенирај го QR кодот или залепи ја врската.</string>
     <string name="app_pairing_unusable_address">Не може да се користи „%1$s“ од овој код за спарување: %2$s.</string>
-    <string name="app_pairing_loopback">Тој сервер слуша само на localhost, па не е достапен од овој %1$s. Наместо тоа, изврши opencode pair --remote на компјутерот, што работи од секоја мрежа.</string>
+    <string name="app_pairing_loopback">Тој сервер слуша само на localhost, па овој %1$s не може да пристапи до него. Отвори Поставки › Спарување во OpenCode Десктоп или изврши opencode pair --remote за да се поврзеш од која било мрежа.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Серверот на кој сподели повеќе не е зачуван на овој уред. Поврзи се повторно со него, па сподели повторно.</string>

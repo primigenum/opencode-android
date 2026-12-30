@@ -148,6 +148,7 @@
         <item quantity="one">%1$d सेशन हटाया नहीं जा सका</item>
         <item quantity="other">%1$d सेशन हटाए नहीं जा सके</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” का नाम नहीं बदला जा सका</string>
     <string name="drawer_archive_error">“%1$s” संग्रहित नहीं किया जा सका</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d सेशन संग्रहित नहीं किया जा सका</item>

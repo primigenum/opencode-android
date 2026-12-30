@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Palvelimen tietojen lataus epäonnistui</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Suorita `opencode pair --remote` uudelleen.</string>
-    <string name="server_error_pairing_unsupported">Tämä palvelin ei tue pariliitoslinkkejä. Päivitä OpenCode tietokoneellasi tai lisää palvelin käsin.</string>
+    <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Pariliitoslinkit ovat kertakäyttöisiä ja vanhenevat nopeasti – Viestit-sovelluksen tai Slackin linkkiesikatselut voivat käyttää ne. Hae uusi koodi OpenCode Desktopin kohdasta Asetukset › Pariliitos tai suorita `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Laiteparin muodostus epäonnistui, koska tämä palvelin ei tue pariliitoslinkkejä. Päivitä tietokoneesi OpenCode Desktop tai CLI, tai lisää palvelin käsin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Anna kelvollinen palvelimen HTTP- tai HTTPS-URL-osoite.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s Gt</string>
     <string name="server_file_size_terabytes">%1$s Tt</string>
     <string name="server_autocomplete_folder_project">Projekti</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Koti</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Tiedosto</string>

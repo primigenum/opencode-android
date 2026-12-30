@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Autentifică-te în browser, salvează o cheie API sau folosește o autentificare aflată deja pe serverul tău OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Începe cu /connect ca să alegi unul dintre noile modele imediat după conectare. Schimbă, redenumește sau elimină conturi oricând.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Scrie /connect în editorul de mesaje și alege un furnizor</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Deschide sesiunea în care erai. Alege Sesiune nouă sau o anumită sesiune în Setări › Sesiuni.</string>
 </resources>

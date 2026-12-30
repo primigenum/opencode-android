@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s သို့ ချိတ်ဆက်ပြီးပါပြီ</string>
-    <string name="app_pairing_invalid_code">ဒါက OpenCode တွဲချိတ်ကုဒ် မဟုတ်ပါ။ ကွန်ပျူတာတွင် opencode pair --remote ကို လုပ်ဆောင်ပြီး ပြလာသည့် QR ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် လင့်ခ်ကို ကူးထည့်ပါ။</string>
+    <string name="app_pairing_invalid_code">၎င်းသည် OpenCode တွဲချိတ်ကုဒ် မဟုတ်ပါ။ OpenCode ဒက်စ်တော့တွင် ဆက်တင်များ › တွဲချိတ်ခြင်း ကို ဖွင့်ပါ သို့မဟုတ် opencode pair --remote ကို လုပ်ဆောင်ပါ၊ ပြီးနောက် QR ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် လင့်ခ်ကို ကူးထည့်ပါ။</string>
     <string name="app_pairing_unusable_address">ဒီတွဲချိတ်ကုဒ်မှ “%1$s” ကို မသုံးနိုင်ပါ: %2$s။</string>
-    <string name="app_pairing_loopback">ဒီဆာဗာက localhost မှသာ ချိတ်ဆက်မှုကို လက်ခံသဖြင့် ဒီ %1$s မှ ချိတ်ဆက်မရပါ။ ကွန်ပျူတာတွင် opencode pair --remote ကို အစားထိုး လုပ်ဆောင်ပါ။ ကွန်ရက်မရွေး ချိတ်ဆက်နိုင်ပါသည်။</string>
+    <string name="app_pairing_loopback">ထိုဆာဗာသည် localhost တွင်သာ ချိတ်ဆက်မှု လက်ခံထားသောကြောင့် ဤ %1$s မှ ချိတ်ဆက်၍ မရနိုင်ပါ။ မည်သည့်ကွန်ရက်မှမဆို ချိတ်ဆက်ရန် OpenCode ဒက်စ်တော့တွင် ဆက်တင်များ › တွဲချိတ်ခြင်း ကို ဖွင့်ပါ သို့မဟုတ် opencode pair --remote ကို လုပ်ဆောင်ပါ။</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">သင်မျှဝေခဲ့သည့် ဆာဗာကို ဒီစက်တွင် သိမ်းထားခြင်း မရှိတော့ပါ။ ဆာဗာသို့ ပြန်ချိတ်ဆက်ပြီး ထပ်မျှဝေပါ။</string>

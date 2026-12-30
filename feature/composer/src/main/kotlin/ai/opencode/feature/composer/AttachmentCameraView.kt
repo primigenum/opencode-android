@@ -61,6 +61,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -85,6 +86,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -630,18 +632,20 @@ fun AttachmentFocusIndicator(mark: AttachmentFocusMark?) {
     val density = LocalDensity.current
     val side = if (current.locked) 92.dp else 76.dp
     val sidePx = with(density) { side.toPx() }
-    Box(
-        Modifier
-            .offset { IntOffset((current.point.x - sidePx / 2).roundToInt(), (current.point.y - sidePx / 2).roundToInt()) }
-            .size(side)
-            .graphicsLayer {
-                this.alpha = alpha.value
-                scaleX = scale.value
-                scaleY = scale.value
-            }
-            .border(1.5.dp, CameraYellow)
-            .clearAndSetSemantics {},
-    )
+    Box(Modifier.fillMaxSize(), contentAlignment = AbsoluteAlignment.TopLeft) {
+        Box(
+            Modifier
+                .absoluteOffset { IntOffset((current.point.x - sidePx / 2).roundToInt(), (current.point.y - sidePx / 2).roundToInt()) }
+                .size(side)
+                .graphicsLayer {
+                    this.alpha = alpha.value
+                    scaleX = scale.value
+                    scaleY = scale.value
+                }
+                .border(1.5.dp, CameraYellow)
+                .clearAndSetSemantics {},
+        )
+    }
 }
 
 /**

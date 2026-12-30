@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Đã kết nối với %1$s</string>
-    <string name="app_pairing_invalid_code">Đó không phải mã ghép cặp OpenCode. Chạy opencode pair --remote trên máy tính, rồi quét mã QR hoặc dán liên kết được in ra.</string>
+    <string name="app_pairing_invalid_code">Đó không phải mã ghép cặp OpenCode. Mở Cài đặt › Ghép cặp trong OpenCode Desktop hoặc chạy opencode pair --remote, rồi quét mã QR hoặc dán liên kết.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>
-    <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost nên %1$s này không thể kết nối. Hãy chạy opencode pair --remote trên máy tính để kết nối từ bất kỳ mạng nào.</string>
+    <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost, nên %1$s này không truy cập được. Mở Cài đặt › Ghép cặp trong OpenCode Desktop hoặc chạy opencode pair --remote để kết nối từ mọi mạng.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Máy chủ bạn đã chia sẻ đến không còn được lưu trên thiết bị này. Hãy kết nối lại rồi chia sẻ lần nữa.</string>

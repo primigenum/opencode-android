@@ -1,6 +1,7 @@
 package ai.opencode.feature.transcript.markdown
 
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock.InlineCache
+import androidx.compose.ui.unit.LayoutDirection
 
 /**
  * Streaming Markdown that parses each completed block once. The text splits into units at points
@@ -43,6 +44,7 @@ class MarkdownStream internal constructor(
     private var units = ArrayList<Unit>()
     private var committedBlocks = ArrayList<OpenCodeMarkdownBlock>()
     private var committedFiles = HashSet<String>()
+    private var committedDirections = ArrayDeque<Pair<String, LayoutDirection?>>()
     /** The open fence's highlight, reused as it grows and when it closes. */
     private var liveCode: OpenCodeMarkdownBlock.HighlightedCode? = null
 
@@ -58,6 +60,7 @@ class MarkdownStream internal constructor(
         copy.units = ArrayList(units)
         copy.committedBlocks = ArrayList(committedBlocks)
         copy.committedFiles = HashSet(committedFiles)
+        copy.committedDirections = ArrayDeque(committedDirections)
         copy.liveCode = liveCode
         copy.cost = cost
         return copy
@@ -91,7 +94,8 @@ class MarkdownStream internal constructor(
             units = ArrayList(units.subList(0, keep))
             committedBlocks = ArrayList()
             committedFiles = HashSet()
-            for (unit in units) OpenCodeMarkdownBlock.appendSegmentItems(unit.items, committedBlocks, committedFiles)
+            committedDirections = ArrayDeque()
+            for (unit in units) OpenCodeMarkdownBlock.appendSegmentItems(unit.items, committedBlocks, committedFiles, committedDirections)
         }
         source = text
         val reused = committedLength
@@ -100,7 +104,8 @@ class MarkdownStream internal constructor(
         val tailRange = committedLength until text.length
         val blocks = ArrayList(committedBlocks)
         val files = HashSet(committedFiles)
-        OpenCodeMarkdownBlock.appendSegmentItems(parseTail(tail, streaming), blocks, files)
+        val directions = ArrayDeque(committedDirections)
+        OpenCodeMarkdownBlock.appendSegmentItems(parseTail(tail, streaming), blocks, files, directions)
         cost = Cost(costCommitted, tailRange, costParsed, reused)
         return blocks
     }
@@ -163,7 +168,7 @@ class MarkdownStream internal constructor(
         val stored = unit.copy(proofEnd = maxOf(unit.proofEnd, units.lastOrNull()?.proofEnd ?: 0))
         units.add(stored)
         costCommitted.add(stored.start until stored.end)
-        OpenCodeMarkdownBlock.appendSegmentItems(stored.items, committedBlocks, committedFiles)
+        OpenCodeMarkdownBlock.appendSegmentItems(stored.items, committedBlocks, committedFiles, committedDirections)
     }
 
     private fun parse(s: String, start: Int, end: Int): List<InlineCache.SegmentItem> {
@@ -255,7 +260,7 @@ class MarkdownStream internal constructor(
             if (first == ' ' || first == '\t') return false
             // Cheap rejection of prose lines: only a heading or item can start here.
             if (!afterBlank && first.code < 0x80 && first != '#' && first != '-' && first != '*' && first !in '0'..'9') return false
-            val trimmed = SwiftText.trimWhitespace(s.substring(start, end))
+            val trimmed = OpenCodeMarkdownBlock.stripLeadingBidiMarks(SwiftText.trimWhitespace(s.substring(start, end))).second
             if (trimmed.isEmpty() || OpenCodeMarkdownBlock.isThematicBreak(trimmed)) return false
             if (OpenCodeMarkdownBlock.isListItem(trimmed)) return true
             if (afterBlank) {

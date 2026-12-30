@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode အတွက် မိုက်ခရိုဖုန်း အသုံးပြုခွင့် ပိတ်ထားသည်။ ဆက်တင်များတွင် ဖွင့်ပါ။</string>
     <string name="composer_dictation_locale_unsupported">သင့်ဘာသာစကားအတွက် အသံဖြင့် စာရိုက်ခြင်း မရရှိသေးပါ။</string>
     <string name="composer_dictation_audio_unavailable">အသံဖြင့် စာရိုက်ရန် အသံဖမ်းခြင်းကို မစတင်နိုင်ပါ။</string>
-    <string name="composer_dictation_recognizer_failed">အသံကို စာသားအဖြစ် မပြောင်းနိုင်ပါ (အမှား %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">အသံကို စာသားအဖြစ် မပြောင်းနိုင်ပါ</string>
     <string name="composer_dictation_invalid_server_url">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာ URL မမှန်ကန်ပါ။ ဆက်တင်များတွင် စစ်ဆေးပါ။</string>
     <string name="composer_dictation_server_unreachable">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာကို မချိတ်ဆက်နိုင်ပါ။</string>
     <string name="composer_dictation_server_error">အသံဖြင့် စာရိုက်ခြင်း ဆာဗာက အမှား (%1$d) ဖြင့် တုံ့ပြန်ခဲ့သည်။</string>

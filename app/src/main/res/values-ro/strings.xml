@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectat la %1$s</string>
-    <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenCode. Rulează opencode pair --remote pe computer, apoi scanează codul QR sau lipește linkul afișat.</string>
+    <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenCode. Deschide Setări › Asociere în OpenCode Desktop sau rulează opencode pair --remote, apoi scanează codul QR sau lipește linkul.</string>
     <string name="app_pairing_unusable_address">Nu s-a putut folosi adresa „%1$s” din acest cod de asociere: %2$s.</string>
-    <string name="app_pairing_loopback">Serverul acceptă conexiuni doar pe localhost, deci acest %1$s nu îl poate accesa. Rulează în schimb opencode pair --remote pe computer, pentru a te conecta din orice rețea.</string>
+    <string name="app_pairing_loopback">Acel server ascultă doar pe localhost, așa că nu îl poți accesa de pe %1$s. Deschide Setări › Asociere în OpenCode Desktop sau rulează opencode pair --remote pentru a te conecta din orice rețea.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serverul către care ai distribuit nu mai este salvat pe acest dispozitiv. Conectează-te din nou la el, apoi distribuie din nou.</string>

@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Αδυναμία φόρτωσης στοιχείων διακομιστή</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Εκτελέστε ξανά `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenCode στον υπολογιστή σας ή προσθέστε τον διακομιστή χειροκίνητα.</string>
+    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Οι σύνδεσμοι ζευγοποίησης λειτουργούν μία φορά και λήγουν γρήγορα — οι προεπισκοπήσεις συνδέσμων στα Μηνύματα ή στο Slack μπορεί να τους χρησιμοποιήσουν. Λάβετε νέο κωδικό από τις Ρυθμίσεις › Ζευγοποίηση στο OpenCode Desktop ή εκτελέστε `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Δεν ήταν δυνατή η ζευγοποίηση επειδή αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenCode Desktop ή το CLI στον υπολογιστή σας, ή εισαγάγετε τον διακομιστή χειροκίνητα.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Εισαγάγετε έγκυρο URL διακομιστή HTTP ή HTTPS.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Έργο</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Αρχικός φάκελος</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Αρχείο</string>

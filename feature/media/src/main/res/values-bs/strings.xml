@@ -59,9 +59,31 @@
     <string name="media_file_share_downloading_description">Preuzimanje za dijeljenje</string>
     <string name="media_file_confirm_large_message">Veličina datoteke je %1$s. Preuzeti je za pregled na ovom uređaju?</string>
     <string name="media_file_download">Preuzmi</string>
+    <string name="media_file_save_to_downloads">Sačuvaj u preuzimanja</string>
+    <string name="media_file_saved_to_downloads">Sačuvano u preuzimanja</string>
+    <string name="media_file_save_failed">Nije moguće sačuvati datoteku u preuzimanja.</string>
     <string name="media_file_open_in_another_app">Otvori u drugoj aplikaciji</string>
     <string name="media_file_no_app_message">Nijedna aplikacija na ovom uređaju ne može otvoriti ovu datoteku. Podijeli je da je sačuvaš ili pošalješ negdje drugo.</string>
     <string name="media_file_pdf_page_description">Stranica %1$d od %2$d</string>
+
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">Saved to Photos</string>
+    <string name="media_save_failed_title">Couldn’t Save</string>
+    <string name="media_share_failed_title">Couldn’t Share</string>
+    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
+    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
+    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
+    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
+    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
+    <string name="media_export_failed_title">Couldn’t Export</string>
+    <string name="media_export_failed_detail">Try again.</string>
+    <string name="media_more_actions_description">More Actions</string>
+    <string name="media_copy_image">Copy Image</string>
+    <string name="media_copy_path">Copy Path</string>
+    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
+    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
 
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">Datoteka nije pronađena</string>
@@ -203,31 +225,15 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">Dodano: %1$s</string>
     <string name="media_diff_removed_description">Uklonjeno: %1$s</string>
-
-    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
-    <string name="media_mcp_app_title">Aplikacija %1$s</string>
-    <string name="media_mcp_app_loading">Učitavanje aplikacije</string>
-    <string name="media_mcp_app_failed">Nije moguće prikazati aplikaciju %1$s</string>
     <string name="media_diff_unified">Objedinjeno</string>
     <string name="media_diff_split">Podijeljeno</string>
     <string name="media_diff_empty">Nema promjena</string>
     <string name="media_diff_no_matches">Nema podudaranja</string>
     <string name="media_diff_previous_match">Prethodno podudaranje</string>
     <string name="media_diff_next_match">Sljedeće podudaranje</string>
-    <string name="media_save_succeeded">Saved to Photos</string>
-    <string name="media_save_failed_title">Couldn’t Save</string>
-    <string name="media_share_failed_title">Couldn’t Share</string>
-    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
-    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
-    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
-    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
-    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
-    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
-    <string name="media_export_failed_title">Couldn’t Export</string>
-    <string name="media_export_failed_detail">Try again.</string>
-    <string name="media_more_actions_description">More Actions</string>
-    <string name="media_copy_image">Copy Image</string>
-    <string name="media_copy_path">Copy Path</string>
-    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
-    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Aplikacija %1$s</string>
+    <string name="media_mcp_app_loading">Učitavanje aplikacije</string>
+    <string name="media_mcp_app_failed">Nije moguće prikazati aplikaciju %1$s</string>
 </resources>

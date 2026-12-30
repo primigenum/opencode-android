@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Показати вивід команди</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Показати мету</string>
+    <string name="session_goal_capsule">Мета</string>
     <string name="session_goal_following">Рух до мети</string>
     <string name="session_goal_paused">Мета на паузі</string>
     <string name="session_goal_reached">Мети досягнуто</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Непрочитані</string>
     <string name="session_mute">Вимкнути сповіщення</string>
     <string name="session_muted">Сповіщення вимкнено</string>
+    <string name="session_open_at_launch">Відкривати під час запуску</string>
     <string name="session_compact">Стиснути</string>
     <string name="session_fork">Відгалузити</string>
     <string name="session_toggle_on_description">Увімкнено</string>
@@ -173,9 +175,9 @@
     <string name="session_shell_stop_confirm_title">Зупинити цю команду?</string>
     <string name="session_shell_stop_confirm_message">Виконання команди завершиться зараз. Вивід залишиться тут, доки ви його не закриєте.</string>
     <string name="session_shell_stop">Зупинити команду</string>
+    <string name="session_shell_copy_output">Копіювати вивід</string>
     <string name="session_shell_output_description">Вивід оболонки</string>
     <string name="session_terminal_output_description">Вивід термінала</string>
-    <string name="session_shell_copy_output">Копіювати вивід</string>
     <string name="session_shell_share_output">Поділитися виводом</string>
     <string name="session_shell_earlier_output_hidden">Попередній вивід приховано</string>
     <string name="session_shell_showing_last_output">Показано останні 4 МБ</string>
@@ -249,6 +251,12 @@
         <item quantity="many">%1$d скриптів</item>
         <item quantity="other">%1$d скрипту</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d у фоні</item>
+        <item quantity="few">%1$d у фоні</item>
+        <item quantity="many">%1$d у фоні</item>
+        <item quantity="other">%1$d у фоні</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d с</string>
     <string name="session_background_work_elapsed_minutes">%1$d хв %2$s с</string>
@@ -296,6 +304,7 @@
     <string name="session_undo_message_failed">Не вдалося скасувати повідомлення: %1$s</string>
     <string name="session_revert_failed">Не вдалося скинути зміни</string>
     <string name="session_revert_failed_details">Не вдалося скинути зміни: %1$s</string>
+    <string name="session_request_reply_refused">Сервер відхилив цю відповідь</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Не вдалося перейменувати сесію</string>
@@ -337,6 +346,9 @@
     <string name="session_starter_project_purpose">Що робить цей проєкт?</string>
     <string name="session_starter_code_tour">Коротко ознайом мене з кодом</string>
     <string name="session_starter_recent_changes">Що тут змінилося останнім часом?</string>
+    <string name="session_starter_get_set_up">Допоможи налаштувати OpenCode</string>
+    <string name="session_starter_what_can_you_do">Чим ти можеш допомогти?</string>
+    <string name="session_starter_organize_plan">Допоможи впорядкувати список або план</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Не вдалося оновити вивід</string>

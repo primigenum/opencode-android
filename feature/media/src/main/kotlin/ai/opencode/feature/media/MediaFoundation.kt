@@ -146,7 +146,11 @@ data class TranscriptImagePreview(val id: String, val pages: List<Page>, val ser
                 selectedID,
                 items.mapIndexed { index, (attachment, image) ->
                     val bytes = MediaReferenceResolver.resolvedData(attachment)
-                    val thumbnail = if (image == null && bytes != null) CachedImage.cachedThumbnail(attachment.id, attachment.mediaHash) else null
+                    // A mosaic tile's smaller thumbnail still opens the viewer at once, until the original decodes.
+                    val thumbnail = if (image == null && bytes != null) {
+                        CachedImage.cachedThumbnail(attachment.id, attachment.mediaHash)
+                            ?: CachedImage.cachedThumbnail(attachment.id, attachment.mediaHash, mosaic = true)
+                    } else null
                     Page(
                         id = attachment.id,
                         image = image ?: thumbnail,

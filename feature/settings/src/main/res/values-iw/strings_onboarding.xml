@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New -->
+    <string name="settings_whatsnew_developer_updates">עדכוני פיתוח</string>
+    <string name="settings_whatsnew_smaller_changes">שינויים קטנים יותר</string>
+    <string name="settings_whatsnew_title">מה חדש</string>
+    <string name="settings_whatsnew_options_description">אפשרויות מה חדש</string>
+    <string name="settings_whatsnew_show_in_drawer">הצג במגירה</string>
+    <string name="settings_whatsnew_new_state">חדש</string>
+
+    <!-- What’s New: WhatsNewActions -->
+    <string name="settings_whatsnew_action_new_session">הפעלה חדשה</string>
+    <string name="settings_whatsnew_action_try_it">נסה זאת</string>
+    <string name="settings_whatsnew_action_try_it_hint">פתח הפעלה חדשה כשהפרומפט כבר מוקלד</string>
+    <string name="settings_whatsnew_action_choose_model">בחר מודל</string>
+    <string name="settings_whatsnew_action_start_call">התחל שיחה</string>
+    <string name="settings_whatsnew_action_set_up_voice">הגדר קול</string>
+    <string name="settings_whatsnew_action_manage_servers">ניהול שרתים</string>
+    <string name="settings_whatsnew_action_open_page">פתח את %1$s</string>
+    <string name="settings_whatsnew_page_servers">שרתים</string>
+    <string name="settings_resonance_clipboard_empty">הלוח שלך ריק</string>
+    <string name="settings_resonance_link_problem">הזן קישור צימוד מלא מתוך הגדרות ← צימוד או מ-opencode pair --remote.</string>
+    <string name="settings_resonance_title">צימוד עם המחשב שלך</string>
+    <string name="settings_resonance_mode_label">היכן OpenCode פועל</string>
+    <string name="settings_resonance_mode_desktop">שולחן עבודה</string>
+    <string name="settings_resonance_mode_cli">CLI</string>
+    <string name="settings_resonance_desktop_step_open">פתח את **OpenCode** במחשב שלך</string>
+    <string name="settings_resonance_desktop_step_settings">עבור אל **הגדרות ← צימוד**</string>
+    <string name="settings_resonance_desktop_step_pair">לחץ על **צימוד מכשיר**</string>
+    <string name="settings_resonance_cli_step_run">הרץ במסוף שלך</string>
+    <string name="settings_resonance_cli_step_scan">סרוק את קוד ה-QR שמופיע</string>
+    <string name="settings_resonance_step">%1$d, %2$s</string>
+    <string name="settings_resonance_copy_command">העתק את %1$s</string>
+    <string name="settings_resonance_scan_code">סרוק קוד</string>
+    <string name="settings_resonance_add_manually">הוסף שרת ידנית</string>
+    <string name="settings_resonance_scan_hint">כוון אל הקוד במחשב שלך</string>
+    <string name="settings_resonance_paste_link">הדבק קישור</string>
+    <string name="settings_resonance_no_camera_title">אין מצלמה זמינה</string>
+    <string name="settings_resonance_camera_off_title">הגישה למצלמה כבויה</string>
+    <string name="settings_resonance_camera_off_message">אפשר גישה למצלמה בהגדרות כדי לסרוק קוד צימוד, או הדבק את הקישור במקום זאת.</string>
+    <string name="settings_resonance_no_camera_message">העתק את הקישור שהפקודה `opencode pair --remote` מדפיסה במחשב שלך, ואז הדבק אותו כאן.</string>
+    <string name="settings_resonance_pairing">מבצע צימוד…</string>
+    <string name="settings_resonance_connected">מחובר אל\n%1$s</string>
+    <string name="settings_resonance_failure_title">לא ניתן לבצע צימוד</string>
+    <string name="settings_resonance_copy_error_report">העתק דוח שגיאה</string>
+    <string name="settings_resonance_add_server">הוסף שרת</string>
+    <string name="settings_resonance_link_header">קישור צימוד</string>
+    <string name="settings_resonance_link_hint">העתק מתוך **הגדרות ← צימוד** בגרסת שולחן העבודה, או הרץ `opencode pair --remote`.</string>
+    <string name="settings_resonance_name_header">שם שרת (אופציונלי)</string>
+    <string name="settings_resonance_name_label">שם שרת</string>
+    <string name="settings_resonance_paste">הדבק</string>
+    <string name="settings_resonance_pasted">הודבק</string>
+    <string name="settings_resonance_connect">התחברות</string>
+    <string name="settings_resonance_address_header">כתובת שרת</string>
+    <string name="settings_resonance_password_header">סיסמה</string>
+    <string name="settings_resonance_hide_password">הסתר סיסמה</string>
+    <string name="settings_resonance_show_password">הצג סיסמה</string>
+    <string name="settings_resonance_password_hint">כדי לראות אותה, הרץ `opencode service get password` במחשב של השרת.</string>
+    <string name="settings_resonance_address_problem">הזן כתובת שרת תקינה מסוג HTTP או HTTPS.</string>
+    <string name="settings_resonance_no_link_prompt">אין לך קישור צימוד?</string>
+    <string name="settings_resonance_enter_address">הזן כתובת שרת</string>
+    <string name="settings_resonance_have_link_prompt">יש לך קישור צימוד?</string>
+    <string name="settings_resonance_use_link">השתמש בקישור צימוד</string>
+    <string name="settings_resonance_username_header">שם משתמש</string>
+    <string name="settings_resonance_headers_header">כותרות</string>
+    <string name="settings_resonance_header_name">שם</string>
+    <string name="settings_resonance_header_name_description">שם כותרת %1$d</string>
+    <string name="settings_resonance_header_value">ערך</string>
+    <string name="settings_resonance_header_value_description">ערך כותרת %1$d</string>
+    <string name="settings_resonance_header_remove_description">הסרת כותרת %1$d</string>
+    <string name="settings_resonance_header_add">הוסף כותרת</string>
+    <string name="settings_resonance_headers_detail">נשלחות עם כל בקשה, עבור פרוקסי שלפני השרת כמו Cloudflare Access.</string>
+    <string name="settings_resonance_pair">צימוד</string>
+</resources>

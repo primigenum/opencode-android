@@ -246,6 +246,10 @@ internal fun SessionFeature.composedBody(): Reducer<State, Action> {
                 val synced = state.syncVoiceModel()
                 Reduced(synced.copy(sessionSheet = synced.sessionSheet?.copy(pendingModel = synced.pendingModel)))
             }
+            // Its waiting agent too.
+            .onChange({ it.voiceAgentIsStale }) { _, _, state ->
+                Reduced(if (state.voiceAgentIsStale) state.syncVoiceTarget() else state)
+            }
             // When the attached session gets a generated or edited title, tell the voice model.
             .onChange({ VoiceSessionName(it.voice?.target?.sessionID, it.voice?.sessionTitle) }) { old, _, state ->
                 val sessionID = state.voice?.target?.sessionID

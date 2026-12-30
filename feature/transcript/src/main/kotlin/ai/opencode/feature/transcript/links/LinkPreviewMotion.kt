@@ -184,8 +184,8 @@ internal fun LinkPreviewTextTransition(
         // Proposed the slot's width, as tall as they need (`fixedSize(horizontal: false, vertical: true)`).
         val layers = measurables.drop(1).map { it.measure(Constraints(maxWidth = main.width)) }
         layout(main.width, main.height) {
-            main.place(0, 0)
-            for (layer in layers) layer.place(if (trailing) main.width - layer.width else 0, 0)
+            main.placeRelative(0, 0)
+            for (layer in layers) layer.placeRelative(if (trailing) main.width - layer.width else 0, 0)
         }
     }
 }

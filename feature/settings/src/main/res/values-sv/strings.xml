@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessionslista</string>
     <string name="settings_sessions_group_by">Gruppera efter</string>
     <string name="settings_sessions_open_sessions">Öppna sessioner</string>
+    <string name="settings_sessions_open_at_launch">Öppna vid start</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ny session</string>
+    <string name="settings_sessions_open_at_launch_last_session">Senaste sessionen</string>
+    <string name="settings_sessions_open_at_launch_footer">Vad appen visar när du öppnar den eller kommer tillbaka efter ett tag. Välj en session med Öppna vid start i dess meny.</string>
     <string name="settings_sessions_open_sessions_footer">Öppna sessioner håller sessionerna du öppnar högst upp i listan tills du stänger dem.</string>
     <string name="settings_sessions_servers_header">Visa sessioner från</string>
     <string name="settings_sessions_servers_footer">Sessionslistan visar även sessioner från dina andra servrar. När du öppnar en byter du till dess server.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Öppna länk</string>
     <string name="settings_connections_form_finished">Jag är klar</string>
     <string name="settings_connections_form_number">Ange ett tal</string>
-    <string name="settings_server_config_name">Konfigurationsnamn</string>
-    <string name="settings_server_paste_code">Klistra in koden</string>
-    <string name="settings_server_sign_in">Logga in</string>
-    <string name="settings_server_needs_auth">Verktygen fungerar när du har loggat in. Inloggning öppnar %1$s i din webbläsare.</string>
     <string name="settings_connections_connecting">Ansluter…</string>
     <string name="settings_connections_browser_description">Webbläsaren öppnas så att du kan logga in på %1$s. Kom tillbaka hit när du är klar.</string>
     <string name="settings_connections_code_description">Webbläsaren öppnas så att du kan logga in på %1$s. Klistra in auktoriseringskoden du får nedan.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Namnet används bara på denna %1$s. Lämna tomt för att använda ”%2$s”.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigurationsnamn</string>
+    <string name="settings_server_paste_code">Klistra in koden</string>
+    <string name="settings_server_sign_in">Logga in</string>
+    <string name="settings_server_needs_auth">Verktygen fungerar när du har loggat in. Inloggning öppnar %1$s i din webbläsare.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servrar</string>

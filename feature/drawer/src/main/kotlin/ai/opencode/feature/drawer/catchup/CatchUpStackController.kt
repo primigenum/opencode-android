@@ -72,6 +72,8 @@ class CatchUpStackController internal constructor() {
     // Environment, set by the composable.
     var reducedMotion = false
     internal var isDark = false
+    internal var isRtl = false
+    private val rtlSign: Float get() = if (isRtl) -1f else 1f
     internal var containerWidth = 1f
     internal var cardHeight = 1f
     internal var endEditing: () -> Unit = {}
@@ -246,13 +248,14 @@ class CatchUpStackController internal constructor() {
     }
 
     private fun setFeedback(offset: Float, animatedPop: Boolean) {
+        val logical = offset * rtlSign
         val targetDistance = hapticDistance
         val progress = min(abs(offset) / targetDistance, 1f)
         val popScope = if (::scope.isInitialized) scope else null
-        readBadge.update(if (offset > 0) offset else 0f, targetDistance, reducedMotion, animatedPop, popScope)
-        keepBadge.update(if (offset < 0) -offset else 0f, targetDistance, reducedMotion, animatedPop, popScope)
+        readBadge.update(if (logical > 0) logical else 0f, targetDistance, reducedMotion, animatedPop, popScope)
+        keepBadge.update(if (logical < 0) -logical else 0f, targetDistance, reducedMotion, animatedPop, popScope)
         dragBorderColor = if (progress > 0.01f) {
-            val tone = if (offset >= 0) CatchUpMetrics.readColor else CatchUpMetrics.keepColor
+            val tone = if (logical >= 0) CatchUpMetrics.readColor else CatchUpMetrics.keepColor
             tone.copy(alpha = 0.45f + 0.50f * progress)
         } else {
             null
@@ -261,7 +264,7 @@ class CatchUpStackController internal constructor() {
 
     private fun dispositionPastHapticThreshold(offsetX: Float): CatchUpDisposition? {
         if (abs(offsetX) < hapticDistance) return null
-        return if (offsetX > 0) CatchUpDisposition.markRead else CatchUpDisposition.keepUnread
+        return if (offsetX * rtlSign > 0) CatchUpDisposition.markRead else CatchUpDisposition.keepUnread
     }
 
     /** Moves the live card, with the preview, the swipe overlays and the threshold haptic following it. */
@@ -324,7 +327,9 @@ class CatchUpStackController internal constructor() {
         // The last movement's speed lingers after the finger comes to rest; a held finger is not a flick.
         val rested = (System.nanoTime() - lastMovement) / 1e9 > 0.08
         val releaseVelocity = if (rested) Offset.Zero else velocity
-        val disposition = CatchUpSwipeMath.decision(total, releaseVelocity, max(containerWidth, 1f))
+        val logicalTotal = Offset(total.x * rtlSign, total.y)
+        val logicalVelocity = Offset(releaseVelocity.x * rtlSign, releaseVelocity.y)
+        val disposition = CatchUpSwipeMath.decision(logicalTotal, logicalVelocity, max(containerWidth, 1f))
         if (disposition != null && stage?.cardID != null) {
             fling(disposition, releaseVelocity)
         } else {
@@ -428,7 +433,7 @@ class CatchUpStackController internal constructor() {
             if (stage.nextCardID == null) stage.onFinish()
         }
 
-        val direction = if (disposition == CatchUpDisposition.markRead) 1f else -1f
+        val direction = (if (disposition == CatchUpDisposition.markRead) 1f else -1f) * rtlSign
         val width = max(containerWidth, 1f)
         val startOffset = dragOffset
         val startPreview = previewProgress
@@ -509,7 +514,7 @@ class CatchUpStackController internal constructor() {
         }
         stage.onUndo()
         isContentEnabled = true
-        val sign = if (direction == CatchUpDisposition.markRead) 1f else -1f
+        val sign = (if (direction == CatchUpDisposition.markRead) 1f else -1f) * rtlSign
         val startOffset = Offset(sign * max(containerWidth, 1f) * 1.85f, 0f)
         if (reducedMotion) {
             liveAlpha = 0f

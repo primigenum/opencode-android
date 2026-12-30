@@ -215,7 +215,12 @@ internal class ComposerPersistenceWriter(
                 )
                 merged = if (merged.sessionID != null) merged.copy(draftID = null) else merged.copy(draftID = merged.draftID ?: existing.draftID)
                 if (existing == merged) return@synchronized null
-                outbox[index] = merged
+                if (existing.isHeld && !merged.isHeld) {
+                    outbox.removeAt(index)
+                    outbox += merged
+                } else {
+                    outbox[index] = merged
+                }
             } else {
                 outbox += outboxRecord
             }

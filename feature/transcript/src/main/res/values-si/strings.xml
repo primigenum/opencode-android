@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">අමුණා ඇති රූප %2$dන් %1$d වැනි රූපය විවෘත කරන්න</string>
     <string name="transcript_attached_image">අමුණා ඇති රූපය</string>
     <string name="transcript_tool_image_open_numbered_description">මෙවලම් රූප %2$dන් %1$d වැනි රූපය විවෘත කරන්න</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">තවත් රූප %1$dක් පෙන්වන්න</item>
+        <item quantity="other">තවත් රූප %1$dක් පෙන්වන්න</item>
+    </plurals>
     <string name="transcript_media_unavailable">මාධ්‍ය ලබාගත නොහැකියි</string>
     <string name="transcript_attached_file_description">අමුණා ඇති ගොනුව %1$s</string>
 

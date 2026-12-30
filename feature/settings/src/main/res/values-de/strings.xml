@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sitzungsliste</string>
     <string name="settings_sessions_group_by">Gruppieren nach</string>
     <string name="settings_sessions_open_sessions">Offene Sitzungen</string>
+    <string name="settings_sessions_open_at_launch">Beim Start öffnen</string>
+    <string name="settings_sessions_open_at_launch_new_session">Neue Sitzung</string>
+    <string name="settings_sessions_open_at_launch_last_session">Letzte Sitzung</string>
+    <string name="settings_sessions_open_at_launch_footer">Was die App anzeigt, wenn du sie öffnest oder nach einiger Zeit zurückkehrst. Wähle eine Sitzung über „Beim Start öffnen“ in ihrem Menü aus.</string>
     <string name="settings_sessions_open_sessions_footer">Mit „Offene Sitzungen“ bleiben Sitzungen, die du öffnest, oben in der Liste, bis du sie schließt.</string>
     <string name="settings_sessions_servers_header">Sitzungen anzeigen von</string>
     <string name="settings_sessions_servers_footer">Die Sitzungsliste zeigt auch Sitzungen deiner anderen Server an. Beim Öffnen wird zum jeweiligen Server gewechselt.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Link öffnen</string>
     <string name="settings_connections_form_finished">Fertig</string>
     <string name="settings_connections_form_number">Bitte eine Zahl eingeben</string>
-    <string name="settings_server_config_name">Konfigurationsname</string>
-    <string name="settings_server_paste_code">Code einfügen</string>
-    <string name="settings_server_sign_in">Anmelden</string>
-    <string name="settings_server_needs_auth">Die Tools funktionieren nach der Anmeldung. Anmeldung öffnet %1$s in deinem Browser.</string>
     <string name="settings_connections_connecting">Verbindung wird hergestellt…</string>
     <string name="settings_connections_browser_description">Dein Browser öffnet sich, damit du dich bei %1$s anmelden kannst. Komm danach hierher zurück.</string>
     <string name="settings_connections_code_description">Dein Browser öffnet sich, damit du dich bei %1$s anmelden kannst. Füge den erhaltenen Autorisierungscode unten ein.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Der Name gilt nur auf diesem %1$s. Für „%2$s“ leer lassen.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigurationsname</string>
+    <string name="settings_server_paste_code">Code einfügen</string>
+    <string name="settings_server_sign_in">Anmelden</string>
+    <string name="settings_server_needs_auth">Die Tools funktionieren nach der Anmeldung. Anmeldung öffnet %1$s in deinem Browser.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Server</string>

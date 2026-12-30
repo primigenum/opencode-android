@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Efek suara</string>
     <string name="core_experiment_server_address_links_title">Buka tautan berdasarkan alamat server</string>
     <string name="core_experiment_in_app_browser_title">Peramban dalam aplikasi</string>
+    <string name="core_experiment_media_carousel_title">Karusel media</string>
     <string name="core_experiment_since_you_left_title">Sejak Anda pergi</string>
     <string name="core_experiment_session_switcher_title">Pengalih sesi</string>
     <string name="core_experiment_server_title_switch_title">Judul sebagai pengalih</string>

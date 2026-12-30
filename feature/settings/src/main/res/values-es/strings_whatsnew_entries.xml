@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Inicia sesión en tu navegador, guarda una clave API o usa un inicio de sesión que ya esté en tu servidor de OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Empieza desde /connect para elegir uno de los nuevos modelos justo después de conectar. Cambia, renombra o quita cuentas en cualquier momento.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Escribe /connect en el redactor y elige un proveedor</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Abre la sesión en la que estabas. Elige Nueva sesión o una sesión específica en Ajustes › Sesiones.</string>
 </resources>

@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Сессийн жагсаалт</string>
     <string name="settings_sessions_group_by">Бүлэглэх</string>
     <string name="settings_sessions_open_sessions">Нээлттэй сессүүд</string>
+    <string name="settings_sessions_open_at_launch">Эхлэхэд нээх</string>
+    <string name="settings_sessions_open_at_launch_new_session">Шинэ сесс</string>
+    <string name="settings_sessions_open_at_launch_last_session">Сүүлийн сесс</string>
+    <string name="settings_sessions_open_at_launch_footer">Аппыг нээхэд эсвэл хэсэг хугацааны дараа буцаж ороход харуулах зүйл. Сессийн цэсээс «Эхлэхэд нээх»-ийг сонгож тухайн сессийг тохируулж болно.</string>
     <string name="settings_sessions_open_sessions_footer">Нээлттэй сессүүд нь таны нээсэн сессүүдийг хаах хүртэл жагсаалтын эхэнд байлгана.</string>
     <string name="settings_sessions_servers_header">Сесс харуулах серверүүд</string>
     <string name="settings_sessions_servers_footer">Сессийн жагсаалтад таны бусад серверийн сессүүд мөн харагдана. Аль нэгийг нь нээхэд тухайн сервер рүү шилжинэ.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Холбоос нээх</string>
     <string name="settings_connections_form_finished">Би дуусгасан</string>
     <string name="settings_connections_form_number">Тоо оруулна уу</string>
-    <string name="settings_server_config_name">Тохиргооны нэр</string>
-    <string name="settings_server_paste_code">Кодыг буулгах</string>
-    <string name="settings_server_sign_in">Нэвтрэх</string>
-    <string name="settings_server_needs_auth">Нэвтэрсний дараа хэрэгслүүд ажиллана. Нэвтрэх нь %1$s-г таны хөтөч дээр нээнэ.</string>
     <string name="settings_connections_connecting">Холбож байна…</string>
     <string name="settings_connections_browser_description">%1$s-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Дуусаад энд буцаж ирнэ үү.</string>
     <string name="settings_connections_code_description">%1$s-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Тэндээс өгсөн баталгаажуулалтын кодыг доор буулгана уу.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Энэ нэрийг зөвхөн энэ %1$s ашиглана. “%2$s” нэрийг ашиглах бол хоосон үлдээнэ үү.</string>
     <string name="settings_server_status">Төлөв</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+    <string name="settings_server_config_name">Тохиргооны нэр</string>
+    <string name="settings_server_paste_code">Кодыг буулгах</string>
+    <string name="settings_server_sign_in">Нэвтрэх</string>
+    <string name="settings_server_needs_auth">Нэвтэрсний дараа хэрэгслүүд ажиллана. Нэвтрэх нь %1$s-г таны хөтөч дээр нээнэ.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Серверүүд</string>

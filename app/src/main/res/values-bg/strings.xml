@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Свързано с %1$s</string>
-    <string name="app_pairing_invalid_code">Това не е код за сдвояване с OpenCode. Изпълнете opencode pair --remote на компютъра си, след което сканирайте QR кода или поставете изведената връзка.</string>
+    <string name="app_pairing_invalid_code">Това не е код за сдвояване на OpenCode. Отворете Настройки › Сдвояване в OpenCode Desktop или изпълнете opencode pair --remote, след което сканирайте QR кода или поставете връзката.</string>
     <string name="app_pairing_unusable_address">„%1$s“ от този код за сдвояване не може да се използва: %2$s.</string>
-    <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова това устройство (%1$s) няма достъп до него. Вместо това изпълнете opencode pair --remote на компютъра си — така ще имате достъп от всяка мрежа.</string>
+    <string name="app_pairing_loopback">Сървърът слуша само на localhost, затова този %1$s няма достъп до него. Отворете Настройки › Сдвояване в OpenCode Desktop или изпълнете opencode pair --remote, за да се свържете от всяка мрежа.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сървърът, към който споделихте, вече не е запазен на това устройство. Свържете се с него отново и споделете пак.</string>

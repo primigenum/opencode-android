@@ -8,6 +8,7 @@ import ai.opencode.core.sharing.SharedKey
 import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.feature.composer.UnsentDraft
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.core.sharing.shared
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.DrawerBadge
@@ -89,6 +90,10 @@ internal fun HomeFeature.State.updatingSessionSeenWatermarks(transform: (Session
 /** `$mutedSessionKeys.withLock { … }`. */
 internal fun HomeFeature.State.updatingMutedSessionKeys(transform: (Set<String>) -> Set<String>): HomeFeature.State =
     writingThrough(SharedKeys.mutedSessionKeys, mutedSessionKeys, transform) { copy(mutedSessionKeys = it) }
+
+/** `$openAtLaunchChoices.withLock { … }`. */
+internal fun HomeFeature.State.updatingOpenAtLaunchChoices(transform: (Map<String, OpenAtLaunch>) -> Map<String, OpenAtLaunch>): HomeFeature.State =
+    writingThrough(SharedKeys.openAtLaunchChoices, openAtLaunchChoices, transform) { copy(openAtLaunchChoices = it) }
 
 /** `$hiddenSessionKeys.withLock { … }`. */
 internal fun HomeFeature.State.updatingHiddenSessionKeys(transform: (Set<String>) -> Set<String>): HomeFeature.State =
@@ -634,6 +639,8 @@ fun HomeFeature.State.purgingSession(sessionID: String): HomeFeature.State {
     ServerSharedKeys.cachedTranscriptSnapshots().update { it.removeEntry(serverID, sessionID) }
     // The deleted session's saved draft goes too.
     dependency(ComposerPersistence).removeSession(serverID, sessionID)
+    val agentModels = shared(ServerSharedKeys.sessionAgentModels)
+    if (sessionID in agentModels.value) agentModels.update { it - sessionID }
     val key = sessionKey(sessionID)
     s = s.updatingPinnedSessionKeys { keys -> keys.filterNot { it == key } }
         .updatingOpenSessionKeys { keys -> keys.filterNot { it == key } }
@@ -643,6 +650,7 @@ fun HomeFeature.State.purgingSession(sessionID: String): HomeFeature.State {
         .updatingMutedSessionKeys { it - key }
         .updatingHiddenSessionKeys { it - key }
     if (s.lastViewedSessionIDs[serverID] == sessionID) s = s.updatingLastViewedSessionIDs { it - serverID }
+    if (s.isOpenAtLaunch(sessionID)) s = s.settingOpenAtLaunch(s.openAtLaunch.base.choice)
     return s
 }
 

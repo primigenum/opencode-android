@@ -148,6 +148,7 @@
         <item quantity="one">Nem sikerült törölni %1$d munkamenetet</item>
         <item quantity="other">Nem sikerült törölni %1$d munkamenetet</item>
     </plurals>
+    <string name="drawer_rename_session_error">Nem sikerült átnevezni: „%1$s”</string>
     <string name="drawer_archive_error">Nem sikerült archiválni: „%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Nem sikerült archiválni %1$d munkamenetet</item>

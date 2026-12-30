@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sga ulandi</string>
-    <string name="app_pairing_invalid_code">Bu OpenCode juftlash kodi emas. Kompyuteringizda opencode pair --remote buyrug‘ini ishga tushiring, so‘ng QR kodini skanerlang yoki chiqqan havolani joylashtiring.</string>
+    <string name="app_pairing_invalid_code">Bu OpenCode juftlash kodi emas. OpenCode Desktop’da Sozlamalar › Juftlash bo‘limini oching yoki opencode pair --remote buyrug‘ini ishga tushiring, so‘ng QR kodni skanerlang yoki havolani joylashtiring.</string>
     <string name="app_pairing_unusable_address">Bu juftlash kodidagi “%1$s” manzilidan foydalanib bo‘lmadi: u %2$s.</string>
-    <string name="app_pairing_loopback">Bu server faqat localhost orqali ulanishni qabul qiladi, shuning uchun bu %1$s unga ulana olmaydi. Kompyuteringizda opencode pair --remote buyrug‘ini ishga tushiring — u istalgan tarmoqdan ishlaydi.</string>
+    <string name="app_pairing_loopback">Bu server faqat localhost’da ishlaydi, shuning uchun bu %1$s unga ulana olmaydi. Istalgan tarmoqdan ulanish uchun OpenCode Desktop’da Sozlamalar › Juftlash bo‘limini oching yoki opencode pair --remote buyrug‘ini ishga tushiring.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Siz ulashgan server endi bu qurilmada saqlanmagan. Unga qayta ulaning, so‘ng yana ulashing.</string>

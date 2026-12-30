@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Листа сесија</string>
     <string name="settings_sessions_group_by">Групиши по</string>
     <string name="settings_sessions_open_sessions">Отворене сесије</string>
+    <string name="settings_sessions_open_at_launch">Отвори при покретању</string>
+    <string name="settings_sessions_open_at_launch_new_session">Нова сесија</string>
+    <string name="settings_sessions_open_at_launch_last_session">Последња сесија</string>
+    <string name="settings_sessions_open_at_launch_footer">Шта апликација приказује када је отворите или се вратите након неког времена. Изаберите сесију опцијом „Отвори при покретању“ у њеном менију.</string>
     <string name="settings_sessions_open_sessions_footer">Опција „Отворене сесије“ држи сесије које отворите на врху листе док их не затворите.</string>
     <string name="settings_sessions_servers_header">Прикажи сесије са сервера</string>
     <string name="settings_sessions_servers_footer">Листа сесија приказује и сесије са ваших других сервера. Када отворите неку, прелазите на њен сервер.</string>
@@ -161,10 +165,6 @@
     <string name="settings_connections_form_open_link">Отвори везу</string>
     <string name="settings_connections_form_finished">Готово</string>
     <string name="settings_connections_form_number">Очекује се број</string>
-    <string name="settings_server_config_name">Назив конфигурације</string>
-    <string name="settings_server_paste_code">Налепи код</string>
-    <string name="settings_server_sign_in">Пријави се</string>
-    <string name="settings_server_needs_auth">Алати раде након што се пријавите. Пријава отвара %1$s у вашем прегледачу.</string>
     <string name="settings_connections_connecting">Повезивање…</string>
     <string name="settings_connections_browser_description">Отвориће се прегледач да бисте се пријавили на %1$s. Вратите се овде када завршите.</string>
     <string name="settings_connections_code_description">Отвориће се прегледач да бисте се пријавили на %1$s. Испод налепите код за ауторизацију који добијете.</string>
@@ -330,6 +330,10 @@
     <string name="settings_server_rename_message">Само овај %1$s користи овај назив. Оставите празно за „%2$s“.</string>
     <string name="settings_server_status">Статус</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Назив конфигурације</string>
+    <string name="settings_server_paste_code">Налепи код</string>
+    <string name="settings_server_sign_in">Пријави се</string>
+    <string name="settings_server_needs_auth">Алати раде након што се пријавите. Пријава отвара %1$s у вашем прегледачу.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Сервери</string>

@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Avaa liitetty kuva %1$d/%2$d</string>
     <string name="transcript_attached_image">Liitetty kuva</string>
     <string name="transcript_tool_image_open_numbered_description">Avaa työkalun kuva %1$d/%2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Näytä %1$d kuva lisää</item>
+        <item quantity="other">Näytä %1$d kuvaa lisää</item>
+    </plurals>
     <string name="transcript_media_unavailable">Media ei saatavilla</string>
     <string name="transcript_attached_file_description">Liitetty tiedosto %1$s</string>
 

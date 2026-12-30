@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">सेशन सूची</string>
     <string name="settings_sessions_group_by">समूहित करें</string>
     <string name="settings_sessions_open_sessions">खुले सेशन</string>
+    <string name="settings_sessions_open_at_launch">शुरुआत में खोलें</string>
+    <string name="settings_sessions_open_at_launch_new_session">नया सेशन</string>
+    <string name="settings_sessions_open_at_launch_last_session">पिछला सेशन</string>
+    <string name="settings_sessions_open_at_launch_footer">ऐप खोलने या कुछ समय बाद वापस आने पर क्या दिखाई दे। किसी सेशन के मेन्यू से “शुरुआत में खोलें” चुनकर उसे सेट करें।</string>
     <string name="settings_sessions_open_sessions_footer">खुले सेशन से आपके खोले हुए सेशन तब तक सूची में सबसे ऊपर रहते हैं, जब तक आप उन्हें बंद न करें।</string>
     <string name="settings_sessions_servers_header">इन सर्वर के सेशन दिखाएँ</string>
     <string name="settings_sessions_servers_footer">सेशन सूची में आपके अन्य सर्वर के सेशन भी दिखते हैं। कोई सेशन खोलने पर आप उसके सर्वर पर स्विच हो जाते हैं।</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">लिंक खोलें</string>
     <string name="settings_connections_form_finished">मैंने पूरा कर लिया</string>
     <string name="settings_connections_form_number">संख्या अपेक्षित है</string>
-    <string name="settings_server_config_name">कॉन्फ़िग नाम</string>
-    <string name="settings_server_paste_code">कोड पेस्ट करें</string>
-    <string name="settings_server_sign_in">साइन इन करें</string>
-    <string name="settings_server_needs_auth">साइन इन करने पर इसके टूल काम करते हैं। साइन इन आपके ब्राउज़र में %1$s खोलता है।</string>
     <string name="settings_connections_connecting">कनेक्ट हो रहा है…</string>
     <string name="settings_connections_browser_description">%1$s में साइन इन करने के लिए आपका ब्राउज़र खुलेगा। पूरा होने पर यहाँ वापस आएँ।</string>
     <string name="settings_connections_code_description">%1$s में साइन इन करने के लिए आपका ब्राउज़र खुलेगा। वहाँ से मिला प्रमाणीकरण कोड नीचे पेस्ट करें।</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">यह नाम केवल इस %1$s पर दिखेगा। “%2$s” के लिए खाली छोड़ें।</string>
     <string name="settings_server_status">स्थिति</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">कॉन्फ़िग नाम</string>
+    <string name="settings_server_paste_code">कोड पेस्ट करें</string>
+    <string name="settings_server_sign_in">साइन इन करें</string>
+    <string name="settings_server_needs_auth">साइन इन करने पर इसके टूल काम करते हैं। साइन इन आपके ब्राउज़र में %1$s खोलता है।</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">सर्वर</string>

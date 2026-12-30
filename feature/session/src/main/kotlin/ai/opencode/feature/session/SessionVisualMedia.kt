@@ -77,6 +77,9 @@ object SessionVisualMedia {
                     original = page.original ?: old.original,
                     mediaHash = page.mediaHash ?: old.mediaHash,
                 )
+            } else if (page.id == old.id && old.labelIsPlaceholder && page.labelIsPlaceholder && old.label != page.label) {
+                // The mosaic numbers images across grouped tool calls, including pages without thumbnails.
+                pages[index] = old.copy(label = page.label)
             }
         }
     }

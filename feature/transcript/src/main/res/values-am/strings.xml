@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">ከ%2$d የተያያዙ ምስሎች %1$dኛውን ክፈት</string>
     <string name="transcript_attached_image">የተያያዘ ምስል</string>
     <string name="transcript_tool_image_open_numbered_description">ከ%2$d የመሳሪያ ምስሎች %1$dኛውን ክፈት</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">ተጨማሪ %1$d ምስል አሳይ</item>
+        <item quantity="other">ተጨማሪ %1$d ምስሎች አሳይ</item>
+    </plurals>
     <string name="transcript_media_unavailable">ሚዲያው አይገኝም</string>
     <string name="transcript_attached_file_description">የተያያዘ ፋይል %1$s</string>
 

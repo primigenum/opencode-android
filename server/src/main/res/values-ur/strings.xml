@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RunNotices.kt: background shell and subagent notices -->
+    <string name="server_notice_source_shell">شیل</string>
+    <string name="server_notice_source_subagent">ذیلی ایجنٹ</string>
+    <string name="server_notice_heading_finished">%1$s مکمل ہوا</string>
+    <string name="server_notice_heading_failed">%1$s ناکام ہوا</string>
+    <string name="server_notice_heading_interrupted">%1$s روک دیا گیا</string>
+    <plurals name="server_notice_count_shell_finished">
+        <item quantity="one">%1$d شیل مکمل ہوا</item>
+        <item quantity="other">%1$d شیلز مکمل ہوئے</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_failed">
+        <item quantity="one">%1$d شیل ناکام ہوا</item>
+        <item quantity="other">%1$d شیلز ناکام ہوئے</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_interrupted">
+        <item quantity="one">%1$d شیل روک دیا گیا</item>
+        <item quantity="other">%1$d شیلز روک دیے گئے</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_finished">
+        <item quantity="one">%1$d ذیلی ایجنٹ مکمل ہوا</item>
+        <item quantity="other">%1$d ذیلی ایجنٹس مکمل ہوئے</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_failed">
+        <item quantity="one">%1$d ذیلی ایجنٹ ناکام ہوا</item>
+        <item quantity="other">%1$d ذیلی ایجنٹس ناکام ہوئے</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_interrupted">
+        <item quantity="one">%1$d ذیلی ایجنٹ روک دیا گیا</item>
+        <item quantity="other">%1$d ذیلی ایجنٹس روک دیے گئے</item>
+    </plurals>
+
+    <!-- RunNotices.kt: a run that ended early -->
+    <string name="server_run_error_action_compact">مختصر کریں</string>
+    <string name="server_run_error_action_switch_model">ماڈل تبدیل کریں</string>
+    <string name="server_run_error_aborted">روک دیا گیا</string>
+    <string name="server_run_error_permission_rejected">درخواست مسترد ہونے کے بعد روک دیا گیا</string>
+    <string name="server_run_error_content_filter">سیفٹی فلٹر نے جواب روک دیا</string>
+    <string name="server_run_error_rate_limit">ریٹ کی حد پوری ہو گئی</string>
+    <string name="server_run_error_quota">استعمال کی حد پوری ہو گئی</string>
+    <string name="server_run_error_auth">فراہم کنندہ نے کلید مسترد کر دی</string>
+    <string name="server_run_error_invalid_request">فراہم کنندہ نے درخواست مسترد کر دی</string>
+    <string name="server_run_error_overloaded">ماڈل پر بہت زیادہ بوجھ ہے</string>
+    <string name="server_run_error_internal">فراہم کنندہ میں کوئی مسئلہ آ گیا</string>
+    <string name="server_run_error_transport">ماڈل سے کنکشن منقطع ہو گیا</string>
+    <string name="server_run_error_timeout">ماڈل نے جواب دینے میں بہت دیر کر دی</string>
+    <string name="server_run_error_invalid_output">ماڈل کا جواب پڑھا نہیں جا سکا</string>
+    <string name="server_run_error_unavailable">یہ ماڈل دستیاب نہیں ہے</string>
+    <string name="server_run_error_unsupported_operation">یہ ماڈل یہ کام نہیں کر سکتا</string>
+    <string name="server_run_error_tool_execution">ایک ٹول ناکام ہو گیا اور عمل رک گیا</string>
+    <string name="server_run_error_free_limit">آپ آج کے مفت پیغامات استعمال کر چکے ہیں۔</string>
+    <string name="server_run_error_free_limit_reset">آپ آج کے مفت پیغامات استعمال کر چکے ہیں۔ یہ %1$s پر ری سیٹ ہوں گے۔</string>
+    <string name="server_run_error_go_limit">آپ OpenCode Go کے استعمال کی حد تک پہنچ چکے ہیں۔</string>
+    <string name="server_run_error_go_limit_reset">آپ OpenCode Go کے استعمال کی حد تک پہنچ چکے ہیں۔ یہ %1$s پر ری سیٹ ہو گی۔</string>
+    <string name="server_run_error_budget_limit">ورک اسپیس کا بجٹ پورا ہو گیا · ادائیگی والے ماڈلز ری سیٹ ہونے تک رکے ہوئے ہیں · مفت ماڈلز ابھی بھی کام کرتے ہیں</string>
+    <string name="server_run_error_budget_limit_reset">ورک اسپیس کا بجٹ پورا ہو گیا · ادائیگی والے ماڈلز %1$s تک رکے ہوئے ہیں · مفت ماڈلز ابھی بھی کام کرتے ہیں</string>
+    <string name="server_run_error_model_budget_limit">ماڈل کا بجٹ پورا ہو گیا · یہ ماڈل ری سیٹ ہونے تک رکا ہوا ہے</string>
+    <string name="server_run_error_model_budget_limit_reset">ماڈل کا بجٹ پورا ہو گیا · یہ ماڈل %1$s تک رکا ہوا ہے</string>
+    <string name="server_run_error_other">خرابی کی وجہ سے عمل رک گیا</string>
+    <string name="server_run_retry_in_seconds">%1$s · %2$d سیکنڈ میں دوبارہ کوشش</string>
+    <string name="server_run_retry_now">%1$s · دوبارہ کوشش کر رہا ہے</string>
+
+    <!-- OpenCodeClientError.kt -->
+    <string name="server_error_unreachable">OpenCode سرور تک رسائی نہیں ہو سکی</string>
+    <string name="server_error_folder_gone">فولڈر اب موجود نہیں ہے</string>
+    <string name="server_error_uploads_unsupported">یہ سرور فائل منسلکات کو سپورٹ نہیں کرتا۔ اپنے کمپیوٹر پر OpenCode کو اپ ڈیٹ کریں۔</string>
+    <string name="server_error_archiving_unsupported">یہ سرور آرکائیو کرنے کو سپورٹ نہیں کرتا۔ اپنے کمپیوٹر پر OpenCode کو اپ ڈیٹ کریں۔</string>
+
+    <!-- LocalNetworkPermission.kt -->
+    <string name="server_local_network_denied">OpenCode کو آپ کے لوکل نیٹ ورک پر موجود آلات تک رسائی کی اجازت نہیں ہے۔ ترتیبات میں OpenCode کے لیے قریبی آلات آن کریں، پھر دوبارہ کوشش کریں۔</string>
+
+    <!-- SessionTitle.kt -->
+    <string name="server_session_title_untitled">بلا عنوان سیشن</string>
+
+    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <string name="server_tool_shell">شیل</string>
+    <string name="server_tool_shell_killed">شیل کو ختم کر دیا گیا</string>
+    <string name="server_tool_shell_exit_code">کمانڈ کوڈ %1$d کے ساتھ ختم ہو گئی</string>
+    <string name="server_notice_session_update">سیشن اپ ڈیٹ</string>
+
+    <!-- ConnectionFailureDetail.kt -->
+    <string name="server_connection_failed">کنکشن ناکام ہو گیا</string>
+    <string name="server_connection_resolved_address_unknown">حل شدہ پتہ: نامعلوم</string>
+    <string name="server_connection_resolved_address">حل شدہ پتہ (ناکامی کے بعد تلاش): %1$s</string>
+    <string name="server_connection_tailnet_dns_mismatch">یہ tailnet نام Tailscale کی رینج سے باہر کے پتے پر حل ہوا ہے، اس لیے ممکن ہے کہ Tailscale DNS استعمال نہ ہو رہا ہو۔ Tailscale ایپ میں Use Tailscale DNS settings آن کریں، اور نجی DNS یا DNS تبدیل کرنے والا کوئی بھی VPN پروفائل بند کر دیں۔</string>
+
+    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <string name="server_connection_route_local_network">لوکل نیٹ ورک</string>
+    <string name="server_connection_route_loopback">لوپ بیک</string>
+    <string name="server_connection_route_internet">انٹرنیٹ</string>
+
+    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <string name="server_pairing_origin_not_web_address">ویب پتہ نہیں ہے</string>
+    <string name="server_pairing_origin_bad_scheme">http:// یا https:// سے شروع نہیں ہوتا</string>
+    <string name="server_pairing_origin_no_host">ہوسٹ نام کے بغیر ہے</string>
+    <string name="server_pairing_origin_credentials">صارف نام یا پاس ورڈ پر مشتمل ہے</string>
+    <string name="server_pairing_origin_query">کوئیری یا فریگمنٹ پر مشتمل ہے</string>
+    <string name="server_pairing_origin_port">1–65535 سے باہر کا پورٹ رکھتا ہے</string>
+    <string name="server_pairing_origin_path">پاتھ پر مشتمل ہے، اور سرور اپنے پتے کے روٹ پر ہونا چاہیے</string>
+
+    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <string name="server_friendly_name_fallback">سرور</string>
+    <string name="server_friendly_name_numbered">سرور %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode سرور</string>
+
+    <!-- OpenCodeClientOperations.kt -->
+    <string name="server_error_prompt_unconfirmed">پیغام بھیجنے کے بعد کنکشن منقطع ہو گیا، اس لیے ممکن ہے وہ پہنچ گیا ہو۔</string>
+
+    <!-- LiveCatalog.kt -->
+    <string name="server_error_integration_no_sign_in">اس انٹیگریشن کا کوئی سائن ان طریقہ نہیں ہے۔</string>
+    <string name="server_error_sign_in_url_invalid">سائن ان صفحے کا پتہ درست نہیں ہے۔</string>
+    <string name="server_error_load_server_details">سرور کی تفصیلات لوڈ نہیں ہو سکیں</string>
+
+    <!-- LiveConnection.kt -->
+    <string name="server_error_pairing_expired">جوڑنے کے اس کوڈ کی میعاد ختم ہو چکی ہے یا یہ پہلے ہی استعمال ہو چکا ہے۔ جوڑنے کے لنکس صرف ایک بار کام کرتے ہیں اور جلد ختم ہو جاتے ہیں—Messages یا Slack میں لنک کا پیش منظر انہیں استعمال کر سکتا ہے۔ OpenCode Desktop میں ترتیبات › پیئرنگ سے نیا کوڈ حاصل کریں یا `opencode pair --remote` چلائیں۔</string>
+    <string name="server_error_pairing_unsupported">پیئر نہیں ہو سکا کیونکہ یہ سرور جوڑنے کے لنکس کو سپورٹ نہیں کرتا۔ اپنے کمپیوٹر پر OpenCode Desktop یا CLI کو اپ ڈیٹ کریں، یا سرور دستی طور پر درج کریں۔</string>
+
+    <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
+    <string name="server_error_invalid_url">درست HTTP یا HTTPS سرور URL درج کریں۔</string>
+    <string name="server_error_credentials_rejected">سرور نے یہ اسناد مسترد کر دیں۔</string>
+    <string name="server_error_http_status">سرور نے HTTP %1$d واپس کیا۔</string>
+    <string name="server_error_event_stream_http">ایونٹ اسٹریم نے HTTP %1$d واپس کیا۔</string>
+    <string name="server_error_event_stream_oversized_frame">ایونٹ اسٹریم نے حد سے بڑا فریم بھیجا۔</string>
+    <string name="server_error_response_too_large">سرور کا جواب اس ڈیوائس کے لیے بہت بڑا ہے۔</string>
+    <string name="server_error_message_too_large">یہ پیغام اس ڈیوائس سے بھیجنے کے لیے بہت بڑا ہے۔</string>
+    <string name="server_error_event_stream_ended">ایونٹ اسٹریم ختم ہو گئی۔</string>
+    <string name="server_error_event_stream_server_failure">ایونٹ اسٹریم نے سرور کی خرابی کی اطلاع دی۔</string>
+    <string name="server_tool_failed">ٹول ناکام ہو گیا</string>
+    <string name="server_error_list_folder">سرور اس فولڈر کی فہرست نہیں دکھا سکا</string>
+
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <string name="server_error_load_projects_and_sessions">پروجیکٹس اور سیشنز لوڈ نہیں ہو سکے</string>
+    <string name="server_error_load_session_family">سیشن فیملی لوڈ نہیں ہو سکی</string>
+    <string name="server_error_load_session_ancestry">فعال سیشن کا سلسلہ لوڈ نہیں ہو سکا</string>
+
+    <!-- LiveRequests.kt: a question settled elsewhere -->
+    <string name="server_request_already_answered_elsewhere">کہیں اور پہلے ہی جواب دیا جا چکا ہے</string>
+    <string name="server_request_already_dismissed">پہلے ہی مسترد کر دیا گیا</string>
+    <string name="server_request_already_answered">پہلے ہی جواب دیا جا چکا ہے</string>
+    <string name="server_request_already_dismissed_elsewhere">کہیں اور پہلے ہی مسترد کر دیا گیا</string>
+    <string name="server_request_no_longer_waiting">اب انتظار نہیں کر رہا</string>
+
+    <!-- Composer.kt -->
+    <string name="server_media_unavailable">میڈیا دستیاب نہیں</string>
+    <string name="server_pasted_text_title">پیسٹ کیا گیا متن</string>
+    <plurals name="server_pasted_text_summary">
+        <item quantity="one">%1$d سطر · %2$s</item>
+        <item quantity="other">%1$d سطریں · %2$s</item>
+    </plurals>
+    <plurals name="server_pasted_text_lines">
+        <item quantity="one">%1$d سطر</item>
+        <item quantity="other">%1$d سطریں</item>
+    </plurals>
+    <string name="server_file_size_zero">صفر KB</string>
+    <plurals name="server_file_size_bytes">
+        <item quantity="one">%1$d بائٹ</item>
+        <item quantity="other">%1$d بائٹس</item>
+    </plurals>
+    <string name="server_file_size_kilobytes">%1$s KB</string>
+    <string name="server_file_size_megabytes">%1$s MB</string>
+    <string name="server_file_size_gigabytes">%1$s GB</string>
+    <string name="server_file_size_terabytes">%1$s TB</string>
+    <string name="server_autocomplete_folder_project">پروجیکٹ</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">ہوم</string>
+
+    <!-- Payloads.kt -->
+    <string name="server_transcript_file_fallback">فائل</string>
+
+    <!-- Forms.kt: form answer checks -->
+    <string name="server_form_complete_step">یہ مرحلہ مکمل کریں</string>
+    <string name="server_form_required">لازمی</string>
+    <plurals name="server_form_min_length">
+        <item quantity="one">کم از کم %1$d حرف درج کریں</item>
+        <item quantity="other">کم از کم %1$d حروف درج کریں</item>
+    </plurals>
+    <plurals name="server_form_max_length">
+        <item quantity="one">زیادہ سے زیادہ %1$d حرف درج کریں</item>
+        <item quantity="other">زیادہ سے زیادہ %1$d حروف درج کریں</item>
+    </plurals>
+    <string name="server_form_invalid_format">غلط فارمیٹ</string>
+    <string name="server_form_choose_option">کوئی دستیاب اختیار منتخب کریں</string>
+    <string name="server_form_invalid_email">درست ای میل درج کریں</string>
+    <string name="server_form_invalid_url">درست URL درج کریں</string>
+    <string name="server_form_invalid_date">YYYY-MM-DD فارمیٹ میں تاریخ درج کریں</string>
+    <string name="server_form_invalid_date_time">درست تاریخ اور وقت درج کریں</string>
+    <string name="server_form_minimum">کم از کم %1$s ہونا چاہیے</string>
+    <string name="server_form_maximum">زیادہ سے زیادہ %1$s ہونا چاہیے</string>
+    <string name="server_form_whole_number">مکمل عدد درج کریں</string>
+    <plurals name="server_form_min_items">
+        <item quantity="one">کم از کم %1$d منتخب کریں</item>
+        <item quantity="other">کم از کم %1$d منتخب کریں</item>
+    </plurals>
+    <plurals name="server_form_max_items">
+        <item quantity="one">زیادہ سے زیادہ %1$d منتخب کریں</item>
+        <item quantity="other">زیادہ سے زیادہ %1$d منتخب کریں</item>
+    </plurals>
+    <string name="server_form_invalid_value">غلط قدر</string>
+
+    <!-- ModelVisibility.kt -->
+    <string name="server_model_visibility_hide">منتخب کردہ چھپائیں</string>
+    <string name="server_model_visibility_only_show">صرف منتخب کردہ دکھائیں</string>
+
+    <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
+    <string name="server_model_variant_off">آف</string>
+    <string name="server_model_variant_minimal">کم از کم</string>
+    <string name="server_model_variant_low">کم</string>
+    <string name="server_model_variant_medium">درمیانہ</string>
+    <string name="server_model_variant_high">زیادہ</string>
+    <string name="server_model_variant_extra_high">بہت زیادہ</string>
+    <string name="server_model_variant_max">زیادہ سے زیادہ</string>
+    <string name="server_model_variant_ultra">الٹرا</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">سوچ</string>
+    <string name="server_delivery_steering">رہنمائی</string>
+    <string name="server_delivery_queued">قطار میں شامل</string>
+</resources>

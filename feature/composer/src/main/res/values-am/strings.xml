@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">ለOpenCode የማይክሮፎን መዳረሻ ጠፍቷል። በቅንብሮች ውስጥ አንቃው።</string>
     <string name="composer_dictation_locale_unsupported">በቋንቋዎ በድምፅ መጻፍ እስካሁን አይገኝም።</string>
     <string name="composer_dictation_audio_unavailable">በድምፅ ለመጻፍ የድምጽ ክፍለ ጊዜ መጀመር አልተቻለም።</string>
-    <string name="composer_dictation_recognizer_failed">ድምፁን ወደ ጽሑፍ መቀየር አልተቻለም (ስህተት %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">ድምፁን ወደ ጽሑፍ መቀየር አልተቻለም</string>
     <string name="composer_dictation_invalid_server_url">የድምፅ መጻፍ አገልጋዩ URL ትክክል አይደለም። በቅንብሮች ውስጥ ያረጋግጡ።</string>
     <string name="composer_dictation_server_unreachable">የድምፅ መጻፍ አገልጋዩ ላይ መድረስ አልተቻለም።</string>
     <string name="composer_dictation_server_error">የድምፅ መጻፍ አገልጋዩ በስህተት (%1$d) መልሷል።</string>

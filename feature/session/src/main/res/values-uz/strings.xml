@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Shell natijasini ko‘rsatish</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Maqsadni ko‘rsatish</string>
+    <string name="session_goal_capsule">Maqsad</string>
     <string name="session_goal_following">Maqsad bajarilmoqda</string>
     <string name="session_goal_paused">Maqsad pauzada</string>
     <string name="session_goal_reached">Maqsadga erishildi</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">O‘qilmagan</string>
     <string name="session_mute">Bildirishnomalarni o‘chirish</string>
     <string name="session_muted">Bildirishnomalar o‘chirilgan</string>
+    <string name="session_open_at_launch">Ishga tushganda ochish</string>
     <string name="session_compact">Ixcham</string>
     <string name="session_fork">Tarmoqlash</string>
     <string name="session_toggle_on_description">Yoqilgan</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Bu Shell to‘xtatilsinmi?</string>
     <string name="session_shell_stop_confirm_message">Buyruq hozir to‘xtaydi. Bu yerdagi natija uni yopmaguningizcha qoladi.</string>
     <string name="session_shell_stop">Shellni to‘xtatish</string>
+    <string name="session_shell_copy_output">Natijani nusxalash</string>
     <string name="session_shell_output_description">Shell natijasi</string>
     <string name="session_terminal_output_description">Terminal natijasi</string>
-    <string name="session_shell_copy_output">Natijani nusxalash</string>
     <string name="session_shell_share_output">Natijani ulashish</string>
     <string name="session_shell_earlier_output_hidden">Oldingi natija yashirilgan</string>
     <string name="session_shell_showing_last_output">Oxirgi 4 MB ko‘rsatilmoqda</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d ta skript</item>
         <item quantity="other">%1$d ta skript</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">Fonda %1$d ta</item>
+        <item quantity="other">Fonda %1$d ta</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d son</string>
     <string name="session_background_work_elapsed_minutes">%1$d daq %2$s son</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Xabarni bekor qilib bo‘lmadi: %1$s</string>
     <string name="session_revert_failed">Ortga qaytarib bo‘lmadi</string>
     <string name="session_revert_failed_details">Ortga qaytarib bo‘lmadi: %1$s</string>
+    <string name="session_request_reply_refused">Server bu javobni rad etdi</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sessiya nomini o‘zgartirib bo‘lmadi</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Bu loyiha nima qiladi?</string>
     <string name="session_starter_code_tour">Kodni qisqacha tushuntirib bering</string>
     <string name="session_starter_recent_changes">Yaqinda bu yerda nima o‘zgardi?</string>
+    <string name="session_starter_get_set_up">OpenCode’ni sozlashda yordam bering</string>
+    <string name="session_starter_what_can_you_do">Menga nimada yordam bera olasiz?</string>
+    <string name="session_starter_organize_plan">Ro‘yxat yoki rejani tartibga solishda yordam bering</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Natijani yangilab bo‘lmadi</string>

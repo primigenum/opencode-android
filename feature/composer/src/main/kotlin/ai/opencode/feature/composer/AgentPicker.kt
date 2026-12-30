@@ -67,6 +67,7 @@ object AgentPickerSharedKeys {
 
     /** The agent picked in each session (session ID → agent ID). Declared in `:server`. */
     val sessionAgents = ai.opencode.server.ServerSharedKeys.sessionAgents
+    val sessionAgentModels = ai.opencode.server.ServerSharedKeys.sessionAgentModels
 
     /** The primary agents last listed, for Settings' Default Agent. Declared in `:server`. */
     val knownPrimaryAgents = ai.opencode.server.ServerSharedKeys.knownPrimaryAgents

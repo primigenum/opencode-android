@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connesso a %1$s</string>
-    <string name="app_pairing_invalid_code">Non è un codice di associazione OpenCode. Esegui opencode pair --remote sul computer, poi scansiona il codice QR o incolla il collegamento generato.</string>
+    <string name="app_pairing_invalid_code">Questo non è un codice di associazione OpenCode. Apri Impostazioni › Associazione in OpenCode Desktop o esegui opencode pair --remote, poi scansiona il codice QR o incolla il link.</string>
     <string name="app_pairing_unusable_address">Impossibile usare “%1$s” da questo codice di associazione: %2$s.</string>
-    <string name="app_pairing_loopback">Quel server è in ascolto solo su localhost, quindi questo %1$s non può raggiungerlo. Esegui invece opencode pair --remote sul computer: funziona da qualsiasi rete.</string>
+    <string name="app_pairing_loopback">Quel server è in ascolto solo su localhost, quindi questo %1$s non può raggiungerlo. Apri Impostazioni › Associazione in OpenCode Desktop o esegui opencode pair --remote per connetterti da qualsiasi rete.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Il server con cui hai condiviso non è più salvato su questo dispositivo. Connettiti di nuovo, poi ripeti la condivisione.</string>

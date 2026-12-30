@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Popis sesija</string>
     <string name="settings_sessions_group_by">Grupiraj po</string>
     <string name="settings_sessions_open_sessions">Otvorene sesije</string>
+    <string name="settings_sessions_open_at_launch">Otvori pri pokretanju</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova sesija</string>
+    <string name="settings_sessions_open_at_launch_last_session">Zadnja sesija</string>
+    <string name="settings_sessions_open_at_launch_footer">Što aplikacija prikazuje kad je otvorite ili se vratite nakon nekog vremena. Odaberite sesiju opcijom Otvori pri pokretanju u njezinom izborniku.</string>
     <string name="settings_sessions_open_sessions_footer">Opcija Otvorene sesije drži sesije koje otvorite na vrhu popisa dok ih ne zatvorite.</string>
     <string name="settings_sessions_servers_header">Prikaži sesije s poslužitelja</string>
     <string name="settings_sessions_servers_footer">Popis sesija prikazuje i sesije s vaših ostalih poslužitelja. Otvaranjem sesije prebacujete se na njezin poslužitelj.</string>
@@ -161,10 +165,6 @@
     <string name="settings_connections_form_open_link">Otvori poveznicu</string>
     <string name="settings_connections_form_finished">Gotovo</string>
     <string name="settings_connections_form_number">Očekuje se broj</string>
-    <string name="settings_server_config_name">Naziv konfiguracije</string>
-    <string name="settings_server_paste_code">Zalijepi kod</string>
-    <string name="settings_server_sign_in">Prijavi se</string>
-    <string name="settings_server_needs_auth">Njegovi alati rade nakon što se prijavite. Prijava otvara %1$s u vašem pregledniku.</string>
     <string name="settings_connections_connecting">Povezivanje…</string>
     <string name="settings_connections_browser_description">Otvorit će se preglednik kako biste se prijavili na %1$s. Vratite se ovamo kada završite.</string>
     <string name="settings_connections_code_description">Otvorit će se preglednik kako biste se prijavili na %1$s. Ispod zalijepite dobiveni kod za autorizaciju.</string>
@@ -330,6 +330,10 @@
     <string name="settings_server_rename_message">Naziv se koristi samo ovdje (%1$s). Ostavite prazno za „%2$s”.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Naziv konfiguracije</string>
+    <string name="settings_server_paste_code">Zalijepi kod</string>
+    <string name="settings_server_sign_in">Prijavi se</string>
+    <string name="settings_server_needs_auth">Njegovi alati rade nakon što se prijavite. Prijava otvara %1$s u vašem pregledniku.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Poslužitelji</string>

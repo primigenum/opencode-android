@@ -148,6 +148,7 @@
         <item quantity="one">%1$d сессийг устгаж чадсангүй</item>
         <item quantity="other">%1$d сессийг устгаж чадсангүй</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s”-ийн нэрийг өөрчилж чадсангүй</string>
     <string name="drawer_archive_error">“%1$s”-г архивлаж чадсангүй</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d сессийг архивлаж чадсангүй</item>

@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">打开第 %1$d 张附加图片，共 %2$d 张</string>
     <string name="transcript_attached_image">附加图片</string>
     <string name="transcript_tool_image_open_numbered_description">打开第 %1$d 张工具图片，共 %2$d 张</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">再显示 %1$d 张图片</item>
+    </plurals>
     <string name="transcript_media_unavailable">媒体不可用</string>
     <string name="transcript_attached_file_description">附加文件 %1$s</string>
 

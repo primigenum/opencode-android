@@ -5,6 +5,7 @@ import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.ProseDirection
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.media.SiteIcon
 import ai.opencode.feature.transcript.R
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.text.BreakIterator
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -140,6 +142,8 @@ data class PresentationOptions(
     val linkStyle: InlineLinkStyle = InlineLinkStyle.Today,
     /** The reply's growing tail: a link still streaming in at the end keeps the globe. */
     val isGrowing: Boolean = false,
+    /** True when an explicit RTL block wrapper forces isolation even on Latin-only spans. */
+    val isRtl: Boolean = false,
 )
 
 /** Builds [PresentedText]. */
@@ -147,6 +151,8 @@ object MarkdownPresentation {
     private val plainRun = InlineRun("")
     private const val wordJoiner = "\u2060"
     private const val maxStyledRuns = 200
+    private const val maxWordLength = 2_000
+    private const val hairSpace = '\u200A'
     /** No-break padding in the surrounding font: the glyph sits in a figure space. */
     const val chipLeadingPad = SessionLinkText.leadingPad
     const val chipTrailingPad = SessionLinkText.trailingPad
@@ -165,7 +171,7 @@ object MarkdownPresentation {
         val shaped = capStyledRuns(breakJoinerRuns(inline))
         // Plain prose has no links, chips or math to present. Keep it span-free rather than
         // building groups and an empty SpanStyle over every run; Text supplies its base style.
-        if (shaped.runs.all { it.sameAttributes(plainRun) }) {
+        if (longWordBreaks(shaped.text).isEmpty() && shaped.runs.all { it.sameAttributes(plainRun) }) {
             return PresentedText.plain(AnnotatedString(shaped.text))
         }
         val colors = style.colors
@@ -185,6 +191,48 @@ object MarkdownPresentation {
         var hasMath = false
         val atomics = mutableListOf<AtomicRun>()
         val totalLength = shaped.text.length
+        val isolateCode = options.isRtl || shaped.containsRtl()
+        var inCodeIsolate = false
+
+        fun AnnotatedString.Builder.emitIsolate(mark: Char, offset: Int) {
+            atomics += AtomicRun(length, length + 1, "")
+            append(mark)
+            edits += TextEdit(offset, 0, 1)
+        }
+
+        /** Appends [run] and returns where its hair spaces went, in its own characters. */
+        fun AnnotatedString.Builder.appendRun(run: InlineRun, linked: Boolean): List<Int> {
+            val wordBreaks = longWordBreaks(run.text)
+            withStyle(runStyle(run, options, style, linked)) {
+                var start = 0
+                for (end in wordBreaks) {
+                    append(run.text.substring(start, end))
+                    atomics += AtomicRun(length, length + 1, "")
+                    append(hairSpace)
+                    start = end
+                }
+                append(run.text.substring(start))
+            }
+            return wordBreaks
+        }
+
+        fun AnnotatedString.Builder.endCodeIsolate(offset: Int) {
+            if (!inCodeIsolate) return
+            emitIsolate('\u2069', offset)
+            inCodeIsolate = false
+        }
+
+        fun AnnotatedString.Builder.appendRunIsolated(run: InlineRun, offset: Int, linked: Boolean) {
+            if (isolateCode && run.code && run.text.isNotEmpty()) {
+                if (!inCodeIsolate) {
+                    emitIsolate('\u2066', offset)
+                    inCodeIsolate = true
+                }
+            } else {
+                endCodeIsolate(offset)
+            }
+            for (wordBreak in appendRun(run, linked)) edits += TextEdit(offset + wordBreak, 0, 1)
+        }
 
         val text = buildAnnotatedString {
             for ((groupIndex, group) in groups.withIndex()) {
@@ -193,8 +241,11 @@ object MarkdownPresentation {
                 val sessionID = url?.let(MarkdownLinks::sessionID)
                 when {
                     url != null && sessionID != null -> {
+                        endCodeIsolate(originalOffset)
                         val target = targets[sessionID] ?: SessionLinkTarget.Resolving
                         val chipURL = MarkdownLinks.sessionURL(sessionID, target.resolvedTitle)
+                        val isolateChip = isolateCode || (target.resolvedTitle?.let(ProseDirection::containsRtl) == true)
+                        if (isolateChip) emitIsolate('\u2068', originalOffset)
                         val start = length
                         // Empty, not null: Material's Text gives a link without styles its default
                         // underline; the chip draws its own fill and press.
@@ -202,13 +253,14 @@ object MarkdownPresentation {
                             appendChip(sessionID, target, group.runs.first(), options, style)
                         }
                         val end = length
+                        edits += TextEdit(originalOffset, groupLength, end - start)
+                        if (isolateChip) emitIsolate('\u2069', originalOffset + groupLength)
                         chips += SessionChip(
                             id = sessionID,
                             muted = target !is SessionLinkTarget.Session,
                             isSubagent = (target as? SessionLinkTarget.Session)?.parentID != null,
                             start = start, end = end, url = chipURL,
                         )
-                        edits += TextEdit(originalOffset, groupLength, end - start)
                         if (sessionID !in sessionIDs) sessionIDs += sessionID
                         if (chipURL !in menuLinks) menuLinks += chipURL
                     }
@@ -222,6 +274,7 @@ object MarkdownPresentation {
                         }
                         withLink(clickable(url, linkStyles, links)) {
                             if (decoratesLinks && slotted) {
+                                endCodeIsolate(originalOffset)
                                 val isOpen = options.isGrowing && originalOffset + groupLength >= totalLength
                                 val domain = MarkdownLinks.iconDomain(url)
                                 val id = "icon:$groupIndex"
@@ -233,40 +286,58 @@ object MarkdownPresentation {
                                 val written = group.runs.joinToString("") { it.text }
                                 val shown = if (written == url && !isOpen) displayed(url, options.linkStyle) else null
                                 if (shown != null) {
-                                    appendRun(group.runs.first().copy(text = shown), options, style, linked = true)
-                                    edits += TextEdit(originalOffset, groupLength, shown.length)
+                                    val start = length
+                                    appendRun(group.runs.first().copy(text = shown), linked = true)
+                                    edits += TextEdit(originalOffset, groupLength, length - start)
                                 } else {
-                                    group.runs.forEach { appendRun(it, options, style, linked = true) }
+                                    var runOffset = originalOffset
+                                    for (run in group.runs) {
+                                        appendRunIsolated(run, runOffset, linked = true)
+                                        runOffset += run.text.length
+                                    }
                                 }
                             } else {
-                                group.runs.forEach { appendRun(it, options, style, linked = true) }
+                                var runOffset = originalOffset
+                                for (run in group.runs) {
+                                    appendRunIsolated(run, runOffset, linked = true)
+                                    runOffset += run.text.length
+                                }
                             }
                         }
                         if (MarkdownLinks.offersMenu(url) && url !in menuLinks) menuLinks += url
                     }
-                    else -> for ((runIndex, run) in group.runs.withIndex()) {
-                        val delimiter = MathSyntax.Delimiter.from(run.languageIdentifier)
-                        if (delimiter == null) {
-                            appendRun(run, options, style, linked = false)
-                            continue
-                        }
-                        val sizePx = InlineMath.fontSizePx(options.textSize, density)
-                        val rendered = MathRenderer.render(run.text, sizePx, delimiter == MathSyntax.Delimiter.DoubleDollar)
-                        if (rendered == null) {
-                            // Source jlatexmath can't typeset reads as code, as written.
-                            appendRun(run.copy(text = delimiter.open + run.text + delimiter.close), options, style, linked = false)
-                        } else {
-                            hasMath = true
-                            val id = "math:$groupIndex:$runIndex"
-                            atomics += AtomicRun(length, length + run.text.length, delimiter.open + run.text + delimiter.close)
-                            appendInlineContent(id, run.text)
-                            val tint = if (run.secondary) colors.secondaryText else options.foreground
-                            inlineContent[id] = mathContent(rendered, tint, density)
+                    else -> {
+                        var runOffset = originalOffset
+                        for ((runIndex, run) in group.runs.withIndex()) {
+                            val delimiter = MathSyntax.Delimiter.from(run.languageIdentifier)
+                            if (delimiter == null) {
+                                appendRunIsolated(run, runOffset, linked = false)
+                                runOffset += run.text.length
+                                continue
+                            }
+                            endCodeIsolate(runOffset)
+                            val sizePx = InlineMath.fontSizePx(options.textSize, density)
+                            val rendered = MathRenderer.render(run.text, sizePx, delimiter == MathSyntax.Delimiter.DoubleDollar)
+                            if (rendered == null) {
+                                // Source jlatexmath can't typeset reads as code, as written.
+                                val start = length
+                                appendRun(run.copy(text = delimiter.open + run.text + delimiter.close), linked = false)
+                                edits += TextEdit(runOffset, run.text.length, length - start)
+                            } else {
+                                hasMath = true
+                                val id = "math:$groupIndex:$runIndex"
+                                atomics += AtomicRun(length, length + run.text.length, delimiter.open + run.text + delimiter.close)
+                                appendInlineContent(id, run.text)
+                                val tint = if (run.secondary) colors.secondaryText else options.foreground
+                                inlineContent[id] = mathContent(rendered, tint, density)
+                            }
+                            runOffset += run.text.length
                         }
                     }
                 }
                 originalOffset += groupLength
             }
+            endCodeIsolate(originalOffset)
         }
         return PresentedText(
             text = text,
@@ -311,6 +382,26 @@ object MarkdownPresentation {
         if (styled <= maxStyledRuns) return inline
         return InlineText.coalesced(runs)
     }
+
+    /** Android's line breaker rescans a line's whole word, so an unbroken text is quadratic; a hair space ends the word. */
+    private fun longWordBreaks(text: String): List<Int> {
+        val characters by lazy { BreakIterator.getCharacterInstance().apply { setText(text) } }
+        val breaks = mutableListOf<Int>()
+        var wordStart = 0
+        for (i in text.indices) {
+            if (endsWord(text[i])) {
+                wordStart = i + 1
+            } else if (i - wordStart >= maxWordLength && characters.isBoundary(i)) {
+                breaks += i
+                wordStart = i
+            }
+        }
+        return breaks
+    }
+
+    /** The characters minikin ends a word at, and the newline that ends its paragraph. */
+    private fun endsWord(char: Char): Boolean =
+        char == ' ' || char == '\n' || char in '\u2000'..'\u200A' || char == '\u3000' || char in '\u3400'..'\u9FFF'
 
     private fun breakJoinerRuns(text: String): String {
         if (!hasJoinerRun(text)) return text
@@ -421,7 +512,7 @@ object MarkdownPresentation {
      * task) dims its code too; bold lifts to full primary over softened prose; links take the
      * link tint from their annotation.
      */
-    private fun AnnotatedString.Builder.appendRun(run: InlineRun, options: PresentationOptions, style: MarkdownStyle, linked: Boolean) {
+    private fun runStyle(run: InlineRun, options: PresentationOptions, style: MarkdownStyle, linked: Boolean): SpanStyle {
         val colors = style.colors
         val color = when {
             run.code && !linked -> if (options.secondary) colors.secondaryText else colors.strongText
@@ -431,7 +522,7 @@ object MarkdownPresentation {
             else -> Color.Unspecified
         }
         val heading = options.headingLevel
-        val span = SpanStyle(
+        return SpanStyle(
             color = color,
             fontWeight = when {
                 run.code && heading != null -> FontWeight.SemiBold
@@ -445,7 +536,6 @@ object MarkdownPresentation {
             background = if (run.code) colors.inlineCodeFill else Color.Unspecified,
             textDecoration = if (run.strikethrough) TextDecoration.LineThrough else null,
         )
-        withStyle(span) { append(run.text) }
     }
 
     /**

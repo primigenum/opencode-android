@@ -190,16 +190,27 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         Action.FirstComputerPaired -> {
             // The install's first computer opens a new session in its latest project, with starter
-            // prompts, ready to send. With no project but the home folder, or something already on
-            // screen, it lands as any new computer does.
+            // prompts, ready to send. A brand-new computer with no project but the home folder and no
+            // sessions opens one in the home folder with general starters. Otherwise, or with
+            // something already on screen, it lands as any new computer does.
+            if (state.sessionDetail?.isDraft == false || state.catchUp != null) {
+                AppLog.app.info { "first computer keeps active screen projects=${state.projects.size}" }
+                return reduceDrawer(state, Action.PairedComputerOpened)
+            }
             val project = state.firstSessionProject
-            if (state.sessionDetail?.isDraft == false || state.catchUp != null || project == null) {
+            if (project != null) {
+                AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
+                val (s, draft) = state.makeDraft(directory = project.directory, reason = "you paired your first computer")
+                return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstSessionStarters)))
+            }
+            val home = state.projectsByRecency.firstOrNull()
+            if (home == null || state.sessions.any { it.parentID == null }) {
                 AppLog.app.info { "first computer has no project to open projects=${state.projects.size}" }
                 return reduceDrawer(state, Action.PairedComputerOpened)
             }
-            AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
-            val (s, draft) = state.makeDraft(directory = project.directory, reason = "you paired your first computer")
-            return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstSessionStarters)))
+            AppLog.app.info { "first computer opens a ready home session projects=${state.projects.size}" }
+            val (s, draft) = state.makeDraft(directory = home.directory, reason = "you paired your first computer")
+            return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstHomeSessionStarters)))
         }
 
         Action.DrawerOpenRequestHandled -> return Reduced(state.copy(drawerOpenRequest = null))
@@ -244,6 +255,12 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
                 if (state.isHidden(action.sessionID)) state.updatingHiddenSessionKeys { it - key }
                 else state.updatingHiddenSessionKeys { it + key },
             )
+        }
+
+        is Action.ToggleOpenAtLaunch -> {
+            if (state.sessions.none { it.id == action.sessionID }) return Reduced(state)
+            haptics.play(Haptic.selection)
+            return Reduced(state.togglingOpenAtLaunch(action.sessionID))
         }
 
         is Action.MovePinUp -> {
@@ -356,6 +373,54 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         }
 
         Action.ClearDeletionError -> return Reduced(state.copy(deletionError = null))
+
+        is Action.RenameSessionTapped -> {
+            val session = state.sessions.firstOrNull { it.id == action.sessionID } ?: return Reduced(state)
+            return Reduced(state.copy(pendingRename = session, renameDraft = session.title, deletionError = null))
+        }
+
+        is Action.RenameDraftChanged -> return Reduced(state.copy(renameDraft = action.draft))
+
+        Action.RenameSessionCancelled -> return Reduced(state.copy(pendingRename = null))
+
+        Action.RenameSessionSubmitted -> {
+            val session = state.pendingRename ?: return Reduced(state)
+            val s = state.copy(pendingRename = null)
+            val title = state.renameDraft.trim()
+            if (title.isEmpty() || title == session.title.trim()) return Reduced(s)
+            haptics.play(Haptic.tap)
+            val server = s.server
+            val client = dependency(OpenCodeClient)
+            return Reduced(
+                s,
+                Effect.run<Action> { send ->
+                    val error = try {
+                        client.renameSession(server, session.id, title)
+                        null
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (failure: OpenCodeClientError) {
+                        failure
+                    }
+                    send(Action.RenameSessionResponse(session.id, title, error))
+                }.cancellable(HomeFeature.CancelID.RenameSession(session.id), cancelInFlight = true),
+            )
+        }
+
+        is Action.RenameSessionResponse -> {
+            val error = action.error ?: return sessionRenamed(state, action.sessionID, action.title)
+            val title = state.sessions.firstOrNull { it.id == action.sessionID }?.title ?: action.title
+            val failure = DrawerFailure(DrawerFailure.Action.rename, title, error.message)
+            haptics.play(Haptic.error)
+            val clock = dependency(Clock)
+            return Reduced(
+                state.copy(deletionError = failure.joining(state.deletionError)),
+                Effect.run<Action> { send ->
+                    clock.sleep(5.seconds)
+                    send(Action.ClearDeletionError)
+                }.cancellable(HomeFeature.CancelID.DeletionError, cancelInFlight = true),
+            )
+        }
 
         is Action.MarkRead -> {
             val session = state.sessions.firstOrNull { it.id == action.sessionID } ?: return Reduced(state)

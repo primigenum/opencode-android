@@ -101,6 +101,12 @@
     <string name="transcript_attached_image_open_numbered_description">Otevřít přiložený obrázek %1$d z %2$d</string>
     <string name="transcript_attached_image">Přiložený obrázek</string>
     <string name="transcript_tool_image_open_numbered_description">Otevřít obrázek z nástroje %1$d z %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Zobrazit %1$d další obrázek</item>
+        <item quantity="few">Zobrazit %1$d další obrázky</item>
+        <item quantity="many">Zobrazit %1$d dalšího obrázku</item>
+        <item quantity="other">Zobrazit dalších %1$d obrázků</item>
+    </plurals>
     <string name="transcript_media_unavailable">Média nejsou dostupná</string>
     <string name="transcript_attached_file_description">Přiložený soubor %1$s</string>
 

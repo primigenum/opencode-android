@@ -146,12 +146,12 @@ object AgentFileLoader {
 
     internal data class Original(val request: Request, val cacheKey: String)
 
-    internal fun original(server: OpenCodeServer, reference: AgentFileReference, directory: String?): Original? {
+    internal fun original(server: OpenCodeServer, reference: AgentFileReference, directory: String?, serverHome: String? = null): Original? {
         reference.media?.let { media ->
             val request = MediaReferenceResolver.originalRequest(server, media.hash) ?: return null
             return Original(request, OpenCodeMediaReference.uri(media.hash))
         }
-        val target = reference.target(directory) ?: return null
+        val target = reference.target(directory, serverHome) ?: return null
         return Original(server.fileReadRequest(target) ?: return null, target.absolutePath)
     }
 

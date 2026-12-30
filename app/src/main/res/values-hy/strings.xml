@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Կապվել է %1$s-ի հետ</string>
-    <string name="app_pairing_invalid_code">Սա OpenCode-ի զուգակցման կոդ չէ։ Համակարգչում գործարկեք opencode pair --remote, ապա սկանավորեք դրա QR կոդը կամ տեղադրեք ստացված հղումը։</string>
+    <string name="app_pairing_invalid_code">Դա OpenCode-ի զուգակցման կոդ չէ։ OpenCode Desktop-ում բացեք Կարգավորումներ › Զուգակցում կամ գործարկեք opencode pair --remote հրամանը, ապա սկանավորեք QR կոդը կամ տեղադրեք հղումը։</string>
     <string name="app_pairing_unusable_address">Չհաջողվեց օգտագործել այս զուգակցման կոդի «%1$s» հասցեն․ այն %2$s։</string>
-    <string name="app_pairing_loopback">Այդ սերվերը կապեր է ընդունում միայն localhost-ով, ուստի այս %1$s-ը չի կարող կապվել դրան։ Փոխարենը համակարգչում գործարկեք opencode pair --remote, որն աշխատում է ցանկացած ցանցից։</string>
+    <string name="app_pairing_loopback">Այդ սերվերը լսում է միայն localhost-ում, ուստի այս %1$s-ը չի կարող միանալ դրան։ OpenCode Desktop-ում բացեք Կարգավորումներ › Զուգակցում կամ գործարկեք opencode pair --remote հրամանը՝ ցանկացած ցանցից կապվելու համար։</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Սերվերը, որի հետ կիսվել եք, այլևս պահված չէ այս սարքում։ Կրկին կապվեք դրան, ապա նորից կիսվեք։</string>

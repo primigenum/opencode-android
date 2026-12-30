@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">सर्भरको विवरण लोड गर्न सकिएन</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">यो जोडा बनाउने कोडको म्याद सकियो वा पहिले नै प्रयोग भयो। `opencode pair --remote` फेरि चलाउनुहोस्।</string>
-    <string name="server_error_pairing_unsupported">यो सर्भरले जोडा बनाउने लिङ्कहरू समर्थन गर्दैन। कम्प्युटरमा OpenCode अपडेट गर्नुहोस् वा सर्भर आफैँ प्रविष्ट गर्नुहोस्।</string>
+    <string name="server_error_pairing_expired">यो जोड्ने कोडको म्याद सकिएको छ वा पहिले नै प्रयोग भइसकेको छ। जोडी लिङ्कहरू एक पटक मात्र चल्छन् र यिनको म्याद छिट्टै सकिन्छ—Messages वा Slack को लिङ्क पूर्वावलोकनले नै यिनलाई प्रयोग गरिसक्न सक्छ। OpenCode डेस्कटपको सेटिङहरू › जोड्नेबाट नयाँ कोड लिनुहोस् वा `opencode pair --remote` चलाउनुहोस्।</string>
+    <string name="server_error_pairing_unsupported">यो सर्भरले जोडी लिङ्कहरू समर्थन नगर्ने भएकाले जोड्न सकिएन। आफ्नो कम्प्युटरमा OpenCode डेस्कटप वा CLI अपडेट गर्नुहोस्, वा सर्भर म्यानुअल रूपमा लेख्नुहोस्।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP वा HTTPS सर्भर URL प्रविष्ट गर्नुहोस्।</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">परियोजना</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">होम</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">फाइल</string>

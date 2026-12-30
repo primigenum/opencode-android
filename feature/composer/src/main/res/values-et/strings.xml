@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode\'i juurdepääs mikrofonile on väljas. Luba see seadetes.</string>
     <string name="composer_dictation_locale_unsupported">Dikteerimine pole sinu keeles veel saadaval.</string>
     <string name="composer_dictation_audio_unavailable">Dikteerimise heliseansi käivitamine ebaõnnestus.</string>
-    <string name="composer_dictation_recognizer_failed">Dikteeritud teksti tuvastamine ebaõnnestus (viga %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Dikteeritud teksti tuvastamine ebaõnnestus</string>
     <string name="composer_dictation_invalid_server_url">Dikteerimisserveri URL ei ole kehtiv. Kontrolli seda seadetes.</string>
     <string name="composer_dictation_server_unreachable">Dikteerimisserver pole kättesaadav.</string>
     <string name="composer_dictation_server_error">Dikteerimisserver vastas veaga (%1$d).</string>

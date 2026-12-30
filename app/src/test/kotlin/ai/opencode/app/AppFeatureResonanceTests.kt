@@ -406,6 +406,27 @@ class AppFeatureResonanceTests {
     }
 
     @Test
+    fun resonanceTryAgainScansAfterAUsedUpLink() = runTest {
+        val redeems = Locked(0)
+        val store = resonanceStore(
+            showing(),
+            openCode = client(redeem = {
+                redeems.update { it + 1 }
+                throw OpenCodeClientError("Expired", statusCode = 401)
+            }),
+        )
+        store.exhaustive = false
+        store.send(request(Request.Scanned(link)))
+        store.receiveCase<AppFeature.Action.PairingRedeemed>()
+        assertNull(store.state.resonance.retryLink)
+        store.send(resonance(ResonanceFeature.Action.TryAgainTapped))
+        store.receive(request(Request.TryAgain))
+        store.receive(resonance(ResonanceFeature.Action.ScanTapped))
+        assertEquals(1, redeems.value)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun resonanceTryAgainReconnectsAsTheSamePairing() = runTest {
         val probes = Locked(0)
         val store = resonanceStore(

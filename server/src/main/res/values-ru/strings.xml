@@ -125,8 +125,8 @@
     <string name="server_error_load_server_details">Не удалось загрузить сведения о сервере</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Этот код сопряжения истёк или уже использован. Снова выполните `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Этот сервер не поддерживает ссылки для сопряжения. Обновите OpenCode на компьютере или добавьте сервер вручную.</string>
+    <string name="server_error_pairing_expired">Этот код сопряжения устарел или уже использован. Ссылки сопряжения одноразовые и быстро устаревают — предпросмотр ссылок в «Сообщениях» или Slack может их использовать. Получите новый код в OpenCode Desktop (Настройки › Сопряжение) или выполните `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Не удалось создать пару: этот сервер не поддерживает ссылки сопряжения. Обновите OpenCode Desktop или CLI на компьютере либо добавьте сервер вручную.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введите корректный URL сервера с HTTP или HTTPS.</string>
@@ -180,6 +180,8 @@
     <string name="server_file_size_gigabytes">%1$s ГБ</string>
     <string name="server_file_size_terabytes">%1$s ТБ</string>
     <string name="server_autocomplete_folder_project">Проект</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Домашняя папка</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Файл</string>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_new_session">نواں سیشن</string>
+    <string name="system_start_call">کال شروع کرو</string>
+    <string name="system_open_session">سیشن کھولو</string>
+
+    <!-- Shared across screens -->
+    <string name="system_selected_description">چُنیا ہویا</string>
+    <string name="system_last_viewed_session">آخری ویکھیا گیا سیشن</string>
+
+    <!-- Quick actions (launcher shortcuts) -->
+    <string name="system_quick_action_session_fallback">سیشن</string>
+    <!-- Long label: the session's title, then its project. -->
+    <string name="system_quick_action_long_label">%1$s · %2$s</string>
+
+    <!-- Shortcuts and Ask OpenCode -->
+    <string name="system_session_type_name">سیشن</string>
+    <string name="system_project_type_name">پروجیکٹ</string>
+    <string name="system_intent_open_session_description">OpenCode وچ اک سیشن کھولدا اے۔</string>
+    <string name="system_intent_new_session_description">OpenCode وچ نواں سیشن شروع کردا اے۔</string>
+    <string name="system_intent_start_voice_call_title">وائس کال شروع کرو</string>
+    <string name="system_intent_start_voice_call_description">کسے سیشن وچ OpenCode نال وائس کال شروع کردا اے۔ سیشن توں بغیر، کال اس سیشن وچ شروع ہوندی اے جیہڑا تسیں آخری واری ویکھیا سی۔</string>
+    <string name="system_intent_background_call_title">بیک گراؤنڈ وچ وائس کال شروع کرو</string>
+    <string name="system_intent_background_call_description">ایپ کھولے بغیر OpenCode نال وائس کال شروع کردا اے۔ کال سٹیٹس بار تے لاک سکرین اُتے وکھائی دیندی اے۔</string>
+    <string name="system_delivery_type_name">ڈیلیوری</string>
+    <string name="system_delivery_steer">رُخ دیو</string>
+    <string name="system_delivery_queue">قطار وچ لاؤ</string>
+    <string name="system_ask_title">OpenCode توں پچھو</string>
+    <string name="system_ask_description">ایپ کھولے بغیر OpenCode سیشن نوں سنیہا گھلدا اے۔</string>
+    <string name="system_ask_message_title">سنیہا</string>
+    <string name="system_ask_message_placeholder">OpenCode نوں کیہ کرنا چاہیدا اے؟</string>
+    <string name="system_ask_session_title">سیشن</string>
+    <string name="system_ask_started_new_session">%1$s وچ نواں سیشن شروع ہویا</string>
+    <string name="system_ask_queued_for">“%1$s” لئی قطار وچ لایا گیا</string>
+    <string name="system_ask_sent_to">“%1$s” نوں گھلیا گیا</string>
+    <string name="system_ask_your_session">تہاڈا سیشن</string>
+    <string name="system_ask_no_server">پہلاں OpenCode کھولو تے سرور نال جڑو۔</string>
+    <string name="system_ask_no_project">پہلاں OpenCode کھولو تے سیشن شروع کرو۔</string>
+    <string name="system_ask_empty_message">گھلن لئی کجھ نئیں اے۔</string>
+    <!-- The server's error message follows. -->
+    <string name="system_ask_send_failed">OpenCode نوں نئیں گھلیا جا سکیا۔ %1$s</string>
+
+    <!-- Live Updates: voice call -->
+    <string name="system_call_muted">خاموش</string>
+    <string name="system_call_unmute">خاموشی ختم کرو</string>
+    <string name="system_call_mute">خاموش کرو</string>
+    <string name="system_call_end">کال مکاؤ</string>
+    <string name="system_call_connecting">جڑ رہیا اے…</string>
+    <string name="system_call_reconnecting">فیر جڑ رہیا اے…</string>
+    <string name="system_call_ended">کال مُک گئی</string>
+    <string name="system_call_end_title">کال مکاؤ</string>
+    <string name="system_call_toggle_mute_title">کال خاموش کرو یا خاموشی ختم کرو</string>
+
+    <!-- Live Updates: hands-free recording -->
+    <string name="system_recording_active">ریکارڈنگ</string>
+    <string name="system_recording_stopped">ریکارڈنگ رُک گئی</string>
+    <string name="system_recording_stop">ریکارڈنگ روکو</string>
+    <string name="system_recording_stop_title">ریکارڈنگ روکو</string>
+    <string name="system_recording_new_session">نواں سیشن</string>
+
+    <!-- Live Updates: session run -->
+    <string name="system_session_working">کم ہو رہیا اے</string>
+    <string name="system_session_last_seen_working">آخری واری کم ہو رہیا سی</string>
+    <!-- Where the run is (Working), then its current step (a tool name, Thinking or Replying). -->
+    <string name="system_session_status_with_step">%1$s · %2$s</string>
+    <string name="system_session_step_thinking">سوچ رہیا اے</string>
+    <string name="system_session_step_replying">جواب دے رہیا اے</string>
+    <string name="system_session_needs_input">تہاڈا ان پٹ چاہیدا اے</string>
+    <string name="system_session_input">ان پٹ</string>
+    <string name="system_session_done">ہو گیا</string>
+    <string name="system_session_failed">ناکام</string>
+
+    <!-- Session notifications -->
+    <string name="system_notification_placeholder_body">نویں سرگرمی</string>
+
+    <!-- Notification channels -->
+    <string name="system_channel_voice_calls">وائس کالاں</string>
+    <string name="system_channel_recording">ریکارڈنگ</string>
+    <string name="system_channel_session_runs">سیشن رنز</string>
+    <string name="system_channel_session_updates">سیشن اپ ڈیٹس</string>
+    <string name="system_channel_shared_items">شیئر کیتیاں شیواں</string>
+    <string name="system_channel_push_attention">تہاڈی لوڑ اے</string>
+    <string name="system_channel_push_finished">پورا ہویا</string>
+    <string name="system_channel_push_failed">ناکام</string>
+
+    <!-- Push notifications -->
+    <plurals name="system_push_permission_shell">
+        <item quantity="one">%1$d کمانڈ چلانا چاہندا اے</item>
+        <item quantity="other">%1$d کمانڈاں چلانا چاہندا اے</item>
+    </plurals>
+    <plurals name="system_push_permission_edit">
+        <item quantity="one">%1$d فائل وچ ترمیم کرنا چاہندا اے</item>
+        <item quantity="other">%1$d فائلاں وچ ترمیم کرنا چاہندا اے</item>
+    </plurals>
+    <plurals name="system_push_permission_read">
+        <item quantity="one">%1$d فائل پڑھنا چاہندا اے</item>
+        <item quantity="other">%1$d فائلاں پڑھنا چاہندا اے</item>
+    </plurals>
+    <string name="system_push_permission_webfetch">اک صفحہ لیاؤنا چاہندا اے</string>
+    <string name="system_push_permission_websearch">ویب تے لبھنا چاہندا اے</string>
+    <string name="system_push_permission_external_directory">پروجیکٹ توں باہر دا فولڈر ورتنا چاہندا اے</string>
+    <string name="system_push_permission_other">%1$s ورتنا چاہندا اے</string>
+    <!-- %1$s is one of the "Wants to…" lines, %2$s the first command, path or address. -->
+    <string name="system_push_permission_collapsed">%1$s: %2$s</string>
+    <plurals name="system_push_more">
+        <item quantity="one">%1$d ہور</item>
+        <item quantity="other">%1$d ہور</item>
+    </plurals>
+    <string name="system_push_question_position">%2$d وچوں سوال %1$d</string>
+    <plurals name="system_push_question_options">
+        <item quantity="one">%1$d اختیار</item>
+        <item quantity="other">%1$d اختیارات</item>
+    </plurals>
+    <plurals name="system_push_question_more_options">
+        <item quantity="one">%1$d ہور اختیار</item>
+        <item quantity="other">%1$d ہور اختیارات</item>
+    </plurals>
+    <plurals name="system_push_background">
+        <item quantity="one">%1$d بیک گراؤنڈ کم ہالے چل رہیا اے</item>
+        <item quantity="other">%1$d بیک گراؤنڈ کم ہالے چل رہے نیں</item>
+    </plurals>
+    <string name="system_push_finished">پورا ہویا</string>
+    <string name="system_push_failed">ناکام</string>
+    <string name="system_push_failed_rate_limit">ریٹ لمٹ پوری ہو گئی</string>
+    <plurals name="system_push_failed_rate_limit_seconds">
+        <item quantity="one">ریٹ لمٹ پوری ہو گئی۔ %1$d سیکنڈ بعد فیر کوشش کرو۔</item>
+        <item quantity="other">ریٹ لمٹ پوری ہو گئی۔ %1$d سیکنڈاں بعد فیر کوشش کرو۔</item>
+    </plurals>
+    <plurals name="system_push_failed_rate_limit_minutes">
+        <item quantity="one">ریٹ لمٹ پوری ہو گئی۔ %1$d منٹ بعد فیر کوشش کرو۔</item>
+        <item quantity="other">ریٹ لمٹ پوری ہو گئی۔ %1$d منٹاں بعد فیر کوشش کرو۔</item>
+    </plurals>
+    <string name="system_push_failed_auth">پرووائیڈر نے سائن ان قبول نئیں کیتا</string>
+    <string name="system_push_public_permission">اجازت چاہیدی اے</string>
+    <string name="system_push_public_question">اک سوال اے</string>
+    <string name="system_push_action_allow">اجازت دیو</string>
+    <string name="system_push_action_always_allow">ہمیشہ اجازت دیو</string>
+    <string name="system_push_action_deny">منع کرو</string>
+    <string name="system_push_action_reply">جواب دیو</string>
+    <string name="system_push_action_open">کھولو</string>
+    <string name="system_push_hint_answer">اپنا جواب لکھو</string>
+    <string name="system_push_hint_reply">OpenCode نوں جواب دیو</string>
+    <string name="system_push_send_failed">گھلیا نئیں جا سکیا۔ سیشن کھولن لئی ٹیپ کرو۔</string>
+
+    <!-- Share sheet: notifications -->
+    <string name="system_share_continue_notification_body">OpenCode وچ جاری رکھن لئی ٹیپ کرو</string>
+
+    <!-- Share sheet -->
+    <string name="system_share_your_server">تہاڈا سرور</string>
+    <string name="system_share_new_session_in_project">نواں سیشن · %1$s</string>
+    <string name="system_share_save_failed_message">فیر کوشش کرو۔ جے ایہہ بار بار ہووے تاں ایس ڈیوائس تے کجھ سٹوریج خالی کرو۔</string>
+    <!-- The session's title, then its project. -->
+    <string name="system_share_session_chip_description">%1$s، %2$s</string>
+    <string name="system_share_problem_unreachable">%1$s نال رابطہ نئیں ہو سکیا</string>
+    <string name="system_share_problem_too_large">ایتھوں اینیاں وڈیاں فائلاں نئیں گھلیاں جا سکدیاں</string>
+    <string name="system_share_problem_uploads_unsupported">%1$s تے فائلاں اپ لوڈ نئیں ہو سکیاں</string>
+    <string name="system_share_problem_sign_in">%1$s وچ سائن ان نئیں ہو سکیا</string>
+    <string name="system_share_problem_send">%1$s نوں گھلیا نئیں جا سکیا</string>
+    <string name="system_share_problem_no_credentials">ایتھوں گھلن لئی اک واری OpenCode کھولو</string>
+    <plurals name="system_share_image_count">
+        <item quantity="one">%d تصویر</item>
+        <item quantity="other">%d تصویراں</item>
+    </plurals>
+    <plurals name="system_share_file_count">
+        <item quantity="one">%d فائل</item>
+        <item quantity="other">%d فائلاں</item>
+    </plurals>
+    <plurals name="system_share_images_skipped">
+        <item quantity="one">%d تصویر شامل نئیں کیتی جا سکی</item>
+        <item quantity="other">%d تصویراں شامل نئیں کیتیاں جا سکیاں</item>
+    </plurals>
+    <plurals name="system_share_files_skipped">
+        <item quantity="one">%d فائل شامل نئیں کیتی جا سکی</item>
+        <item quantity="other">%d فائلاں شامل نئیں کیتیاں جا سکیاں</item>
+    </plurals>
+    <string name="system_share_save_failed_title">OpenCode لئی محفوظ نئیں ہو سکیا</string>
+    <string name="system_share_continue_description">OpenCode وچ جاری رکھو</string>
+    <string name="system_share_no_server_title">پہلاں سرور نال جُڑو</string>
+    <string name="system_share_no_server_message">OpenCode کھولو تے اپنے کمپیوٹر نال جُڑو، فیر دوبارہ سانجھا کرو۔</string>
+    <string name="system_share_send_later">پچھوں گھلو</string>
+    <string name="system_share_saved_continue">محفوظ ہو گیا۔ جاری رکھن لئی OpenCode کھولو</string>
+    <string name="system_share_loading_description">شیئر کیتیاں شیواں لوڈ ہو رہیاں نیں</string>
+    <string name="system_share_image_description">تصویر</string>
+    <string name="system_share_image_position_description">%2$d وچوں تصویر %1$d</string>
+    <string name="system_share_search_sessions_description">سیشن لبھو</string>
+    <string name="system_share_new_session_in_project_description">%1$s وچ نواں سیشن</string>
+    <string name="system_share_choose_project_description">ایس دا پروجیکٹ چنو</string>
+    <string name="system_share_message_placeholder">سنیہا</string>
+    <string name="system_share_sent_to">%1$s نوں گھلیا گیا</string>
+    <string name="system_share_sending_description">گھلیا جا رہیا اے</string>
+    <string name="system_share_sent_description">گھلیا گیا</string>
+    <string name="system_share_sessions_title">سیشن</string>
+    <string name="system_share_pinned_header">پِن کیتے</string>
+    <string name="system_share_recents_header">حالیہ</string>
+</resources>

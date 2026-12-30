@@ -296,8 +296,9 @@ internal fun HomeFeature.archiveConfirmed(state: HomeFeature.State, sessionID: S
     val sessions = state.sessions.toMutableList().also { it[index] = session }
     val status = state.inboxSidebarStatus
     val archived = listOf(session) + status.archived.filter { it.id != sessionID }
-    val next = state.copy(sessions = sessions, inboxSidebarStatus = status.copy(archived = archived))
+    var next = state.copy(sessions = sessions, inboxSidebarStatus = status.copy(archived = archived))
         .markingReadLocally(session).clearingUnseenBaseline(sessionID)
+    if (next.isOpenAtLaunch(sessionID)) next = next.settingOpenAtLaunch(next.openAtLaunch.base.choice)
     return Reduced(next, acknowledgeView(session, next.server))
 }
 

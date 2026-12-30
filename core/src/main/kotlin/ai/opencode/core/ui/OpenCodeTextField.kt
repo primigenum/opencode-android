@@ -39,6 +39,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -83,7 +84,10 @@ fun OpenCodeTextField(
         modifier = modifier.fieldErrorSemantics(isError, supportingText, stringResource(R.string.core_text_field_invalid_input_description)),
         enabled = enabled,
         readOnly = readOnly,
-        textStyle = textStyle.copy(color = colors.text),
+        textStyle = textStyle.copy(
+            color = colors.text,
+            textDirection = if (textStyle.textDirection == TextDirection.Unspecified) TextDirection.Content else textStyle.textDirection,
+        ),
         cursorBrush = SolidColor(if (isError) colors.error else colors.cursor),
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
@@ -142,7 +146,10 @@ fun OpenCodeTextField(
         modifier = modifier.fieldErrorSemantics(isError, supportingText, stringResource(R.string.core_text_field_invalid_input_description)),
         enabled = enabled,
         readOnly = readOnly,
-        textStyle = textStyle.copy(color = colors.text),
+        textStyle = textStyle.copy(
+            color = colors.text,
+            textDirection = if (textStyle.textDirection == TextDirection.Unspecified) TextDirection.Content else textStyle.textDirection,
+        ),
         cursorBrush = SolidColor(if (isError) colors.error else colors.cursor),
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
@@ -348,7 +355,7 @@ private fun FieldDecoration(
                 if (isEmpty && placeholder != null) {
                     Text(
                         placeholder,
-                        style = textStyle,
+                        style = textStyle.copy(textDirection = TextDirection.Content),
                         color = colors.placeholder,
                         maxLines = if (singleLine) 1 else Int.MAX_VALUE,
                     )

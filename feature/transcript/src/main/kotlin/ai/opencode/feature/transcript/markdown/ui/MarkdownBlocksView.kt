@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.LayoutDirection
 
 /**
  * A run of blocks with the transcript's spacing between them (`MarkdownStyle.gap(after:before:)`).
@@ -57,7 +58,14 @@ fun MarkdownBlocksView(
         LocalAgentFileFolders provides remember(contextBlocks) { namedFolders(contextBlocks) },
     ) {
         Column(modifier) {
+            var listDirection: LayoutDirection? = null
             for ((index, block) in blocks.withIndex()) {
+                val fallbackDirection = listDirection
+                listDirection = when (val kind = block.kind) {
+                    is OpenCodeMarkdownBlock.Kind.ListItem -> block.direction ?: kind.text.proseDirection() ?: listDirection
+                    is OpenCodeMarkdownBlock.Kind.NumberedItem -> block.direction ?: kind.text.proseDirection() ?: listDirection
+                    else -> null
+                }
                 key(block.id) {
                     androidx.compose.runtime.CompositionLocalProvider(ai.opencode.feature.media.LocalAgentImageBlock provides block.id) {
                     Column {
@@ -67,6 +75,7 @@ fun MarkdownBlocksView(
                         arrivals = arrivals[block.id].orEmpty(),
                         isGrowingTail = growsTail && index == blocks.size - 1,
                         selectionItemID = selectionItemID,
+                        fallbackDirection = fallbackDirection,
                     )
                     imageLinks[block.id]?.let { ai.opencode.feature.transcript.links.BlockImageLinks(block, it) }
                     }

@@ -254,7 +254,7 @@ private suspend fun readSessionPage(
         Result.success(client.sessionPage(server, request, HomeFeature.sessionPageSize))
     } catch (cancellation: CancellationException) {
         throw cancellation
-    } catch (failure: OpenCodeClientError) {
+    } catch (failure: Exception) {
         Result.failure(failure)
     }
 
@@ -328,6 +328,7 @@ internal fun State.adoptingSearchResultFor(action: Action): State {
         is Action.MarkRead -> action.sessionID
         is Action.MarkUnread -> action.sessionID
         is Action.DeleteSessionTapped -> action.sessionID
+        is Action.RenameSessionTapped -> action.sessionID
         is Action.DrawerRowDropReleased -> action.sessionID
         is Action.DrawerRowDropped -> action.sessionID
         else -> return this

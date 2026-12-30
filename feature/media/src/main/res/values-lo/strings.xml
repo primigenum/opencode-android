@@ -59,9 +59,31 @@
     <string name="media_file_share_downloading_description">ກຳລັງດາວໂຫຼດເພື່ອແບ່ງປັນ</string>
     <string name="media_file_confirm_large_message">ໄຟລ໌ນີ້ມີຂະໜາດ %1$s. ດາວໂຫຼດເພື່ອເບິ່ງໃນອຸປະກອນນີ້ບໍ?</string>
     <string name="media_file_download">ດາວໂຫຼດ</string>
+    <string name="media_file_save_to_downloads">ບັນທຶກໃສ່ດາວໂຫຼດ</string>
+    <string name="media_file_saved_to_downloads">ບັນທຶກໃສ່ດາວໂຫຼດແລ້ວ</string>
+    <string name="media_file_save_failed">ບັນທຶກໄຟລ໌ໃສ່ດາວໂຫຼດບໍ່ໄດ້.</string>
     <string name="media_file_open_in_another_app">ເປີດໃນແອັບອື່ນ</string>
     <string name="media_file_no_app_message">ບໍ່ມີແອັບໃນອຸປະກອນນີ້ທີ່ເປີດໄຟລ໌ນີ້ໄດ້. ແບ່ງປັນເພື່ອບັນທຶກ ຫຼືສົ່ງໄປບ່ອນອື່ນ.</string>
     <string name="media_file_pdf_page_description">ໜ້າ %1$d ຈາກ %2$d</string>
+
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">Saved to Photos</string>
+    <string name="media_save_failed_title">Couldn’t Save</string>
+    <string name="media_share_failed_title">Couldn’t Share</string>
+    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
+    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
+    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
+    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
+    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
+    <string name="media_export_failed_title">Couldn’t Export</string>
+    <string name="media_export_failed_detail">Try again.</string>
+    <string name="media_more_actions_description">More Actions</string>
+    <string name="media_copy_image">Copy Image</string>
+    <string name="media_copy_path">Copy Path</string>
+    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
+    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
 
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">ບໍ່ພົບໄຟລ໌</string>
@@ -201,31 +223,15 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">ເພີ່ມ: %1$s</string>
     <string name="media_diff_removed_description">ເອົາອອກແລ້ວ: %1$s</string>
-
-    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
-    <string name="media_mcp_app_title">ແອັບ %1$s</string>
-    <string name="media_mcp_app_loading">ກຳລັງໂຫຼດແອັບ</string>
-    <string name="media_mcp_app_failed">ສະແດງແອັບ %1$s ບໍ່ໄດ້</string>
     <string name="media_diff_unified">ລວມ</string>
     <string name="media_diff_split">ແບ່ງ</string>
     <string name="media_diff_empty">ບໍ່ມີການປ່ຽນແປງ</string>
     <string name="media_diff_no_matches">ບໍ່ພົບຄວາມກົງກັນ</string>
     <string name="media_diff_previous_match">ຄວາມກົງກັນກ່ອນ</string>
     <string name="media_diff_next_match">ຄວາມກົງກັນຕໍ່ໄປ</string>
-    <string name="media_save_succeeded">Saved to Photos</string>
-    <string name="media_save_failed_title">Couldn’t Save</string>
-    <string name="media_share_failed_title">Couldn’t Share</string>
-    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
-    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
-    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
-    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
-    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
-    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
-    <string name="media_export_failed_title">Couldn’t Export</string>
-    <string name="media_export_failed_detail">Try again.</string>
-    <string name="media_more_actions_description">More Actions</string>
-    <string name="media_copy_image">Copy Image</string>
-    <string name="media_copy_path">Copy Path</string>
-    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
-    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">ແອັບ %1$s</string>
+    <string name="media_mcp_app_loading">ກຳລັງໂຫຼດແອັບ</string>
+    <string name="media_mcp_app_failed">ສະແດງແອັບ %1$s ບໍ່ໄດ້</string>
 </resources>

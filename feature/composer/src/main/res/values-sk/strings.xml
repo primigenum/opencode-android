@@ -192,7 +192,7 @@
     <string name="composer_dictation_microphone_denied">Prístup k mikrofónu je pre OpenCode vypnutý. Povoľte ho v nastaveniach.</string>
     <string name="composer_dictation_locale_unsupported">Diktovanie zatiaľ nie je dostupné vo vašom jazyku.</string>
     <string name="composer_dictation_audio_unavailable">Nepodarilo sa spustiť zvukovú reláciu pre diktovanie.</string>
-    <string name="composer_dictation_recognizer_failed">Nepodarilo sa prepísať diktovanie (chyba %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Nepodarilo sa prepísať diktovanie</string>
     <string name="composer_dictation_invalid_server_url">URL servera pre diktovanie nie je platná. Skontrolujte ju v Nastaveniach.</string>
     <string name="composer_dictation_server_unreachable">Nepodarilo sa pripojiť k serveru pre diktovanie.</string>
     <string name="composer_dictation_server_error">Server pre diktovanie vrátil chybu (%1$d).</string>

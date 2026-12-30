@@ -148,6 +148,7 @@
         <item quantity="one">Ekki tókst að eyða %1$d setu</item>
         <item quantity="other">Ekki tókst að eyða %1$d setum</item>
     </plurals>
+    <string name="drawer_rename_session_error">Ekki tókst að endurnefna „%1$s“</string>
     <string name="drawer_archive_error">Ekki tókst að setja „%1$s“ í skjalasafn</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Ekki tókst að setja %1$d setu í skjalasafn</item>

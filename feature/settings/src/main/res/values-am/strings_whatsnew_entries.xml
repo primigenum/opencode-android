@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">በአሳሽዎ ይግቡ፣ API ቁልፍ ያስቀምጡ ወይም በOpenCode አገልጋይዎ ላይ ቀድሞ ያለውን መግቢያ ይጠቀሙ።</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">ከተገናኙ በኋላ ወዲያውኑ ከአዲሶቹ ሞዴሎች አንዱን ለመምረጥ ከ/connect ይጀምሩ። መለያዎችን በማንኛውም ጊዜ ይቀይሩ፣ ዳግም ይሰይሙ ወይም ያስወግዱ።</string>
     <string name="settings_whatsnew_entry_connect_providers_example">በመልዕክት መጻፊያው ውስጥ /connect ይጻፉ እና አቅራቢ ይምረጡ</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">የነበሩበትን ክፍለ ጊዜ ይከፍታል። በቅንብሮች › ክፍለ-ጊዜዎች ውስጥ «አዲስ ክፍለ ጊዜ» ወይም የተወሰነ ክፍለ ጊዜ ይምረጡ።</string>
 </resources>

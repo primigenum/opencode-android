@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Skráðu þig inn í vafranum, vistaðu API lykil eða notaðu innskráningu sem er þegar á OpenCode-netþjóninum þínum.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Byrjaðu á /connect til að velja eitt af nýju líkönunum strax eftir tengingu. Skiptu um reikninga, endurnefndu þá eða fjarlægðu hvenær sem er.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Sláðu inn /connect í innslættinum og veldu þjónustuveitu</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Opnar setuna sem þú varst í. Veldu „Ný seta“ eða ákveðna setu í Stillingar › Setur.</string>
 </resources>

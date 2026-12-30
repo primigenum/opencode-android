@@ -282,6 +282,13 @@ private fun SessionFeature.reduceVoice(state: State, action: PresentationAction<
         // A delegation applied the pick before its prompt, as a typed send would; one picked since still waits.
         is VoiceFeature.DelegateAction.PendingModelApplied -> Reduced(state.modelApplied(delegate.model, delegate.sessionID))
 
+        is VoiceFeature.DelegateAction.AgentApplied -> Reduced(state.agentApplied(delegate.agent, delegate.sessionID))
+
+        is VoiceFeature.DelegateAction.AgentWaiting -> {
+            state.agentSelection.sessionAgents.update { it + (delegate.sessionID to delegate.agent) }
+            Reduced(state)
+        }
+
         // A session the call created couldn't take the draft's model: it waits here, shown on the
         // model button, for the next send.
         is VoiceFeature.DelegateAction.PickWaiting ->

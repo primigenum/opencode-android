@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Csatlakoztatva: %1$s</string>
-    <string name="app_pairing_invalid_code">Ez nem OpenCode-párosítási kód. Futtassa az opencode pair --remote parancsot a számítógépén, majd olvassa be a QR-kódot, vagy illessze be a kiírt linket.</string>
+    <string name="app_pairing_invalid_code">Ez nem OpenCode párosítási kód. Nyissa meg a Beállítások › Párosítás menüpontot az OpenCode Desktopban, vagy futtassa az opencode pair --remote parancsot, majd olvassa be a QR-kódot, vagy illessze be a linket.</string>
     <string name="app_pairing_unusable_address">A párosítási kódban lévő „%1$s” nem használható: %2$s.</string>
-    <string name="app_pairing_loopback">Ez a kiszolgáló csak a localhost címen fogad kapcsolatokat, ezért ez az eszköz (%1$s) nem éri el. Futtassa inkább az opencode pair --remote parancsot a számítógépén; ez bármely hálózatról működik.</string>
+    <string name="app_pairing_loopback">Az a kiszolgáló csak a localhost címen figyel, így ez a %1$s nem éri el. Nyissa meg a Beállítások › Párosítás menüpontot az OpenCode Desktopban, vagy futtassa az opencode pair --remote parancsot, hogy bármelyik hálózatról csatlakozhasson.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">A megosztáshoz használt kiszolgáló már nincs mentve ezen az eszközön. Csatlakozzon hozzá újra, majd ismételje meg a megosztást.</string>

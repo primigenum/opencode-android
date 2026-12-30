@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.AccessibilityFocusRequest
 import ai.opencode.core.ui.OpenCodeTextStyles
@@ -11,8 +12,11 @@ import ai.opencode.feature.transcript.list.TranscriptBorrowedDrag
 import ai.opencode.server.model.OpenCodeGoal
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -27,6 +31,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -43,31 +48,38 @@ import androidx.compose.ui.unit.dp
 // beside background work's, and a panel that opens out of it the same way.
 
 @get:StringRes
-private val OpenCodeGoal.Status.capsuleLabel: Int
+private val OpenCodeGoal.Status.label: Int
     get() = when (this) {
         OpenCodeGoal.Status.Active -> R.string.session_goal_following
         OpenCodeGoal.Status.Paused -> R.string.session_goal_paused
         OpenCodeGoal.Status.Complete -> R.string.session_goal_reached
     }
 
-/**
- * The goal capsule's place in the composer pill row: its size, invisible. [GoalPresentation] draws
- * the capsule. Put [backgroundActivityAnchor] on this.
- */
+/** The goal capsule's size in the composer pill row, invisible. [GoalPresentation] draws the capsule. */
 @Composable
-fun GoalCapsuleSpace(status: OpenCodeGoal.Status, modifier: Modifier = Modifier) {
+fun GoalCapsuleSpace(isGlyphOnly: Boolean) {
     GoalCapsuleLabel(
-        status = status,
-        modifier = modifier.padding(vertical = BackgroundWorkMotion.capsuleInset.dp).alpha(0f).clearAndSetSemantics { },
+        isGlyphOnly = isGlyphOnly,
+        glyphWidth = goalGlyphWidth(isGlyphOnly),
+        modifier = Modifier.padding(vertical = BackgroundWorkMotion.capsuleInset.dp).alpha(0f).clearAndSetSemantics { },
         glyph = { Spacer(Modifier.size(GOAL_GLYPH_SIZE)) },
     )
 }
 
+/** Alone, the glyph stands in the middle of a capsule 48 dp wide, enough to tap. */
+private fun goalGlyphWidth(isGlyphOnly: Boolean): Float =
+    if (isGlyphOnly) 48 - 2 * BackgroundWorkTunables.glyphLeading else GOAL_GLYPH_SIZE.value
+
 @Composable
-private fun GoalCapsuleLabel(status: OpenCodeGoal.Status, modifier: Modifier, glyph: @Composable () -> Unit) {
-    CapsuleLabel(modifier, glyphWidth = GOAL_GLYPH_SIZE.value, leading = glyph) {
+private fun GoalCapsuleLabel(isGlyphOnly: Boolean, glyphWidth: Float, modifier: Modifier, glyph: @Composable () -> Unit) {
+    CapsuleLabel(
+        modifier,
+        glyphWidth = glyphWidth,
+        leading = { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { glyph() } },
+        isGlyphOnly = isGlyphOnly,
+    ) {
         Text(
-            stringResource(status.capsuleLabel),
+            stringResource(R.string.session_goal_capsule),
             modifier = Modifier.offset(y = BackgroundWorkTunables.countNudge.dp),
             style = countsStyle,
             maxLines = 1,
@@ -79,7 +91,7 @@ private fun GoalCapsuleLabel(status: OpenCodeGoal.Status, modifier: Modifier, gl
 /**
  * The goal capsule and its panel, opened and closed as [BackgroundWorkPresentation]'s are.
  *
- * @param anchor the capsule's place, shared with [GoalCapsuleSpace].
+ * @param anchor the capsule's place in the composer pill row.
  * @param goal the session's goal; null leaves no capsule.
  * @param isSending a button's command is on its way: the buttons wait.
  * @param isPaused the session is covered: the glyph holds still.
@@ -94,7 +106,6 @@ fun GoalPresentation(
     onPresentedChange: (Boolean) -> Unit,
     onCommand: (GoalCommand) -> Unit,
     modifier: Modifier = Modifier,
-    capsuleModifier: Modifier = Modifier,
     isCovered: Boolean = false,
     isPaused: Boolean = false,
     inCall: Boolean = false,
@@ -109,12 +120,18 @@ fun GoalPresentation(
         value = goal,
         isPresented = isPresented,
         onPresentedChange = onPresentedChange,
-        summary = { localized(it.status.capsuleLabel) },
+        summary = { localized(it.status.label) },
         showLabel = stringResource(R.string.session_goal_show_label),
         capsuleTag = "goal-capsule",
         panelTag = "goal-panel",
         capsule = {
-            GoalCapsuleLabel(it.status, Modifier.clearAndSetSemantics { }) {
+            val isGlyphOnly = anchor.fit == CapsuleFit.shortest
+            val glyphWidth by animateFloatAsState(
+                goalGlyphWidth(isGlyphOnly),
+                if (rememberReduceMotion()) snap() else BackgroundWorkMotion.resize(),
+                label = "goalGlyphWidth",
+            )
+            GoalCapsuleLabel(isGlyphOnly, glyphWidth, Modifier.clearAndSetSemantics { }) {
                 GoalGlyph(it.status, key = sessionID?.let { id -> "goal|$id" }, isPaused = isPaused)
             }
         },
@@ -130,7 +147,6 @@ fun GoalPresentation(
             )
         },
         modifier = modifier,
-        capsuleModifier = capsuleModifier,
         isCovered = isCovered,
         inCall = inCall,
         transcript = transcript,
@@ -168,7 +184,7 @@ private fun GoalPanel(
             GoalGlyph(goal.status, isPaused = !isLive)
             Spacer(Modifier.width(SideQuestionMetrics.glyphGap))
             Text(
-                stringResource(goal.status.capsuleLabel),
+                stringResource(goal.status.label),
                 modifier = Modifier.weight(1f).accessibilityFocusRequest(focusRequest),
                 color = colors.text,
                 style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
@@ -188,7 +204,7 @@ private fun GoalPanel(
             Modifier
                 .weight(1f, fill = false)
                 .verticalScroll(scrollState)
-                .padding(start = SideQuestionMetrics.leading + GOAL_GLYPH_SIZE + SideQuestionMetrics.glyphGap, end = SideQuestionMetrics.leading, bottom = 12.dp),
+                .padding(start = SideQuestionMetrics.leading, end = SideQuestionMetrics.leading, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(goal.objective, color = colors.text, style = OpenCodeTextStyles.subheadline)

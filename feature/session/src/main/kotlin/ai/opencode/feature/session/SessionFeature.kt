@@ -541,7 +541,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
                 isLoading = false,
                 // A draft has no history to page; the flag stays true once created.
                 earlierHistory = EarlierHistory.Exhausted,
-                // The model comes with the catalog and the agents (`draftDefaultModel`).
+                // The model comes with the catalog and the agents (`agentDefaultModel`).
             )
 
             internal fun shellToolStatuses(items: List<OpenCodeTranscriptItem>): Map<String, OpenCodeToolCall.Status> {
@@ -959,6 +959,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
 
     /** List-level changes Home owns. */
     sealed interface Delegate {
+        /** Home keeps the request alive across session switches. */
+        data class AnswerSideQuestion(val sessionID: String, val question: SideQuestion) : Delegate
+        data class CancelSideQuestion(val id: String) : Delegate
         /** [toolID]: a voice open (`android_voice_open_session`) App authorized; Home navigates only for it. */
         data class OpenSession(val session: OpenCodeSession, val toolID: String? = null) : Delegate
         /** Push a subagent of this session's family over this screen. */
@@ -976,6 +979,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class OpenDraft(val directory: String?) : Delegate
         data class ToggleRead(val sessionID: String) : Delegate
         data class ToggleMute(val sessionID: String) : Delegate
+        data class ToggleOpenAtLaunch(val sessionID: String) : Delegate
         data class DeleteSession(val sessionID: String) : Delegate
         /** A recording's words for another session's composer, unsent. */
         data class KeepDraft(val target: SharedDraftTarget, val draft: SharedComposerDraft) : Delegate
@@ -1034,6 +1038,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val currentModel: OpenCodeModelRef?,
         val pendingModel: OpenCodeModelRef?,
         val queuedPicks: Map<String, OpenCodeModelRef>,
+        val agentSelection: AgentSelectionState,
         val context: OpenCodeContextUsage?,
         val movableWorkKey: String?,
         val movedWorkKeys: Set<String>,

@@ -9,6 +9,7 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
+import ai.opencode.server.live.decoded
 import ai.opencode.server.live.encodedPrompt
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeAgentMention
@@ -19,6 +20,7 @@ import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeSkillMention
@@ -332,6 +334,19 @@ class WireRequestTests {
 
             OpenCodeClient.liveValue.findFiles(fixture.server, "/repo", "main.kt", 10)
             assertTrue(("type" to "file") in fixture.requests.last().queryItems)
+        }
+    }
+
+    @Test
+    fun defaultDirectoryReadsTheServersLocation() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"directory":"/root/work","project":{"id":"global","directory":"/root/work"}}""") }
+        withFixture(fixture) {
+            assertEquals("/root/work", OpenCodeClient.liveValue.defaultDirectory(fixture.server))
+            assertEquals("GET /api/location", fixture.requests.single().route)
+        }
+        val failing = WireFixture { Reply.status(404) }
+        withFixture(failing) {
+            assertNull(OpenCodeClient.liveValue.defaultDirectory(failing.server))
         }
     }
 
@@ -691,6 +706,12 @@ class WireRequestTests {
                     200,
                     """{"data":{"id":"gpt-5.4","modelID":"gpt-5.4","providerID":"openai","name":"GPT-5.4","enabled":true,"status":"active"}}""",
                 )
+                // The last document naming a model wins, in either spelling.
+                "GET" to "/api/config" -> Reply.Json(
+                    200,
+                    """[{"type":"document","info":{"model":{"providerID":"openai","model":"gpt-5"}}},{"type":"document","info":{"model":"openai/gpt-5.4#high"}},
+                        {"type":"document","info":{}},{"type":"directory","path":"/work"}]""",
+                )
                 else -> Reply.Json(404, "{}")
             }
         }
@@ -698,7 +719,8 @@ class WireRequestTests {
             val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/cold-boot")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
             assertEquals("gpt-5.4", catalog.defaultModel?.modelID)
-            assertEquals(listOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.sorted())
+            assertEquals(OpenCodeModelRef("gpt-5.4", "openai", "high"), catalog.configuredModel)
+            assertEquals(listOf("GET /api/config", "GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.sorted())
             assertTrue(fixture.requests.all { it.queryValue("location[directory]") == "/work/cold-boot" })
             assertTrue(fixture.requests.all { it.timeoutInterval == LOCATION_BOOT_TIMEOUT.inWholeMilliseconds / 1000.0 })
         }
@@ -730,11 +752,11 @@ class WireRequestTests {
         withFixture(fixture) {
             val held = launch(Dispatchers.Default) { OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/held") }
             for (attempt in 0 until 500) {
-                if (fixture.requests.size >= 3) break
+                if (fixture.requests.size >= 4) break
                 delay(10)
             }
             held.cancel()
-            assertEquals(setOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.toSet())
+            assertEquals(setOf("GET /api/config", "GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.toSet())
         }
 
         val failing = WireFixture { request ->
@@ -847,6 +869,7 @@ class WireRequestTests {
         val streamed = okio.Buffer().write(ByteArray(17)).asResponseBody(contentLength = -1)
         assertEquals(tooLarge, expectClientError { call(streamed).awaitResponse(maxBytes = 16) }.message)
         assertEquals(16, call(ByteArray(16).toResponseBody()).awaitResponse(maxBytes = 16).body.size)
+        assertEquals(tooLarge, expectClientError { decoded("{}".toByteArray()) { throw OutOfMemoryError() } }.message)
     }
 
     @Test

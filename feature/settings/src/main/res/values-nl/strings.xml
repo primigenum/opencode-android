@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessielijst</string>
     <string name="settings_sessions_group_by">Groeperen op</string>
     <string name="settings_sessions_open_sessions">Open sessies</string>
+    <string name="settings_sessions_open_at_launch">Openen bij opstarten</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nieuwe sessie</string>
+    <string name="settings_sessions_open_at_launch_last_session">Laatste sessie</string>
+    <string name="settings_sessions_open_at_launch_footer">Wat de app laat zien als je hem opent of na een tijdje terugkomt. Kies een sessie via Openen bij opstarten in het sessiemenu.</string>
     <string name="settings_sessions_open_sessions_footer">Met Open sessies blijven de sessies die je opent bovenaan de lijst staan tot je ze sluit.</string>
     <string name="settings_sessions_servers_header">Sessies tonen van</string>
     <string name="settings_sessions_servers_footer">De sessielijst toont ook sessies van je andere servers. Als je er een opent, wissel je naar die server.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Link openen</string>
     <string name="settings_connections_form_finished">Ik ben klaar</string>
     <string name="settings_connections_form_number">Getal verwacht</string>
-    <string name="settings_server_config_name">Configuratienaam</string>
-    <string name="settings_server_paste_code">Code plakken</string>
-    <string name="settings_server_sign_in">Aanmelden</string>
-    <string name="settings_server_needs_auth">De tools werken zodra je bent aangemeld. Aanmelden opent %1$s in je browser.</string>
     <string name="settings_connections_connecting">Verbinding maken…</string>
     <string name="settings_connections_browser_description">Je browser wordt geopend zodat je je kunt aanmelden bij %1$s. Kom hier terug als je klaar bent.</string>
     <string name="settings_connections_code_description">Je browser wordt geopend zodat je je kunt aanmelden bij %1$s. Plak de autorisatiecode die je krijgt hieronder.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Alleen deze %1$s gebruikt de naam. Laat leeg voor ‘%2$s’.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Configuratienaam</string>
+    <string name="settings_server_paste_code">Code plakken</string>
+    <string name="settings_server_sign_in">Aanmelden</string>
+    <string name="settings_server_needs_auth">De tools werken zodra je bent aangemeld. Aanmelden opent %1$s in je browser.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servers</string>

@@ -107,8 +107,8 @@
     <string name="server_error_load_server_details">Gagal memuat detail server</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah digunakan. Jalankan `opencode pair --remote` lagi.</string>
-    <string name="server_error_pairing_unsupported">Server ini tidak mendukung tautan pemasangan. Perbarui OpenCode di komputer Anda, atau masukkan server secara manual.</string>
+    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah digunakan. Tautan pemasangan hanya berlaku sekali dan cepat kedaluwarsa—pratinjau tautan di Messages atau Slack bisa langsung menggunakannya. Dapatkan kode baru dari Pengaturan › Pemasangan di OpenCode Desktop atau jalankan `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Gagal memasangkan karena server ini tidak mendukung tautan pemasangan. Perbarui OpenCode Desktop atau CLI di komputer Anda, atau masukkan server secara manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL server HTTP atau HTTPS yang valid.</string>
@@ -153,6 +153,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Proyek</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Beranda</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Berkas</string>

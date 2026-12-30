@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">མཉམ་སྦྲགས་པར་ %2$d ལས་ %1$d ཁ་ཕྱེ།</string>
     <string name="transcript_attached_image">མཉམ་སྦྲགས་པར།</string>
     <string name="transcript_tool_image_open_numbered_description">ལག་ཆའི་པར་ %2$d ལས་ %1$d ཁ་ཕྱེ།</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">ད་རུང་པར་ %1$d སྟོན།</item>
+    </plurals>
     <string name="transcript_media_unavailable">བརྡ་བརྒྱུད་འཐོབ་མི་ཚུགས།</string>
     <string name="transcript_attached_file_description">མཉམ་སྦྲགས་ཡིག་སྣོད་ %1$s</string>
 

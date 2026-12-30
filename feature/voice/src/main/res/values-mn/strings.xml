@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Дуут холболт үүсгэж чадсангүй.</string>
     <string name="voice_error_safety_filter">Аюулгүй байдлын шүүлтүүр дуут дуудлагыг дуусгалаа.</string>
     <string name="voice_error_audio_reset">Систем аудиог дахин тохирууллаа. Дуудлагыг дахин эхлүүлнэ үү.</string>
+    <string name="voice_error_call_start_failed">Дуут дуудлагыг эхлүүлж чадсангүй</string>
+    <string name="voice_error_call_continue_failed">Дуут дуудлагыг үргэлжлүүлж чадсангүй</string>
     <string name="voice_error_missing_phone_key">Дуу хоолойг ашиглахын тулд Тохиргоо дотор %1$s API түлхүүрээ нэмнэ үү.</string>
 
     <!-- Voice accents -->
@@ -184,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d сек</string>
-    <string name="voice_call_log_event_seconds">%1$s сек</string>
     <string name="voice_call_log_duration_minutes">%1$d мин %2$d сек</string>
+    <string name="voice_call_log_event_seconds">%1$s сек</string>
     <string name="voice_replay_to_delegator">→ Ажил хуваарилагч</string>
     <string name="voice_replay_to_voice">→ Дуу хоолой</string>
     <string name="voice_replay_audio">Аудио</string>

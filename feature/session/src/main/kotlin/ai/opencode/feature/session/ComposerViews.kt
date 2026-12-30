@@ -93,6 +93,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.math.ceil
 import kotlin.math.max
@@ -305,11 +306,11 @@ fun ComposerLayout(
             } else {
                 (controls - lines) / 2 * (1 - p) - overflow
             }
-            inputPlaceable.forEach { it.place(inputX.roundToInt(), inputY.roundToInt()) }
+            inputPlaceable.forEach { it.placeRelative(inputX.roundToInt(), inputY.roundToInt()) }
             // The leading row ends 4 dp short of the trailing control: a mic at either end sits in
             // the slot the dictation bar's ■ takes, so tapping it changes nothing's place.
-            leadingPlaceable.forEach { it.place(0, (controlsY - it.height / 2f).roundToInt()) }
-            trailingPlaceable.forEach { it.place(width - it.width, (controlsY - it.height / 2f).roundToInt()) }
+            leadingPlaceable.forEach { it.placeRelative(0, (controlsY - it.height / 2f).roundToInt()) }
+            trailingPlaceable.forEach { it.placeRelative(width - it.width, (controlsY - it.height / 2f).roundToInt()) }
         }
     }
 }
@@ -382,7 +383,7 @@ fun ComposerFoldLayout(
         val height = (upper - lower).roundToInt().coerceAtLeast(0)
         layout(width, height) {
             placeables.forEachIndexed { index, placeable ->
-                placeable.place(0, (result.frames[index] + reaches[index] - lower).roundToInt())
+                placeable.placeRelative(0, (result.frames[index] + reaches[index] - lower).roundToInt())
             }
         }
     }
@@ -877,16 +878,19 @@ fun Modifier.horizontalScrollEdgeFade(state: LazyListState, width: Dp = 20.dp, i
         .drawWithContent {
             drawContent()
             val edge = width.toPx().coerceAtMost(size.width / 2)
-            if (leading > 0f) {
+            val rtl = layoutDirection == LayoutDirection.Rtl
+            val left = if (rtl) trailing else leading
+            val right = if (rtl) leading else trailing
+            if (left > 0f) {
                 drawRect(
-                    Brush.horizontalGradient(0f to Color.Black.copy(alpha = 1f - leading), 1f to Color.Black, startX = 0f, endX = edge),
+                    Brush.horizontalGradient(0f to Color.Black.copy(alpha = 1f - left), 1f to Color.Black, startX = 0f, endX = edge),
                     size = Size(edge, size.height),
                     blendMode = BlendMode.DstIn,
                 )
             }
-            if (trailing > 0f) {
+            if (right > 0f) {
                 drawRect(
-                    Brush.horizontalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - trailing), startX = size.width - edge, endX = size.width),
+                    Brush.horizontalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - right), startX = size.width - edge, endX = size.width),
                     topLeft = Offset(size.width - edge, 0f),
                     size = Size(edge, size.height),
                     blendMode = BlendMode.DstIn,

@@ -252,7 +252,8 @@ class BrowserWebViews private constructor() {
     fun backProgress(id: UUID, fraction: Float) {
         val webView = entries[id]?.webView ?: return
         webView.animate().cancel()
-        webView.translationX = fraction.coerceIn(0f, 1f) * webView.width
+        val sign = if (webView.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1f else 1f
+        webView.translationX = fraction.coerceIn(0f, 1f) * webView.width * sign
     }
 
     /** The back gesture let go short: the page settles back. */
@@ -270,7 +271,8 @@ class BrowserWebViews private constructor() {
             arrive(webView, reduceMotion = true)
             return
         }
-        webView.animate().translationX(webView.width.toFloat()).setDuration(220).setInterpolator(DecelerateInterpolator())
+        val sign = if (webView.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1f else 1f
+        webView.animate().translationX(webView.width.toFloat() * sign).setDuration(220).setInterpolator(DecelerateInterpolator())
             .withEndAction { arrive(webView, reduceMotion = false) }.start()
     }
 
@@ -284,7 +286,8 @@ class BrowserWebViews private constructor() {
             webView.animate().alpha(1f).setDuration(duration).start()
             return
         }
-        webView.translationX = -webView.width * PARALLAX
+        val sign = if (webView.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1f else 1f
+        webView.translationX = -webView.width * PARALLAX * sign
         webView.alpha = 0.6f
         webView.animate().translationX(0f).alpha(1f).setDuration(duration).setInterpolator(DecelerateInterpolator(1.5f)).start()
     }

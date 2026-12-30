@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s рүү холбогдлоо</string>
-    <string name="app_pairing_invalid_code">Энэ OpenCode хослуулах код биш байна. Компьютер дээрээ opencode pair --remote ажиллуулаад, гарч ирэх QR кодыг сканнердах эсвэл холбоосыг нь буулгана уу.</string>
+    <string name="app_pairing_invalid_code">Энэ нь OpenCode хослуулах код биш байна. OpenCode Десктоп дээр Тохиргоо › Хослуулах хэсгийг нээж эсвэл opencode pair --remote ажиллуулаад, QR кодыг сканнердах эсвэл холбоосыг буулгана уу.</string>
     <string name="app_pairing_unusable_address">Энэ хослуулах кодын “%1$s” хаягийг ашиглаж чадсангүй: %2$s.</string>
-    <string name="app_pairing_loopback">Энэ сервер зөвхөн localhost дээр холболт хүлээн авдаг тул энэ %1$s төхөөрөмжөөс холбогдох боломжгүй. Компьютер дээрээ opencode pair --remote ажиллуулбал аль ч сүлжээнээс холбогдоно.</string>
+    <string name="app_pairing_loopback">Тэр сервер зөвхөн localhost дээр сонсож байгаа тул энэ %1$s түүнд хандаж чадахгүй. Аль ч сүлжээнээс холбогдохын тулд OpenCode Десктоп дээр Тохиргоо › Хослуулах хэсгийг нээх эсвэл opencode pair --remote ажиллуулна уу.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Таны хуваалцсан сервер энэ төхөөрөмжид хадгалагдахаа больсон байна. Дахин холбогдоод, дахин хуваалцана уу.</string>

@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Zvučni efekti</string>
     <string name="core_experiment_server_address_links_title">Otvaraj linkove prema URL-u servera</string>
     <string name="core_experiment_in_app_browser_title">Preglednik u aplikaciji</string>
+    <string name="core_experiment_media_carousel_title">Karusel medija</string>
     <string name="core_experiment_since_you_left_title">Od tvog odlaska</string>
     <string name="core_experiment_session_switcher_title">Prebacivanje sesija</string>
     <string name="core_experiment_server_title_switch_title">Naslov kao prekidač</string>

@@ -210,7 +210,7 @@ fun DrawerListShortcutRow(
         DrawerListShortcutKind.WhatsNew -> {
             val topSpec: AnimationSpec<Dp> = if (animates) MotionRole.Layout.animation(reduceMotion = reducedMotion) else snap()
             val top by animateDpAsState(if (shortcuts.showsCatchUp) DrawerTunables.shortcutsGap else DrawerTunables.shortcutsTop, topSpec)
-            Collapse(shortcuts.showsWhatsNew, animates, exitDelay, reducedMotion, modifier.padding(top = top, bottom = DrawerTunables.shortcutsBelow)) {
+            Collapse(shortcuts.showsWhatsNew, animates, exitDelay, reducedMotion, modifier.padding(top = top.coerceAtLeast(0.dp), bottom = DrawerTunables.shortcutsBelow)) {
                 DrawerWhatsNewButton(action = openWhatsNew, onHide = hideWhatsNew)
             }
         }

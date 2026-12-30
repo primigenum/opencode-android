@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Csatolt kép megnyitása: %1$d / %2$d</string>
     <string name="transcript_attached_image">Csatolt kép</string>
     <string name="transcript_tool_image_open_numbered_description">Eszköz képének megnyitása: %1$d / %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">További %1$d kép megjelenítése</item>
+        <item quantity="other">További %1$d kép megjelenítése</item>
+    </plurals>
     <string name="transcript_media_unavailable">A média nem érhető el</string>
     <string name="transcript_attached_file_description">Csatolt fájl: %1$s</string>
 

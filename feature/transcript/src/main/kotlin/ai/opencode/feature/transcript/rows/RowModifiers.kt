@@ -98,14 +98,14 @@ private fun Modifier.expandedTarget(left: Dp, top: Dp, right: Dp, bottom: Dp, ta
         val placeable = measurable.measure(constraints.offset(h, v))
         val width = (placeable.width - h).coerceIn(constraints.minWidth, max(constraints.minWidth, constraints.maxWidth))
         val height = (placeable.height - v).coerceIn(constraints.minHeight, max(constraints.minHeight, constraints.maxHeight))
-        layout(width, height) { placeable.place(-left.roundToPx(), -top.roundToPx()) }
+        layout(width, height) { placeable.placeRelative(-left.roundToPx(), -top.roundToPx()) }
     }.then(target).layout { measurable, constraints ->
         val l = left.roundToPx()
         val t = top.roundToPx()
         val h = l + right.roundToPx()
         val v = t + bottom.roundToPx()
         val placeable = measurable.measure(constraints.offset(-h, -v))
-        layout(placeable.width + h, placeable.height + v) { placeable.place(l, t) }
+        layout(placeable.width + h, placeable.height + v) { placeable.placeRelative(l, t) }
     }
 
 /**

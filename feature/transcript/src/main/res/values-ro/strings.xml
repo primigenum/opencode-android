@@ -99,6 +99,11 @@
     <string name="transcript_attached_image_open_numbered_description">Deschide imaginea atașată %1$d din %2$d</string>
     <string name="transcript_attached_image">Imagine atașată</string>
     <string name="transcript_tool_image_open_numbered_description">Deschide imaginea de la instrument %1$d din %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Afișează încă %1$d imagine</item>
+        <item quantity="few">Afișează încă %1$d imagini</item>
+        <item quantity="other">Afișează încă %1$d de imagini</item>
+    </plurals>
     <string name="transcript_media_unavailable">Conținut media indisponibil</string>
     <string name="transcript_attached_file_description">Fișier atașat %1$s</string>
 

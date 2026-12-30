@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已連線至 %1$s</string>
-    <string name="app_pairing_invalid_code">這不是 OpenCode 配對碼。請在電腦上執行 opencode pair --remote，再掃描產生的 QR 碼或貼上輸出的連結。</string>
+    <string name="app_pairing_invalid_code">這不是 OpenCode 配對碼。請在 OpenCode 桌面版開啟「設定 › 配對」或執行 opencode pair --remote，再掃描 QR 碼或貼上連結。</string>
     <string name="app_pairing_unusable_address">無法使用此配對碼中的「%1$s」：該位址%2$s。</string>
-    <string name="app_pairing_loopback">該伺服器只監聽 localhost，因此這台 %1$s 無法連線。請改在電腦上執行 opencode pair --remote，即可從任何網路連線。</string>
+    <string name="app_pairing_loopback">這個伺服器僅監聽 localhost，因此這台%1$s無法連線。請在 OpenCode 桌面版開啟「設定 › 配對」或執行 opencode pair --remote，即可從任何網路連線。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">此裝置已不再儲存你分享內容的目標伺服器。請重新連線後再分享一次。</string>

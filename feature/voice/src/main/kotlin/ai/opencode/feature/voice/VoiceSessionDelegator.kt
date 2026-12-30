@@ -472,9 +472,11 @@ object VoiceSessionDelegator {
         val choice: VoiceDelegatorChoice,
         val viewing: OpenCodeSession?,
         val draftDirectory: String,
-        val draftModel: OpenCodeModelRef?,
         val draftSessionID: String?,
+        /** The screen's waiting model: Viewed Session's prompt applies it, and a new Voice session starts on it. */
         val preferredVoiceModel: OpenCodeModelRef?,
+        /** The screen's waiting agent, applied only by Viewed Session. */
+        val viewedAgent: String?,
         val cachedAutomaticSessionID: String?,
         val provisionalAutomaticSessionID: String?,
         val messageID: String,
@@ -498,7 +500,8 @@ object VoiceSessionDelegator {
         val createdAutomaticVoice: OpenCodeSession? = null,
         val cachedAutomaticSessionID: String? = null,
         val clearedStaleAutomaticCache: Boolean = false,
-        val appliedDraftModel: OpenCodeModelRef? = null,
+        val appliedAgent: String? = null,
+        val appliedModel: OpenCodeModelRef? = null,
     )
 
     data class ResolvedVoiceSession(val sessionID: String, val created: OpenCodeSession?)
@@ -549,6 +552,14 @@ object VoiceSessionDelegator {
                 client.sendPromptConfirming(server, sessionID, text, OpenCodeDelivery.Steer, messageID = messageID)
             }
 
+        /** Like a typed send: the agent, then the model, just before the prompt. */
+        suspend fun applyPicks(sessionID: String) {
+            val agent = submission.viewedAgent
+            if (agent != null) budget.required { client.switchAgent(server, sessionID, agent) }
+            val model = submission.preferredVoiceModel
+            if (model != null) budget.required { client.switchModel(server, sessionID, model) }
+        }
+
         when (val choice = submission.choice) {
             VoiceDelegatorChoice.BuiltIn -> throw OpenCodeClientError(message = "Couldn’t send to the delegator session.")
 
@@ -585,8 +596,9 @@ object VoiceSessionDelegator {
                         throw OpenCodeClientError(message = "That session was deleted.", statusCode = 404)
                     }
                     val (text, explained) = makePrompt(viewing.id)
-                    client.moveToBackgroundBeforeSteer(server, viewing.id)
                     val promptID = try {
+                        applyPicks(viewing.id)
+                        client.moveToBackgroundBeforeSteer(server, viewing.id)
                         steer(viewing.id, text)
                     } catch (error: OpenCodeClientError) {
                         if (error.statusCode == 404) throw OpenCodeClientError(message = "That session was deleted.", statusCode = 404)
@@ -599,18 +611,14 @@ object VoiceSessionDelegator {
                         promptText = text,
                         explained = explained,
                         contextLine = submission.contextLine,
+                        appliedAgent = submission.viewedAgent,
+                        appliedModel = submission.preferredVoiceModel,
                     )
                 }
                 val newID = submission.draftSessionID ?: serverID.sessionID()
                 var created = budget.required { client.createSession(server, submission.draftDirectory, newID) }
-                var appliedModel: OpenCodeModelRef? = null
-                val model = submission.draftModel
-                if (model != null) {
-                    val createdID = created.id
-                    budget.required { client.switchModel(server, createdID, model) }
-                    created = created.copy(model = model)
-                    appliedModel = model
-                }
+                applyPicks(created.id)
+                created = created.copy(agent = submission.viewedAgent ?: created.agent, model = submission.preferredVoiceModel ?: created.model)
                 val (text, explained) = makePrompt(created.id)
                 val promptID = steer(created.id, text)
                 return Admission(
@@ -621,7 +629,8 @@ object VoiceSessionDelegator {
                     explained = explained,
                     contextLine = submission.contextLine,
                     createdViewedDraft = created,
-                    appliedDraftModel = appliedModel,
+                    appliedAgent = submission.viewedAgent,
+                    appliedModel = submission.preferredVoiceModel,
                 )
             }
 

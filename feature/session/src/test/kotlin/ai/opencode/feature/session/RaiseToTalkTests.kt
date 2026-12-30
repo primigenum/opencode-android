@@ -382,7 +382,7 @@ class RaiseToTalkTests {
         store.receive(Action.AtEarChanged::class)
         store.send(voice(VoiceFeature.Action.Start))
         store.receive(isVoice { it is VoiceFeature.Action.CallEnded }, "voice.callEnded")
-        assertEquals(VoiceFeature.State.Phase.Failed("Preflight failed"), store.state.voice?.phase)
+        assertEquals(VoiceFeature.State.Phase.Failed("Couldn’t start the voice call"), store.state.voice?.phase)
         assertTrue(startedAtEar.value.isEmpty())
 
         // Dismiss the failed card and start a manual call via the call button.

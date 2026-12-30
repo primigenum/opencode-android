@@ -1,5 +1,7 @@
 package ai.opencode.feature.drawer.motion
 
+import androidx.compose.ui.layout.LayoutCoordinates
+import java.lang.reflect.Proxy
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.BackSwipeRules
 import ai.opencode.feature.drawer.catchup.CatchUpDisposition
@@ -774,5 +776,30 @@ class SessionDrawerSettleTests {
         assertTrue(1 - darkAlpha + darkWhite * darkAlpha < 0.6f)
         assertTrue(resolved(isDark = false, highContrast = true).second > lightAlpha)
         assertTrue(resolved(isDark = true, highContrast = true).second > darkAlpha)
+    }
+
+    @Test
+    fun scrollerDragOwnershipFollowsOwnDirection() {
+        val coords = Proxy.newProxyInstance(
+            LayoutCoordinates::class.java.classLoader,
+            arrayOf(LayoutCoordinates::class.java),
+        ) { _, _, _ -> throw UnsupportedOperationException() } as LayoutCoordinates
+        val ltr = DrawerPanRegions.Scroller(
+            coordinates = coords,
+            canScrollBackward = { true },
+            canScrollForward = { false },
+            isRtl = false,
+        )
+        assertTrue(ltr.ownsRightwardDrag())
+        assertFalse(ltr.ownsLeftwardDrag())
+
+        val rtl = DrawerPanRegions.Scroller(
+            coordinates = coords,
+            canScrollBackward = { true },
+            canScrollForward = { false },
+            isRtl = true,
+        )
+        assertFalse(rtl.ownsRightwardDrag())
+        assertTrue(rtl.ownsLeftwardDrag())
     }
 }

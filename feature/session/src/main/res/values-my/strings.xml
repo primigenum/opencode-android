@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">shell ၏ ရလဒ်ကို ပြပါ</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">ရည်မှန်းချက်ကို ပြပါ</string>
+    <string name="session_goal_capsule">ရည်မှန်းချက်</string>
     <string name="session_goal_following">ရည်မှန်းချက်အတိုင်း လုပ်နေသည်</string>
     <string name="session_goal_paused">ရည်မှန်းချက် ခဏရပ်ထားသည်</string>
     <string name="session_goal_reached">ရည်မှန်းချက် ပြည့်မီပြီ</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">မဖတ်ရသေး</string>
     <string name="session_mute">အသိပေးချက် ပိတ်ပါ</string>
     <string name="session_muted">အကြောင်းကြားချက် ပိတ်ထားသည်</string>
+    <string name="session_open_at_launch">စတင်ချိန်တွင် ဖွင့်ရန်</string>
     <string name="session_compact">ကျစ်လျစ်သော</string>
     <string name="session_fork">စက်ရှင်ခွဲပါ</string>
     <string name="session_toggle_on_description">ဖွင့်</string>
@@ -167,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">ဤ shell ကို ရပ်မလား?</string>
     <string name="session_shell_stop_confirm_message">အမိန့်ကို ယခု ရပ်တန့်ပါမည်။ ဤနေရာရှိ ရလဒ်ကို သင်မပိတ်မချင်း ဆက်ပြထားပါမည်။</string>
     <string name="session_shell_stop">shell ကို ရပ်ပါ</string>
+    <string name="session_shell_copy_output">ရလဒ်ကို ကူးယူပါ</string>
     <string name="session_shell_output_description">shell ၏ ရလဒ်</string>
     <string name="session_terminal_output_description">terminal ၏ ရလဒ်</string>
-    <string name="session_shell_copy_output">ရလဒ်ကို ကူးယူပါ</string>
     <string name="session_shell_share_output">ရလဒ်ကို မျှဝေပါ</string>
     <string name="session_shell_earlier_output_hidden">အစောပိုင်း ရလဒ်များကို ဖျောက်ထားသည်</string>
     <string name="session_shell_showing_last_output">နောက်ဆုံး 4 MB ကို ပြထားသည်</string>
@@ -225,6 +227,9 @@
     <plurals name="session_background_work_script_count">
         <item quantity="other">script %1$d ခု</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="other">နောက်ကွယ် %1$d ခု</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d စက္ကန့်</string>
     <string name="session_background_work_elapsed_minutes">%1$d မိနစ် %2$s စက္ကန့်</string>
@@ -272,6 +277,7 @@
     <string name="session_undo_message_failed">မက်ဆေ့ဂျ်ကို ပြန်မရုပ်သိမ်းနိုင်ပါ: %1$s</string>
     <string name="session_revert_failed">နဂိုအတိုင်း ပြန်မပြောင်းနိုင်ပါ</string>
     <string name="session_revert_failed_details">နဂိုအတိုင်း ပြန်မပြောင်းနိုင်ပါ: %1$s</string>
+    <string name="session_request_reply_refused">ဆာဗာက ဤပြန်စာကို ငြင်းပယ်လိုက်သည်</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">စက်ရှင် အမည် မပြောင်းနိုင်ပါ</string>
@@ -307,6 +313,9 @@
     <string name="session_starter_project_purpose">ဒီပရောဂျက်က ဘာလုပ်တာလဲ?</string>
     <string name="session_starter_code_tour">ကုဒ်အကြောင်း အကျဉ်းချုပ် ရှင်းပြပါ</string>
     <string name="session_starter_recent_changes">ဒီမှာ မကြာသေးခင်က ဘာတွေ ပြောင်းထားလဲ?</string>
+    <string name="session_starter_get_set_up">OpenCode စနစ်ထည့်သွင်းဖို့ ကူညီပေးပါ</string>
+    <string name="session_starter_what_can_you_do">ဘာတွေ ကူညီပေးနိုင်လဲ?</string>
+    <string name="session_starter_organize_plan">စာရင်း ဒါမှမဟုတ် အစီအစဉ်တစ်ခု စနစ်တကျ စီစဉ်ဖို့ ကူညီပေးပါ</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ရလဒ်ကို ပြန်မဖွင့်နိုင်ပါ</string>

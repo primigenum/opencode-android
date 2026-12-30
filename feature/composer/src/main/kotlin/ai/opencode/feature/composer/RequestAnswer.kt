@@ -160,7 +160,9 @@ class RequestDockFeature<Draft> : Reducer<RequestDockFeature.State<Draft>, Reque
         fun requestBar(draft: String): RequestBar? {
             if (!isAnswering) return null
             val id = dockRequestID ?: return null
-            if (permissionRequests.any { it.id == id }) return RequestBar.Decline(RequestBar.Verb.Deny)
+            if (permissionRequests.any { it.id == id }) {
+                return RequestBar.Decline(if (requestFailures[id]?.isSettled == true) RequestBar.Verb.Dismiss else RequestBar.Verb.Deny)
+            }
             val (form, field, page, count) = dockedFormPage ?: return null
             if (!form.fitsDock || field == null) return RequestBar.Decline(RequestBar.Verb.Dismiss)
             val value = formAnswers[form.id]?.get(field.key)
@@ -545,6 +547,12 @@ object RequestReplies {
     ): Reduced<RequestDockFeature.State<D>, RequestDockFeature.Action> {
         val request = state.permissionRequests.firstOrNull { it.id == id } ?: return Reduced(state)
         if (!canRespond(state, id) || (reply == OpenCodePermissionReply.Always && request.save.isNullOrEmpty())) return Reduced(state)
+        if (state.requestFailures[id]?.isSettled == true) {
+            if (reply != OpenCodePermissionReply.Reject) return Reduced(state)
+            val (pruned, _) = state.copy(completedRequestIDs = state.completedRequestIDs + id)
+                .prune(shouldRemove = { requestID, _ -> requestID == id }, keepingSelection = state.respondingRequestIDs)
+            return Reduced(pruned)
+        }
         val reason = if (reply == OpenCodePermissionReply.Reject) message?.trim()?.ifEmpty { null } else null
         return respond(state, id, request.sessionID, server) { client, srv ->
             client.replyPermission(srv, request.sessionID, id, reply, reason)

@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Sýna úttak skeljarinnar</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Sýna markmiðið</string>
+    <string name="session_goal_capsule">Markmið</string>
     <string name="session_goal_following">Fylgir markmiði</string>
     <string name="session_goal_paused">Markmið í hléi</string>
     <string name="session_goal_reached">Markmiði náð</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Ólesið</string>
     <string name="session_mute">Þagga</string>
     <string name="session_muted">Þögguð</string>
+    <string name="session_open_at_launch">Opna við ræsingu</string>
     <string name="session_compact">Þjappa</string>
     <string name="session_fork">Kvísla</string>
     <string name="session_toggle_on_description">Kveikt</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Stöðva þessa skel?</string>
     <string name="session_shell_stop_confirm_message">Skipuninni lýkur núna. Úttakið hér helst þar til þú lokar því.</string>
     <string name="session_shell_stop">Stöðva skel</string>
+    <string name="session_shell_copy_output">Afrita úttak</string>
     <string name="session_shell_output_description">Úttak skeljar</string>
     <string name="session_terminal_output_description">Úttak terminal</string>
-    <string name="session_shell_copy_output">Afrita úttak</string>
     <string name="session_shell_share_output">Deila úttaki</string>
     <string name="session_shell_earlier_output_hidden">Eldra úttak falið</string>
     <string name="session_shell_showing_last_output">Sýni síðustu 4 MB</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d skrifta</item>
         <item quantity="other">%1$d skriftur</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d í bakgrunni</item>
+        <item quantity="other">%1$d í bakgrunni</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d sek.</string>
     <string name="session_background_work_elapsed_minutes">%1$d mín. %2$s sek.</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Ekki tókst að afturkalla skilaboðin: %1$s</string>
     <string name="session_revert_failed">Ekki tókst að afturkalla</string>
     <string name="session_revert_failed_details">Ekki tókst að afturkalla: %1$s</string>
+    <string name="session_request_reply_refused">Netþjónninn hafnaði þessu svari</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Ekki tókst að endurnefna setu</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Hvað gerir þetta verkefni?</string>
     <string name="session_starter_code_tour">Farðu stuttlega yfir kóðann fyrir mig</string>
     <string name="session_starter_recent_changes">Hvað hefur breyst hér nýlega?</string>
+    <string name="session_starter_get_set_up">Hjálpaðu mér að setja upp OpenCode</string>
+    <string name="session_starter_what_can_you_do">Hvað geturðu hjálpað mér með?</string>
+    <string name="session_starter_organize_plan">Hjálpaðu mér að skipuleggja lista eða áætlun</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Ekki tókst að endurhlaða úttak</string>

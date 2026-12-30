@@ -105,6 +105,8 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.ResolvedTextDirection
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -1292,7 +1294,10 @@ fun ComposerTextInput(
                         .semantics { contentDescription = accessibilityLabel },
                     inputTransformation = inputTransformation,
                     outputTransformation = outputTransformation,
-                    textStyle = textStyle.copy(color = OpenCodeTheme.colors.text),
+                    textStyle = textStyle.copy(
+                        color = OpenCodeTheme.colors.text,
+                        textDirection = if (textStyle.textDirection == TextDirection.Unspecified) TextDirection.Content else textStyle.textDirection,
+                    ),
                     cursorBrush = SolidColor(OpenCodeTheme.colors.accent),
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Sentences,
@@ -1349,9 +1354,20 @@ private fun selectionRects(layout: TextLayoutResult, selection: TextRange): List
     if (start >= end) return emptyList()
     val firstLine = layout.getLineForOffset(start)
     val lastLine = layout.getLineForOffset(end)
+    val startPrimary = layout.getBidiRunDirection(start) == layout.getParagraphDirection(start)
+    val endPrimary = layout.getBidiRunDirection(end - 1) == layout.getParagraphDirection(end - 1)
     return (firstLine..lastLine).map { line ->
-        val left = if (line == firstLine) layout.getHorizontalPosition(start, usePrimaryDirection = true) else layout.getLineLeft(line)
-        val right = if (line == lastLine) layout.getHorizontalPosition(end, usePrimaryDirection = true) else layout.getLineRight(line)
-        Rect(min(left, right), layout.getLineTop(line), max(left, right), layout.getLineBottom(line))
+        val rtl = layout.getParagraphDirection(layout.getLineStart(line)) == ResolvedTextDirection.Rtl
+        val a = when {
+            line == firstLine -> layout.getHorizontalPosition(start, usePrimaryDirection = startPrimary)
+            rtl -> layout.getLineRight(line)
+            else -> layout.getLineLeft(line)
+        }
+        val b = when {
+            line == lastLine -> layout.getHorizontalPosition(end, usePrimaryDirection = endPrimary)
+            rtl -> layout.getLineLeft(line)
+            else -> layout.getLineRight(line)
+        }
+        Rect(min(a, b), layout.getLineTop(line), max(a, b), layout.getLineBottom(line))
     }
 }

@@ -11,6 +11,7 @@ import ai.opencode.core.ui.OpenCodeSecondaryButton
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.OpenCodeTextField
+import ai.opencode.core.ui.OpenCodeTextFieldDefaults
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -67,6 +68,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -494,6 +496,7 @@ private fun KeyStep(state: ConnectionsFeature.State, integration: OpenCodeIntegr
         onValueChange = { key = it },
         modifier = Modifier.fillMaxWidth(),
         label = step.method.label ?: stringResource(R.string.settings_connections_key_label, integration.name),
+        textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
         singleLine = true,
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false, imeAction = ImeAction.Done),
@@ -552,6 +555,7 @@ private fun BrowserStep(integration: OpenCodeIntegration, step: Step.Browser, se
             onValueChange = { address = it },
             modifier = Modifier.fillMaxWidth(),
             label = stringResource(R.string.settings_connections_paste_label),
+            textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
             enabled = !locked,
             singleLine = true,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
@@ -585,6 +589,7 @@ private fun CodeStep(integration: OpenCodeIntegration, step: Step.Code, send: (A
         onValueChange = { code = it },
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(R.string.settings_connections_code_label),
+        textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
         singleLine = true,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
     )

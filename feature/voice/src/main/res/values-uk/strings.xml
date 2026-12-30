@@ -156,6 +156,8 @@
     <string name="voice_error_connection_setup">Не вдалося встановити голосове з’єднання.</string>
     <string name="voice_error_safety_filter">Фільтр безпеки завершив голосовий дзвінок.</string>
     <string name="voice_error_audio_reset">Система скинула аудіо. Почніть дзвінок знову.</string>
+    <string name="voice_error_call_start_failed">Не вдалося почати голосовий дзвінок</string>
+    <string name="voice_error_call_continue_failed">Не вдалося продовжити голосовий дзвінок</string>
     <string name="voice_error_missing_phone_key">Додайте свій ключ API %1$s у налаштуваннях, щоб користуватися голосом.</string>
 
     <!-- Voice accents -->
@@ -188,8 +190,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d с</string>
-    <string name="voice_call_log_event_seconds">%1$s с</string>
     <string name="voice_call_log_duration_minutes">%1$d хв %2$d с</string>
+    <string name="voice_call_log_event_seconds">%1$s с</string>
     <string name="voice_replay_to_delegator">→ Делегатор</string>
     <string name="voice_replay_to_voice">→ Голос</string>
     <string name="voice_replay_audio">Аудіо</string>

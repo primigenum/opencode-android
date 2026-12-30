@@ -21,12 +21,20 @@ import org.junit.Rule
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.motion.MotionTunables
 import ai.opencode.core.store.Store
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.tuning.TuneValue
+import ai.opencode.core.tuning.TuningStore
+import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.feature.drawer.HomeLifecycle
 import ai.opencode.feature.drawer.HomeLifecycleTracker
 import ai.opencode.feature.drawer.HomeSnapshotDate
+import ai.opencode.feature.drawer.list.DrawerListShortcutKind
+import ai.opencode.feature.drawer.list.DrawerListShortcutRow
+import ai.opencode.feature.drawer.list.DrawerListShortcuts
 import ai.opencode.feature.drawer.makeDetail
+import ai.opencode.feature.drawer.motion.DrawerShortcutMotion
 import ai.opencode.feature.drawer.rememberHomeViewState
 import ai.opencode.feature.session.from
 import ai.opencode.feature.drawer.openingCatchUpCard
@@ -41,12 +49,20 @@ import android.os.Bundle
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.BroadcastFrameClock
+import androidx.compose.runtime.Recomposer
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -444,6 +460,56 @@ class CatchUpPreviewStoresTests {
             store.close()
             scope.cancel()
             stream.close()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    @Test
+    fun whatsNewRowSurvivesABouncyLayoutSpringWhenCatchUpAppears() = runTest {
+        val tuning = TuningStore.shared
+        val wasEnabled = tuning.isEnabled
+        val bounce = MotionTunables.layoutSpring.bounce.key
+        try {
+            tuning.setEnabled(true)
+            tuning.set(bounce, TuneValue.Number(0.4))
+            val clock = BroadcastFrameClock()
+            val recomposer = Recomposer(coroutineContext + clock)
+            launch(clock) { recomposer.runRecomposeAndApplyChanges() }
+            var shortcuts by mutableStateOf(DrawerListShortcuts(showsWhatsNew = true))
+            val controller = Robolectric.buildActivity(ComponentActivity::class.java)
+            try {
+                controller.setup()
+                controller.get().setContent(recomposer) {
+                    OpenCodeAppTheme {
+                        DrawerListShortcutRow(
+                            kind = DrawerListShortcutKind.WhatsNew,
+                            motion = DrawerShortcutMotion(),
+                            shortcuts = shortcuts,
+                            animates = true,
+                            exitDelay = 0.0,
+                            reducedMotion = false,
+                            openCatchUp = {},
+                            markAllRead = {},
+                            openWhatsNew = {},
+                            hideWhatsNew = {},
+                        )
+                    }
+                }
+                runCurrent()
+                shortcuts = shortcuts.copy(catchUpCount = 1)
+                for (frame in 1..60) {
+                    Snapshot.sendApplyNotifications()
+                    runCurrent()
+                    clock.sendFrame(frame * 16_000_000L)
+                    runCurrent()
+                }
+            } finally {
+                recomposer.cancel()
+                controller.pause().stop().destroy()
+            }
+        } finally {
+            tuning.reset(bounce)
+            tuning.setEnabled(wasEnabled)
             shadowOf(Looper.getMainLooper()).idle()
         }
     }

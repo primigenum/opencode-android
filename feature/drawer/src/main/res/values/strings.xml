@@ -148,6 +148,7 @@
         <item quantity="one">Couldn’t delete %1$d session</item>
         <item quantity="other">Couldn’t delete %1$d sessions</item>
     </plurals>
+    <string name="drawer_rename_session_error">Couldn’t rename “%1$s”</string>
     <string name="drawer_archive_error">Couldn’t archive “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Couldn’t archive %1$d session</item>

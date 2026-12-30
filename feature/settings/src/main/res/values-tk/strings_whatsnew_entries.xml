@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Brauzeriňiz arkaly giriň, API açaryny saklaň ýa-da OpenCode serweriňizde eýýäm bar bolan giriş maglumatyny ulanyň.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Birikdireniňizden soň derrew täze modelleriň birini saýlamak üçin /connect arkaly başlaň. Hasaplary islendik wagt çalyşyň, adyny üýtgediň ýa-da aýyryň.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Habar ýazmak meýdanynda /connect ýazyň we üpjün ediji saýlaň</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Soňky bolan sessiýaňyzy açýar. Sazlamalar › Sessiýalar bölüminde «Täze sessiýa» ýa-da belli bir sessiýany saýlaň.</string>
 </resources>

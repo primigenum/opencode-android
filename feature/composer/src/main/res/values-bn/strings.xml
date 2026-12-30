@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode-এর মাইক্রোফোন ব্যবহারের অনুমতি বন্ধ। সেটিংসে চালু করুন।</string>
     <string name="composer_dictation_locale_unsupported">আপনার ভাষায় শ্রুতিলিখন এখনও উপলব্ধ নয়।</string>
     <string name="composer_dictation_audio_unavailable">শ্রুতিলিখনের জন্য অডিও সেশন শুরু করা যায়নি।</string>
-    <string name="composer_dictation_recognizer_failed">শ্রুতিলিখনকে লেখায় রূপান্তর করা যায়নি (ত্রুটি %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">শ্রুতিলিখনকে লেখায় রূপান্তর করা যায়নি</string>
     <string name="composer_dictation_invalid_server_url">শ্রুতিলিখন সার্ভারের URL বৈধ নয়। সেটিংসে এটি পরীক্ষা করুন।</string>
     <string name="composer_dictation_server_unreachable">শ্রুতিলিখন সার্ভারের সঙ্গে সংযোগ করা যায়নি।</string>
     <string name="composer_dictation_server_error">শ্রুতিলিখন সার্ভার একটি ত্রুটি জানিয়েছে (%1$d)।</string>

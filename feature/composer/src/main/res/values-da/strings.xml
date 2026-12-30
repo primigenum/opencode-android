@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">Mikrofonadgang er slået fra for OpenCode. Slå den til i indstillinger.</string>
     <string name="composer_dictation_locale_unsupported">Diktering er endnu ikke tilgængelig på dit sprog.</string>
     <string name="composer_dictation_audio_unavailable">Diktering kunne ikke starte en lydsession.</string>
-    <string name="composer_dictation_recognizer_failed">Kunne ikke transskribere dikteringen (fejl %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Kunne ikke transskribere dikteringen</string>
     <string name="composer_dictation_invalid_server_url">URL\'en til dikteringsserveren er ikke gyldig. Tjek den i Indstillinger.</string>
     <string name="composer_dictation_server_unreachable">Kunne ikke få forbindelse til dikteringsserveren.</string>
     <string name="composer_dictation_server_error">Dikteringsserveren svarede med en fejl (%1$d).</string>

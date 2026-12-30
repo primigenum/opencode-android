@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">添付画像を開く（%2$d枚中%1$d枚目）</string>
     <string name="transcript_attached_image">添付画像</string>
     <string name="transcript_tool_image_open_numbered_description">ツールの画像を開く（%2$d枚中%1$d枚目）</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">ほか%1$d枚の画像を表示</item>
+    </plurals>
     <string name="transcript_media_unavailable">メディアを利用できません</string>
     <string name="transcript_attached_file_description">添付ファイル %1$s</string>
 

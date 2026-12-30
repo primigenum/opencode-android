@@ -192,7 +192,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode prieiga prie mikrofono išjungta. Įjunkite ją nustatymuose.</string>
     <string name="composer_dictation_locale_unsupported">Diktavimas jūsų kalba dar negalimas.</string>
     <string name="composer_dictation_audio_unavailable">Nepavyko pradėti diktavimo garso seanso.</string>
-    <string name="composer_dictation_recognizer_failed">Nepavyko atpažinti diktuojamo teksto (klaida %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Nepavyko atpažinti diktuojamo teksto</string>
     <string name="composer_dictation_invalid_server_url">Diktavimo serverio URL netinkamas. Patikrinkite jį nustatymuose.</string>
     <string name="composer_dictation_server_unreachable">Nepavyko pasiekti diktavimo serverio.</string>
     <string name="composer_dictation_server_error">Diktavimo serveris grąžino klaidą (%1$d).</string>

@@ -300,7 +300,7 @@ class SendOutboxTests {
         }
     }
 
-    @Test fun aTerminalFailureOffersRetryAndHoldsLaterSends() = outboxTest { h ->
+    @Test fun aTerminalFailureOffersRetryWithoutBlockingLaterSends() = outboxTest { h ->
         val posts = Posts()
         val identities = LockIsolated(listOf<NetworkRetry.Correlation>())
         val slow = Gate()
@@ -320,17 +320,17 @@ class SendOutboxTests {
         assertEquals(listOf(first), store.state.failedSends.ids)
         assertEquals("Its words stay in its bubble", OpenCodeTranscriptItem.UserText(id = first, text = "Use the staging bucket"), store.state.items.last())
         assertEquals("The later send is still shown", listOf(second), store.state.queuedInputs.map { it.id })
-        assertEquals(mapOf(second to DeliveryNote.waiting), store.state.deliveryNotes)
-        settle()
-        assertEquals("The later send waits behind the failed one", listOf(first), posts.ids)
+        assertTrue(store.state.deliveryNotes.isEmpty())
+        waitForAdmission(listOf(second), store)
+        assertEquals("The later send goes without waiting for the failed one", listOf(first, second), posts.ids)
 
         store.send(Action.FailedSendRetryTapped(first))
-        assertEquals("Shown ahead of the send that waited behind it", listOf(first, second), store.state.queuedInputs.map { it.id })
+        assertEquals("The retried send goes after the ones already sent", listOf(second, first), store.state.queuedInputs.map { it.id })
         waitForAdmission(listOf(first, second), store)
-        assertEquals("Retried in its own place, ahead of the later send", listOf(first, first, second), posts.ids)
-        assertEquals(listOf(1, 2, 1), identities.value.map { it.attempt })
-        assertEquals(identities.value[0].operationID, identities.value[1].operationID)
-        assertNotEquals(identities.value[1].operationID, identities.value[2].operationID)
+        assertEquals("Retried under its original ID", listOf(first, second, first), posts.ids)
+        assertEquals(listOf(1, 1, 2), identities.value.map { it.attempt })
+        assertEquals(identities.value[0].operationID, identities.value[2].operationID)
+        assertNotEquals(identities.value[0].operationID, identities.value[1].operationID)
         assertTrue(store.state.failedSends.isEmpty())
         h.skipInFlightEffects()
     }
@@ -380,6 +380,42 @@ class SendOutboxTests {
         settle()
         assertEquals("The deleted send was never posted", listOf(first, second), posts.ids)
         assertEquals("The moved send was posted queued", listOf(OpenCodeDelivery.Steer, OpenCodeDelivery.Queue), posts.deliveries)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun retryingHeldSendFromStaleLaneMigratesToResolvedSessionLane() = outboxTest { h ->
+        val posts = Posts()
+        val slow = Gate()
+        val attempts = LockIsolated(0)
+        val draft = h.draftState("Check the layout")
+        val state = draft.copy(autocomplete = draft.autocomplete.copy(commands = ComposerAutocompleteTestSupport.sampleCommands))
+        val store = h.store(state, posts, post = { id, _ -> if (id != first) slow.wait() }, dependencies = {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createSession = { _, _, _ ->
+                    if (attempts.increment() == 1) throw OpenCodeClientError(message = "Bad request", statusCode = 400)
+                    session
+                },
+                sendCommand = { _, _, _, _, _, _ -> },
+            )
+        })
+
+        store.send(Action.SendTapped)
+        store.receive(requestFailed)
+        // The command creates the session outside the draft's outbox.
+        type("/review check main", store)
+        store.send(Action.SendTapped)
+        store.receive(Action.SessionCreated::class)
+        type("Run the tests", store)
+        store.send(Action.SendTapped)
+        settle()
+        val inFlight = posts.ids.single()
+
+        store.send(Action.FailedSendRetryTapped(first))
+        settle()
+        assertEquals(listOf(inFlight), posts.ids)
+        slow.open()
+        waitForAdmission(listOf(inFlight, first), store)
+        assertEquals(listOf(inFlight, first), posts.ids)
         h.skipInFlightEffects()
     }
 
@@ -579,7 +615,7 @@ class SendOutboxTests {
 
     // region A failed send in an idle session
 
-    @Test fun anIdleSessionHeldByAFailedSendIsntWorkingAndRetryKeepsTheOrder() = outboxTest { h ->
+    @Test fun anIdleSessionWithAFailedSendDeliversLaterSendsAndRetriesCleanly() = outboxTest { h ->
         val posts = Posts()
         val store = h.store(h.idle(draft = "Use the staging bucket"), posts, post = { id, attempt ->
             if (id == first && attempt == 1) throw OpenCodeClientError(message = "The server returned HTTP 400.", statusCode = 400)
@@ -590,18 +626,18 @@ class SendOutboxTests {
         assertFalse(store.state.isRunning)
         type("Then check the share extension", store)
         store.send(Action.SendTapped)
-        assertFalse("Nothing goes until Retry or Delete, so nothing is working", store.state.isRunning)
+        assertTrue("The new send goes at once", store.state.isRunning)
         assertEquals(listOf(first, second), store.state.items.map { it.id })
-        assertEquals(mapOf(second to DeliveryNote.waiting), store.state.deliveryNotes)
-        settle()
-        assertEquals(listOf(first), posts.ids)
+        assertTrue(store.state.deliveryNotes.isEmpty())
+        waitForAdmission(listOf(second), store)
+        assertEquals(listOf(first, second), posts.ids)
+        assertEquals(listOf(first), store.state.failedSends.ids)
 
         store.send(Action.FailedSendRetryTapped(first))
-        assertEquals("The retried bubble keeps its place", listOf(first, second), store.state.items.map { it.id })
         assertTrue(store.state.isRunning)
         waitForAdmission(listOf(first, second), store)
-        assertEquals(listOf(first, first, second), posts.ids)
-        assertEquals(listOf(first, second), store.state.items.map { it.id })
+        assertEquals(listOf(first, second, first), posts.ids)
+        assertTrue(store.state.failedSends.isEmpty())
         h.skipInFlightEffects()
     }
 

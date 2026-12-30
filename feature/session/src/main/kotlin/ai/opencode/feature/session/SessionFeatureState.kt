@@ -137,12 +137,9 @@ val State.foregroundWork: State.ForegroundWork?
         return null
     }
 
-/** A quiet line under a send waiting behind one that failed. */
+/** A failed send no longer holds up later ones, and a send being tried again reads as sent until it fails for good. */
 val State.deliveryNotes: Map<String, DeliveryNote>
-    get() {
-        if (failedSends.isEmpty()) return emptyMap()
-        return promptStates.filterValues { it.admission == State.PromptState.Admission.sent }.mapValues { DeliveryNote.waiting }
-    }
+    get() = emptyMap()
 
 /** The newest finished compaction in this screen's session. */
 val State.completedCompactionMark: VoiceFeature.State.CompactionMark?
@@ -461,12 +458,23 @@ val State.voiceCompaction: VoiceFeature.State.CompactionMark?
         return completedCompactionMark
     }
 
-/** Projects this screen's (or [targetScreen]'s) model pick, request state, and compaction onto the active call. */
+/** Whether the call on this screen's session or draft holds another waiting agent than the screen's. */
+val State.voiceAgentIsStale: Boolean
+    get() {
+        val voice = voice ?: return false
+        return voice.target.sessionID == session?.id && voice.pendingAgent != waitingAgent
+    }
+
+/** Projects this screen's (or [targetScreen]'s) model and agent picks, request state, and compaction onto the active call. */
 fun State.syncVoiceTarget(targetScreen: State? = null): State {
     val target = targetScreen ?: this
     var voice = voice ?: return this
     if (voice.target.sessionID != target.session?.id) return this
-    voice = voice.copy(pendingModel = target.sendModel, targetNeedsInput = target.hasPendingRequests)
+    voice = voice.copy(
+        pendingModel = target.sendModel,
+        pendingAgent = target.waitingAgent,
+        targetNeedsInput = target.hasPendingRequests,
+    )
     target.completedCompactionMark?.let { mark -> voice = voice.copy(compactions = voice.compactions + (mark.sessionID to mark.compactionID)) }
     return copy(voice = voice)
 }
@@ -717,14 +725,14 @@ val State.hasPendingLocalPrompt: Boolean
 val State.hasMovingLocalPrompt: Boolean
     get() = queuedInputs.any {
         promptStates[it.id]?.ownsRun == true && promptStates[it.id]?.admission == State.PromptState.Admission.admitted
-    } || (isSubmittingPrompt && failedSends.isEmpty())
+    } || isSubmittingPrompt
 
 /** A send from here the agent takes without waiting for a run to end well. */
 val State.hasSteerOnItsWay: Boolean
     get() = queuedInputs.any {
         it.delivery == OpenCodeDelivery.Steer && promptStates[it.id]?.ownsRun == true &&
             promptStates[it.id]?.admission == State.PromptState.Admission.admitted
-    } || (failedSends.isEmpty() && promptStates.any { (id, prompt) ->
+    } || (promptStates.any { (id, prompt) ->
         prompt.admission == State.PromptState.Admission.sent && (deliveryOverrides[id] ?: sentDeliveries[id]) != OpenCodeDelivery.Queue
     })
 

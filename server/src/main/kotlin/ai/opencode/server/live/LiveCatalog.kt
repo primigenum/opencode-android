@@ -33,8 +33,11 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import java.net.URI
 import java.text.Collator
 import java.util.Locale
@@ -153,6 +156,11 @@ internal suspend fun requestModelCatalog(server: OpenCodeServer, directory: Stri
                 request<DataPayload<ModelInfoPayload?>>("/api/model/default", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)
             } catch (_: OpenCodeClientError) { null }
         }
+        val config = async {
+            try {
+                request<JsonArray>("/api/config", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)
+            } catch (_: OpenCodeClientError) { null }
+        }
         val providers = async {
             try {
                 request<DataPayload<List<ProviderInfoPayload>>>(
@@ -163,10 +171,42 @@ internal suspend fun requestModelCatalog(server: OpenCodeServer, directory: Stri
         val payload = request<DataPayload<List<ModelInfoPayload>>>("/api/model", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)
         val active = payload.data.filter { it.enabled && it.status == "active" }
         val names = providers.await()
-        OpenCodeModelCatalog(active.map { it.model(names) }, defaultPayload.await()?.data?.model(names))
+        // An unread config counts as naming no model.
+        OpenCodeModelCatalog(
+            active.map { it.model(names) },
+            defaultPayload.await()?.data?.model(names),
+            config.await()?.let(::configuredModel),
+        )
     }
     OpenCodeReadCache.shared.storeModelCatalog(catalog, key)
     return catalog
+}
+
+/** The `model` the last config document that names one sets (`GET /api/config`). */
+internal fun configuredModel(entries: JsonArray): OpenCodeModelRef? {
+    var configured: OpenCodeModelRef? = null
+    for (entry in entries) {
+        if (entry !is JsonObject || entry["type"] != JsonPrimitive("document")) continue
+        val info = entry["info"] as? JsonObject ?: continue
+        val model = modelSelection(info["model"])
+        if (model != null) configured = model
+    }
+    return configured
+}
+
+/** `{providerID, model, variant}`, or `provider/model#variant` for short. */
+private fun modelSelection(value: JsonElement?): OpenCodeModelRef? {
+    if (value is JsonObject) {
+        val providerID = (value["providerID"] as? JsonPrimitive)?.contentOrNull ?: return null
+        val id = (value["model"] as? JsonPrimitive)?.contentOrNull ?: return null
+        return OpenCodeModelRef(id, providerID, (value["variant"] as? JsonPrimitive)?.contentOrNull)
+    }
+    val text = (value as? JsonPrimitive)?.contentOrNull ?: return null
+    val path = text.substringBefore("#")
+    val providerID = path.substringBefore("/", "")
+    val id = path.substringAfter("/", "")
+    if (providerID.isEmpty() || id.isEmpty()) return null
+    return OpenCodeModelRef(id, providerID, text.substringAfter("#", "").ifEmpty { null })
 }
 
 internal suspend fun requestSwitchModel(server: OpenCodeServer, sessionID: String, model: OpenCodeModelRef) {

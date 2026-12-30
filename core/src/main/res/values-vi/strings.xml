@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Hiệu ứng âm thanh</string>
     <string name="core_experiment_server_address_links_title">Mở liên kết theo địa chỉ máy chủ</string>
     <string name="core_experiment_in_app_browser_title">Trình duyệt trong ứng dụng</string>
+    <string name="core_experiment_media_carousel_title">Băng chuyền đa phương tiện</string>
     <string name="core_experiment_since_you_left_title">Từ khi bạn rời đi</string>
     <string name="core_experiment_session_switcher_title">Bộ chuyển phiên</string>
     <string name="core_experiment_server_title_switch_title">Dùng tiêu đề để chuyển</string>

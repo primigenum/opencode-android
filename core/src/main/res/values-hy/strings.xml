@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Ձայնային էֆեկտներ</string>
     <string name="core_experiment_server_address_links_title">Բացել հղումները սերվերի հասցեով</string>
     <string name="core_experiment_in_app_browser_title">Ներհավելվածային բրաուզեր</string>
+    <string name="core_experiment_media_carousel_title">Մեդիայի կարուսել</string>
     <string name="core_experiment_since_you_left_title">Ձեր բացակայության ընթացքում</string>
     <string name="core_experiment_session_switcher_title">Նիստերի փոխարկիչ</string>
     <string name="core_experiment_server_title_switch_title">Վերնագիրը՝ որպես փոխարկիչ</string>

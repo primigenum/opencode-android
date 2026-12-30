@@ -396,10 +396,8 @@ class ServerVoiceClient(
                 } catch (error: CancellationException) {
                     throw error
                 } catch (error: Exception) {
-                    throw ServerVoiceError.Rejected(
-                        status = 0,
-                        message = ServerVoiceError.formattedMessage(error.localizedMessage ?: error::class.java.simpleName, 0),
-                    )
+                    AppLog.voice.error { "Server voice session failed: ${error.javaClass.name}" }
+                    throw ServerVoiceError.Rejected(status = 0, message = RealtimePreflightError.NoConnection.message)
                 }
                 if (response.statusCode !in 200..<300) {
                     AppLog.voice.notice { "Server voice session HTTP ${response.statusCode}" }

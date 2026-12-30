@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">%1$d件のセッションを削除できませんでした</item>
     </plurals>
+    <string name="drawer_rename_session_error">「%1$s」の名前を変更できませんでした</string>
     <string name="drawer_archive_error">「%1$s」をアーカイブできませんでした</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">%1$d件のセッションをアーカイブできませんでした</item>

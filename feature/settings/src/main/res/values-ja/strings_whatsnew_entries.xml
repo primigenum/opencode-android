@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">ブラウザーでのサインインやAPIキーの保存に加え、OpenCodeサーバーにある既存のログインも使用できます。</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">/connectから始めると、接続後すぐに新しいモデルを選択できます。アカウントはいつでも切り替え、名前の変更、削除ができます。</string>
     <string name="settings_whatsnew_entry_connect_providers_example">入力欄で/connectと入力してプロバイダーを選択</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">前回開いていたセッションを開きます。「設定 › セッション」で「新しいセッション」や特定のセッションを選べます。</string>
 </resources>

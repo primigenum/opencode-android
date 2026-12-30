@@ -42,6 +42,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -57,6 +58,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -65,8 +67,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -278,10 +282,11 @@ private class PastedTextDocument(val lines: List<String>, val chunks: List<Strin
 
 @Composable
 private fun NumberedTextContent(document: PastedTextDocument, wrapsLines: Boolean) {
-    val codeStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
+    val codeStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
     val numberWidth = (document.lines.size.toString().length * 8 + 8).dp
     val horizontal = rememberScrollState()
     val list = rememberLazyListState()
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     SelectionContainer {
         LazyColumn(
             state = list,
@@ -311,6 +316,7 @@ private fun NumberedTextContent(document: PastedTextDocument, wrapsLines: Boolea
             }
         }
     }
+    }
 }
 
 @Composable
@@ -325,7 +331,7 @@ private fun PlainTextContent(document: PastedTextDocument) {
             modifier = Modifier.fillMaxSize(),
         ) {
             itemsIndexed(document.chunks) { _, chunk ->
-                Text(chunk.removeSuffix("\n"), style = codeStyle, color = OpenCodeTheme.colors.text)
+                Text(chunk.removeSuffix("\n"), style = codeStyle, color = OpenCodeTheme.colors.text, modifier = Modifier.fillMaxWidth())
             }
         }
     }

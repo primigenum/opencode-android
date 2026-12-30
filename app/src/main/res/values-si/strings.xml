@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s වෙත සම්බන්ධ වුණා</string>
-    <string name="app_pairing_invalid_code">එය OpenCode යුගල කිරීමේ කේතයක් නොවේ. ඔබේ පරිගණකයේ opencode pair --remote ක්‍රියාත්මක කර, එහි QR කේතය පරිලෝකනය කරන්න හෝ එය පෙන්වන සබැඳිය අලවන්න.</string>
+    <string name="app_pairing_invalid_code">එය OpenCode යුගල කිරීමේ කේතයක් නොවේ. OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම විවෘත කරන්න හෝ opencode pair --remote ධාවනය කරන්න, ඉන්පසු QR කේතය පරිලෝකනය කරන්න හෝ සබැඳිය අලවන්න.</string>
     <string name="app_pairing_unusable_address">මෙම යුගල කිරීමේ කේතයේ “%1$s” භාවිත කිරීමට නොහැකි විය: එය %2$s.</string>
-    <string name="app_pairing_loopback">එම සේවාදායකය සම්බන්ධතා භාරගන්නේ localhost හරහා පමණක් නිසා මේ %1$s වෙතින් එයට සම්බන්ධ විය නොහැකියි. ඒ වෙනුවට ඔබේ පරිගණකයේ opencode pair --remote ක්‍රියාත්මක කරන්න. එය ඕනෑම ජාලයකින් ක්‍රියා කරයි.</string>
+    <string name="app_pairing_loopback">එම සේවාදායකය localhost මත පමණක් සවන් දෙන නිසා, මෙම %1$s වෙතින් එයට ළඟා විය නොහැක. ඕනෑම ජාලයකින් සම්බන්ධ වීමට OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම විවෘත කරන්න හෝ opencode pair --remote ධාවනය කරන්න.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ඔබ බෙදාගත් සේවාදායකය තවදුරටත් මෙම උපාංගයේ සුරැකී නැහැ. නැවත එයට සම්බන්ධ වී, යළි බෙදාගන්න.</string>

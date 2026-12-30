@@ -89,11 +89,14 @@ class MediaReferenceClient(
     private val loader: suspend (server: OpenCodeServer, hash: String) -> MediaReferenceLoadResult = { _, _ ->
         MediaReferenceLoadResult.Unavailable
     },
+    /** The blob's pixel size from memory, kept on disk across purges and launches. */
+    val cachedSize: (hash: String) -> AgentImageSize? = { null },
 ) {
     constructor(loader: MediaReferenceLoader) : this(
         cachedData = loader::cachedData,
         unavailable = loader::isUnavailable,
         loader = { server, hash -> loader.load(server, hash) },
+        cachedSize = loader::cachedSize,
     )
 
     fun isUnavailable(server: OpenCodeServer? = null, hash: String): Boolean = unavailable(server, hash)
@@ -103,6 +106,11 @@ class MediaReferenceClient(
     companion object Key : DependencyKey<MediaReferenceClient> {
         override val liveValue: MediaReferenceClient by lazy { MediaReferenceClient(MediaReferenceLoader.shared) }
         override val testValue: MediaReferenceClient get() = MediaReferenceClient()
+
+        /** Reads the remembered blob sizes off the main thread, once. */
+        fun warmLiveSizes() {
+            MediaReferenceLoader.shared.warmSizes()
+        }
 
         fun live(
             directory: File? = null,
@@ -155,6 +163,7 @@ class MediaReferenceLoader(
     private val fetch: Fetch = Fetch(MediaReferenceFetch::live),
     memoryWarnings: MemoryWarningCenter = MemoryWarningCenter.default,
     private val maxDiskBytes: Long = MAX_DISK_BYTES,
+    persistsSizes: Boolean = false,
 ) : CoalescedLoaderActor<MediaReferenceLoadResult>() {
     /** Throws [OpenCodeClientError]. */
     fun interface Fetch {
@@ -171,9 +180,25 @@ class MediaReferenceLoader(
     private val diskLock = Any()
     /** Bytes on disk, counted once from metadata, then kept by writes. */
     private var diskBytes: Long? = null
+    private val sizes = AgentImageSizeCache(if (persistsSizes) directory?.let { File(it, "sizes.json") } else null)
 
     init {
         memoryWarnings.observe(::purgeMemory)
+    }
+
+    fun warmSizes() = sizes.warm()
+
+    fun cachedSize(rawHash: String): AgentImageSize? {
+        val hash = rawHash.lowercase()
+        if (!OpenCodeMediaReference.isValidHash(hash)) return null
+        return sizes.size(sizeKey(hash))
+    }
+
+    private fun recordSize(hash: String, data: ByteArray) {
+        val key = sizeKey(hash)
+        if (sizes.size(key) != null) return
+        val size = CachedImage.pixelSize(data) ?: return
+        sizes.store(size, key)
     }
 
     fun purgeMemory() = synchronized(lock) {
@@ -238,6 +263,7 @@ class MediaReferenceLoader(
         }?.let { return it }
         readDisk(hash)?.let { data ->
             storeMemory(hash, data)
+            recordSize(hash, data)
             AppLog.network.info { "Media ref $prefix: cache hit (disk, ${data.size} bytes, status 200)" }
             return MediaReferenceLoadResult.Loaded(data)
         }
@@ -263,6 +289,7 @@ class MediaReferenceLoader(
             return MediaReferenceLoadResult.Failed("Couldn’t load media")
         }
         storeMemory(hash, response.data)
+        recordSize(hash, response.data)
         writeDisk(hash, response.data)
         AppLog.network.info { "Media ref $prefix: HTTP ${response.statusCode} (${response.data.size} bytes, cache miss)" }
         return MediaReferenceLoadResult.Loaded(response.data)
@@ -337,8 +364,13 @@ class MediaReferenceLoader(
         const val MAX_DISK_BYTES = 256L * 1024 * 1024
 
         internal val shared: MediaReferenceLoader by lazy {
-            MediaReferenceLoader(LinkPreviewLoader.cachesDirectory("media-references"))
+            MediaReferenceLoader(
+                LinkPreviewLoader.cachesDirectory("media-references"),
+                persistsSizes = LabLaunch.property("debug.opencode.lab_disable_transcript_disk_cache") != "1",
+            )
         }
+
+        private fun sizeKey(hash: String) = AgentImageKey(server = "media", path = hash)
 
         fun shortHash(hash: String): String = MediaReferenceFetch.shortHash(hash)
 
@@ -462,15 +494,17 @@ object CachedImage {
 
     /**
      * [decoded] at the size rows and tiles show: at most 1600 px on the long edge, unless that
-     * leaves the short edge under 800 px, so a square crop stays sharp. A smaller image is its original.
+     * leaves the short edge under 800 px, so a square crop stays sharp. A [mosaic] tile (one of
+     * several tool images) is smaller: at most 640 px, unless that leaves the short edge under
+     * 320 px, and never over 1600 px. A smaller image is its original.
      */
-    fun thumbnail(id: String, data: ByteArray, mediaHash: String? = null): Bitmap? {
-        cachedThumbnail(id, mediaHash)?.let { return it }
+    fun thumbnail(id: String, data: ByteArray, mediaHash: String? = null, mosaic: Boolean = false): Bitmap? {
+        cachedThumbnail(id, mediaHash, mosaic)?.let { return it }
         val resolved = if (data.isEmpty()) MediaReferenceResolver.cachedData(mediaHash) else data
         if (resolved == null || resolved.isEmpty()) return null
         val size = pixelSize(resolved) ?: return null
         val long = max(size.width, size.height)
-        val target = thumbnailLongEdge(size.width, size.height)
+        val target = thumbnailLongEdge(size.width, size.height, mosaic)
         if (target >= long) return decoded(id, resolved, mediaHash)
         var sample = 1
         while (long / (sample * 2) >= target) sample *= 2
@@ -481,14 +515,19 @@ object CachedImage {
             Bitmap.createScaledBitmap(sampled, max(1, (sampled.width * scale).roundToInt()), max(1, (sampled.height * scale).roundToInt()), true)
         }
         if (image !== sampled) sampled.recycle()
-        dependency(DecodedImageCache).insert(image, "thumb:" + key(id, mediaHash))
+        dependency(DecodedImageCache).insert(image, thumbnailKey(id, mediaHash, mosaic))
         return image
     }
 
-    private fun thumbnailLongEdge(width: Double, height: Double): Double {
+    private fun thumbnailLongEdge(width: Double, height: Double, mosaic: Boolean): Double {
         val long = max(width, height)
+        if (mosaic) return min(long, min(1600.0, max(640.0, ceil(320 * long / min(width, height)))))
         return min(long, max(1600.0, ceil(800 * long / min(width, height))))
     }
+
+    /** Mosaic tiles cache apart, so a lone image and the viewer keep the sharper thumbnail. */
+    private fun thumbnailKey(id: String, mediaHash: String?, mosaic: Boolean): String =
+        (if (mosaic) "thumb-tile:" else "thumb:") + key(id, mediaHash)
 
     /** The encoded image's pixel size, read from its header alone. */
     fun pixelSize(data: ByteArray): AgentImageSize? {
@@ -506,12 +545,12 @@ object CachedImage {
      * [thumbnail]'s cache hit alone, without decoding: what a tile shows on its first frame while it
      * decodes off the main thread.
      */
-    fun cachedThumbnail(id: String, mediaHash: String? = null): Bitmap? {
-        dependency(DecodedImageCache).image("thumb:" + key(id, mediaHash))?.let { return it }
+    fun cachedThumbnail(id: String, mediaHash: String? = null, mosaic: Boolean = false): Bitmap? {
+        dependency(DecodedImageCache).image(thumbnailKey(id, mediaHash, mosaic))?.let { return it }
         val original = cached(id, mediaHash) ?: return null
         val width = original.width.toDouble()
         val height = original.height.toDouble()
-        return original.takeIf { thumbnailLongEdge(width, height) >= max(width, height) }
+        return original.takeIf { thumbnailLongEdge(width, height, mosaic) >= max(width, height) }
     }
 
     private fun key(id: String, mediaHash: String?): String = mediaHash?.let { "media:$it" } ?: "attachment:$id"
@@ -531,6 +570,11 @@ object MediaReferenceResolver {
         return dependency(MediaReferenceClient).cachedData(hash)
     }
 
+    fun cachedSize(hash: String?): AgentImageSize? {
+        hash ?: return null
+        return dependency(MediaReferenceClient).cachedSize(hash)
+    }
+
     fun isUnavailable(attachment: OpenCodeImageAttachment, server: OpenCodeServer? = null): Boolean {
         if (attachment.isUnavailable) return true
         val hash = attachment.mediaHash ?: return false
@@ -546,21 +590,21 @@ object MediaReferenceResolver {
     fun resolvedData(attachment: OpenCodeImageAttachment): ByteArray? =
         attachment.data.takeIf { it.isNotEmpty() } ?: cachedData(attachment.mediaHash)
 
-    fun thumbnail(attachment: OpenCodeImageAttachment): Bitmap? =
-        CachedImage.thumbnail(attachment.id, attachment.data, attachment.mediaHash)
+    fun thumbnail(attachment: OpenCodeImageAttachment, mosaic: Boolean = false): Bitmap? =
+        CachedImage.thumbnail(attachment.id, attachment.data, attachment.mediaHash, mosaic)
 
     suspend fun loadData(server: OpenCodeServer, hash: String): MediaReferenceLoadResult =
         dependency(MediaReferenceClient).load(server, hash)
 
     /** The attachment's image, or why there is none. */
-    suspend fun loadImage(server: OpenCodeServer?, attachment: OpenCodeImageAttachment): MediaImageResult {
+    suspend fun loadImage(server: OpenCodeServer?, attachment: OpenCodeImageAttachment, mosaic: Boolean = false): MediaImageResult {
         if (attachment.isUnavailable) return MediaImageResult.Failure(MediaAttachmentFailure.Unavailable)
-        thumbnail(attachment)?.let { return MediaImageResult.Success(it) }
+        thumbnail(attachment, mosaic)?.let { return MediaImageResult.Success(it) }
         val hash = attachment.mediaHash
         if (server == null || hash == null) return MediaImageResult.Failure(MediaAttachmentFailure.Unavailable)
         return when (val result = dependency(MediaReferenceClient).load(server, hash)) {
             is MediaReferenceLoadResult.Loaded ->
-                CachedImage.thumbnail(attachment.id, result.data, hash)?.let { MediaImageResult.Success(it) }
+                CachedImage.thumbnail(attachment.id, result.data, hash, mosaic)?.let { MediaImageResult.Success(it) }
                     ?: MediaImageResult.Failure(MediaAttachmentFailure.Failed)
             MediaReferenceLoadResult.Unavailable -> MediaImageResult.Failure(MediaAttachmentFailure.Unavailable)
             is MediaReferenceLoadResult.Failed -> MediaImageResult.Failure(MediaAttachmentFailure.Failed)

@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Verbonden met %1$s</string>
-    <string name="app_pairing_invalid_code">Dat is geen OpenCode-koppelcode. Voer opencode pair --remote uit op je computer en scan de QR-code of plak de link die verschijnt.</string>
+    <string name="app_pairing_invalid_code">Dat is geen OpenCode-koppelcode. Open Instellingen › Koppelen in OpenCode Desktop of voer opencode pair --remote uit. Scan daarna de QR-code of plak de link.</string>
     <string name="app_pairing_unusable_address">‘%1$s’ uit deze koppelcode kan niet worden gebruikt: het %2$s.</string>
-    <string name="app_pairing_loopback">Die server luistert alleen op localhost, dus deze %1$s kan hem niet bereiken. Voer in plaats daarvan opencode pair --remote uit op je computer. Dat werkt via elk netwerk.</string>
+    <string name="app_pairing_loopback">Die server luistert alleen op localhost, dus deze %1$s kan hem niet bereiken. Open Instellingen › Koppelen in OpenCode Desktop of voer opencode pair --remote uit om vanaf elk netwerk te verbinden.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">De server waarmee je hebt gedeeld, is niet meer opgeslagen op dit apparaat. Maak opnieuw verbinding en deel daarna opnieuw.</string>

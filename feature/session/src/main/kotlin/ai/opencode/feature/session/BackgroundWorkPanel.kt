@@ -45,6 +45,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -69,6 +70,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -87,6 +89,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -146,6 +149,7 @@ import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.util.lerp
+import java.text.NumberFormat
 import java.time.Duration
 import java.time.Instant
 import kotlin.math.max
@@ -166,6 +170,18 @@ import kotlinx.coroutines.launch
 
 // Anchor
 
+/** How much the capsules say. They share one line, so when it is too short for all their words the longest go first. */
+enum class CapsuleFit {
+    /** “1 subagent · 2 shells”, “Goal”, “btw”. */
+    full,
+
+    /** Background work is “3 background”. */
+    short,
+
+    /** Background work is its glyph and count, and the goal its glyph alone. */
+    shortest,
+}
+
 /**
  * The background-activity capsule's bounds, so the panel can open above it. Create one per session
  * screen with [rememberBackgroundWorkAnchor], mark the capsule's place with
@@ -178,6 +194,9 @@ class BackgroundWorkAnchor {
 
     /** The pill row the place stands in (root px): a panel wider than its capsule stays between its ends. */
     internal var row by mutableStateOf<Rect?>(null)
+
+    /** How much the capsule says in its place. */
+    internal var fit by mutableStateOf(CapsuleFit.full)
 
     /** The capsule's place as laid out now (read at draw time, after this frame's layout). */
     internal var coordinates: androidx.compose.ui.layout.LayoutCoordinates? = null
@@ -214,7 +233,7 @@ private class BackgroundActivityAnchorNode(var anchor: BackgroundWorkAnchor) : M
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
         marked = coordinates
         anchor.coordinates = coordinates
-        // Not clipped: a capsule scrolled part of the way out of the pill row keeps its size.
+        // Not clipped: a capsule partly past the screen's edge keeps its size.
         anchor.bounds = Rect(coordinates.positionInRoot(), coordinates.size.toSize())
         anchor.row = coordinates.parentLayoutCoordinates?.boundsInRoot()
     }
@@ -248,6 +267,27 @@ object BackgroundWorkSummary {
         )
         return parts.reduceOrNull { a, b -> localized(R.string.session_background_work_summary, a, b) } ?: ""
     }
+
+    /** One kind of work keeps its own words beside the other capsules: “2 shells” is shorter. */
+    fun isShort(agents: Int, shells: Int, scripts: Int, fit: CapsuleFit): Boolean {
+        if (fit == CapsuleFit.full) return false
+        if (fit == CapsuleFit.shortest) return true
+        var kinds = 0
+        if (agents > 0) kinds += 1
+        if (shells > 0) kinds += 1
+        if (scripts > 0) kinds += 1
+        return kinds > 1
+    }
+
+    /** What the capsule says at this length. */
+    fun words(agents: Int, shells: Int, scripts: Int, fit: CapsuleFit): String {
+        val total = agents + shells + scripts
+        if (!isShort(agents, shells, scripts, fit)) return summary(agents, shells, scripts)
+        if (fit == CapsuleFit.shortest) return number(total)
+        return localizedPlural(R.plurals.session_background_work_total_count, total, total)
+    }
+
+    fun number(count: Int): String = NumberFormat.getIntegerInstance(appFormattingLocale()).format(count)
 }
 
 internal const val PILL_GLYPH_GAP = 5f
@@ -257,72 +297,60 @@ internal val countsStyle: TextStyle
 
 // Capsule
 
-/**
- * The background-work capsule's place in the composer pill row: its size, invisible. The capsule
- * itself is drawn, and tapped, in [BackgroundWorkPresentation] above, with its panel. Put
- * [backgroundActivityAnchor] on this.
- */
+/** The background-work capsule's size in the composer pill row at this length, invisible. [BackgroundWorkPresentation] draws the capsule. */
 @Composable
-fun BackgroundWorkCapsuleSpace(agents: Int, shells: Int, modifier: Modifier = Modifier, scripts: Int = 0) {
-    BackgroundWorkCapsuleLabel(
-        agents = agents,
-        shells = shells,
-        scripts = scripts,
-        modifier = modifier.padding(vertical = BackgroundWorkMotion.capsuleInset.dp).alpha(0f).clearAndSetSemantics { },
-        sizingOnly = true,
-    ) { Box(Modifier.width(18.dp)) }
-}
-
-/**
- * The capsule's glyph and counts, laid out like a composer pill's.
- *
- * @param sizingOnly An invisible layout copy: its counts don't roll.
- */
-@Composable
-fun BackgroundWorkCapsuleLabel(
-    agents: Int,
-    shells: Int,
-    modifier: Modifier = Modifier,
-    scripts: Int = 0,
-    sizingOnly: Boolean = false,
-    leading: @Composable () -> Unit,
-) {
-    CapsuleLabel(modifier, glyphWidth(agents, shells), leading) {
-        if (sizingOnly) {
-            Text(BackgroundWorkSummary.summary(agents, shells, scripts), style = countsStyle, maxLines = 1, softWrap = false)
-        } else {
-            BackgroundWorkCounts(agents, shells, Modifier.offset(y = BackgroundWorkTunables.countNudge.dp), scripts)
-        }
+fun BackgroundWorkCapsuleSpace(agents: Int, shells: Int, scripts: Int, fit: CapsuleFit) {
+    CapsuleLabel(
+        modifier = Modifier.padding(vertical = BackgroundWorkMotion.capsuleInset.dp).alpha(0f).clearAndSetSemantics { },
+        glyphWidth = glyphWidth(agents, shells, scripts, fit),
+        leading = { Box(Modifier.width(18.dp)) },
+    ) {
+        Text(BackgroundWorkSummary.words(agents, shells, scripts, fit), style = countsStyle, maxLines = 1, softWrap = false)
     }
 }
 
-/** A capsule's glyph and words, laid out like a composer pill's. */
+/**
+ * A capsule's glyph and words, laid out like a composer pill's.
+ *
+ * @param isGlyphOnly the words close, leaving the glyph in the middle.
+ */
 @Composable
-internal fun CapsuleLabel(modifier: Modifier, glyphWidth: Float, leading: @Composable () -> Unit, label: @Composable () -> Unit) {
+internal fun CapsuleLabel(
+    modifier: Modifier,
+    glyphWidth: Float,
+    leading: @Composable () -> Unit,
+    isGlyphOnly: Boolean = false,
+    label: @Composable () -> Unit,
+) {
     Row(
         // The glyph's ink as far from the surface's leading edge as from its top and bottom,
         // concentric with the capsule's end.
         modifier
             .heightIn(min = 34.dp)
-            .padding(start = BackgroundWorkTunables.glyphLeading.dp, end = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(PILL_GLYPH_GAP.dp),
+            .padding(horizontal = BackgroundWorkTunables.glyphLeading.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.width(glyphWidth.dp).clearAndSetSemantics { }, contentAlignment = Alignment.CenterStart) { leading() }
-        label()
+        Opening(!isGlyphOnly) {
+            Box(Modifier.padding(start = PILL_GLYPH_GAP.dp, end = (14f - BackgroundWorkTunables.glyphLeading).dp)) { label() }
+        }
     }
 }
 
 /** One 18 dp disc, or the orb and the shell disc side by side. */
-fun glyphWidth(agents: Int, shells: Int): Float = if (agents > 0 && shells > 0) 36 + BackgroundWorkTunables.pairGap else 18f
+private fun glyphWidth(agents: Int, shells: Int, scripts: Int, fit: CapsuleFit): Float {
+    val showsBoth = agents > 0 && shells > 0 && !BackgroundWorkSummary.isShort(agents, shells, scripts, fit)
+    return if (showsBoth) 36 + BackgroundWorkTunables.pairGap else 18f
+}
 
 /**
- * “1 subagent · 2 shells”, animated where it stands as the counts change: digits roll, a group,
- * or the dot between groups opens or closes its own width on the resize spring
- * while it fades and blurs, and the rest slides over. Under Reduce Motion the words cross-fade.
+ * “1 subagent · 2 shells”, “3 background” or “3”, animated where it stands as the counts or the
+ * length change: digits roll, a group, or the dot between groups opens or closes its own width on
+ * the resize spring while it fades and blurs, and the rest slides over. Under Reduce Motion the
+ * words cross-fade.
  */
 @Composable
-fun BackgroundWorkCounts(agents: Int, shells: Int, modifier: Modifier = Modifier, scripts: Int = 0) {
+private fun BackgroundWorkCounts(agents: Int, shells: Int, scripts: Int, fit: CapsuleFit, modifier: Modifier = Modifier) {
     val reduceMotion = rememberReduceMotion()
     // What a group last counted, shown while it closes.
     var lastAgents by remember { mutableIntStateOf(max(1, agents)) }
@@ -332,46 +360,53 @@ fun BackgroundWorkCounts(agents: Int, shells: Int, modifier: Modifier = Modifier
     if (shells > 0 && shells != lastShells) lastShells = shells
     if (scripts > 0 && scripts != lastScripts) lastScripts = scripts
     if (reduceMotion) {
-        Crossfade(BackgroundWorkSummary.summary(agents, shells, scripts), modifier, animationSpec = BackgroundWorkMotion.fade(), label = "BackgroundWorkCounts") {
+        Crossfade(BackgroundWorkSummary.words(agents, shells, scripts, fit), modifier, animationSpec = BackgroundWorkMotion.fade(), label = "BackgroundWorkCounts") {
             Text(it, style = countsStyle, maxLines = 1, softWrap = false)
         }
         return
     }
+    val isShort = BackgroundWorkSummary.isShort(agents, shells, scripts, fit)
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Opening(agents > 0) { CountGroup(if (agents > 0) agents else lastAgents, R.plurals.session_background_work_subagent_count) }
+        Opening(isShort) { CountGroup(agents + shells + scripts, R.plurals.session_background_work_total_count, showsNoun = fit != CapsuleFit.shortest) }
+        Opening(!isShort && agents > 0) { CountGroup(if (agents > 0) agents else lastAgents, R.plurals.session_background_work_subagent_count) }
         // Desktop's order: subagents · scripts · shells.
-        Opening(agents > 0 && scripts > 0) { Text(" · ", style = countsStyle, maxLines = 1, softWrap = false) }
-        Opening(scripts > 0) { CountGroup(if (scripts > 0) scripts else lastScripts, R.plurals.session_background_work_script_count) }
-        Opening((agents > 0 || scripts > 0) && shells > 0) { Text(" · ", style = countsStyle, maxLines = 1, softWrap = false) }
-        Opening(shells > 0) { CountGroup(if (shells > 0) shells else lastShells, R.plurals.session_background_work_shell_count) }
+        Opening(!isShort && agents > 0 && scripts > 0) { Text(" · ", style = countsStyle, maxLines = 1, softWrap = false) }
+        Opening(!isShort && scripts > 0) { CountGroup(if (scripts > 0) scripts else lastScripts, R.plurals.session_background_work_script_count) }
+        Opening(!isShort && (agents > 0 || scripts > 0) && shells > 0) { Text(" · ", style = countsStyle, maxLines = 1, softWrap = false) }
+        Opening(!isShort && shells > 0) { CountGroup(if (shells > 0) shells else lastShells, R.plurals.session_background_work_shell_count) }
     }
 }
 
 @Composable
-private fun CountGroup(count: Int, @PluralsRes textRes: Int) {
+private fun CountGroup(count: Int, @PluralsRes textRes: Int, showsNoun: Boolean = true) {
     // The whole phrase (“2 shells”) comes from the plural resource; the number inside it rolls.
     val text = pluralStringResource(textRes, count, count)
-    val number = count.toString()
+    val number = BackgroundWorkSummary.number(count)
     val numberAt = text.indexOf(number)
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (numberAt < 0) {
-            Text(text, style = countsStyle, maxLines = 1, softWrap = false)
+            Text(if (showsNoun) text else number, style = countsStyle, maxLines = 1, softWrap = false)
             return@Row
         }
         val before = text.substring(0, numberAt)
         val after = text.substring(numberAt + number.length)
-        if (before.isNotEmpty()) Text(before, style = countsStyle, maxLines = 1, softWrap = false)
+        if (before.isNotEmpty()) Opening(showsNoun) { Text(before, style = countsStyle, maxLines = 1, softWrap = false) }
         RollingNumber(count, style = countsStyle)
-        if (after.isNotEmpty()) Text(after, style = countsStyle, maxLines = 1, softWrap = false)
+        if (after.isNotEmpty()) Opening(showsNoun) { Text(after, style = countsStyle, maxLines = 1, softWrap = false) }
     }
 }
 
 /**
  * Opens to its own width or closes to none, clipped to it, fading and blurring as it goes on
  * `swap`: quickly out, so what the clip crosses is already faint, and in a little behind the opening.
+ * Under Reduce Motion it only fades.
  */
 @Composable
 private fun Opening(isOpen: Boolean, content: @Composable () -> Unit) {
+    if (rememberReduceMotion()) {
+        AnimatedVisibility(isOpen, enter = fadeIn(BackgroundWorkMotion.fade()), exit = fadeOut(BackgroundWorkMotion.fade())) { content() }
+        return
+    }
     AnimatedVisibility(
         visible = isOpen,
         enter = expandHorizontally(BackgroundWorkMotion.resize(), expandFrom = Alignment.Start) +
@@ -403,6 +438,7 @@ fun BackgroundWorkGlyph(
     /** Held still (the session is covered). */
     isPaused: Boolean = false,
     scripts: List<BackgroundScript> = emptyList(),
+    showsShells: Boolean = true,
 ) {
     val reduceMotion = rememberReduceMotion()
     // Swapped in place as subagents come and go, like the words beside it. The disc's dot field
@@ -419,7 +455,7 @@ fun BackgroundWorkGlyph(
         AnimatedVisibility(agents.isEmpty() && shells.isEmpty() && scripts.isNotEmpty(), enter = swap.enter, exit = swap.exit) {
             AgentActivityGlyph(source = AgentActivitySource.Running, isPaused = isPaused)
         }
-        AnimatedVisibility(shells.isNotEmpty(), enter = swap.enter, exit = swap.exit) {
+        AnimatedVisibility(showsShells && shells.isNotEmpty(), enter = swap.enter, exit = swap.exit) {
             val ids = shells.map { it.id }
             ShellGlyph(
                 shellIDs = ids,
@@ -454,7 +490,7 @@ private data class BackgroundWork(val agents: List<OpenCodeSession>, val shells:
  * The background-work capsule and its panel. Wraps [content] (the session screen) and draws the
  * capsule in the place marked with [backgroundActivityAnchor], and the panel just above it.
  *
- * @param anchor the capsule's place, shared with [BackgroundWorkCapsuleSpace].
+ * @param anchor the capsule's place in the composer pill row.
  * @param sessionID the session shown; a change resets the panel at once (the drawer swaps sessions in place).
  * @param agents running subagents (`SessionFeature.State.activeSubagents`).
  * @param shells background shells (`SessionFeature.State.backgroundShells`).
@@ -484,7 +520,6 @@ fun BackgroundWorkPresentation(
     onOpenSubagent: (String) -> Unit,
     onOpenShell: (String) -> Unit,
     modifier: Modifier = Modifier,
-    capsuleModifier: Modifier = Modifier,
     scripts: List<BackgroundScript> = emptyList(),
     onStopScript: (String) -> Unit = {},
     onStopSubagent: (String) -> Unit = {},
@@ -510,8 +545,32 @@ fun BackgroundWorkPresentation(
         capsuleTag = "background-activity",
         panelTag = "background-work-panel",
         capsule = { work ->
-            BackgroundWorkCapsuleLabel(work.agents.size, work.shells.size, Modifier.clearAndSetSemantics { }, scripts = work.scripts.size) {
-                BackgroundWorkGlyph(work.agents, work.shells, waitingSessionIDs, probe, isPaused = isPaused, scripts = work.scripts)
+            val agentCount = work.agents.size
+            val shellCount = work.shells.size
+            val scriptCount = work.scripts.size
+            val glyphWidth by animateFloatAsState(
+                glyphWidth(agentCount, shellCount, scriptCount, anchor.fit),
+                if (rememberReduceMotion()) snap() else BackgroundWorkMotion.resize(),
+                label = "glyphWidth",
+            )
+            // Short, it has room for one mark: the subagents' orb before the shells' glyph.
+            val showsShells = agentCount == 0 || !BackgroundWorkSummary.isShort(agentCount, shellCount, scriptCount, anchor.fit)
+            CapsuleLabel(
+                Modifier.clearAndSetSemantics { },
+                glyphWidth = glyphWidth,
+                leading = {
+                    BackgroundWorkGlyph(
+                        work.agents,
+                        work.shells,
+                        waitingSessionIDs,
+                        probe,
+                        isPaused = isPaused,
+                        scripts = work.scripts,
+                        showsShells = showsShells,
+                    )
+                },
+            ) {
+                BackgroundWorkCounts(agentCount, shellCount, scriptCount, anchor.fit, Modifier.offset(y = BackgroundWorkTunables.countNudge.dp))
             }
         },
         panel = { work ->
@@ -544,7 +603,6 @@ fun BackgroundWorkPresentation(
             )
         },
         modifier = modifier,
-        capsuleModifier = capsuleModifier,
         isCovered = isCovered,
         inCall = inCall,
         transcript = transcript,
@@ -579,7 +637,6 @@ internal class CapsulePanelScope(
  * @param value what the capsule shows; null leaves no capsule, and closes the panel over what it last showed.
  * @param summary the capsule's content description.
  * @param showLabel what a tap on the capsule does, for TalkBack.
- * @param capsuleModifier the capsule's own gestures: a sideways drag scrolls the pill row.
  */
 @Composable
 internal fun <T : Any> CapsulePresentation(
@@ -595,7 +652,6 @@ internal fun <T : Any> CapsulePresentation(
     capsule: @Composable (T) -> Unit,
     panel: @Composable CapsulePanelScope.(T) -> Unit,
     modifier: Modifier = Modifier,
-    capsuleModifier: Modifier = Modifier,
     isCovered: Boolean = false,
     inCall: Boolean = false,
     transcript: TranscriptBorrowedDrag? = null,
@@ -819,7 +875,11 @@ internal fun <T : Any> CapsulePresentation(
         }
     }
 
-    Box(modifier.onGloballyPositioned { origin = it.positionInRoot(); overlayWidth = it.size.width.toFloat() }) {
+    // The capsule and the panel are placed at measured positions, which count from the left in every language.
+    Box(
+        modifier.onGloballyPositioned { origin = it.positionInRoot(); overlayWidth = it.size.width.toFloat() },
+        contentAlignment = AbsoluteAlignment.TopLeft,
+    ) {
         content()
 
         // The capsule's frame (dp, overlay-local), or while the panel is up or closing, where it last was.
@@ -965,7 +1025,7 @@ internal fun <T : Any> CapsulePresentation(
                 .then(
                     // A capsule fading with the work, or gone, takes no touch.
                     if (!hidden && capsuleShown) {
-                        capsuleModifier
+                        Modifier
                             // A vertical drag on the capsule scrolls the transcript.
                             .passesDragsToTranscript(transcript)
                             .clickable(onClickLabel = showLabel) {
@@ -983,7 +1043,8 @@ internal fun <T : Any> CapsulePresentation(
                 ),
             contentAlignment = Alignment.CenterStart,
         ) {
-            capsule(shown)
+            // At its own width, whatever the surface's is on the way to it.
+            Box(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) { capsule(shown) }
         }
 
         Box(

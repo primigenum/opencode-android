@@ -88,6 +88,10 @@
     <string name="settings_sessions_list_header">Listă de sesiuni</string>
     <string name="settings_sessions_group_by">Grupează după</string>
     <string name="settings_sessions_open_sessions">Sesiuni deschise</string>
+    <string name="settings_sessions_open_at_launch">Deschide la pornire</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesiune nouă</string>
+    <string name="settings_sessions_open_at_launch_last_session">Ultima sesiune</string>
+    <string name="settings_sessions_open_at_launch_footer">Ce afișează aplicația când o deschizi sau când revii după un timp. Alege o sesiune cu „Deschide la pornire” din meniul ei.</string>
     <string name="settings_sessions_open_sessions_footer">„Sesiuni deschise” păstrează sesiunile pe care le deschizi în partea de sus a listei până le închizi.</string>
     <string name="settings_sessions_servers_header">Afișează sesiuni de pe</string>
     <string name="settings_sessions_servers_footer">Lista de sesiuni afișează și sesiuni de pe celelalte servere ale tale. Când deschizi una, treci pe serverul ei.</string>
@@ -161,10 +165,6 @@
     <string name="settings_connections_form_open_link">Deschide linkul</string>
     <string name="settings_connections_form_finished">Am terminat</string>
     <string name="settings_connections_form_number">Introdu un număr</string>
-    <string name="settings_server_config_name">Numele configurației</string>
-    <string name="settings_server_paste_code">Lipește codul</string>
-    <string name="settings_server_sign_in">Autentifică-te</string>
-    <string name="settings_server_needs_auth">Instrumentele funcționează după ce te autentifici. Autentificarea deschide %1$s în browserul tău.</string>
     <string name="settings_connections_connecting">Se conectează…</string>
     <string name="settings_connections_browser_description">Browserul se deschide pentru a te autentifica în %1$s. Revino aici când ai terminat.</string>
     <string name="settings_connections_code_description">Browserul se deschide pentru a te autentifica în %1$s. Lipește mai jos codul de autorizare primit.</string>
@@ -330,6 +330,10 @@
     <string name="settings_server_rename_message">Doar acest %1$s folosește numele. Lasă câmpul gol pentru „%2$s”.</string>
     <string name="settings_server_status">Stare</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Numele configurației</string>
+    <string name="settings_server_paste_code">Lipește codul</string>
+    <string name="settings_server_sign_in">Autentifică-te</string>
+    <string name="settings_server_needs_auth">Instrumentele funcționează după ce te autentifici. Autentificarea deschide %1$s în browserul tău.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servere</string>

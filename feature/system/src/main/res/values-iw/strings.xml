@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_new_session">הפעלה חדשה</string>
+    <string name="system_start_call">התחל שיחה</string>
+    <string name="system_open_session">פתח הפעלה</string>
+
+    <!-- Shared across screens -->
+    <string name="system_selected_description">נבחר</string>
+    <string name="system_last_viewed_session">ההפעלה שנצפתה לאחרונה</string>
+
+    <!-- Quick actions (launcher shortcuts) -->
+    <string name="system_quick_action_session_fallback">הפעלה</string>
+    <!-- Long label: the session's title, then its project. -->
+    <string name="system_quick_action_long_label">%1$s · %2$s</string>
+
+    <!-- Shortcuts and Ask OpenCode -->
+    <string name="system_session_type_name">הפעלה</string>
+    <string name="system_project_type_name">פרויקט</string>
+    <string name="system_intent_open_session_description">פותח הפעלה ב-OpenCode.</string>
+    <string name="system_intent_new_session_description">מתחיל הפעלה חדשה ב-OpenCode.</string>
+    <string name="system_intent_start_voice_call_title">התחל שיחה קולית</string>
+    <string name="system_intent_start_voice_call_description">מתחיל שיחה קולית עם OpenCode בהפעלה. ללא הפעלה, השיחה מתחילה בהפעלה האחרונה שבה צפית.</string>
+    <string name="system_intent_background_call_title">התחל שיחה קולית ברקע</string>
+    <string name="system_intent_background_call_description">מתחיל שיחה קולית עם OpenCode בלי לפתוח את האפליקציה. השיחה מוצגת בשורת המצב ובמסך הנעילה.</string>
+    <string name="system_delivery_type_name">אופן שליחה</string>
+    <string name="system_delivery_steer">הכוונה</string>
+    <string name="system_delivery_queue">הוספה לתור</string>
+    <string name="system_ask_title">שאל את OpenCode</string>
+    <string name="system_ask_description">שולח הודעה להפעלה ב-OpenCode בלי לפתוח את האפליקציה.</string>
+    <string name="system_ask_message_title">הודעה</string>
+    <string name="system_ask_message_placeholder">מה OpenCode צריך לעשות?</string>
+    <string name="system_ask_session_title">הפעלה</string>
+    <string name="system_ask_started_new_session">נפתחה הפעלה חדשה ב-%1$s</string>
+    <string name="system_ask_queued_for">נוסף לתור עבור \"%1$s\"</string>
+    <string name="system_ask_sent_to">נשלח אל \"%1$s\"</string>
+    <string name="system_ask_your_session">ההפעלה שלך</string>
+    <string name="system_ask_no_server">פתח את OpenCode והתחבר לשרת קודם.</string>
+    <string name="system_ask_no_project">פתח את OpenCode והתחל הפעלה קודם.</string>
+    <string name="system_ask_empty_message">אין מה לשלוח.</string>
+    <!-- The server's error message follows. -->
+    <string name="system_ask_send_failed">לא ניתן לשלוח ל-OpenCode. %1$s</string>
+
+    <!-- Live Updates: voice call -->
+    <string name="system_call_muted">מושתקת</string>
+    <string name="system_call_unmute">בטל השתקה</string>
+    <string name="system_call_mute">השתק</string>
+    <string name="system_call_end">סיים שיחה</string>
+    <string name="system_call_connecting">מתחבר…</string>
+    <string name="system_call_reconnecting">מתחבר מחדש…</string>
+    <string name="system_call_ended">השיחה הסתיימה</string>
+    <string name="system_call_end_title">סיים שיחה</string>
+    <string name="system_call_toggle_mute_title">השתק או בטל השתקת שיחה</string>
+
+    <!-- Live Updates: hands-free recording -->
+    <string name="system_recording_active">מקליט</string>
+    <string name="system_recording_stopped">ההקלטה נעצרה</string>
+    <string name="system_recording_stop">עצור הקלטה</string>
+    <string name="system_recording_stop_title">עצור הקלטה</string>
+    <string name="system_recording_new_session">הפעלה חדשה</string>
+
+    <!-- Live Updates: session run -->
+    <string name="system_session_working">בעבודה</string>
+    <string name="system_session_last_seen_working">מצב אחרון: בעבודה</string>
+    <!-- Where the run is (Working), then its current step (a tool name, Thinking or Replying). -->
+    <string name="system_session_status_with_step">%1$s · %2$s</string>
+    <string name="system_session_step_thinking">חשיבה</string>
+    <string name="system_session_step_replying">משיב</string>
+    <string name="system_session_needs_input">דורש קלט ממך</string>
+    <string name="system_session_input">קלט</string>
+    <string name="system_session_done">הסתיים</string>
+    <string name="system_session_failed">נכשל</string>
+
+    <!-- Session notifications -->
+    <string name="system_notification_placeholder_body">פעילות חדשה</string>
+
+    <!-- Notification channels -->
+    <string name="system_channel_voice_calls">שיחות קוליות</string>
+    <string name="system_channel_recording">הקלטה</string>
+    <string name="system_channel_session_runs">הרצות הפעלה</string>
+    <string name="system_channel_session_updates">עדכוני הפעלות</string>
+    <string name="system_channel_shared_items">פריטים משותפים</string>
+    <string name="system_channel_push_attention">ממתין לך</string>
+    <string name="system_channel_push_finished">סיים</string>
+    <string name="system_channel_push_failed">נכשל</string>
+
+    <!-- Push notifications -->
+    <plurals name="system_push_permission_shell">
+        <item quantity="one">רוצה להריץ פקודה %1$d</item>
+        <item quantity="two">רוצה להריץ %1$d פקודות</item>
+        <item quantity="other">רוצה להריץ %1$d פקודות</item>
+    </plurals>
+    <plurals name="system_push_permission_edit">
+        <item quantity="one">רוצה לערוך קובץ %1$d</item>
+        <item quantity="two">רוצה לערוך %1$d קבצים</item>
+        <item quantity="other">רוצה לערוך %1$d קבצים</item>
+    </plurals>
+    <plurals name="system_push_permission_read">
+        <item quantity="one">רוצה לקרוא קובץ %1$d</item>
+        <item quantity="two">רוצה לקרוא %1$d קבצים</item>
+        <item quantity="other">רוצה לקרוא %1$d קבצים</item>
+    </plurals>
+    <string name="system_push_permission_webfetch">רוצה לאחזר דף</string>
+    <string name="system_push_permission_websearch">רוצה לחפש באינטרנט</string>
+    <string name="system_push_permission_external_directory">רוצה להשתמש בתיקייה מחוץ לפרויקט</string>
+    <string name="system_push_permission_other">רוצה להשתמש ב-%1$s</string>
+    <!-- %1$s is one of the "Wants to…" lines, %2$s the first command, path or address. -->
+    <string name="system_push_permission_collapsed">%1$s: %2$s</string>
+    <plurals name="system_push_more">
+        <item quantity="one">עוד %1$d</item>
+        <item quantity="two">עוד %1$d</item>
+        <item quantity="other">עוד %1$d</item>
+    </plurals>
+    <string name="system_push_question_position">שאלה %1$d מתוך %2$d</string>
+    <plurals name="system_push_question_options">
+        <item quantity="one">אפשרות %1$d</item>
+        <item quantity="two">%1$d אפשרויות</item>
+        <item quantity="other">%1$d אפשרויות</item>
+    </plurals>
+    <plurals name="system_push_question_more_options">
+        <item quantity="one">עוד אפשרות %1$d</item>
+        <item quantity="two">עוד %1$d אפשרויות</item>
+        <item quantity="other">עוד %1$d אפשרויות</item>
+    </plurals>
+    <plurals name="system_push_background">
+        <item quantity="one">משימת רקע %1$d עדיין פועלת</item>
+        <item quantity="two">%1$d משימות רקע עדיין פועלות</item>
+        <item quantity="other">%1$d משימות רקע עדיין פועלות</item>
+    </plurals>
+    <string name="system_push_finished">סיים</string>
+    <string name="system_push_failed">נכשל</string>
+    <string name="system_push_failed_rate_limit">חריגה ממגבלת הקצב</string>
+    <plurals name="system_push_failed_rate_limit_seconds">
+        <item quantity="one">חריגה ממגבלת הקצב. נסה שוב בעוד שנייה %1$d.</item>
+        <item quantity="two">חריגה ממגבלת הקצב. נסה שוב בעוד %1$d שניות.</item>
+        <item quantity="other">חריגה ממגבלת הקצב. נסה שוב בעוד %1$d שניות.</item>
+    </plurals>
+    <plurals name="system_push_failed_rate_limit_minutes">
+        <item quantity="one">חריגה ממגבלת הקצב. נסה שוב בעוד דקה %1$d.</item>
+        <item quantity="two">חריגה ממגבלת הקצב. נסה שוב בעוד %1$d דקות.</item>
+        <item quantity="other">חריגה ממגבלת הקצב. נסה שוב בעוד %1$d דקות.</item>
+    </plurals>
+    <string name="system_push_failed_auth">הספק לא אישר את ההתחברות</string>
+    <string name="system_push_public_permission">דורש הרשאה</string>
+    <string name="system_push_public_question">יש שאלה</string>
+    <string name="system_push_action_allow">אפשר</string>
+    <string name="system_push_action_always_allow">אפשר תמיד</string>
+    <string name="system_push_action_deny">דחה</string>
+    <string name="system_push_action_reply">השב</string>
+    <string name="system_push_action_open">פתח</string>
+    <string name="system_push_hint_answer">הקלד תשובה משלך</string>
+    <string name="system_push_hint_reply">השב ל-OpenCode</string>
+    <string name="system_push_send_failed">לא ניתן לשלוח. הקש לפתיחת ההפעלה.</string>
+
+    <!-- Share sheet: notifications -->
+    <string name="system_share_continue_notification_body">הקש כדי להמשיך ב-OpenCode</string>
+
+    <!-- Share sheet -->
+    <string name="system_share_your_server">השרת שלך</string>
+    <string name="system_share_new_session_in_project">הפעלה חדשה · %1$s</string>
+    <string name="system_share_save_failed_message">נסה שוב. אם זה ממשיך לקרות, פנה קצת מקום אחסון במכשיר הזה.</string>
+    <!-- The session's title, then its project. -->
+    <string name="system_share_session_chip_description">%1$s, %2$s</string>
+    <string name="system_share_problem_unreachable">לא ניתן להגיע אל %1$s</string>
+    <string name="system_share_problem_too_large">לא ניתן לשלוח מכאן קבצים גדולים כל כך</string>
+    <string name="system_share_problem_uploads_unsupported">לא ניתן להעלות קבצים אל %1$s</string>
+    <string name="system_share_problem_sign_in">לא ניתן להתחבר אל %1$s</string>
+    <string name="system_share_problem_send">לא ניתן לשלוח אל %1$s</string>
+    <string name="system_share_problem_no_credentials">פתח את OpenCode פעם אחת כדי לשלוח מכאן</string>
+    <plurals name="system_share_image_count">
+        <item quantity="one">תמונה %d</item>
+        <item quantity="two">%d תמונות</item>
+        <item quantity="other">%d תמונות</item>
+    </plurals>
+    <plurals name="system_share_file_count">
+        <item quantity="one">קובץ %d</item>
+        <item quantity="two">%d קבצים</item>
+        <item quantity="other">%d קבצים</item>
+    </plurals>
+    <plurals name="system_share_images_skipped">
+        <item quantity="one">לא ניתן היה להוסיף תמונה %d</item>
+        <item quantity="two">לא ניתן היה להוסיף %d תמונות</item>
+        <item quantity="other">לא ניתן היה להוסיף %d תמונות</item>
+    </plurals>
+    <plurals name="system_share_files_skipped">
+        <item quantity="one">לא ניתן היה להוסיף קובץ %d</item>
+        <item quantity="two">לא ניתן היה להוסיף %d קבצים</item>
+        <item quantity="other">לא ניתן היה להוסיף %d קבצים</item>
+    </plurals>
+    <string name="system_share_save_failed_title">לא ניתן לשמור עבור OpenCode</string>
+    <string name="system_share_continue_description">המשך ב-OpenCode</string>
+    <string name="system_share_no_server_title">התחבר קודם לשרת</string>
+    <string name="system_share_no_server_message">פתח את OpenCode והתחבר למחשב שלך, ואז שתף שוב.</string>
+    <string name="system_share_send_later">שלח מאוחר יותר</string>
+    <string name="system_share_saved_continue">נשמר. פתח את OpenCode כדי להמשיך</string>
+    <string name="system_share_loading_description">טוען פריטים משותפים</string>
+    <string name="system_share_image_description">תמונה</string>
+    <string name="system_share_image_position_description">תמונה %1$d מתוך %2$d</string>
+    <string name="system_share_search_sessions_description">חפש הפעלות</string>
+    <string name="system_share_new_session_in_project_description">הפעלה חדשה ב-%1$s</string>
+    <string name="system_share_choose_project_description">בחר את הפרויקט שלה</string>
+    <string name="system_share_message_placeholder">הודעה</string>
+    <string name="system_share_sent_to">נשלח אל %1$s</string>
+    <string name="system_share_sending_description">שולח</string>
+    <string name="system_share_sent_description">נשלח</string>
+    <string name="system_share_sessions_title">הפעלות</string>
+    <string name="system_share_pinned_header">מוצמדות</string>
+    <string name="system_share_recents_header">אחרונות</string>
+</resources>

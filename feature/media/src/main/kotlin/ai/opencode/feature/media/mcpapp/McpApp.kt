@@ -1,7 +1,9 @@
 package ai.opencode.feature.media.mcpapp
 
+import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.AgentFileReference
+import ai.opencode.server.R as ServerR
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -145,14 +147,16 @@ internal class McpAppBridge(
             }
             return
         }
-        val answer = try {
-            buildJsonObject { put("result", request(method, params)) }
+        fun reply(answer: JsonObject) = post(JsonObject(mapOf("jsonrpc" to JsonPrimitive("2.0"), "id" to id) + answer))
+        try {
+            reply(buildJsonObject { put("result", request(method, params)) })
         } catch (error: McpAppRpcError) {
-            failure(error.code, error.message)
+            reply(failure(error.code, error.message))
         } catch (error: OpenCodeClientError) {
-            failure(-32000, error.message)
+            reply(failure(-32000, error.message))
+        } catch (_: OutOfMemoryError) {
+            reply(failure(-32000, localized(ServerR.string.server_error_response_too_large)))
         }
-        post(JsonObject(mapOf("jsonrpc" to JsonPrimitive("2.0"), "id" to id) + answer))
     }
 
     fun themeChanged() {

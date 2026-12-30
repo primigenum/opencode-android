@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Прикажи излаз shell-а</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Прикажи циљ</string>
+    <string name="session_goal_capsule">Циљ</string>
     <string name="session_goal_following">Праћење циља</string>
     <string name="session_goal_paused">Циљ је паузиран</string>
     <string name="session_goal_reached">Циљ је достигнут</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Непрочитано</string>
     <string name="session_mute">Утишај</string>
     <string name="session_muted">Утишано</string>
+    <string name="session_open_at_launch">Отвори при покретању</string>
     <string name="session_compact">Цомпацт</string>
     <string name="session_fork">Нова грана</string>
     <string name="session_toggle_on_description">Укључено</string>
@@ -171,9 +173,9 @@
     <string name="session_shell_stop_confirm_title">Зауставити овај shell?</string>
     <string name="session_shell_stop_confirm_message">Команда се одмах завршава. Приказани излаз остаје док га не затворите.</string>
     <string name="session_shell_stop">Заустави shell</string>
+    <string name="session_shell_copy_output">Копирај излаз</string>
     <string name="session_shell_output_description">Излаз shell-а</string>
     <string name="session_terminal_output_description">Излаз терминала</string>
-    <string name="session_shell_copy_output">Копирај излаз</string>
     <string name="session_shell_share_output">Подели излаз</string>
     <string name="session_shell_earlier_output_hidden">Ранији излаз је скривен</string>
     <string name="session_shell_showing_last_output">Приказују се последња 4 MB</string>
@@ -241,6 +243,11 @@
         <item quantity="few">%1$d скрипте</item>
         <item quantity="other">%1$d скрипти</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d у позадини</item>
+        <item quantity="few">%1$d у позадини</item>
+        <item quantity="other">%1$d у позадини</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$dс</string>
     <string name="session_background_work_elapsed_minutes">%1$dм %2$sс</string>
@@ -288,6 +295,7 @@
     <string name="session_undo_message_failed">Поништавање поруке није успело: %1$s</string>
     <string name="session_revert_failed">Враћање није успело</string>
     <string name="session_revert_failed_details">Враћање није успело: %1$s</string>
+    <string name="session_request_reply_refused">Сервер је одбио овај одговор</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Преименовање сесије није успело</string>
@@ -327,6 +335,9 @@
     <string name="session_starter_project_purpose">Чему служи овај пројекат?</string>
     <string name="session_starter_code_tour">Укратко ме проведи кроз код</string>
     <string name="session_starter_recent_changes">Шта се овде недавно променило?</string>
+    <string name="session_starter_get_set_up">Помози ми да подесим OpenCode</string>
+    <string name="session_starter_what_can_you_do">У чему можеш да ми помогнеш?</string>
+    <string name="session_starter_organize_plan">Помози ми да организујем листу или план</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Освежавање излаза није успело</string>

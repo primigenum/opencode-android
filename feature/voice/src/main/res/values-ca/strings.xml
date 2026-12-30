@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">No s\'ha pogut establir la connexió de veu.</string>
     <string name="voice_error_safety_filter">Un filtre de seguretat ha finalitzat la trucada de veu.</string>
     <string name="voice_error_audio_reset">El sistema ha restablert l\'àudio. Torna a iniciar la trucada.</string>
+    <string name="voice_error_call_start_failed">No s\'ha pogut iniciar la trucada de veu</string>
+    <string name="voice_error_call_continue_failed">No s\'ha pogut continuar la trucada de veu</string>
     <string name="voice_error_missing_phone_key">Afegeix la teva tecla API de %1$s a Configuració per fer servir la veu.</string>
 
     <!-- Voice accents -->
@@ -186,8 +188,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>
-    <string name="voice_call_log_event_seconds">%1$ss</string>
     <string name="voice_call_log_duration_minutes">%1$dm %2$ds</string>
+    <string name="voice_call_log_event_seconds">%1$ss</string>
     <string name="voice_replay_to_delegator">→ Delegador</string>
     <string name="voice_replay_to_voice">→ Veu</string>
     <string name="voice_replay_audio">Àudio</string>

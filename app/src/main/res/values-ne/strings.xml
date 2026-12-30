@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s सँग जडान भयो</string>
-    <string name="app_pairing_invalid_code">त्यो OpenCode को जोड्ने कोड होइन। कम्प्युटरमा opencode pair --remote चलाउनुहोस्, अनि त्यसको QR कोड स्क्यान गर्नुहोस् वा त्यसले देखाएको लिङ्क टाँस्नुहोस्।</string>
+    <string name="app_pairing_invalid_code">त्यो OpenCode जोड्ने कोड होइन। OpenCode डेस्कटपमा सेटिङहरू › जोड्दै खोल्नुहोस् वा opencode pair --remote चलाउनुहोस्, अनि QR कोड स्क्यान गर्नुहोस् वा लिङ्क टाँस्नुहोस्।</string>
     <string name="app_pairing_unusable_address">यो जोड्ने कोडको “%1$s” प्रयोग गर्न सकिएन: यो %2$s।</string>
-    <string name="app_pairing_loopback">त्यो सर्भर localhost मा मात्र चल्छ, त्यसैले यो %1$s बाट जडान हुन सक्दैन। यसको सट्टा कम्प्युटरमा opencode pair --remote चलाउनुहोस्, जुन कुनै पनि नेटवर्कबाट चल्छ।</string>
+    <string name="app_pairing_loopback">त्यो सर्भर localhost मा मात्र सुन्छ, त्यसैले यो %1$s त्यसमा पुग्न सक्दैन। कुनै पनि नेटवर्कबाट जडान गर्न OpenCode डेस्कटपमा सेटिङहरू › जोड्दै खोल्नुहोस् वा opencode pair --remote चलाउनुहोस्।</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">तपाईंले साझा गरेको सर्भर अब यो उपकरणमा सुरक्षित छैन। त्यसमा फेरि जडान गरेर पुनः साझा गर्नुहोस्।</string>

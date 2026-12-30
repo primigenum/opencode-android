@@ -1,5 +1,7 @@
 package ai.opencode.server.model
 
+import ai.opencode.core.strings.localized
+import ai.opencode.server.R
 import ai.opencode.server.internal.ElementSerializer
 import ai.opencode.server.internal.UrlParts
 import ai.opencode.server.internal.lenient
@@ -101,10 +103,11 @@ object ProjectMark {
         return last
     }
 
-    /** Explicit `name`, git `repository` name, or the folder basename. */
+    /** Explicit `name`, git `repository` name, "Home" for a person's home folder, or the folder basename. */
     fun displayName(name: String?, repository: String?, canonical: String): String {
         name?.trimmedWhitespace()?.takeIf { it.isNotEmpty() }?.let { return it }
         repositorySlug(repository)?.let { return it }
+        if (OpenCodeProject.isUserHomeFolder(canonical)) return localized(R.string.server_project_home)
         return folderName(canonical).ifEmpty { canonical }
     }
 

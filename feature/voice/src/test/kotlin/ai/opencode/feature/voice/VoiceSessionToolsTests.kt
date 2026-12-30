@@ -493,10 +493,14 @@ class VoiceModelToolsTests {
         calls: Calls,
         viewing: OpenCodeSession?,
         draftModel: OpenCodeModelRef? = null,
+        draftAgent: String? = null,
         viewingModel: OpenCodeModelRef? = null,
+        viewingAgent: String? = null,
+        refuseAgent: Boolean = false,
         favorites: Set<String> = emptySet(),
         defaultModel: OpenCodeModel? = null,
         levels: Map<String, String> = emptyMap(),
+        recents: List<String> = emptyList(),
     ): VoiceDelegatorWorkspace {
         val catalog = OpenCodeModelCatalog(models = catalog.models, defaultModel = defaultModel)
         val sessions = listOf(fable, docs)
@@ -504,6 +508,10 @@ class VoiceModelToolsTests {
             modelCatalog = { _, _ -> catalog },
             getSession = { _, id -> sessions.firstOrNull { it.id == id } ?: throw OpenCodeClientError("No session $id") },
             switchModel = { _, id, ref -> calls.switched.update { it + "$id ${ref.providerID}/${ref.id} ${ref.variant ?: "-"}" } },
+            switchAgent = { _, id, agent ->
+                if (refuseAgent) throw OpenCodeClientError("Agent not found", statusCode = 400)
+                calls.switched.update { it + "$id agent $agent" }
+            },
             createSession = { _, directory, _ -> OpenCodeSession(id = "ses_new", serverTitle = "New", projectID = "p", directory = directory, updatedAt = distantPast) },
             moveToBackground = { _, _ -> },
             setPendingInputDelivery = { _, _, _, _ -> },
@@ -523,16 +531,21 @@ class VoiceModelToolsTests {
                 viewing = viewing?.let { OpenCodeSession(id = it.id, serverTitle = it.title, projectID = "", directory = it.directory, updatedAt = distantPast) },
                 draftDirectory = "/Users/kit/opencode-ios",
                 draftModel = draftModel,
+                draftAgent = draftAgent,
                 viewingModel = viewingModel,
+                viewingAgent = viewingAgent,
                 transcriptDelta = emptyList(),
                 explained = emptySet(),
                 favoriteModelIDs = favorites,
                 modelVariants = levels,
+                recentModelIDs = recents,
             ),
             effects = VoiceDelegatorWorkspace.Effects(
                 open = {},
                 switchedModel = { id, ref -> calls.screen.update { it + "${id ?: "draft"} ${ref.providerID}/${ref.id} ${ref.variant ?: "-"}" } },
                 appliedPick = { id, ref -> calls.applied.update { it + "$id ${ref.providerID}/${ref.id} ${ref.variant ?: "-"}" } },
+                appliedAgent = { id, agent -> calls.applied.update { it + "$id agent $agent" } },
+                keptAgent = { id, agent -> calls.applied.update { it + "$id kept $agent" } },
                 explained = {},
                 note = { note -> calls.notes.update { it + note } },
             ),
@@ -656,6 +669,45 @@ class VoiceModelToolsTests {
         assertEquals(listOf("ses_fable openai/gpt-5.5 xhigh"), steered.applied.value)
     }
 
+    /** The waiting agent goes before the model, with the same prompts. */
+    @Test fun aPromptAppliesTheWaitingAgentBeforeTheModel() = toolTest {
+        val calls = Calls()
+        val pick = OpenCodeModelRef(id = "gpt-5.5", providerID = "openai", variant = "xhigh")
+        val tools = workspace(calls, viewing = fable, viewingModel = pick, viewingAgent = "plan")
+        obj(tools, "send_message", """{"session_id":"ses_docs","text":"Update the docs"}""")
+        obj(tools, "send_message", """{"text":"After this, update the docs","delivery":"queue"}""")
+        assertEquals("Another session's and a queued prompt leave it waiting", listOf("prompt ses_docs", "prompt ses_fable"), calls.switched.value)
+        obj(tools, "steer_queued", """{"message_id":"msg_2"}""")
+        obj(tools, "send_message", """{"text":"And test it"}""")
+        assertEquals(listOf("ses_fable agent plan", "ses_fable openai/gpt-5.5 xhigh", "prompt ses_fable"), calls.switched.value.drop(2))
+        assertEquals(listOf("ses_fable agent plan", "ses_fable openai/gpt-5.5 xhigh"), calls.applied.value)
+
+        val sent = Calls()
+        obj(workspace(sent, viewing = fable, viewingModel = pick, viewingAgent = "plan"), "send_message", """{"text":"Fix it"}""")
+        assertEquals(listOf("ses_fable agent plan", "ses_fable openai/gpt-5.5 xhigh", "prompt ses_fable"), sent.switched.value)
+    }
+
+    @Test fun aSessionCreatedFromADraftStartsAsItsAgent() = toolTest {
+        val create = """{"directory":"/Users/kit/opencode-ios","text":"Fix it"}"""
+        val gpt = OpenCodeModelRef(id = "gpt-5.5", providerID = "openai", variant = "low")
+        val calls = Calls()
+        obj(workspace(calls, viewing = null, draftModel = gpt, draftAgent = "plan"), "create_session", create)
+        assertEquals(listOf("ses_new agent plan", "ses_new openai/gpt-5.5 low", "prompt ses_new"), calls.switched.value)
+        assertEquals(listOf("ses_new agent plan"), calls.applied.value)
+
+        // Refused, nothing is sent and the pick waits on the new session.
+        val refused = Calls()
+        val result = obj(workspace(refused, viewing = null, draftAgent = "plan", refuseAgent = true), "create_session", create)
+        assertEquals(true, result["agent_error"].string()?.contains("nothing was sent"))
+        assertTrue(refused.prompts.value.isEmpty())
+        assertEquals(listOf("ses_new kept plan"), refused.applied.value)
+
+        // From an open session it's the delegator's own, which has no pick.
+        val own = Calls()
+        obj(workspace(own, viewing = fable, viewingAgent = "plan"), "create_session", create)
+        assertEquals(listOf("prompt ses_new"), own.switched.value)
+    }
+
     @Test fun switchModelRefusesUnknownModelsAndVariants() = toolTest {
         val calls = Calls()
         val tools = workspace(calls, viewing = fable)
@@ -703,9 +755,13 @@ class VoiceModelToolsTests {
         obj(workspace(calls, viewing = docs, draftModel = gpt, defaultModel = opus), "create_session", create)
         assertEquals("ses_new anthropic/claude-opus-4-6 -", calls.switched.value.last())
 
+        // The last model picked by hand comes before the server's default.
+        obj(workspace(calls, viewing = docs, defaultModel = opus, recents = listOf("anthropic/claude-sonnet-4-6")), "create_session", create)
+        assertEquals("ses_new anthropic/claude-sonnet-4-6 -", calls.switched.value.last())
+
         // A server that names no default picks the model itself.
         obj(workspace(calls, viewing = docs), "create_session", create)
-        assertEquals(3, calls.switched.value.size)
+        assertEquals(4, calls.switched.value.size)
     }
 
     @Test fun aDraftWhoseModelHasntLoadedStartsOnTheServersDefault() = toolTest {

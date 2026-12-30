@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Kundi ikki lesa ambætaraupplýsingar inn</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Henda paringarkodan er útgingin ella longu brúkt. Koyr `opencode pair --remote` aftur.</string>
-    <string name="server_error_pairing_unsupported">Hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode á telduni, ella skriva ambætaran inn manuelt.</string>
+    <string name="server_error_pairing_expired">Henda paringarkotan er gingin út ella er longu brúkt. Paringarleinkjur virka einaferð og ganga skjótt út – leinkjuforskoðanir í Messages ella Slack kunnu brúka tær upp. Fá eina nýggja kotu undir Innstillingar › Paring í OpenCode Desktop ella koyr `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Kundi ikki para, tí hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode Desktop ella CLI á telduni hjá tær, ella skriva ambætaran inn við hond.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Verkætlan</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Heim</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Skrá</string>

@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Εμφάνιση εξόδου του κελύφους</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Εμφάνιση στόχου</string>
+    <string name="session_goal_capsule">Στόχος</string>
     <string name="session_goal_following">Παρακολούθηση στόχου</string>
     <string name="session_goal_paused">Στόχος σε παύση</string>
     <string name="session_goal_reached">Ο στόχος επιτεύχθηκε</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Αδιάβαστη</string>
     <string name="session_mute">Σίγαση</string>
     <string name="session_muted">Σε σίγαση</string>
+    <string name="session_open_at_launch">Άνοιγμα κατά την εκκίνηση</string>
     <string name="session_compact">Συμπαγές</string>
     <string name="session_fork">Διακλάδωση</string>
     <string name="session_toggle_on_description">Ενεργό</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Διακοπή αυτού του κελύφους;</string>
     <string name="session_shell_stop_confirm_message">Η εντολή τερματίζεται τώρα. Η έξοδος που εμφανίζεται εδώ παραμένει μέχρι να την κλείσετε.</string>
     <string name="session_shell_stop">Διακοπή κελύφους</string>
+    <string name="session_shell_copy_output">Αντιγραφή εξόδου</string>
     <string name="session_shell_output_description">Έξοδος κελύφους</string>
     <string name="session_terminal_output_description">Έξοδος τερματικού</string>
-    <string name="session_shell_copy_output">Αντιγραφή εξόδου</string>
     <string name="session_shell_share_output">Κοινοποίηση εξόδου</string>
     <string name="session_shell_earlier_output_hidden">Η προηγούμενη έξοδος είναι κρυμμένη</string>
     <string name="session_shell_showing_last_output">Εμφανίζονται τα τελευταία 4 MB</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d σενάριο</item>
         <item quantity="other">%1$d σενάρια</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d στο παρασκήνιο</item>
+        <item quantity="other">%1$d στο παρασκήνιο</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d δ.</string>
     <string name="session_background_work_elapsed_minutes">%1$d λ. %2$s δ.</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Αδυναμία αναίρεσης μηνύματος: %1$s</string>
     <string name="session_revert_failed">Αδυναμία επαναφοράς</string>
     <string name="session_revert_failed_details">Αδυναμία επαναφοράς: %1$s</string>
+    <string name="session_request_reply_refused">Ο διακομιστής απέρριψε αυτή την απάντηση</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Αδυναμία μετονομασίας συνεδρίας</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Τι κάνει αυτό το έργο;</string>
     <string name="session_starter_code_tour">Δώσε μου μια σύντομη περιήγηση στον κώδικα</string>
     <string name="session_starter_recent_changes">Τι άλλαξε εδώ πρόσφατα;</string>
+    <string name="session_starter_get_set_up">Βοήθησέ με να ρυθμίσω το OpenCode</string>
+    <string name="session_starter_what_can_you_do">Σε τι μπορείς να με βοηθήσεις;</string>
+    <string name="session_starter_organize_plan">Βοήθησέ με να οργανώσω μια λίστα ή ένα πλάνο</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Αδυναμία ανανέωσης εξόδου</string>

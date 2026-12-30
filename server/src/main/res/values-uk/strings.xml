@@ -125,8 +125,8 @@
     <string name="server_error_load_server_details">Не вдалося завантажити дані сервера</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Цей код сполучення прострочений або вже використаний. Запустіть `opencode pair --remote` ще раз.</string>
-    <string name="server_error_pairing_unsupported">Цей сервер не підтримує посилання для сполучення. Оновіть OpenCode на комп’ютері або додайте сервер вручну.</string>
+    <string name="server_error_pairing_expired">Термін дії цього коду сполучення минув, або його вже використано. Посилання для сполучення одноразові й швидко втрачають чинність — попередній перегляд у «Повідомленнях» чи Slack може їх використати. Отримайте новий код у розділі «Налаштування › Сполучення» в OpenCode Desktop або виконайте `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Не вдалося сполучити: цей сервер не підтримує посилання для сполучення. Оновіть OpenCode Desktop чи CLI на комп’ютері або додайте сервер вручну.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введіть коректний URL сервера з HTTP або HTTPS.</string>
@@ -180,6 +180,8 @@
     <string name="server_file_size_gigabytes">%1$s ГБ</string>
     <string name="server_file_size_terabytes">%1$s ТБ</string>
     <string name="server_autocomplete_folder_project">Проєкт</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Домівка</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Файл</string>

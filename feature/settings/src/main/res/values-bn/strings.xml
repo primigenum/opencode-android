@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">সেশন তালিকা</string>
     <string name="settings_sessions_group_by">গোষ্ঠীবদ্ধ করুন</string>
     <string name="settings_sessions_open_sessions">খোলা সেশন</string>
+    <string name="settings_sessions_open_at_launch">শুরুতে খুলুন</string>
+    <string name="settings_sessions_open_at_launch_new_session">নতুন সেশন</string>
+    <string name="settings_sessions_open_at_launch_last_session">সর্বশেষ সেশন</string>
+    <string name="settings_sessions_open_at_launch_footer">অ্যাপ খুললে বা কিছু সময় পর ফিরে এলে এটি যা দেখাবে। কোনো সেশনের মেনু থেকে ‘শুরুতে খুলুন’ ব্যবহার করে একটি সেশন বেছে নিন।</string>
     <string name="settings_sessions_open_sessions_footer">খোলা সেশন চালু থাকলে আপনি যে সেশনগুলো খোলেন, বন্ধ না করা পর্যন্ত সেগুলো তালিকার ওপরে থাকে।</string>
     <string name="settings_sessions_servers_header">যেখান থেকে সেশন দেখাবেন</string>
     <string name="settings_sessions_servers_footer">সেশন তালিকায় আপনার অন্যান্য সার্ভারের সেশনও দেখানো হয়। কোনোটি খুললে সেটির সার্ভারে সুইচ হয়।</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">লিঙ্ক খুলুন</string>
     <string name="settings_connections_form_finished">আমি শেষ করেছি</string>
     <string name="settings_connections_form_number">একটি সংখ্যা প্রয়োজন</string>
-    <string name="settings_server_config_name">কনফিগারেশনের নাম</string>
-    <string name="settings_server_paste_code">কোড পেস্ট করুন</string>
-    <string name="settings_server_sign_in">সাইন-ইন</string>
-    <string name="settings_server_needs_auth">সাইন ইন করলে এর টুলগুলো কাজ করে। সাইন-ইন আপনার ব্রাউজারে %1$s খুলবে।</string>
     <string name="settings_connections_connecting">সংযোগ করা হচ্ছে…</string>
     <string name="settings_connections_browser_description">%1$s-এ সাইন ইন করার জন্য আপনার ব্রাউজার খুলবে। হয়ে গেলে এখানে ফিরে আসুন।</string>
     <string name="settings_connections_code_description">%1$s-এ সাইন ইন করার জন্য আপনার ব্রাউজার খুলবে। সেখান থেকে পাওয়া অনুমোদন কোডটি নিচে পেস্ট করুন।</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">নামটি শুধু এই %1$s-এ ব্যবহৃত হবে। “%2$s” ব্যবহার করতে ফাঁকা রাখুন।</string>
     <string name="settings_server_status">অবস্থা</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d মিলিসেকেন্ড</string>
+    <string name="settings_server_config_name">কনফিগারেশনের নাম</string>
+    <string name="settings_server_paste_code">কোড পেস্ট করুন</string>
+    <string name="settings_server_sign_in">সাইন-ইন</string>
+    <string name="settings_server_needs_auth">সাইন ইন করলে এর টুলগুলো কাজ করে। সাইন-ইন আপনার ব্রাউজারে %1$s খুলবে।</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">সার্ভার</string>

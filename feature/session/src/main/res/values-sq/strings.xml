@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Trego daljen e guaskës</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Trego objektivin</string>
+    <string name="session_goal_capsule">Objektivi</string>
     <string name="session_goal_following">Duke ndjekur objektivin</string>
     <string name="session_goal_paused">Objektivi në pauzë</string>
     <string name="session_goal_reached">Objektivi u arrit</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">I palexuar</string>
     <string name="session_mute">Hesht</string>
     <string name="session_muted">Pa zë</string>
+    <string name="session_open_at_launch">Hap në nisje</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Degëzo</string>
     <string name="session_toggle_on_description">Aktivizuar</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Të ndalet kjo guaskë?</string>
     <string name="session_shell_stop_confirm_message">Komanda përfundon tani. Rezultati i shfaqur këtu mbetet derisa ta mbyllësh.</string>
     <string name="session_shell_stop">Ndalo guaskën</string>
+    <string name="session_shell_copy_output">Kopjo rezultatin</string>
     <string name="session_shell_output_description">Dalja e guaskës</string>
     <string name="session_terminal_output_description">Dalja e terminalit</string>
-    <string name="session_shell_copy_output">Kopjo rezultatin</string>
     <string name="session_shell_share_output">Ndaj rezultatin</string>
     <string name="session_shell_earlier_output_hidden">Rezultati i mëparshëm është fshehur</string>
     <string name="session_shell_showing_last_output">Po shfaqen 4 MB e fundit</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d skript</item>
         <item quantity="other">%1$d skripte</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d në sfond</item>
+        <item quantity="other">%1$d në sfond</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>
     <string name="session_background_work_elapsed_minutes">%1$dm %2$ss</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Mesazhi nuk u zhbë dot: %1$s</string>
     <string name="session_revert_failed">Nuk u rikthye dot</string>
     <string name="session_revert_failed_details">Nuk u rikthye dot: %1$s</string>
+    <string name="session_request_reply_refused">Serveri e refuzoi këtë përgjigje</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sesioni nuk u riemërtua dot</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Çfarë bën ky projekt?</string>
     <string name="session_starter_code_tour">Më shpjego shkurt kodin</string>
     <string name="session_starter_recent_changes">Çfarë ka ndryshuar këtu së fundmi?</string>
+    <string name="session_starter_get_set_up">Më ndihmo ta konfiguroj OpenCode</string>
+    <string name="session_starter_what_can_you_do">Me çfarë mund të më ndihmosh?</string>
+    <string name="session_starter_organize_plan">Më ndihmo të organizoj një listë ose plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Rezultati nuk u rifreskua dot</string>

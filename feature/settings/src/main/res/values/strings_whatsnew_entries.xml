@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Sign in in your browser, save an API key, or use a login that is already on your OpenCode server.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Start from /connect to pick one of the new models right after connecting. Switch, rename or remove accounts at any time.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Type /connect in the composer and pick a provider</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Opens the session you were in. Pick New Session or a specific session in Settings › Sessions.</string>
 </resources>

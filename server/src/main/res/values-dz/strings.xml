@@ -107,8 +107,8 @@
     <string name="server_error_load_server_details">སར་བར་གྱི་ཁ་གསལ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ཆ་སྒྲིག་ཨང་རྟགས་འདི་དུས་ཡོལ་སོང་ནུག་ ཡང་ན་ ཧེ་མ་ལས་ལག་ལེན་འཐབ་ནུག། `opencode pair --remote` ལོག་གཡོག་བཀོལ།</string>
-    <string name="server_error_pairing_unsupported">སར་བར་འདི་གིས་ཆ་སྒྲིག་འབྲེལ་མཐུད་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་རའི་གློག་རིག་ནང་ OpenCode དུས་མཐུན་བཟོ་ ཡང་ན་ སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
+    <string name="server_error_pairing_expired">ཆ་སྒྲིག་ཨང་རྟགས་འདི་དུས་ཡོལ་སོང་ནུག་ ཡང་ན་ཧེ་མ་ལས་ལག་ལེན་འཐབ་ཚར་ནུག། ཆ་སྒྲིག་འབྲེལ་མཐུད་ཚུ་ཚར་གཅིག་རྐྱངམ་ཅིག་ལཱ་འབདཝ་དང་ མགྱོགས་པ་ར་དུས་ཡོལ་འགྱོཝ་ཨིན། Messages ཡང་ན་ Slack ནང་གི་འབྲེལ་མཐུད་སྔོན་ལྟ་ཚུ་གིས་དེ་ཚུ་ལག་ལེན་འཐབ་ཚར་བཏང་སྲིད། OpenCode ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ་ › ཆ་སྒྲིག་ ལས་ཨང་རྟགས་གསརཔ་ཅིག་ལེན་ ཡང་ན་ `opencode pair --remote` གཡོག་བཀོལ།</string>
+    <string name="server_error_pairing_unsupported">སར་བར་འདི་གིས་ཆ་སྒྲིག་འབྲེལ་མཐུད་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབདཝ་ལས་ ཆ་སྒྲིག་འབད་མ་ཚུགས། ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode ཌེཀསི་ཊོཔ་ ཡང་ན་ CLI དུས་མཐུན་བཟོ་ ཡང་ན་ སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ URL བཙུགས།</string>
@@ -153,6 +153,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">ལས༌འགུལ</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">ཁྱིམ་</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">ཡིག༌སྣོད</string>

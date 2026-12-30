@@ -3,6 +3,7 @@ package ai.opencode.feature.drawer
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.Harness
@@ -33,11 +34,14 @@ import ai.opencode.feature.session.questionPageIndices
 import ai.opencode.feature.session.selectedRequestID
 import ai.opencode.feature.session.withAnswerDrafts
 import ai.opencode.feature.session.withCompletedRequestIDs
+import ai.opencode.feature.session.withDraft
 import ai.opencode.feature.session.withFormAnswers
 import ai.opencode.feature.session.withFormRequests
 import ai.opencode.feature.session.withPermissionRequests
 import ai.opencode.feature.session.withQuestionPageIndices
 import ai.opencode.feature.session.withSelectedRequestID
+import ai.opencode.feature.settings.HomeSettingsFeature
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -59,6 +63,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -110,6 +115,29 @@ class SessionSwitchTests {
         familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
         pendingInputs = { _, _ -> emptyList() },
     )
+
+    @Test
+    fun aSideQuestionCanFinishWhileAnotherSessionIsOpen() = homeTest { h ->
+        val answer = CompletableDeferred<String>()
+        val home = h.homeState().updatingDetail { it.withPermissionRequests(emptyList()).withDraft("/btw Why?") }
+        val store = h.store(home) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[Clock] = ImmediateClock()
+            this[OpenCodeClient] = pendingClient().copy(generate = { _, _, _ -> answer.await() })
+        }
+        store.exhaustive = false
+        store.send(detail(SessionFeature.Action.SendTapped))
+        store.send(Action.SessionTapped("other"))
+        assertTrue(store.state.sessionSnapshots.getValue("root").sideQuestions.single().isAnswering)
+        answer.complete("The port was busy.")
+        store.skipReceivedActions()
+        assertTrue(store.state.sessionDetail!!.sideQuestions.isEmpty())
+        store.send(Action.SessionTapped("root"))
+        val question = store.state.sessionDetail!!.sideQuestions.single()
+        assertEquals("The port was busy.", question.answer)
+        assertTrue(question.isUnread)
+        assertNull(question.prompt)
+    }
 
     @Test
     fun switchBackSeedsFirstStateAndAuthoritativeRefreshRemovesEndedWork() {
@@ -404,6 +432,37 @@ class SessionSwitchTests {
         store.send(Action.SessionTapped("root"))
         assertEquals(switched, store.state.sessionDetail?.currentModel)
         assertNull(store.state.sessionDetail?.pendingModel)
+        h.skipInFlightEffects()
+    }
+
+    /**
+     * A call that moves takes each session's own waiting agent, and one applied in a session left
+     * behind isn't waiting there on return. Turning Agent Selection off leaves it nothing to send.
+     */
+    @Test
+    fun aMovedCallTakesEachSessionsOwnAgent() = homeTest { h ->
+        val home = h.update(h.withLiveCall(h.homeState())) { it.showingSettings() }
+        val store = h.store(home) {
+            this[DateClient] = DateClient.constant(date(100))
+            this[Clock] = ImmediateClock()
+        }
+        store.exhaustive = false
+        store.send(detail(SessionFeature.Action.AgentPicked("plan")))
+        assertEquals("plan", store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(Action.SessionTapped("other"))
+        assertEquals("other", store.state.sessionDetail?.voice?.target?.sessionID)
+        assertNull(store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(voiceDelegate(VoiceFeature.DelegateAction.AgentApplied(sessionID = "root", agent = "plan")))
+        assertEquals("plan", store.state.sessions.first { it.id == "root" }.agent)
+        store.send(Action.SessionTapped("root"))
+        assertEquals("plan", store.state.sessionDetail?.session?.agent)
+        assertNull(store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(detail(SessionFeature.Action.AgentPicked("build")))
+        assertEquals("build", store.state.sessionDetail?.voice?.pendingAgent)
+        store.send(
+            Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AgentSelectionChanged(false)))),
+        )
+        assertNull(store.state.sessionDetail?.voice?.pendingAgent)
         h.skipInFlightEffects()
     }
 

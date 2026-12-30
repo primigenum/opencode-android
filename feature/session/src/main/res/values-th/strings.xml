@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">แสดงผลลัพธ์ของเชลล์</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">แสดงเป้าหมาย</string>
+    <string name="session_goal_capsule">เป้าหมาย</string>
     <string name="session_goal_following">กำลังทำตามเป้าหมาย</string>
     <string name="session_goal_paused">หยุดเป้าหมายชั่วคราวแล้ว</string>
     <string name="session_goal_reached">บรรลุเป้าหมายแล้ว</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">ยังไม่อ่าน</string>
     <string name="session_mute">ปิดการแจ้งเตือน</string>
     <string name="session_muted">ปิดการแจ้งเตือนแล้ว</string>
+    <string name="session_open_at_launch">เปิดเมื่อเริ่มแอป</string>
     <string name="session_compact">บีบอัด</string>
     <string name="session_fork">แตกแขนง</string>
     <string name="session_toggle_on_description">เปิด</string>
@@ -167,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">หยุดเชลล์นี้ไหม?</string>
     <string name="session_shell_stop_confirm_message">คำสั่งจะจบทันที ผลลัพธ์ที่แสดงที่นี่จะยังอยู่จนกว่าคุณจะปิด</string>
     <string name="session_shell_stop">หยุดเชลล์</string>
+    <string name="session_shell_copy_output">คัดลอกผลลัพธ์</string>
     <string name="session_shell_output_description">ผลลัพธ์ของเชลล์</string>
     <string name="session_terminal_output_description">ผลลัพธ์ของเทอร์มินัล</string>
-    <string name="session_shell_copy_output">คัดลอกผลลัพธ์</string>
     <string name="session_shell_share_output">แชร์ผลลัพธ์</string>
     <string name="session_shell_earlier_output_hidden">ซ่อนผลลัพธ์ก่อนหน้าอยู่</string>
     <string name="session_shell_showing_last_output">แสดง 4 MB สุดท้าย</string>
@@ -225,6 +227,9 @@
     <plurals name="session_background_work_script_count">
         <item quantity="other">%1$d สคริปต์</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="other">%1$d งานเบื้องหลัง</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d วิ.</string>
     <string name="session_background_work_elapsed_minutes">%1$d นาที %2$s วิ.</string>
@@ -272,6 +277,7 @@
     <string name="session_undo_message_failed">เลิกทำข้อความไม่ได้: %1$s</string>
     <string name="session_revert_failed">รีเซ็ตกลับไม่ได้</string>
     <string name="session_revert_failed_details">รีเซ็ตกลับไม่ได้: %1$s</string>
+    <string name="session_request_reply_refused">เซิร์ฟเวอร์ปฏิเสธคำตอบนี้</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">เปลี่ยนชื่อเซสชันไม่ได้</string>
@@ -307,6 +313,9 @@
     <string name="session_starter_project_purpose">โปรเจกต์นี้ทำอะไร?</string>
     <string name="session_starter_code_tour">ช่วยอธิบายภาพรวมของโค้ดสั้น ๆ</string>
     <string name="session_starter_recent_changes">ช่วงนี้มีอะไรเปลี่ยนไปบ้าง?</string>
+    <string name="session_starter_get_set_up">ช่วยตั้งค่า OpenCode หน่อย</string>
+    <string name="session_starter_what_can_you_do">คุณช่วยอะไรได้บ้าง?</string>
+    <string name="session_starter_organize_plan">ช่วยจัดระเบียบรายการหรือแผนงานหน่อย</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">รีเฟรชผลลัพธ์ไม่ได้</string>

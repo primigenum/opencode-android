@@ -59,9 +59,31 @@
     <string name="media_file_share_downloading_description">កំពុងទាញយកដើម្បីចែករំលែក</string>
     <string name="media_file_confirm_large_message">ឯកសារនេះមានទំហំ %1$s។ ទាញយកដើម្បីមើលលើឧបករណ៍នេះ?</string>
     <string name="media_file_download">ទាញយក</string>
+    <string name="media_file_save_to_downloads">រក្សាទុកក្នុងការទាញយក</string>
+    <string name="media_file_saved_to_downloads">បានរក្សាទុកក្នុងការទាញយក</string>
+    <string name="media_file_save_failed">មិនអាចរក្សាទុកឯកសារក្នុងការទាញយកបានទេ។</string>
     <string name="media_file_open_in_another_app">បើកក្នុងកម្មវិធីផ្សេង</string>
     <string name="media_file_no_app_message">គ្មានកម្មវិធីលើឧបករណ៍នេះអាចបើកឯកសារនេះបានទេ។ ចែករំលែកវាដើម្បីរក្សាទុក ឬផ្ញើទៅកន្លែងផ្សេង។</string>
     <string name="media_file_pdf_page_description">ទំព័រ %1$d ក្នុងចំណោម %2$d</string>
+
+    <!-- Saving, sharing and copying media -->
+    <string name="media_save_succeeded">Saved to Photos</string>
+    <string name="media_save_failed_title">Couldn’t Save</string>
+    <string name="media_share_failed_title">Couldn’t Share</string>
+    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
+    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
+    <!-- %1$d is the largest number of items one share can carry -->
+    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
+    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
+    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
+    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
+    <string name="media_export_failed_title">Couldn’t Export</string>
+    <string name="media_export_failed_detail">Try again.</string>
+    <string name="media_more_actions_description">More Actions</string>
+    <string name="media_copy_image">Copy Image</string>
+    <string name="media_copy_path">Copy Path</string>
+    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
+    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
 
     <!-- File viewer: why a file couldn’t open -->
     <string name="media_file_error_not_found_title">រកមិនឃើញឯកសារ</string>
@@ -201,31 +223,15 @@
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
     <string name="media_diff_added_description">បានបន្ថែម៖ %1$s</string>
     <string name="media_diff_removed_description">បានដកចេញ៖ %1$s</string>
-
-    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
-    <string name="media_mcp_app_title">កម្មវិធី %1$s</string>
-    <string name="media_mcp_app_loading">កំពុងផ្ទុកកម្មវិធី</string>
-    <string name="media_mcp_app_failed">មិនអាចបង្ហាញកម្មវិធី %1$s បាន</string>
     <string name="media_diff_unified">រួមបញ្ចូល</string>
     <string name="media_diff_split">បំបែក</string>
     <string name="media_diff_empty">គ្មានការផ្លាស់ប្តូរ</string>
     <string name="media_diff_no_matches">គ្មានការត្រូវគ្នា</string>
     <string name="media_diff_previous_match">ការត្រូវគ្នាមុន</string>
     <string name="media_diff_next_match">ការត្រូវគ្នាបន្ទាប់</string>
-    <string name="media_save_succeeded">Saved to Photos</string>
-    <string name="media_save_failed_title">Couldn’t Save</string>
-    <string name="media_share_failed_title">Couldn’t Share</string>
-    <string name="media_export_denied_detail">The system refused access to the photo library.</string>
-    <string name="media_export_no_app_detail">No app on this device can receive the share.</string>
-    <string name="media_export_too_many_detail">You can share up to %1$d items at once.</string>
-    <string name="media_export_too_large_detail">The share is too large to hand to another app.</string>
-    <string name="media_export_metadata_unsupported_title">Couldn’t Remove Location</string>
-    <string name="media_export_metadata_unsupported_detail">This image can’t be sanitized safely here. Share the original with metadata if you trust the recipient.</string>
-    <string name="media_export_failed_title">Couldn’t Export</string>
-    <string name="media_export_failed_detail">Try again.</string>
-    <string name="media_more_actions_description">More Actions</string>
-    <string name="media_copy_image">Copy Image</string>
-    <string name="media_copy_path">Copy Path</string>
-    <string name="media_save_original_with_metadata">Save Original with Metadata</string>
-    <string name="media_share_original_with_metadata">Share Original with Metadata</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">កម្មវិធី %1$s</string>
+    <string name="media_mcp_app_loading">កំពុងផ្ទុកកម្មវិធី</string>
+    <string name="media_mcp_app_failed">មិនអាចបង្ហាញកម្មវិធី %1$s បាន</string>
 </resources>

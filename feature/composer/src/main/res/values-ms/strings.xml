@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">Akses mikrofon untuk OpenCode dimatikan. Dayakannya dalam Tetapan.</string>
     <string name="composer_dictation_locale_unsupported">Imlak belum tersedia untuk bahasa anda.</string>
     <string name="composer_dictation_audio_unavailable">Imlak tidak dapat memulakan sesi audio.</string>
-    <string name="composer_dictation_recognizer_failed">Tidak dapat mentranskripsikan imlak (ralat %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Tidak dapat mentranskripsikan imlak</string>
     <string name="composer_dictation_invalid_server_url">URL pelayan imlak tidak sah. Semak dalam Tetapan.</string>
     <string name="composer_dictation_server_unreachable">Tidak dapat menghubungi pelayan imlak.</string>
     <string name="composer_dictation_server_error">Pelayan imlak membalas dengan ralat (%1$d).</string>

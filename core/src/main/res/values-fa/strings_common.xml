@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_add">افزودن</string>
+    <string name="common_back">برگشت</string>
+    <string name="common_cancel">لغو</string>
+    <string name="common_close">بستن</string>
+    <string name="common_copied">کپی شد</string>
+    <string name="common_copy">کپی</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_dismiss">رد کردن</string>
+    <string name="common_done">انجام شد</string>
+    <string name="common_edit">ویرایش</string>
+    <string name="common_next">بعدی</string>
+    <string name="common_not_now">الان نه</string>
+    <string name="common_ok">تأیید</string>
+    <string name="common_open_settings">باز کردن تنظیمات</string>
+    <string name="common_remove">حذف</string>
+    <string name="common_rename">تغییر نام</string>
+    <string name="common_retry">تلاش دوباره</string>
+    <string name="common_save">ذخیره</string>
+    <string name="common_search">جست‌وجو</string>
+    <string name="common_send">ارسال</string>
+    <string name="common_settings">تنظیمات</string>
+    <string name="common_share">اشتراک‌گذاری</string>
+    <string name="common_try_again">تلاش دوباره</string>
+</resources>

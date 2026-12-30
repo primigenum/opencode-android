@@ -5,11 +5,13 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.toTextDirection
 import ai.opencode.feature.media.AgentFileCards
 import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImageGallery
 import ai.opencode.feature.media.CheckedAgentFiles
 import ai.opencode.feature.media.LocalAgentFileFolders
+import ai.opencode.feature.media.LocalAgentFileToolPaths
 import ai.opencode.feature.media.LocalLinkPreviewRevision
 import ai.opencode.feature.media.LocalLinkPreviewStore
 import ai.opencode.feature.media.MermaidDiagramCard
@@ -29,6 +31,7 @@ import ai.opencode.feature.transcript.user.TranscriptDragContext
 import ai.opencode.feature.transcript.user.TranscriptDragPayload
 import ai.opencode.feature.transcript.user.TranscriptDragSurfaceStyle
 import ai.opencode.feature.transcript.user.transcriptDragSource
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -61,6 +64,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -70,6 +74,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
@@ -94,6 +99,7 @@ fun MarkdownBlockView(
     arrivals: List<TranscriptTextReveal.Arrival> = emptyList(),
     isGrowingTail: Boolean = false,
     selectionItemID: String? = null,
+    fallbackDirection: LayoutDirection? = null,
 ) {
     val reveal = LocalTranscriptTextReveal.current ?: remember { TranscriptTextReveal() }
     val whole = arrivals.firstOrNull { it.offset == 0 }
@@ -103,43 +109,63 @@ fun MarkdownBlockView(
     // File cards carry their own gap: none shows for a file that isn't there.
     val spaced = if (block.kind is Kind.Files) modifier else modifier.padding(top = gap)
     Column(spaced.fillMaxWidth().arrivalFade(whole, reveal)) {
-        BlockContent(block.kind, grown, isGrowingTail, selection, gap)
+        BlockContent(block.kind, block.direction, fallbackDirection, grown, isGrowingTail, selection, gap)
     }
 }
 
 @Composable
-private fun BlockContent(kind: Kind, grown: List<TranscriptTextReveal.Arrival>, isGrowingTail: Boolean, selection: TranscriptSelectionLeafKey?, gap: Dp) {
+private fun BlockContent(kind: Kind, explicitDirection: LayoutDirection?, fallbackDirection: LayoutDirection?, grown: List<TranscriptTextReveal.Arrival>, isGrowingTail: Boolean, selection: TranscriptSelectionLeafKey?, gap: Dp) {
     val style = currentMarkdownStyle()
     val colors = style.colors
     val context = LocalTranscriptRowContext.current
     val send = context.send
+    val ambient = LocalLayoutDirection.current
+    val listFallback = fallbackDirection ?: ambient
+    val forceRtl = explicitDirection == LayoutDirection.Rtl
     when (kind) {
-        is Kind.NumberedItem -> ListItem(kind, kind.marker, 0, kind.text, grown, isGrowingTail, selection)
-        is Kind.ListItem -> ListItem(kind, kind.marker, kind.level, kind.text, grown, isGrowingTail, selection)
-        is Kind.Blockquote -> Box(
-            Modifier
-                .fillMaxWidth()
-                .drawBehind {
-                    drawRoundRect(
-                        colors.secondaryText.copy(alpha = colors.secondaryText.alpha * 0.5f),
-                        Offset.Zero, Size(3.dp.toPx(), size.height), CornerRadius(2.dp.toPx()),
-                    )
+        is Kind.NumberedItem -> ListItem(kind, kind.marker, 0, kind.text, explicitDirection ?: remember(kind.text) { kind.text.proseDirection() } ?: listFallback, forceRtl, grown, isGrowingTail, selection)
+        is Kind.ListItem -> ListItem(kind, kind.marker, kind.level, kind.text, explicitDirection ?: remember(kind.text) { kind.text.proseDirection() } ?: listFallback, forceRtl, grown, isGrowingTail, selection)
+        is Kind.Blockquote -> {
+            val dir = explicitDirection ?: remember(kind.text) { kind.text.proseDirection() } ?: ambient
+            CompositionLocalProvider(LocalLayoutDirection provides dir) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .drawBehind {
+                            val barWidth = 3.dp.toPx()
+                            val barX = if (layoutDirection == LayoutDirection.Rtl) size.width - barWidth else 0f
+                            drawRoundRect(
+                                colors.secondaryText.copy(alpha = colors.secondaryText.alpha * 0.5f),
+                                Offset(barX, 0f), Size(barWidth, size.height), CornerRadius(2.dp.toPx()),
+                            )
+                        }
+                        .padding(start = TranscriptMetrics.standard, top = TranscriptMetrics.compact, bottom = TranscriptMetrics.compact),
+                ) {
+                    BlockText(kind, kind.text, style.bodyStyle.copy(textDirection = dir.toTextDirection()), colors.secondaryText, grown, isGrowingTail, selection, modifier = Modifier.fillMaxWidth(), tonesBody = false, isRtl = forceRtl)
                 }
-                .padding(start = TranscriptMetrics.standard, top = TranscriptMetrics.compact, bottom = TranscriptMetrics.compact),
-        ) {
-            BlockText(kind, kind.text, style.bodyStyle, colors.secondaryText, grown, isGrowingTail, selection, tonesBody = false)
+            }
         }
-        is Kind.Paragraph -> BlockText(kind, kind.text, style.bodyStyle, style.bodyColor, grown, isGrowingTail, selection)
+        is Kind.Paragraph -> {
+            val dir = explicitDirection ?: remember(kind.text) { kind.text.proseDirection() } ?: ambient
+            CompositionLocalProvider(LocalLayoutDirection provides dir) {
+                BlockText(kind, kind.text, style.bodyStyle.copy(textDirection = dir.toTextDirection()), style.bodyColor, grown, isGrowingTail, selection, modifier = Modifier.fillMaxWidth(), isRtl = forceRtl)
+            }
+        }
         Kind.Divider ->
             // At the prose's width, like the desktop's `hr`, with the block gap on each side.
             HairlineRule(Modifier.clearAndSetSemantics {})
         is Kind.PullRequest -> PullRequestCard(kind.title, kind.url) { send(TranscriptAction.LinkTapped(kind.url)) }
         is Kind.Files -> FileCards(kind.files, gap)
         is Kind.Image -> CheckedMarkdownImage(kind.source, kind.alt)
-        is Kind.Heading -> BlockText(
-            kind, kind.text, style.headingStyle(kind.level), colors.strongText, grown, isGrowingTail, selection,
-            headingLevel = kind.level, modifier = Modifier.semantics { heading() },
-        )
+        is Kind.Heading -> {
+            val dir = explicitDirection ?: remember(kind.text) { kind.text.proseDirection() } ?: ambient
+            CompositionLocalProvider(LocalLayoutDirection provides dir) {
+                BlockText(
+                    kind, kind.text, style.headingStyle(kind.level).copy(textDirection = dir.toTextDirection()), colors.strongText, grown, isGrowingTail, selection,
+                    headingLevel = kind.level, modifier = Modifier.fillMaxWidth().semantics { heading() }, isRtl = forceRtl,
+                )
+            }
+        }
         is Kind.Code -> {
             val text = remember(kind.code, colors) { PresentedText.plain(MarkdownPresentation.code(kind.code, colors)) }
             // In a reply a hold selects the code; a hold on code already selected lifts the block
@@ -157,32 +183,36 @@ private fun BlockContent(kind: Kind, grown: List<TranscriptTextReveal.Arrival>, 
             val firstLineEnd = remember { mutableIntStateOf(0) }
             val firstLineBottom = remember { mutableFloatStateOf(Float.MAX_VALUE) }
             val copyButtonRoom = OpenCodeMinTapTarget - TranscriptBandStyle.horizontalPadding
-            MarkdownBand(
-                bandModifier = drag,
-                action = { CodeCopyButton(source, { firstLineBottom.floatValue }) { send(TranscriptAction.CopyTextTapped(it)) } },
-            ) {
-                QuoteSelectionContainer(kind, inReply = selection != null) {
-                    ArrivingText(
-                        text, grown, MarkdownStyle.codeTextStyle(style.tuning.codeLeading), colors.text,
-                        modifier = Modifier.layout { measurable, constraints ->
-                            val placeable = measurable.measure(constraints)
-                            val width = maxOf(placeable.width, firstLineEnd.intValue + copyButtonRoom.roundToPx())
-                            layout(width, placeable.height) { placeable.place(0, 0) }
-                        },
-                        softWrap = false, selectionKey = selection,
-                        onTextLayout = {
-                            firstLineEnd.intValue = it.getLineRight(0).roundToInt()
-                            // The only line sits centred in the block, so the whole corner is covered.
-                            firstLineBottom.floatValue = if (it.lineCount > 1) it.getLineBottom(0) else Float.MAX_VALUE
-                        },
-                    )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                MarkdownBand(
+                    bandModifier = drag,
+                    action = { CodeCopyButton(source, { firstLineBottom.floatValue }) { send(TranscriptAction.CopyTextTapped(it)) } },
+                ) {
+                    QuoteSelectionContainer(kind, inReply = selection != null) {
+                        ArrivingText(
+                            text, grown, MarkdownStyle.codeTextStyle(style.tuning.codeLeading), colors.text,
+                            modifier = Modifier.layout { measurable, constraints ->
+                                val placeable = measurable.measure(constraints)
+                                val width = maxOf(placeable.width, firstLineEnd.intValue + copyButtonRoom.roundToPx())
+                                layout(width, placeable.height) { placeable.place(0, 0) }
+                            },
+                            softWrap = false, selectionKey = selection,
+                            onTextLayout = {
+                                firstLineEnd.intValue = it.getLineRight(0).roundToInt()
+                                // The only line sits centred in the block, so the whole corner is covered.
+                                firstLineBottom.floatValue = if (it.lineCount > 1) it.getLineBottom(0) else Float.MAX_VALUE
+                            },
+                        )
+                    }
                 }
             }
         }
-        is Kind.Table -> MarkdownTable(kind.header, kind.rows, kind.alignments, selection)
-        is Kind.Math -> MathDisplayView(kind.math, selection)
+        is Kind.Table -> MarkdownTable(kind.header, kind.rows, kind.alignments, selection, direction = explicitDirection)
+        is Kind.Math -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            MathDisplayView(kind.math, selection)
+        }
         // The diagram drags out as `diagram.png`.
-        is Kind.Mermaid -> androidx.compose.runtime.CompositionLocalProvider(
+        is Kind.Mermaid -> CompositionLocalProvider(
             ai.opencode.feature.media.LocalTranscriptImageDragSource provides MermaidImageDragSource,
         ) {
             MermaidDiagramCard(kind.source) { send(TranscriptAction.PreviewImage(it)) }
@@ -207,6 +237,7 @@ private fun BlockText(
     secondary: Boolean = false,
     headingLevel: Int? = null,
     tonesBody: Boolean = true,
+    isRtl: Boolean = false,
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
 ) {
     val style = currentMarkdownStyle()
@@ -229,6 +260,7 @@ private fun BlockText(
         tonesBody = tonesBody,
         linkStyle = linkStyle,
         isGrowing = isGrowingTail,
+        isRtl = isRtl,
     )
     val shownInline = checkedFileLinks(inline)
     // Ranges from the original text: the selection document computes the same limits from it.
@@ -237,8 +269,8 @@ private fun BlockText(
         val presented = remember(shownInline, options, sessionLinks.targets, style.colors, density, siteIcon, linkRevision) {
             MarkdownPresentation.present(shownInline, options, style, sessionLinks.targets, density, listener, siteIcon)
         }
-        QuoteSelectionContainer(kind, inReply = selection != null, modifier) {
-            ArrivingText(presented, presented.mapArrivals(grown), textStyle, tint, selectionKey = selection, onTextLayout = onTextLayout)
+        QuoteSelectionContainer(kind, inReply = selection != null, modifier, presented) {
+            ArrivingText(presented, presented.mapArrivals(grown), textStyle, tint, fillWidth = true, selectionKey = selection, onTextLayout = onTextLayout)
         }
         ReportsSessionLinks(presented.sessionIDs)
         val fetchable = presented.fetchableLinks
@@ -270,6 +302,7 @@ private fun BlockText(
                     CompositionLocalProvider(LocalQuoteAccessibilityAction provides if (index == 0) quoteAction else null) {
                         ArrivingText(
                             text, text.mapArrivals(chunkGrown), textStyle, tint,
+                            fillWidth = true,
                             selectionKey = selection?.copy(part = index),
                             // A list marker aligns on the first line's baseline.
                             onTextLayout = if (index == 0) onTextLayout else null,
@@ -317,10 +350,11 @@ internal fun checkedFileLinks(inline: InlineText): InlineText {
     }
     if (files.isEmpty()) return inline
     val folders = LocalAgentFileFolders.current
+    val toolPaths = LocalAgentFileToolPaths.current
     if (directory != null) {
         val generation = checks.generation(server, directory)
-        DisposableEffect(server, directory, files, folders, generation) {
-            val release = checks.watch(server, directory, files.map { it.second }, folders)
+        DisposableEffect(server, directory, files, folders, toolPaths, generation) {
+            val release = checks.watch(server, directory, files.map { it.second }, folders, toolPaths)
             onDispose { release() }
         }
     }
@@ -342,6 +376,8 @@ private fun ListItem(
     marker: String,
     level: Int,
     text: InlineText,
+    direction: LayoutDirection,
+    isRtl: Boolean,
     grown: List<TranscriptTextReveal.Arrival>,
     isGrowingTail: Boolean,
     selection: TranscriptSelectionLeafKey?,
@@ -350,37 +386,41 @@ private fun ListItem(
     val colors = style.colors
     val done = marker == OpenCodeMarkdownBlock.doneTask
     val isTask = done || marker == OpenCodeMarkdownBlock.openTask
-    val bodyStyle = style.bodyStyle
+    val bodyStyle = style.bodyStyle.copy(textDirection = direction.toTextDirection())
     val iconSize = with(LocalDensity.current) { (style.tuning.bodySize * 1.2f).sp.toDp() }
     // alignByBaseline() crashes Compose UI 1.12 here (b/549552303); restore it on 1.13.
     val markerBaseline = remember { mutableIntStateOf(0) }
     val bodyBaseline = remember { mutableIntStateOf(0) }
     val onMarkerLayout = { layout: TextLayoutResult -> markerBaseline.intValue = layout.firstBaseline.roundToInt() }
-    Row(
-        Modifier.fillMaxWidth().padding(start = MarkdownStyle.listIndent * level).semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Box(Modifier.widthIn(min = 20.dp).alignBy { markerBaseline.intValue }, contentAlignment = Alignment.TopEnd) {
-            if (isTask) {
-                // An unseen line of body text carries the first baseline the icon sits on.
-                Text(" ", style = bodyStyle, color = Color.Transparent, onTextLayout = onMarkerLayout)
-                OpenCodeIcon(
-                    if (done) SFSymbol.CheckmarkSquareFill else SFSymbol.Square,
-                    contentDescription = if (done) stringResource(R.string.transcript_task_done_description) else stringResource(R.string.transcript_task_not_done_description),
-                    size = iconSize,
-                    tint = colors.secondaryText,
-                    modifier = Modifier.align(Alignment.CenterEnd),
-                )
-            } else {
-                Text(marker, style = if (marker == "•") bodyStyle else style.listNumberStyle, color = colors.secondaryText, onTextLayout = onMarkerLayout)
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = MarkdownStyle.listIndent * level).semantics(mergeDescendants = true) {},
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(Modifier.widthIn(min = 20.dp).alignBy { markerBaseline.intValue }, contentAlignment = Alignment.TopEnd) {
+                if (isTask) {
+                    // An unseen line of body text carries the first baseline the icon sits on.
+                    Text(" ", style = bodyStyle, color = Color.Transparent, onTextLayout = onMarkerLayout)
+                    OpenCodeIcon(
+                        if (done) SFSymbol.CheckmarkSquareFill else SFSymbol.Square,
+                        contentDescription = if (done) stringResource(R.string.transcript_task_done_description) else stringResource(R.string.transcript_task_not_done_description),
+                        size = iconSize,
+                        tint = colors.secondaryText,
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                    )
+                } else {
+                    Text(marker, style = if (marker == "•") bodyStyle else style.listNumberStyle.copy(textDirection = direction.toTextDirection()), color = colors.secondaryText, onTextLayout = onMarkerLayout)
+                }
             }
-        }
-        Box(Modifier.weight(1f).alignBy { bodyBaseline.intValue }) {
-            BlockText(
-                kind, text, bodyStyle, if (done) colors.secondaryText else style.bodyColor, grown, isGrowingTail, selection,
-                secondary = done,
-                onTextLayout = { bodyBaseline.intValue = it.firstBaseline.roundToInt() },
-            )
+            Box(Modifier.weight(1f).alignBy { bodyBaseline.intValue }) {
+                BlockText(
+                    kind, text, bodyStyle, if (done) colors.secondaryText else style.bodyColor, grown, isGrowingTail, selection,
+                    modifier = Modifier.fillMaxWidth(),
+                    secondary = done,
+                    isRtl = isRtl,
+                    onTextLayout = { bodyBaseline.intValue = it.firstBaseline.roundToInt() },
+                )
+            }
         }
     }
 }
@@ -438,7 +478,7 @@ private fun FileCards(files: List<AgentFileReference>, gap: Dp) {
     // Media's gallery tiles and file cards drag their files (`.agentFile`) and read the server and
     // folder from here.
     val directory = context.directory
-    androidx.compose.runtime.CompositionLocalProvider(ai.opencode.feature.media.LocalMediaDragContext provides ai.opencode.feature.media.MediaDragContext(server, directory)) {
+    CompositionLocalProvider(ai.opencode.feature.media.LocalMediaDragContext provides ai.opencode.feature.media.MediaDragContext(server, directory)) {
         CheckedAgentFiles(files, server, directory) { shown ->
             Column(Modifier.padding(top = gap)) {
                 FileCardsContent(shown, server, context.imagePreviews, directory, onOpenFile)

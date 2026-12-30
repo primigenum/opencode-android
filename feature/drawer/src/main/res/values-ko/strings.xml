@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">세션 %1$d개를 삭제할 수 없어요</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” 세션 이름을 바꿀 수 없어요</string>
     <string name="drawer_archive_error">“%1$s” 세션을 보관할 수 없어요</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">세션 %1$d개를 보관할 수 없어요</item>

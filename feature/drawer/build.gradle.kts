@@ -4,6 +4,10 @@ plugins {
 
 android {
     namespace = "ai.opencode.feature.drawer"
+    testOptions {
+        // CatchUpPreviewStoresTests mounts DrawerListShortcutRow, whose What's New cell reads a string resource.
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 // The graph is acyclic: media, voice, system < transcript, composer, settings < session < drawer <

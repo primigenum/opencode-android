@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Tarayıcınızda oturum açın, bir API anahtarı kaydedin veya OpenCode sunucunuzdaki mevcut bir oturumu kullanın.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Bağlandıktan hemen sonra yeni modellerden birini seçmek için /connect ile başlayın. Hesapları istediğiniz zaman değiştirin, yeniden adlandırın veya kaldırın.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Mesaj yazma alanına /connect yazın ve bir sağlayıcı seçin</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Kaldığınız oturumu açar. Ayarlar › Oturumlar bölümünden Yeni oturum veya belirli bir oturum seçin.</string>
 </resources>

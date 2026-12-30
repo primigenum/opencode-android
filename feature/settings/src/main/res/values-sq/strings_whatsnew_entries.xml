@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Hyr në shfletues, ruaj një tast API ose përdor një hyrje që është tashmë në serverin tënd OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Fillo nga /connect për të zgjedhur një nga modelet e reja menjëherë pas lidhjes. Ndërro, riemërto ose hiq llogaritë në çdo kohë.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Shkruaj /connect te shkrimi i mesazheve dhe zgjidh një ofrues</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Hap sesionin ku ishe. Zgjidh «Sesion i ri» ose një sesion të caktuar te Cilësimet › Sesionet.</string>
 </resources>

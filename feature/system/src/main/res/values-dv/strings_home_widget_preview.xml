@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sample content in the widget picker's previews. -->
+    <string name="system_home_widget_preview_session_first">ޗެކްއައުޓް ރައުންޑިންގް ރަނގަޅުކުރުން</string>
+    <string name="system_home_widget_preview_session_second">README ތަރުތީބުކޮށްލުން</string>
+    <string name="system_home_widget_preview_request">ކޮމާންޑެއް ހިންގަން ބޭނުންވޭ</string>
+</resources>

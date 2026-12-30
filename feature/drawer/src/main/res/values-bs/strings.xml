@@ -153,6 +153,7 @@
         <item quantity="few">Nije moguće izbrisati %1$d sesije</item>
         <item quantity="other">Nije moguće izbrisati %1$d sesija</item>
     </plurals>
+    <string name="drawer_rename_session_error">Nije moguće preimenovati „%1$s“</string>
     <string name="drawer_archive_error">Nije moguće arhivirati „%1$s“</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Nije moguće arhivirati %1$d sesiju</item>

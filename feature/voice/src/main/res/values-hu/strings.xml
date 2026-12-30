@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Nem sikerült létrehozni a hangkapcsolatot.</string>
     <string name="voice_error_safety_filter">Egy biztonsági szűrő megszakította a hanghívást.</string>
     <string name="voice_error_audio_reset">A rendszer alaphelyzetbe állította a hangot. Indítsa újra a hívást.</string>
+    <string name="voice_error_call_start_failed">Nem sikerült elindítani a hanghívást</string>
+    <string name="voice_error_call_continue_failed">Nem sikerült folytatni a hanghívást</string>
     <string name="voice_error_missing_phone_key">A hang használatához adja meg %1$s API kulcsát a Beállításokban.</string>
 
     <!-- Voice accents -->
@@ -184,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d mp</string>
-    <string name="voice_call_log_event_seconds">%1$s mp</string>
     <string name="voice_call_log_duration_minutes">%1$d p %2$d mp</string>
+    <string name="voice_call_log_event_seconds">%1$s mp</string>
     <string name="voice_replay_to_delegator">→ Delegáló</string>
     <string name="voice_replay_to_voice">→ Hang</string>
     <string name="voice_replay_audio">Hang</string>

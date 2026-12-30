@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Nem sikerült betölteni a kiszolgáló adatait</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Futtassa újra az `opencode pair --remote` parancsot.</string>
-    <string name="server_error_pairing_unsupported">Ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az OpenCode alkalmazást a számítógépén, vagy adja meg kézzel a kiszolgálót.</string>
+    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. A párosítási linkek egyszer használhatók és gyorsan lejárnak – az Üzenetek vagy a Slack linkelőnézetei is elhasználhatják őket. Kérjen új kódot az OpenCode Desktop Beállítások › Párosítás menüjében, vagy futtassa az `opencode pair --remote` parancsot.</string>
+    <string name="server_error_pairing_unsupported">Nem sikerült a párosítás, mert ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az asztali OpenCode-ot vagy a CLI-t a számítógépén, vagy adja meg a kiszolgálót kézzel.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Adjon meg egy érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Projekt</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Saját mappa</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Fájl</string>

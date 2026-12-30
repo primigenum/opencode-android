@@ -180,7 +180,6 @@ private fun SessionFeature.promptFailed(
         return Reduced(s, publishCache(s))
     }
     s = markFailed(pending, reason = action.error.message, state = s, folderGone = action.error.isLocationMissing)
-    // Sends behind it wait for Retry or Delete, so nothing is working.
     if (!s.hasMovingLocalPrompt) s = s.copy(isAwaitingReply = false)
     haptics.play(Haptic.error)
     if (!s.callOwnsAudio && sceneWindow.isFront && experimentalFeatures(ExperimentalFeature.soundEffects)) {

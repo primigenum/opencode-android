@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Пријавите се у прегледачу, сачувајте API кључ или користите пријаву која је већ на вашем OpenCode серверу.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Почните од /connect да бисте одмах након повезивања изабрали један од нових модела. Промените, преименујте или уклоните налоге у било ком тренутку.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Укуцајте /connect у унос поруке и изаберите добављача</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Отвара сесију у којој сте били. Изаберите „Нова сесија“ или одређену сесију у Подешавања › Сесије.</string>
 </resources>

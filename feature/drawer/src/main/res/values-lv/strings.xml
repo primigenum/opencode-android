@@ -153,6 +153,7 @@
         <item quantity="one">Neizdevās dzēst %1$d sesiju</item>
         <item quantity="other">Neizdevās dzēst %1$d sesijas</item>
     </plurals>
+    <string name="drawer_rename_session_error">Neizdevās pārdēvēt “%1$s”</string>
     <string name="drawer_archive_error">Neizdevās arhivēt “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="zero">Neizdevās arhivēt %1$d sesiju</item>

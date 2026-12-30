@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">शेलको आउटपुट देखाउनुहोस्</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">लक्ष्य देखाउनुहोस्</string>
+    <string name="session_goal_capsule">लक्ष्य</string>
     <string name="session_goal_following">लक्ष्य पछ्याउँदै</string>
     <string name="session_goal_paused">लक्ष्य रोकिएको</string>
     <string name="session_goal_reached">लक्ष्य पूरा भयो</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">नपढिएका</string>
     <string name="session_mute">सूचना बन्द गर्नुहोस्</string>
     <string name="session_muted">सूचना बन्द गरिएका</string>
+    <string name="session_open_at_launch">सुरुमा खोल्नुहोस्</string>
     <string name="session_compact">सङ्क्षिप्त</string>
     <string name="session_fork">फोर्क</string>
     <string name="session_toggle_on_description">चालु</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">यो शेल रोक्ने?</string>
     <string name="session_shell_stop_confirm_message">आदेश अहिले नै समाप्त हुन्छ। यहाँ देखाइएको आउटपुट तपाईंले बन्द नगरेसम्म रहन्छ।</string>
     <string name="session_shell_stop">शेल रोक्नुहोस्</string>
+    <string name="session_shell_copy_output">आउटपुट प्रतिलिपि गर्नुहोस्</string>
     <string name="session_shell_output_description">शेलको आउटपुट</string>
     <string name="session_terminal_output_description">टर्मिनलको आउटपुट</string>
-    <string name="session_shell_copy_output">आउटपुट प्रतिलिपि गर्नुहोस्</string>
     <string name="session_shell_share_output">आउटपुट साझा गर्नुहोस्</string>
     <string name="session_shell_earlier_output_hidden">अघिल्लो आउटपुट लुकाइएको छ</string>
     <string name="session_shell_showing_last_output">पछिल्लो 4 MB देखाउँदै</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d स्क्रिप्ट</item>
         <item quantity="other">%1$d स्क्रिप्टहरू</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d पृष्ठभूमिमा</item>
+        <item quantity="other">%1$d पृष्ठभूमिमा</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d से.</string>
     <string name="session_background_work_elapsed_minutes">%1$d मि. %2$s से.</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">सन्देश पूर्ववत गर्न सकिएन: %1$s</string>
     <string name="session_revert_failed">उल्टाउन सकिएन</string>
     <string name="session_revert_failed_details">उल्टाउन सकिएन: %1$s</string>
+    <string name="session_request_reply_refused">सर्भरले यो जवाफ अस्वीकार गर्‍यो</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">सत्र पुन: नामाकरण गर्न सकिएन</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">यो परियोजनाले के गर्छ?</string>
     <string name="session_starter_code_tour">मलाई कोडको छोटो परिचय दिनुहोस्</string>
     <string name="session_starter_recent_changes">यहाँ हालै के परिवर्तन भयो?</string>
+    <string name="session_starter_get_set_up">मलाई OpenCode सेटअप गर्न मद्दत गर्नुहोस्</string>
+    <string name="session_starter_what_can_you_do">तपाईं मलाई केमा मद्दत गर्न सक्नुहुन्छ?</string>
+    <string name="session_starter_organize_plan">मलाई सूची वा योजना व्यवस्थित गर्न मद्दत गर्नुहोस्</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">आउटपुट रिफ्रेस गर्न सकिएन</string>

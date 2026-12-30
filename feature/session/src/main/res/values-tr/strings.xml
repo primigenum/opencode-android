@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Kabuğun çıktısını göster</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Hedefi göster</string>
+    <string name="session_goal_capsule">Hedef</string>
     <string name="session_goal_following">Hedef takip ediliyor</string>
     <string name="session_goal_paused">Hedef duraklatıldı</string>
     <string name="session_goal_reached">Hedefe ulaşıldı</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Okunmamış</string>
     <string name="session_mute">Sessize al</string>
     <string name="session_muted">Sessize alındı</string>
+    <string name="session_open_at_launch">Açılışta aç</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Dallandır</string>
     <string name="session_toggle_on_description">Açık</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Bu kabuk durdurulsun mu?</string>
     <string name="session_shell_stop_confirm_message">Komut hemen sonlanır. Buradaki çıktı, siz kapatana kadar kalır.</string>
     <string name="session_shell_stop">Kabuğu durdur</string>
+    <string name="session_shell_copy_output">Çıktıyı kopyala</string>
     <string name="session_shell_output_description">Kabuğun çıktısı</string>
     <string name="session_terminal_output_description">Terminalin çıktısı</string>
-    <string name="session_shell_copy_output">Çıktıyı kopyala</string>
     <string name="session_shell_share_output">Çıktıyı paylaş</string>
     <string name="session_shell_earlier_output_hidden">Önceki çıktı gizlendi</string>
     <string name="session_shell_showing_last_output">Son 4 MB gösteriliyor</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d betik</item>
         <item quantity="other">%1$d betik</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d arka plan işi</item>
+        <item quantity="other">%1$d arka plan işi</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d sn</string>
     <string name="session_background_work_elapsed_minutes">%1$d dk %2$s sn</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Mesaj geri alınamadı: %1$s</string>
     <string name="session_revert_failed">Bu noktaya sıfırlanamadı</string>
     <string name="session_revert_failed_details">Bu noktaya sıfırlanamadı: %1$s</string>
+    <string name="session_request_reply_refused">Sunucu bu yanıtı reddetti</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Oturum yeniden adlandırılamadı</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Bu proje ne işe yarıyor?</string>
     <string name="session_starter_code_tour">Kodu bana kısaca tanıt</string>
     <string name="session_starter_recent_changes">Burada son zamanlarda neler değişti?</string>
+    <string name="session_starter_get_set_up">OpenCode\'u kurmama yardım et</string>
+    <string name="session_starter_what_can_you_do">Bana nelerde yardımcı olabilirsin?</string>
+    <string name="session_starter_organize_plan">Bir liste veya plan düzenlememe yardım et</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Çıktı yenilenemedi</string>

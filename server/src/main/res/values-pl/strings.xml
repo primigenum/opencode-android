@@ -125,8 +125,8 @@
     <string name="server_error_load_server_details">Nie udało się wczytać szczegółów serwera</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Uruchom ponownie `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ten serwer nie obsługuje linków parowania. Zaktualizuj OpenCode na komputerze lub dodaj serwer ręcznie.</string>
+    <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Linki parowania są jednorazowe i szybko wygasają — podglądy linków w Wiadomościach lub na Slacku mogą je wykorzystać. Uzyskaj nowy kod w sekcji Ustawienia › Parowanie w OpenCode Desktop albo uruchom `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Nie udało się sparować, bo ten serwer nie obsługuje linków parowania. Zaktualizuj OpenCode Desktop lub CLI na komputerze albo wpisz adres serwera ręcznie.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Wpisz prawidłowy adres URL serwera HTTP lub HTTPS.</string>
@@ -180,6 +180,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Projekt</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Katalog domowy</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Plik</string>

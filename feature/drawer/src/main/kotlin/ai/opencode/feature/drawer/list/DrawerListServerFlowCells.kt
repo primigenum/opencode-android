@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 // The ghost rows that hold the list while the server picked answers, and the note left after a
@@ -77,16 +78,17 @@ fun DrawerListGhostCell(index: Int, reducedMotion: Boolean, modifier: Modifier =
         val top = (size.height - DrawerTunables.rowGap.toPx() - barHeight) / 2
         val width = available * fraction
         val radius = CornerRadius(6.dp.toPx())
-        drawRoundRect(base, topLeft = Offset(leading, top), size = Size(width, barHeight), cornerRadius = radius)
+        val barLeft = if (layoutDirection == LayoutDirection.Rtl) size.width - leading - width else leading
+        drawRoundRect(base, topLeft = Offset(barLeft, top), size = Size(width, barHeight), cornerRadius = radius)
         if (sweeps && width > 0f) {
             val phase = sweep.floatValue
             // The sweep runs from the bar's right to its left, three bars wide with the shine in its middle.
-            val sweepStart = leading + width - phase * 2 * width - width
+            val sweepStart = barLeft + width - phase * 2 * width - width
             val brush = Brush.horizontalGradient(
                 0.3f to Color.Transparent, 0.5f to shine, 0.7f to Color.Transparent,
                 startX = sweepStart, endX = sweepStart + width * 3,
             )
-            drawRoundRect(brush, topLeft = Offset(leading, top), size = Size(width, barHeight), cornerRadius = radius)
+            drawRoundRect(brush, topLeft = Offset(barLeft, top), size = Size(width, barHeight), cornerRadius = radius)
         }
     }
 }

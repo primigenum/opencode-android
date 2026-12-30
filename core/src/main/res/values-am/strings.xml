@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">የድምጽ ተጽዕኖዎች</string>
     <string name="core_experiment_server_address_links_title">በአገልጋይ አድራሻ አገናኞችን ክፈት</string>
     <string name="core_experiment_in_app_browser_title">የመተግበሪያ ውስጥ አሳሽ</string>
+    <string name="core_experiment_media_carousel_title">የሚዲያ ካሩሰል</string>
     <string name="core_experiment_since_you_left_title">ከወጡ በኋላ</string>
     <string name="core_experiment_session_switcher_title">የክፍለ ጊዜ መቀየሪያ</string>
     <string name="core_experiment_server_title_switch_title">መቀየሪያው ርዕሱ ነው</string>

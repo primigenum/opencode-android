@@ -6,6 +6,7 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.feature.transcript.SessionSeenWatermarks
 import ai.opencode.feature.transcript.sessionSeenWatermarks
 import ai.opencode.core.sharing.shared
@@ -155,6 +156,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val mutedSessionKeys: Set<String> = emptySet(),
         /** Mirror of `SharedKeys.hiddenSessionKeys`. */
         val hiddenSessionKeys: Set<String> = emptySet(),
+        /** Mirror of `SharedKeys.openAtLaunchChoices`. */
+        val openAtLaunchChoices: Map<String, OpenAtLaunch> = emptyMap(),
         /** Mirror of `SharedKeys.sidebarShown`: beside a wide window's sidebar, whether it shows. */
         val isSidebarShown: Boolean = true,
         /**
@@ -175,6 +178,9 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val unsentDrafts: List<UnsentDraft> = emptyList(),
         val pendingDeletion: OpenCodeSession? = null,
         val deletionError: DrawerFailure? = null,
+        /** The session the drawer's Rename prompt is renaming, and the title typed so far. */
+        val pendingRename: OpenCodeSession? = null,
+        val renameDraft: String = "",
         val recentlyDeletedIDs: Set<String> = emptySet(),
         /**
          * Settings, pushed full screen over the drawer and the session; Back returns to whichever
@@ -466,6 +472,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
             get() = catchUp != null ||
                 isSettingsShown ||
                 pendingDeletion != null ||
+                pendingRename != null ||
                 selectedTranscriptFetch != null ||
                 pendingSubagentPush != null ||
                 pendingLinkedSessionOpen != null ||
@@ -576,6 +583,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
                     manuallyUnreadSessionKeys = shared(SharedKeys.manuallyUnreadSessionKeys).value,
                     mutedSessionKeys = shared(SharedKeys.mutedSessionKeys).value,
                     hiddenSessionKeys = shared(SharedKeys.hiddenSessionKeys).value,
+                    openAtLaunchChoices = shared(SharedKeys.openAtLaunchChoices).value,
                     isSidebarShown = shared(SharedKeys.sidebarShown).value,
                     showsWhatsNewButton = WhatsNewFeature.State().showsButton,
                     initializedInboxServerIDs = shared(SharedKeys.initializedInboxServerIDs).value,
@@ -708,6 +716,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class NewSessionInProjectTapped(val directory: String) : Action
         data class ToggleMute(val sessionID: String) : Action
         data class ToggleHidden(val sessionID: String) : Action
+        /** The session menu's Open at Launch. */
+        data class ToggleOpenAtLaunch(val sessionID: String) : Action
         data class MovePinUp(val sessionID: String) : Action
         data class MovePinDown(val sessionID: String) : Action
         data class DrawerPinZoneCrossed(val entered: Boolean) : Action
@@ -719,6 +729,11 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object DeleteSessionConfirmed : Action
         data class DeleteSessionResponse(val sessionID: String, val backup: DeletionBackup, val error: OpenCodeClientError?) : Action
         data object ClearDeletionError : Action
+        data class RenameSessionTapped(val sessionID: String) : Action
+        data class RenameDraftChanged(val draft: String) : Action
+        data object RenameSessionCancelled : Action
+        data object RenameSessionSubmitted : Action
+        data class RenameSessionResponse(val sessionID: String, val title: String, val error: OpenCodeClientError?) : Action
         data class MarkRead(val sessionID: String) : Action
         data class ViewAcknowledged(val sessionID: String, val idle: Long) : Action
         data class MarkUnread(val sessionID: String) : Action
@@ -726,6 +741,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class DefaultDirectoryLoaded(val directory: String) : Action
         data class ActiveAncestryResolved(val parents: Map<String, String>) : Action
         data class AttentionRefreshed(val sessionIDs: Set<String>) : Action
+        data class SideQuestionFinished(val sessionID: String, val result: SessionFeature.Action.SideQuestionFinished) : Action
         /** The open session's own actions (`ifLet`); Home matches them after the screen has reduced them. */
         data class SessionDetail(val action: PresentationAction<SessionFeature.Action>) : Action
         /** A pushed subagent's own actions, by its `navigationID` (`forEach`). */
@@ -807,6 +823,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class CachedTranscript(val sessionID: String) : CancelID
         data object LinkedSessionOpen : CancelID
         data class DeleteSession(val sessionID: String) : CancelID
+        data class RenameSession(val sessionID: String) : CancelID
         data class ViewReceipt(val sessionID: String) : CancelID
         data object SessionSearch : CancelID
         data object OlderSessions : CancelID
@@ -952,18 +969,22 @@ internal fun HomeFeature.State.syncAbsorbedDraft(detail: SessionFeature.State) {
     dependency(ComposerPersistence).syncAbsorbedDraft(server.persistenceID, detail.session, detail.draftProject, detail.sessionComposer)
 }
 
-/** Opens the remembered session for this server, else a draft. */
+/** Opens what Open at Launch asks for: after time away the chosen session or a new one, else the remembered session, else a draft. */
 fun HomeFeature.State.restoringInitialSession(): HomeFeature.State {
-    if (!isWindowLocal && wasAwayLongEnoughForNewSession(dependency(AppAwayDate).now())) return openingDraft(reason = "you came back after a while")
-    val rememberedID = lastViewedSessionIDs[server.persistenceID]
+    val awayLong = !isWindowLocal && wasAwayLongEnoughForNewSession(dependency(AppAwayDate).now())
+    val (checked, chosen) = checkingOpenAtLaunchSession()
+    if (awayLong && chosen != null) return checked.openingAtLaunch(chosen, reason = "you came back after a while")
+    if (awayLong && checked.openAtLaunch == OpenAtLaunch.NewSession) return checked.openingDraft(reason = "you came back after a while")
+    val rememberedID = checked.lastViewedSessionIDs[server.persistenceID]
     val session = rememberedID?.let { id -> sessions.firstOrNull { it.id == id } }
     if (session != null) {
-        return markingReadLocally(session).let {
+        return checked.markingReadLocally(session).let {
             it.openingDetail(session, cachedItems = it.cachedTranscriptItems(session), reason = "the app restored it")
         }
     }
     // An unloaded list can't say the session is gone.
-    val s = if (snapshotLoaded) updatingLastViewedSessionIDs { it - server.persistenceID } else this
+    val s = if (snapshotLoaded) checked.updatingLastViewedSessionIDs { it - server.persistenceID } else checked
+    if (chosen != null) return s.openingAtLaunch(chosen, reason = "the app opened it at launch")
     return s.openingDraft(reason = "the app restored a draft")
 }
 
@@ -1105,6 +1126,17 @@ fun HomeFeature.State.notingModel(model: OpenCodeModelRef, sessionID: String, re
         next
     }
 }
+
+/** The server has [agent] for [sessionID]: the list, the pushed subagents and its snapshot say so. */
+internal fun HomeFeature.State.notingAgent(agent: String, sessionID: String): HomeFeature.State =
+    updatingSession(sessionID) { it.copy(agent = agent) }
+        .updatingSubagents { it.agentApplied(agent, sessionID) }
+        .updatingSnapshot(sessionID) { snapshot ->
+            snapshot.copy(
+                session = snapshot.session.copy(agent = agent),
+                family = snapshot.family.map { if (it.id == sessionID) it.copy(agent = agent) else it },
+            )
+        }
 
 internal data class DetailTransition(
     val navID: Int,

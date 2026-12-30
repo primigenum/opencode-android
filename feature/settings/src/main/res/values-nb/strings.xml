@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sesjonsliste</string>
     <string name="settings_sessions_group_by">Grupper etter</string>
     <string name="settings_sessions_open_sessions">Åpne sesjoner</string>
+    <string name="settings_sessions_open_at_launch">Åpne ved oppstart</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ny sesjon</string>
+    <string name="settings_sessions_open_at_launch_last_session">Siste sesjon</string>
+    <string name="settings_sessions_open_at_launch_footer">Hva appen viser når du åpner den, eller kommer tilbake etter en stund. Velg en sesjon med Åpne ved oppstart i menyen til sesjonen.</string>
     <string name="settings_sessions_open_sessions_footer">Åpne sesjoner holder sesjonene du åpner øverst i listen til du lukker dem.</string>
     <string name="settings_sessions_servers_header">Vis sesjoner fra</string>
     <string name="settings_sessions_servers_footer">Sesjonslisten viser også sesjoner fra de andre serverne dine. Når du åpner en, bytter du til serveren den tilhører.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Åpne lenke</string>
     <string name="settings_connections_form_finished">Jeg er ferdig</string>
     <string name="settings_connections_form_number">Forventet et tall</string>
-    <string name="settings_server_config_name">Konfigurasjonsnavn</string>
-    <string name="settings_server_paste_code">Lim inn koden</string>
-    <string name="settings_server_sign_in">Logg på</string>
-    <string name="settings_server_needs_auth">Verktøyene virker når du er logget på. Pålogging åpner %1$s i nettleseren din.</string>
     <string name="settings_connections_connecting">Kobler til…</string>
     <string name="settings_connections_browser_description">Nettleseren åpnes slik at du kan logge på %1$s. Kom tilbake hit når du er ferdig.</string>
     <string name="settings_connections_code_description">Nettleseren åpnes slik at du kan logge på %1$s. Lim inn autorisasjonskoden du får nedenfor.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Bare denne enheten (%1$s) bruker navnet. La feltet stå tomt for å bruke «%2$s».</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfigurasjonsnavn</string>
+    <string name="settings_server_paste_code">Lim inn koden</string>
+    <string name="settings_server_sign_in">Logg på</string>
+    <string name="settings_server_needs_auth">Verktøyene virker når du er logget på. Pålogging åpner %1$s i nettleseren din.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servere</string>

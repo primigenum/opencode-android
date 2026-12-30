@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Не успеа вчитувањето на деталите за серверот</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Кодот за спарување истече или веќе е искористен. Изврши `opencode pair --remote` повторно.</string>
-    <string name="server_error_pairing_unsupported">Овој сервер не поддржува врски за спарување. Ажурирај го OpenCode на компјутерот или внеси го серверот рачно.</string>
+    <string name="server_error_pairing_expired">Овој код за спарување истече или веќе е искористен. Врските за спарување важат еднаш и брзо истекуваат — прегледите на врски во Messages или Slack може да ги искористат. Земи нов код од Поставки › Спарување во OpenCode Desktop или изврши `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Не успеа спарувањето бидејќи овој сервер не поддржува врски за спарување. Ажурирај го OpenCode Desktop или CLI на твојот компјутер, или внеси го серверот рачно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Внеси важечки HTTP или HTTPS URL на серверот.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Проект</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Дома</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Датотека</string>

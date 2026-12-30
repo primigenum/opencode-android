@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Kunne ikke laste inn serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Denne sammenkoblingskoden er utløpt eller allerede brukt. Kjør `opencode pair --remote` på nytt.</string>
-    <string name="server_error_pairing_unsupported">Denne serveren støtter ikke sammenkoblingslenker. Oppdater OpenCode på datamaskinen, eller legg til serveren manuelt.</string>
+    <string name="server_error_pairing_expired">Denne sammenkoblingskoden er utløpt eller allerede brukt. Paringslenker fungerer én gang og utløper raskt – lenkeforhåndsvisninger i Meldinger eller Slack kan bruke dem opp. Hent en ny kode fra Innstillinger › Sammenkobling i OpenCode-skrivebordsappen eller kjør `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Kunne ikke koble sammen fordi denne serveren ikke støtter paringslenker. Oppdater OpenCode Desktop eller CLI på datamaskinen din, eller legg inn serveren manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriv inn en gyldig HTTP- eller HTTPS-URL til serveren.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Prosjekt</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Hjem</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Fil</string>

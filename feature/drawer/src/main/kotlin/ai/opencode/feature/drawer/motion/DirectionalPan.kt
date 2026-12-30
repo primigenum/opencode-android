@@ -102,7 +102,15 @@ sealed interface DrawerPanEvent {
  */
 @Stable
 class DrawerPanRegions : DrawerPanExclusion {
-    internal class Scroller(val coordinates: LayoutCoordinates, val canScrollBackward: () -> Boolean, val canScrollForward: () -> Boolean)
+    internal class Scroller(
+        val coordinates: LayoutCoordinates,
+        val canScrollBackward: () -> Boolean,
+        val canScrollForward: () -> Boolean,
+        val isRtl: Boolean = false,
+    ) {
+        fun ownsRightwardDrag(): Boolean = if (isRtl) canScrollForward() else canScrollBackward()
+        fun ownsLeftwardDrag(): Boolean = if (isRtl) canScrollBackward() else canScrollForward()
+    }
     internal class SelectionHandles(val coordinates: LayoutCoordinates, val handleClaims: (Offset) -> Boolean)
 
     internal var drawer: LayoutCoordinates? = null
@@ -125,8 +133,9 @@ class DrawerPanRegions : DrawerPanExclusion {
         coordinates: LayoutCoordinates?,
         canScrollBackward: () -> Boolean,
         canScrollForward: () -> Boolean,
+        isRtl: Boolean,
     ) {
-        if (coordinates == null) scrollers.remove(id) else scrollers[id] = Scroller(coordinates, canScrollBackward, canScrollForward)
+        if (coordinates == null) scrollers.remove(id) else scrollers[id] = Scroller(coordinates, canScrollBackward, canScrollForward, isRtl)
     }
 
     /** The horizontal scrollers under [point] (px in [pan]). */
@@ -217,7 +226,7 @@ fun Modifier.drawerDirectionalPan(
 
                 // Every registered region under the finger.
                 val scrollersHere = regions.scrollers.values.filter { regions.contains(it.coordinates, pan, point) }
-                val ownsRightward = scrollersHere.any { if (rtl) it.canScrollForward() else it.canScrollBackward() }
+                val ownsRightward = scrollersHere.any { if (rtl) it.ownsLeftwardDrag() else it.ownsRightwardDrag() }
                 val hitDrawer = regions.contains(regions.drawer, pan, point)
                 val isDrawerList = regions.lists.values.any { regions.contains(it, pan, point) }
                 val touchOrigin: DirectionalPan.TouchOrigin = if (presented) {
@@ -239,10 +248,13 @@ fun Modifier.drawerDirectionalPan(
                 var chosen = false
                 var revealing = false
                 var chosenAt = 0f
+                var finished = false
+                try {
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
                     val change = event.changes.firstOrNull { it.id == pointerId }
                     if (change == null || !change.pressed) {
+                        finished = true
                         if (chosen) {
                             if (change != null) {
                                 tracker.addPointerInputChange(change)
@@ -288,6 +300,9 @@ fun Modifier.drawerDirectionalPan(
                             onPan(DrawerPanEvent.Began(revealing, finger, 0f))
                         }
                     }
+                }
+                } finally {
+                    if (chosen && !finished) onPan(DrawerPanEvent.Cancelled(revealing))
                 }
             }
         }

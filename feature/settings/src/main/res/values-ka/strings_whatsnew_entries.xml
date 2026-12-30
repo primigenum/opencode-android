@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">შედით ბრაუზერში, შეინახეთ API გასაღები ან გამოიყენეთ თქვენს OpenCode სერვერზე უკვე არსებული შესვლის მონაცემები.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">დაიწყეთ /connect ბრძანებით, რათა დაკავშირებისთანავე აირჩიოთ ერთ-ერთი ახალი მოდელი. ნებისმიერ დროს შეგიძლიათ ანგარიშების გადართვა, გადარქმევა ან წაშლა.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">აკრიფეთ /connect შეტყობინების რედაქტორში და აირჩიეთ პროვაიდერი</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">ხსნის სესიას, რომელშიც იყავით. აირჩიეთ „ახალი სესია“ ან კონკრეტული სესია განყოფილებაში პარამეტრები › სესიები.</string>
 </resources>

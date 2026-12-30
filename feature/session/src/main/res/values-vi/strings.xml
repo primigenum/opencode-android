@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Hiện đầu ra của shell</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Hiện mục tiêu</string>
+    <string name="session_goal_capsule">Mục tiêu</string>
     <string name="session_goal_following">Đang theo mục tiêu</string>
     <string name="session_goal_paused">Đã tạm dừng mục tiêu</string>
     <string name="session_goal_reached">Đã đạt mục tiêu</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Chưa đọc</string>
     <string name="session_mute">Tắt thông báo</string>
     <string name="session_muted">Đã tắt thông báo</string>
+    <string name="session_open_at_launch">Mở khi khởi động</string>
     <string name="session_compact">Nhỏ gọn</string>
     <string name="session_fork">Tách nhánh</string>
     <string name="session_toggle_on_description">Bật</string>
@@ -167,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">Dừng shell này?</string>
     <string name="session_shell_stop_confirm_message">Lệnh sẽ kết thúc ngay. Kết quả ở đây vẫn được giữ cho đến khi bạn đóng.</string>
     <string name="session_shell_stop">Dừng shell</string>
+    <string name="session_shell_copy_output">Sao chép kết quả</string>
     <string name="session_shell_output_description">Đầu ra của shell</string>
     <string name="session_terminal_output_description">Đầu ra của terminal</string>
-    <string name="session_shell_copy_output">Sao chép kết quả</string>
     <string name="session_shell_share_output">Chia sẻ kết quả</string>
     <string name="session_shell_earlier_output_hidden">Kết quả trước đó đã bị ẩn</string>
     <string name="session_shell_showing_last_output">Đang hiển thị 4 MB cuối</string>
@@ -225,6 +227,9 @@
     <plurals name="session_background_work_script_count">
         <item quantity="other">%1$d script</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="other">%1$d tác vụ nền</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>
     <string name="session_background_work_elapsed_minutes">%1$dp %2$ss</string>
@@ -272,6 +277,7 @@
     <string name="session_undo_message_failed">Không thể hoàn tác tin nhắn: %1$s</string>
     <string name="session_revert_failed">Không thể hoàn nguyên</string>
     <string name="session_revert_failed_details">Không thể hoàn nguyên: %1$s</string>
+    <string name="session_request_reply_refused">Máy chủ đã từ chối phản hồi này</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Không thể đổi tên phiên</string>
@@ -307,6 +313,9 @@
     <string name="session_starter_project_purpose">Dự án này làm gì?</string>
     <string name="session_starter_code_tour">Giới thiệu sơ lược cho tôi về mã nguồn</string>
     <string name="session_starter_recent_changes">Gần đây có gì thay đổi ở đây?</string>
+    <string name="session_starter_get_set_up">Giúp tôi thiết lập OpenCode</string>
+    <string name="session_starter_what_can_you_do">Bạn có thể giúp tôi việc gì?</string>
+    <string name="session_starter_organize_plan">Giúp tôi sắp xếp danh sách hoặc kế hoạch</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Không thể làm mới kết quả</string>

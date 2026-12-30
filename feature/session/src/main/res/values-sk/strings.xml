@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Zobraziť výstup shellu</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Zobraziť cieľ</string>
+    <string name="session_goal_capsule">Cieľ</string>
     <string name="session_goal_following">Sledovanie cieľa</string>
     <string name="session_goal_paused">Cieľ pozastavený</string>
     <string name="session_goal_reached">Cieľ dosiahnutý</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Neprečítané</string>
     <string name="session_mute">Stlmiť</string>
     <string name="session_muted">Stlmené</string>
+    <string name="session_open_at_launch">Otvoriť pri spustení</string>
     <string name="session_compact">Zhutniť</string>
     <string name="session_fork">Vytvoriť vetvu</string>
     <string name="session_toggle_on_description">Zapnuté</string>
@@ -173,9 +175,9 @@
     <string name="session_shell_stop_confirm_title">Zastaviť tento shell?</string>
     <string name="session_shell_stop_confirm_message">Príkaz sa hneď ukončí. Zobrazený výstup tu zostane, kým ho nezavriete.</string>
     <string name="session_shell_stop">Zastaviť shell</string>
+    <string name="session_shell_copy_output">Kopírovať výstup</string>
     <string name="session_shell_output_description">Výstup shellu</string>
     <string name="session_terminal_output_description">Výstup terminálu</string>
-    <string name="session_shell_copy_output">Kopírovať výstup</string>
     <string name="session_shell_share_output">Zdieľať výstup</string>
     <string name="session_shell_earlier_output_hidden">Starší výstup je skrytý</string>
     <string name="session_shell_showing_last_output">Zobrazujú sa posledné 4 MB</string>
@@ -249,6 +251,12 @@
         <item quantity="many">%1$d skriptu</item>
         <item quantity="other">%1$d skriptov</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d na pozadí</item>
+        <item quantity="few">%1$d na pozadí</item>
+        <item quantity="many">%1$d na pozadí</item>
+        <item quantity="other">%1$d na pozadí</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d s</string>
     <string name="session_background_work_elapsed_minutes">%1$d min %2$s s</string>
@@ -296,6 +304,7 @@
     <string name="session_undo_message_failed">Nepodarilo sa vrátiť správu: %1$s</string>
     <string name="session_revert_failed">Nepodarilo sa vrátiť zmeny</string>
     <string name="session_revert_failed_details">Nepodarilo sa vrátiť zmeny: %1$s</string>
+    <string name="session_request_reply_refused">Server odmietol túto odpoveď</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nepodarilo sa premenovať reláciu</string>
@@ -337,6 +346,9 @@
     <string name="session_starter_project_purpose">Na čo slúži tento projekt?</string>
     <string name="session_starter_code_tour">Stručne ma preveď kódom</string>
     <string name="session_starter_recent_changes">Čo sa tu nedávno zmenilo?</string>
+    <string name="session_starter_get_set_up">Pomôž mi nastaviť OpenCode</string>
+    <string name="session_starter_what_can_you_do">S čím mi môžeš pomôcť?</string>
+    <string name="session_starter_organize_plan">Pomôž mi usporiadať zoznam alebo plán</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepodarilo sa obnoviť výstup</string>

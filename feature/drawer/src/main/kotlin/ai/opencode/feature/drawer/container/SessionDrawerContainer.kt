@@ -252,9 +252,12 @@ fun SessionDrawerContainer(
         drawerPrewarmed = true
     }
     val drawerComposed = drawerShows || drawerEverShown[0] || drawerPrewarmed
+    // Derived directly from composable parameters rather than controller's SideEffect-updated vars,
+    // so a rapid sidebar close→reopen while still composed never leaves the sidebar stuck hidden.
+    val sidebarVisible = sidebarShown == true && catchUp == null
     // While it can't show, the composed drawer builds nothing and nothing in it ticks: shut, or a
     // sidebar that's slid away.
-    val drawerHidden = rememberUpdatedState(!drawerShows || (sidebarShown != null && !controller.isSidebarVisible))
+    val drawerHidden = rememberUpdatedState(!drawerShows || (sidebarShown != null && !sidebarVisible))
     // Android: the phone's drawer is a Material modal drawer. It slides in over the session, which
     // stays put under a scrim.
     val modal = sidebarShown == null
@@ -310,7 +313,7 @@ fun SessionDrawerContainer(
         // The modal drawer, over the card; or the sidebar, beside it.
         if (drawerComposed) {
             val hiddenFromAccessibility = !drawerShows || catchUp != null ||
-                if (sidebarShown != null) !controller.isSidebarVisible else motion.isDrawerHiddenFromAccessibility.value
+                if (sidebarShown != null) !sidebarVisible else motion.isDrawerHiddenFromAccessibility.value
             Box(
                 Modifier
                     .width(width)

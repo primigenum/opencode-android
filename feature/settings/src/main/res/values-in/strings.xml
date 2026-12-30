@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">Daftar sesi</string>
     <string name="settings_sessions_group_by">Kelompokkan menurut</string>
     <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_at_launch">Buka saat dimulai</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesi baru</string>
+    <string name="settings_sessions_open_at_launch_last_session">Sesi terakhir</string>
+    <string name="settings_sessions_open_at_launch_footer">Yang ditampilkan aplikasi saat Anda membukanya, atau kembali setelah beberapa lama. Pilih sesi melalui Buka saat dimulai di menunya.</string>
     <string name="settings_sessions_open_sessions_footer">Sesi terbuka menjaga sesi yang Anda buka tetap di bagian atas daftar sampai Anda menutupnya.</string>
     <string name="settings_sessions_servers_header">Tampilkan sesi dari</string>
     <string name="settings_sessions_servers_footer">Daftar sesi juga menampilkan sesi dari server Anda yang lain. Membuka salah satunya akan beralih ke servernya.</string>
@@ -155,10 +159,6 @@
     <string name="settings_connections_form_open_link">Buka tautan</string>
     <string name="settings_connections_form_finished">Saya sudah selesai</string>
     <string name="settings_connections_form_number">Harus berupa angka</string>
-    <string name="settings_server_config_name">Nama konfigurasi</string>
-    <string name="settings_server_paste_code">Tempel kode</string>
-    <string name="settings_server_sign_in">Masuk</string>
-    <string name="settings_server_needs_auth">Alat-alatnya berfungsi setelah Anda masuk. Masuk akan membuka %1$s di peramban Anda.</string>
     <string name="settings_connections_connecting">Menghubungkan…</string>
     <string name="settings_connections_browser_description">Peramban Anda akan terbuka agar Anda dapat masuk ke %1$s. Kembali ke sini setelah selesai.</string>
     <string name="settings_connections_code_description">Peramban Anda akan terbuka agar Anda dapat masuk ke %1$s. Tempel kode otorisasi yang diberikan di bawah ini.</string>
@@ -320,6 +320,10 @@
     <string name="settings_server_rename_message">Nama ini hanya dipakai di %1$s ini. Kosongkan untuk memakai “%2$s”.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Nama konfigurasi</string>
+    <string name="settings_server_paste_code">Tempel kode</string>
+    <string name="settings_server_sign_in">Masuk</string>
+    <string name="settings_server_needs_auth">Alat-alatnya berfungsi setelah Anda masuk. Masuk akan membuka %1$s di peramban Anda.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Server</string>

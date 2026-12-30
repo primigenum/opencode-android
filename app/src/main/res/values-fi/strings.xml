@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Yhdistetty palvelimeen %1$s</string>
-    <string name="app_pairing_invalid_code">Tämä ei ole OpenCoden pariliitoskoodi. Suorita tietokoneellasi opencode pair --remote ja skannaa sen QR-koodi tai liitä sen tulostama linkki.</string>
+    <string name="app_pairing_invalid_code">Tuo ei ole OpenCode-pariliitoskoodi. Avaa Asetukset › Pariliitos OpenCode Desktopissa tai suorita opencode pair --remote. Skannaa sitten QR-koodi tai liitä linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
-    <string name="app_pairing_loopback">Palvelin kuuntelee vain localhost-osoitetta, joten laite %1$s ei saa siihen yhteyttä. Suorita tietokoneellasi sen sijaan opencode pair --remote, joka toimii mistä tahansa verkosta.</string>
+    <string name="app_pairing_loopback">Tuo palvelin kuuntelee vain osoitetta localhost, joten tämä %1$s ei saa siihen yhteyttä. Avaa Asetukset › Pariliitos OpenCode Desktopissa tai suorita opencode pair --remote, jotta voit yhdistää mistä tahansa verkosta.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Palvelinta, jolle jaoit, ei enää ole tallennettu tälle laitteelle. Yhdistä siihen uudelleen ja yritä jakamista uudestaan.</string>

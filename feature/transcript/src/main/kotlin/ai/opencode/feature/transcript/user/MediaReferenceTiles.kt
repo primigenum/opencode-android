@@ -1,6 +1,8 @@
 package ai.opencode.feature.transcript.user
 
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.core.ui.OpenCodeShape
+import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.CachedImage
 import ai.opencode.feature.media.FileAttachmentCard
@@ -30,9 +32,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,9 +46,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -54,6 +60,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -72,8 +79,8 @@ private fun TileSpinner() {
 }
 
 /** The image a tile loads, decoded off the main thread. */
-private suspend fun loadImage(server: OpenCodeServer?, attachment: OpenCodeImageAttachment): MediaImageResult =
-    withContext(Dispatchers.Default) { MediaReferenceResolver.loadImage(server, attachment) }
+private suspend fun loadImage(server: OpenCodeServer?, attachment: OpenCodeImageAttachment, mosaic: Boolean = false): MediaImageResult =
+    withContext(Dispatchers.Default) { MediaReferenceResolver.loadImage(server, attachment, mosaic) }
 
 /**
  * One image of a user message's strip: inline bytes, a `media:<hash>` reference loaded through
@@ -155,6 +162,9 @@ internal fun UserImageAttachmentTile(
 
 /** Static helpers for the tool image tiles. */
 object ToolImageMosaicTile {
+    fun previewID(mediaIDs: List<String>, failed: Boolean): String? =
+        if (failed) mediaIDs.getOrNull(1) else mediaIDs.first()
+
     /**
      * The load task's identity. It includes whether the image is shown, so the task runs again
      * when a memory warning empties the caches under a tile shown warm, not only for a new hash
@@ -164,7 +174,11 @@ object ToolImageMosaicTile {
         "${server?.persistenceID ?: ""}|${hash ?: ""}#$attempt|$hasImage"
 }
 
-/** One tile of a tool group's image strip: inline bytes, a `media:<hash>` reference, or an unavailable placeholder. */
+/**
+ * One tile of a tool group's image strip: inline bytes, a `media:<hash>` reference, or an
+ * unavailable placeholder. A [mosaic] tile loads the smaller thumbnail, and one with extra
+ * [mediaIDs] shows +N for the images after it.
+ */
 @Composable
 internal fun ToolImageMosaicTile(
     attachment: OpenCodeImageAttachment,
@@ -173,6 +187,8 @@ internal fun ToolImageMosaicTile(
     total: Int,
     onPreview: (String) -> Unit,
     modifier: Modifier = Modifier,
+    mosaic: Boolean = false,
+    mediaIDs: List<String> = listOf(attachment.id),
 ) {
     val server = LocalTranscriptRowContext.current.server
     var loadedImage by remember(attachment.id) { mutableStateOf<Bitmap?>(null) }
@@ -186,13 +202,20 @@ internal fun ToolImageMosaicTile(
     // Keeps a white image's edge visible on a white transcript.
     val separator = OpenCodeTheme.colors.border.let { it.copy(alpha = it.alpha * 0.6f) }
     val framed = modifier.fillMaxSize().clip(shape).border(0.5.dp, separator, shape)
+    val failed = isUnavailable || (retryState.isTransientFailure && resolved == null)
+    val previewID = ToolImageMosaicTile.previewID(mediaIDs, failed)
+    val hiddenCount = mediaIDs.size - 1
     when {
-        isUnavailable -> MediaAttachmentUnavailableView(attachment.name, framed)
-        retryState.isTransientFailure && resolved == null ->
+        previewID == null && isUnavailable -> MediaAttachmentUnavailableView(attachment.name, framed)
+        previewID == null ->
             MediaAttachmentUnavailableView(attachment.name, framed, onRetry = { retryState = retryState.retry() }, isTransientFailure = true)
         else -> {
-            val dragData = MediaReferenceResolver.resolvedData(attachment)
-            val openDescription = stringResource(R.string.transcript_tool_image_open_numbered_description, index + 1, total)
+            val dragData = if (hiddenCount > 0) null else MediaReferenceResolver.resolvedData(attachment)
+            val openDescription = if (hiddenCount > 0) {
+                pluralStringResource(R.plurals.transcript_tool_image_show_more, hiddenCount, hiddenCount)
+            } else {
+                stringResource(R.string.transcript_tool_image_open_numbered_description, index + 1, total)
+            }
             Box(
                 Modifier
                     .transcriptDragSource(
@@ -202,7 +225,7 @@ internal fun ToolImageMosaicTile(
                     .then(framed)
                     // Behind transparent images, and while one loads.
                     .background(cardFill())
-                    .clickable { onPreview(attachment.id) }
+                    .clickable { onPreview(previewID) }
                     .clearAndSetSemantics {
                         contentDescription = openDescription
                         role = Role.Button
@@ -211,15 +234,30 @@ internal fun ToolImageMosaicTile(
                 contentAlignment = Alignment.Center,
             ) {
                 if (resolved != null) {
-                    MediaThumbnail(resolved, listOf(attachment.id), Modifier.fillMaxSize(), fits = true, cornerRadius = radius)
-                } else if (attachment.mediaHash != null) {
+                    MediaThumbnail(resolved, mediaIDs, Modifier.fillMaxSize(), fits = true, cornerRadius = radius)
+                } else if (!failed && attachment.mediaHash != null) {
                     TileSpinner()
                 }
+                if (hiddenCount > 0) {
+                    Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.42f)), contentAlignment = Alignment.Center) {
+                        Text(
+                            "+$hiddenCount",
+                            color = Color.White,
+                            style = OpenCodeTextStyles.headline.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                            maxLines = 1,
+                            modifier = Modifier
+                                .background(Color.Black.copy(alpha = 0.6f), OpenCodeShape.control)
+                                .border(0.5.dp, Color.White.copy(alpha = 0.22f), OpenCodeShape.control)
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                        )
+                    }
+                }
             }
+            if (failed) return
             LaunchedEffect(ToolImageMosaicTile.loadKey(server, attachment.mediaHash, retryState.attempt, resolved != null)) {
                 if (attachment.mediaHash == null || resolved != null) return@LaunchedEffect
                 retryState = retryState.beginLoad()
-                when (val result = loadImage(server, attachment)) {
+                when (val result = loadImage(server, attachment, mosaic)) {
                     is MediaImageResult.Success -> loadedImage = result.image
                     is MediaImageResult.Failure -> retryState = retryState.copy(failure = result.failure)
                 }

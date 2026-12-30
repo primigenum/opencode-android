@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Meld je aan in je browser, sla een API-sleutel op of gebruik inloggegevens die al op je OpenCode-server staan.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Start vanuit /connect om meteen na het verbinden een van de nieuwe modellen te kiezen. Je kunt op elk moment van account wisselen, of een account hernoemen of verwijderen.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Typ /connect in de berichtinvoer en kies een aanbieder</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Opent de sessie waarin je bezig was. Kies Nieuwe sessie of een specifieke sessie in Instellingen › Sessies.</string>
 </resources>

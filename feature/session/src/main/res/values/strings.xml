@@ -13,6 +13,7 @@
     <string name="session_background_work_show_shell_label">Show the shell’s output</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Show the goal</string>
+    <string name="session_goal_capsule">Goal</string>
     <string name="session_goal_following">Following goal</string>
     <string name="session_goal_paused">Goal paused</string>
     <string name="session_goal_reached">Goal reached</string>
@@ -80,6 +81,7 @@
     <string name="session_unread">Unread</string>
     <string name="session_mute">Mute</string>
     <string name="session_muted">Muted</string>
+    <string name="session_open_at_launch">Open at Launch</string>
     <string name="session_compact">Compact</string>
     <string name="session_fork">Fork</string>
     <string name="session_toggle_on_description">On</string>
@@ -234,6 +236,10 @@
         <item quantity="one">%1$d script</item>
         <item quantity="other">%1$d scripts</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d background</item>
+        <item quantity="other">%1$d background</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>
     <string name="session_background_work_elapsed_minutes">%1$dm %2$ss</string>
@@ -281,6 +287,7 @@
     <string name="session_undo_message_failed">Couldn’t undo the message: %1$s</string>
     <string name="session_revert_failed">Couldn’t revert</string>
     <string name="session_revert_failed_details">Couldn’t revert: %1$s</string>
+    <string name="session_request_reply_refused">The server refused this reply</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Couldn’t Rename Session</string>
@@ -318,6 +325,9 @@
     <string name="session_starter_project_purpose">What does this project do?</string>
     <string name="session_starter_code_tour">Give me a quick tour of the code</string>
     <string name="session_starter_recent_changes">What changed here recently?</string>
+    <string name="session_starter_get_set_up">Help me get set up with OpenCode</string>
+    <string name="session_starter_what_can_you_do">What can you help me with?</string>
+    <string name="session_starter_organize_plan">Help me organize a list or plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Couldn’t refresh output</string>

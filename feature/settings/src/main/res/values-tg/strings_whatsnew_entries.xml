@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Дар браузер ворид шавед, API калид захира кунед ё ҳисоберо, ки аллакай дар сервери OpenCode-и шумо ворид шудааст, истифода баред.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Аз /connect оғоз кунед, то фавран пас аз пайвастшавӣ яке аз моделҳои навро интихоб кунед. Дар дилхоҳ вақт байни ҳисобҳо гузаред, номашонро иваз кунед ё онҳоро хориҷ кунед.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Дар майдони паём /connect нависед ва таъминкунандаро интихоб кунед</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Сессияеро, ки дар он будед, мекушояд. Дар Танзимотҳо › Сессияҳо «Сеанси нав» ё сессияи мушаххасро интихоб кунед.</string>
 </resources>

@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Lista sesji</string>
     <string name="settings_sessions_group_by">Grupuj według</string>
     <string name="settings_sessions_open_sessions">Otwarte sesje</string>
+    <string name="settings_sessions_open_at_launch">Otwieraj przy starcie</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nowa sesja</string>
+    <string name="settings_sessions_open_at_launch_last_session">Ostatnia sesja</string>
+    <string name="settings_sessions_open_at_launch_footer">Co aplikacja pokazuje, gdy ją otwierasz lub wracasz po przerwie. Wybierz sesję opcją „Otwieraj przy starcie” w jej menu.</string>
     <string name="settings_sessions_open_sessions_footer">Opcja „Otwarte sesje” utrzymuje otwierane sesje na górze listy, dopóki ich nie zamkniesz.</string>
     <string name="settings_sessions_servers_header">Pokaż sesje z</string>
     <string name="settings_sessions_servers_footer">Lista sesji pokazuje też sesje z innych twoich serwerów. Otwarcie jednej z nich przełącza na jej serwer.</string>
@@ -164,10 +168,6 @@
     <string name="settings_connections_form_open_link">Otwórz link</string>
     <string name="settings_connections_form_finished">Gotowe</string>
     <string name="settings_connections_form_number">Oczekiwano liczby</string>
-    <string name="settings_server_config_name">Nazwa konfiguracji</string>
-    <string name="settings_server_paste_code">Wklej kod</string>
-    <string name="settings_server_sign_in">Zaloguj się</string>
-    <string name="settings_server_needs_auth">Narzędzia działają po zalogowaniu. Logowanie otwiera %1$s w przeglądarce.</string>
     <string name="settings_connections_connecting">Łączenie…</string>
     <string name="settings_connections_browser_description">Otworzy się przeglądarka, w której zalogujesz się do %1$s. Wróć tutaj, gdy skończysz.</string>
     <string name="settings_connections_code_description">Otworzy się przeglądarka, w której zalogujesz się do %1$s. Wklej poniżej otrzymany kod autoryzacji.</string>
@@ -335,6 +335,10 @@
     <string name="settings_server_rename_message">Ta nazwa jest używana tylko na tym urządzeniu: %1$s. Zostaw puste, aby użyć „%2$s”.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Nazwa konfiguracji</string>
+    <string name="settings_server_paste_code">Wklej kod</string>
+    <string name="settings_server_sign_in">Zaloguj się</string>
+    <string name="settings_server_needs_auth">Narzędzia działają po zalogowaniu. Logowanie otwiera %1$s w przeglądarce.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serwery</string>

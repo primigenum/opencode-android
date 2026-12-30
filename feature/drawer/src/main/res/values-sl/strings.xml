@@ -158,6 +158,7 @@
         <item quantity="few">%1$d sej ni bilo mogoče izbrisati.</item>
         <item quantity="other">%1$d sej ni bilo mogoče izbrisati.</item>
     </plurals>
+    <string name="drawer_rename_session_error">Seje »%1$s« ni bilo mogoče preimenovati.</string>
     <string name="drawer_archive_error">Seje »%1$s« ni bilo mogoče arhivirati.</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d seje ni bilo mogoče arhivirati.</item>

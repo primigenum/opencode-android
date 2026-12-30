@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Показать вывод оболочки</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Показать цель</string>
+    <string name="session_goal_capsule">Цель</string>
     <string name="session_goal_following">Работа над целью</string>
     <string name="session_goal_paused">Цель на паузе</string>
     <string name="session_goal_reached">Цель достигнута</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Непрочитанная</string>
     <string name="session_mute">Отключить уведомления</string>
     <string name="session_muted">Уведомления отключены</string>
+    <string name="session_open_at_launch">Открывать при запуске</string>
     <string name="session_compact">Сжать сессию</string>
     <string name="session_fork">Создать ответвление</string>
     <string name="session_toggle_on_description">Включено</string>
@@ -173,9 +175,9 @@
     <string name="session_shell_stop_confirm_title">Остановить эту оболочку?</string>
     <string name="session_shell_stop_confirm_message">Выполнение команды прекратится. Вывод останется здесь, пока вы его не закроете.</string>
     <string name="session_shell_stop">Остановить оболочку</string>
+    <string name="session_shell_copy_output">Копировать вывод</string>
     <string name="session_shell_output_description">Вывод оболочки</string>
     <string name="session_terminal_output_description">Вывод терминала</string>
-    <string name="session_shell_copy_output">Копировать вывод</string>
     <string name="session_shell_share_output">Поделиться выводом</string>
     <string name="session_shell_earlier_output_hidden">Предыдущий вывод скрыт</string>
     <string name="session_shell_showing_last_output">Показаны последние 4 МБ</string>
@@ -249,6 +251,12 @@
         <item quantity="many">%1$d скриптов</item>
         <item quantity="other">%1$d скрипта</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d в фоне</item>
+        <item quantity="few">%1$d в фоне</item>
+        <item quantity="many">%1$d в фоне</item>
+        <item quantity="other">%1$d в фоне</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d с</string>
     <string name="session_background_work_elapsed_minutes">%1$d мин %2$s с</string>
@@ -296,6 +304,7 @@
     <string name="session_undo_message_failed">Не удалось отменить сообщение: %1$s</string>
     <string name="session_revert_failed">Не удалось сбросить изменения</string>
     <string name="session_revert_failed_details">Не удалось сбросить изменения: %1$s</string>
+    <string name="session_request_reply_refused">Сервер отклонил этот ответ</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Не удалось переименовать сессию</string>
@@ -337,6 +346,9 @@
     <string name="session_starter_project_purpose">Что делает этот проект?</string>
     <string name="session_starter_code_tour">Кратко расскажи, как устроен код</string>
     <string name="session_starter_recent_changes">Что здесь недавно изменилось?</string>
+    <string name="session_starter_get_set_up">Помоги настроить OpenCode</string>
+    <string name="session_starter_what_can_you_do">Чем ты можешь помочь?</string>
+    <string name="session_starter_organize_plan">Помоги составить список или план</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Не удалось обновить вывод</string>

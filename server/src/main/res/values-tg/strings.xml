@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Бор кардани тафсилоти сервер нашуд</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Муҳлати ин рамзи ҷуфткунӣ гузаштааст ё он аллакай истифода шудааст. `opencode pair --remote`-ро аз нав иҷро кунед.</string>
-    <string name="server_error_pairing_unsupported">Ин сервер истинодҳои ҷуфткуниро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
+    <string name="server_error_pairing_expired">Муҳлати ин рамзи ҷуфткунӣ гузаштааст ё он аллакай истифода шудааст. Пайвандҳои ҷуфткунӣ танҳо як бор кор мекунанд ва муҳлаташон зуд мегузарад — пешнамоиши истинод дар Messages ё Slack метавонад онҳоро истифода барад. Дар OpenCode Desktop аз Танзимотҳо › Ҷуфткунӣ рамзи нав гиред ё `opencode pair --remote`-ро иҷро кунед.</string>
+    <string name="server_error_pairing_unsupported">Ҷуфтшавӣ нашуд, зеро ин сервер пайвандҳои ҷуфткуниро дастгирӣ намекунад. Дар компютери худ OpenCode Desktop ё CLI-ро навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">URL-и дурусти HTTP ё HTTPS-и серверро ворид кунед.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s ГБ</string>
     <string name="server_file_size_terabytes">%1$s ТБ</string>
     <string name="server_autocomplete_folder_project">Лоиҳа</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Хона</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Файл</string>

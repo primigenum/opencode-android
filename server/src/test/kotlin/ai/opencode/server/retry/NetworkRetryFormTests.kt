@@ -4,6 +4,7 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import ai.opencode.server.testing.expectClientError
@@ -16,7 +17,7 @@ import org.junit.Test
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
-/** Form replies and dismissals read the form back before failing. */
+/** Form replies and dismissals, and permission replies, read the request back before failing. */
 class NetworkRetryFormTests {
     @get:Rule val isolation = TestIsolationRule()
 
@@ -140,6 +141,50 @@ class NetworkRetryFormTests {
         }.use { fixture ->
             retrying { client.cancelForm(fixture.server, "ses_1", "frm_1", null) }
             assertEquals(listOf("DELETE /api/session/ses_1/form/frm_1", "GET /api/session/ses_1/form/frm_1"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun aPermissionReplyTheServerNoLongerHasIsSettled() = runTest {
+        // Answered elsewhere: the reply gets 404, and sending again can't take.
+        WireFixture { Reply.Json(404, "{}") }.use { fixture ->
+            val error = expectClientError { retrying { client.replyPermission(fixture.server, "ses_1", "per_1", OpenCodePermissionReply.Once, null) } }
+            assertTrue(error.requestSettled)
+            assertEquals("No longer waiting", error.message)
+            assertEquals(listOf("POST /api/session/ses_1/permission/per_1/reply"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun aPermissionReplyOnADeadConnectionIsReadBackAndSentAgainOnlyWhilePending() = runTest {
+        val posts = AtomicInteger(0)
+        WireFixture { request ->
+            when (request.route) {
+                "POST /api/session/ses_1/permission/per_1/reply" ->
+                    if (posts.incrementAndGet() <= 1) Reply.Failure(UrlErrorCode.NETWORK_CONNECTION_LOST) else Reply.status(204)
+                "GET /api/session/ses_1/permission/per_1" ->
+                    Reply.Json(200, """{"data":{"id":"per_1","sessionID":"ses_1","action":"shell","resources":[]}}""")
+                else -> Reply.status(404)
+            }
+        }.use { fixture ->
+            retrying { client.replyPermission(fixture.server, "ses_1", "per_1", OpenCodePermissionReply.Once, null) }
+            assertEquals(
+                listOf(
+                    "POST /api/session/ses_1/permission/per_1/reply",
+                    "GET /api/session/ses_1/permission/per_1",
+                    "POST /api/session/ses_1/permission/per_1/reply",
+                ),
+                fixture.requests.map { it.route },
+            )
+        }
+
+        // Gone by the time it's read back: it landed, or was answered elsewhere.
+        WireFixture { request ->
+            if (request.route == "GET /api/session/ses_1/permission/per_1") Reply.Json(404, "{}") else Reply.Failure(UrlErrorCode.NETWORK_CONNECTION_LOST)
+        }.use { fixture ->
+            val error = expectClientError { retrying { client.replyPermission(fixture.server, "ses_1", "per_1", OpenCodePermissionReply.Once, null) } }
+            assertTrue(error.requestSettled)
+            assertEquals(1, fixture.requests.count { it.method == "POST" })
         }
     }
 }

@@ -88,6 +88,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
@@ -345,7 +346,7 @@ private fun ResonanceLinkFields(
             value = content.entry.link,
             onValueChange = onLinkChange,
             placeholder = stringResource(R.string.settings_resonance_link_placeholder),
-            style = ResonanceText.fieldMono,
+            style = ResonanceText.fieldMono.copy(textDirection = TextDirection.Ltr),
             palette = palette,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.None,
@@ -380,7 +381,7 @@ private fun ResonanceAddressFields(
             value = content.entry.link,
             onValueChange = onAddressChange,
             placeholder = ADDRESS_PLACEHOLDER,
-            style = ResonanceText.fieldMono,
+            style = ResonanceText.fieldMono.copy(textDirection = TextDirection.Ltr),
             palette = palette,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.None,
@@ -400,7 +401,7 @@ private fun ResonanceAddressFields(
             value = content.entry.username,
             onValueChange = onUsernameChange,
             placeholder = USERNAME_PLACEHOLDER,
-            style = ResonanceText.field,
+            style = ResonanceText.field.copy(textDirection = TextDirection.Ltr),
             palette = palette,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions.Default,
@@ -423,7 +424,7 @@ private fun ResonanceAddressFields(
                 value = content.entry.password,
                 onValueChange = onPasswordChange,
                 placeholder = passwordLabel,
-                style = ResonanceText.field,
+                style = ResonanceText.field.copy(textDirection = TextDirection.Ltr),
                 palette = palette,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = if (revealsPassword) KeyboardType.Text else KeyboardType.Password,
@@ -505,7 +506,7 @@ private fun ResonanceHeaderFields(
                     value = header.name,
                     onValueChange = { value -> update(index) { it.copy(name = value) } },
                     placeholder = stringResource(R.string.settings_resonance_header_name),
-                    style = ResonanceText.fieldMono,
+                    style = ResonanceText.fieldMono.copy(textDirection = TextDirection.Ltr),
                     palette = palette,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                     keyboardActions = KeyboardActions.Default,
@@ -518,7 +519,7 @@ private fun ResonanceHeaderFields(
                     value = header.value,
                     onValueChange = { value -> update(index) { it.copy(value = value) } },
                     placeholder = stringResource(R.string.settings_resonance_header_value),
-                    style = ResonanceText.fieldMono,
+                    style = ResonanceText.fieldMono.copy(textDirection = TextDirection.Ltr),
                     palette = palette,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                     keyboardActions = KeyboardActions.Default,
@@ -620,7 +621,7 @@ private fun ResonanceTextField(
             .semantics { contentDescription = accessibilityLabel },
         decorationBox = { inner ->
             Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.CenterStart) {
-                if (value.isEmpty()) Text(placeholder, style = style, color = palette.fg3, maxLines = 1)
+                if (value.isEmpty()) Text(placeholder, style = style.copy(textDirection = TextDirection.Content), color = palette.fg3, maxLines = 1)
                 inner()
             }
         },

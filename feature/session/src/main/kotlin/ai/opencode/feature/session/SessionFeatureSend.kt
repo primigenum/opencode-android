@@ -145,7 +145,6 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
             var next = removeFailedSend(action.id, state)
             val cache = publishCache(next)
             next = returnToComposer(failed.pending, next)
-            // The sends that waited behind it go on.
             if (next.hasMovingLocalPrompt) next = next.copy(isAwaitingReply = true)
             return Reduced(next, cache)
         }
@@ -637,7 +636,7 @@ internal fun SessionFeature.submit(
     // The composer's model as it is now, even for a retry: a pick made since the send failed goes with it.
     // A delivery job brings the picks captured on its origin instead.
     val model = if (picks != null) picks.model else next.sendModel
-    val agent = if (picks != null) picks.agent else if (next.agentSelection.isEnabled.value) next.sendAgent else null
+    val agent = if (picks != null) picks.agent else next.waitingAgent
     // Every send before the session exists goes to the one its first send creates.
     val lane: PromptOutbox.Lane
     val current = next.session
@@ -655,9 +654,7 @@ internal fun SessionFeature.submit(
     // Sending returns a browsing reader to the end: the window lets go of the rows they were reading
     // in this same update, not one frame into the list's glide back.
     if (!isRetry) next = next.copy(browsingWindowStartID = null)
-    // Behind a failed or stopped send nothing goes until the reader acts, so nothing is working; a
-    // retry is what lets the lane go again.
-    if (isRetry || !promptOutbox.isHeld(lane, next.server.persistenceID)) next = next.copy(isAwaitingReply = true)
+    next = next.copy(isAwaitingReply = true)
     val requestEpoch = next.nextPromptRequestEpoch + 1
     next = next.copy(
         nextPromptRequestEpoch = requestEpoch,
@@ -670,7 +667,7 @@ internal fun SessionFeature.submit(
         mentions = mentions, chips = chips, quotes = quotes, dictated = dictated,
     )
     if (wasRunning) {
-        next = enqueueRunningPrompt(pending, next, isRetry = isRetry)
+        next = enqueueRunningPrompt(pending, next)
         next = next.copy(sentDeliveries = next.sentDeliveries + (messageID to delivery))
         if (delivery == OpenCodeDelivery.Queue && model != null) next = next.copy(queuedPicks = next.queuedPicks + (messageID to model))
         if (delivery == OpenCodeDelivery.Queue && agent != null) next = next.withQueuedAgentPicks(next.queuedAgentPicks + (messageID to agent))
@@ -678,7 +675,7 @@ internal fun SessionFeature.submit(
         // bubble; a queued one flies into the pill instead.
         if (!isRetry) next = next.copy(lastSentItemID = messageID, sendGeneration = next.sendGeneration + 1)
     } else if (isRetry && SessionFeature.containsMessage(messageID, next.items)) {
-        // A retried bubble keeps its place, ahead of the sends that waited behind it.
+        // A retried bubble keeps its row in an idle session.
     } else {
         val previousFirstID = if (wasBrowsing) null else next.visibleItems.firstOrNull()?.id
         val rows = SessionFeature.promptRows(messageID, text, localImages(attachments, messageID), attachments, files, quotes)
@@ -736,7 +733,8 @@ internal fun releaseAutoBackgroundClaim(messageID: String, state: State): State 
 /** A pick waits for the next send. A draft's model goes with every send until its session exists (`sendModel`). */
 internal fun pick(model: OpenCodeModelRef, state: State): State {
     val next = state.copy(currentModel = model)
-    return if (next.session != null) next.copy(pendingModel = model) else next
+    if (next.session != null) return next.copy(pendingModel = model)
+    return next.copy(agentSelection = next.agentSelection.copy(automaticModel = null))
 }
 
 /**

@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Список сессий</string>
     <string name="settings_sessions_group_by">Группировка</string>
     <string name="settings_sessions_open_sessions">Открытые сессии</string>
+    <string name="settings_sessions_open_at_launch">Открывать при запуске</string>
+    <string name="settings_sessions_open_at_launch_new_session">Новая сессия</string>
+    <string name="settings_sessions_open_at_launch_last_session">Последняя сессия</string>
+    <string name="settings_sessions_open_at_launch_footer">Что приложение показывает при открытии или возвращении после перерыва. Выбрать сессию можно через «Открывать при запуске» в её меню.</string>
     <string name="settings_sessions_open_sessions_footer">Параметр «Открытые сессии» оставляет сессии, которые вы открываете, вверху списка, пока вы их не закроете.</string>
     <string name="settings_sessions_servers_header">Показывать сессии с серверов</string>
     <string name="settings_sessions_servers_footer">В списке сессий также отображаются сессии с других ваших серверов. При открытии одной из них вы переключитесь на её сервер.</string>
@@ -164,10 +168,6 @@
     <string name="settings_connections_form_open_link">Открыть ссылку</string>
     <string name="settings_connections_form_finished">Готово</string>
     <string name="settings_connections_form_number">Введите число</string>
-    <string name="settings_server_config_name">Имя конфигурации</string>
-    <string name="settings_server_paste_code">Вставить код</string>
-    <string name="settings_server_sign_in">Войти</string>
-    <string name="settings_server_needs_auth">Инструменты работают после входа. Вход откроет %1$s в вашем браузере.</string>
     <string name="settings_connections_connecting">Подключение…</string>
     <string name="settings_connections_browser_description">Откроется браузер для входа в %1$s. Когда закончите, вернитесь сюда.</string>
     <string name="settings_connections_code_description">Откроется браузер для входа в %1$s. Вставьте полученный код авторизации ниже.</string>
@@ -335,6 +335,10 @@
     <string name="settings_server_rename_message">Имя используется только на этом устройстве: %1$s. Оставьте поле пустым, чтобы использовать «%2$s».</string>
     <string name="settings_server_status">Статус</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+    <string name="settings_server_config_name">Имя конфигурации</string>
+    <string name="settings_server_paste_code">Вставить код</string>
+    <string name="settings_server_sign_in">Войти</string>
+    <string name="settings_server_needs_auth">Инструменты работают после входа. Вход откроет %1$s в вашем браузере.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Серверы</string>

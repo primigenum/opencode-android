@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Häälühendust ei saanud luua.</string>
     <string name="voice_error_safety_filter">Turvafilter lõpetas häälkõne.</string>
     <string name="voice_error_audio_reset">Süsteem lähtestas heli. Alusta kõnet uuesti.</string>
+    <string name="voice_error_call_start_failed">Häälkõne alustamine ebaõnnestus</string>
+    <string name="voice_error_call_continue_failed">Häälkõne jätkamine ebaõnnestus</string>
     <string name="voice_error_missing_phone_key">Hääle kasutamiseks lisa seadetes oma %1$s API klahv.</string>
 
     <!-- Voice accents -->
@@ -184,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
-    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_call_log_duration_minutes">%1$d min %2$d s</string>
+    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_replay_to_delegator">→ Delegeerija</string>
     <string name="voice_replay_to_voice">→ Hääl</string>
     <string name="voice_replay_audio">Heli</string>

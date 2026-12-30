@@ -119,8 +119,8 @@
     <string name="server_error_load_server_details">Није могуће учитати детаље сервера</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Овај код за упаривање је истекао или је већ искоришћен. Поново покрените `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Овај сервер не подржава везе за упаривање. Ажурирајте OpenCode на рачунару или ручно унесите сервер.</string>
+    <string name="server_error_pairing_expired">Овај код за упаривање је истекао или је већ искоришћен. Везе за упаривање важе само једном и брзо истичу — прегледи веза у апликацијама Messages или Slack могу да их искористе. Узмите нови код из Подешавања › Упаривање у OpenCode десктоп апликацији или покрените `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Није могуће упарити јер овај сервер не подржава везе за упаривање. Ажурирајте OpenCode Десктоп или CLI на рачунару, или унесите сервер ручно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Унесите важећи HTTP или HTTPS URL сервера.</string>
@@ -171,6 +171,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Пројекат</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Почетна фасцикла</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Датотека</string>

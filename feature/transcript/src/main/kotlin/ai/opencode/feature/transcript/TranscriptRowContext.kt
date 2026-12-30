@@ -1,5 +1,8 @@
 package ai.opencode.feature.transcript
 
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.haptics.Haptic
+import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeRunError
@@ -36,7 +39,10 @@ data class RowProps(
  * open does not reopen it. Thoughts and notices pass no run state and keep only [choices].
  */
 @Stable
-class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbosity.Low) {
+class TranscriptDisclosureState(
+    verbosity: TranscriptVerbosity = TranscriptVerbosity.Low,
+    private val haptics: HapticsClient = dependency(HapticsClient),
+) {
     var verbosity by mutableStateOf(verbosity)
         private set
 
@@ -68,8 +74,9 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
     }
 
     /**
-     * Opens or closes [id] in the row for [entryID]. Opening a tool row with [running] true marks
-     * it to close when the run ends; any other toggle clears that mark.
+     * Opens or closes [id] in the row for [entryID]. Opening plays [Haptic.selection]; closing
+     * stays quiet. Opening a tool row with [running] true marks it to close when the run ends; any
+     * other toggle clears that mark.
      */
     fun toggle(
         kind: Kind,
@@ -80,6 +87,7 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
         running: Boolean? = null,
     ) {
         val opening = !isOpen(kind, id, startsOpen, running)
+        if (opening) haptics.play(Haptic.selection)
         val toggle = {
             setOpen(kind, id, opening)
             if (kind == Kind.Tools) {

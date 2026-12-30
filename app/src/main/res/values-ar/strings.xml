@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">تعذّرت إضافة العناصر المشتركة</string>
+    <string name="app_alert_open_session_failed_title">تعذّر فتح الجلسة</string>
+    <string name="app_alert_pairing_failed_title">تعذّر الإقران بالخادم</string>
+    <string name="app_pairing_confirm">إقران</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">الخوادم</string>
+    <string name="app_servers_back_description">العودة إلى %1$s</string>
+    <string name="app_server_fallback_name">الخادم</string>
+    <string name="app_connection_intro_returning">تابع من حيث توقفت، أو أقرن كمبيوتر آخر.</string>
+    <string name="app_connection_enter_manually">إدخال خادم يدويًا</string>
+    <string name="app_connection_scan_pairing_code">مسح رمز الإقران</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">جارٍ الاتصال</string>
+    <string name="app_servers_edit_description">تعديل %1$s</string>
+    <string name="app_servers_remove_description">إزالة %1$s</string>
+    <string name="app_servers_remove_confirm_title">إزالة %1$s؟</string>
+    <string name="app_servers_remove_confirm_message">سيؤدي هذا إلى نسيان العنوان وكلمة المرور على هذا %1$s. لن تتأثر الجلسات على الخادم.</string>
+    <string name="app_servers_remove_confirm">إزالة الخادم</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">المرحلة: %1$s</string>
+    <string name="app_error_server">الخادم: %1$s</string>
+    <string name="app_error_attempt">المحاولة: %1$d</string>
+    <string name="app_error_copy_report">نسخ تقرير الخطأ</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">خادم جديد</string>
+    <string name="app_server_form_edit_title">تعديل الخادم</string>
+    <string name="app_server_form_name">الاسم</string>
+    <string name="app_server_form_address">عنوان URL للخادم</string>
+    <string name="app_server_form_username">اسم المستخدم</string>
+    <string name="app_server_form_password">كلمة المرور</string>
+    <string name="app_server_form_hide_password_description">إخفاء كلمة المرور</string>
+    <string name="app_server_form_show_password_description">إظهار كلمة المرور</string>
+    <string name="app_server_form_connect">اتصال</string>
+    <string name="app_server_form_save_and_connect">حفظ واتصال</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">الترويسات</string>
+    <string name="app_server_form_header_name">الاسم</string>
+    <string name="app_server_form_header_name_description">اسم الترويسة %1$d</string>
+    <string name="app_server_form_header_value">القيمة</string>
+    <string name="app_server_form_header_value_description">قيمة الترويسة %1$d</string>
+    <string name="app_server_form_header_remove_description">إزالة الترويسة %1$d</string>
+    <string name="app_server_form_header_add">إضافة ترويسة</string>
+    <string name="app_server_form_headers_detail">تُرسل مع كل طلب لبروكسي أمام الخادم مثل Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">«%1$s» ليس اسم ترويسة صالحًا</string>
+    <string name="app_server_form_header_invalid_value">لا يمكن أن تحتوي قيمة %1$s على فاصل سطر</string>
+    <string name="app_server_form_name_placeholder">اختياري</string>
+    <string name="app_connection_progress_pairing">جارٍ الإقران</string>
+    <string name="app_connection_progress_connecting">جارٍ الاتصال</string>
+    <string name="app_connection_progress_loading_sessions">جارٍ تحميل الجلسات</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">الإقران بـ %1$s؟</string>
+    <string name="app_pairing_confirm_try_one">سيجرّب OpenCode %1$s وينتقل إلى أول عنوان يستجيب.</string>
+    <string name="app_pairing_confirm_pair_one">سيقترن OpenCode بـ %1$s وينتقل إليه.</string>
+    <string name="app_pairing_confirm_try_two">سيجرّب OpenCode %1$s و%2$s وينتقل إلى أول عنوان يستجيب.</string>
+    <string name="app_pairing_confirm_try_many">سيجرّب OpenCode %1$s و%2$s وينتقل إلى أول عنوان يستجيب.</string>
+    <string name="app_pairing_confirm_replaces">%1$s قد يتم استبدال بيانات الاعتماد المحفوظة لـ %2$s.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">الإقران</string>
+    <string name="app_error_phase_connect">الاتصال</string>
+    <string name="app_error_phase_load_sessions">تحميل الجلسات</string>
+    <string name="app_error_candidate_detail">المرشّح %1$d: %2$s</string>
+    <string name="app_error_invalid_address">غير متاح (عنوان غير صالح)</string>
+    <string name="app_error_title_pair">تعذّر الإقران</string>
+    <string name="app_error_title_load_sessions">تعذّر تحميل الجلسات</string>
+    <string name="app_error_title_connect">تعذّر الاتصال بـ %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">تعذّر الاتصال بـ %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">الخادم</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">الاسم</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">الحافظة فارغة</string>
+    <string name="app_paste_not_a_pairing_link">هذا ليس رابط إقران</string>
+    <string name="app_server_no_longer_saved">لم يعد هذا الخادم محفوظًا على هذا %1$s. اتصل به مجددًا لفتح الجلسة.</string>
+    <string name="app_session_no_longer_available">ربما تم حذفها، أو قد يكون الخادم غير متاح.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">تم الاتصال بـ %1$s</string>
+    <string name="app_pairing_invalid_code">هذا ليس رمز إقران لـ OpenCode. افتح الإعدادات › الإقران في OpenCode Desktop أو شغّل opencode pair --remote، ثم امسح رمز QR أو الصق الرابط.</string>
+    <string name="app_pairing_unusable_address">تعذّر استخدام «%1$s» من رمز الإقران هذا: %2$s.</string>
+    <string name="app_pairing_loopback">يستمع هذا الخادم على localhost فقط، لذا لا يمكن لهذا %1$s الوصول إليه. افتح الإعدادات › الإقران في OpenCode Desktop أو شغّل opencode pair --remote للاتصال من أي شبكة.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">لم يعد الخادم الذي شاركت إليه محفوظًا على هذا الجهاز. اتصل به مجددًا، ثم أعد المشاركة.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">آخر استخدام</string>
+    <string name="app_server_form_hint_new">الصق الرابط الذي يعرضه `opencode pair --remote` للإقران، أو استخدم العنوان وكلمة المرور اللذين يعمل بهما خادم OpenCode. غالبًا ما يكون اسم المستخدم opencode.</string>
+    <string name="app_server_form_hint_edit_paired">تُحفظ التغييرات بمجرد اتصال هذا الخادم. تم إقران هذا الخادم، لذا فإن كلمة مروره هي رمز جلسة؛ امسح رمز إقران جديدًا بدلًا من تغييرها.</string>
+    <string name="app_server_form_hint_edit">تُحفظ التغييرات بمجرد اتصال هذا الخادم.</string>
+</resources>

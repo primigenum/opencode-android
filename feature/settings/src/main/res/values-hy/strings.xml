@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Նիստերի ցուցակ</string>
     <string name="settings_sessions_group_by">Խմբավորել ըստ</string>
     <string name="settings_sessions_open_sessions">Բաց նիստեր</string>
+    <string name="settings_sessions_open_at_launch">Բացել մեկնարկին</string>
+    <string name="settings_sessions_open_at_launch_new_session">Նոր նիստ</string>
+    <string name="settings_sessions_open_at_launch_last_session">Վերջին նիստը</string>
+    <string name="settings_sessions_open_at_launch_footer">Այն, ինչ հավելվածը ցույց է տալիս, երբ բացում եք այն կամ որոշ ժամանակ անց վերադառնում։ Նիստ ընտրելու համար դրա մենյուում սեղմեք «Բացել մեկնարկին»։</string>
     <string name="settings_sessions_open_sessions_footer">«Բաց նիստեր»-ը ձեր բացած նիստերը պահում է ցուցակի վերևում, մինչև դրանք փակեք։</string>
     <string name="settings_sessions_servers_header">Որտեղից ցույց տալ նիստերը</string>
     <string name="settings_sessions_servers_footer">Նիստերի ցուցակում երևում են նաև ձեր մյուս սերվերների նիստերը։ Որևէ մեկը բացելիս կանցնեք դրա սերվերին։</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Բացել հղումը</string>
     <string name="settings_connections_form_finished">Ավարտեցի</string>
     <string name="settings_connections_form_number">Ակնկալվում է թիվ</string>
-    <string name="settings_server_config_name">Կոնֆիգուրացիայի անվանում</string>
-    <string name="settings_server_paste_code">Տեղադրել կոդը</string>
-    <string name="settings_server_sign_in">Մուտք գործել</string>
-    <string name="settings_server_needs_auth">Գործիքները աշխատում են մուտք գործելուց հետո։ Մուտքը %1$s-ը կբացի ձեր դիտարկիչում։</string>
     <string name="settings_connections_connecting">Կապ է հաստատվում…</string>
     <string name="settings_connections_browser_description">Կբացվի ձեր դիտարկիչը, որպեսզի մուտք գործեք %1$s։ Ավարտելուց հետո վերադարձեք այստեղ։</string>
     <string name="settings_connections_code_description">Կբացվի ձեր դիտարկիչը, որպեսզի մուտք գործեք %1$s։ Ստացված նույնականացման կոդը տեղադրեք ստորև։</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Անունն օգտագործվում է միայն այս %1$s-ում։ Դատարկ թողեք՝ «%2$s» օգտագործելու համար։</string>
     <string name="settings_server_status">Կարգավիճակ</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d մվ</string>
+    <string name="settings_server_config_name">Կոնֆիգուրացիայի անվանում</string>
+    <string name="settings_server_paste_code">Տեղադրել կոդը</string>
+    <string name="settings_server_sign_in">Մուտք գործել</string>
+    <string name="settings_server_needs_auth">Գործիքները աշխատում են մուտք գործելուց հետո։ Մուտքը %1$s-ը կբացի ձեր դիտարկիչում։</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Սերվերներ</string>

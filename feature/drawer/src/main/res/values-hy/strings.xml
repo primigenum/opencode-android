@@ -148,6 +148,7 @@
         <item quantity="one">Չհաջողվեց ջնջել %1$d նիստ</item>
         <item quantity="other">Չհաջողվեց ջնջել %1$d նիստ</item>
     </plurals>
+    <string name="drawer_rename_session_error">Չհաջողվեց վերանվանել «%1$s»-ը</string>
     <string name="drawer_archive_error">Չհաջողվեց արխիվացնել «%1$s»-ը</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Չհաջողվեց արխիվացնել %1$d նիստ</item>

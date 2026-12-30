@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">ހިއްސާކުރި ތަކެތި އިތުރުނުކުރެވުނު</string>
+    <string name="app_alert_open_session_failed_title">ސެޝަން ނުހުޅުވުނު</string>
+    <string name="app_alert_pairing_failed_title">ސަރވަރާ ޕެއަރ ނުކުރެވުނު</string>
+    <string name="app_pairing_confirm">ޕެއަރ ކުރާ</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">ސަރވަރތައް</string>
+    <string name="app_servers_back_description">އަނބުރާ %1$s އަށް</string>
+    <string name="app_server_fallback_name">ސަރވަރ</string>
+    <string name="app_connection_intro_returning">ކުރިން ހުއްޓާލި ހިސާބުން ކުރިއަށް ގެންދޭ، ނުވަތަ އެހެން ކޮމްޕިއުޓަރެއް ޕެއަރ ކުރޭ.</string>
+    <string name="app_connection_enter_manually">ސަރވަރެއް އަމިއްލައަށް ޖަހާ</string>
+    <string name="app_connection_scan_pairing_code">ޕެއަރިންގ ކޯޑް ސްކޭން ކުރާ</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">ގުޅުވަމުން</string>
+    <string name="app_servers_edit_description">%1$s އެޑިޓް ކުރާ</string>
+    <string name="app_servers_remove_description">%1$s ނައްތާލާ</string>
+    <string name="app_servers_remove_confirm_title">%1$s ނައްތާލަންވީތަ؟</string>
+    <string name="app_servers_remove_confirm_message">މިކަމުން މި %1$s ގައި ހުރި އެޑްރެހާއި ޕާސްވޯޑް ފޮހެލާނެ. ސަރވަރގައި ހުރި ސެޝަންތަކަކަށް އަސަރެއް ނުކުރާނެ.</string>
+    <string name="app_servers_remove_confirm">ސަރވަރ ނައްތާލާ</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">މަރުޙަލާ: %1$s</string>
+    <string name="app_error_server">ސަރވަރ: %1$s</string>
+    <string name="app_error_attempt">މަސައްކަތްކުރި ފަހަރު: %1$d</string>
+    <string name="app_error_copy_report">އެރަރ ރިޕޯޓް ކޮޕީކުރާ</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">އައު ސަރވަރ</string>
+    <string name="app_server_form_edit_title">ސަރވަރ އެޑިޓް ކުރާ</string>
+    <string name="app_server_form_name">ނަން</string>
+    <string name="app_server_form_address">ސަރވަރ އެޑްރެސް</string>
+    <string name="app_server_form_username">ޔޫޒަރނޭމް</string>
+    <string name="app_server_form_password">ޕާސްވޯޑް</string>
+    <string name="app_server_form_hide_password_description">ޕާސްވޯޑް ފޮރުވާ</string>
+    <string name="app_server_form_show_password_description">ޕާސްވޯޑް ދައްކާ</string>
+    <string name="app_server_form_connect">ގުޅުވާ</string>
+    <string name="app_server_form_save_and_connect">ރައްކާކޮށް ގުޅުވާ</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">ހެޑަރތައް</string>
+    <string name="app_server_form_header_name">ނަން</string>
+    <string name="app_server_form_header_name_description">ހެޑަރ %1$d ގެ ނަން</string>
+    <string name="app_server_form_header_value">ވެލިއު</string>
+    <string name="app_server_form_header_value_description">ހެޑަރ %1$d ގެ ވެލިއު</string>
+    <string name="app_server_form_header_remove_description">ހެޑަރ %1$d ނައްތާލާ</string>
+    <string name="app_server_form_header_add">ހެޑަރ އިތުރުކުރާ</string>
+    <string name="app_server_form_headers_detail">Cloudflare Access ފަދަ ސަރވަރގެ ކުރީގައި ހުންނަ ޕްރޮކްސީއަކަށް، ކޮންމެ ރިކުއެސްޓަކާ އެކު ފޮނުވޭނެ.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” އަކީ ރަނގަޅު ހެޑަރ ނަމެއް ނޫން</string>
+    <string name="app_server_form_header_invalid_value">%1$s ގެ ވެލިއުގައި ލައިން ބްރޭކެއް ނުހުރެވޭނެ</string>
+    <string name="app_server_form_name_placeholder">އިޚްތިޔާރީ</string>
+    <string name="app_connection_progress_pairing">ޕެއަރ ކުރަމުން</string>
+    <string name="app_connection_progress_connecting">ގުޅުވަމުން</string>
+    <string name="app_connection_progress_loading_sessions">ސެޝަންތައް ލޯޑްކުރަމުން</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">%1$s އާ ޕެއަރ ކުރަންވީތަ؟</string>
+    <string name="app_pairing_confirm_try_one">OpenCode އިން %1$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_pair_one">OpenCode އިން %1$s އާ ޕެއަރކޮށް، އެއަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_try_two">OpenCode އިން %1$s އަދި %2$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_try_many">OpenCode އިން %1$s، އަދި %2$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_replaces">%1$s %2$s އަށް ރައްކާކޮށްފައިވާ ލޮގިން މައުލޫމާތު ބަދަލުވެދާނެ.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">ޕެއަރ ކުރުން</string>
+    <string name="app_error_phase_connect">ގުޅުވުން</string>
+    <string name="app_error_phase_load_sessions">ސެޝަންތައް ލޯޑްކުރުން</string>
+    <string name="app_error_candidate_detail">އޮޕްޝަން %1$d: %2$s</string>
+    <string name="app_error_invalid_address">ލިބެން ނެތް (ރަނގަޅު ނޫން އެޑްރެސް)</string>
+    <string name="app_error_title_pair">ޕެއަރ ނުކުރެވުނު</string>
+    <string name="app_error_title_load_sessions">ސެޝަންތައް ލޯޑް ނުކުރެވުނު</string>
+    <string name="app_error_title_connect">%1$s އާ ނުގުޅުވުނު</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s އާ ނުގުޅުވުނު</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">ސަރވަރ</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">ނަން</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">ކްލިޕްބޯޑްގައި އެއްޗެއް ނެތް</string>
+    <string name="app_paste_not_a_pairing_link">އެއީ ޕެއަރިންގ ލިންކެއް ނޫން</string>
+    <string name="app_server_no_longer_saved">މި ސަރވަރ މި %1$s ގައި މިހާރު ރައްކާކޮށްފައެއް ނެތް. ސެޝަން ހުޅުވުމަށް އަލުން ގުޅުވާ.</string>
+    <string name="app_session_no_longer_available">އެ ފުހެލާފައި ވެދާނެ، ނުވަތަ ސަރވަރ ލިބެން ނެތީ ކަމަށް ވެދާނެ.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">%1$s އާ ގުޅިއްޖެ</string>
+    <string name="app_pairing_invalid_code">އެއީ OpenCode ޕެއަރިންގ ކޯޑެއް ނޫން. OpenCode Desktop ގައި ސެޓިންގްސް › ޕެއަރިންގ ހުޅުވާ، ނުވަތަ opencode pair --remote ހިންގާ، ދެން QR ކޯޑް ސްކޭން ކުރާ ނުވަތަ ލިންކް ޕޭސްޓް ކުރާ.</string>
+    <string name="app_pairing_unusable_address">މި ޕެއަރިންގ ކޯޑުގައިވާ “%1$s” ބޭނުމެއް ނުކުރެވުނު: %2$s.</string>
+    <string name="app_pairing_loopback">އެ ސަރވަރ ލިބޭނީ localhost ގައި އެކަނި، އެހެންވެ މި %1$s އަކުން އެއާ ނުގުޅެވޭނެ. ކޮންމެ ނެޓްވޯކަކުންވެސް ގުޅުވުމަށް OpenCode Desktop ގައި ސެޓިންގްސް › ޕެއަރިންގ ހުޅުވާ ނުވަތަ opencode pair --remote ހިންގާ.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">ތިބާ ހިއްސާކުރި ސަރވަރ މި ޑިވައިސްގައި މިހާރު ރައްކާކޮށްފައެއް ނެތް. އަލުން ގުޅުވާ، ދެން އަލުން ހިއްސާކުރާ.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">އެންމެ ފަހުން ބޭނުންކުރި</string>
+    <string name="app_server_form_hint_new">ޕެއަރ ކުރުމަށް `opencode pair --remote` އިން ދައްކާ ލިންކް ޕޭސްޓް ކުރާ، ނުވަތަ ތިބާގެ OpenCode ސަރވަރ ހިންގާ އެޑްރެހާއި ޕާސްވޯޑް ބޭނުންކުރާ. ޔޫޒަރނޭމަކީ އާންމުކޮށް opencode.</string>
+    <string name="app_server_form_hint_edit_paired">މި ސަރވަރ ގުޅުމުން ބަދަލުތައް ރައްކާކުރެވޭނެ. މި ސަރވަރ ހުރީ ޕެއަރ ކޮށްފައި، އެހެންވެ މީގެ ޕާސްވޯޑަކީ ސެޝަން ޓޯކަނެއް؛ އެ ބަދަލުކުރުމުގެ ބަދަލުގައި އައު ޕެއަރިންގ ކޯޑެއް ސްކޭން ކުރާ.</string>
+    <string name="app_server_form_hint_edit">މި ސަރވަރ ގުޅުމުން ބަދަލުތައް ރައްކާކުރެވޭނެ.</string>
+</resources>

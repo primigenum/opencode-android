@@ -28,23 +28,31 @@ data class OpenCodeProject(
      * `C:\Users\kit`): where sessions land when no project was chosen, not a project someone
      * works in.
      */
-    val isHomeFolder: Boolean
-        get() {
-            var parts = directory.replace('\\', '/').split('/').filter { it.isNotEmpty() }.map { it.lowercase() }
-            parts.firstOrNull()?.let { drive -> if (drive.length == 2 && drive.endsWith(":")) parts = parts.drop(1) }
+    val isHomeFolder: Boolean get() = pathParts(directory).isEmpty() || isUserHomeFolder(directory)
+
+    companion object {
+        private val nonPersonalHomeFolders = setOf("shared", "public", "guest", "default", "all users")
+
+        /** A person's home folder (`/Users/kit`, `/home/kit`, `/root`, `~`, `C:\Users\kit`), not the computer's root or a shared account folder. */
+        fun isUserHomeFolder(directory: String): Boolean {
+            val parts = pathParts(directory)
             return when (parts.size) {
-                0 -> true
                 1 -> parts[0] == "root" || parts[0] == "~"
-                2 -> parts[0] == "users" || parts[0] == "home" || parts == listOf("var", "root")
+                2 -> parts == listOf("var", "root") || ((parts[0] == "users" || parts[0] == "home") && parts[1] !in nonPersonalHomeFolders)
                 else -> false
             }
         }
 
-    companion object {
+        private fun pathParts(directory: String): List<String> {
+            var parts = directory.replace('\\', '/').split('/').filter { it.isNotEmpty() }.map { it.lowercase() }
+            parts.firstOrNull()?.let { drive -> if (drive.length == 2 && drive.endsWith(":")) parts = parts.drop(1) }
+            return parts
+        }
+
         /** A folder chosen on the server: the known project at that directory, or one named by the folder. */
         fun folder(directory: String, projects: List<OpenCodeProject>): OpenCodeProject {
             projects.firstOrNull { it.directory == directory }?.let { return it }
-            val name = ProjectMark.folderName(directory)
+            val name = ProjectMark.displayName(null, null, directory)
             return OpenCodeProject("folder:$directory", name.ifEmpty { directory }, directory)
         }
     }
@@ -200,17 +208,40 @@ object ModelVariant {
     }.map { it.value }
 }
 
-data class OpenCodeModelCatalog(val models: List<OpenCodeModel>, val defaultModel: OpenCodeModel?) {
+data class OpenCodeModelCatalog(
+    val models: List<OpenCodeModel>,
+    val defaultModel: OpenCodeModel?,
+    /** The `model` the person's OpenCode config sets. */
+    val configuredModel: OpenCodeModelRef? = null,
+) {
     /**
-     * The model a new session starts on: the server's default (`model` in the person's OpenCode
-     * config), at the level last picked for it, since the default carries no variant. Null when the
-     * server names none.
+     * The model a new session starts on, as on the desktop app: the `model` the person's OpenCode
+     * config sets, else the most recent pick this catalog still offers ([recents], by
+     * [OpenCodeModel.id]), else the server's default. Each at the level last picked for it; a
+     * configured model without one takes its own variant. Null when the server names none.
      */
-    fun newSessionModel(levels: Map<String, String>): OpenCodeModelRef? {
+    fun newSessionModel(levels: Map<String, String>, recents: List<String>): OpenCodeModelRef? {
+        val configured = models.offered(configuredModel, levels)
+        if (configured != null) return configured
+        for (id in recents) {
+            val recent = models.firstOrNull { it.id == id } ?: continue
+            return recent.ref(recent.savedLevel(levels))
+        }
         val named = defaultModel ?: return null
         val model = models.model(named.ref) ?: named
         return model.ref(model.savedLevel(levels))
     }
+}
+
+/**
+ * [ref]'s model while the catalog offers it. The level last picked for the model, its default
+ * included, wins over the ref's own variant.
+ */
+fun List<OpenCodeModel>.offered(ref: OpenCodeModelRef?, levels: Map<String, String>): OpenCodeModelRef? {
+    if (ref == null) return null
+    val model = model(ref) ?: return null
+    val level = if (levels[model.id] == null && ref.variant in model.variants) ref.variant else model.savedLevel(levels)
+    return model.ref(level)
 }
 
 /**

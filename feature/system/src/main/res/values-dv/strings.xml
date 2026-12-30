@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_new_session">އައު ސެޝަން</string>
+    <string name="system_start_call">ކޯލް ފަށާ</string>
+    <string name="system_open_session">ސެޝަން ހުޅުވާ</string>
+
+    <!-- Shared across screens -->
+    <string name="system_selected_description">ހޮވާފައި</string>
+    <string name="system_last_viewed_session">އެންމެ ފަހުން ބެލި ސެޝަން</string>
+
+    <!-- Quick actions (launcher shortcuts) -->
+    <string name="system_quick_action_session_fallback">ސެޝަން</string>
+    <!-- Long label: the session's title, then its project. -->
+    <string name="system_quick_action_long_label">%1$s · %2$s</string>
+
+    <!-- Shortcuts and Ask OpenCode -->
+    <string name="system_session_type_name">ސެޝަން</string>
+    <string name="system_project_type_name">ޕްރޮޖެކްޓް</string>
+    <string name="system_intent_open_session_description">OpenCode ގައި ސެޝަނެއް ހުޅުވައެވެ.</string>
+    <string name="system_intent_new_session_description">OpenCode ގައި އައު ސެޝަނެއް ފަށައެވެ.</string>
+    <string name="system_intent_start_voice_call_title">އަޑު ކޯލް ފަށާ</string>
+    <string name="system_intent_start_voice_call_description">ސެޝަނެއްގައި OpenCode އާއެކު އަޑު ކޯލެއް ފަށައެވެ. ސެޝަނެއް ނެތްނަމަ، އެންމެ ފަހުން ބެލި ސެޝަންގައި ކޯލް ފެށޭނެއެވެ.</string>
+    <string name="system_intent_background_call_title">ބެކްގްރައުންޑްގައި އަޑު ކޯލް ފަށާ</string>
+    <string name="system_intent_background_call_description">އެޕް ނުހުޅުވައި OpenCode އާއެކު އަޑު ކޯލެއް ފަށައެވެ. ކޯލް ފެންނާނީ ސްޓޭޓަސް ބާރ އަދި ލޮކް ސްކްރީނުގައެވެ.</string>
+    <string name="system_delivery_type_name">ފޮނުވާ ގޮތް</string>
+    <string name="system_delivery_steer">މަގުދައްކާ</string>
+    <string name="system_delivery_queue">ކިއޫކުރާ</string>
+    <string name="system_ask_title">OpenCode އާ ސުވާލުކުރާ</string>
+    <string name="system_ask_description">އެޕް ނުހުޅުވައި OpenCode ސެޝަނަކަށް މެސެޖެއް ފޮނުވައެވެ.</string>
+    <string name="system_ask_message_title">މެސެޖް</string>
+    <string name="system_ask_message_placeholder">OpenCode ކުރަންވީ ކޮން ކަމެއް؟</string>
+    <string name="system_ask_session_title">ސެޝަން</string>
+    <string name="system_ask_started_new_session">%1$s ގައި އައު ސެޝަނެއް ފަށައިފި</string>
+    <string name="system_ask_queued_for">“%1$s” އަށް ކިއޫކޮށްފި</string>
+    <string name="system_ask_sent_to">“%1$s” އަށް ފޮނުވައިފި</string>
+    <string name="system_ask_your_session">ތިބާގެ ސެޝަން</string>
+    <string name="system_ask_no_server">ފުރަތަމަ OpenCode ހުޅުވައި ސަރވަރަކާ ގުޅުވާށެވެ.</string>
+    <string name="system_ask_no_project">ފުރަތަމަ OpenCode ހުޅުވައި ސެޝަނެއް ފަށާށެވެ.</string>
+    <string name="system_ask_empty_message">ފޮނުވާނެ އެއްޗެއް ނެތެވެ.</string>
+    <!-- The server's error message follows. -->
+    <string name="system_ask_send_failed">OpenCode އަށް ނުފޮނުވުނު. %1$s</string>
+
+    <!-- Live Updates: voice call -->
+    <string name="system_call_muted">މިއުޓްކޮށްފައި</string>
+    <string name="system_call_unmute">އަންމިއުޓް ކުރާ</string>
+    <string name="system_call_mute">މިއުޓް ކުރާ</string>
+    <string name="system_call_end">ކޯލް ނިންމާ</string>
+    <string name="system_call_connecting">ގުޅުވަމުން…</string>
+    <string name="system_call_reconnecting">އަލުން ގުޅުވަމުން…</string>
+    <string name="system_call_ended">ކޯލް ނިމިއްޖެ</string>
+    <string name="system_call_end_title">ކޯލް ނިންމާ</string>
+    <string name="system_call_toggle_mute_title">ކޯލް މިއުޓް ނުވަތަ އަންމިއުޓް ކުރާ</string>
+
+    <!-- Live Updates: hands-free recording -->
+    <string name="system_recording_active">ރެކޯޑްކުރަމުން</string>
+    <string name="system_recording_stopped">ރެކޯޑްކުރުން ހުއްޓާލައިފި</string>
+    <string name="system_recording_stop">ރެކޯޑްކުރުން ހުއްޓާލާ</string>
+    <string name="system_recording_stop_title">ރެކޯޑްކުރުން ހުއްޓާލާ</string>
+    <string name="system_recording_new_session">އައު ސެޝަން</string>
+
+    <!-- Live Updates: session run -->
+    <string name="system_session_working">މަސައްކަތް ކުރަމުން</string>
+    <string name="system_session_last_seen_working">އެންމެ ފަހުން ފެނުނީ މަސައްކަތް ކުރަމުން</string>
+    <!-- Where the run is (Working), then its current step (a tool name, Thinking or Replying). -->
+    <string name="system_session_status_with_step">%1$s · %2$s</string>
+    <string name="system_session_step_thinking">ވިސްނުން</string>
+    <string name="system_session_step_replying">ޖަވާބުދެމުން</string>
+    <string name="system_session_needs_input">ތިބާގެ އިންޕުޓް ބޭނުން</string>
+    <string name="system_session_input">އިންޕުޓް</string>
+    <string name="system_session_done">ނިމިއްޖެ</string>
+    <string name="system_session_failed">ނާކާމިޔާބު</string>
+
+    <!-- Session notifications -->
+    <string name="system_notification_placeholder_body">އައު ހަރަކާތެއް</string>
+
+    <!-- Notification channels -->
+    <string name="system_channel_voice_calls">އަޑު ކޯލްތައް</string>
+    <string name="system_channel_recording">ރެކޯޑްކުރުން</string>
+    <string name="system_channel_session_runs">ސެޝަން ހިންގުންތައް</string>
+    <string name="system_channel_session_updates">ސެޝަން އަޕްޑޭޓްތައް</string>
+    <string name="system_channel_shared_items">ޝެއަރކުރި ތަކެތި</string>
+    <string name="system_channel_push_attention">ތިބާގެ ސަމާލުކަން ބޭނުން</string>
+    <string name="system_channel_push_finished">ނިމުނު</string>
+    <string name="system_channel_push_failed">ނާކާމިޔާބު</string>
+
+    <!-- Push notifications -->
+    <plurals name="system_push_permission_shell">
+        <item quantity="one">%1$d ކޮމާންޑް ހިންގަން ބޭނުންވޭ</item>
+        <item quantity="other">%1$d ކޮމާންޑް ހިންގަން ބޭނުންވޭ</item>
+    </plurals>
+    <plurals name="system_push_permission_edit">
+        <item quantity="one">%1$d ފައިލް އެޑިޓްކުރަން ބޭނުންވޭ</item>
+        <item quantity="other">%1$d ފައިލް އެޑިޓްކުރަން ބޭނުންވޭ</item>
+    </plurals>
+    <plurals name="system_push_permission_read">
+        <item quantity="one">%1$d ފައިލް ކިޔަން ބޭނުންވޭ</item>
+        <item quantity="other">%1$d ފައިލް ކިޔަން ބޭނުންވޭ</item>
+    </plurals>
+    <string name="system_push_permission_webfetch">ޕޭޖެއް ފެޗްކުރަން ބޭނުންވޭ</string>
+    <string name="system_push_permission_websearch">ވެބްގައި ހޯދަން ބޭނުންވޭ</string>
+    <string name="system_push_permission_external_directory">ޕްރޮޖެކްޓުން ބޭރު ފޯލްޑަރެއް ބޭނުންކުރަން ބޭނުންވޭ</string>
+    <string name="system_push_permission_other">%1$s ބޭނުންކުރަން ބޭނުންވޭ</string>
+    <!-- %1$s is one of the "Wants to…" lines, %2$s the first command, path or address. -->
+    <string name="system_push_permission_collapsed">%1$s: %2$s</string>
+    <plurals name="system_push_more">
+        <item quantity="one">އިތުރު %1$d</item>
+        <item quantity="other">އިތުރު %1$d</item>
+    </plurals>
+    <string name="system_push_question_position">%2$d ގެ ތެރެއިން %1$d ވަނަ ސުވާލު</string>
+    <plurals name="system_push_question_options">
+        <item quantity="one">%1$d އޮޕްޝަން</item>
+        <item quantity="other">%1$d އޮޕްޝަން</item>
+    </plurals>
+    <plurals name="system_push_question_more_options">
+        <item quantity="one">އިތުރު %1$d އޮޕްޝަން</item>
+        <item quantity="other">އިތުރު %1$d އޮޕްޝަން</item>
+    </plurals>
+    <plurals name="system_push_background">
+        <item quantity="one">%1$d ބެކްގްރައުންޑް މަސައްކަތް އަދިވެސް ހިނގަމުންދޭ</item>
+        <item quantity="other">%1$d ބެކްގްރައުންޑް މަސައްކަތް އަދިވެސް ހިނގަމުންދޭ</item>
+    </plurals>
+    <string name="system_push_finished">ނިމުނު</string>
+    <string name="system_push_failed">ނާކާމިޔާބު</string>
+    <string name="system_push_failed_rate_limit">ރޭޓް ލިމިޓް ހަމަވެއްޖެ</string>
+    <plurals name="system_push_failed_rate_limit_seconds">
+        <item quantity="one">ރޭޓް ލިމިޓް ހަމަވެއްޖެ. %1$d ސިކުންތު ފަހުން އަލުން މަސައްކަތްކުރޭ.</item>
+        <item quantity="other">ރޭޓް ލިމިޓް ހަމަވެއްޖެ. %1$d ސިކުންތު ފަހުން އަލުން މަސައްކަތްކުރޭ.</item>
+    </plurals>
+    <plurals name="system_push_failed_rate_limit_minutes">
+        <item quantity="one">ރޭޓް ލިމިޓް ހަމަވެއްޖެ. %1$d މިނެޓު ފަހުން އަލުން މަސައްކަތްކުރޭ.</item>
+        <item quantity="other">ރޭޓް ލިމިޓް ހަމަވެއްޖެ. %1$d މިނެޓު ފަހުން އަލުން މަސައްކަތްކުރޭ.</item>
+    </plurals>
+    <string name="system_push_failed_auth">ޕްރޮވައިޑަރ ސައިން އިން ޤަބޫލެއް ނުކުރި</string>
+    <string name="system_push_public_permission">ހުއްދަ ބޭނުންވޭ</string>
+    <string name="system_push_public_question">ސުވާލެއް އެބައޮތް</string>
+    <string name="system_push_action_allow">ހުއްދަ ދީ</string>
+    <string name="system_push_action_always_allow">އަބަދުވެސް ހުއްދަ ދީ</string>
+    <string name="system_push_action_deny">ހުއްދަ ނުދޭ</string>
+    <string name="system_push_action_reply">ޖަވާބު ދީ</string>
+    <string name="system_push_action_open">ހުޅުވާ</string>
+    <string name="system_push_hint_answer">އަމިއްލަ ޖަވާބެއް ލިޔޭ</string>
+    <string name="system_push_hint_reply">OpenCode އަށް ޖަވާބު ދީ</string>
+    <string name="system_push_send_failed">ނުފޮނުވުނު. ސެޝަން ހުޅުވަން ޓެޕްކުރޭ.</string>
+
+    <!-- Share sheet: notifications -->
+    <string name="system_share_continue_notification_body">OpenCode ގައި ކުރިއަށްގެންދަން ޓެޕްކުރޭ</string>
+
+    <!-- Share sheet -->
+    <string name="system_share_your_server">ތިބާގެ ސަރވަރ</string>
+    <string name="system_share_new_session_in_project">އައު ސެޝަން · %1$s</string>
+    <string name="system_share_save_failed_message">އަލުން މަސައްކަތްކުރޭ. މިހެން ވަމުންދާނަމަ، މި ޑިވައިސްއިން ކޮންމެވެސް ވަރަކަށް ސްޓޯރޭޖް ހުސްކޮށްލާ.</string>
+    <!-- The session's title, then its project. -->
+    <string name="system_share_session_chip_description">%1$s، %2$s</string>
+    <string name="system_share_problem_unreachable">%1$s އާ ނުގުޅުނު</string>
+    <string name="system_share_problem_too_large">މިހާ ބޮޑެތި ފައިލްތައް މިތަނުން ނުފޮނުވުނު</string>
+    <string name="system_share_problem_uploads_unsupported">%1$s އަށް ފައިލްތައް އަޕްލޯޑް ނުކުރެވުނު</string>
+    <string name="system_share_problem_sign_in">%1$s އަށް ސައިން އިން ނުވެވުނު</string>
+    <string name="system_share_problem_send">%1$s އަށް ނުފޮނުވުނު</string>
+    <string name="system_share_problem_no_credentials">މިތަނުން ފޮނުވަން އެއްފަހަރު OpenCode ހުޅުވާ</string>
+    <plurals name="system_share_image_count">
+        <item quantity="one">%d ފޮޓޯ</item>
+        <item quantity="other">%d ފޮޓޯ</item>
+    </plurals>
+    <plurals name="system_share_file_count">
+        <item quantity="one">%d ފައިލް</item>
+        <item quantity="other">%d ފައިލް</item>
+    </plurals>
+    <plurals name="system_share_images_skipped">
+        <item quantity="one">%d ފޮޓޯ އިތުރު ނުކުރެވުނު</item>
+        <item quantity="other">%d ފޮޓޯ އިތުރު ނުކުރެވުނު</item>
+    </plurals>
+    <plurals name="system_share_files_skipped">
+        <item quantity="one">%d ފައިލް އިތުރު ނުކުރެވުނު</item>
+        <item quantity="other">%d ފައިލް އިތުރު ނުކުރެވުނު</item>
+    </plurals>
+    <string name="system_share_save_failed_title">OpenCode އަށް ރައްކާ ނުކުރެވުނު</string>
+    <string name="system_share_continue_description">OpenCode ގައި ކުރިއަށްގެންދޭ</string>
+    <string name="system_share_no_server_title">ފުރަތަމަ ސަރވަރަކާ ގުޅުވާ</string>
+    <string name="system_share_no_server_message">OpenCode ހުޅުވައި ތިބާގެ ކޮމްޕިއުޓަރާ ގުޅުވާ، ދެން އަލުން ޝެއަރކުރޭ.</string>
+    <string name="system_share_send_later">ފަހުން ފޮނުވާ</string>
+    <string name="system_share_saved_continue">ރައްކާކުރެވިއްޖެ. ކުރިއަށްގެންދަން OpenCode ހުޅުވާ</string>
+    <string name="system_share_loading_description">ޝެއަރކުރި ތަކެތި ލޯޑްކުރަމުން</string>
+    <string name="system_share_image_description">ފޮޓޯ</string>
+    <string name="system_share_image_position_description">%2$d ގެ ތެރެއިން %1$d ވަނަ ފޮޓޯ</string>
+    <string name="system_share_search_sessions_description">ސެޝަންތައް ހޯދާ</string>
+    <string name="system_share_new_session_in_project_description">%1$s ގައި އައު ސެޝަން</string>
+    <string name="system_share_choose_project_description">އޭގެ ޕްރޮޖެކްޓް ހޮވާ</string>
+    <string name="system_share_message_placeholder">މެސެޖް</string>
+    <string name="system_share_sent_to">%1$s އަށް ފޮނުވައިފި</string>
+    <string name="system_share_sending_description">ފޮނުވަމުން</string>
+    <string name="system_share_sent_description">ފޮނުވައިފި</string>
+    <string name="system_share_sessions_title">ސެޝަންތައް</string>
+    <string name="system_share_pinned_header">ޕިންކޮށްފައި</string>
+    <string name="system_share_recents_header">ފަހުގެ</string>
+</resources>

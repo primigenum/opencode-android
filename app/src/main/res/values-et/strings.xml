@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ühendatud serveriga %1$s</string>
-    <string name="app_pairing_invalid_code">See pole OpenCode\'i sidumiskood. Käivita arvutis opencode pair --remote, seejärel skaneeri selle QR-kood või kleebi väljastatud link.</string>
+    <string name="app_pairing_invalid_code">See pole OpenCode\'i sidumiskood. Ava OpenCode\'i töölauarakenduses Seaded › Sidumine või käivita opencode pair --remote, seejärel skaneeri QR-kood või kleebi link.</string>
     <string name="app_pairing_unusable_address">Selle sidumiskoodi aadressi „%1$s” ei saanud kasutada: see %2$s.</string>
-    <string name="app_pairing_loopback">See server kuulab ainult localhost-aadressil, seega ei pääse see seade (%1$s) sellele ligi. Käivita arvutis hoopis opencode pair --remote, mis töötab igast võrgust.</string>
+    <string name="app_pairing_loopback">See server kuulab ainult aadressil localhost, nii et see %1$s ei pääse sellele ligi. Ava OpenCode\'i töölauarakenduses Seaded › Sidumine või käivita opencode pair --remote, et ühenduda mis tahes võrgust.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Server, kuhu jagasid, pole enam selles seadmes salvestatud. Ühenda sellega uuesti ja proovi uuesti jagada.</string>

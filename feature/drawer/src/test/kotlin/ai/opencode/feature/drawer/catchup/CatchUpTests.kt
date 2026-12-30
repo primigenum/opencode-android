@@ -580,6 +580,19 @@ class CatchUpTests {
             project = { _, _ -> null },
         )
         assertEquals("the drawer's Catch Up row counts roots", 1, model.shortcuts.catchUpCount)
+
+        val archivingState = state.copy(inboxSidebarStatus = state.inboxSidebarStatus.copy(archivedIDs = setOf(root.id)))
+        assertTrue(archivingState.catchUpSessions.isEmpty())
+        val archivingModel = DrawerListModel.build(
+            state = archivingState,
+            inputs = DrawerListInputs(selectedSessionID = null, reducedMotion = false, increasedContrast = false),
+            liftedID = null,
+            now = Instant.ofEpochSecond(100),
+            timestamp = { _, _ -> "" },
+            project = { _, _ -> null },
+        )
+        assertEquals("in-flight archives leave the drawer's Catch Up count at once", 0, archivingModel.shortcuts.catchUpCount)
+        assertFalse(archivingModel.shortcuts.canMarkAllRead)
     }
 
     /**

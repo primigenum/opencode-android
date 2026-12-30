@@ -35,6 +35,7 @@ import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
+import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeProject
@@ -51,7 +52,6 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -396,7 +396,8 @@ class ComposerPersistenceTests {
         assertTrue(relaunchedPersistence.loadOutbox(server.persistenceID, session.id).isEmpty())
     }
 
-    @Test fun failedPromptAndBlockedLaneSurviveRelaunchAndRetryInOrderWithSameIDs() = persistenceTest { h ->
+    @Test fun failedPromptAndWaitingLaneSurviveRelaunchWithoutBlockingAndRetryWithSameIDs() = persistenceTest { h ->
+        val secondGate = Gate()
         val firstPersistence = live()
         val firstOutbox = newOutbox()
         val firstStore = h.store(h.sessionState()) {
@@ -408,7 +409,13 @@ class ComposerPersistenceTests {
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 message = { _, _, _ -> throw OpenCodeClientError(message = "Missing", statusCode = 404) },
                 pendingInputs = { _, _ -> emptyList() },
-                sendPrompt = { _, _, _, _, _, id, _ -> if (id == firstID) throw OpenCodeClientError(message = "Bad request", statusCode = 400) },
+                sendPrompt = { _, _, _, _, _, id, _ ->
+                    if (id == firstID) throw OpenCodeClientError(message = "Bad request", statusCode = 400)
+                    if (id == secondID) {
+                        secondGate.wait()
+                        throw OpenCodeClientError(message = "Terminated", statusCode = 400)
+                    }
+                },
             )
             idleWaitNotUnderTest()
         }
@@ -439,12 +446,14 @@ class ComposerPersistenceTests {
         }
         firstStore.receive(Action.AcceptedTranscriptUpdated(sessionID = session.id, items = existing))
 
-        // Queue a second prompt behind the held failed prompt, then terminate in background.
-        firstStore.send(draft("Second prompt waits behind first")) { it.withDraft("Second prompt waits behind first") }
+        // Send a second prompt while the first is failed, then terminate before it finishes.
+        firstStore.send(draft("Second prompt drains without waiting")) { it.withDraft("Second prompt drains without waiting") }
         firstStore.send(Action.SendTapped) {
-            it.copy(runWorkGeneration = 2, lastSentItemID = secondID, sendGeneration = 2)
+            val oldSignal = it.workingRunSignal
+            it.copy(runWorkGeneration = 2, isAwaitingReply = true, lastSentItemID = secondID, sendGeneration = 2)
                 .withDraft("")
-                .sent(secondID, "Second prompt waits behind first", epoch = 2)
+                .sent(secondID, "Second prompt drains without waiting", epoch = 2)
+                .updateWorkingRun(oldSignal)
         }
         firstStore.send(Action.SceneEnteredBackground) { it.copy(isBackgrounded = true) }
 
@@ -452,8 +461,9 @@ class ComposerPersistenceTests {
         eventuallyTrue { stateFile.exists() }
         val frozenSnapshot = stateFile.readBytes()
 
-        // Withdraw the queued second prompt so firstStore finishes all effects cleanly, then restore the frozen snapshot.
+        // Withdraw the in-flight second prompt and release its post so firstStore finishes cleanly, then restore the snapshot.
         firstOutbox.withdraw(secondID)
+        secondGate.open()
         firstStore.finish()
         stateFile.writeBytes(frozenSnapshot)
 
@@ -469,45 +479,59 @@ class ComposerPersistenceTests {
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 message = { _, _, _ -> throw OpenCodeClientError(message = "Missing", statusCode = 404) },
                 pendingInputs = { _, _ -> emptyList() },
-                sendPrompt = { _, _, _, _, _, id, _ ->
-                    if (id == secondID) repeat(5) { yield() }
-                    relaunchedSent.append(id)
-                },
+                sendPrompt = { _, _, _, _, _, id, _ -> relaunchedSent.append(id) },
             )
             idleWaitNotUnderTest()
         }
 
         secondStore.send(Action.Task) {
+            val oldSignal = it.workingRunSignal
             it.copy(
                 optimisticPromptIDs = setOf(firstID, secondID),
                 items = it.items + OpenCodeTranscriptItem.UserText(id = firstID, text = "First prompt fails") +
-                    OpenCodeTranscriptItem.UserText(id = secondID, text = "Second prompt waits behind first"),
+                    OpenCodeTranscriptItem.UserText(id = secondID, text = "Second prompt drains without waiting"),
                 failedSends = listOf(FailedSend(pending = expectedFailedPending, reason = "Bad request")),
+                isAwaitingReply = true,
                 nextPromptRequestEpoch = 1,
                 promptStates = it.promptStates + (secondID to SessionFeature.State.PromptState(requestEpoch = 1, admission = SessionFeature.State.PromptState.Admission.sent)),
-            )
+            ).updateWorkingRun(oldSignal)
         }
 
-        assertTrue("Blocked second prompt waits until the failed first prompt is retried", relaunchedSent.value.isEmpty())
-        assertEquals(mapOf(secondID to DeliveryNote.waiting), secondStore.state.deliveryNotes)
+        // The second prompt goes at once on relaunch, without waiting for the failed first one.
+        secondStore.receive(Action.PromptAdmitted(sessionID = session.id, messageID = secondID, requestEpoch = 1)) { it.admitted(secondID) }
+        assertEquals(listOf(secondID), relaunchedSent.value)
+        assertTrue(secondStore.state.deliveryNotes.isEmpty())
+        assertEquals(listOf(firstID), secondStore.state.failedSends.ids)
 
-        // Tap Retry on the first prompt: both deliver in order under their original client IDs.
+        // Tap Retry on the first prompt: it goes under its original client ID.
         secondStore.send(Action.FailedSendRetryTapped(firstID)) {
             val oldSignal = it.workingRunSignal
             it.copy(
                 runWorkGeneration = 1,
                 failedSends = emptyList(),
-                isAwaitingReply = true,
+                items = it.items.filterNot { item -> item.id == firstID },
                 nextPromptRequestEpoch = 2,
                 promptStates = it.promptStates + (firstID to SessionFeature.State.PromptState(requestEpoch = 2, admission = SessionFeature.State.PromptState.Admission.sent)),
+                queuedInputs = listOf(OpenCodePendingInput(id = firstID, text = "First prompt fails", delivery = OpenCodeDelivery.Steer, files = emptyList(), inlineFiles = emptyList())),
+                pendingPromptPositions = it.pendingPromptPositions + (
+                    firstID to SessionFeature.State.PendingPromptPosition(
+                        precedingPromptIDs = setOf("msg_existing", secondID, firstID),
+                        precedingMessageIDs = setOf("msg_existing", secondID),
+                        requestEpoch = 2,
+                    )
+                    ),
+                sentDeliveries = it.sentDeliveries + (firstID to OpenCodeDelivery.Steer),
             ).updateWorkingRun(oldSignal)
         }
 
-        secondStore.receive(Action.PromptAdmitted(sessionID = session.id, messageID = firstID, requestEpoch = 2)) { it.admitted(firstID) }
-        secondStore.receive(Action.PromptAdmitted(sessionID = session.id, messageID = secondID, requestEpoch = 1)) { it.admitted(secondID) }
+        secondStore.receive(Action.PromptAdmitted(sessionID = session.id, messageID = firstID, requestEpoch = 2)) {
+            it.admitted(firstID).copy(sentDeliveries = it.sentDeliveries - firstID)
+        }
+        secondStore.receive(Action.PendingInputsRequested(sessionID = session.id))
+        secondStore.receive(Action.PendingInputsResponse(sessionID = session.id, emptyList()))
         secondStore.finish()
 
-        assertEquals(listOf(firstID, secondID), relaunchedSent.value)
+        assertEquals(listOf(secondID, firstID), relaunchedSent.value)
         eventuallyTrue { secondPersistence.loadOutbox(server.persistenceID, session.id).isEmpty() }
         assertTrue(secondPersistence.loadOutbox(server.persistenceID, session.id).isEmpty())
         assertTrue(secondPersistence.loadUndelivered(server.persistenceID, session.id).isEmpty())

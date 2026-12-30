@@ -6,6 +6,7 @@ import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
+import ai.opencode.feature.system.LeftToRight
 import ai.opencode.feature.system.R
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.intents.SystemActionActivity
@@ -269,6 +270,9 @@ internal object PushNotifications {
 
     private fun detail(context: Context, target: Target, shown: PushShown, open: PendingIntent?, form: PushMessage.Form?): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.push_detail)
+        if (LeftToRight.configuration(context) != null) {
+            views.setInt(R.id.push_detail_root, "setLayoutDirection", View.LAYOUT_DIRECTION_LTR)
+        }
         views.setTextViewText(R.id.push_title, shown.title)
         views.setTextViewText(R.id.push_text, shown.expandedText)
         if (shown.code.isNotEmpty()) {

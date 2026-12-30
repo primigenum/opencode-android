@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Sessiya siyahısı</string>
     <string name="settings_sessions_group_by">Qruplaşdır</string>
     <string name="settings_sessions_open_sessions">Açıq sessiyalar</string>
+    <string name="settings_sessions_open_at_launch">Açılışda aç</string>
+    <string name="settings_sessions_open_at_launch_new_session">Yeni sessiya</string>
+    <string name="settings_sessions_open_at_launch_last_session">Son sessiya</string>
+    <string name="settings_sessions_open_at_launch_footer">Tətbiqi açdıqda və ya bir müddət sonra qayıtdıqda nə göstəriləcəyi. Sessiya seçmək üçün onun menyusundan «Açılışda aç» seçin.</string>
     <string name="settings_sessions_open_sessions_footer">Açıq sessiyalar seçimi açdığınız sessiyaları bağlayana qədər siyahının yuxarısında saxlayır.</string>
     <string name="settings_sessions_servers_header">Sessiyaları buradan göstər</string>
     <string name="settings_sessions_servers_footer">Sessiya siyahısı digər serverlərinizdəki sessiyaları da göstərir. Birini açdıqda onun serverinə keçilir.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Linki aç</string>
     <string name="settings_connections_form_finished">Bitirdim</string>
     <string name="settings_connections_form_number">Ədəd gözlənilir</string>
-    <string name="settings_server_config_name">Konfiqurasiya adı</string>
-    <string name="settings_server_paste_code">Kodu yapışdır</string>
-    <string name="settings_server_sign_in">Giriş</string>
-    <string name="settings_server_needs_auth">Alətlər siz daxil olduqdan sonra işləyir. Giriş %1$s ünvanını brauzerinizdə açır.</string>
     <string name="settings_connections_connecting">Qoşulur…</string>
     <string name="settings_connections_browser_description">%1$s hesabına daxil olmaq üçün brauzeriniz açılacaq. Bitirdikdən sonra buraya qayıdın.</string>
     <string name="settings_connections_code_description">%1$s hesabına daxil olmaq üçün brauzeriniz açılacaq. Verilən avtorizasiya kodunu aşağıya yapışdırın.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Bu addan yalnız bu %1$s istifadə edir. “%2$s” üçün boş saxlayın.</string>
     <string name="settings_server_status">Status</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Konfiqurasiya adı</string>
+    <string name="settings_server_paste_code">Kodu yapışdır</string>
+    <string name="settings_server_sign_in">Giriş</string>
+    <string name="settings_server_needs_auth">Alətlər siz daxil olduqdan sonra işləyir. Giriş %1$s ünvanını brauzerinizdə açır.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Serverlər</string>

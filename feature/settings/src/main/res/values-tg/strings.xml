@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">Рӯйхати сессияҳо</string>
     <string name="settings_sessions_group_by">Гурӯҳбандӣ аз рӯи</string>
     <string name="settings_sessions_open_sessions">Сессияҳои кушода</string>
+    <string name="settings_sessions_open_at_launch">Ҳангоми оғоз кушодан</string>
+    <string name="settings_sessions_open_at_launch_new_session">Сеанси нав</string>
+    <string name="settings_sessions_open_at_launch_last_session">Сеанси охирин</string>
+    <string name="settings_sessions_open_at_launch_footer">Он чӣ барнома ҳангоми кушодан ё пас аз муддате баргаштан нишон медиҳад. Сеансро тавассути «Ҳангоми оғоз кушодан» дар менюи он интихоб кунед.</string>
     <string name="settings_sessions_open_sessions_footer">«Сессияҳои кушода» сессияҳоеро, ки мекушоед, то пӯшидани онҳо дар болои рӯйхат нигоҳ медорад.</string>
     <string name="settings_sessions_servers_header">Намоиши сессияҳо аз</string>
     <string name="settings_sessions_servers_footer">Рӯйхати сессияҳо инчунин сессияҳои серверҳои дигари шуморо нишон медиҳад. Бо кушодани яке аз онҳо ба сервери он мегузаред.</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">Кушодани пайванд</string>
     <string name="settings_connections_form_finished">Ман тамом кардам</string>
     <string name="settings_connections_form_number">Адад лозим аст</string>
-    <string name="settings_server_config_name">Номи конфигуратсия</string>
-    <string name="settings_server_paste_code">Рамзро часбонед</string>
-    <string name="settings_server_sign_in">Ворид шавед</string>
-    <string name="settings_server_needs_auth">Асбобҳо пас аз ворид шудан кор мекунанд. Воридшавӣ %1$s-ро дар браузери шумо мекушояд.</string>
     <string name="settings_connections_connecting">Пайваст шуда истодааст…</string>
     <string name="settings_connections_browser_description">Браузери шумо барои ворид шудан ба %1$s кушода мешавад. Пас аз анҷом ба ин ҷо баргардед.</string>
     <string name="settings_connections_code_description">Браузери шумо барои ворид шудан ба %1$s кушода мешавад. Рамзи авторизатсияро, ки он медиҳад, дар поён часбонед.</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">Ин ном танҳо дар ҳамин %1$s истифода мешавад. Барои истифодаи «%2$s» холӣ монед.</string>
     <string name="settings_server_status">Ҳолат</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
+    <string name="settings_server_config_name">Номи конфигуратсия</string>
+    <string name="settings_server_paste_code">Рамзро часбонед</string>
+    <string name="settings_server_sign_in">Ворид шавед</string>
+    <string name="settings_server_needs_auth">Асбобҳо пас аз ворид шудан кор мекунанд. Воридшавӣ %1$s-ро дар браузери шумо мекушояд.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Серверҳо</string>

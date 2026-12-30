@@ -148,6 +148,7 @@
         <item quantity="one">Kunde inte radera %1$d session</item>
         <item quantity="other">Kunde inte radera %1$d sessioner</item>
     </plurals>
+    <string name="drawer_rename_session_error">Kunde inte byta namn på ”%1$s”</string>
     <string name="drawer_archive_error">Kunde inte arkivera ”%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Kunde inte arkivera %1$d session</item>

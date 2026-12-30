@@ -148,6 +148,7 @@
         <item quantity="one">Kunne ikke slette %1$d session</item>
         <item quantity="other">Kunne ikke slette %1$d sessioner</item>
     </plurals>
+    <string name="drawer_rename_session_error">Kunne ikke omdøbe “%1$s”</string>
     <string name="drawer_archive_error">Kunne ikke arkivere “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Kunne ikke arkivere %1$d session</item>

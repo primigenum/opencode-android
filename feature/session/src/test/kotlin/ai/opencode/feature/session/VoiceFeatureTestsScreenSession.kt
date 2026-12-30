@@ -8,6 +8,7 @@ import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.PresentationAction
+import ai.opencode.core.store.TestStore
 import ai.opencode.feature.composer.ComposerFileAttachment
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.PromptOutbox
@@ -571,6 +572,111 @@ class VoiceFeatureTestsScreenSession {
         assertEquals(model, store.state.currentModel)
         assertEquals(model, store.state.pendingModel)
         assertEquals(model, store.state.voice?.pendingModel)
+    }
+
+    private val picked = OpenCodeModel(modelID = "picked-model", providerID = "example", name = "Picked")
+
+    /** A live call on [state]'s screen whose requests go through the real voice bridge; their replies never come. */
+    private fun SessionTestSupport.Harness.agentCallStore(
+        state: State,
+        calls: LockIsolated<List<String>>,
+        refuseAgent: Boolean = false,
+    ): TestStore<State, Action> {
+        val session = state.session
+        val voice = if (session != null) VoiceFeature.State(state.server, session) else VoiceFeature.State(state.server, "/project", state.currentModel)
+        val store = store(state { state.copy(voice = live(voice)) }) {
+            this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(date(0))
+            this[VoiceWorkClient] = workClient(submit = VoiceWorkClient.liveValue.submit, awaitReply = { _, _, _ -> awaitCancellation() })
+            this[VoiceCallClient] = callClient(completeFunction = { _, output -> calls.append("said $output") })
+            draftSessionClient(this@VoiceFeatureTestsScreenSession.session)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createSession = { _, _, _ -> calls.append("create"); this@VoiceFeatureTestsScreenSession.session.copy(directory = "/project") },
+                switchAgent = { _, id, agent ->
+                    if (refuseAgent) throw OpenCodeClientError("Agent not found", statusCode = 400)
+                    calls.append("agent $id $agent")
+                },
+                switchModel = { _, id, model -> calls.append("model $id ${model.id}") },
+                moveToBackground = { _, _ -> },
+                sendDeliveredPrompt = { _, id, _, _ -> calls.append("prompt $id"); "msg_voice" },
+            )
+        }
+        store.exhaustive = false
+        return store
+    }
+
+    /**
+     * Picked during the call: its next request switches the session to Plan and the picked model
+     * before its prompt, and the one after switches nothing.
+     */
+    @Test fun aCallsRequestAppliesTheWaitingAgentOnce() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val store = h.agentCallStore(h.makeState(session = session.copy(agent = "build")), calls)
+        store.send(Action.AgentPicked("plan"))
+        store.send(Action.ModelPicked(picked))
+        assertEquals("plan", store.state.voice?.pendingAgent)
+        store.send(delegate("c1", "Fix the test"))
+        store.receive(voice<VoiceFeature.Action.WorkAdmitted>(), "voice.presented.workAdmitted")
+        assertEquals(listOf("agent ses_voice plan", "model ses_voice picked-model", "prompt ses_voice"), calls.value)
+        assertEquals("plan", store.state.session?.agent)
+        assertNull("The next typed send doesn't switch again", store.state.waitingAgent)
+        assertNull(store.state.voice?.pendingAgent)
+        store.send(delegate("c2", "And the docs"))
+        store.receive(voice<VoiceFeature.Action.WorkAdmitted>(), "voice.presented.workAdmitted")
+        assertEquals(listOf("prompt ses_voice", "prompt ses_voice"), calls.value.takeLast(2))
+        h.skipInFlightEffects()
+    }
+
+    private fun agentDraft(): State {
+        val project = OpenCodeProject(id = "p", name = "project", directory = "/project")
+        return State.draft(server = server, draftProject = project, projects = listOf(project))
+    }
+
+    /** The session a draft's call creates runs as the draft's agent. */
+    @Test fun aDraftCallsSessionStartsAsItsAgent() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val store = h.agentCallStore(h.state { agentDraft() }, calls)
+        store.send(Action.AgentPicked("plan"))
+        store.send(Action.ModelPicked(picked))
+        store.send(delegate("c1", "Fix the test"))
+        store.receive(voice<VoiceFeature.Action.WorkAdmitted>(), "voice.presented.workAdmitted")
+        assertEquals(listOf("create", "agent ses_voice plan", "model ses_voice picked-model", "prompt ses_voice"), calls.value)
+        assertEquals("plan", store.state.session?.agent)
+        assertNull(store.state.waitingAgent)
+        assertNull(store.state.voice?.pendingAgent)
+        h.skipInFlightEffects()
+    }
+
+    /** A refused agent sends nothing and stays waiting, on the session a draft's call just created too. */
+    @Test fun aCallsRefusedAgentSendsNothingAndStaysWaiting() = sessionTest { h ->
+        for (state in listOf(h.makeState(session = session.copy(agent = "build")), h.state { agentDraft() })) {
+            val calls = LockIsolated(listOf<String>())
+            val store = h.agentCallStore(state, calls, refuseAgent = true)
+            store.send(Action.AgentPicked("plan"))
+            store.send(delegate("c1", "Fix the test"))
+            store.receive(voice<VoiceFeature.Action.WorkFailed>(), "voice.presented.workFailed")
+            store.skipReceivedActions()
+            assertTrue(calls.value.any { "Couldn’t switch agent: Agent not found" in it })
+            assertFalse("prompt ses_voice" in calls.value)
+            assertEquals("ses_voice", store.state.session?.id)
+            assertEquals("plan", store.state.waitingAgent)
+            assertEquals("plan", store.state.voice?.pendingAgent)
+            h.state { store.state.agentSelection.sessionAgents.set(emptyMap()); store.state }
+        }
+        h.skipInFlightEffects()
+    }
+
+    /** With Agent Selection off a call sends no agent, as a typed send doesn't. */
+    @Test fun agentSelectionOffSendsACallsRequestWithoutAnAgent() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val state = h.makeState(session = session.copy(agent = "build"))
+        state.agentSelection.sessionAgents.set(mapOf("ses_voice" to "plan"))
+        state.agentSelection.isEnabled.set(false)
+        val store = h.agentCallStore(state, calls)
+        store.send(delegate("c1", "Fix the test"))
+        store.receive(voice<VoiceFeature.Action.WorkAdmitted>(), "voice.presented.workAdmitted")
+        assertEquals(listOf("prompt ses_voice"), calls.value)
+        h.skipInFlightEffects()
     }
 
     @Test fun aDraftsSessionIsNotAdoptedOnceItsRequestWasLetGo() = sessionTest { h ->

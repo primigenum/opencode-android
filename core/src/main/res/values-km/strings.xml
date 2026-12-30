@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">បែបផែនសំឡេង</string>
     <string name="core_experiment_server_address_links_title">បើកតំណតាមអាសយដ្ឋានម៉ាស៊ីនមេ</string>
     <string name="core_experiment_in_app_browser_title">ម៉ាស៊ីនរកមើលក្នុងកម្មវិធី</string>
+    <string name="core_experiment_media_carousel_title">រង្វង់រំកិលមេឌៀ</string>
     <string name="core_experiment_since_you_left_title">តាំងពីអ្នកចាកចេញ</string>
     <string name="core_experiment_session_switcher_title">ឧបករណ៍ប្តូរសម័យ</string>
     <string name="core_experiment_server_title_switch_title">ប្រើចំណងជើងដើម្បីប្តូរ</string>

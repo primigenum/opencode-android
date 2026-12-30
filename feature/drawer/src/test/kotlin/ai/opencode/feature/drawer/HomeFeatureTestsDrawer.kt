@@ -582,6 +582,58 @@ class HomeFeatureTestsDrawer {
     }
 
     @Test
+    fun renamingFromTheDrawerRenamesOnTheServerAndReportsAFailure() = homeTest { h ->
+        val session = session("ses_rename", "Old title", date(20))
+        val state = h.state { HomeFeature.State(server, snapshot(listOf(session))) }
+        val clock = TestClock()
+        val renames = LockIsolated<List<String>>(emptyList())
+        val hapticsLog = LockIsolated<List<Haptic>>(emptyList())
+        var fails = false
+        val store = h.store(state) {
+            this[Clock] = clock
+            this[HapticsClient] = HapticsClient(play = { hapticsLog.append(it) })
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                renameSession = { _, _, title ->
+                    renames.append(title)
+                    if (fails) throw OpenCodeClientError("Offline")
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.RenameSessionTapped(session.id)) { it.copy(pendingRename = session, renameDraft = "Old title") }
+        assertTrue(store.state.presentsOverHome)
+        // Unchanged and blank titles send nothing.
+        store.send(Action.RenameSessionSubmitted) { it.copy(pendingRename = null) }
+        store.send(Action.RenameSessionTapped(session.id))
+        store.send(Action.RenameDraftChanged("   "))
+        store.send(Action.RenameSessionSubmitted)
+        assertEquals(emptyList<String>(), renames.value)
+        assertEquals(emptyList<Haptic>(), hapticsLog.value)
+
+        store.send(Action.RenameSessionTapped(session.id))
+        store.send(Action.RenameDraftChanged("  New title "))
+        store.send(Action.RenameSessionSubmitted)
+        store.receive(Action.RenameSessionResponse::class)
+        assertEquals(listOf("New title"), renames.value)
+        assertEquals("New title", store.state.sessions.single().title)
+        assertNull(store.state.deletionError)
+
+        fails = true
+        store.send(Action.RenameSessionTapped(session.id))
+        store.send(Action.RenameDraftChanged("Newer title"))
+        store.send(Action.RenameSessionSubmitted)
+        store.receive(Action.RenameSessionResponse::class)
+        assertEquals("New title", store.state.sessions.single().title)
+        assertEquals("Couldn’t rename “New title”", store.state.deletionError?.title)
+        assertEquals("Offline", store.state.deletionError?.detail)
+        assertEquals(listOf(Haptic.tap, Haptic.tap, Haptic.error), hapticsLog.value)
+        clock.advance(5.seconds)
+        store.receive(Action.ClearDeletionError) { it.copy(deletionError = null) }
+        store.finish()
+    }
+
+    @Test
     fun aSessionThatFinishesWhileOpenAfterTheDrawerSwappedItInStaysRead() = homeTest { h ->
         val first = session("ses_first", "First", date(20), idle = 1_000, viewed = 1_000)
         var second = session("ses_second", "Second", date(10), idle = 1_000, viewed = 1_000)

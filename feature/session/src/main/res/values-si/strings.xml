@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">ෂෙල් ප්‍රතිදානය පෙන්වන්න</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">ඉලක්කය පෙන්වන්න</string>
+    <string name="session_goal_capsule">ඉලක්කය</string>
     <string name="session_goal_following">ඉලක්කය අනුගමනය කරමින්</string>
     <string name="session_goal_paused">ඉලක්කය විරාම කර ඇත</string>
     <string name="session_goal_reached">ඉලක්කයට ළඟා විය</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">නොකියවූ</string>
     <string name="session_mute">නිහඬ කරන්න</string>
     <string name="session_muted">නිහඬ කළ</string>
+    <string name="session_open_at_launch">ආරම්භයේදී විවෘත කරන්න</string>
     <string name="session_compact">සංක්ෂිප්ත</string>
     <string name="session_fork">ෆෝක් කරන්න</string>
     <string name="session_toggle_on_description">සක්‍රියයි</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">මෙම ෂෙල් එක නවත්වන්නද?</string>
     <string name="session_shell_stop_confirm_message">විධානය දැන් අවසන් වේ. මෙහි පෙන්වන ප්‍රතිදානය ඔබ එය වසන තෙක් පවතී.</string>
     <string name="session_shell_stop">ෂෙල් නවත්වන්න</string>
+    <string name="session_shell_copy_output">ප්‍රතිදානය පිටපත් කරන්න</string>
     <string name="session_shell_output_description">ෂෙල් ප්‍රතිදානය</string>
     <string name="session_terminal_output_description">ටර්මිනල් ප්‍රතිදානය</string>
-    <string name="session_shell_copy_output">ප්‍රතිදානය පිටපත් කරන්න</string>
     <string name="session_shell_share_output">ප්‍රතිදානය බෙදාගන්න</string>
     <string name="session_shell_earlier_output_hidden">පෙර ප්‍රතිදානය සඟවා ඇත</string>
     <string name="session_shell_showing_last_output">අවසන් 4 MB පෙන්වයි</string>
@@ -233,6 +235,10 @@
         <item quantity="one">ස්ක්‍රිප්ට් %1$dක්</item>
         <item quantity="other">ස්ක්‍රිප්ට් %1$dක්</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">පසුබිම් කාර්ය %1$dක්</item>
+        <item quantity="other">පසුබිම් කාර්ය %1$dක්</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">තත් %1$d</string>
     <string name="session_background_work_elapsed_minutes">මිනි %1$d තත් %2$s</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">පණිවිඩය අහෝසි කිරීමට නොහැකි විය: %1$s</string>
     <string name="session_revert_failed">ප්‍රතිවර්තනය කිරීමට නොහැකි විය</string>
     <string name="session_revert_failed_details">ප්‍රතිවර්තනය කිරීමට නොහැකි විය: %1$s</string>
+    <string name="session_request_reply_refused">සේවාදායකය මෙම පිළිතුර ප්‍රතික්ෂේප කළා</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">සැසිය නැවත නම් කිරීමට නොහැකි විය</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">මේ ව්යාපෘතියෙන් මොකක්ද කරන්නේ?</string>
     <string name="session_starter_code_tour">කේතය ගැන කෙටි හැඳින්වීමක් දෙන්න</string>
     <string name="session_starter_recent_changes">මෑතකදී මෙහි වෙනස් වුණේ මොනවාද?</string>
+    <string name="session_starter_get_set_up">OpenCode සකසා ගැනීමට මට උදව් කරන්න</string>
+    <string name="session_starter_what_can_you_do">ඔබට මට උදව් කළ හැක්කේ මොනවාටද?</string>
+    <string name="session_starter_organize_plan">ලැයිස්තුවක් හෝ සැලැස්මක් සංවිධානය කිරීමට මට උදව් කරන්න</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ප්‍රතිදානය නැවුම් කිරීමට නොහැකි විය</string>

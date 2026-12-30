@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">ລຶບ %1$d ເຊດຊັນບໍ່ໄດ້</item>
     </plurals>
+    <string name="drawer_rename_session_error">ປ່ຽນຊື່ “%1$s” ບໍ່ໄດ້</string>
     <string name="drawer_archive_error">ຮວບຮວມ “%1$s” ບໍ່ໄດ້</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">ຮວບຮວມ %1$d ເຊດຊັນບໍ່ໄດ້</item>

@@ -355,7 +355,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                 discardPrepared()
                 // Cancelled by a hang-up, which ends it, or by a newer start whose tap must stay.
                 if (currentCoroutineContext().isActive) sounds.cancelPendingStart()
-                send(VoiceFeature.Action.CallEnded(errorMessage = error?.localizedMessage ?: error?.toString()))
+                send(VoiceFeature.Action.CallEnded(errorMessage = error?.let { VoiceCallUserMessage.message(it, didConnect = false) }))
                 return@run
             }
             // Adopted by the call; anything left wasn't (a scripted call).
@@ -368,7 +368,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
             } catch (_: RealtimeClientError.Dropped) {
                 send(VoiceFeature.Action.CallDropped)
             } catch (error: Exception) {
-                send(VoiceFeature.Action.CallEnded(errorMessage = error.localizedMessage ?: error.toString()))
+                send(VoiceFeature.Action.CallEnded(errorMessage = VoiceCallUserMessage.message(error, didConnect = true)))
             }
         } catch (error: CancellationException) {
             discardPrepared()

@@ -86,6 +86,10 @@
     <string name="settings_sessions_list_header">工作階段清單</string>
     <string name="settings_sessions_group_by">分組依據</string>
     <string name="settings_sessions_open_sessions">已開啟的工作階段</string>
+    <string name="settings_sessions_open_at_launch">啟動時開啟</string>
+    <string name="settings_sessions_open_at_launch_new_session">新工作階段</string>
+    <string name="settings_sessions_open_at_launch_last_session">上次的工作階段</string>
+    <string name="settings_sessions_open_at_launch_footer">開啟應用程式，或離開一段時間後返回時顯示的內容。可在工作階段選單中使用「啟動時開啟」來指定工作階段。</string>
     <string name="settings_sessions_open_sessions_footer">「已開啟的工作階段」會將你開啟的工作階段保留在清單頂端，直到你將其關閉。</string>
     <string name="settings_sessions_servers_header">顯示工作階段來源</string>
     <string name="settings_sessions_servers_footer">工作階段清單也會顯示你其他伺服器的工作階段。開啟其中一個就會切換到該伺服器。</string>
@@ -155,10 +159,6 @@
     <string name="settings_connections_form_open_link">開啟連結</string>
     <string name="settings_connections_form_finished">我已完成</string>
     <string name="settings_connections_form_number">請輸入數字</string>
-    <string name="settings_server_config_name">設定名稱</string>
-    <string name="settings_server_paste_code">貼上代碼</string>
-    <string name="settings_server_sign_in">登入</string>
-    <string name="settings_server_needs_auth">登入後其工具即可使用。登入會在瀏覽器中開啟 %1$s。</string>
     <string name="settings_connections_connecting">連線中…</string>
     <string name="settings_connections_browser_description">瀏覽器將會開啟，讓你登入 %1$s。完成後請返回這裡。</string>
     <string name="settings_connections_code_description">瀏覽器將會開啟，讓你登入 %1$s。請將取得的授權碼貼在下方。</string>
@@ -320,6 +320,10 @@
     <string name="settings_server_rename_message">只有這台 %1$s 使用此名稱。留空則使用「%2$s」。</string>
     <string name="settings_server_status">狀態</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d 毫秒</string>
+    <string name="settings_server_config_name">設定名稱</string>
+    <string name="settings_server_paste_code">貼上代碼</string>
+    <string name="settings_server_sign_in">登入</string>
+    <string name="settings_server_needs_auth">登入後其工具即可使用。登入會在瀏覽器中開啟 %1$s。</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">伺服器</string>

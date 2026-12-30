@@ -153,6 +153,7 @@
         <item quantity="few">Nu s-au putut șterge %1$d sesiuni</item>
         <item quantity="other">Nu s-au putut șterge %1$d de sesiuni</item>
     </plurals>
+    <string name="drawer_rename_session_error">Nu s-a putut redenumi „%1$s”</string>
     <string name="drawer_archive_error">Nu s-a putut arhiva „%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Nu s-a putut arhiva %1$d sesiune</item>

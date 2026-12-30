@@ -361,13 +361,7 @@ fun DrawerListView(
     }
 
     // A list resting at its top stays there when a row arrives above the first one (Catch Up or
-    // Pinned coming back); LazyColumn would otherwise keep the old first row in place and leave the
-    // new one scrolled under the title.
-    val restsAtTop = remember { booleanArrayOf(true) }
-    LaunchedEffect(listState) {
-        snapshotFlow { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
-            .collect { restsAtTop[0] = it }
-    }
+    // Pinned coming back); checked live in SideEffect so an in-progress scroll is never cancelled.
     // The footer in view while it spins reads the next page, and each page's answer checks again,
     // so a page too short to push it out reads the one after.
     val currentModel = rememberUpdatedState(model)
@@ -383,9 +377,14 @@ fun DrawerListView(
 
     val firstKey = model.items.firstOrNull()?.key
     val shownFirstKey = remember { arrayOfNulls<String>(1) }
-    if (shownFirstKey[0] != firstKey) {
-        if (shownFirstKey[0] != null && restsAtTop[0]) listState.requestScrollToItem(0, 0)
-        shownFirstKey[0] = firstKey
+    SideEffect {
+        if (shownFirstKey[0] != firstKey) {
+            val atTop = !listState.isScrollInProgress &&
+                listState.firstVisibleItemIndex == 0 &&
+                listState.firstVisibleItemScrollOffset == 0
+            if (shownFirstKey[0] != null && atTop) listState.requestScrollToItem(0, 0)
+            shownFirstKey[0] = firstKey
+        }
     }
 
     // Pin, Unpin and Move Up/Down outside a drag (the menu, TalkBack) move the row to its new place
@@ -545,6 +544,7 @@ private fun rowActions(
         dismantled = { if (pinDrag.activeSessionID == id) pinDrag.cancelDrag() },
         lifted = { liftedID.value = it },
         togglePin = { store.send(HomeFeature.Action.TogglePin(id)) },
+        rename = { store.send(HomeFeature.Action.RenameSessionTapped(id)) },
         toggleRead = { store.send(if (unread) HomeFeature.Action.MarkRead(id) else HomeFeature.Action.MarkUnread(id)) },
         toggleMute = { store.send(HomeFeature.Action.ToggleMute(id)) },
         toggleHidden = { store.send(HomeFeature.Action.ToggleHidden(id)) },

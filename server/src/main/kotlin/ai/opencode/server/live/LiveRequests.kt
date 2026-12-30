@@ -112,12 +112,40 @@ internal suspend fun requestReplyPermission(
     reply: OpenCodePermissionReply,
     message: String?,
 ) {
-    perform(
-        "/api/session/$sessionID/permission/$requestID/reply",
-        method = "POST",
-        body = encodedBody(PermissionReplyBody(reply, message?.nonEmpty), "permission response"),
-        server = server,
-    )
+    val body = encodedBody(PermissionReplyBody(reply, message?.nonEmpty), "permission response")
+    settlePermission(server, sessionID, requestID) {
+        perform("/api/session/$sessionID/permission/$requestID/reply", method = "POST", body = body, server = server)
+    }
+}
+
+/**
+ * A permission answered elsewhere, or gone, is final ([OpenCodeClientError.requestSettled]).
+ * When the connection broke after sending, the permission says whether it took: still pending
+ * sends once more, gone means it settled.
+ */
+private suspend fun settlePermission(server: OpenCodeServer, sessionID: String, requestID: String, send: suspend () -> Unit) {
+    var resent = false
+    while (true) {
+        val error = try {
+            send()
+            return
+        } catch (failure: OpenCodeClientError) {
+            failure
+        }
+        if (isGone(error)) throw settled(error, localized(R.string.server_request_no_longer_waiting))
+        if (!error.mayHaveReachedServer) throw error
+        val pending = try {
+            request<DataPayload<OpenCodePermissionRequest>>("/api/session/$sessionID/permission/$requestID", server = server)
+            true
+        } catch (read: OpenCodeClientError) {
+            if (!isGone(read)) throw error
+            false
+        }
+        if (!pending) throw settled(error, localized(R.string.server_request_no_longer_waiting))
+        if (resent) throw error
+        AppLog.send.notice { "permission reply still pending after ${error.logSummary}: resending" }
+        resent = true
+    }
 }
 
 internal suspend fun requestReplyForm(server: OpenCodeServer, sessionID: String, formID: String, answer: Map<String, OpenCodeFormValue>) {

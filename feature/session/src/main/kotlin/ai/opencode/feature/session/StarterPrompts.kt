@@ -47,6 +47,14 @@ val SessionFeature.State.Companion.firstSessionStarters: List<String>
         localized(R.string.session_starter_recent_changes),
     )
 
+/** The first computer's ready session when it has no project yet, only its home folder, and no sessions. */
+val SessionFeature.State.Companion.firstHomeSessionStarters: List<String>
+    get() = listOf(
+        localized(R.string.session_starter_get_set_up),
+        localized(R.string.session_starter_what_can_you_do),
+        localized(R.string.session_starter_organize_plan),
+    )
+
 /**
  * Once there's something to send, the starter prompts retire for good: erasing it doesn't bring
  * them back.
@@ -83,7 +91,7 @@ fun StarterPromptList(prompts: List<String>, onPick: (String) -> Unit, modifier:
                 Box(Modifier.width(iconWidth), contentAlignment = Alignment.Center) {
                     OpenCodeIcon(SFSymbol.TextBubble, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.secondaryText)
                 }
-                Text(prompt, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(prompt, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

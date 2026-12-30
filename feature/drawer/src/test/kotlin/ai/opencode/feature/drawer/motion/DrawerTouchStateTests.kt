@@ -50,4 +50,46 @@ class DrawerTouchStateTests {
         assertTrue(motion.isPresented)
         assertEquals(320f, motion.offset)
     }
+
+    @Test
+    fun widthChangeMidDragSettlesInsteadOfStrandingTheCard() = runTest {
+        val motion = DrawerMotionState(backgroundScope, initiallyPresented = false, drawerWidth = 300f)
+        motion.reducedMotion = true
+        motion.beginDrag()
+        motion.drag(150f)
+        assertEquals(150f, motion.offset)
+
+        // Rotation or split-screen resize mid-drag must settle back to the resting pose and ignore
+        // the rest of the cancelled gesture, rather than stranding the card mid-screen.
+        motion.updateWidth(360f)
+        assertFalse(motion.isPresented)
+        assertFalse(motion.isCardMoving)
+        assertEquals(0f, motion.offset)
+
+        // Trailing events from the cancelled drag must not pull the card open again.
+        motion.drag(200f)
+        assertEquals(0f, motion.offset)
+        motion.endDrag(velocity = 1200f)
+        assertFalse(motion.isPresented)
+        assertEquals(0f, motion.offset)
+    }
+
+    @Test
+    fun programmaticCloseMidDragDropsTheInFlightDrag() = runTest {
+        val motion = DrawerMotionState(backgroundScope, initiallyPresented = true, drawerWidth = 300f)
+        motion.reducedMotion = true
+        motion.beginDrag()
+        motion.drag(-100f)
+
+        motion.setPresented(false, animated = false)
+        assertFalse(motion.isPresented)
+        assertEquals(0f, motion.offset)
+
+        // Trailing drag events after programmatic close must be ignored.
+        motion.drag(120f)
+        assertEquals(0f, motion.offset)
+        motion.endDrag(velocity = 1200f)
+        assertFalse(motion.isPresented)
+        assertEquals(0f, motion.offset)
+    }
 }

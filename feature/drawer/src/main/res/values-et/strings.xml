@@ -148,6 +148,7 @@
         <item quantity="one">%1$d seansi kustutamine ebaõnnestus</item>
         <item quantity="other">%1$d seansi kustutamine ebaõnnestus</item>
     </plurals>
+    <string name="drawer_rename_session_error">„%1$s” ümbernimetamine ebaõnnestus</string>
     <string name="drawer_archive_error">„%1$s” arhiveerimine ebaõnnestus</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d seansi arhiveerimine ebaõnnestus</item>

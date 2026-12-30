@@ -91,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s bilen birikdirildi</string>
-    <string name="app_pairing_invalid_code">Bu OpenCode jübütleşdiriş kody däl. Kompýuteriňizde opencode pair --remote buýrugyny işlediň, soňra onuň QR koduny skanirläň ýa-da çykaran baglanyşygyny goýuň.</string>
+    <string name="app_pairing_invalid_code">Bu OpenCode jübütleşdiriş kody däl. OpenCode Desktop-da Sazlamalar › Jübütleşdirme bölümini açyň ýa-da opencode pair --remote buýrugyny işlediň, soňra QR kody skanirläň ýa-da baglanyşygy goýuň.</string>
     <string name="app_pairing_unusable_address">Bu jübütleşdiriş kodundaky “%1$s” salgysyny ulanyp bolmady: ol %2$s.</string>
-    <string name="app_pairing_loopback">Bu serwer diňe localhost arkaly birikmeleri kabul edýär, şonuň üçin bu %1$s oňa birigip bilmeýär. Munuň ýerine kompýuteriňizde opencode pair --remote buýrugyny işlediň. Ol islendik tordan işleýär.</string>
+    <string name="app_pairing_loopback">Ol serwer diňe localhost-da birikmeleri kabul edýär, şonuň üçin bu %1$s oňa birigip bilmeýär. Islendik tordan birikmek üçin OpenCode Desktop-da Sazlamalar › Jübütleşdirme bölümini açyň ýa-da opencode pair --remote buýrugyny işlediň.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Paýlaşan serweriňiz indi bu enjamda saklanan däl. Oňa täzeden birigiň, soňra gaýtadan paýlaşyň.</string>

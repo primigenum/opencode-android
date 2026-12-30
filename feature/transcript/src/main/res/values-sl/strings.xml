@@ -101,6 +101,12 @@
     <string name="transcript_attached_image_open_numbered_description">Odpri priloženo sliko %1$d od %2$d</string>
     <string name="transcript_attached_image">Priložena slika</string>
     <string name="transcript_tool_image_open_numbered_description">Odpri sliko orodja %1$d od %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Pokaži še %1$d sliko</item>
+        <item quantity="two">Pokaži še %1$d sliki</item>
+        <item quantity="few">Pokaži še %1$d slike</item>
+        <item quantity="other">Pokaži še %1$d slik</item>
+    </plurals>
     <string name="transcript_media_unavailable">Predstavnost ni na voljo</string>
     <string name="transcript_attached_file_description">Priložena datoteka %1$s</string>
 

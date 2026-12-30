@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">ხმოვანი კავშირის დამყარება ვერ მოხერხდა.</string>
     <string name="voice_error_safety_filter">უსაფრთხოების ფილტრმა ხმოვანი ზარი დაასრულა.</string>
     <string name="voice_error_audio_reset">სისტემამ აუდიო გადატვირთა. ზარი თავიდან დაიწყეთ.</string>
+    <string name="voice_error_call_start_failed">ხმოვანი ზარის დაწყება ვერ მოხერხდა</string>
+    <string name="voice_error_call_continue_failed">ხმოვანი ზარის გაგრძელება ვერ მოხერხდა</string>
     <string name="voice_error_missing_phone_key">ხმის გამოსაყენებლად პარამეტრებში დაამატეთ თქვენი %1$s-ის API გასაღები.</string>
 
     <!-- Voice accents -->
@@ -184,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dწმ</string>
-    <string name="voice_call_log_event_seconds">%1$sწმ</string>
     <string name="voice_call_log_duration_minutes">%1$dწთ %2$dწმ</string>
+    <string name="voice_call_log_event_seconds">%1$sწმ</string>
     <string name="voice_replay_to_delegator">→ დელეგატორი</string>
     <string name="voice_replay_to_voice">→ ხმა</string>
     <string name="voice_replay_audio">აუდიო</string>

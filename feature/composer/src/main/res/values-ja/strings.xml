@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">OpenCodeのマイクへのアクセスがオフです。設定で有効にしてください。</string>
     <string name="composer_dictation_locale_unsupported">お使いの言語では、まだ音声入力を利用できません。</string>
     <string name="composer_dictation_audio_unavailable">音声入力の音声セッションを開始できませんでした。</string>
-    <string name="composer_dictation_recognizer_failed">音声を文字に変換できませんでした（エラー %1$d）</string>
+    <string name="composer_dictation_recognizer_failed">音声を文字に変換できませんでした</string>
     <string name="composer_dictation_invalid_server_url">音声入力サーバーのURLが無効です。設定で確認してください。</string>
     <string name="composer_dictation_server_unreachable">音声入力サーバーに接続できませんでした。</string>
     <string name="composer_dictation_server_error">音声入力サーバーがエラーを返しました (%1$d)。</string>

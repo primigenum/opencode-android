@@ -388,7 +388,7 @@ class TranscriptReplySelection {
         var bestDistance = reach
         for (isEnd in booleanArrayOf(false, true)) {
             val caret = caret(isEnd) ?: continue
-            val center = handleCenter(caret, isEnd)
+            val center = handleCenter(caret, isEnd, handleFacesRight(isEnd))
             var distance = (point - center).getDistance()
             // The caret's line counts too: a handle's stem.
             if (point.y >= caret.top && point.y <= caret.bottom) {
@@ -527,9 +527,29 @@ class TranscriptReplySelection {
         return placed
     }
 
-    internal fun handleCenter(caret: Rect, isEnd: Boolean): Offset {
+    internal fun handleFacesRight(isEnd: Boolean): Boolean {
+        val document = document ?: return isEnd
+        val ends = ends ?: return isEnd
+        val range = range(document, ends) ?: return isEnd
+        val offset = if (isEnd) range.end else range.start
+        val located = document.locate(offset) ?: return isEnd
+        var index = located.first
+        var local = located.second
+        if (isEnd && local == 0 && index > 0 && offset > range.start) {
+            index -= 1
+            local = document.leaves[index].length
+        } else if (!isEnd && local == document.leaves[index].length && index < document.leaves.size - 1 && offset < range.end) {
+            index += 1
+            local = 0
+        }
+        val leaf = document.leaves[index]
+        val rtl = anchors[leaf.key]?.isRtlAt(leaf.drawnOffset(local), isEnd) == true
+        return if (rtl) !isEnd else isEnd
+    }
+
+    internal fun handleCenter(caret: Rect, isEnd: Boolean, facesRight: Boolean = isEnd): Offset {
         val radius = HANDLE_RADIUS * density
-        val x = if (isEnd) caret.left + radius else caret.left - radius
+        val x = if (facesRight) caret.left + radius else caret.left - radius
         return Offset(x, caret.bottom + radius)
     }
 
@@ -661,10 +681,11 @@ internal class TranscriptReplySelectionOverlayNode(private var selection: Transc
         val radius = TranscriptReplySelection.HANDLE_RADIUS * selection.density
         for (isEnd in booleanArrayOf(false, true)) {
             val caret = selection.caret(isEnd) ?: continue
-            val center = selection.handleCenter(caret, isEnd)
+            val facesRight = selection.handleFacesRight(isEnd)
+            val center = selection.handleCenter(caret, isEnd, facesRight)
             drawCircle(color, radius, center)
-            // The square corner points at the caret: up-right for the start, up-left for the end.
-            val left = if (isEnd) caret.left else caret.left - radius
+            // The square corner points at the caret.
+            val left = if (facesRight) caret.left else caret.left - radius
             drawRect(color, Offset(left, caret.bottom), Size(radius, radius))
         }
     }

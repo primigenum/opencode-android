@@ -250,8 +250,8 @@ private fun VoiceFeature.startSessionDelegatorAdmission(state: State, index: Int
     val outbox = dependency(VoiceAdmissionRecorder)
     val serverPersistenceID = server.persistenceID
     val targetDirectory = next.target.directory
-    val draftModel = if (next.isOnDraft) next.pendingModel else null
     val preferredVoiceModel = next.pendingModel
+    val viewedAgent = next.pendingAgent
     val lastContextBySession = next.sessionDelegator.lastContextBySession
     val deletedSessionIDs = next.sessionDelegator.deletedSessionIDs
 
@@ -262,9 +262,9 @@ private fun VoiceFeature.startSessionDelegatorAdmission(state: State, index: Int
             choice = choice,
             viewing = viewing,
             draftDirectory = targetDirectory,
-            draftModel = draftModel,
             draftSessionID = draftSessionID,
             preferredVoiceModel = preferredVoiceModel,
+            viewedAgent = viewedAgent,
             cachedAutomaticSessionID = cachedAutomatic,
             provisionalAutomaticSessionID = provisionalAutomaticID,
             messageID = messageID,
@@ -423,7 +423,10 @@ internal fun VoiceFeature.reduceSessionDelegatorAdmitted(
         effects += Effect.send(Action.Delegate(DelegateAction.SessionCreated(createdDraft)))
         effects += updateAttachedInstructions(next)
     }
-    admission.appliedDraftModel?.let { model ->
+    admission.appliedAgent?.let { agent ->
+        effects += Effect.send(Action.Delegate(DelegateAction.AgentApplied(sessionID = admission.sessionID, agent = agent)))
+    }
+    admission.appliedModel?.let { model ->
         effects += Effect.send(Action.PendingModelApplied(sessionID = admission.sessionID, model = model))
     }
     val createdVoice = admission.createdAutomaticVoice

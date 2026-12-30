@@ -39,8 +39,7 @@ fun SessionFeature.SwitchSnapshot.Companion.from(state: State): SessionFeature.S
         shells = state.shells,
         jobs = state.jobs,
         goal = state.goal,
-        // Leaving stops the requests still out, so those questions come back as failed, with Retry.
-        sideQuestions = state.sideQuestions.map { if (it.isAnswering) it.copy(isFailed = true, isUnread = true) else it },
+        sideQuestions = state.sideQuestions,
         permissions = state.permissionRequests,
         forms = state.formRequests,
         formAnswers = state.formAnswers,
@@ -56,6 +55,7 @@ fun SessionFeature.SwitchSnapshot.Companion.from(state: State): SessionFeature.S
         currentModel = state.currentModel,
         pendingModel = state.pendingModel,
         queuedPicks = state.queuedPicks,
+        agentSelection = state.agentSelection,
         context = state.contextUsage,
         movableWorkKey = state.movableWorkKey,
         // A claim no send has acted on yet isn't a move.
@@ -159,6 +159,11 @@ fun SessionFeature.SwitchSnapshot.restoreSessionData(state: State): State {
         currentModel = currentModel,
         pendingModel = pendingModel,
         queuedPicks = queuedPicks + state.queuedPicks,
+        // The agents may have changed meanwhile: the chip lists them again.
+        agentSelection = agentSelection.copy(
+            queuedPicks = agentSelection.queuedPicks + state.queuedAgentPicks,
+            listedDirectory = null,
+        ),
         contextUsage = context,
         movableWorkKey = movableWorkKey,
         movedWorkKeys = movedWorkKeys,

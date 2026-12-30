@@ -6,10 +6,13 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
+import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import android.app.DownloadManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -17,6 +20,7 @@ import android.graphics.ImageDecoder
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.MediaStore
 import androidx.annotation.OptIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +40,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -58,6 +63,7 @@ class AgentFileViewerModel(
     private val seed: Bitmap? = null,
     private val images: AgentImageCache = dependency(AgentImageCache),
     private val previews: AgentImagePreviews = dependency(AgentImagePreviews),
+    private val client: OpenCodeClient = dependency(OpenCodeClient),
 ) {
     /** The file's one identity across the transcript and the viewer. */
     private val identity: String? = if (reference.kind == AgentFileReference.Kind.Image) AgentImageCache.key(server, reference, directory) else null
@@ -129,7 +135,10 @@ class AgentFileViewerModel(
         @Volatile var released = false
     }
 
-    val target: AgentFileReference.Target? get() = reference.target(directory)
+    /** The server's home folder, asked for when the session folder can't place a `~/` path. */
+    private var serverHome: String? by mutableStateOf(null)
+
+    val target: AgentFileReference.Target? get() = reference.target(directory, serverHome)
 
     /** The open file's own folder: a document's relative links and images resolve against it. */
     val fileDirectory: String? get() = target?.let { deletingLastPathComponent(it.absolutePath) }
@@ -145,7 +154,7 @@ class AgentFileViewerModel(
                 val project = lastPathComponent(directory)
                 return if (parent == directory) project else project + parent.drop(directory.length)
             }
-            val home = AgentFileReference.home(this.directory)
+            val home = AgentFileReference.home(this.directory) ?: serverHome
             if (home != null && (parent == home || parent.startsWith("$home/"))) return "~" + parent.drop(home.length)
             return parent
         }
@@ -197,9 +206,13 @@ class AgentFileViewerModel(
     }
 
     private val original: AgentFileLoader.Original?
-        get() = AgentFileLoader.original(server, reference, directory)
+        get() = AgentFileLoader.original(server, reference, directory, serverHome)
 
     private suspend fun run(confirmed: Boolean) {
+        // A `~/` path outside a home-like session folder: the home of the server's default folder.
+        if (original == null && reference.isTildePath && serverHome == null) {
+            serverHome = AgentFileReference.home(client.defaultDirectory(server))
+        }
         val original = original
         if (original == null) {
             phase = Phase.Failed(AgentFileError.Unreadable)
@@ -542,13 +555,11 @@ class AgentPdfDocument private constructor(
     }
 }
 
-/**
- * Hands a downloaded file to the share sheet, or to another app for a document Android can't
- * preview, through this module's FileProvider.
- */
+/** Shares cached files through FileProvider or saves them to Downloads. */
 class AgentFileShareClient(
     val share: (file: File, mime: String) -> Boolean,
     val view: (file: File, mime: String) -> Boolean,
+    val saveToDownloads: suspend (file: File, mime: String) -> Unit = { _, _ -> },
 ) {
     companion object Key : DependencyKey<AgentFileShareClient> {
         override val liveValue: AgentFileShareClient by lazy {
@@ -574,6 +585,30 @@ class AgentFileShareClient(
                         send.clipData = ClipData.newRawUri(file.name, uri)
                         start(Intent.createChooser(send, null))
                     } ?: false
+                },
+                saveToDownloads = { file, mime ->
+                    withContext(Dispatchers.IO) {
+                        val resolver = context.contentResolver
+                        val values = ContentValues().apply {
+                            put(MediaStore.Downloads.DISPLAY_NAME, file.name)
+                            put(MediaStore.Downloads.MIME_TYPE, mime)
+                            put(MediaStore.Downloads.IS_PENDING, 1)
+                        }
+                        val item = checkNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values))
+                        try {
+                            checkNotNull(resolver.openOutputStream(item)).use { output ->
+                                file.inputStream().use { it.copyTo(output) }
+                            }
+                            ensureActive()
+                            values.clear()
+                            values.put(MediaStore.Downloads.IS_PENDING, 0)
+                            check(resolver.update(item, values, null, null) == 1)
+                        } catch (error: Throwable) {
+                            runCatching { resolver.delete(item, null, null) }
+                            throw error
+                        }
+                    }
+                    start(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
                 },
                 view = { file, mime ->
                     runCatching { uri(file) }.getOrNull()?.let { uri ->

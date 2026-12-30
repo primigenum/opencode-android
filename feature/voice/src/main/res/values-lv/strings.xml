@@ -154,6 +154,8 @@
     <string name="voice_error_connection_setup">Neizdevās izveidot balss savienojumu.</string>
     <string name="voice_error_safety_filter">Drošības filtrs pārtrauca balss zvanu.</string>
     <string name="voice_error_audio_reset">Sistēma atiestatīja audio. Sāc zvanu vēlreiz.</string>
+    <string name="voice_error_call_start_failed">Neizdevās sākt balss zvanu</string>
+    <string name="voice_error_call_continue_failed">Neizdevās turpināt balss zvanu</string>
     <string name="voice_error_missing_phone_key">Iestatījumos pievieno savu %1$s API atslēgu, lai izmantotu balsi.</string>
 
     <!-- Voice accents -->
@@ -186,8 +188,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
-    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_call_log_duration_minutes">%1$d min %2$d s</string>
+    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_replay_to_delegator">→ Deleģētājs</string>
     <string name="voice_replay_to_voice">→ Balss</string>
     <string name="voice_replay_audio">Audio</string>

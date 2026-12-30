@@ -113,8 +113,8 @@
     <string name="server_error_load_server_details">Неуспешно зареждане на данните за сървъра</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Изпълнете `opencode pair --remote` отново.</string>
-    <string name="server_error_pairing_unsupported">Този сървър не поддържа връзки за сдвояване. Актуализирайте OpenCode на компютъра си или въведете сървъра ръчно.</string>
+    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Връзките за сдвояване важат само веднъж и изтичат бързо — визуализациите на връзки в „Съобщения“ или Slack могат да ги изразходят. Вземете нов код от Настройки › Сдвояване в OpenCode Десктоп или изпълнете `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Неуспешно сдвояване, защото този сървър не поддържа връзки за сдвояване. Актуализирайте OpenCode Десктоп или CLI на компютъра си или въведете сървъра ръчно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Въведете валиден HTTP или HTTPS URL на сървъра.</string>
@@ -162,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s ГБ</string>
     <string name="server_file_size_terabytes">%1$s ТБ</string>
     <string name="server_autocomplete_folder_project">Проект</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Домашна папка</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Файл</string>

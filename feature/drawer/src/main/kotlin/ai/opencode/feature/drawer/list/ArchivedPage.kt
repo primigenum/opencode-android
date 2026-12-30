@@ -183,23 +183,25 @@ private val ArchivedSlide = 30.dp
 private fun part(value: Float, from: Float, to: Float): Float = ((value - from) / (to - from)).coerceIn(0f, 1f)
 
 /** The list and its title band: they slide a little left and fade out; a back drag shows them again. */
-internal fun Modifier.archivedBeneath(transition: ArchivedTransition, reduceMotion: Boolean): Modifier = graphicsLayer {
+internal fun Modifier.archivedBeneath(transition: ArchivedTransition, reduceMotion: Boolean, rtl: Boolean): Modifier = graphicsLayer {
     val p = transition.progress.value
     if (p == 0f) return@graphicsLayer
     val back = part(transition.back.value, 0f, 0.3f)
-    if (!reduceMotion) translationX = -ArchivedSlide.toPx() * p * (1f - back)
+    val sign = if (rtl) -1f else 1f
+    if (!reduceMotion) translationX = sign * -ArchivedSlide.toPx() * p * (1f - back)
     alpha = maxOf(1f - part(p, 0f, 0.35f), back)
 }
 
-/** The page: it slides in from the right; a back drag shrinks it toward 90% and rounds its corners. */
-internal fun Modifier.archivedPage(transition: ArchivedTransition, reduceMotion: Boolean): Modifier = graphicsLayer {
+/** The page: it slides in from the trailing side; a back drag shrinks it toward 90% and rounds its corners. */
+internal fun Modifier.archivedPage(transition: ArchivedTransition, reduceMotion: Boolean, rtl: Boolean): Modifier = graphicsLayer {
     val p = transition.progress.value
     alpha = part(p, 0.35f, 1f)
     if (reduceMotion) return@graphicsLayer
     // The system reports about a third of the way by mid-screen, so the page is fully shrunk by half way.
     val back = part(transition.back.value, 0f, 0.5f)
     val scale = 1f - 0.1f * back
-    translationX = ArchivedSlide.toPx() * (1f - p) + 24.dp.toPx() * back
+    val sign = if (rtl) -1f else 1f
+    translationX = sign * (ArchivedSlide.toPx() * (1f - p) + 24.dp.toPx() * back)
     scaleX = scale
     scaleY = scale
     if (back > 0f) {

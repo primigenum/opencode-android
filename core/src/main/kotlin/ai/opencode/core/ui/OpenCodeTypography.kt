@@ -8,6 +8,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
@@ -59,6 +60,7 @@ object OpenCodeTextStyles {
         fontSize = size.sp,
         lineHeight = lineHeight.sp,
         letterSpacing = if (tracking == 0.0) TextUnit.Unspecified else tracking.sp,
+        textDirection = TextDirection.Content,
     )
 
     // The desktop scale (13/14/16/20 px at weights 440/530/670) stretched for a phone held

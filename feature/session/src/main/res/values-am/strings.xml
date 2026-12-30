@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">የሼሉን ውጤት አሳይ</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">ግቡን አሳይ</string>
+    <string name="session_goal_capsule">ግብ</string>
     <string name="session_goal_following">ግቡን በመከተል ላይ</string>
     <string name="session_goal_paused">ግቡ ለአፍታ ቆሟል</string>
     <string name="session_goal_reached">ግቡ ላይ ተደርሷል</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">ያልተነበቡ</string>
     <string name="session_mute">ድምፅ አጥፋ</string>
     <string name="session_muted">ድምፀ ከል የተደረገ</string>
+    <string name="session_open_at_launch">ሲጀምር ክፈት</string>
     <string name="session_compact">የታመቀ</string>
     <string name="session_fork">ቅርንጫፍ ፍጠር</string>
     <string name="session_toggle_on_description">በርቷል</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">ይህ ሼል ይቁም?</string>
     <string name="session_shell_stop_confirm_message">ትዕዛዙ አሁን ይቆማል። እዚህ የሚታየው ውጤት እስኪዘጉት ድረስ ይቆያል።</string>
     <string name="session_shell_stop">ሼል አቁም</string>
+    <string name="session_shell_copy_output">ውጤቱን ኮፒ አድርግ</string>
     <string name="session_shell_output_description">የሼል ውጤት</string>
     <string name="session_terminal_output_description">የተርሚናል ውጤት</string>
-    <string name="session_shell_copy_output">ውጤቱን ኮፒ አድርግ</string>
     <string name="session_shell_share_output">ውጤቱን አጋራ</string>
     <string name="session_shell_earlier_output_hidden">የቀደመው ውጤት ተደብቋል</string>
     <string name="session_shell_showing_last_output">የመጨረሻውን 4 ሜባ በማሳየት ላይ</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d ስክሪፕት</item>
         <item quantity="other">%1$d ስክሪፕቶች</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d የዳራ ሥራ</item>
+        <item quantity="other">%1$d የዳራ ሥራዎች</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d ሰከ</string>
     <string name="session_background_work_elapsed_minutes">%1$d ደቂ %2$s ሰከ</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">መልእክቱን መቀልበስ አልተቻለም፦ %1$s</string>
     <string name="session_revert_failed">ወደነበረበት መመለስ አልተቻለም</string>
     <string name="session_revert_failed_details">ወደነበረበት መመለስ አልተቻለም፦ %1$s</string>
+    <string name="session_request_reply_refused">አገልጋዩ ይህን ምላሽ አልተቀበለም</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">የክፍለ ጊዜውን ስም መቀየር አልተቻለም</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">ይህ ፕሮጀክት ምን ይሠራል?</string>
     <string name="session_starter_code_tour">ኮዱን በአጭሩ አስተዋውቀኝ</string>
     <string name="session_starter_recent_changes">በቅርቡ እዚህ ምን ተቀየረ?</string>
+    <string name="session_starter_get_set_up">OpenCodeን እንዳዋቅር እርዳኝ</string>
+    <string name="session_starter_what_can_you_do">በምን ልትረዳኝ ትችላለህ?</string>
+    <string name="session_starter_organize_plan">ዝርዝር ወይም እቅድ እንዳደራጅ እርዳኝ</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ውጤቱን ማደስ አልተቻለም</string>

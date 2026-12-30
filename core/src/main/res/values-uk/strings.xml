@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Звукові ефекти</string>
     <string name="core_experiment_server_address_links_title">Відкриття посилань за адресою сервера</string>
     <string name="core_experiment_in_app_browser_title">Вбудований веббраузер</string>
+    <string name="core_experiment_media_carousel_title">Карусель медіа</string>
     <string name="core_experiment_since_you_left_title">Поки вас не було</string>
     <string name="core_experiment_session_switcher_title">Перемикач сесій</string>
     <string name="core_experiment_server_title_switch_title">Заголовок як перемикач</string>

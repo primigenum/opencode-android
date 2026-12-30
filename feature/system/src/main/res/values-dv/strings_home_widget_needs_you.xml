@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_needs_you_name">ތިބާގެ ސަމާލުކަން ބޭނުން</string>
+    <string name="system_home_widget_needs_you_description">ތިބާގެ ހޯމް ސްކްރީނުން ހުއްދަތަކާއި ސުވާލުތަކަށް ޖަވާބުދޭ.</string>
+    <string name="system_home_widget_needs_you_caught_up">ހުރިހާ އެއްޗެއް ކިޔައި ނިމިއްޖެ</string>
+    <plurals name="system_home_widget_needs_you_working">
+        <item quantity="one">%1$d ސެޝަން މަސައްކަތް ކުރަމުން</item>
+        <item quantity="other">%1$d ސެޝަން މަސައްކަތް ކުރަމުން</item>
+    </plurals>
+    <string name="system_home_widget_needs_you_position">%2$d ގެ ތެރެއިން %1$d</string>
+    <string name="system_home_widget_needs_you_allow_once">އެއްފަހަރު ހުއްދަ ދީ</string>
+    <string name="system_home_widget_needs_you_type_reply">ޖަވާބެއް ޓައިޕްކުރާ…</string>
+    <string name="system_home_widget_needs_you_shell">ޝެލް</string>
+    <string name="system_home_widget_needs_you_sending">ފޮނުވަމުން…</string>
+</resources>

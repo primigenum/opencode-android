@@ -148,6 +148,7 @@
         <item quantity="one">%1$d सत्र मेट्न सकिएन</item>
         <item quantity="other">%1$d सत्रहरू मेट्न सकिएन</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” पुन: नामाकरण गर्न सकिएन</string>
     <string name="drawer_archive_error">“%1$s” अभिलेखमा राख्न सकिएन</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d सत्र अभिलेखमा राख्न सकिएन</item>

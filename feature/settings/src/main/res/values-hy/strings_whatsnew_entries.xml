@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Մուտք գործեք բրաուզերում, պահեք API բանալի կամ օգտագործեք ձեր OpenCode սերվերում արդեն առկա մուտքի տվյալները։</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Սկսեք /connect հրամանից՝ միանալուց անմիջապես հետո նոր մոդելներից մեկն ընտրելու համար։ Փոխեք, վերանվանեք կամ հեռացրեք հաշիվները ցանկացած պահի։</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Հաղորդագրության խմբագրիչում գրեք /connect և ընտրեք մատակարար</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Բացում է այն նիստը, որում էիք։ Ընտրեք «Նոր նիստ» կամ կոնկրետ նիստ Կարգավորումներ › Նիստեր բաժնում։</string>
 </resources>

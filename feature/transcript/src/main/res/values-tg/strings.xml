@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Тасвири замимашудаи %1$d аз %2$d-ро кушоед</string>
     <string name="transcript_attached_image">Тасвири замимашуда</string>
     <string name="transcript_tool_image_open_numbered_description">Тасвири абзори %1$d аз %2$d-ро кушоед</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Боз %1$d тасвирро нишон диҳед</item>
+        <item quantity="other">Боз %1$d тасвирро нишон диҳед</item>
+    </plurals>
     <string name="transcript_media_unavailable">Медиа дастрас нест</string>
     <string name="transcript_attached_file_description">Файли замимашудаи %1$s</string>
 

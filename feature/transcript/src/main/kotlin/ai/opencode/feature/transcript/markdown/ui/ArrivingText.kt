@@ -6,6 +6,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.feature.transcript.selection.LocalTranscriptReplySelection
 import ai.opencode.feature.transcript.selection.TranscriptSelectionLeafKey
 import ai.opencode.feature.transcript.selection.transcriptSelectionAnchor
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import ai.opencode.core.ui.OpenCodeIcon
@@ -56,6 +57,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
@@ -109,6 +111,7 @@ internal fun ArrivingText(
     style: TextStyle,
     color: Color,
     modifier: Modifier = Modifier,
+    fillWidth: Boolean = false,
     softWrap: Boolean = true,
     overflow: TextOverflow = TextOverflow.Clip,
     maxLines: Int = Int.MAX_VALUE,
@@ -163,7 +166,7 @@ internal fun ArrivingText(
         menuText,
         textLayout = { layout },
         onOpen = { MarkdownLinkActions.tap(it, send) },
-        modifier = modifier,
+        modifier = if (fillWidth) modifier.fillMaxWidth() else modifier,
         trailingActions = if (quoteOnLinkMenu) listOfNotNull(quoteAction) else emptyList(),
     ) {
         // Compose widens each link's clickable node to a 48 dp touch target, past the link's glyphs
@@ -182,7 +185,7 @@ internal fun ArrivingText(
                     layout = it
                     onTextLayout?.invoke(it)
                 },
-                modifier = Modifier
+                modifier = (if (fillWidth) Modifier.fillMaxWidth() else Modifier)
                     .then(
                         if (replySelection != null && selectionKey != null) {
                             Modifier.transcriptSelectionAnchor(selectionKey, replySelection) { layout }
@@ -400,7 +403,18 @@ private fun DrawScope.drawChipGlyph(layout: TextLayoutResult, chip: SessionChip,
         else -> glyphs.session
     }
     val side = em * 0.6f
-    val centre = Offset(box.left + box.height / 2, box.center.y)
+    val full = layout.layoutInput.text
+    val start = chip.start.coerceIn(0, full.length)
+    val end = chip.end.coerceIn(start, full.length)
+    var chipRtl: Boolean? = null
+    for (i in start until end) {
+        when (Character.getDirectionality(full[i])) {
+            Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> { chipRtl = true; break }
+            Character.DIRECTIONALITY_LEFT_TO_RIGHT -> { chipRtl = false; break }
+        }
+    }
+    val isRtl = chipRtl ?: (layout.getParagraphDirection(start.coerceIn(0, (full.length - 1).coerceAtLeast(0))) == ResolvedTextDirection.Rtl)
+    val centre = Offset(if (isRtl) box.right - box.height / 2 else box.left + box.height / 2, box.center.y)
     val tint = style.glyph.copy(alpha = style.glyph.alpha * (if (chip.muted) 0.7f else 1f))
     translate(centre.x - side / 2, centre.y - side / 2) {
         with(painter) { draw(Size(side, side), colorFilter = ColorFilter.tint(tint)) }

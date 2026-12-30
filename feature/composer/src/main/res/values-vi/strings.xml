@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">Quyền truy cập micrô của OpenCode đang tắt. Hãy bật trong cài đặt.</string>
     <string name="composer_dictation_locale_unsupported">Chưa hỗ trợ nhập bằng giọng nói cho ngôn ngữ của bạn.</string>
     <string name="composer_dictation_audio_unavailable">Không thể bắt đầu phiên âm thanh để nhập bằng giọng nói.</string>
-    <string name="composer_dictation_recognizer_failed">Không thể chuyển giọng nói thành văn bản (lỗi %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Không thể chuyển giọng nói thành văn bản</string>
     <string name="composer_dictation_invalid_server_url">URL máy chủ nhập giọng nói không hợp lệ. Hãy kiểm tra trong Cài đặt.</string>
     <string name="composer_dictation_server_unreachable">Không thể kết nối với máy chủ nhập giọng nói.</string>
     <string name="composer_dictation_server_error">Máy chủ nhập giọng nói đã trả về lỗi (%1$d).</string>

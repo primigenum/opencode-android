@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">ཤལ་གྱི་གྲུབ་འབྲས་སྟོན།</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">དམིགས་ཡུལ་སྟོན།</string>
+    <string name="session_goal_capsule">དམིགས་ཡུལ།</string>
     <string name="session_goal_following">དམིགས་ཡུལ་རྗེས་འབྲང་འབད་དོ།</string>
     <string name="session_goal_paused">དམིགས་ཡུལ་ཐེངས་ཅིག་བཀག་ཡོདཔ།</string>
     <string name="session_goal_reached">དམིགས་ཡུལ་ལུ་ལྷོད་ཡོདཔ།</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">མ་ལྷགཔ།</string>
     <string name="session_mute">བརྡ་བསྐུལ་བཀག</string>
     <string name="session_muted">བརྡ་བསྐུལ་བཀག་ཡོདཔ།</string>
+    <string name="session_open_at_launch">འགོ་འབྱེད་སྐབས་ཁ་ཕྱེ།</string>
     <string name="session_compact">བསྡུ་སྒྲིག།</string>
     <string name="session_fork">ཕོརཀ།</string>
     <string name="session_toggle_on_description">ཨཱོན།</string>
@@ -167,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">ཤལ་འདི་བཀག་ནི་ཨིན་ན?</string>
     <string name="session_shell_stop_confirm_message">བརྡ་བཀོད་ད་ལྟོ་རང་མཇུག་བསྡུ་འོང་། ནཱ་སྟོན་ཡོད་མི་ཐོན་འབྲས་འདི་ ཁྱོད་ཀྱིས་ཁ་མ་བསྡམས་ཚུན་སྡོད་འོང་།</string>
     <string name="session_shell_stop">ཤལ་བཀག</string>
+    <string name="session_shell_copy_output">ཐོན་འབྲས་འདྲ་བཤུས།</string>
     <string name="session_shell_output_description">ཤལ་གྱི་ཐོན་འབྲས།</string>
     <string name="session_terminal_output_description">ཊར་མི་ནལ་གྱི་ཐོན་འབྲས།</string>
-    <string name="session_shell_copy_output">ཐོན་འབྲས་འདྲ་བཤུས།</string>
     <string name="session_shell_share_output">ཐོན་འབྲས་བགོ་བཤའ་རྐྱབས།</string>
     <string name="session_shell_earlier_output_hidden">ཧེ་མའི་ཐོན་འབྲས་སྦ་ཡོདཔ།</string>
     <string name="session_shell_showing_last_output">མཇུག་གི་ 4 MB སྟོན་དོ།</string>
@@ -225,6 +227,9 @@
     <plurals name="session_background_work_script_count">
         <item quantity="other">ཡིག་ཚུགས་ %1$d</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="other">རྒྱབ་ལཱ་ %1$d</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">སྐར་ཆ་ %1$d</string>
     <string name="session_background_work_elapsed_minutes">སྐར་མ་ %1$d སྐར་ཆ་ %2$s</string>
@@ -272,6 +277,7 @@
     <string name="session_undo_message_failed">འཕྲིན་དོན་འབད་བཤོལ་འབད་མ་ཚུགས་: %1$s</string>
     <string name="session_revert_failed">ཕྱིར་ལོག་འབད་མ་ཚུགས།</string>
     <string name="session_revert_failed_details">ཕྱིར་ལོག་འབད་མ་ཚུགས་: %1$s</string>
+    <string name="session_request_reply_refused">སར་བར་གྱིས་ལན་འདེབས་འདི་ངོས་ལེན་མ་འབད།</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">ལཱ་ཡུན་གྱི་མིང་བསྒྱུར་མ་ཚུགས།</string>
@@ -307,6 +313,9 @@
     <string name="session_starter_project_purpose">ལས་འགུལ་འདི་གིས་ག་ཅི་འབདཝ་ཨིན་ན?</string>
     <string name="session_starter_code_tour">ཨང་རྟགས་ཀྱི་ངོ་སྤྲོད་མདོར་བསྡུས་ཅིག་འབད་གནང་།</string>
     <string name="session_starter_recent_changes">འཕྲལ་ཁམས་ཅིག་ཁར་ནཱ་ག་ཅི་བསྒྱུར་བཅོས་འབད་ཡི?</string>
+    <string name="session_starter_get_set_up">ང་ལུ་ OpenCode གཞི་སྒྲིག་འབད་ནི་ལུ་གྲོགས་རམ་འབད་གནང་།</string>
+    <string name="session_starter_what_can_you_do">ཁྱོད་ཀྱིས་ང་ལུ་ག་ཅི་གི་ཐད་ལུ་གྲོགས་རམ་འབད་ཚུགས?</string>
+    <string name="session_starter_organize_plan">ང་ལུ་ཐོ་ཡང་ན་འཆར་གཞི་ཅིག་བཀོད་སྒྲིག་འབད་ནི་ལུ་གྲོགས་རམ་འབད་གནང་།</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ཐོན་འབྲས་ཡང་བསྐྱར་མངོན་གསལ་འབད་མ་ཚུགས།</string>

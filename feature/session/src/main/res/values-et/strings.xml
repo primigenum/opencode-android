@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Näita shelli väljundit</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Näita eesmärki</string>
+    <string name="session_goal_capsule">Eesmärk</string>
     <string name="session_goal_following">Eesmärgi järgimine</string>
     <string name="session_goal_paused">Eesmärk peatatud</string>
     <string name="session_goal_reached">Eesmärk saavutatud</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Lugemata</string>
     <string name="session_mute">Vaigista</string>
     <string name="session_muted">Vaigistatud</string>
+    <string name="session_open_at_launch">Ava käivitamisel</string>
     <string name="session_compact">Kompaktne</string>
     <string name="session_fork">Hargne</string>
     <string name="session_toggle_on_description">Sees</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Kas peatada see shell?</string>
     <string name="session_shell_stop_confirm_message">Käsk lõpeb kohe. Siin kuvatud väljund jääb alles, kuni selle sulged.</string>
     <string name="session_shell_stop">Peata shell</string>
+    <string name="session_shell_copy_output">Kopeeri väljund</string>
     <string name="session_shell_output_description">Shelli väljund</string>
     <string name="session_terminal_output_description">Terminali väljund</string>
-    <string name="session_shell_copy_output">Kopeeri väljund</string>
     <string name="session_shell_share_output">Jaga väljundit</string>
     <string name="session_shell_earlier_output_hidden">Varasem väljund on peidetud</string>
     <string name="session_shell_showing_last_output">Kuvatakse viimast 4 MB</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d skript</item>
         <item quantity="other">%1$d skripti</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d taustatöö</item>
+        <item quantity="other">%1$d taustatööd</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d s</string>
     <string name="session_background_work_elapsed_minutes">%1$d min %2$s s</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Sõnumi tagasivõtmine ebaõnnestus: %1$s</string>
     <string name="session_revert_failed">Taastamine ebaõnnestus</string>
     <string name="session_revert_failed_details">Taastamine ebaõnnestus: %1$s</string>
+    <string name="session_request_reply_refused">Server lükkas selle vastuse tagasi</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Seansi ümbernimetamine ebaõnnestus</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Mida see projekt teeb?</string>
     <string name="session_starter_code_tour">Anna mulle koodist lühiülevaade</string>
     <string name="session_starter_recent_changes">Mis siin hiljuti muutus?</string>
+    <string name="session_starter_get_set_up">Aita mul OpenCode seadistada</string>
+    <string name="session_starter_what_can_you_do">Millega saad mind aidata?</string>
+    <string name="session_starter_organize_plan">Aita mul nimekirja või plaani korrastada</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Väljundi värskendamine ebaõnnestus</string>

@@ -32,7 +32,6 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeFileMention
 import ai.opencode.server.model.OpenCodeFileReference
-import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeMention
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
@@ -358,29 +357,24 @@ class ComposerAutocompleteTests {
     }
 
     @Test fun sendingBtwAsksASideQuestionInsteadOfSendingAMessage() = sessionTest { h ->
-        val prompts = LockIsolated(listOf<OpenCodeGeneration>())
         val read = SideQuestion(id = "read", question = "One", askedAt = 0.seconds, answer = "First")
         val kept = listOf(read.copy(id = "unread", isUnread = true), read, read.copy(id = "newer"))
         val attachment = OpenCodeOutgoingAttachment(id = "00000000-0000-0000-0000-000000000604", data = byteArrayOf(1), mime = "image/png", name = "shot.png")
         val store = h.makeStore(
             exhaustive = false,
             configureState = { it.withDraft("/btw why did it fail?").withPendingAttachments(listOf(attachment)).copy(sideQuestions = kept) },
-            configureDependencies = {
-                this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, prompt -> prompts.update { it + prompt }; "A flaky port." })
-            },
         )
 
         store.send(Action.SendTapped) { it.withDraft("").withPendingAttachments(emptyList()) }
-        store.receive({ it is Action.SideQuestionFinished }, "sideQuestionFinished")
 
         // The oldest one already read made room.
         assertEquals(listOf("unread", "newer"), store.state.sideQuestions.dropLast(1).map { it.id })
         val asked = store.state.sideQuestions.last()
-        assertEquals("why did it fail?" to "A flaky port.", asked.question to asked.answer)
-        assertTrue(asked.isUnread)
-        assertEquals(listOf(attachment), prompts.value.single().attachments)
-        assertEquals(null, asked.prompt)
-        assertTrue(prompts.value.single().text.endsWith("\n\nwhy did it fail?"))
+        store.receive(Action.Delegate(SessionFeature.Delegate.AnswerSideQuestion(session.id, asked)))
+        assertEquals("why did it fail?", asked.question)
+        val prompt = requireNotNull(asked.prompt)
+        assertEquals(listOf(attachment), prompt.attachments)
+        assertTrue(prompt.text.endsWith("\n\nwhy did it fail?"))
         assertEquals(listOf("msg_existing"), store.state.items.map { it.id })
         assertTrue(store.state.pendingAttachments.isEmpty())
     }
@@ -389,22 +383,19 @@ class ComposerAutocompleteTests {
         val upload = ComposerFileAttachment(OpenCodeFileReference("my log.txt", "text/plain", "/tmp/my log.txt"))
         val quote = ComposerQuote(id = UUID(0, 0).toString(), text = "Staged note")
         val file = chip(502, AutocompleteItem.file(sampleFiles[0]))
-        val captured = LockIsolated<OpenCodeGeneration?>(null)
         val store = h.makeStore(
             exhaustive = false,
             configureState = {
                 it.withDraft(" /btw   Compare @SessionView.swift ").withPendingFiles(listOf(upload))
                     .withPendingQuotes(listOf(quote)).ac { a -> a.copy(chips = listOf(file)) }
             },
-            configureDependencies = {
-                this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, prompt -> captured.setValue(prompt); "Done." })
-            },
         )
 
         store.send(Action.SendTapped)
-        store.receive({ it is Action.SideQuestionFinished }, "sideQuestionFinished")
 
-        val prompt = requireNotNull(captured.value)
+        val asked = store.state.sideQuestions.single()
+        store.receive(Action.Delegate(SessionFeature.Delegate.AnswerSideQuestion(session.id, asked)))
+        val prompt = requireNotNull(asked.prompt)
         assertEquals("file:///tmp/my%20log.txt", prompt.mentions.files.first().uri)
         val span = requireNotNull(prompt.mentions.files.last().mention)
         assertEquals("@SessionView.swift", prompt.text.substring(span.start, span.end))

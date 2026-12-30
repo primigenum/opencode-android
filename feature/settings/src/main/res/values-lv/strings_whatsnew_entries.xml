@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Pieraksties pārlūkprogrammā, saglabā API atslēgu vai izmanto pierakstīšanās datus, kas jau ir tavā OpenCode serverī.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Sāc ar /connect, lai uzreiz pēc pievienošanas izvēlētos kādu no jaunajiem modeļiem. Pārslēdz, pārdēvē vai noņem kontus jebkurā laikā.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Ieraksti /connect ziņas ievadē un izvēlies pakalpojumu sniedzēju</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Atver sesiju, kurā biji. Izvēlies “Jauna sesija” vai konkrētu sesiju sadaļā Iestatījumi › Sesijas.</string>
 </resources>

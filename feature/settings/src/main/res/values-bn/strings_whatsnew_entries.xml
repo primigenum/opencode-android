@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">ব্রাউজারে সাইন ইন করুন, API কী সংরক্ষণ করুন, অথবা আপনার OpenCode সার্ভারে আগে থেকে থাকা লগইন ব্যবহার করুন।</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">সংযোগ করার পরপরই নতুন মডেলগুলোর একটি বেছে নিতে /connect থেকে শুরু করুন। যেকোনো সময় অ্যাকাউন্ট বদলান, নাম পরিবর্তন করুন বা সরান।</string>
     <string name="settings_whatsnew_entry_connect_providers_example">কম্পোজারে /connect লিখুন এবং একটি প্রদানকারী বেছে নিন</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">আপনি যে সেশনে ছিলেন সেটি খোলে। সেটিংস › সেশন থেকে নতুন সেশন বা নির্দিষ্ট কোনো সেশন বেছে নিন।</string>
 </resources>

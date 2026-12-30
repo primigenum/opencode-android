@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Jelentkezzen be a böngészőben, mentsen el egy API kulcsot, vagy használjon az OpenCode-szerverén már meglévő bejelentkezést.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Kezdje a /connect paranccsal, hogy csatlakozás után rögtön választhasson az új modellek közül. Bármikor válthat a fiókok között, átnevezheti vagy eltávolíthatja őket.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Írja be a /connect parancsot az üzenetszerkesztőbe, és válasszon szolgáltatót</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Megnyitja a legutóbb használt munkamenetet. A Beállítások › Munkamenetek menüben az Új munkamenet vagy egy adott munkamenet is választható.</string>
 </resources>

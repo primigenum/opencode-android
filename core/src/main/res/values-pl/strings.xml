@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Efekty dźwiękowe</string>
     <string name="core_experiment_server_address_links_title">Otwieraj linki według adresu serwera</string>
     <string name="core_experiment_in_app_browser_title">Przeglądarka w aplikacji</string>
+    <string name="core_experiment_media_carousel_title">Karuzela multimediów</string>
     <string name="core_experiment_since_you_left_title">Pod twoją nieobecność</string>
     <string name="core_experiment_session_switcher_title">Przełącznik sesji</string>
     <string name="core_experiment_server_title_switch_title">Tytuł jako przełącznik</string>

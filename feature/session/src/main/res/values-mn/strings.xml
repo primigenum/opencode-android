@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Shell-ийн гаралтыг харуулах</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Зорилгыг харуулах</string>
+    <string name="session_goal_capsule">Зорилго</string>
     <string name="session_goal_following">Зорилгыг дагаж байна</string>
     <string name="session_goal_paused">Зорилго түр зогссон</string>
     <string name="session_goal_reached">Зорилгод хүрлээ</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Уншаагүй</string>
     <string name="session_mute">Мэдэгдлийг хаах</string>
     <string name="session_muted">Мэдэгдлийг хаасан</string>
+    <string name="session_open_at_launch">Эхлэхэд нээх</string>
     <string name="session_compact">Хураангуй</string>
     <string name="session_fork">Салаалах</string>
     <string name="session_toggle_on_description">Асаалттай</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Энэ Shell-ийг зогсоох уу?</string>
     <string name="session_shell_stop_confirm_message">Тушаал одоо зогсоно. Энд харагдаж буй гаралт хаах хүртэл хэвээр үлдэнэ.</string>
     <string name="session_shell_stop">Shell-ийг зогсоох</string>
+    <string name="session_shell_copy_output">Гаралтыг хуулах</string>
     <string name="session_shell_output_description">Shell-ийн гаралт</string>
     <string name="session_terminal_output_description">Терминалын гаралт</string>
-    <string name="session_shell_copy_output">Гаралтыг хуулах</string>
     <string name="session_shell_share_output">Гаралтыг хуваалцах</string>
     <string name="session_shell_earlier_output_hidden">Өмнөх гаралтыг нуусан</string>
     <string name="session_shell_showing_last_output">Сүүлийн 4 МБ-ыг харуулж байна</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d скрипт</item>
         <item quantity="other">%1$d скрипт</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d арын ажил</item>
+        <item quantity="other">%1$d арын ажил</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d сек</string>
     <string name="session_background_work_elapsed_minutes">%1$d мин %2$s сек</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Мессежийг буцааж чадсангүй: %1$s</string>
     <string name="session_revert_failed">Буцааж чадсангүй</string>
     <string name="session_revert_failed_details">Буцааж чадсангүй: %1$s</string>
+    <string name="session_request_reply_refused">Сервер энэ хариуг хүлээж авсангүй</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Сессийн нэрийг өөрчилж чадсангүй</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Энэ төсөл юу хийдэг вэ?</string>
     <string name="session_starter_code_tour">Кодыг товч тайлбарлаад өгөөч</string>
     <string name="session_starter_recent_changes">Сүүлийн үед энд юу өөрчлөгдсөн бэ?</string>
+    <string name="session_starter_get_set_up">OpenCode-ийг тохируулахад туслаач</string>
+    <string name="session_starter_what_can_you_do">Надад юунд тусалж чадах вэ?</string>
+    <string name="session_starter_organize_plan">Жагсаалт эсвэл төлөвлөгөө цэгцлэхэд туслаач</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Гаралтыг шинэчилж чадсангүй</string>

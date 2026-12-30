@@ -1,6 +1,14 @@
 package ai.opencode.feature.drawer
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.AlertTextFields
+import ai.opencode.core.ui.OpenCodeTextField
+import ai.opencode.feature.session.R as SessionR
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.input.ImeAction
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.sharing.ExperimentalFeature
@@ -108,6 +116,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -122,8 +131,11 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
 
@@ -164,8 +176,8 @@ private val DrawerFooterBottom: Dp = ((ComposerTunables.barHeight - DrawerTunabl
  * [HomeViewState.shortcutMotion] and [HomeViewState.keyboardHold] when the container has set them.
  *
  * @param hostsDeleteConfirmation Shows the delete confirmation for
- *     [HomeFeature.State.pendingDeletion]. Pass `false` when the container places
- *     [HomeDeleteConfirmation] at Home's root instead.
+ *     [HomeFeature.State.pendingDeletion] and the Rename prompt. Pass `false` when the container
+ *     places [HomeDeleteConfirmation] and [HomeRenamePrompt] at Home's root instead.
  */
 @Composable
 fun HomeDrawer(
@@ -240,7 +252,9 @@ fun HomeDrawer(
             viewState.showsArchived = false
         } catch (cancel: CancellationException) {
             // Let go before the system's threshold: the page settles back.
-            archivedTransition.back.animateTo(0f, MotionRole.Layout.animation(MotionPhase.Enter, reducedMotion))
+            withContext(NonCancellable) {
+                archivedTransition.back.animateTo(0f, MotionRole.Layout.animation(MotionPhase.Enter, reducedMotion))
+            }
             throw cancel
         }
     }
@@ -320,7 +334,7 @@ fun HomeDrawer(
         )
         // TalkBack reads only the Archived page while it covers the list and its title band.
         val beneathArchived = (if (viewState.showsArchived) Modifier.clearAndSetSemantics {} else Modifier)
-            .archivedBeneath(archivedTransition, reducedMotion)
+            .archivedBeneath(archivedTransition, reducedMotion, rtl = LocalLayoutDirection.current == LayoutDirection.Rtl)
         // Inbox Sidebar: the sessions as an inbox.
         if (inboxSidebarOn) InboxSidebarList(
             store = store,
@@ -420,7 +434,9 @@ fun HomeDrawer(
             held = selection::toggle,
             onBack = { viewState.showsArchived = false },
             contentPadding = PaddingValues(top = insetTop + DrawerHeaderTop, bottom = listPadding.calculateBottomPadding()),
-            modifier = Modifier.archivedPage(archivedTransition, reducedMotion).swallowingTouches(),
+            modifier = Modifier
+                .archivedPage(archivedTransition, reducedMotion, rtl = LocalLayoutDirection.current == LayoutDirection.Rtl)
+                .then(if (viewState.showsArchived) Modifier.swallowingTouches() else Modifier),
             header = if (selection.isActive) {
                 { DrawerSelectionBar(count = selection.ids.size, onClose = selection::clear, actions = archivedSelectionActions(store, selection), overflow = emptyList()) }
             } else {
@@ -480,7 +496,10 @@ fun HomeDrawer(
         }
     }
 
-    if (hostsDeleteConfirmation) HomeDeleteConfirmation(store)
+    if (hostsDeleteConfirmation) {
+        HomeDeleteConfirmation(store)
+        HomeRenamePrompt(store)
+    }
     DeleteSelectionConfirmation(store, selection)
 }
 
@@ -519,6 +538,40 @@ fun HomeDeleteConfirmation(store: StoreOf<HomeFeature.State, HomeFeature.Action>
             TextButton(onClick = { store.send(HomeFeature.Action.DeleteSessionCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
         },
         modifier = Modifier.testTag("drawer-delete-confirmation"),
+    )
+}
+
+/** The drawer's Rename prompt for [HomeFeature.State.pendingRename]: Cancel and Rename. */
+@Composable
+fun HomeRenamePrompt(store: StoreOf<HomeFeature.State, HomeFeature.Action>) {
+    val pending by store.observe { it.pendingRename }
+    if (pending == null) return
+    val draft by store.observe { it.renameDraft }
+    // The alert's field takes the keyboard as it opens.
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    OpenCodeAlertDialog(
+        onDismissRequest = { store.send(HomeFeature.Action.RenameSessionCancelled) },
+        title = { Text(stringResource(SessionR.string.session_rename_title)) },
+        text = {
+            OpenCodeTextField(
+                value = draft,
+                onValueChange = { store.send(HomeFeature.Action.RenameDraftChanged(it)) },
+                placeholder = stringResource(SessionR.string.session_rename_placeholder),
+                trailingIcon = AlertTextFields.clearButton(draft) { store.send(HomeFeature.Action.RenameDraftChanged("")) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { store.send(HomeFeature.Action.RenameSessionSubmitted) }),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = { store.send(HomeFeature.Action.RenameSessionSubmitted) }) { Text(stringResource(CoreR.string.common_rename)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { store.send(HomeFeature.Action.RenameSessionCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
+        },
+        modifier = Modifier.testTag("drawer-rename-prompt"),
     )
 }
 

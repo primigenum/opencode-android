@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Shell-iň çykyşyny görkez</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Maksady görkez</string>
+    <string name="session_goal_capsule">Maksat</string>
     <string name="session_goal_following">Maksat yzarlanýar</string>
     <string name="session_goal_paused">Maksat sägindirildi</string>
     <string name="session_goal_reached">Maksada ýetildi</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Okalmadyk</string>
     <string name="session_mute">Duýduryşlary öçür</string>
     <string name="session_muted">Bildirişleri öçürilen</string>
+    <string name="session_open_at_launch">Açylyşda aç</string>
     <string name="session_compact">Ykjam</string>
     <string name="session_fork">Şahalandyr</string>
     <string name="session_toggle_on_description">Işledilen</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Bu Shell duruzylsynmy?</string>
     <string name="session_shell_stop_confirm_message">Buýruk häzir tamamlanar. Bu ýerde görkezilen netije ony ýapýançaňyz galar.</string>
     <string name="session_shell_stop">Shell-i duruz</string>
+    <string name="session_shell_copy_output">Netijäni göçüriň</string>
     <string name="session_shell_output_description">Shell-iň çykyşy</string>
     <string name="session_terminal_output_description">Terminalyň çykyşy</string>
-    <string name="session_shell_copy_output">Netijäni göçüriň</string>
     <string name="session_shell_share_output">Netijäni paýlaş</string>
     <string name="session_shell_earlier_output_hidden">Öňki netije gizlenen</string>
     <string name="session_shell_showing_last_output">Soňky 4 MB görkezilýär</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d skript</item>
         <item quantity="other">%1$d skript</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d fon işi</item>
+        <item quantity="other">%1$d fon işi</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d sek</string>
     <string name="session_background_work_elapsed_minutes">%1$d min %2$s sek</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Habary yza gaýtaryp bolmady: %1$s</string>
     <string name="session_revert_failed">Yzyna gaýtaryp bolmady</string>
     <string name="session_revert_failed_details">Yzyna gaýtaryp bolmady: %1$s</string>
+    <string name="session_request_reply_refused">Serwer bu jogaby ret etdi</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sessiýanyň adyny üýtgedip bolmady</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Bu taslama näme edýär?</string>
     <string name="session_starter_code_tour">Kody gysgaça düşündir</string>
     <string name="session_starter_recent_changes">Ýakynda bu ýerde näme üýtgedi?</string>
+    <string name="session_starter_get_set_up">OpenCode-y sazlamaga kömek ediň</string>
+    <string name="session_starter_what_can_you_do">Maňa nämede kömek edip bilersiňiz?</string>
+    <string name="session_starter_organize_plan">Sanaw ýa-da meýilnama tertipleşdirmäge kömek ediň</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Netijäni täzeläp bolmady</string>

@@ -148,6 +148,7 @@
         <item quantity="one">සැසි %1$dක් මැකීමට නොහැකි විය</item>
         <item quantity="other">සැසි %1$dක් මැකීමට නොහැකි විය</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” නැවත නම් කිරීමට නොහැකි විය</string>
     <string name="drawer_archive_error">“%1$s” සංරක්ෂිතයට එක් කිරීමට නොහැකි විය</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">සැසි %1$dක් සංරක්ෂිතයට එක් කිරීමට නොහැකි විය</item>

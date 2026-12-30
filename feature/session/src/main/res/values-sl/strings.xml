@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Pokaži izhod lupine</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Pokaži cilj</string>
+    <string name="session_goal_capsule">Cilj</string>
     <string name="session_goal_following">Sledenje cilju</string>
     <string name="session_goal_paused">Cilj začasno ustavljen</string>
     <string name="session_goal_reached">Cilj dosežen</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Neprebrano</string>
     <string name="session_mute">Utišaj</string>
     <string name="session_muted">Utišano</string>
+    <string name="session_open_at_launch">Odpri ob zagonu</string>
     <string name="session_compact">Kompakten</string>
     <string name="session_fork">Odcepi</string>
     <string name="session_toggle_on_description">Vklopljeno</string>
@@ -173,9 +175,9 @@
     <string name="session_shell_stop_confirm_title">Ustavim to lupino?</string>
     <string name="session_shell_stop_confirm_message">Ukaz se takoj konča. Prikazani izpis ostane, dokler ne zaprete lupine.</string>
     <string name="session_shell_stop">Ustavi lupino</string>
+    <string name="session_shell_copy_output">Kopiraj izpis</string>
     <string name="session_shell_output_description">Izhod lupine</string>
     <string name="session_terminal_output_description">Izhod terminala</string>
-    <string name="session_shell_copy_output">Kopiraj izpis</string>
     <string name="session_shell_share_output">Deli izpis</string>
     <string name="session_shell_earlier_output_hidden">Prejšnji izpis je skrit</string>
     <string name="session_shell_showing_last_output">Prikazani so zadnji 4 MB</string>
@@ -249,6 +251,12 @@
         <item quantity="few">%1$d skripte</item>
         <item quantity="other">%1$d skript</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d v ozadju</item>
+        <item quantity="two">%1$d v ozadju</item>
+        <item quantity="few">%1$d v ozadju</item>
+        <item quantity="other">%1$d v ozadju</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d s</string>
     <string name="session_background_work_elapsed_minutes">%1$d min %2$s s</string>
@@ -296,6 +304,7 @@
     <string name="session_undo_message_failed">Sporočila ni bilo mogoče razveljaviti: %1$s</string>
     <string name="session_revert_failed">Razveljavitev ni uspela</string>
     <string name="session_revert_failed_details">Razveljavitev ni uspela: %1$s</string>
+    <string name="session_request_reply_refused">Strežnik je zavrnil ta odgovor</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Preimenovanje seje ni uspelo</string>
@@ -337,6 +346,9 @@
     <string name="session_starter_project_purpose">Kaj počne ta projekt?</string>
     <string name="session_starter_code_tour">Na kratko mi predstavi kodo</string>
     <string name="session_starter_recent_changes">Kaj se je tu nedavno spremenilo?</string>
+    <string name="session_starter_get_set_up">Pomagaj mi nastaviti OpenCode</string>
+    <string name="session_starter_what_can_you_do">Pri čem mi lahko pomagaš?</string>
+    <string name="session_starter_organize_plan">Pomagaj mi urediti seznam ali načrt</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Izpisa ni bilo mogoče osvežiti</string>

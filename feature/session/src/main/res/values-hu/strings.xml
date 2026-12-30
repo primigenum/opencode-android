@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">A shell kimenetének megjelenítése</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Cél megjelenítése</string>
+    <string name="session_goal_capsule">Cél</string>
     <string name="session_goal_following">Cél követése</string>
     <string name="session_goal_paused">Cél szüneteltetve</string>
     <string name="session_goal_reached">Cél elérve</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Olvasatlan</string>
     <string name="session_mute">Némítás</string>
     <string name="session_muted">Némított</string>
+    <string name="session_open_at_launch">Megnyitás indításkor</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Elágazás</string>
     <string name="session_toggle_on_description">Bekapcsolva</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Leállítja ezt a shellt?</string>
     <string name="session_shell_stop_confirm_message">A parancs most leáll. Az itt látható kimenet a bezárásig megmarad.</string>
     <string name="session_shell_stop">Shell leállítása</string>
+    <string name="session_shell_copy_output">Kimenet másolása</string>
     <string name="session_shell_output_description">A shell kimenete</string>
     <string name="session_terminal_output_description">A terminál kimenete</string>
-    <string name="session_shell_copy_output">Kimenet másolása</string>
     <string name="session_shell_share_output">Kimenet megosztása</string>
     <string name="session_shell_earlier_output_hidden">Korábbi kimenet elrejtve</string>
     <string name="session_shell_showing_last_output">Az utolsó 4 MB látható</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d szkript</item>
         <item quantity="other">%1$d szkript</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d háttérfeladat</item>
+        <item quantity="other">%1$d háttérfeladat</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d mp</string>
     <string name="session_background_work_elapsed_minutes">%1$d p %2$s mp</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Nem sikerült visszavonni az üzenetet: %1$s</string>
     <string name="session_revert_failed">Nem sikerült visszaállítani</string>
     <string name="session_revert_failed_details">Nem sikerült visszaállítani: %1$s</string>
+    <string name="session_request_reply_refused">A kiszolgáló elutasította ezt a választ</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nem sikerült átnevezni a munkamenetet</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Mire való ez a projekt?</string>
     <string name="session_starter_code_tour">Mutasd be röviden a kódot</string>
     <string name="session_starter_recent_changes">Mi változott itt mostanában?</string>
+    <string name="session_starter_get_set_up">Segíts az OpenCode beállításában</string>
+    <string name="session_starter_what_can_you_do">Miben tudsz segíteni?</string>
+    <string name="session_starter_organize_plan">Segíts rendszerezni egy listát vagy tervet</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nem sikerült frissíteni a kimenetet</string>

@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode-ს მიკროფონზე წვდომა გამორთული აქვს. ჩართეთ პარამეტრებში.</string>
     <string name="composer_dictation_locale_unsupported">თქვენს ენაზე კარნახი ჯერ მიუწვდომელია.</string>
     <string name="composer_dictation_audio_unavailable">კარნახისთვის აუდიოსესია ვერ დაიწყო.</string>
-    <string name="composer_dictation_recognizer_failed">ნაკარნახევი ტექსტი ვერ ამოიცნო (შეცდომა %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">ნაკარნახევი ტექსტი ვერ ამოიცნო</string>
     <string name="composer_dictation_invalid_server_url">კარნახის სერვერის URL არასწორია. შეამოწმეთ პარამეტრებში.</string>
     <string name="composer_dictation_server_unreachable">კარნახის სერვერთან დაკავშირება ვერ მოხერხდა.</string>
     <string name="composer_dictation_server_error">კარნახის სერვერმა შეცდომით უპასუხა (%1$d).</string>

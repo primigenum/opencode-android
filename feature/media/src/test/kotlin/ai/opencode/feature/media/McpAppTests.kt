@@ -67,6 +67,26 @@ class McpAppTests {
     }
 
     @Test
+    fun aToolResultTooLargeForTheHeapIsAnError() = runTest {
+        val bridge = McpAppBridge(
+            csp = McpApp.document(contents, uri)!!.csp,
+            toolInput = JsonObject(emptyMap()),
+            toolResult = JsonObject(emptyMap()),
+            version = "1.0",
+            locale = "en-US",
+            theme = { "dark" },
+            call = { _, _ -> JsonObject(emptyMap()) },
+            read = { contents },
+            openLink = {},
+            resize = {},
+            post = { if ("result" in it) throw OutOfMemoryError() else posted += it },
+        )
+        bridge.receive(json("""{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"rows"}}"""))
+        val tooLarge = json("""{"jsonrpc":"2.0","id":4,"error":{"code":-32000,"message":"The server’s response is too large for this device."}}""")
+        assertEquals(listOf(tooLarge), posted)
+    }
+
+    @Test
     fun viewOpensOnlyWebAndMailLinks() = runTest {
         for (url in listOf("javascript:alert(1)", "intent://scan/#Intent;scheme=zxing;end", "file:///data/data", "opencode://pair?code=1")) {
             bridge.receive(json("""{"jsonrpc":"2.0","id":2,"method":"ui/open-link","params":{"url":"$url"}}"""))

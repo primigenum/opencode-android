@@ -96,7 +96,7 @@ folder                              # folder
 folder fill                         # folder.fill
 folder_off                          # questionmark.folder
 folder_zip                          # doc.zipper
-format_align_left                   # text.alignleft
+format_align_left mirror            # text.alignleft
 format_list_bulleted mirror         # list.bullet
 format_quote                        # text.quote
 format_size                         # textformat.size
@@ -131,9 +131,9 @@ keyboard_return mirror              # return
 language                            # globe
 laptop_mac                          # laptopcomputer
 layers                              # square.stack
-left_panel_open                     # sidebar.left
+left_panel_open mirror              # sidebar.left
 link                                # link
-list_alt                            # list.bullet.rectangle
+list_alt mirror                     # list.bullet.rectangle
 location_on fill                    # mappin.circle.fill
 lock fill                           # lock.fill
 lock_open fill                      # lock.open.fill

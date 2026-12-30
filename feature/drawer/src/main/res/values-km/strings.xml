@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">មិនអាចលុបសម័យ %1$d បាន</item>
     </plurals>
+    <string name="drawer_rename_session_error">មិនអាចប្តូរឈ្មោះ “%1$s” បាន</string>
     <string name="drawer_archive_error">មិនអាចដាក់ “%1$s” ក្នុងបណ្ណសារបាន</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">មិនអាចដាក់សម័យ %1$d ក្នុងបណ្ណសារបាន</item>

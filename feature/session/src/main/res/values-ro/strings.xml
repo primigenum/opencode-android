@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Arată rezultatul shell-ului</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Arată obiectivul</string>
+    <string name="session_goal_capsule">Obiectiv</string>
     <string name="session_goal_following">Se urmărește obiectivul</string>
     <string name="session_goal_paused">Obiectiv în pauză</string>
     <string name="session_goal_reached">Obiectiv atins</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Necitită</string>
     <string name="session_mute">Dezactivează notificările</string>
     <string name="session_muted">Cu notificările oprite</string>
+    <string name="session_open_at_launch">Deschide la pornire</string>
     <string name="session_compact">Compactează</string>
     <string name="session_fork">Derivează</string>
     <string name="session_toggle_on_description">Activat</string>
@@ -171,9 +173,9 @@
     <string name="session_shell_stop_confirm_title">Oprești acest shell?</string>
     <string name="session_shell_stop_confirm_message">Comanda se oprește acum. Rezultatul afișat aici rămâne până când închizi panoul.</string>
     <string name="session_shell_stop">Oprește shell-ul</string>
+    <string name="session_shell_copy_output">Copiază rezultatul</string>
     <string name="session_shell_output_description">Rezultatul shell-ului</string>
     <string name="session_terminal_output_description">Rezultatul terminalului</string>
-    <string name="session_shell_copy_output">Copiază rezultatul</string>
     <string name="session_shell_share_output">Distribuie rezultatul</string>
     <string name="session_shell_earlier_output_hidden">Rezultatele anterioare sunt ascunse</string>
     <string name="session_shell_showing_last_output">Se afișează ultimii 4 MB</string>
@@ -241,6 +243,11 @@
         <item quantity="few">%1$d scripturi</item>
         <item quantity="other">%1$d de scripturi</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d în fundal</item>
+        <item quantity="few">%1$d în fundal</item>
+        <item quantity="other">%1$d în fundal</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>
     <string name="session_background_work_elapsed_minutes">%1$dm %2$ss</string>
@@ -288,6 +295,7 @@
     <string name="session_undo_message_failed">Nu s-a putut anula mesajul: %1$s</string>
     <string name="session_revert_failed">Nu s-a putut reveni</string>
     <string name="session_revert_failed_details">Nu s-a putut reveni: %1$s</string>
+    <string name="session_request_reply_refused">Serverul a refuzat acest răspuns</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nu s-a putut redenumi sesiunea</string>
@@ -327,6 +335,9 @@
     <string name="session_starter_project_purpose">Ce face acest proiect?</string>
     <string name="session_starter_code_tour">Prezintă-mi pe scurt codul</string>
     <string name="session_starter_recent_changes">Ce s-a schimbat aici recent?</string>
+    <string name="session_starter_get_set_up">Ajută-mă să configurez OpenCode</string>
+    <string name="session_starter_what_can_you_do">Cu ce mă poți ajuta?</string>
+    <string name="session_starter_organize_plan">Ajută-mă să organizez o listă sau un plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nu s-a putut actualiza rezultatul</string>

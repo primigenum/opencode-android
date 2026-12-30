@@ -119,8 +119,8 @@
     <string name="server_error_load_server_details">No s\'han pogut carregar els detalls del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha fet servir. Torna a executar `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenCode a l\'ordinador o afegeix el servidor manualment.</string>
+    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha utilitzat. Els enllaços d\'aparellament només funcionen un cop i caduquen aviat: les vistes prèvies a Missatges o Slack els poden consumir. Obtén un codi nou a Configuració › Aparellament d\'OpenCode per a escriptori o executa `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">No s\'ha pogut aparellar perquè aquest servidor no admet enllaços d\'aparellament. Actualitza OpenCode Desktop o la CLI al teu ordinador, o introdueix el servidor manualment.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>
@@ -171,6 +171,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Projecte</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Carpeta personal</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Fitxer</string>

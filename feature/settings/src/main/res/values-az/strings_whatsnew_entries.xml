@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Brauzerinizdə daxil olun, API açarı saxlayın və ya OpenCode serverinizdə artıq olan girişdən istifadə edin.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Qoşulduqdan dərhal sonra yeni modellərdən birini seçmək üçün /connect ilə başlayın. İstənilən vaxt başqa hesaba keçin, hesabın adını dəyişin və ya onu silin.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Mesaj yazma sahəsində /connect yazın və provayder seçin</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Olduğunuz sessiyanı açır. Tənzimləmələr › Sessiyalar bölməsində “Yeni sessiya” və ya müəyyən bir sessiya seçin.</string>
 </resources>

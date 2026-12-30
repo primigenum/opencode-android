@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Zvukové efekty</string>
     <string name="core_experiment_server_address_links_title">Otvárať odkazy podľa adresy servera</string>
     <string name="core_experiment_in_app_browser_title">Webový prehliadač v aplikácii</string>
+    <string name="core_experiment_media_carousel_title">Karusel médií</string>
     <string name="core_experiment_since_you_left_title">Kým ste tu neboli</string>
     <string name="core_experiment_session_switcher_title">Prepínač relácií</string>
     <string name="core_experiment_server_title_switch_title">Názov slúži ako prepínač</string>

@@ -97,6 +97,10 @@
     <string name="transcript_attached_image_open_numbered_description">Opna viðfesta mynd %1$d av %2$d</string>
     <string name="transcript_attached_image">Viðfest mynd</string>
     <string name="transcript_tool_image_open_numbered_description">Opna mynd frá tóli %1$d av %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">Vís %1$d mynd afturat</item>
+        <item quantity="other">Vís %1$d myndir afturat</item>
+    </plurals>
     <string name="transcript_media_unavailable">Miðlar ikki tøkir</string>
     <string name="transcript_attached_file_description">Viðfest skrá %1$s</string>
 

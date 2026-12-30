@@ -89,6 +89,10 @@
     <string name="settings_sessions_list_header">Seznam relací</string>
     <string name="settings_sessions_group_by">Seskupit podle</string>
     <string name="settings_sessions_open_sessions">Otevřené relace</string>
+    <string name="settings_sessions_open_at_launch">Otevřít při spuštění</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nová relace</string>
+    <string name="settings_sessions_open_at_launch_last_session">Poslední relace</string>
+    <string name="settings_sessions_open_at_launch_footer">Co aplikace zobrazí, když ji otevřete nebo se po delší době vrátíte. Relaci vyberete volbou Otevřít při spuštění v její nabídce.</string>
     <string name="settings_sessions_open_sessions_footer">Funkce Otevřené relace ponechá relace, které otevřete, nahoře v seznamu, dokud je nezavřete.</string>
     <string name="settings_sessions_servers_header">Zobrazit relace ze serverů</string>
     <string name="settings_sessions_servers_footer">Seznam relací zobrazuje i relace z vašich ostatních serverů. Když některou otevřete, přepnete se na její server.</string>
@@ -164,10 +168,6 @@
     <string name="settings_connections_form_open_link">Otevřít odkaz</string>
     <string name="settings_connections_form_finished">Hotovo</string>
     <string name="settings_connections_form_number">Zadejte číslo</string>
-    <string name="settings_server_config_name">Název konfigurace</string>
-    <string name="settings_server_paste_code">Vložit kód</string>
-    <string name="settings_server_sign_in">Přihlásit se</string>
-    <string name="settings_server_needs_auth">Nástroje fungují po přihlášení. Přihlášení otevře %1$s v prohlížeči.</string>
     <string name="settings_connections_connecting">Připojování…</string>
     <string name="settings_connections_browser_description">Otevře se prohlížeč, abyste se mohli přihlásit k %1$s. Až skončíte, vraťte se sem.</string>
     <string name="settings_connections_code_description">Otevře se prohlížeč, abyste se mohli přihlásit k %1$s. Získaný autorizační kód vložte níže.</string>
@@ -335,6 +335,10 @@
     <string name="settings_server_rename_message">Název platí jen na tomto zařízení (%1$s). Pro „%2$s“ nechte pole prázdné.</string>
     <string name="settings_server_status">Stav</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">Název konfigurace</string>
+    <string name="settings_server_paste_code">Vložit kód</string>
+    <string name="settings_server_sign_in">Přihlásit se</string>
+    <string name="settings_server_needs_auth">Nástroje fungují po přihlášení. Přihlášení otevře %1$s v prohlížeči.</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">Servery</string>

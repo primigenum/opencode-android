@@ -529,6 +529,24 @@ class SessionFeatureTestsRecordingLock {
     }
 
     @Test
+    fun dictationFailureNeverShowsTheSystemsCodeOrText() {
+        val failures = listOf(DictationError.Recognizer(7), IllegalStateException("startRecording() called on an uninitialized AudioRecord (-38)"))
+        for (failure in failures) {
+            sessionTest { h ->
+                val plain = "Couldn’t transcribe dictation"
+                val store = h.store(h.makeState()) {
+                    this[DictationClient] = DictationClient(start = { throw failure }, stop = {})
+                }
+                store.exhaustive = false
+
+                store.send(Action.micTapped) { it.withDictationPhase(DictationFeature.Phase.Preparing) }
+                store.receive({ it is Action.Dictation && it.action is DictationFeature.Action.Stopped }, "dictationStopped")
+                assertEquals(plain, store.state.dictationError)
+            }
+        }
+    }
+
+    @Test
     fun failedDictationFinalizationDoesNotSendAnEmptyTranscript() = sessionTest { h ->
         val denied = DictationError.MicrophoneDenied().errorDescription
         val feed = Channel<String>(Channel.UNLIMITED)

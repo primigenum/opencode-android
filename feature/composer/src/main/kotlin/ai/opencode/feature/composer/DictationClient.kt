@@ -220,8 +220,8 @@ sealed class DictationError(val errorDescription: String) : Exception(errorDescr
     class LocaleUnsupported : DictationError(localized(R.string.composer_dictation_locale_unsupported))
     class AudioFormatUnavailable : DictationError(localized(R.string.composer_dictation_audio_unavailable))
 
-    /** The recognizer failed. */
-    class Recognizer(val code: Int) : DictationError(localized(R.string.composer_dictation_recognizer_failed, code))
+    /** The recognizer failed. Its error code is logged, never shown. */
+    class Recognizer(val code: Int) : DictationError(localized(R.string.composer_dictation_recognizer_failed))
 
     /** The configured Parla URL is malformed or would send cleartext to a public host. */
     class InvalidServerURL : DictationError(localized(R.string.composer_dictation_invalid_server_url))

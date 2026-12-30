@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.max
@@ -179,9 +181,10 @@ class MicPress(var callbacks: MicPressCallbacks) {
 @Composable
 fun Modifier.micPressGesture(isEnabled: Boolean, callbacks: MicPressCallbacks): Modifier {
     val press = remember { MicPress(callbacks) }
+    val sign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     press.callbacks = callbacks
     DisposableEffect(press) { onDispose { press.dispose() } }
-    return pointerInput(isEnabled) {
+    return pointerInput(isEnabled, sign) {
         if (!isEnabled) return@pointerInput
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -195,15 +198,18 @@ fun Modifier.micPressGesture(isEnabled: Boolean, callbacks: MicPressCallbacks): 
                     val change = event.changes.firstOrNull { it.id == down.id } ?: break
                     if (!change.pressed) {
                         upTime = change.uptimeMillis
-                        val delta = (change.position - start) / density
-                        press.moved(delta)
+                        val raw = (change.position - start) / density
+                        press.moved(Offset(raw.x * sign, raw.y))
                         cancelled = false
                         break
                     }
                     // Someone else (a scroll) took the touch.
                     if (change.isConsumed) break
                     upTime = change.uptimeMillis
-                    if (change.position != change.previousPosition) press.moved((change.position - start) / density)
+                    if (change.position != change.previousPosition) {
+                        val raw = (change.position - start) / density
+                        press.moved(Offset(raw.x * sign, raw.y))
+                    }
                 }
             } finally {
                 press.ended((upTime - down.uptimeMillis) / 1000.0, cancelled)

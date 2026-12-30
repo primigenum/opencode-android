@@ -88,6 +88,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -110,13 +111,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
@@ -836,6 +837,7 @@ private class DockScope(
             done = true
         }
         if (done) return
+        val sign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
         val offset = if (reducedMotion) 0.dp else (-24).dp
         Column(
             Modifier
@@ -843,7 +845,7 @@ private class DockScope(
                 .overlayWithoutHeight()
                 .graphicsLayer {
                     alpha = 1f - progress.value
-                    translationX = progress.value * offset.toPx()
+                    translationX = sign * progress.value * offset.toPx()
                 }
                 .clearAndSetSemantics {},
         ) {
@@ -997,7 +999,7 @@ private class DockScope(
                 }
             },
         ) {
-            Header(caption, spoken, closes = false)
+            Header(caption, spoken, closes = dock.requestFailures[permission.id]?.isSettled == true)
             SummaryRow(permission, command, expanded)
             if (expanded) {
                 val entrance = rememberEntrance(animate = true, slide = false)
@@ -1074,7 +1076,8 @@ private class DockScope(
     @Composable
     fun PermissionButtons(permission: OpenCodePermissionRequest) {
         val busy = responding(permission.id)
-        val actionsEnabled = enabled && !busy
+        val settled = dock.requestFailures[permission.id]?.isSettled == true
+        val actionsEnabled = enabled && !busy && !settled
         val save = permission.save?.takeIf { it.isNotEmpty() }
         val showScopeText = stringResource(R.string.composer_request_show_scope_action)
         // Side by side, one size, while the titles fit; stacked at larger sizes.
@@ -1177,10 +1180,11 @@ private class DockScope(
         LaunchedEffect(Unit) {
             if (progress.value < 1f) progress.animateTo(1f, Motion.layout.animation(reduceMotion = reducedMotion))
         }
+        val sign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
         val offset = if (slide && !reducedMotion) 24.dp else 0.dp
         return Modifier.graphicsLayer {
             alpha = progress.value
-            translationX = (1f - progress.value) * offset.toPx()
+            translationX = sign * (1f - progress.value) * offset.toPx()
         }
     }
 }
@@ -1279,7 +1283,7 @@ private fun SideBySideOrStacked(spacing: Dp, content: @Composable () -> Unit) {
             val placeables = measurables.map { it.measure(Constraints.fixedWidth(slot).copy(maxHeight = constraints.maxHeight)) }
             val height = placeables.maxOf { it.height }
             layout(width, height) {
-                placeables.forEachIndexed { index, placeable -> placeable.place(index * (slot + gap), (height - placeable.height) / 2) }
+                placeables.forEachIndexed { index, placeable -> placeable.placeRelative(index * (slot + gap), (height - placeable.height) / 2) }
             }
         } else {
             val placeables = measurables.map { it.measure(Constraints.fixedWidth(width)) }
@@ -1299,7 +1303,7 @@ private fun Modifier.outset(start: Dp = 0.dp, end: Dp = 0.dp): Modifier = layout
     // Compose would centre the row in its slot and shift it by half the reach.
     val placeable = measurable.measure(constraints.offset(horizontal = reach))
     val width = max(placeable.width - reach, 0)
-    layout(width, placeable.height) { placeable.place(-start.roundToPx(), 0) }
+    layout(width, placeable.height) { placeable.placeRelative(-start.roundToPx(), 0) }
 }
 
 /** Places the Always Allow scope popover above its button (below when there's no room), inside the window. */

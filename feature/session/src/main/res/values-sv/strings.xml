@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Visa skalets utdata</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Visa målet</string>
+    <string name="session_goal_capsule">Mål</string>
     <string name="session_goal_following">Följer målet</string>
     <string name="session_goal_paused">Målet pausat</string>
     <string name="session_goal_reached">Målet nått</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Oläst</string>
     <string name="session_mute">Tysta</string>
     <string name="session_muted">Tystad</string>
+    <string name="session_open_at_launch">Öppna vid start</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Förgrena</string>
     <string name="session_toggle_on_description">På</string>
@@ -169,9 +171,9 @@
     <string name="session_shell_stop_confirm_title">Stoppa det här skalet?</string>
     <string name="session_shell_stop_confirm_message">Kommandot avslutas nu. Det som visas här finns kvar tills du stänger skalet.</string>
     <string name="session_shell_stop">Stoppa skal</string>
+    <string name="session_shell_copy_output">Kopiera utdata</string>
     <string name="session_shell_output_description">Skalets utdata</string>
     <string name="session_terminal_output_description">Terminalens utdata</string>
-    <string name="session_shell_copy_output">Kopiera utdata</string>
     <string name="session_shell_share_output">Dela utdata</string>
     <string name="session_shell_earlier_output_hidden">Tidigare utdata dolda</string>
     <string name="session_shell_showing_last_output">Visar de sista 4 MB</string>
@@ -233,6 +235,10 @@
         <item quantity="one">%1$d skript</item>
         <item quantity="other">%1$d skript</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d i bakgrunden</item>
+        <item quantity="other">%1$d i bakgrunden</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d s</string>
     <string name="session_background_work_elapsed_minutes">%1$d m %2$s s</string>
@@ -280,6 +286,7 @@
     <string name="session_undo_message_failed">Kunde inte ångra meddelandet: %1$s</string>
     <string name="session_revert_failed">Kunde inte återställa</string>
     <string name="session_revert_failed_details">Kunde inte återställa: %1$s</string>
+    <string name="session_request_reply_refused">Servern avvisade det här svaret</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Kunde inte byta namn på sessionen</string>
@@ -317,6 +324,9 @@
     <string name="session_starter_project_purpose">Vad gör det här projektet?</string>
     <string name="session_starter_code_tour">Ge mig en snabb genomgång av koden</string>
     <string name="session_starter_recent_changes">Vad har ändrats här på sistone?</string>
+    <string name="session_starter_get_set_up">Hjälp mig komma igång med OpenCode</string>
+    <string name="session_starter_what_can_you_do">Vad kan du hjälpa mig med?</string>
+    <string name="session_starter_organize_plan">Hjälp mig organisera en lista eller plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunde inte uppdatera utdata</string>

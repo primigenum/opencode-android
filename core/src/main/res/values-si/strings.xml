@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">ශබ්ද ප්රයෝග</string>
     <string name="core_experiment_server_address_links_title">සේවාදායක ලිපිනය අනුව සබැඳි විවෘත කරන්න</string>
     <string name="core_experiment_in_app_browser_title">යෙදුම තුළ බ්‍රවුසරය</string>
+    <string name="core_experiment_media_carousel_title">මාධ්‍ය කැරොසලය</string>
     <string name="core_experiment_since_you_left_title">ඔබ ගිය පසු</string>
     <string name="core_experiment_session_switcher_title">සැසි මාරුකරණය</string>
     <string name="core_experiment_server_title_switch_title">මාතෘකාවෙන් මාරු කරන්න</string>

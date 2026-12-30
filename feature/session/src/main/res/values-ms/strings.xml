@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Tunjukkan keluaran shell</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Tunjukkan matlamat</string>
+    <string name="session_goal_capsule">Matlamat</string>
     <string name="session_goal_following">Mengikuti matlamat</string>
     <string name="session_goal_paused">Matlamat dijeda</string>
     <string name="session_goal_reached">Matlamat dicapai</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Belum dibaca</string>
     <string name="session_mute">Senyapkan</string>
     <string name="session_muted">Disenyapkan</string>
+    <string name="session_open_at_launch">Buka semasa dilancarkan</string>
     <string name="session_compact">Padat</string>
     <string name="session_fork">Cabang</string>
     <string name="session_toggle_on_description">Dihidupkan</string>
@@ -167,9 +169,9 @@
     <string name="session_shell_stop_confirm_title">Hentikan shell ini?</string>
     <string name="session_shell_stop_confirm_message">Arahan akan tamat sekarang. Output di sini kekal sehingga anda menutupnya.</string>
     <string name="session_shell_stop">Henti shell</string>
+    <string name="session_shell_copy_output">Salin output</string>
     <string name="session_shell_output_description">Keluaran shell</string>
     <string name="session_terminal_output_description">Keluaran terminal</string>
-    <string name="session_shell_copy_output">Salin output</string>
     <string name="session_shell_share_output">Kongsi output</string>
     <string name="session_shell_earlier_output_hidden">Output terdahulu disembunyikan</string>
     <string name="session_shell_showing_last_output">Memaparkan 4 MB terakhir</string>
@@ -225,6 +227,9 @@
     <plurals name="session_background_work_script_count">
         <item quantity="other">%1$d skrip</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="other">%1$d latar belakang</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$ds</string>
     <string name="session_background_work_elapsed_minutes">%1$dm %2$ss</string>
@@ -272,6 +277,7 @@
     <string name="session_undo_message_failed">Tidak dapat mengundur mesej: %1$s</string>
     <string name="session_revert_failed">Tidak dapat mengembalikan</string>
     <string name="session_revert_failed_details">Tidak dapat mengembalikan: %1$s</string>
+    <string name="session_request_reply_refused">Pelayan menolak balasan ini</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Tidak dapat menukar nama sesi</string>
@@ -307,6 +313,9 @@
     <string name="session_starter_project_purpose">Apa fungsi projek ini?</string>
     <string name="session_starter_code_tour">Terangkan kod ini secara ringkas</string>
     <string name="session_starter_recent_changes">Apa yang berubah di sini baru-baru ini?</string>
+    <string name="session_starter_get_set_up">Bantu saya sediakan OpenCode</string>
+    <string name="session_starter_what_can_you_do">Apa yang boleh anda bantu saya?</string>
+    <string name="session_starter_organize_plan">Bantu saya susun senarai atau rancangan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Tidak dapat menyegarkan output</string>

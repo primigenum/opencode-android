@@ -921,4 +921,7 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">Kirjaudu selaimessa, tallenna API-avain tai käytä kirjautumista, joka on jo OpenCode-palvelimellasi.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Aloita komennolla /connect ja valitse jokin uusista malleista heti yhdistämisen jälkeen. Vaihda, nimeä uudelleen tai poista tilejä milloin tahansa.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Kirjoita /connect viestikenttään ja valitse palveluntarjoaja</string>
+
+    <!-- 2026-12-16-01-open-at-launch -->
+    <string name="settings_whatsnew_entry_open_at_launch_summary">Avaa istunnon, jossa olit. Valitse Uusi istunto tai tietty istunto kohdassa Asetukset › Istunnot.</string>
 </resources>

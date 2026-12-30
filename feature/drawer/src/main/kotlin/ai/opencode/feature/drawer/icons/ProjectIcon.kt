@@ -79,7 +79,7 @@ class OpenCodeProjectLookup(projects: List<OpenCodeProject>) {
 
 /** A project for a session in no known project, from its folder. */
 private fun OpenCodeProject.Companion.unlisted(session: OpenCodeSession): OpenCodeProject {
-    val name = ProjectMark.folderName(session.directory)
+    val name = ProjectMark.displayName(null, null, session.directory)
     val id = if (session.projectID.isEmpty() || session.projectID == "global") "folder:" + session.directory else session.projectID
     return OpenCodeProject(id = id, name = name.ifEmpty { session.directory }, directory = session.directory)
 }

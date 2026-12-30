@@ -87,6 +87,10 @@
     <string name="settings_sessions_list_header">የክፍለ ጊዜ ዝርዝር</string>
     <string name="settings_sessions_group_by">በቡድን አደራጅ</string>
     <string name="settings_sessions_open_sessions">ክፍት ክፍለ ጊዜዎች</string>
+    <string name="settings_sessions_open_at_launch">ሲጀምር ክፈት</string>
+    <string name="settings_sessions_open_at_launch_new_session">አዲስ ክፍለ ጊዜ</string>
+    <string name="settings_sessions_open_at_launch_last_session">የመጨረሻው ክፍለ ጊዜ</string>
+    <string name="settings_sessions_open_at_launch_footer">መተግበሪያውን ሲከፍቱ ወይም ቆይተው ሲመለሱ የሚታየው። በምናሌው ውስጥ ባለው «ሲጀምር ክፈት» አማራጭ ክፍለ ጊዜ ይምረጡ።</string>
     <string name="settings_sessions_open_sessions_footer">ክፍት ክፍለ ጊዜዎች የሚከፍቷቸውን ክፍለ ጊዜዎች እስኪዘጓቸው ድረስ በዝርዝሩ አናት ላይ ያቆያል።</string>
     <string name="settings_sessions_servers_header">ክፍለ ጊዜዎችን ከሚከተሉት አሳይ</string>
     <string name="settings_sessions_servers_footer">የክፍለ ጊዜ ዝርዝሩ የሌሎች አገልጋዮችዎን ክፍለ ጊዜዎችም ያሳያል። አንዱን መክፈት ወደ አገልጋዩ ይቀይራል።</string>
@@ -158,10 +162,6 @@
     <string name="settings_connections_form_open_link">አገናኝ ክፈት</string>
     <string name="settings_connections_form_finished">ጨርሻለሁ</string>
     <string name="settings_connections_form_number">ቁጥር ይጠበቃል</string>
-    <string name="settings_server_config_name">የውቅር ስም</string>
-    <string name="settings_server_paste_code">ኮዱን ለጥፍ</string>
-    <string name="settings_server_sign_in">መግባት</string>
-    <string name="settings_server_needs_auth">መሳሪያዎቹ ከገቡ በኋላ ይሰራሉ። መግባት %1$sን በአሳሽዎ ይከፍታል።</string>
     <string name="settings_connections_connecting">በመገናኘት ላይ…</string>
     <string name="settings_connections_browser_description">ወደ %1$s መግባት እንዲችሉ አሳሽዎ ይከፈታል። ሲጨርሱ ወደዚህ ይመለሱ።</string>
     <string name="settings_connections_code_description">ወደ %1$s መግባት እንዲችሉ አሳሽዎ ይከፈታል። የሚሰጥዎትን የፈቃድ ኮድ ከታች ይለጥፉ።</string>
@@ -325,6 +325,10 @@
     <string name="settings_server_rename_message">ስሙን የሚጠቀመው ይህ %1$s ብቻ ነው። “%2$s” ለመጠቀም ባዶ ይተዉት።</string>
     <string name="settings_server_status">ሁኔታ</string>
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+    <string name="settings_server_config_name">የውቅር ስም</string>
+    <string name="settings_server_paste_code">ኮዱን ለጥፍ</string>
+    <string name="settings_server_sign_in">መግባት</string>
+    <string name="settings_server_needs_auth">መሳሪያዎቹ ከገቡ በኋላ ይሰራሉ። መግባት %1$sን በአሳሽዎ ይከፍታል።</string>
 
     <!-- Servers section -->
     <string name="settings_servers_header">አገልጋዮች</string>

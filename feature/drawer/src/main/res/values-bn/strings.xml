@@ -148,6 +148,7 @@
         <item quantity="one">%1$dটি সেশন মোছা যায়নি</item>
         <item quantity="other">%1$dটি সেশন মোছা যায়নি</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s”-এর নাম পরিবর্তন করা যায়নি</string>
     <string name="drawer_archive_error">“%1$s” সংরক্ষণাগারে রাখা যায়নি</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$dটি সেশন সংরক্ষণাগারে রাখা যায়নি</item>

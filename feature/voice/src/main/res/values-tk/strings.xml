@@ -152,6 +152,8 @@
     <string name="voice_error_connection_setup">Ses baglanyşygyny gurup bolmady.</string>
     <string name="voice_error_safety_filter">Howpsuzlyk süzgüji sesli jaňy tamamlady.</string>
     <string name="voice_error_audio_reset">Ulgam ses sazlamalaryny täzeden düzdi. Jaňy täzeden başlaň.</string>
+    <string name="voice_error_call_start_failed">Sesli jaňy başladyp bolmady</string>
+    <string name="voice_error_call_continue_failed">Sesli jaňy dowam etdirip bolmady</string>
     <string name="voice_error_missing_phone_key">Sesi ulanmak üçin Sazlamalarda %1$s API açaryňyzy goşuň.</string>
 
     <!-- Voice accents -->
@@ -184,8 +186,8 @@
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
-    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_call_log_duration_minutes">%1$d min %2$d s</string>
+    <string name="voice_call_log_event_seconds">%1$s s</string>
     <string name="voice_replay_to_delegator">→ Iş tabşyryja</string>
     <string name="voice_replay_to_voice">→ Sese</string>
     <string name="voice_replay_audio">Ses</string>

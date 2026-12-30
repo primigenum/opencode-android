@@ -12,6 +12,7 @@
     <string name="session_background_work_show_shell_label">Afficher la sortie du shell</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Afficher l’objectif</string>
+    <string name="session_goal_capsule">Objectif</string>
     <string name="session_goal_following">Objectif en cours</string>
     <string name="session_goal_paused">Objectif en pause</string>
     <string name="session_goal_reached">Objectif atteint</string>
@@ -79,6 +80,7 @@
     <string name="session_unread">Non lue</string>
     <string name="session_mute">Mettre en sourdine</string>
     <string name="session_muted">En sourdine</string>
+    <string name="session_open_at_launch">Ouvrir au lancement</string>
     <string name="session_compact">Compacter</string>
     <string name="session_fork">Bifurquer</string>
     <string name="session_toggle_on_description">Activé</string>
@@ -171,9 +173,9 @@
     <string name="session_shell_stop_confirm_title">Arrêter ce shell ?</string>
     <string name="session_shell_stop_confirm_message">La commande s’arrête maintenant. La sortie reste affichée ici jusqu’à la fermeture du panneau.</string>
     <string name="session_shell_stop">Arrêter le shell</string>
+    <string name="session_shell_copy_output">Copier la sortie</string>
     <string name="session_shell_output_description">Sortie du shell</string>
     <string name="session_terminal_output_description">Sortie du terminal</string>
-    <string name="session_shell_copy_output">Copier la sortie</string>
     <string name="session_shell_share_output">Partager la sortie</string>
     <string name="session_shell_earlier_output_hidden">Sortie précédente masquée</string>
     <string name="session_shell_showing_last_output">Affichage des 4 derniers Mo</string>
@@ -241,6 +243,11 @@
         <item quantity="many">%1$d scripts</item>
         <item quantity="other">%1$d scripts</item>
     </plurals>
+    <plurals name="session_background_work_total_count">
+        <item quantity="one">%1$d en arrière-plan</item>
+        <item quantity="many">%1$d en arrière-plan</item>
+        <item quantity="other">%1$d en arrière-plan</item>
+    </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
     <string name="session_background_work_elapsed_seconds">%1$d s</string>
     <string name="session_background_work_elapsed_minutes">%1$d min %2$s s</string>
@@ -288,6 +295,7 @@
     <string name="session_undo_message_failed">Impossible d’annuler le message : %1$s</string>
     <string name="session_revert_failed">Impossible de réinitialiser</string>
     <string name="session_revert_failed_details">Impossible de réinitialiser : %1$s</string>
+    <string name="session_request_reply_refused">Le serveur a refusé cette réponse</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Impossible de renommer la session</string>
@@ -327,6 +335,9 @@
     <string name="session_starter_project_purpose">À quoi sert ce projet ?</string>
     <string name="session_starter_code_tour">Fais-moi un rapide tour du code</string>
     <string name="session_starter_recent_changes">Qu’est-ce qui a changé ici récemment ?</string>
+    <string name="session_starter_get_set_up">Aide-moi à configurer OpenCode</string>
+    <string name="session_starter_what_can_you_do">En quoi peux-tu m’aider ?</string>
+    <string name="session_starter_organize_plan">Aide-moi à organiser une liste ou un plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Impossible d’actualiser la sortie</string>

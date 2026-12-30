@@ -119,8 +119,8 @@
     <string name="server_error_load_server_details">Impossibile caricare i dettagli del server</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Questo codice di associazione è scaduto o è già stato usato. Esegui di nuovo `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Questo server non supporta i link di associazione. Aggiorna OpenCode sul computer o inserisci il server manualmente.</string>
+    <string name="server_error_pairing_expired">Questo codice di associazione è scaduto o è già stato usato. I link di associazione funzionano una sola volta e scadono in fretta: le anteprime dei link in Messaggi o Slack possono consumarli. Ottieni un nuovo codice da Impostazioni › Associazione in OpenCode Desktop o esegui `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Impossibile completare l\'associazione perché questo server non supporta i link di abbinamento. Aggiorna OpenCode Desktop o la CLI sul tuo computer, oppure inserisci il server manualmente.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Inserisci un URL del server HTTP o HTTPS valido.</string>
@@ -171,6 +171,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Progetto</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Home</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">File</string>

@@ -107,8 +107,8 @@
     <string name="server_error_load_server_details">โหลดรายละเอียดเซิร์ฟเวอร์ไม่ได้</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือใช้ไปแล้ว เรียกใช้ `opencode pair --remote` อีกครั้ง</string>
-    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenCode บนคอมพิวเตอร์ หรือป้อนข้อมูลเซิร์ฟเวอร์เอง</string>
+    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือถูกใช้ไปแล้ว ลิงก์จับคู่ใช้ได้ครั้งเดียวและหมดอายุเร็ว ตัวอย่างลิงก์ใน Messages หรือ Slack อาจทำให้ลิงก์ถูกใช้ไปก่อนได้ รับรหัสใหม่ได้จาก การตั้งค่า › การจับคู่ ใน OpenCode Desktop หรือเรียกใช้ `opencode pair --remote`</string>
+    <string name="server_error_pairing_unsupported">จับคู่ไม่ได้เพราะเซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenCode Desktop หรือ CLI บนคอมพิวเตอร์ของคุณ หรือป้อนข้อมูลเซิร์ฟเวอร์ด้วยตนเอง</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ป้อน URL เซิร์ฟเวอร์แบบ HTTP หรือ HTTPS ที่ถูกต้อง</string>
@@ -153,6 +153,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">โปรเจกต์</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">โฮม</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">ไฟล์</string>

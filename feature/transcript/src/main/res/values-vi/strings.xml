@@ -95,6 +95,9 @@
     <string name="transcript_attached_image_open_numbered_description">Mở hình ảnh đính kèm %1$d trong %2$d</string>
     <string name="transcript_attached_image">Hình ảnh đính kèm</string>
     <string name="transcript_tool_image_open_numbered_description">Mở hình ảnh từ công cụ %1$d trong %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="other">Hiển thị thêm %1$d hình ảnh</item>
+    </plurals>
     <string name="transcript_media_unavailable">Nội dung đa phương tiện không có sẵn</string>
     <string name="transcript_attached_file_description">Tệp đính kèm %1$s</string>
 
