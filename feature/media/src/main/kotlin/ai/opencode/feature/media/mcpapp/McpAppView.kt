@@ -2,6 +2,7 @@ package ai.opencode.feature.media.mcpapp
 
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -15,6 +16,7 @@ import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.R as ServerR
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeToolCall
 import android.annotation.SuppressLint
@@ -148,7 +150,7 @@ fun McpAppView(
                     height = next
                 }
             },
-            onGone = { show(McpAppLoad.Failed(null)) },
+            onFailed = { message -> show(McpAppLoad.Failed(message)) },
             modifier = modifier
                 .fillMaxWidth()
                 .height(height.dp)
@@ -169,7 +171,7 @@ private fun McpAppFrame(
     sessionID: String,
     onOpenLink: (String) -> Unit,
     onResize: (Int) -> Unit,
-    onGone: () -> Unit,
+    onFailed: (String?) -> Unit,
     modifier: Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -222,7 +224,7 @@ private fun McpAppFrame(
 
                     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                         AppLog.app.notice("MCP App renderer ended crashed=" + detail.didCrash())
-                        onGone()
+                        onFailed(null)
                         return true
                     }
                 }
@@ -230,7 +232,13 @@ private fun McpAppFrame(
                     val json = runCatching { Json.parseToJsonElement(message.data.orEmpty()) as? JsonObject }.getOrNull()
                     if (json != null) {
                         port = replyProxy
-                        scope.launch { bridge.receive(json) }
+                        scope.launch {
+                            try {
+                                bridge.receive(json)
+                            } catch (_: OutOfMemoryError) {
+                                onFailed(localized(ServerR.string.server_error_response_too_large))
+                            }
+                        }
                     }
                 }
                 loadDataWithBaseURL(McpApp.ORIGIN, McpApp.hostPage(document, title), "text/html", "utf-8", null)
