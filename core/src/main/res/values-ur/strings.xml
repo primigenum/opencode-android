@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The language this file is written in, as a language code: en, de, ja, pt-BR. Dates and
+         numbers are written in it, so they match the text around them. -->
+    <string name="core_language_tag">ur</string>
+
+    <!-- Alert text fields -->
+    <string name="core_alert_text_field_clear_description">متن صاف کریں</string>
+
+    <!-- Text field -->
+    <string name="core_text_field_invalid_input_description">غلط ان پٹ</string>
+    <!-- Session list grouping -->
+    <string name="core_session_list_grouping_none_title">کوئی نہیں</string>
+    <string name="core_session_list_grouping_date_title">تاریخ</string>
+    <string name="core_session_list_grouping_project_title">پروجیکٹ</string>
+    <string name="core_new_session_start_default_directory_title">طے شدہ ڈائریکٹری</string>
+    <string name="core_new_session_start_recent_project_title">حالیہ پروجیکٹ</string>
+    <!-- Experimental features -->
+    <string name="core_experiment_agent_selection_title">ایجنٹ کا انتخاب</string>
+    <string name="core_experiment_hide_models_title">غیر استعمال شدہ ماڈلز چھپائیں</string>
+    <string name="core_experiment_auto_accept_permissions_title">اجازتیں خودکار قبول کریں</string>
+    <string name="core_experiment_background_call_intent_title">بیک گراؤنڈ کال شارٹ کٹ</string>
+    <string name="core_experiment_voice_session_delegator_title">OpenCode سیشن ڈیلیگیٹر</string>
+    <string name="core_experiment_share_screen_with_agents_title">ایجنٹس کے ساتھ اسکرین کا اشتراک کریں</string>
+    <string name="core_experiment_inbox_sidebar_title">ان باکس سائیڈ بار</string>
+    <string name="core_experiment_session_list_title">سیشن فہرست کے اختیارات</string>
+    <string name="core_experiment_session_live_activity_title">سیشن کی لائیو اپ ڈیٹس</string>
+    <string name="core_experiment_sound_effects_title">صوتی اثرات</string>
+    <string name="core_experiment_server_address_links_title">سرور کے پتے سے لنکس کھولیں</string>
+    <string name="core_experiment_in_app_browser_title">ایپ کے اندر براؤزر</string>
+    <string name="core_experiment_since_you_left_title">آپ کے جانے کے بعد</string>
+    <string name="core_experiment_session_switcher_title">سیشن سوئچر</string>
+    <string name="core_experiment_server_title_switch_title">عنوان ہی سوئچ ہے</string>
+    <string name="core_experiment_group_composer_title">کمپوزر</string>
+    <string name="core_experiment_group_calls_title">کالز</string>
+    <string name="core_experiment_group_transcript_title">ٹرانسکرپٹ</string>
+    <string name="core_experiment_group_drawer_title">ڈراور</string>
+
+    <!-- Themes and appearance -->
+    <string name="core_theme_system_title">سسٹم</string>
+    <string name="core_appearance_color_scheme_system_title">سسٹم</string>
+    <string name="core_appearance_color_scheme_light_title">روشن</string>
+    <string name="core_appearance_color_scheme_dark_title">تاریک</string>
+
+    <!-- Attachment file types and sizes -->
+    <string name="core_attachment_file_label">فائل</string>
+    <!-- %1$s is the file type, such as "PDF"; %2$s is its size, such as "12 KB". -->
+    <string name="core_attachment_subtitle">%1$s · %2$s</string>
+    <string name="core_byte_count_zero">صفر KB</string>
+    <plurals name="core_byte_count_bytes">
+        <item quantity="one">%1$s بائٹ</item>
+        <item quantity="other">%1$s بائٹس</item>
+    </plurals>
+    <string name="core_byte_count_kilobytes">%1$s KB</string>
+    <string name="core_byte_count_megabytes">%1$s MB</string>
+    <string name="core_byte_count_gigabytes">%1$s GB</string>
+    <string name="core_byte_count_terabytes">%1$s TB</string>
+    <string name="core_byte_count_petabytes">%1$s PB</string>
+
+    <!-- Composer file staging -->
+    <string name="core_file_too_large">فائل بہت بڑی ہے</string>
+    <string name="core_staging_folder_create_failed">اسٹیجنگ فولڈر نہیں بن سکا</string>
+
+    <!-- Clipboard item labels -->
+    <string name="core_clipboard_url_label">URL</string>
+    <string name="core_clipboard_text_label">متن</string>
+
+    <!-- This device, as it appears inside sentences: “this phone”, “your tablet”. -->
+    <string name="core_this_device_name_phone">فون</string>
+    <string name="core_this_device_name_tablet">ٹیبلیٹ</string>
+    <string name="core_this_device_casual_name_phone">فون</string>
+    <string name="core_this_device_casual_name_tablet">ٹیبلیٹ</string>
+</resources>

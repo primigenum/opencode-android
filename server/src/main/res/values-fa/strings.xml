@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RunNotices.kt: background shell and subagent notices -->
+    <string name="server_notice_source_shell">پوسته</string>
+    <string name="server_notice_source_subagent">عامل فرعی</string>
+    <string name="server_notice_heading_finished">%1$s پایان یافت</string>
+    <string name="server_notice_heading_failed">%1$s ناموفق بود</string>
+    <string name="server_notice_heading_interrupted">%1$s قطع شد</string>
+    <plurals name="server_notice_count_shell_finished">
+        <item quantity="one">%1$d پوسته پایان یافت</item>
+        <item quantity="other">%1$d پوسته پایان یافت</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_failed">
+        <item quantity="one">%1$d پوسته ناموفق بود</item>
+        <item quantity="other">%1$d پوسته ناموفق بود</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_interrupted">
+        <item quantity="one">%1$d پوسته قطع شد</item>
+        <item quantity="other">%1$d پوسته قطع شد</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_finished">
+        <item quantity="one">%1$d عامل فرعی پایان یافت</item>
+        <item quantity="other">%1$d عامل فرعی پایان یافت</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_failed">
+        <item quantity="one">%1$d عامل فرعی ناموفق بود</item>
+        <item quantity="other">%1$d عامل فرعی ناموفق بود</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_interrupted">
+        <item quantity="one">%1$d عامل فرعی قطع شد</item>
+        <item quantity="other">%1$d عامل فرعی قطع شد</item>
+    </plurals>
+
+    <!-- RunNotices.kt: a run that ended early -->
+    <string name="server_run_error_action_compact">فشرده‌سازی</string>
+    <string name="server_run_error_action_switch_model">تغییر مدل</string>
+    <string name="server_run_error_aborted">قطع شد</string>
+    <string name="server_run_error_permission_rejected">پس از رد درخواست قطع شد</string>
+    <string name="server_run_error_content_filter">فیلتر ایمنی پاسخ را مسدود کرد</string>
+    <string name="server_run_error_rate_limit">به محدودیت نرخ درخواست رسیدید</string>
+    <string name="server_run_error_quota">به محدودیت مصرف رسیدید</string>
+    <string name="server_run_error_auth">ارائه‌دهنده کلید را رد کرد</string>
+    <string name="server_run_error_invalid_request">ارائه‌دهنده درخواست را رد کرد</string>
+    <string name="server_run_error_overloaded">مدل بیش از حد شلوغ است</string>
+    <string name="server_run_error_internal">ارائه‌دهنده دچار مشکل شد</string>
+    <string name="server_run_error_transport">اتصال به مدل قطع شد</string>
+    <string name="server_run_error_timeout">پاسخ مدل بیش از حد طول کشید</string>
+    <string name="server_run_error_invalid_output">پاسخ مدل قابل خواندن نبود</string>
+    <string name="server_run_error_unavailable">این مدل در دسترس نیست</string>
+    <string name="server_run_error_unsupported_operation">این مدل نمی‌تواند این کار را انجام دهد</string>
+    <string name="server_run_error_tool_execution">یکی از ابزارها ناموفق بود و اجرا متوقف شد</string>
+    <string name="server_run_error_free_limit">پیام‌های رایگان امروز شما تمام شده است.</string>
+    <string name="server_run_error_free_limit_reset">پیام‌های رایگان امروز شما تمام شده است. در %1$s بازنشانی می‌شوند.</string>
+    <string name="server_run_error_go_limit">به محدودیت مصرف OpenCode Go خود رسیده‌اید.</string>
+    <string name="server_run_error_go_limit_reset">به محدودیت مصرف OpenCode Go خود رسیده‌اید. در %1$s بازنشانی می‌شود.</string>
+    <string name="server_run_error_budget_limit">بودجه فضای کاری تمام شد · مدل‌های پولی تا زمان بازنشانی متوقف شدند · مدل‌های رایگان همچنان کار می‌کنند</string>
+    <string name="server_run_error_budget_limit_reset">بودجه فضای کاری تمام شد · مدل‌های پولی تا %1$s متوقف شدند · مدل‌های رایگان همچنان کار می‌کنند</string>
+    <string name="server_run_error_model_budget_limit">بودجه مدل تمام شد · این مدل تا زمان بازنشانی متوقف شده است</string>
+    <string name="server_run_error_model_budget_limit_reset">بودجه مدل تمام شد · این مدل تا %1$s متوقف شده است</string>
+    <string name="server_run_error_other">اجرا با خطا متوقف شد</string>
+    <string name="server_run_retry_in_seconds">%1$s · تلاش مجدد تا %2$d ثانیه دیگر</string>
+    <string name="server_run_retry_now">%1$s · در حال تلاش مجدد</string>
+
+    <!-- OpenCodeClientError.kt -->
+    <string name="server_error_unreachable">دسترسی به سرور OpenCode ممکن نشد</string>
+    <string name="server_error_folder_gone">پوشه دیگر وجود ندارد</string>
+    <string name="server_error_uploads_unsupported">این سرور از پیوست فایل پشتیبانی نمی‌کند. OpenCode را روی رایانه خود به‌روزرسانی کنید.</string>
+    <string name="server_error_archiving_unsupported">این سرور از آرشیو کردن پشتیبانی نمی‌کند. OpenCode را روی رایانه خود به‌روزرسانی کنید.</string>
+
+    <!-- LocalNetworkPermission.kt -->
+    <string name="server_local_network_denied">OpenCode اجازه دسترسی به دستگاه‌های شبکه محلی شما را ندارد. در تنظیمات، گزینه «دستگاه‌های نزدیک» را برای OpenCode روشن کنید و دوباره تلاش کنید.</string>
+
+    <!-- SessionTitle.kt -->
+    <string name="server_session_title_untitled">جلسه بدون عنوان</string>
+
+    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <string name="server_tool_shell">پوسته</string>
+    <string name="server_tool_shell_killed">پوسته به‌اجبار متوقف شد</string>
+    <string name="server_tool_shell_exit_code">دستور با کد %1$d خارج شد</string>
+    <string name="server_notice_session_update">به‌روزرسانی جلسه</string>
+
+    <!-- ConnectionFailureDetail.kt -->
+    <string name="server_connection_failed">اتصال ناموفق بود</string>
+    <string name="server_connection_resolved_address_unknown">آدرس تفکیک‌شده: ناشناخته</string>
+    <string name="server_connection_resolved_address">آدرس تفکیک‌شده (جست‌وجو پس از خطا): %1$s</string>
+    <string name="server_connection_tailnet_dns_mismatch">این نام tailnet به آدرسی خارج از محدوده Tailscale تفکیک شد، بنابراین ممکن است از Tailscale DNS استفاده نشود. در برنامه Tailscale، گزینه «استفاده از تنظیمات Tailscale DNS» را روشن کنید و «DNS خصوصی» یا هر پروفایل VPN تغییردهنده DNS را خاموش کنید.</string>
+
+    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <string name="server_connection_route_local_network">شبکه محلی</string>
+    <string name="server_connection_route_loopback">لوپ‌بک</string>
+    <string name="server_connection_route_internet">اینترنت</string>
+
+    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <string name="server_pairing_origin_not_web_address">آدرس وب نیست</string>
+    <string name="server_pairing_origin_bad_scheme">با http:// یا https:// شروع نمی‌شود</string>
+    <string name="server_pairing_origin_no_host">نام میزبان ندارد</string>
+    <string name="server_pairing_origin_credentials">شامل نام کاربری یا رمز عبور است</string>
+    <string name="server_pairing_origin_query">کوئری یا فرگمنت دارد</string>
+    <string name="server_pairing_origin_port">پورتی خارج از ۱ تا ۶۵۵۳۵ دارد</string>
+    <string name="server_pairing_origin_path">مسیر دارد، در حالی که سرور باید در ریشه آدرس خود باشد</string>
+
+    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <string name="server_friendly_name_fallback">سرور</string>
+    <string name="server_friendly_name_numbered">سرور %1$s</string>
+    <string name="server_friendly_name_opentunnel">سرور OpenCode</string>
+
+    <!-- OpenCodeClientOperations.kt -->
+    <string name="server_error_prompt_unconfirmed">اتصال پس از ارسال پیام قطع شد، بنابراین ممکن است رسیده باشد.</string>
+
+    <!-- LiveCatalog.kt -->
+    <string name="server_error_integration_no_sign_in">این یکپارچه‌سازی روش ورودی ندارد.</string>
+    <string name="server_error_sign_in_url_invalid">آدرس صفحه ورود معتبر نیست.</string>
+    <string name="server_error_load_server_details">بارگیری جزئیات سرور ممکن نشد</string>
+
+    <!-- LiveConnection.kt -->
+    <string name="server_error_pairing_expired">این کد جفت‌سازی منقضی شده یا قبلاً استفاده شده است. پیوندهای جفت‌سازی یک‌بارمصرف‌اند و سریع منقضی می‌شوند؛ پیش‌نمایش پیوند در Messages یا Slack می‌تواند آن‌ها را مصرف کند. کد جدیدی از «تنظیمات › جفت‌سازی» در OpenCode Desktop بگیرید یا دستور `opencode pair --remote` را اجرا کنید.</string>
+    <string name="server_error_pairing_unsupported">جفت‌سازی ممکن نشد چون این سرور از پیوندهای جفت‌سازی پشتیبانی نمی‌کند. OpenCode Desktop یا CLI را روی رایانه خود به‌روزرسانی کنید یا سرور را دستی وارد کنید.</string>
+
+    <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
+    <string name="server_error_invalid_url">یک URL معتبر HTTP یا HTTPS برای سرور وارد کنید.</string>
+    <string name="server_error_credentials_rejected">سرور این اطلاعات ورود را رد کرد.</string>
+    <string name="server_error_http_status">سرور پاسخ HTTP %1$d برگرداند.</string>
+    <string name="server_error_event_stream_http">جریان رویدادها پاسخ HTTP %1$d برگرداند.</string>
+    <string name="server_error_event_stream_oversized_frame">جریان رویدادها فریم بیش از حد بزرگی فرستاد.</string>
+    <string name="server_error_response_too_large">پاسخ سرور برای این دستگاه بیش از حد بزرگ است.</string>
+    <string name="server_error_message_too_large">این پیام برای ارسال از این دستگاه بیش از حد بزرگ است.</string>
+    <string name="server_error_event_stream_ended">جریان رویدادها پایان یافت.</string>
+    <string name="server_error_event_stream_server_failure">جریان رویدادها خطای سرور گزارش کرد.</string>
+    <string name="server_tool_failed">اجرای ابزار ناموفق بود</string>
+    <string name="server_error_list_folder">سرور نتوانست محتوای این پوشه را فهرست کند</string>
+
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <string name="server_error_load_projects_and_sessions">بارگیری پروژه‌ها و جلسات ممکن نشد</string>
+    <string name="server_error_load_session_family">بارگیری خانواده جلسه ممکن نشد</string>
+    <string name="server_error_load_session_ancestry">بارگیری سلسله‌مراتب جلسه فعال ممکن نشد</string>
+
+    <!-- LiveRequests.kt: a question settled elsewhere -->
+    <string name="server_request_already_answered_elsewhere">قبلاً در جای دیگری پاسخ داده شد</string>
+    <string name="server_request_already_dismissed">قبلاً رد شد</string>
+    <string name="server_request_already_answered">قبلاً پاسخ داده شد</string>
+    <string name="server_request_already_dismissed_elsewhere">قبلاً در جای دیگری رد شد</string>
+    <string name="server_request_no_longer_waiting">دیگر در انتظار نیست</string>
+
+    <!-- Composer.kt -->
+    <string name="server_media_unavailable">رسانه در دسترس نیست</string>
+    <string name="server_pasted_text_title">متن جای‌گذاری‌شده</string>
+    <plurals name="server_pasted_text_summary">
+        <item quantity="one">%1$d خط · %2$s</item>
+        <item quantity="other">%1$d خط · %2$s</item>
+    </plurals>
+    <plurals name="server_pasted_text_lines">
+        <item quantity="one">%1$d خط</item>
+        <item quantity="other">%1$d خط</item>
+    </plurals>
+    <string name="server_file_size_zero">صفر کیلوبایت</string>
+    <plurals name="server_file_size_bytes">
+        <item quantity="one">%1$d بایت</item>
+        <item quantity="other">%1$d بایت</item>
+    </plurals>
+    <string name="server_file_size_kilobytes">%1$s کیلوبایت</string>
+    <string name="server_file_size_megabytes">%1$s مگابایت</string>
+    <string name="server_file_size_gigabytes">%1$s گیگابایت</string>
+    <string name="server_file_size_terabytes">%1$s ترابایت</string>
+    <string name="server_autocomplete_folder_project">پروژه</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">خانه</string>
+
+    <!-- Payloads.kt -->
+    <string name="server_transcript_file_fallback">فایل</string>
+
+    <!-- Forms.kt: form answer checks -->
+    <string name="server_form_complete_step">این مرحله را کامل کنید</string>
+    <string name="server_form_required">الزامی</string>
+    <plurals name="server_form_min_length">
+        <item quantity="one">حداقل %1$d نویسه وارد کنید</item>
+        <item quantity="other">حداقل %1$d نویسه وارد کنید</item>
+    </plurals>
+    <plurals name="server_form_max_length">
+        <item quantity="one">حداکثر %1$d نویسه وارد کنید</item>
+        <item quantity="other">حداکثر %1$d نویسه وارد کنید</item>
+    </plurals>
+    <string name="server_form_invalid_format">قالب نامعتبر</string>
+    <string name="server_form_choose_option">یکی از گزینه‌های موجود را انتخاب کنید</string>
+    <string name="server_form_invalid_email">یک ایمیل معتبر وارد کنید</string>
+    <string name="server_form_invalid_url">یک URL معتبر وارد کنید</string>
+    <string name="server_form_invalid_date">تاریخ را به قالب YYYY-MM-DD وارد کنید</string>
+    <string name="server_form_invalid_date_time">تاریخ و زمان معتبری وارد کنید</string>
+    <string name="server_form_minimum">باید حداقل %1$s باشد</string>
+    <string name="server_form_maximum">باید حداکثر %1$s باشد</string>
+    <string name="server_form_whole_number">یک عدد صحیح وارد کنید</string>
+    <plurals name="server_form_min_items">
+        <item quantity="one">حداقل %1$d مورد انتخاب کنید</item>
+        <item quantity="other">حداقل %1$d مورد انتخاب کنید</item>
+    </plurals>
+    <plurals name="server_form_max_items">
+        <item quantity="one">حداکثر %1$d مورد انتخاب کنید</item>
+        <item quantity="other">حداکثر %1$d مورد انتخاب کنید</item>
+    </plurals>
+    <string name="server_form_invalid_value">مقدار نامعتبر</string>
+
+    <!-- ModelVisibility.kt -->
+    <string name="server_model_visibility_hide">پنهان کردن انتخاب‌شده‌ها</string>
+    <string name="server_model_visibility_only_show">فقط نمایش انتخاب‌شده‌ها</string>
+
+    <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
+    <string name="server_model_variant_off">خاموش</string>
+    <string name="server_model_variant_minimal">حداقل</string>
+    <string name="server_model_variant_low">کم</string>
+    <string name="server_model_variant_medium">متوسط</string>
+    <string name="server_model_variant_high">زیاد</string>
+    <string name="server_model_variant_extra_high">خیلی زیاد</string>
+    <string name="server_model_variant_max">حداکثر</string>
+    <string name="server_model_variant_ultra">اولترا</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">تفکر</string>
+    <string name="server_delivery_steering">هدایت</string>
+    <string name="server_delivery_queued">در صف</string>
+</resources>

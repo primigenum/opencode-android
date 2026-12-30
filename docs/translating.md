@@ -21,11 +21,11 @@ Each module has its English text in `src/main/res/values/`:
 
 ## Languages
 
-The app is translated into the languages the OpenCode desktop app supports, except the
-right-to-left ones. `LANGUAGES` in `scripts/translations.py` lists them with their folder
-qualifiers. A few differ from the desktop's codes: `zh-rCN` and `zh-rTW` (desktop `zh`, `zht`),
-`pt-rBR` (`br`), `nb` (`no`) and `in` (Indonesian, `id`: Android's folder name is the old code).
-Serbian is in Cyrillic, as on desktop.
+The app is translated into the languages the OpenCode desktop app supports. `LANGUAGES` in
+`scripts/translations.py` lists them with their folder qualifiers. A few differ from the desktop's
+codes: `zh-rCN` and `zh-rTW` (desktop `zh`, `zht`), `pt-rBR` (`br`), `nb` (`no`), `in`
+(Indonesian, `id`) and `iw` (Hebrew, `he`: Android's folder names use the old codes), and
+`b+pa+Arab` (Punjabi in Shahmukhi, `pa`). Serbian is in Cyrillic, as on desktop.
 
 ## Translate with a model
 
@@ -127,4 +127,3 @@ screens (Developer Mode, diagnostics, playgrounds) and brand names.
 - Text already held in app state when the language changes (an open alert, a loaded list) keeps
   the old language until that state is rebuilt or the app restarts.
 - Voice calls transcribe and speak English only.
-- Right-to-left layout hasn't been checked.

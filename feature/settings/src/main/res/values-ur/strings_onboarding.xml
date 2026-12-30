@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New -->
+    <string name="settings_whatsnew_developer_updates">ڈویلپر اپ ڈیٹس</string>
+    <string name="settings_whatsnew_smaller_changes">چھوٹی تبدیلیاں</string>
+    <string name="settings_whatsnew_title">نیا کیا ہے</string>
+    <string name="settings_whatsnew_options_description">نیا کیا ہے کے اختیارات</string>
+    <string name="settings_whatsnew_show_in_drawer">ڈراور میں دکھائیں</string>
+    <string name="settings_whatsnew_new_state">نیا</string>
+
+    <!-- What’s New: WhatsNewActions -->
+    <string name="settings_whatsnew_action_new_session">نیا سیشن</string>
+    <string name="settings_whatsnew_action_try_it">آزمائیں</string>
+    <string name="settings_whatsnew_action_try_it_hint">ٹائپ شدہ پرامپٹ کے ساتھ نیا سیشن کھولیں</string>
+    <string name="settings_whatsnew_action_choose_model">ماڈل منتخب کریں</string>
+    <string name="settings_whatsnew_action_start_call">کال شروع کریں</string>
+    <string name="settings_whatsnew_action_set_up_voice">آواز سیٹ اپ کریں</string>
+    <string name="settings_whatsnew_action_manage_servers">سرورز کا نظم کریں</string>
+    <string name="settings_whatsnew_action_open_page">%1$s کھولیں</string>
+    <string name="settings_whatsnew_page_servers">سرورز</string>
+    <string name="settings_resonance_clipboard_empty">آپ کا کلپ بورڈ خالی ہے</string>
+    <string name="settings_resonance_link_problem">ترتیبات ← جوڑنا یا opencode pair --remote سے جوڑنے کا مکمل لنک درج کریں۔</string>
+    <string name="settings_resonance_title">اپنے کمپیوٹر کے ساتھ جوڑیں</string>
+    <string name="settings_resonance_mode_label">OpenCode کہاں چلتا ہے</string>
+    <string name="settings_resonance_mode_desktop">ڈیسک ٹاپ</string>
+    <string name="settings_resonance_mode_cli">CLI</string>
+    <string name="settings_resonance_desktop_step_open">اپنے کمپیوٹر پر **OpenCode** کھولیں</string>
+    <string name="settings_resonance_desktop_step_settings">**ترتیبات ← جوڑنا** پر جائیں</string>
+    <string name="settings_resonance_desktop_step_pair">**ڈیوائس جوڑیں** پر کلک کریں</string>
+    <string name="settings_resonance_cli_step_run">اپنے ٹرمینل میں چلائیں</string>
+    <string name="settings_resonance_cli_step_scan">یہ جو QR کوڈ دکھائے اسے اسکین کریں</string>
+    <string name="settings_resonance_step">%1$d، %2$s</string>
+    <string name="settings_resonance_copy_command">%1$s کاپی کریں</string>
+    <string name="settings_resonance_scan_code">کوڈ اسکین کریں</string>
+    <string name="settings_resonance_add_manually">سرور دستی طور پر شامل کریں</string>
+    <string name="settings_resonance_scan_hint">اپنے کمپیوٹر پر کوڈ کی طرف کیمرہ کریں</string>
+    <string name="settings_resonance_paste_link">لنک چسپاں کریں</string>
+    <string name="settings_resonance_no_camera_title">کوئی کیمرہ دستیاب نہیں</string>
+    <string name="settings_resonance_camera_off_title">کیمرے تک رسائی بند ہے</string>
+    <string name="settings_resonance_camera_off_message">جوڑنے کا کوڈ اسکین کرنے کے لیے ترتیبات میں کیمرے تک رسائی کی اجازت دیں، یا اس کے بجائے لنک چسپاں کریں۔</string>
+    <string name="settings_resonance_no_camera_message">اپنے کمپیوٹر پر `opencode pair --remote` سے ملنے والا لنک کاپی کریں، پھر اسے یہاں چسپاں کریں۔</string>
+    <string name="settings_resonance_pairing">جوڑا جا رہا ہے…</string>
+    <string name="settings_resonance_connected">اس سے منسلک\n%1$s</string>
+    <string name="settings_resonance_failure_title">جوڑا نہیں جا سکا</string>
+    <string name="settings_resonance_copy_error_report">خرابی کی رپورٹ کاپی کریں</string>
+    <string name="settings_resonance_add_server">سرور شامل کریں</string>
+    <string name="settings_resonance_link_header">جوڑنے کا لنک</string>
+    <string name="settings_resonance_link_hint">ڈیسک ٹاپ پر **ترتیبات ← جوڑنا** سے کاپی کریں، یا `opencode pair --remote` چلائیں۔</string>
+    <string name="settings_resonance_name_header">سرور کا نام (اختیاری)</string>
+    <string name="settings_resonance_name_label">سرور کا نام</string>
+    <string name="settings_resonance_paste">چسپاں کریں</string>
+    <string name="settings_resonance_pasted">چسپاں ہو گیا</string>
+    <string name="settings_resonance_connect">منسلک کریں</string>
+    <string name="settings_resonance_address_header">سرور کا پتہ</string>
+    <string name="settings_resonance_password_header">پاس ورڈ</string>
+    <string name="settings_resonance_hide_password">پاس ورڈ چھپائیں</string>
+    <string name="settings_resonance_show_password">پاس ورڈ دکھائیں</string>
+    <string name="settings_resonance_password_hint">اسے دیکھنے کے لیے، سرور کے کمپیوٹر پر `opencode service get password` چلائیں۔</string>
+    <string name="settings_resonance_address_problem">سرور کا درست HTTP یا HTTPS پتہ درج کریں۔</string>
+    <string name="settings_resonance_no_link_prompt">جوڑنے کا لنک نہیں ہے؟</string>
+    <string name="settings_resonance_enter_address">سرور کا پتہ درج کریں</string>
+    <string name="settings_resonance_have_link_prompt">جوڑنے کا لنک موجود ہے؟</string>
+    <string name="settings_resonance_use_link">جوڑنے کا لنک استعمال کریں</string>
+    <string name="settings_resonance_username_header">صارف نام</string>
+    <string name="settings_resonance_headers_header">ہیڈرز</string>
+    <string name="settings_resonance_header_name">نام</string>
+    <string name="settings_resonance_header_name_description">ہیڈر %1$d کا نام</string>
+    <string name="settings_resonance_header_value">قدر</string>
+    <string name="settings_resonance_header_value_description">ہیڈر %1$d کی قدر</string>
+    <string name="settings_resonance_header_remove_description">ہیڈر %1$d ہٹائیں</string>
+    <string name="settings_resonance_header_add">ہیڈر شامل کریں</string>
+    <string name="settings_resonance_headers_detail">سرور کے سامنے موجود پراکسی، جیسے Cloudflare Access، کے لیے ہر درخواست کے ساتھ بھیجے جاتے ہیں۔</string>
+    <string name="settings_resonance_pair">جوڑنا</string>
+</resources>

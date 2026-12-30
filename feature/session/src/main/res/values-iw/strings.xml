@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent activity glyph -->
+    <string name="session_activity_running_description">פועל</string>
+    <string name="session_subagent_main_session">הפעלה ראשית</string>
+    <!-- Background work panel -->
+    <string name="session_background_work_show_label">הצג סוכני משנה, סקריפטים ומעטפות פועלים</string>
+    <string name="session_background_work_collapsed_description">מכווץ</string>
+    <string name="session_background_work_expanded_description">מורחב</string>
+    <string name="session_background_work_open_subagent_label">פתח את ההפעלה של סוכן המשנה</string>
+    <string name="session_background_work_show_shell_label">הצג את פלט המעטפת</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">הצג את היעד</string>
+    <string name="session_goal_following">עוקב אחר היעד</string>
+    <string name="session_goal_paused">היעד מושהה</string>
+    <string name="session_goal_reached">היעד הושג</string>
+    <string name="session_goal_pause">השהה</string>
+    <string name="session_goal_resume">המשך</string>
+    <string name="session_goal_clear">נקה</string>
+    <string name="session_goal_command_failed">לא ניתן לעדכן את היעד</string>
+    <string name="session_btw_show_label">הצג שאלות צדדיות</string>
+    <string name="session_btw_summary">שאלות צדדיות</string>
+    <string name="session_btw_summary_answering">עונה על שאלה צדדית</string>
+    <string name="session_btw_summary_unread">תשובה חדשה לשאלה צדדית</string>
+    <string name="session_btw_summary_failed">לא ניתן לענות על שאלה צדדית</string>
+    <string name="session_btw_show_answer">הצג את התשובה</string>
+    <string name="session_btw_answering">עונה</string>
+    <string name="session_btw_failed">לא ניתן לענות על השאלה הזו</string>
+    <string name="session_btw_empty">המודל השיב ללא טקסט.</string>
+    <string name="session_btw_copy">העתק תשובה</string>
+    <string name="session_btw_forget">שכח את השאלה הזו</string>
+    <!-- The session's images and videos, paged in the full-screen viewer -->
+    <string name="session_visual_attached_image">תמונה מצורפת</string>
+    <string name="session_visual_tool_image">תמונה מכלי</string>
+    <string name="session_visual_image">תמונה</string>
+    <!-- One image of several: the image's label, then its place, as “Attached image 2 of 3” -->
+    <string name="session_visual_image_page_label">%1$s %2$d מתוך %3$d</string>
+    <!-- A diagram's label, read by TalkBack. %1$s is its kind, as “Diagram, Flowchart” -->
+    <string name="session_visual_diagram_label">דיאגרמה, %1$s</string>
+    <!-- Jump to latest -->
+    <string name="session_scroll_to_latest_description">גלול לעדכני ביותר</string>
+    <!-- Dictation bar -->
+    <string name="session_dictation_finishing_description">מסיים הכתבה</string>
+    <string name="session_dictation_stop_recording_description">עצור הקלטה</string>
+    <string name="session_dictation_stop_recording_hint">הכנס את המילים להודעה שלך</string>
+    <string name="session_sending_message_description">שולח הודעה</string>
+    <string name="session_delivery_steer_label">הכוונה בשלב הבא</string>
+    <string name="session_delivery_queue_label">הוספה לתור לאחר התגובה הזו</string>
+    <string name="session_delivery_steer">הכוונה</string>
+    <string name="session_delivery_queue">הוספה לתור</string>
+    <!-- Draft project picker -->
+    <string name="session_draft_project_choose_label">בחר היכן ההפעלה תתחיל</string>
+    <string name="session_project_choose_folder">בחר תיקייה…</string>
+    <string name="session_project_all_projects">כל הפרויקטים</string>
+    <string name="session_project_selected_description">נבחר</string>
+    <string name="session_project_picker_title">פרויקט</string>
+    <!-- Folder browser -->
+    <string name="session_folder_select_description">בחר תיקייה</string>
+    <string name="session_folder_path_description">נתיב</string>
+    <string name="session_folder_title">תיקייה</string>
+    <string name="session_folder_select">בחר</string>
+    <string name="session_folder_open_failed_title">לא ניתן לפתוח את התיקייה</string>
+    <string name="session_folder_empty_title">אין תיקיות</string>
+    <string name="session_folder_search_empty_title">אין תוצאות עבור \"%1$s\"</string>
+    <string name="session_folder_search_empty_message">בדוק את האיות או נסה חיפוש חדש.</string>
+    <!-- Server connection pill -->
+    <string name="session_server_edit">ערוך שרת…</string>
+    <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">נסה לשאול</string>
+    <string name="session_starter_prompt_pick_label">הקלד לתוך ההודעה</string>
+    <!-- Session sheet -->
+    <string name="session_sheet_rename_failed">לא ניתן לשנות את השם</string>
+    <string name="session_sheet_status_description">מצב</string>
+    <string name="session_rename_title">שינוי שם ההפעלה</string>
+    <string name="session_untitled_title">הפעלה</string>
+    <string name="session_pin">הצמד</string>
+    <string name="session_pinned">מוצמדת</string>
+    <string name="session_unread">לא נקראה</string>
+    <string name="session_mute">השתק</string>
+    <string name="session_muted">מושתקת</string>
+    <string name="session_compact">צמצם</string>
+    <string name="session_fork">פצל</string>
+    <string name="session_toggle_on_description">פעיל</string>
+    <string name="session_toggle_off_description">כבוי</string>
+    <string name="session_export">ייצוא</string>
+    <string name="session_export_markdown">Markdown</string>
+    <string name="session_export_json">JSON</string>
+    <string name="session_sheet_model">מודל</string>
+    <string name="session_sheet_context">הקשר</string>
+    <string name="session_sheet_unknown_description">לא ידוע</string>
+    <string name="session_sheet_context_tokens">%1$s אסימונים</string>
+    <string name="session_sheet_cost">עלות</string>
+    <string name="session_sheet_media">מדיה</string>
+    <string name="session_sheet_media_value">קבצים וקישורים</string>
+    <string name="session_delete_session">מחק הפעלה</string>
+    <string name="session_rename_placeholder">כותרת</string>
+    <string name="session_auto_rename">שינוי שם אוטומטי</string>
+    <string name="session_delete_confirm_title">למחוק את \"%1$s\"?</string>
+    <string name="session_delete_confirm_message">פעולה זו תסיר את ההפעלה מהשרת עבור כל הלקוחות.</string>
+    <!-- Transcript -->
+    <string name="session_move_to_background">העבר לרקע</string>
+    <string name="session_move_to_background_hint">השאר את העבודה פועלת ברקע כדי שהסוכן יקרא את ההודעה הבאה שלך</string>
+    <!-- Attachments -->
+    <string name="session_attachment_add_image_failed_title">לא ניתן להוסיף תמונה</string>
+    <string name="session_attachment_upload">העלאה</string>
+    <string name="session_attachment_remove_image_description">הסרת תמונה מצורפת %1$d</string>
+    <string name="session_attachment_remove_description">הסרת %1$s</string>
+    <string name="session_attachment_file_description">קובץ מצורף %1$s</string>
+    <string name="session_attachment_cancel_upload_description">בטל את ההעלאה של %1$s</string>
+    <string name="session_attachment_open_photo_label">פתח את התמונה במסך מלא</string>
+    <string name="session_attachment_image_description">תמונה מצורפת %1$d</string>
+    <string name="session_attachment_video_description">וידאו מצורף %1$d</string>
+    <string name="session_attachment_video_file_description">וידאו מצורף %1$s</string>
+    <string name="session_attachment_open_video_label">הפעל את הווידאו במסך מלא</string>
+    <!-- Composer controls -->
+    <string name="session_answer_own_description">תשובה משלך</string>
+    <string name="session_answer_own_type_label">הקלד או הכתב תשובה משלך</string>
+    <string name="session_answer_own_clear_label">שים בצד את מה שכתבת</string>
+    <string name="session_answer_own_choose_label">ענה במילים שלך</string>
+    <string name="session_answer_decline_with_words_label">אמור לסוכן מה לעשות במקום זאת</string>
+    <string name="session_answer_required_description">בחר תשובה או הקלד משלך</string>
+    <string name="session_dictate_message_description">הכתב הודעה</string>
+    <string name="session_dictate_message_hint">הכתב לתוך ההודעה, או גע והחזק כדי להקליט ולשלוח</string>
+    <string name="session_send_waiting_for_uploads_description">שולח לאחר סיום ההעלאות</string>
+    <string name="session_steer_message_description">הודעת הכוונה</string>
+    <string name="session_stopping_description">עוצר</string>
+    <string name="session_start_voice_call">התחל שיחה קולית</string>
+    <string name="session_dictation_stop_description">עצור הכתבה</string>
+    <!-- Composer -->
+    <string name="session_requests_load_failed_title">לא ניתן לטעון בקשות</string>
+    <plurals name="session_queued_count">
+        <item quantity="one">%1$d בתור</item>
+        <item quantity="two">%1$d בתור</item>
+        <item quantity="other">%1$d בתור</item>
+    </plurals>
+    <string name="session_queued_show_label">הצג הודעות הממתינות לסיום תגובה זו</string>
+    <plurals name="session_queued_messages_description">
+        <item quantity="one">הודעה %1$d בתור</item>
+        <item quantity="two">%1$d הודעות בתור</item>
+        <item quantity="other">%1$d הודעות בתור</item>
+    </plurals>
+    <string name="session_dictation_preparing">מכין הכתבה…</string>
+    <string name="session_message_placeholder">הודעה</string>
+    <!-- Session header -->
+    <string name="session_back_to_main_description">חזרה להפעלה הראשית</string>
+    <string name="session_header_open_from_catch_up_label">פתח את ההפעלה וצא מההתעדכנות</string>
+    <string name="session_header_show_details_label">הצג פרטי הפעלה</string>
+    <string name="session_header_idle_description">לא פעיל</string>
+    <string name="session_header_syncing_description">מסנכרן</string>
+    <string name="session_header_last_known_description">מצב אחרון שידוע</string>
+    <string name="session_menu_more_description">עוד</string>
+    <string name="session_unpin">בטל הצמדה</string>
+    <string name="session_copy_session_id">העתק מזהה הפעלה</string>
+    <string name="session_mark_as_read">סמן כנקרא</string>
+    <string name="session_mark_as_unread">סמן כלא נקרא</string>
+    <string name="session_unmute">בטל השתקה</string>
+    <string name="session_menu_export_expanded_description">מורחב</string>
+    <string name="session_menu_export_collapsed_description">מכווץ</string>
+    <string name="session_info">פרטי ההפעלה</string>
+    <!-- Session screen -->
+    <string name="session_load_failed_title">לא ניתן לטעון את ההפעלה</string>
+    <string name="session_location_share_failed_title">לא ניתן לשתף מיקום</string>
+    <!-- Shell output -->
+    <string name="session_shell_stop_confirm_title">לעצור את המעטפת הזו?</string>
+    <string name="session_shell_stop_confirm_message">הפקודה תסתיים עכשיו. הפלט שמוצג כאן יישאר עד שתסגור אותו.</string>
+    <string name="session_shell_stop">עצור מעטפת</string>
+    <string name="session_shell_copy_output">העתק פלט</string>
+    <string name="session_shell_share_output">שתף פלט</string>
+    <string name="session_shell_earlier_output_hidden">פלט קודם מוסתר</string>
+    <string name="session_shell_showing_last_output">מציג את 4 MB האחרונים</string>
+    <string name="session_shell_load_earlier">טען פלט קודם</string>
+    <string name="session_shell_output_unavailable_title">הפלט לא זמין</string>
+    <string name="session_shell_output_unavailable_message">לשרת כבר אין את הפלט של המעטפת הזו.</string>
+    <string name="session_shell_no_output_title">אין פלט</string>
+    <string name="session_shell_waiting_for_output">ממתין לפלט…</string>
+    <string name="session_shell_status_stopping">עוצר…</string>
+    <string name="session_shell_status_unavailable">לא זמין</string>
+    <string name="session_shell_status_interrupted">נקטע</string>
+    <string name="session_shell_status_timed_out">תם הזמן</string>
+    <string name="session_shell_status_exited_with_code">הסתיים עם קוד %1$d</string>
+    <string name="session_shell_status_exited">הסתיים</string>
+    <plurals name="session_shell_elapsed_hours">
+        <item quantity="one">שעה %1$d</item>
+        <item quantity="two">%1$d שעות</item>
+        <item quantity="other">%1$d שעות</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_minutes">
+        <item quantity="one">דקה %1$d</item>
+        <item quantity="two">%1$d דקות</item>
+        <item quantity="other">%1$d דקות</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_seconds">
+        <item quantity="one">שנייה %1$d</item>
+        <item quantity="two">%1$d שניות</item>
+        <item quantity="other">%1$d שניות</item>
+    </plurals>
+
+    <!-- Agent activity (glyph labels and titles) -->
+    <string name="session_activity_idle">לא פעיל</string>
+    <string name="session_activity_starting_up">מתחיל לפעול</string>
+    <string name="session_activity_thinking">חשיבה</string>
+    <string name="session_activity_long_work">עבודה ממושכת</string>
+    <string name="session_activity_tool_burst">רצף כלים</string>
+    <string name="session_activity_streaming_output">הזרמת פלט</string>
+    <string name="session_activity_waiting_for_input">ממתין לקלט</string>
+    <string name="session_activity_handing_off">מעביר עבודה</string>
+    <string name="session_activity_done">סיום</string>
+    <string name="session_activity_failed">נכשל</string>
+    <string name="session_working_stopping">עוצר…</string>
+    <string name="session_status_working">בעבודה</string>
+    <string name="session_status_needs_input">דורש את הקלט שלך</string>
+    <string name="session_status_done">סיום</string>
+
+    <!-- Lists: joins two or three phrases -->
+    <string name="session_list_two">%1$s, %2$s</string>
+    <string name="session_list_three">%1$s, %2$s, %3$s</string>
+
+    <!-- Background work panel -->
+    <plurals name="session_background_work_subagent_count">
+        <item quantity="one">סוכן משנה %1$d</item>
+        <item quantity="two">%1$d סוכני משנה</item>
+        <item quantity="other">%1$d סוכני משנה</item>
+    </plurals>
+    <plurals name="session_background_work_shell_count">
+        <item quantity="one">מעטפת %1$d</item>
+        <item quantity="two">%1$d מעטפות</item>
+        <item quantity="other">%1$d מעטפות</item>
+    </plurals>
+    <plurals name="session_background_work_script_count">
+        <item quantity="one">סקריפט %1$d</item>
+        <item quantity="two">%1$d סקריפטים</item>
+        <item quantity="other">%1$d סקריפטים</item>
+    </plurals>
+    <string name="session_background_work_summary">%1$s · %2$s</string>
+    <string name="session_background_work_elapsed_seconds">%1$d שנ׳</string>
+    <string name="session_background_work_elapsed_minutes">%1$d דק׳ %2$s שנ׳</string>
+    <string name="session_background_work_elapsed_hours">%1$d שע׳ %2$s דק׳</string>
+    <string name="session_background_work_stop_script_label">עצור סקריפט</string>
+    <string name="session_background_work_stop_subagent_label">עצור סוכן משנה</string>
+    <string name="session_background_work_stop_shell_label">עצור מעטפת</string>
+    <string name="session_background_work_stop_script_failed">לא ניתן לעצור את הסקריפט</string>
+    <string name="session_background_work_stop_subagent_failed">לא ניתן לעצור את סוכן המשנה</string>
+
+    <!-- Composer buttons -->
+    <string name="session_send_message_description">שלח הודעה</string>
+    <string name="session_stop_description">עצור</string>
+    <string name="session_start_voice_call_description">התחל שיחה קולית</string>
+    <string name="session_model_level_default">ברירת מחדל</string>
+
+    <!-- Server connection pill -->
+    <string name="session_server_reconnecting">מתחבר מחדש אל %1$s…</string>
+    <string name="session_server_connect_failed">לא ניתן להתחבר אל %1$s</string>
+    <string name="session_server_sign_in_failed">ההתחברות אל %1$s נכשלה</string>
+    <string name="session_server_pair_again">צימוד מחדש</string>
+    <string name="session_server_try_again_click_label">נסה שוב</string>
+    <string name="session_server_pair_again_click_label">צימוד מחדש</string>
+
+    <!-- Export -->
+    <string name="session_export_folder_failed">לא ניתן ליצור את תיקיית הייצוא</string>
+    <string name="session_export_save_failed">לא ניתן לשמור את הייצוא</string>
+
+    <!-- Session errors -->
+    <string name="session_agent_fallback_name">סוכן</string>
+    <string name="session_something_went_wrong">משהו השתבש</string>
+    <string name="session_something_went_wrong_sentence">משהו השתבש.</string>
+    <string name="session_load_earlier_failed">לא ניתן לטעון הודעות קודמות</string>
+    <string name="session_move_to_background_failed">לא ניתן להעביר לרקע: %1$s</string>
+    <string name="session_move_failed_reason">לא ניתן להעביר את ההפעלה</string>
+    <string name="session_delivery_waiting_to_send">ממתין לשליחה</string>
+    <string name="session_create_failed">לא ניתן ליצור את ההפעלה.</string>
+    <string name="session_switch_agent_failed">לא ניתן להחליף סוכן: %1$s</string>
+    <string name="session_switch_model_failed">לא ניתן להחליף מודל: %1$s</string>
+    <string name="session_pending_send_now_failed_details">לא ניתן לשלוח עכשיו את ההודעה הממתינה: %1$s</string>
+    <string name="session_pending_cancel_failed_details">לא ניתן לבטל את ההודעה הממתינה: %1$s</string>
+    <string name="session_pending_queue_failed_details">לא ניתן להוסיף לתור את ההודעה הממתינה: %1$s</string>
+    <string name="session_stopped_before_sent">נקטע לפני השליחה</string>
+    <string name="session_stop_failed">לא ניתן לעצור את ההפעלה</string>
+    <string name="session_undo_message_failed">לא ניתן לבטל את ההודעה: %1$s</string>
+    <string name="session_revert_failed">לא ניתן לשחזר</string>
+    <string name="session_revert_failed_details">לא ניתן לשחזר: %1$s</string>
+
+    <!-- Session sheet errors -->
+    <string name="session_sheet_rename_failed_title">לא ניתן לשנות את שם ההפעלה</string>
+    <string name="session_sheet_compact_failed_title">לא ניתן לצמצם את ההפעלה</string>
+    <string name="session_sheet_fork_failed_title">לא ניתן לפצל את ההפעלה</string>
+    <string name="session_sheet_save_export_failed">לא ניתן לשמור את הייצוא</string>
+    <string name="session_sheet_export_failed_title">לא ניתן לייצא את ההפעלה</string>
+
+    <!-- Attachments -->
+    <string name="session_attachment_files_unsupported">השרת לא תומך בקבצים</string>
+    <string name="session_attachment_upload_failed">לא ניתן להעלות</string>
+    <string name="session_attachment_file_fallback_name">קובץ</string>
+    <string name="session_attachment_image_too_large">בחר תמונה קטנה מ-20 MB.</string>
+    <string name="session_attachment_image_load_failed">לא ניתן לטעון את התמונה הזו. נסה תמונה אחרת.</string>
+    <string name="session_attachment_file_add_failed">לא ניתן להוסיף את הקובץ הזה. נסה קובץ אחר.</string>
+    <plurals name="session_attachment_files_add_failed">
+        <item quantity="one">לא ניתן להוסיף קובץ %1$d.</item>
+        <item quantity="two">לא ניתן להוסיף %1$d קבצים.</item>
+        <item quantity="other">לא ניתן להוסיף %1$d קבצים.</item>
+    </plurals>
+    <string name="session_large_upload_title">להעלות את %1$s?</string>
+    <string name="session_large_upload_message_one">\"%1$s\" הוא קובץ גדול. ההודעה תישלח לאחר שההעלאה לשרת שלך תסתיים.</string>
+    <plurals name="session_large_upload_message_many">
+        <item quantity="one">קובץ %1$d גדול. ההודעה תישלח לאחר שההעלאה לשרת שלך תסתיים.</item>
+        <item quantity="two">%1$d קבצים גדולים. ההודעה תישלח לאחר שההעלאה לשרת שלך תסתיים.</item>
+        <item quantity="other">%1$d קבצים גדולים. ההודעה תישלח לאחר שההעלאה לשרת שלך תסתיים.</item>
+    </plurals>
+
+    <!-- Header and screens -->
+    <string name="session_new_session_title">הפעלה חדשה</string>
+    <string name="session_pasted_text_screen_title">טקסט שהודבק</string>
+    <string name="session_pasted_text_viewer_screen_title">מציג טקסט שהודבק</string>
+    <string name="session_context_summary">%1$d%% מתוך %2$s</string>
+    <string name="session_context_accessibility_value">%1$d%% בשימוש מתוך %2$s אסימונים</string>
+
+    <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_project_purpose">מה הפרויקט הזה עושה?</string>
+    <string name="session_starter_code_tour">תן לי סיור קצר בקוד</string>
+    <string name="session_starter_recent_changes">מה השתנה כאן לאחרונה?</string>
+    <string name="session_starter_get_set_up">עזור לי להגדיר את OpenCode</string>
+    <string name="session_starter_what_can_you_do">במה תוכל לעזור לי?</string>
+    <string name="session_starter_organize_plan">עזור לי לארגן רשימה או תוכנית</string>
+
+    <!-- Shell output -->
+    <string name="session_shell_refresh_failed">לא ניתן לרענן את הפלט</string>
+    <string name="session_shell_load_earlier_failed">לא ניתן לטעון פלט קודם</string>
+    <string name="session_shell_stop_failed">לא ניתן לעצור את המעטפת</string>
+    <string name="session_quote_remove_description">הסר ציטוט</string>
+    <string name="session_quote_comment_placeholder">הוסף תגובה אופציונלית…</string>
+    <string name="session_media_title">מדיה של ההפעלה</string>
+    <string name="session_media_filter_media">מדיה</string>
+    <string name="session_media_filter_files">קבצים</string>
+    <string name="session_media_filter_links">קישורים</string>
+    <string name="session_media_layout_description">פריסת מדיה</string>
+    <string name="session_media_layout_tiles">אריחים</string>
+    <string name="session_media_layout_list">רשימה</string>
+    <string name="session_media_origin_user">נשלח על ידך</string>
+    <string name="session_media_origin_agent">שותף על ידי הסוכן</string>
+    <string name="session_media_open_click_label">פתח</string>
+    <string name="session_media_open_link_click_label">פתח קישור</string>
+    <string name="session_media_empty_media_title">אין מדיה</string>
+    <string name="session_media_empty_media_message">תמונות, סרטונים ואודיו ששותפו בהפעלה זו יופיעו כאן.</string>
+    <string name="session_media_empty_files_title">אין קבצים</string>
+    <string name="session_media_empty_files_message">מסמכים וטקסט שהודבק בהפעלה זו יופיעו כאן.</string>
+    <string name="session_media_empty_links_title">אין קישורים</string>
+    <string name="session_media_empty_links_message">קישורי אינטרנט ששותפו בהפעלה זו יופיעו כאן.</string>
+    <string name="session_media_earlier_note">הודעות קודמות עדיין לא נטענו.</string>
+    <string name="session_media_load_earlier">טען הודעות קודמות</string>
+    <string name="session_media_loading_earlier">טוען…</string>
+    <string name="session_media_earlier_failed">לא ניתן לטעון הודעות קודמות. בדוק את החיבור ונסה שוב.</string>
+    <string name="session_media_earlier_nothing_new">אין כאן שום דבר חדש בהודעות שנטענו כרגע. ייתכן שיש עוד בהודעות קודמות.</string>
+</resources>

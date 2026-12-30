@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sample content in the widget picker's previews. -->
+    <string name="system_home_widget_preview_session_first">اصلاح گرد کردن در تسویه‌حساب</string>
+    <string name="system_home_widget_preview_session_second">مرتب کردن README</string>
+    <string name="system_home_widget_preview_request">می‌خواهد یک دستور اجرا کند</string>
+</resources>

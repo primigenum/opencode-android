@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New -->
+    <string name="settings_whatsnew_developer_updates">ڈویلپر اپ ڈیٹس</string>
+    <string name="settings_whatsnew_smaller_changes">نکیاں تبدیلیاں</string>
+    <string name="settings_whatsnew_title">نواں کیہ اے</string>
+    <string name="settings_whatsnew_options_description">نواں کیہ اے دے اختیارات</string>
+    <string name="settings_whatsnew_show_in_drawer">ڈراور وچ وکھاؤ</string>
+    <string name="settings_whatsnew_new_state">نواں</string>
+
+    <!-- What’s New: WhatsNewActions -->
+    <string name="settings_whatsnew_action_new_session">نواں سیشن</string>
+    <string name="settings_whatsnew_action_try_it">ازما کے ویکھو</string>
+    <string name="settings_whatsnew_action_try_it_hint">لکھے ہوئے پرامپٹ نال نواں سیشن کھولو</string>
+    <string name="settings_whatsnew_action_choose_model">ماڈل چنو</string>
+    <string name="settings_whatsnew_action_start_call">کال شروع کرو</string>
+    <string name="settings_whatsnew_action_set_up_voice">آواز سیٹ اپ کرو</string>
+    <string name="settings_whatsnew_action_manage_servers">سرورز دا انتظام کرو</string>
+    <string name="settings_whatsnew_action_open_page">%1$s کھولو</string>
+    <string name="settings_whatsnew_page_servers">سرورز</string>
+    <string name="settings_resonance_clipboard_empty">تہاڈا کلپ بورڈ خالی اے</string>
+    <string name="settings_resonance_link_problem">ترتیبات ← پیئرنگ یا opencode pair --remote توں پورا پیئرنگ لنک درج کرو۔</string>
+    <string name="settings_resonance_title">اپنے کمپیوٹر نال پیئر کرو</string>
+    <string name="settings_resonance_mode_label">OpenCode کتھے چلدا اے</string>
+    <string name="settings_resonance_mode_desktop">ڈیسک ٹاپ</string>
+    <string name="settings_resonance_mode_cli">CLI</string>
+    <string name="settings_resonance_desktop_step_open">اپنے کمپیوٹر تے **OpenCode** کھولو</string>
+    <string name="settings_resonance_desktop_step_settings">**ترتیبات ← پیئرنگ** تے جاؤ</string>
+    <string name="settings_resonance_desktop_step_pair">**ڈیوائس پیئر کرو** تے کلک کرو</string>
+    <string name="settings_resonance_cli_step_run">اپنے ٹرمینل وچ چلاؤ</string>
+    <string name="settings_resonance_cli_step_scan">جو QR کوڈ ایہہ پرنٹ کرے، اوہ اسکین کرو</string>
+    <string name="settings_resonance_step">%1$d، %2$s</string>
+    <string name="settings_resonance_copy_command">%1$s کاپی کرو</string>
+    <string name="settings_resonance_scan_code">کوڈ اسکین کرو</string>
+    <string name="settings_resonance_add_manually">سرور دستی شامل کرو</string>
+    <string name="settings_resonance_scan_hint">اپنے کمپیوٹر تے کوڈ ول کیمرہ کرو</string>
+    <string name="settings_resonance_paste_link">لنک چپکاؤ</string>
+    <string name="settings_resonance_no_camera_title">کوئی کیمرہ دستیاب نئیں</string>
+    <string name="settings_resonance_camera_off_title">کیمرہ دی رسائی بند اے</string>
+    <string name="settings_resonance_camera_off_message">پیئرنگ کوڈ اسکین کرن لئی ترتیبات وچ کیمرہ دی رسائی دی اجازت دیو، یا اوہدی تھاں لنک چپکاؤ۔</string>
+    <string name="settings_resonance_no_camera_message">اوہ لنک کاپی کرو جو `opencode pair --remote` تہاڈے کمپیوٹر تے پرنٹ کردا اے، فیر ایتھے چپکاؤ۔</string>
+    <string name="settings_resonance_pairing">پیئر ہو رہیا اے…</string>
+    <string name="settings_resonance_connected">جڑیا ہویا\n%1$s</string>
+    <string name="settings_resonance_failure_title">پیئر نئیں ہو سکیا</string>
+    <string name="settings_resonance_copy_error_report">غلطی دی رپورٹ کاپی کرو</string>
+    <string name="settings_resonance_add_server">سرور شامل کرو</string>
+    <string name="settings_resonance_link_header">پیئرنگ لنک</string>
+    <string name="settings_resonance_link_hint">ڈیسک ٹاپ تے **ترتیبات ← پیئرنگ** توں کاپی کرو، یا `opencode pair --remote` چلاؤ۔</string>
+    <string name="settings_resonance_name_header">سرور دا ناں (اختیاری)</string>
+    <string name="settings_resonance_name_label">سرور دا ناں</string>
+    <string name="settings_resonance_paste">چپکاؤ</string>
+    <string name="settings_resonance_pasted">چپکایا گیا</string>
+    <string name="settings_resonance_connect">جوڑو</string>
+    <string name="settings_resonance_address_header">سرور دا پتہ</string>
+    <string name="settings_resonance_password_header">پاس ورڈ</string>
+    <string name="settings_resonance_hide_password">پاس ورڈ لُکاؤ</string>
+    <string name="settings_resonance_show_password">پاس ورڈ وکھاؤ</string>
+    <string name="settings_resonance_password_hint">ایہنوں ویکھن لئی، سرور دے کمپیوٹر تے `opencode service get password` چلاؤ۔</string>
+    <string name="settings_resonance_address_problem">اک درست HTTP یا HTTPS سرور دا پتہ درج کرو۔</string>
+    <string name="settings_resonance_no_link_prompt">پیئرنگ لنک نئیں اے؟</string>
+    <string name="settings_resonance_enter_address">سرور دا پتہ درج کرو</string>
+    <string name="settings_resonance_have_link_prompt">پیئرنگ لنک اے؟</string>
+    <string name="settings_resonance_use_link">پیئرنگ لنک ورتو</string>
+    <string name="settings_resonance_username_header">یوزر نیم</string>
+    <string name="settings_resonance_headers_header">ہیڈرز</string>
+    <string name="settings_resonance_header_name">ناں</string>
+    <string name="settings_resonance_header_name_description">ہیڈر %1$d دا ناں</string>
+    <string name="settings_resonance_header_value">ویلیو</string>
+    <string name="settings_resonance_header_value_description">ہیڈر %1$d دی ویلیو</string>
+    <string name="settings_resonance_header_remove_description">ہیڈر %1$d ہٹاؤ</string>
+    <string name="settings_resonance_header_add">ہیڈر شامل کرو</string>
+    <string name="settings_resonance_headers_detail">ہر درخواست نال گھلے جاندے نیں، سرور دے اگے کسے پراکسی لئی، جیویں Cloudflare Access۔</string>
+    <string name="settings_resonance_pair">پیئر کرنا</string>
+</resources>

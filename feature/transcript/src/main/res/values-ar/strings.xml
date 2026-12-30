@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="transcript_open_named">فتح %1$s</string>
+
+    <!-- Link previews -->
+    <string name="transcript_link_preview_show_fewer">إظهار روابط أقل</string>
+    <string name="transcript_link_preview_show_all">إظهار كل الروابط</string>
+    <plurals name="transcript_link_preview_shown">
+        <item quantity="zero">تم عرض %1$d من %2$d رابط</item>
+        <item quantity="one">تم عرض %1$d من %2$d رابط</item>
+        <item quantity="two">تم عرض %1$d من %2$d من الروابط</item>
+        <item quantity="few">تم عرض %1$d من %2$d روابط</item>
+        <item quantity="many">تم عرض %1$d من %2$d رابطًا</item>
+        <item quantity="other">تم عرض %1$d من %2$d رابط</item>
+    </plurals>
+    <string name="transcript_link_preview_more">المزيد (%1$d)</string>
+
+    <!-- Transcript list -->
+    <string name="transcript_scroll_to_top">التمرير إلى الأعلى</string>
+    <string name="transcript_working">قيد العمل</string>
+
+    <!-- Transcript list rows -->
+    <string name="transcript_history_loading_description">جارٍ تحميل الرسائل السابقة</string>
+    <string name="transcript_empty_loading_description">جارٍ تحميل الجلسة</string>
+    <string name="transcript_empty_title">لا توجد رسائل بعد</string>
+    <string name="transcript_empty_subtitle">ابدأ الجلسة أدناه</string>
+    <string name="transcript_compaction_queued">الضغط في قائمة الانتظار</string>
+
+    <!-- Code blocks -->
+    <string name="transcript_code_copy_description">نسخ الكود</string>
+
+    <!-- Markdown task lists -->
+    <string name="transcript_task_done_description">تم</string>
+    <string name="transcript_task_not_done_description">لم يتم</string>
+
+    <!-- Markdown images -->
+    <string name="transcript_image">صورة</string>
+    <string name="transcript_image_open_description">فتح الصورة</string>
+    <string name="transcript_image_load_failed">تعذر تحميل الصورة</string>
+    <string name="transcript_image_retry_click_label">حاول مرة أخرى</string>
+    <string name="transcript_image_open">فتح</string>
+
+    <!-- Math -->
+    <string name="transcript_equation_description">معادلة</string>
+
+    <!-- Selection -->
+    <string name="transcript_quote">اقتباس</string>
+    <string name="transcript_quote_description">اقتباس: %1$s</string>
+    <string name="transcript_quote_show">إظهار الاقتباس كاملًا</string>
+    <string name="transcript_quote_comment_description">اقتباس: %1$s. تعليق: %2$s</string>
+    <string name="transcript_quote_add_comment">إضافة تعليق</string>
+    <string name="transcript_quote_edit_comment">تعديل التعليق</string>
+
+    <!-- Reply actions -->
+    <string name="transcript_reply_copy_description">نسخ الرد</string>
+
+    <!-- Run errors and undo -->
+    <string name="transcript_run_error_copy">نسخ الخطأ</string>
+    <string name="transcript_undone_undo_hint">يمكنك التراجع حتى ترسل رسالة جديدة</string>
+    <string name="transcript_undone_title">تم التراجع من هنا</string>
+    <string name="transcript_undone_undo_click_label">استعادة الرسائل والملفات التي تم التراجع عنها حتى ترسل رسالة جديدة</string>
+    <string name="transcript_undone_undo">تراجع</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_failed">فشل</string>
+    <string name="transcript_tool_running">قيد التشغيل</string>
+    <string name="transcript_tool_completed">مكتمل</string>
+    <string name="transcript_subagent_open_click_label">فتح جلسة الوكيل الفرعي</string>
+    <string name="transcript_tool_group_failed_count">فشل %1$d</string>
+    <string name="transcript_expanded">موسّع</string>
+    <string name="transcript_collapsed">مطوي</string>
+    <string name="transcript_tool_image">صورة من أداة</string>
+    <string name="transcript_tool_hide_click_label">إخفاء مدخلات الأداة ومخرجاتها</string>
+    <string name="transcript_tool_show_click_label">إظهار مدخلات الأداة ومخرجاتها</string>
+    <string name="transcript_tool_denied">مرفوض</string>
+    <string name="transcript_show_less">عرض أقل</string>
+    <plurals name="transcript_tool_output_show_all">
+        <item quantity="zero">إظهار %1$d سطر بالكامل</item>
+        <item quantity="one">إظهار %1$d سطر بالكامل</item>
+        <item quantity="two">إظهار السطرين بالكامل (%1$d)</item>
+        <item quantity="few">إظهار %1$d أسطر بالكامل</item>
+        <item quantity="many">إظهار %1$d سطرًا بالكامل</item>
+        <item quantity="other">إظهار %1$d سطر بالكامل</item>
+    </plurals>
+    <string name="transcript_question_hide_click_label">إخفاء السؤال</string>
+    <string name="transcript_question_show_click_label">إظهار السؤال وإجابتك</string>
+    <string name="transcript_question_chosen_description">مُختار</string>
+
+    <!-- Compaction -->
+    <string name="transcript_compaction_running">جارٍ ضغط السياق</string>
+    <string name="transcript_compaction_provider">ضغط الموفر</string>
+    <string name="transcript_compaction_completed">تم ضغط السياق</string>
+    <string name="transcript_compaction_cancelled">تم إلغاء الضغط</string>
+    <string name="transcript_compaction_failed">فشل الضغط</string>
+    <string name="transcript_compaction_usage">%1$s إدخال · %2$s إخراج</string>
+    <string name="transcript_compaction_show_summary_click_label">إظهار ملخص الضغط</string>
+
+    <!-- New messages rule -->
+    <string name="transcript_new_messages_description">رسائل جديدة</string>
+    <string name="transcript_new_messages_label">جديد</string>
+
+    <!-- Media tiles -->
+    <string name="transcript_attached_image_open_description">فتح الصورة المرفقة</string>
+    <string name="transcript_attached_image_open_numbered_description">فتح الصورة المرفقة %1$d من %2$d</string>
+    <string name="transcript_attached_image">صورة مرفقة</string>
+    <string name="transcript_tool_image_open_numbered_description">فتح صورة الأداة %1$d من %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="zero">عرض %1$d صور إضافية</item>
+        <item quantity="one">عرض %1$d صورة إضافية</item>
+        <item quantity="two">عرض صورتين إضافيتين (%1$d)</item>
+        <item quantity="few">عرض %1$d صور إضافية</item>
+        <item quantity="many">عرض %1$d صورة إضافية</item>
+        <item quantity="other">عرض %1$d صورة إضافية</item>
+    </plurals>
+    <string name="transcript_media_unavailable">الوسائط غير متاحة</string>
+    <string name="transcript_attached_file_description">ملف مرفق %1$s</string>
+
+    <!-- Message menus -->
+    <string name="transcript_message_select">تحديد</string>
+    <string name="transcript_goal_label">الهدف</string>
+    <string name="transcript_pending_send_now">إرسال الآن</string>
+    <string name="transcript_pending_move_to_queue">نقل إلى قائمة الانتظار</string>
+    <string name="transcript_message_revert_to_here">التراجع إلى هنا</string>
+    <string name="transcript_show_more">عرض المزيد</string>
+
+    <!-- Voice messages -->
+    <string name="transcript_voice_call_log_attached">سجل المكالمة مرفق</string>
+    <string name="transcript_voice_copy_full_message">نسخ الرسالة كاملة</string>
+    <string name="transcript_voice_message_description">رسالة صوتية</string>
+    <string name="transcript_voice_label">الصوت</string>
+
+    <!-- Attachments -->
+    <string name="transcript_file_open_click_label">فتح الملف</string>
+    <string name="transcript_pasted_text_open_click_label">فتح النص</string>
+    <string name="transcript_location_shared">موقع مشترك</string>
+    <string name="transcript_location_open_in_maps">فتح في الخرائط</string>
+    <string name="transcript_location_description">الموقع: %1$s</string>
+    <string name="transcript_location_description_with_address">الموقع: %1$s، %2$s</string>
+
+    <!-- Shared phrasing -->
+    <string name="transcript_quoted">«%1$s»</string>
+    <string name="transcript_spoken_pair">%1$s، %2$s</string>
+    <string name="transcript_list_two">%1$s و%2$s</string>
+    <string name="transcript_list_many">%1$s و%2$s</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_read">قراءة</string>
+    <string name="transcript_tool_search">بحث عن %1$s</string>
+    <string name="transcript_tool_search_quoted">بحث عن «%1$s»</string>
+    <string name="transcript_tool_group_updates">التحديثات</string>
+    <string name="transcript_thought">فكرة</string>
+    <string name="transcript_thinking">التفكير</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="zero">%1$d أفكار</item>
+        <item quantity="one">%1$d فكرة</item>
+        <item quantity="two">فكرتان (%1$d)</item>
+        <item quantity="few">%1$d أفكار</item>
+        <item quantity="many">%1$d فكرة</item>
+        <item quantity="other">%1$d فكرة</item>
+    </plurals>
+    <plurals name="transcript_tool_group_used">
+        <item quantity="zero">استخدم %1$d أدوات</item>
+        <item quantity="one">استخدم %1$d أداة</item>
+        <item quantity="two">استخدم أداتين (%1$d)</item>
+        <item quantity="few">استخدم %1$d أدوات</item>
+        <item quantity="many">استخدم %1$d أداة</item>
+        <item quantity="other">استخدم %1$d أداة</item>
+    </plurals>
+
+    <!-- A Code Mode script's row, and what its calls did -->
+    <string name="transcript_tool_script">نص برمجي</string>
+    <!-- Before a connected tool's name: "Called browse.wait_for" -->
+    <string name="transcript_tool_called">استدعى</string>
+    <string name="transcript_tool_view_script">عرض النص البرمجي</string>
+    <plurals name="transcript_tool_script_calls">
+        <item quantity="zero">%1$d استدعاءات</item>
+        <item quantity="one">%1$d استدعاء</item>
+        <item quantity="two">استدعاءان (%1$d)</item>
+        <item quantity="few">%1$d استدعاءات</item>
+        <item quantity="many">%1$d استدعاءً</item>
+        <item quantity="other">%1$d استدعاء</item>
+    </plurals>
+    <!-- The tool group's header: a verb, then what it covered ("Ran 1 command", "Read 2 files, 1 search") -->
+    <string name="transcript_activity_part">%1$s %2$s</string>
+    <string name="transcript_activity_edited">عدّل</string>
+    <string name="transcript_activity_ran">شغّل</string>
+    <string name="transcript_activity_used">استخدم</string>
+    <string name="transcript_activity_explored">استكشف</string>
+    <plurals name="transcript_activity_files">
+        <item quantity="zero">%1$d ملفات</item>
+        <item quantity="one">%1$d ملف</item>
+        <item quantity="two">ملفين (%1$d)</item>
+        <item quantity="few">%1$d ملفات</item>
+        <item quantity="many">%1$d ملفًا</item>
+        <item quantity="other">%1$d ملف</item>
+    </plurals>
+    <plurals name="transcript_activity_reads">
+        <item quantity="zero">%1$d قراءات</item>
+        <item quantity="one">%1$d قراءة</item>
+        <item quantity="two">قراءتين (%1$d)</item>
+        <item quantity="few">%1$d قراءات</item>
+        <item quantity="many">%1$d قراءة</item>
+        <item quantity="other">%1$d قراءة</item>
+    </plurals>
+    <plurals name="transcript_activity_searches">
+        <item quantity="zero">%1$d عمليات بحث</item>
+        <item quantity="one">%1$d عملية بحث</item>
+        <item quantity="two">عمليتي بحث (%1$d)</item>
+        <item quantity="few">%1$d عمليات بحث</item>
+        <item quantity="many">%1$d عملية بحث</item>
+        <item quantity="other">%1$d عملية بحث</item>
+    </plurals>
+    <plurals name="transcript_activity_web_searches">
+        <item quantity="zero">%1$d عمليات بحث في الويب</item>
+        <item quantity="one">%1$d عملية بحث في الويب</item>
+        <item quantity="two">عمليتي بحث في الويب (%1$d)</item>
+        <item quantity="few">%1$d عمليات بحث في الويب</item>
+        <item quantity="many">%1$d عملية بحث في الويب</item>
+        <item quantity="other">%1$d عملية بحث في الويب</item>
+    </plurals>
+    <plurals name="transcript_activity_pages">
+        <item quantity="zero">%1$d صفحات</item>
+        <item quantity="one">%1$d صفحة</item>
+        <item quantity="two">صفحتين (%1$d)</item>
+        <item quantity="few">%1$d صفحات</item>
+        <item quantity="many">%1$d صفحة</item>
+        <item quantity="other">%1$d صفحة</item>
+    </plurals>
+    <plurals name="transcript_activity_skills">
+        <item quantity="zero">%1$d مهارات</item>
+        <item quantity="one">%1$d مهارة</item>
+        <item quantity="two">مهارتين (%1$d)</item>
+        <item quantity="few">%1$d مهارات</item>
+        <item quantity="many">%1$d مهارة</item>
+        <item quantity="other">%1$d مهارة</item>
+    </plurals>
+    <plurals name="transcript_activity_commands">
+        <item quantity="zero">%1$d أوامر</item>
+        <item quantity="one">%1$d أمر</item>
+        <item quantity="two">أمرين (%1$d)</item>
+        <item quantity="few">%1$d أوامر</item>
+        <item quantity="many">%1$d أمرًا</item>
+        <item quantity="other">%1$d أمر</item>
+    </plurals>
+    <plurals name="transcript_activity_model_calls">
+        <item quantity="zero">%1$d استدعاءات نموذج</item>
+        <item quantity="one">%1$d استدعاء نموذج</item>
+        <item quantity="two">استدعاءين للنموذج (%1$d)</item>
+        <item quantity="few">%1$d استدعاءات نموذج</item>
+        <item quantity="many">%1$d استدعاء نموذج</item>
+        <item quantity="other">%1$d استدعاء نموذج</item>
+    </plurals>
+    <plurals name="transcript_activity_subagents">
+        <item quantity="zero">%1$d وكلاء فرعيين</item>
+        <item quantity="one">%1$d وكيل فرعي</item>
+        <item quantity="two">وكيلين فرعيين (%1$d)</item>
+        <item quantity="few">%1$d وكلاء فرعيين</item>
+        <item quantity="many">%1$d وكيلًا فرعيًا</item>
+        <item quantity="other">%1$d وكيل فرعي</item>
+    </plurals>
+    <plurals name="transcript_activity_edited_files">
+        <item quantity="zero">%1$d ملفات معدّلة</item>
+        <item quantity="one">%1$d ملف معدّل</item>
+        <item quantity="two">ملفين معدّلين (%1$d)</item>
+        <item quantity="few">%1$d ملفات معدّلة</item>
+        <item quantity="many">%1$d ملفًا معدّلًا</item>
+        <item quantity="other">%1$d ملف معدّل</item>
+    </plurals>
+
+    <!-- Question rows -->
+    <string name="transcript_question">سؤال</string>
+    <string name="transcript_question_no_answer">لا توجد إجابة</string>
+    <string name="transcript_question_dismissed">تم التجاهل</string>
+    <plurals name="transcript_question_answered_count">
+        <item quantity="zero">تمت الإجابة عن %1$d أسئلة</item>
+        <item quantity="one">تمت الإجابة عن %1$d سؤال</item>
+        <item quantity="two">تمت الإجابة عن سؤالين (%1$d)</item>
+        <item quantity="few">تمت الإجابة عن %1$d أسئلة</item>
+        <item quantity="many">تمت الإجابة عن %1$d سؤالًا</item>
+        <item quantity="other">تمت الإجابة عن %1$d سؤال</item>
+    </plurals>
+    <plurals name="transcript_question_count">
+        <item quantity="zero">%1$d أسئلة</item>
+        <item quantity="one">%1$d سؤال</item>
+        <item quantity="two">سؤالان (%1$d)</item>
+        <item quantity="few">%1$d أسئلة</item>
+        <item quantity="many">%1$d سؤالًا</item>
+        <item quantity="other">%1$d سؤال</item>
+    </plurals>
+
+    <!-- Model switch -->
+    <string name="transcript_model_switch_title">تم التبديل إلى %1$s</string>
+    <string name="transcript_model_switch_default">افتراضي</string>
+    <string name="transcript_model_switch_thinking_description">%1$s، تفكير %2$s</string>
+    <string name="transcript_model_switch_thinking_off_description">%1$s، التفكير متوقف</string>
+
+    <!-- Run errors and failed sends -->
+    <string name="transcript_run_error_edit_last_message">تعديل آخر رسالة</string>
+    <string name="transcript_failed_send_status">تعذّر الإرسال</string>
+    <string name="transcript_failed_send_moving">جارٍ النقل…</string>
+    <string name="transcript_failed_send_move_to">نقل إلى %1$s</string>
+
+    <!-- Links -->
+    <string name="transcript_session_link_new_session">جلسة جديدة</string>
+    <string name="transcript_links_to_description">رابط إلى %1$s</string>
+    <string name="transcript_link_preview_video">فيديو</string>
+    <string name="transcript_link_preview_post">منشور</string>
+    <string name="transcript_link_preview_post_unavailable">المنشور غير متاح</string>
+    <plurals name="transcript_link_preview_comments">
+        <item quantity="zero">%1$s تعليق</item>
+        <item quantity="one">%1$s تعليق</item>
+        <item quantity="two">%1$s تعليق</item>
+        <item quantity="few">%1$s تعليقات</item>
+        <item quantity="many">%1$s تعليقًا</item>
+        <item quantity="other">%1$s تعليق</item>
+    </plurals>
+</resources>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media attachment that can’t be shown -->
+    <string name="media_image_title">תמונה</string>
+    <string name="media_image_load_failed">לא ניתן לטעון את התמונה</string>
+    <string name="media_unavailable">המדיה לא זמינה</string>
+    <string name="media_try_again_label">נסה שוב</string>
+
+    <!-- Media viewer -->
+    <string name="media_viewer_screen_title">מציג מדיה</string>
+    <string name="media_viewer_save_to_photos_description">שמור בתמונות</string>
+    <string name="media_file_viewer_screen_title">מציג קבצים</string>
+    <!-- One image of several: the image's label, then its place, as “Image 2 of 3” -->
+    <string name="media_image_page_label">%1$s %2$d מתוך %3$d</string>
+
+    <!-- Draw on Image: an editor that marks up a copy of an image and adds it to the prompt -->
+    <string name="media_drawing_draw_on_image_description">צייר על התמונה</string>
+    <string name="media_drawing_undo_description">בטל</string>
+    <string name="media_drawing_add_to_prompt_description">הוסף לפרומפט</string>
+    <string name="media_drawing_canvas_description">משטח ציור</string>
+    <string name="media_drawing_discard_title">למחוק את הציור?</string>
+    <string name="media_drawing_discard_confirm">מחק ציור</string>
+    <string name="media_drawing_keep">השאר ציור</string>
+    <string name="media_drawing_add_failed_title">לא ניתן להוסיף את הציור</string>
+    <string name="media_drawing_flatten_failed">לא ניתן ליצור את התמונה. נסה שוב.</string>
+    <string name="media_drawing_prompt_unavailable">ההודעה בהפעלה הזו לא יכולה לקבל קבצים מצורפים כרגע.</string>
+
+    <!-- Draw on Image: ink colours, read by TalkBack -->
+    <string name="media_drawing_ink_white">לבן</string>
+    <string name="media_drawing_ink_black">שחור</string>
+    <string name="media_drawing_ink_red">אדום</string>
+    <string name="media_drawing_ink_yellow">צהוב</string>
+    <string name="media_drawing_ink_green">ירוק</string>
+    <string name="media_drawing_ink_blue">כחול</string>
+
+    <!-- Zoomable image -->
+    <string name="media_zoom_zoomed_in_state">בתצוגה מוגדלת</string>
+    <string name="media_zoom_out_label">הקטנה</string>
+    <string name="media_zoom_in_label">הגדלה</string>
+
+    <!-- Audio and video player -->
+    <string name="media_player_pause">השהה</string>
+    <string name="media_player_play">הפעל</string>
+    <string name="media_player_position_description">מיקום הניגון</string>
+
+    <!-- Video pages in the full-screen viewer -->
+    <string name="media_video_play_failed">לא ניתן להפעיל את הווידאו</string>
+    <string name="media_video_position_description">מיקום בווידאו</string>
+    <string name="media_video_capture_failed_title">לא ניתן ללכוד פריים</string>
+
+    <!-- File viewer -->
+    <string name="media_file_show_preview_description">הצג תצוגה מקדימה</string>
+    <string name="media_file_show_source_description">הצג מקור</string>
+    <string name="media_file_markdown_too_large">מוצג מקור — הקובץ הזה גדול או מורכב מדי לתצוגה מקדימה</string>
+    <string name="media_file_unwrap_lines_description">ללא גלישת שורות</string>
+    <string name="media_file_wrap_lines_description">גלישת שורות</string>
+    <string name="media_file_start_pip_description">הפעל תמונה בתוך תמונה</string>
+    <string name="media_file_opening">פותח…</string>
+    <string name="media_file_share_failed_title">לא ניתן לשתף את הקובץ</string>
+    <string name="media_file_share_downloading_description">מוריד לשיתוף</string>
+    <string name="media_file_confirm_large_message">גודל הקובץ הוא %1$s. להוריד אותו כדי להציג במכשיר הזה?</string>
+    <string name="media_file_download">הורד</string>
+    <string name="media_file_save_to_downloads">שמור בהורדות</string>
+    <string name="media_file_saved_to_downloads">נשמר בהורדות</string>
+    <string name="media_file_save_failed">לא ניתן לשמור את הקובץ בהורדות.</string>
+    <string name="media_file_open_in_another_app">פתח באפליקציה אחרת</string>
+    <string name="media_file_no_app_message">אין במכשיר הזה אפליקציה שיכולה לפתוח את הקובץ. שתף אותו כדי לשמור או לשלוח למקום אחר.</string>
+    <string name="media_file_pdf_page_description">עמוד %1$d מתוך %2$d</string>
+
+    <!-- File viewer: why a file couldn’t open -->
+    <string name="media_file_error_not_found_title">הקובץ לא נמצא</string>
+    <string name="media_file_error_open_failed_title">לא ניתן לפתוח את הקובץ</string>
+    <string name="media_file_error_unreadable">לא ניתן לקרוא את הנתיב הזה מהשרת.</string>
+    <string name="media_file_error_not_found">ייתכן שהוא הועבר או נמחק.</string>
+    <string name="media_file_error_unauthorized">השרת לא קיבל את הסיסמה של המכשיר הזה.</string>
+    <!-- %1$d is the HTTP status code -->
+    <string name="media_file_error_server">השרת לא הצליח לקרוא אותו (HTTP %1$d). ייתכן שזו תיקייה.</string>
+    <string name="media_file_error_timed_out">תם הזמן הקצוב לבקשה.</string>
+    <string name="media_file_error_unexpected_response">השרת שלח תגובה לא צפויה.</string>
+    <string name="media_file_error_over_limit">הקובץ חורג ממגבלת הגודל להורדה.</string>
+    <string name="media_file_error_size_unknown">השרת לא דיווח על גודל הקובץ המצורף.</string>
+
+    <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloading">מוריד…</string>
+    <string name="media_file_downloading_size">מוריד %1$s</string>
+    <string name="media_file_downloading_progress">מוריד %1$s מתוך %2$s</string>
+
+    <!-- File sizes in decimal units. %1$s is the formatted number -->
+    <string name="media_file_size_zero">0 KB</string>
+    <plurals name="media_file_size_bytes">
+        <item quantity="one">%1$d בייט</item>
+        <item quantity="two">%1$d בייטים</item>
+        <item quantity="other">%1$d בייטים</item>
+    </plurals>
+    <string name="media_file_size_kilobytes">%1$s KB</string>
+    <string name="media_file_size_megabytes">%1$s MB</string>
+    <string name="media_file_size_gigabytes">%1$s GB</string>
+    <string name="media_file_size_terabytes">%1$s TB</string>
+
+    <!-- Image gallery -->
+    <string name="media_image_not_found">לא נמצאה</string>
+    <string name="media_image_load_label">טען את התמונה</string>
+    <string name="media_image_loading_state">טוען</string>
+    <string name="media_image_open_label">פתח את התמונה</string>
+    <string name="media_image_tap_to_load">הקש לטעינה</string>
+    <string name="media_image_outside_project_value">מחוץ לפרויקט</string>
+    <string name="media_image_deferred_low_data_value">נדחתה במצב חיסכון בנתונים</string>
+
+    <!-- File attachment cards -->
+    <string name="media_file_card_open_description">פתח את %1$s</string>
+
+    <!-- In-app browser -->
+    <string name="media_browser_back_to_session_description">חזרה להפעלה</string>
+    <string name="media_browser_ask_description">שאל על הדף הזה</string>
+    <string name="media_browser_forward_description">קדימה</string>
+    <string name="media_browser_open_in_browser_description">פתח בדפדפן</string>
+    <string name="media_browser_scroll_to_top_label">גלול לראש הדף</string>
+    <string name="media_browser_ask_placeholder">שאל על הדף הזה</string>
+    <string name="media_browser_reply_needs_input">דורש את הקלט שלך</string>
+    <string name="media_browser_reply_working">בעבודה</string>
+    <string name="media_browser_go_back_to_session_label">חזור להפעלה</string>
+    <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
+    <string name="media_browser_reply_ready">התגובה מוכנה</string>
+    <string name="media_browser_reply_back_to_read">· חזרה לקריאה</string>
+
+    <!-- Link menu -->
+    <string name="media_link_session_fallback_title">הפעלה</string>
+    <string name="media_link_open_in_app_browser">פתח בדפדפן האפליקציה</string>
+    <string name="media_link_open_in_browser">פתח בדפדפן</string>
+    <string name="media_link_open_in_app">פתח באפליקציה</string>
+    <string name="media_link_copy">העתק קישור</string>
+    <string name="media_link_share">שתף…</string>
+    <string name="media_link_open_session">פתח הפעלה</string>
+    <string name="media_link_copy_session_id">העתק מזהה</string>
+
+    <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
+    <string name="media_link_copy_session_id_of_description">העתק את המזהה של %1$s</string>
+    <string name="media_link_open_session_named_description">פתח את ההפעלה %1$s</string>
+    <string name="media_link_open_host_in_app_browser_description">פתח את %1$s בדפדפן האפליקציה</string>
+    <string name="media_link_open_host_in_browser_description">פתח את %1$s בדפדפן</string>
+    <string name="media_link_open_host_in_app_description">פתח את %1$s באפליקציה</string>
+    <string name="media_link_copy_host_description">העתק קישור אל %1$s</string>
+    <string name="media_link_share_host_description">שתף קישור אל %1$s</string>
+    <!-- A link's own text, then its host, as “docs on example.com” -->
+    <string name="media_link_text_on_host_description">%1$s ב-%2$s</string>
+    <!-- A link's host, then its place among the text's links, as “example.net link 3” -->
+    <string name="media_link_host_numbered_description">%1$s, קישור %2$d</string>
+    <string name="media_link_more_links_description">קישורים נוספים</string>
+
+    <!-- Link previews -->
+    <string name="media_link_preview_video">וידאו</string>
+    <string name="media_link_preview_post">פוסט</string>
+    <string name="media_link_preview_post_unavailable">הפוסט לא זמין</string>
+
+    <!-- GitHub link previews: what a link points at -->
+    <string name="media_github_kind_repository">מאגר</string>
+    <string name="media_github_kind_issue">בעיה</string>
+    <string name="media_github_kind_pull_request">בקשת משיכה</string>
+    <string name="media_github_kind_commit">קומיט</string>
+
+    <!-- GitHub link previews: an issue’s or pull request’s state -->
+    <string name="media_github_state_open">פתוח</string>
+    <string name="media_github_state_closed">סגור</string>
+    <string name="media_github_state_merged">מוזג</string>
+    <string name="media_github_state_draft">טיוטה</string>
+    <string name="media_github_state_completed">הושלם</string>
+    <string name="media_github_state_not_planned">לא מתוכנן</string>
+
+    <!-- Mermaid diagram -->
+    <string name="media_mermaid_preview_label">דיאגרמה, %1$s</string>
+    <string name="media_mermaid_viewer_screen_title">מציג דיאגרמות</string>
+    <string name="media_mermaid_diagram_description">דיאגרמה</string>
+    <string name="media_mermaid_loading_state">%1$s, טוען</string>
+    <string name="media_mermaid_view_source">הצג מקור</string>
+    <string name="media_mermaid_source_title">מקור הדיאגרמה</string>
+
+    <!-- Mermaid diagram kinds, read by TalkBack as “Diagram, Flowchart” -->
+    <string name="media_mermaid_type_flowchart">תרשים זרימה</string>
+    <string name="media_mermaid_type_sequence">תרשים רצף</string>
+    <string name="media_mermaid_type_class">תרשים מחלקות</string>
+    <string name="media_mermaid_type_state">תרשים מצבים</string>
+    <string name="media_mermaid_type_entity_relationship">תרשים ישויות וקשרים</string>
+    <string name="media_mermaid_type_user_journey">מסע משתמש</string>
+    <string name="media_mermaid_type_gantt">תרשים גאנט</string>
+    <string name="media_mermaid_type_pie">תרשים עוגה</string>
+    <string name="media_mermaid_type_quadrant">תרשים רביעים</string>
+    <string name="media_mermaid_type_requirement">תרשים דרישות</string>
+    <string name="media_mermaid_type_git_graph">גרף Git</string>
+    <string name="media_mermaid_type_c4">תרשים C4</string>
+    <string name="media_mermaid_type_mind_map">מפת חשיבה</string>
+    <string name="media_mermaid_type_timeline">ציר זמן</string>
+    <string name="media_mermaid_type_sankey">תרשים סנקי</string>
+    <string name="media_mermaid_type_xy_chart">תרשים XY</string>
+    <string name="media_mermaid_type_block">תרשים מלבנים</string>
+    <string name="media_mermaid_type_packet">תרשים חבילות</string>
+    <string name="media_mermaid_type_kanban">לוח קנבן</string>
+    <string name="media_mermaid_type_architecture">תרשים ארכיטקטורה</string>
+    <string name="media_mermaid_type_radar">תרשים מכ\"ם</string>
+    <string name="media_mermaid_type_treemap">מפת עץ</string>
+    <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">נוסף: %1$s</string>
+    <string name="media_diff_removed_description">הוסר: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">אפליקציית %1$s</string>
+    <string name="media_mcp_app_loading">טוען אפליקציה</string>
+    <string name="media_mcp_app_failed">לא ניתן להציג את אפליקציית %1$s</string>
+</resources>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="transcript_open_named">%1$s کھولیں</string>
+
+    <!-- Link previews -->
+    <string name="transcript_link_preview_show_fewer">کم لنکس دکھائیں</string>
+    <string name="transcript_link_preview_show_all">تمام لنکس دکھائیں</string>
+    <plurals name="transcript_link_preview_shown">
+        <item quantity="one">%2$d میں سے %1$d لنک دکھایا گیا</item>
+        <item quantity="other">%2$d میں سے %1$d لنکس دکھائے گئے</item>
+    </plurals>
+    <string name="transcript_link_preview_more">مزید %1$d</string>
+
+    <!-- Transcript list -->
+    <string name="transcript_scroll_to_top">اوپر اسکرول کریں</string>
+    <string name="transcript_working">کام جاری ہے</string>
+
+    <!-- Transcript list rows -->
+    <string name="transcript_history_loading_description">پچھلے پیغامات لوڈ ہو رہے ہیں</string>
+    <string name="transcript_empty_loading_description">سیشن لوڈ ہو رہا ہے</string>
+    <string name="transcript_empty_title">ابھی تک کوئی پیغام نہیں</string>
+    <string name="transcript_empty_subtitle">نیچے سے سیشن شروع کریں</string>
+    <string name="transcript_compaction_queued">کمپیکشن قطار میں شامل</string>
+
+    <!-- Code blocks -->
+    <string name="transcript_code_copy_description">کوڈ کاپی کریں</string>
+
+    <!-- Markdown task lists -->
+    <string name="transcript_task_done_description">ہو گیا</string>
+    <string name="transcript_task_not_done_description">نہیں ہوا</string>
+
+    <!-- Markdown images -->
+    <string name="transcript_image">تصویر</string>
+    <string name="transcript_image_open_description">تصویر کھولیں</string>
+    <string name="transcript_image_load_failed">تصویر لوڈ نہیں ہو سکی</string>
+    <string name="transcript_image_retry_click_label">دوبارہ کوشش کریں</string>
+    <string name="transcript_image_open">کھولیں</string>
+
+    <!-- Math -->
+    <string name="transcript_equation_description">مساوات</string>
+
+    <!-- Selection -->
+    <string name="transcript_quote">اقتباس</string>
+    <string name="transcript_quote_description">اقتباس: %1$s</string>
+    <string name="transcript_quote_show">مکمل اقتباس دکھائیں</string>
+    <string name="transcript_quote_comment_description">اقتباس: %1$s۔ تبصرہ: %2$s</string>
+    <string name="transcript_quote_add_comment">تبصرہ شامل کریں</string>
+    <string name="transcript_quote_edit_comment">تبصرے میں ترمیم کریں</string>
+
+    <!-- Reply actions -->
+    <string name="transcript_reply_copy_description">جواب کاپی کریں</string>
+
+    <!-- Run errors and undo -->
+    <string name="transcript_run_error_copy">خرابی کاپی کریں</string>
+    <string name="transcript_undone_undo_hint">نیا پیغام بھیجنے تک کالعدم کرنا دستیاب ہے</string>
+    <string name="transcript_undone_title">یہاں سے واپس کر دیا گیا</string>
+    <string name="transcript_undone_undo_click_label">نیا پیغام بھیجنے تک واپس کیے گئے پیغامات اور فائلیں بحال کریں</string>
+    <string name="transcript_undone_undo">کالعدم کریں</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_failed">ناکام</string>
+    <string name="transcript_tool_running">جاری ہے</string>
+    <string name="transcript_tool_completed">مکمل</string>
+    <string name="transcript_subagent_open_click_label">ذیلی ایجنٹ کا سیشن کھولیں</string>
+    <string name="transcript_tool_group_failed_count">%1$d ناکام</string>
+    <string name="transcript_expanded">پھیلا ہوا</string>
+    <string name="transcript_collapsed">سمٹا ہوا</string>
+    <string name="transcript_tool_image">ٹول کی تصویر</string>
+    <string name="transcript_tool_hide_click_label">ٹول کا ان پٹ اور آؤٹ پٹ چھپائیں</string>
+    <string name="transcript_tool_show_click_label">ٹول کا ان پٹ اور آؤٹ پٹ دکھائیں</string>
+    <string name="transcript_tool_denied">مسترد</string>
+    <string name="transcript_show_less">کم دکھائیں</string>
+    <plurals name="transcript_tool_output_show_all">
+        <item quantity="one">مکمل %1$d سطر دکھائیں</item>
+        <item quantity="other">تمام %1$d سطریں دکھائیں</item>
+    </plurals>
+    <string name="transcript_question_hide_click_label">سوال چھپائیں</string>
+    <string name="transcript_question_show_click_label">سوال اور آپ کا جواب دکھائیں</string>
+    <string name="transcript_question_chosen_description">منتخب</string>
+
+    <!-- Compaction -->
+    <string name="transcript_compaction_running">سیاق و سباق کمپیکٹ کیا جا رہا ہے</string>
+    <string name="transcript_compaction_provider">فراہم کنندہ کی کمپیکشن</string>
+    <string name="transcript_compaction_completed">سیاق و سباق مختصر کر دیا گیا</string>
+    <string name="transcript_compaction_cancelled">کمپیکشن منسوخ ہو گئی</string>
+    <string name="transcript_compaction_failed">کمپیکشن ناکام ہو گئی</string>
+    <string name="transcript_compaction_usage">%1$s ان پٹ · %2$s آؤٹ پٹ</string>
+    <string name="transcript_compaction_show_summary_click_label">کمپیکشن کا خلاصہ دکھائیں</string>
+
+    <!-- New messages rule -->
+    <string name="transcript_new_messages_description">نئے پیغامات</string>
+    <string name="transcript_new_messages_label">نیا</string>
+
+    <!-- Media tiles -->
+    <string name="transcript_attached_image_open_description">منسلک تصویر کھولیں</string>
+    <string name="transcript_attached_image_open_numbered_description">منسلک تصویر %1$d از %2$d کھولیں</string>
+    <string name="transcript_attached_image">منسلک تصویر</string>
+    <string name="transcript_tool_image_open_numbered_description">ٹول کی تصویر %1$d از %2$d کھولیں</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">مزید %1$d تصویر دکھائیں</item>
+        <item quantity="other">مزید %1$d تصاویر دکھائیں</item>
+    </plurals>
+    <string name="transcript_media_unavailable">میڈیا دستیاب نہیں</string>
+    <string name="transcript_attached_file_description">منسلک فائل %1$s</string>
+
+    <!-- Message menus -->
+    <string name="transcript_message_select">منتخب کریں</string>
+    <string name="transcript_goal_label">ہدف</string>
+    <string name="transcript_pending_send_now">ابھی بھیجیں</string>
+    <string name="transcript_pending_move_to_queue">قطار میں منتقل کریں</string>
+    <string name="transcript_message_revert_to_here">یہاں واپس جائیں</string>
+    <string name="transcript_show_more">مزید دکھائیں</string>
+
+    <!-- Voice messages -->
+    <string name="transcript_voice_call_log_attached">کال لاگ منسلک ہے</string>
+    <string name="transcript_voice_copy_full_message">مکمل پیغام کاپی کریں</string>
+    <string name="transcript_voice_message_description">وائس پیغام</string>
+    <string name="transcript_voice_label">آواز</string>
+
+    <!-- Attachments -->
+    <string name="transcript_file_open_click_label">فائل کھولیں</string>
+    <string name="transcript_pasted_text_open_click_label">متن کھولیں</string>
+    <string name="transcript_location_shared">شیئر کردہ مقام</string>
+    <string name="transcript_location_open_in_maps">میپس میں کھولیں</string>
+    <string name="transcript_location_description">مقام: %1$s</string>
+    <string name="transcript_location_description_with_address">مقام: %1$s، %2$s</string>
+
+    <!-- Shared phrasing -->
+    <string name="transcript_quoted">“%1$s”</string>
+    <string name="transcript_spoken_pair">%1$s، %2$s</string>
+    <string name="transcript_list_two">%1$s اور %2$s</string>
+    <string name="transcript_list_many">%1$s، اور %2$s</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_read">پڑھیں</string>
+    <string name="transcript_tool_search">%1$s تلاش کریں</string>
+    <string name="transcript_tool_search_quoted">“%1$s” تلاش کریں</string>
+    <string name="transcript_tool_group_updates">اپ ڈیٹس</string>
+    <string name="transcript_thought">خیال</string>
+    <string name="transcript_thinking">سوچ</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d خیال</item>
+        <item quantity="other">%1$d خیالات</item>
+    </plurals>
+    <plurals name="transcript_tool_group_used">
+        <item quantity="one">%1$d ٹول استعمال کیا</item>
+        <item quantity="other">%1$d ٹولز استعمال کیے</item>
+    </plurals>
+
+    <!-- A Code Mode script's row, and what its calls did -->
+    <string name="transcript_tool_script">اسکرپٹ</string>
+    <!-- Before a connected tool's name: "Called browse.wait_for" -->
+    <string name="transcript_tool_called">کال کیا</string>
+    <string name="transcript_tool_view_script">اسکرپٹ دیکھیں</string>
+    <plurals name="transcript_tool_script_calls">
+        <item quantity="one">%1$d کال</item>
+        <item quantity="other">%1$d کالز</item>
+    </plurals>
+    <!-- The tool group's header: a verb, then what it covered ("Ran 1 command", "Read 2 files, 1 search") -->
+    <string name="transcript_activity_part">%1$s: %2$s</string>
+    <string name="transcript_activity_edited">ترمیم کی</string>
+    <string name="transcript_activity_ran">چلایا</string>
+    <string name="transcript_activity_used">استعمال کیا</string>
+    <string name="transcript_activity_explored">دریافت کیا</string>
+    <plurals name="transcript_activity_files">
+        <item quantity="one">%1$d فائل</item>
+        <item quantity="other">%1$d فائلیں</item>
+    </plurals>
+    <plurals name="transcript_activity_reads">
+        <item quantity="one">%1$d مطالعہ</item>
+        <item quantity="other">%1$d مطالعے</item>
+    </plurals>
+    <plurals name="transcript_activity_searches">
+        <item quantity="one">%1$d تلاش</item>
+        <item quantity="other">%1$d تلاشیں</item>
+    </plurals>
+    <plurals name="transcript_activity_web_searches">
+        <item quantity="one">%1$d ویب تلاش</item>
+        <item quantity="other">%1$d ویب تلاشیں</item>
+    </plurals>
+    <plurals name="transcript_activity_pages">
+        <item quantity="one">%1$d صفحہ</item>
+        <item quantity="other">%1$d صفحات</item>
+    </plurals>
+    <plurals name="transcript_activity_skills">
+        <item quantity="one">%1$d ہنر</item>
+        <item quantity="other">%1$d ہنر</item>
+    </plurals>
+    <plurals name="transcript_activity_commands">
+        <item quantity="one">%1$d کمانڈ</item>
+        <item quantity="other">%1$d کمانڈز</item>
+    </plurals>
+    <plurals name="transcript_activity_model_calls">
+        <item quantity="one">%1$d ماڈل کال</item>
+        <item quantity="other">%1$d ماڈل کالز</item>
+    </plurals>
+    <plurals name="transcript_activity_subagents">
+        <item quantity="one">%1$d ذیلی ایجنٹ</item>
+        <item quantity="other">%1$d ذیلی ایجنٹس</item>
+    </plurals>
+    <plurals name="transcript_activity_edited_files">
+        <item quantity="one">%1$d ترمیم شدہ فائل</item>
+        <item quantity="other">%1$d ترمیم شدہ فائلیں</item>
+    </plurals>
+
+    <!-- Question rows -->
+    <string name="transcript_question">سوال</string>
+    <string name="transcript_question_no_answer">کوئی جواب نہیں</string>
+    <string name="transcript_question_dismissed">مسترد</string>
+    <plurals name="transcript_question_answered_count">
+        <item quantity="one">%1$d سوال کا جواب دیا</item>
+        <item quantity="other">%1$d سوالات کے جوابات دیے</item>
+    </plurals>
+    <plurals name="transcript_question_count">
+        <item quantity="one">%1$d سوال</item>
+        <item quantity="other">%1$d سوالات</item>
+    </plurals>
+
+    <!-- Model switch -->
+    <string name="transcript_model_switch_title">%1$s پر سوئچ کیا گیا</string>
+    <string name="transcript_model_switch_default">طے شدہ</string>
+    <string name="transcript_model_switch_thinking_description">%1$s، %2$s سوچ</string>
+    <string name="transcript_model_switch_thinking_off_description">%1$s، سوچ آف</string>
+
+    <!-- Run errors and failed sends -->
+    <string name="transcript_run_error_edit_last_message">آخری پیغام میں ترمیم کریں</string>
+    <string name="transcript_failed_send_status">بھیجا نہیں جا سکا</string>
+    <string name="transcript_failed_send_moving">منتقل کیا جا رہا ہے…</string>
+    <string name="transcript_failed_send_move_to">%1$s میں منتقل کریں</string>
+
+    <!-- Links -->
+    <string name="transcript_session_link_new_session">نیا سیشن</string>
+    <string name="transcript_links_to_description">%1$s کا لنک</string>
+    <string name="transcript_link_preview_video">ویڈیو</string>
+    <string name="transcript_link_preview_post">پوسٹ</string>
+    <string name="transcript_link_preview_post_unavailable">پوسٹ دستیاب نہیں</string>
+    <plurals name="transcript_link_preview_comments">
+        <item quantity="one">%1$s تبصرہ</item>
+        <item quantity="other">%1$s تبصرے</item>
+    </plurals>
+</resources>

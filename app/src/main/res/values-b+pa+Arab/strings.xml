@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">سانجھیاں چیزاں شامل نئیں ہو سکیاں</string>
+    <string name="app_alert_open_session_failed_title">سیشن نئیں کھل سکیا</string>
+    <string name="app_alert_pairing_failed_title">سرور نال پیئر نئیں ہو سکیا</string>
+    <string name="app_pairing_confirm">پیئر کرو</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">سرورز</string>
+    <string name="app_servers_back_description">%1$s تے واپس جاؤ</string>
+    <string name="app_server_fallback_name">سرور</string>
+    <string name="app_connection_intro_returning">جِتھوں چھڈیا سی اوتھوں شروع کرو، یا کوئی ہور کمپیوٹر پیئر کرو۔</string>
+    <string name="app_connection_enter_manually">سرور دستی درج کرو</string>
+    <string name="app_connection_scan_pairing_code">پیئرنگ کوڈ اسکین کرو</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">جڑ رہیا اے</string>
+    <string name="app_servers_edit_description">%1$s وچ ترمیم کرو</string>
+    <string name="app_servers_remove_description">%1$s ہٹاؤ</string>
+    <string name="app_servers_remove_confirm_title">%1$s ہٹائیے؟</string>
+    <string name="app_servers_remove_confirm_message">ایہہ ایس %1$s توں پتہ تے پاس ورڈ بھُلا دیوے گا۔ سرور تے موجود سیشن متاثر نئیں ہون گے۔</string>
+    <string name="app_servers_remove_confirm">سرور ہٹاؤ</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">مرحلہ: %1$s</string>
+    <string name="app_error_server">سرور: %1$s</string>
+    <string name="app_error_attempt">کوشش: %1$d</string>
+    <string name="app_error_copy_report">غلطی دی رپورٹ کاپی کرو</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">نواں سرور</string>
+    <string name="app_server_form_edit_title">سرور وچ ترمیم کرو</string>
+    <string name="app_server_form_name">ناں</string>
+    <string name="app_server_form_address">سرور دا پتہ</string>
+    <string name="app_server_form_username">یوزر نیم</string>
+    <string name="app_server_form_password">پاس ورڈ</string>
+    <string name="app_server_form_hide_password_description">پاس ورڈ لُکاؤ</string>
+    <string name="app_server_form_show_password_description">پاس ورڈ وکھاؤ</string>
+    <string name="app_server_form_connect">جوڑو</string>
+    <string name="app_server_form_save_and_connect">محفوظ کرو تے جوڑو</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">ہیڈرز</string>
+    <string name="app_server_form_header_name">ناں</string>
+    <string name="app_server_form_header_name_description">ہیڈر %1$d دا ناں</string>
+    <string name="app_server_form_header_value">ویلیو</string>
+    <string name="app_server_form_header_value_description">ہیڈر %1$d دی ویلیو</string>
+    <string name="app_server_form_header_remove_description">ہیڈر %1$d ہٹاؤ</string>
+    <string name="app_server_form_header_add">ہیڈر شامل کرو</string>
+    <string name="app_server_form_headers_detail">سرور دے اگے موجود پراکسی (جیویں Cloudflare Access) لئی ہر درخواست دے نال بھیجے جاندے نیں۔</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” درست ہیڈر ناں نئیں اے</string>
+    <string name="app_server_form_header_invalid_value">%1$s دی ویلیو وچ لائن بریک نئیں ہو سکدا</string>
+    <string name="app_server_form_name_placeholder">اختیاری</string>
+    <string name="app_connection_progress_pairing">پیئر ہو رہیا اے</string>
+    <string name="app_connection_progress_connecting">جڑ رہیا اے</string>
+    <string name="app_connection_progress_loading_sessions">سیشن لوڈ ہو رہے نیں</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">%1$s نال پیئر کریے؟</string>
+    <string name="app_pairing_confirm_try_one">OpenCode %1$s ازمائے گا تے پہلاں جواب دین والے پتے تے سوئچ کر لوے گا۔</string>
+    <string name="app_pairing_confirm_pair_one">OpenCode %1$s نال پیئر کرے گا تے اُس تے سوئچ کر لوے گا۔</string>
+    <string name="app_pairing_confirm_try_two">OpenCode %1$s تے %2$s ازمائے گا تے جو پہلاں جواب دیوے گا اُس تے سوئچ کر لوے گا۔</string>
+    <string name="app_pairing_confirm_try_many">OpenCode %1$s، تے %2$s ازمائے گا تے جو پہلاں جواب دیوے گا اُس تے سوئچ کر لوے گا۔</string>
+    <string name="app_pairing_confirm_replaces">%1$s %2$s دیاں محفوظ لاگ ان تفصیلاں بدلیاں جا سکدیاں نیں۔</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">پیئر کرنا</string>
+    <string name="app_error_phase_connect">جوڑنا</string>
+    <string name="app_error_phase_load_sessions">سیشن لوڈ کرنا</string>
+    <string name="app_error_candidate_detail">متبادل %1$d: %2$s</string>
+    <string name="app_error_invalid_address">دستیاب نئیں (غلط پتہ)</string>
+    <string name="app_error_title_pair">پیئر نئیں ہو سکیا</string>
+    <string name="app_error_title_load_sessions">سیشن لوڈ نئیں ہو سکے</string>
+    <string name="app_error_title_connect">%1$s نال جڑ نئیں سکیا</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s نال جڑ نئیں سکیا</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">سرور</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">ناں</string>
+    <string name="app_error_announcement">%1$s۔ %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">تہاڈا کلپ بورڈ خالی اے</string>
+    <string name="app_paste_not_a_pairing_link">ایہہ پیئرنگ لنک نئیں اے</string>
+    <string name="app_server_no_longer_saved">ایہہ سرور ہن اس %1$s تے محفوظ نئیں اے۔ سیشن کھولن لئی اس نال فیر جڑو۔</string>
+    <string name="app_session_no_longer_available">ہو سکدا اے ایہہ مٹا دتا گیا ہووے، یا سرور دستیاب نہ ہووے۔</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">%1$s نال جڑ گیا</string>
+    <string name="app_pairing_invalid_code">ایہہ OpenCode پیئرنگ کوڈ نئیں اے۔ OpenCode ڈیسک ٹاپ وچ ترتیبات › پیئرنگ کھولو یا opencode pair --remote چلاؤ، فیر QR کوڈ اسکین کرو یا لنک چپکاؤ۔</string>
+    <string name="app_pairing_unusable_address">اس پیئرنگ کوڈ وچوں “%1$s” ورتیا نئیں جا سکیا: ایہہ %2$s۔</string>
+    <string name="app_pairing_loopback">اوہ سرور صرف localhost تے سُندا اے، اس لئی ایہہ %1$s اس تک نئیں پہنچ سکدا۔ کسے وی نیٹ ورک توں جڑن لئی OpenCode ڈیسک ٹاپ وچ ترتیبات › پیئرنگ کھولو یا opencode pair --remote چلاؤ۔</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">جس سرور تے تسیں سانجھا کیتا سی، اوہ ہن اس ڈیوائس تے محفوظ نئیں اے۔ اس نال فیر جڑو، فیر دوبارہ سانجھا کرو۔</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">آخری واری ورتیا</string>
+    <string name="app_server_form_hint_new">پیئر کرن لئی اوہ لنک چپکاؤ جہڑا `opencode pair --remote` پرنٹ کردا اے، یا اوہ پتہ تے پاس ورڈ ورتو جس نال تہاڈا OpenCode سرور چلدا اے۔ یوزر نیم عام طور تے opencode ہوندا اے۔</string>
+    <string name="app_server_form_hint_edit_paired">اس سرور دے جڑن تے تبدیلیاں محفوظ ہو جاندیاں نیں۔ ایہہ سرور پیئر کیتا گیا سی، اس لئی اس دا پاس ورڈ اک سیشن ٹوکن اے؛ ایہنوں بدلن دی بجائے نواں پیئرنگ کوڈ اسکین کرو۔</string>
+    <string name="app_server_form_hint_edit">اس سرور دے جڑن تے تبدیلیاں محفوظ ہو جاندیاں نیں۔</string>
+</resources>

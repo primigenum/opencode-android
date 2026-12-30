@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RunNotices.kt: background shell and subagent notices -->
+    <string name="server_notice_source_shell">ޝެލް</string>
+    <string name="server_notice_source_subagent">ސަބްއޭޖެންޓު</string>
+    <string name="server_notice_heading_finished">%1$s ނިމިއްޖެ</string>
+    <string name="server_notice_heading_failed">%1$s ނާކާމިޔާބުވެއްޖެ</string>
+    <string name="server_notice_heading_interrupted">%1$s މެދުކެނޑިއްޖެ</string>
+    <plurals name="server_notice_count_shell_finished">
+        <item quantity="one">%1$d ޝެލް ނިމިއްޖެ</item>
+        <item quantity="other">%1$d ޝެލް ނިމިއްޖެ</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_failed">
+        <item quantity="one">%1$d ޝެލް ނާކާމިޔާބުވެއްޖެ</item>
+        <item quantity="other">%1$d ޝެލް ނާކާމިޔާބުވެއްޖެ</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_interrupted">
+        <item quantity="one">%1$d ޝެލް މެދުކެނޑިއްޖެ</item>
+        <item quantity="other">%1$d ޝެލް މެދުކެނޑިއްޖެ</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_finished">
+        <item quantity="one">%1$d ސަބްއޭޖެންޓު ނިމިއްޖެ</item>
+        <item quantity="other">%1$d ސަބްއޭޖެންޓު ނިމިއްޖެ</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_failed">
+        <item quantity="one">%1$d ސަބްއޭޖެންޓު ނާކާމިޔާބުވެއްޖެ</item>
+        <item quantity="other">%1$d ސަބްއޭޖެންޓު ނާކާމިޔާބުވެއްޖެ</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_interrupted">
+        <item quantity="one">%1$d ސަބްއޭޖެންޓު މެދުކެނޑިއްޖެ</item>
+        <item quantity="other">%1$d ސަބްއޭޖެންޓު މެދުކެނޑިއްޖެ</item>
+    </plurals>
+
+    <!-- RunNotices.kt: a run that ended early -->
+    <string name="server_run_error_action_compact">ކުރުކުރާ</string>
+    <string name="server_run_error_action_switch_model">މޮޑެލް ބަދަލުކުރާ</string>
+    <string name="server_run_error_aborted">މެދުކެނޑިއްޖެ</string>
+    <string name="server_run_error_permission_rejected">ރިކުއެސްޓެއް ގަބޫލުނުކުރުމުން މެދުކެނޑިއްޖެ</string>
+    <string name="server_run_error_content_filter">ސޭފްޓީ ފިލްޓަރުން ޖަވާބު ހުއްޓުވައިފި</string>
+    <string name="server_run_error_rate_limit">ރޭޓް ލިމިޓް ހަމަވެއްޖެ</string>
+    <string name="server_run_error_quota">ބޭނުންކުރުމުގެ ލިމިޓް ހަމަވެއްޖެ</string>
+    <string name="server_run_error_auth">ޕްރޮވައިޑަރުން ކީ ގަބޫލުނުކުރި</string>
+    <string name="server_run_error_invalid_request">ޕްރޮވައިޑަރުން ރިކުއެސްޓް ގަބޫލުނުކުރި</string>
+    <string name="server_run_error_overloaded">މޮޑެލްއަށް ލޯޑު ބޮޑުވެއްޖެ</string>
+    <string name="server_run_error_internal">ޕްރޮވައިޑަރަށް މައްސަލައެއް ދިމާވެއްޖެ</string>
+    <string name="server_run_error_transport">މޮޑެލްއާ އޮތް ގުޅުން ކެނޑިއްޖެ</string>
+    <string name="server_run_error_timeout">މޮޑެލްއިން ޖަވާބު ދޭން މާ ގިނައިރު ވެއްޖެ</string>
+    <string name="server_run_error_invalid_output">މޮޑެލްގެ ޖަވާބު ނުކިޔުނު</string>
+    <string name="server_run_error_unavailable">މި މޮޑެލް ލިބެން ނެތް</string>
+    <string name="server_run_error_unsupported_operation">މި މޮޑެލްއަކަށް އެކަމެއް ނުކުރެވޭނެ</string>
+    <string name="server_run_error_tool_execution">ޓޫލެއް ނާކާމިޔާބުވެ މަސައްކަތް ހުއްޓިއްޖެ</string>
+    <string name="server_run_error_free_limit">މިއަދުގެ ހިލޭ މެސެޖުތައް ބޭނުންކޮށް ނިމިއްޖެ.</string>
+    <string name="server_run_error_free_limit_reset">މިއަދުގެ ހިލޭ މެސެޖުތައް ބޭނުންކޮށް ނިމިއްޖެ. ރީސެޓްވާނީ %1$s ގައި.</string>
+    <string name="server_run_error_go_limit">ތިބާގެ OpenCode Go ބޭނުންކުރުމުގެ ލިމިޓް ހަމަވެއްޖެ.</string>
+    <string name="server_run_error_go_limit_reset">ތިބާގެ OpenCode Go ބޭނުންކުރުމުގެ ލިމިޓް ހަމަވެއްޖެ. ރީސެޓްވާނީ %1$s ގައި.</string>
+    <string name="server_run_error_budget_limit">ވޯކްސްޕޭސް ބަޖެޓް ހަމަވެއްޖެ · ރީސެޓްވަންދެން އަގުދައްކާ މޮޑެލްތައް މެދުކަނޑާލެވިފައި · ހިލޭ މޮޑެލްތައް އަދިވެސް މަސައްކަތްކުރޭ</string>
+    <string name="server_run_error_budget_limit_reset">ވޯކްސްޕޭސް ބަޖެޓް ހަމަވެއްޖެ · %1$s އާ ހަމައަށް އަގުދައްކާ މޮޑެލްތައް މެދުކަނޑާލެވިފައި · ހިލޭ މޮޑެލްތައް އަދިވެސް މަސައްކަތްކުރޭ</string>
+    <string name="server_run_error_model_budget_limit">މޮޑެލްގެ ބަޖެޓް ހަމަވެއްޖެ · ރީސެޓްވަންދެން މި މޮޑެލް މެދުކަނޑާލެވިފައި</string>
+    <string name="server_run_error_model_budget_limit_reset">މޮޑެލްގެ ބަޖެޓް ހަމަވެއްޖެ · %1$s އާ ހަމައަށް މި މޮޑެލް މެދުކަނޑާލެވިފައި</string>
+    <string name="server_run_error_other">އެރަރއަކާ އެކު މަސައްކަތް ހުއްޓިއްޖެ</string>
+    <string name="server_run_retry_in_seconds">%1$s · %2$d ސިކުންތުން އަލުން މަސައްކަތްކުރާނެ</string>
+    <string name="server_run_retry_now">%1$s · އަލުން މަސައްކަތްކުރަނީ</string>
+
+    <!-- OpenCodeClientError.kt -->
+    <string name="server_error_unreachable">OpenCode ސަރވަރއާ ނުގުޅުނު</string>
+    <string name="server_error_folder_gone">މި ފޯލްޑަރ މިހާރު ނެތް</string>
+    <string name="server_error_uploads_unsupported">މި ސަރވަރއިން ފައިލް އެޓޭޗްކުރުމަށް ސަޕޯޓެއް ނުކުރޭ. ކޮމްޕިއުޓަރުގައިވާ OpenCode އަޕްޑޭޓްކުރައްވާ.</string>
+    <string name="server_error_archiving_unsupported">މި ސަރވަރއިން އާކައިވްކުރުމަށް ސަޕޯޓެއް ނުކުރޭ. ކޮމްޕިއުޓަރުގައިވާ OpenCode އަޕްޑޭޓްކުރައްވާ.</string>
+
+    <!-- LocalNetworkPermission.kt -->
+    <string name="server_local_network_denied">ތިބާގެ ލޯކަލް ނެޓްވޯކުގައިވާ ޑިވައިސްތަކާ ގުޅުމުގެ ހުއްދަ OpenCode އަކަށް ނެތް. ސެޓިންގްސްއިން OpenCode އަށް ކައިރީގައިވާ ޑިވައިސްތައް އޮންކުރުމަށްފަހު، އަލުން ޖައްސަވާ.</string>
+
+    <!-- SessionTitle.kt -->
+    <string name="server_session_title_untitled">ސުރުޚީއެއް ނެތް ސެޝަން</string>
+
+    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <string name="server_tool_shell">ޝެލް</string>
+    <string name="server_tool_shell_killed">ޝެލް ހުއްޓުވާލެވިއްޖެ</string>
+    <string name="server_tool_shell_exit_code">ކޮމާންޑް ނިމުނީ ކޯޑް %1$d އާ އެކު</string>
+    <string name="server_notice_session_update">ސެޝަން އަޕްޑޭޓް</string>
+
+    <!-- ConnectionFailureDetail.kt -->
+    <string name="server_connection_failed">ގުޅުން ނާކާމިޔާބުވެއްޖެ</string>
+    <string name="server_connection_resolved_address_unknown">ރިޒޯލްވްވި އެޑްރެސް: ނޭނގޭ</string>
+    <string name="server_connection_resolved_address">ރިޒޯލްވްވި އެޑްރެސް (ނާކާމިޔާބުވުމަށްފަހު ބެލި): %1$s</string>
+    <string name="server_connection_tailnet_dns_mismatch">މި ޓެއިލްނެޓް ނަން ރިޒޯލްވްވީ Tailscale ގެ ރޭންޖުން ބޭރު އެޑްރެހަކަށް ވާތީ، Tailscale DNS ބޭނުންނުކުރެވޭ ކަމަށް ލަފާކުރެވޭ. Tailscale އެޕުން Tailscale DNS ސެޓިންގްސް ބޭނުންކުރުން އޮންކޮށް، ޕްރައިވެޓް DNS ނުވަތަ DNS ބަދަލުކުރާ އެއްވެސް VPN ޕްރޮފައިލެއް އޮފްކުރައްވާ.</string>
+
+    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <string name="server_connection_route_local_network">ލޯކަލް ނެޓްވޯކް</string>
+    <string name="server_connection_route_loopback">ލޫޕްބެކް</string>
+    <string name="server_connection_route_internet">އިންޓަނެޓް</string>
+
+    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <string name="server_pairing_origin_not_web_address">ވެބް އެޑްރެހެއް ނޫން</string>
+    <string name="server_pairing_origin_bad_scheme">http:// ނުވަތަ https:// އިން ނުފެށޭ</string>
+    <string name="server_pairing_origin_no_host">ހޯސްޓް ނަމެއް ނެތް</string>
+    <string name="server_pairing_origin_credentials">ޔޫޒަރ ނަމެއް ނުވަތަ ޕާސްވޯޑެއް ހިމެނޭ</string>
+    <string name="server_pairing_origin_query">ކުއަރީއެއް ނުވަތަ ފްރެގްމެންޓެއް ހިމެނޭ</string>
+    <string name="server_pairing_origin_port">ޕޯޓް ހުރީ 1–65535 އިން ބޭރުގައި</string>
+    <string name="server_pairing_origin_path">ޕާތެއް ހިމެނޭ، އަދި ސަރވަރ ހުންނަންވާނީ އޭގެ އެޑްރެހުގެ ރޫޓުގައި</string>
+
+    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <string name="server_friendly_name_fallback">ސަރވަރ</string>
+    <string name="server_friendly_name_numbered">ސަރވަރ %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode ސަރވަރ</string>
+
+    <!-- OpenCodeClientOperations.kt -->
+    <string name="server_error_prompt_unconfirmed">މެސެޖް ފޮނުވުމަށްފަހު ގުޅުން ކެނޑިއްޖެ، އެހެންވެ އެ ލިބިފައި އޮވެދާނެ.</string>
+
+    <!-- LiveCatalog.kt -->
+    <string name="server_error_integration_no_sign_in">މި އިންޓަގްރޭޝަންގައި ސައިން އިން ވާނެ ގޮތެއް ނެތް.</string>
+    <string name="server_error_sign_in_url_invalid">ސައިން އިން ޕޭޖްގެ އެޑްރެސް ރަނގަޅެއް ނޫން.</string>
+    <string name="server_error_load_server_details">ސަރވަރގެ ތަފްޞީލު ލޯޑް ނުކުރެވުނު</string>
+
+    <!-- LiveConnection.kt -->
+    <string name="server_error_pairing_expired">މި ޕެއަރިންގ ކޯޑުގެ މުއްދަތު ހަމަވެއްޖެ ނުވަތަ ކުރިން ބޭނުންކޮށްފި. ޕެއަރިންގ ލިންކްތައް މަސައްކަތްކުރާނީ އެއްފަހަރު އަދި އަވަހަށް މުއްދަތު ހަމަވާނެ—Messages ނުވަތަ Slack ގައި ދައްކާ ލިންކް ޕްރިވިއުތަކުން ވެސް އެ ބޭނުންކުރެވިދާނެ. OpenCode Desktop ގެ ސެޓިންގްސް › ޕެއަރިންގ އިން އާ ކޯޑެއް ހޯދާ ނުވަތަ `opencode pair --remote` ހިންގާ.</string>
+    <string name="server_error_pairing_unsupported">މި ސަރވަރއިން ޕެއަރިންގ ލިންކްތަކަށް ސަޕޯޓް ނުކުރާތީ ޕެއަރ ނުކުރެވުނު. ކޮމްޕިއުޓަރުގައި ހުރި OpenCode Desktop ނުވަތަ CLI އަޕްޑޭޓް ކުރޭ، ނުވަތަ ސަރވަރ އަމިއްލައަށް ޖަހާ.</string>
+
+    <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
+    <string name="server_error_invalid_url">ރަނގަޅު HTTP ނުވަތަ HTTPS ސަރވަރ URL އެއް ޖަހާ.</string>
+    <string name="server_error_credentials_rejected">މި ކްރެޑެންޝަލްތައް ސަރވަރއިން ޤަބޫލެއް ނުކުރި.</string>
+    <string name="server_error_http_status">ސަރވަރއިން ލިބުނީ HTTP %1$d.</string>
+    <string name="server_error_event_stream_http">އިވެންޓް ސްޓްރީމުން ލިބުނީ HTTP %1$d.</string>
+    <string name="server_error_event_stream_oversized_frame">އިވެންޓް ސްޓްރީމުން މާ ބޮޑު ފްރޭމެއް ފޮނުވައިފި.</string>
+    <string name="server_error_response_too_large">ސަރވަރގެ ޖަވާބު މި ޑިވައިސްއަށް މާ ބޮޑު.</string>
+    <string name="server_error_message_too_large">މި ޑިވައިސްއިން ފޮނުވަން މި މެސެޖް މާ ބޮޑު.</string>
+    <string name="server_error_event_stream_ended">އިވެންޓް ސްޓްރީމް ނިމިއްޖެ.</string>
+    <string name="server_error_event_stream_server_failure">އިވެންޓް ސްޓްރީމުން ސަރވަރ ފެއިލްވިކަން ރިޕޯޓްކޮށްފި.</string>
+    <string name="server_tool_failed">ޓޫލް ނާކާމިޔާބުވެއްޖެ</string>
+    <string name="server_error_list_folder">ސަރވަރއަށް މި ފޯލްޑަރ ލިސްޓް ނުކުރެވުނު</string>
+
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <string name="server_error_load_projects_and_sessions">ޕްރޮޖެކްޓްތަކާއި ސެޝަންތައް ލޯޑް ނުކުރެވުނު</string>
+    <string name="server_error_load_session_family">ސެޝަން ފެމިލީ ލޯޑް ނުކުރެވުނު</string>
+    <string name="server_error_load_session_ancestry">އެކްޓިވް ސެޝަންގެ ސިލްސިލާ ލޯޑް ނުކުރެވުނު</string>
+
+    <!-- LiveRequests.kt: a question settled elsewhere -->
+    <string name="server_request_already_answered_elsewhere">އެހެން ތަނަކުން ޖަވާބުދެވިއްޖެ</string>
+    <string name="server_request_already_dismissed">ކުރިން ދޫކޮށްލެވިއްޖެ</string>
+    <string name="server_request_already_answered">ކުރިން ޖަވާބުދެވިއްޖެ</string>
+    <string name="server_request_already_dismissed_elsewhere">އެހެން ތަނަކުން ދޫކޮށްލެވިއްޖެ</string>
+    <string name="server_request_no_longer_waiting">މިހާރު އިންތިޒާރެއް ނުކުރޭ</string>
+
+    <!-- Composer.kt -->
+    <string name="server_media_unavailable">މީޑިއާ ލިބެން ނެތް</string>
+    <string name="server_pasted_text_title">ޕޭސްޓްކުރި ލިޔުން</string>
+    <plurals name="server_pasted_text_summary">
+        <item quantity="one">%1$d ފޮޅުވަތް · %2$s</item>
+        <item quantity="other">%1$d ފޮޅުވަތް · %2$s</item>
+    </plurals>
+    <plurals name="server_pasted_text_lines">
+        <item quantity="one">%1$d ފޮޅުވަތް</item>
+        <item quantity="other">%1$d ފޮޅުވަތް</item>
+    </plurals>
+    <string name="server_file_size_zero">0 KB</string>
+    <plurals name="server_file_size_bytes">
+        <item quantity="one">%1$d ބައިޓް</item>
+        <item quantity="other">%1$d ބައިޓް</item>
+    </plurals>
+    <string name="server_file_size_kilobytes">%1$s KB</string>
+    <string name="server_file_size_megabytes">%1$s MB</string>
+    <string name="server_file_size_gigabytes">%1$s GB</string>
+    <string name="server_file_size_terabytes">%1$s TB</string>
+    <string name="server_autocomplete_folder_project">ޕްރޮޖެކްޓް</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">ހޯމް</string>
+
+    <!-- Payloads.kt -->
+    <string name="server_transcript_file_fallback">ފައިލް</string>
+
+    <!-- Forms.kt: form answer checks -->
+    <string name="server_form_complete_step">މި ފިޔަވަޅު ފުރިހަމަކުރޭ</string>
+    <string name="server_form_required">ލާޒިމް</string>
+    <plurals name="server_form_min_length">
+        <item quantity="one">މަދުވެގެން %1$d އަކުރު ޖަހާ</item>
+        <item quantity="other">މަދުވެގެން %1$d އަކުރު ޖަހާ</item>
+    </plurals>
+    <plurals name="server_form_max_length">
+        <item quantity="one">ގިނަވެގެން %1$d އަކުރު ޖަހާ</item>
+        <item quantity="other">ގިނަވެގެން %1$d އަކުރު ޖަހާ</item>
+    </plurals>
+    <string name="server_form_invalid_format">ރަނގަޅު ނޫން ފޯމެޓް</string>
+    <string name="server_form_choose_option">ލިބެން ހުރި އޮޕްޝަނެއް ހޮވާ</string>
+    <string name="server_form_invalid_email">ރަނގަޅު އީމެއިލްއެއް ޖަހާ</string>
+    <string name="server_form_invalid_url">ރަނގަޅު URL އެއް ޖަހާ</string>
+    <string name="server_form_invalid_date">YYYY-MM-DD ގޮތަށް ތާރީޚެއް ޖަހާ</string>
+    <string name="server_form_invalid_date_time">ރަނގަޅު ތާރީޚަކާއި ގަޑިއެއް ޖަހާ</string>
+    <string name="server_form_minimum">%1$s އަށްވުރެ މަދުވެގެން ނުވާނެ</string>
+    <string name="server_form_maximum">%1$s އަށްވުރެ އިތުރުވެގެން ނުވާނެ</string>
+    <string name="server_form_whole_number">މުޅި އަދަދެއް ޖަހާ</string>
+    <plurals name="server_form_min_items">
+        <item quantity="one">މަދުވެގެން %1$d ހޮވާ</item>
+        <item quantity="other">މަދުވެގެން %1$d ހޮވާ</item>
+    </plurals>
+    <plurals name="server_form_max_items">
+        <item quantity="one">ގިނަވެގެން %1$d ހޮވާ</item>
+        <item quantity="other">ގިނަވެގެން %1$d ހޮވާ</item>
+    </plurals>
+    <string name="server_form_invalid_value">ރަނގަޅު ނޫން ވެލިއު</string>
+
+    <!-- ModelVisibility.kt -->
+    <string name="server_model_visibility_hide">ހޮވާފައިވާ ތަކެތި ފޮރުވުން</string>
+    <string name="server_model_visibility_only_show">ހޮވާފައިވާ ތަކެތި އެކަނި ދެއްކުން</string>
+
+    <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
+    <string name="server_model_variant_off">އޮފް</string>
+    <string name="server_model_variant_minimal">އެންމެ ދަށް</string>
+    <string name="server_model_variant_low">ދަށް</string>
+    <string name="server_model_variant_medium">މެދުމިން</string>
+    <string name="server_model_variant_high">މަތި</string>
+    <string name="server_model_variant_extra_high">ވަރަށް މަތި</string>
+    <string name="server_model_variant_max">އެންމެ މަތި</string>
+    <string name="server_model_variant_ultra">އަލްޓްރާ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">ވިސްނުން</string>
+    <string name="server_delivery_steering">މަގުދެއްކުން</string>
+    <string name="server_delivery_queued">ކިއޫގައި</string>
+</resources>

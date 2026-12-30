@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_ask_description">ތިބާގެ ހޯމް ސްކްރީނުން OpenCode އާ ސުވާލުކުރޭ، ނުވަތަ ވާހަކަދައްކަން މައިކަށް ޓެޕްކުރޭ.</string>
+    <string name="system_home_widget_ask_placeholder">ކޮންމެ ސުވާލެއްވެސް ކުރޭ…</string>
+    <string name="system_home_widget_ask_placeholder_short">ސުވާލުކުރޭ…</string>
+    <string name="system_home_widget_ask_new_session_in">%1$s ގައި އައު ސެޝަން</string>
+</resources>

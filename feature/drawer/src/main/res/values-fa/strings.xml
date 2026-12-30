@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catch Up -->
+    <plurals name="drawer_catch_up_remaining">
+        <item quantity="one">%1$d باقی‌مانده</item>
+        <item quantity="other">%1$d باقی‌مانده</item>
+    </plurals>
+    <string name="drawer_catch_up_leave_description">خروج از مرور سریع</string>
+    <string name="drawer_catch_up_keep_unread">خوانده‌نشده بماند</string>
+    <string name="drawer_catch_up_undo">واگرد</string>
+    <string name="drawer_catch_up_title">مرور سریع</string>
+    <string name="drawer_catch_up_all_caught_up">همه مرور شدند</string>
+    <string name="drawer_catch_up_swipe_mark_read">خوانده‌شده\nشود</string>
+    <string name="drawer_catch_up_swipe_keep_unread">خوانده‌نشده\nبماند</string>
+
+    <!-- Drawer container -->
+    <string name="drawer_close_description">بستن فهرست جلسات</string>
+
+    <!-- Drawer footer and delete confirmation -->
+    <string name="drawer_delete_session_title">حذف «%1$s»؟</string>
+    <string name="drawer_delete_session_message">این کار جلسه را برای همه کلاینت‌ها از سرور حذف می‌کند.</string>
+    <string name="drawer_new_session">جلسه جدید</string>
+    <string name="drawer_start_voice_call_description">شروع تماس صوتی</string>
+
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">جلسات</string>
+    <string name="drawer_shortcut_search">جست‌وجوی جلسات</string>
+    <string name="drawer_shortcut_previous">جلسه قبلی</string>
+    <string name="drawer_shortcut_next">جلسه بعدی</string>
+
+    <!-- Archived page -->
+    <string name="drawer_archived">بایگانی‌شده</string>
+    <string name="drawer_archived_search_placeholder">جست‌وجو در بایگانی‌شده‌ها</string>
+    <string name="drawer_archived_empty">جلسه بایگانی‌شده‌ای نیست</string>
+    <string name="drawer_no_results">نتیجه‌ای نیست</string>
+
+    <!-- Session row actions -->
+    <string name="drawer_row_selected">انتخاب‌شده</string>
+    <string name="drawer_row_not_selected">انتخاب‌نشده</string>
+    <string name="drawer_row_select_action">انتخاب</string>
+    <string name="drawer_pin">سنجاق کردن</string>
+    <string name="drawer_unpin">برداشتن سنجاق</string>
+    <string name="drawer_mark_as_read">علامت‌گذاری به‌عنوان خوانده‌شده</string>
+    <string name="drawer_mark_as_unread">علامت‌گذاری به‌عنوان خوانده‌نشده</string>
+    <string name="drawer_mute">بی‌صدا کردن</string>
+    <string name="drawer_unmute">باصدا کردن</string>
+    <string name="drawer_unhide">نمایش دوباره</string>
+    <string name="drawer_move_up">انتقال به بالا</string>
+    <string name="drawer_move_down">انتقال به پایین</string>
+
+    <!-- Section headers, shortcut rows and list footer -->
+    <string name="drawer_section_pinned">سنجاق‌شده</string>
+    <string name="drawer_section_recents">اخیر</string>
+    <string name="drawer_section_open">باز</string>
+    <string name="drawer_section_today">امروز</string>
+    <string name="drawer_section_older">قدیمی‌تر</string>
+    <string name="drawer_show_all">نمایش همه</string>
+    <string name="drawer_all_projects">همه پروژه‌ها</string>
+    <string name="drawer_new_session_in_project">جلسه جدید در %1$s</string>
+    <plurals name="drawer_catch_up_session_count">
+        <item quantity="one">%1$d جلسه</item>
+        <item quantity="other">%1$d جلسه</item>
+    </plurals>
+    <string name="drawer_catch_up_open_action">مرور جلسات خوانده‌نشده و در انتظار با کشیدن</string>
+    <string name="drawer_mark_all_read">علامت‌گذاری همه به‌عنوان خوانده‌شده</string>
+    <string name="drawer_whats_new">تازه‌ها</string>
+    <string name="drawer_whats_new_hide">پنهان کردن</string>
+    <string name="drawer_empty_title">جلسه‌ای نیست</string>
+    <string name="drawer_empty_message">با «جلسه جدید» یکی شروع کنید.</string>
+    <string name="drawer_search_no_results_title">نتیجه‌ای برای «%1$s» یافت نشد</string>
+    <string name="drawer_search_no_results_message">املای آن را بررسی کنید یا جست‌وجوی جدیدی امتحان کنید.</string>
+    <string name="drawer_load_more_description">در حال بارگیری جلسات بیشتر</string>
+    <string name="drawer_load_more_failed">بارگیری جلسات بیشتر ممکن نشد</string>
+
+    <!-- Selection bar -->
+    <string name="drawer_selection_cancel_description">لغو انتخاب</string>
+    <plurals name="drawer_selection_count">
+        <item quantity="one">%1$d انتخاب‌شده</item>
+        <item quantity="other">%1$d انتخاب‌شده</item>
+    </plurals>
+    <string name="drawer_selection_more_options_description">گزینه‌های بیشتر</string>
+    <plurals name="drawer_delete_sessions_title">
+        <item quantity="one">حذف %1$d جلسه؟</item>
+        <item quantity="other">حذف %1$d جلسه؟</item>
+    </plurals>
+    <string name="drawer_delete_sessions_message">این کار آن‌ها را برای همه کلاینت‌ها از سرور حذف می‌کند.</string>
+
+    <!-- Inbox Sidebar -->
+    <string name="drawer_inbox_needs_input">نیاز به ورودی شما</string>
+    <string name="drawer_inbox_working">در حال کار</string>
+    <string name="drawer_inbox_unread">خوانده‌نشده</string>
+
+    <!-- Drawer button -->
+    <string name="drawer_button_open_sessions_description">باز کردن جلسات</string>
+    <string name="drawer_button_hide_sidebar_description">پنهان کردن نوار کناری</string>
+    <string name="drawer_button_show_sidebar_description">نمایش نوار کناری</string>
+    <string name="drawer_button_attention_state">یک جلسه به ورودی شما نیاز دارد</string>
+    <string name="drawer_button_unread_state">جلسات خوانده‌نشده</string>
+
+    <!-- Search pill -->
+    <string name="drawer_search_description">جست‌وجوی جلسات</string>
+    <string name="drawer_search_cancel_description">لغو جست‌وجو</string>
+
+    <!-- Pin drop zone -->
+    <string name="drawer_drop_to_pin">برای سنجاق کردن رها کنید</string>
+
+    <!-- Server title -->
+    <string name="drawer_server_connecting_state">در حال اتصال</string>
+    <string name="drawer_server_edit">ویرایش سرور…</string>
+    <string name="drawer_server_manage">مدیریت سرورها…</string>
+    <string name="drawer_server_reconnecting_state">در حال اتصال دوباره</string>
+    <string name="drawer_server_sign_in_failed">ورود ناموفق بود</string>
+    <string name="drawer_server_offline">آفلاین</string>
+    <string name="drawer_server_connecting_to_state">در حال اتصال به %1$s</string>
+    <string name="drawer_server_show_servers_hint">نمایش سرورهای شما</string>
+    <string name="drawer_server_offer_edit_hint">پیشنهاد ویرایش سرور</string>
+    <string name="drawer_server_offer_try_again_hint">پیشنهاد تلاش دوباره</string>
+
+    <!-- Server flow: switch-back note and server menu status -->
+    <string name="drawer_server_switched_back_title">به %1$s بازگشت</string>
+    <string name="drawer_server_timed_out_detail">%1$s ظرف %2$s ثانیه پاسخ نداد</string>
+    <string name="drawer_server_unreachable_detail">اتصال به %1$s ممکن نشد</string>
+    <string name="drawer_server_sign_in_failed_detail">ورود به %1$s ممکن نشد</string>
+    <string name="drawer_server_pair_again">جفت‌سازی دوباره</string>
+    <string name="drawer_server_menu_connected">متصل</string>
+    <string name="drawer_server_menu_connecting">در حال اتصال…</string>
+    <string name="drawer_server_menu_unreachable">در دسترس نیست</string>
+
+    <!-- Row selection menu -->
+    <string name="drawer_archive">بایگانی</string>
+    <string name="drawer_unarchive">خارج کردن از بایگانی</string>
+    <string name="drawer_open_in_new_window">باز کردن در پنجره جدید</string>
+
+    <!-- Session row state for TalkBack -->
+    <string name="drawer_row_pinned_state">سنجاق‌شده</string>
+    <string name="drawer_row_muted_state">بی‌صدا</string>
+    <string name="drawer_row_hidden_state">پنهان</string>
+    <string name="drawer_row_needs_input_state">نیاز به ورودی شما</string>
+    <string name="drawer_row_working_state">در حال کار</string>
+    <string name="drawer_row_unread_state">خوانده‌نشده</string>
+    <string name="drawer_row_unsent_failed_state">ارسال ممکن نشد</string>
+    <string name="drawer_row_unsent_sending_state">در حال ارسال</string>
+
+    <!-- Errors -->
+    <string name="drawer_delete_session_error">حذف «%1$s» ممکن نشد</string>
+    <plurals name="drawer_delete_sessions_error">
+        <item quantity="one">حذف %1$d جلسه ممکن نشد</item>
+        <item quantity="other">حذف %1$d جلسه ممکن نشد</item>
+    </plurals>
+    <string name="drawer_archive_error">بایگانی کردن «%1$s» ممکن نشد</string>
+    <plurals name="drawer_archive_sessions_error">
+        <item quantity="one">بایگانی کردن %1$d جلسه ممکن نشد</item>
+        <item quantity="other">بایگانی کردن %1$d جلسه ممکن نشد</item>
+    </plurals>
+    <string name="drawer_unarchive_error">خارج کردن «%1$s» از بایگانی ممکن نشد</string>
+    <plurals name="drawer_unarchive_sessions_error">
+        <item quantity="one">خارج کردن %1$d جلسه از بایگانی ممکن نشد</item>
+        <item quantity="other">خارج کردن %1$d جلسه از بایگانی ممکن نشد</item>
+    </plurals>
+
+    <!-- Session activity notification -->
+    <string name="drawer_session_activity_new_session">جلسه جدید</string>
+
+    <!-- Inbox ages and row dates -->
+    <string name="drawer_age_now">اکنون</string>
+    <plurals name="drawer_age_minutes">
+        <item quantity="one">%1$d دقیقه</item>
+        <item quantity="other">%1$d دقیقه</item>
+    </plurals>
+    <plurals name="drawer_age_hours">
+        <item quantity="one">%1$d ساعت</item>
+        <item quantity="other">%1$d ساعت</item>
+    </plurals>
+    <plurals name="drawer_age_days">
+        <item quantity="one">%1$d روز</item>
+        <item quantity="other">%1$d روز</item>
+    </plurals>
+    <string name="drawer_date_yesterday">دیروز</string>
+
+    <!-- Appearance settings transcript preview -->
+    <string name="drawer_appearance_preview_user_text">کمکم کن صفحه جلسه را بهتر کنم. هرچه پیدا کردی نشان بده و تغییرات را توضیح بده.</string>
+    <string name="drawer_appearance_preview_assistant_text">مشکل چیدمان را در `SessionView.swift` پیدا کردم. متن گفتگو و ویرایشگر پیام ارتفاع موجود را بین خود تقسیم می‌کنند، پس صفحه‌کلید آزمون فشار خوبی است.</string>
+    <string name="drawer_appearance_preview_changes_heading">آنچه تغییر می‌دهم</string>
+    <string name="drawer_appearance_preview_change_composer">نگه داشتن ویرایشگر پیام بالای صفحه‌کلید.</string>
+    <string name="drawer_appearance_preview_change_scroll">حفظ موقعیت اسکرول هم‌زمان با آمدن متن.</string>
+    <string name="drawer_appearance_preview_change_tools">خوانا کردن **پیشرفت ابزار** در یک نگاه.</string>
+    <string name="drawer_notifications_change_error">تغییر اعلان‌ها ممکن نشد. دوباره تلاش کنید.</string>
+</resources>

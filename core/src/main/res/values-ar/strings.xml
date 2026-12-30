@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The language this file is written in, as a language code: en, de, ja, pt-BR. Dates and
+         numbers are written in it, so they match the text around them. -->
+    <string name="core_language_tag">ar</string>
+
+    <!-- Alert text fields -->
+    <string name="core_alert_text_field_clear_description">مسح النص</string>
+
+    <!-- Text field -->
+    <string name="core_text_field_invalid_input_description">إدخال غير صالح</string>
+    <!-- Session list grouping -->
+    <string name="core_session_list_grouping_none_title">بلا</string>
+    <string name="core_session_list_grouping_date_title">التاريخ</string>
+    <string name="core_session_list_grouping_project_title">المشروع</string>
+    <string name="core_new_session_start_default_directory_title">الدليل الافتراضي</string>
+    <string name="core_new_session_start_recent_project_title">المشروع الأخير</string>
+    <!-- Experimental features -->
+    <string name="core_experiment_agent_selection_title">اختيار الوكيل</string>
+    <string name="core_experiment_hide_models_title">إخفاء النماذج غير المستخدمة</string>
+    <string name="core_experiment_auto_accept_permissions_title">قبول الأذونات تلقائيًا</string>
+    <string name="core_experiment_background_call_intent_title">اختصار المكالمة في الخلفية</string>
+    <string name="core_experiment_voice_session_delegator_title">مفوّض جلسات OpenCode</string>
+    <string name="core_experiment_share_screen_with_agents_title">مشاركة الشاشة مع الوكلاء</string>
+    <string name="core_experiment_inbox_sidebar_title">الشريط الجانبي لصندوق الوارد</string>
+    <string name="core_experiment_session_list_title">خيارات قائمة الجلسات</string>
+    <string name="core_experiment_session_live_activity_title">التحديثات المباشرة للجلسة</string>
+    <string name="core_experiment_sound_effects_title">المؤثرات الصوتية</string>
+    <string name="core_experiment_server_address_links_title">فتح الروابط عبر عنوان الخادم</string>
+    <string name="core_experiment_in_app_browser_title">المتصفح داخل التطبيق</string>
+    <string name="core_experiment_since_you_left_title">منذ مغادرتك</string>
+    <string name="core_experiment_session_switcher_title">مبدّل الجلسات</string>
+    <string name="core_experiment_server_title_switch_title">التبديل عبر العنوان</string>
+    <string name="core_experiment_group_composer_title">المحرّر</string>
+    <string name="core_experiment_group_calls_title">المكالمات</string>
+    <string name="core_experiment_group_transcript_title">السجل النصي</string>
+    <string name="core_experiment_group_drawer_title">القائمة الجانبية</string>
+
+    <!-- Themes and appearance -->
+    <string name="core_theme_system_title">النظام</string>
+    <string name="core_appearance_color_scheme_system_title">النظام</string>
+    <string name="core_appearance_color_scheme_light_title">فاتح</string>
+    <string name="core_appearance_color_scheme_dark_title">داكن</string>
+
+    <!-- Attachment file types and sizes -->
+    <string name="core_attachment_file_label">ملف</string>
+    <!-- %1$s is the file type, such as "PDF"; %2$s is its size, such as "12 KB". -->
+    <string name="core_attachment_subtitle">%1$s · %2$s</string>
+    <string name="core_byte_count_zero">0 كيلوبايت</string>
+    <plurals name="core_byte_count_bytes">
+        <item quantity="zero">%1$s بايت</item>
+        <item quantity="one">%1$s بايت</item>
+        <item quantity="two">%1$s بايت</item>
+        <item quantity="few">%1$s بايت</item>
+        <item quantity="many">%1$s بايت</item>
+        <item quantity="other">%1$s بايت</item>
+    </plurals>
+    <string name="core_byte_count_kilobytes">%1$s كيلوبايت</string>
+    <string name="core_byte_count_megabytes">%1$s ميغابايت</string>
+    <string name="core_byte_count_gigabytes">%1$s غيغابايت</string>
+    <string name="core_byte_count_terabytes">%1$s تيرابايت</string>
+    <string name="core_byte_count_petabytes">%1$s بيتابايت</string>
+
+    <!-- Composer file staging -->
+    <string name="core_file_too_large">الملف كبير جدًا</string>
+    <string name="core_staging_folder_create_failed">تعذّر إنشاء مجلد التجهيز</string>
+
+    <!-- Clipboard item labels -->
+    <string name="core_clipboard_url_label">URL</string>
+    <string name="core_clipboard_text_label">نص</string>
+
+    <!-- This device, as it appears inside sentences: “this phone”, “your tablet”. -->
+    <string name="core_this_device_name_phone">الهاتف</string>
+    <string name="core_this_device_name_tablet">الجهاز اللوحي</string>
+    <string name="core_this_device_casual_name_phone">الهاتف</string>
+    <string name="core_this_device_casual_name_tablet">الجهاز اللوحي</string>
+</resources>

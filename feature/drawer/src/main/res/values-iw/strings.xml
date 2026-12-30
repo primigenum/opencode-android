@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catch Up -->
+    <plurals name="drawer_catch_up_remaining">
+        <item quantity="one">נותרה %1$d</item>
+        <item quantity="two">נותרו %1$d</item>
+        <item quantity="other">נותרו %1$d</item>
+    </plurals>
+    <string name="drawer_catch_up_leave_description">צא מההתעדכנות</string>
+    <string name="drawer_catch_up_keep_unread">השאר כלא נקרא</string>
+    <string name="drawer_catch_up_undo">בטל</string>
+    <string name="drawer_catch_up_title">התעדכנות</string>
+    <string name="drawer_catch_up_all_caught_up">התעדכנת בהכל</string>
+    <string name="drawer_catch_up_swipe_mark_read">סמן\nכנקרא</string>
+    <string name="drawer_catch_up_swipe_keep_unread">השאר\nכלא נקרא</string>
+
+    <!-- Drawer container -->
+    <string name="drawer_close_description">סגור את רשימת ההפעלות</string>
+
+    <!-- Drawer footer and delete confirmation -->
+    <string name="drawer_delete_session_title">למחוק את \"%1$s\"?</string>
+    <string name="drawer_delete_session_message">פעולה זו תסיר את ההפעלה מהשרת עבור כל הלקוחות.</string>
+    <string name="drawer_new_session">הפעלה חדשה</string>
+    <string name="drawer_start_voice_call_description">התחל שיחה קולית</string>
+
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">הפעלות</string>
+    <string name="drawer_shortcut_search">חפש הפעלות</string>
+    <string name="drawer_shortcut_previous">ההפעלה הקודמת</string>
+    <string name="drawer_shortcut_next">ההפעלה הבאה</string>
+
+    <!-- Archived page -->
+    <string name="drawer_archived">בארכיון</string>
+    <string name="drawer_archived_search_placeholder">חפש בארכיון</string>
+    <string name="drawer_archived_empty">אין הפעלות בארכיון</string>
+    <string name="drawer_no_results">אין תוצאות</string>
+
+    <!-- Session row actions -->
+    <string name="drawer_row_selected">נבחרה</string>
+    <string name="drawer_row_not_selected">לא נבחרה</string>
+    <string name="drawer_row_select_action">בחר</string>
+    <string name="drawer_pin">הצמד</string>
+    <string name="drawer_unpin">בטל הצמדה</string>
+    <string name="drawer_mark_as_read">סמן כנקרא</string>
+    <string name="drawer_mark_as_unread">סמן כלא נקרא</string>
+    <string name="drawer_mute">השתק</string>
+    <string name="drawer_unmute">בטל השתקה</string>
+    <string name="drawer_unhide">בטל הסתרה</string>
+    <string name="drawer_move_up">הזז למעלה</string>
+    <string name="drawer_move_down">הזז למטה</string>
+
+    <!-- Section headers, shortcut rows and list footer -->
+    <string name="drawer_section_pinned">מוצמדות</string>
+    <string name="drawer_section_recents">אחרונות</string>
+    <string name="drawer_section_open">פתוחות</string>
+    <string name="drawer_section_today">היום</string>
+    <string name="drawer_section_older">ישנות יותר</string>
+    <string name="drawer_show_all">הצג הכל</string>
+    <string name="drawer_all_projects">כל הפרויקטים</string>
+    <string name="drawer_new_session_in_project">הפעלה חדשה ב-%1$s</string>
+    <plurals name="drawer_catch_up_session_count">
+        <item quantity="one">הפעלה %1$d</item>
+        <item quantity="two">%1$d הפעלות</item>
+        <item quantity="other">%1$d הפעלות</item>
+    </plurals>
+    <string name="drawer_catch_up_open_action">החלק בין הפעלות שלא נקראו וממתינות</string>
+    <string name="drawer_mark_all_read">סמן הכל כנקרא</string>
+    <string name="drawer_whats_new">מה חדש</string>
+    <string name="drawer_whats_new_hide">הסתר</string>
+    <string name="drawer_empty_title">אין הפעלות</string>
+    <string name="drawer_empty_message">התחל אחת עם \"הפעלה חדשה\".</string>
+    <string name="drawer_search_no_results_title">אין תוצאות עבור \"%1$s\"</string>
+    <string name="drawer_search_no_results_message">בדוק את האיות או נסה חיפוש חדש.</string>
+    <string name="drawer_load_more_description">טוען עוד הפעלות</string>
+    <string name="drawer_load_more_failed">לא ניתן לטעון עוד הפעלות</string>
+
+    <!-- Selection bar -->
+    <string name="drawer_selection_cancel_description">בטל בחירה</string>
+    <plurals name="drawer_selection_count">
+        <item quantity="one">%1$d נבחרה</item>
+        <item quantity="two">%1$d נבחרו</item>
+        <item quantity="other">%1$d נבחרו</item>
+    </plurals>
+    <string name="drawer_selection_more_options_description">אפשרויות נוספות</string>
+    <plurals name="drawer_delete_sessions_title">
+        <item quantity="one">למחוק הפעלה %1$d?</item>
+        <item quantity="two">למחוק %1$d הפעלות?</item>
+        <item quantity="other">למחוק %1$d הפעלות?</item>
+    </plurals>
+    <string name="drawer_delete_sessions_message">פעולה זו תסיר אותן מהשרת עבור כל הלקוחות.</string>
+
+    <!-- Inbox Sidebar -->
+    <string name="drawer_inbox_needs_input">דורש את הקלט שלך</string>
+    <string name="drawer_inbox_working">בעבודה</string>
+    <string name="drawer_inbox_unread">לא נקראו</string>
+
+    <!-- Drawer button -->
+    <string name="drawer_button_open_sessions_description">פתח הפעלות</string>
+    <string name="drawer_button_hide_sidebar_description">הסתר סרגל צד</string>
+    <string name="drawer_button_show_sidebar_description">הצג סרגל צד</string>
+    <string name="drawer_button_attention_state">הפעלה דורשת את הקלט שלך</string>
+    <string name="drawer_button_unread_state">הפעלות שלא נקראו</string>
+
+    <!-- Search pill -->
+    <string name="drawer_search_description">חפש הפעלות</string>
+    <string name="drawer_search_cancel_description">בטל חיפוש</string>
+
+    <!-- Pin drop zone -->
+    <string name="drawer_drop_to_pin">שחרר כדי להצמיד</string>
+
+    <!-- Server title -->
+    <string name="drawer_server_connecting_state">מתחבר</string>
+    <string name="drawer_server_edit">ערוך שרת…</string>
+    <string name="drawer_server_manage">ניהול שרתים…</string>
+    <string name="drawer_server_reconnecting_state">מתחבר מחדש</string>
+    <string name="drawer_server_sign_in_failed">ההתחברות נכשלה</string>
+    <string name="drawer_server_offline">לא מקוון</string>
+    <string name="drawer_server_connecting_to_state">מתחבר אל %1$s</string>
+    <string name="drawer_server_show_servers_hint">הצג את השרתים שלך</string>
+    <string name="drawer_server_offer_edit_hint">הצע לערוך את השרת</string>
+    <string name="drawer_server_offer_try_again_hint">הצע לנסות שוב</string>
+
+    <!-- Server flow: switch-back note and server menu status -->
+    <string name="drawer_server_switched_back_title">בוצע מעבר חזרה אל %1$s</string>
+    <string name="drawer_server_timed_out_detail">%1$s לא הגיב תוך %2$s שנ׳</string>
+    <string name="drawer_server_unreachable_detail">לא ניתן להתחבר אל %1$s</string>
+    <string name="drawer_server_sign_in_failed_detail">לא ניתן להיכנס אל %1$s</string>
+    <string name="drawer_server_pair_again">צימוד מחדש</string>
+    <string name="drawer_server_menu_connected">מחובר</string>
+    <string name="drawer_server_menu_connecting">מתחבר…</string>
+    <string name="drawer_server_menu_unreachable">לא זמין</string>
+
+    <!-- Row selection menu -->
+    <string name="drawer_archive">העבר לארכיון</string>
+    <string name="drawer_unarchive">הוצא מהארכיון</string>
+    <string name="drawer_open_in_new_window">פתח בחלון חדש</string>
+
+    <!-- Session row state for TalkBack -->
+    <string name="drawer_row_pinned_state">מוצמדת</string>
+    <string name="drawer_row_muted_state">מושתקת</string>
+    <string name="drawer_row_hidden_state">מוסתרת</string>
+    <string name="drawer_row_needs_input_state">דורש את הקלט שלך</string>
+    <string name="drawer_row_working_state">בעבודה</string>
+    <string name="drawer_row_unread_state">לא נקראה</string>
+    <string name="drawer_row_unsent_failed_state">לא ניתן לשלוח</string>
+    <string name="drawer_row_unsent_sending_state">שולח</string>
+
+    <!-- Errors -->
+    <string name="drawer_delete_session_error">לא ניתן למחוק את \"%1$s\"</string>
+    <plurals name="drawer_delete_sessions_error">
+        <item quantity="one">לא ניתן למחוק הפעלה %1$d</item>
+        <item quantity="two">לא ניתן למחוק %1$d הפעלות</item>
+        <item quantity="other">לא ניתן למחוק %1$d הפעלות</item>
+    </plurals>
+    <string name="drawer_archive_error">לא ניתן להעביר את \"%1$s\" לארכיון</string>
+    <plurals name="drawer_archive_sessions_error">
+        <item quantity="one">לא ניתן להעביר הפעלה %1$d לארכיון</item>
+        <item quantity="two">לא ניתן להעביר %1$d הפעלות לארכיון</item>
+        <item quantity="other">לא ניתן להעביר %1$d הפעלות לארכיון</item>
+    </plurals>
+    <string name="drawer_unarchive_error">לא ניתן להוציא את \"%1$s\" מהארכיון</string>
+    <plurals name="drawer_unarchive_sessions_error">
+        <item quantity="one">לא ניתן להוציא הפעלה %1$d מהארכיון</item>
+        <item quantity="two">לא ניתן להוציא %1$d הפעלות מהארכיון</item>
+        <item quantity="other">לא ניתן להוציא %1$d הפעלות מהארכיון</item>
+    </plurals>
+
+    <!-- Session activity notification -->
+    <string name="drawer_session_activity_new_session">הפעלה חדשה</string>
+
+    <!-- Inbox ages and row dates -->
+    <string name="drawer_age_now">עכשיו</string>
+    <plurals name="drawer_age_minutes">
+        <item quantity="one">%1$d דק׳</item>
+        <item quantity="two">%1$d דק׳</item>
+        <item quantity="other">%1$d דק׳</item>
+    </plurals>
+    <plurals name="drawer_age_hours">
+        <item quantity="one">%1$d שע׳</item>
+        <item quantity="two">%1$d שע׳</item>
+        <item quantity="other">%1$d שע׳</item>
+    </plurals>
+    <plurals name="drawer_age_days">
+        <item quantity="one">יום %1$d</item>
+        <item quantity="two">%1$d ימים</item>
+        <item quantity="other">%1$d ימים</item>
+    </plurals>
+    <string name="drawer_date_yesterday">אתמול</string>
+
+    <!-- Appearance settings transcript preview -->
+    <string name="drawer_appearance_preview_user_text">עזור לי לשפר את מסך ההפעלה. הראה לי מה מצאת והסבר את השינויים.</string>
+    <string name="drawer_appearance_preview_assistant_text">מצאתי את בעיית הפריסה בקובץ `SessionView.swift`. התמליל ותיבת הכתיבה חולקים את הגובה הזמין, ולכן המקלדת היא בדיקת עומס שימושית.</string>
+    <string name="drawer_appearance_preview_changes_heading">מה הייתי משנה</string>
+    <string name="drawer_appearance_preview_change_composer">להשאיר את תיבת הכתיבה מעל המקלדת.</string>
+    <string name="drawer_appearance_preview_change_scroll">לשמור על מיקום הגלילה בזמן שמתקבל טקסט.</string>
+    <string name="drawer_appearance_preview_change_tools">להפוך את **התקדמות הכלים** לקלה לסריקה.</string>
+    <string name="drawer_notifications_change_error">לא ניתן לשנות את ההתראות. נסה שוב.</string>
+</resources>

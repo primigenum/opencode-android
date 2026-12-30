@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_needs_you_name">تہاڈی لوڑ اے</string>
+    <string name="system_home_widget_needs_you_description">تہاڈی ہوم سکرین توں اجازتاں تے سوالاں دے جواب دیندا اے۔</string>
+    <string name="system_home_widget_needs_you_caught_up">سبھ پڑھ لیا</string>
+    <plurals name="system_home_widget_needs_you_working">
+        <item quantity="one">%1$d سیشن کم کر رہیا اے</item>
+        <item quantity="other">%1$d سیشن کم کر رہے نیں</item>
+    </plurals>
+    <string name="system_home_widget_needs_you_position">%2$d وچوں %1$d</string>
+    <string name="system_home_widget_needs_you_allow_once">اک واری اجازت دیو</string>
+    <string name="system_home_widget_needs_you_type_reply">جواب ٹائپ کرو…</string>
+    <string name="system_home_widget_needs_you_shell">شیل</string>
+    <string name="system_home_widget_needs_you_sending">گھلیا جا رہیا اے…</string>
+</resources>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catch Up -->
+    <plurals name="drawer_catch_up_remaining">
+        <item quantity="one">%1$d باقی</item>
+        <item quantity="other">%1$d باقی</item>
+    </plurals>
+    <string name="drawer_catch_up_leave_description">تازہ حال چھڈو</string>
+    <string name="drawer_catch_up_keep_unread">اَن پڑھیا رکھو</string>
+    <string name="drawer_catch_up_undo">کالعدم کرو</string>
+    <string name="drawer_catch_up_title">تازہ حال</string>
+    <string name="drawer_catch_up_all_caught_up">سب کجھ ویکھ لیا</string>
+    <string name="drawer_catch_up_swipe_mark_read">پڑھیا ہویا\nنشان لاؤ</string>
+    <string name="drawer_catch_up_swipe_keep_unread">اَن پڑھیا\nرکھو</string>
+
+    <!-- Drawer container -->
+    <string name="drawer_close_description">سیشن فہرست بند کرو</string>
+
+    <!-- Drawer footer and delete confirmation -->
+    <string name="drawer_delete_session_title">“%1$s” مٹائیے؟</string>
+    <string name="drawer_delete_session_message">ایہہ سارے کلائنٹس لئی سرور توں سیشن ہٹا دیندا اے۔</string>
+    <string name="drawer_new_session">نواں سیشن</string>
+    <string name="drawer_start_voice_call_description">وائس کال شروع کرو</string>
+
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">سیشن</string>
+    <string name="drawer_shortcut_search">سیشن لبھو</string>
+    <string name="drawer_shortcut_previous">پچھلا سیشن</string>
+    <string name="drawer_shortcut_next">اگلا سیشن</string>
+
+    <!-- Archived page -->
+    <string name="drawer_archived">آرکائیو</string>
+    <string name="drawer_archived_search_placeholder">آرکائیو وچ لبھو</string>
+    <string name="drawer_archived_empty">کوئی آرکائیو سیشن نئیں</string>
+    <string name="drawer_no_results">کوئی نتیجہ نئیں</string>
+
+    <!-- Session row actions -->
+    <string name="drawer_row_selected">چُنیا ہویا</string>
+    <string name="drawer_row_not_selected">چُنیا ہویا نئیں</string>
+    <string name="drawer_row_select_action">چنو</string>
+    <string name="drawer_pin">پِن کرو</string>
+    <string name="drawer_unpin">پِن ہٹاؤ</string>
+    <string name="drawer_mark_as_read">پڑھیا ہویا نشان لاؤ</string>
+    <string name="drawer_mark_as_unread">اَن پڑھیا نشان لاؤ</string>
+    <string name="drawer_mute">خاموش کرو</string>
+    <string name="drawer_unmute">خاموشی ختم کرو</string>
+    <string name="drawer_unhide">وکھاؤ</string>
+    <string name="drawer_move_up">اُتے لے جاؤ</string>
+    <string name="drawer_move_down">تھلے لے جاؤ</string>
+
+    <!-- Section headers, shortcut rows and list footer -->
+    <string name="drawer_section_pinned">پِن کیتے</string>
+    <string name="drawer_section_recents">حالیہ</string>
+    <string name="drawer_section_open">کھُلے</string>
+    <string name="drawer_section_today">آج</string>
+    <string name="drawer_section_older">پرانا</string>
+    <string name="drawer_show_all">سب وکھاؤ</string>
+    <string name="drawer_all_projects">سارے پروجیکٹ</string>
+    <string name="drawer_new_session_in_project">%1$s وچ نواں سیشن</string>
+    <plurals name="drawer_catch_up_session_count">
+        <item quantity="one">%1$d سیشن</item>
+        <item quantity="other">%1$d سیشن</item>
+    </plurals>
+    <string name="drawer_catch_up_open_action">اَن پڑھے تے اڈیک وچ سیشن سوائپ کر کے ویکھو</string>
+    <string name="drawer_mark_all_read">سب نوں پڑھیا ہویا نشان لاؤ</string>
+    <string name="drawer_whats_new">نواں کیہ اے</string>
+    <string name="drawer_whats_new_hide">لُکاؤ</string>
+    <string name="drawer_empty_title">کوئی سیشن نئیں</string>
+    <string name="drawer_empty_message">نواں سیشن نال اک شروع کرو۔</string>
+    <string name="drawer_search_no_results_title">“%1$s” لئی کوئی نتیجہ نئیں</string>
+    <string name="drawer_search_no_results_message">سپیلنگ چیک کرو یا نویں تلاش کرو۔</string>
+    <string name="drawer_load_more_description">ہور سیشن لوڈ ہو رہے نیں</string>
+    <string name="drawer_load_more_failed">ہور سیشن لوڈ نئیں ہو سکے</string>
+
+    <!-- Selection bar -->
+    <string name="drawer_selection_cancel_description">انتخاب منسوخ کرو</string>
+    <plurals name="drawer_selection_count">
+        <item quantity="one">%1$d چُنیا ہویا</item>
+        <item quantity="other">%1$d چُنے ہوئے</item>
+    </plurals>
+    <string name="drawer_selection_more_options_description">ہور اختیارات</string>
+    <plurals name="drawer_delete_sessions_title">
+        <item quantity="one">%1$d سیشن مٹائیے؟</item>
+        <item quantity="other">%1$d سیشن مٹائیے؟</item>
+    </plurals>
+    <string name="drawer_delete_sessions_message">ایہہ سارے کلائنٹس لئی سرور توں ایہناں نوں ہٹا دیندا اے۔</string>
+
+    <!-- Inbox Sidebar -->
+    <string name="drawer_inbox_needs_input">تہاڈا ان پٹ چاہیدا اے</string>
+    <string name="drawer_inbox_working">کم ہو رہیا اے</string>
+    <string name="drawer_inbox_unread">اَن پڑھے</string>
+
+    <!-- Drawer button -->
+    <string name="drawer_button_open_sessions_description">سیشن کھولو</string>
+    <string name="drawer_button_hide_sidebar_description">سائڈبار لُکاؤ</string>
+    <string name="drawer_button_show_sidebar_description">سائڈبار وکھاؤ</string>
+    <string name="drawer_button_attention_state">اک سیشن نوں تہاڈا ان پٹ چاہیدا اے</string>
+    <string name="drawer_button_unread_state">اَن پڑھے سیشن</string>
+
+    <!-- Search pill -->
+    <string name="drawer_search_description">سیشن لبھو</string>
+    <string name="drawer_search_cancel_description">تلاش منسوخ کرو</string>
+
+    <!-- Pin drop zone -->
+    <string name="drawer_drop_to_pin">پِن کرن لئی چھڈو</string>
+
+    <!-- Server title -->
+    <string name="drawer_server_connecting_state">جڑ رہیا اے</string>
+    <string name="drawer_server_edit">سرور وچ ترمیم کرو…</string>
+    <string name="drawer_server_manage">سرورز دا انتظام کرو…</string>
+    <string name="drawer_server_reconnecting_state">فیر جڑ رہیا اے</string>
+    <string name="drawer_server_sign_in_failed">سائن ان ناکام ہویا</string>
+    <string name="drawer_server_offline">آف لائن</string>
+    <string name="drawer_server_connecting_to_state">%1$s نال جڑ رہیا اے</string>
+    <string name="drawer_server_show_servers_hint">اپنے سرورز وکھاؤ</string>
+    <string name="drawer_server_offer_edit_hint">سرور وچ ترمیم دی پیشکش کرو</string>
+    <string name="drawer_server_offer_try_again_hint">فیر کوشش کرن دی پیشکش کرو</string>
+
+    <!-- Server flow: switch-back note and server menu status -->
+    <string name="drawer_server_switched_back_title">%1$s تے واپس سوئچ ہو گیا</string>
+    <string name="drawer_server_timed_out_detail">%1$s نے %2$s سیکنڈ وچ جواب نئیں دتا</string>
+    <string name="drawer_server_unreachable_detail">%1$s نال نئیں جڑ سکیا</string>
+    <string name="drawer_server_sign_in_failed_detail">%1$s وچ سائن ان نئیں ہو سکیا</string>
+    <string name="drawer_server_pair_again">فیر پیئر کرو</string>
+    <string name="drawer_server_menu_connected">جڑیا ہویا</string>
+    <string name="drawer_server_menu_connecting">جڑ رہیا اے…</string>
+    <string name="drawer_server_menu_unreachable">اپڑ توں باہر</string>
+
+    <!-- Row selection menu -->
+    <string name="drawer_archive">آرکائیو کرو</string>
+    <string name="drawer_unarchive">آرکائیو توں کڈھو</string>
+    <string name="drawer_open_in_new_window">نویں ونڈو وچ کھولو</string>
+
+    <!-- Session row state for TalkBack -->
+    <string name="drawer_row_pinned_state">پِن کیتے</string>
+    <string name="drawer_row_muted_state">خاموش</string>
+    <string name="drawer_row_hidden_state">لُکیا ہویا</string>
+    <string name="drawer_row_needs_input_state">تہاڈا ان پٹ چاہیدا اے</string>
+    <string name="drawer_row_working_state">کم ہو رہیا اے</string>
+    <string name="drawer_row_unread_state">اَن پڑھے</string>
+    <string name="drawer_row_unsent_failed_state">نئیں گھلیا جا سکیا</string>
+    <string name="drawer_row_unsent_sending_state">گھلیا جا رہیا اے</string>
+
+    <!-- Errors -->
+    <string name="drawer_delete_session_error">“%1$s” نئیں مٹایا جا سکیا</string>
+    <plurals name="drawer_delete_sessions_error">
+        <item quantity="one">%1$d سیشن نئیں مٹایا جا سکیا</item>
+        <item quantity="other">%1$d سیشن نئیں مٹائے جا سکے</item>
+    </plurals>
+    <string name="drawer_archive_error">“%1$s” آرکائیو نئیں ہو سکیا</string>
+    <plurals name="drawer_archive_sessions_error">
+        <item quantity="one">%1$d سیشن آرکائیو نئیں ہو سکیا</item>
+        <item quantity="other">%1$d سیشن آرکائیو نئیں ہو سکے</item>
+    </plurals>
+    <string name="drawer_unarchive_error">“%1$s” آرکائیو توں نئیں کڈھیا جا سکیا</string>
+    <plurals name="drawer_unarchive_sessions_error">
+        <item quantity="one">%1$d سیشن آرکائیو توں نئیں کڈھیا جا سکیا</item>
+        <item quantity="other">%1$d سیشن آرکائیو توں نئیں کڈھے جا سکے</item>
+    </plurals>
+
+    <!-- Session activity notification -->
+    <string name="drawer_session_activity_new_session">نواں سیشن</string>
+
+    <!-- Inbox ages and row dates -->
+    <string name="drawer_age_now">ہنے</string>
+    <plurals name="drawer_age_minutes">
+        <item quantity="one">%1$d منٹ</item>
+        <item quantity="other">%1$d منٹ</item>
+    </plurals>
+    <plurals name="drawer_age_hours">
+        <item quantity="one">%1$d گھنٹہ</item>
+        <item quantity="other">%1$d گھنٹے</item>
+    </plurals>
+    <plurals name="drawer_age_days">
+        <item quantity="one">%1$d دن</item>
+        <item quantity="other">%1$d دن</item>
+    </plurals>
+    <string name="drawer_date_yesterday">کل</string>
+
+    <!-- Appearance settings transcript preview -->
+    <string name="drawer_appearance_preview_user_text">سیشن سکرین بہتر بناؤن وچ میری مدد کرو۔ جو لبھے اوہ وکھاؤ تے تبدیلیاں سمجھاؤ۔</string>
+    <string name="drawer_appearance_preview_assistant_text">مینوں `SessionView.swift` وچ لے آؤٹ دا مسئلہ لبھیا اے۔ ٹرانسکرپٹ تے کمپوزر موجودہ اچائی سانجھی کردے نیں، ایس لئی کی بورڈ اک کارآمد سٹریس ٹیسٹ اے۔</string>
+    <string name="drawer_appearance_preview_changes_heading">میں کیہ تبدیل کراں گا</string>
+    <string name="drawer_appearance_preview_change_composer">کمپوزر نوں کی بورڈ دے اتے رکھو۔</string>
+    <string name="drawer_appearance_preview_change_scroll">متن آؤن دے نال سکرول دی تھاں برقرار رکھو۔</string>
+    <string name="drawer_appearance_preview_change_tools">**ٹول دی پیش رفت** نوں اک نظر وچ ویکھنا سوکھا کرو۔</string>
+    <string name="drawer_notifications_change_error">نوٹیفکیشن نئیں بدلے جا سکے۔ فیر کوشش کرو۔</string>
+</resources>

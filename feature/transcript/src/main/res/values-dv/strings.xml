@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="transcript_open_named">%1$s ހުޅުވާ</string>
+
+    <!-- Link previews -->
+    <string name="transcript_link_preview_show_fewer">ލިންކްތައް މަދުކޮށް ދައްކާ</string>
+    <string name="transcript_link_preview_show_all">ހުރިހާ ލިންކްތައް ދައްކާ</string>
+    <plurals name="transcript_link_preview_shown">
+        <item quantity="one">%2$d ލިންކްގެ ތެރެއިން %1$d ދައްކާފައި</item>
+        <item quantity="other">%2$d ލިންކްގެ ތެރެއިން %1$d ދައްކާފައި</item>
+    </plurals>
+    <string name="transcript_link_preview_more">އިތުރު %1$d</string>
+
+    <!-- Transcript list -->
+    <string name="transcript_scroll_to_top">މައްޗަށް ސްކްރޯލް ކުރާ</string>
+    <string name="transcript_working">މަސައްކަތް ކުރަމުން</string>
+
+    <!-- Transcript list rows -->
+    <string name="transcript_history_loading_description">ކުރީގެ މެސެޖްތައް ލޯޑްކުރަމުން</string>
+    <string name="transcript_empty_loading_description">ސެޝަން ލޯޑްކުރަމުން</string>
+    <string name="transcript_empty_title">އަދި މެސެޖެއް ނެތް</string>
+    <string name="transcript_empty_subtitle">ތިރިން ސެޝަން ފަށާ</string>
+    <string name="transcript_compaction_queued">ކޮމްޕެކްޓްކުރުން ކިއޫގައި</string>
+
+    <!-- Code blocks -->
+    <string name="transcript_code_copy_description">ކޯޑް ކޮޕީކުރާ</string>
+
+    <!-- Markdown task lists -->
+    <string name="transcript_task_done_description">ނިމިއްޖެ</string>
+    <string name="transcript_task_not_done_description">ނުނިމޭ</string>
+
+    <!-- Markdown images -->
+    <string name="transcript_image">ފޮޓޯ</string>
+    <string name="transcript_image_open_description">ފޮޓޯ ހުޅުވާ</string>
+    <string name="transcript_image_load_failed">ފޮޓޯ ލޯޑް ނުކުރެވުނު</string>
+    <string name="transcript_image_retry_click_label">އަލުން ޖައްސަވާ</string>
+    <string name="transcript_image_open">ހުޅުވާ</string>
+
+    <!-- Math -->
+    <string name="transcript_equation_description">އިކުއޭޝަން</string>
+
+    <!-- Selection -->
+    <string name="transcript_quote">ކޯޓް</string>
+    <string name="transcript_quote_description">ކޯޓް: %1$s</string>
+    <string name="transcript_quote_show">ފުރިހަމަ ކޯޓް ދައްކާ</string>
+    <string name="transcript_quote_comment_description">ކޯޓް: %1$s. ކޮމެންޓް: %2$s</string>
+    <string name="transcript_quote_add_comment">ކޮމެންޓް އިތުރުކުރާ</string>
+    <string name="transcript_quote_edit_comment">ކޮމެންޓް އެޑިޓް ކުރާ</string>
+
+    <!-- Reply actions -->
+    <string name="transcript_reply_copy_description">ޖަވާބު ކޮޕީކުރާ</string>
+
+    <!-- Run errors and undo -->
+    <string name="transcript_run_error_copy">އެރަރ ކޮޕީކުރާ</string>
+    <string name="transcript_undone_undo_hint">އައު މެސެޖެއް ފޮނުވަންދެން އަންޑޯ ކުރެވޭނެ</string>
+    <string name="transcript_undone_title">މިހިސާބުން ރިވަރޓް ކުރެވިއްޖެ</string>
+    <string name="transcript_undone_undo_click_label">އައު މެސެޖެއް ފޮނުވަންދެން ރިވަރޓްކުރި މެސެޖްތަކާއި ފައިލްތައް އަނބުރާ ގެނޭ</string>
+    <string name="transcript_undone_undo">އަންޑޯ</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_failed">ނާކާމިޔާބު</string>
+    <string name="transcript_tool_running">ހިނގަމުން</string>
+    <string name="transcript_tool_completed">ނިމިއްޖެ</string>
+    <string name="transcript_subagent_open_click_label">ސަބްއޭޖެންޓުގެ ސެޝަން ހުޅުވާ</string>
+    <string name="transcript_tool_group_failed_count">%1$d ނާކާމިޔާބު</string>
+    <string name="transcript_expanded">ފުޅާކޮށްފައި</string>
+    <string name="transcript_collapsed">ކުޑަކޮށްފައި</string>
+    <string name="transcript_tool_image">ޓޫލް ފޮޓޯ</string>
+    <string name="transcript_tool_hide_click_label">ޓޫލްގެ އިންޕުޓާއި އައުޓްޕުޓް ފޮރުވާ</string>
+    <string name="transcript_tool_show_click_label">ޓޫލްގެ އިންޕުޓާއި އައުޓްޕުޓް ދައްކާ</string>
+    <string name="transcript_tool_denied">ހުއްދަ ނުދިން</string>
+    <string name="transcript_show_less">މަދުކޮށް ދައްކާ</string>
+    <plurals name="transcript_tool_output_show_all">
+        <item quantity="one">ހުރިހާ %1$d ލައިން ދައްކާ</item>
+        <item quantity="other">ހުރިހާ %1$d ލައިން ދައްކާ</item>
+    </plurals>
+    <string name="transcript_question_hide_click_label">ސުވާލު ފޮރުވާ</string>
+    <string name="transcript_question_show_click_label">ސުވާލާއި ތިބާގެ ޖަވާބު ދައްކާ</string>
+    <string name="transcript_question_chosen_description">ހޮވާފައި</string>
+
+    <!-- Compaction -->
+    <string name="transcript_compaction_running">ކޮންޓެކްސްޓް ކޮމްޕެކްޓް ކުރަމުން</string>
+    <string name="transcript_compaction_provider">ޕްރޮވައިޑަރ ކޮމްޕެކްޓްކުރުން</string>
+    <string name="transcript_compaction_completed">ކޮންޓެކްސްޓް ކޮމްޕެކްޓް ކުރެވިއްޖެ</string>
+    <string name="transcript_compaction_cancelled">ކޮމްޕެކްޓްކުރުން ކެންސަލްވެއްޖެ</string>
+    <string name="transcript_compaction_failed">ކޮމްޕެކްޓްކުރުން ނާކާމިޔާބުވެއްޖެ</string>
+    <string name="transcript_compaction_usage">%1$s އިން · %2$s އައުޓް</string>
+    <string name="transcript_compaction_show_summary_click_label">ކޮމްޕެކްޓްކުރުމުގެ ޚުލާޞާ ދައްކާ</string>
+
+    <!-- New messages rule -->
+    <string name="transcript_new_messages_description">އައު މެސެޖްތައް</string>
+    <string name="transcript_new_messages_label">އައު</string>
+
+    <!-- Media tiles -->
+    <string name="transcript_attached_image_open_description">އެޓޭޗްކޮށްފައިވާ ފޮޓޯ ހުޅުވާ</string>
+    <string name="transcript_attached_image_open_numbered_description">އެޓޭޗްކޮށްފައިވާ %2$d ފޮޓޯގެ ތެރެއިން %1$d ވަނަ ފޮޓޯ ހުޅުވާ</string>
+    <string name="transcript_attached_image">އެޓޭޗްކުރި ފޮޓޯ</string>
+    <string name="transcript_tool_image_open_numbered_description">%2$d ގެ ތެރެއިން %1$d ވަނަ ޓޫލް ފޮޓޯ ހުޅުވާ</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">އިތުރު %1$d ފޮޓޯ ދައްކާ</item>
+        <item quantity="other">އިތުރު %1$d ފޮޓޯ ދައްކާ</item>
+    </plurals>
+    <string name="transcript_media_unavailable">މީޑިއާ ލިބެން ނެތް</string>
+    <string name="transcript_attached_file_description">އެޓޭޗްކުރި ފައިލް %1$s</string>
+
+    <!-- Message menus -->
+    <string name="transcript_message_select">ހޮވާ</string>
+    <string name="transcript_goal_label">ލަނޑުދަނޑި</string>
+    <string name="transcript_pending_send_now">މިހާރު ފޮނުވާ</string>
+    <string name="transcript_pending_move_to_queue">ކިއޫއަށް ލާ</string>
+    <string name="transcript_message_revert_to_here">މި ހިސާބަށް އަނބުރާ ގެންދާ</string>
+    <string name="transcript_show_more">އިތުރަށް ދައްކާ</string>
+
+    <!-- Voice messages -->
+    <string name="transcript_voice_call_log_attached">ކޯލް ލޮގް އެޓޭޗްކޮށްފައި</string>
+    <string name="transcript_voice_copy_full_message">ފުރިހަމަ މެސެޖް ކޮޕީކުރާ</string>
+    <string name="transcript_voice_message_description">އަޑު މެސެޖް</string>
+    <string name="transcript_voice_label">އަޑު</string>
+
+    <!-- Attachments -->
+    <string name="transcript_file_open_click_label">ފައިލް ހުޅުވާ</string>
+    <string name="transcript_pasted_text_open_click_label">ލިޔުން ހުޅުވާ</string>
+    <string name="transcript_location_shared">ޝެއަރކުރި ސަރަހައްދު</string>
+    <string name="transcript_location_open_in_maps">މެޕްސްގައި ހުޅުވާ</string>
+    <string name="transcript_location_description">ސަރަހައްދު: %1$s</string>
+    <string name="transcript_location_description_with_address">ސަރަހައްދު: %1$s، %2$s</string>
+
+    <!-- Shared phrasing -->
+    <string name="transcript_quoted">“%1$s”</string>
+    <string name="transcript_spoken_pair">%1$s، %2$s</string>
+    <string name="transcript_list_two">%1$s އަދި %2$s</string>
+    <string name="transcript_list_many">%1$s، އަދި %2$s</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_read">ކިޔުން</string>
+    <string name="transcript_tool_search">%1$s ހޯދުން</string>
+    <string name="transcript_tool_search_quoted">“%1$s” ހޯދުން</string>
+    <string name="transcript_tool_group_updates">އަޕްޑޭޓްތައް</string>
+    <string name="transcript_thought">ވިސްނުން</string>
+    <string name="transcript_thinking">ވިސްނުން</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">%1$d ވިސްނުން</item>
+        <item quantity="other">%1$d ވިސްނުން</item>
+    </plurals>
+    <plurals name="transcript_tool_group_used">
+        <item quantity="one">%1$d ޓޫލް ބޭނުންކުރި</item>
+        <item quantity="other">%1$d ޓޫލް ބޭނުންކުރި</item>
+    </plurals>
+
+    <!-- A Code Mode script's row, and what its calls did -->
+    <string name="transcript_tool_script">ސްކްރިޕްޓް</string>
+    <!-- Before a connected tool's name: "Called browse.wait_for" -->
+    <string name="transcript_tool_called">ކޯލްކުރި</string>
+    <string name="transcript_tool_view_script">ސްކްރިޕްޓް ބަލާ</string>
+    <plurals name="transcript_tool_script_calls">
+        <item quantity="one">%1$d ކޯލް</item>
+        <item quantity="other">%1$d ކޯލް</item>
+    </plurals>
+    <!-- The tool group's header: a verb, then what it covered ("Ran 1 command", "Read 2 files, 1 search") -->
+    <string name="transcript_activity_part">%2$s %1$s</string>
+    <string name="transcript_activity_edited">އެޑިޓް ކުރި</string>
+    <string name="transcript_activity_ran">ހިންގި</string>
+    <string name="transcript_activity_used">ބޭނުންކުރި</string>
+    <string name="transcript_activity_explored">އެކްސްޕްލޯރ ކުރި</string>
+    <plurals name="transcript_activity_files">
+        <item quantity="one">%1$d ފައިލް</item>
+        <item quantity="other">%1$d ފައިލް</item>
+    </plurals>
+    <plurals name="transcript_activity_reads">
+        <item quantity="one">%1$d ކިޔުން</item>
+        <item quantity="other">%1$d ކިޔުން</item>
+    </plurals>
+    <plurals name="transcript_activity_searches">
+        <item quantity="one">%1$d ހޯދުން</item>
+        <item quantity="other">%1$d ހޯދުން</item>
+    </plurals>
+    <plurals name="transcript_activity_web_searches">
+        <item quantity="one">%1$d ވެބް ސަރޗް</item>
+        <item quantity="other">%1$d ވެބް ސަރޗް</item>
+    </plurals>
+    <plurals name="transcript_activity_pages">
+        <item quantity="one">%1$d ޞަފްޙާ</item>
+        <item quantity="other">%1$d ޞަފްޙާ</item>
+    </plurals>
+    <plurals name="transcript_activity_skills">
+        <item quantity="one">%1$d ހުނަރު</item>
+        <item quantity="other">%1$d ހުނަރު</item>
+    </plurals>
+    <plurals name="transcript_activity_commands">
+        <item quantity="one">%1$d ކޮމާންޑް</item>
+        <item quantity="other">%1$d ކޮމާންޑް</item>
+    </plurals>
+    <plurals name="transcript_activity_model_calls">
+        <item quantity="one">%1$d މޮޑެލް ކޯލް</item>
+        <item quantity="other">%1$d މޮޑެލް ކޯލް</item>
+    </plurals>
+    <plurals name="transcript_activity_subagents">
+        <item quantity="one">%1$d ސަބްއޭޖެންޓު</item>
+        <item quantity="other">%1$d ސަބްއޭޖެންޓު</item>
+    </plurals>
+    <plurals name="transcript_activity_edited_files">
+        <item quantity="one">އެޑިޓްކުރި %1$d ފައިލް</item>
+        <item quantity="other">އެޑިޓްކުރި %1$d ފައިލް</item>
+    </plurals>
+
+    <!-- Question rows -->
+    <string name="transcript_question">ސުވާލު</string>
+    <string name="transcript_question_no_answer">ޖަވާބެއް ނެތް</string>
+    <string name="transcript_question_dismissed">ދޫކޮށްލާފައި</string>
+    <plurals name="transcript_question_answered_count">
+        <item quantity="one">%1$d ސުވާލަށް ޖަވާބުދިން</item>
+        <item quantity="other">%1$d ސުވާލަށް ޖަވާބުދިން</item>
+    </plurals>
+    <plurals name="transcript_question_count">
+        <item quantity="one">%1$d ސުވާލު</item>
+        <item quantity="other">%1$d ސުވާލު</item>
+    </plurals>
+
+    <!-- Model switch -->
+    <string name="transcript_model_switch_title">%1$s އަށް ބަދަލުކޮށްފި</string>
+    <string name="transcript_model_switch_default">ޑީފޯލްޓް</string>
+    <string name="transcript_model_switch_thinking_description">%1$s، %2$s ވިސްނުން</string>
+    <string name="transcript_model_switch_thinking_off_description">%1$s، ވިސްނުން އޮފް</string>
+
+    <!-- Run errors and failed sends -->
+    <string name="transcript_run_error_edit_last_message">އެންމެ ފަހު މެސެޖް އެޑިޓް ކުރާ</string>
+    <string name="transcript_failed_send_status">ނުފޮނުވުނު</string>
+    <string name="transcript_failed_send_moving">ބަދަލުކުރަމުން…</string>
+    <string name="transcript_failed_send_move_to">%1$s އަށް ބަދަލުކުރާ</string>
+
+    <!-- Links -->
+    <string name="transcript_session_link_new_session">އައު ސެޝަން</string>
+    <string name="transcript_links_to_description">%1$s އަށް ލިންކްވޭ</string>
+    <string name="transcript_link_preview_video">ވީޑިއޯ</string>
+    <string name="transcript_link_preview_post">ޕޯސްޓް</string>
+    <string name="transcript_link_preview_post_unavailable">ޕޯސްޓް ލިބެން ނެތް</string>
+    <plurals name="transcript_link_preview_comments">
+        <item quantity="one">%1$s ކޮމެންޓް</item>
+        <item quantity="other">%1$s ކޮމެންޓް</item>
+    </plurals>
+</resources>

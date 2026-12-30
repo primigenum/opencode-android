@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Call ended and failure cards -->
+    <string name="voice_call_ended_title">השיחה הסתיימה</string>
+    <string name="voice_call_ended_rejoin">הצטרף מחדש</string>
+    <string name="voice_failure_title">לא ניתן לחבר קול</string>
+    <string name="voice_failure_check_api_key">בדוק מפתח API</string>
+    <string name="voice_failure_start_title">לא ניתן להתחיל שיחה</string>
+
+    <!-- Floating call -->
+    <string name="voice_floating_expand">הרחב</string>
+    <string name="voice_floating_orb_description">שיחה קולית</string>
+    <string name="voice_floating_orb_show_controls">הצג את פקדי השיחה</string>
+    <string name="voice_floating_end_description">סיים שיחה קולית</string>
+    <string name="voice_floating_control_placeholder_state">לא זמין באב-טיפוס הזה</string>
+    <string name="voice_floating_duration_description">משך השיחה</string>
+
+    <!-- Floating call stage -->
+    <string name="voice_stage_talking_in">מדבר ב-</string>
+    <string name="voice_stage_minimize_description">מזער</string>
+    <string name="voice_mute">השתק</string>
+    <string name="voice_unmute">בטל השתקה</string>
+    <string name="voice_stage_pause">השהה</string>
+    <string name="voice_stage_camera">מצלמה</string>
+    <string name="voice_transcript_empty">אמור משהו להפעלה שלך.</string>
+    <string name="voice_transcript_you">אתה</string>
+    <string name="voice_transcript_user_line_description">אתה: %1$s</string>
+
+    <!-- Call rows: screen request -->
+    <string name="voice_screen_request_detail">הסוכן הקולי רוצה לראות את המסך שלך</string>
+    <string name="voice_screen_request_spoken">נדרש קלט ממך. הסוכן הקולי רוצה לראות את המסך שלך</string>
+    <string name="voice_screen_request_spoken_with_reason">נדרש קלט ממך. הסוכן הקולי רוצה לראות את המסך שלך. %1$s</string>
+    <string name="voice_screen_request_title">לשתף מסך?</string>
+
+    <!-- Call rows: open link -->
+    <string name="voice_open_link_spoken">נדרש קלט ממך. %1$s</string>
+    <string name="voice_open_link_spoken_with_host">נדרש קלט ממך. %1$s %2$s</string>
+    <string name="voice_open_link_open">פתח</string>
+
+    <!-- Call rows: audio on the call -->
+    <string name="voice_audio_paused">מושהה</string>
+    <string name="voice_audio_playing">מתנגן בשיחה</string>
+    <string name="voice_audio_play">הפעל אודיו</string>
+    <string name="voice_audio_pause">השהה אודיו</string>
+    <string name="voice_audio_stop">עצור אודיו</string>
+
+    <!-- Call history -->
+    <string name="voice_call_history_title">היסטוריית שיחות</string>
+    <string name="voice_call_history_options_description">אפשרויות היסטוריה</string>
+    <string name="voice_call_history_delete_all">מחק הכל</string>
+    <string name="voice_call_history_empty_title">אין עדיין שיחות קוליות</string>
+    <string name="voice_call_history_empty_message">השיחות נשמרות ב%1$s הזה כדי שתוכל להשמיע אותן שוב.</string>
+    <string name="voice_call_history_delete_all_confirm_title">למחוק את כל השיחות הקוליות?</string>
+
+    <!-- Call replay -->
+    <string name="voice_replay_timeline_description">ציר הזמן של השיחה</string>
+    <string name="voice_replay_timeline_state">%1$s מתוך %2$s</string>
+    <string name="voice_replay_pause">השהה</string>
+    <string name="voice_replay_play">הפעל</string>
+    <string name="voice_replay_position_description">מיקום</string>
+    <string name="voice_replay_speed_description">מהירות השמעה</string>
+    <string name="voice_replay_empty">לחץ על הפעל כדי להשמיע שוב את השיחה.</string>
+
+    <!-- Call notification -->
+    <string name="voice_notification_channel_name">שיחות</string>
+    <string name="voice_notification_channel_description">שיחות OpenCode פעילות</string>
+    <string name="voice_notification_connecting">מתחבר…</string>
+    <string name="voice_notification_reconnecting">מתחבר מחדש…</string>
+    <string name="voice_notification_call_ended">השיחה הסתיימה</string>
+    <string name="voice_notification_end">סיים</string>
+    <!-- Call status caption -->
+    <string name="voice_status_connecting_via">מתחבר דרך %1$s…</string>
+    <string name="voice_status_weak_connection">חיבור חלש</string>
+    <string name="voice_status_paused">מושהה</string>
+    <string name="voice_status_needs_input">נדרש קלט ממך</string>
+    <string name="voice_status_working">בעבודה</string>
+    <string name="voice_status_speaking">מדבר</string>
+    <string name="voice_status_muted">מושתק</string>
+    <string name="voice_status_listening">מקשיב</string>
+    <string name="voice_status_ending">מסיים…</string>
+    <string name="voice_status_ended">הסתיימה</string>
+    <string name="voice_session_new_title">הפעלה חדשה</string>
+    <string name="voice_call_note_builtin_fallback">משתמש במנתב המשימות המובנה לשיחה זו</string>
+
+    <!-- Floating call tag and spoken length -->
+    <string name="voice_floating_now_talking_in">מדבר עכשיו ב-%1$s</string>
+    <string name="voice_floating_spoken_duration">%1$s, %2$s</string>
+    <plurals name="voice_floating_spoken_minutes">
+        <item quantity="one">דקה %1$d</item>
+        <item quantity="two">%1$d דקות</item>
+        <item quantity="other">%1$d דקות</item>
+    </plurals>
+    <plurals name="voice_floating_spoken_seconds">
+        <item quantity="one">שנייה %1$d</item>
+        <item quantity="two">%1$d שניות</item>
+        <item quantity="other">%1$d שניות</item>
+    </plurals>
+
+    <!-- Voice providers -->
+    <string name="voice_provider_state_ready">מוכן</string>
+    <string name="voice_provider_state_no_key">אין מפתח</string>
+    <string name="voice_provider_state_needs_update">עדכן את OpenCode</string>
+    <string name="voice_provider_state_offline">לא מקוון</string>
+    <string name="voice_provider_place_phone">הטלפון הזה</string>
+    <string name="voice_provider_place_tablet">הטאבלט הזה</string>
+    <string name="voice_provider_brand_openai_account">חשבון OpenAI שלך</string>
+    <string name="voice_provider_name">%1$s על %2$s</string>
+    <string name="voice_provider_subtitle">על %1$s</string>
+    <string name="voice_provider_key_row_title">מפתח %1$s</string>
+    <string name="voice_provider_key_placeholder">מפתח API של %1$s</string>
+
+    <!-- Voice key source -->
+    <string name="voice_key_source_server_row_title">מפתח בשרת שלך</string>
+    <string name="voice_key_source_phone_footer">השיחות משתמשות במפתח OpenAI או xAI משלך.</string>
+    <string name="voice_key_source_server_footer">השיחות משתמשות במפתח %1$s של השרת שלך.</string>
+    <string name="voice_key_source_opencode_footer">השיחות מחויבות לסביבת העבודה שלך ב-OpenCode Console.</string>
+
+    <!-- Call failure fixes and diagnosis -->
+    <string name="voice_fix_set_up_on_phone">הגדר בטלפון הזה</string>
+    <string name="voice_fix_set_up_on_tablet">הגדר בטאבלט הזה</string>
+    <string name="voice_fix_choose_provider">בחר ספק</string>
+    <string name="voice_fix_update_opencode">עדכן את OpenCode</string>
+    <string name="voice_diagnosis_needs_update">%1$s דורש גרסה חדשה יותר של OpenCode לשיחות קוליות.</string>
+    <string name="voice_diagnosis_your_server_needs_update">השרת שלך דורש גרסה חדשה יותר של OpenCode לשיחות קוליות.</string>
+    <string name="voice_diagnosis_no_key">ל-%1$s אין מפתח לשיחות קוליות.</string>
+    <string name="voice_diagnosis_your_server_no_key">לשרת שלך אין מפתח לשיחות קוליות.</string>
+    <string name="voice_diagnosis_unreachable">לא ניתן להתחבר אל %1$s.</string>
+    <string name="voice_diagnosis_your_server_unreachable">לא ניתן להתחבר לשרת שלך.</string>
+    <string name="voice_diagnosis_failed">%1$s לא הצליח להתחיל את השיחה.</string>
+    <string name="voice_diagnosis_your_server_failed">השרת שלך לא הצליח להתחיל את השיחה.</string>
+    <string name="voice_diagnosis_key_rejected">OpenAI לא קיבל את המפתח ב%1$s הזה.</string>
+    <string name="voice_diagnosis_missing_phone_key">הוסף את מפתח ה-API של %1$s כדי להתקשר מה%2$s הזה.</string>
+
+    <!-- Call errors -->
+    <string name="voice_error_microphone_denied">אפשר גישה למיקרופון בהגדרות כדי לדבר עם ההפעלה שלך.</string>
+    <string name="voice_error_audio_format_unavailable">פורמט חומרת האודיו אינו נתמך.</string>
+    <string name="voice_error_audio_engine_rejected">לא ניתן להפעיל את האודיו של השיחה. נסה שוב בעוד רגע.</string>
+    <string name="voice_error_server_unsupported">השרת הזה דורש גרסה חדשה יותר של OpenCode לשיחות קוליות</string>
+    <string name="voice_error_invalid_server_url">לא ניתן להפעיל קול: הזן כתובת URL תקינה של שרת HTTP או HTTPS.</string>
+    <string name="voice_error_invalid_response">לא ניתן להפעיל קול: השרת החזיר תגובה לא תקינה.</string>
+    <string name="voice_error_start_voice_detail">לא ניתן להפעיל קול: %1$s</string>
+    <string name="voice_error_start_voice_http">לא ניתן להפעיל קול (HTTP %1$d).</string>
+    <string name="voice_error_openai_rejected_key">OpenAI דחה את מפתח ה-API.</string>
+    <string name="voice_error_openai_verify_http">OpenAI לא הצליח לאמת את המפתח הזה (HTTP %1$d).</string>
+    <string name="voice_error_no_connection">אין חיבור.</string>
+    <string name="voice_error_model_address_invalid">כתובת מודל הקול אינה תקינה.</string>
+    <string name="voice_error_xai_rejected_key">xAI דחה את מפתח ה-API.</string>
+    <string name="voice_error_xai_verify_http">xAI לא הצליח לאמת את המפתח הזה (HTTP %1$d).</string>
+    <string name="voice_error_xai_key_disabled">מפתח ה-API הזה של xAI מושבת.</string>
+    <string name="voice_error_xai_key_blocked">מפתח ה-API הזה של xAI חסום.</string>
+    <string name="voice_error_service_address_invalid">כתובת שירות הקול אינה תקינה.</string>
+    <string name="voice_error_connection_lost">החיבור הקולי אבד.</string>
+    <string name="voice_error_connection_closed">החיבור הקולי סגור.</string>
+    <string name="voice_error_connection_setup">לא ניתן להגדיר את החיבור הקולי.</string>
+    <string name="voice_error_safety_filter">מסנן בטיחות סיים את השיחה הקולית.</string>
+    <string name="voice_error_audio_reset">האודיו אופס על ידי המערכת. התחל את השיחה שוב.</string>
+    <string name="voice_error_missing_phone_key">הוסף את מפתח ה-API של %1$s בהגדרות כדי להשתמש בקול.</string>
+
+    <!-- Voice accents -->
+    <string name="voice_accent_australian_english">אנגלית אוסטרלית</string>
+    <string name="voice_accent_british_english">אנגלית בריטית</string>
+    <string name="voice_accent_irish_english">אנגלית אירית</string>
+    <string name="voice_accent_north_american_english">אנגלית צפון אמריקאית</string>
+    <string name="voice_accent_brazilian_portuguese">פורטוגזית ברזילאית</string>
+    <string name="voice_accent_filipino_english">אנגלית פיליפינית</string>
+    <string name="voice_accent_southern_us_english">אנגלית מדרום ארה״ב</string>
+    <string name="voice_accent_indian_english">אנגלית הודית</string>
+    <string name="voice_preview_error">לא ניתן להשמיע דוגמה</string>
+
+    <!-- Call sound packs -->
+    <string name="voice_sound_pack_breath_ping">צליל נשימה</string>
+    <string name="voice_sound_pack_crystal_glass">זכוכית קריסטל</string>
+    <string name="voice_sound_pack_warm_analog">אנלוגי חם</string>
+    <string name="voice_sound_pack_aurora_pulse">פעימת זוהר</string>
+    <string name="voice_sound_pack_velvet_bell">פעמון קטיפה</string>
+    <string name="voice_sound_pack_silent">שקט</string>
+
+    <!-- Open link card -->
+    <string name="voice_open_link_card_title_untitled">לפתוח קישור?</string>
+    <string name="voice_open_link_card_title">לפתוח את %1$s?</string>
+
+    <!-- Delegator choice -->
+    <string name="voice_delegator_session_fallback">הפעלה</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live מנתב ישירות להפעלה שעל המסך. בחר ספק קול של OpenAI כדי להשתמש בהפעלה של OpenCode.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s מנתב ישירות להפעלה שעל המסך. החלף את מודל הקול ל-GPT-Live כדי להשתמש בהפעלה של OpenCode.</string>
+
+    <!-- Call log list and replay -->
+    <string name="voice_call_log_duration_seconds">%1$d שנ׳</string>
+    <string name="voice_call_log_duration_minutes">%1$d דק׳ %2$d שנ׳</string>
+    <string name="voice_replay_to_delegator">← מנתב משימות</string>
+    <string name="voice_replay_to_voice">← קול</string>
+    <string name="voice_replay_audio">אודיו</string>
+    <string name="voice_replay_track_user">אתה</string>
+    <string name="voice_replay_track_voice">קול</string>
+    <string name="voice_replay_track_delegator">מנתב משימות</string>
+    <string name="voice_replay_track_tools">כלים</string>
+</resources>

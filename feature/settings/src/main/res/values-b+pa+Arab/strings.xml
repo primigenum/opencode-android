@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">دِکھ</string>
+    <string name="settings_appearance_mode_header">موڈ</string>
+    <string name="settings_appearance_theme">تھیم</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">تھیمز</string>
+    <string name="settings_themes_search_placeholder">تھیمز لبھو</string>
+    <string name="settings_themes_no_matches">کوئی ملدا تھیم نئیں</string>
+    <string name="settings_themes_preview_description">ٹرانسکرپٹ دا پیش نظارہ</string>
+    <string name="settings_themes_preview_user_message">سیشن سکرین نوں بہتر بنان وچ میری مدد کرو۔ جو لبھے اوہ وکھاؤ تے تبدیلیاں سمجھاؤ۔</string>
+    <string name="settings_themes_preview_reply">مینوں %1$s وچ لے آؤٹ دا مسئلہ لبھیا اے۔ ٹرانسکرپٹ تے کمپوزر دستیاب اچائی ونڈدے نیں، ایس لئی کی بورڈ اک کارآمد سٹریس ٹیسٹ اے۔</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">بولی</string>
+    <string name="settings_language_system_default">سسٹم دا طے شدہ</string>
+    <string name="settings_language_search_placeholder">بولیاں لبھو</string>
+    <string name="settings_language_suggested_header">تجویز کیتا گیا</string>
+    <string name="settings_language_all_header">ساریاں بولیاں</string>
+    <string name="settings_language_no_matches">کوئی ملدی بولی نئیں</string>
+
+    <!-- Experimental -->
+    <string name="settings_experimental_title">تجرباتی</string>
+    <string name="settings_experimental_all_footer">نویں وی چالو کر دیندا اے، سوائے اوہناں دے جو تہاڈی سکرین ویکھدے نیں یا بیک گراؤنڈ وچ سُندے نیں۔</string>
+    <string name="settings_experimental_all">سارے تجربے</string>
+    <string name="settings_experimental_all_on">سارے چالو</string>
+    <plurals name="settings_experimental_on_count">
+        <item quantity="one">%d چالو</item>
+        <item quantity="other">%d چالو</item>
+    </plurals>
+
+    <!-- Models -->
+    <string name="settings_models_title">ماڈل</string>
+    <string name="settings_models_mode_hide">لُکاؤ</string>
+    <string name="settings_models_mode_only_show">صرف وکھاؤ</string>
+    <string name="settings_models_mode_hide_footer">اوہ ماڈل بند کر دیو جو تسیں نئیں ورتدے۔</string>
+    <string name="settings_models_mode_only_show_footer">صرف اوہ ماڈل چالو کرو جو تسیں ورتدے او۔</string>
+    <string name="settings_models_providers_header">پرووائیڈر</string>
+    <string name="settings_models_stale_header">ہُن دستیاب نئیں</string>
+    <string name="settings_models_forget_unavailable">غیر دستیاب ماڈل بھُل جاؤ</string>
+    <string name="settings_models_show_every_model">ہر ماڈل وکھاؤ</string>
+    <string name="settings_models_load_failed_title">ماڈل لوڈ نئیں ہو سکے</string>
+    <string name="settings_models_summary_hidden">لُکیا ہویا</string>
+    <string name="settings_models_summary_all">سارے</string>
+    <string name="settings_models_summary_count">%2$d وچوں %1$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">ماڈل لبھو</string>
+    <string name="settings_models_show_provider">%1$s وکھاؤ</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">نوٹیفکیشنز</string>
+    <string name="settings_notifications_notify_about">کس بارے نوٹیفکیشن</string>
+    <string name="settings_notifications_level_all">سبھ کجھ</string>
+    <string name="settings_notifications_level_attention">صرف جدوں میری لوڑ ہووے</string>
+    <string name="settings_notifications_off_footer">جدوں کوئی سیشن مک جاوے، سوال پچھے یا اجازت چاہیدی ہووے تاں نوٹیفکیشن حاصل کرو۔</string>
+    <string name="settings_notifications_blocked_footer">Android ترتیبات وچ OpenCode لئی نوٹیفکیشنز بند نیں۔</string>
+    <string name="settings_notifications_unsupported_footer">ایہ سرور نوٹیفکیشنز سپورٹ نئیں کردا۔ اپنے کمپیوٹر تے OpenCode اپ ڈیٹ کرو۔</string>
+    <string name="settings_notifications_open_android_settings">Android ترتیبات کھولو</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">سیشن</string>
+    <string name="settings_sessions_composer_header">کمپوزر</string>
+    <string name="settings_sessions_return_key_sends">Return کنجی نال گھلو</string>
+    <string name="settings_sessions_dictation">بول کے لکھوانا</string>
+    <string name="settings_sessions_send_voice_as_audio">آواز آڈیو دے طور تے گھلو</string>
+    <string name="settings_sessions_audio_footer">سپورٹ کرن آلے ماڈل تہاڈی ریکارڈنگ سُندے نیں۔ متن وچ ترمیم کرن لئی گھلن توں پہلاں روکو۔</string>
+    <string name="settings_sessions_transcript_header">ٹرانسکرپٹ</string>
+    <string name="settings_sessions_verbosity">تفصیل دی سطح</string>
+    <string name="settings_sessions_verbosity_low">گھٹ</string>
+    <string name="settings_sessions_verbosity_medium">درمیانہ</string>
+    <string name="settings_sessions_verbosity_high">زیادہ</string>
+    <string name="settings_sessions_verbosity_low_summary">ٹول کالاں اک سطر وچ سمیٹیاں جاندیاں نیں۔</string>
+    <string name="settings_sessions_verbosity_medium_summary">ہر ٹول کال نوں اپنی سطر ملدی اے۔</string>
+    <string name="settings_sessions_verbosity_high_summary">شیل کمانڈاں، تبدیلیاں تے خیالاں دیاں تفصیلاں وی وکھائیاں جاندیاں نیں۔</string>
+    <string name="settings_sessions_show_thinking">سوچ وکھاؤ</string>
+    <string name="settings_sessions_new_sessions_header">نویں سیشن</string>
+    <string name="settings_sessions_server_default">سرور دا طے شدہ</string>
+    <string name="settings_sessions_default_agent">طے شدہ ایجنٹ</string>
+    <string name="settings_sessions_start_in">شروع کرن دی تھاں</string>
+    <string name="settings_sessions_start_in_default_directory_footer">نویں سیشن %1$s وچ شروع ہوندے نیں، جتھے سرور شروع ہویا سی۔</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">نویں سیشن اوس فولڈر وچ شروع ہوندے نیں جتھے سرور شروع ہویا سی۔</string>
+    <string name="settings_sessions_start_in_recent_project_footer">نویں سیشن اوس پروجیکٹ وچ شروع ہوندے نیں جیہڑا تسیں سب توں آخر وچ ورتیا سی۔</string>
+    <string name="settings_sessions_list_header">سیشن دی فہرست</string>
+    <string name="settings_sessions_group_by">گروپ کرو</string>
+    <string name="settings_sessions_open_sessions">کھلے سیشن</string>
+    <string name="settings_sessions_open_sessions_footer">کھلے سیشن تہاڈے کھولے ہوئے سیشناں نوں فہرست دے اُتے رکھدا اے جدوں تک تسیں اوہناں نوں بند نئیں کردے۔</string>
+    <string name="settings_sessions_servers_header">ایہناں توں سیشن وکھاؤ</string>
+    <string name="settings_sessions_servers_footer">سیشن دی فہرست تہاڈے ہور سرورز دے سیشن وی وکھاندی اے۔ کسے نوں کھولن نال تسیں اوس دے سرور تے چلے جاؤ گے۔</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">سارا %1$d سرور وکھاؤ</item>
+        <item quantity="other">سارے %1$d سرورز وکھاؤ</item>
+    </plurals>
+
+    <!-- Connections -->
+    <string name="settings_connections_title">کنکشنز</string>
+    <string name="settings_connections_connected_header">جڑے ہوئے</string>
+    <string name="settings_connections_none">اجے تک کوئی پرووائیڈر نئیں جڑیا</string>
+    <string name="settings_connections_add_provider">پرووائیڈر شامل کرو</string>
+    <string name="settings_connections_saved_footer">کلیداں اتے سائن ان %1$s تے محفوظ ہوندے نیں۔</string>
+    <string name="settings_connections_load_failed_title">کنکشنز لوڈ نئیں ہو سکے</string>
+    <string name="settings_connections_search_placeholder">پرووائیڈر لبھو</string>
+    <string name="settings_connections_popular_header">مشہور</string>
+    <string name="settings_connections_all_header">سارے پرووائیڈر</string>
+    <string name="settings_connections_no_providers">کوئی پرووائیڈر نئیں</string>
+    <string name="settings_connections_no_results">کوئی نتیجہ نئیں</string>
+    <plurals name="settings_connections_count">
+        <item quantity="one">%1$d اکاؤنٹ</item>
+        <item quantity="other">%1$d اکاؤنٹ</item>
+    </plurals>
+    <string name="settings_connections_method_sign_in">سائن ان</string>
+    <string name="settings_connections_api_key">API کلید</string>
+    <string name="settings_connections_method_external">باہری</string>
+    <string name="settings_connections_method_environment">ماحول</string>
+    <string name="settings_connections_key_from">%1$s توں کلید</string>
+    <string name="settings_connections_status_connected">جڑیا ہویا</string>
+    <string name="settings_connections_account_default">طے شدہ</string>
+    <string name="settings_connections_key_footer">کلید %1$s تے گھلی جاندی اے اتے اوتھے ای محفوظ ہوندی اے، ایس %2$s تے نئیں۔</string>
+    <string name="settings_connections_code_label">اجازت کوڈ</string>
+    <string name="settings_connections_sign_in_expired">%1$s وچ سائن ان دی میعاد مک گئی۔ فیر کوشش کرو۔</string>
+    <string name="settings_connections_connect_failed">%1$s نئیں جڑ سکیا</string>
+    <string name="settings_connections_code_failed">%1$s لئی سائن ان پورا نئیں ہو سکیا</string>
+    <string name="settings_connections_recommended">سفارش کیتی</string>
+    <string name="settings_connections_connect_title">%1$s جوڑو</string>
+    <string name="settings_connections_methods_description">چنو کہ %1$s نوں کویں جوڑنا اے۔</string>
+    <string name="settings_connections_environment_only">%1$s نوں %2$s تے ماحول دے ویری ایبلز نال سیٹ اپ کیتا گیا اے۔ ایس %3$s توں جوڑن لئی کجھ نئیں۔</string>
+    <string name="settings_connections_key_description">OpenCode وچ %1$s ماڈل ورتن لئی اپنی %1$s API کلید درج کرو۔</string>
+    <string name="settings_connections_key_label">%1$s API کلید</string>
+    <string name="settings_connections_continue">جاری رکھو</string>
+    <string name="settings_connections_skip">چھڈو</string>
+    <string name="settings_connections_cancel">منسوخ کرو</string>
+    <string name="settings_connections_copy">کاپی کرو</string>
+    <string name="settings_connections_form_yes">ہاں</string>
+    <string name="settings_connections_form_no">نئیں</string>
+    <string name="settings_connections_form_other">ہور</string>
+    <string name="settings_connections_form_open_link">لنک کھولو</string>
+    <string name="settings_connections_form_finished">میں پورا کر لیا</string>
+    <string name="settings_connections_form_number">نمبر دی لوڑ اے</string>
+    <string name="settings_connections_connecting">جڑ رہیا اے…</string>
+    <string name="settings_connections_browser_description">تہاڈا براؤزر کھلدا اے تاں جو تسیں %1$s وچ سائن ان کر سکو۔ پورا ہون تے ایتھے واپس آ جاؤ۔</string>
+    <string name="settings_connections_code_description">تہاڈا براؤزر کھلدا اے تاں جو تسیں %1$s وچ سائن ان کر سکو۔ جیہڑا اجازت کوڈ ایہہ تہانوں دوے، اوہ تھلے چپکاؤ۔</string>
+    <string name="settings_connections_waiting">اجازت دی اڈیک اے</string>
+    <string name="settings_connections_open_browser">براؤزر کھولو</string>
+    <string name="settings_connections_device_code">تصدیقی کوڈ</string>
+    <string name="settings_connections_paste_header">سائن ان کرن توں بعد صفحہ لوڈ نئیں ہویا؟ اوہ پتہ چپکاؤ جتھے ایہہ گیا سی۔</string>
+    <string name="settings_connections_paste_label">ری ڈائریکٹ پتہ</string>
+    <string name="settings_connections_external_note">ایہہ اوہ لاگ ان ورتدا اے جیہڑا %1$s تے پہلاں توں موجود اے۔</string>
+    <string name="settings_connections_connect">جوڑو</string>
+    <string name="settings_connections_run_on">%1$s تے چلاؤ</string>
+    <string name="settings_connections_command_note">%1$s سائن ان کرن لئی ایہہ کمانڈ چلاؤندا اے۔</string>
+    <string name="settings_connections_run_command">کمانڈ چلاؤ</string>
+    <string name="settings_connections_command_waiting">کمانڈ مُکن دی اڈیک ہو رہی اے</string>
+    <string name="settings_connections_claude_description">اپنا Claude پلان یا کوئی ہور Claude Code لاگ ان ورتو۔ پہلاں %1$s تے Claude Code انسٹال کرو تے اوتھے سائن ان کرو۔</string>
+    <string name="settings_connections_connected_title">%1$s جڑ گیا</string>
+    <string name="settings_connections_loading_models">ماڈل لوڈ ہو رہے نیں…</string>
+    <string name="settings_connections_choose_model">ماڈل چنو</string>
+    <string name="settings_connections_available_models">دستیاب ماڈل</string>
+    <string name="settings_connections_models_note">ایہدے ماڈل ہن ماڈل چنن دی فہرست وچ نیں۔</string>
+    <string name="settings_connections_show_all_models">سارے %1$d وکھاؤ</string>
+    <string name="settings_connections_done">ہو گیا</string>
+    <string name="settings_connections_accounts_header">اکاؤنٹ</string>
+    <string name="settings_connections_add_account">اکاؤنٹ شامل کرو</string>
+    <string name="settings_connections_account_options">%1$s دے اختیارات</string>
+    <string name="settings_connections_rename">ناں بدلو</string>
+    <string name="settings_connections_rename_label">اکاؤنٹ دا ناں</string>
+    <string name="settings_connections_save">محفوظ کرو</string>
+    <string name="settings_connections_remove">ہٹاؤ</string>
+    <string name="settings_connections_remove_title">%1$s ہٹائیے؟</string>
+    <string name="settings_connections_sign_out_title">ہر تھاں %1$s توں سائن آؤٹ کریے؟</string>
+    <string name="settings_connections_remove_description">%2$s تے %1$s ایہہ اکاؤنٹ ورتنا بند کر دیوے گا۔</string>
+    <string name="settings_connections_needs_sign_in">سائن ان چاہیدا اے</string>
+    <!-- Shared values -->
+    <string name="settings_value_on">چالو</string>
+    <string name="settings_value_off">بند</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">والیوم</string>
+    <string name="settings_sound_effects_volume_description">آواز دے اثرات دا والیوم</string>
+    <string name="settings_sound_effects_send_sound">گھلن دی آواز</string>
+
+    <!-- Voice › Delegator -->
+    <string name="settings_delegator_title">ڈیلیگیٹر</string>
+    <string name="settings_delegator_other_server_note">“%1$s” کسے ہور سرور تے اے۔ ایس سرور تے کوئی اک چنو، یا سرور بدلو۔</string>
+    <string name="settings_delegator_mode_footer">بلٹ ان بغیر کسے سیشن دے OpenAI تے چلدا اے۔ OpenCode سیشن تہاڈے سرور دے اک سیشن وچ کم کردا اے۔</string>
+    <string name="settings_delegator_built_in">بلٹ ان</string>
+    <string name="settings_delegator_opencode_session">OpenCode سیشن</string>
+    <string name="settings_delegator_target_header">سیشن دا ہدف</string>
+    <string name="settings_delegator_target_footer">خودکار ایس سرور تے اک “آواز” سیشن ورتدا اے۔ ویکھیا جان آلا سیشن سکرین آلا سیشن ورتدا اے۔</string>
+    <string name="settings_delegator_automatic">خودکار</string>
+    <string name="settings_delegator_viewed_session">ویکھیا جان آلا سیشن</string>
+    <string name="settings_delegator_search_placeholder">سیشن لبھو</string>
+    <string name="settings_delegator_sessions_header">سیشن چنو</string>
+    <string name="settings_delegator_sessions_footer">چُنے ہوئے سیشن دا اپنا ماڈل ای رہندا اے۔</string>
+    <string name="settings_delegator_no_sessions">ایس سرور تے کوئی سیشن نئیں</string>
+    <string name="settings_delegator_no_matching_sessions">کوئی ملدا جلدا سیشن نئیں</string>
+    <string name="settings_delegator_new_session">نواں سیشن</string>
+    <string name="settings_delegator_direct">سدھا</string>
+    <string name="settings_delegator_direct_session_unavailable">سدھا · سیشن دستیاب نئیں</string>
+    <string name="settings_delegator_another_server">%1$s · ہور سرور</string>
+
+    <!-- Voice › Key Editor -->
+    <string name="settings_voice_key_hide_description">کلید لُکاؤ</string>
+    <string name="settings_voice_key_show_description">کلید وکھاؤ</string>
+    <string name="settings_voice_key_verify">تصدیق کرو</string>
+
+    <!-- Voice › Voice Provider -->
+    <string name="settings_voice_provider_title">وائس پرووائیڈر</string>
+    <string name="settings_voice_provider_place">%1$s تے</string>
+    <string name="settings_voice_api_key_title">API کلید</string>
+    <string name="settings_voice_provider_automatic_footer">جدوں %1$s تیار نہ ہووے، تاں کالاں اوہنوں ورتدیاں نیں جیہڑا تیار ہووے۔</string>
+    <string name="settings_voice_provider_choose_automatically">خودکار چنو</string>
+    <string name="settings_voice_provider_others_header">ہور پرووائیڈر</string>
+    <string name="settings_voice_provider_use_description">%1$s ورتو</string>
+    <string name="settings_voice_provider_use">ورتو</string>
+    <string name="settings_voice_provider_set_up">سیٹ اپ کرو</string>
+    <plurals name="settings_voice_provider_not_available_count">
+        <item quantity="one">%d دستیاب نئیں</item>
+        <item quantity="other">%d دستیاب نئیں</item>
+    </plurals>
+
+    <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">تہاڈا OpenAI اکاؤنٹ</string>
+    <string name="settings_voice_account_place">ایس فون تے</string>
+    <string name="settings_voice_account_place_tablet">ایس ٹیبلٹ تے</string>
+    <string name="settings_voice_account_key_footer">کالاں سرور دی بجائے تہاڈا OpenAI اکاؤنٹ ورتدیاں نیں۔</string>
+    <string name="settings_voice_account_use_for_calls">کالاں لئی ورتو</string>
+
+    <!-- Voice -->
+    <string name="settings_voice_title">آواز</string>
+    <string name="settings_voice_call_setup_header">کال سیٹ اپ</string>
+    <string name="settings_voice_calls_header">کالاں</string>
+    <string name="settings_voice_raise_to_talk_hint">جدوں تسیں سیشن وچ فون کن نال لاؤ تاں ایئرپیس راہیں کال شروع کرن نوں ٹوگل کرو</string>
+    <string name="settings_voice_enable">آواز چالو کرو</string>
+    <string name="settings_voice_model">ماڈل</string>
+    <string name="settings_voice_model_description">وائس ماڈل</string>
+    <string name="settings_voice_call_voice">آواز</string>
+    <string name="settings_voice_raise_to_talk">گل کرن لئی چکو</string>
+    <string name="settings_voice_call_sounds">کال دیاں آوازاں</string>
+    <string name="settings_voice_call_history">کال دی تاریخ</string>
+    <string name="settings_voice_edit_key_label">اپنی %1$s API کلید وچ ترمیم کرو</string>
+    <string name="settings_voice_key_verified">تصدیق شدہ</string>
+    <string name="settings_voice_key_checking">چیک ہو رہیا اے…</string>
+    <string name="settings_voice_key_saved">محفوظ</string>
+    <string name="settings_voice_key_missing">موجود نئیں</string>
+    <string name="settings_voice_preview_disabled_hint">آوازاں دا پیش نظارہ سنن لئی اپنی %1$s کلید شامل کرو</string>
+
+    <!-- Voice › Voice Picker -->
+    <string name="settings_voice_picker_add_key_footer">آوازاں دا پیش نظارہ سنن لئی اپنی %1$s کلید شامل کرو۔</string>
+    <string name="settings_voice_picker_unavailable_footer">%1$s، %2$s تے دستیاب نئیں، ایس لئی کالاں %3$s ورتدیاں نیں۔</string>
+    <string name="settings_voice_stop_preview_description">%1$s دا پیش نظارہ روکو</string>
+    <string name="settings_voice_preview_description">%1$s دا پیش نظارہ سنو</string>
+    <string name="settings_voice_preview_playing">چل رہیا اے</string>
+    <string name="settings_voice_call_voice_unavailable">%1$s · %2$s دستیاب نئیں</string>
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">نواں کیہ اے</string>
+    <string name="settings_developer_title">ڈویلپر</string>
+    <string name="settings_app_version">ورژن %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">ورژن %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">سرور وکھاؤ</string>
+    <string name="settings_connection_milliseconds">%1$d ms</string>
+    <string name="settings_connection_card_value_description">%1$s، %2$s، %3$s</string>
+    <string name="settings_connection_status_connected">جڑیا ہویا</string>
+    <string name="settings_connection_status_slow">سست</string>
+    <string name="settings_connection_status_unstable">غیر مستحکم</string>
+    <string name="settings_connection_status_reconnecting">فیر جڑ رہیا اے</string>
+    <string name="settings_connection_status_offline">آف لائن</string>
+    <string name="settings_connection_status_sign_in_failed">سائن ان ناکام ہویا</string>
+    <string name="settings_connection_status_switching">بدل رہیا اے</string>
+    <string name="settings_connection_status_switching_to">%1$s تے بدل رہیا اے</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s، HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s، %2$d ملی سیکنڈ</item>
+        <item quantity="other">%1$s، %2$d ملی سیکنڈ</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">سرور</string>
+    <string name="settings_server_address">پتہ</string>
+    <string name="settings_server_connection">کنکشن</string>
+    <string name="settings_server_version">ورژن</string>
+    <string name="settings_server_edit_server">سرور وچ ترمیم کرو…</string>
+    <string name="settings_server_rename_server_ellipsis">سرور دا ناں بدلو…</string>
+    <string name="settings_server_rename_title">سرور دا ناں بدلو</string>
+    <string name="settings_server_rename_message">ایہہ ناں صرف ایہہ %1$s ورتدا اے۔ “%2$s” لئی ایہنوں خالی چھڈ دیو۔</string>
+    <string name="settings_server_status">حالت</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">سرورز</string>
+    <string name="settings_servers_edit_server">%1$s وچ ترمیم کرو…</string>
+    <string name="settings_servers_rename_message">ایہہ ناں صرف ایہہ %1$s ورتدا اے۔ کمپیوٹر دا ناں ورتن لئی ایہنوں خالی چھڈ دیو۔</string>
+    <string name="settings_servers_remove_title">%1$s ہٹائیے؟</string>
+    <string name="settings_servers_remove_message">ایہہ ایس %1$s تے پتہ تے پاس ورڈ بھلا دیندا اے۔ سرور تے موجود سیشن متاثر نئیں ہوندے۔</string>
+    <string name="settings_servers_remove_server">سرور ہٹاؤ</string>
+    <string name="settings_servers_current_server_state">موجودہ سرور، %1$s</string>
+    <string name="settings_servers_switch_label">ایس سرور تے سوئچ کرو</string>
+    <string name="settings_servers_options_description">%1$s دے اختیارات</string>
+    <string name="settings_servers_rename_menu">ناں بدلو…</string>
+    <string name="settings_servers_edit_menu">ترمیم کرو…</string>
+    <string name="settings_servers_remove_menu">ہٹاؤ…</string>
+    <string name="settings_servers_add_server">سرور شامل کرو</string>
+    <string name="settings_servers_scan_pairing_code">پیئرنگ کوڈ اسکین کرو</string>
+    <string name="settings_servers_enter_address">پتہ درج کرو</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">چپکاؤ</string>
+    <string name="settings_pairing_no_camera_title">کوئی کیمرہ دستیاب نئیں</string>
+    <string name="settings_pairing_no_camera_message">اپنے کمپیوٹر تے `opencode pair` جو لنک وکھاندا اے، اوہ کاپی کرو تے ایتھے چپکاؤ۔</string>
+    <string name="settings_pairing_camera_off_title">کیمرے تک رسائی بند اے</string>
+    <string name="settings_pairing_camera_off_message">QR کوڈ اسکین کرن لئی ترتیبات وچ کیمرے دی اجازت دیو، یا `opencode pair` جو لنک وکھاندا اے، اوہ چپکاؤ۔</string>
+    <string name="settings_pairing_nothing_to_paste_title">چپکان لئی کجھ نئیں</string>
+    <string name="settings_pairing_nothing_to_paste_message">تہاڈے کلپ بورڈ وچ کوئی پیئرنگ لنک نئیں اے۔ opencode pair جو لنک وکھاندا اے، اوہ کاپی کرو تے فیر کوشش کرو۔</string>
+    <string name="settings_pairing_point_camera">اپنا کیمرہ QR کوڈ ول کرو</string>
+    <string name="settings_pairing_paste_link">پیئرنگ لنک چپکاؤ</string>
+    <string name="settings_pairing_computer_hint">اپنے کمپیوٹر تے، OpenCode دیاں ترتیبات ← پیئرنگ کھولو، یا ٹرمینل وچ %1$s چلاؤ۔</string>
+</resources>

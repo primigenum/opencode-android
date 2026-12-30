@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
+
+    <!-- 2026-10-06-01-voice-messages -->
+    <string name="settings_whatsnew_entry_voice_messages_title">الرسائل الصوتية</string>
+    <string name="settings_whatsnew_entry_voice_messages_summary">ما يطلبه «الصوت» من الجلسة نيابةً عنك يظهر كرسالة صوتية مميّزة بموجة صوتية.</string>
+
+    <!-- 2026-10-07-01-attachment-menu-hold -->
+    <string name="settings_whatsnew_entry_attachment_menu_hold_title">الإرفاق عبر +</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_summary">تنفتح قائمة + من مربع الرسالة لتعرض الكاميرا والصور والملفات. اضغط مطولًا على + واسحب للاختيار بحركة واحدة.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_1">تُفتح الصور فوق مربع الرسالة مباشرةً؛ انقر على الصور لإرفاقها.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_2">تضم الكاميرا أزرار العدسات، والتكبير بإصبعين، والنقر للتركيز، والفلاش.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_example">اضغط مطولًا على +، واسحب لأعلى إلى الصور، ثم اترك</string>
+
+    <!-- 2026-10-08-01-voice-webrtc-weak-connection -->
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_title">مكالمات أكثر استقرارًا</string>
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_summary">الاتصال المتقطع يسبب انقطاعًا خاطفًا بدلًا من ثوانٍ من الصمت.</string>
+
+    <!-- 2026-10-08-02-mute-sessions -->
+    <string name="settings_whatsnew_entry_mute_sessions_title">كتم الجلسات</string>
+    <string name="settings_whatsnew_entry_mute_sessions_summary">تبقى الجلسات المكتومة في قائمتك دون أن تظهر في «ما فاتك» أو تعرض نقطة غير مقروءة.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_detail_1">اضغط مطولًا على «ما فاتك» لتحديد كل شيء كمقروء. وتبقى الجلسات التي تنتظرك.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_example">اضغط مطولًا على جلسة في القائمة الجانبية وانقر على «كتم»</string>
+
+    <!-- 2026-10-08-03-pair-from-anywhere -->
+    <string name="settings_whatsnew_entry_pair_from_anywhere_title">الإقران من أي مكان</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_summary">شغّل opencode pair --remote على حاسوبك للاتصال من أي شبكة، دون الحاجة لشبكة Wi-Fi مشتركة أو Tailscale.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">امسح الرمز الظاهر أو الصق الرابط الذي يطبعه.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">شغّل opencode pair --remote، ثم أضف الخادم على %1$s</string>
+
+    <!-- 2026-10-08-04-drawer-peek -->
+    <string name="settings_whatsnew_entry_drawer_peek_title">آخر نشاط للجلسات</string>
+    <string name="settings_whatsnew_entry_drawer_peek_summary">اسحب قائمة الجلسات باتجاه الجلسة لمعرفة آخر مرة كانت فيها كل جلسة نشطة.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_detail_1">السحب لليسار فوق القائمة يغلقها.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_example">افتح قائمة الجلسات واسحبها لليمين</string>
+
+    <!-- 2026-10-08-05-dictation-keeps-going -->
+    <string name="settings_whatsnew_entry_dictation_keeps_going_title">الإملاء والإرسال</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_summary">انقر على الميكروفون للإملاء، ثم أرسل مباشرةً من شريط التسجيل، أو انقر على «إيقاف» للمراجعة أولًا.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_1">اضغط مطولًا على الميكروفون للتحدث، واسحب لأعلى للقفل، أو لليسار للإلغاء.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_2">يستمر التسجيل عند مغادرة التطبيق، مع نشاط مباشر لإيقافه.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_3">بدّل بين الجلسات أثناء التسجيل، وسيذهب الإرسال إلى الجلسة المفتوحة على الشاشة.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_example">انقر على الميكروفون، وقل جملة، ثم انقر على «إرسال»</string>
+
+    <!-- 2026-10-08-06-siri-shortcuts-spotlight -->
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">إجراءات التطبيق والاختصارات</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">ابدأ مكالمة أو جلسة أو أرسل رسالة من إجراءات التطبيق في مساعد Google أو اختصارات التطبيق أو الإعدادات السريعة.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">اضغط مطولًا على أيقونة التطبيق للوصول إلى جلساتك الأخيرة.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">قل «مرحبًا Google، ابدأ مكالمة صوتية في OpenCode»</string>
+
+    <!-- 2026-10-09-01-working-orb -->
+    <string name="settings_whatsnew_entry_working_orb_title">كرة الحالة</string>
+    <string name="settings_whatsnew_entry_working_orb_summary">تُظهر كرة بجانب «قيد العمل» وعلى بطاقات الوكلاء الفرعيين ما يفعله الوكيل، وتتحول إلى زر النسخ عند الانتهاء.</string>
+
+    <!-- 2026-10-09-02-shell-glyph -->
+    <string name="settings_whatsnew_entry_shell_glyph_title">نشاط Shell</string>
+    <string name="settings_whatsnew_entry_shell_glyph_summary">يتحرك موجّه &gt;_ لعملية shell قيد التشغيل باستمرار مع وصول المخرجات.</string>
+
+    <!-- 2026-10-09-03-math-and-diagrams -->
+    <string name="settings_whatsnew_entry_math_and_diagrams_title">المعادلات والمخططات</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_summary">تنسّق الردود المعادلات الرياضية وترسم مخططات Mermaid.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_1">انقر على المخطط لتكبيره، أو اضغط عليه مطولًا لعرض مصدره.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_2">تتبع المعادلات حجم النص لديك.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_example">اطلب مخططًا انسيابيًا لكيفية إرسال رسالة</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_prompt">ارسم مخططًا انسيابيًا لكيفية إرسال رسالة</string>
+
+    <!-- 2026-10-09-05-server-switcher -->
+    <string name="settings_whatsnew_entry_server_switcher_title">التبديل بين الخوادم</string>
+    <string name="settings_whatsnew_entry_server_switcher_summary">يظهر الخادم المتصل به كعنوان للقائمة الجانبية. انقر عليه للتبديل إلى خادم آخر أو إضافة خادم جديد.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_1">تعرض الإعدادات حالة الاتصال كنبض حي، مع زمن الاستجابة بجانب اسم الخادم.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">أعد تسمية أي خادم؛ يُستخدم هذا الاسم على هذا %1$s فقط.</string>
+    <string name="settings_whatsnew_entry_server_switcher_example">افتح القائمة الجانبية، وانقر على اسم الخادم، ثم أضف حاسوبك الآخر</string>
+
+    <!-- 2026-10-10-01-share-opened-files -->
+    <string name="settings_whatsnew_entry_share_opened_files_title">عرض الصور مثل «الصور»</string>
+    <string name="settings_whatsnew_entry_share_opened_files_summary">تظهر الصور كاملةً في الجلسة وتُفتح كما في «الصور»: كبّرها بإصبعين، ومرّر للتنقل بينها، واسحبها لأسفل لإغلاقها.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_1">كل ملف يذكره الوكيل يُفتح داخل التطبيق.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_2">تحفظ «مشاركة» أي شيء تفتحه في «الصور» أو «الملفات»، بما في ذلك الفيديو والصوت.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_example">اطلب من الوكيل قراءة بضع لقطات شاشة، ثم انقر على إحداها واسحبها لأسفل</string>
+
+    <!-- 2026-10-10-02-call-voice -->
+    <string name="settings_whatsnew_entry_call_voice_title">المكالمات الصوتية</string>
+    <string name="settings_whatsnew_entry_call_voice_summary">انقر على الموجة الصوتية في مربع رسالة فارغ وتحدث. يعمل «الصوت» في جلساتك أثناء حديثك ويخبرك عند انتهاء العمل.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_1">اطلب أي جلسة بالاسم: يفتحها «الصوت» ويبدأ العمل فيها أو يوجّهه.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_2">تحدث أثناء كلامه لمقاطعته، أو اسأله عن سير العمل.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_3">انقر على شريط المكالمة لعرض الترجمة النصية الفورية.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_4">استخدم «كتم» و«إنهاء» من إشعار المكالمة، ومن شاشة القفل أيضًا.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_5">اضغط مطولًا على «إيقاف» للاتصال أثناء عمل الوكيل.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_6">اختر صوتًا من الإعدادات ← الصوت.</string>
+    <string name="settings_whatsnew_entry_call_voice_example">ابدأ مكالمة وقل «افتح جلسة إصلاحات الرفع وتحقق من الاختبارات»</string>
+
+    <!-- 2026-10-10-03-drawer-one-edge -->
+    <string name="settings_whatsnew_entry_drawer_one_edge_title">قائمة جانبية أكثر تنظيمًا</string>
+    <string name="settings_whatsnew_entry_drawer_one_edge_summary">تبدأ الصفوف على محاذاة واحدة، وتظهر نقاط الحالة في نهاية كل صف، وأصبح البحث زرًا في الأعلى.</string>
+
+    <!-- 2026-10-11-01-paste-as-a-card -->
+    <string name="settings_whatsnew_entry_paste_as_a_card_title">بطاقات للنصوص الطويلة الملصقة</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_summary">يتحول النص الطويل الملصق إلى بطاقة «نص ملصق» بجانب صورك، ويظل الوكيل يقرؤه بالكامل.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_1">اضغط على البطاقة لقراءة النص الملصق بالكامل، مع خياري «نسخ» و«مشاركة».</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_2">تُطوى الرسائل الطويلة إلى بضعة أسطر مع زر «عرض المزيد».</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_example">انسخ سجلًا طويلًا والصقه في مربع الرسائل، ثم اضغط على البطاقة</string>
+
+    <!-- 2026-10-11-02-ride-out-drops -->
+    <string name="settings_whatsnew_entry_ride_out_drops_title">يعمل مع الإشارة الضعيفة</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_summary">انقطاع الإشارة لبضع ثوانٍ لم يعد يسبب فشل أي شيء. تنتظر الرسائل والجلسات والمكالمات عودة الاتصال ثم تتابع عملها.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_1">زر «إرسال» جاهز دائمًا، وتصل الرسائل بالترتيب الذي أرسلتها به.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_2">الرسالة التي تعذّر إرسالها تبقى في مكانها مع خيار «إعادة المحاولة»، ولن تُرسل مرتين أبدًا عند إعادة المحاولة.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_3">عندما يكون الخادم غير متصل، يبهت اسمه في القائمة الجانبية. اضغط عليه لاختيار «حاول مرة أخرى».</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_example">افتح جلسة بينما يدخل القطار نفقًا</string>
+
+    <!-- 2026-10-11-03-new-session-recent-projects -->
+    <string name="settings_whatsnew_entry_new_session_recent_projects_title">البدء في أي مشروع</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_summary">تعرض «جلسة جديدة» مشاريعك الأخيرة فوق مربع الرسائل، ويتيح خيار «كل المشاريع» فتح أي مجلد على حاسوبك.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_1">يبقى المشروع الذي اخترته فوق مربع الرسائل أثناء الكتابة.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_2">تعمل المكالمة التي تبدأها من جلسة جديدة داخل المشروع الذي اخترته.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_example">اضغط على «جلسة جديدة»، ثم «كل المشاريع»، ثم «اختيار مجلد…»</string>
+
+    <!-- 2026-10-11-04-stop-runs-your-steer -->
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_title">التوجيه أثناء العمل</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_summary">أرسل رسالتك بينما يعمل الوكيل ليقرأها في خطوته التالية، بعد نقل الأوامر الطويلة إلى الخلفية أولًا.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_1">اضغط مطولًا على «إرسال» لاختيار «توجيه» أو «وضع في قائمة الانتظار» لرسالة واحدة.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_2">اضغط مطولًا على رسالة في الانتظار لنقلها إلى قائمة الانتظار أو حذفها.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_3">يتحول زر «إيقاف» فورًا إلى «جارٍ الإيقاف…»، وتُنفَّذ رسالة التوجيه التي أرسلتها بعد ذلك مباشرة.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_example">أثناء تشغيل أمر طويل، أرسل رسالة وراقب انتقال الأمر إلى الخلفية</string>
+
+    <!-- 2026-10-12-01-browser-push-in -->
+    <string name="settings_whatsnew_entry_browser_push_in_title">صفحات المتصفح داخل التطبيق</string>
+    <string name="settings_whatsnew_entry_browser_push_in_summary">عند تفعيل ميزة «المتصفح داخل التطبيق» التجريبية، تفتح الروابط صفحاتها مباشرة فوق الجلسة. اسحب من الحافة للرجوع.</string>
+
+    <!-- 2026-10-12-02-answer-from-the-bar -->
+    <string name="settings_whatsnew_entry_answer_from_the_bar_title">الإجابة من مربع الرسائل</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_summary">تظهر الأسئلة والأذونات مباشرة من مربع الرسائل لتجيب عنها في مكانك: اضغط على خيار، أو اكتب إجابتك أو أملِها صوتيًا.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_1">تعرض الأذونات الأمر أو التعديل قبل السماح به.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_2">يأخذ خيار «رفض» ما كتبته كبديل مطلوب، فيواصل الوكيل عمله.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_3">تعود مسودتك بمجرد الانتهاء من الإجابة.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_example">عندما يطرح الوكيل سؤالًا، اضغط مطولًا على الميكروفون وقل إجابتك</string>
+
+    <!-- 2026-10-12-03-new-messages-divider -->
+    <string name="settings_whatsnew_entry_new_messages_divider_title">تابع من حيث توقفت</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_summary">العودة إلى جلسة تفتحها من الأسفل، مع كل ما وصل أثناء غيابك. ولفتح الرسائل المتراكمة عند فاصل «جديد» بدلًا من ذلك، فعّل «فاصل الرسائل الجديدة» من «الإعدادات › الجلسات».</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_1">تُحدَّث الجلسات التي يُرجّح أن تفتحها فور فتح القائمة الجانبية، لتكون جاهزة عند الضغط عليها.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_2">يحافظ الرجوع إلى الجلسة على أعمالها في الخلفية ومؤشر السياق أثناء التحديث.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_example">ابدأ مهمة طويلة، وانتقل إلى جلسة أخرى، ثم عد إليها بعد وصول الرد</string>
+
+    <!-- 2026-10-12-04-model-list-and-level-meter -->
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_title">منتقي النماذج الجديد</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_summary">اختر النموذج ومستوى التفكير من لوحة «النموذج»، مع ظهور المفضلة في الأعلى. ولتجربة القائمة التي تظهر من مربع الرسائل، فعّل «منتقي النماذج الجديد» من «الإعدادات ← تجريبي».</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_1">استخدم قائمة «التفكير» في لوحة «النموذج» عندما يوفر النموذج عدة مستويات.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_2">اسحب أي نموذج لإضافته إلى المفضلة.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_3">يشير سطر هادئ في الجلسة إلى الموضع الذي بدّلت فيه النموذج أو المستوى.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_example">اضغط على النموذج في مربع الرسائل واختر مستوى التفكير</string>
+
+    <!-- 2026-10-12-05-run-error-line -->
+    <string name="settings_whatsnew_entry_run_error_line_title">عند فشل التشغيل</string>
+    <string name="settings_whatsnew_entry_run_error_line_summary">إذا توقف التشغيل مبكرًا، يوضح لك السبب بكلمات بسيطة مع إجراء مناسب للمتابعة: «تعديل» أو «إيجاز» أو «تبديل النموذج» أو «حاول مرة أخرى».</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_1">يتراجع خيار «تعديل» عن رسالتك ويعيدها إلى مربع الرسائل لإعادة صياغتها.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_2">اضغط مطولًا على السطر لعرض الخطأ الكامل ونسخه.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_3">عندما يعيد الوكيل المحاولة تلقائيًا، يعرض «قيد العمل» عدًا تنازليًا للمحاولة التالية.</string>
+    <string name="settings_whatsnew_entry_run_error_line_example">عندما يُحظر رد، اضغط على «تعديل»، وأعد صياغة الرسالة، ثم أرسلها مجددًا</string>
+
+    <!-- 2026-10-12-06-transcript-keyboard-space -->
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_title">إغلاق سلس للوحة المفاتيح</string>
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_summary">سحب لوحة المفاتيح لإغلاقها لم يعد يترك فراغًا أسفل آخر رسالة.</string>
+
+    <!-- 2026-10-12-07-share-sheet-sends -->
+    <string name="settings_whatsnew_entry_share_sheet_sends_title">الإرسال من قائمة المشاركة</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">شارك أي شيء إلى OpenCode، واختر جلسة، وأضف رسالة، ثم أرسلها دون فتح التطبيق.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">تظهر جلساتك الأخيرة في الصف العلوي من قائمة المشاركة.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">تُرفق ملفات JSON والتصديرات كملفات مع الاحتفاظ بأسمائها كما هي.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">يفتح خيار «متابعة في OpenCode» الجلسة مع وجود ما شاركته في مربع الرسائل.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">إذا تعذّر الإرسال، يرسله خيار «إرسال لاحقًا» في المرة القادمة التي تفتح فيها التطبيق.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">شارك لقطة شاشة إلى OpenCode، واكتب سؤالًا، ثم اضغط على «إرسال»</string>
+
+    <!-- 2026-10-12-09-drawer-keeps-keyboard -->
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">انزلاق لوحة المفاتيح مع القائمة الجانبية</string>
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_summary">فتح قائمة الجلسات أثناء الكتابة يحافظ على تركيز رسالتك، وتنزلق لوحة المفاتيح جانبًا مع الجلسة.</string>
+
+    <!-- 2026-10-12-10-whats-new-page -->
+    <string name="settings_whatsnew_entry_whats_new_page_title">ما الجديد، بشكل أبسط</string>
+    <string name="settings_whatsnew_entry_whats_new_page_summary">تُفتح صفحة «ما الجديد» مثل الإعدادات، مع صفحة لكل ميزة وتجميع للإصلاحات هنا.</string>
+
+    <!-- 2026-10-12-11-catch-up-returns-to-drawer -->
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_title">العودة من «ما فاتك» إلى القائمة الجانبية</string>
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_summary">عند مغادرة «ما فاتك»، تعود إلى قائمة الجلسات كما تركتها.</string>
+
+    <!-- 2026-10-12-12-transcript-day-stamps -->
+    <string name="settings_whatsnew_entry_transcript_day_stamps_title">الأيام في السجل النصي</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_summary">تعرض الجلسة الممتدة لأكثر من يوم اسم اليوم فوق أول رسالة في كل يوم، مثل «الأربعاء 8:24 ص»، وتعرض الوقت فوق الرسالة المرسلة بعد توقف لمدة ساعة.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_1">تظهر الأيام بصيغة «اليوم» أو «أمس» أو اسم اليوم خلال الأسبوع، وبالتاريخ فيما عدا ذلك.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_2">لا تظهر طوابع الوقت لرسائل التوجيه والرسائل في قائمة الانتظار أثناء انتظارها.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_example">افتح جلسة بدأتها في وقت سابق من الأسبوع ومرّر لأعلى</string>
+
+    <!-- 2026-10-12-13-rich-link-previews -->
+    <string name="settings_whatsnew_entry_rich_link_previews_title">معاينة الروابط</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_summary">توضح الروابط أسفل الرد محتواها في سطر واحد لكل رابط: طلب سحب أو مشكلة مع العنوان والحالة، أو إيداع، أو فيديو، أو صفحة.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_1">تعرض طلبات السحب والمشكلات والإيداعات والمستودعات على GitHub عنوانها، مع تمييز حالة مفتوح أو مدمج أو مغلق بالألوان.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_2">تعرض منشورات X اسم الناشر وما كتبه، وتعرض روابط YouTube عنوان الفيديو، بينما تعرض الصفحات الأخرى اسمًا مأخوذًا من الرابط.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_3">تظهر ثلاثة روابط؛ اضغط «المزيد» بجانب «نسخ» لعرض البقية، واضغط مجددًا لطيّها.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_4">اضغط مطولًا على الرابط لمعاينة أكبر، ونسخ الرابط، والمشاركة.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_example">اسأل الوكيل عمّا تغيّر في أحد المستودعات هذا الأسبوع</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_prompt">ما الذي تغيّر في مستودع GitHub أستخدمه هذا الأسبوع؟ أضف الروابط.</string>
+
+    <!-- 2026-10-13-01-rolling-numbers -->
+    <string name="settings_whatsnew_entry_rolling_numbers_title">أرقام متحركة</string>
+    <string name="settings_whatsnew_entry_rolling_numbers_summary">تتغير الأعداد المباشرة رقمًا برقم في شريط العمل بالخلفية، وورقة الجلسة، وصفوف «استخدم N»، و«ما فاتك».</string>
+
+    <!-- 2026-10-13-02-grouped-steering -->
+    <string name="settings_whatsnew_entry_grouped_steering_title">تجميع الرسائل</string>
+    <string name="settings_whatsnew_entry_grouped_steering_summary">تظهر الرسائل التي ترسلها متتاليةً معًا في كتلة واحدة، وتشترك رسائل التوجيه التي تنتظر الوكيل في تسمية «توجيه» واحدة.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_1">تتقارب فقاعات الرسائل المتتالية وتلتحم زواياها عند التقائها.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_2">تحتفظ الصور والملفات بزواياها الدائرية داخل الكتلة.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_3">عندما يستلم الوكيل كل رسالة، تصعد إلى مكانها بحركة واحدة.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_example">أثناء عمل الوكيل، أرسل ثلاث رسائل سريعة، إحداها مع صورة</string>
+
+    <!-- 2026-10-13-03-inline-tool-rows -->
+    <string name="settings_whatsnew_entry_inline_tool_rows_title">صفوف هادئة للأدوات والأسئلة</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_summary">تُفتح مجموعات الأدوات والأسئلة المُجاب عنها في شريط بعرض الشاشة مثل الكود، مع دمج عمليات القراءة المتتالية في صف واحد.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_1">تعرض المجموعات المطوية «استخدم N من الأدوات» وتميّز استدعاءات الأدوات الفاشلة باللون الأحمر.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_2">تعرض صفوف «تنفيذ» أسماء الأدوات التي استدعاها السكربت، وتعرض صفوف «مهارة» اسم المهارة.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_3">تعرض الأسئلة المُجاب عنها السؤال وكل الخيارات المطروحة مع وضع علامة على اختيارك.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_example">اضغط على صف «استخدم N من الأدوات» في جلسة لفتح شريطه</string>
+
+    <!-- 2026-10-13-04-mac-motion-playgrounds -->
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_title">التحكم في ساحة التجربة من Mac</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_summary">عند تفعيل وضع المطور، أقرِن الضبط مع جهاز Mac لإعادة تشغيل حركات ساحة التجربة بالحركة البطيئة وفحص الإطارات الملتقطة.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_1">تضم صفحة الضبط على Mac اختيار ساحة التجربة والإعدادات المسبقة وأدوات إعادة التشغيل، بينما يعرض الهاتف ساحة التجربة فقط.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_2">تعرض البطاقات الموجزة عناصر التحكم الظاهرة على الشاشة، مع إعدادات مسبقة للحركة والتباعد وخيار «الأصلي» لاستعادة الإحساس الافتراضي؛ ويُطبّق كل إعداد مسبق قيمه دفعة واحدة.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_3">تختفي لوحة الضبط العائمة عند اتصال Mac؛ أظهرها بإيماءة الضبط واختر «الخروج من ساحة التجربة» للمغادرة.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_4">تعيد السيناريوهات الثابتة تشغيل الجلسة التجريبية نفسها لتتمكن من مقارنة الحركة بين الإصدارات.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_5">تبدأ الإعادات من جديد وتُسلّم رسائل التوجيه والرسائل في قائمة الانتظار بدلًا من تركها معلّقة.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_6">يتيح لك مشغّل المراجعة على Mac التنقل عبر الأبعاد الملتقطة، ووضع علامة على إطار، وإرسال ملاحظات حول الحركة.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_example">افتح الإعدادات ← المطور، وأقرِن بصفحة الضبط على Mac، ثم جرّب السجل النصي ← بث الرد بسرعة 0.25×</string>
+
+    <!-- 2026-10-13-05-catch-up-flicks -->
+    <string name="settings_whatsnew_entry_catch_up_flicks_title">سحب أسهل في «ما فاتك»</string>
+    <string name="settings_whatsnew_entry_catch_up_flicks_summary">سحبة سريعة أو تمريرة أقصر في «ما فاتك» تكفي لإبعاد البطاقة بدلًا من ارتدادها.</string>
+
+    <!-- 2026-10-14-01-settings-grouped-by-purpose -->
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_title">إعدادات أوضح</string>
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_summary">اعثر على الميزات التجريبية وأدوات المطور في الإعدادات ← تجريبي، والإشعارات داخل التطبيق في «الإشعارات»، وسجل المكالمات في «الصوت».</string>
+
+    <!-- 2026-10-14-02-send-ats-recovery -->
+    <string name="settings_whatsnew_entry_send_ats_recovery_title">إرسال أكثر موثوقية</string>
+    <string name="settings_whatsnew_entry_send_ats_recovery_summary">تُعاد محاولة إرسال الرسائل تلقائيًا إذا رفض نظام iOS مؤقتًا اتصالًا يعمل بالفعل بالخادم.</string>
+
+    <!-- 2026-10-14-03-keyboard-menus-and-header -->
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_title">لوحة مفاتيح وقوائم أكثر ثباتًا</string>
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_summary">اضغط + أثناء الكتابة لفتح المرفقات دون إخفاء لوحة المفاتيح أو تحريك الأزرار، ويبقى تمويه الترويسة ثابتًا أثناء حركة لوحة المفاتيح.</string>
+
+    <!-- 2026-10-14-04-open-links-in-apps -->
+    <string name="settings_whatsnew_entry_open_links_in_apps_title">فتح الروابط في تطبيقاتها</string>
+    <string name="settings_whatsnew_entry_open_links_in_apps_summary">يُفتح الرابط في التطبيق المخصص له مثل GitHub أو YouTube؛ ومع تفعيل ميزة المتصفح داخل التطبيق التجريبية، اضغط مطولًا على الرابط واختر «الفتح في متصفح التطبيق».</string>
+
+    <!-- 2026-10-14-05-session-list-quiet-hierarchy -->
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_title">قائمة جلسات أسهل للقراءة</string>
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_summary">تظهر «مثبّتة» و«الأخيرة» بخط رمادي أصغر، وتبرز الجلسات غير المقروءة والمنتظِرة بخط متوسط، بينما تخفت الجلسات المقروءة قليلًا.</string>
+
+    <!-- 2026-10-14-06-queued-messages-fitted-sheet -->
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_title">رسائل انتظار أكثر ترتيبًا</string>
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_summary">تتناسب ورقة الرسائل في قائمة الانتظار مع عدد رسائلك فقط، مع صفوف مرقّمة وأزرار هادئة لإرسال الرسالة الآن أو إلغائها.</string>
+
+    <!-- 2026-10-14-07-control-center-sessions -->
+    <string name="settings_whatsnew_entry_control_center_sessions_title">مربعات للجلسات</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_summary">أضف مربعًا في الإعدادات السريعة لفتح جلسة أو بدء مكالمة فيها بضغطة واحدة.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_1">يفتح مربع «فتح جلسة» الجديد الجلسة التي تختارها.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_2">يمكن لمربع «بدء مكالمة» الاتصال بجلسة تختارها أو بجلسة جديدة، ويتصل افتراضيًا بآخر جلسة عرضتها ما لم تغيّر ذلك.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_3">اختر من جلساتك المثبّتة والأخيرة؛ ويعرض المربع عنوان الجلسة الحالي.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_4">تفتح المربعات التطبيق فقط؛ لا يُرسل شيء حتى تتحدث أو تكتب.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">افتح الإعدادات السريعة واضغط على تعديل، ثم اسحب مربع «فتح جلسة» الخاص بـ OpenCode إلى مكانه</string>
+
+    <!-- 2026-10-15-01-settings-keyboard-down -->
+    <string name="settings_whatsnew_entry_settings_keyboard_down_title">إخفاء لوحة المفاتيح عند فتح الإعدادات</string>
+    <string name="settings_whatsnew_entry_settings_keyboard_down_summary">فتح الإعدادات من القائمة الجانبية أثناء الكتابة يُخفي لوحة المفاتيح بدلاً من تركها فوق الإعدادات.</string>
+
+    <!-- 2026-10-15-02-session-list-sidebar-grey -->
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_title">قائمة جلسات أوسع</string>
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_summary">أصبحت قائمة الجلسات بعنوان أكبر وترويسات رمادية أكبر لقسمي «مثبّتة» و«الأخيرة» مع مساحة إضافية فوقها؛ افتح القائمة الجانبية لتراها.</string>
+
+    <!-- 2026-10-15-03-voice-varied-acknowledgements -->
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_title">تقليل عبارة «جارٍ التحقق» في المكالمات</string>
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_summary">أثناء المكالمة، يتفاعل الصوت مع كلامك بدلاً من الرد على كل طلب بعبارة «جارٍ التحقق»، ولم يعد الطلب الذي تواصل الحديث أثناءه يُرسل مرتين.</string>
+
+    <!-- 2026-10-15-04-smoother-streaming -->
+    <string name="settings_whatsnew_entry_smoother_streaming_title">تدفق أكثر سلاسة للردود</string>
+    <string name="settings_whatsnew_entry_smoother_streaming_summary">يظهر أحدث سطر في الرد المتدفق بسلاسة دون خفوت أو وميض، ولم تعد الصفوف تتمدد خارج نصها ثم ترتد، كما تظهر عناصر القوائم والعناوين مباشرة بتنسيقها الصحيح بدلاً من البدء بشرطة أو علامة مربع عابرة.</string>
+
+    <!-- 2026-10-15-05-model-list-sheet -->
+    <string name="settings_whatsnew_entry_model_list_sheet_title">قائمة النماذج كبطاقة سفلية</string>
+    <string name="settings_whatsnew_entry_model_list_sheet_summary">عند تفعيل تجربة منتقي النماذج الجديد، يتحول مربع الرسالة إلى بطاقة للنماذج في مكان لوحة المفاتيح وتُغلق لوحة المفاتيح، كما تنطوي بسلاسة مهما كانت سرعة فتحها وإغلاقها.</string>
+
+    <!-- 2026-10-15-06-queued-pill-whole-title -->
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_title">العدد الكامل في قائمة الانتظار</string>
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_summary">تُظهر شارة قائمة الانتظار فوق المحرّر عبارة «2 في قائمة الانتظار» بالكامل بدلاً من قصّها، وتحافظ العدادات المتجددة في باقي التطبيق على جميع أحرفها أيضاً.</string>
+
+    <!-- 2026-10-16-01-plus-menu-photo-sheet -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_title">الصور مكان لوحة المفاتيح</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_summary">عند تفعيل تجربة قائمة + الجديدة، يوسّع خيار الصور قائمة + إلى بطاقة تعرض صورك في مكان لوحة المفاتيح، والضغط المطوّل على + يعرض أحدث صورك: اسحب نحو إحداها وأفلت لإضافتها.</string>
+
+    <!-- 2026-10-16-02-composer-large-text-targets -->
+    <string name="settings_whatsnew_entry_composer_large_text_targets_title">نقر أسهل في المحرّر</string>
+    <string name="settings_whatsnew_entry_composer_large_text_targets_summary">أصبحت أزرار المحرّر أسهل للنقر عند استخدام أحجام النص الكبيرة.</string>
+
+    <!-- 2026-10-16-03-project-pick-haptic -->
+    <string name="settings_whatsnew_entry_project_pick_haptic_title">اهتزاز خفيف عند اختيار مشروع جديد</string>
+    <string name="settings_whatsnew_entry_project_pick_haptic_summary">عند اختيار مشروع مختلف لجلسة جديدة، سواء فوق مربع الرسالة أو من «كل المشاريع»، ستشعر بنبضة اهتزاز خفيفة.</string>
+
+    <!-- 2026-10-16-04-fork-opens-copy -->
+    <string name="settings_whatsnew_entry_fork_opens_copy_title">التفريع يفتح النسخة</string>
+    <string name="settings_whatsnew_entry_fork_opens_copy_summary">عاد خيار التفريع في تفاصيل الجلسة لفتح النسخة الجديدة مباشرة.</string>
+
+    <!-- 2026-10-16-05-transcript-row-targets -->
+    <string name="settings_whatsnew_entry_transcript_row_targets_title">نقر أسهل</string>
+    <string name="settings_whatsnew_entry_transcript_row_targets_summary">أصبح النقر على عنوان بطاقة الجلسة أسهل، ولم يعد VoiceOver أو Voice Control يصل إلى أزرار المحرّر المخفية أثناء الإملاء الصوتي.</string>
+
+    <!-- 2026-10-16-06-image-previews -->
+    <string name="settings_whatsnew_entry_image_previews_title">معاينة الصور</string>
+    <string name="settings_whatsnew_entry_image_previews_summary">تظهر الصور التي يذكرها الوكيل كمعاينات في تخطيط شبكي متناسق، وتُشير الملفات المفقودة إلى ذلك.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_1">تظهر المعاينات أسفل الفقرة التي تذكرها.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_2">اضغط على أي صورة لفتحها بملء الشاشة، واسحب للتنقل بين صور الرد.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_3">تنتظر الصور الموجودة خارج مجلد الجلسة نقرك عليها قبل تحميلها.</string>
+    <string name="settings_whatsnew_entry_image_previews_example">اطلب من الوكيل عرض لقطات الشاشة من مشروعك.</string>
+    <string name="settings_whatsnew_entry_image_previews_prompt">أرني لقطات الشاشة في هذا المشروع.</string>
+
+    <!-- 2026-10-16-07-connection-error-details -->
+    <string name="settings_whatsnew_entry_connection_error_details_title">تفاصيل أوضح لأخطاء الاتصال</string>
+    <string name="settings_whatsnew_entry_connection_error_details_summary">تعرض أخطاء الاتصال رمز الخطأ والعنوان المُجرَّب ونتيجة DNS، مع إرشادات عندما يُحلَّل اسم tailnet خارج Tailscale.</string>
+
+    <!-- 2026-10-16-08-outage-reconnect-delay -->
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_title">إعادة اتصال أسرع</string>
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_summary">تستعيد الجلسات ما فاتها بسرعة أكبر عند عودة الخادم بعد الانقطاع.</string>
+
+    <!-- 2026-10-17-01-every-running-subagent -->
+    <string name="settings_whatsnew_entry_every_running_subagent_title">كل الوكلاء الفرعيين قيد التشغيل</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_summary">يشمل عدد الوكلاء الفرعيين فوق المحرّر الوكلاء المتداخلين ضمن وكلاء فرعيين آخرين، وكذلك في الجلسات التي تضم أكثر من 100 وكيل، تماماً مثل TUI.</string>
+
+    <!-- 2026-10-17-02-session-view-refined-standard -->
+    <string name="settings_whatsnew_entry_session_view_refined_standard_title">تنسيق أوضح لنصوص الردود</string>
+    <string name="settings_whatsnew_entry_session_view_refined_standard_summary">أصبحت عناوين المستوى الثالث أبرز من النص العريض، وخُفّفت حدة النص العادي قليلاً ليبرز الخط العريض، كما حصلت الفقرات وكتل الكود على مساحة إضافية مريحة.</string>
+
+    <!-- 2026-10-17-03-bottom-follow-on-load -->
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_title">البقاء في الأسفل</string>
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_summary">تبقى الجلسات في الأسفل أثناء تحميل المحتوى المتأخر.</string>
+
+    <!-- 2026-10-17-04-drafts-stay-put -->
+    <string name="settings_whatsnew_entry_drafts_stay_put_title">حفظ المسودات في مكانها</string>
+    <string name="settings_whatsnew_entry_drafts_stay_put_summary">تبقى المسودات والصور والمواقع المرفقة والرسائل التي تنتظر الإرسال محفوظة إذا أُغلق التطبيق في الخلفية.</string>
+
+    <!-- 2026-10-18-01-themes -->
+    <string name="settings_whatsnew_entry_themes_title">السمات</string>
+    <string name="settings_whatsnew_entry_themes_summary">اختر سمة للجلسات مثل Tokyo Night أو Catppuccin أو Dracula أو Rosé Pine أو GitHub، مع معاينة فورية أثناء التصفح.</string>
+    <string name="settings_whatsnew_entry_themes_detail_1">تلوّن السمات السجل النصي ورسائلك والكود وتمييز الصياغة والفروقات والروابط.</string>
+    <string name="settings_whatsnew_entry_themes_detail_2">يحدد خيار الوضع في المظهر بين الفاتح أو الداكن أو النظام.</string>
+    <string name="settings_whatsnew_entry_themes_detail_3">تحافظ عناصر التحكم على مظهر Liquid Glass الأصلي في كل سمة.</string>
+    <string name="settings_whatsnew_entry_themes_example">افتح الإعدادات ← المظهر ← السمة وجرّب Tokyo Night.</string>
+
+    <!-- 2026-10-18-02-return-key-sends -->
+    <string name="settings_whatsnew_entry_return_key_sends_title">إعداد مفتاح الإدخال</string>
+    <string name="settings_whatsnew_entry_return_key_sends_summary">أوقف خيار «الإرسال بمفتاح الإدخال» في الإعدادات إذا أردت أن يضيف مفتاح الإدخال سطراً جديداً، أو استخدم Command-Return وShift-Return على لوحة المفاتيح الفعلية.</string>
+
+    <!-- 2026-10-18-03-quote-replies -->
+    <string name="settings_whatsnew_entry_quote_replies_title">اقتباس الردود</string>
+    <string name="settings_whatsnew_entry_quote_replies_summary">حدّد نصاً في رد المساعد واضغط على «اقتباس» لإضافته إلى رسالتك كبطاقة اقتباس.</string>
+
+    <!-- 2026-10-18-04-launch-bloom -->
+    <string name="settings_whatsnew_entry_launch_bloom_title">تأثير فتح التطبيق</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">عند فتح التطبيق من جديد، ينكمش شعار OpenCode بلطف ثم يتفتح مباشرة إلى جلستك.</string>
+
+    <!-- 2026-10-18-05-drag-to-pin -->
+    <string name="settings_whatsnew_entry_drag_to_pin_title">اسحب الجلسة لتثبيتها</string>
+    <string name="settings_whatsnew_entry_drag_to_pin_summary">اضغط مطولاً واسحب أي جلسة للأعلى نحو «مثبّتة» لتثبيتها في ذلك الموضع، أو اسحب جلسة مثبّتة للأسفل نحو «الأخيرة» لإلغاء تثبيتها.</string>
+
+    <!-- 2026-10-19-01-call-tray-colour-blend -->
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_title">انتقال أكثر سلاسة لزر المكالمة</string>
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_summary">عند تفعيل تجربة شريط المكالمة، يتحول زر الاتصال مباشرة وبسلاسة إلى زر «إنهاء» الأحمر عند بدء المكالمة ويعود عند إنهائها، بدلاً من وميض الخلفية.</string>
+
+    <!-- 2026-10-19-02-optical-insets -->
+    <string name="settings_whatsnew_entry_optical_insets_title">محاذاة بصرية متوازنة للأزرار</string>
+    <string name="settings_whatsnew_entry_optical_insets_summary">أصبحت أيقونات + والميكروفون في المحرّر، ورموز شارات العمل في الخلفية وقائمة الانتظار، ورمز «جلسة جديدة» في القائمة الجانبية متمركزة بصرياً داخل الأطراف الدائرية لإطارها الزجاجي. كما أصبح رمز Shell دائرة مثل كرة الوكيل الفرعي دون المؤشر الوامض، ويظهر الاثنان جنباً إلى جنب عند تشغيلهما معاً.</string>
+
+    <!-- 2026-10-19-03-smart-dictation-audio -->
+    <string name="settings_whatsnew_entry_smart_dictation_audio_title">إملاء أكثر سلاسة مع الموسيقى</string>
+    <string name="settings_whatsnew_entry_smart_dictation_audio_summary">الإملاء أثناء تشغيل الموسيقى يحافظ على الصوت بنظام ستيريو على AirPods دون انقطاع بعد دقيقة، وعلى الهاتف وحده يبقى الصوت عبر مكبر الصوت بدلًا من سماعة الأذن.</string>
+
+    <!-- 2026-10-19-04-interrupted-hand -->
+    <string name="settings_whatsnew_entry_interrupted_hand_title">أيقونة يد عند المقاطعة</string>
+    <string name="settings_whatsnew_entry_interrupted_hand_summary">يظهر الآن رمز يد مرفوعة للتشغيل الذي تمت مقاطعته وعملية shell التي تمت مقاطعتها، وتعرض عملية shell التي توقفها «تمت المقاطعة» بدلًا من «تم الإيقاف».</string>
+
+    <!-- 2026-10-19-05-autocomplete-fast-scroll -->
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_title">إكمال تلقائي أسرع</string>
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_summary">عند تفعيل تجربة «الإكمال التلقائي للمحرّر»، تواكب الاقتراحات كتابتك بسرعة، ويتيح سحب القائمة تمريرها دون اختيار أي صف.</string>
+
+    <!-- 2026-10-19-06-experimental-groups -->
+    <string name="settings_whatsnew_entry_experimental_groups_title">تجميع التجارب</string>
+    <string name="settings_whatsnew_entry_experimental_groups_summary">أصبحت التجارب في الإعدادات ← الميزات التجريبية مجمّعة، وللمكالمات خيار واحد هو «نمط المكالمة».</string>
+
+    <!-- 2026-10-19-07-model-picker-standard-sheet -->
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_title">منتقي النماذج كلوحة قياسية</string>
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_summary">عند تفعيل تجربة «منتقي النماذج الجديد»، يفتح النموذج في مربع الرسائل لوحة قياسية يحتوي فيها كل نموذج على قائمة خاصة بمستوى التفكير. وأصبح المنتقي السابق باسم «منتقي النماذج المخصص» في الإعدادات › الميزات التجريبية.</string>
+
+    <!-- 2026-10-19-08-problem-reports-reach-session -->
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_title">البلاغات تصل إلى الجلسة</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_summary">يرسل خيار «الإبلاغ عن مشكلة» ملاحظتك الآن أيضًا إلى الجلسة التي أبلغت منها، مع إرفاق التقرير الكامل ليقرأه الوكيل.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_1">تبدأ الرسالة بسطر بلاغ عن مشكلة، وملاحظتك، ومعرّف البلاغ، ورابط لسجل التتبع المرفوع.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_2">تصل بيانات الجهاز والإصدار والشاشة والمخطط الزمني وسجل التطبيق كملف مرفق، تمامًا مثل أي ملف ترفقه بنفسك.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_3">من «الرئيسية» يُرسل البلاغ إلى أحدث جلسة لديك.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_4">إذا فشل الرفع، تصل الملاحظة والملخص مع الإشارة إلى ذلك؛ وعند الضغط على «حاول مرة أخرى» يُرسل رابط التتبع فقط.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_5">يظهر تأكيد «تم الإرسال إلى الجلسة» فور وصوله.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_example">افتح قائمة الجلسة، واختر «الإبلاغ عن مشكلة»، وأضف ملاحظة ثم اضغط على «إرسال»</string>
+
+    <!-- 2026-10-19-09-team-scrawl-feedback -->
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_title">ملاحظات Scrawl للفريق</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_summary">انضم إلى «ملاحظات الفريق» عبر رابطك الشخصي لإرسال تسجيلات Scrawl بثلاثة أصابع والتشخيصات المنقّحة إلى قائمة الانتظار المشتركة في لوحة المشكلات.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_1">افتح رابط opencode://team/join الخاص بك لمراجعة ما يتم جمعه والموافقة عليه.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_2">يرشدك شرح تفاعلي من ثلاث خطوات إلى الضغط المطوّل بثلاثة أصابع، والتحدث والرسم، وإرسال مقطع تجريبي إلى مسار الاختبار.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_3">يرفق كل تسجيل المخطط الزمني المنقّح نفسه وسجل التطبيق وتشخيصات Motion Watch كما في «الإبلاغ عن مشكلة».</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_4">يمكنك إعادة الشرح أو مغادرة «ملاحظات الفريق» في أي وقت من الإعدادات › المطور.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_example">افتح الإعدادات › المطور للتحقق من حالة «ملاحظات الفريق» أو إعادة الشرح.</string>
+
+    <!-- 2026-10-19-10-scrawl-faster-start -->
+    <string name="settings_whatsnew_entry_scrawl_faster_start_title">بدء أسرع لـ Scrawl</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_summary">تظهر عناصر تحكم Scrawl أثناء بدء تشغيل الميكروفون والمسجّل.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_1">تُحفظ ضغطات «رسم» و«إرسال» و«تجاهل» ريثما يصبح التسجيل جاهزًا.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_2">يهيّئ الضغط المطوّل بثلاثة أصابع الطبقة العلوية دون تشغيل الميكروفون مبكرًا.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_3">تم إصلاح تعطل كان يحدث عند إعادة تشغيل ميكروفون Scrawl أثناء تغيير مسار الصوت.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_example">على جهاز مقترن، اضغط مطوّلًا بثلاثة أصابع لبدء التسجيل</string>
+
+    <!-- 2026-10-20-01-call-tray-docks-in-drawer -->
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_title">شريط المكالمة في القائمة الجانبية</string>
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_summary">عند تفعيل تجربة «شريط المكالمة»، يؤدي فتح القائمة الجانبية أثناء المكالمة إلى نقل الشريط أسفل «جلسة جديدة» مع مؤشر الصوت و«كتم» و«إنهاء»، ويعود مكانه عند إغلاقها.</string>
+
+    <!-- 2026-10-20-02-markdown-streams-smoothly -->
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_title">تدفق أكثر سلاسة للردود</string>
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_summary">تبقى الردود الطويلة سريعة أثناء تدفقها، وتظهر النصوص العريضة والأكواد والروابط غير المكتملة منسّقة بدلًا من عرضها بصيغة Markdown خام.</string>
+
+    <!-- 2026-10-20-04-return-newline-default -->
+    <string name="settings_whatsnew_entry_return_newline_default_title">مفتاح الإدخال يضيف سطرًا جديدًا</string>
+    <string name="settings_whatsnew_entry_return_newline_default_summary">يضيف مفتاح الإدخال الآن سطرًا جديدًا افتراضيًا. فعّل «الإرسال بمفتاح الإدخال» في الإعدادات › الجلسات للإرسال به، أو استخدم Ctrl+Enter على لوحة مفاتيح فعلية.</string>
+
+    <!-- 2026-10-20-05-drawer-session-alignment -->
+    <string name="settings_whatsnew_entry_drawer_session_alignment_title">محاذاة عناصر القائمة الجانبية</string>
+    <string name="settings_whatsnew_entry_drawer_session_alignment_summary">تصطف أزرار «بحث» و«جلسة جديدة» و«الإعدادات» بمحاذاة ترويسة الجلسة ومربع الرسائل على الهواتف والأجهزة اللوحية.</string>
+
+    <!-- 2026-10-20-06-call-tray-switch-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_title">عناصر تحكم أكثر ثباتًا للمكالمة</string>
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_summary">تستمر الموجة الصوتية للمكالمة في الحركة عند التبديل بين الجلسات، وتبقى عناصر التحكم ثابتة المستوى عند فتح قائمة الجلسات.</string>
+
+    <!-- 2026-10-20-07-voice-delegation-visible-on-admission -->
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_title">ظهور رسائل الصوت فورًا</string>
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_summary">تظهر الرسائل التي يرسلها «الصوت» إلى الجلسة فور قبول الخادم لها، حتى عند تأخر تحديثات الجلسة.</string>
+
+    <!-- 2026-10-20-08-inline-image-links -->
+    <string name="settings_whatsnew_entry_inline_image_links_title">معاينة روابط الصور</string>
+    <string name="settings_whatsnew_entry_inline_image_links_summary">فعّل «معاينة روابط الصور» في الإعدادات › الميزات التجريبية › السجل النصي لمعاينة الصور المرتبطة داخل الردود. اضغط على الصورة المصغّرة لفتحها بملء الشاشة وتكبيرها.</string>
+
+    <!-- 2026-10-20-09-smooth-link-preview-arrival -->
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_title">معاينات روابط أكثر سلاسة</string>
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_summary">تظهر معاينات الروابط تدريجيًا أثناء تحميلها، وتتحرك الصفوف أسفلها بانسيابية عند تغيّر ارتفاع العنوان.</string>
+
+    <!-- 2026-10-20-10-subagent-capsule-press -->
+    <string name="settings_whatsnew_entry_subagent_capsule_press_title">كبسولة نشاط دائرية الحواف</string>
+    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">تحافظ كبسولة الوكيل الفرعي وعملية shell على طرفيها المستديرين أثناء الضغط عليها.</string>
+
+    <!-- 2026-10-20-11-advanced-settings-open -->
+    <string name="settings_whatsnew_entry_advanced_settings_open_title">إعدادات متقدمة أبسط</string>
+    <string name="settings_whatsnew_entry_advanced_settings_open_summary">أصبحت كل التجارب في الإعدادات › الميزات التجريبية ضمن مجموعات مفتوحة، وتم دمج منتقيات النماذج في خيار واحد هو «منتقي النماذج»، ويمكنك الضغط في أي مكان على صف الخيار لتغييره.</string>
+
+    <!-- 2026-10-20-12-revert-to-here -->
+    <string name="settings_whatsnew_entry_revert_to_here_title">الرجوع إلى هنا</string>
+    <string name="settings_whatsnew_entry_revert_to_here_summary">اضغط مطوّلًا على إحدى رسائلك واختر «الرجوع إلى هنا» للعودة إلى تلك النقطة وتعديلها.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_1">تعود كلمات الرسالة وصورها وملفاتها إلى مربع الرسائل.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_2">يعيد «تراجع» جولات المحادثة وتغييرات ملفاتها إلى أن ترسل رسالة جديدة.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_3">يتوفر هذا الخيار عندما لا يكون الوكيل قيد العمل.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_example">اضغط مطوّلًا على رسالة أرسلتها سابقًا واختر «الرجوع إلى هنا».</string>
+
+    <!-- 2026-10-20-13-drag-from-transcript -->
+    <string name="settings_whatsnew_entry_drag_from_transcript_title">السحب من الجلسة</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_summary">اضغط مطوّلًا واسحب الكود والصور والملفات والروابط والرسائل من الجلسة إلى تطبيقات أخرى.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_1">تصل مقاطع الكود كنص مع لغتها البرمجية.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_2">الصور والملفات التي كتبها الوكيل تصل كملفات.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_3">أفلت أيًا منها في مربع الرسائل لإرفاقها أو لصقها.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_4">التمرير وتحديد النص والقوائم تعمل كما في السابق.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_example">حدّد سطر كود في أحد الردود، ثم اضغط مطوّلًا على التحديد واسحب الكتلة إلى تطبيق الملاحظات.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_prompt">اكتب دالة Swift قصيرة تعكس نصًا، داخل كتلة كود.</string>
+
+    <!-- 2026-10-20-14-tuning-glass-tap-targets -->
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_title">عناصر ضبط أسهل</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_summary">أصبحت مساحة النقر أكبر لشريط الضبط المطوي وعلامة الحافة.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_detail_1">تحافظ واجهتاهما الزجاجيتان على الحجم نفسه.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_example">اطوِ لوحة الضبط، ثم انقر بالقرب من حافة شريطها أو علامتها</string>
+
+    <!-- 2026-10-20-15-new-session-project-continuity -->
+    <string name="settings_whatsnew_entry_new_session_project_continuity_title">اختيار مشاريع أكثر ثباتًا</string>
+    <string name="settings_whatsnew_entry_new_session_project_continuity_summary">تحافظ المجلدات الأخيرة على أماكنها أثناء اختيار مشروع، ويتغير اسم الترويسة بسلاسة، كما تعرض لوحة المشروع مسارات المجلدات بوضوح أكبر.</string>
+
+    <!-- 2026-10-20-16-simple-session-loading -->
+    <string name="settings_whatsnew_entry_simple_session_loading_title">تحميل أهدأ للجلسات</string>
+    <string name="settings_whatsnew_entry_simple_session_loading_summary">يظهر شعار صغير وثابت تدريجيًا فقط عندما يستغرق تحميل الجلسة لحظة، ثم يتلاشى لتظهر رسائلها.</string>
+
+    <!-- 2026-10-20-17-voice-route-consistency -->
+    <string name="settings_whatsnew_entry_voice_route_consistency_title">إصلاحات الاتصال الصوتي</string>
+    <string name="settings_whatsnew_entry_voice_route_consistency_summary">يواصل Grok استخدام مفتاح xAI الخاص بك عندما يشغّل الخادم المكالمات، كما يعرّف Gemini عن نفسه بشكل صحيح.</string>
+
+    <!-- 2026-10-20-18-call-tray-edge-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_title">حركة شريط المكالمة</string>
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_summary">تتبع الموجة الصوتية في شريط المكالمة حافته المستديرة أثناء فتحه وانتقاله داخل القائمة الجانبية أو خارجها.</string>
+
+    <!-- 2026-10-21-01-call-tray-keyboard-return -->
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_title">عودة شريط المكالمة</string>
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_summary">يبقى شريط المكالمة ظاهرًا عند إغلاق القائمة الجانبية وعودة لوحة المفاتيح.</string>
+
+    <!-- 2026-10-21-02-drawer-title-fade -->
+    <string name="settings_whatsnew_entry_drawer_title_fade_title">عناوين أطول للجلسات</string>
+    <string name="settings_whatsnew_entry_drawer_title_fade_summary">تمتد عناوين الجلسات الطويلة في الشريط الجانبي حتى الحافة وتتلاشى بدلًا من توقفها مبكرًا بثلاث نقاط.</string>
+
+    <!-- 2026-10-21-03-call-sounds-from-the-tap -->
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_title">أصوات مكالمات أسرع</string>
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_summary">تبدأ نغمات اتصال المكالمة مع أول حركة بدلًا من الانتظار ثانيتين بعد النقر.</string>
+
+    <!-- 2026-10-21-04-calm-wireframe-launch -->
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_title">تحميل أهدأ</string>
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_summary">تُفتح الجلسات المخزّنة مؤقتًا فورًا؛ أما الجلسة التي تستغرق لحظة للتحميل فتعرض فقاعات رسائل نابضة تتلاشى لتظهر رسائلك.</string>
+
+    <!-- 2026-10-21-05-request-dictation-last-line -->
+    <string name="settings_whatsnew_entry_request_dictation_last_line_title">الإملاء يعرض نهايته</string>
+    <string name="settings_whatsnew_entry_request_dictation_last_line_summary">على iOS 26، يعرض الإملاء الطويل بعد إيقافه في مربع الرد على طلب معلّق أسطره الأخيرة بدلًا من نص من منتصفه.</string>
+
+    <!-- 2026-10-21-06-first-run-pairing-fixes -->
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_title">إقران أول أوضح</string>
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">عند اللصق والحافظة فارغة تظهر رسالة بذلك بجانب «لصق»، ولم يعد الإعداد يَعِد بوصول عن بُعد خلال نصف دقيقة.</string>
+
+    <!-- 2026-10-21-07-welcome-pairing-copy -->
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">الإقران من تطبيق OpenCode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">توجّهك شاشة الترحيب إلى الإعدادات ← الإقران في OpenCode على حاسوبك، أو إلى الأمر /pair في المحطة الطرفية، مع أمر التثبيت لمن لم يثبّت OpenCode بعد.</string>
+
+    <!-- 2026-10-21-08-session-id-links -->
+    <string name="settings_whatsnew_entry_session_id_links_title">روابط الجلسات</string>
+    <string name="settings_whatsnew_entry_session_id_links_summary">يظهر معرّف الجلسة في الرد كعنوان لتلك الجلسة. انقر عليه لفتح الجلسة.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_1">يُفتح معرّف الوكيل الفرعي فوق الجلسة الحالية، وزر رجوع يعيدك إليها.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_2">اضغط مطوّلًا على أي رابط لنسخ معرّفه.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_3">يظهر المعرّف الذي لا يعرفه هذا الخادم بشكل مختصر.</string>
+    <string name="settings_whatsnew_entry_session_id_links_example">اطلب من الوكيل ذكر جلسة أخرى بمعرّفها، ثم انقر على العنوان.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">اعرض أحدث خمس جلسات OpenCode لدي مع معرّفات الجلسات الخاصة بها.</string>
+
+    <!-- 2026-10-21-10-ipad-multiple-windows -->
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_title">نوافذ متعددة على الأجهزة اللوحية</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_summary">على الجهاز اللوحي، افتح الجلسات في نوافذ مستقلة واعرض نافذتين جنبًا إلى جنب.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_1">اضغط مطوّلًا على جلسة في الشريط الجانبي واختر «فتح في نافذة جديدة».</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_2">لكل نافذة جلستها وشريطها الجانبي ومربع رسائلها الخاص.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_3">الجلسات المثبّتة والمقروءة وخوادمك تبقى نفسها في كل نافذة.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_4">تعود النوافذ إلى الجلسة نفسها التي كانت تعرضها.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_example">اضغط مطوّلًا على جلسة في الشريط الجانبي، واختر «فتح في نافذة جديدة»، ثم ضعها بجانب الأولى.</string>
+
+    <!-- 2026-10-21-11-plain-launch -->
+    <string name="settings_whatsnew_entry_plain_launch_title">تشغيل بسيط</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">يفتح OpenCode على شاشة بسيطة وينتقل مباشرة إلى جلستك فور جاهزيتها، من دون حركة تحميل.</string>
+
+    <!-- 2026-10-21-12-breath-ping-call-sounds -->
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">أصوات مكالمات أهدأ</string>
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_summary">تتصل المكالمات وتُصدر تنبيهاتها وتُنهى بنغمات ناعمة وهادئة لا تزعج المحادثة.</string>
+
+    <!-- 2026-10-21-13-smoother-session-list -->
+    <string name="settings_whatsnew_entry_smoother_session_list_title">قائمة جلسات أكثر سلاسة</string>
+    <string name="settings_whatsnew_entry_smoother_session_list_summary">تتمرّر قائمة الجلسات في الشريط الجانبي بسلاسة أثناء عمل الجلسات، والضغط المطوّل على جلسة يفتح قائمتها مع بقاء الصف بحجمه نفسه.</string>
+
+    <!-- 2026-10-22-01-whats-new-actions -->
+    <string name="settings_whatsnew_entry_whats_new_actions_title">افتح وجرّب من «ما الجديد»</string>
+    <string name="settings_whatsnew_entry_whats_new_actions_summary">تحتوي صفحة كل ميزة في «ما الجديد» على زر يفتح إعدادها، مثل «السمات»، أو يبدأ جلسة جديدة بموجّه جاهز لتجرّبه.</string>
+
+    <!-- 2026-10-22-02-project-icons-current-discovery -->
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_title">إصلاحات أيقونات المشاريع</string>
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_summary">عند تفعيل «أيقونات المشاريع»، يعرض الشريط الجانبي أيضًا الأيقونات التي يعثر عليها الخادم في حزم Icon Composer.</string>
+
+    <!-- 2026-10-22-03-new-divider-off-page -->
+    <string name="settings_whatsnew_entry_new_divider_off_page_title">«جديد» عند الحاجة فقط</string>
+    <string name="settings_whatsnew_entry_new_divider_off_page_summary">عند تفعيل تجربة «فاصل الرسائل الجديدة»، لا تُشير علامة «جديد» إلى ما وصل إلا عندما يتجاوز ما تتسع له الشاشة.</string>
+
+    <!-- 2026-10-22-04-catch-up-all-caught-up-row -->
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_title">اطّلعت على الكل</string>
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_summary">تعيدك قراءة آخر جلسة في «ما فاتك» مباشرة إلى الشريط الجانبي، حيث يتغير وضع «ما فاتك» إلى «اطّلعت على الكل».</string>
+
+    <!-- 2026-10-23-01-session-mentions -->
+    <string name="settings_whatsnew_entry_session_mentions_title">الإشارة إلى الجلسات</string>
+    <string name="settings_whatsnew_entry_session_mentions_summary">عند تفعيل تجربة الإكمال التلقائي في المحرّر، اكتب @ للإشارة إلى جلسة أخرى بعنوانها، تمامًا كما على سطح المكتب.</string>
+
+    <!-- 2026-10-23-02-gpt-live-own-key -->
+    <string name="settings_whatsnew_entry_gpt_live_own_key_title">مفاتيح GPT-Live</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">يمكن لمكالمات GPT-Live استخدام مفتاح OpenAI الخاص بك، أو مفتاح OpenAI الخاص بخادمك، أو اتصاله بـ OpenCode Console.</string>
+
+    <!-- 2026-10-23-03-pair-opens-drawer -->
+    <string name="settings_whatsnew_entry_pair_opens_drawer_title">تابع من حيث توقفت</string>
+    <string name="settings_whatsnew_entry_pair_opens_drawer_summary">بعد إقران كمبيوتر جديد، تُفتح القائمة الجانبية على جلساته الأخيرة لتختار إحداها بدلًا من تركك في جلسة فارغة.</string>
+
+    <!-- 2026-10-23-04-voice-server-picker -->
+    <string name="settings_whatsnew_entry_voice_server_picker_title">اختيار خادم الصوت</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">في الإعدادات › الصوت › موفر الصوت، اختر الخادم المحفوظ الذي تمر عبره مكالماتك، أو حساب OpenAI الخاص بك على هذا %1$s.</string>
+
+    <!-- 2026-10-24-01-living-orb-floats -->
+    <string name="settings_whatsnew_entry_living_orb_floats_title">الكرة الحية تطفو في كل مكان</string>
+    <string name="settings_whatsnew_entry_living_orb_floats_summary">أصبحت الكرة الحية الآن هي «نمط المكالمة» العائم في الإعدادات › الميزات التجريبية › المكالمات. صارت أكبر، وتبقى فوق الإعدادات وكل الشاشات، وتتحرك مع كلا الصوتين، لكلٍّ منهما لونه الخاص عند التحدث معًا. اضغط عليها لتتوسع إلى بطاقة، واسحب لأعلى لعرض المكالمة كاملةً وسجلّها النصي، واسحب لأسفل لتصغيرها مجددًا. يغيّر خيار «الكرة» أسفل «نمط المكالمة» مظهرها.</string>
+
+    <!-- 2026-10-24-02-new-messages-divider-on -->
+    <string name="settings_whatsnew_entry_new_messages_divider_on_title">فاصل الرسائل الجديدة</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_summary">عندما يصل رد أثناء غيابك ويكون أطول من الشاشة، تُفتح الجلسة عند فاصل «جديد» في بدايته.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_1">الرد الذي يتسع على الشاشة يُفتح عند نهايته دون فاصل.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_2">الردود التي تتدفق أثناء مشاهدتك لا توضع عليها علامة.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_3">الوصول بالقراءة إلى النهاية يزيل الفاصل.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_4">يمكنك إيقافه من الإعدادات › الجلسات.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_example">اطلب ردًا طويلًا، وانتقل إلى تطبيق آخر حتى ينتهي، ثم عُد.</string>
+
+    <!-- 2026-10-24-03-composer-keyboard-morph -->
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_title">المحرّر يتبع لوحة المفاتيح</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_summary">تُفتح عناصر تحكم المحرّر مع لوحة المفاتيح وتتحرك معها عند سحبها لأعلى ولأسفل.</string>
+
+    <!-- 2026-10-24-04-composer-photo-viewer -->
+    <string name="settings_whatsnew_entry_composer_photo_viewer_title">صور المحرّر بملء الشاشة</string>
+    <string name="settings_whatsnew_entry_composer_photo_viewer_summary">اضغط على أي صورة في المحرّر لعرضها بملء الشاشة، ومرّر للتنقل بين الصور، وأزِل ما لا تريده قبل الإرسال.</string>
+
+    <!-- 2026-10-24-05-plus-menu-photo-picker -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_title">منتقي صور جديد</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_summary">فعّل «قائمة + الجديدة» في الإعدادات › الميزات التجريبية › المحرّر لاختيار ما يصل إلى 8 صور أخيرة مباشرة من قائمة +، وتصفّح «كل الصور»، ومشاهدتها تطير إلى المحرّر ثم إلى الجلسة.</string>
+
+    <!-- 2026-10-24-06-project-icons-lit -->
+    <string name="settings_whatsnew_entry_project_icons_lit_title">أيقونات مشاريع مضاءة</string>
+    <string name="settings_whatsnew_entry_project_icons_lit_summary">عند تفعيل «أيقونات المشاريع»، تلتقط أيقونات القائمة الجانبية الضوء: إضاءة ناعمة من الأعلى، وحافة زجاجية دقيقة، وظل لطيف.</string>
+
+    <!-- 2026-10-24-07-session-live-activity -->
+    <string name="settings_whatsnew_entry_session_live_activity_title">التحديثات المباشرة للجلسة</string>
+    <string name="settings_whatsnew_entry_session_live_activity_summary">فعّل «التحديثات المباشرة للجلسة» في الإعدادات › الميزات التجريبية › القائمة الجانبية لمتابعة المهمة التي ترسلها في إشعار مباشر، وعلى شاشة القفل أيضًا، حتى تنتهي أو تحتاج إلى إدخالك.</string>
+
+    <!-- 2026-10-24-08-sign-in-failed-edit-server -->
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_title">إصلاح تسجيل الدخول المرفوض</string>
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_summary">عندما يرفض الخادم كلمة المرور، تعرض قائمة الخادم في القائمة الجانبية خيار «تعديل الخادم…» بدلًا من «حاول مرة أخرى» الذي لم يكن يجدي نفعًا. كما توجّه شاشة الترحيب الآن إلى تشغيل opencode pair --remote في المحطة الطرفية.</string>
+
+    <!-- 2026-10-25-01-voice-app-screenshot -->
+    <string name="settings_whatsnew_entry_voice_app_screenshot_title">لقطات شاشة بالصوت</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_summary">أثناء مكالمة صوتية، قُل «انظر إلى هذا» فتُرسل شاشة التطبيق إلى جلسة مع ملاحظاتك.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_1">يُرسل شاشة التطبيق نفسها فقط، مع اسم الشاشة وحالة المكالمة والتطبيق.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_2">اطلب إرفاق سجل المكالمة أو سجلات التطبيق الأخيرة معها؛ وتُحجب العناوين وبيانات الاعتماد.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_3">لا يلتقط الشاشة أثناء ظهور شاشة تسجيل الدخول أو حقل كلمة المرور.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_example">في مكالمة صوتية، قُل «التقط لقطة شاشة، هذا الصف غير محاذٍ»</string>
+
+    <!-- 2026-10-25-02-voice-background-results -->
+    <string name="settings_whatsnew_entry_voice_background_results_title">نتائج الخلفية في المكالمات</string>
+    <string name="settings_whatsnew_entry_voice_background_results_summary">عندما تبدأ جلسة طلبتها أثناء مكالمة العمل في الخلفية، تخبرك المكالمة بما توصلت إليه فور انتهائها، حتى بعد انتقالك إلى أمور أخرى.</string>
+
+    <!-- 2026-10-25-03-sound-effects-experiment -->
+    <string name="settings_whatsnew_entry_sound_effects_experiment_title">المؤثرات الصوتية</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_summary">ميزة تجريبية تُشغّل أصواتًا هادئة مع الاهتزاز عند وصول الردود والطلبات وفي «ما فاتك» وعند فشل الإرسال.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_1">يكتمها وضعا الصامت والاهتزاز، وتستمر الموسيقى في التشغيل.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_2">تبقى صامتة أثناء المكالمة أو الإملاء أو تشغيل الوسائط، وفي الخلفية.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_3">يظهر «مستوى الصوت» وخيار «صوت الإرسال» الاختياري أسفل مفتاح التبديل.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_example">فعّل «المؤثرات الصوتية» في الإعدادات › الميزات التجريبية، ثم انتظر ردًا في جلسة أخرى</string>
+
+    <!-- 2026-10-25-90-session-title-first-prompt -->
+    <string name="settings_whatsnew_entry_session_title_first_prompt_title">عناوين من أول موجّه</string>
+    <string name="settings_whatsnew_entry_session_title_first_prompt_summary">تعرض الجلسات التي بلا عنوان أول موجّه فيها، في سطر واحد، إلى أن يسمّيها الخادم.</string>
+
+    <!-- 2026-10-26-01-settings-sessions-page -->
+    <string name="settings_whatsnew_entry_settings_sessions_page_title">إعدادات الجلسات</string>
+    <string name="settings_whatsnew_entry_settings_sessions_page_summary">أصبحت الإعدادات تضم صفحة «الجلسات» الجديدة، حيث يظهر «فاصل الرسائل الجديدة» فوق «مفتاح الإدخال يرسل»، وأصبح قسم «متقدم» الآن صفّين: «الميزات التجريبية» و«المطور».</string>
+
+    <!-- 2026-10-26-02-project-icons-default -->
+    <string name="settings_whatsnew_entry_project_icons_default_title">تفعيل أيقونات المشاريع</string>
+    <string name="settings_whatsnew_entry_project_icons_default_summary">تظهر أيقونات المشاريع الآن بجانب عناوين الجلسات. يمكنك إيقافها من الإعدادات › الميزات التجريبية.</string>
+
+    <!-- 2026-10-26-03-plus-menu-over-keyboard -->
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_title">الصور فوق لوحة المفاتيح</string>
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_summary">عند تفعيل «قائمة + الجديدة»، تُفتح قائمة + فوق لوحة المفاتيح، وتنفتح منها «الصور» في لوحة تمتد إلى حواف الشاشة ثم تنطوي عائدةً دون إخفاء لوحة المفاتيح.</string>
+
+    <!-- 2026-10-26-04-living-orb-connect-motion -->
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_title">حركة اتصال الكرة</string>
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_summary">عند تفعيل «الكرة الحية»، يرتفع زر المكالمة متحولًا إلى الكرة ويدور أثناء الاتصال، ثم يعود إلى الزر عند انتهائها. وإعادة الاتصال فورًا تبدأ مكالمة جديدة بدلًا من التعليق.</string>
+
+    <!-- 2026-10-26-05-living-orb-presets -->
+    <string name="settings_whatsnew_entry_living_orb_presets_title">إعدادات الكرة المسبقة ونمط «أنيق»</string>
+    <string name="settings_whatsnew_entry_living_orb_presets_summary">يُفتح خيار «الكرة» أسفل «نمط المكالمة» في الإعدادات › الميزات التجريبية › المكالمات الآن على نمط «أنيق»، مع معاينة مباشرة أكبر وصفّ من الإعدادات المسبقة. احفظ إعداداتك الخاصة، وأعِد تسميتها، وانسخ أو الصق أي إعداد لمشاركته.</string>
+
+    <!-- 2026-10-26-06-send-after-a-pause -->
+    <string name="settings_whatsnew_entry_send_after_a_pause_title">إرسال أكثر سلاسة بعد التوقف</string>
+    <string name="settings_whatsnew_entry_send_after_a_pause_summary">الرسالة التي ترسلها بعد فترة توقف تصعد الآن مباشرة من المحرّر إلى فقاعتها، بدلًا من الهبوط أولًا نحو المحرّر أسفل طابعها الزمني.</string>
+
+    <!-- 2026-10-27-01-steadier-round-trip -->
+    <string name="settings_whatsnew_entry_steadier_round_trip_title">زمن استجابة أكثر ثباتًا</string>
+    <string name="settings_whatsnew_entry_steadier_round_trip_summary">أصبح رقم ms في بطاقة الاتصال الآن متوسطًا متجددًا لآخر بضعة فحوصات، بحيث لا يؤدي رد بطيء واحد إلا إلى تغييره قليلًا بدلًا من قفزه فجأة.</string>
+
+    <!-- 2026-10-27-02-drawer-drag-follows-finger -->
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_title">سحب القائمة الجانبية يتبع إصبعك</string>
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_summary">الجلسة التي تسحبها في القائمة الجانبية تبقى الآن تحت إصبعك مباشرة، وتتحرك فوق الترويسة، وتمرّر القائمة عند حوافها، وترتد إلى مكانها عند إفلاتها.</string>
+
+    <!-- 2026-10-27-03-inbox-sidebar-experiment -->
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_title">صندوق الوارد الجانبي</string>
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_summary">فعّل «صندوق الوارد الجانبي» في الإعدادات › تجريبي › القائمة الجانبية لعرض جلساتك كصندوق وارد: ما يحتاج إلى إدخالك أولًا، ثم غير المقروءة، مع مشروع كل جلسة وآخر رد فيها. اسحب لتحديد جلسة كمقروءة أو أرشفتها.</string>
+
+    <!-- 2026-10-28-01-first-pairing-ready-session -->
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_title">جلسة أولى جاهزة</string>
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">إقران جهاز الكمبيوتر الأول يفتح الآن جلسة جديدة في أحدث مشروع فيه، مع بضعة أسئلة لتجربتها، ونقرة تؤكد أنك متصل. كما يبدأ التثبيت الجديد وقسم «ما الجديد» مقروء بالفعل.</string>
+
+    <!-- 2026-10-29-01-composer-text-selection -->
+    <string name="settings_whatsnew_entry_composer_text_selection_title">تحديد النص في المحرّر</string>
+    <string name="settings_whatsnew_entry_composer_text_selection_summary">سحب مقابض التحديد أو العدسة المكبّرة في المسودة لم يعد يُخفي لوحة المفاتيح أو يحرّك المحرّر لأعلى أو لأسفل.</string>
+
+    <!-- 2026-10-30-01-voice-waits-for-you -->
+    <string name="settings_whatsnew_entry_voice_waits_for_you_title">المكالمات تنتظر حتى تنتهي</string>
+    <string name="settings_whatsnew_entry_voice_waits_for_you_summary">الوكيل الصوتي لم يعد يقاطعك: التحديثات تنتظر حتى تنتهي من الكلام، وإذا تكلمت أثناء حديثه يتوقف.</string>
+
+    <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">المكالمات الصوتية تستخدم أصوات Wisp</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_summary">تبدأ المكالمات بنفَس ناعم فوق نغمة اتصال خافتة، وترنّ عند الاتصال، وتصدر نقرات خفيفة بينما يطّلع الوكيل على الأشياء أو يفتحها أو يشغّلها، وتنتهي بتنهيدة هادئة. اختر مجموعة أخرى في الإعدادات › الصوت › أصوات المكالمات.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">كرة الصوت أصبحت الآن Wisp</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">كرة المكالمة أصبحت الآن بمظهر Wisp: عدسة زجاجية فوق نقاط متوهجة يضيئها كلا الصوتين، مع حالات Wisp للاتصال والاستماع والعمل والتحدث وانتظارك. إنه نمط الكرة الوحيد الآن، لذا أُزيلت الأنماط القديمة وإعدادات الكرة.</string>
+
+    <!-- 2026-10-31-02-move-session-folder-gone -->
+    <string name="settings_whatsnew_entry_move_session_folder_gone_title">بقاء الجلسات بعد حذف مجلدها</string>
+    <string name="settings_whatsnew_entry_move_session_folder_gone_summary">عندما يختفي مجلد الجلسة، مثل مساحة عمل محذوفة، يُعرض عليك عند فشل الإرسال نقلها إلى مجلد المشروع وإعادة الإرسال.</string>
+
+    <!-- 2026-11-01-01-call-card-takes-over -->
+    <string name="settings_whatsnew_entry_call_card_takes_over_title">بطاقة المكالمة تملأ أسفل الشاشة</string>
+    <string name="settings_whatsnew_entry_call_card_takes_over_summary">في «الكرة الحية»، تملأ بطاقة المكالمة الآن أسفل الشاشة فوق حقل الرسالة بهوامش متساوية من كل الجهات، حتى لا تضغطها لوحة المفاتيح بعد الآن. صغّرها مرة أخرى إلى الكرة للكتابة.</string>
+
+    <!-- 2026-11-01-01-screenshot-shutter -->
+    <string name="settings_whatsnew_entry_screenshot_shutter_title">غالق لقطة الشاشة</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_summary">عندما يلتقط التطبيق لقطة لنفسه من أجل جلسة، تومض الشاشة ويصدر صوت الغالق.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_1">يظهر الوميض بعد الالتقاط، فلا يظهر أبدًا في الصورة.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_2">خيار «تقليل الحركة» يحوّله إلى تعتيم خفيف، وخيار «تعتيم الأضواء الوامضة» يوقفه.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_3">أثناء المكالمة، يُشغَّل صوت النقرة عبر المكالمة حتى لا يسمعه الوكيل.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_example">في مكالمة صوتية، قل «انظر إلى هذا»</string>
+
+    <!-- 2026-11-01-01-voice-says-whats-running -->
+    <string name="settings_whatsnew_entry_voice_says_whats_running_title">المكالمات تخبرك بما لا يزال قيد التشغيل</string>
+    <string name="settings_whatsnew_entry_voice_says_whats_running_summary">عندما يستغرق طلبك بعض الوقت، يخبرك الوكيل الصوتي بما يعمل عليه بدلًا من الصمت.</string>
+
+    <!-- 2026-11-01-02-living-orb-default -->
+    <string name="settings_whatsnew_entry_living_orb_default_title">المكالمات تطفو في الكرة</string>
+    <string name="settings_whatsnew_entry_living_orb_default_summary">المكالمات الصوتية تطفو الآن في «الكرة الحية» للجميع، فوق كل شاشة، بينما يبقى حقل الرسالة متاحًا لك.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_1">انقر على الكرة لتكبيرها إلى بطاقة المكالمة، واسحب لأعلى لعرض المكالمة كاملة وسجلها النصي.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_2">اسحب الكرة إلى أي مكان؛ وستبقى في موضعها عند تبديل الجلسات أو فتح الإعدادات.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_3">ابدأ مكالمة من قائمة الجلسات أيضًا، عبر زر الاتصال بجانب الإعدادات.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_4">أُزيل شريط المكالمات: إذا كنت تستخدمه، فستطفو مكالماتك في الكرة أيضًا.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_5">يمكنك إيقافها من الإعدادات › تجريبي › المكالمات › الكرة الحية.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_example">ابدأ مكالمة ثم افتح قائمة الجلسات: سترافقك الكرة</string>
+
+    <!-- 2026-11-01-02-quicker-send -->
+    <string name="settings_whatsnew_entry_quicker_send_title">إرسال أسرع</string>
+    <string name="settings_whatsnew_entry_quicker_send_summary">الرسالة التي ترسلها ترتفع الآن مباشرة إلى فقاعتها مع القائمة، بدلًا من الانتظار عند المحرّر أولًا.</string>
+
+    <!-- 2026-11-01-02-share-screen-with-agents -->
+    <string name="settings_whatsnew_entry_share_screen_with_agents_title">مشاركة الشاشة مع الوكلاء</string>
+    <string name="settings_whatsnew_entry_share_screen_with_agents_summary">فعّل «مشاركة الشاشة مع الوكلاء» في الإعدادات › تجريبي › المكالمات، وخلال المكالمة يمكن للوكيل طلب رؤية التطبيق: انقر على «مشاركة» لإرسال صورة له، أو «ليس الآن».</string>
+
+    <!-- 2026-11-01-03-audio-in-calls -->
+    <string name="settings_whatsnew_entry_audio_in_calls_title">الصوت في المكالمات</string>
+    <string name="settings_whatsnew_entry_audio_in_calls_summary">فعّل «الصوت في المكالمات» في الإعدادات › تجريبي › المكالمات، وخلال المكالمة يمكن للوكيل تشغيل موسيقى أو مقطع صوتي لك. ينخفض صوته أثناء حديث أي منكما، ويمكنك إيقافه مؤقتًا أو إيقافه فوق المحرّر.</string>
+
+    <!-- 2026-11-01-03-open-links-from-calls -->
+    <string name="settings_whatsnew_entry_open_links_from_calls_title">فتح الروابط من المكالمات</string>
+    <string name="settings_whatsnew_entry_open_links_from_calls_summary">فعّل «فتح الروابط من المكالمات» في الإعدادات › تجريبي › المكالمات، وخلال المكالمة يمكن للوكيل اقتراح رابط، مثل رحلة Uber: انقر على «فتح» لفتحه في تطبيقه، أو «ليس الآن».</string>
+
+    <!-- 2026-11-02-01-fold-questions -->
+    <string name="settings_whatsnew_entry_fold_questions_title">طيّ الأسئلة جانبًا</string>
+    <string name="settings_whatsnew_entry_fold_questions_summary">اسحب السؤال لأسفل لطيّه في شريط صغير فوق المحرّر، وانقر عليه لإعادته. أما الإجابة الفاشلة فتنتظر الآن «إعادة المحاولة».</string>
+
+    <!-- 2026-11-02-01-steadier-following -->
+    <string name="settings_whatsnew_entry_steadier_following_title">متابعة أكثر ثباتًا</string>
+    <string name="settings_whatsnew_entry_steadier_following_summary">يبقى الرد المتدفق مثبّتًا في الأسفل دون اهتزاز مؤشر «قيد العمل»، ويمكنك سحب القائمة من أي مكان فوق المحرّر.</string>
+
+    <!-- 2026-11-02-40-model-display-names -->
+    <string name="settings_whatsnew_entry_model_display_names_title">أسماء النماذج</string>
+    <string name="settings_whatsnew_entry_model_display_names_summary">يتذكر المحرّر أسماء النماذج أثناء تحميل قائمة النماذج أو إعادة الاتصال.</string>
+
+    <!-- 2026-11-02-41-all-experiments -->
+    <string name="settings_whatsnew_entry_all_experiments_title">كل التجارب</string>
+    <string name="settings_whatsnew_entry_all_experiments_summary">مفتاح واحد أعلى الإعدادات › تجريبي يفعّل كل التجارب، بما في ذلك التجارب الجديدة عند وصولها.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_1">أوقف تجربة واحدة لتخطيها؛ وستبقى متوقفة في المرة القادمة أيضًا.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_2">إيقاف «كل التجارب» يعيد المفاتيح كما كانت سابقًا.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_3">التجارب التي تطلب إذنًا تبقى اختيارًا مستقلًا.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_4">الإكمال التلقائي، ولوحة الصور في قائمة الإضافة، ومبدّل الخادم الجديد، وأيقونات المشاريع أصبحت مفعّلة للجميع الآن.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_5">أصبح «المنتقي الموحّد» و«الكرة الحية» مفتاحَين عاديين، وأُزيل «شريط المكالمات».</string>
+    <string name="settings_whatsnew_entry_all_experiments_example">افتح الإعدادات › تجريبي وفعّل «كل التجارب»</string>
+
+    <!-- 2026-11-03-01-search-all-sessions -->
+    <string name="settings_whatsnew_entry_search_all_sessions_title">البحث عن الجلسات الأقدم</string>
+    <string name="settings_whatsnew_entry_search_all_sessions_summary">يشمل البحث في الشريط الجانبي الآن جميع الجلسات، وليس الأخيرة فقط، كما يحمّل التمرير إلى الأسفل الجلسات الأقدم.</string>
+
+    <!-- 2026-11-03-01-voice-open-session -->
+    <string name="settings_whatsnew_entry_voice_open_session_title">تبديل الجلسات بالصوت</string>
+    <string name="settings_whatsnew_entry_voice_open_session_summary">عندما تطلب من الوكيل الصوتي فتح جلسة، تُغلق القائمة الجانبية الآن وتبقى مكالمتك متصلة.</string>
+
+    <!-- 2026-11-03-02-orb-divider-image-links -->
+    <string name="settings_whatsnew_entry_orb_divider_image_links_title">إطلاق ثلاث تجارب</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_summary">«الكرة الحية» وفاصل «جديد» ومعاينات روابط الصور أصبحت مفعّلة للجميع الآن، دون مفتاح تبديل.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_1">تطفو كل مكالمة في الكرة الحية، وقد اختفى شريط المكالمات القديم.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_2">عند العودة إلى جلسة، يميّز فاصل «جديد» ما وصل أثناء غيابك عندما لا تتسع له الشاشة.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_3">الروابط المباشرة للصور تعرض الصورة أسفل الرسالة.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_example">ابدأ مكالمة من المحرّر وشاهدها تطفو في الكرة</string>
+
+    <!-- 2026-11-04-01-call-links-and-audio -->
+    <string name="settings_whatsnew_entry_call_links_and_audio_title">الروابط والصوت في المكالمات</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_summary">أصبحت ميزتا «فتح الروابط من المكالمات» و«الصوت في المكالمات» مفعّلتين للجميع دون الحاجة لمفتاح تبديل.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_1">أثناء المكالمة، يمكن للوكيل اقتراح رابط، مثل رحلة Uber: انقر على «فتح» لفتحه في تطبيقه، أو على «ليس الآن».</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_2">يمكن للوكيل تشغيل موسيقى أو مقطع صوتي أثناء المكالمة، وينخفض صوته عندما يتحدث أي منكما؛ ويمكنك إيقافه مؤقتًا أو إيقافه نهائيًا فوق المحرّر.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_example">أثناء مكالمة، اطلب من الوكيل تشغيل بعض الموسيقى</string>
+
+    <!-- 2026-11-04-01-composer-editing-caret -->
+    <string name="settings_whatsnew_entry_composer_editing_caret_title">تعديل المسودات</string>
+    <string name="settings_whatsnew_entry_composer_editing_caret_summary">عند تعديل كلمة في منتصف مسودة، يبقى المؤشر في موضع الكتابة.</string>
+
+    <!-- 2026-11-04-01-loading-touch-recovery -->
+    <string name="settings_whatsnew_entry_loading_touch_recovery_title">التمرير بعد التحميل</string>
+    <string name="settings_whatsnew_entry_loading_touch_recovery_summary">العودة إلى التطبيق أثناء انتقال التحميل تعيد إمكانية تمرير السجل النصي فورًا.</string>
+
+    <!-- 2026-11-05-01-composer-keyboard-width -->
+    <string name="settings_whatsnew_entry_composer_keyboard_width_title">محرّر أعرض أثناء الكتابة</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_width_summary">عند ظهور لوحة المفاتيح، يتسع المحرّر بهوامش صغيرة ومتساوية ليقل التفاف أسطر المسودات الطويلة.</string>
+
+    <!-- 2026-11-05-02-plus-menu-touch-release -->
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_title">إغلاق قائمة المرفقات</string>
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_summary">إغلاق قائمة المرفقات يتيح التفاعل مع الجلسة أسفلها فورًا حتى أثناء تغيّر التخطيط.</string>
+
+    <!-- 2026-11-05-02-quiet-reconnecting-pill -->
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_title">بدء تشغيل أكثر ثباتًا</string>
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_summary">لم يعد فتح التطبيق يُظهر شارة «جارٍ إعادة الاتصال…» فجأة فوق المحرّر أو يزيح الجلسة؛ فهي تظهر فقط عندما تستغرق إعادة الاتصال بضع لحظات.</string>
+
+    <!-- 2026-11-05-03-stuck-touch-recovery -->
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_title">استعادة التمرير تلقائيًا</string>
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_summary">إذا منع عنصر غير مرئي تمرير الجلسة لأكثر من ثانية، يحرّرها التطبيق تلقائيًا.</string>
+
+    <!-- 2026-11-05-04-reply-text-selection -->
+    <string name="settings_whatsnew_entry_reply_text_selection_title">تحديد النص عبر الرد</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_summary">اضغط مطولًا على كلمة في الرد أو انقر عليها مرتين، ثم اسحب مقبضَي التحديد عبر الفقرات والقوائم والأكواد والجداول.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_1">أبقِ المقبض أسفل الشريط العلوي مباشرة أو فوق المحرّر مباشرة ليتمرّر الرد تلقائيًا، وتزداد السرعة كلما اقتربت من الحافة.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_2">يحافظ «نسخ» على نقاط القوائم وأرقامها وصفوف الجداول وأعمدتها، بينما يضيف «اقتباس» النص المحدد إلى المحرّر مع الحفاظ على تنسيق كتل الكود.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_example">اضغط مطولًا على كلمة قرب بداية رد طويل، ثم اسحب مقبض النهاية إلى المحرّر وأبقِ إصبعك عليه</string>
+
+    <!-- 2026-11-06-01-scrolling-unsticks -->
+    <string name="settings_whatsnew_entry_scrolling_unsticks_title">فك تعليق التمرير تلقائيًا</string>
+    <string name="settings_whatsnew_entry_scrolling_unsticks_summary">الجلسة التي كان يتوقف تمريرها أحيانًا حتى تنتقل إلى جلسة أخرى تعود الآن للتمرير تلقائيًا.</string>
+
+    <!-- 2026-11-06-02-server-addresses -->
+    <string name="settings_whatsnew_entry_server_addresses_title">اتصال أكثر ثباتًا بالخوادم</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">يجرّب OpenCode جميع عناوين الخادم في وقت واحد ويستخدم أول عنوان يستجيب، فيعيد الاتصال عند مغادرة المنزل دون الحاجة لإيقاف VPN وتشغيله.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_1">لم يعد العنوان الذي عمل على شبكتك المنزلية يُجرَّب أولًا في كل مكان آخر.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">لم يعد الانقطاع العابر أو فتح قفل %1$s أو سحب «الإعدادات السريعة» يُظهر شريط تنبيه فجأة. تظهر حالة «جارٍ إعادة الاتصال» بعد بضع ثوانٍ، وحالة «غير متصل» بعد نحو 12 ثانية، أو 4 ثوانٍ عندما لا يتوفر اتصال بالشبكة على %1$s.</string>
+    <string name="settings_whatsnew_entry_server_addresses_example">أثناء فتح جلسة على خادم مقترن عبر Tailscale، أوقف Wi-Fi وواصل العمل</string>
+
+    <!-- 2026-11-07-01-server-voice -->
+    <string name="settings_whatsnew_entry_server_voice_title">المكالمات بمفاتيح خادمك</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">أصبحت ميزة «صوت الخادم» مفعّلة للجميع دون مفتاح تبديل. يمكن للمكالمات استخدام مفاتيح خادم OpenCode، فلا يحتاج هذا %1$s إلى مفتاح OpenAI خاص به.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">عند تفعيل «الاختيار التلقائي»، تستخدم المكالمات الخادم المتصل به حاليًا، ثم مفتاح OpenAI على هذا %1$s، ثم أي خادم محفوظ آخر جاهز.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">إذا كان لدى هذا %1$s وخادمك مفتاح OpenAI، فستستخدم المكالمات مفتاح الخادم. لمواصلة استخدام مفتاحك، افتح «حساب OpenAI الخاص بك» ضمن «موفر الصوت» وانقر على «استخدام للمكالمات».</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_3">أصبح Gemini Live موفرًا متاحًا أيضًا على الخوادم التي تملك مفتاحًا لـ Gemini.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_4">إذا تعذّر بدء مكالمة، يوضح التطبيق السبب ويعرض الزر اللازم لحل المشكلة.</string>
+    <string name="settings_whatsnew_entry_server_voice_example">افتح الإعدادات › الصوت وانقر على موفر الصوت</string>
+
+    <!-- 2026-11-07-02-rename-clear-button -->
+    <string name="settings_whatsnew_entry_rename_clear_button_title">مسح العنوان بنقرة واحدة</string>
+    <string name="settings_whatsnew_entry_rename_clear_button_summary">أصبح في «إعادة تسمية الجلسة» و«إعادة تسمية الخادم» زر مسح، لكتابة عنوان جديد دون حذف القديم.</string>
+
+    <!-- 2026-11-07-03-one-picker -->
+    <string name="settings_whatsnew_entry_one_picker_title">منتقي النماذج الجديد</string>
+    <string name="settings_whatsnew_entry_one_picker_summary">انقر على النموذج في مربع الرسالة لتنبثق القائمة منه، مع «المفضلة» و«الأخيرة» في الأعلى وجميع الموفرين أسفلها.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_1">انقر على مستوى التفكير في صف النموذج، مثل «مرتفع»، لتغييره دون مغادرة القائمة.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_2">اسحب صفًا أو اضغط عليه مطولًا لإضافته إلى «المفضلة» أو إزالته منها.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_3">شريط البحث في الأسفل، وكتابة مستوى بعد اسم النموذج، مثل «opus high»، تختار الاثنين معًا عند الضغط على إدخال.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_4">اسحب المقبض للأعلى لتكبير القائمة، أو للأسفل لإغلاقها.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_5">يحل المنتقي الجديد محل لوحة النموذج القديمة، وقد أُزيل خيار «المنتقي الموحّد» من الإعدادات › تجريبي.</string>
+    <string name="settings_whatsnew_entry_one_picker_example">انقر على النموذج في مربع الرسالة، ثم اسحب صفًا لإضافته إلى المفضلة</string>
+
+    <!-- 2026-11-08-01-connecting-caption-glass -->
+    <string name="settings_whatsnew_entry_connecting_caption_glass_title">وضوح عبارة «جارٍ الاتصال عبر…»</string>
+    <string name="settings_whatsnew_entry_connecting_caption_glass_summary">أثناء اتصال المكالمة عبر خادم، تظهر عبارة «جارٍ الاتصال عبر…» على خلفية زجاجية حتى لا تتداخل مع الرسائل خلفها.</string>
+
+    <!-- 2026-11-08-02-default-model -->
+    <string name="settings_whatsnew_entry_default_model_title">الجلسات الجديدة تستخدم نموذجك الافتراضي</string>
+    <string name="settings_whatsnew_entry_default_model_summary">تبدأ الجلسات الجديدة بالنموذج المعيّن كافتراضي في OpenCode، وبآخر مستوى تفكير اخترته له، بدلًا من نموذج الجلسة السابقة.</string>
+
+    <!-- 2026-11-11-01-streamed-reply-prefix -->
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_title">فتح الرد أثناء وصوله</string>
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_summary">عند فتح جلسة أثناء وصول الرد، يمكنك قراءة ما وصل بالفعل مع استمرار تدفق الرد.</string>
+
+    <!-- 2026-11-13-01-draw-on-images -->
+    <string name="settings_whatsnew_entry_draw_on_images_title">الرسم على الصور</string>
+    <string name="settings_whatsnew_entry_draw_on_images_summary">أشِر إلى أي تفصيل قبل السؤال عنه.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_detail_1">افتح صورة بملء الشاشة وانقر على زر القلم. اختر لونًا وارسم، ثم انقر على «إضافة» لإرفاق الصورة المعدّلة برسالتك. تبقى الصورة الأصلية دون تغيير.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_example">ضع دائرة حول العنصر الذي تريد نقله في لقطة شاشة، ثم صِف المكان الذي يجب نقله إليه.</string>
+
+    <!-- 2026-11-14-01-fullscreen-viewer -->
+    <string name="settings_whatsnew_entry_fullscreen_viewer_title">السحب بين الصور ومقاطع الفيديو</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_summary">تصفّح صور الجلسة ومقاطع الفيديو معًا.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_detail_1">اسحب إلى فيديو، ثم انقر على زر القلم لوضع علامات على الإطار الحالي. ويرفق زر «إضافة» الإطار المعدّل دون إرساله.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_example">أوقف العرض التوضيحي مؤقتًا عند الشاشة التي تحتاج إلى تعديل، وضع دائرة حول الجزء المطلوب، ثم أضفه إلى مسودتك.</string>
+
+    <!-- 2026-11-15-01-pairing-link-name -->
+    <string name="settings_whatsnew_entry_pairing_link_name_title">أسماء الخوادم من OpenCode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">يأتي الخادم الذي تقرنه من OpenCode Console باسمه، مثل «Anomaly Box».</string>
+
+    <!-- 2026-11-17-01-session-media -->
+    <string name="settings_whatsnew_entry_session_media_title">وسائط الجلسة</string>
+    <string name="settings_whatsnew_entry_session_media_summary">تصفّح صور الجلسة ومقاطع الفيديو والصوت والملفات وروابط الويب العامة.</string>
+    <string name="settings_whatsnew_entry_session_media_detail_1">اختر «وسائط الجلسة» من قائمة ⋮ للجلسة. يعرض تبويب «الوسائط» الصور ومقاطع الفيديو والصوت في شكل مربعات مجمّعة حسب الشهر أو قائمة، بينما تعرض «الملفات» و«الروابط» المستندات والنصوص الملصقة وروابط الويب.</string>
+    <string name="settings_whatsnew_entry_session_media_example">اعثر على لقطة الشاشة التي أرسلتها هذا الصباح دون التمرير للخلف عبر الجلسة كاملة.</string>
+
+    <!-- 2026-11-18-02-drawer-call-phone -->
+    <string name="settings_whatsnew_entry_drawer_call_phone_title">أيقونة هاتف للمكالمات في القائمة الجانبية</string>
+    <string name="settings_whatsnew_entry_drawer_call_phone_summary">يعرض زر الاتصال بجانب «الإعدادات» في قائمة الجلسات أيقونة هاتف، مثل الزر الموجود في مربع الرسائل.</string>
+
+    <!-- 2026-11-19-01-background-scripts -->
+    <string name="settings_whatsnew_entry_background_scripts_title">النصوص البرمجية في مهام الخلفية</string>
+    <string name="settings_whatsnew_entry_background_scripts_summary">تظهر النصوص البرمجية التي ينقلها الوكيل إلى الخلفية بجانب الوكلاء الفرعيين وعمليات shell، ويبقى الوكيل الفرعي في القائمة ما دامت صوره أو مقاطع الفيديو أو نصوصه البرمجية قيد التشغيل. يمكنك إيقاف أيٍّ منهما من القائمة.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">شاشات إقران جديدة</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">يبدأ إعداد هاتف جديد الآن بشاشة «الإقران مع حاسوبك»: خطوات لتطبيق سطح المكتب أو CLI، ثم مسح الرمز أو لصق الرابط أو إضافة الخادم يدويًا، فوق خلفية تتفاعل مع إصبعك.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">ربط الموفرين</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">تتيح لك «الإعدادات › الاتصالات» ربط موفري النماذج على خادم OpenCode من %1$s، ويفتحها الأمر /connect في المحرّر.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">أضف موفرًا من قائمة قابلة للبحث، خطوة بخطوة.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">سجّل الدخول في المتصفح، أو احفظ مفتاح API، أو استخدم تسجيل دخول موجودًا بالفعل على خادم OpenCode.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">ابدأ من /connect لاختيار أحد النماذج الجديدة مباشرةً بعد الربط. ويمكنك تبديل الحسابات أو إعادة تسميتها أو إزالتها في أي وقت.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">اكتب /connect في المحرّر واختر موفرًا</string>
+</resources>

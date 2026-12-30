@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New -->
+    <string name="settings_whatsnew_developer_updates">به‌روزرسانی‌های توسعه‌دهنده</string>
+    <string name="settings_whatsnew_smaller_changes">تغییرات جزئی‌تر</string>
+    <string name="settings_whatsnew_title">تازه‌ها</string>
+    <string name="settings_whatsnew_options_description">گزینه‌های تازه‌ها</string>
+    <string name="settings_whatsnew_show_in_drawer">نمایش در منوی کشویی</string>
+    <string name="settings_whatsnew_new_state">جدید</string>
+
+    <!-- What’s New: WhatsNewActions -->
+    <string name="settings_whatsnew_action_new_session">جلسه جدید</string>
+    <string name="settings_whatsnew_action_try_it">امتحان کنید</string>
+    <string name="settings_whatsnew_action_try_it_hint">باز کردن جلسه جدید با پرامپت نوشته‌شده</string>
+    <string name="settings_whatsnew_action_choose_model">انتخاب مدل</string>
+    <string name="settings_whatsnew_action_start_call">شروع تماس</string>
+    <string name="settings_whatsnew_action_set_up_voice">راه‌اندازی قابلیت صوتی</string>
+    <string name="settings_whatsnew_action_manage_servers">مدیریت سرورها</string>
+    <string name="settings_whatsnew_action_open_page">باز کردن %1$s</string>
+    <string name="settings_whatsnew_page_servers">سرورها</string>
+    <string name="settings_resonance_clipboard_empty">کلیپ‌بورد شما خالی است</string>
+    <string name="settings_resonance_link_problem">یک پیوند جفت‌سازی کامل از تنظیمات ← جفت‌سازی یا opencode pair --remote وارد کنید.</string>
+    <string name="settings_resonance_title">جفت‌سازی با رایانه خود</string>
+    <string name="settings_resonance_mode_label">محل اجرای OpenCode</string>
+    <string name="settings_resonance_mode_desktop">دسکتاپ</string>
+    <string name="settings_resonance_mode_cli">CLI</string>
+    <string name="settings_resonance_desktop_step_open">**OpenCode** را در رایانه خود باز کنید</string>
+    <string name="settings_resonance_desktop_step_settings">به **تنظیمات ← جفت‌سازی** بروید</string>
+    <string name="settings_resonance_desktop_step_pair">روی **جفت‌سازی دستگاه** کلیک کنید</string>
+    <string name="settings_resonance_cli_step_run">در ترمینال خود اجرا کنید</string>
+    <string name="settings_resonance_cli_step_scan">کد QR نمایش‌داده‌شده را اسکن کنید</string>
+    <string name="settings_resonance_step">%1$d، %2$s</string>
+    <string name="settings_resonance_copy_command">کپی %1$s</string>
+    <string name="settings_resonance_scan_code">اسکن کد</string>
+    <string name="settings_resonance_add_manually">افزودن دستی سرور</string>
+    <string name="settings_resonance_scan_hint">دوربین را به سمت کد روی رایانه بگیرید</string>
+    <string name="settings_resonance_paste_link">چسباندن پیوند</string>
+    <string name="settings_resonance_no_camera_title">دوربینی در دسترس نیست</string>
+    <string name="settings_resonance_camera_off_title">دسترسی به دوربین خاموش است</string>
+    <string name="settings_resonance_camera_off_message">برای اسکن کد جفت‌سازی، دسترسی به دوربین را در تنظیمات مجاز کنید یا به جای آن پیوند را بچسبانید.</string>
+    <string name="settings_resonance_no_camera_message">پیوندی را که `opencode pair --remote` در رایانه شما نمایش می‌دهد کپی کنید و اینجا بچسبانید.</string>
+    <string name="settings_resonance_pairing">در حال جفت‌سازی…</string>
+    <string name="settings_resonance_connected">متصل به\n%1$s</string>
+    <string name="settings_resonance_failure_title">جفت‌سازی ممکن نشد</string>
+    <string name="settings_resonance_copy_error_report">کپی گزارش خطا</string>
+    <string name="settings_resonance_add_server">افزودن سرور</string>
+    <string name="settings_resonance_link_header">پیوند جفت‌سازی</string>
+    <string name="settings_resonance_link_hint">از **تنظیمات ← جفت‌سازی** در دسکتاپ کپی کنید یا `opencode pair --remote` را اجرا کنید.</string>
+    <string name="settings_resonance_name_header">نام سرور (اختیاری)</string>
+    <string name="settings_resonance_name_label">نام سرور</string>
+    <string name="settings_resonance_paste">چسباندن</string>
+    <string name="settings_resonance_pasted">چسبانده شد</string>
+    <string name="settings_resonance_connect">اتصال</string>
+    <string name="settings_resonance_address_header">آدرس سرور</string>
+    <string name="settings_resonance_password_header">رمز عبور</string>
+    <string name="settings_resonance_hide_password">پنهان کردن رمز عبور</string>
+    <string name="settings_resonance_show_password">نمایش رمز عبور</string>
+    <string name="settings_resonance_password_hint">برای دیدن آن، `opencode service get password` را در رایانه سرور اجرا کنید.</string>
+    <string name="settings_resonance_address_problem">یک آدرس سرور معتبر HTTP یا HTTPS وارد کنید.</string>
+    <string name="settings_resonance_no_link_prompt">پیوند جفت‌سازی ندارید؟</string>
+    <string name="settings_resonance_enter_address">وارد کردن آدرس سرور</string>
+    <string name="settings_resonance_have_link_prompt">پیوند جفت‌سازی دارید؟</string>
+    <string name="settings_resonance_use_link">استفاده از پیوند جفت‌سازی</string>
+    <string name="settings_resonance_username_header">نام کاربری</string>
+    <string name="settings_resonance_headers_header">هدرها</string>
+    <string name="settings_resonance_header_name">نام</string>
+    <string name="settings_resonance_header_name_description">نام هدر %1$d</string>
+    <string name="settings_resonance_header_value">مقدار</string>
+    <string name="settings_resonance_header_value_description">مقدار هدر %1$d</string>
+    <string name="settings_resonance_header_remove_description">حذف هدر %1$d</string>
+    <string name="settings_resonance_header_add">افزودن هدر</string>
+    <string name="settings_resonance_headers_detail">با هر درخواست ارسال می‌شود؛ برای پروکسی پیش از سرور مانند Cloudflare Access.</string>
+    <string name="settings_resonance_pair">جفت‌سازی</string>
+</resources>

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="transcript_open_named">פתח את %1$s</string>
+
+    <!-- Link previews -->
+    <string name="transcript_link_preview_show_fewer">הצג פחות קישורים</string>
+    <string name="transcript_link_preview_show_all">הצג את כל הקישורים</string>
+    <plurals name="transcript_link_preview_shown">
+        <item quantity="one">קישור %1$d מתוך %2$d מוצג</item>
+        <item quantity="two">%1$d מתוך %2$d קישורים מוצגים</item>
+        <item quantity="other">%1$d מתוך %2$d קישורים מוצגים</item>
+    </plurals>
+    <string name="transcript_link_preview_more">עוד %1$d</string>
+
+    <!-- Transcript list -->
+    <string name="transcript_scroll_to_top">גלול למעלה</string>
+    <string name="transcript_working">בעבודה</string>
+
+    <!-- Transcript list rows -->
+    <string name="transcript_history_loading_description">טוען הודעות קודמות</string>
+    <string name="transcript_empty_loading_description">טוען הפעלה</string>
+    <string name="transcript_empty_title">אין עדיין הודעות</string>
+    <string name="transcript_empty_subtitle">התחל את ההפעלה למטה</string>
+    <string name="transcript_compaction_queued">הדחיסה בתור</string>
+
+    <!-- Code blocks -->
+    <string name="transcript_code_copy_description">העתק קוד</string>
+
+    <!-- Markdown task lists -->
+    <string name="transcript_task_done_description">בוצע</string>
+    <string name="transcript_task_not_done_description">לא בוצע</string>
+
+    <!-- Markdown images -->
+    <string name="transcript_image">תמונה</string>
+    <string name="transcript_image_open_description">פתח תמונה</string>
+    <string name="transcript_image_load_failed">לא ניתן לטעון את התמונה</string>
+    <string name="transcript_image_retry_click_label">נסה שוב</string>
+    <string name="transcript_image_open">פתח</string>
+
+    <!-- Math -->
+    <string name="transcript_equation_description">משוואה</string>
+
+    <!-- Selection -->
+    <string name="transcript_quote">ציטוט</string>
+    <string name="transcript_quote_description">ציטוט: %1$s</string>
+    <string name="transcript_quote_show">הצג ציטוט מלא</string>
+    <string name="transcript_quote_comment_description">ציטוט: %1$s. תגובה: %2$s</string>
+    <string name="transcript_quote_add_comment">הוסף תגובה</string>
+    <string name="transcript_quote_edit_comment">ערוך תגובה</string>
+
+    <!-- Reply actions -->
+    <string name="transcript_reply_copy_description">העתק תגובה</string>
+
+    <!-- Run errors and undo -->
+    <string name="transcript_run_error_copy">העתק שגיאה</string>
+    <string name="transcript_undone_undo_hint">הביטול זמין עד שתשלח הודעה חדשה</string>
+    <string name="transcript_undone_title">בוטל מכאן</string>
+    <string name="transcript_undone_undo_click_label">שחזר את ההודעות והקבצים שבוטלו עד שתשלח הודעה חדשה</string>
+    <string name="transcript_undone_undo">בטל</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_failed">נכשל</string>
+    <string name="transcript_tool_running">פועל</string>
+    <string name="transcript_tool_completed">הושלם</string>
+    <string name="transcript_subagent_open_click_label">פתח את ההפעלה של סוכן המשנה</string>
+    <string name="transcript_tool_group_failed_count">%1$d נכשלו</string>
+    <string name="transcript_expanded">מורחב</string>
+    <string name="transcript_collapsed">מכווץ</string>
+    <string name="transcript_tool_image">תמונה מכלי</string>
+    <string name="transcript_tool_hide_click_label">הסתר קלט ופלט של הכלי</string>
+    <string name="transcript_tool_show_click_label">הצג קלט ופלט של הכלי</string>
+    <string name="transcript_tool_denied">נדחה</string>
+    <string name="transcript_show_less">הצג פחות</string>
+    <plurals name="transcript_tool_output_show_all">
+        <item quantity="one">הצג שורה %1$d</item>
+        <item quantity="two">הצג את %1$d השורות</item>
+        <item quantity="other">הצג את כל %1$d השורות</item>
+    </plurals>
+    <string name="transcript_question_hide_click_label">הסתר את השאלה</string>
+    <string name="transcript_question_show_click_label">הצג את השאלה ואת התשובה שלך</string>
+    <string name="transcript_question_chosen_description">נבחר</string>
+
+    <!-- Compaction -->
+    <string name="transcript_compaction_running">דוחס הקשר</string>
+    <string name="transcript_compaction_provider">דחיסת ספק</string>
+    <string name="transcript_compaction_completed">ההקשר נדחס</string>
+    <string name="transcript_compaction_cancelled">הדחיסה בוטלה</string>
+    <string name="transcript_compaction_failed">הדחיסה נכשלה</string>
+    <string name="transcript_compaction_usage">%1$s קלט · %2$s פלט</string>
+    <string name="transcript_compaction_show_summary_click_label">הצג את סיכום הדחיסה</string>
+
+    <!-- New messages rule -->
+    <string name="transcript_new_messages_description">הודעות חדשות</string>
+    <string name="transcript_new_messages_label">חדש</string>
+
+    <!-- Media tiles -->
+    <string name="transcript_attached_image_open_description">פתח תמונה מצורפת</string>
+    <string name="transcript_attached_image_open_numbered_description">פתח תמונה מצורפת %1$d מתוך %2$d</string>
+    <string name="transcript_attached_image">תמונה מצורפת</string>
+    <string name="transcript_tool_image_open_numbered_description">פתח תמונה מכלי %1$d מתוך %2$d</string>
+    <plurals name="transcript_tool_image_show_more">
+        <item quantity="one">הצג עוד תמונה %1$d</item>
+        <item quantity="two">הצג עוד %1$d תמונות</item>
+        <item quantity="other">הצג עוד %1$d תמונות</item>
+    </plurals>
+    <string name="transcript_media_unavailable">מדיה לא זמינה</string>
+    <string name="transcript_attached_file_description">קובץ מצורף %1$s</string>
+
+    <!-- Message menus -->
+    <string name="transcript_message_select">בחר</string>
+    <string name="transcript_goal_label">יעד</string>
+    <string name="transcript_pending_send_now">שלח עכשיו</string>
+    <string name="transcript_pending_move_to_queue">העבר לתור</string>
+    <string name="transcript_message_revert_to_here">שחזר לכאן</string>
+    <string name="transcript_show_more">הצג עוד</string>
+
+    <!-- Voice messages -->
+    <string name="transcript_voice_call_log_attached">יומן שיחה מצורף</string>
+    <string name="transcript_voice_copy_full_message">העתק הודעה מלאה</string>
+    <string name="transcript_voice_message_description">הודעה קולית</string>
+    <string name="transcript_voice_label">קול</string>
+
+    <!-- Attachments -->
+    <string name="transcript_file_open_click_label">פתח את הקובץ</string>
+    <string name="transcript_pasted_text_open_click_label">פתח את הטקסט</string>
+    <string name="transcript_location_shared">מיקום משותף</string>
+    <string name="transcript_location_open_in_maps">פתח במפות</string>
+    <string name="transcript_location_description">מיקום: %1$s</string>
+    <string name="transcript_location_description_with_address">מיקום: %1$s, %2$s</string>
+
+    <!-- Shared phrasing -->
+    <string name="transcript_quoted">\"%1$s\"</string>
+    <string name="transcript_spoken_pair">%1$s, %2$s</string>
+    <string name="transcript_list_two">%1$s ו-%2$s</string>
+    <string name="transcript_list_many">%1$s ו-%2$s</string>
+
+    <!-- Tool rows -->
+    <string name="transcript_tool_read">קרא</string>
+    <string name="transcript_tool_search">חיפוש %1$s</string>
+    <string name="transcript_tool_search_quoted">חיפוש \"%1$s\"</string>
+    <string name="transcript_tool_group_updates">עדכונים</string>
+    <string name="transcript_thought">מחשבה</string>
+    <string name="transcript_thinking">חשיבה</string>
+    <plurals name="transcript_thought_count">
+        <item quantity="one">מחשבה %1$d</item>
+        <item quantity="two">%1$d מחשבות</item>
+        <item quantity="other">%1$d מחשבות</item>
+    </plurals>
+    <plurals name="transcript_tool_group_used">
+        <item quantity="one">הפעיל כלי %1$d</item>
+        <item quantity="two">הפעיל %1$d כלים</item>
+        <item quantity="other">הפעיל %1$d כלים</item>
+    </plurals>
+
+    <!-- A Code Mode script's row, and what its calls did -->
+    <string name="transcript_tool_script">סקריפט</string>
+    <!-- Before a connected tool's name: "Called browse.wait_for" -->
+    <string name="transcript_tool_called">הפעיל</string>
+    <string name="transcript_tool_view_script">הצג סקריפט</string>
+    <plurals name="transcript_tool_script_calls">
+        <item quantity="one">קריאה %1$d</item>
+        <item quantity="two">%1$d קריאות</item>
+        <item quantity="other">%1$d קריאות</item>
+    </plurals>
+    <!-- The tool group's header: a verb, then what it covered ("Ran 1 command", "Read 2 files, 1 search") -->
+    <string name="transcript_activity_part">%1$s %2$s</string>
+    <string name="transcript_activity_edited">ערך</string>
+    <string name="transcript_activity_ran">הריץ</string>
+    <string name="transcript_activity_used">הפעיל</string>
+    <string name="transcript_activity_explored">חקר</string>
+    <plurals name="transcript_activity_files">
+        <item quantity="one">קובץ %1$d</item>
+        <item quantity="two">%1$d קבצים</item>
+        <item quantity="other">%1$d קבצים</item>
+    </plurals>
+    <plurals name="transcript_activity_reads">
+        <item quantity="one">קריאה %1$d</item>
+        <item quantity="two">%1$d קריאות</item>
+        <item quantity="other">%1$d קריאות</item>
+    </plurals>
+    <plurals name="transcript_activity_searches">
+        <item quantity="one">חיפוש %1$d</item>
+        <item quantity="two">%1$d חיפושים</item>
+        <item quantity="other">%1$d חיפושים</item>
+    </plurals>
+    <plurals name="transcript_activity_web_searches">
+        <item quantity="one">חיפוש %1$d באינטרנט</item>
+        <item quantity="two">%1$d חיפושים באינטרנט</item>
+        <item quantity="other">%1$d חיפושים באינטרנט</item>
+    </plurals>
+    <plurals name="transcript_activity_pages">
+        <item quantity="one">דף %1$d</item>
+        <item quantity="two">%1$d דפים</item>
+        <item quantity="other">%1$d דפים</item>
+    </plurals>
+    <plurals name="transcript_activity_skills">
+        <item quantity="one">מיומנות %1$d</item>
+        <item quantity="two">%1$d מיומנויות</item>
+        <item quantity="other">%1$d מיומנויות</item>
+    </plurals>
+    <plurals name="transcript_activity_commands">
+        <item quantity="one">פקודה %1$d</item>
+        <item quantity="two">%1$d פקודות</item>
+        <item quantity="other">%1$d פקודות</item>
+    </plurals>
+    <plurals name="transcript_activity_model_calls">
+        <item quantity="one">קריאה %1$d למודל</item>
+        <item quantity="two">%1$d קריאות למודל</item>
+        <item quantity="other">%1$d קריאות למודל</item>
+    </plurals>
+    <plurals name="transcript_activity_subagents">
+        <item quantity="one">סוכן משנה %1$d</item>
+        <item quantity="two">%1$d סוכני משנה</item>
+        <item quantity="other">%1$d סוכני משנה</item>
+    </plurals>
+    <plurals name="transcript_activity_edited_files">
+        <item quantity="one">קובץ %1$d שנערך</item>
+        <item quantity="two">%1$d קבצים שנערכו</item>
+        <item quantity="other">%1$d קבצים שנערכו</item>
+    </plurals>
+
+    <!-- Question rows -->
+    <string name="transcript_question">שאלה</string>
+    <string name="transcript_question_no_answer">אין תשובה</string>
+    <string name="transcript_question_dismissed">נדחתה</string>
+    <plurals name="transcript_question_answered_count">
+        <item quantity="one">נענתה שאלה %1$d</item>
+        <item quantity="two">נענו %1$d שאלות</item>
+        <item quantity="other">נענו %1$d שאלות</item>
+    </plurals>
+    <plurals name="transcript_question_count">
+        <item quantity="one">שאלה %1$d</item>
+        <item quantity="two">%1$d שאלות</item>
+        <item quantity="other">%1$d שאלות</item>
+    </plurals>
+
+    <!-- Model switch -->
+    <string name="transcript_model_switch_title">הוחלף ל-%1$s</string>
+    <string name="transcript_model_switch_default">ברירת מחדל</string>
+    <string name="transcript_model_switch_thinking_description">%1$s, חשיבה: %2$s</string>
+    <string name="transcript_model_switch_thinking_off_description">%1$s, חשיבה כבויה</string>
+
+    <!-- Run errors and failed sends -->
+    <string name="transcript_run_error_edit_last_message">ערוך הודעה אחרונה</string>
+    <string name="transcript_failed_send_status">לא ניתן לשלוח</string>
+    <string name="transcript_failed_send_moving">מעביר…</string>
+    <string name="transcript_failed_send_move_to">העבר אל %1$s</string>
+
+    <!-- Links -->
+    <string name="transcript_session_link_new_session">הפעלה חדשה</string>
+    <string name="transcript_links_to_description">מקשר אל %1$s</string>
+    <string name="transcript_link_preview_video">וידאו</string>
+    <string name="transcript_link_preview_post">פוסט</string>
+    <string name="transcript_link_preview_post_unavailable">הפוסט לא זמין</string>
+    <plurals name="transcript_link_preview_comments">
+        <item quantity="one">תגובה %1$s</item>
+        <item quantity="two">%1$s תגובות</item>
+        <item quantity="other">%1$s תגובות</item>
+    </plurals>
+</resources>

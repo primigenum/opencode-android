@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_ask_description">اپنی ہوم سکرین توں OpenCode توں پچھو، یا گل کرن لئی مائیک تے ٹیپ کرو۔</string>
+    <string name="system_home_widget_ask_placeholder">کجھ وی پچھو…</string>
+    <string name="system_home_widget_ask_placeholder_short">پچھو…</string>
+    <string name="system_home_widget_ask_new_session_in">%1$s وچ نواں سیشن</string>
+</resources>

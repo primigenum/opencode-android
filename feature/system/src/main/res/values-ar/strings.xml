@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_new_session">جلسة جديدة</string>
+    <string name="system_start_call">بدء مكالمة</string>
+    <string name="system_open_session">فتح الجلسة</string>
+
+    <!-- Shared across screens -->
+    <string name="system_selected_description">محدد</string>
+    <string name="system_last_viewed_session">آخر جلسة عُرضت</string>
+
+    <!-- Quick actions (launcher shortcuts) -->
+    <string name="system_quick_action_session_fallback">جلسة</string>
+    <!-- Long label: the session's title, then its project. -->
+    <string name="system_quick_action_long_label">%1$s · %2$s</string>
+
+    <!-- Shortcuts and Ask OpenCode -->
+    <string name="system_session_type_name">جلسة</string>
+    <string name="system_project_type_name">مشروع</string>
+    <string name="system_intent_open_session_description">يفتح جلسة في OpenCode.</string>
+    <string name="system_intent_new_session_description">يبدأ جلسة جديدة في OpenCode.</string>
+    <string name="system_intent_start_voice_call_title">بدء مكالمة صوتية</string>
+    <string name="system_intent_start_voice_call_description">يبدأ مكالمة صوتية مع OpenCode في جلسة. من دون تحديد جلسة، تبدأ المكالمة في آخر جلسة عرضتها.</string>
+    <string name="system_intent_background_call_title">بدء مكالمة صوتية في الخلفية</string>
+    <string name="system_intent_background_call_description">يبدأ مكالمة صوتية مع OpenCode من دون فتح التطبيق. تظهر المكالمة في شريط الحالة وعلى شاشة القفل.</string>
+    <string name="system_delivery_type_name">طريقة الإرسال</string>
+    <string name="system_delivery_steer">توجيه</string>
+    <string name="system_delivery_queue">وضع في قائمة الانتظار</string>
+    <string name="system_ask_title">اسأل OpenCode</string>
+    <string name="system_ask_description">يرسل رسالة إلى جلسة OpenCode من دون فتح التطبيق.</string>
+    <string name="system_ask_message_title">رسالة</string>
+    <string name="system_ask_message_placeholder">ماذا تريد أن يفعل OpenCode؟</string>
+    <string name="system_ask_session_title">جلسة</string>
+    <string name="system_ask_started_new_session">تم بدء جلسة جديدة في %1$s</string>
+    <string name="system_ask_queued_for">في قائمة الانتظار لـ «%1$s»</string>
+    <string name="system_ask_sent_to">تم الإرسال إلى «%1$s»</string>
+    <string name="system_ask_your_session">جلستك</string>
+    <string name="system_ask_no_server">افتح OpenCode واتصل بخادم أولًا.</string>
+    <string name="system_ask_no_project">افتح OpenCode وابدأ جلسة أولًا.</string>
+    <string name="system_ask_empty_message">لا يوجد شيء لإرساله.</string>
+    <!-- The server's error message follows. -->
+    <string name="system_ask_send_failed">تعذّر الإرسال إلى OpenCode. %1$s</string>
+
+    <!-- Live Updates: voice call -->
+    <string name="system_call_muted">مكتومة</string>
+    <string name="system_call_unmute">إلغاء الكتم</string>
+    <string name="system_call_mute">كتم</string>
+    <string name="system_call_end">إنهاء المكالمة</string>
+    <string name="system_call_connecting">جارٍ الاتصال…</string>
+    <string name="system_call_reconnecting">جارٍ إعادة الاتصال…</string>
+    <string name="system_call_ended">انتهت المكالمة</string>
+    <string name="system_call_end_title">إنهاء المكالمة</string>
+    <string name="system_call_toggle_mute_title">كتم المكالمة أو إلغاء كتمها</string>
+
+    <!-- Live Updates: hands-free recording -->
+    <string name="system_recording_active">جارٍ التسجيل</string>
+    <string name="system_recording_stopped">توقف التسجيل</string>
+    <string name="system_recording_stop">إيقاف التسجيل</string>
+    <string name="system_recording_stop_title">إيقاف التسجيل</string>
+    <string name="system_recording_new_session">جلسة جديدة</string>
+
+    <!-- Live Updates: session run -->
+    <string name="system_session_working">قيد العمل</string>
+    <string name="system_session_last_seen_working">آخر حالة: قيد العمل</string>
+    <!-- Where the run is (Working), then its current step (a tool name, Thinking or Replying). -->
+    <string name="system_session_status_with_step">%1$s · %2$s</string>
+    <string name="system_session_step_thinking">التفكير</string>
+    <string name="system_session_step_replying">الرد</string>
+    <string name="system_session_needs_input">تحتاج إلى إدخالك</string>
+    <string name="system_session_input">الإدخال</string>
+    <string name="system_session_done">تم</string>
+    <string name="system_session_failed">فشل</string>
+
+    <!-- Session notifications -->
+    <string name="system_notification_placeholder_body">نشاط جديد</string>
+
+    <!-- Notification channels -->
+    <string name="system_channel_voice_calls">المكالمات الصوتية</string>
+    <string name="system_channel_recording">التسجيل</string>
+    <string name="system_channel_session_runs">تشغيل الجلسات</string>
+    <string name="system_channel_session_updates">تحديثات الجلسات</string>
+    <string name="system_channel_shared_items">العناصر المشتركة</string>
+    <string name="system_channel_push_attention">يحتاج إليك</string>
+    <string name="system_channel_push_finished">انتهى</string>
+    <string name="system_channel_push_failed">فشل</string>
+
+    <!-- Push notifications -->
+    <plurals name="system_push_permission_shell">
+        <item quantity="zero">يريد تشغيل %1$d أوامر</item>
+        <item quantity="one">يريد تشغيل %1$d أمر</item>
+        <item quantity="two">يريد تشغيل %1$d أمر</item>
+        <item quantity="few">يريد تشغيل %1$d أوامر</item>
+        <item quantity="many">يريد تشغيل %1$d أمرًا</item>
+        <item quantity="other">يريد تشغيل %1$d أمر</item>
+    </plurals>
+    <plurals name="system_push_permission_edit">
+        <item quantity="zero">يريد تعديل %1$d ملفات</item>
+        <item quantity="one">يريد تعديل %1$d ملف</item>
+        <item quantity="two">يريد تعديل %1$d ملف</item>
+        <item quantity="few">يريد تعديل %1$d ملفات</item>
+        <item quantity="many">يريد تعديل %1$d ملفًا</item>
+        <item quantity="other">يريد تعديل %1$d ملف</item>
+    </plurals>
+    <plurals name="system_push_permission_read">
+        <item quantity="zero">يريد قراءة %1$d ملفات</item>
+        <item quantity="one">يريد قراءة %1$d ملف</item>
+        <item quantity="two">يريد قراءة %1$d ملف</item>
+        <item quantity="few">يريد قراءة %1$d ملفات</item>
+        <item quantity="many">يريد قراءة %1$d ملفًا</item>
+        <item quantity="other">يريد قراءة %1$d ملف</item>
+    </plurals>
+    <string name="system_push_permission_webfetch">يريد جلب صفحة</string>
+    <string name="system_push_permission_websearch">يريد البحث في الويب</string>
+    <string name="system_push_permission_external_directory">يريد استخدام مجلد خارج المشروع</string>
+    <string name="system_push_permission_other">يريد استخدام %1$s</string>
+    <!-- %1$s is one of the "Wants to…" lines, %2$s the first command, path or address. -->
+    <string name="system_push_permission_collapsed">%1$s: %2$s</string>
+    <plurals name="system_push_more">
+        <item quantity="zero">%1$d أخرى</item>
+        <item quantity="one">%1$d آخر</item>
+        <item quantity="two">%1$d أخرى</item>
+        <item quantity="few">%1$d أخرى</item>
+        <item quantity="many">%1$d أخرى</item>
+        <item quantity="other">%1$d أخرى</item>
+    </plurals>
+    <string name="system_push_question_position">السؤال %1$d من %2$d</string>
+    <plurals name="system_push_question_options">
+        <item quantity="zero">%1$d خيارات</item>
+        <item quantity="one">%1$d خيار</item>
+        <item quantity="two">%1$d خيار</item>
+        <item quantity="few">%1$d خيارات</item>
+        <item quantity="many">%1$d خيارًا</item>
+        <item quantity="other">%1$d خيار</item>
+    </plurals>
+    <plurals name="system_push_question_more_options">
+        <item quantity="zero">%1$d خيارات إضافية</item>
+        <item quantity="one">%1$d خيار إضافي</item>
+        <item quantity="two">%1$d خيار إضافي</item>
+        <item quantity="few">%1$d خيارات إضافية</item>
+        <item quantity="many">%1$d خيارًا إضافيًا</item>
+        <item quantity="other">%1$d خيار إضافي</item>
+    </plurals>
+    <plurals name="system_push_background">
+        <item quantity="zero">لا تزال %1$d مهام في الخلفية قيد التشغيل</item>
+        <item quantity="one">لا تزال %1$d مهمة في الخلفية قيد التشغيل</item>
+        <item quantity="two">لا تزال %1$d مهمة في الخلفية قيد التشغيل</item>
+        <item quantity="few">لا تزال %1$d مهام في الخلفية قيد التشغيل</item>
+        <item quantity="many">لا تزال %1$d مهمة في الخلفية قيد التشغيل</item>
+        <item quantity="other">لا تزال %1$d مهمة في الخلفية قيد التشغيل</item>
+    </plurals>
+    <string name="system_push_finished">انتهى</string>
+    <string name="system_push_failed">فشل</string>
+    <string name="system_push_failed_rate_limit">تم تجاوز حد الطلبات</string>
+    <plurals name="system_push_failed_rate_limit_seconds">
+        <item quantity="zero">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d ثوانٍ.</item>
+        <item quantity="one">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d ثانية.</item>
+        <item quantity="two">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d ثانية.</item>
+        <item quantity="few">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d ثوانٍ.</item>
+        <item quantity="many">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d ثانية.</item>
+        <item quantity="other">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d ثانية.</item>
+    </plurals>
+    <plurals name="system_push_failed_rate_limit_minutes">
+        <item quantity="zero">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d دقائق.</item>
+        <item quantity="one">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d دقيقة.</item>
+        <item quantity="two">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d دقيقة.</item>
+        <item quantity="few">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d دقائق.</item>
+        <item quantity="many">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d دقيقة.</item>
+        <item quantity="other">تم تجاوز حد الطلبات. حاول مرة أخرى بعد %1$d دقيقة.</item>
+    </plurals>
+    <string name="system_push_failed_auth">لم يقبل الموفر تسجيل الدخول</string>
+    <string name="system_push_public_permission">يحتاج إلى إذن</string>
+    <string name="system_push_public_question">لديه سؤال</string>
+    <string name="system_push_action_allow">السماح</string>
+    <string name="system_push_action_always_allow">السماح دائمًا</string>
+    <string name="system_push_action_deny">رفض</string>
+    <string name="system_push_action_reply">رد</string>
+    <string name="system_push_action_open">فتح</string>
+    <string name="system_push_hint_answer">اكتب إجابتك</string>
+    <string name="system_push_hint_reply">الرد على OpenCode</string>
+    <string name="system_push_send_failed">تعذر الإرسال. انقر لفتح الجلسة.</string>
+
+    <!-- Share sheet: notifications -->
+    <string name="system_share_continue_notification_body">انقر للمتابعة في OpenCode</string>
+
+    <!-- Share sheet -->
+    <string name="system_share_your_server">خادمك</string>
+    <string name="system_share_new_session_in_project">جلسة جديدة · %1$s</string>
+    <string name="system_share_save_failed_message">حاول مرة أخرى. إذا استمرت المشكلة، أفرغ بعض مساحة التخزين على هذا الجهاز.</string>
+    <!-- The session's title, then its project. -->
+    <string name="system_share_session_chip_description">%1$s، %2$s</string>
+    <string name="system_share_problem_unreachable">تعذر الوصول إلى %1$s</string>
+    <string name="system_share_problem_too_large">تعذر إرسال ملفات بهذا الحجم من هنا</string>
+    <string name="system_share_problem_uploads_unsupported">تعذر رفع الملفات إلى %1$s</string>
+    <string name="system_share_problem_sign_in">تعذر تسجيل الدخول إلى %1$s</string>
+    <string name="system_share_problem_send">تعذر الإرسال إلى %1$s</string>
+    <string name="system_share_problem_no_credentials">افتح OpenCode مرة واحدة للإرسال من هنا</string>
+    <plurals name="system_share_image_count">
+        <item quantity="zero">%d صور</item>
+        <item quantity="one">%d صورة</item>
+        <item quantity="two">%d صورة</item>
+        <item quantity="few">%d صور</item>
+        <item quantity="many">%d صورة</item>
+        <item quantity="other">%d صورة</item>
+    </plurals>
+    <plurals name="system_share_file_count">
+        <item quantity="zero">%d ملفات</item>
+        <item quantity="one">%d ملف</item>
+        <item quantity="two">%d ملف</item>
+        <item quantity="few">%d ملفات</item>
+        <item quantity="many">%d ملفًا</item>
+        <item quantity="other">%d ملف</item>
+    </plurals>
+    <plurals name="system_share_images_skipped">
+        <item quantity="zero">تعذرت إضافة %d صور</item>
+        <item quantity="one">تعذرت إضافة %d صورة</item>
+        <item quantity="two">تعذرت إضافة %d صورة</item>
+        <item quantity="few">تعذرت إضافة %d صور</item>
+        <item quantity="many">تعذرت إضافة %d صورة</item>
+        <item quantity="other">تعذرت إضافة %d صورة</item>
+    </plurals>
+    <plurals name="system_share_files_skipped">
+        <item quantity="zero">تعذرت إضافة %d ملفات</item>
+        <item quantity="one">تعذرت إضافة %d ملف</item>
+        <item quantity="two">تعذرت إضافة %d ملف</item>
+        <item quantity="few">تعذرت إضافة %d ملفات</item>
+        <item quantity="many">تعذرت إضافة %d ملفًا</item>
+        <item quantity="other">تعذرت إضافة %d ملف</item>
+    </plurals>
+    <string name="system_share_save_failed_title">تعذر الحفظ لـ OpenCode</string>
+    <string name="system_share_continue_description">المتابعة في OpenCode</string>
+    <string name="system_share_no_server_title">اتصل بخادم أولًا</string>
+    <string name="system_share_no_server_message">افتح OpenCode واتصل بحاسوبك، ثم شارك مرة أخرى.</string>
+    <string name="system_share_send_later">إرسال لاحقًا</string>
+    <string name="system_share_saved_continue">تم الحفظ. افتح OpenCode للمتابعة</string>
+    <string name="system_share_loading_description">جارٍ تحميل العناصر المشتركة</string>
+    <string name="system_share_image_description">صورة</string>
+    <string name="system_share_image_position_description">الصورة %1$d من %2$d</string>
+    <string name="system_share_search_sessions_description">البحث في الجلسات</string>
+    <string name="system_share_new_session_in_project_description">جلسة جديدة في %1$s</string>
+    <string name="system_share_choose_project_description">اختيار مشروعها</string>
+    <string name="system_share_message_placeholder">رسالة</string>
+    <string name="system_share_sent_to">تم الإرسال إلى %1$s</string>
+    <string name="system_share_sending_description">جارٍ الإرسال</string>
+    <string name="system_share_sent_description">تم الإرسال</string>
+    <string name="system_share_sessions_title">الجلسات</string>
+    <string name="system_share_pinned_header">مثبّتة</string>
+    <string name="system_share_recents_header">الأخيرة</string>
+</resources>

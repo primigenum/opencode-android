@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">ظاهر</string>
+    <string name="settings_appearance_mode_header">حالت</string>
+    <string name="settings_appearance_theme">تم</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">تم‌ها</string>
+    <string name="settings_themes_search_placeholder">جست‌وجوی تم‌ها</string>
+    <string name="settings_themes_no_matches">تم منطبقی یافت نشد</string>
+    <string name="settings_themes_preview_description">پیش‌نمایش متن گفتگو</string>
+    <string name="settings_themes_preview_user_message">در بهبود صفحه جلسه به من کمک کنید. مواردی را که پیدا می‌کنید نشان دهید و تغییرات را توضیح دهید.</string>
+    <string name="settings_themes_preview_reply">مشکل چیدمان را در %1$s پیدا کردم. متن گفتگو و ویرایشگر پیام ارتفاع موجود را با هم شریک می‌شوند، پس صفحه‌کلید آزمایش فشار خوبی است.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">زبان</string>
+    <string name="settings_language_system_default">پیش‌فرض سیستم</string>
+    <string name="settings_language_search_placeholder">جست‌وجوی زبان‌ها</string>
+    <string name="settings_language_suggested_header">پیشنهادی</string>
+    <string name="settings_language_all_header">همه زبان‌ها</string>
+    <string name="settings_language_no_matches">زبان منطبقی یافت نشد</string>
+
+    <!-- Experimental -->
+    <string name="settings_experimental_title">آزمایشی</string>
+    <string name="settings_experimental_all_footer">موارد جدید را هم روشن می‌کند، به‌جز آن‌هایی که صفحه‌نمایش شما را می‌بینند یا در پس‌زمینه گوش می‌دهند.</string>
+    <string name="settings_experimental_all">همه موارد آزمایشی</string>
+    <string name="settings_experimental_all_on">همه روشن</string>
+    <plurals name="settings_experimental_on_count">
+        <item quantity="one">%d روشن</item>
+        <item quantity="other">%d روشن</item>
+    </plurals>
+
+    <!-- Models -->
+    <string name="settings_models_title">مدل‌ها</string>
+    <string name="settings_models_mode_hide">پنهان کردن</string>
+    <string name="settings_models_mode_only_show">فقط نمایش</string>
+    <string name="settings_models_mode_hide_footer">مدل‌هایی را که استفاده نمی‌کنید خاموش کنید.</string>
+    <string name="settings_models_mode_only_show_footer">فقط مدل‌هایی را که استفاده می‌کنید روشن کنید.</string>
+    <string name="settings_models_providers_header">ارائه‌دهندگان</string>
+    <string name="settings_models_stale_header">دیگر ارائه نمی‌شوند</string>
+    <string name="settings_models_forget_unavailable">فراموش کردن مدل‌های ناموجود</string>
+    <string name="settings_models_show_every_model">نمایش همه مدل‌ها</string>
+    <string name="settings_models_load_failed_title">بارگیری مدل‌ها ممکن نشد</string>
+    <string name="settings_models_summary_hidden">پنهان</string>
+    <string name="settings_models_summary_all">همه</string>
+    <string name="settings_models_summary_count">%1$d از %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">جست‌وجوی مدل‌ها</string>
+    <string name="settings_models_show_provider">نمایش %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">اعلان‌ها</string>
+    <string name="settings_notifications_notify_about">اعلان برای</string>
+    <string name="settings_notifications_level_all">همه‌چیز</string>
+    <string name="settings_notifications_level_attention">فقط وقتی به من نیاز دارد</string>
+    <string name="settings_notifications_off_footer">وقتی جلسه‌ای تمام می‌شود، سؤالی می‌پرسد یا به مجوز نیاز دارد، اعلان دریافت کنید.</string>
+    <string name="settings_notifications_blocked_footer">اعلان‌های OpenCode در تنظیمات اندروید خاموش است.</string>
+    <string name="settings_notifications_unsupported_footer">این سرور از اعلان‌ها پشتیبانی نمی‌کند. OpenCode را در رایانه خود به‌روزرسانی کنید.</string>
+    <string name="settings_notifications_open_android_settings">باز کردن تنظیمات اندروید</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">جلسات</string>
+    <string name="settings_sessions_composer_header">ویرایشگر پیام</string>
+    <string name="settings_sessions_return_key_sends">ارسال با کلید Enter</string>
+    <string name="settings_sessions_dictation">تایپ صوتی</string>
+    <string name="settings_sessions_send_voice_as_audio">ارسال گفتار به‌صورت صوتی</string>
+    <string name="settings_sessions_audio_footer">مدل‌های سازگار صدای ضبط‌شده شما را می‌شنوند. پیش از ارسال متوقف کنید تا به‌جای آن متن را ویرایش کنید.</string>
+    <string name="settings_sessions_transcript_header">متن گفتگو</string>
+    <string name="settings_sessions_verbosity">میزان جزئیات</string>
+    <string name="settings_sessions_verbosity_low">کم</string>
+    <string name="settings_sessions_verbosity_medium">متوسط</string>
+    <string name="settings_sessions_verbosity_high">زیاد</string>
+    <string name="settings_sessions_verbosity_low_summary">فراخوانی‌های ابزار در یک خط جمع می‌شوند.</string>
+    <string name="settings_sessions_verbosity_medium_summary">هر فراخوانی ابزار خط جداگانه‌ای دارد.</string>
+    <string name="settings_sessions_verbosity_high_summary">دستورات پوسته، ویرایش‌ها و فکرها نیز با جزئیات نمایش داده می‌شوند.</string>
+    <string name="settings_sessions_show_thinking">نمایش تفکر</string>
+    <string name="settings_sessions_new_sessions_header">جلسات جدید</string>
+    <string name="settings_sessions_server_default">پیش‌فرض سرور</string>
+    <string name="settings_sessions_default_agent">عامل پیش‌فرض</string>
+    <string name="settings_sessions_start_in">شروع در</string>
+    <string name="settings_sessions_start_in_default_directory_footer">جلسات جدید در %1$s شروع می‌شوند؛ جایی که سرور اجرا شده است.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">جلسات جدید در پوشه‌ای شروع می‌شوند که سرور در آن اجرا شده است.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">جلسات جدید در آخرین پروژه‌ای که استفاده کرده‌اید شروع می‌شوند.</string>
+    <string name="settings_sessions_list_header">فهرست جلسات</string>
+    <string name="settings_sessions_group_by">گروه‌بندی بر اساس</string>
+    <string name="settings_sessions_open_sessions">جلسات باز</string>
+    <string name="settings_sessions_open_sessions_footer">«جلسات باز» جلساتی را که باز می‌کنید تا زمان بستن، در بالای فهرست نگه می‌دارد.</string>
+    <string name="settings_sessions_servers_header">نمایش جلسات از</string>
+    <string name="settings_sessions_servers_footer">فهرست جلسات، جلسات سرورهای دیگر شما را نیز نشان می‌دهد. با باز کردن هر جلسه، به سرور آن منتقل می‌شوید.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">نمایش همه %1$d سرور</item>
+        <item quantity="other">نمایش همه %1$d سرور</item>
+    </plurals>
+
+    <!-- Connections -->
+    <string name="settings_connections_title">اتصال‌ها</string>
+    <string name="settings_connections_connected_header">متصل</string>
+    <string name="settings_connections_none">هنوز هیچ ارائه‌دهنده‌ای متصل نشده است</string>
+    <string name="settings_connections_add_provider">افزودن ارائه‌دهنده</string>
+    <string name="settings_connections_saved_footer">کلیدها و اطلاعات ورود در %1$s ذخیره می‌شوند.</string>
+    <string name="settings_connections_load_failed_title">بارگیری اتصال‌ها ممکن نشد</string>
+    <string name="settings_connections_search_placeholder">جست‌وجوی ارائه‌دهندگان</string>
+    <string name="settings_connections_popular_header">محبوب</string>
+    <string name="settings_connections_all_header">همه ارائه‌دهندگان</string>
+    <string name="settings_connections_no_providers">ارائه‌دهنده‌ای نیست</string>
+    <string name="settings_connections_no_results">نتیجه‌ای نیست</string>
+    <plurals name="settings_connections_count">
+        <item quantity="one">%1$d حساب</item>
+        <item quantity="other">%1$d حساب</item>
+    </plurals>
+    <string name="settings_connections_method_sign_in">ورود</string>
+    <string name="settings_connections_api_key">کلید API</string>
+    <string name="settings_connections_method_external">خارجی</string>
+    <string name="settings_connections_method_environment">محیط</string>
+    <string name="settings_connections_key_from">کلید از %1$s</string>
+    <string name="settings_connections_status_connected">متصل</string>
+    <string name="settings_connections_account_default">پیش‌فرض</string>
+    <string name="settings_connections_key_footer">کلید به %1$s ارسال و همان‌جا ذخیره می‌شود، نه روی این %2$s.</string>
+    <string name="settings_connections_code_label">کد مجوز</string>
+    <string name="settings_connections_sign_in_expired">مهلت ورود به %1$s تمام شد. دوباره تلاش کنید.</string>
+    <string name="settings_connections_connect_failed">اتصال %1$s ممکن نشد</string>
+    <string name="settings_connections_code_failed">تکمیل ورود برای %1$s ممکن نشد</string>
+    <string name="settings_connections_recommended">توصیه می‌شود</string>
+    <string name="settings_connections_connect_title">اتصال %1$s</string>
+    <string name="settings_connections_methods_description">روش اتصال %1$s را انتخاب کنید.</string>
+    <string name="settings_connections_environment_only">%1$s با متغیرهای محیطی روی %2$s تنظیم شده است. نیازی به اتصال از این %3$s نیست.</string>
+    <string name="settings_connections_key_description">کلید API خود برای %1$s را وارد کنید تا از مدل‌های %1$s در OpenCode استفاده کنید.</string>
+    <string name="settings_connections_key_label">کلید API %1$s</string>
+    <string name="settings_connections_continue">ادامه</string>
+    <string name="settings_connections_skip">رد شدن</string>
+    <string name="settings_connections_cancel">لغو</string>
+    <string name="settings_connections_copy">کپی</string>
+    <string name="settings_connections_form_yes">بله</string>
+    <string name="settings_connections_form_no">خیر</string>
+    <string name="settings_connections_form_other">سایر</string>
+    <string name="settings_connections_form_open_link">باز کردن پیوند</string>
+    <string name="settings_connections_form_finished">تمام کردم</string>
+    <string name="settings_connections_form_number">باید یک عدد باشد</string>
+    <string name="settings_connections_connecting">در حال اتصال…</string>
+    <string name="settings_connections_browser_description">مرورگر شما باز می‌شود تا وارد %1$s شوید. پس از پایان، به اینجا برگردید.</string>
+    <string name="settings_connections_code_description">مرورگر شما باز می‌شود تا وارد %1$s شوید. کد مجوزی را که دریافت می‌کنید پایین بچسبانید.</string>
+    <string name="settings_connections_waiting">در انتظار مجوز</string>
+    <string name="settings_connections_open_browser">باز کردن مرورگر</string>
+    <string name="settings_connections_device_code">کد تأیید</string>
+    <string name="settings_connections_paste_header">پس از ورود صفحه بارگیری نشد؟ آدرس صفحه‌ای را که باز شد بچسبانید.</string>
+    <string name="settings_connections_paste_label">آدرس تغییر مسیر</string>
+    <string name="settings_connections_external_note">از ورود انجام‌شده در %1$s استفاده می‌کند.</string>
+    <string name="settings_connections_connect">اتصال</string>
+    <string name="settings_connections_run_on">اجرا در %1$s</string>
+    <string name="settings_connections_command_note">%1$s این دستور را برای ورود اجرا می‌کند.</string>
+    <string name="settings_connections_run_command">اجرای دستور</string>
+    <string name="settings_connections_command_waiting">در انتظار پایان دستور</string>
+    <string name="settings_connections_claude_description">از اشتراک Claude یا یک ورود دیگر Claude Code استفاده کنید. ابتدا Claude Code را روی %1$s نصب کنید و آنجا وارد شوید.</string>
+    <string name="settings_connections_connected_title">%1$s متصل شد</string>
+    <string name="settings_connections_loading_models">در حال بارگیری مدل‌ها…</string>
+    <string name="settings_connections_choose_model">انتخاب مدل</string>
+    <string name="settings_connections_available_models">مدل‌های در دسترس</string>
+    <string name="settings_connections_models_note">مدل‌های آن اکنون در انتخابگر مدل هستند.</string>
+    <string name="settings_connections_show_all_models">نمایش همه %1$d مورد</string>
+    <string name="settings_connections_done">انجام شد</string>
+    <string name="settings_connections_accounts_header">حساب‌ها</string>
+    <string name="settings_connections_add_account">افزودن حساب</string>
+    <string name="settings_connections_account_options">گزینه‌های %1$s</string>
+    <string name="settings_connections_rename">تغییر نام</string>
+    <string name="settings_connections_rename_label">نام حساب</string>
+    <string name="settings_connections_save">ذخیره</string>
+    <string name="settings_connections_remove">حذف</string>
+    <string name="settings_connections_remove_title">حذف %1$s؟</string>
+    <string name="settings_connections_sign_out_title">خروج از %1$s در همه‌جا؟</string>
+    <string name="settings_connections_remove_description">%1$s دیگر از این حساب در %2$s استفاده نمی‌کند.</string>
+    <string name="settings_connections_needs_sign_in">نیاز به ورود</string>
+    <!-- Shared values -->
+    <string name="settings_value_on">روشن</string>
+    <string name="settings_value_off">خاموش</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">میزان صدا</string>
+    <string name="settings_sound_effects_volume_description">میزان صدای جلوه‌های صوتی</string>
+    <string name="settings_sound_effects_send_sound">صدای ارسال</string>
+
+    <!-- Voice › Delegator -->
+    <string name="settings_delegator_title">واگذارکننده</string>
+    <string name="settings_delegator_other_server_note">«%1$s» روی سرور دیگری است. یکی را در این سرور انتخاب کنید یا سرور را تغییر دهید.</string>
+    <string name="settings_delegator_mode_footer">حالت داخلی بدون جلسه روی OpenAI اجرا می‌شود. جلسه OpenCode در یک جلسه روی سرور شما کار می‌کند.</string>
+    <string name="settings_delegator_built_in">داخلی</string>
+    <string name="settings_delegator_opencode_session">جلسه OpenCode</string>
+    <string name="settings_delegator_target_header">جلسه هدف</string>
+    <string name="settings_delegator_target_footer">«خودکار» از یک جلسه «صوتی» در این سرور استفاده می‌کند. «جلسه در حال مشاهده» از جلسه روی صفحه استفاده می‌کند.</string>
+    <string name="settings_delegator_automatic">خودکار</string>
+    <string name="settings_delegator_viewed_session">جلسه در حال مشاهده</string>
+    <string name="settings_delegator_search_placeholder">جست‌وجوی جلسات</string>
+    <string name="settings_delegator_sessions_header">انتخاب جلسه</string>
+    <string name="settings_delegator_sessions_footer">جلسه انتخاب‌شده مدل خود را حفظ می‌کند.</string>
+    <string name="settings_delegator_no_sessions">جلسه‌ای در این سرور نیست</string>
+    <string name="settings_delegator_no_matching_sessions">جلسه منطبقی نیست</string>
+    <string name="settings_delegator_new_session">جلسه جدید</string>
+    <string name="settings_delegator_direct">مستقیم</string>
+    <string name="settings_delegator_direct_session_unavailable">مستقیم · جلسه در دسترس نیست</string>
+    <string name="settings_delegator_another_server">%1$s · سرور دیگر</string>
+
+    <!-- Voice › Key Editor -->
+    <string name="settings_voice_key_hide_description">پنهان کردن کلید</string>
+    <string name="settings_voice_key_show_description">نمایش کلید</string>
+    <string name="settings_voice_key_verify">تأیید اعتبار</string>
+
+    <!-- Voice › Voice Provider -->
+    <string name="settings_voice_provider_title">ارائه‌دهنده صوتی</string>
+    <string name="settings_voice_provider_place">در %1$s</string>
+    <string name="settings_voice_api_key_title">کلید API</string>
+    <string name="settings_voice_provider_automatic_footer">اگر %1$s آماده نباشد، تماس‌ها از ارائه‌دهنده آماده استفاده می‌کنند.</string>
+    <string name="settings_voice_provider_choose_automatically">انتخاب خودکار</string>
+    <string name="settings_voice_provider_others_header">سایر ارائه‌دهندگان</string>
+    <string name="settings_voice_provider_use_description">استفاده از %1$s</string>
+    <string name="settings_voice_provider_use">استفاده</string>
+    <string name="settings_voice_provider_set_up">راه‌اندازی</string>
+    <plurals name="settings_voice_provider_not_available_count">
+        <item quantity="one">%d مورد در دسترس نیست</item>
+        <item quantity="other">%d مورد در دسترس نیست</item>
+    </plurals>
+
+    <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">حساب OpenAI شما</string>
+    <string name="settings_voice_account_place">در این گوشی</string>
+    <string name="settings_voice_account_place_tablet">در این تبلت</string>
+    <string name="settings_voice_account_key_footer">تماس‌ها به‌جای سرور، از حساب OpenAI شما استفاده می‌کنند.</string>
+    <string name="settings_voice_account_use_for_calls">استفاده برای تماس‌ها</string>
+
+    <!-- Voice -->
+    <string name="settings_voice_title">صوت</string>
+    <string name="settings_voice_call_setup_header">راه‌اندازی تماس</string>
+    <string name="settings_voice_calls_header">تماس‌ها</string>
+    <string name="settings_voice_raise_to_talk_hint">تغییر وضعیت شروع تماس از طریق بلندگوی مکالمه هنگام بالا آوردن گوشی به سمت گوش در جلسه</string>
+    <string name="settings_voice_enable">فعال کردن قابلیت صوتی</string>
+    <string name="settings_voice_model">مدل</string>
+    <string name="settings_voice_model_description">مدل صوتی</string>
+    <string name="settings_voice_call_voice">صدا</string>
+    <string name="settings_voice_raise_to_talk">بالا آوردن برای صحبت</string>
+    <string name="settings_voice_call_sounds">صداهای تماس</string>
+    <string name="settings_voice_call_history">تاریخچه تماس‌ها</string>
+    <string name="settings_voice_edit_key_label">ویرایش کلید API %1$s شما</string>
+    <string name="settings_voice_key_verified">تأییدشده</string>
+    <string name="settings_voice_key_checking">در حال بررسی…</string>
+    <string name="settings_voice_key_saved">ذخیره‌شده</string>
+    <string name="settings_voice_key_missing">موجود نیست</string>
+    <string name="settings_voice_preview_disabled_hint">برای پیش‌نمایش صداها، کلید %1$s خود را اضافه کنید</string>
+
+    <!-- Voice › Voice Picker -->
+    <string name="settings_voice_picker_add_key_footer">برای پیش‌نمایش صداها، کلید %1$s خود را اضافه کنید.</string>
+    <string name="settings_voice_picker_unavailable_footer">%1$s در %2$s در دسترس نیست، بنابراین تماس‌ها از %3$s استفاده می‌کنند.</string>
+    <string name="settings_voice_stop_preview_description">توقف پیش‌نمایش %1$s</string>
+    <string name="settings_voice_preview_description">پیش‌نمایش %1$s</string>
+    <string name="settings_voice_preview_playing">در حال پخش</string>
+    <string name="settings_voice_call_voice_unavailable">%1$s · %2$s در دسترس نیست</string>
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">تازه‌ها</string>
+    <string name="settings_developer_title">توسعه‌دهنده</string>
+    <string name="settings_app_version">نسخه %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">نسخه %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">نمایش سرور</string>
+    <string name="settings_connection_milliseconds">%1$d میلی‌ثانیه</string>
+    <string name="settings_connection_card_value_description">%1$s، %2$s، %3$s</string>
+    <string name="settings_connection_status_connected">متصل</string>
+    <string name="settings_connection_status_slow">کند</string>
+    <string name="settings_connection_status_unstable">ناپایدار</string>
+    <string name="settings_connection_status_reconnecting">در حال اتصال دوباره</string>
+    <string name="settings_connection_status_offline">آفلاین</string>
+    <string name="settings_connection_status_sign_in_failed">ورود ناموفق بود</string>
+    <string name="settings_connection_status_switching">در حال جابه‌جایی</string>
+    <string name="settings_connection_status_switching_to">در حال جابه‌جایی به %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s، HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s، %2$d میلی‌ثانیه</item>
+        <item quantity="other">%1$s، %2$d میلی‌ثانیه</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">سرور</string>
+    <string name="settings_server_address">آدرس</string>
+    <string name="settings_server_connection">اتصال</string>
+    <string name="settings_server_version">نسخه</string>
+    <string name="settings_server_edit_server">ویرایش سرور…</string>
+    <string name="settings_server_rename_server_ellipsis">تغییر نام سرور…</string>
+    <string name="settings_server_rename_title">تغییر نام سرور</string>
+    <string name="settings_server_rename_message">فقط این %1$s از این نام استفاده می‌کند. برای استفاده از «%2$s» آن را خالی بگذارید.</string>
+    <string name="settings_server_status">وضعیت</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d میلی‌ثانیه</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">سرورها</string>
+    <string name="settings_servers_edit_server">ویرایش %1$s…</string>
+    <string name="settings_servers_rename_message">فقط این %1$s از این نام استفاده می‌کند. برای استفاده از نام رایانه، آن را خالی بگذارید.</string>
+    <string name="settings_servers_remove_title">حذف %1$s؟</string>
+    <string name="settings_servers_remove_message">آدرس و رمز عبور از این %1$s پاک می‌شود. جلسات روی سرور تغییری نمی‌کنند.</string>
+    <string name="settings_servers_remove_server">حذف سرور</string>
+    <string name="settings_servers_current_server_state">سرور فعلی، %1$s</string>
+    <string name="settings_servers_switch_label">تغییر به این سرور</string>
+    <string name="settings_servers_options_description">گزینه‌های %1$s</string>
+    <string name="settings_servers_rename_menu">تغییر نام…</string>
+    <string name="settings_servers_edit_menu">ویرایش…</string>
+    <string name="settings_servers_remove_menu">حذف…</string>
+    <string name="settings_servers_add_server">افزودن سرور</string>
+    <string name="settings_servers_scan_pairing_code">اسکن کد جفت‌سازی</string>
+    <string name="settings_servers_enter_address">وارد کردن آدرس</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">چسباندن</string>
+    <string name="settings_pairing_no_camera_title">دوربین در دسترس نیست</string>
+    <string name="settings_pairing_no_camera_message">پیوندی را که `opencode pair` در رایانه شما نمایش می‌دهد کپی کنید و اینجا بچسبانید.</string>
+    <string name="settings_pairing_camera_off_title">دسترسی به دوربین خاموش است</string>
+    <string name="settings_pairing_camera_off_message">برای اسکن کد QR، دسترسی به دوربین را در تنظیمات مجاز کنید یا پیوندی را که `opencode pair` نمایش می‌دهد بچسبانید.</string>
+    <string name="settings_pairing_nothing_to_paste_title">چیزی برای چسباندن نیست</string>
+    <string name="settings_pairing_nothing_to_paste_message">پیوند جفت‌سازی در کلیپ‌بورد شما نیست. پیوندی را که opencode pair نمایش می‌دهد کپی کنید و دوباره تلاش کنید.</string>
+    <string name="settings_pairing_point_camera">دوربین را به سمت کد QR بگیرید</string>
+    <string name="settings_pairing_paste_link">چسباندن پیوند جفت‌سازی</string>
+    <string name="settings_pairing_computer_hint">در رایانه خود، تنظیمات ← جفت‌سازی را در OpenCode باز کنید یا %1$s را در ترمینال اجرا کنید.</string>
+</resources>

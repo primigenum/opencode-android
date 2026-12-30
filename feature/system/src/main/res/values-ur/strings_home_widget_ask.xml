@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_ask_description">اپنی ہوم اسکرین سے OpenCode سے پوچھیں، یا بات کرنے کے لیے مائیک پر ٹیپ کریں۔</string>
+    <string name="system_home_widget_ask_placeholder">کچھ بھی پوچھیں…</string>
+    <string name="system_home_widget_ask_placeholder_short">پوچھیں…</string>
+    <string name="system_home_widget_ask_new_session_in">%1$s میں نیا سیشن</string>
+</resources>

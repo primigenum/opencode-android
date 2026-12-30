@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_needs_you_name">آپ کی توجہ درکار</string>
+    <string name="system_home_widget_needs_you_description">اپنی ہوم اسکرین سے اجازتوں اور سوالات کے جواب دیں۔</string>
+    <string name="system_home_widget_needs_you_caught_up">سب پڑھ لیا گیا</string>
+    <plurals name="system_home_widget_needs_you_working">
+        <item quantity="one">%1$d سیشن میں کام جاری ہے</item>
+        <item quantity="other">%1$d سیشنز میں کام جاری ہے</item>
+    </plurals>
+    <string name="system_home_widget_needs_you_position">%2$d میں سے %1$d</string>
+    <string name="system_home_widget_needs_you_allow_once">ایک بار اجازت دیں</string>
+    <string name="system_home_widget_needs_you_type_reply">جواب ٹائپ کریں…</string>
+    <string name="system_home_widget_needs_you_shell">شیل</string>
+    <string name="system_home_widget_needs_you_sending">بھیجا جا رہا ہے…</string>
+</resources>

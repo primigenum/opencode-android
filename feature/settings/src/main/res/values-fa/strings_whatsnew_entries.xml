@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
+
+    <!-- 2026-10-06-01-voice-messages -->
+    <string name="settings_whatsnew_entry_voice_messages_title">پیام‌های صوتی</string>
+    <string name="settings_whatsnew_entry_voice_messages_summary">آنچه «صدا» از طرف شما از جلسه می‌خواهد، به‌صورت پیام صوتی با نشان موج صدا نمایش داده می‌شود.</string>
+
+    <!-- 2026-10-07-01-attachment-menu-hold -->
+    <string name="settings_whatsnew_entry_attachment_menu_hold_title">پیوست با +</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_summary">منوی + از کادر پیام باز می‌شود و شامل دوربین، عکس‌ها و فایل‌هاست. + را نگه دارید و با یک حرکت روی گزینه دلخواه بکشید.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_1">«عکس‌ها» درست بالای کادر پیام باز می‌شود؛ برای پیوست کردن عکس‌ها روی آن‌ها ضربه بزنید.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_2">دوربین دارای دکمه‌های لنز، بزرگ‌نمایی با دو انگشت، فوکوس با ضربه و فلاش است.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_example">+ را نگه دارید، به سمت «عکس‌ها» بالا بکشید و رها کنید</string>
+
+    <!-- 2026-10-08-01-voice-webrtc-weak-connection -->
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_title">تماس‌های پایدارتر</string>
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_summary">در اتصال ناپایدار، تماس به‌جای چند ثانیه سکوت فقط یک اختلال کوتاه خواهد داشت.</string>
+
+    <!-- 2026-10-08-02-mute-sessions -->
+    <string name="settings_whatsnew_entry_mute_sessions_title">بی‌صدا کردن جلسات</string>
+    <string name="settings_whatsnew_entry_mute_sessions_summary">جلسات بی‌صدا در فهرست می‌مانند، اما وارد «مرور سریع» نمی‌شوند و نقطه خوانده‌نشده نشان نمی‌دهند.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_detail_1">«مرور سریع» را نگه دارید تا همه خوانده‌شده شوند. جلساتی که منتظر شما هستند باقی می‌مانند.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_example">یک جلسه را در منوی کشویی نگه دارید و روی «بی‌صدا کردن» ضربه بزنید</string>
+
+    <!-- 2026-10-08-03-pair-from-anywhere -->
+    <string name="settings_whatsnew_entry_pair_from_anywhere_title">جفت‌سازی از همه‌جا</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_summary">برای اتصال از هر شبکه‌ای بدون نیاز به وای‌فای مشترک یا Tailscale، دستور opencode pair --remote را در رایانه اجرا کنید.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">کد نمایش‌داده‌شده را اسکن کنید یا پیوند چاپ‌شده را بچسبانید.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">دستور opencode pair --remote را اجرا کنید، سپس سرور را در %1$s خود اضافه کنید</string>
+
+    <!-- 2026-10-08-04-drawer-peek -->
+    <string name="settings_whatsnew_entry_drawer_peek_title">زمان فعالیت جلسات</string>
+    <string name="settings_whatsnew_entry_drawer_peek_summary">فهرست جلسات را به سمت جلسه بکشید تا آخرین زمان فعالیت هرکدام را ببینید.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_detail_1">کشیدن به چپ روی فهرست آن را می‌بندد.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_example">فهرست جلسات را باز کنید و به سمت راست بکشید</string>
+
+    <!-- 2026-10-08-05-dictation-keeps-going -->
+    <string name="settings_whatsnew_entry_dictation_keeps_going_title">تایپ صوتی و ارسال</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_summary">برای تایپ صوتی روی میکروفون ضربه بزنید، سپس مستقیماً از نوار ضبط ارسال کنید یا برای بازبینی ابتدا روی «توقف» بزنید.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_1">میکروفون را برای صحبت نگه دارید، برای قفل کردن به بالا یا برای لغو به چپ بکشید.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_2">ضبط صدا پس از خروج از برنامه ادامه می‌یابد و می‌توانید از طریق فعالیت زنده آن را متوقف کنید.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_3">اگر حین ضبط جلسه را عوض کنید، «ارسال» پیام را به جلسه روی صفحه می‌فرستد.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_example">روی میکروفون ضربه بزنید، جمله‌ای بگویید و روی «ارسال» بزنید</string>
+
+    <!-- 2026-10-08-06-siri-shortcuts-spotlight -->
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">اقدامات و میانبرهای برنامه</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">از طریق App Actions در Google Assistant، میانبرهای برنامه یا تنظیمات سریع، تماس یا جلسه‌ای شروع کنید یا پیام بفرستید.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">برای دیدن جلسات اخیر، نماد برنامه را نگه دارید.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">بگویید «Hey Google، در OpenCode یک تماس صوتی شروع کن»</string>
+
+    <!-- 2026-10-09-01-working-orb -->
+    <string name="settings_whatsnew_entry_working_orb_title">گوی وضعیت</string>
+    <string name="settings_whatsnew_entry_working_orb_summary">گویی در کنار «در حال کار» و روی کارت‌های عامل‌های فرعی نشان می‌دهد عامل چه کاری انجام می‌دهد و پس از پایان به دکمه کپی تبدیل می‌شود.</string>
+
+    <!-- 2026-10-09-02-shell-glyph -->
+    <string name="settings_whatsnew_entry_shell_glyph_title">فعالیت پوسته</string>
+    <string name="settings_whatsnew_entry_shell_glyph_summary">پرامپت &gt;_ در پوسته در حال اجرا، هم‌زمان با دریافت خروجی حرکت می‌کند.</string>
+
+    <!-- 2026-10-09-03-math-and-diagrams -->
+    <string name="settings_whatsnew_entry_math_and_diagrams_title">ریاضی و نمودارها</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_summary">پاسخ‌ها فرمول‌های ریاضی را نمایش می‌دهند و نمودارهای Mermaid رسم می‌کنند.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_1">برای بزرگ‌نمایی روی نمودار ضربه بزنید، یا برای دیدن منبع آن را نگه دارید.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_2">اندازه فرمول‌های ریاضی از اندازه متن شما پیروی می‌کند.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_example">فلوچارت نحوه ارسال یک پیام را بخواهید</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_prompt">فلوچارت نحوه ارسال یک پیام را رسم کن</string>
+
+    <!-- 2026-10-09-05-server-switcher -->
+    <string name="settings_whatsnew_entry_server_switcher_title">جابه‌جایی بین سرورها</string>
+    <string name="settings_whatsnew_entry_server_switcher_summary">سرور فعلی شما عنوان منوی کشویی است. روی آن ضربه بزنید تا به سرور دیگری بروید یا سرور جدید اضافه کنید.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_1">بخش «تنظیمات» اتصال را به‌صورت ضربان زنده و زمان رفت‌وبرگشت را کنار نام سرور نشان می‌دهد.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">نام سرور را تغییر دهید؛ این نام فقط در این %1$s استفاده می‌شود.</string>
+    <string name="settings_whatsnew_entry_server_switcher_example">منوی کشویی را باز کنید، روی نام سرور ضربه بزنید و رایانه دیگرتان را اضافه کنید</string>
+
+    <!-- 2026-10-10-01-share-opened-files -->
+    <string name="settings_whatsnew_entry_share_opened_files_title">تصاویر مانند عکس‌ها</string>
+    <string name="settings_whatsnew_entry_share_opened_files_summary">تصاویر به‌طور کامل در جلسه نمایش داده می‌شوند و مانند «عکس‌ها» باز می‌شوند: با دو انگشت بزرگ‌نمایی کنید، بین آن‌ها بکشید و برای بستن به پایین بکشید.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_1">هر فایلی که عامل نام ببرد در برنامه باز می‌شود.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_2">«اشتراک‌گذاری» هر چیزی را که باز می‌کنید، از جمله ویدئو و صدا، در «عکس‌ها» یا «فایل‌ها» ذخیره می‌کند.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_example">از عامل بخواهید چند اسکرین‌شات را بخواند، سپس روی یکی ضربه بزنید و آن را به پایین بکشید</string>
+
+    <!-- 2026-10-10-02-call-voice -->
+    <string name="settings_whatsnew_entry_call_voice_title">تماس‌های صوتی</string>
+    <string name="settings_whatsnew_entry_call_voice_summary">در کادر پیام خالی روی موج صدا ضربه بزنید و صحبت کنید. «صدا» هم‌زمان با گفت‌وگو در جلسات شما کار می‌کند و پس از پایان کار به شما خبر می‌دهد.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_1">نام هر جلسه‌ای را بگویید تا «صدا» آن را باز کند و کار را در آن شروع یا هدایت کند.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_2">وسط صحبتش حرف بزنید تا متوقف شود، یا بپرسید کار چطور پیش می‌رود.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_3">برای دیدن زیرنویس زنده، روی نوار تماس ضربه بزنید.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_4">از اعلان تماس، حتی روی صفحه قفل، از «بی‌صدا کردن» و «پایان» استفاده کنید.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_5">در حین کار عامل، برای تماس گرفتن «توقف» را لمس کنید و نگه دارید.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_6">صدا را از تنظیمات ← صدا انتخاب کنید.</string>
+    <string name="settings_whatsnew_entry_call_voice_example">تماسی شروع کنید و بگویید «جلسه اصلاحات بارگذاری را باز کن و تست‌ها را بررسی کن»</string>
+
+    <!-- 2026-10-10-03-drawer-one-edge -->
+    <string name="settings_whatsnew_entry_drawer_one_edge_title">منوی کشویی مرتب‌تر</string>
+    <string name="settings_whatsnew_entry_drawer_one_edge_summary">ردیف‌ها از یک لبه شروع می‌شوند، نقطه‌های وضعیت در انتهای هر ردیف قرار می‌گیرند و جست‌وجو به‌صورت دکمه‌ای در بالا است.</string>
+
+    <!-- 2026-10-11-01-paste-as-a-card -->
+    <string name="settings_whatsnew_entry_paste_as_a_card_title">متن‌های چسبانده‌شده طولانی به‌صورت کارت</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_summary">متن چسبانده‌شده طولانی به کارت «متن چسبانده‌شده» کنار تصاویرتان تبدیل می‌شود و عامل همچنان همه آن را می‌خواند.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_1">برای خواندن کل متن، با گزینه‌های کپی و اشتراک‌گذاری، روی کارت ضربه بزنید.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_2">پیام‌های طولانی در چند خط با دکمه «نمایش بیشتر» جمع می‌شوند.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_example">یک گزارش طولانی را کپی کنید، در کادر پیام بچسبانید و روی کارت ضربه بزنید</string>
+
+    <!-- 2026-10-11-02-ride-out-drops -->
+    <string name="settings_whatsnew_entry_ride_out_drops_title">کارکرد با آنتن ضعیف</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_summary">چند ثانیه قطع آنتن دیگر باعث خطا نمی‌شود. ارسال‌ها، جلسات و تماس‌ها منتظر اتصال می‌مانند و ادامه می‌دهند.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_1">دکمه ارسال همیشه آماده است و پیام‌ها به ترتیب ارسال شما می‌روند.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_2">پیامی که ارسال نشود همان‌جا با گزینه «تلاش دوباره» می‌ماند و تلاش دوباره هرگز آن را دو بار ارسال نمی‌کند.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_3">وقتی سرورتان آفلاین باشد، نام آن در منوی کشویی کم‌رنگ می‌شود. برای «تلاش دوباره» روی آن ضربه بزنید.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_example">وقتی قطارتان وارد تونل می‌شود یک جلسه باز کنید</string>
+
+    <!-- 2026-10-11-03-new-session-recent-projects -->
+    <string name="settings_whatsnew_entry_new_session_recent_projects_title">شروع در هر پروژه‌ای</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_summary">«جلسه جدید» پروژه‌های اخیر شما را بالای کادر پیام فهرست می‌کند و «همه پروژه‌ها» می‌تواند هر پوشه‌ای روی رایانه‌تان باز کند.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_1">پروژه‌ای که انتخاب کرده‌اید هنگام تایپ بالای کادر پیام می‌ماند.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_2">تماسی که از یک جلسه جدید شروع شود، در پروژه انتخابی شما کار می‌کند.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_example">روی «جلسه جدید»، سپس «همه پروژه‌ها» و بعد «انتخاب پوشه…» ضربه بزنید</string>
+
+    <!-- 2026-10-11-04-stop-runs-your-steer -->
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_title">هدایت هنگام کار</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_summary">وقتی عامل در حال کار است پیام بفرستید تا در مرحله بعد آن را بخواند؛ دستورات طولانی ابتدا به پس‌زمینه منتقل می‌شوند.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_1">برای انتخاب «هدایت» یا «افزودن به صف» برای یک پیام، دکمه «ارسال» را لمس کنید و نگه دارید.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_2">روی پیام در انتظار نگه دارید تا آن را به صف منتقل یا حذف کنید.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_3">«توقف» بلافاصله به «در حال توقف…» تغییر می‌کند و پیام هدایتی که فرستاده‌اید بلافاصله پس از آن اجرا می‌شود.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_example">هنگام اجرای یک دستور طولانی، پیامی بفرستید و انتقال دستور به پس‌زمینه را ببینید</string>
+
+    <!-- 2026-10-12-01-browser-push-in -->
+    <string name="settings_whatsnew_entry_browser_push_in_title">صفحه‌های مرورگر درون‌برنامه‌ای</string>
+    <string name="settings_whatsnew_entry_browser_push_in_summary">با روشن بودن قابلیت آزمایشی «مرورگر درون‌برنامه‌ای»، هر پیوند صفحه‌اش را روی جلسه باز می‌کند. برای برگشت از لبه بکشید.</string>
+
+    <!-- 2026-10-12-02-answer-from-the-bar -->
+    <string name="settings_whatsnew_entry_answer_from_the_bar_title">پاسخ از کادر پیام</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_summary">سؤال‌ها و مجوزها از کادر پیام باز می‌شوند و همان‌جا پاسخ می‌دهید: روی گزینه‌ای ضربه بزنید یا پاسخ خودتان را تایپ یا با صدا وارد کنید.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_1">مجوزها پیش از تأیید، دستور یا ویرایش را نشان می‌دهند.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_2">«رد کردن» متنی را که تایپ کرده‌اید به‌عنوان کار جایگزین می‌گیرد تا عامل به کارش ادامه دهد.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_3">پس از پاسخ دادن، پیش‌نویس شما برمی‌گردد.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_example">وقتی عامل سؤالی پرسید، میکروفون را نگه دارید و پاسختان را بگویید</string>
+
+    <!-- 2026-10-12-03-new-messages-divider -->
+    <string name="settings_whatsnew_entry_new_messages_divider_title">ادامه از همان‌جا که بودید</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_summary">بازگشت به یک جلسه آن را از پایین باز می‌کند و پیام‌هایی که در نبودتان رسیده همان‌جا هستند. برای باز کردن پیام‌های خوانده‌نشده زیاد از خط «جدید»، گزینه «جداکننده پیام‌های جدید» را در تنظیمات › جلسات روشن کنید.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_1">جلساتی که احتمالاً باز می‌کنید هنگام باز شدن منوی کشویی تازه‌سازی می‌شوند تا با ضربه زدن آماده باشند.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_2">هنگام برگشت به یک جلسه، کارهای پس‌زمینه و نشانگر زمینه آن در حین تازه‌سازی حفظ می‌شوند.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_example">یک وظیفه طولانی شروع کنید، به جلسه دیگری بروید و بعد از دریافت پاسخ برگردید</string>
+
+    <!-- 2026-10-12-04-model-list-and-level-meter -->
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_title">انتخابگر جدید مدل</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_summary">مدل و سطح تفکر آن را از برگه «مدل» انتخاب کنید؛ برگزیده‌های شما در بالا هستند. برای امتحان فهرستی که از کادر پیام باز می‌شود، «انتخابگر جدید مدل» را در تنظیمات ← آزمایشی روشن کنید.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_1">وقتی مدلی سطوح تفکر دارد، از منوی «تفکر» در برگه «مدل» استفاده کنید.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_2">برای افزودن یک مدل به «برگزیده‌ها»، آن را بکشید.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_3">یک خط کم‌رنگ در جلسه نشان می‌دهد کجا مدل یا سطح را تغییر داده‌اید.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_example">روی مدل در کادر پیام ضربه بزنید و یک سطح تفکر انتخاب کنید</string>
+
+    <!-- 2026-10-12-05-run-error-line -->
+    <string name="settings_whatsnew_entry_run_error_line_title">وقتی اجرا ناموفق است</string>
+    <string name="settings_whatsnew_entry_run_error_line_summary">اجرایی که زود متوقف شود، دلیلش را به زبان ساده با یک راه ادامه نشان می‌دهد: ویرایش، فشرده‌سازی، تغییر مدل یا تلاش دوباره.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_1">«ویرایش» پیام شما را برمی‌گرداند و برای بازنویسی در کادر پیام قرار می‌دهد.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_2">روی این خط نگه دارید تا خطای کامل را ببینید و کپی کنید.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_3">وقتی عامل خودش دوباره تلاش می‌کند، «در حال کار» تا تلاش بعدی شمارش معکوس نشان می‌دهد.</string>
+    <string name="settings_whatsnew_entry_run_error_line_example">وقتی پاسخی مسدود شد، روی «ویرایش» ضربه بزنید، پیام را بازنویسی کنید و دوباره بفرستید</string>
+
+    <!-- 2026-10-12-06-transcript-keyboard-space -->
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_title">بسته شدن تمیز صفحه‌کلید</string>
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_summary">کشیدن صفحه‌کلید به پایین دیگر فضای خالی زیر آخرین پیام باقی نمی‌گذارد.</string>
+
+    <!-- 2026-10-12-07-share-sheet-sends -->
+    <string name="settings_whatsnew_entry_share_sheet_sends_title">ارسال از صفحه اشتراک‌گذاری</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">هر چیزی را با OpenCode به اشتراک بگذارید، جلسه‌ای انتخاب کنید، پیامی اضافه کنید و بدون باز کردن برنامه بفرستید.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">جلسات اخیر شما در ردیف بالای صفحه اشتراک‌گذاری نمایش داده می‌شوند.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">فایل‌های JSON و خروجی‌ها به‌صورت فایل و با همان نام اصلی پیوست می‌شوند.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«ادامه در OpenCode» جلسه را با مورد اشتراک‌گذاشته‌شده در کادر پیام باز می‌کند.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">اگر ارسال نشود، «ارسال بعداً» آن را دفعه بعد که برنامه را باز کنید می‌فرستد.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">یک اسکرین‌شات را با OpenCode به اشتراک بگذارید، سؤالی تایپ کنید و روی «ارسال» ضربه بزنید</string>
+
+    <!-- 2026-10-12-09-drawer-keeps-keyboard -->
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">حرکت صفحه‌کلید همراه منوی کشویی</string>
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_summary">باز کردن فهرست جلسات هنگام تایپ، تمرکز را روی پیام شما نگه می‌دارد و صفحه‌کلید همراه با جلسه به کنار می‌لغزد.</string>
+
+    <!-- 2026-10-12-10-whats-new-page -->
+    <string name="settings_whatsnew_entry_whats_new_page_title">تازه‌ها، ساده‌تر</string>
+    <string name="settings_whatsnew_entry_whats_new_page_summary">«تازه‌ها» مثل تنظیمات در یک صفحه باز می‌شود؛ هر ویژگی صفحه خودش را دارد و رفع اشکال‌ها اینجا گرد هم آمده‌اند.</string>
+
+    <!-- 2026-10-12-11-catch-up-returns-to-drawer -->
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_title">بازگشت «مرور سریع» به منوی کشویی</string>
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_summary">با خروج از «مرور سریع» به فهرست جلسات، دقیقاً همان‌طور که گذاشته بودید، برمی‌گردید.</string>
+
+    <!-- 2026-10-12-12-transcript-day-stamps -->
+    <string name="settings_whatsnew_entry_transcript_day_stamps_title">نمایش روزها در متن گفتگو</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_summary">در جلسه‌ای که بیش از یک روز طول بکشد، روز بالای اولین پیام هر روز (مثل «چهارشنبه ۸:۲۴ صبح») و ساعت بالای پیامی که پس از یک ساعت وقفه ارسال شده نشان داده می‌شود.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_1">روزها به شکل «امروز»، «دیروز» یا نام روز هفته در همان هفته نمایش داده می‌شوند، وگرنه تاریخ آن‌ها می‌آید.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_2">پیام‌های هدایت و در صف تا زمانی که در انتظارند برچسب زمان نمی‌گیرند.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_example">جلسه‌ای را که اوایل هفته شروع کرده‌اید باز کنید و به بالا بکشید</string>
+
+    <!-- 2026-10-12-13-rich-link-previews -->
+    <string name="settings_whatsnew_entry_rich_link_previews_title">پیش‌نمایش پیوندها</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_summary">پیوندهای زیر هر پاسخ هر کدام در یک خط نشان می‌دهند چه هستند: درخواست ادغام یا مسئله با عنوان و وضعیتش، کامیت، ویدئو یا صفحه.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_1">درخواست‌های ادغام، مسئله‌ها، کامیت‌ها و مخزن‌های GitHub عنوان خود را نشان می‌دهند و وضعیت «باز»، «ادغام‌شده» یا «بسته» آن‌ها رنگی است.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_2">پست‌های X فرستنده و متن پست را نشان می‌دهند؛ پیوندهای YouTube عنوان خود را و صفحه‌های دیگر نامی برگرفته از پیوند را نمایش می‌دهند.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_3">سه پیوند نمایش داده می‌شود؛ برای دیدن بقیه روی «بیشتر» کنار «کپی» بزنید و دوباره بزنید تا جمع شوند.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_4">برای پیش‌نمایش بزرگ‌تر، «کپی پیوند» و «اشتراک‌گذاری» روی پیوند نگه دارید.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_example">از عامل بپرسید این هفته در یک مخزن چه تغییراتی رخ داده است</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_prompt">این هفته در یک مخزن GitHub که از آن استفاده می‌کنم چه تغییراتی رخ داده؟ پیوندها را هم بگذار.</string>
+
+    <!-- 2026-10-13-01-rolling-numbers -->
+    <string name="settings_whatsnew_entry_rolling_numbers_title">اعداد غلتان</string>
+    <string name="settings_whatsnew_entry_rolling_numbers_summary">شمارنده‌های زنده در کپسول کار پس‌زمینه، برگه جلسه، ردیف‌های «استفاده از N مورد» و «مرور سریع» رقم به رقم می‌غلتند.</string>
+
+    <!-- 2026-10-13-02-grouped-steering -->
+    <string name="settings_whatsnew_entry_grouped_steering_title">پیام‌های گروه‌بندی‌شده</string>
+    <string name="settings_whatsnew_entry_grouped_steering_summary">پیام‌هایی که پشت سر هم می‌فرستید در یک بلوک کنار هم قرار می‌گیرند، و پیام‌های هدایت که منتظر عامل‌اند یک برچسب «هدایت» مشترک دارند.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_1">حباب‌های پشت سر هم نزدیک به هم قرار می‌گیرند و گوشه‌هایشان در محل برخورد به هم می‌پیوندد.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_2">عکس‌ها و فایل‌ها داخل بلوک شکل گرد خود را حفظ می‌کنند.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_3">وقتی عامل هر پیام را تحویل می‌گیرد، در یک حرکت به جای خود در بالا می‌رود.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_example">وقتی عامل در حال کار است، سه پیام سریع بفرستید که یکی عکس داشته باشد</string>
+
+    <!-- 2026-10-13-03-inline-tool-rows -->
+    <string name="settings_whatsnew_entry_inline_tool_rows_title">ردیف‌های خلوت ابزار و سؤال</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_summary">گروه‌های ابزار و سؤال‌های پاسخ‌داده‌شده مثل کد در یک نوار تمام‌عرض باز می‌شوند و خواندن‌های پشت سر هم در یک ردیف ادغام می‌شوند.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_1">گروه‌های جمع‌شده با متن «استفاده از N ابزار» نمایش داده می‌شوند و اجرای ناموفق ابزارها به رنگ قرمز مشخص می‌شود.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_2">ردیف‌های «اجرا» نام ابزارهایی را که اسکریپتشان فراخوانده نشان می‌دهند و ردیف‌های «مهارت» نام مهارت را.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_3">سؤال‌های پاسخ‌داده‌شده متن پرسش و همه گزینه‌ها را نشان می‌دهند و انتخاب شما تیک خورده است.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_example">در یک جلسه روی ردیف «استفاده از N ابزار» بزنید تا نوار آن باز شود</string>
+
+    <!-- 2026-10-13-04-mac-motion-playgrounds -->
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_title">کنترل‌های محیط آزمایشی روی Mac</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_summary">با روشن بودن حالت توسعه‌دهنده، بخش تنظیم را با Mac خود جفت‌سازی کنید تا انیمیشن‌های محیط آزمایشی را به صورت آهسته بازپخش کنید و فریم‌های ثبت‌شده را بررسی کنید.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_1">صفحه کنترل‌های Mac شامل انتخاب محیط آزمایشی، پیش‌تنظیم‌ها و کنترل‌های بازپخش است؛ گوشی فقط خود محیط آزمایشی را نشان می‌دهد.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_2">کارت‌های فشرده نشان می‌دهند کدام کنترل‌ها روی صفحه هستند، با پیش‌تنظیم‌های نام‌گذاری‌شده برای حرکت و فاصله‌گذاری و گزینه «بومی» برای بازگشت به حس پیش‌فرض؛ هر پیش‌تنظیم مقادیرش را یکجا در یک به‌روزرسانی اعمال می‌کند.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_3">پنل شناور تنظیم هنگام اتصال Mac پنهان می‌شود؛ با حرکت لمسی تنظیم آن را بیاورید و برای خروج، «خروج از محیط آزمایشی» را انتخاب کنید.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_4">سناریوهای آماده همان جلسه نمونه را بازپخش می‌کنند تا بتوانید حرکت را بین بیلدهای مختلف مقایسه کنید.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_5">بازپخش‌ها از نو شروع می‌شوند و پیام‌های هدایت و در صف را به جای معطل گذاشتن، تحویل می‌دهند.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_6">پخش‌کننده بازبینی در Mac اجازه می‌دهد هندسه ثبت‌شده را گام‌به‌گام ببینید، یک فریم را علامت بزنید و بازخورد انیمیشن بفرستید.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_example">«تنظیمات ← توسعه‌دهنده» را باز کنید، با صفحه تنظیم Mac جفت‌سازی کنید، سپس «متن گفتگو ← پاسخ جریانی» را با سرعت ۰٫۲۵× امتحان کنید</string>
+
+    <!-- 2026-10-13-05-catch-up-flicks -->
+    <string name="settings_whatsnew_entry_catch_up_flicks_title">کشیدن راحت‌تر در «مرور سریع»</string>
+    <string name="settings_whatsnew_entry_catch_up_flicks_summary">در «مرور سریع» با یک تکان سریع یا کشیدن کوتاه‌تر، کارت به جای برگشتن به جای خود رد می‌شود.</string>
+
+    <!-- 2026-10-14-01-settings-grouped-by-purpose -->
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_title">تنظیمات واضح‌تر</string>
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_summary">ویژگی‌های آزمایشی و ابزارهای توسعه‌دهنده را در «تنظیمات ← آزمایشی»، اعلان‌های درون‌برنامه‌ای را در «اعلان‌ها» و سابقه تماس‌ها را در «صدا» پیدا کنید.</string>
+
+    <!-- 2026-10-14-02-send-ats-recovery -->
+    <string name="settings_whatsnew_entry_send_ats_recovery_title">ارسال مطمئن‌تر</string>
+    <string name="settings_whatsnew_entry_send_ats_recovery_summary">اگر iOS اتصال فعال سرور را لحظه‌ای رد کند، پیام‌ها به طور خودکار دوباره ارسال می‌شوند.</string>
+
+    <!-- 2026-10-14-03-keyboard-menus-and-header -->
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_title">صفحه‌کلید و منوهای پایدارتر</string>
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_summary">هنگام تایپ روی + بزنید تا پیوست‌ها بدون پایین رفتن صفحه‌کلید یا جابه‌جایی کنترل‌ها باز شوند؛ محوشدگی سربرگ هم با حرکت صفحه‌کلید سر جایش می‌ماند.</string>
+
+    <!-- 2026-10-14-04-open-links-in-apps -->
+    <string name="settings_whatsnew_entry_open_links_in_apps_title">باز شدن پیوندها در برنامه خودشان</string>
+    <string name="settings_whatsnew_entry_open_links_in_apps_summary">هر پیوند در برنامه مربوط به خودش مثل GitHub یا YouTube باز می‌شود؛ با روشن بودن ویژگی آزمایشی «مرورگر درون‌برنامه‌ای»، روی پیوند نگه دارید و «باز کردن در مرورگر برنامه» را انتخاب کنید.</string>
+
+    <!-- 2026-10-14-05-session-list-quiet-hierarchy -->
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_title">فهرست جلسات خواناتر</string>
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_summary">عناوین «سنجاق‌شده» و «اخیر» با خط کوچک‌تر و خاکستری عقب‌تر می‌نشینند، جلسات خوانده‌نشده و در انتظار با وزن متوسط برجسته‌تر می‌شوند و جلسات خوانده‌شده کمی کم‌رنگ‌تر می‌شوند.</string>
+
+    <!-- 2026-10-14-06-queued-messages-fitted-sheet -->
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_title">پیام‌های در صف مرتب‌تر</string>
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_summary">برگه پیام‌های در صف فقط به اندازه صف شما ارتفاع دارد، با ردیف‌های شماره‌دار و دکمه‌های ساده برای ارسال فوری یا لغو هر پیام.</string>
+
+    <!-- 2026-10-14-07-control-center-sessions -->
+    <string name="settings_whatsnew_entry_control_center_sessions_title">کاشی‌های جلسه</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_summary">یک کاشی به تنظیمات سریع اضافه کنید تا با یک ضربه جلسه‌ای را باز کنید یا در آن تماس بگیرید.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_1">کاشی جدید «باز کردن جلسه» جلسه‌ای را که انتخاب کرده‌اید باز می‌کند.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_2">«شروع تماس» می‌تواند با جلسه‌ای که انتخاب می‌کنید یا یک جلسه جدید تماس بگیرد. تا وقتی تغییرش ندهید، با آخرین جلسه‌ای که دیده‌اید تماس می‌گیرد.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_3">از میان جلسات سنجاق‌شده و اخیر انتخاب کنید؛ کاشی عنوان فعلی جلسه را نشان می‌دهد.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_4">کاشی‌ها فقط برنامه را باز می‌کنند: تا وقتی صحبت یا تایپ نکنید چیزی ارسال نمی‌شود.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">تنظیمات سریع را باز کنید، روی ویرایش بزنید و کاشی «باز کردن جلسه» OpenCode را به جای دلخواه بکشید</string>
+
+    <!-- 2026-10-15-01-settings-keyboard-down -->
+    <string name="settings_whatsnew_entry_settings_keyboard_down_title">بسته شدن صفحه‌کلید روی تنظیمات</string>
+    <string name="settings_whatsnew_entry_settings_keyboard_down_summary">باز کردن تنظیمات از منوی کشویی هنگام تایپ، صفحه‌کلید را می‌بندد و دیگر روی صفحه تنظیمات باقی نمی‌ماند.</string>
+
+    <!-- 2026-10-15-02-session-list-sidebar-grey -->
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_title">فضای بیشتر در فهرست جلسات</string>
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_summary">فهرست جلسات اکنون عنوان بزرگ‌تر و سرعنوان‌های خاکستری بزرگ‌تری برای «سنجاق‌شده» و «اخیر» با فضای بیشتر بالای آن‌ها دارد؛ برای دیدن آن منوی کشویی را باز کنید.</string>
+
+    <!-- 2026-10-15-03-voice-varied-acknowledgements -->
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_title">تکرار کمتر «در حال بررسی» در تماس‌ها</string>
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_summary">در تماس، صدا به حرف شما واکنش نشان می‌دهد و دیگر به هر درخواست با «در حال بررسی» پاسخ نمی‌دهد؛ همچنین اگر هنگام ارسال درخواست به صحبت ادامه دهید، دیگر دو بار ارسال نمی‌شود.</string>
+
+    <!-- 2026-10-15-04-smoother-streaming -->
+    <string name="settings_whatsnew_entry_smoother_streaming_title">نمایش روان‌تر پاسخ‌های زنده</string>
+    <string name="settings_whatsnew_entry_smoother_streaming_summary">خط تازه پاسخ زنده بدون کم‌نور شدن یا پرش، به‌نرمی ظاهر می‌شود؛ سطرها دیگر فراتر از متن کش نمی‌آیند و برنمی‌گردند؛ و موردهای فهرست و عنوان‌ها از همان ابتدا به شکل درست ظاهر می‌شوند و دیگر اول با خط تیره یا هشتگ اضافی نشان داده نمی‌شوند.</string>
+
+    <!-- 2026-10-15-05-model-list-sheet -->
+    <string name="settings_whatsnew_entry_model_list_sheet_title">فهرست مدل‌ها به شکل برگه</string>
+    <string name="settings_whatsnew_entry_model_list_sheet_summary">با روشن بودن قابلیت آزمایشی «انتخابگر جدید مدل»، کادر پیام به جای صفحه‌کلید به برگه‌ای از مدل‌ها تبدیل می‌شود، صفحه‌کلید بسته می‌شود و هرچقدر هم سریع آن را باز و بسته کنید، به‌نرمی جمع می‌شود.</string>
+
+    <!-- 2026-10-15-06-queued-pill-whole-title -->
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_title">نمایش کامل تعداد در صف</string>
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_summary">برچسب «در صف» بالای ویرایشگر پیام به‌جای بریده شدن به شکل «۲ در ص…»، عبارت «۲ در صف» را کامل نشان می‌دهد و شمارنده‌های غلتان در جاهای دیگر هم همه نویسه‌ها را حفظ می‌کنند.</string>
+
+    <!-- 2026-10-16-01-plus-menu-photo-sheet -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_title">نمایش عکس‌ها به جای صفحه‌کلید</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_summary">با روشن بودن قابلیت آزمایشی «منوی + جدید»، زدن «عکس‌ها» منوی + را به جای صفحه‌کلید به برگه‌ای از عکس‌هایتان باز می‌کند و نگه داشتن + تازه‌ترین عکس‌هایتان را نشان می‌دهد: انگشتتان را روی یکی بکشید و رها کنید تا اضافه شود.</string>
+
+    <!-- 2026-10-16-02-composer-large-text-targets -->
+    <string name="settings_whatsnew_entry_composer_large_text_targets_title">لمس آسان‌تر در ویرایشگر پیام</string>
+    <string name="settings_whatsnew_entry_composer_large_text_targets_summary">دکمه‌های ویرایشگر پیام در اندازه‌های بزرگ متن آسان‌تر لمس می‌شوند.</string>
+
+    <!-- 2026-10-16-03-project-pick-haptic -->
+    <string name="settings_whatsnew_entry_project_pick_haptic_title">لرزش خفیف برای پروژه جدید</string>
+    <string name="settings_whatsnew_entry_project_pick_haptic_summary">انتخاب پروژه‌ای دیگر برای جلسه جدید، چه بالای کادر پیام و چه در «همه پروژه‌ها»، با یک لرزش خفیف همراه است.</string>
+
+    <!-- 2026-10-16-04-fork-opens-copy -->
+    <string name="settings_whatsnew_entry_fork_opens_copy_title">باز شدن کپی با ایجاد انشعاب</string>
+    <string name="settings_whatsnew_entry_fork_opens_copy_summary">«ایجاد انشعاب» در جزئیات جلسه دوباره کپی جدید را باز می‌کند.</string>
+
+    <!-- 2026-10-16-05-transcript-row-targets -->
+    <string name="settings_whatsnew_entry_transcript_row_targets_title">لمس آسان‌تر</string>
+    <string name="settings_whatsnew_entry_transcript_row_targets_summary">لمس عنوان برگه «جلسه» آسان‌تر شده است و VoiceOver و Voice Control دیگر به دکمه‌های پنهان‌شده ویرایشگر پیام در هنگام دیکته کردن دسترسی ندارند.</string>
+
+    <!-- 2026-10-16-06-image-previews -->
+    <string name="settings_whatsnew_entry_image_previews_title">پیش‌نمایش تصاویر</string>
+    <string name="settings_whatsnew_entry_image_previews_summary">تصاویری که عامل نام می‌برد به‌صورت پیش‌نمایش در چیدمان بنتو نمایش داده می‌شوند و برای فایل‌های ناموجود هم پیام مناسب نشان داده می‌شود.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_1">پیش‌نمایش‌ها زیر پاراگرافی قرار می‌گیرند که نام آن‌ها در آن آمده است.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_2">روی یک تصویر بزنید تا تمام‌صفحه باز شود و با کشیدن انگشت بین تصاویر پاسخ جابه‌جا شوید.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_3">تصاویر بیرون از پوشه جلسه تا زمانی که روی آن‌ها نزنید بارگیری نمی‌شوند.</string>
+    <string name="settings_whatsnew_entry_image_previews_example">از عامل بخواهید اسکرین‌شات‌های پروژه‌تان را نشان دهد.</string>
+    <string name="settings_whatsnew_entry_image_previews_prompt">اسکرین‌شات‌های این پروژه را به من نشان بده.</string>
+
+    <!-- 2026-10-16-07-connection-error-details -->
+    <string name="settings_whatsnew_entry_connection_error_details_title">خطاهای اتصال علت مشکل را می‌گویند</string>
+    <string name="settings_whatsnew_entry_connection_error_details_summary">خطاهای اتصال اکنون کد خطا، آدرس آزمایش‌شده و نتیجه DNS را نشان می‌دهند و اگر نامی در tailnet بیرون از Tailscale آدرس‌یابی شود، راهنما نمایش داده می‌شود.</string>
+
+    <!-- 2026-10-16-08-outage-reconnect-delay -->
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_title">اتصال دوباره سریع‌تر</string>
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_summary">وقتی سرور پس از قطعی دوباره در دسترس قرار می‌گیرد، جلسات زودتر به‌روز می‌شوند.</string>
+
+    <!-- 2026-10-17-01-every-running-subagent -->
+    <string name="settings_whatsnew_entry_every_running_subagent_title">همه عامل‌های فرعی در حال اجرا</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_summary">شمارنده عامل‌های فرعی بالای ویرایشگر پیام اکنون شامل عامل‌های تودرتو زیر سایر عامل‌های فرعی و عامل‌های موجود در جلسات با بیش از ۱۰۰ مورد نیز می‌شود و با TUI هماهنگ است.</string>
+
+    <!-- 2026-10-17-02-session-view-refined-standard -->
+    <string name="settings_whatsnew_entry_session_view_refined_standard_title">تایپوگرافی خواناتر پاسخ‌ها</string>
+    <string name="settings_whatsnew_entry_session_view_refined_standard_summary">تیترهای سطح ۳ از متن پررنگ متمایزتر و بزرگ‌تر شده‌اند، متن عادی کمی ملایم‌تر شده تا بخش‌های پررنگ بهتر دیده شوند، و پاراگراف‌ها و بلوک‌های کد کمی فضای تنفس بیشتری دارند.</string>
+
+    <!-- 2026-10-17-03-bottom-follow-on-load -->
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_title">ماندن در پایین صفحه</string>
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_summary">جلسات هنگام بارگیری محتوای تأخیردار در پایین صفحه باقی می‌مانند.</string>
+
+    <!-- 2026-10-17-04-drafts-stay-put -->
+    <string name="settings_whatsnew_entry_drafts_stay_put_title">حفظ شدن پیش‌نویس‌ها</string>
+    <string name="settings_whatsnew_entry_drafts_stay_put_summary">اگر برنامه در پس‌زمینه بسته شود، پیش‌نویس‌ها، عکس‌ها و مکان‌های پیوست‌شده و پیام‌های در انتظار ارسال همچنان حفظ می‌شوند.</string>
+
+    <!-- 2026-10-18-01-themes -->
+    <string name="settings_whatsnew_entry_themes_title">تم‌ها</string>
+    <string name="settings_whatsnew_entry_themes_summary">برای جلسات تم انتخاب کنید؛ مانند Tokyo Night، Catppuccin، Dracula، Rosé Pine یا GitHub، با پیش‌نمایش زنده هنگام مرور.</string>
+    <string name="settings_whatsnew_entry_themes_detail_1">تم‌ها متن گفتگو، پیام‌های شما، کد، برجسته‌سازی نحوی، تفاوت‌ها و پیوندها را رنگ‌آمیزی می‌کنند.</string>
+    <string name="settings_whatsnew_entry_themes_detail_2">گزینه «حالت» در «ظاهر»، نمای روشن، تاریک یا سیستم را تنظیم می‌کند.</string>
+    <string name="settings_whatsnew_entry_themes_detail_3">کنترل‌ها در همه تم‌ها ظاهر بومی Liquid Glass خود را حفظ می‌کنند.</string>
+    <string name="settings_whatsnew_entry_themes_example">تنظیمات ← ظاهر ← تم را باز کنید و Tokyo Night را امتحان کنید.</string>
+
+    <!-- 2026-10-18-02-return-key-sends -->
+    <string name="settings_whatsnew_entry_return_key_sends_title">تنظیم کلید Return</string>
+    <string name="settings_whatsnew_entry_return_key_sends_summary">اگر می‌خواهید کلید Return خط جدید بسازد، گزینه «ارسال با کلید Return» را در تنظیمات خاموش کنید، یا در صفحه‌کلید سخت‌افزاری از Command-Return و Shift-Return استفاده کنید.</string>
+
+    <!-- 2026-10-18-03-quote-replies -->
+    <string name="settings_whatsnew_entry_quote_replies_title">نقل‌قول از پاسخ‌ها</string>
+    <string name="settings_whatsnew_entry_quote_replies_summary">متنی را در پاسخ دستیار انتخاب کنید و روی «نقل‌قول» بزنید تا به‌صورت کارت نقل‌قول به پیامتان اضافه شود.</string>
+
+    <!-- 2026-10-18-04-launch-bloom -->
+    <string name="settings_whatsnew_entry_launch_bloom_title">جلوه شکفتن هنگام اجرا</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">هنگام باز کردن برنامه از ابتدا، نشان OpenCode به درون کشیده می‌شود و در جلسه شما می‌شکفد.</string>
+
+    <!-- 2026-10-18-05-drag-to-pin -->
+    <string name="settings_whatsnew_entry_drag_to_pin_title">کشیدن جلسه برای سنجاق کردن</string>
+    <string name="settings_whatsnew_entry_drag_to_pin_summary">هر جلسه‌ای را نگه دارید و به بالا به بخش «سنجاق‌شده» بکشید تا در همان جا سنجاق شود، یا جلسه سنجاق‌شده را به پایین به بخش «اخیر» بکشید تا سنجاق آن برداشته شود.</string>
+
+    <!-- 2026-10-19-01-call-tray-colour-blend -->
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_title">دکمه تماس روان‌تر</string>
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_summary">با روشن بودن قابلیت آزمایشی «نوار تماس»، دکمه تماس هنگام شروع تماس به‌جای چشمک زدن به رنگ پس‌زمینه، مستقیم به دکمه قرمز «پایان» تبدیل می‌شود و هنگام قطع تماس هم به همان شکل برمی‌گردد.</string>
+
+    <!-- 2026-10-19-02-optical-insets -->
+    <string name="settings_whatsnew_entry_optical_insets_title">تراز یکنواخت کنترل‌ها</string>
+    <string name="settings_whatsnew_entry_optical_insets_summary">دکمه‌های + و میکروفون در ویرایشگر پیام، نمادهای برچسب‌های کار پس‌زمینه و «در صف»، و نماد «جلسه جدید» در نوار کناری اکنون از نظر بصری دقیقاً در مرکز بخش‌های گرد شیشه‌ای خود قرار می‌گیرند. نماد پوسته هم اکنون مانند گوی عامل فرعی به شکل دایره است، بدون نشانگر چشمک‌زن، و وقتی هر دو در حال اجرا باشند کنار هم نمایش داده می‌شوند.</string>
+
+    <!-- 2026-10-19-03-smart-dictation-audio -->
+    <string name="settings_whatsnew_entry_smart_dictation_audio_title">تایپ صوتی روان‌تر همراه با موسیقی</string>
+    <string name="settings_whatsnew_entry_smart_dictation_audio_summary">هنگام تایپ صوتی در حین پخش موسیقی، صدا در AirPods بدون قطعی پس از یک دقیقه استریو می‌ماند و روی خود گوشی هم به‌جای بلندگوی مکالمه از بلندگوی اصلی پخش می‌شود.</string>
+
+    <!-- 2026-10-19-04-interrupted-hand -->
+    <string name="settings_whatsnew_entry_interrupted_hand_title">نماد دست برای «قطع شد»</string>
+    <string name="settings_whatsnew_entry_interrupted_hand_summary">اجرا و پوسته قطع‌شده اکنون با نماد دست بالا نشان داده می‌شوند، و پوسته‌ای که متوقف کنید به‌جای «متوقف شد» عبارت «قطع شد» را نشان می‌دهد.</string>
+
+    <!-- 2026-10-19-05-autocomplete-fast-scroll -->
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_title">تکمیل خودکار سریع‌تر</string>
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_summary">وقتی قابلیت آزمایشی «تکمیل خودکار ویرایشگر پیام» روشن باشد، پیشنهادها هم‌زمان با تایپ شما به‌روز می‌شوند و کشیدن فهرست بدون انتخاب ردیف آن را پیمایش می‌کند.</string>
+
+    <!-- 2026-10-19-06-experimental-groups -->
+    <string name="settings_whatsnew_entry_experimental_groups_title">گروه‌بندی قابلیت‌های آزمایشی</string>
+    <string name="settings_whatsnew_entry_experimental_groups_summary">قابلیت‌های آزمایشی در تنظیمات ← آزمایشی گروه‌بندی شده‌اند و تماس‌ها یک گزینه «سبک تماس» دارند.</string>
+
+    <!-- 2026-10-19-07-model-picker-standard-sheet -->
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_title">انتخابگر مدل به‌صورت برگه استاندارد</string>
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_summary">وقتی قابلیت آزمایشی «انتخابگر مدل جدید» روشن باشد، مدل موجود در کادر پیام یک برگه استاندارد باز می‌کند که هر مدل منوی سطح تفکر خودش را دارد. انتخابگر قبلی اکنون «انتخابگر مدل سفارشی» در تنظیمات › آزمایشی است.</string>
+
+    <!-- 2026-10-19-08-problem-reports-reach-session -->
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_title">ارسال گزارش‌ها به جلسه</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_summary">«گزارش مشکل» اکنون یادداشت شما را همراه با فایل پیوست گزارش کامل به همان جلسه‌ای که گزارش را از آن ثبت کرده‌اید می‌فرستد تا عامل آن را بخواند.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_1">پیام با یک خط گزارش مشکل، یادداشت شما، شناسه گزارش و پیوندی به گزارش ردیابی بارگذاری‌شده شروع می‌شود.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_2">اطلاعات دستگاه، نسخه ساخت، صفحه، خط زمانی و گزارش برنامه به‌صورت فایل پیوست ارسال می‌شوند، درست مانند فایلی که خودتان پیوست می‌کنید.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_3">از صفحه خانه، به جدیدترین جلسه شما ارسال می‌شود.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_4">اگر بارگذاری ناموفق باشد، یادداشت و خلاصه همچنان ارسال می‌شوند و این موضوع را اعلام می‌کنند؛ «تلاش دوباره» سپس فقط پیوند گزارش ردیابی را می‌فرستد.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_5">پس از رسیدن، پیام تأیید «به جلسه ارسال شد» نمایش داده می‌شود.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_example">منوی یک جلسه را باز کنید، «گزارش مشکل» را انتخاب کنید، یادداشتی بنویسید و روی «ارسال» بزنید</string>
+
+    <!-- 2026-10-19-09-team-scrawl-feedback -->
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_title">بازخورد تیمی Scrawl</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_summary">با پیوند شخصی خود به «بازخورد تیمی» بپیوندید تا ضبط‌های سه‌انگشتی Scrawl و اطلاعات عیب‌یابی پاک‌سازی‌شده را به صف مشترک در تابلوی مشکلات بفرستید.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_1">پیوند opencode://team/join خود را باز کنید تا موارد جمع‌آوری‌شده را ببینید و بپذیرید.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_2">یک آموزش تعاملی سه‌مرحله‌ای، نگه داشتن سه انگشت، صحبت کردن و کشیدن روی صفحه، و ارسال یک کلیپ تمرینی به مسیر آزمایشی را آموزش می‌دهد.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_3">هر ضبط همان خط زمانی پاک‌سازی‌شده، گزارش برنامه و اطلاعات عیب‌یابی Motion Watch در «گزارش مشکل» را پیوست می‌کند.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_4">هر زمان خواستید می‌توانید آموزش را دوباره ببینید یا در تنظیمات › توسعه‌دهنده از «بازخورد تیمی» خارج شوید.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_example">تنظیمات › توسعه‌دهنده را باز کنید تا وضعیت «بازخورد تیمی» خود را ببینید یا آموزش را دوباره پخش کنید.</string>
+
+    <!-- 2026-10-19-10-scrawl-faster-start -->
+    <string name="settings_whatsnew_entry_scrawl_faster_start_title">شروع سریع‌تر Scrawl</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_summary">کنترل‌های Scrawl هم‌زمان با راه‌اندازی میکروفون و ضبط‌کننده ظاهر می‌شوند.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_1">لمس دکمه‌های رسم، ارسال و صرف‌نظر هنگام آماده شدن ضبط حفظ می‌شود.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_2">نگه داشتن سه انگشت، لایه رویی را بدون روشن کردن زودهنگام میکروفون آماده می‌کند.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_3">رفع کرش هنگام راه‌اندازی مجدد میکروفون Scrawl در زمان تغییر مسیر صدا.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_example">روی یک دستگاه جفت‌شده، سه انگشت را نگه دارید تا ضبط شروع شود</string>
+
+    <!-- 2026-10-20-01-call-tray-docks-in-drawer -->
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_title">نوار تماس در منوی کشویی</string>
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_summary">وقتی قابلیت آزمایشی «نوار تماس» روشن باشد، باز کردن منوی کشویی در حین تماس این نوار را همراه با سطح صدا، بی‌صدا کردن و پایان به زیر «جلسه جدید» می‌برد و بستن منو آن را برمی‌گرداند.</string>
+
+    <!-- 2026-10-20-02-markdown-streams-smoothly -->
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_title">نمایش روان‌تر پاسخ‌ها</string>
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_summary">پاسخ‌های طولانی هنگام دریافت پیوسته همچنان سریع می‌مانند، و متن پررنگ، کد و پیوندهای نیمه‌تمام به‌جای Markdown خام به‌صورت قالب‌بندی‌شده نمایش داده می‌شوند.</string>
+
+    <!-- 2026-10-20-04-return-newline-default -->
+    <string name="settings_whatsnew_entry_return_newline_default_title">کلید Return خط جدید اضافه می‌کند</string>
+    <string name="settings_whatsnew_entry_return_newline_default_summary">کلید Return اکنون به‌طور پیش‌فرض خط جدید اضافه می‌کند. برای ارسال با Return، گزینه «ارسال با کلید Return» را در تنظیمات › جلسات روشن کنید یا از Ctrl+Enter روی صفحه‌کلید فیزیکی استفاده کنید.</string>
+
+    <!-- 2026-10-20-05-drawer-session-alignment -->
+    <string name="settings_whatsnew_entry_drawer_session_alignment_title">هم‌ترازی کنترل‌های منوی کشویی</string>
+    <string name="settings_whatsnew_entry_drawer_session_alignment_summary">«جست‌وجو»، «جلسه جدید» و «تنظیمات» در گوشی‌ها و تبلت‌ها با سرصفحه و کادر پیام جلسه هم‌تراز می‌شوند.</string>
+
+    <!-- 2026-10-20-06-call-tray-switch-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_title">کنترل‌های پایدارتر تماس</string>
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_summary">موج صوتی تماس هنگام جابه‌جایی بین جلسات به حرکت ادامه می‌دهد و کنترل‌ها هنگام باز کردن فهرست جلسات هم‌سطح می‌مانند.</string>
+
+    <!-- 2026-10-20-07-voice-delegation-visible-on-admission -->
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_title">نمایش سریع پیام‌های «صدا»</string>
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_summary">پیام‌هایی که «صدا» به جلسه می‌فرستد، به‌محض پذیرش توسط سرور ظاهر می‌شوند، حتی اگر به‌روزرسانی‌های جلسه با تأخیر برسند.</string>
+
+    <!-- 2026-10-20-08-inline-image-links -->
+    <string name="settings_whatsnew_entry_inline_image_links_title">پیش‌نمایش پیوندهای تصویر</string>
+    <string name="settings_whatsnew_entry_inline_image_links_summary">برای دیدن پیش‌نمایش تصاویر پیوندداده‌شده در پاسخ‌ها، «پیش‌نمایش پیوندهای تصویر» را در تنظیمات › آزمایشی › متن گفتگو روشن کنید. برای باز کردن تمام‌صفحه و بزرگ‌نمایی، روی تصویر بندانگشتی بزنید.</string>
+
+    <!-- 2026-10-20-09-smooth-link-preview-arrival -->
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_title">پیش‌نمایش روان‌تر پیوندها</string>
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_summary">پیش‌نمایش پیوندها هنگام بارگیری به‌نرمی ظاهر می‌شود و ردیف‌های پایین‌تر هنگام تغییر ارتفاع عنوان به‌آرامی جابه‌جا می‌شوند.</string>
+
+    <!-- 2026-10-20-10-subagent-capsule-press -->
+    <string name="settings_whatsnew_entry_subagent_capsule_press_title">کپسول گرد فعالیت</string>
+    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">کپسول عامل فرعی و پوسته هنگام فشردن، لبه‌های گرد خود را حفظ می‌کند.</string>
+
+    <!-- 2026-10-20-11-advanced-settings-open -->
+    <string name="settings_whatsnew_entry_advanced_settings_open_title">تنظیمات پیشرفته ساده‌تر</string>
+    <string name="settings_whatsnew_entry_advanced_settings_open_summary">قابلیت‌های آزمایشی در تنظیمات › آزمایشی همگی در گروه‌های باز قرار دارند، انتخابگرهای مدل در یک گزینه «انتخابگر مدل» ادغام شده‌اند و برای تغییر هر گزینه می‌توانید روی هر جای ردیف آن بزنید.</string>
+
+    <!-- 2026-10-20-12-revert-to-here -->
+    <string name="settings_whatsnew_entry_revert_to_here_title">بازگشت به اینجا</string>
+    <string name="settings_whatsnew_entry_revert_to_here_summary">یکی از پیام‌هایتان را لمس کنید و نگه دارید و «بازگشت به اینجا» را انتخاب کنید تا به آن نقطه برگردید و ویرایشش کنید.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_1">متن، عکس‌ها و فایل‌های پیام به کادر پیام برمی‌گردند.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_2">تا زمانی که پیام جدیدی نفرستاده‌اید، «واگرد» نوبت‌های گفتگو و تغییرات فایل‌هایشان را برمی‌گرداند.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_3">این گزینه زمانی در دسترس است که عامل در حال کار نباشد.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_example">پیامی را که قبلاً فرستاده‌اید نگه دارید و «بازگشت به اینجا» را انتخاب کنید.</string>
+
+    <!-- 2026-10-20-13-drag-from-transcript -->
+    <string name="settings_whatsnew_entry_drag_from_transcript_title">کشیدن از جلسه</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_summary">کد، تصویر، فایل، پیوند و پیام را نگه دارید و از جلسه به برنامه‌های دیگر بکشید.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_1">بلوک‌های کد به‌صورت متن همراه با نام زبانشان منتقل می‌شوند.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_2">تصاویر و فایل‌هایی که عامل نوشته، به‌صورت فایل منتقل می‌شوند.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_3">هرکدام را در کادر پیام رها کنید تا پیوست یا چسبانده شوند.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_4">پیمایش، انتخاب متن و منوها مانند قبل کار می‌کنند.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_example">یک خط کد را در پاسخ انتخاب کنید، سپس بخش انتخاب‌شده را نگه دارید و به برنامه Notes بکشید.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_prompt">یک تابع کوتاه Swift در یک بلوک کد بنویسید که یک رشته را برعکس کند.</string>
+
+    <!-- 2026-10-20-14-tuning-glass-tap-targets -->
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_title">کنترل‌های تنظیم آسان‌تر</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_summary">دکمه کپسولی جمع‌شده تنظیم و زبانه کناری ناحیه لمس بزرگ‌تری دارند.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_detail_1">اندازه ظاهر شیشه‌ای آن‌ها تغییری نکرده است.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_example">پنل تنظیم را جمع کنید، سپس نزدیک لبه دکمه کپسولی یا زبانه آن ضربه بزنید</string>
+
+    <!-- 2026-10-20-15-new-session-project-continuity -->
+    <string name="settings_whatsnew_entry_new_session_project_continuity_title">انتخاب پایدارتر پروژه</string>
+    <string name="settings_whatsnew_entry_new_session_project_continuity_summary">هنگام انتخاب پروژه، پوشه‌های اخیر سر جای خود می‌مانند، نام هدر نرم تغییر می‌کند و صفحه پروژه مسیر پوشه‌ها را واضح‌تر نشان می‌دهد.</string>
+
+    <!-- 2026-10-20-16-simple-session-loading -->
+    <string name="settings_whatsnew_entry_simple_session_loading_title">بارگیری آرام‌تر جلسه</string>
+    <string name="settings_whatsnew_entry_simple_session_loading_summary">یک لوگوی کوچک و ثابت فقط وقتی ظاهر می‌شود که بارگیری جلسه لحظه‌ای طول بکشد، و سپس محو شده و جای خود را به پیام‌ها می‌دهد.</string>
+
+    <!-- 2026-10-20-17-voice-route-consistency -->
+    <string name="settings_whatsnew_entry_voice_route_consistency_title">رفع مشکلات اتصال صوتی</string>
+    <string name="settings_whatsnew_entry_voice_route_consistency_summary">وقتی سرور شما تماس‌ها را اجرا می‌کند، Grok همچنان از کلید xAI شما استفاده می‌کند و Gemini خودش را درست معرفی می‌کند.</string>
+
+    <!-- 2026-10-20-18-call-tray-edge-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_title">حرکت سینی تماس</string>
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_summary">شکل‌موج سینی تماس هنگام باز شدن و ورود به منوی کشویی یا خروج از آن، لبه گرد آن را دنبال می‌کند.</string>
+
+    <!-- 2026-10-21-01-call-tray-keyboard-return -->
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_title">بازگشت سینی تماس</string>
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_summary">با بسته شدن منوی کشویی و برگشتن صفحه‌کلید، سینی تماس همچنان نمایش داده می‌شود.</string>
+
+    <!-- 2026-10-21-02-drawer-title-fade -->
+    <string name="settings_whatsnew_entry_drawer_title_fade_title">عنوان‌های کامل‌تر جلسه</string>
+    <string name="settings_whatsnew_entry_drawer_title_fade_summary">عنوان‌های طولانی جلسات در نوار کناری تا لبه ادامه می‌یابند و محو می‌شوند، به‌جای اینکه زودتر با سه‌نقطه قطع شوند.</string>
+
+    <!-- 2026-10-21-03-call-sounds-from-the-tap -->
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_title">صدای سریع‌تر تماس</string>
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_summary">بوق‌های اتصال تماس از همان لحظه اول شروع می‌شوند، نه چند ثانیه پس از ضربه زدن.</string>
+
+    <!-- 2026-10-21-04-calm-wireframe-launch -->
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_title">بارگیری آرام‌تر</string>
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_summary">جلسات ذخیره‌شده در کش بلافاصله باز می‌شوند؛ جلسه‌ای که بارگیری‌اش لحظه‌ای طول بکشد، حباب‌های پیام تپنده‌ای نشان می‌دهد که به پیام‌های شما تبدیل می‌شوند.</string>
+
+    <!-- 2026-10-21-05-request-dictation-last-line -->
+    <string name="settings_whatsnew_entry_request_dictation_last_line_title">نمایش انتهای تایپ صوتی</string>
+    <string name="settings_whatsnew_entry_request_dictation_last_line_summary">در iOS 26، وقتی تایپ صوتی طولانی در کادر پاسخ یک درخواست در انتظار متوقف می‌شود، خط‌های پایانی نمایش داده می‌شوند نه بخشی از میانه متن.</string>
+
+    <!-- 2026-10-21-06-first-run-pairing-fixes -->
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_title">جفت‌سازی اولیه واضح‌تر</string>
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">چسباندن وقتی کلیپ‌بورد خالی است در کنار «چسباندن» اطلاع داده می‌شود، و راه‌اندازی دیگر وعده دسترسی از راه دور در نیم دقیقه را نمی‌دهد.</string>
+
+    <!-- 2026-10-21-07-welcome-pairing-copy -->
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">جفت‌سازی از برنامه OpenCode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">صفحه خوش‌آمدگویی شما را به تنظیمات ← جفت‌سازی در OpenCode روی رایانه یا دستور /pair در ترمینال راهنمایی می‌کند و دستور نصب را برای کسانی که هنوز OpenCode را ندارند نمایش می‌دهد.</string>
+
+    <!-- 2026-10-21-08-session-id-links -->
+    <string name="settings_whatsnew_entry_session_id_links_title">پیوندهای جلسه</string>
+    <string name="settings_whatsnew_entry_session_id_links_summary">شناسه جلسه در پاسخ به‌صورت عنوان آن جلسه نمایش داده می‌شود. برای باز کردن جلسه روی آن ضربه بزنید.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_1">شناسه عامل فرعی روی جلسه فعلی باز می‌شود و با برگشت به جای قبلی برمی‌گردید.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_2">برای کپی کردن شناسه، آن را نگه دارید.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_3">شناسه‌ای که این سرور نمی‌شناسد به‌صورت کوتاه نمایش داده می‌شود.</string>
+    <string name="settings_whatsnew_entry_session_id_links_example">از عامل بخواهید نام جلسه دیگری را با شناسه‌اش بگوید، سپس روی عنوان آن ضربه بزنید.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">پنج جلسه اخیر OpenCode من را همراه با شناسه جلسه‌شان فهرست کنید.</string>
+
+    <!-- 2026-10-21-10-ipad-multiple-windows -->
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_title">چند پنجره در تبلت‌ها</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_summary">در تبلت، جلسات را در پنجره‌های جداگانه باز کنید و دو پنجره را کنار هم نگه دارید.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_1">یک جلسه را در نوار کناری نگه دارید و «باز کردن در پنجره جدید» را انتخاب کنید.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_2">هر پنجره جلسه، نوار کناری و کادر پیام خودش را دارد.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_3">سنجاق‌ها، جلسات خوانده‌شده و سرورهای شما در همه پنجره‌ها یکسان هستند.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_4">پنجره‌ها با همان جلسه‌ای که نمایش می‌دادند دوباره باز می‌شوند.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_example">یک جلسه را در نوار کناری نگه دارید، «باز کردن در پنجره جدید» را انتخاب کنید و کنار پنجره اول قرار دهید.</string>
+
+    <!-- 2026-10-21-11-plain-launch -->
+    <string name="settings_whatsnew_entry_plain_launch_title">اجرای ساده</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode با یک صفحه ساده باز می‌شود و به‌محض آماده شدن، بدون انیمیشن بارگیری مستقیماً به جلسه شما می‌رود.</string>
+
+    <!-- 2026-10-21-12-breath-ping-call-sounds -->
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">صداهای ملایم‌تر تماس</string>
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_summary">تماس‌ها با آهنگ‌های نرم و آرام متصل می‌شوند، زنگ می‌خورند و قطع می‌شوند تا بی‌سروصدا در پس‌زمینه گفتگو باشند.</string>
+
+    <!-- 2026-10-21-13-smoother-session-list -->
+    <string name="settings_whatsnew_entry_smoother_session_list_title">فهرست روان‌تر جلسات</string>
+    <string name="settings_whatsnew_entry_smoother_session_list_summary">فهرست جلسات نوار کناری هنگام کار جلسات روان پیمایش می‌شود و با نگه داشتن یک جلسه، منوی آن بدون تغییر اندازه ردیف باز می‌شود.</string>
+
+    <!-- 2026-10-22-01-whats-new-actions -->
+    <string name="settings_whatsnew_entry_whats_new_actions_title">باز کردن و امتحان از بخش تازه‌ها</string>
+    <string name="settings_whatsnew_entry_whats_new_actions_summary">صفحه هر مورد در «تازه‌ها» دکمه‌ای دارد که تنظیم مربوط به آن، مانند «تم‌ها»، را باز می‌کند یا یک جلسه جدید با پرامپت آماده برای امتحان کردن شروع می‌کند.</string>
+
+    <!-- 2026-10-22-02-project-icons-current-discovery -->
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_title">رفع مشکلات نماد پروژه</string>
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_summary">وقتی «نمادهای پروژه» فعال باشد، نوار کناری نمادهایی را هم که سرور در بسته‌های Icon Composer پیدا می‌کند نمایش می‌دهد.</string>
+
+    <!-- 2026-10-22-03-new-divider-off-page -->
+    <string name="settings_whatsnew_entry_new_divider_off_page_title">نشان «جدید» فقط در صورت نیاز</string>
+    <string name="settings_whatsnew_entry_new_divider_off_page_summary">وقتی ویژگی آزمایشی جداکننده پیام‌های جدید روشن است، نشان «جدید» فقط وقتی پیام‌های رسیده را مشخص می‌کند که بیشتر از ظرفیت صفحه باشند.</string>
+
+    <!-- 2026-10-22-04-catch-up-all-caught-up-row -->
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_title">همه خوانده شدند</string>
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_summary">با خواندن آخرین جلسه در «مرور سریع»، مستقیماً به نوار کناری برمی‌گردید و وضعیت آن به «همه خوانده شدند» تغییر می‌کند.</string>
+
+    <!-- 2026-10-23-01-session-mentions -->
+    <string name="settings_whatsnew_entry_session_mentions_title">اشاره به جلسات</string>
+    <string name="settings_whatsnew_entry_session_mentions_summary">با روشن بودن قابلیت آزمایشی «تکمیل خودکار ویرایشگر پیام»، مانند دسکتاپ @ را تایپ کنید تا با عنوانش به جلسه دیگری اشاره کنید.</string>
+
+    <!-- 2026-10-23-02-gpt-live-own-key -->
+    <string name="settings_whatsnew_entry_gpt_live_own_key_title">کلیدهای GPT-Live</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">تماس‌های GPT-Live می‌توانند از کلید OpenAI خودتان، کلید OpenAI سرور یا اتصال OpenCode Console آن استفاده کنند.</string>
+
+    <!-- 2026-10-23-03-pair-opens-drawer -->
+    <string name="settings_whatsnew_entry_pair_opens_drawer_title">ادامه از همان‌جا که ماندید</string>
+    <string name="settings_whatsnew_entry_pair_opens_drawer_summary">پس از جفت‌سازی یک رایانه جدید، نوار کناری روی جلسات اخیر آن باز می‌شود تا یکی را انتخاب کنید، نه اینکه در یک جلسه خالی بمانید.</string>
+
+    <!-- 2026-10-23-04-voice-server-picker -->
+    <string name="settings_whatsnew_entry_voice_server_picker_title">انتخاب سرور صوتی</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">در تنظیمات › صدا › ارائه‌دهنده صدا، انتخاب کنید تماس‌هایتان از کدام سرور ذخیره‌شده عبور کنند، یا از حساب OpenAI خودتان روی این %1$s استفاده کنید.</string>
+
+    <!-- 2026-10-24-01-living-orb-floats -->
+    <string name="settings_whatsnew_entry_living_orb_floats_title">گوی زنده همه‌جا شناور است</string>
+    <string name="settings_whatsnew_entry_living_orb_floats_summary">«گوی زنده» اکنون سبک تماس شناور در تنظیمات › آزمایشی › تماس‌ها است. بزرگ‌تر است، روی تنظیمات و همه صفحه‌ها باقی می‌ماند و با هر دو صدا حرکت می‌کند و هنگام هم‌صحبتی هرکدام رنگ خود را دارند. برای تبدیل آن به کارت رویش بزنید، برای دیدن کل تماس و متن گفتگو به بالا بکشید و برای کوچک کردن دوباره آن را به پایین بکشید. گزینه «گوی» در زیر «سبک تماس» ظاهر آن را تغییر می‌دهد.</string>
+
+    <!-- 2026-10-24-02-new-messages-divider-on -->
+    <string name="settings_whatsnew_entry_new_messages_divider_on_title">جداکننده پیام‌های جدید</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_summary">وقتی پاسخی که در نبود شما رسیده بلندتر از صفحه باشد، جلسه از ابتدای آن با جداکننده «جدید» باز می‌شود.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_1">پاسخی که در صفحه جا شود از انتها و بدون جداکننده باز می‌شود.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_2">پاسخ‌هایی که هنگام تماشای شما به‌صورت زنده می‌آیند، هرگز علامت‌گذاری نمی‌شوند.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_3">با خواندن تا انتها، جداکننده پاک می‌شود.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_4">آن را در تنظیمات › جلسات خاموش کنید.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_example">یک پاسخ طولانی بخواهید، تا تمام شدنش به برنامه دیگری بروید و سپس برگردید.</string>
+
+    <!-- 2026-10-24-03-composer-keyboard-morph -->
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_title">همراهی ویرایشگر پیام با صفحه‌کلید</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_summary">کنترل‌های ویرایشگر پیام همراه با صفحه‌کلید باز می‌شوند و با بالا و پایین کشیدن آن حرکت می‌کنند.</string>
+
+    <!-- 2026-10-24-04-composer-photo-viewer -->
+    <string name="settings_whatsnew_entry_composer_photo_viewer_title">عکس‌های تمام‌صفحه در ویرایشگر پیام</string>
+    <string name="settings_whatsnew_entry_composer_photo_viewer_summary">روی عکسی در ویرایشگر پیام بزنید تا آن را تمام‌صفحه ببینید، بین عکس‌ها بکشید و پیش از ارسال هرکدام را خواستید حذف کنید.</string>
+
+    <!-- 2026-10-24-05-plus-menu-photo-picker -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_title">انتخابگر جدید عکس</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_summary">گزینه «منوی + جدید» را در تنظیمات › آزمایشی › ویرایشگر پیام روشن کنید تا حداکثر ۸ عکس اخیر را مستقیماً از منوی + انتخاب کنید، «همه عکس‌ها» را مرور کنید و پرواز کردنشان به ویرایشگر پیام و سپس به جلسه را ببینید.</string>
+
+    <!-- 2026-10-24-06-project-icons-lit -->
+    <string name="settings_whatsnew_entry_project_icons_lit_title">نمادهای درخشان پروژه</string>
+    <string name="settings_whatsnew_entry_project_icons_lit_summary">وقتی «نمادهای پروژه» روشن باشد، نمادهای نوار کناری بازتاب نور دارند: یک درخشش ملایم از بالا، لبه‌ای شیشه‌ای و ظریف، و سایه‌ای نرم.</string>
+
+    <!-- 2026-10-24-07-session-live-activity -->
+    <string name="settings_whatsnew_entry_session_live_activity_title">به‌روزرسانی‌های زنده جلسه</string>
+    <string name="settings_whatsnew_entry_session_live_activity_summary">«به‌روزرسانی‌های زنده جلسه» را در تنظیمات › آزمایشی › منوی کشویی روشن کنید تا اجرای درخواستی را که فرستاده‌اید در یک اعلان زنده، حتی روی صفحه قفل، دنبال کنید تا تمام شود یا به ورودی شما نیاز داشته باشد.</string>
+
+    <!-- 2026-10-24-08-sign-in-failed-edit-server -->
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_title">رفع خطای رد شدن ورود</string>
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_summary">وقتی سروری رمز عبورتان را رد می‌کند، منوی سرور در نوار کناری به‌جای «تلاش دوباره» که کمکی نمی‌کرد، گزینه «ویرایش سرور…» را نشان می‌دهد. صفحه خوشامدگویی اکنون به دستور opencode pair --remote در ترمینال اشاره می‌کند.</string>
+
+    <!-- 2026-10-25-01-voice-app-screenshot -->
+    <string name="settings_whatsnew_entry_voice_app_screenshot_title">اسکرین‌شات صوتی</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_summary">در تماس صوتی بگویید «به این نگاه کن» تا تصویر صفحه برنامه همراه با بازخورد شما به یک جلسه فرستاده شود.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_1">فقط صفحه خود برنامه را همراه با نام صفحه و وضعیت تماس و برنامه ارسال می‌کند.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_2">بخواهید گزارش تماس یا گزارش‌های اخیر برنامه هم همراه آن ارسال شود؛ نشانی‌ها و اطلاعات ورود پنهان می‌شوند.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_3">هنگام نمایش صفحه ورود یا فیلد رمز عبور، تصویری ثبت نمی‌شود.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_example">در تماس صوتی بگویید «یک اسکرین‌شات بگیر، این ردیف تراز نیست»</string>
+
+    <!-- 2026-10-25-02-voice-background-results -->
+    <string name="settings_whatsnew_entry_voice_background_results_title">نتایج پس‌زمینه در تماس‌ها</string>
+    <string name="settings_whatsnew_entry_voice_background_results_summary">وقتی جلسه‌ای که در طول تماس از آن خواسته‌اید در پس‌زمینه شروع به کار کند، به محض پایان کار، تماس یافته‌هایش را به شما می‌گوید؛ حتی اگر سراغ کارهای دیگری رفته باشید.</string>
+
+    <!-- 2026-10-25-03-sound-effects-experiment -->
+    <string name="settings_whatsnew_entry_sound_effects_experiment_title">جلوه‌های صوتی</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_summary">یک قابلیت آزمایشی که همراه با لرزش، صداهای ملایمی برای پاسخ‌ها، درخواست‌ها، مرور سریع و ارسال‌های ناموفق پخش می‌کند.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_1">حالت‌های بی‌صدا و لرزش آن‌ها را قطع می‌کنند و پخش موسیقی ادامه می‌یابد.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_2">در طول تماس، تایپ صوتی یا پخش رسانه و همچنین در پس‌زمینه بی‌صدا می‌مانند.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_3">«میزان صدا» و گزینه اختیاری «صدای ارسال» در زیر کلید قرار دارند.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_example">«جلوه‌های صوتی» را در تنظیمات › آزمایشی روشن کنید و سپس در جلسه دیگری منتظر پاسخ بمانید</string>
+
+    <!-- 2026-10-25-90-session-title-first-prompt -->
+    <string name="settings_whatsnew_entry_session_title_first_prompt_title">عنوان از اولین پرامپت</string>
+    <string name="settings_whatsnew_entry_session_title_first_prompt_summary">جلسات بدون عنوان اکنون اولین پرامپت خود را در یک خط نشان می‌دهند تا زمانی که سرور برای آن‌ها نامی بگذارد.</string>
+
+    <!-- 2026-10-26-01-settings-sessions-page -->
+    <string name="settings_whatsnew_entry_settings_sessions_page_title">تنظیمات جلسات</string>
+    <string name="settings_whatsnew_entry_settings_sessions_page_summary">تنظیمات یک صفحه جدید «جلسات» دارد که در آن «جداکننده پیام‌های جدید» بالای «ارسال با کلید اینتر» قرار گرفته است، و بخش «پیشرفته» اکنون دو ردیف دارد: «آزمایشی» و «توسعه‌دهنده».</string>
+
+    <!-- 2026-10-26-02-project-icons-default -->
+    <string name="settings_whatsnew_entry_project_icons_default_title">فعال شدن نمادهای پروژه</string>
+    <string name="settings_whatsnew_entry_project_icons_default_summary">نمادهای پروژه اکنون کنار عنوان جلسات نمایش داده می‌شوند. می‌توانید آن‌ها را در تنظیمات › آزمایشی خاموش کنید.</string>
+
+    <!-- 2026-10-26-03-plus-menu-over-keyboard -->
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_title">عکس‌ها روی صفحه‌کلید</string>
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_summary">با روشن بودن «منوی + جدید»، منوی + روی صفحه‌کلید باز می‌شود و «عکس‌ها» از آن به صورت برگه‌ای تا لبه‌های صفحه باز می‌شود و سپس بدون بستن صفحه‌کلید دوباره جمع می‌شود.</string>
+
+    <!-- 2026-10-26-04-living-orb-connect-motion -->
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_title">حرکت اتصال گوی</string>
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_summary">با روشن بودن «گوی زنده»، دکمه تماس هنگام برقراری ارتباط به داخل گوی بالا می‌آید و می‌چرخد و در پایان دوباره روی دکمه می‌نشیند. شماره‌گیری مجدد بلافاصله تماس تازه‌ای را شروع می‌کند و دیگر گیر نمی‌کند.</string>
+
+    <!-- 2026-10-26-05-living-orb-presets -->
+    <string name="settings_whatsnew_entry_living_orb_presets_title">پیش‌تنظیم‌های گوی و فانتزی</string>
+    <string name="settings_whatsnew_entry_living_orb_presets_summary">گزینه «گوی» زیر «سبک تماس» در تنظیمات › آزمایشی › تماس‌ها، اکنون روی «فانتزی» باز می‌شود و پیش‌نمایش زنده بزرگ‌تری همراه با ردیفی از پیش‌تنظیم‌ها دارد. طرح‌های خودتان را ذخیره کنید، نامشان را تغییر دهید و یک تنظیم را برای اشتراک‌گذاری کپی کنید یا بچسبانید.</string>
+
+    <!-- 2026-10-26-06-send-after-a-pause -->
+    <string name="settings_whatsnew_entry_send_after_a_pause_title">ارسال روان‌تر پس از مکث</string>
+    <string name="settings_whatsnew_entry_send_after_a_pause_summary">پیامی که پس از مکث ارسال می‌کنید، اکنون به‌جای اینکه ابتدا زیر برچسب زمانش به سمت ویرایشگر پیام پایین برود، مستقیم از ویرایشگر پیام به درون حباب خودش بالا می‌آید.</string>
+
+    <!-- 2026-10-27-01-steadier-round-trip -->
+    <string name="settings_whatsnew_entry_steadier_round_trip_title">زمان رفت‌وبرگشت پایدارتر</string>
+    <string name="settings_whatsnew_entry_steadier_round_trip_summary">عدد ms در کارت اتصال اکنون میانگین متحرک چند بررسی اخیر است، بنابراین یک پاسخ کند تنها آن را کمی تکان می‌دهد و باعث پرش ناگهانی نمی‌شود.</string>
+
+    <!-- 2026-10-27-02-drawer-drag-follows-finger -->
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_title">کشیدن در نوار کناری همراه با انگشت</string>
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_summary">جلسه‌ای که در نوار کناری می‌کشید اکنون دقیقاً زیر انگشت شما می‌ماند، از روی سرصفحه عبور می‌کند، در لبه‌ها فهرست را اسکرول می‌کند و هنگام رها کردن با نرمی در جایش می‌نشیند.</string>
+
+    <!-- 2026-10-27-03-inbox-sidebar-experiment -->
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_title">نوار کناری صندوق ورودی</string>
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_summary">«نوار کناری صندوق ورودی» را در تنظیمات › آزمایشی › منوی کشویی روشن کنید تا جلساتتان را مثل یک صندوق ورودی ببینید: اول مواردی که نیاز به ورودی شما دارند، بعد خوانده‌نشده‌ها، هرکدام با پروژه و آخرین پاسخش. برای خوانده‌شده یا بایگانی کردن هر جلسه، آن را بکشید.</string>
+
+    <!-- 2026-10-28-01-first-pairing-ready-session -->
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_title">اولین جلسه آماده</string>
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">جفت‌سازی اولین رایانه حالا یک جلسه جدید در آخرین پروژه‌اش باز می‌کند، همراه با چند سؤال پیشنهادی و یک ضربه برای تأیید اتصال. در نصب جدید هم «تازه‌ها» از قبل خوانده‌شده است.</string>
+
+    <!-- 2026-10-29-01-composer-text-selection -->
+    <string name="settings_whatsnew_entry_composer_text_selection_title">انتخاب متن در ویرایشگر پیام</string>
+    <string name="settings_whatsnew_entry_composer_text_selection_summary">کشیدن دستگیره‌های انتخاب متن یا ذره‌بین در پیش‌نویس دیگر صفحه‌کلید را نمی‌بندد و ویرایشگر پیام را بالا و پایین نمی‌برد.</string>
+
+    <!-- 2026-10-30-01-voice-waits-for-you -->
+    <string name="settings_whatsnew_entry_voice_waits_for_you_title">تماس‌ها منتظر پایان حرفتان می‌مانند</string>
+    <string name="settings_whatsnew_entry_voice_waits_for_you_summary">عامل صوتی دیگر وسط حرفتان نمی‌آید: گزارش‌ها تا پایان صحبت شما صبر می‌کنند و اگر وسط حرفش صحبت کنید، متوقف می‌شود.</string>
+
+    <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">صداهای Wisp در تماس‌های صوتی</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_summary">تماس‌ها با یک نفس آرام روی زمزمه اتصال شروع می‌شوند، هنگام اتصال زنگ ملایمی می‌زنند، وقتی عامل چیزی را می‌بیند، باز یا اجرا می‌کند تیک آرامی می‌دهند و در پایان آهی می‌کشند. مجموعه دیگری را در تنظیمات › صدا › صداهای تماس انتخاب کنید.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">گوی صدا حالا Wisp است</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">گوی تماس حالا ظاهر Wisp دارد: عدسی شیشه‌ای روی نقطه‌های درخشان که با صدای هر دو نفر روشن می‌شوند، با حالت‌های Wisp برای اتصال، گوش دادن، کار کردن، صحبت و انتظار برای شما. این تنها سبک گوی است، پس سبک‌های قبلی و تنظیمات گوی حذف شدند.</string>
+
+    <!-- 2026-10-31-02-move-session-folder-gone -->
+    <string name="settings_whatsnew_entry_move_session_folder_gone_title">ادامه جلسات پس از حذف پوشه</string>
+    <string name="settings_whatsnew_entry_move_session_folder_gone_summary">اگر پوشه یک جلسه حذف شده باشد، مثل یک ورک‌تری حذف‌شده، هنگام ارسال ناموفق پیشنهاد می‌دهد جلسه به پوشه پروژه‌اش منتقل و دوباره ارسال شود.</string>
+
+    <!-- 2026-11-01-01-call-card-takes-over -->
+    <string name="settings_whatsnew_entry_call_card_takes_over_title">کارت تماس پایین صفحه را می‌گیرد</string>
+    <string name="settings_whatsnew_entry_call_card_takes_over_summary">در «گوی زنده»، کارت تماس حالا پایین صفحه را روی کادر پیام پر می‌کند و از همه طرف حاشیه یکسان دارد تا صفحه‌کلید دیگر آن را فشرده نکند. برای تایپ کردن، آن را دوباره به گوی کوچک کنید.</string>
+
+    <!-- 2026-11-01-01-screenshot-shutter -->
+    <string name="settings_whatsnew_entry_screenshot_shutter_title">شاتر اسکرین‌شات</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_summary">وقتی برنامه برای یک جلسه از خودش اسکرین‌شات می‌گیرد، صفحه فلاش می‌زند و صدای شاتر پخش می‌شود.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_1">فلاش بعد از ثبت تصویر زده می‌شود، پس هیچ‌وقت در عکس نمی‌افتد.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_2">گزینه «کاهش حرکت» آن را به کم‌نور شدن ملایم تبدیل می‌کند و «کم‌نور کردن نورهای چشمک‌زن» خاموشش می‌کند.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_3">در تماس، صدای کلیک از خود تماس پخش می‌شود تا عامل آن را نشنود.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_example">در تماس صوتی بگویید «به این نگاه کن»</string>
+
+    <!-- 2026-11-01-01-voice-says-whats-running -->
+    <string name="settings_whatsnew_entry_voice_says_whats_running_title">تماس‌ها می‌گویند چه کاری در حال اجراست</string>
+    <string name="settings_whatsnew_entry_voice_says_whats_running_summary">وقتی درخواستتان زمان می‌برد، عامل صوتی به‌جای سکوت، به شما می‌گوید روی چه کاری مشغول است.</string>
+
+    <!-- 2026-11-01-02-living-orb-default -->
+    <string name="settings_whatsnew_entry_living_orb_default_title">تماس‌ها در گوی شناورند</string>
+    <string name="settings_whatsnew_entry_living_orb_default_summary">تماس‌های صوتی حالا برای همه در «گوی زنده» روی همه صفحه‌ها شناورند و کادر پیام در اختیار شما می‌ماند.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_1">روی گوی ضربه بزنید تا به کارت تماس باز شود و برای دیدن کل تماس و متن گفتگو، آن را به بالا بکشید.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_2">گوی را هر جا خواستید بکشید؛ هنگام تغییر جلسه یا باز کردن تنظیمات، سر جایش می‌ماند.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_3">می‌توانید از فهرست جلسات هم با دکمه تماس کنار تنظیمات، تماس بگیرید.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_4">«سینی تماس» حذف شده است؛ اگر از آن استفاده می‌کردید، حالا تماس‌های شما هم در گوی شناورند.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_5">آن را در تنظیمات › آزمایشی › تماس‌ها › گوی زنده خاموش کنید.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_example">تماسی را شروع کنید و فهرست جلسات را باز کنید: گوی همراهتان می‌آید</string>
+
+    <!-- 2026-11-01-02-quicker-send -->
+    <string name="settings_whatsnew_entry_quicker_send_title">ارسال سریع‌تر</string>
+    <string name="settings_whatsnew_entry_quicker_send_summary">پیامی که می‌فرستید حالا هم‌زمان با فهرست پیام‌ها مستقیم وارد حبابش می‌شود، نه اینکه اول کنار ویرایشگر پیام منتظر بماند.</string>
+
+    <!-- 2026-11-01-02-share-screen-with-agents -->
+    <string name="settings_whatsnew_entry_share_screen_with_agents_title">اشتراک‌گذاری صفحه با عامل‌ها</string>
+    <string name="settings_whatsnew_entry_share_screen_with_agents_summary">«اشتراک‌گذاری صفحه با عامل‌ها» را در تنظیمات › آزمایشی › تماس‌ها روشن کنید تا در طول تماس، عامل بتواند بخواهد صفحه برنامه را ببیند: برای فرستادن تصویر روی «اشتراک‌گذاری» بزنید یا «الان نه» را انتخاب کنید.</string>
+
+    <!-- 2026-11-01-03-audio-in-calls -->
+    <string name="settings_whatsnew_entry_audio_in_calls_title">صدا در تماس‌ها</string>
+    <string name="settings_whatsnew_entry_audio_in_calls_summary">«صدا در تماس‌ها» را در تنظیمات › آزمایشی › تماس‌ها روشن کنید تا عامل بتواند در طول تماس برایتان موسیقی یا کلیپ صوتی پخش کند. هنگام صحبت هرکدام از شما صدایش کم می‌شود و می‌توانید بالای ویرایشگر پیام آن را مکث یا متوقف کنید.</string>
+
+    <!-- 2026-11-01-03-open-links-from-calls -->
+    <string name="settings_whatsnew_entry_open_links_from_calls_title">باز کردن پیوندها از تماس‌ها</string>
+    <string name="settings_whatsnew_entry_open_links_from_calls_summary">«باز کردن پیوندها از تماس‌ها» را در تنظیمات › آزمایشی › تماس‌ها روشن کنید تا عامل بتواند در طول تماس پیوندی مثل سفر Uber پیشنهاد دهد: روی «باز کردن» بزنید تا در برنامه‌اش باز شود، یا «الان نه» را انتخاب کنید.</string>
+
+    <!-- 2026-11-02-01-fold-questions -->
+    <string name="settings_whatsnew_entry_fold_questions_title">جمع کردن سؤال‌ها از سر راه</string>
+    <string name="settings_whatsnew_entry_fold_questions_summary">سؤال را به پایین بکشید تا در نوار کوچکی بالای ویرایشگر پیام جمع شود و برای برگرداندنش روی آن ضربه بزنید. پاسخ ناموفق حالا منتظر «تلاش دوباره» می‌ماند.</string>
+
+    <!-- 2026-11-02-01-steadier-following -->
+    <string name="settings_whatsnew_entry_steadier_following_title">دنبال کردن روان‌تر</string>
+    <string name="settings_whatsnew_entry_steadier_following_summary">پاسخ در حال دریافت بدون پرش نشانگر «در حال کار» پایین صفحه می‌ماند و می‌توانید فهرست را از هر نقطه‌ای بالای ویرایشگر پیام بکشید.</string>
+
+    <!-- 2026-11-02-40-model-display-names -->
+    <string name="settings_whatsnew_entry_model_display_names_title">نام مدل‌ها</string>
+    <string name="settings_whatsnew_entry_model_display_names_summary">ویرایشگر پیام هنگام بارگیری فهرست مدل‌ها یا اتصال دوباره، نام مدل‌ها را به خاطر می‌سپارد.</string>
+
+    <!-- 2026-11-02-41-all-experiments -->
+    <string name="settings_whatsnew_entry_all_experiments_title">همه قابلیت‌های آزمایشی</string>
+    <string name="settings_whatsnew_entry_all_experiments_summary">یک کلید در بالای تنظیمات › آزمایشی، همه قابلیت‌های آزمایشی را روشن می‌کند، از جمله موارد جدیدی که بعداً اضافه می‌شوند.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_1">هر قابلیت آزمایشی را که نخواستید خاموش کنید؛ دفعه بعد هم خاموش می‌ماند.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_2">با خاموش کردن «همه قابلیت‌های آزمایشی»، کلیدها به حالت قبلی خود برمی‌گردند.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_3">قابلیت‌های آزمایشی که نیاز به مجوز دارند، همچنان جداگانه به انتخاب خودتان می‌مانند.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_4">تکمیل خودکار، برگه عکس در منوی به‌علاوه، جابه‌جایی جدید سرور و نماد پروژه‌ها حالا برای همه روشن است.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_5">«انتخابگر یکپارچه» و «گوی زنده» کلیدهای ساده شده‌اند و «سینی تماس» حذف شده است.</string>
+    <string name="settings_whatsnew_entry_all_experiments_example">تنظیمات › آزمایشی را باز کنید و «همه قابلیت‌های آزمایشی» را روشن کنید</string>
+
+    <!-- 2026-11-03-01-search-all-sessions -->
+    <string name="settings_whatsnew_entry_search_all_sessions_title">پیدا کردن جلسات قدیمی‌تر</string>
+    <string name="settings_whatsnew_entry_search_all_sessions_summary">جست‌وجو در نوار کناری حالا در همه جلسات می‌گردد، نه فقط جلسات اخیر، و با پیمایش به پایین جلسات قدیمی‌تر بارگیری می‌شوند.</string>
+
+    <!-- 2026-11-03-01-voice-open-session -->
+    <string name="settings_whatsnew_entry_voice_open_session_title">تغییر جلسه با صدا</string>
+    <string name="settings_whatsnew_entry_voice_open_session_summary">وقتی از عامل صوتی می‌خواهید جلسه‌ای را باز کند، منوی کشویی بسته می‌شود و تماستان همچنان متصل می‌ماند.</string>
+
+    <!-- 2026-11-03-02-orb-divider-image-links -->
+    <string name="settings_whatsnew_entry_orb_divider_image_links_title">انتشار سه قابلیت آزمایشی</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_summary">«گوی زنده»، جداکننده «جدید» و پیش‌نمایش پیوندهای تصویر حالا بدون نیاز به کلید برای همه روشن است.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_1">هر تماس در گوی زنده شناور است؛ نوار تماس قدیمی حذف شده است.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_2">وقتی به جلسه‌ای برمی‌گردید، اگر پیام‌های جدید در صفحه جا نشوند، خط جداکننده «جدید» نشان می‌دهد در غیاب شما چه پیام‌هایی رسیده است.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_3">پیوندهای مستقیم به تصویر، خود تصویر را زیر پیام نشان می‌دهند.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_example">تماسی را از ویرایشگر پیام شروع کنید و شناور شدن آن را در گوی ببینید</string>
+
+    <!-- 2026-11-04-01-call-links-and-audio -->
+    <string name="settings_whatsnew_entry_call_links_and_audio_title">پیوندها و صدا در تماس‌ها</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_summary">باز کردن پیوندها در تماس و پخش صدا در تماس حالا بدون نیاز به کلید تنظیمات، برای همه فعال است.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_1">در طول تماس، عامل می‌تواند پیوندی مثل سفر Uber پیشنهاد دهد؛ برای باز کردن در برنامه خودش روی «باز کردن» بزنید یا «الان نه» را انتخاب کنید.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_2">عامل می‌تواند در تماس موسیقی یا کلیپ صوتی پخش کند. هنگام صحبت هر یک از شما صدایش کم می‌شود؛ بالای ویرایشگر پیام می‌توانید آن را مکث یا متوقف کنید.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_example">در حین تماس، از عامل بخواهید کمی موسیقی پخش کند</string>
+
+    <!-- 2026-11-04-01-composer-editing-caret -->
+    <string name="settings_whatsnew_entry_composer_editing_caret_title">ویرایش پیش‌نویس‌ها</string>
+    <string name="settings_whatsnew_entry_composer_editing_caret_summary">هنگام ویرایش کلمه‌ای در میان پیش‌نویس، مکان‌نما دقیقاً همان‌جایی می‌ماند که تایپ می‌کنید.</string>
+
+    <!-- 2026-11-04-01-loading-touch-recovery -->
+    <string name="settings_whatsnew_entry_loading_touch_recovery_title">پیمایش پس از بارگیری</string>
+    <string name="settings_whatsnew_entry_loading_touch_recovery_summary">بازگشت به برنامه در میانه بارگیری، پیمایش متن گفتگو را بلافاصله برمی‌گرداند.</string>
+
+    <!-- 2026-11-05-01-composer-keyboard-width -->
+    <string name="settings_whatsnew_entry_composer_keyboard_width_title">ویرایشگر پیام عریض‌تر هنگام تایپ</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_width_summary">وقتی صفحه‌کلید باز است، ویرایشگر پیام تا حاشیه‌ای باریک و یکنواخت پهن‌تر می‌شود تا پیش‌نویس‌های طولانی کمتر خط‌شکنی شوند.</string>
+
+    <!-- 2026-11-05-02-plus-menu-touch-release -->
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_title">بستن منوی پیوست</string>
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_summary">بستن منوی پیوست حتی هنگام تغییر چیدمان، کنترل جلسه زیر آن را بلافاصله آزاد می‌کند.</string>
+
+    <!-- 2026-11-05-02-quiet-reconnecting-pill -->
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_title">شروع روان‌تر</string>
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_summary">باز کردن برنامه دیگر باعث چشمک زدن «در حال اتصال دوباره…» بالای ویرایشگر پیام یا تکان خوردن جلسه نمی‌شود؛ این نشانگر فقط وقتی اتصال دوباره کمی طول بکشد نمایش داده می‌شود.</string>
+
+    <!-- 2026-11-05-03-stuck-touch-recovery -->
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_title">بازیابی خودکار پیمایش</string>
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_summary">اگر مانعی نامرئی بیش از یک ثانیه جلوی پیمایش جلسه را بگیرد، برنامه آن را آزاد می‌کند.</string>
+
+    <!-- 2026-11-05-04-reply-text-selection -->
+    <string name="settings_whatsnew_entry_reply_text_selection_title">انتخاب متن در سراسر پاسخ</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_summary">کلمه‌ای را در پاسخ نگه دارید یا دو بار روی آن بزنید، سپس دستگیره‌ها را روی پاراگراف‌ها، فهرست‌ها، کد و جدول‌ها بکشید.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_1">دستگیره را درست زیر سربرگ یا درست بالای ویرایشگر پیام نگه دارید تا پاسخ پیمایش شود؛ هرچه به لبه نزدیک‌تر باشید، سریع‌تر می‌شود.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_2">کپی کردن، گلوله‌ها و شماره‌های فهرست و ردیف‌ها و ستون‌های جدول را حفظ می‌کند. نقل‌قول، متن انتخابی را به ویرایشگر پیام اضافه می‌کند و قالب بلوک کد را نگه می‌دارد.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_example">کلمه‌ای را نزدیک ابتدای یک پاسخ طولانی نگه دارید، سپس دستگیره پایانی را تا ویرایشگر پیام پایین بکشید و همان‌جا نگه دارید</string>
+
+    <!-- 2026-11-06-01-scrolling-unsticks -->
+    <string name="settings_whatsnew_entry_scrolling_unsticks_title">آزاد شدن خودکار پیمایش</string>
+    <string name="settings_whatsnew_entry_scrolling_unsticks_summary">جلسه‌ای که گاهی تا وقتی به جلسه دیگری نمی‌رفتید پیمایش نمی‌شد، حالا خودش دوباره پیمایش می‌شود.</string>
+
+    <!-- 2026-11-06-02-server-addresses -->
+    <string name="settings_whatsnew_entry_server_addresses_title">اتصال پایدارتر به سرور</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode همه آدرس‌های سرور را هم‌زمان امتحان می‌کند و از اولین آدرسی که پاسخ دهد استفاده می‌کند؛ بنابراین وقتی از خانه بیرون می‌روید بدون نیاز به خاموش و روشن کردن VPN دوباره وصل می‌شود.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_1">آدرسی که روی شبکه خانگی کار کرده، دیگر در همه جا در اولویت اول امتحان نمی‌شود.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">قطعی کوتاه، باز کردن قفل %1$s یا پایین کشیدن تنظیمات سریع دیگر نوار هشدار را چشمک‌زن نشان نمی‌دهد. «در حال اتصال دوباره» پس از چند ثانیه و «آفلاین» حدود ۱۲ ثانیه بعد ظاهر می‌شود، یا ۴ ثانیه بعد وقتی %1$s به شبکه وصل نباشد.</string>
+    <string name="settings_whatsnew_entry_server_addresses_example">وقتی جلسه‌ای روی سرور جفت‌شده با Tailscale باز است، Wi-Fi را خاموش کنید و به کارتان ادامه دهید</string>
+
+    <!-- 2026-11-07-01-server-voice -->
+    <string name="settings_whatsnew_entry_server_voice_title">تماس‌ها با کلیدهای سرورتان</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">صدای سرور حالا بدون نیاز به کلید تنظیمات برای همه فعال است. تماس‌ها می‌توانند از کلیدهای سرور OpenCode شما استفاده کنند، پس این %1$s به کلید OpenAI جداگانه نیاز ندارد.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">وقتی «انتخاب خودکار» روشن است، تماس‌ها ابتدا از سرور فعلی شما، سپس از کلید OpenAI روی این %1$s و بعد از سرور ذخیره‌شده آماده دیگری استفاده می‌کنند.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">اگر هم این %1$s و هم سرورتان کلید OpenAI داشته باشند، تماس‌ها حالا از کلید سرور استفاده می‌کنند. برای ادامه استفاده از کلید خودتان، در بخش «ارائه‌دهنده صدا» گزینه «حساب OpenAI شما» را باز کنید و روی «استفاده برای تماس‌ها» بزنید.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live نیز حالا روی سرورهایی که کلید Gemini دارند به‌عنوان ارائه‌دهنده در دسترس است.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_4">اگر تماسی شروع نشود، دلیلش را می‌گوید و دکمه رفع آن را نشان می‌دهد.</string>
+    <string name="settings_whatsnew_entry_server_voice_example">تنظیمات › صدا را باز کنید و روی «ارائه‌دهنده صدا» بزنید</string>
+
+    <!-- 2026-11-07-02-rename-clear-button -->
+    <string name="settings_whatsnew_entry_rename_clear_button_title">پاک کردن عنوان با یک لمس</string>
+    <string name="settings_whatsnew_entry_rename_clear_button_summary">بخش‌های «تغییر نام جلسه» و «تغییر نام سرور» حالا دکمه پاک کردن دارند تا بدون پاک کردن دستی عنوان قبلی، عنوان جدید بنویسید.</string>
+
+    <!-- 2026-11-07-03-one-picker -->
+    <string name="settings_whatsnew_entry_one_picker_title">انتخابگر جدید مدل</string>
+    <string name="settings_whatsnew_entry_one_picker_summary">روی مدل در کادر پیام بزنید تا فهرست از همان‌جا باز شود؛ «برگزیده‌ها» و «اخیر» در بالا و همه ارائه‌دهندگان در پایین قرار دارند.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_1">روی سطح تفکر در ردیف هر مدل، مثل «زیاد»، بزنید تا بدون خروج از فهرست تغییرش دهید.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_2">ردیفی را بکشید یا نگه دارید تا به «برگزیده‌ها» اضافه یا از آن حذف شود.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_3">جست‌وجو در پایین قرار دارد و با نوشتن یک سطح بعد از نام مدل، مثل «opus high»، با زدن Enter هر دو انتخاب می‌شوند.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_4">دستگیره را به سمت بالا بکشید تا فهرست بلندتر شود، یا به پایین بکشید تا بسته شود.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_5">انتخابگر جدید جایگزین برگه قدیمی مدل شده و کلید «انتخابگر یکپارچه» از تنظیمات › آزمایشی حذف شده است.</string>
+    <string name="settings_whatsnew_entry_one_picker_example">روی مدل در کادر پیام بزنید، سپس ردیفی را بکشید تا به برگزیده‌ها اضافه شود</string>
+
+    <!-- 2026-11-08-01-connecting-caption-glass -->
+    <string name="settings_whatsnew_entry_connecting_caption_glass_title">خواناتر شدن «در حال اتصال از طریق…»</string>
+    <string name="settings_whatsnew_entry_connecting_caption_glass_summary">هنگام اتصال تماس از طریق سرور، عبارت «در حال اتصال از طریق…» روی پس‌زمینه شیشه‌ای قرار می‌گیرد تا با پیام‌های پشت آن تداخل نداشته باشد.</string>
+
+    <!-- 2026-11-08-02-default-model -->
+    <string name="settings_whatsnew_entry_default_model_title">شروع جلسات جدید با مدل پیش‌فرض</string>
+    <string name="settings_whatsnew_entry_default_model_summary">جلسات جدید به جای مدل آخرین جلسه، با مدل پیش‌فرض شما در OpenCode و با آخرین سطح تفکری که برای آن انتخاب کرده‌اید شروع می‌شوند.</string>
+
+    <!-- 2026-11-11-01-streamed-reply-prefix -->
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_title">باز کردن پاسخ در حین دریافت</string>
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_summary">وقتی جلسه‌ای را در حین دریافت پاسخ باز می‌کنید، می‌توانید هم‌زمان با ادامه پاسخ، بخشی را که تا این لحظه رسیده بخوانید.</string>
+
+    <!-- 2026-11-13-01-draw-on-images -->
+    <string name="settings_whatsnew_entry_draw_on_images_title">طراحی روی تصاویر</string>
+    <string name="settings_whatsnew_entry_draw_on_images_summary">پیش از پرسیدن درباره یک جزئیات، آن را روی تصویر نشان دهید.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_detail_1">تصویری را تمام‌صفحه باز کنید و روی دکمه قلم بزنید. رنگی انتخاب کنید، روی آن بکشید و سپس روی «افزودن» بزنید تا تصویر علامت‌گذاری‌شده به پیامتان پیوست شود. تصویر اصلی بدون تغییر می‌ماند.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_example">در یک اسکرین‌شات دور دکمه یا بخشی که می‌خواهید جابه‌جا شود خط بکشید و سپس توضیح دهید کجا باید برود.</string>
+
+    <!-- 2026-11-14-01-fullscreen-viewer -->
+    <string name="settings_whatsnew_entry_fullscreen_viewer_title">ورق زدن عکس‌ها و ویدئوها</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_summary">تصاویر و ویدئوهای یک جلسه را با هم مرور کنید.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_detail_1">با کشیدن انگشت به یک ویدئو بروید و روی دکمه قلم ضربه بزنید تا روی فریم فعلی علامت‌گذاری کنید. «افزودن» فریم علامت‌گذاری‌شده را بدون ارسال، پیوست می‌کند.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_example">یک دمو را روی صفحه‌ای که باید تغییر کند مکث کنید، دور جزئیات موردنظر خط بکشید و آن را به پیش‌نویس خود اضافه کنید.</string>
+
+    <!-- 2026-11-15-01-pairing-link-name -->
+    <string name="settings_whatsnew_entry_pairing_link_name_title">سرورهای نام‌گذاری‌شده از OpenCode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">سروری که از OpenCode Console جفت‌سازی می‌کنید همراه با نامش، مانند «Anomaly Box»، اضافه می‌شود.</string>
+
+    <!-- 2026-11-17-01-session-media -->
+    <string name="settings_whatsnew_entry_session_media_title">رسانه‌های جلسه</string>
+    <string name="settings_whatsnew_entry_session_media_summary">تصاویر، ویدئوها، صداها، فایل‌ها و پیوندهای وب عمومی یک جلسه را مرور کنید.</string>
+    <string name="settings_whatsnew_entry_session_media_detail_1">از منوی ⋮ جلسه، «رسانه‌های جلسه» را انتخاب کنید. بخش «رسانه» تصاویر، ویدئوها و صداها را به‌صورت کاشی‌های دسته‌بندی‌شده بر اساس ماه یا به‌صورت فهرست نشان می‌دهد، و «فایل‌ها» و «پیوندها» اسناد، متن‌های چسبانده‌شده و پیوندهای وب آن را فهرست می‌کنند.</string>
+    <string name="settings_whatsnew_entry_session_media_example">اسکرین‌شاتی را که امروز صبح فرستادید بدون پیمایش در کل جلسه پیدا کنید.</string>
+
+    <!-- 2026-11-18-02-drawer-call-phone -->
+    <string name="settings_whatsnew_entry_drawer_call_phone_title">نماد تلفن برای تماس‌ها در منوی کشویی</string>
+    <string name="settings_whatsnew_entry_drawer_call_phone_summary">دکمه تماس در کنار «تنظیمات» در فهرست جلسات، مانند دکمه کادر پیام، نماد تلفن را نشان می‌دهد.</string>
+
+    <!-- 2026-11-19-01-background-scripts -->
+    <string name="settings_whatsnew_entry_background_scripts_title">اسکریپت‌ها در کارهای پس‌زمینه</string>
+    <string name="settings_whatsnew_entry_background_scripts_summary">اسکریپت‌هایی که عامل به پس‌زمینه می‌فرستد در کنار عامل‌های فرعی و پوسته‌ها نمایش داده می‌شوند، و هر عامل فرعی تا زمانی که تصاویر، ویدئوها یا اسکریپت‌هایش هنوز در حال اجرا باشند در فهرست باقی می‌ماند. هرکدام را می‌توانید از همان فهرست متوقف کنید.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">صفحه‌های جدید جفت‌سازی</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">راه‌اندازی گوشی جدید اکنون با «جفت‌سازی با رایانه شما» شروع می‌شود: مراحلی برای برنامه دسکتاپ یا CLI، و سپس اسکن کد، چسباندن پیوند یا افزودن دستی سرور، روی پس‌زمینه‌ای که به لمس انگشت شما واکنش نشان می‌دهد.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">اتصال ارائه‌دهندگان</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">بخش تنظیمات › اتصال‌ها به شما امکان می‌دهد ارائه‌دهندگان مدل را روی سرور OpenCode از %1$s خود متصل کنید، و دستور /connect در ویرایشگر پیام آن را باز می‌کند.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">یک ارائه‌دهنده را گام‌به‌گام از فهرستی قابل جستجو اضافه کنید.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">در مرورگر خود وارد شوید، یک کلید API ذخیره کنید، یا از حسابی که از قبل روی سرور OpenCode شما وارد شده است استفاده کنید.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">از /connect شروع کنید تا بلافاصله پس از اتصال، یکی از مدل‌های جدید را انتخاب کنید. هر زمان خواستید حساب‌ها را عوض کنید، تغییر نام دهید یا حذف کنید.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">در ویرایشگر پیام /connect را بنویسید و یک ارائه‌دهنده انتخاب کنید</string>
+</resources>

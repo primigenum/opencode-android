@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Call ended and failure cards -->
+    <string name="voice_call_ended_title">ކޯލް ނިމިއްޖެ</string>
+    <string name="voice_call_ended_rejoin">އަލުން ބައިވެރިވާ</string>
+    <string name="voice_failure_title">އަޑު ނުގުޅުވުނު</string>
+    <string name="voice_failure_check_api_key">API ކީ ޗެކްކުރާ</string>
+    <string name="voice_failure_start_title">ކޯލް ނުފެށުނު</string>
+
+    <!-- Floating call -->
+    <string name="voice_floating_expand">ފުޅާކުރާ</string>
+    <string name="voice_floating_orb_description">އަޑު ކޯލް</string>
+    <string name="voice_floating_orb_show_controls">ކޯލްގެ ކޮންޓްރޯލްތައް ދައްކާ</string>
+    <string name="voice_floating_end_description">އަޑު ކޯލް ނިންމާ</string>
+    <string name="voice_floating_control_placeholder_state">މި ޕްރޮޓޯޓައިޕްގައި ނުލިބޭ</string>
+    <string name="voice_floating_duration_description">ކޯލްގެ ދިގުމިން</string>
+
+    <!-- Floating call stage -->
+    <string name="voice_stage_talking_in">ވާހަކަދައްކަނީ</string>
+    <string name="voice_stage_minimize_description">އެންމެ ކުޑަކުރުން</string>
+    <string name="voice_mute">މިއުޓް ކުރާ</string>
+    <string name="voice_unmute">އަންމިއުޓް ކުރާ</string>
+    <string name="voice_stage_pause">ޕޯޒް</string>
+    <string name="voice_stage_camera">ކެމެރާ</string>
+    <string name="voice_transcript_empty">ތިބާގެ ސެޝަނަށް އެއްޗެއް ބުނާ.</string>
+    <string name="voice_transcript_you">ތިބާ</string>
+    <string name="voice_transcript_user_line_description">ތިބާ: %1$s</string>
+
+    <!-- Call rows: screen request -->
+    <string name="voice_screen_request_detail">އަޑު ބޭނުންވަނީ ތިބާގެ ސްކްރީން ބަލަން</string>
+    <string name="voice_screen_request_spoken">ތިބާގެ އިންޕުޓް ބޭނުން. އަޑު ބޭނުންވަނީ ތިބާގެ ސްކްރީން ބަލަން</string>
+    <string name="voice_screen_request_spoken_with_reason">ތިބާގެ އިންޕުޓް ބޭނުން. އަޑު ބޭނުންވަނީ ތިބާގެ ސްކްރީން ބަލަން. %1$s</string>
+    <string name="voice_screen_request_title">ސްކްރީން ހިއްސާކުރަންވީ؟</string>
+
+    <!-- Call rows: open link -->
+    <string name="voice_open_link_spoken">ތިބާގެ އިންޕުޓް ބޭނުން. %1$s</string>
+    <string name="voice_open_link_spoken_with_host">ތިބާގެ އިންޕުޓް ބޭނުން. %1$s %2$s</string>
+    <string name="voice_open_link_open">ހުޅުވާ</string>
+
+    <!-- Call rows: audio on the call -->
+    <string name="voice_audio_paused">ޕޯޒްކޮށްފައި</string>
+    <string name="voice_audio_playing">ކޯލްގައި ޕްލޭވަނީ</string>
+    <string name="voice_audio_play">އޯޑިއޯ ޕްލޭކުރާ</string>
+    <string name="voice_audio_pause">އޯޑިއޯ ޕޯޒްކުރާ</string>
+    <string name="voice_audio_stop">އޯޑިއޯ ހުއްޓާލާ</string>
+
+    <!-- Call history -->
+    <string name="voice_call_history_title">ކޯލް ހިސްޓްރީ</string>
+    <string name="voice_call_history_options_description">ހިސްޓްރީ އޮޕްޝަންތައް</string>
+    <string name="voice_call_history_delete_all">ހުރިހާ އެއްޗެއް ފުހެލާ</string>
+    <string name="voice_call_history_empty_title">އަދި އަޑު ކޯލެއް ނެތް</string>
+    <string name="voice_call_history_empty_message">އަލުން ޕްލޭކުރެވޭނެހެން ކޯލްތައް މި %1$s ގައި ރައްކާކުރެވޭ.</string>
+    <string name="voice_call_history_delete_all_confirm_title">ހުރިހާ އަޑު ކޯލްތައް ފުހެލަންވީ؟</string>
+
+    <!-- Call replay -->
+    <string name="voice_replay_timeline_description">ކޯލް ޓައިމްލައިން</string>
+    <string name="voice_replay_timeline_state">%2$s ގެ ތެރެއިން %1$s</string>
+    <string name="voice_replay_pause">ޕޯޒް</string>
+    <string name="voice_replay_play">ޕްލޭ</string>
+    <string name="voice_replay_position_description">ހުރި ހިސާބު</string>
+    <string name="voice_replay_speed_description">ޕްލޭބެކް ސްޕީޑް</string>
+    <string name="voice_replay_empty">ކޯލް އަލުން ޕްލޭކުރުމަށް ޕްލޭއަށް ފިތާލާ.</string>
+
+    <!-- Call notification -->
+    <string name="voice_notification_channel_name">ކޯލްތައް</string>
+    <string name="voice_notification_channel_description">ކުރިއަށްދާ OpenCode ކޯލްތައް</string>
+    <string name="voice_notification_connecting">ގުޅުވަމުން…</string>
+    <string name="voice_notification_reconnecting">އަލުން ގުޅުވަމުން…</string>
+    <string name="voice_notification_call_ended">ކޯލް ނިމިއްޖެ</string>
+    <string name="voice_notification_end">ނިންމާ</string>
+    <!-- Call status caption -->
+    <string name="voice_status_connecting_via">%1$s މެދުވެރިކޮށް ގުޅުވަމުން…</string>
+    <string name="voice_status_weak_connection">ގުޅުން ބަލިކަށި</string>
+    <string name="voice_status_paused">ޕޯޒްކޮށްފައި</string>
+    <string name="voice_status_needs_input">ތިބާގެ އިންޕުޓް ބޭނުން</string>
+    <string name="voice_status_working">މަސައްކަތް ކުރަމުން</string>
+    <string name="voice_status_speaking">ވާހަކަދައްކަމުން</string>
+    <string name="voice_status_muted">މިއުޓްކޮށްފައި</string>
+    <string name="voice_status_listening">އަޑުއަހަމުން</string>
+    <string name="voice_status_ending">ނިންމަމުން…</string>
+    <string name="voice_status_ended">ނިމިއްޖެ</string>
+    <string name="voice_session_new_title">އައު ސެޝަން</string>
+    <string name="voice_call_note_builtin_fallback">މި ކޯލަށް ބިލްޓް-އިން ޑެލިގޭޓަރ ބޭނުންކުރަނީ</string>
+
+    <!-- Floating call tag and spoken length -->
+    <string name="voice_floating_now_talking_in">މިހާރު ވާހަކަދައްކަނީ %1$s ގައި</string>
+    <string name="voice_floating_spoken_duration">%1$s، %2$s</string>
+    <plurals name="voice_floating_spoken_minutes">
+        <item quantity="one">%1$d މިނެޓު</item>
+        <item quantity="other">%1$d މިނެޓު</item>
+    </plurals>
+    <plurals name="voice_floating_spoken_seconds">
+        <item quantity="one">%1$d ސިކުންތު</item>
+        <item quantity="other">%1$d ސިކުންތު</item>
+    </plurals>
+
+    <!-- Voice providers -->
+    <string name="voice_provider_state_ready">ތައްޔާރު</string>
+    <string name="voice_provider_state_no_key">ކީއެއް ނެތް</string>
+    <string name="voice_provider_state_needs_update">OpenCode އަޕްޑޭޓް ކުރާ</string>
+    <string name="voice_provider_state_offline">އޮފްލައިން</string>
+    <string name="voice_provider_place_phone">މި ފޯނު</string>
+    <string name="voice_provider_place_tablet">މި ޓެބްލެޓް</string>
+    <string name="voice_provider_brand_openai_account">ތިބާގެ OpenAI އެކައުންޓް</string>
+    <string name="voice_provider_name">%2$s ގައި %1$s</string>
+    <string name="voice_provider_subtitle">%1$s ގައި</string>
+    <string name="voice_provider_key_row_title">%1$s ކީ</string>
+    <string name="voice_provider_key_placeholder">%1$s API ކީ</string>
+
+    <!-- Voice key source -->
+    <string name="voice_key_source_server_row_title">ތިބާގެ ސަރވަރގައިވާ ކީ</string>
+    <string name="voice_key_source_phone_footer">ކޯލްތަކުގައި ބޭނުންކުރާނީ ތިބާގެ އަމިއްލަ OpenAI ނުވަތަ xAI ކީއެވެ.</string>
+    <string name="voice_key_source_server_footer">ކޯލްތަކުގައި ބޭނުންކުރާނީ ތިބާގެ ސަރވަރގެ %1$s ކީއެވެ.</string>
+    <string name="voice_key_source_opencode_footer">ކޯލްތަކުގެ ބިލު ކުރެވޭނީ ތިބާގެ OpenCode Console ވޯކްސްޕޭސްއަށެވެ.</string>
+
+    <!-- Call failure fixes and diagnosis -->
+    <string name="voice_fix_set_up_on_phone">މި ފޯނުގައި ސެޓަޕް ކުރާ</string>
+    <string name="voice_fix_set_up_on_tablet">މި ޓެބްލެޓްގައި ސެޓަޕް ކުރާ</string>
+    <string name="voice_fix_choose_provider">ޕްރޮވައިޑަރ ހޮވާ</string>
+    <string name="voice_fix_update_opencode">OpenCode އަޕްޑޭޓް ކުރާ</string>
+    <string name="voice_diagnosis_needs_update">އަޑު ކޯލްތަކަށް %1$s ގައި OpenCode ގެ އައު ވާޝަނެއް ބޭނުންވެއެވެ.</string>
+    <string name="voice_diagnosis_your_server_needs_update">އަޑު ކޯލްތަކަށް ތިބާގެ ސަރވަރގައި OpenCode ގެ އައު ވާޝަނެއް ބޭނުންވެއެވެ.</string>
+    <string name="voice_diagnosis_no_key">%1$s ގައި އަޑު ކޯލްތަކަށް ބޭނުންވާ ކީއެއް ނެތެވެ.</string>
+    <string name="voice_diagnosis_your_server_no_key">ތިބާގެ ސަރވަރގައި އަޑު ކޯލްތަކަށް ބޭނުންވާ ކީއެއް ނެތެވެ.</string>
+    <string name="voice_diagnosis_unreachable">%1$s އާ ނުގުޅުނެވެ.</string>
+    <string name="voice_diagnosis_your_server_unreachable">ތިބާގެ ސަރވަރާ ނުގުޅުނެވެ.</string>
+    <string name="voice_diagnosis_failed">%1$s އިން ކޯލް ނުފެށުނެވެ.</string>
+    <string name="voice_diagnosis_your_server_failed">ތިބާގެ ސަރވަރުން ކޯލް ނުފެށުނެވެ.</string>
+    <string name="voice_diagnosis_key_rejected">މި %1$s ގައިވާ ކީ OpenAI އިން ޤަބޫލެއް ނުކުރިއެވެ.</string>
+    <string name="voice_diagnosis_missing_phone_key">މި %2$s އިން ކޯލް ކުރުމަށް ތިބާގެ %1$s API ކީ އިތުރުކުރާށެވެ.</string>
+
+    <!-- Call errors -->
+    <string name="voice_error_microphone_denied">ތިބާގެ ސެޝަނާ ވާހަކަދެއްކުމަށް ސެޓިންގްސް އިން މައިކްރޮފޯންގެ ހުއްދަ ދޭށެވެ.</string>
+    <string name="voice_error_audio_format_unavailable">އޯޑިއޯ ހާޑްވެއަރ ފޯމެޓަށް ސަޕޯޓެއް ނުކުރެއެވެ.</string>
+    <string name="voice_error_audio_engine_rejected">ކޯލް އޯޑިއޯ ނުފެށުނެވެ. އިރުކޮޅަކުން އަލުން ޖައްސަވާށެވެ.</string>
+    <string name="voice_error_server_unsupported">އަޑު ކޯލްތަކަށް މި ސަރވަރގައި OpenCode ގެ އައު ވާޝަނެއް ބޭނުންވެއެވެ</string>
+    <string name="voice_error_invalid_server_url">އަޑު ނުފެށުނެވެ: ރަނގަޅު HTTP ނުވަތަ HTTPS ސަރވަރ URL އެއް ޖަހާށެވެ.</string>
+    <string name="voice_error_invalid_response">އަޑު ނުފެށުނެވެ: ސަރވަރުން ލިބުނީ ރަނގަޅު ނޫން ޖަވާބެކެވެ.</string>
+    <string name="voice_error_start_voice_detail">އަޑު ނުފެށުނެވެ: %1$s</string>
+    <string name="voice_error_start_voice_http">އަޑު ނުފެށުނެވެ (HTTP %1$d).</string>
+    <string name="voice_error_openai_rejected_key">OpenAI އިން API ކީ ޤަބޫލެއް ނުކުރިއެވެ.</string>
+    <string name="voice_error_openai_verify_http">OpenAI އަށް މި ކީ ކަށަވަރެއް ނުކުރެވުނެވެ (HTTP %1$d).</string>
+    <string name="voice_error_no_connection">ގުޅުމެއް ނެތެވެ.</string>
+    <string name="voice_error_model_address_invalid">އަޑު މޮޑެލްގެ އެޑްރެސް ރަނގަޅެއް ނޫނެވެ.</string>
+    <string name="voice_error_xai_rejected_key">xAI އިން API ކީ ޤަބޫލެއް ނުކުރިއެވެ.</string>
+    <string name="voice_error_xai_verify_http">xAI އަށް މި ކީ ކަށަވަރެއް ނުކުރެވުނެވެ (HTTP %1$d).</string>
+    <string name="voice_error_xai_key_disabled">މި xAI API ކީ ވަނީ ޑިސޭބަލްކޮށްފައެވެ.</string>
+    <string name="voice_error_xai_key_blocked">މި xAI API ކީ ވަނީ ބްލޮކްކޮށްފައެވެ.</string>
+    <string name="voice_error_service_address_invalid">އަޑު ސާވިސްގެ އެޑްރެސް ރަނގަޅެއް ނޫނެވެ.</string>
+    <string name="voice_error_connection_lost">އަޑު ގުޅުން ކެނޑިއްޖެއެވެ.</string>
+    <string name="voice_error_connection_closed">އަޑު ގުޅުން ވަނީ ބަންދުކޮށްފައެވެ.</string>
+    <string name="voice_error_connection_setup">އަޑު ގުޅުން ސެޓަޕް ނުކުރެވުނެވެ.</string>
+    <string name="voice_error_safety_filter">ރައްކާތެރިކަމުގެ ފިލްޓަރަކުން އަޑު ކޯލް ނިންމާލައިފިއެވެ.</string>
+    <string name="voice_error_audio_reset">ސިސްޓަމުން އޯޑިއޯ ރީސެޓް ކޮށްފިއެވެ. އަލުން ކޯލް ފަށާށެވެ.</string>
+    <string name="voice_error_missing_phone_key">އަޑު ބޭނުންކުރުމަށް ސެޓިންގްސްގައި ތިބާގެ %1$s API ކީ އިތުރުކުރާށެވެ.</string>
+
+    <!-- Voice accents -->
+    <string name="voice_accent_australian_english">އޮސްޓްރޭލިއަން އިނގިރޭސި</string>
+    <string name="voice_accent_british_english">ބްރިޓިޝް އިނގިރޭސި</string>
+    <string name="voice_accent_irish_english">އައިރިޝް އިނގިރޭސި</string>
+    <string name="voice_accent_north_american_english">އުތުރު އެމެރިކާގެ އިނގިރޭސި</string>
+    <string name="voice_accent_brazilian_portuguese">ބްރެޒިލްގެ ޕޯޗުގީޒް</string>
+    <string name="voice_accent_filipino_english">ފިލިޕީނޯ އިނގިރޭސި</string>
+    <string name="voice_accent_southern_us_english">ދެކުނު ޔޫ.އެސް. އިނގިރޭސި</string>
+    <string name="voice_accent_indian_english">އިންޑިއަން އިނގިރޭސި</string>
+    <string name="voice_preview_error">ޕްރިވިއު ޕްލޭ ނުކުރެވުނު</string>
+
+    <!-- Call sound packs -->
+    <string name="voice_sound_pack_breath_ping">ބްރެތް ޕިންގް</string>
+    <string name="voice_sound_pack_crystal_glass">ކްރިސްޓަލް ގްލާސް</string>
+    <string name="voice_sound_pack_warm_analog">ވޯމް އެނަލޮގް</string>
+    <string name="voice_sound_pack_aurora_pulse">އޮރޯރާ ޕަލްސް</string>
+    <string name="voice_sound_pack_velvet_bell">ވެލްވެޓް ބެލް</string>
+    <string name="voice_sound_pack_silent">ހިމޭން</string>
+
+    <!-- Open link card -->
+    <string name="voice_open_link_card_title_untitled">ލިންކް ހުޅުވަންވީ؟</string>
+    <string name="voice_open_link_card_title">%1$s ހުޅުވަންވީ؟</string>
+
+    <!-- Delegator choice -->
+    <string name="voice_delegator_session_fallback">ސެޝަން</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live އިން ސްކްރީނުގައި ހުރި ސެޝަނަށް ސީދާ ޑެލިގޭޓްކުރޭ. OpenCode ސެޝަނެއް ބޭނުންކުރަން OpenAI އަޑު ޕްރޮވައިޑަރެއް ހޮވާ.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s އިން ސްކްރީނުގައި ހުރި ސެޝަނަށް ސީދާ ޑެލިގޭޓްކުރޭ. OpenCode ސެޝަނެއް ބޭނުންކުރަން އަޑު މޮޑެލް GPT-Live އަށް ބަދަލުކުރާ.</string>
+
+    <!-- Call log list and replay -->
+    <string name="voice_call_log_duration_seconds">%1$d ސިކުންތު</string>
+    <string name="voice_call_log_duration_minutes">%1$d މިނެޓު %2$d ސިކުންތު</string>
+    <string name="voice_replay_to_delegator">← ޑެލިގޭޓަރ</string>
+    <string name="voice_replay_to_voice">← އަޑު</string>
+    <string name="voice_replay_audio">އޯޑިއޯ</string>
+    <string name="voice_replay_track_user">ތިބާ</string>
+    <string name="voice_replay_track_voice">އަޑު</string>
+    <string name="voice_replay_track_delegator">ޑެލިގޭޓަރ</string>
+    <string name="voice_replay_track_tools">ޓޫލްތައް</string>
+</resources>

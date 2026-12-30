@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent picker -->
+    <string name="composer_agent_choose_description">انتخاب عامل</string>
+    <string name="composer_agent_loading">در حال بارگیری عامل‌ها…</string>
+    <string name="composer_agent_server_default">پیش‌فرض سرور</string>
+    <string name="composer_agent_default_title">عامل پیش‌فرض</string>
+    <string name="composer_agent_default_footer">جلسات جدید با این عامل شروع می‌شوند. هر جلسه عاملی را که انتخاب کنید به خاطر می‌سپارد.</string>
+
+    <!-- Camera -->
+    <string name="composer_camera_viewfinder_description">منظره‌یاب</string>
+    <string name="composer_camera_flash_description">فلاش</string>
+    <string name="composer_camera_focus_lock">قفل AE/AF</string>
+    <string name="composer_camera_close_description">بستن دوربین</string>
+    <string name="composer_camera_take_photo_description">گرفتن عکس</string>
+    <string name="composer_camera_switch_description">تغییر دوربین</string>
+
+    <!-- Plus button -->
+    <string name="composer_plus_cancel_dictation_description">لغو تایپ صوتی</string>
+    <string name="composer_plus_adding_attachment_description">در حال افزودن پیوست</string>
+    <string name="composer_plus_add_attachment_description">افزودن پیوست</string>
+
+    <!-- Autocomplete -->
+    <string name="composer_autocomplete_suggestions_description">پیشنهادهای تکمیل خودکار</string>
+
+    <!-- Composer -->
+    <string name="composer_message_placeholder">پیام</string>
+
+    <!-- Dictation notification -->
+    <string name="composer_dictation_channel_name">ضبط صدا</string>
+    <string name="composer_dictation_notification_text">در حال ضبط صدا</string>
+
+    <!-- File attachment chip -->
+    <string name="composer_file_retry_description">تلاش دوباره برای بارگذاری %1$s</string>
+    <string name="composer_file_attachment_description">فایل پیوست %1$s</string>
+    <string name="composer_file_uploading_progress">در حال بارگذاری %1$s</string>
+
+    <!-- Pasted text -->
+    <string name="composer_pasted_text_open_action">باز کردن متن</string>
+    <string name="composer_pasted_text_unwrap_description">بدون شکستن خطوط</string>
+    <string name="composer_pasted_text_wrap_description">شکستن خطوط</string>
+
+    <!-- Permission request -->
+    <string name="composer_request_always_allow">همیشه اجازه دهید</string>
+
+    <!-- Queued messages -->
+    <string name="composer_queued_title">پیام‌های در صف</string>
+    <string name="composer_queued_empty">پیامی در صف نیست</string>
+    <string name="composer_queued_image">تصویر</string>
+    <plurals name="composer_queued_images">
+        <item quantity="one">%1$d تصویر</item>
+        <item quantity="other">%1$d تصویر</item>
+    </plurals>
+    <string name="composer_queued_position">پیام در صف %1$d از %2$d</string>
+    <string name="composer_queued_send_now">ارسال فوری</string>
+    <string name="composer_queued_cancel_message">لغو پیام</string>
+    <string name="composer_queued_show_less">نمایش کمتر</string>
+    <string name="composer_queued_show_more">نمایش بیشتر</string>
+    <string name="composer_queued_media_unavailable">%1$s · رسانه در دسترس نیست</string>
+
+    <!-- Request dock -->
+    <string name="composer_request_needs_input_description">نیاز به ورودی شما، %1$s</string>
+    <string name="composer_request_page_progress">%1$d از %2$d</string>
+    <string name="composer_request_page_progress_description">سؤال %1$d از %2$d</string>
+    <string name="composer_request_dismiss_action">به‌جای آن، پاسخ خود را به عامل بگویید</string>
+    <string name="composer_request_pending_description">درخواست‌های در انتظار</string>
+    <string name="composer_request_question">سؤال</string>
+    <string name="composer_request_collapse_action">جمع کردن</string>
+    <plurals name="composer_request_questions_left">
+        <item quantity="one">%1$d سؤال باقی‌مانده</item>
+        <item quantity="other">%1$d سؤال باقی‌مانده</item>
+    </plurals>
+    <string name="composer_request_expand_action">نمایش سؤال</string>
+    <string name="composer_request_choose_multiple">یک یا چند مورد را انتخاب کنید</string>
+    <string name="composer_request_form">فرم</string>
+    <string name="composer_request_review">بازبینی</string>
+    <string name="composer_request_summary_expanded">بازشده</string>
+    <string name="composer_request_summary_collapsed">جمع‌شده</string>
+    <string name="composer_request_summary_hide_action">پنهان کردن جزئیات</string>
+    <string name="composer_request_summary_show_command_action">نمایش دستور کامل</string>
+    <string name="composer_request_summary_show_details_action">نمایش جزئیات کامل</string>
+    <string name="composer_request_allow_once">یک بار اجازه دهید</string>
+    <string name="composer_request_sending_description">در حال ارسال</string>
+
+    <!-- Request review sheet -->
+    <string name="composer_review_requested_by">درخواست‌شده توسط %1$s</string>
+    <string name="composer_review_open_step">باز کردن مرحله</string>
+    <string name="composer_review_completed">تکمیل شد</string>
+    <string name="composer_review_add_own_placeholder">پاسخ خود را اضافه کنید</string>
+    <string name="composer_review_own_words_placeholder">به زبان خودتان پاسخ دهید</string>
+    <string name="composer_review_answer_placeholder">پاسخ شما</string>
+    <string name="composer_review_answer_description">پاسخ شما</string>
+
+    <!-- Shared location -->
+    <string name="composer_location_shared_title">مکان اشتراک‌گذاری‌شده</string>
+    <string name="composer_location_card_with_address_description">مکان: %1$s، %2$s</string>
+    <string name="composer_location_card_description">مکان: %1$s</string>
+    <string name="composer_location_open_in_maps_action">باز کردن در نقشه</string>
+    <string name="composer_location_remove_description">حذف مکان</string>
+    <string name="composer_location_cancel_description">لغو مکان</string>
+    <string name="composer_location_finding">در حال یافتن مکان…</string>
+    <string name="composer_location_current_coordinates">مختصات فعلی</string>
+
+    <!-- Model picker -->
+    <string name="composer_model_no_results_title">نتیجه‌ای برای «%1$s» یافت نشد</string>
+    <string name="composer_model_no_results_message">املا را بررسی کنید یا جست‌وجوی جدیدی امتحان کنید.</string>
+    <string name="composer_model_load_failed_title">بارگیری مدل‌ها ممکن نشد</string>
+    <string name="composer_model_empty_title">مدلی وجود ندارد</string>
+    <string name="composer_model_empty_message">در OpenCode روی رایانه خود یک ارائه‌دهنده متصل کنید، سپس دوباره تلاش کنید.</string>
+    <string name="composer_model_unfavorite">حذف از برگزیده‌ها</string>
+    <string name="composer_model_favorite">افزودن به برگزیده‌ها</string>
+    <string name="composer_model_choose_description">انتخاب مدل</string>
+    <string name="composer_model_remove_favorite_action">حذف از برگزیده‌ها</string>
+    <string name="composer_model_add_favorite_action">افزودن به برگزیده‌ها</string>
+    <string name="composer_model_level_description">سطح تفکر %1$s</string>
+    <string name="composer_model_level_higher_action">سطح تفکر بالاتر</string>
+    <string name="composer_model_level_lower_action">سطح تفکر پایین‌تر</string>
+    <string name="composer_model_show_fewer">نمایش مدل‌های کمتر</string>
+    <string name="composer_model_show_all">نمایش همه مدل‌ها</string>
+    <plurals name="composer_model_hidden_count">
+        <item quantity="one">%1$d پنهان</item>
+        <item quantity="other">%1$d پنهان</item>
+    </plurals>
+    <string name="composer_sheet_grabber_description">دستگیره برگه</string>
+    <string name="composer_model_grabber_compact_action">فشرده کردن انتخابگر</string>
+    <string name="composer_model_grabber_expand_action">گسترش انتخابگر</string>
+    <string name="composer_model_search_placeholder">جست‌وجوی مدل‌ها</string>
+    <string name="composer_model_clear_search_description">پاک کردن جست‌وجو</string>
+    <string name="composer_model_hide_keyboard_description">پنهان کردن صفحه‌کلید</string>
+
+    <!-- Plus menu -->
+
+    <!-- Camera lenses and flash (AttachmentCameraLenses) -->
+    <string name="composer_camera_lens_ultra_wide_description">فوق عریض</string>
+    <string name="composer_camera_lens_wide_description">عریض</string>
+    <string name="composer_camera_lens_wide_zoom_description">عریض %1$s×</string>
+    <string name="composer_camera_lens_telephoto_description">تله‌فوتو %1$s×</string>
+    <string name="composer_camera_flash_off">خاموش</string>
+    <string name="composer_camera_flash_auto">خودکار</string>
+    <string name="composer_camera_flash_on">روشن</string>
+    <!-- Camera messages (AttachmentCameraView) -->
+    <string name="composer_camera_opening">در حال باز کردن دوربین…</string>
+    <string name="composer_camera_access_restricted">دسترسی به دوربین محدود شده است.</string>
+    <string name="composer_camera_access_needed">برای گرفتن عکس، در تنظیمات اجازه دسترسی به دوربین را بدهید.</string>
+    <string name="composer_camera_open_failed">باز کردن دوربین ممکن نشد.</string>
+    <string name="composer_camera_none_available">دوربینی در این دستگاه در دسترس نیست.</string>
+    <string name="composer_camera_unavailable">دوربین در دسترس نیست.</string>
+    <string name="composer_camera_temporarily_unavailable">دوربین موقتاً در دسترس نیست.</string>
+    <string name="composer_camera_capture_failed">گرفتن عکس ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="composer_camera_switch_failed">تغییر دوربین ممکن نشد.</string>
+    <string name="composer_camera_interrupted">دوربین قطع شد. به‌محض در دسترس بودن ادامه می‌یابد.</string>
+    <string name="composer_camera_stopped">دوربین متوقف شد. دوباره تلاش کنید.</string>
+    <!-- Attachment menu (AttachmentPicker) -->
+    <string name="composer_attachment_menu_camera">دوربین</string>
+    <string name="composer_attachment_menu_photos">عکس‌ها</string>
+    <string name="composer_attachment_menu_files">فایل‌ها</string>
+    <string name="composer_attachment_menu_location">مکان</string>
+    <string name="composer_attachment_menu_paste">چسباندن</string>
+    <!-- Autocomplete items (AutocompleteModels) -->
+    <string name="composer_autocomplete_new_session">جلسه جدید</string>
+    <string name="composer_autocomplete_skill">مهارت</string>
+    <string name="composer_autocomplete_subagent">عامل فرعی</string>
+    <string name="composer_autocomplete_command">دستور</string>
+    <string name="composer_autocomplete_btw">پرسیدن یک سؤال جانبی</string>
+    <string name="composer_autocomplete_connect">اتصال ارائه‌دهنده</string>
+    <string name="composer_autocomplete_no_matches">موردی برای «%1$s» یافت نشد</string>
+    <string name="composer_autocomplete_skill_description">مهارت، %1$s</string>
+    <string name="composer_autocomplete_subagent_description">عامل فرعی، %1$s</string>
+    <string name="composer_autocomplete_file_description">فایل، %1$s، %2$s</string>
+    <string name="composer_autocomplete_folder_description">پوشه، %1$s</string>
+    <string name="composer_autocomplete_session_description">جلسه، %1$s، %2$s</string>
+    <string name="composer_autocomplete_command_description">دستور، %1$s</string>
+    <string name="composer_autocomplete_command_with_label_description">دستور، %1$s، %2$s</string>
+    <!-- Send and upload failures -->
+    <string name="composer_send_failed_with_reason">ارسال پیام ممکن نشد: %1$s</string>
+    <string name="composer_send_failed">ارسال پیام ممکن نشد</string>
+    <string name="composer_upload_failed">بارگذاری ممکن نشد</string>
+
+    <!-- Photo viewer -->
+    <string name="composer_photo_viewer_image_label">تصویر پیوست %1$d از %2$d</string>
+    <string name="composer_photo_viewer_image_format">تصویر</string>
+    <!-- Dictation errors -->
+    <string name="composer_dictation_microphone_denied">دسترسی به میکروفون برای OpenCode خاموش است. آن را در تنظیمات فعال کنید.</string>
+    <string name="composer_dictation_locale_unsupported">تایپ صوتی هنوز برای زبان شما در دسترس نیست.</string>
+    <string name="composer_dictation_audio_unavailable">تایپ صوتی نتوانست جلسه صوتی را شروع کند.</string>
+    <string name="composer_dictation_recognizer_failed">تبدیل تایپ صوتی به متن ممکن نشد (خطای %1$d)</string>
+
+    <!-- File attachments -->
+    <string name="composer_file_uploading_description">در حال بارگذاری، %1$s</string>
+    <!-- Request dock -->
+    <string name="composer_request_dismiss_failed">رد کردن درخواست ممکن نشد</string>
+    <string name="composer_request_answer_failed">ارسال پاسخ ممکن نشد</string>
+    <string name="composer_request_reply_failed">ارسال پاسخ ممکن نشد</string>
+    <string name="composer_request_deny">رد کردن</string>
+    <string name="composer_request_decline_placeholder">بگویید به‌جای آن چه کار کند</string>
+    <string name="composer_request_reason_description">دلیل</string>
+    <string name="composer_request_failed">درخواست ناموفق بود</string>
+    <!-- Location -->
+    <string name="composer_location_denied">دسترسی به مکان برای OpenCode خاموش است. آن را در تنظیمات روشن کنید.</string>
+    <string name="composer_location_unavailable">یافتن مکان شما ممکن نشد.</string>
+    <string name="composer_request_yes">بله</string>
+    <string name="composer_request_no">خیر</string>
+    <!-- Model picker -->
+    <string name="composer_model_level_default">پیش‌فرض</string>
+    <string name="composer_model_section_favorites">برگزیده‌ها</string>
+    <string name="composer_model_section_recent">اخیر</string>
+    <string name="composer_model_section_all_models">همه مدل‌ها</string>
+    <string name="composer_model_placeholder">مدل</string>
+    <string name="composer_model_list_full_description">کامل</string>
+    <string name="composer_model_list_half_description">نیمه</string>
+    <string name="composer_model_favorite_description">برگزیده</string>
+</resources>

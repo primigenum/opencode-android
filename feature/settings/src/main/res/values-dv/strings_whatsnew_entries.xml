@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
+
+    <!-- 2026-10-06-01-voice-messages -->
+    <string name="settings_whatsnew_entry_voice_messages_title">އަޑު މެސެޖްތައް</string>
+    <string name="settings_whatsnew_entry_voice_messages_summary">ތިބާގެ ފަރާތުން ސެޝަނަކަށް އަޑުން އެދޭ ކަންކަން، ވޭވްފޯމް ނިޝާނަކާއެކު އަޑު މެސެޖެއްގެ ގޮތުގައި ފެންނާނެއެވެ.</string>
+
+    <!-- 2026-10-07-01-attachment-menu-hold -->
+    <string name="settings_whatsnew_entry_attachment_menu_hold_title">+ އިން އެޓޭޗްކުރުން</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_summary">މެސެޖް ފޮށިން + މެނޫ ހުޅުވި، ކެމެރާ، ފޮޓޯތައް އަދި ފައިލްތައް ފެންނާނެއެވެ. + އަށް އޮބަހައްޓައިގެން ކަހާލައިގެން އެއްފަހަރުން ހޮވާލެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_1">ފޮޓޯތައް ހުޅުވޭނީ ސީދާ މެސެޖް ފޮށީގެ މަތިންނެވެ؛ ފޮޓޯތައް އެޓޭޗްކުރަން ޓެޕްކުރޭ.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_2">ކެމެރާގައި ލެންސް ބަޓަންތަކާއި، ޕިންޗްކޮށްގެން ޒޫމްކުރުމާއި، ޓެޕްކޮށްގެން ފޯކަސްކުރުމާއި ފްލޭޝް ހިމެނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_example">+ އަށް އޮބަހައްޓައިގެން މައްޗަށް ފޮޓޯތަކާ ހަމައަށް ކަހާލާފައި ދޫކޮށްލާ</string>
+
+    <!-- 2026-10-08-01-voice-webrtc-weak-connection -->
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_title">މާ ސްޓޭބަލް ކޯލްތައް</string>
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_summary">ގުޅުން ބަލިކަށިވިޔަސް، ކޯލްގެ އަޑު އެތައް ސިކުންތަކަށް ކެނޑުމުގެ ބަދަލުގައި ވާނީ ކުޑަ ހުއްޓުމެކެވެ.</string>
+
+    <!-- 2026-10-08-02-mute-sessions -->
+    <string name="settings_whatsnew_entry_mute_sessions_title">ސެޝަންތައް މިއުޓް ކުރާ</string>
+    <string name="settings_whatsnew_entry_mute_sessions_summary">މިއުޓްކޮށްފައިވާ ސެޝަންތައް ލިސްޓުގައި ހުންނާނެއެވެ، އެކަމަކު ކެޗް އަޕްގައި ނުހިމެނޭނެ އަދި ނުކިޔާ ޑޮޓެއްވެސް ނުދައްކާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_detail_1">ހުރިހާ އެއްޗެއް ކިޔާފައިވާ ކަމަށް ފާހަގަކުރަން ކެޗް އަޕްއަށް އޮބަހައްޓާ. ތިބާއަށް އިންތިޒާރުކުރާ ސެޝަންތައް ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_example">ޑްރޯވަރގައި ސެޝަނަކަށް އޮބަހައްޓާފައި މިއުޓް ކުރާ އަށް ޓެޕްކުރޭ</string>
+
+    <!-- 2026-10-08-03-pair-from-anywhere -->
+    <string name="settings_whatsnew_entry_pair_from_anywhere_title">ކޮންމެ ތަނަކުން ޕެއަރ ކުރުން</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_summary">އެއް Wi-Fi އެއް ނުވަތަ Tailscale އަކާ ނުލައި ކޮންމެ ނެޓްވޯކަކުންވެސް ގުޅުވުމަށް ކޮމްޕިއުޓަރުގައި opencode pair --remote ހިންގާ.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">އޭގެން ދައްކާ ކޯޑް ސްކޭން ކުރާ، ނުވަތަ ޕްރިންޓްކުރާ ލިންކް ޕޭސްޓް ކުރާ.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote ހިންގާފައި، ތިބާގެ %1$s ގައި ސަރވަރ އިތުރުކުރާ</string>
+
+    <!-- 2026-10-08-04-drawer-peek -->
+    <string name="settings_whatsnew_entry_drawer_peek_title">ސެޝަންތައް އެކްޓިވްވި ވަގުތު</string>
+    <string name="settings_whatsnew_entry_drawer_peek_summary">ކޮންމެ ސެޝަނެއް އެންމެ ފަހުން އެކްޓިވްވި ވަގުތު ބެލުމަށް، ސެޝަން ލިސްޓް ސެޝަނާ ދިމާލަށް ދަމާލާ.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_detail_1">ލިސްޓް މަތިން ވާތްފަރާތަށް ކަހާލުމުން އެ ބަންދުވާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_example">ސެޝަން ލިސްޓް ހުޅުވާފައި ކަނާތްފަރާތަށް ދަމާލާ</string>
+
+    <!-- 2026-10-08-05-dictation-keeps-going -->
+    <string name="settings_whatsnew_entry_dictation_keeps_going_title">އަޑުން ލިޔެ ފޮނުވުން</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_summary">އަޑުން ލިޔަން މައިކަށް ޓެޕްކޮށް، ރެކޯޑިންގ ބާރއިން ސީދާ ފޮނުވާލާ، ނުވަތަ ފުރަތަމަ ރިވިއުކުރަން ހުއްޓާލާ އަށް ޓެޕްކުރޭ.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_1">ވާހަކަދައްކަން މައިކަށް އޮބަހައްޓާ، ލޮކްކުރަން މައްޗަށް ކަހާލާ، ނުވަތަ ކެންސަލްކުރަން ވާތަށް ކަހާލާ.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_2">އެޕުން ނިކުތަސް ރެކޯޑްކުރުން ކުރިއަށްދާނެއެވެ، އަދި އެ ހުއްޓާލަން Live Activity އެއް ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_3">ރެކޯޑްކުރަމުން ސެޝަން ބަދަލުކޮށްފިނަމަ، ފޮނުވުން އަށް ޓެޕްކުރުމުން ދާނީ ސްކްރީނުގައި ހުރި ސެޝަނަށެވެ.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_example">މައިކަށް ޓެޕްކޮށް، ޖުމްލައެއް ބުނެފައި، ފޮނުވުން އަށް ޓެޕްކުރޭ</string>
+
+    <!-- 2026-10-08-06-siri-shortcuts-spotlight -->
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">App Actions އަދި ޝޯޓްކާޓްސް</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant ގެ App Actions، އެޕް ޝޯޓްކާޓްސް، ނުވަތަ Quick Settings އިން ކޯލެއް ނުވަތަ ސެޝަނެއް ފަށާ، ނުވަތަ މެސެޖެއް ފޮނުވާ.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">ފަހުގެ ސެޝަންތައް ބެލުމަށް އެޕް އައިކޮންއަށް އޮބަހައްޓާ.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google، OpenCode ގައި އަޑު ކޯލެއް ފަށާ” މިހެން ބުނޭ</string>
+
+    <!-- 2026-10-09-01-working-orb -->
+    <string name="settings_whatsnew_entry_working_orb_title">ސްޓޭޓަސް އޯބް</string>
+    <string name="settings_whatsnew_entry_working_orb_summary">މަސައްކަތް ކުރަމުން ގެ ކައިރީގައާއި ސަބްއޭޖެންޓު ކާޑުތަކުގައި ހުންނަ އޯބްއަކުން އޭޖެންޓު ކުރަމުންދާ މަސައްކަތް ދައްކައިދޭނެއެވެ، އަދި ނިމުމުން އެ ކޮޕީ ބަޓަނަކަށް ބަދަލުވާނެއެވެ.</string>
+
+    <!-- 2026-10-09-02-shell-glyph -->
+    <string name="settings_whatsnew_entry_shell_glyph_title">ޝެލްގެ ހަރަކާތް</string>
+    <string name="settings_whatsnew_entry_shell_glyph_summary">ހިނގަމުންދާ ޝެލްއެއްގެ &gt;_ ޕްރޮމްޕްޓް، އައުޓްޕުޓް އަންނަ ވަރަކަށް ދައުރުވަމުންދާނެއެވެ.</string>
+
+    <!-- 2026-10-09-03-math-and-diagrams -->
+    <string name="settings_whatsnew_entry_math_and_diagrams_title">ހިސާބާއި ޑައިގްރާމްތައް</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_summary">ޖަވާބުތަކުގައި ހިސާބުތައް ރީތިކޮށް ދައްކައިދީ، Mermaid ޑައިގްރާމްތައް ކުރަހައިދޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_1">ޑައިގްރާމެއް ޒޫމް އިން ކުރަން ޓެޕްކުރޭ، ނުވަތަ އޭގެ ސޯސް ބަލަން އޮބަހައްޓާ.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_2">ހިސާބުގެ ލިޔުންތައް ހުންނާނީ ތިބާގެ ލިޔުމުގެ ސައިޒާ އެއްވަރަށެވެ.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_example">މެސެޖެއް ފޮނުވޭ ގޮތުގެ ފްލޯޗާޓެއް ކުރަހައިދޭން އެދޭ</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_prompt">މެސެޖެއް ފޮނުވޭ ގޮތުގެ ފްލޯޗާޓެއް ކުރަހައިދީ</string>
+
+    <!-- 2026-10-09-05-server-switcher -->
+    <string name="settings_whatsnew_entry_server_switcher_title">ސަރވަރ ބަދަލުކުރުން</string>
+    <string name="settings_whatsnew_entry_server_switcher_summary">ތިބާ ގުޅިފައިވާ ސަރވަރަކީ ޑްރޯވަރގެ ސުރުޚީއެވެ. އެހެން ސަރވަރަކަށް ބަދަލުކުރަން ނުވަތަ އައު ސަރވަރެއް އިތުރުކުރަން އެއަށް ޓެޕްކުރޭ.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_1">ސެޓިންގްސްގައި ގުޅުން ދައްކާނީ ލައިވް ހާޓްބީޓެއްގެ ގޮތުގައެވެ، އަދި ސަރވަރގެ ނަމުގެ ކައިރީގައި ރައުންޑް ޓްރިޕް ވަގުތު ފެންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">ސަރވަރެއްގެ ނަން ބަދަލުކުރާ؛ އެ ނަން ބޭނުންކުރާނީ ހަމައެކަނި މި %1$s ގައެވެ.</string>
+    <string name="settings_whatsnew_entry_server_switcher_example">ޑްރޯވަރ ހުޅުވާފައި، ސަރވަރގެ ނަމަށް ޓެޕްކޮށް، ތިބާގެ އަނެއް ކޮމްޕިއުޓަރު އިތުރުކުރާ</string>
+
+    <!-- 2026-10-10-01-share-opened-files -->
+    <string name="settings_whatsnew_entry_share_opened_files_title">ފޮޓޯ އެޕް ފަދައިން ފޮޓޯތައް</string>
+    <string name="settings_whatsnew_entry_share_opened_files_summary">ސެޝަނުގައި ފޮޓޯތައް އެއްކޮށް ފެންނާނެއެވެ، އަދި ފޮޓޯ އެޕް ފަދައިން ހުޅުވޭނެއެވެ: ޕިންޗްކޮށްގެން ޒޫމްކޮށް، އެއް ފޮޓޯއިން އަނެއް ފޮޓޯއަށް ކަހާލައި، ތިރިއަށް ދަމާލައިގެން ބަންދުކުރެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_1">އޭޖެންޓު ފާހަގަކުރާ ކޮންމެ ފައިލެއްވެސް އެޕްގައި ހުޅުވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_2">ހިއްސާކުރުން ބޭނުންކޮށްގެން ހުޅުވާ ކޮންމެ އެއްޗެއް ފޮޓޯތައް ނުވަތަ ފައިލްތަކަށް ރައްކާކުރެވޭނެއެވެ، ވީޑިއޯއާއި އޯޑިއޯވެސް ހިމެނޭހެންނެވެ.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_example">ސްކްރީންޝޮޓްތަކެއް ކިޔަން އޭޖެންޓު ގާތު ބުނެފައި، އެއިން އެއްޗަކަށް ޓެޕްކޮށް ތިރިއަށް ދަމާލާ</string>
+
+    <!-- 2026-10-10-02-call-voice -->
+    <string name="settings_whatsnew_entry_call_voice_title">އަޑު ކޯލްތައް</string>
+    <string name="settings_whatsnew_entry_call_voice_summary">ހުސް މެސެޖް ފޮށީގައިވާ ވޭވްފޯމްއަށް ޓެޕްކޮށް ވާހަކަދައްކާ. ތިބާ ވާހަކަދައްކަމުންދާއިރު އަޑުން ތިބާގެ ސެޝަންތަކުގައި މަސައްކަތްކޮށް، މަސައްކަތް ނިމުމުން އަންގައިދޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_1">ނަމުން ކޮންމެ ސެޝަނަކަށްވެސް އެދޭ: އަޑުން އެ ހުޅުވާފައި އެތަނުގައި މަސައްކަތް ފަށައި ނުވަތަ މަގުދައްކައިދޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_2">މެދުކަނޑާލަން މަތިން ވާހަކަދައްކާ، ނުވަތަ މަސައްކަތް ކުރިއަށްދާ ގޮތް އަހާ.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_3">ލައިވް ކެޕްޝަންސް ބަލަން ކޯލް ބާރއަށް ޓެޕްކުރޭ.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_4">ލޮކް ސްކްރީނުގައިވެސް، ކޯލްގެ ނޮޓިފިކޭޝަނުން މިއުޓްކޮށް އަދި ކޯލް ނިންމާލެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_5">އޭޖެންޓު މަސައްކަތް ކުރަމުންދާއިރު ކޯލްކުރަން ހުއްޓާލާ އަށް އޮބަހައްޓާ.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_6">ސެޓިންގްސް → އަޑު އިން އަޑެއް ހޮވާ.</string>
+    <string name="settings_whatsnew_entry_call_voice_example">ކޯލެއް ފަށާފައި “އަހަރެންގެ އަޕްލޯޑް ފިކްސަސް ސެޝަން ހުޅުވާފައި ޓެސްޓްތައް ޗެކްކުރޭ” މިހެން ބުނޭ</string>
+
+    <!-- 2026-10-10-03-drawer-one-edge -->
+    <string name="settings_whatsnew_entry_drawer_one_edge_title">ތަރުތީބު ޑްރޯވަރ</string>
+    <string name="settings_whatsnew_entry_drawer_one_edge_summary">ހުރިހާ ބަރިއެއް އެއް އަރިމައްޗަކުން ފެށޭނެ. ސްޓޭޓަސް ތިކިތައް ހުންނާނީ ކޮންމެ ބަރިއެއްގެ ނިމޭ ތަނުގައި، އަދި ހޯދުމުގެ ބަޓަން ހުންނާނީ މަތީގައި.</string>
+
+    <!-- 2026-10-11-01-paste-as-a-card -->
+    <string name="settings_whatsnew_entry_paste_as_a_card_title">ދިގު ޕޭސްޓްތައް ކާޑުގެ ގޮތުގައި</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_summary">ދިގު ލިޔުމެއް ޕޭސްޓްކުރުމުން ފޮޓޯތަކުގެ ކައިރީގައި ޕޭސްޓްކުރި ލިޔުމުގެ ކާޑަކަށް ވާނެ. އޭޖެންޓު އޭގެ ހުރިހާ ބައެއްވެސް ކިޔާނެ.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_1">މުޅި ލިޔުން ކިޔާލަން ކާޑުގައި އަތްޖައްސާލާ. ކޮޕީ އަދި ހިއްސާކުރުން ވެސް ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_2">ދިގު މެސެޖްތައް މަދު ފޮޅުވަތަކަށް ކުރުވެ، އިތުރަށް ދައްކާ ބަޓަން ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_example">ދިގު ލޮގެއް ކޮޕީކޮށް، މެސެޖް ފޮށްޓަށް ޕޭސްޓްކުރުމަށްފަހު ކާޑުގައި އަތްޖައްސާލާ</string>
+
+    <!-- 2026-10-11-02-ride-out-drops -->
+    <string name="settings_whatsnew_entry_ride_out_drops_title">ސިގްނަލް ދަށްވިޔަސް މަސައްކަތްކުރޭ</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_summary">މަދު ސިކުންތުކޮޅަކަށް ސިގްނަލް ކެނޑުނަސް ދެން އެއްވެސް ކަމެއް ފެއިލްނުވާނެ. މެސެޖް ފޮނުވުމާއި، ސެޝަންތަކާއި، ކޯލްތައް ގުޅުން އަލުން ލިބެންދެން މަޑުކޮށްފައި ކުރިއަށްދާނެ.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_1">ފޮނުވުން އަބަދުވެސް ތައްޔާރަށް ހުންނާނެ، އަދި މެސެޖްތައް ދާނީ ފޮނުވި ތަރުތީބުން.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_2">ނުފޮނުވުނު މެސެޖެއް އަލުން ޖައްސަވާ ބަޓަނާއެކު އެތަނުގައި ހުންނާނެ. އަލުން ފޮނުވިޔަސް ދެފަހަރަކު ނުދާނެ.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_3">ސަރވަރ އޮފްލައިން ވުމުން ޑްރޯވަރގައި އޭގެ ނަން ފަނޑުވާނެ. އަލުން ޖައްސަވާ އަށް ފިތާލަން އޭގައި އަތްޖައްސާލާ.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_example">ރޭލު ޓަނަލަކަށް ވަންނަ ވަގުތު ސެޝަނެއް ހުޅުވާލާ</string>
+
+    <!-- 2026-10-11-03-new-session-recent-projects -->
+    <string name="settings_whatsnew_entry_new_session_recent_projects_title">ކޮންމެ ޕްރޮޖެކްޓެއްގައިވެސް ފަށާލާ</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_summary">އައު ސެޝަން އިން މެސެޖް ފޮށީގެ މަތީގައި ފަހުގެ ޕްރޮޖެކްޓްތައް ދައްކާނެ. އަދި ހުރިހާ ޕްރޮޖެކްޓްތައް މެދުވެރިކޮށް ކޮމްޕިއުޓަރުގެ ކޮންމެ ފޯލްޑަރެއްވެސް ހުޅުވޭނެ.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_1">ލިޔަމުންދާއިރު ހޮވި ޕްރޮޖެކްޓް މެސެޖް ފޮށީގެ މަތީގައި ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_2">އައު ސެޝަނަކުން ފަށާ ކޯލެއް މަސައްކަތްކުރާނީ ހޮވި ޕްރޮޖެކްޓްގައި.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_example">އައު ސެޝަން އަށް ފިތާލާ، ދެން ހުރިހާ ޕްރޮޖެކްޓްތައް، އޭގެފަހުން ފޯލްޑަރ ހޮވާ…</string>
+
+    <!-- 2026-10-11-04-stop-runs-your-steer -->
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_title">މަސައްކަތް ކުރަމުންދާއިރު މަގުދައްކާ</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_summary">އޭޖެންޓު މަސައްކަތް ކުރަމުންދާއިރު މެސެޖެއް ފޮނުވުމުން، ދެން އޮތް ފިޔަވަޅުގައި އެ މެސެޖް ކިޔާނެ. ދިގު ކޮމާންޑްތައް ފުރަތަމަ ބެކްގްރައުންޑަށް ބަދަލުކުރާނެ.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_1">އެއް މެސެޖަކަށް މަގުދައްކާ ނުވަތަ ކިއޫކުރާ ހޮވަން ފޮނުވުން ބަޓަނަށް އޮބާލައިގެން ހުރޭ.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_2">މަޑުކޮށްފައި އޮތް މެސެޖަކަށް އޮބާލައިގެން ހުރުމުން އެ ކިއޫއަށް ބަދަލުކުރެވޭނެ ނުވަތަ ފުހެލެވޭނެ.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_3">ހުއްޓާލާ އަށް ފިތުމާއެކު ވަގުތުން ހުއްޓާލަމުން… އަށް ބަދަލުވާނެ، އަދި ފޮނުވި މަގުދެއްކުމުގެ މެސެޖް ދެން ހިނގާނެ.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_example">ދިގު ކޮމާންޑެއް ހިނގަމުންދާއިރު މެސެޖެއް ފޮނުވާލާ، އެ ކޮމާންޑް ބެކްގްރައުންޑަށް ބަދަލުވާތަން ބަލާލާ</string>
+
+    <!-- 2026-10-12-01-browser-push-in -->
+    <string name="settings_whatsnew_entry_browser_push_in_title">އެޕް ތެރޭގެ ބްރައުޒާ ޞަފްޙާތައް</string>
+    <string name="settings_whatsnew_entry_browser_push_in_summary">އެޕް ތެރޭގެ ބްރައުޒާ ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، ލިންކެއް ހުޅުވުމުން ޞަފްޙާ ހުޅުވޭނީ ސެޝަންގެ މައްޗަށް. ފަހަތަށް ދާން އަރިމަތިން ސްވައިޕްކޮށްލާ.</string>
+
+    <!-- 2026-10-12-02-answer-from-the-bar -->
+    <string name="settings_whatsnew_entry_answer_from_the_bar_title">މެސެޖް ފޮށިން ޖަވާބުދޭ</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_summary">ސުވާލުތަކާއި ހުއްދަތައް މެސެޖް ފޮށިން ފެންނާނެ، އަދި ހަމަ އެތަނުން ޖަވާބުދެވޭނެ: އިޚްތިޔާރެއްގައި އަތްޖައްސާލާ، ނުވަތަ އަމިއްލައަށް ލިޔެ ނުވަތަ އަޑުން ބުނެލާ.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_1">ހުއްދަ ދިނުމުގެ ކުރިން ކޮމާންޑް ނުވަތަ ބަދަލު ގެނައުން ހުއްދަތަކުގައި ދައްކާނެ.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_2">ހުއްދަ ނުދޭ އަށް ފިތުމުން، ލިޔުނު ލިޔުން އޭގެ ބަދަލުގައި ކުރަންވީ ކަމެއްގެ ގޮތުގައި ބަލައިގެން އޭޖެންޓު ކުރިއަށްދާނެ.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_3">ޖަވާބުދީ ނިމުމުން ތިބާގެ ޑްރާފްޓް އަލުން އަންނާނެ.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_example">އޭޖެންޓު ސުވާލެއް ކުރުމުން، މައިކަށް އޮބާލައިގެން ހުރެ ޖަވާބު ބުނެލާ</string>
+
+    <!-- 2026-10-12-03-new-messages-divider -->
+    <string name="settings_whatsnew_entry_new_messages_divider_title">ނިމުނު ހިސާބުން ކުރިއަށް ގެންދޭ</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_summary">ސެޝަނަކަށް އަލުން ވަނުމުން ހުޅުވޭނީ އެންމެ ތިރިން، ދުރުގައި ހުރިއިރު އައި މެސެޖްތަކާއެކު. އޭގެ ބަދަލުގައި ގިނަ މެސެޖްތަކެއް ހުންނައިރު އައު ރޮނގުން ހުޅުވަން ބޭނުންނަމަ، ސެޓިންގްސް › ސެޝަންތައް އިން އައު މެސެޖްތައް ވަކިކުރާ ރޮނގު އޮންކޮށްލާ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_1">ހުޅުވުމުގެ ފުރުޞަތު ބޮޑު ސެޝަންތައް ޑްރޯވަރ ހުޅުވުމާއެކު ރިފްރެޝްވާނެ، އެހެންވެ އަތްޖައްސާލާއިރު ތައްޔާރަށް ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_2">އަލުން ބަދަލުވާއިރު ރިފްރެޝްވަމުންދާއިރުވެސް ސެޝަންގެ ބެކްގްރައުންޑް މަސައްކަތާއި ކޮންޓެކްސްޓް މިންގަނޑު ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_example">ދިގު މަސައްކަތެއް ފަށާފައި، އެހެން ސެޝަނަކަށް ބަދަލުވެ، ޖަވާބު އައުމުން އަލުން އެނބުރި އާދޭ</string>
+
+    <!-- 2026-10-12-04-model-list-and-level-meter -->
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_title">އައު މޮޑެލް ޕިކަރ</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_summary">ފޭވަރިޓްތައް މަތީގައި ހުންނަ މޮޑެލް ޝީޓުން މޮޑެލްއާއި އޭގެ ވިސްނުމުގެ މިންވަރު ހޮވާ. މެސެޖް ފޮށިން ފެންނަ ލިސްޓް ތަޖުރިބާކޮށްލަން، ސެޓިންގްސް → ތަޖުރިބާ އިން އައު މޮޑެލް ޕިކަރ އޮންކޮށްލާ.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_1">މޮޑެލްއެއްގައި މިންވަރުތައް ހުންނަނަމަ، މޮޑެލް ޝީޓުގައިވާ ވިސްނުން މެނޫ ބޭނުންކުރާ.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_2">މޮޑެލްއެއް ފޭވަރިޓްތަކަށް އިތުރުކުރަން އެ މޮޑެލް ސްވައިޕްކޮށްލާ.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_3">މޮޑެލް ނުވަތަ މިންވަރު ބަދަލުކުރި ތަން ސެޝަންގައި މަޑު ރޮނގަކުން ފާހަގަކޮށްފައި ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_example">މެސެޖް ފޮށީގައިވާ މޮޑެލްގައި އަތްޖައްސާލާފައި ވިސްނުމުގެ މިންވަރެއް ހޮވާ</string>
+
+    <!-- 2026-10-12-05-run-error-line -->
+    <string name="settings_whatsnew_entry_run_error_line_title">މަސައްކަތެއް ފެއިލްވުމުން</string>
+    <string name="settings_whatsnew_entry_run_error_line_summary">ކުރީބައިގައި ހުއްޓޭ މަސައްކަތެއް ހުއްޓުނު ސަބަބު ސާފު ބަހުން ބުނެދޭނެ، އަދި ކުރިއަށްދާނެ ގޮތެއް ދައްކާނެ: ބަދަލު ގެނައުން، ކުރުކުރާ، މޮޑެލް ބަދަލުކުރާ، ނުވަތަ އަލުން ޖައްސަވާ.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_1">ބަދަލު ގެނައުން އިން ތިބާގެ މެސެޖް އަންޑޯކޮށް، އަލުން ލިޔެލަން މެސެޖް ފޮށްޓަށް ލާނެ.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_2">ފުރިހަމަ އެރަރ ބަލައި ކޮޕީކުރަން އެ ފޮޅުވަތަށް އޮބާލައިގެން ހުރޭ.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_3">އޭޖެންޓު އަމިއްލައަށް އަލުން މަސައްކަތް ކުރާނަމަ، ދެން އޮތް ފަހަރާ ހަމައަށް މަސައްކަތް ކުރަމުން ގައި ވަގުތު ގުނާނެ.</string>
+    <string name="settings_whatsnew_entry_run_error_line_example">ޖަވާބެއް ބްލޮކްވުމުން، ބަދަލު ގެނައުން އަށް ފިތާލާ، މެސެޖް އަލުން ލިޔެފައި ފޮނުވާލާ</string>
+
+    <!-- 2026-10-12-06-transcript-keyboard-space -->
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_title">ކީބޯޑް ސާފުކޮށް ލެއްޕޭ</string>
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_summary">ކީބޯޑް ތިރިއަށް ދަމާލުމުން އެންމެ ފަހު މެސެޖްގެ ތިރީގައި ދެން ހުސްޖާގައެއް ނުހުންނާނެ.</string>
+
+    <!-- 2026-10-12-07-share-sheet-sends -->
+    <string name="settings_whatsnew_entry_share_sheet_sends_title">ޝެއަރ ޝީޓުން ފޮނުވާ</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ކޮންމެ އެއްޗެއްވެސް OpenCode އަށް ހިއްސާކޮށް، ސެޝަނެއް ހޮވައި، މެސެޖެއް އިތުރުކޮށްފައި، އެޕް ނުހުޅުވާ ފޮނުވާލާ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">ފަހުގެ ސެޝަންތައް ޝެއަރ ޝީޓުގެ އެންމެ މަތީ ބަރީގައި ފެންނާނެ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON ފައިލްތަކާއި އެކްސްޕޯޓްތައް އޭގެ އަސްލު ނަމާއެކު ފައިލްތަކެއްގެ ގޮތުގައި އެޓޭޗްވާނެ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">OpenCode ގައި ކުރިއަށްގެންދިޔުން އިން، ހިއްސާކުރި އެތި މެސެޖް ފޮށީގައި ލައިގެން ސެޝަން ހުޅުވާނެ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">ނުފޮނުވޭނަމަ، ފަހުން ފޮނުވާ އިން ދެން އެޕް ހުޅުވާ ފަހަރަކު އެ ފޮނުވާނެ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">ސްކްރީންޝޮޓެއް OpenCode އަށް ހިއްސާކޮށް، ސުވާލެއް ލިޔެފައި، ފޮނުވުން އަށް ފިތާލާ</string>
+
+    <!-- 2026-10-12-09-drawer-keeps-keyboard -->
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">ޑްރޯވަރއާއެކު ކީބޯޑް ޖެހިލާ</string>
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_summary">ލިޔަމުންދާއިރު ސެޝަން ލިސްޓް ހުޅުވިޔަސް މެސެޖް ފޯކަސްގައި ހުންނާނެ، އަދި ސެޝަންއާއެކު ކީބޯޑް އަރިމައްޗަށް ޖެހިލާނެ.</string>
+
+    <!-- 2026-10-12-10-whats-new-page -->
+    <string name="settings_whatsnew_entry_whats_new_page_title">އައު ކަންކަން، އިތުރަށް ފަސޭހަކޮށް</string>
+    <string name="settings_whatsnew_entry_whats_new_page_summary">އައު ކަންކަން ހުޅުވެނީ ސެޓިންގްސް ފަދަ ޞަފްޙާއެއްގެ ގޮތުގައި، ކޮންމެ ފީޗާއަކަށް ވަކި ޞަފްޙާއަކާއި އިޞްލާޙުތައް މިތަނުގައި ޖަމާކޮށްފައި.</string>
+
+    <!-- 2026-10-12-11-catch-up-returns-to-drawer -->
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_title">ކެޗް އަޕް އިން ޑްރޯވަރ އަށް އެނބުރި ދިއުން</string>
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_summary">ކެޗް އަޕް އިން ނުކުތުމުން ސެޝަން ލިސްޓު ކުރިން އޮތް ގޮތަށް އެނބުރި ދެވޭނެ.</string>
+
+    <!-- 2026-10-12-12-transcript-day-stamps -->
+    <string name="settings_whatsnew_entry_transcript_day_stamps_title">ޓްރާންސްކްރިޕްޓްގައި ދުވަސްތައް</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_summary">އެތައް ދުވަހަކަށް ދެމިގެންދާ ސެޝަނެއްގައި ކޮންމެ ދުވަހެއްގެ ފުރަތަމަ މެސެޖުގެ މަތީގައި “ބުދަ 8:24 AM” ފަދައިން ދުވަސް ދައްކާނެ، އަދި ގަޑިއެއްހާއިރުގެ މެދުކެނޑުމަކަށް ފަހު ފޮނުވާ މެސެޖުގެ މަތީގައި ވަގުތު ދައްކާނެ.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_1">ދުވަސްތައް ދައްކާނީ މިއަދު، އިއްޔެ، ނުވަތަ އެ ހަފްތާ ތެރޭގެ ދުވަހުގެ ނަމުން، އެ ނޫން ނަމަ ތާރީޚުން.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_2">މަގުދެއްކުމުގެ މެސެޖުތަކާއި ކިއޫގައި ހުންނަ މެސެޖުތައް އިންތިޒާރުގައި ހުންނައިރު ވަގުތުގެ ނިޝާނެއް ނުޖެހޭނެ.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_example">މި ހަފްތާ ކުރީކޮޅު ފެށި ސެޝަނެއް ހުޅުވައި މައްޗަށް ސްކްރޯލް ކޮށްލާ</string>
+
+    <!-- 2026-10-12-13-rich-link-previews -->
+    <string name="settings_whatsnew_entry_rich_link_previews_title">ލިންކް ޕްރިވިއުތައް</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_summary">ޖަވާބެއްގެ ތިރީގައި ހުންނަ ލިންކްތައް ވަކިވަކި ރޮނގުތަކުގައި އެއީ ކޮން އެއްޗެއްކަން ދައްކާނެ: ޕުލް ރިކުއެސްޓެއް ނުވަތަ އިޝޫއެއް އޭގެ ސުރުޚީއާއި ޙާލަތާއެކު، ކޮމިޓެއް، ވީޑިއޯއެއް، ޞަފްޙާއެއް.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_1">GitHub ޕުލް ރިކުއެސްޓް، އިޝޫ، ކޮމިޓް އަދި ރިޕޮޒިޓަރީތަކުގެ ސުރުޚީ ދައްކާނެ، އަދި ހުޅުވާފައި، މާޖްކޮށްފައި ނުވަތަ ބަންދުކޮށްފައި ކަން ކުލައިން ދައްކާނެ.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_2">X ޕޯސްޓްތަކުގައި ޕޯސްޓްކުރި މީހާއާއި ލިޔެފައިވާ އެއްޗެއް ދައްކާނެ؛ YouTube ލިންކްތަކުގައި އޭގެ ސުރުޚީ، އަދި އެހެން ޞަފްޙާތަކުގައި ލިންކުން ކިޔާލެވޭ ނަމެއް ދައްކާނެ.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_3">ތިން ލިންކް ދައްކާނެ؛ ބާކީ ހުރި ލިންކްތައް ބެލުމަށް ކޮޕީ ކައިރީގައިވާ “އިތުރަށް” ގައި ޓެޕްކޮށް، އަދި އަލުން ޓެޕްކުރުމުން ފޮރުވޭނެ.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_4">ބޮޑު ޕްރިވިއުއެއް ބެލުމަށާއި، ލިންކް ކޮޕީކުރާ އަދި ހިއްސާކުރުމަށް ލިންކްގައި އޮބައިގެން ހުރޭ.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_example">މި ހަފްތާގައި ރިޕޮޒިޓަރީއަކަށް އައި ބަދަލުތައް އޭޖެންޓު ކައިރިން އަހާލާ</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_prompt">މި ހަފްތާގައި އަހަރެން ބޭނުންކުރާ GitHub ރިޕޮޒިޓަރީއަކަށް އައީ ކޮން ބަދަލުތަކެއް؟ ލިންކްތައް ހިމަނާ.</string>
+
+    <!-- 2026-10-13-01-rolling-numbers -->
+    <string name="settings_whatsnew_entry_rolling_numbers_title">ރޯލިންގ ނަންބަރުތައް</string>
+    <string name="settings_whatsnew_entry_rolling_numbers_summary">ބެކްގްރައުންޑް މަސައްކަތުގެ ކެޕްސޫލް، ސެޝަން ޝީޓް، ބޭނުންކުރި N ރޯތައް، އަދި ކެޗް އަޕްގައިވާ ވަގުތުން ބަދަލުވާ އަދަދުތައް ވަކިވަކި އަދަދުން ރޯލްވާނެ.</string>
+
+    <!-- 2026-10-13-02-grouped-steering -->
+    <string name="settings_whatsnew_entry_grouped_steering_title">ގްރޫޕްކޮށްފައިވާ މެސެޖުތައް</string>
+    <string name="settings_whatsnew_entry_grouped_steering_summary">ވިދިވިދިގެން ފޮނުވާ މެސެޖުތައް އެއް ބްލޮކެއްގެ ގޮތުގައި އެކުގައި ހުންނާނެ، އަދި އޭޖެންޓުގެ އިންތިޒާރުގައި ހުންނަ މަގުދެއްކުމުގެ މެސެޖުތަކަށް އެއް މަގުދެއްކުން ލޭބަލް ބޭނުންކުރާނެ.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_1">ވިދިވިދިގެން ހުންނަ ބަބަލްތައް ކައިރިކައިރީގައި ހުރެ، ބައްދަލުވާ ކަނުތައް ގުޅިފައި ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_2">ބްލޮކްގެ ތެރޭގައި ފޮޓޯތަކާއި ފައިލްތައް އެތަކެތީގެ އަމިއްލަ ވަށް ބައްޓަމުގައި ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_3">އޭޖެންޓު ކޮންމެ މެސެޖެއް ނަގަމުންދާއިރު، އެ މެސެޖު އެއް ހަރަކާތަކުން މައްޗަށް ޖެހިލާނެ.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_example">އޭޖެންޓު މަސައްކަތް ކުރަމުންދާއިރު، އަވަސް ތިން މެސެޖު ފޮނުވާލާ، އޭގެ ތެރެއިން އެއް މެސެޖު ފޮޓޯއަކާއެކު</string>
+
+    <!-- 2026-10-13-03-inline-tool-rows -->
+    <string name="settings_whatsnew_entry_inline_tool_rows_title">މަޑުމައިތިރި ޓޫލް އަދި ސުވާލު ރޯތައް</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_summary">ޓޫލް ގްރޫޕްތަކާއި ޖަވާބުދެވިފައިވާ ސުވާލުތައް ކޯޑް ފަދައިން ފުލް-ވިޑްތު ބޭންޑެއްގައި ހުޅުވޭނެ، އަދި ވިދިވިދިގެން ކުރާ ކިޔުންތައް އެއް ރޯއަކަށް އެއްކޮށްލެވޭނެ.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_1">ކުޑަކޮށްފައިވާ ގްރޫޕްތަކުގައި “N ޓޫލް ބޭނުންކުރި” ޖަހާފައި ހުންނާނެ، އަދި ނާކާމިޔާބުވި ޓޫލް ކޯލްތައް ރަތް ކުލައިން ފާހަގަކޮށްފައި ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_2">ހިންގާ ރޯތަކުގައި އެ ސްކްރިޕްޓުން ގުޅި ޓޫލްތަކުގެ ނަން، އަދި ހުނަރު ރޯތަކުގައި އެ ހުނަރުގެ ނަން ދައްކާނެ.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_3">ޖަވާބުދެވިފައިވާ ސުވާލުތަކުގައި ޕްރޮމްޕްޓާއި ދިން ހުރިހާ އިޚްތިޔާރުތަކެއް ދައްކާނެ، އަދި ތިބާ ހޮވި އިޚްތިޔާރުގައި ޓިކް ޖަހާފައި ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_example">ސެޝަނެއްގައިވާ “N ޓޫލް ބޭނުންކުރި” ރޯއެއްގައި ޓެޕްކޮށްލައިގެން އޭގެ ބޭންޑް ހުޅުވާ</string>
+
+    <!-- 2026-10-13-04-mac-motion-playgrounds -->
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_title">Mac ގައި ޕްލޭގްރައުންޑް ކޮންޓްރޯލްތައް</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_summary">ޑިވެލޮޕަރ މޯޑް ޖައްސާފައި ހުންނައިރު، ޓިއުނިންގ Mac އާ ޕެއަރ ކޮށްގެން ޕްލޭގްރައުންޑް އެނިމޭޝަންތައް ލަސް މޯޝަންގައި އަލުން ބަލައި، ނެގިފައިވާ ފްރޭމްތައް ޗެކްކުރެވޭނެ.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_1">Mac ގެ ނޮބްސް ޞަފްޙާގައި ޕްލޭގްރައުންޑް ހޮވުމާއި، ޕްރީސެޓްތަކާއި ރީޕްލޭ ކޮންޓްރޯލްތައް ހުންނާނެ؛ ފޯނުގައި ދައްކާނީ ހަމައެކަނި ޕްލޭގްރައުންޑް.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_2">ކުރު ކާޑުތަކުގައި ސްކްރީނުގައި ހުރި ކޮންޓްރޯލްތައް ދައްކާނެ، މޯޝަން އަދި ސްޕޭސިންގ އަށް ނަންދެވިފައިވާ ޕްރީސެޓްތަކާއި އަސްލު އިޙްސާސް އަނބުރާ ގެނައުމަށް Native ހުންނާނެ؛ ކޮންމެ ޕްރީސެޓެއްގެ ވެލިއުތައް އެއް އަޕްޑޭޓަކުން އެކުގައި ލެވޭނެ.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_3">Mac ގުޅުމުން ފްލޯޓިންގ ޓިއުނިންގ ޕެނަލް ފޮރުވޭނެ؛ ޓިއުނިންގ ޖެސްޗަރ އިން އެ ގެނެސް، ނުކުތުމަށް Exit Playground ޚިޔާރުކުރޭ.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_4">ސީޑެޑް ސިނާރިއޯތަކުން އެއް ސާމްޕަލް ސެޝަނެއް އަލުން ހިންގާތީ، ބިލްޑްތަކުގެ މެދުގައި މޯޝަން އަޅާކިޔޭނެ.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_5">ރީޕްލޭތައް އަލުން ފެށި، މަގުދެއްކުމާއި ކިއޫގައި ހުންނަ މެސެޖުތައް އިންތިޒާރުގައި ބެހެއްޓުމުގެ ބަދަލުގައި ފޮނުވައިދޭނެ.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_6">Mac ގެ ރިވިއު ޕްލޭޔަރ އިން ނެގިފައިވާ ޖިއޮމެޓްރީ ވަކިވަކިން ބަލައި، ފްރޭމެއް ފާހަގަކޮށް، އެނިމޭޝަން ފީޑްބެކް ފޮނުވޭނެ.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_example">ސެޓިންގްސް ← ޑިވެލޮޕަރ ހުޅުވައި، Mac ޓިއުނިންގ ޞަފްޙާއާ ޕެއަރ ކޮށް، ޓްރާންސްކްރިޕްޓް ← Stream Reply 0.25× ގައި ތަޖުރިބާކޮށްލާ</string>
+
+    <!-- 2026-10-13-05-catch-up-flicks -->
+    <string name="settings_whatsnew_entry_catch_up_flicks_title">ކެޗް އަޕްގައި ފަސޭހައިން ސްވައިޕްކުރުން</string>
+    <string name="settings_whatsnew_entry_catch_up_flicks_summary">ކެޗް އަޕްގައި އަވަސް ފްލިކަކުން ނުވަތަ ކުރު ޑްރެގަކުން ކާޑު އަނބުރާ އައުމުގެ ބަދަލުގައި ކުރިއަށް ފޮނުވާލެވޭނެ.</string>
+
+    <!-- 2026-10-14-01-settings-grouped-by-purpose -->
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_title">އިތުރަށް ސާފު ސެޓިންގްސް</string>
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_summary">ތަޖުރިބާކުރާ ފީޗާތަކާއި ޑިވެލޮޕަރ ޓޫލްތައް ސެޓިންގްސް ← އެކްސްޕެރިމެންޓަލް އިން، އެޕްގެ ނޯޓިސްތައް ނޮޓިފިކޭޝަންސް އިން، އަދި ކޯލް ހިސްޓްރީ އަޑު ބައިން ފެންނާނެ.</string>
+
+    <!-- 2026-10-14-02-send-ats-recovery -->
+    <string name="settings_whatsnew_entry_send_ats_recovery_title">އިތުބާރުހުރި ފޮނުވުން</string>
+    <string name="settings_whatsnew_entry_send_ats_recovery_summary">މަސައްކަތްކުރަމުންދާ ސަރވަރ ގުޅުމެއް iOS އިން ވަގުތީގޮތުން ރިޖެކްޓްކޮށްފި ނަމަ މެސެޖުތައް އަމިއްލައަށް އަލުން ފޮނުވަން މަސައްކަތް ކުރާނެ.</string>
+
+    <!-- 2026-10-14-03-keyboard-menus-and-header -->
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_title">ހަމަޖެހޭ ކީބޯޑާއި މެނޫތައް</string>
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_summary">ލިޔަމުންދާއިރު + ގައި ޓެޕްކުރުމުން ކީބޯޑު ތިރިނުވެ އަދި ކޮންޓްރޯލްތައް ގުޑުމެއްނެތި އެޓޭޗްމަންޓްތައް ހުޅުވޭނެ؛ ކީބޯޑު ހަރަކާތްކުރާއިރު ހެޑަރގެ ބްލަރ އެއްތަނެއްގައި ހުންނާނެ.</string>
+
+    <!-- 2026-10-14-04-open-links-in-apps -->
+    <string name="settings_whatsnew_entry_open_links_in_apps_title">ލިންކްތައް އޭގެ އެޕްތަކުގައި ހުޅުވުން</string>
+    <string name="settings_whatsnew_entry_open_links_in_apps_summary">ލިންކެއް ހުޅުވޭނީ އެ ލިންކެއް ހިންގާ GitHub ނުވަތަ YouTube ފަދަ އެޕްގައި؛ އެޕްގެ ބްރައުޒާ ތަޖުރިބާ ޖައްސާފައި ހުންނައިރު، ލިންކެއްގައި އޮބައިގެން ހުރެ އެޕް ބްރައުޒާގައި ހުޅުވާ ޚިޔާރުކުރޭ.</string>
+
+    <!-- 2026-10-14-05-session-list-quiet-hierarchy -->
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_title">ބަލާލަން ފަސޭހަ ސެޝަން ލިސްޓު</string>
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_summary">ޕިންކޮށްފައި އަދި ފަހުގެ ސުރުޚީތައް ކުޑަ އަޅި ކުލައިގެ އަކުރުން ފަހަތަށް ޖެހި، ނުކިޔާ އަދި އިންތިޒާރުގައި ހުރި ސެޝަންތައް މެދުމިނުގެ ފަލަކަމުގައި ފާހަގަވެ، ކިޔާފައިވާ ސެޝަންތައް ކުޑަކޮށް ފަނޑުވާނެ.</string>
+
+    <!-- 2026-10-14-06-queued-messages-fitted-sheet -->
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_title">ތަރުތީބު ކިއޫ މެސެޖުތައް</string>
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_summary">ކިއޫގައިވާ މެސެޖުތަކުގެ ޝީޓު ދިގުވާނީ ކިއޫގައި ހުރި މިންވަރަށް، ނަންބަރު ޖަހާފައިވާ ރޯތަކާއި މެސެޖެއް މިހާރު ފޮނުވާ ނުވަތަ ކެންސަލްކުރާ މަޑުމައިތިރި ބަޓަންތަކާއެކު.</string>
+
+    <!-- 2026-10-14-07-control-center-sessions -->
+    <string name="settings_whatsnew_entry_control_center_sessions_title">ސެޝަނަކަށް ޓައިލްސް</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_summary">އެއް ޓެޕަކުން ސެޝަނެއް ހުޅުވުމަށް ނުވަތަ އޭގައި ކޯލެއް ފެށުމަށް ކުއިކް ސެޓިންގްސް ޓައިލެއް އިތުރުކުރާ.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_1">އައު ސެޝަން ހުޅުވާ ޓައިލް އިން ތިބާ ހޮވާ ސެޝަނެއް ހުޅުވޭނެ.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_2">ކޯލް ފަށާ އިން ތިބާ ހޮވާ ސެޝަނަކަށް ނުވަތަ އައު ސެޝަނަކަށް ގުޅޭނެ. ބަދަލު ނުކުރާހާ ހިނދަކު ގުޅޭނީ އެންމެ ފަހުން ބެލި ސެޝަނަށް.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_3">ޕިންކޮށްފައިވާ އަދި ފަހުގެ ސެޝަންތަކުން ޚިޔާރުކުރޭ؛ ޓައިލްގައި ސެޝަންގެ މިހާރުގެ ސުރުޚީ ދައްކާނެ.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ޓައިލްތަކުން ހުޅުވާނީ ހަމައެކަނި އެޕް: ވާހަކަ ދައްކައި ނުވަތަ ލިޔުމުގެ ކުރިން އެއްވެސް އެއްޗެއް ނުފޮނުވޭނެ.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">ކުއިކް ސެޓިންގްސް ހުޅުވައި، ބަދަލު ގެނައުން އަށް ފިތާލުމަށްފަހު OpenCode ގެ ސެޝަން ހުޅުވާ ޓައިލް ބޭނުންވާ ތަނަކަށް ދަމާލާ</string>
+
+    <!-- 2026-10-15-01-settings-keyboard-down -->
+    <string name="settings_whatsnew_entry_settings_keyboard_down_title">ސެޓިންގްސް މަތީގައި ކީބޯޑް ނުހުރޭ</string>
+    <string name="settings_whatsnew_entry_settings_keyboard_down_summary">ޓައިޕް ކުރަމުން ޑްރޯވަރ އިން ސެޓިންގްސް ހުޅުވުމުން، ސެޓިންގްސް މަތީގައި ކީބޯޑް ހުރުމުގެ ބަދަލުގައި ކީބޯޑް ތިރިވާނެ.</string>
+
+    <!-- 2026-10-15-02-session-list-sidebar-grey -->
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_title">ޖާގަ ތަނަވަސް ސެޝަން ލިސްޓް</string>
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_summary">ސެޝަން ލިސްޓުގައި މިހާރު ބޮޑު ސުރުޚީއަކާއި، މަތީގައި އިތުރު ޖާގައާއެކު އަޅިކުލައިގެ ބޮޑެތި ޕިންކޮށްފައި އަދި ފަހުގެ ހެޑަރތައް ހުންނާނެ؛ ބަލާލުމަށް ޑްރޯވަރ ހުޅުވާލާ.</string>
+
+    <!-- 2026-10-15-03-voice-varied-acknowledgements -->
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_title">ކޯލްތަކުގައި ”ޗެކްކުރަނީ“ ބުނުން މަދު</string>
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_summary">ކޯލެއްގައި، ކޮންމެ އެދުމަކަށް ”ޗެކްކުރަނީ“ އޭ ބުނުމުގެ ބަދަލުގައި ތިބާ ބުނާ އެއްޗަކާ ގުޅޭގޮތަށް އަޑުން ޖަވާބުދޭނެ، އަދި މެދުނުކެނޑި ވާހަކަދައްކާ އެދުމެއް ދެފަހަރަކު ނުފޮނުވޭނެ.</string>
+
+    <!-- 2026-10-15-04-smoother-streaming -->
+    <string name="settings_whatsnew_entry_smoother_streaming_title">އޮމާން ސްޓްރީމިންގ ޖަވާބުތައް</string>
+    <string name="settings_whatsnew_entry_smoother_streaming_summary">ސްޓްރީމްވާ ޖަވާބުގެ އެންމެ އައު ފޮޅުވަތް ފަނޑުވުމެއް ނުވަތަ ފްލިކްވުމެއް ނެތި އޮމާންކޮށް ފެންނާނެ، ރޯތައް ލިޔުމަށްވުރެ ދިގުވެފައި އަނބުރާ ކުރުވުން ހުއްޓޭނެ، އަދި ލިސްޓް އައިޓަމްތަކާއި ސުރުޚީތައް ވަކި ޑޭޝްއެއް ނުވަތަ ހޭޝްއެއްގެ ގޮތުގައި ފެށުމުގެ ބަދަލުގައި ސީދާ އޭގެ އަސްލު ގޮތުގައި ފެންނާނެ.</string>
+
+    <!-- 2026-10-15-05-model-list-sheet -->
+    <string name="settings_whatsnew_entry_model_list_sheet_title">ޝީޓެއްގެ ގޮތުގައި މޮޑެލް ލިސްޓް</string>
+    <string name="settings_whatsnew_entry_model_list_sheet_summary">އައު މޮޑެލް ޕިކަރ ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، ކީބޯޑް ހުރި ތަނުގައި މެސެޖް ފޮށި މޮޑެލްތަކުގެ ޝީޓަކަށް ބަދަލުވެ، ކީބޯޑް ތިރިވާނެ، އަދި ކިތަންމެ އަވަހަށް ހުޅުވައި ބަންދުކުރިޔަސް އޮމާންކޮށް ލެއްޕޭނެ.</string>
+
+    <!-- 2026-10-15-06-queued-pill-whole-title -->
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_title">ކިއޫގައި ހުރި އަދަދު ފުރިހަމައަށް</string>
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_summary">ކޮމްޕޯޒަރ މަތީގައި ހުންނަ ކިއޫ ޕިލްގައި ”2 ކިއު…“ އަށް ކަނޑާލުމުގެ ބަދަލުގައި ”2 ކިއޫގައި“ ފުރިހަމައަށް ފެންނާނެ، އަދި އެހެން ތަންތަނުގައި ހުންނަ ރޯލިންގ އަދަދުތަކުގެ ވެސް ހުރިހާ އަކުރެއް ފުރިހަމައަށް ހުންނާނެ.</string>
+
+    <!-- 2026-10-16-01-plus-menu-photo-sheet -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_title">ކީބޯޑް ހުންނަ ތަނުގައި ފޮޓޯތައް</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_summary">އައު + މެނޫ ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، ފޮޓޯތައް ހޮވުމުން ކީބޯޑް ހުރި ތަނުގައި + މެނޫ ތިބާގެ ފޮޓޯތަކުގެ ޝީޓަކަށް ފުޅާވާނެ، އަދި + އަށް ފިތައިގެން ހުރުމުން އެންމެ ފަހުގެ ފޮޓޯތައް ފެންނާނެ: ފޮޓޯއަކަށް އިނގިލި ގެންގޮސް ދޫކޮށްލުމުން އިތުރުކުރެވޭނެ.</string>
+
+    <!-- 2026-10-16-02-composer-large-text-targets -->
+    <string name="settings_whatsnew_entry_composer_large_text_targets_title">ކޮމްޕޯޒަރ އަށް ފިތާލަން ފަސޭހަ</string>
+    <string name="settings_whatsnew_entry_composer_large_text_targets_summary">ލިޔުން ބޮޑު ސައިޒުގައި ހުންނައިރު ކޮމްޕޯޒަރ ގެ ބަޓަންތަކަށް ފިތާލަން ފަސޭހަވާނެ.</string>
+
+    <!-- 2026-10-16-03-project-pick-haptic -->
+    <string name="settings_whatsnew_entry_project_pick_haptic_title">އައު ޕްރޮޖެކްޓަކަށް ލުއި ޓިކެއް</string>
+    <string name="settings_whatsnew_entry_project_pick_haptic_summary">މެސެޖް ފޮށީގެ މަތިން ނުވަތަ ހުރިހާ ޕްރޮޖެކްޓްތައް ތެރެއިން އައު ސެޝަނަކަށް އެހެން ޕްރޮޖެކްޓެއް ހޮވުމުން ލުއި ޓިކެއް އިހުސާސްވާނެ.</string>
+
+    <!-- 2026-10-16-04-fork-opens-copy -->
+    <string name="settings_whatsnew_entry_fork_opens_copy_title">ފޯކް ކުރުމުން ކޮޕީ ހުޅުވޭ</string>
+    <string name="settings_whatsnew_entry_fork_opens_copy_summary">ސެޝަނެއްގެ ތަފްޞީލުގައިވާ ފޯކް ކުރާ އިން އަލުން ކޮޕީ ހުޅުވޭނެ.</string>
+
+    <!-- 2026-10-16-05-transcript-row-targets -->
+    <string name="settings_whatsnew_entry_transcript_row_targets_title">ފިތާލަން އިތުރަށް ފަސޭހަ</string>
+    <string name="settings_whatsnew_entry_transcript_row_targets_summary">ސެޝަން ޝީޓްގެ ސުރުޚީއަށް ފިތާލަން ފަސޭހަވާނެ، އަދި ޑިކްޓޭޓް ކުރަމުންދާއިރު ފޮރުވިފައި ހުންނަ ކޮމްޕޯޒަރ ބަޓަންތަކަށް VoiceOver އާއި Voice Control ދެން ނުދާނެ.</string>
+
+    <!-- 2026-10-16-06-image-previews -->
+    <string name="settings_whatsnew_entry_image_previews_title">ފޮޓޯ ޕްރިވިއުތައް</string>
+    <string name="settings_whatsnew_entry_image_previews_summary">އޭޖެންޓު ފާހަގަކުރާ ފޮޓޯތައް ބެންޓޯ ލޭއައުޓެއްގައި ޕްރިވިއުތަކެއްގެ ގޮތުގައި ފެންނާނެ، އަދި ނެތް ފައިލްތައް ނެތްކަމަށް ދައްކާނެ.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_1">ޕްރިވިއުތައް ހުންނާނީ އެ ފޮޓޯތައް ފާހަގަކުރާ ޕެރެގްރާފްގެ ތިރީގައި.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_2">ފޮޓޯއަކަށް ފިތާލުމުން ފުލް ސްކްރީންގައި ހުޅުވޭނެ އަދި ޖަވާބުގައިވާ ފޮޓޯތައް ސްވައިޕްކޮށްގެން ބަލާލެވޭނެ.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_3">ސެޝަންގެ ފޯލްޑަރުން ބޭރުގައިވާ ފޮޓޯތައް ލޯޑްވާނީ ތިބާ ފިތާލުމުން.</string>
+    <string name="settings_whatsnew_entry_image_previews_example">ތިބާގެ ޕްރޮޖެކްޓްގެ ސްކްރީންޝޮޓްތައް ދައްކަން އޭޖެންޓު ކައިރީ ބުނެލާ.</string>
+    <string name="settings_whatsnew_entry_image_previews_prompt">މި ޕްރޮޖެކްޓްގައިވާ ސްކްރީންޝޮޓްތައް ދައްކާލާ.</string>
+
+    <!-- 2026-10-16-07-connection-error-details -->
+    <string name="settings_whatsnew_entry_connection_error_details_title">ގުޅުމުގެ އެރަރގައި ނާކާމިޔާބުވި ސަބަބު</string>
+    <string name="settings_whatsnew_entry_connection_error_details_summary">ގުޅުމުގެ އެރަރތަކުގައި އެރަރ ކޯޑާއި، މަސައްކަތްކުރި އެޑްރެހާއި، DNS ނަތީޖާ ދައްކާނެ، އަދި tailnet ނަމެއް Tailscale އިން ބޭރަށް ރިޒޯލްވްވާނަމަ އެހީތެރިކަން ވެސް ލިބޭނެ.</string>
+
+    <!-- 2026-10-16-08-outage-reconnect-delay -->
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_title">އަވަހަށް އަލުން ގުޅޭ</string>
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_summary">މެދުކެނޑުމަކަށްފަހު ސަރވަރ އަލުން ލިބުމުން ސެޝަންތައް ކުރިއަށްވުރެ އަވަހަށް ކެޗް އަޕްވާނެ.</string>
+
+    <!-- 2026-10-17-01-every-running-subagent -->
+    <string name="settings_whatsnew_entry_every_running_subagent_title">ހިނގަމުންދާ ކޮންމެ ސަބްއޭޖެންޓެއް</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_summary">ކޮމްޕޯޒަރ މަތީގައިވާ ސަބްއޭޖެންޓު އަދަދުގައި އެހެން ސަބްއޭޖެންޓްތަކުގެ ދަށުގައި ހިމެނޭ ސަބްއޭޖެންޓްތަކާއި 100 އަށްވުރެ ގިނަ ސަބްއޭޖެންޓް ހުންނަ ސެޝަންތަކުގެ ސަބްއޭޖެންޓްތައް ވެސް TUI އާ އެއްގޮތަށް ހިމެނޭނެ.</string>
+
+    <!-- 2026-10-17-02-session-view-refined-standard -->
+    <string name="settings_whatsnew_entry_session_view_refined_standard_title">ޖަވާބުތަކުގެ ލިޔުން އިތުރަށް ސާފު</string>
+    <string name="settings_whatsnew_entry_session_view_refined_standard_summary">ލެވެލް 3 ގެ ސުރުޚީތައް ބޯލްޑް ލިޔުމަށްވުރެ ފާޅުވާނެ، ބޯލްޑް ލިޔުން ފާހަގަވާނެހެން އާދައިގެ ލިޔުން ކުޑަކޮށް މަޑުކޮށްފައިވާނެ، އަދި ޕެރެގްރާފްތަކާއި ކޯޑް ބްލޮކްތަކަށް އިތުރު ޖާގަ ދީފައިވާނެ.</string>
+
+    <!-- 2026-10-17-03-bottom-follow-on-load -->
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_title">ތިރީގައި ހުންނާނެ</string>
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_summary">ލަހުން ލޯޑްވާ ކޮންޓެންޓް ލޯޑްވަމުންދާއިރު ވެސް ސެޝަންތައް އެންމެ ތިރީގައި ހުންނާނެ.</string>
+
+    <!-- 2026-10-17-04-drafts-stay-put -->
+    <string name="settings_whatsnew_entry_drafts_stay_put_title">ޑްރާފްޓްތައް ގެއްލިނުދާނެ</string>
+    <string name="settings_whatsnew_entry_drafts_stay_put_summary">ބެކްގްރައުންޑުގައި އެޕް ބަންދުވިޔަސް ޑްރާފްޓްތަކާއި، އެޓޭޗްކޮށްފައިވާ ފޮޓޯތަކާއި ސަރަހައްދުތަކާއި، ފޮނުވަން ހުރި މެސެޖްތައް ހުރިގޮތަށް ހުންނާނެ.</string>
+
+    <!-- 2026-10-18-01-themes -->
+    <string name="settings_whatsnew_entry_themes_title">ތީމްތައް</string>
+    <string name="settings_whatsnew_entry_themes_summary">Tokyo Night، Catppuccin، Dracula، Rosé Pine ނުވަތަ GitHub ފަދަ ތީމެއް ސެޝަންތަކަށް ލެވޭނެ، އަދި ބަލަމުންދާއިރު ލައިވް ޕްރިވިއު ފެންނާނެ.</string>
+    <string name="settings_whatsnew_entry_themes_detail_1">ތީމްތަކުން ޓްރާންސްކްރިޕްޓް، ތިބާގެ މެސެޖްތައް، ކޯޑް، ސިންޓެކްސް، ޑިފްތައް އަދި ލިންކްތަކަށް ކުލަ ގެނެސްދޭނެ.</string>
+    <string name="settings_whatsnew_entry_themes_detail_2">މަލަމަތި ގައިވާ މޯޑް އިން އަލި، އަނދިރި ނުވަތަ ސިސްޓަމް ކަނޑައެޅޭނެ.</string>
+    <string name="settings_whatsnew_entry_themes_detail_3">ކޮންމެ ތީމެއްގައި ވެސް ކޮންޓްރޯލްތަކުގެ އަސްލު Liquid Glass ސިފަ ހިފެހެއްޓޭނެ.</string>
+    <string name="settings_whatsnew_entry_themes_example">ސެޓިންގްސް ← މަލަމަތި ← ތީމް ހުޅުވައި Tokyo Night ތަޖުރިބާކޮށްލާ.</string>
+
+    <!-- 2026-10-18-02-return-key-sends -->
+    <string name="settings_whatsnew_entry_return_key_sends_title">Return ކީ ސެޓިންގް</string>
+    <string name="settings_whatsnew_entry_return_key_sends_summary">Return އިން އައު ފޮޅުވަތެއް އިތުރުކުރަން ބޭނުންނަމަ ސެޓިންގްސް އިން Return ކީއިން ފޮނުވުން އޮފްކޮށްލާ، ނުވަތަ ހާޑްވެއަރ ކީބޯޑެއްގައި Command-Return އަދި Shift-Return ބޭނުންކުރާ.</string>
+
+    <!-- 2026-10-18-03-quote-replies -->
+    <string name="settings_whatsnew_entry_quote_replies_title">ޖަވާބުތައް ކޯޓްކުރުން</string>
+    <string name="settings_whatsnew_entry_quote_replies_summary">އެސިސްޓަންޓުގެ ޖަވާބަކުން ލިޔުންކޮޅެއް ހޮވައި ކޯޓް އަށް ފިތާލުމުން ކޯޓް ކާޑެއްގެ ގޮތުގައި ތިބާގެ މެސެޖަށް އިތުރުވާނެ.</string>
+
+    <!-- 2026-10-18-04-launch-bloom -->
+    <string name="settings_whatsnew_entry_launch_bloom_title">ލޯންޗް ބްލޫމް</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">އެޕް އަލުން ފަށާއިރު OpenCode ގެ ނިޝާން އެތެރެއަށް ދަމާލައިފައި ތިބާގެ ސެޝަނަށް ފޮޅިގެންދާނެ.</string>
+
+    <!-- 2026-10-18-05-drag-to-pin -->
+    <string name="settings_whatsnew_entry_drag_to_pin_title">ސެޝަނެއް ދަމާލައިގެން ޕިން ކުރާ</string>
+    <string name="settings_whatsnew_entry_drag_to_pin_summary">ކޮންމެ ސެޝަނެއް ވެސް އޮބާލައިގެން ޕިންކޮށްފައި ބަޔަށް މައްޗަށް ދަމާލުމުން އެ ތަނުގައި ޕިންވާނެ، ނުވަތަ ޕިންކޮށްފައިވާ ސެޝަނެއް ފަހުގެ ބަޔަށް ތިރިއަށް ދަމާލުމުން ޕިން ނެގޭނެ.</string>
+
+    <!-- 2026-10-19-01-call-tray-colour-blend -->
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_title">އޮމާން ކޯލް ބަޓަން</string>
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_summary">ކޯލް ޓްރޭ ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، ކޯލެއް ފެށުމާއެކު ބެކްގްރައުންޑް ތެރެއިން ފްލޭޝްވުމުގެ ބަދަލުގައި ކޯލް ބަޓަން ސީދާ ރަތް ނިންމާ ބަޓަނަށް ބަދަލުވާނެ، އަދި ކޯލް ކަނޑާލުމުން އަލުން ކުރީގެ ގޮތަށް ބަދަލުވާނެ.</string>
+
+    <!-- 2026-10-19-02-optical-insets -->
+    <string name="settings_whatsnew_entry_optical_insets_title">ހަމަހަމައަށް އެތުރިފައިވާ ކޮންޓްރޯލްތައް</string>
+    <string name="settings_whatsnew_entry_optical_insets_summary">ކޮމްޕޯޒަރ ގެ + އާއި މައިކް، ބެކްގްރައުންޑް މަސައްކަތާއި ކިއޫ ޕިލްތަކުގެ ނިޝާންތައް، އަދި ސައިޑްބާގައިވާ އައު ސެޝަންގެ ނިޝާން މިހާރު އެތަކެތީގެ ވަށް ގްލާސް ކޮޅުތަކުގެ މެދަށް ލޮލަށް ހަމަހަމަވާނެހެން އިށީނދެފައި ހުންނާނެ. ޝެލް ނިޝާން މިހާރު ހުންނާނީ ބްލިންކްވާ ކާސަރަކާ ނުލައި ސަބްއޭޖެންޓު އޯބް ފަދަ ވަށްބޮޅެއްގެ ގޮތުގައި، އަދި ދޭތި އެކުގައި ހިނގަމުންދާއިރު ދޭތި ޖެހިޖެހިގެން ފެންނާނެ.</string>
+
+    <!-- 2026-10-19-03-smart-dictation-audio -->
+    <string name="settings_whatsnew_entry_smart_dictation_audio_title">މިއުޒިކާއެކު އޮމާންކޮށް އަޑުން ލިޔުން</string>
+    <string name="settings_whatsnew_entry_smart_dictation_audio_summary">މިއުޒިކް ޖަހާފައި ހުންނައިރު އަޑުން ލިޔާއިރު AirPods ގައި މިނެޓެއް ފަހުން އަޑު ކެނޑުމެއް ނެތި ސްޓީރިއޯގައި ހުރެއެވެ. އަދި ހަމައެކަނި ފޯނުގައި ނަމަ އިއަރޕީސްގެ ބަދަލުގައި ސްޕީކަރުގައި އަޑު ހުރެއެވެ.</string>
+
+    <!-- 2026-10-19-04-interrupted-hand -->
+    <string name="settings_whatsnew_entry_interrupted_hand_title">މެދުކެނޑުނު ކަންކަމަށް އަތުގެ ނިޝާނެއް</string>
+    <string name="settings_whatsnew_entry_interrupted_hand_summary">މެދުކެނޑުނު މަސައްކަތަކާއި މެދުކެނޑުނު ޝެލްއެއްގައި މިހާރު އުފުލާފައިވާ އަތެއް ދައްކައެވެ. އަދި ތިބާ ހުއްޓާލާ ޝެލްއެއްގައި “ހުއްޓާލި” ގެ ބަދަލުގައި “މެދުކެނޑިއްޖެ” ލިޔެފައި ހުރެއެވެ.</string>
+
+    <!-- 2026-10-19-05-autocomplete-fast-scroll -->
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_title">އަވަސް އޮޓޯކޮމްޕްލީޓް</string>
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_summary">ކޮމްޕޯޒަރ އޮޓޯކޮމްޕްލީޓް ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، ޓައިޕްކުރާ ވަރަކަށް ހުށަހެޅުންތައް އަވަހަށް އަޕްޑޭޓްވެއެވެ. އަދި ލިސްޓް ދަމާލުމުން ރޯއެއް ނުހޮވި ސްކްރޯލް ކުރެވެއެވެ.</string>
+
+    <!-- 2026-10-19-06-experimental-groups -->
+    <string name="settings_whatsnew_entry_experimental_groups_title">ގްރޫޕްކުރެވިފައިވާ ތަޖުރިބާތައް</string>
+    <string name="settings_whatsnew_entry_experimental_groups_summary">ސެޓިންގްސް → އެކްސްޕެރިމެންޓަލް ގައި ހުންނަ ތަޖުރިބާތައް މިހާރު ވަނީ ގްރޫޕްކުރެވިފައެވެ. އަދި ކޯލްތަކަށް ހުންނަނީ އެއް “ކޯލް ސްޓައިލް” އިޚްތިޔާރެކެވެ.</string>
+
+    <!-- 2026-10-19-07-model-picker-standard-sheet -->
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_title">މޮޑެލް ހޮވާ ބައި އާދައިގެ ޝީޓެއްގެ ގޮތުގައި</string>
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_summary">އައު މޮޑެލް ޕިކަރ ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، މެސެޖް ފޮށީގައިވާ މޮޑެލްއަށް ފިތާލުމުން އާދައިގެ ޝީޓެއް ހުޅުވެއެވެ. އޭގައި ކޮންމެ މޮޑެލްއަކަށް އަމިއްލަ ވިސްނުމުގެ ފެންވަރުގެ މެނޫއެއް ހުރެއެވެ. ކުރީގެ ޕިކަރ މިހާރު ހުންނާނީ ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް ގައި “ކަސްޓަމް މޮޑެލް ޕިކަރ” ގެ ގޮތުގައެވެ.</string>
+
+    <!-- 2026-10-19-08-problem-reports-reach-session -->
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_title">ރިޕޯޓްތައް ސެޝަނަށް ފޯރުން</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_summary">މައްސަލައެއް ރިޕޯޓްކުރާއިރު، ތިބާގެ ނޯޓު މިހާރު އެ ރިޕޯޓްކުރި ސެޝަނަށްވެސް ފޮނުވެއެވެ. އަދި އޭޖެންޓަށް ކިޔާލެވޭނެހެން ފުރިހަމަ ރިޕޯޓް އެޓޭޗްކޮށްފައި ހުރެއެވެ.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_1">މެސެޖް ފެށެނީ މައްސަލައިގެ ރިޕޯޓް ލައިނަކާއި، ތިބާގެ ނޯޓާއި، ރިޕޯޓް ID އަދި އަޕްލޯޑްކުރި ޓްރޭސްގެ ލިންކާއެކުގައެވެ.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_2">ޑިވައިސް، ބިލްޑް، ސްކްރީން، ޓައިމްލައިން އަދި އެޕް ލޮގް ލިބޭނީ ތިބާ އަމިއްލައަށް އެޓޭޗްކުރާ ފަދަ ފައިލެއްގެ ގޮތުގައެވެ.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_3">ހޯމް އިން ފޮނުވުމުން ދާނީ އެންމެ ފަހުގެ ސެޝަނަށެވެ.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_4">އަޕްލޯޑް ނާކާމިޔާބުވިޔަސް އެކަން އަންގައިދޭ ގޮތަށް ނޯޓާއި ޚުލާޞާ ފޯރާނެއެވެ. ދެން “އަލުން ޖައްސަވާ” އަށް ފިތާލުމުން ފޮނުވާނީ ހަމައެކަނި ޓްރޭސް ލިންކެވެ.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_5">ސެޝަނަށް ފޯރުމުން “ސެޝަނަށް ފޮނުވިއްޖެ” ޔަޤީންކަން ދައްކާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_example">ސެޝަނެއްގެ މެނޫ ހުޅުވާ، “މައްސަލައެއް ރިޕޯޓްކުރާ” ހޮވާ، ނޯޓެއް ލިޔެފައި “ފޮނުވުން” އަށް ފިތާލާ</string>
+
+    <!-- 2026-10-19-09-team-scrawl-feedback -->
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_title">ޓީމް Scrawl ފީޑްބެކް</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_summary">ތިބާގެ އަމިއްލަ ލިންކު މެދުވެރިކޮށް ޓީމް ފީޑްބެކްގައި ބައިވެރިވެ، ތިން އިނގިލިން ނަގާ Scrawl ރެކޯޑިންގްތަކާއި ސިއްރު މަޢުލޫމާތު ފޮރުވާފައިވާ ޑައިގްނޯސްޓިކްސް، މައްސަލަތަކުގެ ބޯޑުގެ ޝެއަރޑް ކިއޫއަށް ފޮނުވާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_1">އެއްކުރެވޭ މަޢުލޫމާތު ރިވިއުކޮށް ޤަބޫލުކުރުމަށް ތިބާގެ opencode://team/join ލިންކް ހުޅުވާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_2">ތިން ފިޔަވަޅުގެ އިންޓަރެކްޓިވް ޓިއުޓޯރިއަލްއަކުން ތިން އިނގިލިން ހިފަހައްޓައި، ވާހަކަދައްކައި ކުރެހުމާއި، ޓެސްޓް ލޭނަށް ފަރިތަކުރާ ކްލިޕެއް ފޮނުވާނެ ގޮތް ދަސްކޮށްދެއެވެ.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_3">ކޮންމެ ރެކޯޑިންގްއަކާއެކު މައްސަލައެއް ރިޕޯޓްކުރާއިރު ފޮނުވާ ފަދަ، ސިއްރު މަޢުލޫމާތު ފޮރުވާފައިވާ ޓައިމްލައިން، އެޕް ލޮގް އަދި Motion Watch ޑައިގްނޯސްޓިކްސް އެޓޭޗްކުރެވެއެވެ.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_4">ސެޓިންގްސް › ޑިވެލޮޕަރ އިން ކޮންމެ ވަގުތަކުވެސް ޓިއުޓޯރިއަލް އަލުން ބަލައި ނުވަތަ ޓީމް ފީޑްބެކްއިން ވަކިވެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_example">ޓީމް ފީޑްބެކްގެ ސްޓޭޓަސް ބަލާލަން ނުވަތަ ޓިއުޓޯރިއަލް އަލުން ބަލަން ސެޓިންގްސް › ޑިވެލޮޕަރ ހުޅުވާލާށެވެ.</string>
+
+    <!-- 2026-10-19-10-scrawl-faster-start -->
+    <string name="settings_whatsnew_entry_scrawl_faster_start_title">Scrawl އިތުރަށް އަވަހަށް ފެށުން</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_summary">މައިކްރޮފޯނާއި ރެކޯޑަރު ފެށެމުންދާއިރު Scrawl ގެ ކޮންޓްރޯލްތައް ފެންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_1">ރެކޯޑިންގް ތައްޔާރުވަމުންދާއިރު ކުރެހުމާއި، ފޮނުވުމާއި ދޫކޮށްލުމަށް ފިތާ ފިތުންތައް ގެއްލިގެން ނުދެއެވެ.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_2">ތިން އިނގިލިން ހިފަހައްޓާލުމުން މައިކްރޮފޯން އަވަހަށް ނުޖައްސައި އޯވަރލޭ ތައްޔާރުކޮށްދެއެވެ.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_3">އޯޑިއޯ ރޫޓް ބަދަލުވާ ވަގުތު Scrawl ގެ މައިކްރޮފޯން އަލުން ފެށޭއިރު އެޕް ކްރޭޝްވާ މައްސަލަ ޙައްލުކުރެވިއްޖެއެވެ.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_example">ޕެއަރކޮށްފައިވާ ޑިވައިސްއެއްގައި ރެކޯޑިންގްއެއް ފެށުމަށް ތިން އިނގިލިން ހިފަހައްޓާލާ</string>
+
+    <!-- 2026-10-20-01-call-tray-docks-in-drawer -->
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_title">ޑްރޯވަރގައި ކޯލް ޓްރޭ</string>
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_summary">ކޯލް ޓްރޭ ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، ކޯލެއްގައި ޑްރޯވަރ ހުޅުވުމުން “އައު ސެޝަން” ގެ ތިރިއަށް، އަޑުގެ މިންވަރާއި “މިއުޓް ކުރާ” އަދި “ނިންމާ” އާއެކު ޓްރޭ އާދެއެވެ. އަދި ލައްޕާލުމުން ކުރީގެ ތަނަށް ރުޖޫޢަވެއެވެ.</string>
+
+    <!-- 2026-10-20-02-markdown-streams-smoothly -->
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_title">ޖަވާބުތައް ލިބުން އިތުރަށް އޮމާންކޮށް</string>
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_summary">ދިގު ޖަވާބުތައް ސްޓްރީމްވަމުންދާއިރުވެސް އަވަހަށް ހުރެއެވެ. އަދި ލިޔެ ނުނިމޭ ބޯލްޑް، ކޯޑް އަދި ލިންކްތައް ރޯ Markdown ގެ ބަދަލުގައި ފޯމެޓްވެފައިވާ ގޮތަށް ދައްކައެވެ.</string>
+
+    <!-- 2026-10-20-04-return-newline-default -->
+    <string name="settings_whatsnew_entry_return_newline_default_title">Return އިން އައު ލައިނެއް އިތުރުވުން</string>
+    <string name="settings_whatsnew_entry_return_newline_default_summary">Return އަށް ފިތުމުން ޑީފޯލްޓްކޮށް މިހާރު އިތުރުވާނީ އައު ލައިނެކެވެ. Return އިން ފޮނުވަން ބޭނުންނަމަ ސެޓިންގްސް › ސެޝަންތައް އިން “Return ކީއިން ފޮނުވާ” އޮންކުރާށެވެ. ނުވަތަ ހާޑްވެއަރ ކީބޯޑެއްގައި Ctrl+Enter ބޭނުންކުރާށެވެ.</string>
+
+    <!-- 2026-10-20-05-drawer-session-alignment -->
+    <string name="settings_whatsnew_entry_drawer_session_alignment_title">އެއްވަރުކުރެވިފައިވާ ޑްރޯވަރ ކޮންޓްރޯލްތައް</string>
+    <string name="settings_whatsnew_entry_drawer_session_alignment_summary">ފޯނުތަކާއި ޓެބްލެޓްތަކުގައި “ހޯދުން”، “އައު ސެޝަން” އަދި “ސެޓިންގްސް” މިހާރު ހުންނާނީ ސެޝަންގެ ހެޑަރާއި މެސެޖް ފޮއްޓާ ސީދަލަށް އެއްވަރުވެފައެވެ.</string>
+
+    <!-- 2026-10-20-06-call-tray-switch-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_title">އިތުރަށް ހަމަޖެހޭ ކޯލް ކޮންޓްރޯލްތައް</string>
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_summary">ސެޝަން ބަދަލުކުރާއިރުވެސް ކޯލް ވޭވްފޯމް ހުއްޓުމެއްނެތި ހިނގަމުންދެއެވެ. އަދި ސެޝަން ލިސްޓް ހުޅުވާއިރު ކޮންޓްރޯލްތައް އެއް ހަމައެއްގައި ހުރެއެވެ.</string>
+
+    <!-- 2026-10-20-07-voice-delegation-visible-on-admission -->
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_title">އަޑުގެ މެސެޖްތައް ވަގުތުން ފެނުން</string>
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_summary">ސެޝަންގެ އަޕްޑޭޓްތައް ލަސްވިޔަސް، އަޑުން ސެޝަނަށް ފޮނުވާ މެސެޖްތައް ސަރވަރުން ޤަބޫލުކުރާހާ އަވަހަކަށް ފެންނާނެއެވެ.</string>
+
+    <!-- 2026-10-20-08-inline-image-links -->
+    <string name="settings_whatsnew_entry_inline_image_links_title">ފޮޓޯ ލިންކް ޕްރިވިއުތައް</string>
+    <string name="settings_whatsnew_entry_inline_image_links_summary">ޖަވާބުތަކުގައި ހުންނަ ލިންކްކޮށްފައިވާ ފޮޓޯތަކުގެ ޕްރިވިއު ބެލުމަށް ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ޓްރާންސްކްރިޕްޓް އިން “ފޮޓޯ ލިންކް ޕްރިވިއުތައް” އޮންކުރާށެވެ. ތަމްބްނެއިލްއަކަށް ފިތާލުމުން ފުލް ސްކްރީންގައި ހުޅުވި ޒޫމްކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-20-09-smooth-link-preview-arrival -->
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_title">އިތުރަށް އޮމާން ލިންކް ޕްރިވިއުތައް</string>
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_summary">ލިންކް ޕްރިވިއުތައް ލޯޑްވާއިރު މަޑުމަޑުން ފެންނަމުންދެއެވެ. އަދި ސުރުޚީގެ އުސްމިން ބަދަލުވާއިރު ތިރީގައިވާ ރޯތައް އޮމާންކޮށް ޖެހިލައެވެ.</string>
+
+    <!-- 2026-10-20-10-subagent-capsule-press -->
+    <string name="settings_whatsnew_entry_subagent_capsule_press_title">ވަށްކޮށްފައިވާ ޙަރަކާތު ކެޕްސޫލް</string>
+    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">ސަބްއޭޖެންޓު އަދި ޝެލް ކެޕްސޫލަށް ފިތާއިރުވެސް އޭގެ ވަށް ކޮޅުތައް އެގޮތުގައި ހުރެއެވެ.</string>
+
+    <!-- 2026-10-20-11-advanced-settings-open -->
+    <string name="settings_whatsnew_entry_advanced_settings_open_title">އިތުރަށް ފަސޭހަ އެޑްވާންސްޑް ސެޓިންގްސް</string>
+    <string name="settings_whatsnew_entry_advanced_settings_open_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް ގައި ހުންނަ ހުރިހާ ތަޖުރިބާތަކެއް މިހާރު ހުންނާނީ ހުޅުވިފައިވާ ގްރޫޕްތަކުގައެވެ. މޮޑެލް ޕިކަރުތައް ވަނީ އެއް “މޮޑެލް ޕިކަރ” އިޚްތިޔާރަކަށް ގެނެވިފައެވެ. އަދި އިޚްތިޔާރެއް ބަދަލުކުރަން އެ ރޯގެ ކޮންމެ ތަނަކަށްވެސް ފިތާލެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-20-12-revert-to-here -->
+    <string name="settings_whatsnew_entry_revert_to_here_title">މިހިސާބަށް ރުޖޫޢަކުރާ</string>
+    <string name="settings_whatsnew_entry_revert_to_here_summary">ތިބާގެ މެސެޖެއްގައި ހިފަހައްޓާލައި “މިހިސާބަށް ރުޖޫޢަކުރާ” ޚިޔާރުކުރުމުން އެ ހިސާބަށް އެނބުރި ގޮސް މެސެޖަށް ބަދަލު ގެނެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_1">މެސެޖްގެ ލިޔުމާއި، ފޮޓޯތަކާއި ފައިލްތައް އަނބުރާ މެސެޖް ފޮއްޓަށް އާދެއެވެ.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_2">އައު މެސެޖެއް ފޮނުވަންދެން، “އަންޑޯ” އިން އެ ބައިތަކާއި ފައިލްތަކަށް ގެނައި ބަދަލުތައް އަނބުރާ ގެނެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_3">މި އިޚްތިޔާރު ފެންނާނީ އޭޖެންޓު މަސައްކަތް ނުކުރާ ވަގުތުތަކުގައެވެ.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_example">ކުރިން ފޮނުވި މެސެޖެއްގައި ހިފަހައްޓާލައި “މިހިސާބަށް ރުޖޫޢަކުރާ” ޚިޔާރުކުރާށެވެ.</string>
+
+    <!-- 2026-10-20-13-drag-from-transcript -->
+    <string name="settings_whatsnew_entry_drag_from_transcript_title">ސެޝަނުން ދަމާލައިގެން ގެންދިއުން</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_summary">ކޯޑް، ފޮޓޯ، ފައިލް، ލިންކް އަދި މެސެޖްތަކުގައި ހިފަހައްޓާލައިގެން ސެޝަނުން ބޭރަށް އެހެން އެޕްތަކަށް ދަމާލައިގެން ގެންދެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_1">ކޯޑް ބްލޮކްތައް ލިބޭނީ އޭގެ ބަހާއެކު ލިޔުމުގެ ގޮތުގައެވެ.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_2">އޭޖެންޓު ލިޔުނު ފޮޓޯތަކާއި ފައިލްތައް ލިބޭނީ ފައިލްގެ ގޮތުގައެވެ.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_3">އޭގެއިން ކޮންމެ އެއްޗެއްވެސް މެސެޖް ފޮއްޓަށް ދޫކޮށްލައިގެން އެޓޭޗް ނުވަތަ ޕޭސްޓް ކުރެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_4">ސްކްރޯލް ކުރުމާއި، ލިޔުން ހޮވުމާއި، މެނޫތައް ކުރިއެކޭ އެއްގޮތަށް މަސައްކަތް ކުރާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_example">ޖަވާބެއްގައިވާ ކޯޑް ލައިނެއް ހޮވުމަށްފަހު، އެ ލިޔުމުގައި އޮބަހައްޓައިގެން Notes އަށް ދަމާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_prompt">ސްޓްރިންގެއް އެކޮޅުކޮޅުން ޖަހާލާ ކުރު Swift ފަންކްޝަނެއް ކޯޑް ބްލޮކެއްގައި ލިޔެދޭށެވެ.</string>
+
+    <!-- 2026-10-20-14-tuning-glass-tap-targets -->
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_title">ފަސޭހަ ޓިއުނިންގ ކޮންޓްރޯލްތައް</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_summary">ލައްޕާލާފައިވާ ޓިއުނިންގ ޕިލް އާއި އަރިމަތީ ޓެބްގައި ޓެޕްކުރެވޭ ސަރަހައްދު ބޮޑުކޮށްފިއެވެ.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_detail_1">އޭގެ ގްލާސް ސިފަ ހުންނާނީ ހަމަ އެ ސައިޒުގައެވެ.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_example">ޓިއުނިންގ ޕެނަލް ލައްޕާލުމަށްފަހު، އޭގެ ޕިލް ނުވަތަ ޓެބްގެ އަރިމައްޗާ ކައިރީގައި ޓެޕްކޮށްލާ</string>
+
+    <!-- 2026-10-20-15-new-session-project-continuity -->
+    <string name="settings_whatsnew_entry_new_session_project_continuity_title">ތަރުތީބު ނުގެއްލި ޕްރޮޖެކްޓް ހޮވުން</string>
+    <string name="settings_whatsnew_entry_new_session_project_continuity_summary">ޕްރޮޖެކްޓެއް ހޮވާއިރު ފަހުގެ ފޯލްޑަރތަކުގެ ތަރުތީބު ނުގެއްލި ހުންނާނެއެވެ. އަދި ހެޑަރގެ ނަން މަޑުމަޑުން ބަދަލުވެ، ޕްރޮޖެކްޓް ޝީޓުގައި ފޯލްޑަރ ޕާތުތައް އިތުރަށް ސާފުކޮށް ފެންނާނެއެވެ.</string>
+
+    <!-- 2026-10-20-16-simple-session-loading -->
+    <string name="settings_whatsnew_entry_simple_session_loading_title">ހިމޭންކޮށް ސެޝަން ލޯޑްވުން</string>
+    <string name="settings_whatsnew_entry_simple_session_loading_summary">ސެޝަނެއް ލޯޑްވާން ކުޑަ ވަގުތުކޮޅެއް ނަގާނަމަ އެކަނި ކުޑަ، ހަރަކާތެއް ނެތް ލޯގޯއެއް މަޑުމަޑުން ފެނި، ދެން މެސެޖްތަކަށް ބަދަލުވެގެންދާނެއެވެ.</string>
+
+    <!-- 2026-10-20-17-voice-route-consistency -->
+    <string name="settings_whatsnew_entry_voice_route_consistency_title">އަޑު ގުޅުމުގެ އިސްލާހުތައް</string>
+    <string name="settings_whatsnew_entry_voice_route_consistency_summary">ސަރވަރުން ކޯލްތައް ހިންގާއިރު Grok އިން ތިބާގެ xAI ކީ ބޭނުންކުރަމުން ގެންދާނެއެވެ. އަދި Gemini އިން އަމިއްލަ ނަން ރަނގަޅަށް ދެނެގަންނާނެއެވެ.</string>
+
+    <!-- 2026-10-20-18-call-tray-edge-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_title">ކޯލް ޓްރޭގެ ހަރަކާތް</string>
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_summary">ކޯލް ޓްރޭ ހުޅުވޭއިރާއި ޑްރޯވަރގެ ތެރެއަށް ވަދެ ނުކުންނައިރު، އޭގެ ވޭވްފޯމް ވަށްކޮށް ހުންނަ އަރިމައްޗާ އެއްގޮތަށް ހަރަކާތްކުރާނެއެވެ.</string>
+
+    <!-- 2026-10-21-01-call-tray-keyboard-return -->
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_title">ކޯލް ޓްރޭ އެނބުރި އައުން</string>
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_summary">ޑްރޯވަރ ބަންދުވެ ކީބޯޑް އަލުން ފެންނައިރުވެސް ކޯލް ޓްރޭ ފެންނަން ހުންނާނެއެވެ.</string>
+
+    <!-- 2026-10-21-02-drawer-title-fade -->
+    <string name="settings_whatsnew_entry_drawer_title_fade_title">އިތުރަށް ފުރިހަމަ ސެޝަން ސުރުޚީތައް</string>
+    <string name="settings_whatsnew_entry_drawer_title_fade_summary">ސައިޑްބަރގައިވާ ދިގު ސެޝަން ސުރުޚީތައް ތިން ތިކިން ކުރުކޮށްލުމުގެ ބަދަލުގައި، އަރިމައްޗާ ހަމައަށް ގޮސް މަޑުމަޑުން ފަނޑުވެގެންދާނެއެވެ.</string>
+
+    <!-- 2026-10-21-03-call-sounds-from-the-tap -->
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_title">އަވަސް ކޯލް އަޑުތައް</string>
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_summary">ޓެޕްކުރާތާ ދެތިން ސިކުންތު ފަހުން ފެށުމުގެ ބަދަލުގައި، ކޯލް ގުޅޭއިރު އިވޭ ޕިންގް އަޑުތައް ފުރަތަމަ ހަރަކާތާއެކު ފެށޭނެއެވެ.</string>
+
+    <!-- 2026-10-21-04-calm-wireframe-launch -->
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_title">މަޑުމައިތިރި ލޯޑްވުން</string>
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_summary">ކޭޝްކޮށްފައިވާ ސެޝަންތައް ވަގުތުން ހުޅުވޭނެއެވެ. ލޯޑްވާން ކުޑަ ވަގުތުކޮޅެއް ނަގާ ސެޝަންތަކުގައި މަޑުމަޑުން ވިދަމުންދާ މެސެޖް ބަބުލްތަކެއް ފެނި، ދެން ތިބާގެ މެސެޖްތަކަށް ބަދަލުވެގެންދާނެއެވެ.</string>
+
+    <!-- 2026-10-21-05-request-dictation-last-line -->
+    <string name="settings_whatsnew_entry_request_dictation_last_line_title">އަޑުން ލިޔުމުގެ ނިމޭ ބައި ފެނުން</string>
+    <string name="settings_whatsnew_entry_request_dictation_last_line_summary">iOS 26 ގައި، އިންތިޒާރުގައިވާ ރިކުއެސްޓެއްގެ ޖަވާބު ފޮއްޓަށް ދިގުކޮށް އަޑުން ލިޔެ ނިންމާލުމުން، މެދުތެރޭގެ ލިޔުމުގެ ބަދަލުގައި އެންމެ ފަހު ލައިންތައް ފެންނާނެއެވެ.</string>
+
+    <!-- 2026-10-21-06-first-run-pairing-fixes -->
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_title">ފުރަތަމަ ޕެއަރ ކުރުން އިތުރަށް ސާފު</string>
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">ކްލިޕްބޯޑުގައި އެއްވެސް އެއްޗެއް ނެތި ޕޭސްޓް ކުރަން އުޅޭނަމަ ޕޭސްޓް ކައިރީގައި އެކަން އަންގައިދޭނެއެވެ. އަދި ސެޓަޕްގައި ބައި މިނެޓު ތެރޭގައި ރިމޯޓް އެކްސެސް ލިބޭނެކަމަކަށް ދެން ނުބުނާނެއެވެ.</string>
+
+    <!-- 2026-10-21-07-welcome-pairing-copy -->
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode އެޕުން ޕެއަރ ކުރުން</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">މަރުހަބާ ސްކްރީނުން ކޮމްޕިއުޓަރުގައިވާ OpenCode ގެ ސެޓިންގްސް → ޕެއަރ ކުރުން، ނުވަތަ ޓާމިނަލްގައި /pair ބޭނުންކުރަން މަގުދައްކައިދޭނެއެވެ. އަދި OpenCode އިންސްޓޯލް ނުކުރާ ފަރާތްތަކަށް އިންސްޓޯލް ކޮމާންޑްވެސް ހިމަނާފައިވާނެއެވެ.</string>
+
+    <!-- 2026-10-21-08-session-id-links -->
+    <string name="settings_whatsnew_entry_session_id_links_title">ސެޝަން ލިންކްތައް</string>
+    <string name="settings_whatsnew_entry_session_id_links_summary">ޖަވާބެއްގައި ހިމެނޭ ސެޝަން ID އެއް ފެންނާނީ އެ ސެޝަންގެ ސުރުޚީގެ ގޮތުގައެވެ. ސެޝަން ހުޅުވަން އޭގައި ޓެޕްކޮށްލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_1">ސަބްއޭޖެންޓެއްގެ ID ހުޅުވޭނީ ތިބާ ތިބި ސެޝަންގެ މަތިންނެވެ. އަދި ފަހަތް އަށް ފިތާލުމުން އެނބުރި އާދެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_2">އޭގެ ID ކޮޕީކުރަން އޮބަހައްޓާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_3">މި ސަރވަރަށް ނޭނގޭ ID އެއް ފެންނާނީ ކުރުކޮށްފައެވެ.</string>
+    <string name="settings_whatsnew_entry_session_id_links_example">އެހެން ސެޝަނެއްގެ ID ބުނެދޭން އޭޖެންޓު ގާތު އެހުމަށްފަހު، އެ ސުރުޚީގައި ޓެޕްކޮށްލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">އަހަރެންގެ އެންމެ ފަހުގެ ފަސް OpenCode ސެޝަން، އެ ސެޝަންތަކުގެ ID ތަކާއެކު ލިސްޓުކޮށްދޭށެވެ.</string>
+
+    <!-- 2026-10-21-10-ipad-multiple-windows -->
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_title">ޓެބްލެޓްގައި ގިނަ ވިންޑޯތައް</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_summary">ޓެބްލެޓްގައި، ވަކި ވިންޑޯތަކުގައި ސެޝަންތައް ހުޅުވައި، ދެ ވިންޑޯ ޖެހިޖެހިގެން ބެހެއްޓޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_1">ސައިޑްބަރގައިވާ ސެޝަނެއްގައި އޮބަހައްޓައި، އައު ވިންޑޯއެއްގައި ހުޅުވާ ހޮވާށެވެ.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_2">ކޮންމެ ވިންޑޯއެއްގައިވެސް ވަކި ސެޝަނަކާއި، ސައިޑްބަރއަކާއި، މެސެޖް ފޮއްޓެއް ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_3">ޕިންކޮށްފައިވާ ތަކެއްޗާއި، ކިޔާފައިވާ ސެޝަންތަކާއި، ތިބާގެ ސަރވަރތައް ހުރިހާ ވިންޑޯއެއްގައިވެސް ހުންނާނީ އެއްގޮތަށެވެ.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_4">ވިންޑޯތައް އަލުން ހުޅުވޭނީ ކުރިން ދެއްކި ސެޝަނަށެވެ.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_example">ސައިޑްބަރގައިވާ ސެޝަނެއްގައި އޮބަހައްޓައި، އައު ވިންޑޯއެއްގައި ހުޅުވާ ހޮވުމަށްފަހު، ފުރަތަމަ ވިންޑޯ ކައިރީގައި ބަހައްޓާށެވެ.</string>
+
+    <!-- 2026-10-21-11-plain-launch -->
+    <string name="settings_whatsnew_entry_plain_launch_title">ސާދާކޮށް ހުޅުވުން</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">ލޯޑިންގ އެނިމޭޝަނަކާ ނުލައި، OpenCode ސާދާ ސްކްރީނެއްގައި ހުޅުވި، ތައްޔާރުވުމާއެކު ސީދާ ތިބާގެ ސެޝަނަށް ބަދަލުވާނެއެވެ.</string>
+
+    <!-- 2026-10-21-12-breath-ping-call-sounds -->
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">މަޑު ކޯލް އަޑުތައް</string>
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_summary">ކޯލް ގުޅޭއިރާއި، ޕިންގްވާއިރާއި، ކޯލް ކަނޑާލާއިރު ވާހަކަދެއްކުމަށް އުނދަގޫނުވާނެހެން މަޑު، ލުއި އަޑުތަކެއް އިވޭނެއެވެ.</string>
+
+    <!-- 2026-10-21-13-smoother-session-list -->
+    <string name="settings_whatsnew_entry_smoother_session_list_title">އިތުރަށް އޮމާން ސެޝަން ލިސްޓް</string>
+    <string name="settings_whatsnew_entry_smoother_session_list_summary">ސެޝަންތައް މަސައްކަތް ކުރަމުންދާއިރުވެސް ސައިޑްބަރގެ ސެޝަން ލިސްޓް އޮމާންކޮށް ސްކްރޯލް ވާނެއެވެ. އަދި ސެޝަނެއްގައި އޮބަހެއްޓުމުން އެ ބަރީގެ ސައިޒަށް ބަދަލެއް ނައިސް އޭގެ މެނޫ ހުޅުވޭނެއެވެ.</string>
+
+    <!-- 2026-10-22-01-whats-new-actions -->
+    <string name="settings_whatsnew_entry_whats_new_actions_title">އައު ކަންކަމުން ހުޅުވައި ތަޖުރިބާކުރުން</string>
+    <string name="settings_whatsnew_entry_whats_new_actions_summary">އައު ކަންކަމުގައިވާ ކޮންމެ ބައެއްގެ ޞަފްޙާގައި، ތީމްތައް ފަދަ އޭގެ ސެޓިންގ ހުޅުވާލެވޭ، ނުވަތަ ތަޖުރިބާކޮށްލަން ޕްރޮމްޕްޓެއް ލިޔެފައިވާ އައު ސެޝަނެއް ފަށައިދޭ ބަޓަނެއް ހުންނާނެއެވެ.</string>
+
+    <!-- 2026-10-22-02-project-icons-current-discovery -->
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_title">ޕްރޮޖެކްޓް އައިކޮންގެ އިސްލާހުތައް</string>
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_summary">ޕްރޮޖެކްޓް އައިކޮންތައް އޮންކޮށްފައިވާނަމަ، Icon Composer ބަންޑަލްތަކުން ސަރވަރަށް ފެންނަ އައިކޮންތައްވެސް ސައިޑްބަރގައި ދައްކާނެއެވެ.</string>
+
+    <!-- 2026-10-22-03-new-divider-off-page -->
+    <string name="settings_whatsnew_entry_new_divider_off_page_title">ބޭނުންވާއިރު އެކަނި \"އައު\"</string>
+    <string name="settings_whatsnew_entry_new_divider_off_page_summary">އައު މެސެޖްތައް ވަކިކުރާ ރޮނގުގެ ތަޖުރިބާ އޮންކޮށްފައިވާނަމަ، ސްކްރީނަށް ފެތޭ ވަރަށްވުރެ ގިނަ މެސެޖް އައިސްފައިވާއިރު އެކަނި، އަލަށް އައި މެސެޖްތައް \"އައު\" އިން ފާހަގަކޮށްދޭނެއެވެ.</string>
+
+    <!-- 2026-10-22-04-catch-up-all-caught-up-row -->
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_title">ހުރިހާ އެއްޗެއް ކިޔައި ނިމިއްޖެ</string>
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_summary">ކެޗް އަޕްގައިވާ އެންމެ ފަހު ސެޝަން ކިޔުމުން ސީދާ ސައިޑްބަރއަށް އެނބުރި އާދެވޭނެއެވެ. އަދި ކެޗް އަޕް އަމިއްލައަށް \"ހުރިހާ އެއްޗެއް ކިޔައި ނިމިއްޖެ\" ކަމަށް ފާހަގަވާނެއެވެ.</string>
+
+    <!-- 2026-10-23-01-session-mentions -->
+    <string name="settings_whatsnew_entry_session_mentions_title">ސެޝަންތައް މެންޝަން ކުރުން</string>
+    <string name="settings_whatsnew_entry_session_mentions_summary">ކޮމްޕޯޒަރ އޮޓޯކޮމްޕްލީޓް ތަޖުރިބާ އޮންކޮށްފައި ހުންނައިރު، ޑެސްކްޓޮޕްގައި ފަދައިން @ ޖަހައިގެން އެހެން ސެޝަނެއްގެ ސުރުޚީއިން އެ ސެޝަން މެންޝަން ކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-23-02-gpt-live-own-key -->
+    <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live ކީތައް</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live ކޯލްތަކުގައި ތިބާގެ އަމިއްލަ OpenAI ކީ، ސަރވަރގެ OpenAI ކީ، ނުވަތަ އޭގެ OpenCode Console ގުޅުން ބޭނުންކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-23-03-pair-opens-drawer -->
+    <string name="settings_whatsnew_entry_pair_opens_drawer_title">ހުއްޓާލި ހިސާބުން ކުރިއަށް</string>
+    <string name="settings_whatsnew_entry_pair_opens_drawer_summary">އައު ކޮމްޕިއުޓަރެއް ޕެއަރ ކުރުމަށްފަހު، ހުސް ސެޝަނެއްގައި ބެހެއްޓުމުގެ ބަދަލުގައި، އޭގެ ފަހުގެ ސެޝަންތަކާއެކު ސައިޑްބާރ ހުޅުވޭނެއެވެ. އޭރުން ސެޝަނެއް ޚިޔާރުކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-23-04-voice-server-picker -->
+    <string name="settings_whatsnew_entry_voice_server_picker_title">އަޑު ސަރވަރެއް ހޮވާ</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">ސެޓިންގްސް › އަޑު › އަޑު ޕްރޮވައިޑަރ އިން، ކޯލްތައް ގެންދާނެ ރައްކާކޮށްފައިވާ ސަރވަރެއް ނުވަތަ މި %1$s ގައިވާ ތިބާގެ އަމިއްލަ OpenAI އެކައުންޓް ޚިޔާރުކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-24-01-living-orb-floats -->
+    <string name="settings_whatsnew_entry_living_orb_floats_title">ކޮންމެ ތަނެއްގައިވެސް ފްލޯޓްވާ ލިވިންގ އޯބް</string>
+    <string name="settings_whatsnew_entry_living_orb_floats_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ކޯލްތައް ގައިވާ ފްލޯޓްވާ ކޯލް ސްޓައިލަކީ މިހާރު ލިވިންގ އޯބް އެވެ. މިއީ ކުރިއަށްވުރެ ބޮޑު، ސެޓިންގްސް އާއި ކޮންމެ ސްކްރީނެއްގެ މަތީގައިވެސް ހުންނަ އޯބެކެވެ. އަދި އެއްފަހަރާ ވާހަކަދައްކާއިރު ދެ އަޑަށް ދެ ކުލައިގައި ހަރަކާތްކުރެއެވެ. ކާޑަކަށް ބޮޑުކުރަން އޭގައި ޓެޕްކޮށްލާ، މުޅި ކޯލާއި ޓްރާންސްކްރިޕްޓް ބަލަން މައްޗަށް ދަމާލާ، އަދި އަލުން ކުޑަކުރަން ތިރިއަށް ދަމާލާށެވެ. ކޯލް ސްޓައިލްގެ ތިރީގައިވާ އޯބް އިން އޭގެ ސިފަ ބަދަލުކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-24-02-new-messages-divider-on -->
+    <string name="settings_whatsnew_entry_new_messages_divider_on_title">އައު މެސެޖްތަކުގެ ޑިވައިޑަރ</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_summary">ތިބާ އެޕްގައި ނެތް ވަގުތު ލިބޭ ޖަވާބެއް ސްކްރީނަށްވުރެ ދިގުނަމަ، ސެޝަން ހުޅުވޭނީ އެ ޖަވާބުގެ ފެށޭ ތަނުގައިވާ “އައު” ޑިވައިޑަރ އާއެކުގައެވެ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_1">ސްކްރީނަށް ފިޓްވާ ޖަވާބެއް ހުޅުވޭނީ ޑިވައިޑަރއަކާ ނުލައި އެންމެ ތިރިންނެވެ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_2">ތިބާ ބަލަން ހުއްޓައި ސްޓްރީމްވަމުން އަންނަ ޖަވާބުތަކުގައި ފާހަގައެއް ނުޖެހޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_3">ނިމެންދެން ތިރިއަށް ކިޔައިލުމުން ޑިވައިޑަރ ފިލައިދާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_4">ސެޓިންގްސް › ސެޝަންތައް އިން މިއީ އޮފްކުރެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_example">ދިގު ޖަވާބަކަށް އެދިފައި، ނިމެންދެން އެހެން އެޕަކަށް ގޮސްފައި އަލުން އެނބުރި އަންނާށެވެ.</string>
+
+    <!-- 2026-10-24-03-composer-keyboard-morph -->
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_title">ކީބޯޑާއެކު ހަރަކާތްކުރާ ކޮމްޕޯޒަރ</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_summary">ކޮމްޕޯޒަރގެ ކޮންޓްރޯލްތައް ކީބޯޑާއެކު ހުޅުވި، ކީބޯޑު މައްޗަށާއި ތިރިއަށް ދަމާއިރު އޭއާއެކު ހަރަކާތްކުރެއެވެ.</string>
+
+    <!-- 2026-10-24-04-composer-photo-viewer -->
+    <string name="settings_whatsnew_entry_composer_photo_viewer_title">ފުލް ސްކްރީން ކޮމްޕޯޒަރ ފޮޓޯތައް</string>
+    <string name="settings_whatsnew_entry_composer_photo_viewer_summary">ކޮމްޕޯޒަރގައިވާ ފޮޓޯއެއް ފުލް ސްކްރީންކޮށް ބަލަން އޭގައި ޓެޕްކޮށްލާ، ފޮޓޯތަކުގެ މެދުގައި ސްވައިޕްކޮށް، ފޮނުވުމުގެ ކުރިން ބޭނުންނުވާ ފޮޓޯއެއް ނައްތާލެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-24-05-plus-menu-photo-picker -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_title">އައު ފޮޓޯ ޕިކަރ</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ކޮމްޕޯޒަރ އިން އައު ޕްލަސް މެނޫ އޮންކޮށްގެން، + މެނޫއިން ސީދާ ފަހުގެ 8 ފޮޓޯއާ ހަމައަށް ހޮވައި، ހުރިހާ ފޮޓޯތައް ބަލައި، އެ ފޮޓޯތައް ކޮމްޕޯޒަރަށާއި ސެޝަނަށް އުދުހިގެންދާ މަންޒަރު ބަލާލެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-24-06-project-icons-lit -->
+    <string name="settings_whatsnew_entry_project_icons_lit_title">އަލި ޕްރޮޖެކްޓް އައިކޮންތައް</string>
+    <string name="settings_whatsnew_entry_project_icons_lit_summary">ޕްރޮޖެކްޓް އައިކޮންތައް އޮންކޮށްފައި ހުންނައިރު، ސައިޑްބާރގެ އައިކޮންތަކުގައި އަލިކަމެއް ހުރެއެވެ: މަތިން މަޑު އައްޔަކާއި، ރީތި ބިއްލޫރި ކައިރިއަކާއި، ލުއި ހިޔަންޏެއް ފެންނާނެއެވެ.</string>
+
+    <!-- 2026-10-24-07-session-live-activity -->
+    <string name="settings_whatsnew_entry_session_live_activity_title">ސެޝަން ލައިވް އަޕްޑޭޓްތައް</string>
+    <string name="settings_whatsnew_entry_session_live_activity_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ޑްރޯވަރ އިން ސެޝަން ލައިވް އަޕްޑޭޓްތައް އޮންކޮށްގެން، ތިބާ ފޮނުވާ މަސައްކަތެއް ނިމެންދެން ނުވަތަ ތިބާގެ އިންޕުޓް ބޭނުންވަންދެން ލައިވް ނޮޓިފިކޭޝަނަކުން ލޮކް ސްކްރީނުގައިވެސް ބެލޭނެއެވެ.</string>
+
+    <!-- 2026-10-24-08-sign-in-failed-edit-server -->
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_title">ގަބޫލުނުކުރި ސައިން އިން ރަނގަޅުކުރުން</string>
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_summary">ސަރވަރއިން ތިބާގެ ޕާސްވޯޑް ގަބޫލުނުކުރާނަމަ، ފައިދާއެއް ނުކުރާ އަލުން ޖައްސަވާ ގެ ބަދަލުގައި ސައިޑްބާރގެ ސަރވަރ މެނޫއިން މިހާރު ފެންނާނީ ސަރވަރ އެޑިޓް ކުރާ… އެވެ. ވެލްކަމް ސްކްރީނުގައި މިހާރު ޓާމިނަލްގައި opencode pair --remote ޖެހުމަށް އިރުޝާދު ދެއެވެ.</string>
+
+    <!-- 2026-10-25-01-voice-app-screenshot -->
+    <string name="settings_whatsnew_entry_voice_app_screenshot_title">އަޑު ސްކްރީންޝޮޓްތައް</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_summary">އަޑު ކޯލެއްގައި “މިތަން ބަލާބަލަ” އޭ ބުނުމުން، ތިބާގެ ޚިޔާލާއެކު އެޕްގެ ސްކްރީން ސެޝަނަކަށް ފޮނުވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_1">ފޮނުވޭނީ ހަމައެކަނި އެޕްގެ ސްކްރީނާއި، ސްކްރީންގެ ނަމާއި، ކޯލާއި އެޕްގެ ހާލަތެވެ.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_2">އޭއާއެކު ކޯލް ލޮގް ނުވަތަ ފަހުގެ އެޕް ލޮގްތައް ފޮނުވަން އެދެވިދާނެއެވެ؛ އެޑްރެސްތަކާއި ޕާސްވޯޑް ފަދަ މައުލޫމާތު ހުންނާނީ ފޮރުވާފައެވެ.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_3">ސައިން އިން ސްކްރީނެއް ނުވަތަ ޕާސްވޯޑް ގޮޅިއެއް ފެންނަން ހުންނަ ވަގުތު ސްކްރީންޝޮޓެއް ނުނަގާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_example">އަޑު ކޯލެއްގައި ބުނޭ “ސްކްރީންޝޮޓެއް ނަގާ، މި ރޯ ހުރީ ސީދާކޮށެއް ނޫން”</string>
+
+    <!-- 2026-10-25-02-voice-background-results -->
+    <string name="settings_whatsnew_entry_voice_background_results_title">ކޯލްތަކުގައި ބެކްގްރައުންޑް ނަތީޖާތައް</string>
+    <string name="settings_whatsnew_entry_voice_background_results_summary">ކޯލެއްގެ ތެރޭގައި ތިބާ އެދުނު ސެޝަނަކުން ބެކްގްރައުންޑްގައި މަސައްކަތް ފަށާފައި، އެ މަސައްކަތް ނިމުމާއެކު، ތިބާ އެހެން ކަމަކަށް ބަދަލުވެފައި ވީނަމަވެސް އޭގެ ނަތީޖާ ކޯލުން ކިޔައިދޭނެއެވެ.</string>
+
+    <!-- 2026-10-25-03-sound-effects-experiment -->
+    <string name="settings_whatsnew_entry_sound_effects_experiment_title">ސައުންޑް އިފެކްޓްތައް</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_summary">ޖަވާބުތަކާއި، އެދުންތަކާއި، ކެޗް އަޕް އަދި ނާކާމިޔާބުވާ ފޮނުވުންތަކަށް ހެޕްޓިކްސްއާއެކު މަޑު އަޑުތަކެއް ޖަހާ ތަޖުރިބާއެކެވެ.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_1">ސައިލެންޓް އަދި ވައިބްރޭޓް މޯޑުގައި މި އަޑުތައް މިއުޓްވާނެއެވެ. އަދި މިއުޒިކް މެދުނުކެނޑި ޕްލޭވާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_2">ކޯލެއްގައި، އަޑުން ލިޔާއިރު، މީޑިއާ ޕްލޭވާއިރު، އަދި ބެކްގްރައުންޑްގައި މި އަޑުތައް ނީވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_3">ސްވިޗްގެ ތިރީގައި ވޮލިއުމް އަދި އިޚްތިޔާރީ ފޮނުވާ އަޑު ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_example">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް އިން ސައުންޑް އިފެކްޓްތައް އޮންކޮށްފައި، އެހެން ސެޝަނެއްގައި ޖަވާބަކަށް މަޑުކޮށްލާށެވެ</string>
+
+    <!-- 2026-10-25-90-session-title-first-prompt -->
+    <string name="settings_whatsnew_entry_session_title_first_prompt_title">ފުރަތަމަ ޕްރޮމްޕްޓުން ސުރުޚީ</string>
+    <string name="settings_whatsnew_entry_session_title_first_prompt_summary">ސުރުޚީއެއް ނެތް ސެޝަންތަކުގައި ސަރވަރއިން ނަމެއް ދެންދެން، އޭގެ ފުރަތަމަ ޕްރޮމްޕްޓް އެއް ފޮޅުވަތުގައި ދައްކާނެއެވެ.</string>
+
+    <!-- 2026-10-26-01-settings-sessions-page -->
+    <string name="settings_whatsnew_entry_settings_sessions_page_title">ސެޝަންތަކުގެ ސެޓިންގްސް</string>
+    <string name="settings_whatsnew_entry_settings_sessions_page_summary">ސެޓިންގްސްގައި އައު ސެޝަންތައް ޞަފްޙާއެއް ހިމެނިއްޖެއެވެ. އޭގައި ރިޓާން ކީއިން ފޮނުވުން ގެ މަތީގައި އައު މެސެޖްތަކުގެ ޑިވައިޑަރ ހުރެއެވެ. އަދި އެޑްވާންސްޑް މިހާރު ބެހިފައިވަނީ ދެ ބަޔަކަށެވެ: އެކްސްޕެރިމެންޓަލް އަދި ޑިވެލޮޕަރ އެވެ.</string>
+
+    <!-- 2026-10-26-02-project-icons-default -->
+    <string name="settings_whatsnew_entry_project_icons_default_title">ޕްރޮޖެކްޓް އައިކޮންތައް އޮން</string>
+    <string name="settings_whatsnew_entry_project_icons_default_summary">ސެޝަން ސުރުޚީތަކުގެ ކައިރީގައި މިހާރު ޕްރޮޖެކްޓް އައިކޮންތައް ދައްކާނެއެވެ. ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް އިން މިއީ އޮފްކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-26-03-plus-menu-over-keyboard -->
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_title">ކީބޯޑު މަތީގައި ފޮޓޯތައް</string>
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_summary">އައު ޕްލަސް މެނޫ އޮންކޮށްފައި ހުންނައިރު، + މެނޫ ހުޅުވޭނީ ކީބޯޑުގެ މަތީގައެވެ. އަދި ފޮޓޯތައް އޭގެ ތެރެއިން ސްކްރީންގެ ކައިރިތަކާ ހަމައަށް ބޮޑުވެ، ކީބޯޑު ފޮރުވުމަކާ ނުލައި އަލުން ލެއްޕޭނެއެވެ.</string>
+
+    <!-- 2026-10-26-04-living-orb-connect-motion -->
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_title">އޯބް ގުޅުވުމުގެ ހަރަކާތް</string>
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_summary">ލިވިންގ އޯބް އޮންކޮށްފައި ހުންނައިރު، ކޯލް ގުޅޭ ވަގުތު ކޯލް ބަޓަން އޯބަށް އުފުލި އެނބުރެން ފަށާނެއެވެ. އަދި ކޯލް ނިމުމުން އަލުން ބަޓަނަށް ތިރިވާނެއެވެ. ވަގުތުން އަލުން ގުޅުމުން، ހުއްޓިފައި ހުރުމުގެ ބަދަލުގައި އައު ކޯލެއް ފެށޭނެއެވެ.</string>
+
+    <!-- 2026-10-26-05-living-orb-presets -->
+    <string name="settings_whatsnew_entry_living_orb_presets_title">އޯބް ޕްރީސެޓްތަކާއި ފެންސީ</string>
+    <string name="settings_whatsnew_entry_living_orb_presets_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ކޯލްތައް ގައިވާ ކޯލް ސްޓައިލްގެ ތިރީގައިވާ އޯބް މިހާރު ހުޅުވޭނީ ފެންސީއަށެވެ. މީގައި ބޮޑު ލައިވް ޕްރިވިއުއަކާއި ޕްރީސެޓްތަކުގެ ސަފެއް ހުރެއެވެ. އަމިއްލަ ޕްރީސެޓް ރައްކާކޮށް، ނަން ބަދަލުކޮށް، އަދި ހިއްސާކުރަން ސެޓަޕް ކޮޕީ ނުވަތަ ޕޭސްޓް ކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-10-26-06-send-after-a-pause -->
+    <string name="settings_whatsnew_entry_send_after_a_pause_title">މަޑުޖެހުމަކަށްފަހު އޮމާންކޮށް ފޮނުވުން</string>
+    <string name="settings_whatsnew_entry_send_after_a_pause_summary">މަޑުޖެހުމަކަށްފަހު ފޮނުވާ މެސެޖެއް، ގަޑީގެ ތިރިން ކޮމްޕޯޒަރާ ދިމާލަށް ތިރިވުމުގެ ބަދަލުގައި މިހާރު ސީދާ ކޮމްޕޯޒަރުން އޭގެ ބަބުލްއަށް މައްޗަށް އަރައިގެންދާނެއެވެ.</string>
+
+    <!-- 2026-10-27-01-steadier-round-trip -->
+    <string name="settings_whatsnew_entry_steadier_round_trip_title">ހަމަޖެހޭ ރައުންޑް ޓްރިޕް</string>
+    <string name="settings_whatsnew_entry_steadier_round_trip_summary">ގުޅުމުގެ ކާޑުގައިވާ ms އަދަދަކީ މިހާރު އެންމެ ފަހުގެ ޗެކްތަކުގެ ރޯލިންގ އެވްރެޖެކެވެ. އެހެންކަމުން އެއް ލަސް ޖަވާބަކުން އެ އަދަދު ކުއްލިއަކަށް މައްޗަށް ދިއުމުގެ ބަދަލުގައި ވާނީ ކުޑަ ބަދަލެކެވެ.</string>
+
+    <!-- 2026-10-27-02-drawer-drag-follows-finger -->
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_title">ސައިޑްބާރ ޑްރެގް އިނގިއްޔާއެކު</string>
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_summary">ސައިޑްބާރގައި ދަމާ ސެޝަނެއް މިހާރު ސީދާ ތިބާގެ އިނގިލީގެ ދަށުގައި ހުރެ، ހެޑަރގެ މަތިން ގޮސް، ލިސްޓުގެ ކައިރިތަކުން ސްކްރޯލްވެ، އަދި ދޫކޮށްލުމުން އޮމާންކޮށް މަގާމަށް ޖެހޭނެއެވެ.</string>
+
+    <!-- 2026-10-27-03-inbox-sidebar-experiment -->
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_title">އިންބޮކްސް ސައިޑްބާ</string>
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ޑްރޯވަރ އިން އިންބޮކްސް ސައިޑްބާ އޮންކުރުމުން ސެޝަންތައް އިންބޮކްސްއެއްގެ ގޮތުގައި ފެންނާނެއެވެ: ފުރަތަމަ އިންޕުޓް ބޭނުންވާ ސެޝަންތައް، ދެން ނުކިޔާ ސެޝަންތައް، ކޮންމެ ސެޝަނެއްގެ ޕްރޮޖެކްޓާއި އެންމެފަހުގެ ޖަވާބާއެކުގައެވެ. ކިޔާފައިވާ ކަމަށް ހަދަން ނުވަތަ އާކައިވްކުރަން ސްވައިޕްކޮށްލާށެވެ.</string>
+
+    <!-- 2026-10-28-01-first-pairing-ready-session -->
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_title">ތައްޔާރުވެފައިވާ ފުރަތަމަ ސެޝަން</string>
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">ފުރަތަމަ ކޮމްޕިއުޓަރު ޕެއަރ ކުރުމުން، އޭގެ އެންމެ ފަހުގެ ޕްރޮޖެކްޓުގައި އައު ސެޝަނެއް ހުޅުވި، ތަޖުރިބާކޮށްލަން މަދު ސުވާލުތަކެއް ފެންނާނެއެވެ. އަދި ޓެޕްކޮށްލުމުން ގުޅިފައިވާކަން ޔަޤީންވާނެއެވެ. އަލަށް އިންސްޓޯލްކުރާއިރު އައު ކަންކަން ހުންނާނީ ކުރިން ކިޔާފައިވާ ގޮތަށެވެ.</string>
+
+    <!-- 2026-10-29-01-composer-text-selection -->
+    <string name="settings_whatsnew_entry_composer_text_selection_title">ކޮމްޕޯޒަރގައި ލިޔުން ހޮވުން</string>
+    <string name="settings_whatsnew_entry_composer_text_selection_summary">ޑްރާފްޓެއްގައި ލިޔުން ހޮވާ ހޭންޑްލްތައް ނުވަތަ ލޫޕް ދަމާލުމުން ދެން ކީބޯޑު ފިލައިގެން ނުދާނެއެވެ، އަދި ކޮމްޕޯޒަރ މައްޗަށް ނުވަތަ ތިރިއަށް ނުދަމާނެއެވެ.</string>
+
+    <!-- 2026-10-30-01-voice-waits-for-you -->
+    <string name="settings_whatsnew_entry_voice_waits_for_you_title">ވާހަކަ ނިމެންދެން ކޯލް މަޑުކުރޭ</string>
+    <string name="settings_whatsnew_entry_voice_waits_for_you_summary">އަޑު އޭޖެންޓު ދެން ތިބާ ވާހަކަދައްކަނިކޮށް މެދުކަނޑައެއް ނުލާނެއެވެ: އަޕްޑޭޓްތައް މަޑުކުރާނީ ތިބާގެ ވާހަކަ ނިމެންދެނެވެ، އަދި އޭޖެންޓު ވާހަކަދައްކަނިކޮށް ތިބާ ވާހަކަދެއްކުމުން އޭޖެންޓު ހުއްޓާލާނެއެވެ.</string>
+
+    <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">އަޑު ކޯލްތަކުގައި Wisp ގެ އަޑުތައް</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_summary">ކޯލް ފެށޭނީ ގުޅުވަމުންދާ މަޑު ޝިމަރއަކާއެކު މަޑު ނޭވާއެއްގެ އަޑުންނެވެ. ގުޅުމުން ޗައިމް އަޑެއް އިވޭނެއެވެ. އޭޖެންޓު ކަންކަން ބަލައި، ހުޅުވައި ނުވަތަ ހިންގާއިރު މަޑު ޓިކް އަޑެއް އިވޭނެއެވެ. އަދި ނިމޭއިރު މަޑު ފުންނޭވާއެއްގެ އަޑު އިވޭނެއެވެ. ސެޓިންގްސް › އަޑު › ކޯލް އަޑުތައް އިން އެހެން ސެޓެއް ހޮވިދާނެއެވެ.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">އަޑު އޯބް މިހާރު Wisp އަށް</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">ކޯލްގެ އޯބް މިހާރު ހުންނާނީ Wisp ގެ ސިފައިގައެވެ: ދެ ފަރާތުގެ އަޑުން ދިއްލޭ ތިކިތަކެއްގެ މަތީގައި ބިއްލޫރި ލެންސެއް ހުންނާނެއެވެ. ގުޅުވަމުންދާ، އަޑުއަހާ، މަސައްކަތްކުރާ، ވާހަކަދައްކާ އަދި ތިބާއަށް އިންތިޒާރުކުރާ ޙާލަތްތަކަށް Wisp ގެ ކުލަވަރުތައް ފެންނާނެއެވެ. މިއީ މިހާރު ހަމައެކަނި އޯބް ސްޓައިލް ކަމުން، ކުރީގެ ސްޓައިލްތަކާއި އޯބް ސެޓިންގްސް ވަނީ ނައްތާލާފައެވެ.</string>
+
+    <!-- 2026-10-31-02-move-session-folder-gone -->
+    <string name="settings_whatsnew_entry_move_session_folder_gone_title">ފޯލްޑަރ ނެތުނަސް ސެޝަން ދެމިއޮވޭ</string>
+    <string name="settings_whatsnew_entry_move_session_folder_gone_summary">ނައްތާލާފައިވާ ވޯކްޓްރީއެއް ފަދައިން ސެޝަނެއްގެ ފޯލްޑަރ ގެއްލިފައިވާނަމަ، ފޮނުވުން ނާކާމިޔާބުވުމުން އެ ސެޝަން ޕްރޮޖެކްޓްގެ ފޯލްޑަރަށް ބަދަލުކޮށް އަލުން ފޮނުވަން ހުށަހަޅާނެއެވެ.</string>
+
+    <!-- 2026-11-01-01-call-card-takes-over -->
+    <string name="settings_whatsnew_entry_call_card_takes_over_title">ކޯލް ކާޑު ސްކްރީނުގެ ތިރީގައި</string>
+    <string name="settings_whatsnew_entry_call_card_takes_over_summary">ލިވިންގ އޯބްގައި ކޯލް ކާޑު މިހާރު މެސެޖް ލިޔާ ބައިގެ މަތީގައި ސްކްރީނުގެ ތިރީގައި އެއްވަރުގެ ޖާގައަކާއެކު ފުރިހަމައަށް ފެންނާނެއެވެ. އެހެންކަމުން ކީބޯޑުގެ ސަބަބުން ކާޑު ފިތިގެނެއް ނުދާނެއެވެ. ޓައިޕްކުރަން ބޭނުންނަމަ އަލުން އޯބަށް ކުޑަކޮށްލާށެވެ.</string>
+
+    <!-- 2026-11-01-01-screenshot-shutter -->
+    <string name="settings_whatsnew_entry_screenshot_shutter_title">ސްކްރީންޝޮޓް ޝަޓަރ</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_summary">ސެޝަނަކަށްޓަކައި އެޕް އަމިއްލައަށް ސްކްރީންޝޮޓެއް ނަގާއިރު، ސްކްރީން ފްލޭޝްވެ ޝަޓަރ އަޑެއް އިވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_1">ފްލޭޝް ފެންނާނީ ފޮޓޯ ނެގުމަށްފަހު ކަމުން، ފޮޓޯއަކަށް އަސަރެއް ނުކުރާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_2">Reduce Motion އޮންކޮށްފައިވާނަމަ މަޑު އަނދިރިކަމެއް ފެންނާނެއެވެ، އަދި Dim Flashing Lights އިން އެކަން އޮފްކޮށްދޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_3">ކޯލެއްގައި ޝަޓަރ އަޑު އިވޭނީ ކޯލްގެ ތެރެއިން ކަމުން، އޭޖެންޓަކަށް އެ އަޑެއް ނީވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_example">އަޑު ކޯލެއްގައި “މި ބަލާލަބަލަ” މިހެން ބުނެލާ</string>
+
+    <!-- 2026-11-01-01-voice-says-whats-running -->
+    <string name="settings_whatsnew_entry_voice_says_whats_running_title">ކޯލްގައި ހިނގަމުންދާ ކަންކަން ބުނެދޭ</string>
+    <string name="settings_whatsnew_entry_voice_says_whats_running_summary">ތިބާ އެދުނު ކަމަކަށް ވަގުތު ނަގާނަމަ، ހިމޭންވުމުގެ ބަދަލުގައި ކުރަމުންދާ މަސައްކަތް އަޑު އޭޖެންޓު ބުނެދޭނެއެވެ.</string>
+
+    <!-- 2026-11-01-02-living-orb-default -->
+    <string name="settings_whatsnew_entry_living_orb_default_title">ކޯލްތައް އޯބްގައި ފްލޯޓްވޭ</string>
+    <string name="settings_whatsnew_entry_living_orb_default_summary">އަޑު ކޯލްތައް މިހާރު އެންމެންނަށްވެސް ކޮންމެ ސްކްރީނެއްގެ މަތީގައި ލިވިންގ އޯބްގައި ފްލޯޓްވެފައި ހުންނާނެއެވެ، އަދި މެސެޖް ލިޔާ ބައި ހުސްކޮށް އޮންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_1">ކޯލް ކާޑަށް ބޮޑުކުރަން އޯބަށް ޓެޕްކޮށްލާށެވެ، އަދި މުޅި ކޯލާއި އޭގެ ޓްރާންސްކްރިޕްޓް ބަލަން މައްޗަށް ދަމާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_2">އޯބް ކޮންމެ ތަނަކަށްވެސް ދަމާލެވޭނެއެވެ؛ ސެޝަން ބަދަލުކުރިއަސް ނުވަތަ ސެޓިންގްސް ހުޅުވިއަސް އެ ތަނުގައި ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_3">ސެޓިންގްސް ކައިރީގައިވާ ކޯލް ބަޓަނުން، ސެޝަން ލިސްޓުންވެސް ކޯލެއް ފެށޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_4">ޓްރޭ ވަނީ ނައްތާލާފައެވެ: ކުރިން އެ ބޭނުންކުރި ނަމަވެސް، މިހާރު ކޯލްތައް ފްލޯޓްވާނީ އޯބްގައެވެ.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_5">މިކަން ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ކޯލްތައް › ލިވިންގ އޯބް އިން އޮފްކުރެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_example">ކޯލެއް ފަށާފައި ސެޝަން ލިސްޓް ހުޅުވާލާ: އޯބް ތިބާއާއެކު އަންނާނެ</string>
+
+    <!-- 2026-11-01-02-quicker-send -->
+    <string name="settings_whatsnew_entry_quicker_send_title">އަވަހަށް ފޮނުވުން</string>
+    <string name="settings_whatsnew_entry_quicker_send_summary">މެސެޖެއް ފޮނުވުމުން، ފުރަތަމަ ކޮމްޕޯޒަރގައި މަޑުކުރުމުގެ ބަދަލުގައި، ލިސްޓާއެކު ވަގުތުން އޭގެ ބަބްލްއަށް އަރައިގެންދާނެއެވެ.</string>
+
+    <!-- 2026-11-01-02-share-screen-with-agents -->
+    <string name="settings_whatsnew_entry_share_screen_with_agents_title">އޭޖެންޓުންނާ ސްކްރީން ހިއްސާކުރުން</string>
+    <string name="settings_whatsnew_entry_share_screen_with_agents_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ކޯލްތައް އިން އޭޖެންޓުންނާ ސްކްރީން ހިއްސާކުރުން އޮންކުރުމުން، ކޯލެއްގެ ތެރޭގައި އެޕް ބަލާލަން އޭޖެންޓަށް އެދެވޭނެއެވެ: ފޮޓޯއެއް ފޮނުވަން ހިއްސާކުރުން އަށް ޓެޕްކޮށްލާށެވެ، ނުވަތަ މިހާރަކު ނޫން ހޮވާށެވެ.</string>
+
+    <!-- 2026-11-01-03-audio-in-calls -->
+    <string name="settings_whatsnew_entry_audio_in_calls_title">ކޯލްތަކުގައި އޯޑިއޯ</string>
+    <string name="settings_whatsnew_entry_audio_in_calls_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ކޯލްތައް އިން ކޯލްތަކުގައި އޯޑިއޯ އޮންކުރުމުން، ކޯލެއްގެ ތެރޭގައި އޭޖެންޓަށް މިއުޒިކް ނުވަތަ އޯޑިއޯ ކްލިޕެއް ޕްލޭކޮށްދެވޭނެއެވެ. ދެ ފަރާތުން ކުރެ ފަރާތަކުން ވާހަކަދައްކާއިރު އަޑު މަޑުވާނެއެވެ؛ ކޮމްޕޯޒަރގެ މަތިން އެ ޕޯޒްކުރެވޭނެ ނުވަތަ ހުއްޓާލެވޭނެއެވެ.</string>
+
+    <!-- 2026-11-01-03-open-links-from-calls -->
+    <string name="settings_whatsnew_entry_open_links_from_calls_title">ކޯލްތަކުން ލިންކްތައް ހުޅުވުން</string>
+    <string name="settings_whatsnew_entry_open_links_from_calls_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް › ކޯލްތައް އިން ކޯލްތަކުން ލިންކްތައް ހުޅުވުން އޮންކުރުމުން، ކޯލެއްގެ ތެރޭގައި Uber ދަތުރެއް ފަދަ ލިންކެއް އޭޖެންޓަށް ހުށަހެޅޭނެއެވެ: އޭގެ އެޕްގައި ހުޅުވަން ހުޅުވާ އަށް ޓެޕްކޮށްލާށެވެ، ނުވަތަ މިހާރަކު ނޫން ހޮވާށެވެ.</string>
+
+    <!-- 2026-11-02-01-fold-questions -->
+    <string name="settings_whatsnew_entry_fold_questions_title">ސުވާލުތައް ފަތްޖަހާލުން</string>
+    <string name="settings_whatsnew_entry_fold_questions_summary">ކޮމްޕޯޒަރގެ މަތީގައި ކުޑަ ބާރއަކަށް ފަތްޖަހާލަން ސުވާލެއް ތިރިއަށް ދަމާލާށެވެ، އަދި އަލުން ގެންނަން އޭގައި ޓެޕްކޮށްލާށެވެ. ޖަވާބު ފޮނުވުން ނާކާމިޔާބުވެއްޖެނަމަ، އަލުން ޖައްސަވާ އަށް ފިތާލަންދެން މަޑުކުރާނެއެވެ.</string>
+
+    <!-- 2026-11-02-01-steadier-following -->
+    <string name="settings_whatsnew_entry_steadier_following_title">ހަމަޖެހިގެން ތަބާވުން</string>
+    <string name="settings_whatsnew_entry_steadier_following_summary">“މަސައްކަތް ކުރަމުން” ތެޅިނުލައި، ސްޓްރީމްވާ ޖަވާބު ތިރީގައި ޕިންކޮށްފައި ހުންނާނެއެވެ، އަދި ކޮމްޕޯޒަރގެ މަތީގެ ކޮންމެ ތަނަކުންވެސް ލިސްޓް ސްވައިޕްކުރެވޭނެއެވެ.</string>
+
+    <!-- 2026-11-02-40-model-display-names -->
+    <string name="settings_whatsnew_entry_model_display_names_title">މޮޑެލް ނަންތައް</string>
+    <string name="settings_whatsnew_entry_model_display_names_summary">މޮޑެލް ލިސްޓް ލޯޑްވާއިރު ނުވަތަ އަލުން ގުޅޭއިރު، ކޮމްޕޯޒަރގައި މޮޑެލް ނަންތައް ހަނދާން ހުންނާނެއެވެ.</string>
+
+    <!-- 2026-11-02-41-all-experiments -->
+    <string name="settings_whatsnew_entry_all_experiments_title">ހުރިހާ އެކްސްޕެރިމެންޓްތައް</string>
+    <string name="settings_whatsnew_entry_all_experiments_summary">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް ގެ އެންމެ މަތީގައިވާ އެއް ސްވިޗަކުން، އަލަށް އަންނަ އެކްސްޕެރިމެންޓްތަކާއެކު ހުރިހާ އެކްސްޕެރިމެންޓެއް އޮންކުރެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_1">އެކްސްޕެރިމެންޓެއް ދޫކޮށްލަން އެ އޮފްކޮށްލާށެވެ؛ ދެން އަންނަ ފަހަރުވެސް އެ ހުންނާނީ އޮފްކޮށެވެ.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_2">ހުރިހާ އެކްސްޕެރިމެންޓްތައް އޮފްކޮށްލުމުން، ކުރިން ހުރި ސްވިޗްތައް އަލުން އެގޮތަށް ރުޖޫޢަވާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_3">ހުއްދައަކަށް އެދޭ އެކްސްޕެރިމެންޓްތައް ހުންނާނީ ވަކިން ހޮވޭ ގޮތަށެވެ.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_4">އޮޓޯކޮމްޕްލީޓް، ޕްލަސް މެނޫގެ ފޮޓޯ ޝީޓް، އައު ސަރވަރ ސްވިޗް އަދި ޕްރޮޖެކްޓް އައިކޮންތައް މިހާރު އެންމެންނަށްވެސް އޮންވެފައި ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_5">ވަން ޕިކަރ އާއި ލިވިންގ އޯބް އަކީ އާދައިގެ ސްވިޗްތަކެކެވެ، އަދި ކޯލް ޓްރޭ ވަނީ ނައްތާލާފައެވެ.</string>
+    <string name="settings_whatsnew_entry_all_experiments_example">ސެޓިންގްސް › އެކްސްޕެރިމެންޓަލް ހުޅުވާފައި ހުރިހާ އެކްސްޕެރިމެންޓްތައް އޮންކޮށްލާ</string>
+
+    <!-- 2026-11-03-01-search-all-sessions -->
+    <string name="settings_whatsnew_entry_search_all_sessions_title">ކުރީގެ ސެޝަންތައް ހޯދުން</string>
+    <string name="settings_whatsnew_entry_search_all_sessions_summary">ސައިޑްބާގައި ހޯދުމުން މިހާރު ހަމައެކަނި ފަހުގެ ސެޝަންތަކެއް ނޫން، ހުރިހާ ސެޝަނަކުންވެސް ހޯދާނެއެވެ، އަދި އެންމެ ތިރިއަށް ސްކްރޯލްކުރުމުން ކުރީގެ ސެޝަންތައް ލޯޑްވާނެއެވެ.</string>
+
+    <!-- 2026-11-03-01-voice-open-session -->
+    <string name="settings_whatsnew_entry_voice_open_session_title">އަޑުން ސެޝަން ބަދަލުކުރުން</string>
+    <string name="settings_whatsnew_entry_voice_open_session_summary">ސެޝަނެއް ހުޅުވަން އަޑު އޭޖެންޓު ގާތު ބުނުމުން، މިހާރު ޑްރޯވަރ ބަންދުވެ ކޯލް ކެނޑިނުގޮސް ގުޅިފައި ހުންނާނެއެވެ.</string>
+
+    <!-- 2026-11-03-02-orb-divider-image-links -->
+    <string name="settings_whatsnew_entry_orb_divider_image_links_title">ތިން އެކްސްޕެރިމެންޓެއް ދާއިމީވެއްޖެ</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_summary">ލިވިންގ އޯބް، “އައު” ޑިވައިޑަރ އަދި ފޮޓޯ ލިންކް ޕްރިވިއުތައް މިހާރު އެއްވެސް ސްވިޗަކާ ނުލައި އެންމެންނަށްވެސް އޮންވެފައި ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_1">ކޮންމެ ކޯލެއްވެސް ފްލޯޓްވެފައި ހުންނާނީ ލިވިންގ އޯބްގައެވެ؛ ކުރީގެ ކޯލް ބާރ މިހާރު ނެތެވެ.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_2">ސެޝަނަކަށް އަނބުރާ އަންނައިރު، ތިބާ ނެތް ވަގުތު އައި މެސެޖުތައް ސްކްރީނަށް ނުފެތޭނަމަ “އައު” ލައިނަކުން އެކަން ފާހަގަކޮށްދޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_3">ސީދާ ފޮޓޯއަކަށް ދާ ލިންކްތަކުން މެސެޖުގެ ތިރީގައި އެ ފޮޓޯ ދައްކާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_example">ކޮމްޕޯޒަރުން ކޯލެއް ފަށައި، އޯބްގައި އެ ކޯލް ފްލޯޓްވެފައި ހުންނަތަން ބަލާލާށެވެ</string>
+
+    <!-- 2026-11-04-01-call-links-and-audio -->
+    <string name="settings_whatsnew_entry_call_links_and_audio_title">ކޯލްތަކުގައި ލިންކްތަކާއި އޯޑިއޯ</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_summary">ކޯލްތަކުން ލިންކް ހުޅުވުމާއި ކޯލްތަކުގައި އޯޑިއޯ ޖެހުން މިހާރު ސްވިޗަކާ ނުލައި އެންމެންނަށް އޮން ވެފައިވާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_1">ކޯލެއްގެ ތެރޭގައި Uber ދަތުރެއް ފަދަ ލިންކެއް އޭޖެންޓަށް ދެވިދާނެއެވެ: އެ އެޕުން ހުޅުވަން “ހުޅުވާ” އަށް، ނުވަތަ “މިހާރަކު ނޫން” އަށް ޓެޕްކޮށްލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_2">ކޯލުގެ ތެރޭގައި އޭޖެންޓަށް މިއުޒިކް ނުވަތަ އޯޑިއޯ ކްލިޕެއް ޕްލޭކުރެވޭނެއެވެ. ދެމީހުންކުރެ މީހަކު ވާހަކަދައްކާއިރު އަޑު މަޑުވާނެއެވެ؛ ކޮމްޕޯޒަރުގެ މަތިން އެ ޕޯޒް ނުވަތަ ހުއްޓާލެވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_example">ކޯލެއްގައި ހުރެ، މިއުޒިކެއް ޕްލޭކޮށްދޭން އޭޖެންޓު ކައިރީ އެދޭށެވެ</string>
+
+    <!-- 2026-11-04-01-composer-editing-caret -->
+    <string name="settings_whatsnew_entry_composer_editing_caret_title">ޑްރާފްޓްތައް އެޑިޓްކުރުން</string>
+    <string name="settings_whatsnew_entry_composer_editing_caret_summary">ޑްރާފްޓެއްގެ މެދުތެރޭގައިވާ ލަފުޒެއް އެޑިޓްކުރާއިރު، ކާސަރ ހުންނާނީ ތިބާ ޓައިޕްކުރާ ތަނުގައެވެ.</string>
+
+    <!-- 2026-11-04-01-loading-touch-recovery -->
+    <string name="settings_whatsnew_entry_loading_touch_recovery_title">ލޯޑްވުމަށްފަހު ސްކްރޯލްކުރުން</string>
+    <string name="settings_whatsnew_entry_loading_touch_recovery_summary">ލޯޑްވަމުންދާ ވަގުތެއްގައި އެޕަށް އަނބުރާ އައުމުން ޓްރާންސްކްރިޕްޓް ސްކްރޯލްކުރުން ވަގުތުން ރަނގަޅުވާނެއެވެ.</string>
+
+    <!-- 2026-11-05-01-composer-keyboard-width -->
+    <string name="settings_whatsnew_entry_composer_keyboard_width_title">ޓައިޕްކުރާއިރު ތަނަވަސް ކޮމްޕޯޒަރ</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_width_summary">ކީބޯޑް ހުޅުވާފައި ހުންނައިރު ކޮމްޕޯޒަރ ފުޅާވެ، ދެފަރާތުން ކުޑަ އެއްވަރުގެ ޖާގައެއް ހުންނާނެއެވެ. މީގެ ސަބަބުން ދިގު ޑްރާފްޓްތައް ރެޕްވާ މިންވަރު މަދުވާނެއެވެ.</string>
+
+    <!-- 2026-11-05-02-plus-menu-touch-release -->
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_title">އެޓޭޗްމަންޓް މެނޫ ބަންދުކުރުން</string>
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_summary">ލޭއައުޓް ބަދަލުވަމުންދާ ވަގުތެއްގައިވެސް އެޓޭޗްމަންޓް މެނޫ ބަންދުކުރުމުން އޭގެ ދަށުގައިވާ ސެޝަން ބޭނުންކުރެވޭ ގޮތްވާނެއެވެ.</string>
+
+    <!-- 2026-11-05-02-quiet-reconnecting-pill -->
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_title">އޮމާންކޮށް ހުޅުވުން</string>
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_summary">އެޕް ހުޅުވާއިރު ކޮމްޕޯޒަރުގެ މަތިން “އަލުން ގުޅެމުން…” ޖެހިލުމެއް ނުވަތަ ސެޝަން ގުޑުމެއް ދެން ނާންނާނެއެވެ؛ އެ ބެޖު ފެންނާނީ އަލުން ގުޅެން ކުޑަ ވަގުތުކޮޅެއް ނަގާނަމައެވެ.</string>
+
+    <!-- 2026-11-05-03-stuck-touch-recovery -->
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_title">ސްކްރޯލްކުރުން އަމިއްލައަށް ރަނގަޅުވުން</string>
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_summary">ނުފެންނަ ކަމެއްގެ ސަބަބުން ސިކުންތަކަށްވުރެ ގިނައިރު ސެޝަން ސްކްރޯލް ނުވެ ހުންނަނަމަ، އެޕުން އެކަން އަމިއްލައަށް ދޫކޮށްލާނެއެވެ.</string>
+
+    <!-- 2026-11-05-04-reply-text-selection -->
+    <string name="settings_whatsnew_entry_reply_text_selection_title">ޖަވާބުގެ އެކި ބައިތައް ހޮވުން</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_summary">ޖަވާބެއްގައިވާ ލަފުޒަކަށް އޮބަހައްޓައިގެން ނުވަތަ ދެފަހަރު ޓެޕްކޮށްފައި، ޕެރެގްރާފްތަކާއި ލިސްޓްތަކާއި ކޯޑާއި ތާވަލުތަކުގެ މަތިން ހޭންޑްލްތައް ދަމާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_1">ހެޑަރުގެ ކުޑަކޮށް ތިރީގައި ނުވަތަ ކޮމްޕޯޒަރުގެ ކުޑަކޮށް މަތީގައި ހޭންޑްލް ހިފަހައްޓާލުމުން ޖަވާބު ސްކްރޯލްވާނެއެވެ. އަރިމައްޗާ ގާތްވާވަރަކަށް ސްކްރޯލްވުން އަވަސްވާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_2">ކޮޕީކުރުމުން ލިސްޓް ބުލެޓްތަކާއި ނަންބަރުތައް، އަދި ތާވަލުގެ ރޯތަކާއި ކޮލަމްތައް ހުންނަ ގޮތަށް ހުންނާނެއެވެ. ކޯޓްކުރުމުން ހޮވި ބައި ކޮމްޕޯޒަރަށް އިތުރުވެ، ކޯޑް ބްލޮކްތައް އެގޮތުގައި ދެމިހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_example">ދިގު ޖަވާބެއްގެ ފެށޭ ހިސާބުގައިވާ ލަފުޒަކަށް އޮބަހައްޓައި، ފަހަތު ހޭންޑްލް ކޮމްޕޯޒަރާ ހަމައަށް ތިރިއަށް ދަމާފައި ހިފަހައްޓާލާށެވެ</string>
+
+    <!-- 2026-11-06-01-scrolling-unsticks -->
+    <string name="settings_whatsnew_entry_scrolling_unsticks_title">ސްކްރޯލް ތާށިވުން އަމިއްލައަށް ފިލުން</string>
+    <string name="settings_whatsnew_entry_scrolling_unsticks_summary">އެހެން ސެޝަނަކަށް ބަދަލުކުރުމުގެ ކުރިން ސްކްރޯލް ނުވެ ހުންނަ ސެޝަންތައް މިހާރު އަމިއްލައަށް ސްކްރޯލްވާން ފަށާނެއެވެ.</string>
+
+    <!-- 2026-11-06-02-server-addresses -->
+    <string name="settings_whatsnew_entry_server_addresses_title">އިތުބާރުހުރި ސަރވަރ ގުޅުންތައް</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode އިން ސަރވަރގެ ހުރިހާ އެޑްރެހެއް އެއްފަހަރާ ޓެސްޓުކޮށް، އެންމެ ފުރަތަމަ ޖަވާބުދޭ އެޑްރެސް ބޭނުންކުރެއެވެ. އެހެންކަމުން ގެއިން ނުކުންނައިރު VPN އޮފްކޮށް އޮން ނުކޮށްވެސް އަލުން ގުޅޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_1">ގޭގެ ނެޓްވޯކުގައި މަސައްކަތްކުރި އެޑްރެހެއް ދެން އެހެން ހުރިހާ ތަނެއްގައި އެންމެ ފުރަތަމަ ޓެސްޓެއް ނުކުރާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">ކުޑަ ވަގުތުކޮޅަކަށް ގުޅުން ކެނޑުމުން، %1$s އަންލޮކްކުރުމުން، ނުވަތަ ކުއިކް ސެޓިންގްސް ތިރިއަށް ދަމާލުމުން ދެން ބެނަރއެއް ނާރާނެއެވެ. “އަލުން ގުޅެމުން” ފެންނާނީ މަދު ސިކުންތުކޮޅަކަށްފަހުއެވެ. އަދި “އޮފްލައިން” ފެންނާނީ ގާތްގަނޑަކަށް 12 ސިކުންތު ފަހުން، ނުވަތަ %1$s ގައި ނެޓްވޯކް ނެތްނަމަ 4 ސިކުންތު ފަހުންނެވެ.</string>
+    <string name="settings_whatsnew_entry_server_addresses_example">Tailscale އާ ޕެއަރކޮށްފައިވާ ސަރވަރެއްގައި ސެޝަނެއް ހުޅުވާފައި، Wi-Fi އޮފްކޮށްލާފައި މަސައްކަތް ކުރިއަށްގެންދާށެވެ</string>
+
+    <!-- 2026-11-07-01-server-voice -->
+    <string name="settings_whatsnew_entry_server_voice_title">ސަރވަރގެ ކީތަކުން ކޯލްކުރުން</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">ސަރވަރ އަޑު މިހާރު ސްވިޗަކާ ނުލައި އެންމެންނަށް އޮން ވެފައިވާނެއެވެ. ކޯލްތަކުގައި OpenCode ސަރވަރގެ ކީތައް ބޭނުންކުރެވޭނެތީ، މި %1$s ގައި ވަކިން OpenAI ކީއެއް ބޭނުމެއް ނުވާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">“އޮޓޮމެޓިކުން ހޮވާ” އޮންކޮށްފައި ހުންނައިރު، ކޯލްތަކުގައި ފުރަތަމަ ބޭނުންކުރާނީ މިހާރު ތިބި ސަރވަރެވެ. ދެން މި %1$s ގައިވާ OpenAI ކީ، އަދި އޭގެ ފަހުން ތައްޔާރަށް ހުރި ރައްކާކުރެވިފައިވާ އެހެން ސަރވަރެކެވެ.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">މި %1$s ގައާއި ސަރވަރުގައިވެސް OpenAI ކީއެއް ހުރިނަމަ، ކޯލްތަކުގައި މިހާރު ބޭނުންކުރާނީ ސަރވަރގެ ކީއެވެ. ތިބާގެ ކީ ބޭނުންކުރަން، އަޑު ޕްރޮވައިޑަރުން “ތިބާގެ OpenAI އެކައުންޓް” ހުޅުވައި “ކޯލްތަކަށް ބޭނުންކުރާ” އަށް ޓެޕްކޮށްލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini ކީ ހުރި ސަރވަރތަކުގައި Gemini Live ވެސް މިހާރު ޕްރޮވައިޑަރެއްގެ ގޮތުގައި ލިބޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_4">ކޯލެއް ނުފެށޭނަމަ އޭގެ ސަބަބު ބުނެދީ، އެކަން ރަނގަޅުކުރާނެ ބަޓަން ދައްކާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_server_voice_example">ސެޓިންގްސް › އަޑު ހުޅުވައި “އަޑު ޕްރޮވައިޑަރ” އަށް ޓެޕްކޮށްލާށެވެ</string>
+
+    <!-- 2026-11-07-02-rename-clear-button -->
+    <string name="settings_whatsnew_entry_rename_clear_button_title">އެއް ޓެޕުން ސުރުޚީ ސާފުކުރުން</string>
+    <string name="settings_whatsnew_entry_rename_clear_button_summary">ސެޝަންގެ ނަން ބަދަލުކުރުމާއި ސަރވަރގެ ނަން ބަދަލުކުރުމުގައި މިހާރު ސާފުކުރާ ބަޓަނެއް ހުންނާނެއެވެ. އެހެންކަމުން ކުރީގެ ނަން ފުހެމުން ނުގޮސް އައު ސުރުޚީއެއް ލިޔެވޭނެއެވެ.</string>
+
+    <!-- 2026-11-07-03-one-picker -->
+    <string name="settings_whatsnew_entry_one_picker_title">އައު މޮޑެލް ޕިކަރ</string>
+    <string name="settings_whatsnew_entry_one_picker_summary">މެސެޖް ފޮށީގައިވާ މޮޑެލްއަށް ޓެޕްކޮށްލުމުން ލިސްޓް ހުޅުވޭނެއެވެ. އެންމެ މަތީގައި ފޭވަރިޓްތައް އަދި ފަހުގެ މޮޑެލްތައް، އަދި ތިރީގައި ހުރިހާ ޕްރޮވައިޑަރުން ހުންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_1">ލިސްޓުން ނުނިކުމެ ވިސްނުމުގެ މިންވަރު ބަދަލުކުރަން، މޮޑެލްގެ ރޯގައިވާ “މަތި” ފަދަ މިންވަރަށް ޓެޕްކޮށްލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_2">ފޭވަރިޓްތަކަށް އިތުރުކުރަން ނުވަތަ ނަގަން ރޯއެއް ސްވައިޕްކޮށްލާ ނުވަތަ އޮބަހައްޓާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_3">ހޯދުން ހުންނާނީ އެންމެ ތިރީގައެވެ. “opus high” ފަދައިން ނަމުގެ ފަހަތަށް މިންވަރު ޓައިޕްކޮށްފައި Return އަށް ފިތާލުމުން ދޭތި އެއްކޮށް ހޮވޭނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_4">ލިސްޓް ދިގުކުރަން ހޭންޑްލް މައްޗަށް ދަމާލާ، ނުވަތަ ބަންދުކުރަން ތިރިއަށް ދަމާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_5">އައު ޕިކަރ އައިސްފައިވަނީ ކުރީގެ މޮޑެލް ޝީޓުގެ ބަދަލުގައެވެ. އަދި ސެޓިންގްސް › ތަޖުރިބާކުރާ ބައިން ވަން ޕިކަރ ސްވިޗް މިހާރު ނަގާފައިވާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_one_picker_example">މެސެޖް ފޮށީގައިވާ މޮޑެލްއަށް ޓެޕްކޮށްފައި، ރޯއެއް ސްވައިޕްކޮށްލައި ފޭވަރިޓްކޮށްލާށެވެ</string>
+
+    <!-- 2026-11-08-01-connecting-caption-glass -->
+    <string name="settings_whatsnew_entry_connecting_caption_glass_title">ސާފުކޮށް ކިޔޭ “މެދުވެރިކޮށް ގުޅެމުން…”</string>
+    <string name="settings_whatsnew_entry_connecting_caption_glass_summary">ސަރވަރެއް މެދުވެރިކޮށް ކޯލެއް ގުޅޭއިރު، “މެދުވެރިކޮށް ގުޅެމުން…” ލިޔުންކޮޅު ހުންނާނީ ބިއްލޫރި ފަށަލައެއްގެ މަތީގައެވެ. އެހެންކަމުން ފަހަތުގައިވާ މެސެޖްތަކާ އެކުވެގެން ނުދާނެއެވެ.</string>
+
+    <!-- 2026-11-08-02-default-model -->
+    <string name="settings_whatsnew_entry_default_model_title">އައު ސެޝަންތަކުގައި ޑީފޯލްޓް މޮޑެލް</string>
+    <string name="settings_whatsnew_entry_default_model_summary">އައު ސެޝަންތައް ފެށޭނީ ކުރީ ސެޝަންގެ މޮޑެލްގެ ބަދަލުގައި، OpenCode ގައި ޑީފޯލްޓްކޮށް ހަމަޖައްސާފައިވާ މޮޑެލްގައާއި، އެ މޮޑެލްއަށް އެންމެ ފަހުން ހޮވި ވިސްނުމުގެ މިންވަރުގައެވެ.</string>
+
+    <!-- 2026-11-11-01-streamed-reply-prefix -->
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_title">ޖަވާބު ލިބެމުންދާއިރު ހުޅުވުން</string>
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_summary">ޖަވާބެއް ސްޓްރީމްވަމުންދަނިކޮށް ސެޝަނެއް ހުޅުވާލުމުން، ޖަވާބު ކުރިއަށްދާއިރު މިހާތަނަށް ލިބިފައިވާ ބައި ކިޔާލެވޭނެއެވެ.</string>
+
+    <!-- 2026-11-13-01-draw-on-images -->
+    <string name="settings_whatsnew_entry_draw_on_images_title">ފޮޓޯގައި ކުރެހުން</string>
+    <string name="settings_whatsnew_entry_draw_on_images_summary">ސުވާލެއް ކުރުމުގެ ކުރިން ފާހަގަކުރަން ބޭނުންވާ ތަން ދައްކާލާށެވެ.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_detail_1">ފޮޓޯއެއް ފުލް ސްކްރީނުގައި ހުޅުވައި ގަލަން ބަޓަނަށް ޓެޕްކޮށްލާށެވެ. ކުލައެއް ހޮވައި ކުރަހާލުމަށްފަހު، ފާހަގަޖެހި ފޮޓޯ މެސެޖަށް ލާން “އިތުރުކުރާ” އަށް ޓެޕްކޮށްލާށެވެ. އަސްލު ފޮޓޯއަކަށް ބަދަލެއް ނާންނާނެއެވެ.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_example">ސްކްރީންޝޮޓެއްގައި ބަދަލުކުރަން ބޭނުންވާ ކޮންޓްރޯލްގައި ވަށްބޮޅެއް އަޅާފައި، އެ ގެންދަންވީ ތަން ކިޔައިދޭށެވެ.</string>
+
+    <!-- 2026-11-14-01-fullscreen-viewer -->
+    <string name="settings_whatsnew_entry_fullscreen_viewer_title">ފޮޓޯތަކާއި ވީޑިއޯތަކުގެ މެދުގައި ސްވައިޕްކުރުން</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_summary">ސެޝަނެއްގެ ފޮޓޯތަކާއި ވީޑިއޯތައް އެކީގައި ބަލާލާ.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_detail_1">ވީޑިއޯއަކަށް ސްވައިޕްކޮށް، މިހާރު ހުރި ފްރޭމްގައި ފާހަގަޖަހަން ގަލަން ބަޓަނަށް ޓެޕްކުރޭ. އިތުރުކުރާ އަށް ފިތުމުން، ފާހަގަޖެހި ފްރޭމް ނުފޮނުވައި އެޓޭޗްކޮށްދޭނެ.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_example">ބަދަލުކުރަންޖެހޭ ސްކްރީނުގައި ޑެމޯ ޕޯޒްކޮށް، ބޭނުންވާ ތަންކޮޅުގައި ބޮޅެއް އަޅައި، ޑްރާފްޓަށް އިތުރުކުރޭ.</string>
+
+    <!-- 2026-11-15-01-pairing-link-name -->
+    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console އިން ނަންދެވިފައިވާ ސަރވަރތައް</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console އިން ޕެއަރކުރާ ސަރވަރެއް އަންނާނީ “Anomaly Box” ފަދަ އޭގެ ނަމާ އެކު.</string>
+
+    <!-- 2026-11-17-01-session-media -->
+    <string name="settings_whatsnew_entry_session_media_title">ސެޝަން މީޑިއާ</string>
+    <string name="settings_whatsnew_entry_session_media_summary">ސެޝަނެއްގެ ފޮޓޯ، ވީޑިއޯ، އޯޑިއޯ، ފައިލްތައް އަދި އާންމު ވެބް ލިންކްތައް ބަލާލާ.</string>
+    <string name="settings_whatsnew_entry_session_media_detail_1">ސެޝަނެއްގެ ⋮ މެނޫއިން ސެޝަން މީޑިއާ ހޮވާ. މީޑިއާގައި ފޮޓޯ، ވީޑިއޯ އަދި އޯޑިއޯ މަހުން މަހަށް ޓައިލްސްގެ ގޮތުގައި ނުވަތަ ލިސްޓެއްގެ ގޮތުގައި ދައްކާނެ. ފައިލްތައް އަދި ލިންކްތައް ބައިގައި ލިޔެކިޔުންތަކާއި ޕޭސްޓްތަކާއި ވެބް ލިންކްތައް ހުންނާނެ.</string>
+    <string name="settings_whatsnew_entry_session_media_example">މުޅި ސެޝަން ފަހަތަށް ސްކްރޯލް ނުކޮށް، މިއަދު ހެނދުނު ފޮނުވި ސްކްރީންޝޮޓް ހޯދާލާ.</string>
+
+    <!-- 2026-11-18-02-drawer-call-phone -->
+    <string name="settings_whatsnew_entry_drawer_call_phone_title">ޑްރޯވަރގައި ކޯލްތަކަށް ފޯނު އައިކޮން</string>
+    <string name="settings_whatsnew_entry_drawer_call_phone_summary">ސެޝަން ލިސްޓުގައި ސެޓިންގްސް ކައިރީގައިވާ ކޯލް ބަޓަނުގައި، މެސެޖް ބޮކްސްގައި ހުންނަ ފަދައިން ފޯނެއް ދައްކާނެ.</string>
+
+    <!-- 2026-11-19-01-background-scripts -->
+    <string name="settings_whatsnew_entry_background_scripts_title">ބެކްގްރައުންޑް މަސައްކަތުގައި ސްކްރިޕްޓްތައް</string>
+    <string name="settings_whatsnew_entry_background_scripts_summary">އޭޖެންޓު ބެކްގްރައުންޑަށް ބަދަލުކުރާ ސްކްރިޕްޓްތައް ސަބްއޭޖެންޓުންނާއި ޝެލްތަކާ ޖެހިގެން ދައްކާނެ. އަދި ސަބްއޭޖެންޓެއްގެ ފޮޓޯ، ވީޑިއޯ ނުވަތަ ސްކްރިޕްޓްތައް ހިނގަމުންދާހާ ހިނދަކު އެ ސަބްއޭޖެންޓު ލިސްޓުގައި ހުންނާނެ. މީގެން ކޮންމެ އެއްޗެއް ވެސް ލިސްޓުން ހުއްޓާލެވޭނެ.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">އައު ޕެއަރިންގ ސްކްރީންތައް</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">އައު ފޯނެއް ސެޓަޕްކުރުން މިހާރު ފެށެނީ “ކޮމްޕިއުޓަރާ ޕެއަރކުރާ” އިން: ޑެސްކްޓޮޕް އެޕް ނުވަތަ CLI ގެ ފިޔަވަޅުތަކަށް ފަހު، އިނގިލީގެ ބީހުމަށް ޖަވާބުދޭ މައިދާނެއްގެ މަތީގައި ކޯޑް ސްކޭންކޮށް، ލިންކް ޕޭސްޓްކޮށް ނުވަތަ އަމިއްލައަށް ސަރވަރ އިތުރުކުރޭ.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">ޕްރޮވައިޑަރުން ގުޅުވުން</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">ސެޓިންގްސް › ގުޅުންތައް މެދުވެރިކޮށް ތިބާގެ %1$s އިން OpenCode ސަރވަރގައި މޮޑެލް ޕްރޮވައިޑަރުން ގުޅުވޭނެ. އަދި ކޮމްޕޯޒަރގައި /connect ޖެހުމުން އެ ބައި ހުޅުވޭނެ.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">ސަރޗްކުރެވޭ ލިސްޓަކުން، ފަހަރަކު ފިޔަވަޅެއް އަޅައިގެން ޕްރޮވައިޑަރެއް އިތުރުކުރޭ.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">ބްރައުޒާއިން ސައިން އިން ވޭ، API ކީއެއް ރައްކާކުރޭ، ނުވަތަ OpenCode ސަރވަރގައި މިހާރު ވެސް ހުރި ލޮގިންއެއް ބޭނުންކުރޭ.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">ގުޅުވުމާ އެކު އައު މޮޑެލްތަކުން މޮޑެލެއް ހޮވަން /connect އިން ފަށާ. ކޮންމެ ވަގުތަކު ވެސް އެކައުންޓްތައް ސްވިޗްކޮށް، ނަން ބަދަލުކޮށް ނުވަތަ ނައްތާލެވޭނެ.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">ކޮމްޕޯޒަރގައި /connect ޖަހާފައި ޕްރޮވައިޑަރެއް ހޮވާ</string>
+</resources>

@@ -32,11 +32,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Every translated language: Android folder qualifier, the desktop app's code for it
-# (packages/app/src/runtime/i18n/<code>.ts in github.com/anomalyco/opencode), the language tag dates and
+# (packages/ui/src/i18n/<code>.ts in github.com/anomalyco/opencode), the language tag dates and
 # numbers use (core_language_tag), its English name and the script its text is written in.
 LANGUAGES = [
     ("am", "am", "am", "Amharic", "Ethiopic"),
+    ("ar", "ar", "ar", "Arabic", "Arabic"),
     ("az", "az", "az", "Azerbaijani", "Latin"),
+    ("b+pa+Arab", "pa", "pa-Arab", "Punjabi (Shahmukhi)", "Arabic"),
     ("bg", "bg", "bg", "Bulgarian", "Cyrillic"),
     ("bn", "bn", "bn", "Bengali", "Bengali"),
     ("bs", "bs", "bs", "Bosnian", "Latin"),
@@ -44,10 +46,12 @@ LANGUAGES = [
     ("cs", "cs", "cs", "Czech", "Latin"),
     ("da", "da", "da", "Danish", "Latin"),
     ("de", "de", "de", "German", "Latin"),
+    ("dv", "dv", "dv", "Dhivehi", "Thaana"),
     ("dz", "dz", "dz", "Dzongkha", "Tibetan"),
     ("el", "el", "el", "Greek", "Greek"),
     ("es", "es", "es", "Spanish", "Latin"),
     ("et", "et", "et", "Estonian", "Latin"),
+    ("fa", "fa", "fa", "Persian", "Arabic"),
     ("fi", "fi", "fi", "Finnish", "Latin"),
     ("fo", "fo", "fo", "Faroese", "Latin"),
     ("fr", "fr", "fr", "French", "Latin"),
@@ -59,6 +63,8 @@ LANGUAGES = [
     ("in", "id", "id", "Indonesian", "Latin"),
     ("is", "is", "is", "Icelandic", "Latin"),
     ("it", "it", "it", "Italian", "Latin"),
+    # Android folders use the old code `iw` for Hebrew.
+    ("iw", "he", "he", "Hebrew", "Hebrew"),
     ("ja", "ja", "ja", "Japanese", "Japanese"),
     ("ka", "ka", "ka", "Georgian", "Georgian"),
     ("km", "km", "km", "Khmer", "Khmer"),
@@ -88,6 +94,7 @@ LANGUAGES = [
     ("tk", "tk", "tk", "Turkmen", "Latin"),
     ("tr", "tr", "tr", "Turkish", "Latin"),
     ("uk", "uk", "uk", "Ukrainian", "Cyrillic"),
+    ("ur", "ur", "ur", "Urdu", "Arabic"),
     ("uz", "uz", "uz", "Uzbek (Latin)", "Latin"),
     ("vi", "vi", "vi", "Vietnamese", "Latin"),
     ("zh-rCN", "zh", "zh-Hans", "Simplified Chinese", "Han"),
@@ -126,10 +133,15 @@ PLURAL_QUANTITIES = {
     "uk": ["one", "few", "many", "other"],
     "sl": ["one", "two", "few", "other"],
     "lv": ["zero", "one", "other"],
+    "iw": ["one", "two", "other"],
+    "ar": ["zero", "one", "two", "few", "many", "other"],
 }
 
 # Unicode ranges a language's text must use at least once when the English has words.
 SCRIPT_RANGES = {
+    "Arabic": [(0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF)],
+    "Hebrew": [(0x0590, 0x05FF), (0xFB1D, 0xFB4F)],
+    "Thaana": [(0x0780, 0x07BF)],
     "Ethiopic": [(0x1200, 0x139F)],
     "Bengali": [(0x0980, 0x09FF)],
     "Cyrillic": [(0x0400, 0x04FF)],

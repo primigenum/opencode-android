@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media attachment that can’t be shown -->
+    <string name="media_image_title">صورة</string>
+    <string name="media_image_load_failed">تعذّر تحميل الصورة</string>
+    <string name="media_unavailable">الوسائط غير متاحة</string>
+    <string name="media_try_again_label">حاول مرة أخرى</string>
+
+    <!-- Media viewer -->
+    <string name="media_viewer_screen_title">عارض الوسائط</string>
+    <string name="media_viewer_save_to_photos_description">حفظ في الصور</string>
+    <string name="media_file_viewer_screen_title">عارض الملفات</string>
+    <!-- One image of several: the image's label, then its place, as “Image 2 of 3” -->
+    <string name="media_image_page_label">%1$s %2$d من %3$d</string>
+
+    <!-- Draw on Image: an editor that marks up a copy of an image and adds it to the prompt -->
+    <string name="media_drawing_draw_on_image_description">الرسم على الصورة</string>
+    <string name="media_drawing_undo_description">تراجع</string>
+    <string name="media_drawing_add_to_prompt_description">إضافة إلى الموجّه</string>
+    <string name="media_drawing_canvas_description">لوحة الرسم</string>
+    <string name="media_drawing_discard_title">تجاهل الرسم؟</string>
+    <string name="media_drawing_discard_confirm">تجاهل الرسم</string>
+    <string name="media_drawing_keep">الاحتفاظ بالرسم</string>
+    <string name="media_drawing_add_failed_title">تعذّر إضافة الرسم</string>
+    <string name="media_drawing_flatten_failed">تعذّر إنشاء الصورة. حاول مرة أخرى.</string>
+    <string name="media_drawing_prompt_unavailable">لا يمكن لرسالة هذه الجلسة قبول مرفقات الآن.</string>
+
+    <!-- Draw on Image: ink colours, read by TalkBack -->
+    <string name="media_drawing_ink_white">أبيض</string>
+    <string name="media_drawing_ink_black">أسود</string>
+    <string name="media_drawing_ink_red">أحمر</string>
+    <string name="media_drawing_ink_yellow">أصفر</string>
+    <string name="media_drawing_ink_green">أخضر</string>
+    <string name="media_drawing_ink_blue">أزرق</string>
+
+    <!-- Zoomable image -->
+    <string name="media_zoom_zoomed_in_state">تم التكبير</string>
+    <string name="media_zoom_out_label">تصغير</string>
+    <string name="media_zoom_in_label">تكبير</string>
+
+    <!-- Audio and video player -->
+    <string name="media_player_pause">إيقاف مؤقت</string>
+    <string name="media_player_play">تشغيل</string>
+    <string name="media_player_position_description">موضع التشغيل</string>
+
+    <!-- Video pages in the full-screen viewer -->
+    <string name="media_video_play_failed">تعذّر تشغيل الفيديو</string>
+    <string name="media_video_position_description">موضع الفيديو</string>
+    <string name="media_video_capture_failed_title">تعذّر التقاط الإطار</string>
+
+    <!-- File viewer -->
+    <string name="media_file_show_preview_description">إظهار المعاينة</string>
+    <string name="media_file_show_source_description">إظهار المصدر</string>
+    <string name="media_file_markdown_too_large">جارٍ عرض المصدر — هذا الملف كبير جدًا أو معقّد للمعاينة</string>
+    <string name="media_file_unwrap_lines_description">عدم التفاف الأسطر</string>
+    <string name="media_file_wrap_lines_description">التفاف الأسطر</string>
+    <string name="media_file_start_pip_description">بدء وضع صورة داخل صورة</string>
+    <string name="media_file_opening">جارٍ الفتح…</string>
+    <string name="media_file_share_failed_title">تعذّر مشاركة الملف</string>
+    <string name="media_file_share_downloading_description">جارٍ التنزيل للمشاركة</string>
+    <string name="media_file_confirm_large_message">حجم هذا الملف %1$s. هل تريد تنزيله لعرضه على هذا الجهاز؟</string>
+    <string name="media_file_download">تنزيل</string>
+    <string name="media_file_save_to_downloads">حفظ في التنزيلات</string>
+    <string name="media_file_saved_to_downloads">تم الحفظ في التنزيلات</string>
+    <string name="media_file_save_failed">تعذّر حفظ الملف في التنزيلات.</string>
+    <string name="media_file_open_in_another_app">فتح في تطبيق آخر</string>
+    <string name="media_file_no_app_message">لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الملف. شاركه لحفظه أو إرساله إلى مكان آخر.</string>
+    <string name="media_file_pdf_page_description">الصفحة %1$d من %2$d</string>
+
+    <!-- File viewer: why a file couldn’t open -->
+    <string name="media_file_error_not_found_title">الملف غير موجود</string>
+    <string name="media_file_error_open_failed_title">تعذّر فتح الملف</string>
+    <string name="media_file_error_unreadable">لا يمكن قراءة هذا المسار من الخادم.</string>
+    <string name="media_file_error_not_found">ربما تم نقله أو حذفه.</string>
+    <string name="media_file_error_unauthorized">لم يقبل الخادم كلمة مرور هذا الجهاز.</string>
+    <!-- %1$d is the HTTP status code -->
+    <string name="media_file_error_server">تعذّر على الخادم قراءته (HTTP %1$d). ربما يكون مجلدًا.</string>
+    <string name="media_file_error_timed_out">انتهت مهلة الطلب.</string>
+    <string name="media_file_error_unexpected_response">أرسل الخادم استجابة غير متوقعة.</string>
+    <string name="media_file_error_over_limit">يتجاوز الملف الحد الأقصى لحجم التنزيل.</string>
+    <string name="media_file_error_size_unknown">لم يحدد الخادم حجم المرفق.</string>
+
+    <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloading">جارٍ التنزيل…</string>
+    <string name="media_file_downloading_size">جارٍ تنزيل %1$s</string>
+    <string name="media_file_downloading_progress">جارٍ تنزيل %1$s من %2$s</string>
+
+    <!-- File sizes in decimal units. %1$s is the formatted number -->
+    <string name="media_file_size_zero">0 كيلوبايت</string>
+    <plurals name="media_file_size_bytes">
+        <item quantity="zero">%1$d بايت</item>
+        <item quantity="one">%1$d بايت</item>
+        <item quantity="two">%1$d بايت</item>
+        <item quantity="few">%1$d بايت</item>
+        <item quantity="many">%1$d بايت</item>
+        <item quantity="other">%1$d بايت</item>
+    </plurals>
+    <string name="media_file_size_kilobytes">%1$s كيلوبايت</string>
+    <string name="media_file_size_megabytes">%1$s ميغابايت</string>
+    <string name="media_file_size_gigabytes">%1$s غيغابايت</string>
+    <string name="media_file_size_terabytes">%1$s تيرابايت</string>
+
+    <!-- Image gallery -->
+    <string name="media_image_not_found">غير موجودة</string>
+    <string name="media_image_load_label">تحميل الصورة</string>
+    <string name="media_image_loading_state">جارٍ التحميل</string>
+    <string name="media_image_open_label">فتح الصورة</string>
+    <string name="media_image_tap_to_load">انقر للتحميل</string>
+    <string name="media_image_outside_project_value">خارج المشروع</string>
+    <string name="media_image_deferred_low_data_value">مؤجّلة بسبب وضع البيانات المنخفضة</string>
+
+    <!-- File attachment cards -->
+    <string name="media_file_card_open_description">فتح %1$s</string>
+
+    <!-- In-app browser -->
+    <string name="media_browser_back_to_session_description">العودة إلى الجلسة</string>
+    <string name="media_browser_ask_description">اسأل عن هذه الصفحة</string>
+    <string name="media_browser_forward_description">تقدم</string>
+    <string name="media_browser_open_in_browser_description">فتح في المتصفح</string>
+    <string name="media_browser_scroll_to_top_label">التمرير إلى أعلى الصفحة</string>
+    <string name="media_browser_ask_placeholder">اسأل عن هذه الصفحة</string>
+    <string name="media_browser_reply_needs_input">تحتاج إلى إدخالك</string>
+    <string name="media_browser_reply_working">قيد العمل</string>
+    <string name="media_browser_go_back_to_session_label">العودة إلى الجلسة</string>
+    <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
+    <string name="media_browser_reply_ready">الرد جاهز</string>
+    <string name="media_browser_reply_back_to_read">· العودة لقراءته</string>
+
+    <!-- Link menu -->
+    <string name="media_link_session_fallback_title">جلسة</string>
+    <string name="media_link_open_in_app_browser">فتح في متصفح التطبيق</string>
+    <string name="media_link_open_in_browser">فتح في المتصفح</string>
+    <string name="media_link_open_in_app">فتح في التطبيق</string>
+    <string name="media_link_copy">نسخ الرابط</string>
+    <string name="media_link_share">مشاركة…</string>
+    <string name="media_link_open_session">فتح الجلسة</string>
+    <string name="media_link_copy_session_id">نسخ المعرّف</string>
+
+    <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
+    <string name="media_link_copy_session_id_of_description">نسخ معرّف %1$s</string>
+    <string name="media_link_open_session_named_description">فتح الجلسة %1$s</string>
+    <string name="media_link_open_host_in_app_browser_description">فتح %1$s في متصفح التطبيق</string>
+    <string name="media_link_open_host_in_browser_description">فتح %1$s في المتصفح</string>
+    <string name="media_link_open_host_in_app_description">فتح %1$s في التطبيق</string>
+    <string name="media_link_copy_host_description">نسخ رابط %1$s</string>
+    <string name="media_link_share_host_description">مشاركة رابط %1$s</string>
+    <!-- A link's own text, then its host, as “docs on example.com” -->
+    <string name="media_link_text_on_host_description">%1$s على %2$s</string>
+    <!-- A link's host, then its place among the text's links, as “example.net link 3” -->
+    <string name="media_link_host_numbered_description">رابط %1$s رقم %2$d</string>
+    <string name="media_link_more_links_description">المزيد من الروابط</string>
+
+    <!-- Link previews -->
+    <string name="media_link_preview_video">فيديو</string>
+    <string name="media_link_preview_post">منشور</string>
+    <string name="media_link_preview_post_unavailable">المنشور غير متاح</string>
+
+    <!-- GitHub link previews: what a link points at -->
+    <string name="media_github_kind_repository">مستودع</string>
+    <string name="media_github_kind_issue">مشكلة</string>
+    <string name="media_github_kind_pull_request">طلب سحب</string>
+    <string name="media_github_kind_commit">إيداع</string>
+
+    <!-- GitHub link previews: an issue’s or pull request’s state -->
+    <string name="media_github_state_open">مفتوح</string>
+    <string name="media_github_state_closed">مغلق</string>
+    <string name="media_github_state_merged">مدمج</string>
+    <string name="media_github_state_draft">مسودة</string>
+    <string name="media_github_state_completed">مكتمل</string>
+    <string name="media_github_state_not_planned">غير مخطط له</string>
+
+    <!-- Mermaid diagram -->
+    <string name="media_mermaid_preview_label">مخطط، %1$s</string>
+    <string name="media_mermaid_viewer_screen_title">عارض المخططات</string>
+    <string name="media_mermaid_diagram_description">مخطط</string>
+    <string name="media_mermaid_loading_state">%1$s، جارٍ التحميل</string>
+    <string name="media_mermaid_view_source">عرض المصدر</string>
+    <string name="media_mermaid_source_title">مصدر المخطط</string>
+
+    <!-- Mermaid diagram kinds, read by TalkBack as “Diagram, Flowchart” -->
+    <string name="media_mermaid_type_flowchart">مخطط انسيابي</string>
+    <string name="media_mermaid_type_sequence">مخطط تسلسل</string>
+    <string name="media_mermaid_type_class">مخطط فئات</string>
+    <string name="media_mermaid_type_state">مخطط حالة</string>
+    <string name="media_mermaid_type_entity_relationship">مخطط علاقات الكيانات</string>
+    <string name="media_mermaid_type_user_journey">رحلة المستخدم</string>
+    <string name="media_mermaid_type_gantt">مخطط جانت</string>
+    <string name="media_mermaid_type_pie">مخطط دائري</string>
+    <string name="media_mermaid_type_quadrant">مخطط الأرباع</string>
+    <string name="media_mermaid_type_requirement">مخطط متطلبات</string>
+    <string name="media_mermaid_type_git_graph">رسم Git البياني</string>
+    <string name="media_mermaid_type_c4">مخطط C4</string>
+    <string name="media_mermaid_type_mind_map">خريطة ذهنية</string>
+    <string name="media_mermaid_type_timeline">مخطط زمني</string>
+    <string name="media_mermaid_type_sankey">مخطط سانكي</string>
+    <string name="media_mermaid_type_xy_chart">مخطط XY</string>
+    <string name="media_mermaid_type_block">مخطط كتلي</string>
+    <string name="media_mermaid_type_packet">مخطط حزم</string>
+    <string name="media_mermaid_type_kanban">لوحة كانبان</string>
+    <string name="media_mermaid_type_architecture">مخطط معماري</string>
+    <string name="media_mermaid_type_radar">مخطط راداري</string>
+    <string name="media_mermaid_type_treemap">خريطة شجرية</string>
+    <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">مضاف: %1$s</string>
+    <string name="media_diff_removed_description">محذوف: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">تطبيق %1$s</string>
+    <string name="media_mcp_app_loading">جارٍ تحميل التطبيق</string>
+    <string name="media_mcp_app_failed">تعذّر عرض تطبيق %1$s</string>
+</resources>

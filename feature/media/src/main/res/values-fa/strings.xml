@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media attachment that can’t be shown -->
+    <string name="media_image_title">تصویر</string>
+    <string name="media_image_load_failed">بارگیری تصویر ممکن نشد</string>
+    <string name="media_unavailable">رسانه در دسترس نیست</string>
+    <string name="media_try_again_label">تلاش دوباره</string>
+
+    <!-- Media viewer -->
+    <string name="media_viewer_screen_title">نمایشگر رسانه</string>
+    <string name="media_viewer_save_to_photos_description">ذخیره در عکس‌ها</string>
+    <string name="media_file_viewer_screen_title">نمایشگر فایل</string>
+    <!-- One image of several: the image's label, then its place, as “Image 2 of 3” -->
+    <string name="media_image_page_label">%1$s %2$d از %3$d</string>
+
+    <!-- Draw on Image: an editor that marks up a copy of an image and adds it to the prompt -->
+    <string name="media_drawing_draw_on_image_description">نقاشی روی تصویر</string>
+    <string name="media_drawing_undo_description">واگرد</string>
+    <string name="media_drawing_add_to_prompt_description">افزودن به پرامپت</string>
+    <string name="media_drawing_canvas_description">بوم نقاشی</string>
+    <string name="media_drawing_discard_title">نقاشی کنار گذاشته شود؟</string>
+    <string name="media_drawing_discard_confirm">کنار گذاشتن نقاشی</string>
+    <string name="media_drawing_keep">نگه داشتن نقاشی</string>
+    <string name="media_drawing_add_failed_title">افزودن نقاشی ممکن نشد</string>
+    <string name="media_drawing_flatten_failed">ایجاد تصویر ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="media_drawing_prompt_unavailable">پیام این جلسه در حال حاضر پیوست نمی‌پذیرد.</string>
+
+    <!-- Draw on Image: ink colours, read by TalkBack -->
+    <string name="media_drawing_ink_white">سفید</string>
+    <string name="media_drawing_ink_black">سیاه</string>
+    <string name="media_drawing_ink_red">قرمز</string>
+    <string name="media_drawing_ink_yellow">زرد</string>
+    <string name="media_drawing_ink_green">سبز</string>
+    <string name="media_drawing_ink_blue">آبی</string>
+
+    <!-- Zoomable image -->
+    <string name="media_zoom_zoomed_in_state">بزرگ‌نمایی‌شده</string>
+    <string name="media_zoom_out_label">کوچک‌نمایی</string>
+    <string name="media_zoom_in_label">بزرگ‌نمایی</string>
+
+    <!-- Audio and video player -->
+    <string name="media_player_pause">مکث</string>
+    <string name="media_player_play">پخش</string>
+    <string name="media_player_position_description">موقعیت پخش</string>
+
+    <!-- Video pages in the full-screen viewer -->
+    <string name="media_video_play_failed">پخش ویدئو ممکن نشد</string>
+    <string name="media_video_position_description">موقعیت ویدئو</string>
+    <string name="media_video_capture_failed_title">ثبت فریم ممکن نشد</string>
+
+    <!-- File viewer -->
+    <string name="media_file_show_preview_description">نمایش پیش‌نمایش</string>
+    <string name="media_file_show_source_description">نمایش منبع</string>
+    <string name="media_file_markdown_too_large">در حال نمایش منبع — این فایل برای پیش‌نمایش بیش از حد بزرگ یا پیچیده است</string>
+    <string name="media_file_unwrap_lines_description">بدون شکستن خطوط</string>
+    <string name="media_file_wrap_lines_description">شکستن خطوط</string>
+    <string name="media_file_start_pip_description">شروع تصویر در تصویر</string>
+    <string name="media_file_opening">در حال باز کردن…</string>
+    <string name="media_file_share_failed_title">اشتراک‌گذاری فایل ممکن نشد</string>
+    <string name="media_file_share_downloading_description">در حال دانلود برای اشتراک‌گذاری</string>
+    <string name="media_file_confirm_large_message">حجم این فایل %1$s است. برای مشاهده در این دستگاه دانلود شود؟</string>
+    <string name="media_file_download">دانلود</string>
+    <string name="media_file_save_to_downloads">ذخیره در دانلودها</string>
+    <string name="media_file_saved_to_downloads">در دانلودها ذخیره شد</string>
+    <string name="media_file_save_failed">ذخیره فایل در دانلودها ممکن نشد.</string>
+    <string name="media_file_open_in_another_app">باز کردن در برنامه دیگر</string>
+    <string name="media_file_no_app_message">هیچ برنامه‌ای در این دستگاه نمی‌تواند این فایل را باز کند. برای ذخیره یا ارسال به جای دیگر، آن را به اشتراک بگذارید.</string>
+    <string name="media_file_pdf_page_description">صفحه %1$d از %2$d</string>
+
+    <!-- File viewer: why a file couldn’t open -->
+    <string name="media_file_error_not_found_title">فایل یافت نشد</string>
+    <string name="media_file_error_open_failed_title">باز کردن فایل ممکن نشد</string>
+    <string name="media_file_error_unreadable">این مسیر از سرور قابل خواندن نیست.</string>
+    <string name="media_file_error_not_found">ممکن است منتقل یا حذف شده باشد.</string>
+    <string name="media_file_error_unauthorized">سرور رمز عبور این دستگاه را نپذیرفت.</string>
+    <!-- %1$d is the HTTP status code -->
+    <string name="media_file_error_server">سرور نتوانست آن را بخواند (HTTP %1$d). ممکن است پوشه باشد.</string>
+    <string name="media_file_error_timed_out">مهلت درخواست تمام شد.</string>
+    <string name="media_file_error_unexpected_response">سرور پاسخ غیرمنتظره‌ای ارسال کرد.</string>
+    <string name="media_file_error_over_limit">حجم فایل از حد مجاز دانلود بیشتر است.</string>
+    <string name="media_file_error_size_unknown">سرور حجم پیوست را گزارش نکرد.</string>
+
+    <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloading">در حال دانلود…</string>
+    <string name="media_file_downloading_size">در حال دانلود %1$s</string>
+    <string name="media_file_downloading_progress">در حال دانلود %1$s از %2$s</string>
+
+    <!-- File sizes in decimal units. %1$s is the formatted number -->
+    <string name="media_file_size_zero">صفر کیلوبایت</string>
+    <plurals name="media_file_size_bytes">
+        <item quantity="one">%1$d بایت</item>
+        <item quantity="other">%1$d بایت</item>
+    </plurals>
+    <string name="media_file_size_kilobytes">%1$s کیلوبایت</string>
+    <string name="media_file_size_megabytes">%1$s مگابایت</string>
+    <string name="media_file_size_gigabytes">%1$s گیگابایت</string>
+    <string name="media_file_size_terabytes">%1$s ترابایت</string>
+
+    <!-- Image gallery -->
+    <string name="media_image_not_found">یافت نشد</string>
+    <string name="media_image_load_label">بارگیری تصویر</string>
+    <string name="media_image_loading_state">در حال بارگیری</string>
+    <string name="media_image_open_label">باز کردن تصویر</string>
+    <string name="media_image_tap_to_load">برای بارگیری ضربه بزنید</string>
+    <string name="media_image_outside_project_value">خارج از پروژه</string>
+    <string name="media_image_deferred_low_data_value">در حالت مصرف کم داده به تعویق افتاد</string>
+
+    <!-- File attachment cards -->
+    <string name="media_file_card_open_description">باز کردن %1$s</string>
+
+    <!-- In-app browser -->
+    <string name="media_browser_back_to_session_description">بازگشت به جلسه</string>
+    <string name="media_browser_ask_description">پرسیدن درباره این صفحه</string>
+    <string name="media_browser_forward_description">به جلو</string>
+    <string name="media_browser_open_in_browser_description">باز کردن در مرورگر</string>
+    <string name="media_browser_scroll_to_top_label">پیمایش به بالای صفحه</string>
+    <string name="media_browser_ask_placeholder">درباره این صفحه بپرسید</string>
+    <string name="media_browser_reply_needs_input">نیاز به ورودی شما</string>
+    <string name="media_browser_reply_working">در حال کار</string>
+    <string name="media_browser_go_back_to_session_label">بازگشت به جلسه</string>
+    <!-- Shown side by side on one line, in this order: “Reply ready · Back to read it” -->
+    <string name="media_browser_reply_ready">پاسخ آماده است</string>
+    <string name="media_browser_reply_back_to_read">· برای خواندن برگردید</string>
+
+    <!-- Link menu -->
+    <string name="media_link_session_fallback_title">جلسه</string>
+    <string name="media_link_open_in_app_browser">باز کردن در مرورگر درون‌برنامه‌ای</string>
+    <string name="media_link_open_in_browser">باز کردن در مرورگر</string>
+    <string name="media_link_open_in_app">باز کردن در برنامه</string>
+    <string name="media_link_copy">کپی پیوند</string>
+    <string name="media_link_share">اشتراک‌گذاری…</string>
+    <string name="media_link_open_session">باز کردن جلسه</string>
+    <string name="media_link_copy_session_id">کپی شناسه</string>
+
+    <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
+    <string name="media_link_copy_session_id_of_description">کپی شناسه %1$s</string>
+    <string name="media_link_open_session_named_description">باز کردن جلسه %1$s</string>
+    <string name="media_link_open_host_in_app_browser_description">باز کردن %1$s در مرورگر درون‌برنامه‌ای</string>
+    <string name="media_link_open_host_in_browser_description">باز کردن %1$s در مرورگر</string>
+    <string name="media_link_open_host_in_app_description">باز کردن %1$s در برنامه</string>
+    <string name="media_link_copy_host_description">کپی پیوند %1$s</string>
+    <string name="media_link_share_host_description">اشتراک‌گذاری پیوند %1$s</string>
+    <!-- A link's own text, then its host, as “docs on example.com” -->
+    <string name="media_link_text_on_host_description">%1$s در %2$s</string>
+    <!-- A link's host, then its place among the text's links, as “example.net link 3” -->
+    <string name="media_link_host_numbered_description">%1$s، پیوند %2$d</string>
+    <string name="media_link_more_links_description">پیوندهای بیشتر</string>
+
+    <!-- Link previews -->
+    <string name="media_link_preview_video">ویدئو</string>
+    <string name="media_link_preview_post">پست</string>
+    <string name="media_link_preview_post_unavailable">پست در دسترس نیست</string>
+
+    <!-- GitHub link previews: what a link points at -->
+    <string name="media_github_kind_repository">مخزن</string>
+    <string name="media_github_kind_issue">مسئله</string>
+    <string name="media_github_kind_pull_request">درخواست ادغام</string>
+    <string name="media_github_kind_commit">کامیت</string>
+
+    <!-- GitHub link previews: an issue’s or pull request’s state -->
+    <string name="media_github_state_open">باز</string>
+    <string name="media_github_state_closed">بسته</string>
+    <string name="media_github_state_merged">ادغام‌شده</string>
+    <string name="media_github_state_draft">پیش‌نویس</string>
+    <string name="media_github_state_completed">تکمیل‌شده</string>
+    <string name="media_github_state_not_planned">برنامه‌ریزی‌نشده</string>
+
+    <!-- Mermaid diagram -->
+    <string name="media_mermaid_preview_label">نمودار، %1$s</string>
+    <string name="media_mermaid_viewer_screen_title">نمایشگر نمودار</string>
+    <string name="media_mermaid_diagram_description">نمودار</string>
+    <string name="media_mermaid_loading_state">%1$s، در حال بارگیری</string>
+    <string name="media_mermaid_view_source">مشاهده منبع</string>
+    <string name="media_mermaid_source_title">منبع نمودار</string>
+
+    <!-- Mermaid diagram kinds, read by TalkBack as “Diagram, Flowchart” -->
+    <string name="media_mermaid_type_flowchart">فلوچارت</string>
+    <string name="media_mermaid_type_sequence">نمودار توالی</string>
+    <string name="media_mermaid_type_class">نمودار کلاس</string>
+    <string name="media_mermaid_type_state">نمودار وضعیت</string>
+    <string name="media_mermaid_type_entity_relationship">نمودار موجودیت-رابطه</string>
+    <string name="media_mermaid_type_user_journey">سفر کاربر</string>
+    <string name="media_mermaid_type_gantt">نمودار گانت</string>
+    <string name="media_mermaid_type_pie">نمودار دایره‌ای</string>
+    <string name="media_mermaid_type_quadrant">نمودار چهاربخشی</string>
+    <string name="media_mermaid_type_requirement">نمودار نیازمندی‌ها</string>
+    <string name="media_mermaid_type_git_graph">گراف Git</string>
+    <string name="media_mermaid_type_c4">نمودار C4</string>
+    <string name="media_mermaid_type_mind_map">نقشه ذهنی</string>
+    <string name="media_mermaid_type_timeline">خط زمانی</string>
+    <string name="media_mermaid_type_sankey">نمودار سنکی</string>
+    <string name="media_mermaid_type_xy_chart">نمودار XY</string>
+    <string name="media_mermaid_type_block">نمودار بلوکی</string>
+    <string name="media_mermaid_type_packet">نمودار بسته</string>
+    <string name="media_mermaid_type_kanban">تابلوی کانبان</string>
+    <string name="media_mermaid_type_architecture">نمودار معماری</string>
+    <string name="media_mermaid_type_radar">نمودار راداری</string>
+    <string name="media_mermaid_type_treemap">نقشه درختی</string>
+    <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">اضافه شد: %1$s</string>
+    <string name="media_diff_removed_description">حذف شد: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">برنامه %1$s</string>
+    <string name="media_mcp_app_loading">در حال بارگیری برنامه</string>
+    <string name="media_mcp_app_failed">نمایش برنامه %1$s ممکن نشد</string>
+</resources>

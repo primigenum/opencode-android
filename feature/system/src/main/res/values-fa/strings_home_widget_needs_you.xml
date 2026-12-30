@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_needs_you_name">نیاز به شما</string>
+    <string name="system_home_widget_needs_you_description">پاسخ به مجوزها و سؤال‌ها از صفحه اصلی.</string>
+    <string name="system_home_widget_needs_you_caught_up">همه خوانده شدند</string>
+    <plurals name="system_home_widget_needs_you_working">
+        <item quantity="one">%1$d جلسه در حال کار</item>
+        <item quantity="other">%1$d جلسه در حال کار</item>
+    </plurals>
+    <string name="system_home_widget_needs_you_position">%1$d از %2$d</string>
+    <string name="system_home_widget_needs_you_allow_once">یک بار اجازه دهید</string>
+    <string name="system_home_widget_needs_you_type_reply">پاسخی بنویسید…</string>
+    <string name="system_home_widget_needs_you_shell">پوسته</string>
+    <string name="system_home_widget_needs_you_sending">در حال ارسال…</string>
+</resources>

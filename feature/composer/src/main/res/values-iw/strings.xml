@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent picker -->
+    <string name="composer_agent_choose_description">בחר סוכן</string>
+    <string name="composer_agent_loading">טוען סוכנים…</string>
+    <string name="composer_agent_server_default">ברירת המחדל של השרת</string>
+    <string name="composer_agent_default_title">סוכן ברירת מחדל</string>
+    <string name="composer_agent_default_footer">הפעלות חדשות מתחילות עם הסוכן הזה. כל הפעלה זוכרת את הסוכן שבחרת.</string>
+
+    <!-- Camera -->
+    <string name="composer_camera_viewfinder_description">עינית</string>
+    <string name="composer_camera_flash_description">מבזק</string>
+    <string name="composer_camera_focus_lock">נעילת AE/AF</string>
+    <string name="composer_camera_close_description">סגור מצלמה</string>
+    <string name="composer_camera_take_photo_description">צלם תמונה</string>
+    <string name="composer_camera_switch_description">החלף מצלמה</string>
+
+    <!-- Plus button -->
+    <string name="composer_plus_cancel_dictation_description">בטל הכתבה</string>
+    <string name="composer_plus_adding_attachment_description">מוסיף קובץ מצורף</string>
+    <string name="composer_plus_add_attachment_description">הוסף קובץ מצורף</string>
+
+    <!-- Autocomplete -->
+    <string name="composer_autocomplete_suggestions_description">הצעות השלמה אוטומטית</string>
+
+    <!-- Composer -->
+    <string name="composer_message_placeholder">הודעה</string>
+
+    <!-- Dictation notification -->
+    <string name="composer_dictation_channel_name">הקלטה</string>
+    <string name="composer_dictation_notification_text">מקליט</string>
+
+    <!-- File attachment chip -->
+    <string name="composer_file_retry_description">נסה שוב להעלות את %1$s</string>
+    <string name="composer_file_attachment_description">קובץ מצורף %1$s</string>
+    <string name="composer_file_uploading_progress">מעלה את %1$s</string>
+
+    <!-- Pasted text -->
+    <string name="composer_pasted_text_open_action">פתח את הטקסט</string>
+    <string name="composer_pasted_text_unwrap_description">ללא גלישת שורות</string>
+    <string name="composer_pasted_text_wrap_description">גלישת שורות</string>
+
+    <!-- Permission request -->
+    <string name="composer_request_always_allow">אפשר תמיד</string>
+
+    <!-- Queued messages -->
+    <string name="composer_queued_title">הודעות בתור</string>
+    <string name="composer_queued_empty">אין הודעות בתור</string>
+    <string name="composer_queued_image">תמונה</string>
+    <plurals name="composer_queued_images">
+        <item quantity="one">תמונה %1$d</item>
+        <item quantity="two">%1$d תמונות</item>
+        <item quantity="other">%1$d תמונות</item>
+    </plurals>
+    <string name="composer_queued_position">הודעה בתור %1$d מתוך %2$d</string>
+    <string name="composer_queued_send_now">שלח עכשיו</string>
+    <string name="composer_queued_cancel_message">בטל הודעה</string>
+    <string name="composer_queued_show_less">הצג פחות</string>
+    <string name="composer_queued_show_more">הצג עוד</string>
+    <string name="composer_queued_media_unavailable">%1$s · המדיה לא זמינה</string>
+
+    <!-- Request dock -->
+    <string name="composer_request_needs_input_description">דורש את הקלט שלך, %1$s</string>
+    <string name="composer_request_page_progress">%1$d מתוך %2$d</string>
+    <string name="composer_request_page_progress_description">שאלה %1$d מתוך %2$d</string>
+    <string name="composer_request_dismiss_action">ספר לסוכן את התשובה שלך במקום זאת</string>
+    <string name="composer_request_pending_description">בקשות ממתינות</string>
+    <string name="composer_request_question">שאלה</string>
+    <string name="composer_request_collapse_action">כווץ</string>
+    <plurals name="composer_request_questions_left">
+        <item quantity="one">נותרה שאלה %1$d</item>
+        <item quantity="two">נותרו %1$d שאלות</item>
+        <item quantity="other">נותרו %1$d שאלות</item>
+    </plurals>
+    <string name="composer_request_expand_action">הצג את השאלה</string>
+    <string name="composer_request_choose_multiple">בחר אפשרות אחת או יותר</string>
+    <string name="composer_request_form">טופס</string>
+    <string name="composer_request_review">סקירה</string>
+    <string name="composer_request_summary_expanded">מורחב</string>
+    <string name="composer_request_summary_collapsed">מכווץ</string>
+    <string name="composer_request_summary_hide_action">הסתר את הפרטים</string>
+    <string name="composer_request_summary_show_command_action">הצג את הפקודה המלאה</string>
+    <string name="composer_request_summary_show_details_action">הצג את הפרטים המלאים</string>
+    <string name="composer_request_allow_once">אפשר פעם אחת</string>
+    <string name="composer_request_sending_description">שולח</string>
+
+    <!-- Request review sheet -->
+    <string name="composer_review_requested_by">בקשה מאת %1$s</string>
+    <string name="composer_review_open_step">פתח שלב</string>
+    <string name="composer_review_completed">הושלם</string>
+    <string name="composer_review_add_own_placeholder">הוסף משלך</string>
+    <string name="composer_review_own_words_placeholder">ענה במילים שלך</string>
+    <string name="composer_review_answer_placeholder">התשובה שלך</string>
+    <string name="composer_review_answer_description">התשובה שלך</string>
+
+    <!-- Shared location -->
+    <string name="composer_location_shared_title">מיקום משותף</string>
+    <string name="composer_location_card_with_address_description">מיקום: %1$s, %2$s</string>
+    <string name="composer_location_card_description">מיקום: %1$s</string>
+    <string name="composer_location_open_in_maps_action">פתח במפות</string>
+    <string name="composer_location_remove_description">הסר מיקום</string>
+    <string name="composer_location_cancel_description">בטל מיקום</string>
+    <string name="composer_location_finding">מאתר מיקום…</string>
+    <string name="composer_location_current_coordinates">קואורדינטות נוכחיות</string>
+
+    <!-- Model picker -->
+    <string name="composer_model_no_results_title">אין תוצאות עבור \"%1$s\"</string>
+    <string name="composer_model_no_results_message">בדוק את האיות או נסה חיפוש חדש.</string>
+    <string name="composer_model_load_failed_title">לא ניתן לטעון את המודלים</string>
+    <string name="composer_model_empty_title">אין מודלים</string>
+    <string name="composer_model_empty_message">חבר ספק ב-OpenCode במחשב שלך, ואז נסה שוב.</string>
+    <string name="composer_model_unfavorite">הסר מהמועדפים</string>
+    <string name="composer_model_favorite">הוסף למועדפים</string>
+    <string name="composer_model_choose_description">בחר מודל</string>
+    <string name="composer_model_remove_favorite_action">הסר מהמועדפים</string>
+    <string name="composer_model_add_favorite_action">הוסף למועדפים</string>
+    <string name="composer_model_level_description">רמת חשיבה: %1$s</string>
+    <string name="composer_model_level_higher_action">רמת חשיבה גבוהה יותר</string>
+    <string name="composer_model_level_lower_action">רמת חשיבה נמוכה יותר</string>
+    <string name="composer_model_show_fewer">הצג פחות מודלים</string>
+    <string name="composer_model_show_all">הצג את כל המודלים</string>
+    <plurals name="composer_model_hidden_count">
+        <item quantity="one">%1$d מוסתר</item>
+        <item quantity="two">%1$d מוסתרים</item>
+        <item quantity="other">%1$d מוסתרים</item>
+    </plurals>
+    <string name="composer_sheet_grabber_description">ידית גרירה</string>
+    <string name="composer_model_grabber_compact_action">צמצם את הבורר</string>
+    <string name="composer_model_grabber_expand_action">הרחב את הבורר</string>
+    <string name="composer_model_search_placeholder">חפש מודלים</string>
+    <string name="composer_model_clear_search_description">נקה חיפוש</string>
+    <string name="composer_model_hide_keyboard_description">הסתר מקלדת</string>
+
+    <!-- Plus menu -->
+
+    <!-- Camera lenses and flash (AttachmentCameraLenses) -->
+    <string name="composer_camera_lens_ultra_wide_description">אולטרה רחבה</string>
+    <string name="composer_camera_lens_wide_description">רחבה</string>
+    <string name="composer_camera_lens_wide_zoom_description">רחבה %1$s×</string>
+    <string name="composer_camera_lens_telephoto_description">טלפוטו %1$s×</string>
+    <string name="composer_camera_flash_off">כבוי</string>
+    <string name="composer_camera_flash_auto">אוטומטי</string>
+    <string name="composer_camera_flash_on">מופעל</string>
+    <!-- Camera messages (AttachmentCameraView) -->
+    <string name="composer_camera_opening">פותח מצלמה…</string>
+    <string name="composer_camera_access_restricted">הגישה למצלמה מוגבלת.</string>
+    <string name="composer_camera_access_needed">אפשר גישה למצלמה בהגדרות כדי לצלם תמונה.</string>
+    <string name="composer_camera_open_failed">לא ניתן לפתוח את המצלמה.</string>
+    <string name="composer_camera_none_available">אין מצלמה זמינה במכשיר הזה.</string>
+    <string name="composer_camera_unavailable">המצלמה לא זמינה.</string>
+    <string name="composer_camera_temporarily_unavailable">המצלמה לא זמינה זמנית.</string>
+    <string name="composer_camera_capture_failed">לא ניתן לצלם את התמונה. נסה שוב.</string>
+    <string name="composer_camera_switch_failed">לא ניתן להחליף מצלמה.</string>
+    <string name="composer_camera_interrupted">פעולת המצלמה נקטעה. היא תחזור לפעול כשתהיה זמינה.</string>
+    <string name="composer_camera_stopped">המצלמה נעצרה. נסה שוב.</string>
+    <!-- Attachment menu (AttachmentPicker) -->
+    <string name="composer_attachment_menu_camera">מצלמה</string>
+    <string name="composer_attachment_menu_photos">תמונות</string>
+    <string name="composer_attachment_menu_files">קבצים</string>
+    <string name="composer_attachment_menu_location">מיקום</string>
+    <string name="composer_attachment_menu_paste">הדבק</string>
+    <!-- Autocomplete items (AutocompleteModels) -->
+    <string name="composer_autocomplete_new_session">הפעלה חדשה</string>
+    <string name="composer_autocomplete_skill">מיומנות</string>
+    <string name="composer_autocomplete_subagent">סוכן משנה</string>
+    <string name="composer_autocomplete_command">פקודה</string>
+    <string name="composer_autocomplete_btw">שאל שאלה צדדית</string>
+    <string name="composer_autocomplete_connect">חבר ספק</string>
+    <string name="composer_autocomplete_no_matches">אין התאמות עבור \"%1$s\"</string>
+    <string name="composer_autocomplete_skill_description">מיומנות, %1$s</string>
+    <string name="composer_autocomplete_subagent_description">סוכן משנה, %1$s</string>
+    <string name="composer_autocomplete_file_description">קובץ, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">תיקייה, %1$s</string>
+    <string name="composer_autocomplete_session_description">הפעלה, %1$s, %2$s</string>
+    <string name="composer_autocomplete_command_description">פקודה, %1$s</string>
+    <string name="composer_autocomplete_command_with_label_description">פקודה, %1$s, %2$s</string>
+    <!-- Send and upload failures -->
+    <string name="composer_send_failed_with_reason">לא ניתן לשלוח את ההודעה: %1$s</string>
+    <string name="composer_send_failed">לא ניתן לשלוח את ההודעה</string>
+    <string name="composer_upload_failed">לא ניתן להעלות</string>
+
+    <!-- Photo viewer -->
+    <string name="composer_photo_viewer_image_label">תמונה מצורפת %1$d מתוך %2$d</string>
+    <string name="composer_photo_viewer_image_format">תמונה</string>
+    <!-- Dictation errors -->
+    <string name="composer_dictation_microphone_denied">הגישה למיקרופון כבויה עבור OpenCode. הפעל אותה בהגדרות.</string>
+    <string name="composer_dictation_locale_unsupported">הכתבה עדיין לא זמינה בשפה שלך.</string>
+    <string name="composer_dictation_audio_unavailable">ההכתבה לא הצליחה להפעיל את האודיו.</string>
+    <string name="composer_dictation_recognizer_failed">לא ניתן לתמלל את ההכתבה (שגיאה %1$d)</string>
+
+    <!-- File attachments -->
+    <string name="composer_file_uploading_description">מעלה, %1$s</string>
+    <!-- Request dock -->
+    <string name="composer_request_dismiss_failed">לא ניתן לסגור את הבקשה</string>
+    <string name="composer_request_answer_failed">לא ניתן לשלוח את התשובה</string>
+    <string name="composer_request_reply_failed">לא ניתן לשלוח את התגובה</string>
+    <string name="composer_request_deny">דחה</string>
+    <string name="composer_request_decline_placeholder">כתוב מה לעשות במקום</string>
+    <string name="composer_request_reason_description">סיבה</string>
+    <string name="composer_request_failed">הבקשה נכשלה</string>
+    <!-- Location -->
+    <string name="composer_location_denied">הגישה למיקום כבויה עבור OpenCode. הפעל אותה בהגדרות.</string>
+    <string name="composer_location_unavailable">לא ניתן לאתר את המיקום שלך.</string>
+    <string name="composer_request_yes">כן</string>
+    <string name="composer_request_no">לא</string>
+    <!-- Model picker -->
+    <string name="composer_model_level_default">ברירת מחדל</string>
+    <string name="composer_model_section_favorites">מועדפים</string>
+    <string name="composer_model_section_recent">אחרונים</string>
+    <string name="composer_model_section_all_models">כל המודלים</string>
+    <string name="composer_model_placeholder">מודל</string>
+    <string name="composer_model_list_full_description">מלא</string>
+    <string name="composer_model_list_half_description">חצי</string>
+    <string name="composer_model_favorite_description">מועדף</string>
+</resources>

@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent activity glyph -->
+    <string name="session_activity_running_description">قيد التشغيل</string>
+    <string name="session_subagent_main_session">الجلسة الرئيسية</string>
+    <!-- Background work panel -->
+    <string name="session_background_work_show_label">إظهار الوكلاء الفرعيين والنصوص البرمجية وعمليات shell قيد التشغيل</string>
+    <string name="session_background_work_collapsed_description">مطوي</string>
+    <string name="session_background_work_expanded_description">موسّع</string>
+    <string name="session_background_work_open_subagent_label">فتح جلسة الوكيل الفرعي</string>
+    <string name="session_background_work_show_shell_label">إظهار مخرجات Shell</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">إظهار الهدف</string>
+    <string name="session_goal_following">متابعة الهدف</string>
+    <string name="session_goal_paused">الهدف متوقف مؤقتًا</string>
+    <string name="session_goal_reached">تم تحقيق الهدف</string>
+    <string name="session_goal_pause">إيقاف مؤقت</string>
+    <string name="session_goal_resume">استئناف</string>
+    <string name="session_goal_clear">مسح</string>
+    <string name="session_goal_command_failed">تعذّر تحديث الهدف</string>
+    <string name="session_btw_show_label">إظهار الأسئلة الجانبية</string>
+    <string name="session_btw_summary">أسئلة جانبية</string>
+    <string name="session_btw_summary_answering">جارٍ الإجابة عن سؤال جانبي</string>
+    <string name="session_btw_summary_unread">إجابة جديدة على سؤال جانبي</string>
+    <string name="session_btw_summary_failed">تعذّرت الإجابة عن سؤال جانبي</string>
+    <string name="session_btw_show_answer">إظهار الإجابة</string>
+    <string name="session_btw_answering">جارٍ الإجابة</string>
+    <string name="session_btw_failed">تعذّرت الإجابة عن هذا السؤال</string>
+    <string name="session_btw_empty">ردّ النموذج بدون أي نص.</string>
+    <string name="session_btw_copy">نسخ الإجابة</string>
+    <string name="session_btw_forget">نسيان هذا السؤال</string>
+    <!-- The session's images and videos, paged in the full-screen viewer -->
+    <string name="session_visual_attached_image">صورة مرفقة</string>
+    <string name="session_visual_tool_image">صورة من أداة</string>
+    <string name="session_visual_image">صورة</string>
+    <!-- One image of several: the image's label, then its place, as “Attached image 2 of 3” -->
+    <string name="session_visual_image_page_label">%1$s %2$d من %3$d</string>
+    <!-- A diagram's label, read by TalkBack. %1$s is its kind, as “Diagram, Flowchart” -->
+    <string name="session_visual_diagram_label">مخطط، %1$s</string>
+    <!-- Jump to latest -->
+    <string name="session_scroll_to_latest_description">التمرير إلى الأحدث</string>
+    <!-- Dictation bar -->
+    <string name="session_dictation_finishing_description">جارٍ إنهاء الإملاء</string>
+    <string name="session_dictation_stop_recording_description">إيقاف التسجيل</string>
+    <string name="session_dictation_stop_recording_hint">إدراج الكلمات في رسالتك</string>
+    <string name="session_sending_message_description">جارٍ إرسال الرسالة</string>
+    <string name="session_delivery_steer_label">توجيه في الخطوة التالية</string>
+    <string name="session_delivery_queue_label">وضع في قائمة الانتظار بعد هذه الاستجابة</string>
+    <string name="session_delivery_steer">توجيه</string>
+    <string name="session_delivery_queue">وضع في قائمة الانتظار</string>
+    <!-- Draft project picker -->
+    <string name="session_draft_project_choose_label">اختيار مكان بدء الجلسة</string>
+    <string name="session_project_choose_folder">اختيار مجلد…</string>
+    <string name="session_project_all_projects">كل المشاريع</string>
+    <string name="session_project_selected_description">محدد</string>
+    <string name="session_project_picker_title">المشروع</string>
+    <!-- Folder browser -->
+    <string name="session_folder_select_description">اختيار مجلد</string>
+    <string name="session_folder_path_description">المسار</string>
+    <string name="session_folder_title">المجلد</string>
+    <string name="session_folder_select">تحديد</string>
+    <string name="session_folder_open_failed_title">تعذّر فتح المجلد</string>
+    <string name="session_folder_empty_title">لا توجد مجلدات</string>
+    <string name="session_folder_search_empty_title">لا توجد نتائج لـ «%1$s»</string>
+    <string name="session_folder_search_empty_message">تحقق من الإملاء أو جرّب بحثًا جديدًا.</string>
+    <!-- Server connection pill -->
+    <string name="session_server_edit">تعديل الخادم…</string>
+    <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">جرّب أن تسأل</string>
+    <string name="session_starter_prompt_pick_label">كتابته في الرسالة</string>
+    <!-- Session sheet -->
+    <string name="session_sheet_rename_failed">تعذّرت إعادة التسمية</string>
+    <string name="session_sheet_status_description">الحالة</string>
+    <string name="session_rename_title">إعادة تسمية الجلسة</string>
+    <string name="session_untitled_title">جلسة</string>
+    <string name="session_pin">تثبيت</string>
+    <string name="session_pinned">مثبّتة</string>
+    <string name="session_unread">غير مقروءة</string>
+    <string name="session_mute">كتم</string>
+    <string name="session_muted">مكتومة</string>
+    <string name="session_compact">إيجاز</string>
+    <string name="session_fork">تفريع</string>
+    <string name="session_toggle_on_description">تشغيل</string>
+    <string name="session_toggle_off_description">إيقاف</string>
+    <string name="session_export">تصدير</string>
+    <string name="session_export_markdown">Markdown</string>
+    <string name="session_export_json">JSON</string>
+    <string name="session_sheet_model">النموذج</string>
+    <string name="session_sheet_context">السياق</string>
+    <string name="session_sheet_unknown_description">غير معروف</string>
+    <string name="session_sheet_context_tokens">%1$s رمز</string>
+    <string name="session_sheet_cost">التكلفة</string>
+    <string name="session_sheet_media">الوسائط</string>
+    <string name="session_sheet_media_value">الملفات والروابط</string>
+    <string name="session_delete_session">حذف الجلسة</string>
+    <string name="session_rename_placeholder">العنوان</string>
+    <string name="session_auto_rename">إعادة تسمية تلقائية</string>
+    <string name="session_delete_confirm_title">حذف «%1$s»؟</string>
+    <string name="session_delete_confirm_message">سيزيل هذا الجلسة من الخادم لدى جميع العملاء.</string>
+    <!-- Transcript -->
+    <string name="session_move_to_background">نقل إلى الخلفية</string>
+    <string name="session_move_to_background_hint">اترك العمل الجاري قيد التشغيل في الخلفية ليقرأ الوكيل رسالتك التالية</string>
+    <!-- Attachments -->
+    <string name="session_attachment_add_image_failed_title">تعذّرت إضافة الصورة</string>
+    <string name="session_attachment_upload">رفع</string>
+    <string name="session_attachment_remove_image_description">إزالة الصورة المرفقة %1$d</string>
+    <string name="session_attachment_remove_description">إزالة %1$s</string>
+    <string name="session_attachment_file_description">الملف المرفق %1$s</string>
+    <string name="session_attachment_cancel_upload_description">إلغاء رفع %1$s</string>
+    <string name="session_attachment_open_photo_label">فتح الصورة بملء الشاشة</string>
+    <string name="session_attachment_image_description">الصورة المرفقة %1$d</string>
+    <string name="session_attachment_video_description">الفيديو المرفق %1$d</string>
+    <string name="session_attachment_video_file_description">الفيديو المرفق %1$s</string>
+    <string name="session_attachment_open_video_label">تشغيل الفيديو بملء الشاشة</string>
+    <!-- Composer controls -->
+    <string name="session_answer_own_description">إجابتك الخاصة</string>
+    <string name="session_answer_own_type_label">كتابة إجابتك أو إملاؤها</string>
+    <string name="session_answer_own_clear_label">ترك كلماتك جانبًا</string>
+    <string name="session_answer_own_choose_label">الإجابة بكلماتك</string>
+    <string name="session_answer_decline_with_words_label">إخبار الوكيل بما يفعله بدلًا من ذلك</string>
+    <string name="session_answer_required_description">اختر إجابة أو اكتب إجابتك</string>
+    <string name="session_dictate_message_description">إملاء رسالة</string>
+    <string name="session_dictate_message_hint">أملِ في رسالتك، أو المس مع الاستمرار للتسجيل والإرسال</string>
+    <string name="session_send_waiting_for_uploads_description">سيتم الإرسال بعد انتهاء الرفع</string>
+    <string name="session_steer_message_description">توجيه برسالة</string>
+    <string name="session_stopping_description">جارٍ الإيقاف</string>
+    <string name="session_start_voice_call">بدء مكالمة صوتية</string>
+    <string name="session_dictation_stop_description">إيقاف الإملاء</string>
+    <!-- Composer -->
+    <string name="session_requests_load_failed_title">تعذّر تحميل الطلبات</string>
+    <plurals name="session_queued_count">
+        <item quantity="zero">%1$d في قائمة الانتظار</item>
+        <item quantity="one">%1$d في قائمة الانتظار</item>
+        <item quantity="two">%1$d في قائمة الانتظار</item>
+        <item quantity="few">%1$d في قائمة الانتظار</item>
+        <item quantity="many">%1$d في قائمة الانتظار</item>
+        <item quantity="other">%1$d في قائمة الانتظار</item>
+    </plurals>
+    <string name="session_queued_show_label">إظهار الرسائل التي تنتظر انتهاء هذه الاستجابة</string>
+    <plurals name="session_queued_messages_description">
+        <item quantity="zero">%1$d رسالة في قائمة الانتظار</item>
+        <item quantity="one">رسالة واحدة (%1$d) في قائمة الانتظار</item>
+        <item quantity="two">رسالتان (%1$d) في قائمة الانتظار</item>
+        <item quantity="few">%1$d رسائل في قائمة الانتظار</item>
+        <item quantity="many">%1$d رسالة في قائمة الانتظار</item>
+        <item quantity="other">%1$d رسالة في قائمة الانتظار</item>
+    </plurals>
+    <string name="session_dictation_preparing">جارٍ تجهيز الإملاء…</string>
+    <string name="session_message_placeholder">رسالة</string>
+    <!-- Session header -->
+    <string name="session_back_to_main_description">العودة إلى الجلسة الرئيسية</string>
+    <string name="session_header_open_from_catch_up_label">فتح الجلسة ومغادرة «ما فاتك»</string>
+    <string name="session_header_show_details_label">إظهار تفاصيل الجلسة</string>
+    <string name="session_header_idle_description">خاملة</string>
+    <string name="session_header_syncing_description">جارٍ المزامنة</string>
+    <string name="session_header_last_known_description">آخر حالة معروفة</string>
+    <string name="session_menu_more_description">المزيد</string>
+    <string name="session_unpin">إلغاء التثبيت</string>
+    <string name="session_copy_session_id">نسخ معرّف الجلسة</string>
+    <string name="session_mark_as_read">تعليم كمقروءة</string>
+    <string name="session_mark_as_unread">تعليم كغير مقروءة</string>
+    <string name="session_unmute">إلغاء الكتم</string>
+    <string name="session_menu_export_expanded_description">موسّع</string>
+    <string name="session_menu_export_collapsed_description">مطوي</string>
+    <string name="session_info">معلومات الجلسة</string>
+    <!-- Session screen -->
+    <string name="session_load_failed_title">تعذّر تحميل الجلسة</string>
+    <string name="session_location_share_failed_title">تعذّرت مشاركة الموقع</string>
+    <!-- Shell output -->
+    <string name="session_shell_stop_confirm_title">إيقاف عملية shell هذه؟</string>
+    <string name="session_shell_stop_confirm_message">سينتهي الأمر الآن. ستبقى المخرجات المعروضة هنا حتى تغلقها.</string>
+    <string name="session_shell_stop">إيقاف عملية shell</string>
+    <string name="session_shell_copy_output">نسخ المخرجات</string>
+    <string name="session_shell_share_output">مشاركة المخرجات</string>
+    <string name="session_shell_earlier_output_hidden">المخرجات السابقة مخفية</string>
+    <string name="session_shell_showing_last_output">عرض آخر 4 ميغابايت</string>
+    <string name="session_shell_load_earlier">تحميل السابق</string>
+    <string name="session_shell_output_unavailable_title">المخرجات غير متاحة</string>
+    <string name="session_shell_output_unavailable_message">لم يعد الخادم يحتفظ بمخرجات عملية shell هذه.</string>
+    <string name="session_shell_no_output_title">لا توجد مخرجات</string>
+    <string name="session_shell_waiting_for_output">بانتظار المخرجات…</string>
+    <string name="session_shell_status_stopping">جارٍ الإيقاف…</string>
+    <string name="session_shell_status_unavailable">غير متاح</string>
+    <string name="session_shell_status_interrupted">تمت المقاطعة</string>
+    <string name="session_shell_status_timed_out">انتهت المهلة</string>
+    <string name="session_shell_status_exited_with_code">انتهى بالرمز %1$d</string>
+    <string name="session_shell_status_exited">انتهى</string>
+    <plurals name="session_shell_elapsed_hours">
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="one">%1$d ساعة</item>
+        <item quantity="two">%1$d ساعتان</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_minutes">
+        <item quantity="zero">%1$d دقيقة</item>
+        <item quantity="one">%1$d دقيقة</item>
+        <item quantity="two">%1$d دقيقتان</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_seconds">
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="one">%1$d ثانية</item>
+        <item quantity="two">%1$d ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+
+    <!-- Agent activity (glyph labels and titles) -->
+    <string name="session_activity_idle">خاملة</string>
+    <string name="session_activity_starting_up">جارٍ التشغيل</string>
+    <string name="session_activity_thinking">التفكير</string>
+    <string name="session_activity_long_work">عمل طويل</string>
+    <string name="session_activity_tool_burst">دفعة أدوات</string>
+    <string name="session_activity_streaming_output">بث المخرجات</string>
+    <string name="session_activity_waiting_for_input">بانتظار الإدخال</string>
+    <string name="session_activity_handing_off">جارٍ التسليم</string>
+    <string name="session_activity_done">تم</string>
+    <string name="session_activity_failed">فشل</string>
+    <string name="session_working_stopping">جارٍ الإيقاف…</string>
+    <string name="session_status_working">قيد العمل</string>
+    <string name="session_status_needs_input">تحتاج إلى إدخالك</string>
+    <string name="session_status_done">تم</string>
+
+    <!-- Lists: joins two or three phrases -->
+    <string name="session_list_two">%1$s، %2$s</string>
+    <string name="session_list_three">%1$s، %2$s، %3$s</string>
+
+    <!-- Background work panel -->
+    <plurals name="session_background_work_subagent_count">
+        <item quantity="zero">%1$d وكيل فرعي</item>
+        <item quantity="one">%1$d وكيل فرعي</item>
+        <item quantity="two">%1$d وكيلان فرعيان</item>
+        <item quantity="few">%1$d وكلاء فرعيين</item>
+        <item quantity="many">%1$d وكيلًا فرعيًا</item>
+        <item quantity="other">%1$d وكيل فرعي</item>
+    </plurals>
+    <plurals name="session_background_work_shell_count">
+        <item quantity="zero">%1$d عملية shell</item>
+        <item quantity="one">%1$d عملية shell</item>
+        <item quantity="two">%1$d عمليتا shell</item>
+        <item quantity="few">%1$d عمليات shell</item>
+        <item quantity="many">%1$d عملية shell</item>
+        <item quantity="other">%1$d عملية shell</item>
+    </plurals>
+    <plurals name="session_background_work_script_count">
+        <item quantity="zero">%1$d نص برمجي</item>
+        <item quantity="one">%1$d نص برمجي</item>
+        <item quantity="two">%1$d نصان برمجيان</item>
+        <item quantity="few">%1$d نصوص برمجية</item>
+        <item quantity="many">%1$d نصًا برمجيًا</item>
+        <item quantity="other">%1$d نص برمجي</item>
+    </plurals>
+    <string name="session_background_work_summary">%1$s · %2$s</string>
+    <string name="session_background_work_elapsed_seconds">%1$d ث</string>
+    <string name="session_background_work_elapsed_minutes">%1$d د %2$s ث</string>
+    <string name="session_background_work_elapsed_hours">%1$d س %2$s د</string>
+    <string name="session_background_work_stop_script_label">إيقاف النص البرمجي</string>
+    <string name="session_background_work_stop_subagent_label">إيقاف الوكيل الفرعي</string>
+    <string name="session_background_work_stop_shell_label">إيقاف عملية shell</string>
+    <string name="session_background_work_stop_script_failed">تعذّر إيقاف النص البرمجي</string>
+    <string name="session_background_work_stop_subagent_failed">تعذّر إيقاف الوكيل الفرعي</string>
+
+    <!-- Composer buttons -->
+    <string name="session_send_message_description">إرسال رسالة</string>
+    <string name="session_stop_description">إيقاف</string>
+    <string name="session_start_voice_call_description">بدء مكالمة صوتية</string>
+    <string name="session_model_level_default">افتراضي</string>
+
+    <!-- Server connection pill -->
+    <string name="session_server_reconnecting">جارٍ إعادة الاتصال بـ %1$s…</string>
+    <string name="session_server_connect_failed">تعذّر الاتصال بـ %1$s</string>
+    <string name="session_server_sign_in_failed">تعذّر تسجيل الدخول إلى %1$s</string>
+    <string name="session_server_pair_again">إعادة الإقران</string>
+    <string name="session_server_try_again_click_label">إعادة المحاولة</string>
+    <string name="session_server_pair_again_click_label">إعادة الإقران</string>
+
+    <!-- Export -->
+    <string name="session_export_folder_failed">تعذّر إنشاء مجلد التصدير</string>
+    <string name="session_export_save_failed">تعذّر حفظ ملف التصدير</string>
+
+    <!-- Session errors -->
+    <string name="session_agent_fallback_name">وكيل</string>
+    <string name="session_something_went_wrong">حدث خطأ ما</string>
+    <string name="session_something_went_wrong_sentence">حدث خطأ ما.</string>
+    <string name="session_load_earlier_failed">تعذّر تحميل الرسائل السابقة</string>
+    <string name="session_move_to_background_failed">تعذّر النقل إلى الخلفية: %1$s</string>
+    <string name="session_move_failed_reason">تعذّر نقل الجلسة</string>
+    <string name="session_delivery_waiting_to_send">بانتظار الإرسال</string>
+    <string name="session_create_failed">تعذّر إنشاء الجلسة.</string>
+    <string name="session_switch_agent_failed">تعذّر تبديل الوكيل: %1$s</string>
+    <string name="session_switch_model_failed">تعذّر تبديل النموذج: %1$s</string>
+    <string name="session_pending_send_now_failed_details">تعذّر إرسال الرسالة المعلّقة الآن: %1$s</string>
+    <string name="session_pending_cancel_failed_details">تعذّر إلغاء الرسالة المعلّقة: %1$s</string>
+    <string name="session_pending_queue_failed_details">تعذّر وضع الرسالة المعلّقة في قائمة الانتظار: %1$s</string>
+    <string name="session_stopped_before_sent">تمت المقاطعة قبل الإرسال</string>
+    <string name="session_stop_failed">تعذّر إيقاف الجلسة</string>
+    <string name="session_undo_message_failed">تعذّر التراجع عن الرسالة: %1$s</string>
+    <string name="session_revert_failed">تعذّر التراجع</string>
+    <string name="session_revert_failed_details">تعذّر التراجع: %1$s</string>
+
+    <!-- Session sheet errors -->
+    <string name="session_sheet_rename_failed_title">تعذّرت إعادة تسمية الجلسة</string>
+    <string name="session_sheet_compact_failed_title">تعذّر إيجاز الجلسة</string>
+    <string name="session_sheet_fork_failed_title">تعذّر تفريع الجلسة</string>
+    <string name="session_sheet_save_export_failed">تعذّر حفظ ملف التصدير</string>
+    <string name="session_sheet_export_failed_title">تعذّر تصدير الجلسة</string>
+
+    <!-- Attachments -->
+    <string name="session_attachment_files_unsupported">الخادم لا يدعم الملفات</string>
+    <string name="session_attachment_upload_failed">تعذّر الرفع</string>
+    <string name="session_attachment_file_fallback_name">ملف</string>
+    <string name="session_attachment_image_too_large">اختر صورة أصغر من 20 ميجابايت.</string>
+    <string name="session_attachment_image_load_failed">تعذّر تحميل هذه الصورة. جرّب صورة أخرى.</string>
+    <string name="session_attachment_file_add_failed">تعذّرت إضافة هذا الملف. جرّب ملفًا آخر.</string>
+    <plurals name="session_attachment_files_add_failed">
+        <item quantity="zero">تعذّرت إضافة %1$d ملف.</item>
+        <item quantity="one">تعذّرت إضافة ملف واحد (%1$d).</item>
+        <item quantity="two">تعذّرت إضافة ملفين (%1$d).</item>
+        <item quantity="few">تعذّرت إضافة %1$d ملفات.</item>
+        <item quantity="many">تعذّرت إضافة %1$d ملفًا.</item>
+        <item quantity="other">تعذّرت إضافة %1$d ملف.</item>
+    </plurals>
+    <string name="session_large_upload_title">رفع %1$s؟</string>
+    <string name="session_large_upload_message_one">«%1$s» ملف كبير الحجم. ستُرسل الرسالة بمجرد انتهاء الرفع إلى خادمك.</string>
+    <plurals name="session_large_upload_message_many">
+        <item quantity="zero">هناك %1$d ملف بحجم كبير. ستُرسل الرسالة بمجرد انتهاء الرفع إلى خادمك.</item>
+        <item quantity="one">هناك ملف واحد (%1$d) بحجم كبير. ستُرسل الرسالة بمجرد انتهاء الرفع إلى خادمك.</item>
+        <item quantity="two">هناك ملفان (%1$d) بحجم كبير. ستُرسل الرسالة بمجرد انتهاء الرفع إلى خادمك.</item>
+        <item quantity="few">هناك %1$d ملفات بحجم كبير. ستُرسل الرسالة بمجرد انتهاء الرفع إلى خادمك.</item>
+        <item quantity="many">هناك %1$d ملفًا بحجم كبير. ستُرسل الرسالة بمجرد انتهاء الرفع إلى خادمك.</item>
+        <item quantity="other">هناك %1$d ملف بحجم كبير. ستُرسل الرسالة بمجرد انتهاء الرفع إلى خادمك.</item>
+    </plurals>
+
+    <!-- Header and screens -->
+    <string name="session_new_session_title">جلسة جديدة</string>
+    <string name="session_pasted_text_screen_title">نص تم لصقه</string>
+    <string name="session_pasted_text_viewer_screen_title">عارض النص الملصق</string>
+    <string name="session_context_summary">%1$d%% من %2$s</string>
+    <string name="session_context_accessibility_value">تم استخدام %1$d%% من %2$s رمز</string>
+
+    <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_project_purpose">ما وظيفة هذا المشروع؟</string>
+    <string name="session_starter_code_tour">أعطني جولة سريعة في الكود</string>
+    <string name="session_starter_recent_changes">ما الذي تغيّر هنا مؤخرًا؟</string>
+    <string name="session_starter_get_set_up">ساعدني في إعداد OpenCode</string>
+    <string name="session_starter_what_can_you_do">بماذا يمكنك مساعدتي؟</string>
+    <string name="session_starter_organize_plan">ساعدني في تنظيم قائمة أو خطة</string>
+
+    <!-- Shell output -->
+    <string name="session_shell_refresh_failed">تعذّر تحديث المخرجات</string>
+    <string name="session_shell_load_earlier_failed">تعذّر تحميل المخرجات السابقة</string>
+    <string name="session_shell_stop_failed">تعذّر إيقاف عملية shell</string>
+    <string name="session_quote_remove_description">إزالة الاقتباس</string>
+    <string name="session_quote_comment_placeholder">أضف تعليقًا اختياريًا…</string>
+    <string name="session_media_title">وسائط الجلسة</string>
+    <string name="session_media_filter_media">الوسائط</string>
+    <string name="session_media_filter_files">الملفات</string>
+    <string name="session_media_filter_links">الروابط</string>
+    <string name="session_media_layout_description">تخطيط الوسائط</string>
+    <string name="session_media_layout_tiles">مربعات</string>
+    <string name="session_media_layout_list">قائمة</string>
+    <string name="session_media_origin_user">أرسلته أنت</string>
+    <string name="session_media_origin_agent">شاركه الوكيل</string>
+    <string name="session_media_open_click_label">فتح</string>
+    <string name="session_media_open_link_click_label">فتح الرابط</string>
+    <string name="session_media_empty_media_title">لا توجد وسائط</string>
+    <string name="session_media_empty_media_message">تظهر هنا الصور ومقاطع الفيديو والصوتيات المشتركة في هذه الجلسة.</string>
+    <string name="session_media_empty_files_title">لا توجد ملفات</string>
+    <string name="session_media_empty_files_message">تظهر هنا المستندات والنصوص الملصقة من هذه الجلسة.</string>
+    <string name="session_media_empty_links_title">لا توجد روابط</string>
+    <string name="session_media_empty_links_message">تظهر هنا روابط الويب المشتركة في هذه الجلسة.</string>
+    <string name="session_media_earlier_note">لم يتم تحميل الرسائل السابقة بعد.</string>
+    <string name="session_media_load_earlier">تحميل الرسائل السابقة</string>
+    <string name="session_media_loading_earlier">جارٍ التحميل…</string>
+    <string name="session_media_earlier_failed">تعذّر تحميل الرسائل السابقة. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="session_media_earlier_nothing_new">لا يوجد جديد هنا في الرسائل التي تم تحميلها للتو. قد تحتوي الرسائل الأقدم على المزيد.</string>
+</resources>

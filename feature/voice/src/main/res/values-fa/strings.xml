@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Call ended and failure cards -->
+    <string name="voice_call_ended_title">تماس پایان یافت</string>
+    <string name="voice_call_ended_rejoin">پیوستن دوباره</string>
+    <string name="voice_failure_title">اتصال صوتی ممکن نشد</string>
+    <string name="voice_failure_check_api_key">بررسی کلید API</string>
+    <string name="voice_failure_start_title">شروع تماس ممکن نشد</string>
+
+    <!-- Floating call -->
+    <string name="voice_floating_expand">گسترش</string>
+    <string name="voice_floating_orb_description">تماس صوتی</string>
+    <string name="voice_floating_orb_show_controls">نمایش کنترل‌های تماس</string>
+    <string name="voice_floating_end_description">پایان تماس صوتی</string>
+    <string name="voice_floating_control_placeholder_state">در این نمونه اولیه در دسترس نیست</string>
+    <string name="voice_floating_duration_description">مدت تماس</string>
+
+    <!-- Floating call stage -->
+    <string name="voice_stage_talking_in">گفتگو در</string>
+    <string name="voice_stage_minimize_description">به حداقل رساندن</string>
+    <string name="voice_mute">بی‌صدا کردن</string>
+    <string name="voice_unmute">باصدا کردن</string>
+    <string name="voice_stage_pause">مکث</string>
+    <string name="voice_stage_camera">دوربین</string>
+    <string name="voice_transcript_empty">چیزی به جلسه خود بگویید.</string>
+    <string name="voice_transcript_you">شما</string>
+    <string name="voice_transcript_user_line_description">شما: %1$s</string>
+
+    <!-- Call rows: screen request -->
+    <string name="voice_screen_request_detail">دستیار صوتی می‌خواهد صفحه‌نمایش شما را ببیند</string>
+    <string name="voice_screen_request_spoken">نیاز به ورودی شما. دستیار صوتی می‌خواهد صفحه‌نمایش شما را ببیند</string>
+    <string name="voice_screen_request_spoken_with_reason">نیاز به ورودی شما. دستیار صوتی می‌خواهد صفحه‌نمایش شما را ببیند. %1$s</string>
+    <string name="voice_screen_request_title">اشتراک‌گذاری صفحه‌نمایش؟</string>
+
+    <!-- Call rows: open link -->
+    <string name="voice_open_link_spoken">نیاز به ورودی شما. %1$s</string>
+    <string name="voice_open_link_spoken_with_host">نیاز به ورودی شما. %1$s %2$s</string>
+    <string name="voice_open_link_open">باز کردن</string>
+
+    <!-- Call rows: audio on the call -->
+    <string name="voice_audio_paused">در حالت مکث</string>
+    <string name="voice_audio_playing">در حال پخش در تماس</string>
+    <string name="voice_audio_play">پخش صدا</string>
+    <string name="voice_audio_pause">مکث صدا</string>
+    <string name="voice_audio_stop">توقف صدا</string>
+
+    <!-- Call history -->
+    <string name="voice_call_history_title">تاریخچه تماس‌ها</string>
+    <string name="voice_call_history_options_description">گزینه‌های تاریخچه</string>
+    <string name="voice_call_history_delete_all">حذف همه</string>
+    <string name="voice_call_history_empty_title">هنوز تماس صوتی‌ای نیست</string>
+    <string name="voice_call_history_empty_message">تماس‌ها در این %1$s ذخیره می‌شوند تا بتوانید دوباره آن‌ها را پخش کنید.</string>
+    <string name="voice_call_history_delete_all_confirm_title">همه تماس‌های صوتی حذف شوند؟</string>
+
+    <!-- Call replay -->
+    <string name="voice_replay_timeline_description">خط زمانی تماس</string>
+    <string name="voice_replay_timeline_state">%1$s از %2$s</string>
+    <string name="voice_replay_pause">مکث</string>
+    <string name="voice_replay_play">پخش</string>
+    <string name="voice_replay_position_description">موقعیت</string>
+    <string name="voice_replay_speed_description">سرعت پخش</string>
+    <string name="voice_replay_empty">برای پخش دوباره تماس، پخش را بزنید.</string>
+
+    <!-- Call notification -->
+    <string name="voice_notification_channel_name">تماس‌ها</string>
+    <string name="voice_notification_channel_description">تماس‌های جاری OpenCode</string>
+    <string name="voice_notification_connecting">در حال اتصال…</string>
+    <string name="voice_notification_reconnecting">در حال اتصال دوباره…</string>
+    <string name="voice_notification_call_ended">تماس پایان یافت</string>
+    <string name="voice_notification_end">پایان</string>
+    <!-- Call status caption -->
+    <string name="voice_status_connecting_via">در حال اتصال از طریق %1$s…</string>
+    <string name="voice_status_weak_connection">اتصال ضعیف</string>
+    <string name="voice_status_paused">در حالت مکث</string>
+    <string name="voice_status_needs_input">نیاز به ورودی شما</string>
+    <string name="voice_status_working">در حال کار</string>
+    <string name="voice_status_speaking">در حال صحبت</string>
+    <string name="voice_status_muted">بی‌صدا</string>
+    <string name="voice_status_listening">در حال گوش دادن</string>
+    <string name="voice_status_ending">در حال پایان…</string>
+    <string name="voice_status_ended">پایان یافت</string>
+    <string name="voice_session_new_title">جلسه جدید</string>
+    <string name="voice_call_note_builtin_fallback">استفاده از واگذارکننده داخلی برای این تماس</string>
+
+    <!-- Floating call tag and spoken length -->
+    <string name="voice_floating_now_talking_in">اکنون در حال گفتگو در %1$s</string>
+    <string name="voice_floating_spoken_duration">%1$s، %2$s</string>
+    <plurals name="voice_floating_spoken_minutes">
+        <item quantity="one">%1$d دقیقه</item>
+        <item quantity="other">%1$d دقیقه</item>
+    </plurals>
+    <plurals name="voice_floating_spoken_seconds">
+        <item quantity="one">%1$d ثانیه</item>
+        <item quantity="other">%1$d ثانیه</item>
+    </plurals>
+
+    <!-- Voice providers -->
+    <string name="voice_provider_state_ready">آماده</string>
+    <string name="voice_provider_state_no_key">بدون کلید</string>
+    <string name="voice_provider_state_needs_update">به‌روزرسانی OpenCode</string>
+    <string name="voice_provider_state_offline">آفلاین</string>
+    <string name="voice_provider_place_phone">این گوشی</string>
+    <string name="voice_provider_place_tablet">این تبلت</string>
+    <string name="voice_provider_brand_openai_account">حساب OpenAI شما</string>
+    <string name="voice_provider_name">%1$s روی %2$s</string>
+    <string name="voice_provider_subtitle">روی %1$s</string>
+    <string name="voice_provider_key_row_title">کلید %1$s</string>
+    <string name="voice_provider_key_placeholder">کلید API %1$s</string>
+
+    <!-- Voice key source -->
+    <string name="voice_key_source_server_row_title">کلید روی سرور شما</string>
+    <string name="voice_key_source_phone_footer">تماس‌ها از کلید OpenAI یا xAI خودتان استفاده می‌کنند.</string>
+    <string name="voice_key_source_server_footer">تماس‌ها از کلید %1$s سرور شما استفاده می‌کنند.</string>
+    <string name="voice_key_source_opencode_footer">هزینه تماس‌ها از فضای کاری OpenCode Console شما محاسبه می‌شود.</string>
+
+    <!-- Call failure fixes and diagnosis -->
+    <string name="voice_fix_set_up_on_phone">راه‌اندازی روی این گوشی</string>
+    <string name="voice_fix_set_up_on_tablet">راه‌اندازی روی این تبلت</string>
+    <string name="voice_fix_choose_provider">انتخاب ارائه‌دهنده</string>
+    <string name="voice_fix_update_opencode">به‌روزرسانی OpenCode</string>
+    <string name="voice_diagnosis_needs_update">%1$s برای تماس‌های صوتی به نسخه جدیدتر OpenCode نیاز دارد.</string>
+    <string name="voice_diagnosis_your_server_needs_update">سرور شما برای تماس‌های صوتی به نسخه جدیدتر OpenCode نیاز دارد.</string>
+    <string name="voice_diagnosis_no_key">%1$s کلیدی برای تماس‌های صوتی ندارد.</string>
+    <string name="voice_diagnosis_your_server_no_key">سرور شما کلیدی برای تماس‌های صوتی ندارد.</string>
+    <string name="voice_diagnosis_unreachable">دسترسی به %1$s ممکن نشد.</string>
+    <string name="voice_diagnosis_your_server_unreachable">دسترسی به سرور شما ممکن نشد.</string>
+    <string name="voice_diagnosis_failed">%1$s نتوانست تماس را شروع کند.</string>
+    <string name="voice_diagnosis_your_server_failed">سرور شما نتوانست تماس را شروع کند.</string>
+    <string name="voice_diagnosis_key_rejected">OpenAI کلید موجود روی این %1$s را نپذیرفت.</string>
+    <string name="voice_diagnosis_missing_phone_key">برای تماس از این %2$s، کلید API %1$s خود را اضافه کنید.</string>
+
+    <!-- Call errors -->
+    <string name="voice_error_microphone_denied">برای گفتگو با جلسه خود، دسترسی به میکروفون را در تنظیمات مجاز کنید.</string>
+    <string name="voice_error_audio_format_unavailable">فرمت سخت‌افزار صوتی پشتیبانی نمی‌شود.</string>
+    <string name="voice_error_audio_engine_rejected">شروع صدای تماس ممکن نشد. کمی بعد دوباره تلاش کنید.</string>
+    <string name="voice_error_server_unsupported">این سرور برای تماس‌های صوتی به نسخه جدیدتر OpenCode نیاز دارد</string>
+    <string name="voice_error_invalid_server_url">شروع تماس صوتی ممکن نشد: یک URL معتبر HTTP یا HTTPS برای سرور وارد کنید.</string>
+    <string name="voice_error_invalid_response">شروع تماس صوتی ممکن نشد: سرور پاسخ نامعتبری برگرداند.</string>
+    <string name="voice_error_start_voice_detail">شروع تماس صوتی ممکن نشد: %1$s</string>
+    <string name="voice_error_start_voice_http">شروع تماس صوتی ممکن نشد (HTTP %1$d).</string>
+    <string name="voice_error_openai_rejected_key">OpenAI کلید API را رد کرد.</string>
+    <string name="voice_error_openai_verify_http">OpenAI نتوانست این کلید را تأیید کند (HTTP %1$d).</string>
+    <string name="voice_error_no_connection">اتصالی برقرار نیست.</string>
+    <string name="voice_error_model_address_invalid">آدرس مدل صوتی نامعتبر است.</string>
+    <string name="voice_error_xai_rejected_key">xAI کلید API را رد کرد.</string>
+    <string name="voice_error_xai_verify_http">xAI نتوانست این کلید را تأیید کند (HTTP %1$d).</string>
+    <string name="voice_error_xai_key_disabled">این کلید API xAI غیرفعال است.</string>
+    <string name="voice_error_xai_key_blocked">این کلید API xAI مسدود شده است.</string>
+    <string name="voice_error_service_address_invalid">آدرس سرویس صوتی نامعتبر است.</string>
+    <string name="voice_error_connection_lost">اتصال صوتی قطع شد.</string>
+    <string name="voice_error_connection_closed">اتصال صوتی بسته شده است.</string>
+    <string name="voice_error_connection_setup">برقراری اتصال صوتی ممکن نشد.</string>
+    <string name="voice_error_safety_filter">فیلتر ایمنی به تماس صوتی پایان داد.</string>
+    <string name="voice_error_audio_reset">صدا توسط سیستم بازنشانی شد. تماس را دوباره شروع کنید.</string>
+    <string name="voice_error_missing_phone_key">برای استفاده از قابلیت صوتی، کلید API %1$s خود را در تنظیمات اضافه کنید.</string>
+
+    <!-- Voice accents -->
+    <string name="voice_accent_australian_english">انگلیسی استرالیایی</string>
+    <string name="voice_accent_british_english">انگلیسی بریتانیایی</string>
+    <string name="voice_accent_irish_english">انگلیسی ایرلندی</string>
+    <string name="voice_accent_north_american_english">انگلیسی آمریکای شمالی</string>
+    <string name="voice_accent_brazilian_portuguese">پرتغالی برزیلی</string>
+    <string name="voice_accent_filipino_english">انگلیسی فیلیپینی</string>
+    <string name="voice_accent_southern_us_english">انگلیسی جنوب آمریکا</string>
+    <string name="voice_accent_indian_english">انگلیسی هندی</string>
+    <string name="voice_preview_error">پخش پیش‌نمایش ممکن نشد</string>
+
+    <!-- Call sound packs -->
+    <string name="voice_sound_pack_breath_ping">پینگ نفس</string>
+    <string name="voice_sound_pack_crystal_glass">شیشه بلورین</string>
+    <string name="voice_sound_pack_warm_analog">آنالوگ گرم</string>
+    <string name="voice_sound_pack_aurora_pulse">نبض شفق</string>
+    <string name="voice_sound_pack_velvet_bell">زنگ مخملی</string>
+    <string name="voice_sound_pack_silent">بی‌صدا</string>
+
+    <!-- Open link card -->
+    <string name="voice_open_link_card_title_untitled">باز کردن پیوند؟</string>
+    <string name="voice_open_link_card_title">باز کردن %1$s؟</string>
+
+    <!-- Delegator choice -->
+    <string name="voice_delegator_session_fallback">جلسه</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live کارها را مستقیماً به جلسه روی صفحه واگذار می‌کند. برای استفاده از جلسه OpenCode، یک ارائه‌دهنده صوتی OpenAI انتخاب کنید.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s کارها را مستقیماً به جلسه روی صفحه واگذار می‌کند. برای استفاده از جلسه OpenCode، مدل صوتی را به GPT-Live تغییر دهید.</string>
+
+    <!-- Call log list and replay -->
+    <string name="voice_call_log_duration_seconds">%1$d ثانیه</string>
+    <string name="voice_call_log_duration_minutes">%1$d دقیقه %2$d ثانیه</string>
+    <string name="voice_replay_to_delegator">← واگذارکننده</string>
+    <string name="voice_replay_to_voice">← صدا</string>
+    <string name="voice_replay_audio">صدا</string>
+    <string name="voice_replay_track_user">شما</string>
+    <string name="voice_replay_track_voice">صدا</string>
+    <string name="voice_replay_track_delegator">واگذارکننده</string>
+    <string name="voice_replay_track_tools">ابزارها</string>
+</resources>

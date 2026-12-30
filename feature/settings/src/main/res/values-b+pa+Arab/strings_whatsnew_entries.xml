@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
+
+    <!-- 2026-10-06-01-voice-messages -->
+    <string name="settings_whatsnew_entry_voice_messages_title">وائس سنیہے</string>
+    <string name="settings_whatsnew_entry_voice_messages_summary">آواز تہاڈے لئی سیشن توں جو پُچھدی اے، اوہ وائس سنیہے وانگوں دسدا اے، جس تے ویو فارم دا نشان ہوندا اے۔</string>
+
+    <!-- 2026-10-07-01-attachment-menu-hold -->
+    <string name="settings_whatsnew_entry_attachment_menu_hold_title">+ نال اٹیچ کرو</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_summary">+ مینیو سنیہے دے باکس چوں کھلدا اے جس وچ کیمرہ، تصویراں تے فائلاں ہوندیاں نیں۔ + نوں دبا کے رکھو تے اکّو حرکت وچ سلائیڈ کر کے چنو۔</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_1">تصویراں سنیہے دے باکس دے بالکل اتے کھلدیاں نیں؛ اٹیچ کرن لئی تصویراں تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_2">کیمرے وچ لینز بٹن، پنچ کر کے زوم، ٹیپ کر کے فوکس تے فلیش نیں۔</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_example">+ نوں دبا کے رکھو، اتے تصویراں ول سلائیڈ کرو، تے چھڈ دیو</string>
+
+    <!-- 2026-10-08-01-voice-webrtc-weak-connection -->
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_title">مستحکم کالاں</string>
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_summary">کمزور کنکشن تے کال وچ کئی سیکنڈ دی خاموشی دی تھاں صرف ہلکی جیہی رکاوٹ آؤندی اے۔</string>
+
+    <!-- 2026-10-08-02-mute-sessions -->
+    <string name="settings_whatsnew_entry_mute_sessions_title">سیشن خاموش کرو</string>
+    <string name="settings_whatsnew_entry_mute_sessions_summary">خاموش کیتے سیشن تہاڈی فہرست وچ رہندے نیں، پر کدی تازہ حال وچ شامل نئیں ہوندے تے نہ اَن پڑھے دا نقطہ وکھاؤندے نیں۔</string>
+    <string name="settings_whatsnew_entry_mute_sessions_detail_1">سبھ کجھ پڑھیا ہویا مارک کرن لئی تازہ حال نوں دبا کے رکھو۔ تہاڈی اڈیک کرن آلے سیشن اوتھے ای رہندے نیں۔</string>
+    <string name="settings_whatsnew_entry_mute_sessions_example">ڈراور وچ کسے سیشن نوں دبا کے رکھو تے خاموش کرو تے ٹیپ کرو</string>
+
+    <!-- 2026-10-08-03-pair-from-anywhere -->
+    <string name="settings_whatsnew_entry_pair_from_anywhere_title">کتھوں وی پیئر کرو</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_summary">سانجھے Wi-Fi یا Tailscale توں بغیر کسے وی نیٹ ورک توں جُڑن لئی اپنے کمپیوٹر تے opencode pair --remote چلاؤ۔</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">جو کوڈ ایہہ وکھاوے اوہنوں اسکین کرو، یا جو لنک پرنٹ کرے اوہنوں چپکاؤ۔</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote چلاؤ، فیر اپنے %1$s تے سرور شامل کرو</string>
+
+    <!-- 2026-10-08-04-drawer-peek -->
+    <string name="settings_whatsnew_entry_drawer_peek_title">سیشن کدوں فعال سن</string>
+    <string name="settings_whatsnew_entry_drawer_peek_summary">سیشن فہرست نوں سیشن ول کھچو تاکہ ویکھ سکو ہر اک آخری واری کدوں فعال سی۔</string>
+    <string name="settings_whatsnew_entry_drawer_peek_detail_1">فہرست اتے کھبے پاسے سوائپ کرن نال ایہہ بند ہو جاندی اے۔</string>
+    <string name="settings_whatsnew_entry_drawer_peek_example">سیشن فہرست کھولو تے اوہنوں سجے پاسے کھچو</string>
+
+    <!-- 2026-10-08-05-dictation-keeps-going -->
+    <string name="settings_whatsnew_entry_dictation_keeps_going_title">بول کے لکھو تے گھلو</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_summary">بول کے لکھن لئی مائیک تے ٹیپ کرو، فیر سدھا ریکارڈنگ بار توں گھلو، یا پہلاں جائزہ لین لئی روکو تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_1">گل کرن لئی مائیک دبا کے رکھو، لاک کرن لئی اتے سلائیڈ کرو، یا منسوخ کرن لئی کھبے سلائیڈ کرو۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_2">ایپ چھڈن تے وی ریکارڈنگ جاری رہندی اے، جس نوں روکن لئی لائیو ایکٹیوٹی ہوندی اے۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_3">ریکارڈنگ دے دوران سیشن بدلو، تے گھلو اسکرین تے کھلے سیشن وچ جاوے گا۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_example">مائیک تے ٹیپ کرو، کوئی جملہ بولو، تے گھلو تے ٹیپ کرو</string>
+
+    <!-- 2026-10-08-06-siri-shortcuts-spotlight -->
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">ایپ ایکشنز تے شارٹ کٹ</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant دے ایپ ایکشنز، ایپ شارٹ کٹ، یا فوری ترتیبات توں کال یا سیشن شروع کرو، یا سنیہا گھلو۔</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">اپنے حالیہ سیشن لئی ایپ آئکن نوں دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">کہو “Hey Google، OpenCode وچ وائس کال شروع کرو”</string>
+
+    <!-- 2026-10-09-01-working-orb -->
+    <string name="settings_whatsnew_entry_working_orb_title">حالت دا گول نشان</string>
+    <string name="settings_whatsnew_entry_working_orb_summary">کم ہو رہیا اے دے نال تے سب ایجنٹ کارڈاں تے اک گول نشان وکھاؤندا اے کہ ایجنٹ کیہ کر رہیا اے، تے کم مُکن تے ایہہ کاپی بٹن بن جاندا اے۔</string>
+
+    <!-- 2026-10-09-02-shell-glyph -->
+    <string name="settings_whatsnew_entry_shell_glyph_title">شیل دی سرگرمی</string>
+    <string name="settings_whatsnew_entry_shell_glyph_summary">چلدے شیل دا &gt;_ پرامپٹ آؤٹ پٹ آؤن دے نال حرکت کردا رہندا اے۔</string>
+
+    <!-- 2026-10-09-03-math-and-diagrams -->
+    <string name="settings_whatsnew_entry_math_and_diagrams_title">ریاضی تے ڈایاگرام</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_summary">جواب ریاضی نوں صحیح شکل وچ وکھاؤندے نیں تے Mermaid ڈایاگرام بناؤندے نیں۔</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_1">ڈایاگرام نوں وڈا کرن لئی ٹیپ کرو، یا اوہدا سورس ویکھن لئی دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_2">ریاضی تہاڈے متن دے سائز دے مطابق ہوندی اے۔</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_example">سنیہا کیویں گھلیا جاندا اے، اس دا فلو چارٹ منگو</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_prompt">سنیہا کیویں گھلیا جاندا اے، اس دا فلو چارٹ بناؤ</string>
+
+    <!-- 2026-10-09-05-server-switcher -->
+    <string name="settings_whatsnew_entry_server_switcher_title">سرور بدلو</string>
+    <string name="settings_whatsnew_entry_server_switcher_summary">جس سرور تے تسیں ہو، اوہ ڈراور دا عنوان ہوندا اے۔ کسے ہور سرور تے جان یا نواں شامل کرن لئی اس تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_1">ترتیبات وچ کنکشن لائیو دھڑکن وانگوں دسدا اے، تے سرور دے ناں دے نال راؤنڈ ٹرپ وقت ہوندا اے۔</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">سرور دا ناں بدلو؛ صرف ایہہ %1$s ایہہ ناں ورتدا اے۔</string>
+    <string name="settings_whatsnew_entry_server_switcher_example">ڈراور کھولو، سرور دے ناں تے ٹیپ کرو، تے اپنا دوجا کمپیوٹر شامل کرو</string>
+
+    <!-- 2026-10-10-01-share-opened-files -->
+    <string name="settings_whatsnew_entry_share_opened_files_title">تصویراں فوٹوز وانگوں</string>
+    <string name="settings_whatsnew_entry_share_opened_files_summary">تصویراں سیشن وچ پوریاں دسدیاں نیں تے فوٹوز ایپ وانگوں کھلدیاں نیں: زوم کرن لئی پنچ کرو، اوہناں وچکار سوائپ کرو، تے بند کرن لئی تھلے کھچو۔</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_1">ایجنٹ جس وی فائل دا ناں لوے، اوہ ایپ وچ کھلدی اے۔</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_2">سانجھا کرو نال جو وی تسیں کھولو، اوہ تصویراں یا فائلاں وچ محفوظ ہو جاندا اے، ویڈیو تے آڈیو سمیت۔</string>
+    <string name="settings_whatsnew_entry_share_opened_files_example">ایجنٹ نوں کجھ اسکرین شاٹ پڑھن لئی کہو، فیر کسے اک تے ٹیپ کر کے اوہنوں تھلے کھچو</string>
+
+    <!-- 2026-10-10-02-call-voice -->
+    <string name="settings_whatsnew_entry_call_voice_title">وائس کالاں</string>
+    <string name="settings_whatsnew_entry_call_voice_summary">خالی سنیہے دے باکس وچ ویو فارم تے ٹیپ کرو تے گل کرو۔ جدوں تسیں گل کردے ہو، آواز تہاڈے سیشن وچ کم کردی اے تے کم مُکن تے تہانوں دسدی اے۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_1">کسے وی سیشن دا ناں لے کے پُچھو: آواز اوہنوں کھولدی اے تے اوتھے کم شروع کردی اے یا اوہنوں رُخ دیندی اے۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_2">ٹوکن لئی وچکار بولو، یا پُچھو کہ کم کیویں چل رہیا اے۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_3">لائیو کیپشن لئی کال بار تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_4">کال دے نوٹیفکیشن توں خاموش کرو تے مکاؤ، لاک اسکرین تے وی۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_5">جدوں ایجنٹ کم کر رہیا ہووے، کال کرن لئی روکو نوں دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_6">ترتیبات → آواز وچوں آواز چنو۔</string>
+    <string name="settings_whatsnew_entry_call_voice_example">کال شروع کرو تے کہو “میرا اپ لوڈ فکسز سیشن کھولو تے ٹیسٹ چیک کرو”</string>
+
+    <!-- 2026-10-10-03-drawer-one-edge -->
+    <string name="settings_whatsnew_entry_drawer_one_edge_title">صاف سُتھرا ڈراور</string>
+    <string name="settings_whatsnew_entry_drawer_one_edge_summary">قطاراں اک کنارے توں شروع ہوندیاں نیں، حالت دے نقطے ہر قطار دے آخر تے ہوندے نیں، تے لبھن دا بٹن اُتے اے۔</string>
+
+    <!-- 2026-10-11-01-paste-as-a-card -->
+    <string name="settings_whatsnew_entry_paste_as_a_card_title">لما چپکایا متن کارڈ وچ</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_summary">لما متن چپکاؤن تے اوہ تہاڈیاں تصویراں دے نال چپکایا گیا متن دا کارڈ بن جاندا اے، تے ایجنٹ فیر وی سارا پڑھدا اے۔</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_1">پورا چپکایا متن پڑھن لئی کارڈ تے ٹیپ کرو، نال کاپی کرو تے سانجھا کرو وی مِلدے نیں۔</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_2">لمے سنیہے کجھ سطراں وچ سمٹ جاندے نیں تے نال ہور وکھاؤ دا بٹن ہوندا اے۔</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_example">کوئی لما لاگ کاپی کرو، سنیہے دے بکس وچ چپکاؤ، تے کارڈ تے ٹیپ کرو</string>
+
+    <!-- 2026-10-11-02-ride-out-drops -->
+    <string name="settings_whatsnew_entry_ride_out_drops_title">کمزور سگنل تے وی کم کردا اے</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_summary">کجھ سیکنڈ سگنل نہ ہون نال ہُن کجھ ناکام نئیں ہوندا۔ سنیہے، سیشن تے کالاں کنکشن دا انتظار کردے نیں تے اگے جاری رہندے نیں۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_1">گھلو دا بٹن ہمیشہ تیار رہندا اے، تے سنیہے اوسے ترتیب نال جاندے نیں جس ترتیب نال تسیں گھلے نیں۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_2">جیہڑا سنیہا نہ جا سکے اوہ فیر کوشش کرو دے بٹن نال اوتھے ای رہندا اے، تے فیر کوشش کرن نال دو واری نئیں جاندا۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_3">جدوں تہاڈا سرور آف لائن ہووے تاں ڈراور وچ اوہدا ناں مدھم ہو جاندا اے۔ فیر کوشش کرو لئی اوہدے تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_example">جدوں تہاڈی ٹرین سرنگ وچ جاوے تاں کوئی سیشن کھولو</string>
+
+    <!-- 2026-10-11-03-new-session-recent-projects -->
+    <string name="settings_whatsnew_entry_new_session_recent_projects_title">کسے وی پروجیکٹ وچ شروع کرو</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_summary">نواں سیشن وچ سنیہے دے بکس دے اُتے تہاڈے حالیہ پروجیکٹ دِسدے نیں، تے سارے پروجیکٹ توں تسیں اپنے کمپیوٹر دا کوئی وی فولڈر کھول سکدے او۔</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_1">تہاڈا چنیا ہویا پروجیکٹ ٹائپ کردیاں وی سنیہے دے بکس دے اُتے رہندا اے۔</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_2">نویں سیشن توں شروع کیتی گئی کال تہاڈے چنے ہوئے پروجیکٹ وچ ای کم کردی اے۔</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_example">نواں سیشن تے ٹیپ کرو، فیر سارے پروجیکٹ، فیر فولڈر چنو…</string>
+
+    <!-- 2026-10-11-04-stop-runs-your-steer -->
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_title">کم دے دوران رُخ دیو</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_summary">ایجنٹ دے کم کردیاں سنیہا گھلو، اوہ پہلاں لمیاں کمانڈاں نوں بیک گراؤنڈ وچ بھیج کے اگلے قدم تے تہاڈا سنیہا پڑھ لیندا اے۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_1">کسے اک سنیہے لئی رُخ دیو یا قطار وچ لاؤ چنن لئی گھلو نوں دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_2">انتظار کر رہے سنیہے نوں قطار وچ لان یا مٹاؤن لئی دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_3">روکو تے فورا رُک رہیا اے… لکھیا آ جاندا اے، تے تہاڈا گھلیا ہویا رہنمائی دا سنیہا اگے چلدا اے۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_example">جدوں کوئی لمی کمانڈ چل رہی ہووے تاں سنیہا گھلو تے کمانڈ نوں بیک گراؤنڈ وچ جاندیاں ویکھو</string>
+
+    <!-- 2026-10-12-01-browser-push-in -->
+    <string name="settings_whatsnew_entry_browser_push_in_title">ایپ دے اندر براؤزر صفحے</string>
+    <string name="settings_whatsnew_entry_browser_push_in_summary">ایپ دے اندر براؤزر دا تجربہ چالو ہون تے، لنک اپنا صفحہ سیشن دے اُتے کھولدا اے۔ پچھے جان لئی کنارے توں سوائپ کرو۔</string>
+
+    <!-- 2026-10-12-02-answer-from-the-bar -->
+    <string name="settings_whatsnew_entry_answer_from_the_bar_title">سنیہے دے بکس توں جواب دیو</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_summary">سوال تے اجازتاں سنیہے دے بکس توں ای اُبھردے نیں، تے تسیں اوتھے ای جواب دے سکدے او: کوئی اختیار چنو، یا خود ٹائپ کرو یا بول کے لکھواؤ۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_1">اجازت دین توں پہلاں اجازتاں وچ کمانڈ یا تبدیلی وکھائی جاندی اے۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_2">منع کرو تہاڈے ٹائپ کیتے متن نوں بدلے وچ کرن آلا کم سمجھدا اے، تاں جے ایجنٹ کم جاری رکھے۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_3">جواب دین توں بعد تہاڈا ڈرافٹ واپس آ جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_example">جدوں ایجنٹ کوئی سوال پُچھے تاں مائیک نوں دبا کے رکھو تے اپنا جواب بولو</string>
+
+    <!-- 2026-10-12-03-new-messages-divider -->
+    <string name="settings_whatsnew_entry_new_messages_divider_title">جتھوں چھڈیا سی اوتھوں شروع کرو</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_summary">کسے سیشن وچ واپس آؤن تے اوہ تھلیوں کھلدا اے، تے تہاڈی غیر موجودگی وچ آئے سنیہے پہلاں توں اوتھے ہوندے نیں۔ ایہدی بجائے لمے باقی سنیہیاں نوں نواں دی لکیر توں کھولن لئی ترتیبات › سیشن وچ نویں سنیہیاں دی لکیر چالو کرو۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_1">جیہڑے سیشن تسیں کھول سکدے او اوہ ڈراور کھلدیاں ای تازہ ہو جاندے نیں، تاں جے ٹیپ کردیاں ای تیار ہون۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_2">واپس آؤن تے تازہ ہوندیاں وی سیشن دا بیک گراؤنڈ کم تے تناظر دا پیمانہ برقرار رہندا اے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_example">کوئی لما کم شروع کرو، دوجے سیشن وچ جاؤ، تے جواب آؤن توں بعد واپس آؤ</string>
+
+    <!-- 2026-10-12-04-model-list-and-level-meter -->
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_title">نواں ماڈل پِکر</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_summary">ماڈل شیٹ توں کوئی ماڈل تے اوہدی سوچ دا درجہ چنو، جتھے تہاڈے پسندیدہ اُتے ہوندے نیں۔ سنیہے دے بکس توں اُبھرن آلی فہرست ازماؤن لئی ترتیبات → تجرباتی وچ نواں ماڈل پِکر چالو کرو۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_1">جدوں کسے ماڈل وچ درجے ہون تاں ماڈل شیٹ وچ سوچ دا مینو ورتو۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_2">کسے ماڈل نوں پسندیدہ وچ شامل کرن لئی سوائپ کرو۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_3">سیشن وچ اک ہلکی لکیر دسدی اے کہ تسیں کتھے ماڈل یا درجہ بدلیا سی۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_example">سنیہے دے بکس وچ ماڈل تے ٹیپ کرو تے سوچ دا درجہ چنو</string>
+
+    <!-- 2026-10-12-05-run-error-line -->
+    <string name="settings_whatsnew_entry_run_error_line_title">جدوں کوئی عمل ناکام ہووے</string>
+    <string name="settings_whatsnew_entry_run_error_line_summary">جیہڑا عمل وقت توں پہلاں رُک جاوے اوہ سادہ لفظاں وچ وجہ دسدا اے، تے اگے ودھن دا اک راہ وکھاندا اے: ترمیم کرو، مختصر کرو، ماڈل بدلو، یا فیر کوشش کرو۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_1">ترمیم کرو تہاڈے سنیہے نوں کالعدم کر کے دوبارہ لکھن لئی واپس سنیہے دے بکس وچ پا دیندا اے۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_2">پوری غلطی ویکھن تے کاپی کرن لئی لکیر نوں دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_3">جدوں ایجنٹ آپے فیر کوشش کرے گا، تاں کم ہو رہیا اے اگلی کوشش تک الٹی گنتی وکھاندا اے۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_example">جدوں کوئی جواب رُک جاوے تاں ترمیم کرو تے ٹیپ کرو، سنیہا بدل کے لکھو، تے فیر گھلو</string>
+
+    <!-- 2026-10-12-06-transcript-keyboard-space -->
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_title">کی بورڈ صفائی نال بند ہوندا اے</string>
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_summary">کی بورڈ نوں تھلے کھِچ کے بند کرن نال ہُن آخری سنیہے دے تھلے خالی تھاں نئیں بچدی۔</string>
+
+    <!-- 2026-10-12-07-share-sheet-sends -->
+    <string name="settings_whatsnew_entry_share_sheet_sends_title">شیئر شیٹ توں گھلو</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">کجھ وی OpenCode تے سانجھا کرو، سیشن چنو، سنیہا لکھو، تے ایپ کھولے بغیر گھل دیو۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">تہاڈے حالیہ سیشن شیئر شیٹ دی سب توں اُتلی قطار وچ نظر آؤندے نیں۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON فائلاں تے برآمداں اپنے اصل ناں نال فائلاں دے طور تے جُڑ جاندیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">OpenCode وچ جاری رکھو سیشن کھول دیندا اے تے تہاڈی سانجھی کیتی شے سنیہے دے بکس وچ ہوندی اے۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">جے سنیہا نہ جا سکے تاں پچھوں گھلو اگلی واری ایپ کھولن تے اوہنوں گھل دیندا اے۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">کوئی سکرین شاٹ OpenCode تے سانجھا کرو، سوال ٹائپ کرو، تے گھلو تے ٹیپ کرو</string>
+
+    <!-- 2026-10-12-09-drawer-keeps-keyboard -->
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">کی بورڈ ڈراور نال ای سرکدا اے</string>
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_summary">ٹائپ کردیاں سیشن دی فہرست کھولن تے تہاڈے سنیہے تے فوکس برقرار رہندا اے، تے کی بورڈ سیشن دے نال اک پاسے سرک جاندا اے۔</string>
+
+    <!-- 2026-10-12-10-whats-new-page -->
+    <string name="settings_whatsnew_entry_whats_new_page_title">نواں کیہ اے، ہور سادہ</string>
+    <string name="settings_whatsnew_entry_whats_new_page_summary">نواں کیہ اے ہن ترتیبات وانگوں اک صفحے دے طور تے کھلدا اے، جس چ ہر فیچر لئی اپنا صفحہ اے تے ساریاں درستگیاں ایتھے اکٹھیاں نیں۔</string>
+
+    <!-- 2026-10-12-11-catch-up-returns-to-drawer -->
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_title">تازہ حال توں ڈراور تے واپسی</string>
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_summary">تازہ حال چوں نکلن تے تسیں واپس سیشن دی فہرست تے اوسے تھاں آ جاندے او جتھے چھڈی سی۔</string>
+
+    <!-- 2026-10-12-12-transcript-day-stamps -->
+    <string name="settings_whatsnew_entry_transcript_day_stamps_title">ٹرانسکرپٹ چ دن</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_summary">جیہڑا سیشن کئی دناں تک چلے، اوہدے ہر دن دے پہلے سنیہے دے اُتے دن وکھایا جاندا اے، جیویں “بدھ 8:24 AM”، تے اک گھنٹے دے وقفے مگروں گھلے گئے سنیہے دے اُتے ویلا وکھایا جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_1">دناں لئی آج، کل، یا ایس ہفتے دے دن دا ناں وکھایا جاندا اے، نئیں تاں تاریخ۔</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_2">انتظار دوران رہنمائی تے قطار چ لگے سنیہیاں تے کوئی ویلا یا دن نئیں لگدا۔</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_example">ایس ہفتے شروع کیتا ہویا کوئی سیشن کھولو تے اُتے سکرول کرو</string>
+
+    <!-- 2026-10-12-13-rich-link-previews -->
+    <string name="settings_whatsnew_entry_rich_link_previews_title">لنک پیش نظارے</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_summary">جواب دے تھلے لنک ہر اک سطر چ دسدے نیں کہ اوہ کیہ نیں: کوئی پل ریکوئسٹ یا ایشو اپنے عنوان تے حالت سمیت، کوئی کمٹ، ویڈیو، یا صفحہ۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_1">GitHub پل ریکوئسٹاں، ایشوز، کمٹ تے ریپوزٹریاں اپنا عنوان وکھاندیاں نیں، تے کھلا، مرج ہویا یا بند رنگ چ وکھایا جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_2">X پوسٹاں وکھاندیاں نیں کہ پوسٹ کِنے کیتی تے کیہ آکھیا؛ YouTube لنک اپنا عنوان وکھاندے نیں، تے ہور صفحے لنک توں پڑھیا گیا ناں۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_3">تِن لنک وکھائے جاندے نیں؛ باقی ویکھن لئی کاپی کرو دے نال “ہور” تے ٹیپ کرو، تے لُکاون لئی فیر ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_4">وڈے پیش نظارے، لنک کاپی کرو، تے سانجھا کرو لئی کسے لنک نوں دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_example">ایجنٹ توں پُچھو کہ ایس ہفتے کسے ریپوزٹری چ کیہ تبدیل ہویا</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_prompt">ایس ہفتے میری ورتی جان والی کسے GitHub ریپوزٹری چ کیہ تبدیل ہویا؟ لنک وی شامل کرو۔</string>
+
+    <!-- 2026-10-13-01-rolling-numbers -->
+    <string name="settings_whatsnew_entry_rolling_numbers_title">رولنگ نمبر</string>
+    <string name="settings_whatsnew_entry_rolling_numbers_summary">بیک گراؤنڈ کم والے کیپسول، سیشن شیٹ، “N ورتے” دیاں سطراں، تے تازہ حال چ لائیو گنتی اک اک ہندسہ کر کے رول ہوندی اے۔</string>
+
+    <!-- 2026-10-13-02-grouped-steering -->
+    <string name="settings_whatsnew_entry_grouped_steering_title">گروپ کیتے سنیہے</string>
+    <string name="settings_whatsnew_entry_grouped_steering_summary">لگاتار گھلے گئے سنیہے اک بلاک وانگوں اکٹھے نظر آندے نیں، تے ایجنٹ دا انتظار کرن والے رہنمائی دے سنیہیاں تے اک ای “رہنمائی” لیبل ہوندا اے۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_1">لگاتار آون والے ببل نیڑے بیٹھدے نیں، تے جتھے ملدے نیں اوتھوں اوہناں دے کونے جُڑ جاندے نیں۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_2">تصویراں تے فائلاں بلاک دے اندر اپنی گول شکل برقرار رکھدیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_3">جیویں ای ایجنٹ ہر سنیہا لیندا اے، اوہ اک ای حرکت چ اُتے اپنی تھاں تے چلا جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_example">جدوں ایجنٹ کم کر رہیا ہووے، تِن سنیہے جھٹ پٹ گھلو، اک چ تصویر نال لاؤ</string>
+
+    <!-- 2026-10-13-03-inline-tool-rows -->
+    <string name="settings_whatsnew_entry_inline_tool_rows_title">ٹول تے سوال دیاں سادہ سطراں</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_summary">ٹول گروپ تے جواب دتے گئے سوال کوڈ وانگوں پوری چوڑائی والی پٹی چ کھلدے نیں، تے لگاتار پڑھے جان والے کم اک ای سطر چ اکٹھے ہو جاندے نیں۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_1">سمٹے ہوئے گروپاں تے “N ٹول ورتے” لکھیا ہوندا اے تے ناکام ٹول کالاں سرخ رنگ چ وکھائیاں جاندیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_2">چلاؤ دیاں سطراں اوہناں ٹولاں دا ناں دسدیاں نیں جیہڑے اوہناں دی اسکرپٹ نے چلائے، تے ہنر دیاں سطراں ہنر دا ناں وکھاندیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_3">جواب دتے گئے سوال پرامپٹ تے ہر دتے گئے آپشن نوں وکھاندے نیں، جس چ تہاڈے چُنے ہوئے آپشن تے نشان لگیا ہوندا اے۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_example">کسے سیشن چ “N ٹول ورتے” والی سطر تے ٹیپ کر کے اوہدی پٹی کھولو</string>
+
+    <!-- 2026-10-13-04-mac-motion-playgrounds -->
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_title">Mac تے پلے گراؤنڈ کنٹرولز</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_summary">ڈویلپر موڈ چالو کر کے اپنے Mac نال ٹیوننگ پیئر کرو تاں جے پلے گراؤنڈ اینیمیشناں سست رفتار چ دوبارہ چلا سکو تے محفوظ کیتے فریم جانچ سکو۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_1">Mac دے کنٹرول صفحے تے پلے گراؤنڈ دا انتخاب، پری سیٹس تے ری پلے کنٹرول ہوندے نیں؛ فون تے صرف پلے گراؤنڈ وکھایا جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_2">مختصر کارڈ دسدے نیں کہ اسکرین تے کیہڑے کنٹرول نیں، حرکت تے فاصلے لئی ناں والے پری سیٹس تے اصل احساس بحال کرن لئی Native موجود اے؛ ہر پری سیٹ اپنی ساریاں ویلیوز اک ای اپ ڈیٹ چ لاگو کردا اے۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_3">جدوں Mac جُڑدا اے تاں تیرن والا ٹیوننگ پینل لُک جاندا اے؛ ٹیوننگ اشارے نال ایہنوں فیر وکھاؤ تے باہر نکلن لئی “پلے گراؤنڈ توں باہر نکلو” چنو۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_4">طے شدہ منظرنامے اوسے نمونہ سیشن نوں دوبارہ چلاندے نیں تاں جے تسیں وکھو وکھ بلڈز چ حرکت دا موازنہ کر سکو۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_5">ری پلے نویں سرے توں شروع ہوندے نیں تے رہنمائی تے قطار چ لگے سنیہیاں نوں انتظار چ چھڈن دی بجائے پہنچا دیندے نیں۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_6">Mac دا جائزہ پلیئر تہانوں محفوظ کیتی جیومیٹری قدم بہ قدم ویکھن، کسے فریم تے نشان لاون، تے اینیمیشن بارے رائے گھلن دی سہولت دیندا اے۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_example">ترتیبات ← ڈویلپر کھولو، Mac ٹیوننگ صفحے نال پیئر کرو، فیر 0.25× تے ٹرانسکرپٹ ← اسٹریم جواب ازما کے ویکھو</string>
+
+    <!-- 2026-10-13-05-catch-up-flicks -->
+    <string name="settings_whatsnew_entry_catch_up_flicks_title">تازہ حال چ ہور سوکھے سوائپ</string>
+    <string name="settings_whatsnew_entry_catch_up_flicks_summary">تازہ حال چ ہلکا جیہا جھٹکا یا نکا ڈریگ کارڈ نوں واپس مڑن دی بجائے اگے گھل دیندا اے۔</string>
+
+    <!-- 2026-10-14-01-settings-grouped-by-purpose -->
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_title">ہور صاف ترتیبات</string>
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_summary">تجرباتی فیچر تے ڈویلپر ٹول ترتیبات ← تجرباتی چ، ایپ دیاں اطلاعاں نوٹیفکیشنز چ، تے کال ہسٹری آواز چ لبھو۔</string>
+
+    <!-- 2026-10-14-02-send-ats-recovery -->
+    <string name="settings_whatsnew_entry_send_ats_recovery_title">قابلِ بھروسہ ترسیل</string>
+    <string name="settings_whatsnew_entry_send_ats_recovery_summary">جے iOS پہلاں توں چل رہے سرور کنکشن نوں کجھ چر لئی رد کر دیوے تاں سنیہے آپے فیر گھلن دی کوشش کردے نیں۔</string>
+
+    <!-- 2026-10-14-03-keyboard-menus-and-header -->
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_title">مستحکم کی بورڈ تے مینو</string>
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_summary">ٹائپ کردیاں ہویاں + تے ٹیپ کر کے کی بورڈ تھلے کیتے یا کنٹرول ہلائے بغیر منسلکات کھولو؛ کی بورڈ ہلن تے وی ہیڈر دا دھندلا پن اپنی تھاں تے رہندا اے۔</string>
+
+    <!-- 2026-10-14-04-open-links-in-apps -->
+    <string name="settings_whatsnew_entry_open_links_in_apps_title">لنک اپنیاں ایپاں چ کھلدے نیں</string>
+    <string name="settings_whatsnew_entry_open_links_in_apps_summary">کوئی وی لنک اوہدی متعلقہ ایپ چ کھلدا اے، جیویں GitHub یا YouTube؛ ایپ دے اندر براؤزر دا تجربہ چالو ہووے تاں لنک نوں دبا کے رکھو تے “ایپ براؤزر چ کھولو” چنو۔</string>
+
+    <!-- 2026-10-14-05-session-list-quiet-hierarchy -->
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_title">ویکھن چ ہور سوکھی سیشن فہرست</string>
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_summary">پِن کیتے تے حالیہ دے سرناویں نکے سرمئی خط چ پچھے ہوندے نیں، اَن پڑھے تے انتظار والے سیشن درمیانے خط چ نمایاں دسدے نیں، تے پڑھے ہوئے سیشن ذرا مدھم ہو جاندے نیں۔</string>
+
+    <!-- 2026-10-14-06-queued-messages-fitted-sheet -->
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_title">قطار چ لگے سنیہے ہور صاف</string>
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_summary">قطار چ لگے سنیہیاں دی شیٹ صرف تہاڈی قطار جنی ای اُچی ہوندی اے، جس چ نمبر والیاں سطراں تے سنیہا ہنے گھلن یا منسوخ کرن لئی سادہ بٹن ہوندے نیں۔</string>
+
+    <!-- 2026-10-14-07-control-center-sessions -->
+    <string name="settings_whatsnew_entry_control_center_sessions_title">سیشن لئی ٹائلاں</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_summary">اک ٹیپ نال کوئی سیشن کھولن یا اوہدے چ کال شروع کرن لئی فوری ترتیبات دی ٹائل شامل کرو۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_1">نویں “سیشن کھولو” ٹائل تہاڈا چُنیا ہویا سیشن کھولدی اے۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_2">“کال شروع کرو” تہاڈے چُنے ہوئے یا کسے نویں سیشن چ کال کر سکدی اے۔ جدوں تک تسیں ایہنوں نہ بدلو، ایہہ آخری ویکھے گئے سیشن چ کال کردی اے۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_3">اپنے پِن کیتے تے حالیہ سیشناں چوں چنو؛ ٹائل تے سیشن دا موجودہ عنوان وکھایا جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ٹائلاں صرف ایپ کھولدیاں نیں: جدوں تک تسیں بولو یا ٹائپ نہ کرو، کجھ وی نئیں گھلیا جاندا۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">کوئیک سیٹنگز کھولو، ترمیم کرو تے ٹیپ کرو، تے OpenCode دی “سیشن کھولو” ٹائل نوں گھسیٹ کے تھاں تے رکھو</string>
+
+    <!-- 2026-10-15-01-settings-keyboard-down -->
+    <string name="settings_whatsnew_entry_settings_keyboard_down_title">ترتیبات اتے کی بورڈ نئیں</string>
+    <string name="settings_whatsnew_entry_settings_keyboard_down_summary">ٹائپ کردیاں ہویاں ڈراور توں ترتیبات کھولن تے کی بورڈ ترتیبات اتے رہن دی بجائے تھلے چلا جاندا اے۔</string>
+
+    <!-- 2026-10-15-02-session-list-sidebar-grey -->
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_title">سیشن فہرست چ ودھ تھاں</string>
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_summary">سیشن دی فہرست چ ہن وڈا عنوان اے تے “پِن کیتے” تے “حالیہ” دے وڈے سرمئی ہیڈر نیں جنہاں دے اتے ودھ تھاں اے؛ ایہنوں ویکھن لئی ڈراور کھولو۔</string>
+
+    <!-- 2026-10-15-03-voice-varied-acknowledgements -->
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_title">کالاں تے گھٹ “چیک کر رہیا آں”</string>
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_summary">کال تے آواز ہر درخواست دے جواب چ “چیک کر رہیا آں” آکھن دی بجائے تواڈی گل مطابق جواب دیندی اے، تے جس درخواست تے تسیں بولدے رہو اوہ ہن دو وار نئیں گھلی جاندی۔</string>
+
+    <!-- 2026-10-15-04-smoother-streaming -->
+    <string name="settings_whatsnew_entry_smoother_streaming_title">ہموار سٹریمنگ جواب</string>
+    <string name="settings_whatsnew_entry_smoother_streaming_summary">سٹریمنگ جواب دی نویں سطر مدھم ہوئے یا جھپکے بغیر آرام نال ظاہر ہوندی اے، قطاراں ہن اپنے متن توں ودھ پھیل کے واپس نئیں سکڑدیاں، تے فہرست دے آئٹم تے سرخیاں شروع چ بے تُکے ڈیش یا ہیش دی بجائے سیدھے اپنے اصل روپ چ وکھائی دیندے نیں۔</string>
+
+    <!-- 2026-10-15-05-model-list-sheet -->
+    <string name="settings_whatsnew_entry_model_list_sheet_title">شیٹ دی شکل چ ماڈل فہرست</string>
+    <string name="settings_whatsnew_entry_model_list_sheet_summary">نواں ماڈل چنن والا تجربہ چالو ہون تے سنیہے دا ڈبہ کی بورڈ دی تھاں تے ماڈلاں دی شیٹ چ بدل جاندا اے، کی بورڈ تھلے چلا جاندا اے، تے تسیں جنا وی تیز کھولو یا بند کرو ایہ آرام نال واپس بند ہو جاندا اے۔</string>
+
+    <!-- 2026-10-15-06-queued-pill-whole-title -->
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_title">قطار دی پوری گنتی</string>
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_summary">کمپوزر دے اتے قطار والا بٹن “2 قطا…” کٹن دی بجائے پورا “2 قطار چ” وکھاندا اے، تے باقی تھاواں تے وی رولنگ گنتی دا ہر اکھر پورا وکھائی دیندا اے۔</string>
+
+    <!-- 2026-10-16-01-plus-menu-photo-sheet -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_title">کی بورڈ دی تھاں تے تصویراں</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_summary">نواں پلس مینیو تجربہ چالو ہون تے، تصویراں نال + مینیو کی بورڈ دی تھاں تے تواڈیاں تصویراں دی شیٹ بن جاندا اے، تے + نوں دبا کے رکھن تے تواڈیاں تازہ تصویراں وکھائی دیندیاں نیں: کسے اک تے انگلی لے جا کے چھڈو تاں اوہ شامل ہو جاوے گی۔</string>
+
+    <!-- 2026-10-16-02-composer-large-text-targets -->
+    <string name="settings_whatsnew_entry_composer_large_text_targets_title">کمپوزر چ سوکھا ٹیپ</string>
+    <string name="settings_whatsnew_entry_composer_large_text_targets_summary">وڈے متن دے سائز چ کمپوزر دے بٹناں تے ٹیپ کرنا ہن ہور سوکھا اے۔</string>
+
+    <!-- 2026-10-16-03-project-pick-haptic -->
+    <string name="settings_whatsnew_entry_project_pick_haptic_title">نویں پروجیکٹ تے ہلکی ٹِک</string>
+    <string name="settings_whatsnew_entry_project_pick_haptic_summary">نویں سیشن لئی سنیہے دے ڈبے دے اتے یا سارے پروجیکٹس چوں کوئی دوجا پروجیکٹ چنن تے ہلکی ٹِک محسوس ہوندی اے۔</string>
+
+    <!-- 2026-10-16-04-fork-opens-copy -->
+    <string name="settings_whatsnew_entry_fork_opens_copy_title">فورک نال کاپی کھلدی اے</string>
+    <string name="settings_whatsnew_entry_fork_opens_copy_summary">سیشن دیاں تفصیلاں چ “فورک کرو” ہن فیر کاپی کھولدا اے۔</string>
+
+    <!-- 2026-10-16-05-transcript-row-targets -->
+    <string name="settings_whatsnew_entry_transcript_row_targets_title">سوکھا ٹیپ</string>
+    <string name="settings_whatsnew_entry_transcript_row_targets_summary">سیشن شیٹ دے عنوان تے ٹیپ کرنا ہن سوکھا اے، تے بول کے لکھدیاں ہویاں لُکے ہوئے کمپوزر بٹناں تیکر ہن VoiceOver تے Voice Control نئیں پہنچدے۔</string>
+
+    <!-- 2026-10-16-06-image-previews -->
+    <string name="settings_whatsnew_entry_image_previews_title">تصویراں دے پیش نظارے</string>
+    <string name="settings_whatsnew_entry_image_previews_summary">ایجنٹ جنہاں تصویراں دا ناں لیندا اے اوہ بینٹو لے آؤٹ چ پیش نظارے وانگ وکھائی دیندیاں نیں، تے جے کوئی فائل موجود نئیں تاں ایہہ دسیا جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_1">پیش نظارے اوسے پیراگراف دے تھلے وکھائی دیندے نیں جس چ اوہناں دا ذکر ہووے۔</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_2">کسے تصویر نوں پوری سکرین تے کھولن لئی ٹیپ کرو تے جواب دیاں تصویراں ویکھن لئی سوائپ کرو۔</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_3">سیشن دے فولڈر توں باہر دیاں تصویراں لوڈ ہون توں پہلاں تواڈے ٹیپ کرن دی اڈیک کردیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_image_previews_example">ایجنٹ نوں اپنے پروجیکٹ دے سکرین شاٹ وکھان لئی آکھو۔</string>
+    <string name="settings_whatsnew_entry_image_previews_prompt">مینوں ایس پروجیکٹ دے سکرین شاٹ وکھاؤ۔</string>
+
+    <!-- 2026-10-16-07-connection-error-details -->
+    <string name="settings_whatsnew_entry_connection_error_details_title">کنکشن دیاں غلطیاں وجہ دسدیاں نیں</string>
+    <string name="settings_whatsnew_entry_connection_error_details_summary">کنکشن دیاں غلطیاں چ غلطی دا کوڈ، آزمایا گیا پتہ، تے DNS دا نتیجہ وکھایا جاندا اے، نال ای مدد ملدی اے جدوں کوئی tailnet ناں Tailscale توں باہر حل ہووے۔</string>
+
+    <!-- 2026-10-16-08-outage-reconnect-delay -->
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_title">تیز دوبارہ کنکشن</string>
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_summary">بندش توں بعد سرور واپس آن تے سیشن چھیتی تازہ حال ہو جاندے نیں۔</string>
+
+    <!-- 2026-10-17-01-every-running-subagent -->
+    <string name="settings_whatsnew_entry_every_running_subagent_title">ہر چلدا ہویا سب ایجنٹ</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_summary">کمپوزر دے اتے سب ایجنٹاں دی گنتی چ دوجے سب ایجنٹاں دے اندر چلن والے تے 100 توں ودھ والے سیشناں دے سب ایجنٹ وی شامل نیں، بالکل TUI وانگ۔</string>
+
+    <!-- 2026-10-17-02-session-view-refined-standard -->
+    <string name="settings_whatsnew_entry_session_view_refined_standard_title">جواب دی ہور صاف لکھائی</string>
+    <string name="settings_whatsnew_entry_session_view_refined_standard_summary">لیول 3 سرخیاں بولڈ متن توں وڈیاں ہو گئیاں نیں، عام عبارت تھوڑی ہلکی کیتی گئی اے تاکہ بولڈ نمایاں لگے، تے پیراگراف تے کوڈ بلاکس نوں تھوڑی ہور کھلی تھاں ملی اے۔</string>
+
+    <!-- 2026-10-17-03-bottom-follow-on-load -->
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_title">تھلے ای رہو</string>
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_summary">دیر نال لوڈ ہون والا مواد لوڈ ہندیاں ہویاں سیشن تھلے ای رہندے نیں۔</string>
+
+    <!-- 2026-10-17-04-drafts-stay-put -->
+    <string name="settings_whatsnew_entry_drafts_stay_put_title">ڈرافٹ محفوظ رہندے نیں</string>
+    <string name="settings_whatsnew_entry_drafts_stay_put_summary">جے ایپ بیک گراؤنڈ چ بند ہو جاوے تاں وی ڈرافٹ، نال لائیاں تصویراں تے مقام، تے گھلن دی اڈیک چ پئے سنیہے اپنی تھاں تے محفوظ رہندے نیں۔</string>
+
+    <!-- 2026-10-18-01-themes -->
+    <string name="settings_whatsnew_entry_themes_title">تھیمز</string>
+    <string name="settings_whatsnew_entry_themes_summary">سیشناں نوں کوئی تھیم دیو، جویں Tokyo Night، Catppuccin، Dracula، Rosé Pine یا GitHub، تے براؤز کردیاں ہویاں لائیو پیش نظارہ ویکھو۔</string>
+    <string name="settings_whatsnew_entry_themes_detail_1">تھیمز ٹرانسکرپٹ، تواڈے سنیہیاں، کوڈ، سنٹیکس، فرقاں تے لنکاں نوں رنگ دیندیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_themes_detail_2">دِکھ چ “موڈ” نال ہلکا، گہرا یا سسٹم سیٹ ہوندا اے۔</string>
+    <string name="settings_whatsnew_entry_themes_detail_3">ہر تھیم چ کنٹرولز اپنی اصل Liquid Glass دِکھ برقرار رکھدے نیں۔</string>
+    <string name="settings_whatsnew_entry_themes_example">ترتیبات ← دِکھ ← تھیم کھولو تے Tokyo Night ازما کے ویکھو۔</string>
+
+    <!-- 2026-10-18-02-return-key-sends -->
+    <string name="settings_whatsnew_entry_return_key_sends_title">Return کنجی دی ترتیب</string>
+    <string name="settings_whatsnew_entry_return_key_sends_summary">جدوں تسیں چاہو کہ Return نال نویں سطر شامل ہووے تاں ترتیبات چ “Return کنجی نال گھلو” بند کر دیو، یا ہارڈویئر کی بورڈ تے Command-Return تے Shift-Return ورتو۔</string>
+
+    <!-- 2026-10-18-03-quote-replies -->
+    <string name="settings_whatsnew_entry_quote_replies_title">جواباں دا حوالہ</string>
+    <string name="settings_whatsnew_entry_quote_replies_summary">اسسٹنٹ دے جواب چ متن چنو تے “حوالہ دیو” تے ٹیپ کرو تاکہ اوہ تواڈے سنیہے چ حوالہ کارڈ وانگ شامل ہو جاوے۔</string>
+
+    <!-- 2026-10-18-04-launch-bloom -->
+    <string name="settings_whatsnew_entry_launch_bloom_title">لانچ تے کھِڑنا</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">ایپ نوں نویں سرے توں کھولن تے OpenCode دا نشان اندر کھِچ کے تواڈے سیشن چ کھِڑ جاندا اے۔</string>
+
+    <!-- 2026-10-18-05-drag-to-pin -->
+    <string name="settings_whatsnew_entry_drag_to_pin_title">سیشن گھسیٹ کے پِن کرو</string>
+    <string name="settings_whatsnew_entry_drag_to_pin_summary">کسے وی سیشن نوں دبا کے اتے “پِن کیتے” چ گھسیٹو تاکہ اوہ اوتھے پِن ہو جاوے، یا پِن کیتے سیشن نوں تھلے “حالیہ” چ گھسیٹ کے پِن ہٹاؤ۔</string>
+
+    <!-- 2026-10-19-01-call-tray-colour-blend -->
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_title">ہموار کال بٹن</string>
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_summary">کال ٹرے تجربہ چالو ہون تے، کال شروع ہندیاں ای کال بٹن بیک گراؤنڈ چوں جھپکن دی بجائے سیدھا سرخ “مکاؤ” بٹن چ گھل مِل جاندا اے، تے کال بند کرن تے واپس پلٹ آندا اے۔</string>
+
+    <!-- 2026-10-19-02-optical-insets -->
+    <string name="settings_whatsnew_entry_optical_insets_title">برابر فاصلے والے کنٹرولز</string>
+    <string name="settings_whatsnew_entry_optical_insets_summary">کمپوزر دے + تے مائیک، بیک گراؤنڈ کم تے قطار والے بٹناں دے نشان، تے سائیڈ بار چ “نواں سیشن” دا نشان ہن اپنے شیشے دے گول سِریاں چ نظر دے حساب نال بالکل وچکار بیٹھدے نیں۔ شیل دا نشان ہن جھپکدے کرسر توں بغیر سب ایجنٹ دے گولے وانگ اک دائرہ اے، تے جدوں دوویں چل رہے ہون تاں نال نال وکھائی دیندے نیں۔</string>
+
+    <!-- 2026-10-19-03-smart-dictation-audio -->
+    <string name="settings_whatsnew_entry_smart_dictation_audio_title">موسیقی نال رواں بول کے لکھوانا</string>
+    <string name="settings_whatsnew_entry_smart_dictation_audio_summary">موسیقی چلدیاں بول کے لکھوان نال AirPods تے آواز سٹیریو وچ رہندی اے تے اک منٹ بعد کٹدی نئیں، تے کلے فون تے ایہ ایئرپیس دی تھاں سپیکر تے رہندی اے۔</string>
+
+    <!-- 2026-10-19-04-interrupted-hand -->
+    <string name="settings_whatsnew_entry_interrupted_hand_title">رُک گیا لئی ہتھ دا نشان</string>
+    <string name="settings_whatsnew_entry_interrupted_hand_summary">رُکیا ہویا کم تے رُکیا ہویا شیل ہن چکیا ہویا ہتھ وکھاندے نیں، تے جہڑا شیل تسیں روکدے او اوتھے روکیا گیا دی تھاں رُک گیا لکھیا آوندا اے۔</string>
+
+    <!-- 2026-10-19-05-autocomplete-fast-scroll -->
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_title">ہور تیز آٹوکمپلیٹ</string>
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_summary">کمپوزر آٹوکمپلیٹ تجربہ چالو ہون تے ٹائپ کردیاں تجویزاں نال نال آوندیاں رہندیاں نیں، تے فہرست نوں گھسیٹن نال کوئی سطر چنے بنا ایہ سکرول ہوندی اے۔</string>
+
+    <!-- 2026-10-19-06-experimental-groups -->
+    <string name="settings_whatsnew_entry_experimental_groups_title">گروپ کیتے تجربے</string>
+    <string name="settings_whatsnew_entry_experimental_groups_summary">ترتیبات ← تجرباتی وچ تجربے گروپ کیتے گئے نیں، تے کالاں لئی کال دا انداز دا اکو اختیار اے۔</string>
+
+    <!-- 2026-10-19-07-model-picker-standard-sheet -->
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_title">معیاری شیٹ وچ ماڈل پِکر</string>
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_summary">نواں ماڈل پِکر تجربہ چالو ہون تے سنیہا باکس وچ ماڈل اک معیاری شیٹ کھولدا اے جتھے ہر ماڈل دا اپنا سوچ دی سطح دا مینو ہوندا اے۔ پہلاں والا پِکر ہن ترتیبات › تجرباتی وچ مخصوص ماڈل پِکر اے۔</string>
+
+    <!-- 2026-10-19-08-problem-reports-reach-session -->
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_title">رپورٹاں سیشن تک پُجدیاں نیں</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_summary">مسئلہ رپورٹ کرو ہن تواڈا نوٹ اوسے سیشن وچ وی گھلدا اے جتھوں تسیں رپورٹ کیتی، نال ایجنٹ دے پڑھن لئی پوری رپورٹ نتھی ہوندی اے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_1">سنیہے دی شروعات مسئلے دی رپورٹ دی سطر، تواڈے نوٹ، رپورٹ ID تے اپ لوڈ کیتے ٹریس دے لنک نال ہوندی اے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_2">ڈیوائس، بلڈ، اسکرین، ٹائم لائن تے ایپ لاگ اک نتھی فائل وجوں آوندے نیں، بالکل اوویں جویں تسیں خود نتھی کردے او۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_3">گھر توں ایہ تواڈے سبھ توں حالیہ سیشن وچ جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_4">جے اپ لوڈ ناکام ہو جاوے، تاں وی نوٹ تے خلاصہ پُج جاندے نیں تے ایہ دسدے نیں؛ فیر کوشش کرو دبان تے صرف ٹریس لنک گھلیا جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_5">پُجن تے ”سیشن وچ گھلیا گیا“ دی تصدیق وکھائی دیندی اے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_example">کسے سیشن دا مینو کھولو، مسئلہ رپورٹ کرو چنو، نوٹ شامل کرو تے گھلو تے ٹیپ کرو</string>
+
+    <!-- 2026-10-19-09-team-scrawl-feedback -->
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_title">ٹیم Scrawl فیڈبیک</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_summary">اپنے ذاتی لنک نال ٹیم فیڈبیک وچ شامل ہو کے تن انگلاں والیاں Scrawl ریکارڈنگاں تے حساس معلومات توں پاک ڈائیگنوسٹکس مسائل بورڈ دی سانجھی قطار وچ گھلو۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_1">اپنا opencode://team/join لنک کھولو تاں جے ایہدا جائزہ لوو کہ کیہ کجھ اکٹھا کیتا جاندا اے تے قبول کرو۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_2">تن قدماں والا انٹرایکٹو ٹیوٹوریل تن انگلاں رکھن، بولن تے ڈرا کرن، تے ٹیسٹ لین وچ مشقی کلپ گھلن دا طریقہ دسدا اے۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_3">ہر ریکارڈنگ نال اوہی حساس معلومات توں پاک ٹائم لائن، ایپ لاگ تے Motion Watch ڈائیگنوسٹکس نتھی ہوندے نیں جویں مسئلہ رپورٹ کرو وچ ہوندے نیں۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_4">ترتیبات › ڈویلپر وچ کسے وی ویلے ٹیوٹوریل دوبارہ چلاؤ یا ٹیم فیڈبیک چھڈ دیو۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_example">اپنی ٹیم فیڈبیک دی حالت چیک کرن یا ٹیوٹوریل دوبارہ چلان لئی ترتیبات › ڈویلپر کھولو۔</string>
+
+    <!-- 2026-10-19-10-scrawl-faster-start -->
+    <string name="settings_whatsnew_entry_scrawl_faster_start_title">Scrawl دا ہور تیز آغاز</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_summary">مائیکروفون تے ریکارڈر شروع ہوندیاں ای Scrawl دے کنٹرول نظر آ جاندے نیں۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_1">ریکارڈنگ تیار ہوندیاں ڈرا، گھلو تے رد کرو دے ٹیپ محفوظ رہندے نیں۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_2">تن انگلاں دبا کے رکھن نال مائیکروفون پہلاں شروع کیتے بنا اوورلے تیار ہو جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_3">آڈیو روٹ بدلن دوران Scrawl دا مائیکروفون دوبارہ شروع ہون تے آون والا کریش ٹھیک کیتا گیا اے۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_example">پیئر کیتی ہوئی ڈیوائس تے، ریکارڈنگ شروع کرن لئی تن انگلاں دبا کے رکھو</string>
+
+    <!-- 2026-10-20-01-call-tray-docks-in-drawer -->
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_title">ڈراور وچ کال ٹرے</string>
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_summary">کال ٹرے تجربہ چالو ہون تے، کال دوران ڈراور کھولن نال ٹرے نواں سیشن دے تھلے آ جاندی اے، اپنے لیول، خاموش کرو تے مکاؤ نال، تے بند کرن تے واپس آ جاندی اے۔</string>
+
+    <!-- 2026-10-20-02-markdown-streams-smoothly -->
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_title">ہور رواں سٹریمنگ جواب</string>
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_summary">لمے جواب سٹریم ہوندیاں تیز رہندے نیں، تے ادھ لکھے بولڈ، کوڈ تے لنک خام Markdown دی تھاں فارمیٹڈ وکھائی دیندے نیں۔</string>
+
+    <!-- 2026-10-20-04-return-newline-default -->
+    <string name="settings_whatsnew_entry_return_newline_default_title">Return نویں سطر شامل کردا اے</string>
+    <string name="settings_whatsnew_entry_return_newline_default_summary">طے شدہ طور تے Return ہن نویں سطر شامل کردا اے۔ Return نال گھلن لئی ترتیبات › سیشن وچ Return کنجی نال گھلو چالو کرو، یا ہارڈویئر کی بورڈ تے Ctrl+Enter ورتو۔</string>
+
+    <!-- 2026-10-20-05-drawer-session-alignment -->
+    <string name="settings_whatsnew_entry_drawer_session_alignment_title">اک سیدھ وچ ڈراور کنٹرول</string>
+    <string name="settings_whatsnew_entry_drawer_session_alignment_summary">فوناں تے ٹیبلٹاں تے لبھو، نواں سیشن تے ترتیبات سیشن دے ہیڈر تے سنیہا باکس دی سیدھ وچ رہندے نیں۔</string>
+
+    <!-- 2026-10-20-06-call-tray-switch-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_title">ہور مستحکم کال کنٹرول</string>
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_summary">سیشن بدلن تے وی کال دی ویو فارم چلدی رہندی اے، تے سیشن دی فہرست کھولن تے کنٹرول اک سیدھ وچ رہندے نیں۔</string>
+
+    <!-- 2026-10-20-07-voice-delegation-visible-on-admission -->
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_title">آواز دے سنیہے فوراً نظر آوندے نیں</string>
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_summary">آواز ولوں سیشن وچ گھلے گئے سنیہے سرور دے قبول کردیاں ای نظر آ جاندے نیں، بھانویں سیشن دیاں اپ ڈیٹاں وچ دیر ہووے۔</string>
+
+    <!-- 2026-10-20-08-inline-image-links -->
+    <string name="settings_whatsnew_entry_inline_image_links_title">تصویری لنک دے پیش نظارے</string>
+    <string name="settings_whatsnew_entry_inline_image_links_summary">جواباں وچ لنک کیتیاں تصویراں دا پیش نظارہ ویکھن لئی ترتیبات › تجرباتی › ٹرانسکرپٹ وچ تصویری لنک دے پیش نظارے چالو کرو۔ پوری اسکرین تے کھولن تے زوم کرن لئی تھمب نیل تے ٹیپ کرو۔</string>
+
+    <!-- 2026-10-20-09-smooth-link-preview-arrival -->
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_title">ہور رواں لنک پیش نظارے</string>
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_summary">لنک دے پیش نظارے لوڈ ہوندیاں آرام نال ظاہر ہوندے نیں، تے کسے عنوان دی اچائی بدلن تے تھلیاں سطراں آرام نال سرکدیاں نیں۔</string>
+
+    <!-- 2026-10-20-10-subagent-capsule-press -->
+    <string name="settings_whatsnew_entry_subagent_capsule_press_title">گول سرگرمی کیپسول</string>
+    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">سب ایجنٹ تے شیل کیپسول نوں دبان ویلے اوہدے کنارے گول ای رہندے نیں۔</string>
+
+    <!-- 2026-10-20-11-advanced-settings-open -->
+    <string name="settings_whatsnew_entry_advanced_settings_open_title">ہور سادہ اڈوانس ترتیبات</string>
+    <string name="settings_whatsnew_entry_advanced_settings_open_summary">ترتیبات › تجرباتی وچ سارے تجربے کھلے گروپاں وچ نیں، ماڈل پِکرز اک ای ماڈل پِکر اختیار وچ نیں، تے تسیں کسے اختیار دی سطر تے کتھے وی ٹیپ کر کے اوہنوں بدل سکدے او۔</string>
+
+    <!-- 2026-10-20-12-revert-to-here -->
+    <string name="settings_whatsnew_entry_revert_to_here_title">ایتھے تک واپس جاؤ</string>
+    <string name="settings_whatsnew_entry_revert_to_here_summary">اپنے کسے سنیہے نوں دبا کے رکھو تے اوس تھاں تے واپس جان تے ترمیم کرن لئی ایتھے تک واپس جاؤ چنو۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_1">سنیہے دے لفظ، تصویراں تے فائلاں سنیہا باکس وچ واپس آ جاندے نیں۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_2">کالعدم کرو نال اوہ واریاں تے اوہناں دیاں فائل تبدیلیاں واپس آ جاندیاں نیں جدوں تک تسیں نواں سنیہا نئیں گھلدے۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_3">ایہ اودوں دستیاب ہوندا اے جدوں ایجنٹ کم نئیں کر رہیا ہوندا۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_example">پہلاں گھلے ہوئے کسے سنیہے نوں دبا کے رکھو تے ایتھے تک واپس جاؤ چنو۔</string>
+
+    <!-- 2026-10-20-13-drag-from-transcript -->
+    <string name="settings_whatsnew_entry_drag_from_transcript_title">سیشن توں گھسیٹ کے لے جاؤ</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_summary">کوڈ، تصویراں، فائلاں، لنکاں تے سنیہیاں نوں دبا کے رکھو تے سیشن توں دوجیاں ایپاں وچ گھسیٹ کے لے جاؤ۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_1">کوڈ بلاک اپنی بولی سمیت متن وجوں آوندے نیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_2">ایجنٹ دیاں لکھیاں تصویراں تے فائلاں، فائلاں دے طور تے آندیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_3">نتھی کرن یا چپکان لئی ایناں وچوں کسے نوں وی سنیہے دے باکس وچ چھڈو۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_4">اسکرول کرنا، متن چننا تے مینو پہلاں وانگ کم کردے نیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_example">کسے جواب وچ کوڈ دی اک سطر چنو، فیر چنے ہوئے حصے نوں دبا کے رکھو تے بلاک نوں کھچ کے Notes وچ لے جاؤ۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_prompt">اک کوڈ بلاک وچ Swift دا اک چھوٹا جیہا فنکشن لکھو جہڑا کسے اسٹرنگ نوں اُلٹا کر دیوے۔</string>
+
+    <!-- 2026-10-20-14-tuning-glass-tap-targets -->
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_title">سوکھے ٹیوننگ کنٹرول</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_summary">سمٹی ہوئی ٹیوننگ پِل تے کنارے دی ٹیب تے ٹیپ کرن دی تھاں ہن وڈی اے۔</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_detail_1">ایناں دے گلاس والے حصے دا سائز اوہی رہندا اے۔</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_example">ٹیوننگ پینل نوں سمیٹو، فیر اوہدی پِل یا ٹیب دے کنارے دے نیڑے ٹیپ کرو</string>
+
+    <!-- 2026-10-20-15-new-session-project-continuity -->
+    <string name="settings_whatsnew_entry_new_session_project_continuity_title">پروجیکٹ چنن وچ ٹھہراؤ</string>
+    <string name="settings_whatsnew_entry_new_session_project_continuity_summary">پروجیکٹ چندے ویلے حالیہ فولڈر اپنی تھاں تے رہندے نیں، ہیڈر دا ناں ہولی نال بدلدا اے، تے پروجیکٹ شیٹ وچ فولڈر دے راہ ہور واضح نیں۔</string>
+
+    <!-- 2026-10-20-16-simple-session-loading -->
+    <string name="settings_whatsnew_entry_simple_session_loading_title">سیشن دی خاموش لوڈنگ</string>
+    <string name="settings_whatsnew_entry_simple_session_loading_summary">اک چھوٹا، ساکن لوگو صرف اودوں ہولی ہولی ظاہر ہوندا اے جدوں سیشن لوڈ ہون وچ تھوڑا ویلا لگے، فیر ایہدے سنیہیاں وچ گھل جاندا اے۔</string>
+
+    <!-- 2026-10-20-17-voice-route-consistency -->
+    <string name="settings_whatsnew_entry_voice_route_consistency_title">وائس کنکشن دیاں درستگیاں</string>
+    <string name="settings_whatsnew_entry_voice_route_consistency_summary">جدوں تہاڈا سرور کالاں چلاندا اے تاں Grok تہاڈی xAI کلید ای ورتدا رہندا اے، تے Gemini اپنا صحیح تعارف کرواندا اے۔</string>
+
+    <!-- 2026-10-20-18-call-tray-edge-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_title">کال ٹرے دی حرکت</string>
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_summary">کال ٹرے دی ویو فارم کھلدے ویلے تے ڈراور دے اندر یا باہر جاندے ویلے ایہدے گول کنارے دے نال چلدی اے۔</string>
+
+    <!-- 2026-10-21-01-call-tray-keyboard-return -->
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_title">کال ٹرے دی واپسی</string>
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_summary">ڈراور بند ہون تے کی بورڈ واپس آون ویلے کال ٹرے نظر آندی رہندی اے۔</string>
+
+    <!-- 2026-10-21-02-drawer-title-fade -->
+    <string name="settings_whatsnew_entry_drawer_title_fade_title">سیشن دے پورے عنوان</string>
+    <string name="settings_whatsnew_entry_drawer_title_fade_summary">سائیڈبار وچ سیشن دے لمے عنوان نقطیاں نال پہلاں ای رُکن دی بجائے کنارے تک جاندے نیں تے ہولی ہولی مدھم ہو جاندے نیں۔</string>
+
+    <!-- 2026-10-21-03-call-sounds-from-the-tap -->
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_title">کال دیاں تیز آوازاں</string>
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_summary">کال جُڑن دیاں پنگ آوازاں ٹیپ کرن توں دو چار سیکنڈ بعد دی بجائے پہلی لہر نال ای شروع ہو جاندیاں نیں۔</string>
+
+    <!-- 2026-10-21-04-calm-wireframe-launch -->
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_title">پُرسکون لوڈنگ</string>
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_summary">کیش کیتے ہوئے سیشن فورن کھل جاندے نیں؛ جس سیشن نوں لوڈ ہون وچ تھوڑا ویلا لگے اوہ دھڑکدے ہوئے سنیہے دے ببل وکھاندا اے جہڑے تہاڈے سنیہیاں وچ بدل جاندے نیں۔</string>
+
+    <!-- 2026-10-21-05-request-dictation-last-line -->
+    <string name="settings_whatsnew_entry_request_dictation_last_line_title">بول کے لکھوان وچ آخری سطراں</string>
+    <string name="settings_whatsnew_entry_request_dictation_last_line_summary">iOS 26 تے، اڈیک وچ موجود درخواست دے جواب دے باکس وچ لما بول کے لکھوان روکن تے وچکارلے متن دی بجائے ایہدیاں آخری سطراں نظر آندیاں نیں۔</string>
+
+    <!-- 2026-10-21-06-first-run-pairing-fixes -->
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_title">پہلی پیئرنگ ہور واضح</string>
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">کلپ بورڈ خالی ہون تے چپکاؤ دے نال ایہہ دسیا جاندا اے، تے سیٹ اپ ہن ادھے منٹ وچ ریموٹ رسائی دا وعدہ نئیں کردا۔</string>
+
+    <!-- 2026-10-21-07-welcome-pairing-copy -->
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode ایپ توں پیئر کرو</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">خوش آمدید اسکرین تہانوں تہاڈے کمپیوٹر تے OpenCode وچ ترتیبات ← پیئرنگ، یا ٹرمینل وچ /pair ول لے جاندی اے، تے جنہاں کول اجے OpenCode نئیں اوہناں لئی انسٹال کمانڈ وی وکھاندی اے۔</string>
+
+    <!-- 2026-10-21-08-session-id-links -->
+    <string name="settings_whatsnew_entry_session_id_links_title">سیشن لنک</string>
+    <string name="settings_whatsnew_entry_session_id_links_summary">جواب وچ کسے سیشن دی ID اوس سیشن دے عنوان دے طور تے نظر آندی اے۔ سیشن کھولن لئی ایہدے تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_1">سب ایجنٹ دی ID تہاڈے موجودہ سیشن دے اُتے کھلدی اے، تے پچھے دبان نال واپس آ جاندی اے۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_2">ID کاپی کرن لئی ایہنوں دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_3">جہڑی ID ایہہ سرور نئیں جاندا اوہ مختصر کر کے وکھائی جاندی اے۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_example">ایجنٹ نوں کسے ہور سیشن دا ناں اوہدی ID نال دسن لئی آکھو، فیر عنوان تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">میرے پنج سبھ توں حالیہ OpenCode سیشناں دی فہرست اوہناں دیاں سیشن IDs دے نال وکھاؤ۔</string>
+
+    <!-- 2026-10-21-10-ipad-multiple-windows -->
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_title">ٹیبلٹ تے کئی ونڈوز</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_summary">ٹیبلٹ تے سیشناں نوں وکھریاں ونڈوز وچ کھولو تے دو نوں نال نال رکھو۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_1">سائیڈبار وچ کسے سیشن نوں دبا کے رکھو تے نویں ونڈو وچ کھولو چنو۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_2">ہر ونڈو دا اپنا سیشن، سائیڈبار تے سنیہے دا باکس ہوندا اے۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_3">پِن کیتے سیشن، پڑھے ہوئے سیشن تے تہاڈے سرورز ہر ونڈو وچ اکو جئے رہندے نیں۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_4">ونڈوز اوسے سیشن تے واپس کھلدیاں نیں جہڑا اوہ وکھا رہیاں سن۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_example">سائیڈبار وچ کسے سیشن نوں دبا کے رکھو، نویں ونڈو وچ کھولو چنو، تے ایہنوں پہلی دے نال رکھ دیو۔</string>
+
+    <!-- 2026-10-21-11-plain-launch -->
+    <string name="settings_whatsnew_entry_plain_launch_title">سادہ شروعات</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode اک سادہ اسکرین تے کھلدا اے تے تیار ہوندیاں ای بناں کسے لوڈنگ اینیمیشن دے سدھا تہاڈے سیشن تے چلا جاندا اے۔</string>
+
+    <!-- 2026-10-21-12-breath-ping-call-sounds -->
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">کال دیاں نرم آوازاں</string>
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_summary">کال جُڑن، پنگ ہون تے بند ہون ویلے نرم تے ہلکیاں آوازاں آندیاں نیں جہڑیاں گل بات وچ خلل نئیں پاؤندیاں۔</string>
+
+    <!-- 2026-10-21-13-smoother-session-list -->
+    <string name="settings_whatsnew_entry_smoother_session_list_title">سیشن دی ہموار فہرست</string>
+    <string name="settings_whatsnew_entry_smoother_session_list_summary">سیشن چلن دوران سائیڈبار دی سیشن فہرست آرام نال اسکرول ہوندی اے، تے کسے سیشن نوں دبا کے رکھن تے اوہدا مینو کھلدا اے جدوں کہ قطار دا سائز اوہی رہندا اے۔</string>
+
+    <!-- 2026-10-22-01-whats-new-actions -->
+    <string name="settings_whatsnew_entry_whats_new_actions_title">نواں کیہ اے توں کھولو تے ازماؤ</string>
+    <string name="settings_whatsnew_entry_whats_new_actions_summary">نواں کیہ اے وچ ہر اندراج دے صفحے تے اک بٹن ہوندا اے جہڑا اوہدی ترتیب، جیویں تھیمز، کھولدا اے یا ازمان لئی پہلے توں لکھے پرامپٹ نال نواں سیشن شروع کردا اے۔</string>
+
+    <!-- 2026-10-22-02-project-icons-current-discovery -->
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_title">پروجیکٹ آئکن دیاں درستگیاں</string>
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_summary">پروجیکٹ آئکن چالو ہون تے سائیڈبار اوہ آئکن وی وکھاندا اے جہڑے تہاڈا سرور Icon Composer بنڈلاں وچ لبھدا اے۔</string>
+
+    <!-- 2026-10-22-03-new-divider-off-page -->
+    <string name="settings_whatsnew_entry_new_divider_off_page_title">نواں صرف لوڑ ویلے</string>
+    <string name="settings_whatsnew_entry_new_divider_off_page_summary">نویں سنیہیاں دے تقسیم کار دا تجربہ چالو ہون تے، نواں نشان صرف اودوں نویں آئے سنیہے وکھاندا اے جدوں اوہ اسکرین تے پورے آون توں ودھ ہون۔</string>
+
+    <!-- 2026-10-22-04-catch-up-all-caught-up-row -->
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_title">سبھ پڑھ لیا</string>
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_summary">تازہ حال وچ آخری سیشن پڑھن نال تسیں سدھے سائیڈبار تے واپس آ جاندے او، جتھے تازہ حال تے سبھ پڑھ لیا دا نشان لگ جاندا اے۔</string>
+
+    <!-- 2026-10-23-01-session-mentions -->
+    <string name="settings_whatsnew_entry_session_mentions_title">سیشناں دا ذکر کرو</string>
+    <string name="settings_whatsnew_entry_session_mentions_summary">کمپوزر آٹو کمپلیٹ دا تجربہ چالو ہون تے، ڈیسک ٹاپ وانگ @ ٹائپ کر کے کسے ہور سیشن دا اوہدے عنوان نال ذکر کرو۔</string>
+
+    <!-- 2026-10-23-02-gpt-live-own-key -->
+    <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live کلیداں</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live کالاں وچ تسیں اپنی OpenAI کلید، اپنے سرور دی OpenAI کلید، یا اوہدا OpenCode Console کنکشن ورت سکدے او۔</string>
+
+    <!-- 2026-10-23-03-pair-opens-drawer -->
+    <string name="settings_whatsnew_entry_pair_opens_drawer_title">جتھوں چھڈیا سی اوتھوں شروع کرو</string>
+    <string name="settings_whatsnew_entry_pair_opens_drawer_summary">نواں کمپیوٹر پیئر کرن توں بعد، تہانوں خالی سیشن تے چھڈن دی بجائے سائیڈ بار اوہدے حالیہ سیشناں تے کھلدا اے تاں جو تسیں کوئی اک چن سکو۔</string>
+
+    <!-- 2026-10-23-04-voice-server-picker -->
+    <string name="settings_whatsnew_entry_voice_server_picker_title">وائس سرور چنو</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">ترتیبات › آواز › وائس پرووائیڈر وچ چنو کہ تہاڈیاں کالاں کہڑے محفوظ کیتے سرور راہیں جان، یا ایس %1$s تے تہاڈے اپنے OpenAI اکاؤنٹ راہیں۔</string>
+
+    <!-- 2026-10-24-01-living-orb-floats -->
+    <string name="settings_whatsnew_entry_living_orb_floats_title">لیونگ آرب ہر تھاں تیردا اے</string>
+    <string name="settings_whatsnew_entry_living_orb_floats_summary">لیونگ آرب ہن ترتیبات › تجرباتی › کالاں وچ تیرن والا کال سٹائل اے۔ ایہہ وڈا اے، ترتیبات تے ہر سکرین دے اُتے رہندا اے، تے دوواں آوازاں نال ہلدا اے، تے اکٹھے بولن تے ہر اک دا اپنا رنگ ہوندا اے۔ ایہنوں کارڈ وچ وڈا کرن لئی ٹیپ کرو، پوری کال تے اوہدی ٹرانسکرپٹ لئی اُتے کھچو، تے واپس چھوٹا کرن لئی تھلے کھچو۔ کال سٹائل دے تھلے آرب ایہدی شکل بدلدا اے۔</string>
+
+    <!-- 2026-10-24-02-new-messages-divider-on -->
+    <string name="settings_whatsnew_entry_new_messages_divider_on_title">نویں سنیہیاں دا ڈیوائیڈر</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_summary">جدوں تہاڈے غیر حاضر ہون دوران آیا جواب سکرین توں لمبا ہووے، تاں سیشن اوہدے شروع وچ “نواں” ڈیوائیڈر تے کھلدا اے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_1">جیہڑا جواب سکرین تے پورا آ جاوے اوہ بناں کسے ڈیوائیڈر دے آخر تے کھلدا اے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_2">تہاڈے ویکھدیاں ہویاں سٹریم ہون والے جواباں تے کدے نشان نئیں لایا جاندا۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_3">آخر تک پڑھن نال ڈیوائیڈر ہٹ جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_4">ایہنوں ترتیبات › سیشن وچ بند کرو۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_example">لمبا جواب منگو، اوہدے پورا ہون تک کسے ہور ایپ تے جاؤ، فیر واپس آؤ۔</string>
+
+    <!-- 2026-10-24-03-composer-keyboard-morph -->
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_title">کمپوزر کی بورڈ نال چلدا اے</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_summary">کمپوزر دے کنٹرول کی بورڈ نال کھلدے نیں تے جدوں تسیں ایہنوں اُتے تھلے کھچدے او تاں ایہدے نال ہی ہلدے نیں۔</string>
+
+    <!-- 2026-10-24-04-composer-photo-viewer -->
+    <string name="settings_whatsnew_entry_composer_photo_viewer_title">کمپوزر وچ پوری سکرین دیاں تصویراں</string>
+    <string name="settings_whatsnew_entry_composer_photo_viewer_summary">کمپوزر وچ کسے تصویر نوں پوری سکرین تے ویکھن لئی ٹیپ کرو، تصویراں وچکار سوائپ کرو، تے گھلن توں پہلاں کوئی تصویر ہٹاؤ۔</string>
+
+    <!-- 2026-10-24-05-plus-menu-photo-picker -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_title">نواں فوٹو پکر</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_summary">ترتیبات › تجرباتی › کمپوزر وچ نواں پلس مینو چالو کرو تاں جو تسیں سدھے + مینو توں 8 حالیہ تصویراں چن سکو، ساریاں تصویراں ویکھو، تے اوہناں نوں اُڈ کے کمپوزر تے فیر سیشن وچ جاندے ویکھو۔</string>
+
+    <!-- 2026-10-24-06-project-icons-lit -->
+    <string name="settings_whatsnew_entry_project_icons_lit_title">روشن پروجیکٹ آئیکن</string>
+    <string name="settings_whatsnew_entry_project_icons_lit_summary">پروجیکٹ آئیکن چالو ہون تے سائیڈ بار دے آئیکناں تے روشنی پیندی اے: اُتوں ہلکی چمک، شیشے ورگا باریک کنارہ تے نرم سایہ۔</string>
+
+    <!-- 2026-10-24-07-session-live-activity -->
+    <string name="settings_whatsnew_entry_session_live_activity_title">سیشن لائیو اپ ڈیٹس</string>
+    <string name="settings_whatsnew_entry_session_live_activity_summary">ترتیبات › تجرباتی › ڈراور وچ سیشن لائیو اپ ڈیٹس چالو کرو تاں جو تسیں اپنے گھلے ہوئے کم نوں لائیو نوٹیفکیشن تے لاک سکرین تے وی فالو کر سکو، جدوں تک اوہ پورا نہ ہو جاوے یا تہاڈے ان پٹ دی لوڑ نہ ہووے۔</string>
+
+    <!-- 2026-10-24-08-sign-in-failed-edit-server -->
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_title">رد ہوئے سائن ان نوں ٹھیک کرو</string>
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_summary">جدوں کوئی سرور تہاڈا پاس ورڈ رد کردا اے، تاں سائیڈ بار دا سرور مینو بے فائدہ “فیر کوشش کرو” دی بجائے “سرور وچ ترمیم کرو…” وکھاندا اے۔ ویلکم سکرین ہن ٹرمینل وچ opencode pair --remote ول اشارہ کردی اے۔</string>
+
+    <!-- 2026-10-25-01-voice-app-screenshot -->
+    <string name="settings_whatsnew_entry_voice_app_screenshot_title">وائس سکرین شاٹس</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_summary">وائس کال دوران “ایہہ ویکھو” آکھو تے ایپ دی سکرین تہاڈے فیڈ بیک نال سیشن وچ چلی جاوے گی۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_1">ایہہ صرف ایپ دی اپنی سکرین، اوہدے سکرین دے ناں تے کال تے ایپ دی حالت نال گھلدا اے۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_2">ایہدے نال کال لاگ یا حالیہ ایپ لاگ گھلن لئی آکھو؛ پتے تے لاگ ان تفصیلاں لُکا دتیاں جاندیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_3">جدوں سائن ان سکرین یا پاس ورڈ دا خانہ وکھائی دے رہیا ہووے تاں ایہہ سکرین شاٹ نئیں لیندا۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_example">وائس کال وچ آکھو “سکرین شاٹ لوو، ایہہ قطار سدھی نئیں اے”</string>
+
+    <!-- 2026-10-25-02-voice-background-results -->
+    <string name="settings_whatsnew_entry_voice_background_results_title">کالاں وچ بیک گراؤنڈ نتیجے</string>
+    <string name="settings_whatsnew_entry_voice_background_results_summary">جدوں کال دوران پُچھیا گیا کوئی سیشن بیک گراؤنڈ وچ کم شروع کردا اے، تاں کم پورا ہوندے ہی کال تہانوں دسدی اے کہ کیہ لبھیا، بھانویں تسیں ہور گلاں ول ودھ چکے ہووو۔</string>
+
+    <!-- 2026-10-25-03-sound-effects-experiment -->
+    <string name="settings_whatsnew_entry_sound_effects_experiment_title">ساؤنڈ ایفیکٹس</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_summary">اک تجربہ جیہڑا جواباں، درخواستاں، تازہ حال تے ناکام سنیہیاں لئی ہیپٹکس نال ہلکیاں آوازاں وجاندا اے۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_1">سائلنٹ تے وائبریٹ موڈ ایہناں نوں خاموش کر دیندے نیں، تے موسیقی چلدی رہندی اے۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_2">کال، بول کے لکھوان، میڈیا دوران تے بیک گراؤنڈ وچ ایہہ چُپ رہندیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_3">سوئچ دے تھلے والیوم تے اک اختیاری گھلن دی آواز موجود ہوندی اے۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_example">ترتیبات › تجرباتی وچ ساؤنڈ ایفیکٹس چالو کرو، فیر کسے ہور سیشن وچ جواب دا انتظار کرو</string>
+
+    <!-- 2026-10-25-90-session-title-first-prompt -->
+    <string name="settings_whatsnew_entry_session_title_first_prompt_title">پہلے پرامپٹ توں عنوان</string>
+    <string name="settings_whatsnew_entry_session_title_first_prompt_summary">بناں عنوان والے سیشن ہن اک سطر وچ اپنا پہلا پرامپٹ وکھاندے نیں، جدوں تک سرور اوہناں نوں ناں نہ دیوے۔</string>
+
+    <!-- 2026-10-26-01-settings-sessions-page -->
+    <string name="settings_whatsnew_entry_settings_sessions_page_title">سیشن ترتیبات</string>
+    <string name="settings_whatsnew_entry_settings_sessions_page_summary">ترتیبات وچ اک نواں سیشن صفحہ اے، جتھے نویں سنیہیاں دا ڈیوائیڈر، ریٹرن کلید نال گھلو دے اُتے موجود اے، تے اڈوانس ہن دو قطاراں وچ اے: تجرباتی تے ڈویلپر۔</string>
+
+    <!-- 2026-10-26-02-project-icons-default -->
+    <string name="settings_whatsnew_entry_project_icons_default_title">پروجیکٹ آئیکن چالو نیں</string>
+    <string name="settings_whatsnew_entry_project_icons_default_summary">پروجیکٹ آئیکن ہن سیشن دے عنواناں نال وکھائی دیندے نیں۔ ایہناں نوں ترتیبات › تجرباتی وچ بند کرو۔</string>
+
+    <!-- 2026-10-26-03-plus-menu-over-keyboard -->
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_title">کی بورڈ دے اُتے تصویراں</string>
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_summary">نواں پلس مینو چالو ہون تے + مینو کی بورڈ دے اُتے کھلدا اے، تے تصویراں اوہدے وچوں نکل کے اک شیٹ بن جاندیاں نیں جیہڑی سکرین دے کناریاں تک پھیلدی اے، فیر کی بورڈ نوں بند کیتے بغیر واپس سمٹ جاندی اے۔</string>
+
+    <!-- 2026-10-26-04-living-orb-connect-motion -->
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_title">آرب کنیکٹ دی حرکت</string>
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_summary">لیونگ آرب چالو ہون تے کال بٹن اُٹھ کے آرب بن جاندا اے تے کال جُڑدے ویلے گھمدا اے، فیر کال مُکن تے واپس بٹن وچ آ جاندا اے۔ فورن دوبارہ کال کرن تے ایہہ اٹکن دی بجائے نویں کال شروع کردا اے۔</string>
+
+    <!-- 2026-10-26-05-living-orb-presets -->
+    <string name="settings_whatsnew_entry_living_orb_presets_title">آرب پری سیٹس تے فینسی</string>
+    <string name="settings_whatsnew_entry_living_orb_presets_summary">ترتیبات › تجرباتی › کالاں وچ کال سٹائل دے تھلے آرب ہن فینسی تے کھلدا اے، جتھے وڈا لائیو پیش نظارہ تے پری سیٹس دی اک قطار ہوندی اے۔ اپنے پری سیٹ محفوظ کرو، اوہناں دا ناں بدلو، تے سانجھا کرن لئی کسے سیٹ اپ نوں کاپی یا چپکاؤ۔</string>
+
+    <!-- 2026-10-26-06-send-after-a-pause -->
+    <string name="settings_whatsnew_entry_send_after_a_pause_title">وقفے توں بعد سنیہا گھلن دا ہموار انداز</string>
+    <string name="settings_whatsnew_entry_send_after_a_pause_summary">وقفے توں بعد تسیں جیہڑا سنیہا گھلدے او، اوہ ہن اپنے ٹائم سٹیمپ دے تھلے کمپوزر ول تھلے جان دی بجائے سدھا کمپوزر توں اُٹھ کے اپنے ببل وچ جاندا اے۔</string>
+
+    <!-- 2026-10-27-01-steadier-round-trip -->
+    <string name="settings_whatsnew_entry_steadier_round_trip_title">ودھ مستحکم راؤنڈ ٹرپ</string>
+    <string name="settings_whatsnew_entry_steadier_round_trip_summary">کنکشن کارڈ دا ms نمبر ہن آخری کجھ چیکاں دا رولنگ اوسط اے، تاں جو اک سست جواب اوہنوں اچھالن دی بجائے صرف ہلکا جیہا بدلے۔</string>
+
+    <!-- 2026-10-27-02-drawer-drag-follows-finger -->
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_title">سائیڈ بار ڈریگ تہاڈی اُنگل نال چلدا اے</string>
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_summary">سائیڈ بار وچ جیہڑا سیشن تسیں کھچدے او، اوہ ہن بالکل تہاڈی اُنگل دے تھلے رہندا اے، ہیڈر دے اُتوں لنگھدا اے، کناریاں تے فہرست نوں سکرول کردا اے، تے چھڈن تے جھٹ اپنی تھاں تے بیٹھ جاندا اے۔</string>
+
+    <!-- 2026-10-27-03-inbox-sidebar-experiment -->
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_title">ان باکس سائیڈ بار</string>
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_summary">اپنے سیشناں نوں ان باکس وانگ ویکھن لئی ترتیبات › تجرباتی › ڈراور وچ ان باکس سائیڈ بار چالو کرو: پہلاں اوہ جہناں لئی تہاڈا ان پٹ چاہیدا اے، فیر اَن پڑھے، ہر اک اپنے پروجیکٹ تے تازہ ترین جواب نال۔ کسے نوں پڑھیا ہویا کرن یا آرکائیو کرن لئی سوائپ کرو۔</string>
+
+    <!-- 2026-10-28-01-first-pairing-ready-session -->
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_title">پہلا سیشن بالکل تیار</string>
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">اپنا پہلا کمپیوٹر پیئر کرن تے ہن اوس دے سبھ توں حالیہ پروجیکٹ وچ نواں سیشن کھلدا اے، ازمائن لئی کجھ سوالاں نال، تے اک ٹیپ پکا کر دیندا اے کہ تسیں جڑ گئے او۔ نویں انسٹال تے “نواں کیہ اے” پہلے ای پڑھیا ہویا ہوندا اے۔</string>
+
+    <!-- 2026-10-29-01-composer-text-selection -->
+    <string name="settings_whatsnew_entry_composer_text_selection_title">کمپوزر وچ متن چنو</string>
+    <string name="settings_whatsnew_entry_composer_text_selection_summary">ڈرافٹ وچ چنے متن دے ہینڈل یا میگنیفائر نوں کھچن نال ہن نہ کی بورڈ بند ہوندا اے تے نہ کمپوزر اُتے تھلے ہلدا اے۔</string>
+
+    <!-- 2026-10-30-01-voice-waits-for-you -->
+    <string name="settings_whatsnew_entry_voice_waits_for_you_title">کالاں تہاڈی گل مُکن دا انتظار کردیاں نیں</string>
+    <string name="settings_whatsnew_entry_voice_waits_for_you_summary">وائس ایجنٹ ہن تہاڈی گل نئیں کٹدا: اپ ڈیٹس تہاڈا بولنا مُکن تک رُکدیاں نیں، تے اوس دے وچکار بولن نال اوہ رُک جاندا اے۔</string>
+
+    <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">وائس کالاں وچ Wisp دیاں آوازاں</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_summary">کالاں جڑن دی ہلکی جھلملاہٹ اُتے نرم ساہ نال شروع ہوندیاں نیں، جڑن تے گھنٹی وجدی اے، جدوں ایجنٹ کجھ ویکھدا، کھولدا یا چلاندا اے تاں ہولی جئی ٹِک ٹِک ہوندی اے، تے مُکن تے ہلکی آہ۔ ترتیبات › آواز › کال دیاں آوازاں وچوں کوئی ہور سیٹ چنو۔</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">وائس آرب ہن Wisp اے</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">کال دے آرب دا روپ ہن Wisp ورگا اے: چمکدے نقطیاں اُتے شیشے دا لینز جہنوں دوویں آوازاں روشن کردیاں نیں، تے جڑن، سنن، کم کرن، بولن تے تہاڈے انتظار لئی Wisp دے انداز نیں۔ ہن ایہو اکلا آرب سٹائل اے، ایس لئی پرانے سٹائل تے آرب دیاں ترتیبات ہٹا دتیاں گئیاں نیں۔</string>
+
+    <!-- 2026-10-31-02-move-session-folder-gone -->
+    <string name="settings_whatsnew_entry_move_session_folder_gone_title">فولڈر مٹن تے وی سیشن باقی</string>
+    <string name="settings_whatsnew_entry_move_session_folder_gone_summary">جدوں کسے سیشن دا فولڈر نہ رہے، جویں ہٹایا گیا ورک ٹری، تاں سنیہا گھلن وچ ناکامی تے اوہنوں پروجیکٹ دے فولڈر وچ لے جان دی پیشکش ہوندی اے تے فیر دوبارہ گھلیا جاندا اے۔</string>
+
+    <!-- 2026-11-01-01-call-card-takes-over -->
+    <string name="settings_whatsnew_entry_call_card_takes_over_title">کال کارڈ ہن تھلے پوری تھاں لیندا اے</string>
+    <string name="settings_whatsnew_entry_call_card_takes_over_summary">زندہ آرب وچ، کال دا کارڈ ہن سنیہے آلے خانے اُتے سکرین دے تھلے پوری تھاں بھر لیندا اے، چارے پاسے برابر حاشیے نال، ایس لئی کی بورڈ ہن اوہنوں دباندا نئیں۔ ٹائپ کرن لئی اوہنوں واپس چھوٹا کر کے آرب بنا دیو۔</string>
+
+    <!-- 2026-11-01-01-screenshot-shutter -->
+    <string name="settings_whatsnew_entry_screenshot_shutter_title">سکرین شاٹ شٹر</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_summary">جدوں ایپ کسے سیشن لئی اپنا سکرین شاٹ لیندی اے، تاں سکرین چمکدی اے تے شٹر دی کِلک آواز آؤندی اے۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_1">فلیش تصویر کھچن توں مگروں آؤندی اے، ایس لئی تصویر وچ کدی نئیں آؤندی۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_2">“حرکت گھٹاؤ” ایس نوں ہلکا مدھم کر دیندا اے، تے “چمکدیاں روشنیاں مدھم کرو” ایس نوں بند کر دیندا اے۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_3">کال دوران کِلک دی آواز کال دے ذریعے وجدی اے، ایس لئی ایجنٹ نوں سنائی نئیں دیندی۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_example">وائس کال وچ آکھو “ایہہ ویکھو”</string>
+
+    <!-- 2026-11-01-01-voice-says-whats-running -->
+    <string name="settings_whatsnew_entry_voice_says_whats_running_title">کالاں دسدیاں نیں کہ کیہ چل رہیا اے</string>
+    <string name="settings_whatsnew_entry_voice_says_whats_running_summary">جدوں تہاڈے کم وچ کجھ ویلا لگدا اے، تاں وائس ایجنٹ چُپ ہون دی بجائے دسدا اے کہ اوہ کاہدے تے کم کر رہیا اے۔</string>
+
+    <!-- 2026-11-01-02-living-orb-default -->
+    <string name="settings_whatsnew_entry_living_orb_default_title">کالاں آرب وچ تیردیاں نیں</string>
+    <string name="settings_whatsnew_entry_living_orb_default_summary">وائس کالاں ہن ساریاں لئی ہر سکرین دے اُتے زندہ آرب وچ تیردیاں نیں، تے سنیہے آلا خانہ تہاڈے کول رہندا اے۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_1">آرب نوں وڈا کر کے کال کارڈ بناؤن لئی ٹیپ کرو، تے پوری کال تے اوس دے ٹرانسکرپٹ لئی اُتے کھچو۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_2">آرب نوں کتھے وی کھچ کے لے جاؤ؛ سیشن بدلن یا ترتیبات کھولن تے وی ایہہ اوتھے ای رہندا اے۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_3">سیشن فہرست توں وی کال شروع کرو، ترتیبات دے نال آلے کال بٹن نال۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_4">ٹرے ہن نئیں رہی: جے تسیں ایہنوں ورتدے سی، تاں ہن کالاں آرب وچ ای تیردیاں نیں۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_5">ایس نوں ترتیبات › تجرباتی › کالاں › زندہ آرب وچ جا کے بند کرو۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_example">کال شروع کرو، فیر سیشن فہرست کھولو: آرب تہاڈے نال ای رہندا اے</string>
+
+    <!-- 2026-11-01-02-quicker-send -->
+    <string name="settings_whatsnew_entry_quicker_send_title">تیزی نال گھلو</string>
+    <string name="settings_whatsnew_entry_quicker_send_summary">تہاڈا گھلیا سنیہا ہن پہلاں کمپوزر تے رُکن دی بجائے فہرست دے نال ای اپنے ببل وچ اُتے چلا جاندا اے۔</string>
+
+    <!-- 2026-11-01-02-share-screen-with-agents -->
+    <string name="settings_whatsnew_entry_share_screen_with_agents_title">ایجنٹاں نال سکرین سانجھی کرو</string>
+    <string name="settings_whatsnew_entry_share_screen_with_agents_summary">ترتیبات › تجرباتی › کالاں وچ “ایجنٹاں نال سکرین سانجھی کرو” چالو کرو، فیر کال دوران ایجنٹ ایپ ویکھن لئی پُچھ سکدا اے: تصویر گھلن لئی “سانجھا کرو” یا فیر “ہن نئیں” تے ٹیپ کرو۔</string>
+
+    <!-- 2026-11-01-03-audio-in-calls -->
+    <string name="settings_whatsnew_entry_audio_in_calls_title">کالاں وچ آڈیو</string>
+    <string name="settings_whatsnew_entry_audio_in_calls_summary">ترتیبات › تجرباتی › کالاں وچ “کالاں وچ آڈیو” چالو کرو، فیر کال دوران ایجنٹ تہاڈے لئی موسیقی یا کوئی کلپ چلا سکدا اے۔ تہاڈے دوہاں وچوں کسے دے بولن تے ایہدی آواز ہولی ہو جاندی اے؛ کمپوزر دے اُتوں ایہنوں روکو یا بند کرو۔</string>
+
+    <!-- 2026-11-01-03-open-links-from-calls -->
+    <string name="settings_whatsnew_entry_open_links_from_calls_title">کالاں توں لنک کھولو</string>
+    <string name="settings_whatsnew_entry_open_links_from_calls_summary">ترتیبات › تجرباتی › کالاں وچ “کالاں توں لنک کھولو” چالو کرو، فیر کال دوران ایجنٹ کوئی لنک دے سکدا اے، جویں Uber رائیڈ: اوہنوں اوس دی ایپ وچ کھولن لئی “کھولو” یا فیر “ہن نئیں” تے ٹیپ کرو۔</string>
+
+    <!-- 2026-11-02-01-fold-questions -->
+    <string name="settings_whatsnew_entry_fold_questions_title">سوالاں نوں سمیٹ کے پاسے کرو</string>
+    <string name="settings_whatsnew_entry_fold_questions_summary">کسے سوال نوں کمپوزر دے اُتے چھوٹی پٹی وچ سمیٹن لئی تھلے کھچو، تے واپس لیاؤن لئی اوہدے تے ٹیپ کرو۔ ناکام جواب ہن “فیر کوشش کرو” دا انتظار کردا اے۔</string>
+
+    <!-- 2026-11-02-01-steadier-following -->
+    <string name="settings_whatsnew_entry_steadier_following_title">ہور ہموار نال چلنا</string>
+    <string name="settings_whatsnew_entry_steadier_following_summary">آؤندا ہویا جواب “کم ہو رہیا اے” دے اُچھلن توں بناں تھلے ٹِکیا رہندا اے، تے تسیں کمپوزر دے اُتوں کتھوں وی فہرست سوائپ کر سکدے او۔</string>
+
+    <!-- 2026-11-02-40-model-display-names -->
+    <string name="settings_whatsnew_entry_model_display_names_title">ماڈلاں دے ناں</string>
+    <string name="settings_whatsnew_entry_model_display_names_summary">ماڈل فہرست دے لوڈ ہون یا دوبارہ جڑن دوران کمپوزر ماڈلاں دے ناں یاد رکھدا اے۔</string>
+
+    <!-- 2026-11-02-41-all-experiments -->
+    <string name="settings_whatsnew_entry_all_experiments_title">سارے تجربے</string>
+    <string name="settings_whatsnew_entry_all_experiments_summary">ترتیبات › تجرباتی دے اُتے اک سوئچ ہر تجربے نوں چالو کر دیندا اے، نویں آؤن آلیاں سمیت۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_1">کسے اک تجربے نوں چھڈن لئی اوہنوں بند کر دیو؛ اگلی واری وی اوہ بند ای رہندا اے۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_2">“سارے تجربے” بند کرن نال تہاڈے پہلے آلے سوئچ واپس آ جاندے نیں۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_3">جہڑے تجربے اجازت منگدے نیں، اوہ تہاڈی اپنی مرضی تے ای رہندے نیں۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_4">آٹو کمپلیٹ، پلس مینیو دی تصویر شیٹ، نواں سرور سوئچ تے پروجیکٹ آئکن ہن ساریاں لئی چالو نیں۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_5">“اک پِکر” تے “زندہ آرب” سادہ سوئچ نیں، تے “کال ٹرے” ہٹا دتی گئی اے۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_example">ترتیبات › تجرباتی کھولو تے “سارے تجربے” چالو کرو</string>
+
+    <!-- 2026-11-03-01-search-all-sessions -->
+    <string name="settings_whatsnew_entry_search_all_sessions_title">پرانے سیشن لبھو</string>
+    <string name="settings_whatsnew_entry_search_all_sessions_summary">سائیڈ بار وچ لبھنا ہن صرف حالیہ ای نئیں سگوں ہر سیشن وچ ویکھدا اے، تے تھلے سکرول کرن تے پرانے سیشن لوڈ ہو جاندے نیں۔</string>
+
+    <!-- 2026-11-03-01-voice-open-session -->
+    <string name="settings_whatsnew_entry_voice_open_session_title">آواز نال سیشن بدلو</string>
+    <string name="settings_whatsnew_entry_voice_open_session_summary">اپنے وائس ایجنٹ نوں کوئی سیشن کھولن لئی آکھن تے ہن ڈراور بند ہو جاندا اے تے تہاڈی کال جڑی رہندی اے۔</string>
+
+    <!-- 2026-11-03-02-orb-divider-image-links -->
+    <string name="settings_whatsnew_entry_orb_divider_image_links_title">تِن تجربے ہن ساریاں لئی</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_summary">زندہ آرب، “نواں” لکیر تے تصویر لنک دے پیش نظارے ہن بناں کسے سوئچ دے ساریاں لئی چالو نیں۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_1">ہر کال زندہ گول نشان وچ تیردی اے؛ پرانی کال بار ہن ختم ہو گئی اے۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_2">سیشن وچ واپس آؤن تے، جے تہاڈے جان توں بعد آئے سنیہے اسکرین تے پورے نہ آؤن تاں “نواں” دی لکیر اوہناں نوں وکھرا وکھاندی اے۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_3">کسے تصویر دے سدھے لنک سنیہے دے تھلے اوہ تصویر وکھاندے نیں۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_example">کمپوزر توں کال شروع کرو تے ایس نوں گول نشان وچ تیردیاں ویکھو</string>
+
+    <!-- 2026-11-04-01-call-links-and-audio -->
+    <string name="settings_whatsnew_entry_call_links_and_audio_title">کالاں دوران لنک تے آڈیو</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_summary">“کالاں توں لنک کھولو” تے “کالاں وچ آڈیو” ہن بناں کسے سوئچ دے ساریاں لئی چالو نیں۔</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_1">کال دوران ایجنٹ کوئی لنک دے سکدا اے، جیویں Uber دی سواری: اوہدی ایپ وچ کھولن لئی “کھولو” تے ٹیپ کرو، یا “ہن نئیں” چنو۔</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_2">ایجنٹ کال تے موسیقی یا کوئی کلپ چلا سکدا اے۔ تہاڈے دوواں وچوں کسے دے بولن تے آواز ہولی ہو جاندی اے؛ کمپوزر دے اُتوں ایس نوں روکو یا بند کرو۔</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_example">کال دوران ایجنٹ نوں کوئی موسیقی چلاؤن لئی کہو</string>
+
+    <!-- 2026-11-04-01-composer-editing-caret -->
+    <string name="settings_whatsnew_entry_composer_editing_caret_title">ڈرافٹ وچ ترمیم</string>
+    <string name="settings_whatsnew_entry_composer_editing_caret_summary">ڈرافٹ دے وچکار کسے لفظ وچ تبدیلی کرن تے کرسر اوتھے ای رہندا اے جتھے تسیں ٹائپ کر رہے او۔</string>
+
+    <!-- 2026-11-04-01-loading-touch-recovery -->
+    <string name="settings_whatsnew_entry_loading_touch_recovery_title">لوڈنگ توں بعد اسکرولنگ</string>
+    <string name="settings_whatsnew_entry_loading_touch_recovery_summary">لوڈنگ دوران ایپ تے واپس آؤن تے ٹرانسکرپٹ دی اسکرولنگ فوراً بحال ہو جاندی اے۔</string>
+
+    <!-- 2026-11-05-01-composer-keyboard-width -->
+    <string name="settings_whatsnew_entry_composer_keyboard_width_title">ٹائپنگ دوران چوڑا کمپوزر</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_width_summary">کی بورڈ کھلن تے کمپوزر تھوڑے تے برابر حاشیے نال چوڑا ہو جاندا اے، تاں جے لمے ڈرافٹ گھٹ سطراں وچ آؤن۔</string>
+
+    <!-- 2026-11-05-02-plus-menu-touch-release -->
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_title">منسلکہ مینو بند کرنا</string>
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_summary">منسلکہ مینو بند کرن تے تھلے والا سیشن فوراً آزاد ہو جاندا اے، بھاویں لے آؤٹ بدل رہیا ہووے۔</string>
+
+    <!-- 2026-11-05-02-quiet-reconnecting-pill -->
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_title">زیادہ مستحکم آغاز</string>
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_summary">ایپ کھولن تے ہن کمپوزر دے اُتے “فیر جُڑ رہیا اے…” جھٹکے نال نئیں دسدا تے نہ سیشن ہلدا اے؛ ایہ نشان اودوں ای وکھائی دیندا اے جدوں فیر جُڑن وچ تھوڑا ویلا لگے۔</string>
+
+    <!-- 2026-11-05-03-stuck-touch-recovery -->
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_title">اسکرولنگ آپے ٹھیک ہو جاندی اے</string>
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_summary">جے کوئی اَن ڈٹھی چیز اک سیکنڈ توں ودھ ویلے لئی سیشن نوں اسکرول ہون توں روکے تاں ایپ اوہنوں آپے آزاد کر دیندی اے۔</string>
+
+    <!-- 2026-11-05-04-reply-text-selection -->
+    <string name="settings_whatsnew_entry_reply_text_selection_title">پورے جواب وچوں متن چنو</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_summary">جواب وچ کسے لفظ نوں دبا کے رکھو یا دو واری ٹیپ کرو، فیر ہینڈل کھچ کے پیراگراف، فہرستاں، کوڈ تے جدولاں وچوں متن چنو۔</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_1">ہینڈل نوں ہیڈر دے بلکل تھلے یا کمپوزر دے بلکل اُتے روک کے رکھو تاں جواب اسکرول ہون لگ پیندا اے، تے کنارے دے جنا نیڑے ہووے اونا ای تیز چلدا اے۔</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_2">“کاپی کرو” فہرست دے نقطے، نمبر، تے جدول دیاں قطاراں تے کالم محفوظ رکھدا اے۔ “حوالہ دیو” چُنے ہوئے متن نوں کمپوزر وچ شامل کردا اے تے کوڈ بلاک دی شکل برقرار رکھدا اے۔</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_example">لمے جواب دے شروع دے نیڑے کسے لفظ نوں دبا کے رکھو، فیر آخری ہینڈل نوں تھلے کمپوزر تیکر کھچ کے اوتھے روک کے رکھو</string>
+
+    <!-- 2026-11-06-01-scrolling-unsticks -->
+    <string name="settings_whatsnew_entry_scrolling_unsticks_title">رُکی اسکرولنگ آپے چل پیندی اے</string>
+    <string name="settings_whatsnew_entry_scrolling_unsticks_summary">جہڑا سیشن کدے کدائیں دوجے سیشن تے جان توں بناں اسکرول نئیں سی ہوندا، ہن اوہ آپے فیر اسکرول ہون لگ پیندا اے۔</string>
+
+    <!-- 2026-11-06-02-server-addresses -->
+    <string name="settings_whatsnew_entry_server_addresses_title">زیادہ مستحکم سرور کنکشن</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode سرور دے سارے پتیاں تے اکٹھی کوشش کردا اے تے جہڑا پہلاں جواب دیوے اوہنوں ورتدا اے، تاں جے گھر توں باہر جان تے VPN بند کر کے چلاؤن توں بناں ای فیر جُڑ جاوے۔</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_1">جہڑا پتہ تہاڈے گھر دے نیٹ ورک تے چلیا سی، ہن ہر ہور تھاں تے سبھ توں پہلاں اوہنوں نئیں آزمایا جاندا۔</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">تھوڑی دیر لئی کنکشن ٹُٹن، تہاڈے %1$s نوں اَن لاک کرن یا فوری ترتیبات تھلے کھچن تے ہن کوئی بینر نئیں جھپکدا۔ “فیر جُڑ رہیا اے” کجھ سیکنڈ بعد تے “آف لائن” تقریباً 12 سیکنڈ بعد دسدا اے، یا جے تہاڈے %1$s تے نیٹ ورک نہ ہووے تاں 4 سیکنڈ بعد۔</string>
+    <string name="settings_whatsnew_entry_server_addresses_example">Tailscale نال پیئر کیتے سرور تے سیشن کھلا رکھ کے Wi-Fi بند کرو تے کم جاری رکھو</string>
+
+    <!-- 2026-11-07-01-server-voice -->
+    <string name="settings_whatsnew_entry_server_voice_title">تہاڈے سرور دیاں کلیداں تے کالاں</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">سرور آواز ہن بناں کسے سوئچ دے ساریاں لئی چالو اے۔ کالاں تہاڈے OpenCode سرور دیاں کلیداں ورت سکدیاں نیں، ایس لئی ایس %1$s نوں اپنی وکھری OpenAI کلید دی لوڑ نئیں۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">“آپے چنو” چالو ہون تے کالاں پہلاں تہاڈے موجودہ سرور نوں ورتدیاں نیں، فیر ایس %1$s تے تہاڈی OpenAI کلید نوں، تے فیر کسے ہور محفوظ تے تیار سرور نوں۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">جے ایس %1$s تے تہاڈے سرور دوواں کول OpenAI کلید ہووے تاں ہن کالاں سرور دی کلید ورتدیاں نیں۔ اپنی کلید ورتدے رہن لئی “آواز دا پرووائیڈر” وچ “تہاڈا OpenAI اکاؤنٹ” کھولو تے “کالاں لئی ورتو” تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_3">جہناں سروراں کول Gemini دی کلید ہووے، اوتھے Gemini Live وی ہن اک پرووائیڈر اے۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_4">جے کوئی کال شروع نہ ہو سکے تاں ایپ وجہ دسدی اے تے ٹھیک کرن والا بٹن وکھاندی اے۔</string>
+    <string name="settings_whatsnew_entry_server_voice_example">ترتیبات › آواز کھولو تے “آواز دا پرووائیڈر” تے ٹیپ کرو</string>
+
+    <!-- 2026-11-07-02-rename-clear-button -->
+    <string name="settings_whatsnew_entry_rename_clear_button_title">اک ٹیپ نال عنوان صاف کرو</string>
+    <string name="settings_whatsnew_entry_rename_clear_button_summary">“سیشن دا ناں بدلو” تے “سرور دا ناں بدلو” وچ ہن صاف کرن دا بٹن شامل اے، تاں جے پرانا عنوان مٹائے بناں نواں لکھ سکو۔</string>
+
+    <!-- 2026-11-07-03-one-picker -->
+    <string name="settings_whatsnew_entry_one_picker_title">نواں ماڈل پکر</string>
+    <string name="settings_whatsnew_entry_one_picker_summary">سنیہا خانے وچ ماڈل تے ٹیپ کرو تاں فہرست اوتھوں ای کھل جاندی اے، جتھے اُتے “پسندیدہ” تے “حالیہ” تے تھلے ہر پرووائیڈر ہوندا اے۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_1">فہرست چھڈے بناں سوچ دی سطح بدلن لئی ماڈل دی قطار تے لکھی سطح، جیویں “زیادہ”، تے ٹیپ کرو۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_2">کسے قطار نوں پسندیدہ وچ شامل کرن یا کڈھن لئی اوہنوں سوائپ کرو یا دبا کے رکھو۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_3">تلاش تھلے اے، تے ناں دے بعد سطح ٹائپ کر کے، جیویں “opus high”، Return دباؤن نال دوویں چُنے جاندے نیں۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_4">فہرست نوں لمبا کرن لئی ہینڈل اُتے کھچو، یا بند کرن لئی تھلے کھچو۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_5">نواں پکر پرانی ماڈل شیٹ دی تھاں لیندا اے، تے “ترتیبات › تجرباتی” وچوں “اک پکر” والا سوئچ ہٹا دتا گیا اے۔</string>
+    <string name="settings_whatsnew_entry_one_picker_example">سنیہا خانے وچ ماڈل تے ٹیپ کرو، فیر کسے قطار نوں پسندیدہ بناؤن لئی سوائپ کرو</string>
+
+    <!-- 2026-11-08-01-connecting-caption-glass -->
+    <string name="settings_whatsnew_entry_connecting_caption_glass_title">صاف پڑھن جوگا “راہیں جُڑ رہیا اے…”</string>
+    <string name="settings_whatsnew_entry_connecting_caption_glass_summary">جدوں کال کسے سرور راہیں جُڑ رہی ہووے تاں اوہدی “راہیں جُڑ رہیا اے…” والی سطر شیشے دے پچھوکڑ تے دسدی اے، تاں جے پچھے والے سنیہیاں نال نہ رَلے۔</string>
+
+    <!-- 2026-11-08-02-default-model -->
+    <string name="settings_whatsnew_entry_default_model_title">نویں سیشن تہاڈا طے شدہ ماڈل ورتدے نیں</string>
+    <string name="settings_whatsnew_entry_default_model_summary">نویں سیشن پچھلے سیشن دے ماڈل دی بجائے OpenCode وچ تہاڈے طے شدہ ماڈل نال شروع ہوندے نیں، اوسے سوچ دی سطح تے جہڑی تسیں آخری واری اوہدے لئی چُنی سی۔</string>
+
+    <!-- 2026-11-11-01-streamed-reply-prefix -->
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_title">آؤندے جواب نوں وچکاروں کھولو</string>
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_summary">جدوں تسیں جواب آؤندے ویلے سیشن کھولدے او تاں جواب جاری رہن دے نال نال پہلے آ چُکیا حصہ وی پڑھ سکدے او۔</string>
+
+    <!-- 2026-11-13-01-draw-on-images -->
+    <string name="settings_whatsnew_entry_draw_on_images_title">تصویراں تے ڈرا کرو</string>
+    <string name="settings_whatsnew_entry_draw_on_images_summary">پُچھن توں پہلاں کسے تفصیل ول اشارہ کرو۔</string>
+    <string name="settings_whatsnew_entry_draw_on_images_detail_1">تصویر نوں پوری اسکرین تے کھولو تے قلم والے بٹن تے ٹیپ کرو۔ رنگ چنو، ڈرا کرو، فیر نشان لگی تصویر نوں اپنے سنیہے نال لاؤن لئی “شامل کرو” تے ٹیپ کرو۔ اصل تصویر اوداں ای رہندی اے۔</string>
+    <string name="settings_whatsnew_entry_draw_on_images_example">اسکرین شاٹ وچ اوس کنٹرول دے گرد دائرہ لاؤ جہنوں تسیں ہلانا چاہندے او، فیر دسو کہ اوہ کتھے ہونا چاہیدا اے۔</string>
+
+    <!-- 2026-11-14-01-fullscreen-viewer -->
+    <string name="settings_whatsnew_entry_fullscreen_viewer_title">تصویراں تے ویڈیوز وچکار سوائپ کرو</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_summary">کسے سیشن دیاں تصویراں تے ویڈیوز اکٹھے ویکھو۔</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_detail_1">کسے ویڈیو تے سوائپ کرو، فیر موجودہ فریم تے نشان لاؤن لئی پین بٹن تے ٹیپ کرو۔ “شامل کرو” نشان لگے فریم نوں گھلے بغیر نال جوڑ دیندا اے۔</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_example">ڈیمو نوں اوس سکرین تے روکو جتھے تبدیلی چاہیدی اے، تفصیل دوآلے دائرہ لاؤ، تے اپنے ڈرافٹ وچ شامل کرو۔</string>
+
+    <!-- 2026-11-15-01-pairing-link-name -->
+    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console توں ناں والے سرورز</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">جہڑا سرور تسیں OpenCode Console توں پیئر کردے او، اوہ اپنے ناں نال آؤندا اے، جیویں “Anomaly Box”۔</string>
+
+    <!-- 2026-11-17-01-session-media -->
+    <string name="settings_whatsnew_entry_session_media_title">سیشن میڈیا</string>
+    <string name="settings_whatsnew_entry_session_media_summary">کسے سیشن دیاں تصویراں، ویڈیوز، آڈیو، فائلاں تے عوامی ویب لنک ویکھو۔</string>
+    <string name="settings_whatsnew_entry_session_media_detail_1">کسے سیشن دے ⋮ مینو وچوں سیشن میڈیا چنو۔ میڈیا وچ اوہدیاں تصویراں، ویڈیوز تے آڈیو مہینے دے حساب نال ٹائلاں یا فہرست دی شکل وچ نظر آؤندیاں نیں، تے فائلاں تے لنک وچ اوہدیاں دستاویزاں، پیسٹ تے ویب لنک دی فہرست ہوندی اے۔</string>
+    <string name="settings_whatsnew_entry_session_media_example">پورا سیشن پچھے سکرول کیتے بغیر اوہ سکرین شاٹ لبھو جہڑا تسیں اج سویرے گھلیا سی۔</string>
+
+    <!-- 2026-11-18-02-drawer-call-phone -->
+    <string name="settings_whatsnew_entry_drawer_call_phone_title">ڈراور وچ کالاں لئی فون آئکن</string>
+    <string name="settings_whatsnew_entry_drawer_call_phone_summary">سیشن دی فہرست وچ ترتیبات دے نال والے کال بٹن تے فون دا نشان نظر آؤندا اے، بالکل سنیہے والے بکس وانگ۔</string>
+
+    <!-- 2026-11-19-01-background-scripts -->
+    <string name="settings_whatsnew_entry_background_scripts_title">بیک گراؤنڈ کم وچ سکرپٹس</string>
+    <string name="settings_whatsnew_entry_background_scripts_summary">جہڑے سکرپٹ ایجنٹ بیک گراؤنڈ وچ گھل دیندا اے، اوہ سب ایجنٹاں تے شیل دے نال نظر آؤندے نیں، تے کوئی سب ایجنٹ اودوں تک فہرست وچ رہندا اے جدوں تک اوہدیاں تصویراں، ویڈیوز یا سکرپٹ چل رہے ہون۔ فہرست وچوں کسے نوں وی روکو۔</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">نویاں پیئرنگ سکریناں</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">نواں فون سیٹ اپ کرنا ہن “اپنے کمپیوٹر نال پیئر کرو” توں شروع ہوندا اے: ڈیسک ٹاپ ایپ یا CLI لئی قدم، فیر کوڈ اسکین کرو، لنک چپکاؤ یا سرور ہتھیں شامل کرو، اک ایسے پس منظر اُتے جہڑا تہاڈی اُنگل دے چھوہن دا جواب دیندا اے۔</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">پرووائیڈر جوڑو</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">ترتیبات › کنکشنز راہیں تسیں اپنے %1$s توں اپنے OpenCode سرور تے ماڈل پرووائیڈر جوڑ سکدے او، تے کمپوزر وچ /connect لکھن نال ایہہ کھل جاندا اے۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">لبھن والی فہرست وچوں اک اک قدم کر کے پرووائیڈر شامل کرو۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">اپنے براؤزر وچ سائن ان کرو، API کلید محفوظ کرو، یا اوہ لاگ ان ورتو جہڑا پہلاں ای تہاڈے OpenCode سرور تے موجود اے۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">جڑن توں فوراً بعد نویں ماڈلاں وچوں کوئی اک چنن لئی /connect توں شروع کرو۔ کسے وی ویلے اکاؤنٹ بدلو، ناں بدلو یا ہٹاؤ۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">کمپوزر وچ /connect لکھو تے کوئی پرووائیڈر چنو</string>
+</resources>

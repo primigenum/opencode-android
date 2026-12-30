@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_add">شامل کرو</string>
+    <string name="common_back">پچھے</string>
+    <string name="common_cancel">منسوخ کرو</string>
+    <string name="common_close">بند کرو</string>
+    <string name="common_copied">کاپی کیتا گیا</string>
+    <string name="common_copy">کاپی کرو</string>
+    <string name="common_delete">مٹاؤ</string>
+    <string name="common_dismiss">برخاست کرو</string>
+    <string name="common_done">ہو گیا</string>
+    <string name="common_edit">ترمیم کرو</string>
+    <string name="common_next">اگلا</string>
+    <string name="common_not_now">ہن نئیں</string>
+    <string name="common_ok">ٹھیک اے</string>
+    <string name="common_open_settings">ترتیبات کھولو</string>
+    <string name="common_remove">ہٹاؤ</string>
+    <string name="common_rename">ناں بدلو</string>
+    <string name="common_retry">فیر کوشش کرو</string>
+    <string name="common_save">محفوظ کرو</string>
+    <string name="common_search">لبھو</string>
+    <string name="common_send">گھلو</string>
+    <string name="common_settings">ترتیبات</string>
+    <string name="common_share">سانجھا کرو</string>
+    <string name="common_try_again">فیر کوشش کرو</string>
+</resources>

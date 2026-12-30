@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New -->
+    <string name="settings_whatsnew_developer_updates">تحديثات المطورين</string>
+    <string name="settings_whatsnew_smaller_changes">تغييرات صغيرة</string>
+    <string name="settings_whatsnew_title">ما الجديد</string>
+    <string name="settings_whatsnew_options_description">خيارات ما الجديد</string>
+    <string name="settings_whatsnew_show_in_drawer">إظهار في القائمة الجانبية</string>
+    <string name="settings_whatsnew_new_state">جديد</string>
+
+    <!-- What’s New: WhatsNewActions -->
+    <string name="settings_whatsnew_action_new_session">جلسة جديدة</string>
+    <string name="settings_whatsnew_action_try_it">جرّبه</string>
+    <string name="settings_whatsnew_action_try_it_hint">فتح جلسة جديدة مع كتابة الموجّه مسبقًا</string>
+    <string name="settings_whatsnew_action_choose_model">اختيار نموذج</string>
+    <string name="settings_whatsnew_action_start_call">بدء مكالمة</string>
+    <string name="settings_whatsnew_action_set_up_voice">إعداد الصوت</string>
+    <string name="settings_whatsnew_action_manage_servers">إدارة الخوادم</string>
+    <string name="settings_whatsnew_action_open_page">فتح %1$s</string>
+    <string name="settings_whatsnew_page_servers">الخوادم</string>
+    <string name="settings_resonance_clipboard_empty">الحافظة فارغة</string>
+    <string name="settings_resonance_link_problem">أدخل رابط إقران كاملًا من الإعدادات ← الإقران أو عبر opencode pair --remote.</string>
+    <string name="settings_resonance_title">الإقران مع الكمبيوتر</string>
+    <string name="settings_resonance_mode_label">مكان تشغيل OpenCode</string>
+    <string name="settings_resonance_mode_desktop">سطح المكتب</string>
+    <string name="settings_resonance_mode_cli">CLI</string>
+    <string name="settings_resonance_desktop_step_open">افتح **OpenCode** على الكمبيوتر</string>
+    <string name="settings_resonance_desktop_step_settings">انتقل إلى **الإعدادات ← الإقران**</string>
+    <string name="settings_resonance_desktop_step_pair">انقر على **إقران جهاز**</string>
+    <string name="settings_resonance_cli_step_run">شغّل في المحطة الطرفية</string>
+    <string name="settings_resonance_cli_step_scan">امسح رمز QR الذي يظهر</string>
+    <string name="settings_resonance_step">%1$d، %2$s</string>
+    <string name="settings_resonance_copy_command">نسخ %1$s</string>
+    <string name="settings_resonance_scan_code">مسح الرمز</string>
+    <string name="settings_resonance_add_manually">إضافة خادم يدويًا</string>
+    <string name="settings_resonance_scan_hint">وجّه الكاميرا نحو الرمز على الكمبيوتر</string>
+    <string name="settings_resonance_paste_link">لصق الرابط</string>
+    <string name="settings_resonance_no_camera_title">لا تتوفر كاميرا</string>
+    <string name="settings_resonance_camera_off_title">الوصول إلى الكاميرا متوقف</string>
+    <string name="settings_resonance_camera_off_message">اسمح بالوصول إلى الكاميرا في الإعدادات لمسح رمز الإقران، أو الصق الرابط بدلًا من ذلك.</string>
+    <string name="settings_resonance_no_camera_message">انسخ الرابط الذي يعرضه الأمر `opencode pair --remote` على الكمبيوتر، ثم الصقه هنا.</string>
+    <string name="settings_resonance_pairing">جارٍ الإقران…</string>
+    <string name="settings_resonance_connected">متصل بـ\n%1$s</string>
+    <string name="settings_resonance_failure_title">تعذّر الإقران</string>
+    <string name="settings_resonance_copy_error_report">نسخ تقرير الخطأ</string>
+    <string name="settings_resonance_add_server">إضافة خادم</string>
+    <string name="settings_resonance_link_header">رابط الإقران</string>
+    <string name="settings_resonance_link_hint">انسخه من **الإعدادات ← الإقران** على سطح المكتب، أو شغّل `opencode pair --remote`.</string>
+    <string name="settings_resonance_name_header">اسم الخادم (اختياري)</string>
+    <string name="settings_resonance_name_label">اسم الخادم</string>
+    <string name="settings_resonance_paste">لصق</string>
+    <string name="settings_resonance_pasted">تم اللصق</string>
+    <string name="settings_resonance_connect">الاتصال</string>
+    <string name="settings_resonance_address_header">عنوان الخادم</string>
+    <string name="settings_resonance_password_header">كلمة المرور</string>
+    <string name="settings_resonance_hide_password">إخفاء كلمة المرور</string>
+    <string name="settings_resonance_show_password">إظهار كلمة المرور</string>
+    <string name="settings_resonance_password_hint">لعرضها، شغّل `opencode service get password` على جهاز الخادم.</string>
+    <string name="settings_resonance_address_problem">أدخل عنوان خادم HTTP أو HTTPS صالحًا.</string>
+    <string name="settings_resonance_no_link_prompt">ليس لديك رابط إقران؟</string>
+    <string name="settings_resonance_enter_address">إدخال عنوان خادم</string>
+    <string name="settings_resonance_have_link_prompt">هل لديك رابط إقران؟</string>
+    <string name="settings_resonance_use_link">استخدام رابط الإقران</string>
+    <string name="settings_resonance_username_header">اسم المستخدم</string>
+    <string name="settings_resonance_headers_header">الترويسات</string>
+    <string name="settings_resonance_header_name">الاسم</string>
+    <string name="settings_resonance_header_name_description">اسم الترويسة %1$d</string>
+    <string name="settings_resonance_header_value">القيمة</string>
+    <string name="settings_resonance_header_value_description">قيمة الترويسة %1$d</string>
+    <string name="settings_resonance_header_remove_description">إزالة الترويسة %1$d</string>
+    <string name="settings_resonance_header_add">إضافة ترويسة</string>
+    <string name="settings_resonance_headers_detail">تُرسل مع كل طلب، لبروكسي أمام الخادم مثل Cloudflare Access.</string>
+    <string name="settings_resonance_pair">الإقران</string>
+</resources>

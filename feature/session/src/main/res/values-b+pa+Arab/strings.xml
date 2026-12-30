@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent activity glyph -->
+    <string name="session_activity_running_description">چل رہیا اے</string>
+    <string name="session_subagent_main_session">مین سیشن</string>
+    <!-- Background work panel -->
+    <string name="session_background_work_show_label">چل رہے سب ایجنٹ، سکرپٹ تے شیل وکھاؤ</string>
+    <string name="session_background_work_collapsed_description">سمٹیا ہویا</string>
+    <string name="session_background_work_expanded_description">کھلیا ہویا</string>
+    <string name="session_background_work_open_subagent_label">سب ایجنٹ دا سیشن کھولو</string>
+    <string name="session_background_work_show_shell_label">شیل دا آؤٹ پٹ وکھاؤ</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">مقصد وکھاؤ</string>
+    <string name="session_goal_following">مقصد تے عمل جاری اے</string>
+    <string name="session_goal_paused">مقصد رُکیا ہویا اے</string>
+    <string name="session_goal_reached">مقصد پورا ہو گیا</string>
+    <string name="session_goal_pause">روکو</string>
+    <string name="session_goal_resume">جاری رکھو</string>
+    <string name="session_goal_clear">صاف کرو</string>
+    <string name="session_goal_command_failed">مقصد اپ ڈیٹ نئیں ہو سکیا</string>
+    <string name="session_btw_show_label">اضافی سوال وکھاؤ</string>
+    <string name="session_btw_summary">اضافی سوال</string>
+    <string name="session_btw_summary_answering">اضافی سوال دا جواب دتا جا رہیا اے</string>
+    <string name="session_btw_summary_unread">اضافی سوال دا نواں جواب</string>
+    <string name="session_btw_summary_failed">اضافی سوال دا جواب نئیں دتا جا سکیا</string>
+    <string name="session_btw_show_answer">جواب وکھاؤ</string>
+    <string name="session_btw_answering">جواب دتا جا رہیا اے</string>
+    <string name="session_btw_failed">اوس سوال دا جواب نئیں دتا جا سکیا</string>
+    <string name="session_btw_empty">ماڈل نے بغیر کسے متن دے جواب دتا۔</string>
+    <string name="session_btw_copy">جواب کاپی کرو</string>
+    <string name="session_btw_forget">ایہہ سوال بھُل جاؤ</string>
+    <!-- The session's images and videos, paged in the full-screen viewer -->
+    <string name="session_visual_attached_image">منسلک تصویر</string>
+    <string name="session_visual_tool_image">ٹول دی تصویر</string>
+    <string name="session_visual_image">تصویر</string>
+    <!-- One image of several: the image's label, then its place, as “Attached image 2 of 3” -->
+    <string name="session_visual_image_page_label">%1$s %3$d وچوں %2$d</string>
+    <!-- A diagram's label, read by TalkBack. %1$s is its kind, as “Diagram, Flowchart” -->
+    <string name="session_visual_diagram_label">ڈایاگرام، %1$s</string>
+    <!-- Jump to latest -->
+    <string name="session_scroll_to_latest_description">تازہ ترین تک سکرول کرو</string>
+    <!-- Dictation bar -->
+    <string name="session_dictation_finishing_description">ڈکٹیشن مکمل ہو رہی اے</string>
+    <string name="session_dictation_stop_recording_description">ریکارڈنگ روکو</string>
+    <string name="session_dictation_stop_recording_hint">الفاظ اپنے سنیہے وچ پاؤ</string>
+    <string name="session_sending_message_description">سنیہا گھلیا جا رہیا اے</string>
+    <string name="session_delivery_steer_label">اگلے قدم تے رُخ دیو</string>
+    <string name="session_delivery_queue_label">ایس جواب توں بعد قطار وچ لاؤ</string>
+    <string name="session_delivery_steer">رُخ دیو</string>
+    <string name="session_delivery_queue">قطار وچ لاؤ</string>
+    <!-- Draft project picker -->
+    <string name="session_draft_project_choose_label">چنو کہ سیشن کتھوں شروع ہووے</string>
+    <string name="session_project_choose_folder">فولڈر چنو…</string>
+    <string name="session_project_all_projects">سارے پروجیکٹ</string>
+    <string name="session_project_selected_description">چُنیا ہویا</string>
+    <string name="session_project_picker_title">پروجیکٹ</string>
+    <!-- Folder browser -->
+    <string name="session_folder_select_description">فولڈر چنو</string>
+    <string name="session_folder_path_description">راہ</string>
+    <string name="session_folder_title">فولڈر</string>
+    <string name="session_folder_select">چنو</string>
+    <string name="session_folder_open_failed_title">فولڈر نئیں کھل سکیا</string>
+    <string name="session_folder_empty_title">کوئی فولڈر نئیں</string>
+    <string name="session_folder_search_empty_title">“%1$s” لئی کوئی نتیجہ نئیں</string>
+    <string name="session_folder_search_empty_message">سپیلنگ چیک کرو یا نویں تلاش کرو۔</string>
+    <!-- Server connection pill -->
+    <string name="session_server_edit">سرور وچ ترمیم کرو…</string>
+    <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">پُچھ کے ویکھو</string>
+    <string name="session_starter_prompt_pick_label">ایہنوں سنیہے وچ لکھو</string>
+    <!-- Session sheet -->
+    <string name="session_sheet_rename_failed">ناں نئیں بدلیا جا سکیا</string>
+    <string name="session_sheet_status_description">حالت</string>
+    <string name="session_rename_title">سیشن دا ناں بدلو</string>
+    <string name="session_untitled_title">سیشن</string>
+    <string name="session_pin">پِن کرو</string>
+    <string name="session_pinned">پِن کیتے</string>
+    <string name="session_unread">اَن پڑھے</string>
+    <string name="session_mute">خاموش کرو</string>
+    <string name="session_muted">خاموش</string>
+    <string name="session_compact">مختصر کرو</string>
+    <string name="session_fork">فورک کرو</string>
+    <string name="session_toggle_on_description">چالو</string>
+    <string name="session_toggle_off_description">بند</string>
+    <string name="session_export">برآمد کرو</string>
+    <string name="session_export_markdown">Markdown</string>
+    <string name="session_export_json">JSON</string>
+    <string name="session_sheet_model">ماڈل</string>
+    <string name="session_sheet_context">تناظر</string>
+    <string name="session_sheet_unknown_description">نامعلوم</string>
+    <string name="session_sheet_context_tokens">%1$s ٹوکن</string>
+    <string name="session_sheet_cost">لاگت</string>
+    <string name="session_sheet_media">میڈیا</string>
+    <string name="session_sheet_media_value">فائلاں تے لنک</string>
+    <string name="session_delete_session">سیشن مٹاؤ</string>
+    <string name="session_rename_placeholder">عنوان</string>
+    <string name="session_auto_rename">آٹو ناں بدلو</string>
+    <string name="session_delete_confirm_title">“%1$s” مٹائیے؟</string>
+    <string name="session_delete_confirm_message">ایہہ سارے کلائنٹس لئی سرور توں سیشن ہٹا دیوے گا۔</string>
+    <!-- Transcript -->
+    <string name="session_move_to_background">بیک گراؤنڈ وچ لے جاؤ</string>
+    <string name="session_move_to_background_hint">چلدا کم بیک گراؤنڈ وچ جاری رکھو تاں جو ایجنٹ تہاڈا اگلا سنیہا پڑھے</string>
+    <!-- Attachments -->
+    <string name="session_attachment_add_image_failed_title">تصویر شامل نئیں ہو سکی</string>
+    <string name="session_attachment_upload">اپ لوڈ کرو</string>
+    <string name="session_attachment_remove_image_description">تصویر منسلکہ %1$d ہٹاؤ</string>
+    <string name="session_attachment_remove_description">%1$s ہٹاؤ</string>
+    <string name="session_attachment_file_description">فائل منسلکہ %1$s</string>
+    <string name="session_attachment_cancel_upload_description">%1$s دا اپ لوڈ منسوخ کرو</string>
+    <string name="session_attachment_open_photo_label">تصویر پوری سکرین تے کھولو</string>
+    <string name="session_attachment_image_description">تصویر منسلکہ %1$d</string>
+    <string name="session_attachment_video_description">ویڈیو منسلکہ %1$d</string>
+    <string name="session_attachment_video_file_description">ویڈیو منسلکہ %1$s</string>
+    <string name="session_attachment_open_video_label">ویڈیو پوری سکرین تے چلاؤ</string>
+    <!-- Composer controls -->
+    <string name="session_answer_own_description">تہاڈا اپنا جواب</string>
+    <string name="session_answer_own_type_label">اپنا جواب لکھو یا بول کے لکھواؤ</string>
+    <string name="session_answer_own_clear_label">اپنے لفظ اک پاسے رکھو</string>
+    <string name="session_answer_own_choose_label">اپنے لفظاں نال جواب دیو</string>
+    <string name="session_answer_decline_with_words_label">ایجنٹ نوں دسو کہ ایہدے بجائے کیہ کرنا اے</string>
+    <string name="session_answer_required_description">کوئی جواب چنو یا اپنا لکھو</string>
+    <string name="session_dictate_message_description">سنیہا بول کے لکھواؤ</string>
+    <string name="session_dictate_message_hint">اپنے سنیہے وچ بول کے لکھواؤ، یا ریکارڈ کر کے گھلن لئی دبا کے رکھو</string>
+    <string name="session_send_waiting_for_uploads_description">اپ لوڈ پورے ہون مگروں گھلیا جا رہیا اے</string>
+    <string name="session_steer_message_description">سنیہے نوں رُخ دیو</string>
+    <string name="session_stopping_description">رُک رہیا اے</string>
+    <string name="session_start_voice_call">وائس کال شروع کرو</string>
+    <string name="session_dictation_stop_description">بول کے لکھوانا روکو</string>
+    <!-- Composer -->
+    <string name="session_requests_load_failed_title">درخواستاں لوڈ نئیں ہو سکیاں</string>
+    <plurals name="session_queued_count">
+        <item quantity="one">%1$d قطار چ</item>
+        <item quantity="other">%1$d قطار چ</item>
+    </plurals>
+    <string name="session_queued_show_label">ایس جواب دے مکّن دی اڈیک کرن والے سنیہے وکھاؤ</string>
+    <plurals name="session_queued_messages_description">
+        <item quantity="one">قطار چ %1$d سنیہا</item>
+        <item quantity="other">قطار چ %1$d سنیہے</item>
+    </plurals>
+    <string name="session_dictation_preparing">بول کے لکھوان دی تیاری ہو رہی اے…</string>
+    <string name="session_message_placeholder">سنیہا</string>
+    <!-- Session header -->
+    <string name="session_back_to_main_description">مین سیشن تے واپس جاؤ</string>
+    <string name="session_header_open_from_catch_up_label">سیشن کھولو تے تازہ حال چھڈو</string>
+    <string name="session_header_show_details_label">سیشن دیاں تفصیلاں وکھاؤ</string>
+    <string name="session_header_idle_description">وہلا</string>
+    <string name="session_header_syncing_description">سنک ہو رہیا اے</string>
+    <string name="session_header_last_known_description">آخری معلوم</string>
+    <string name="session_menu_more_description">ہور</string>
+    <string name="session_unpin">پِن ہٹاؤ</string>
+    <string name="session_copy_session_id">سیشن ID کاپی کرو</string>
+    <string name="session_mark_as_read">پڑھیا ہویا نشان لاؤ</string>
+    <string name="session_mark_as_unread">اَن پڑھیا نشان لاؤ</string>
+    <string name="session_unmute">خاموشی ختم کرو</string>
+    <string name="session_menu_export_expanded_description">کھلیا ہویا</string>
+    <string name="session_menu_export_collapsed_description">سمٹیا ہویا</string>
+    <string name="session_info">سیشن دی معلومات</string>
+    <!-- Session screen -->
+    <string name="session_load_failed_title">سیشن لوڈ نئیں ہو سکیا</string>
+    <string name="session_location_share_failed_title">مقام سانجھا نئیں ہو سکیا</string>
+    <!-- Shell output -->
+    <string name="session_shell_stop_confirm_title">ایہہ شیل روکیے؟</string>
+    <string name="session_shell_stop_confirm_message">کمانڈ ہنے مُک جاوے گی۔ ایتھے وکھایا گیا آؤٹ پٹ اودوں تیکر رہے گا جدوں تیکر تسیں ایہنوں بند نئیں کردے۔</string>
+    <string name="session_shell_stop">شیل روکو</string>
+    <string name="session_shell_copy_output">آؤٹ پٹ کاپی کرو</string>
+    <string name="session_shell_share_output">آؤٹ پٹ سانجھا کرو</string>
+    <string name="session_shell_earlier_output_hidden">پہلاں دا آؤٹ پٹ لُکیا ہویا اے</string>
+    <string name="session_shell_showing_last_output">آخری 4 MB وکھایا جا رہیا اے</string>
+    <string name="session_shell_load_earlier">پہلاں دا لوڈ کرو</string>
+    <string name="session_shell_output_unavailable_title">آؤٹ پٹ دستیاب نئیں</string>
+    <string name="session_shell_output_unavailable_message">سرور کول ہن ایس شیل دا آؤٹ پٹ نئیں اے۔</string>
+    <string name="session_shell_no_output_title">کوئی آؤٹ پٹ نئیں</string>
+    <string name="session_shell_waiting_for_output">آؤٹ پٹ دی اڈیک اے…</string>
+    <string name="session_shell_status_stopping">رُک رہیا اے…</string>
+    <string name="session_shell_status_unavailable">دستیاب نئیں</string>
+    <string name="session_shell_status_interrupted">رُک گیا</string>
+    <string name="session_shell_status_timed_out">ویلا مُک گیا</string>
+    <string name="session_shell_status_exited_with_code">کوڈ %1$d نال بند ہو گیا</string>
+    <string name="session_shell_status_exited">بند ہو گیا</string>
+    <plurals name="session_shell_elapsed_hours">
+        <item quantity="one">%1$d گھنٹہ</item>
+        <item quantity="other">%1$d گھنٹے</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_minutes">
+        <item quantity="one">%1$d منٹ</item>
+        <item quantity="other">%1$d منٹ</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_seconds">
+        <item quantity="one">%1$d سیکنڈ</item>
+        <item quantity="other">%1$d سیکنڈ</item>
+    </plurals>
+
+    <!-- Agent activity (glyph labels and titles) -->
+    <string name="session_activity_idle">وہلا</string>
+    <string name="session_activity_starting_up">شروع ہو رہیا اے</string>
+    <string name="session_activity_thinking">سوچ رہیا اے</string>
+    <string name="session_activity_long_work">لما کم</string>
+    <string name="session_activity_tool_burst">لگاتار ٹول</string>
+    <string name="session_activity_streaming_output">آؤٹ پٹ آ رہیا اے</string>
+    <string name="session_activity_waiting_for_input">ان پٹ دی اڈیک اے</string>
+    <string name="session_activity_handing_off">کم سونپ رہیا اے</string>
+    <string name="session_activity_done">ہو گیا</string>
+    <string name="session_activity_failed">ناکام</string>
+    <string name="session_working_stopping">رُک رہیا اے…</string>
+    <string name="session_status_working">کم ہو رہیا اے</string>
+    <string name="session_status_needs_input">تہاڈا ان پٹ چاہیدا اے</string>
+    <string name="session_status_done">ہو گیا</string>
+
+    <!-- Lists: joins two or three phrases -->
+    <string name="session_list_two">%1$s، %2$s</string>
+    <string name="session_list_three">%1$s، %2$s، %3$s</string>
+
+    <!-- Background work panel -->
+    <plurals name="session_background_work_subagent_count">
+        <item quantity="one">%1$d سب ایجنٹ</item>
+        <item quantity="other">%1$d سب ایجنٹ</item>
+    </plurals>
+    <plurals name="session_background_work_shell_count">
+        <item quantity="one">%1$d شیل</item>
+        <item quantity="other">%1$d شیل</item>
+    </plurals>
+    <plurals name="session_background_work_script_count">
+        <item quantity="one">%1$d سکرپٹ</item>
+        <item quantity="other">%1$d سکرپٹ</item>
+    </plurals>
+    <string name="session_background_work_summary">%1$s · %2$s</string>
+    <string name="session_background_work_elapsed_seconds">%1$d سیکنڈ</string>
+    <string name="session_background_work_elapsed_minutes">%1$d منٹ %2$s سیکنڈ</string>
+    <string name="session_background_work_elapsed_hours">%1$d گھنٹے %2$s منٹ</string>
+    <string name="session_background_work_stop_script_label">سکرپٹ روکو</string>
+    <string name="session_background_work_stop_subagent_label">سب ایجنٹ روکو</string>
+    <string name="session_background_work_stop_shell_label">شیل روکو</string>
+    <string name="session_background_work_stop_script_failed">سکرپٹ نئیں روکیا جا سکیا</string>
+    <string name="session_background_work_stop_subagent_failed">سب ایجنٹ نئیں روکیا جا سکیا</string>
+
+    <!-- Composer buttons -->
+    <string name="session_send_message_description">سنیہا گھلو</string>
+    <string name="session_stop_description">روکو</string>
+    <string name="session_start_voice_call_description">وائس کال شروع کرو</string>
+    <string name="session_model_level_default">طے شدہ</string>
+
+    <!-- Server connection pill -->
+    <string name="session_server_reconnecting">%1$s نال فیر جڑ رہیا اے…</string>
+    <string name="session_server_connect_failed">%1$s نال نئیں جڑ سکیا</string>
+    <string name="session_server_sign_in_failed">%1$s وچ سائن ان نئیں ہو سکیا</string>
+    <string name="session_server_pair_again">فیر پیئر کرو</string>
+    <string name="session_server_try_again_click_label">فیر کوشش کرو</string>
+    <string name="session_server_pair_again_click_label">فیر پیئر کرو</string>
+
+    <!-- Export -->
+    <string name="session_export_folder_failed">برآمد دا فولڈر نئیں بن سکیا</string>
+    <string name="session_export_save_failed">برآمد محفوظ نئیں ہو سکی</string>
+
+    <!-- Session errors -->
+    <string name="session_agent_fallback_name">ایجنٹ</string>
+    <string name="session_something_went_wrong">کجھ غلط ہو گیا</string>
+    <string name="session_something_went_wrong_sentence">کجھ غلط ہو گیا۔</string>
+    <string name="session_load_earlier_failed">پہلاں دے سنیہے لوڈ نئیں ہو سکے</string>
+    <string name="session_move_to_background_failed">بیک گراؤنڈ وچ نئیں لے جایا جا سکیا: %1$s</string>
+    <string name="session_move_failed_reason">سیشن منتقل نئیں ہو سکیا</string>
+    <string name="session_delivery_waiting_to_send">گھلن دی اڈیک وچ</string>
+    <string name="session_create_failed">سیشن نئیں بن سکیا۔</string>
+    <string name="session_switch_agent_failed">ایجنٹ نئیں بدلیا جا سکیا: %1$s</string>
+    <string name="session_switch_model_failed">ماڈل نئیں بدلیا جا سکیا: %1$s</string>
+    <string name="session_pending_send_now_failed_details">اڈیک والا سنیہا ہنے نئیں گھلیا جا سکیا: %1$s</string>
+    <string name="session_pending_cancel_failed_details">اڈیک والا سنیہا منسوخ نئیں ہو سکیا: %1$s</string>
+    <string name="session_pending_queue_failed_details">اڈیک والا سنیہا قطار وچ نئیں لایا جا سکیا: %1$s</string>
+    <string name="session_stopped_before_sent">گھلن توں پہلاں رُک گیا</string>
+    <string name="session_stop_failed">سیشن نئیں روکیا جا سکیا</string>
+    <string name="session_undo_message_failed">سنیہا کالعدم نئیں ہو سکیا: %1$s</string>
+    <string name="session_revert_failed">واپس نئیں پلٹیا جا سکیا</string>
+    <string name="session_revert_failed_details">واپس نئیں پلٹیا جا سکیا: %1$s</string>
+
+    <!-- Session sheet errors -->
+    <string name="session_sheet_rename_failed_title">سیشن دا ناں نئیں بدلیا جا سکیا</string>
+    <string name="session_sheet_compact_failed_title">سیشن مختصر نئیں ہو سکیا</string>
+    <string name="session_sheet_fork_failed_title">سیشن فورک نئیں ہو سکیا</string>
+    <string name="session_sheet_save_export_failed">برآمد محفوظ نئیں ہو سکی</string>
+    <string name="session_sheet_export_failed_title">سیشن برآمد نئیں ہو سکیا</string>
+
+    <!-- Attachments -->
+    <string name="session_attachment_files_unsupported">سرور فائلاں نوں سپورٹ نئیں کردا</string>
+    <string name="session_attachment_upload_failed">اپ لوڈ نئیں ہو سکیا</string>
+    <string name="session_attachment_file_fallback_name">فائل</string>
+    <string name="session_attachment_image_too_large">20 MB توں چھوٹی تصویر چنو۔</string>
+    <string name="session_attachment_image_load_failed">ایہہ تصویر لوڈ نئیں ہو سکی۔ کوئی ہور تصویر ورتو۔</string>
+    <string name="session_attachment_file_add_failed">ایہہ فائل شامل نئیں ہو سکی۔ کوئی ہور فائل ورتو۔</string>
+    <plurals name="session_attachment_files_add_failed">
+        <item quantity="one">%1$d فائل شامل نئیں ہو سکی۔</item>
+        <item quantity="other">%1$d فائلاں شامل نئیں ہو سکیاں۔</item>
+    </plurals>
+    <string name="session_large_upload_title">%1$s اپ لوڈ کریے؟</string>
+    <string name="session_large_upload_message_one">“%1$s” اک وڈی فائل اے۔ تہاڈے سرور تے اپ لوڈ پورا ہون توں بعد سنیہا گھلیا جاوے گا۔</string>
+    <plurals name="session_large_upload_message_many">
+        <item quantity="one">%1$d فائل وڈی اے۔ تہاڈے سرور تے اپ لوڈ پورا ہون توں بعد سنیہا گھلیا جاوے گا۔</item>
+        <item quantity="other">%1$d فائلاں وڈیاں نیں۔ تہاڈے سرور تے اپ لوڈ پورا ہون توں بعد سنیہا گھلیا جاوے گا۔</item>
+    </plurals>
+
+    <!-- Header and screens -->
+    <string name="session_new_session_title">نواں سیشن</string>
+    <string name="session_pasted_text_screen_title">پیسٹ کیتا متن</string>
+    <string name="session_pasted_text_viewer_screen_title">پیسٹ کیتا متن ویور</string>
+    <string name="session_context_summary">%2$s دا %1$d%%</string>
+    <string name="session_context_accessibility_value">%2$s ٹوکن دا %1$d%% ورتیا گیا</string>
+
+    <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_project_purpose">ایہہ پروجیکٹ کیہ کردا اے؟</string>
+    <string name="session_starter_code_tour">مینوں کوڈ دا مختصر جائزہ دیو</string>
+    <string name="session_starter_recent_changes">ایتھے حال ای وچ کیہ بدلیا اے؟</string>
+    <string name="session_starter_get_set_up">OpenCode سیٹ اپ کرن وچ میری مدد کرو</string>
+    <string name="session_starter_what_can_you_do">تسیں میری کیہ مدد کر سکدے او؟</string>
+    <string name="session_starter_organize_plan">فہرست یا منصوبہ ترتیب دین وچ میری مدد کرو</string>
+
+    <!-- Shell output -->
+    <string name="session_shell_refresh_failed">آؤٹ پٹ ریفریش نئیں ہو سکیا</string>
+    <string name="session_shell_load_earlier_failed">پہلاں دا آؤٹ پٹ لوڈ نئیں ہو سکیا</string>
+    <string name="session_shell_stop_failed">شیل نئیں روکیا جا سکیا</string>
+    <string name="session_quote_remove_description">حوالہ ہٹاؤ</string>
+    <string name="session_quote_comment_placeholder">اختیاری تبصرہ شامل کرو…</string>
+    <string name="session_media_title">سیشن میڈیا</string>
+    <string name="session_media_filter_media">میڈیا</string>
+    <string name="session_media_filter_files">فائلاں</string>
+    <string name="session_media_filter_links">لنک</string>
+    <string name="session_media_layout_description">میڈیا لے آؤٹ</string>
+    <string name="session_media_layout_tiles">ٹائلاں</string>
+    <string name="session_media_layout_list">فہرست</string>
+    <string name="session_media_origin_user">تہاڈے ولوں گھلیا گیا</string>
+    <string name="session_media_origin_agent">ایجنٹ ولوں سانجھا کیتا گیا</string>
+    <string name="session_media_open_click_label">کھولو</string>
+    <string name="session_media_open_link_click_label">لنک کھولو</string>
+    <string name="session_media_empty_media_title">کوئی میڈیا نئیں</string>
+    <string name="session_media_empty_media_message">ایس سیشن وچ سانجھیاں کیتیاں تصویراں، ویڈیوز تے آڈیو ایتھے نظر آؤندے نیں۔</string>
+    <string name="session_media_empty_files_title">کوئی فائل نئیں</string>
+    <string name="session_media_empty_files_message">ایس سیشن دیاں دستاویزاں تے پیسٹ کیتا متن ایتھے نظر آؤندے نیں۔</string>
+    <string name="session_media_empty_links_title">کوئی لنک نئیں</string>
+    <string name="session_media_empty_links_message">ایس سیشن وچ سانجھے کیتے ویب لنک ایتھے نظر آؤندے نیں۔</string>
+    <string name="session_media_earlier_note">پہلاں دے سنیہے ہلے لوڈ نئیں ہوئے۔</string>
+    <string name="session_media_load_earlier">پہلاں دے سنیہے لوڈ کرو</string>
+    <string name="session_media_loading_earlier">لوڈ ہو رہیا اے…</string>
+    <string name="session_media_earlier_failed">پہلاں دے سنیہے لوڈ نئیں ہو سکے۔ اپنا کنکشن چیک کرو تے فیر کوشش کرو۔</string>
+    <string name="session_media_earlier_nothing_new">ہنے لوڈ ہوئے سنیہیاں وچ ایتھے کجھ نواں نئیں۔ پہلاں والیاں وچ ہور ہو سکدا اے۔</string>
+</resources>

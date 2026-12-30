@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_sessions_title">الجلسات</string>
+    <string name="system_home_widget_sessions_description">جلساتك، وتظهر التي تحتاج إليك أولًا</string>
+    <plurals name="system_home_widget_sessions_needs_you">
+        <item quantity="zero">%d بحاجة إليك</item>
+        <item quantity="one">%d بحاجة إليك</item>
+        <item quantity="two">%d بحاجة إليك</item>
+        <item quantity="few">%d بحاجة إليك</item>
+        <item quantity="many">%d بحاجة إليك</item>
+        <item quantity="other">%d بحاجة إليك</item>
+    </plurals>
+    <plurals name="system_home_widget_sessions_working">
+        <item quantity="zero">%d قيد العمل</item>
+        <item quantity="one">%d قيد العمل</item>
+        <item quantity="two">%d قيد العمل</item>
+        <item quantity="few">%d قيد العمل</item>
+        <item quantity="many">%d قيد العمل</item>
+        <item quantity="other">%d قيد العمل</item>
+    </plurals>
+    <!-- Joins "1 needs you" and "2 working" in the widget's header. -->
+    <string name="system_home_widget_sessions_summary">%1$s · %2$s</string>
+    <!-- %1$s is the clock time the list was last read from the computer. -->
+    <string name="system_home_widget_sessions_offline">غير متصل · %1$s</string>
+    <string name="system_home_widget_sessions_offline_short">غير متصل</string>
+    <string name="system_home_widget_sessions_refresh">تحديث</string>
+    <string name="system_home_widget_sessions_empty">لا توجد جلسات بعد</string>
+    <string name="system_home_widget_sessions_needs_input">تحتاج إلى إدخالك</string>
+    <string name="system_home_widget_sessions_working_now">قيد العمل</string>
+    <string name="system_home_widget_sessions_last_seen_working">آخر حالة: قيد العمل</string>
+    <string name="system_home_widget_sessions_done">تم</string>
+    <string name="system_home_widget_sessions_failed">فشل</string>
+    <plurals name="system_home_widget_sessions_more">
+        <item quantity="zero">+%d أخرى</item>
+        <item quantity="one">+%d أخرى</item>
+        <item quantity="two">+%d أخريان</item>
+        <item quantity="few">+%d أخرى</item>
+        <item quantity="many">+%d أخرى</item>
+        <item quantity="other">+%d أخرى</item>
+    </plurals>
+    <!-- The number of other sessions, below the top one in the smallest widget. -->
+    <string name="system_home_widget_sessions_others">+%1$d</string>
+</resources>

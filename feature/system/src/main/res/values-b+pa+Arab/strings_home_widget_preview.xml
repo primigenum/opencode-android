@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sample content in the widget picker's previews. -->
+    <string name="system_home_widget_preview_session_first">چیک آؤٹ راؤنڈنگ ٹھیک کرو</string>
+    <string name="system_home_widget_preview_session_second">README نوں ترتیب دیو</string>
+    <string name="system_home_widget_preview_request">اک کمانڈ چلاؤنا چاہندا اے</string>
+</resources>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">افزودن موارد اشتراک‌گذاری‌شده ممکن نشد</string>
+    <string name="app_alert_open_session_failed_title">باز کردن جلسه ممکن نشد</string>
+    <string name="app_alert_pairing_failed_title">جفت‌سازی با سرور ممکن نشد</string>
+    <string name="app_pairing_confirm">جفت‌سازی</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">سرورها</string>
+    <string name="app_servers_back_description">بازگشت به %1$s</string>
+    <string name="app_server_fallback_name">سرور</string>
+    <string name="app_connection_intro_returning">از جایی که رها کردید ادامه دهید یا رایانه دیگری را جفت‌سازی کنید.</string>
+    <string name="app_connection_enter_manually">وارد کردن دستی سرور</string>
+    <string name="app_connection_scan_pairing_code">اسکن کد جفت‌سازی</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">در حال اتصال</string>
+    <string name="app_servers_edit_description">ویرایش %1$s</string>
+    <string name="app_servers_remove_description">حذف %1$s</string>
+    <string name="app_servers_remove_confirm_title">حذف %1$s؟</string>
+    <string name="app_servers_remove_confirm_message">آدرس و رمز عبور از این %1$s حذف می‌شود. جلسات روی سرور تغییری نمی‌کنند.</string>
+    <string name="app_servers_remove_confirm">حذف سرور</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">مرحله: %1$s</string>
+    <string name="app_error_server">سرور: %1$s</string>
+    <string name="app_error_attempt">تلاش: %1$d</string>
+    <string name="app_error_copy_report">کپی گزارش خطا</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">سرور جدید</string>
+    <string name="app_server_form_edit_title">ویرایش سرور</string>
+    <string name="app_server_form_name">نام</string>
+    <string name="app_server_form_address">آدرس سرور</string>
+    <string name="app_server_form_username">نام کاربری</string>
+    <string name="app_server_form_password">رمز عبور</string>
+    <string name="app_server_form_hide_password_description">پنهان کردن رمز عبور</string>
+    <string name="app_server_form_show_password_description">نمایش رمز عبور</string>
+    <string name="app_server_form_connect">اتصال</string>
+    <string name="app_server_form_save_and_connect">ذخیره و اتصال</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">هدرها</string>
+    <string name="app_server_form_header_name">نام</string>
+    <string name="app_server_form_header_name_description">نام هدر %1$d</string>
+    <string name="app_server_form_header_value">مقدار</string>
+    <string name="app_server_form_header_value_description">مقدار هدر %1$d</string>
+    <string name="app_server_form_header_remove_description">حذف هدر %1$d</string>
+    <string name="app_server_form_header_add">افزودن هدر</string>
+    <string name="app_server_form_headers_detail">همراه با هر درخواست ارسال می‌شود؛ برای پروکسی جلوی سرور مانند Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">«%1$s» نام هدر معتبری نیست</string>
+    <string name="app_server_form_header_invalid_value">مقدار %1$s نمی‌تواند خط جدید داشته باشد</string>
+    <string name="app_server_form_name_placeholder">اختیاری</string>
+    <string name="app_connection_progress_pairing">در حال جفت‌سازی</string>
+    <string name="app_connection_progress_connecting">در حال اتصال</string>
+    <string name="app_connection_progress_loading_sessions">در حال بارگیری جلسات</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">جفت‌سازی با %1$s؟</string>
+    <string name="app_pairing_confirm_try_one">OpenCode اتصال به %1$s را امتحان می‌کند و به اولین آدرسی که پاسخ دهد منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_pair_one">OpenCode با %1$s جفت‌سازی می‌کند و به آن منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_try_two">OpenCode اتصال به %1$s و %2$s را امتحان می‌کند و به اولین موردی که پاسخ دهد منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_try_many">OpenCode اتصال به %1$s، و %2$s را امتحان می‌کند و به اولین موردی که پاسخ دهد منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_replaces">%1$s ممکن است اطلاعات ورود ذخیره‌شده برای %2$s جایگزین شود.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">جفت‌سازی</string>
+    <string name="app_error_phase_connect">اتصال</string>
+    <string name="app_error_phase_load_sessions">بارگیری جلسات</string>
+    <string name="app_error_candidate_detail">گزینه %1$d: %2$s</string>
+    <string name="app_error_invalid_address">در دسترس نیست (آدرس نامعتبر)</string>
+    <string name="app_error_title_pair">جفت‌سازی ممکن نشد</string>
+    <string name="app_error_title_load_sessions">بارگیری جلسات ممکن نشد</string>
+    <string name="app_error_title_connect">اتصال به %1$s ممکن نشد</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">اتصال به %1$s ممکن نشد</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">سرور</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">نام</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">کلیپ‌بورد شما خالی است</string>
+    <string name="app_paste_not_a_pairing_link">این پیوند جفت‌سازی نیست</string>
+    <string name="app_server_no_longer_saved">این سرور دیگر در این %1$s ذخیره نیست. برای باز کردن جلسه، دوباره به آن متصل شوید.</string>
+    <string name="app_session_no_longer_available">ممکن است حذف شده باشد، یا سرور در دسترس نباشد.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">به %1$s متصل شد</string>
+    <string name="app_pairing_invalid_code">این کد جفت‌سازی OpenCode نیست. در OpenCode Desktop به تنظیمات › جفت‌سازی بروید یا opencode pair --remote را اجرا کنید، سپس کد QR را اسکن کنید یا پیوند را بچسبانید.</string>
+    <string name="app_pairing_unusable_address">استفاده از «%1$s» در این کد جفت‌سازی ممکن نشد: %2$s.</string>
+    <string name="app_pairing_loopback">این سرور فقط روی localhost گوش می‌دهد، بنابراین این %1$s نمی‌تواند به آن دسترسی داشته باشد. برای اتصال از هر شبکه‌ای، در OpenCode Desktop به تنظیمات › جفت‌سازی بروید یا opencode pair --remote را اجرا کنید.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">سروری که با آن اشتراک‌گذاری کردید دیگر در این دستگاه ذخیره نیست. دوباره به آن متصل شوید، سپس دوباره اشتراک‌گذاری کنید.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">آخرین استفاده</string>
+    <string name="app_server_form_hint_new">برای جفت‌سازی، پیوندی را که `opencode pair --remote` نمایش می‌دهد بچسبانید، یا از آدرس و رمز عبوری که سرور OpenCode شما با آن اجرا می‌شود استفاده کنید. نام کاربری معمولاً opencode است.</string>
+    <string name="app_server_form_hint_edit_paired">تغییرات پس از اتصال این سرور ذخیره می‌شوند. این سرور جفت‌سازی شده است، بنابراین رمز عبور آن یک توکن جلسه است؛ به‌جای تغییر آن، یک کد جفت‌سازی جدید اسکن کنید.</string>
+    <string name="app_server_form_hint_edit">تغییرات پس از اتصال این سرور ذخیره می‌شوند.</string>
+</resources>

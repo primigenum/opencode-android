@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RunNotices.kt: background shell and subagent notices -->
+    <string name="server_notice_source_shell">Shell</string>
+    <string name="server_notice_source_subagent">وكيل فرعي</string>
+    <string name="server_notice_heading_finished">انتهى %1$s</string>
+    <string name="server_notice_heading_failed">فشل %1$s</string>
+    <string name="server_notice_heading_interrupted">تمت مقاطعة %1$s</string>
+    <plurals name="server_notice_count_shell_finished">
+        <item quantity="zero">انتهت %1$d عملية shell</item>
+        <item quantity="one">انتهت عملية shell واحدة (%1$d)</item>
+        <item quantity="two">انتهت عمليتا shell (%1$d)</item>
+        <item quantity="few">انتهت %1$d عمليات shell</item>
+        <item quantity="many">انتهت %1$d عملية shell</item>
+        <item quantity="other">انتهت %1$d عملية shell</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_failed">
+        <item quantity="zero">فشلت %1$d عملية shell</item>
+        <item quantity="one">فشلت عملية shell واحدة (%1$d)</item>
+        <item quantity="two">فشلت عمليتا shell (%1$d)</item>
+        <item quantity="few">فشلت %1$d عمليات shell</item>
+        <item quantity="many">فشلت %1$d عملية shell</item>
+        <item quantity="other">فشلت %1$d عملية shell</item>
+    </plurals>
+    <plurals name="server_notice_count_shell_interrupted">
+        <item quantity="zero">تمت مقاطعة %1$d عملية shell</item>
+        <item quantity="one">تمت مقاطعة عملية shell واحدة (%1$d)</item>
+        <item quantity="two">تمت مقاطعة عمليتي shell (%1$d)</item>
+        <item quantity="few">تمت مقاطعة %1$d عمليات shell</item>
+        <item quantity="many">تمت مقاطعة %1$d عملية shell</item>
+        <item quantity="other">تمت مقاطعة %1$d عملية shell</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_finished">
+        <item quantity="zero">انتهى %1$d وكيل فرعي</item>
+        <item quantity="one">انتهى وكيل فرعي واحد (%1$d)</item>
+        <item quantity="two">انتهى وكيلان فرعيان (%1$d)</item>
+        <item quantity="few">انتهى %1$d وكلاء فرعيين</item>
+        <item quantity="many">انتهى %1$d وكيلًا فرعيًا</item>
+        <item quantity="other">انتهى %1$d وكيل فرعي</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_failed">
+        <item quantity="zero">فشل %1$d وكيل فرعي</item>
+        <item quantity="one">فشل وكيل فرعي واحد (%1$d)</item>
+        <item quantity="two">فشل وكيلان فرعيان (%1$d)</item>
+        <item quantity="few">فشل %1$d وكلاء فرعيين</item>
+        <item quantity="many">فشل %1$d وكيلًا فرعيًا</item>
+        <item quantity="other">فشل %1$d وكيل فرعي</item>
+    </plurals>
+    <plurals name="server_notice_count_subagent_interrupted">
+        <item quantity="zero">تمت مقاطعة %1$d وكيل فرعي</item>
+        <item quantity="one">تمت مقاطعة وكيل فرعي واحد (%1$d)</item>
+        <item quantity="two">تمت مقاطعة وكيلين فرعيين (%1$d)</item>
+        <item quantity="few">تمت مقاطعة %1$d وكلاء فرعيين</item>
+        <item quantity="many">تمت مقاطعة %1$d وكيلًا فرعيًا</item>
+        <item quantity="other">تمت مقاطعة %1$d وكيل فرعي</item>
+    </plurals>
+
+    <!-- RunNotices.kt: a run that ended early -->
+    <string name="server_run_error_action_compact">إيجاز</string>
+    <string name="server_run_error_action_switch_model">تبديل النموذج</string>
+    <string name="server_run_error_aborted">تمت المقاطعة</string>
+    <string name="server_run_error_permission_rejected">تمت المقاطعة بعد رفض طلب</string>
+    <string name="server_run_error_content_filter">حظر مرشّح الأمان الرد</string>
+    <string name="server_run_error_rate_limit">تم بلوغ حد الطلبات</string>
+    <string name="server_run_error_quota">تم بلوغ حد الاستخدام</string>
+    <string name="server_run_error_auth">رفض الموفر مفتاحه</string>
+    <string name="server_run_error_invalid_request">رفض الموفر الطلب</string>
+    <string name="server_run_error_overloaded">النموذج مثقل بالطلبات</string>
+    <string name="server_run_error_internal">واجه الموفر مشكلة</string>
+    <string name="server_run_error_transport">انقطع الاتصال بالنموذج</string>
+    <string name="server_run_error_timeout">استغرق النموذج وقتًا طويلًا للرد</string>
+    <string name="server_run_error_invalid_output">تعذّرت قراءة رد النموذج</string>
+    <string name="server_run_error_unavailable">هذا النموذج غير متاح</string>
+    <string name="server_run_error_unsupported_operation">لا يمكن لهذا النموذج تنفيذ ذلك</string>
+    <string name="server_run_error_tool_execution">فشلت إحدى الأدوات وتوقف التشغيل</string>
+    <string name="server_run_error_free_limit">استنفدت رسائل اليوم المجانية.</string>
+    <string name="server_run_error_free_limit_reset">استنفدت رسائل اليوم المجانية. يُعاد تعيينها في %1$s.</string>
+    <string name="server_run_error_go_limit">بلغت حد استخدامك في OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">بلغت حد استخدامك في OpenCode Go. يُعاد تعيينه في %1$s.</string>
+    <string name="server_run_error_budget_limit">تم بلوغ ميزانية مساحة العمل · النماذج المدفوعة متوقفة مؤقتًا حتى إعادة التعيين · النماذج المجانية لا تزال تعمل</string>
+    <string name="server_run_error_budget_limit_reset">تم بلوغ ميزانية مساحة العمل · النماذج المدفوعة متوقفة مؤقتًا حتى %1$s · النماذج المجانية لا تزال تعمل</string>
+    <string name="server_run_error_model_budget_limit">تم بلوغ ميزانية النموذج · هذا النموذج متوقف مؤقتًا حتى إعادة التعيين</string>
+    <string name="server_run_error_model_budget_limit_reset">تم بلوغ ميزانية النموذج · هذا النموذج متوقف مؤقتًا حتى %1$s</string>
+    <string name="server_run_error_other">توقف التشغيل بسبب خطأ</string>
+    <string name="server_run_retry_in_seconds">%1$s · إعادة المحاولة خلال %2$d ث</string>
+    <string name="server_run_retry_now">%1$s · جارٍ إعادة المحاولة</string>
+
+    <!-- OpenCodeClientError.kt -->
+    <string name="server_error_unreachable">تعذّر الوصول إلى خادم OpenCode</string>
+    <string name="server_error_folder_gone">لم يعد المجلد موجودًا</string>
+    <string name="server_error_uploads_unsupported">لا يدعم هذا الخادم مرفقات الملفات. حدّث OpenCode على الكمبيوتر.</string>
+    <string name="server_error_archiving_unsupported">لا يدعم هذا الخادم الأرشفة. حدّث OpenCode على الكمبيوتر.</string>
+
+    <!-- LocalNetworkPermission.kt -->
+    <string name="server_local_network_denied">لا يُسمح لتطبيق OpenCode بالوصول إلى الأجهزة على شبكتك المحلية. فعّل «الأجهزة القريبة» لتطبيق OpenCode في الإعدادات، ثم حاول مرة أخرى.</string>
+
+    <!-- SessionTitle.kt -->
+    <string name="server_session_title_untitled">جلسة بلا عنوان</string>
+
+    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <string name="server_tool_shell">Shell</string>
+    <string name="server_tool_shell_killed">تم إنهاء عملية shell</string>
+    <string name="server_tool_shell_exit_code">انتهى الأمر بالرمز %1$d</string>
+    <string name="server_notice_session_update">تحديث الجلسة</string>
+
+    <!-- ConnectionFailureDetail.kt -->
+    <string name="server_connection_failed">فشل الاتصال</string>
+    <string name="server_connection_resolved_address_unknown">العنوان المُحلَّل: غير معروف</string>
+    <string name="server_connection_resolved_address">العنوان المُحلَّل (استعلام بعد الفشل): %1$s</string>
+    <string name="server_connection_tailnet_dns_mismatch">تم تحليل اسم tailnet هذا إلى عنوان خارج نطاق Tailscale، لذا قد لا يكون Tailscale DNS قيد الاستخدام. في تطبيق Tailscale، فعّل خيار Use Tailscale DNS settings، وأوقف DNS الخاص أو أي ملف تعريف VPN يغيّر DNS.</string>
+
+    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <string name="server_connection_route_local_network">الشبكة المحلية</string>
+    <string name="server_connection_route_loopback">حلقة الاسترجاع</string>
+    <string name="server_connection_route_internet">الإنترنت</string>
+
+    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <string name="server_pairing_origin_not_web_address">ليس عنوان ويب</string>
+    <string name="server_pairing_origin_bad_scheme">لا يبدأ بـ http:// أو https://</string>
+    <string name="server_pairing_origin_no_host">لا يحتوي على اسم مضيف</string>
+    <string name="server_pairing_origin_credentials">يتضمن اسم مستخدم أو كلمة مرور</string>
+    <string name="server_pairing_origin_query">يحتوي على استعلام أو مقطع</string>
+    <string name="server_pairing_origin_port">يحتوي على منفذ خارج النطاق 1–65535</string>
+    <string name="server_pairing_origin_path">يحتوي على مسار، ويجب أن يكون الخادم في جذر عنوانه</string>
+
+    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <string name="server_friendly_name_fallback">الخادم</string>
+    <string name="server_friendly_name_numbered">الخادم %1$s</string>
+    <string name="server_friendly_name_opentunnel">خادم OpenCode</string>
+
+    <!-- OpenCodeClientOperations.kt -->
+    <string name="server_error_prompt_unconfirmed">انقطع الاتصال بعد إرسال الرسالة، لذا ربما تكون قد وصلت.</string>
+
+    <!-- LiveCatalog.kt -->
+    <string name="server_error_integration_no_sign_in">لا توجد طريقة لتسجيل الدخول لهذا التكامل.</string>
+    <string name="server_error_sign_in_url_invalid">عنوان صفحة تسجيل الدخول غير صالح.</string>
+    <string name="server_error_load_server_details">تعذّر تحميل تفاصيل الخادم</string>
+
+    <!-- LiveConnection.kt -->
+    <string name="server_error_pairing_expired">انتهت صلاحية رمز الإقران هذا أو تم استخدامه بالفعل. تعمل روابط الإقران مرة واحدة وتنتهي صلاحيتها سريعًا، وقد تستهلكها معاينات الروابط في الرسائل أو Slack. احصل على رمز جديد من الإعدادات › الإقران في OpenCode Desktop أو شغّل `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">تعذّر الإقران لأن هذا الخادم لا يدعم روابط الإقران. حدّث OpenCode Desktop أو CLI على جهاز الكمبيوتر، أو أدخل الخادم يدويًا.</string>
+
+    <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
+    <string name="server_error_invalid_url">أدخل عنوان URL صالحًا لخادم HTTP أو HTTPS.</string>
+    <string name="server_error_credentials_rejected">رفض الخادم بيانات الاعتماد هذه.</string>
+    <string name="server_error_http_status">أرجع الخادم HTTP %1$d.</string>
+    <string name="server_error_event_stream_http">أرجع تدفق الأحداث HTTP %1$d.</string>
+    <string name="server_error_event_stream_oversized_frame">أرسل تدفق الأحداث إطارًا كبيرًا جدًا.</string>
+    <string name="server_error_response_too_large">استجابة الخادم كبيرة جدًا على هذا الجهاز.</string>
+    <string name="server_error_message_too_large">هذه الرسالة كبيرة جدًا لإرسالها من هذا الجهاز.</string>
+    <string name="server_error_event_stream_ended">انتهى تدفق الأحداث.</string>
+    <string name="server_error_event_stream_server_failure">أبلغ تدفق الأحداث عن فشل في الخادم.</string>
+    <string name="server_tool_failed">فشلت الأداة</string>
+    <string name="server_error_list_folder">تعذّر على الخادم عرض محتويات هذا المجلد</string>
+
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <string name="server_error_load_projects_and_sessions">تعذّر تحميل المشاريع والجلسات</string>
+    <string name="server_error_load_session_family">تعذّر تحميل عائلة الجلسة</string>
+    <string name="server_error_load_session_ancestry">تعذّر تحميل تسلسل الجلسة النشطة</string>
+
+    <!-- LiveRequests.kt: a question settled elsewhere -->
+    <string name="server_request_already_answered_elsewhere">تمت الإجابة في مكان آخر</string>
+    <string name="server_request_already_dismissed">تم التجاهل بالفعل</string>
+    <string name="server_request_already_answered">تمت الإجابة بالفعل</string>
+    <string name="server_request_already_dismissed_elsewhere">تم التجاهل في مكان آخر</string>
+    <string name="server_request_no_longer_waiting">لم يعد قيد الانتظار</string>
+
+    <!-- Composer.kt -->
+    <string name="server_media_unavailable">الوسائط غير متاحة</string>
+    <string name="server_pasted_text_title">نص تم لصقه</string>
+    <plurals name="server_pasted_text_summary">
+        <item quantity="zero">%1$d سطر · %2$s</item>
+        <item quantity="one">%1$d سطر · %2$s</item>
+        <item quantity="two">%1$d سطر · %2$s</item>
+        <item quantity="few">%1$d أسطر · %2$s</item>
+        <item quantity="many">%1$d سطرًا · %2$s</item>
+        <item quantity="other">%1$d سطر · %2$s</item>
+    </plurals>
+    <plurals name="server_pasted_text_lines">
+        <item quantity="zero">%1$d سطر</item>
+        <item quantity="one">%1$d سطر</item>
+        <item quantity="two">%1$d سطر</item>
+        <item quantity="few">%1$d أسطر</item>
+        <item quantity="many">%1$d سطرًا</item>
+        <item quantity="other">%1$d سطر</item>
+    </plurals>
+    <string name="server_file_size_zero">0 كيلوبايت</string>
+    <plurals name="server_file_size_bytes">
+        <item quantity="zero">%1$d بايت</item>
+        <item quantity="one">%1$d بايت</item>
+        <item quantity="two">%1$d بايت</item>
+        <item quantity="few">%1$d بايت</item>
+        <item quantity="many">%1$d بايت</item>
+        <item quantity="other">%1$d بايت</item>
+    </plurals>
+    <string name="server_file_size_kilobytes">%1$s كيلوبايت</string>
+    <string name="server_file_size_megabytes">%1$s ميغابايت</string>
+    <string name="server_file_size_gigabytes">%1$s غيغابايت</string>
+    <string name="server_file_size_terabytes">%1$s تيرابايت</string>
+    <string name="server_autocomplete_folder_project">المشروع</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">الرئيسية</string>
+
+    <!-- Payloads.kt -->
+    <string name="server_transcript_file_fallback">ملف</string>
+
+    <!-- Forms.kt: form answer checks -->
+    <string name="server_form_complete_step">أكمل هذه الخطوة</string>
+    <string name="server_form_required">مطلوب</string>
+    <plurals name="server_form_min_length">
+        <item quantity="zero">أدخل %1$d حرف على الأقل</item>
+        <item quantity="one">أدخل %1$d حرف على الأقل</item>
+        <item quantity="two">أدخل %1$d حرف على الأقل</item>
+        <item quantity="few">أدخل %1$d أحرف على الأقل</item>
+        <item quantity="many">أدخل %1$d حرفًا على الأقل</item>
+        <item quantity="other">أدخل %1$d حرف على الأقل</item>
+    </plurals>
+    <plurals name="server_form_max_length">
+        <item quantity="zero">أدخل %1$d حرف كحد أقصى</item>
+        <item quantity="one">أدخل %1$d حرف كحد أقصى</item>
+        <item quantity="two">أدخل %1$d حرف كحد أقصى</item>
+        <item quantity="few">أدخل %1$d أحرف كحد أقصى</item>
+        <item quantity="many">أدخل %1$d حرفًا كحد أقصى</item>
+        <item quantity="other">أدخل %1$d حرف كحد أقصى</item>
+    </plurals>
+    <string name="server_form_invalid_format">تنسيق غير صالح</string>
+    <string name="server_form_choose_option">اختر أحد الخيارات المتاحة</string>
+    <string name="server_form_invalid_email">أدخل بريدًا إلكترونيًا صالحًا</string>
+    <string name="server_form_invalid_url">أدخل عنوان URL صالحًا</string>
+    <string name="server_form_invalid_date">أدخل التاريخ بصيغة YYYY-MM-DD</string>
+    <string name="server_form_invalid_date_time">أدخل تاريخًا ووقتًا صالحين</string>
+    <string name="server_form_minimum">يجب أن يكون %1$s على الأقل</string>
+    <string name="server_form_maximum">يجب أن يكون %1$s كحد أقصى</string>
+    <string name="server_form_whole_number">أدخل عددًا صحيحًا</string>
+    <plurals name="server_form_min_items">
+        <item quantity="zero">اختر %1$d على الأقل</item>
+        <item quantity="one">اختر %1$d على الأقل</item>
+        <item quantity="two">اختر %1$d على الأقل</item>
+        <item quantity="few">اختر %1$d على الأقل</item>
+        <item quantity="many">اختر %1$d على الأقل</item>
+        <item quantity="other">اختر %1$d على الأقل</item>
+    </plurals>
+    <plurals name="server_form_max_items">
+        <item quantity="zero">اختر %1$d كحد أقصى</item>
+        <item quantity="one">اختر %1$d كحد أقصى</item>
+        <item quantity="two">اختر %1$d كحد أقصى</item>
+        <item quantity="few">اختر %1$d كحد أقصى</item>
+        <item quantity="many">اختر %1$d كحد أقصى</item>
+        <item quantity="other">اختر %1$d كحد أقصى</item>
+    </plurals>
+    <string name="server_form_invalid_value">قيمة غير صالحة</string>
+
+    <!-- ModelVisibility.kt -->
+    <string name="server_model_visibility_hide">إخفاء المحدد</string>
+    <string name="server_model_visibility_only_show">إظهار المحدد فقط</string>
+
+    <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
+    <string name="server_model_variant_off">إيقاف</string>
+    <string name="server_model_variant_minimal">الحد الأدنى</string>
+    <string name="server_model_variant_low">منخفض</string>
+    <string name="server_model_variant_medium">متوسط</string>
+    <string name="server_model_variant_high">مرتفع</string>
+    <string name="server_model_variant_extra_high">مرتفع جدًا</string>
+    <string name="server_model_variant_max">الحد الأقصى</string>
+    <string name="server_model_variant_ultra">فائق</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">التفكير</string>
+    <string name="server_delivery_steering">توجيه</string>
+    <string name="server_delivery_queued">في قائمة الانتظار</string>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent picker -->
+    <string name="composer_agent_choose_description">ایجنٹ چنو</string>
+    <string name="composer_agent_loading">ایجنٹ لوڈ ہو رہے نیں…</string>
+    <string name="composer_agent_server_default">سرور دا طے شدہ</string>
+    <string name="composer_agent_default_title">طے شدہ ایجنٹ</string>
+    <string name="composer_agent_default_footer">نویں سیشن ایس ایجنٹ نال شروع ہوندے نیں۔ ہر سیشن تہاڈا چُنیا ایجنٹ یاد رکھدا اے۔</string>
+
+    <!-- Camera -->
+    <string name="composer_camera_viewfinder_description">ویو فائنڈر</string>
+    <string name="composer_camera_flash_description">فلیش</string>
+    <string name="composer_camera_focus_lock">AE/AF لاک</string>
+    <string name="composer_camera_close_description">کیمرہ بند کرو</string>
+    <string name="composer_camera_take_photo_description">تصویر کھچو</string>
+    <string name="composer_camera_switch_description">کیمرہ بدلو</string>
+
+    <!-- Plus button -->
+    <string name="composer_plus_cancel_dictation_description">ڈکٹیشن منسوخ کرو</string>
+    <string name="composer_plus_adding_attachment_description">منسلکہ شامل ہو رہیا اے</string>
+    <string name="composer_plus_add_attachment_description">منسلکہ شامل کرو</string>
+
+    <!-- Autocomplete -->
+    <string name="composer_autocomplete_suggestions_description">آٹو کمپلیٹ تجویزاں</string>
+
+    <!-- Composer -->
+    <string name="composer_message_placeholder">سنیہا</string>
+
+    <!-- Dictation notification -->
+    <string name="composer_dictation_channel_name">ریکارڈنگ</string>
+    <string name="composer_dictation_notification_text">ریکارڈنگ</string>
+
+    <!-- File attachment chip -->
+    <string name="composer_file_retry_description">%1$s اپ لوڈ کرن دی فیر کوشش کرو</string>
+    <string name="composer_file_attachment_description">فائل منسلکہ %1$s</string>
+    <string name="composer_file_uploading_progress">%1$s اپ لوڈ ہو رہیا اے</string>
+
+    <!-- Pasted text -->
+    <string name="composer_pasted_text_open_action">متن کھولو</string>
+    <string name="composer_pasted_text_unwrap_description">سطراں نہ لپیٹو</string>
+    <string name="composer_pasted_text_wrap_description">سطراں لپیٹو</string>
+
+    <!-- Permission request -->
+    <string name="composer_request_always_allow">ہمیشہ اجازت دیو</string>
+
+    <!-- Queued messages -->
+    <string name="composer_queued_title">قطار چ سنیہے</string>
+    <string name="composer_queued_empty">قطار چ کوئی سنیہا نئیں</string>
+    <string name="composer_queued_image">تصویر</string>
+    <plurals name="composer_queued_images">
+        <item quantity="one">%1$d تصویر</item>
+        <item quantity="other">%1$d تصویراں</item>
+    </plurals>
+    <string name="composer_queued_position">قطار چ سنیہا %1$d، %2$d وچوں</string>
+    <string name="composer_queued_send_now">ہنے گھلو</string>
+    <string name="composer_queued_cancel_message">سنیہا منسوخ کرو</string>
+    <string name="composer_queued_show_less">گھٹ وکھاؤ</string>
+    <string name="composer_queued_show_more">ہور وکھاؤ</string>
+    <string name="composer_queued_media_unavailable">%1$s · میڈیا دستیاب نئیں</string>
+
+    <!-- Request dock -->
+    <string name="composer_request_needs_input_description">تہاڈا ان پٹ چاہیدا اے، %1$s</string>
+    <string name="composer_request_page_progress">%2$d وچوں %1$d</string>
+    <string name="composer_request_page_progress_description">سوال %1$d، %2$d وچوں</string>
+    <string name="composer_request_dismiss_action">ایس دی بجائے ایجنٹ نوں اپنا جواب دسو</string>
+    <string name="composer_request_pending_description">اڈیک وچ درخواستاں</string>
+    <string name="composer_request_question">سوال</string>
+    <string name="composer_request_collapse_action">سمیٹو</string>
+    <plurals name="composer_request_questions_left">
+        <item quantity="one">%1$d سوال باقی</item>
+        <item quantity="other">%1$d سوال باقی</item>
+    </plurals>
+    <string name="composer_request_expand_action">سوال وکھاؤ</string>
+    <string name="composer_request_choose_multiple">اک یا ودھ چنو</string>
+    <string name="composer_request_form">فارم</string>
+    <string name="composer_request_review">جائزہ</string>
+    <string name="composer_request_summary_expanded">کھلیا ہویا</string>
+    <string name="composer_request_summary_collapsed">سمٹیا ہویا</string>
+    <string name="composer_request_summary_hide_action">تفصیلاں لُکاؤ</string>
+    <string name="composer_request_summary_show_command_action">پوری کمانڈ وکھاؤ</string>
+    <string name="composer_request_summary_show_details_action">پوریاں تفصیلاں وکھاؤ</string>
+    <string name="composer_request_allow_once">اک واری اجازت دیو</string>
+    <string name="composer_request_sending_description">گھلیا جا رہیا اے</string>
+
+    <!-- Request review sheet -->
+    <string name="composer_review_requested_by">%1$s ولوں درخواست</string>
+    <string name="composer_review_open_step">قدم کھولو</string>
+    <string name="composer_review_completed">پورا ہو گیا</string>
+    <string name="composer_review_add_own_placeholder">اپنا شامل کرو</string>
+    <string name="composer_review_own_words_placeholder">اپنے لفظاں چ جواب دیو</string>
+    <string name="composer_review_answer_placeholder">تہاڈا جواب</string>
+    <string name="composer_review_answer_description">تہاڈا جواب</string>
+
+    <!-- Shared location -->
+    <string name="composer_location_shared_title">سانجھا مقام</string>
+    <string name="composer_location_card_with_address_description">مقام: %1$s، %2$s</string>
+    <string name="composer_location_card_description">مقام: %1$s</string>
+    <string name="composer_location_open_in_maps_action">میپس وچ کھولو</string>
+    <string name="composer_location_remove_description">مقام ہٹاؤ</string>
+    <string name="composer_location_cancel_description">مقام منسوخ کرو</string>
+    <string name="composer_location_finding">مقام لبھیا جا رہیا اے…</string>
+    <string name="composer_location_current_coordinates">موجودہ کوآرڈینیٹس</string>
+
+    <!-- Model picker -->
+    <string name="composer_model_no_results_title">“%1$s” لئی کوئی نتیجہ نئیں</string>
+    <string name="composer_model_no_results_message">سپیلنگ چیک کرو یا نویں تلاش کرو۔</string>
+    <string name="composer_model_load_failed_title">ماڈل لوڈ نئیں ہو سکے</string>
+    <string name="composer_model_empty_title">کوئی ماڈل نئیں</string>
+    <string name="composer_model_empty_message">اپنے کمپیوٹر تے OpenCode وچ کوئی پرووائیڈر جوڑو، فیر کوشش کرو۔</string>
+    <string name="composer_model_unfavorite">پسندیدہ توں ہٹاؤ</string>
+    <string name="composer_model_favorite">پسندیدہ بناؤ</string>
+    <string name="composer_model_choose_description">ماڈل چنو</string>
+    <string name="composer_model_remove_favorite_action">پسندیدہ وچوں ہٹاؤ</string>
+    <string name="composer_model_add_favorite_action">پسندیدہ وچ شامل کرو</string>
+    <string name="composer_model_level_description">سوچ دا %1$s لیول</string>
+    <string name="composer_model_level_higher_action">سوچ دا اُچا لیول</string>
+    <string name="composer_model_level_lower_action">سوچ دا نیواں لیول</string>
+    <string name="composer_model_show_fewer">گھٹ ماڈل وکھاؤ</string>
+    <string name="composer_model_show_all">سارے ماڈل وکھاؤ</string>
+    <plurals name="composer_model_hidden_count">
+        <item quantity="one">%1$d لُکیا ہویا</item>
+        <item quantity="other">%1$d لُکے ہوئے</item>
+    </plurals>
+    <string name="composer_sheet_grabber_description">شیٹ ہینڈل</string>
+    <string name="composer_model_grabber_compact_action">پکر نوں مختصر کرو</string>
+    <string name="composer_model_grabber_expand_action">پکر نوں ودھاؤ</string>
+    <string name="composer_model_search_placeholder">ماڈل لبھو</string>
+    <string name="composer_model_clear_search_description">تلاش صاف کرو</string>
+    <string name="composer_model_hide_keyboard_description">کی بورڈ لُکاؤ</string>
+
+    <!-- Plus menu -->
+
+    <!-- Camera lenses and flash (AttachmentCameraLenses) -->
+    <string name="composer_camera_lens_ultra_wide_description">الٹرا وائیڈ</string>
+    <string name="composer_camera_lens_wide_description">وائیڈ</string>
+    <string name="composer_camera_lens_wide_zoom_description">وائیڈ %1$s×</string>
+    <string name="composer_camera_lens_telephoto_description">ٹیلی فوٹو %1$s×</string>
+    <string name="composer_camera_flash_off">بند</string>
+    <string name="composer_camera_flash_auto">آٹو</string>
+    <string name="composer_camera_flash_on">چالو</string>
+    <!-- Camera messages (AttachmentCameraView) -->
+    <string name="composer_camera_opening">کیمرہ کھل رہیا اے…</string>
+    <string name="composer_camera_access_restricted">کیمرے دی رسائی محدود اے۔</string>
+    <string name="composer_camera_access_needed">تصویر کھچن لئی ترتیبات وچ کیمرے دی اجازت دیو۔</string>
+    <string name="composer_camera_open_failed">کیمرہ نئیں کھل سکیا۔</string>
+    <string name="composer_camera_none_available">ایس ڈیوائس تے کوئی کیمرہ دستیاب نئیں۔</string>
+    <string name="composer_camera_unavailable">کیمرہ دستیاب نئیں۔</string>
+    <string name="composer_camera_temporarily_unavailable">کیمرہ عارضی طور تے دستیاب نئیں۔</string>
+    <string name="composer_camera_capture_failed">تصویر نئیں کھچی جا سکی۔ فیر کوشش کرو۔</string>
+    <string name="composer_camera_switch_failed">کیمرہ نئیں بدل سکیا۔</string>
+    <string name="composer_camera_interrupted">کیمرہ رُک گیا۔ دستیاب ہون تے فیر چل پئے گا۔</string>
+    <string name="composer_camera_stopped">کیمرہ بند ہو گیا۔ فیر کوشش کرو۔</string>
+    <!-- Attachment menu (AttachmentPicker) -->
+    <string name="composer_attachment_menu_camera">کیمرہ</string>
+    <string name="composer_attachment_menu_photos">تصویراں</string>
+    <string name="composer_attachment_menu_files">فائلاں</string>
+    <string name="composer_attachment_menu_location">مقام</string>
+    <string name="composer_attachment_menu_paste">چپکاؤ</string>
+    <!-- Autocomplete items (AutocompleteModels) -->
+    <string name="composer_autocomplete_new_session">نواں سیشن</string>
+    <string name="composer_autocomplete_skill">ہنر</string>
+    <string name="composer_autocomplete_subagent">سب ایجنٹ</string>
+    <string name="composer_autocomplete_command">کمانڈ</string>
+    <string name="composer_autocomplete_btw">اک وکھرا سوال پچھو</string>
+    <string name="composer_autocomplete_connect">پرووائیڈر جوڑو</string>
+    <string name="composer_autocomplete_no_matches">“%1$s” لئی کوئی میل نئیں</string>
+    <string name="composer_autocomplete_skill_description">ہنر، %1$s</string>
+    <string name="composer_autocomplete_subagent_description">سب ایجنٹ، %1$s</string>
+    <string name="composer_autocomplete_file_description">فائل، %1$s، %2$s</string>
+    <string name="composer_autocomplete_folder_description">فولڈر، %1$s</string>
+    <string name="composer_autocomplete_session_description">سیشن، %1$s، %2$s</string>
+    <string name="composer_autocomplete_command_description">کمانڈ، %1$s</string>
+    <string name="composer_autocomplete_command_with_label_description">کمانڈ، %1$s، %2$s</string>
+    <!-- Send and upload failures -->
+    <string name="composer_send_failed_with_reason">سنیہا نئیں گھلیا جا سکیا: %1$s</string>
+    <string name="composer_send_failed">سنیہا نئیں گھلیا جا سکیا</string>
+    <string name="composer_upload_failed">اپ لوڈ نئیں ہو سکیا</string>
+
+    <!-- Photo viewer -->
+    <string name="composer_photo_viewer_image_label">تصویر منسلکہ %2$d وچوں %1$d</string>
+    <string name="composer_photo_viewer_image_format">تصویر</string>
+    <!-- Dictation errors -->
+    <string name="composer_dictation_microphone_denied">OpenCode لئی مائیکروفون دی رسائی بند اے۔ ایس نوں ترتیبات وچ چالو کرو۔</string>
+    <string name="composer_dictation_locale_unsupported">تہاڈی بولی لئی ڈکٹیشن ہلے دستیاب نئیں اے۔</string>
+    <string name="composer_dictation_audio_unavailable">ڈکٹیشن آڈیو سیشن شروع نئیں کر سکیا۔</string>
+    <string name="composer_dictation_recognizer_failed">ڈکٹیشن نوں لکھت وچ نئیں بدلیا جا سکیا (غلطی %1$d)</string>
+
+    <!-- File attachments -->
+    <string name="composer_file_uploading_description">اپ لوڈ ہو رہیا اے، %1$s</string>
+    <!-- Request dock -->
+    <string name="composer_request_dismiss_failed">درخواست برخاست نئیں ہو سکی</string>
+    <string name="composer_request_answer_failed">جواب نئیں گھلیا جا سکیا</string>
+    <string name="composer_request_reply_failed">جواب نئیں گھلیا جا سکیا</string>
+    <string name="composer_request_deny">منع کرو</string>
+    <string name="composer_request_decline_placeholder">دسو کہ ایس دی بجائے کیہ کرنا اے</string>
+    <string name="composer_request_reason_description">وجہ</string>
+    <string name="composer_request_failed">درخواست ناکام ہو گئی</string>
+    <!-- Location -->
+    <string name="composer_location_denied">OpenCode لئی مقام دی رسائی بند اے۔ ایس نوں ترتیبات وچ چالو کرو۔</string>
+    <string name="composer_location_unavailable">تہاڈا مقام نئیں لبھ سکیا۔</string>
+    <string name="composer_request_yes">ہاں</string>
+    <string name="composer_request_no">نئیں</string>
+    <!-- Model picker -->
+    <string name="composer_model_level_default">طے شدہ</string>
+    <string name="composer_model_section_favorites">پسندیدہ</string>
+    <string name="composer_model_section_recent">حالیہ</string>
+    <string name="composer_model_section_all_models">سارے ماڈل</string>
+    <string name="composer_model_placeholder">ماڈل</string>
+    <string name="composer_model_list_full_description">پورا</string>
+    <string name="composer_model_list_half_description">ادھا</string>
+    <string name="composer_model_favorite_description">پسندیدہ</string>
+</resources>

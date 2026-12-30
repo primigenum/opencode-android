@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catch Up -->
+    <plurals name="drawer_catch_up_remaining">
+        <item quantity="one">%1$d باقی</item>
+        <item quantity="other">%1$d باقی</item>
+    </plurals>
+    <string name="drawer_catch_up_leave_description">فوری جائزہ چھوڑیں</string>
+    <string name="drawer_catch_up_keep_unread">نہ پڑھا ہوا رکھیں</string>
+    <string name="drawer_catch_up_undo">کالعدم کریں</string>
+    <string name="drawer_catch_up_title">فوری جائزہ</string>
+    <string name="drawer_catch_up_all_caught_up">سب دیکھ لیا گیا</string>
+    <string name="drawer_catch_up_swipe_mark_read">پڑھا ہوا\nنشان زد کریں</string>
+    <string name="drawer_catch_up_swipe_keep_unread">نہ پڑھا ہوا\nرکھیں</string>
+
+    <!-- Drawer container -->
+    <string name="drawer_close_description">سیشن فہرست بند کریں</string>
+
+    <!-- Drawer footer and delete confirmation -->
+    <string name="drawer_delete_session_title">“%1$s” کو حذف کریں؟</string>
+    <string name="drawer_delete_session_message">اس سے یہ سیشن تمام کلائنٹس کے لیے سرور سے ہٹ جائے گا۔</string>
+    <string name="drawer_new_session">نیا سیشن</string>
+    <string name="drawer_start_voice_call_description">وائس کال شروع کریں</string>
+
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">سیشنز</string>
+    <string name="drawer_shortcut_search">سیشنز تلاش کریں</string>
+    <string name="drawer_shortcut_previous">پچھلا سیشن</string>
+    <string name="drawer_shortcut_next">اگلا سیشن</string>
+
+    <!-- Archived page -->
+    <string name="drawer_archived">آرکائیو شدہ</string>
+    <string name="drawer_archived_search_placeholder">آرکائیو شدہ تلاش کریں</string>
+    <string name="drawer_archived_empty">کوئی آرکائیو شدہ سیشن نہیں</string>
+    <string name="drawer_no_results">کوئی نتیجہ نہیں</string>
+
+    <!-- Session row actions -->
+    <string name="drawer_row_selected">منتخب کردہ</string>
+    <string name="drawer_row_not_selected">منتخب نہیں</string>
+    <string name="drawer_row_select_action">منتخب کریں</string>
+    <string name="drawer_pin">پن کریں</string>
+    <string name="drawer_unpin">پن ہٹائیں</string>
+    <string name="drawer_mark_as_read">پڑھا ہوا نشان زد کریں</string>
+    <string name="drawer_mark_as_unread">نہ پڑھا ہوا نشان زد کریں</string>
+    <string name="drawer_mute">خاموش کریں</string>
+    <string name="drawer_unmute">خاموشی ختم کریں</string>
+    <string name="drawer_unhide">دوبارہ دکھائیں</string>
+    <string name="drawer_move_up">اوپر منتقل کریں</string>
+    <string name="drawer_move_down">نیچے منتقل کریں</string>
+
+    <!-- Section headers, shortcut rows and list footer -->
+    <string name="drawer_section_pinned">پن شدہ</string>
+    <string name="drawer_section_recents">حالیہ</string>
+    <string name="drawer_section_open">کھلے ہوئے</string>
+    <string name="drawer_section_today">آج</string>
+    <string name="drawer_section_older">پرانا</string>
+    <string name="drawer_show_all">سب دکھائیں</string>
+    <string name="drawer_all_projects">تمام پروجیکٹس</string>
+    <string name="drawer_new_session_in_project">%1$s میں نیا سیشن</string>
+    <plurals name="drawer_catch_up_session_count">
+        <item quantity="one">%1$d سیشن</item>
+        <item quantity="other">%1$d سیشنز</item>
+    </plurals>
+    <string name="drawer_catch_up_open_action">نہ پڑھے گئے اور منتظر سیشنز سوائپ کر کے دیکھیں</string>
+    <string name="drawer_mark_all_read">سب کو پڑھا ہوا نشان زد کریں</string>
+    <string name="drawer_whats_new">نیا کیا ہے</string>
+    <string name="drawer_whats_new_hide">چھپائیں</string>
+    <string name="drawer_empty_title">کوئی سیشن نہیں</string>
+    <string name="drawer_empty_message">نیا سیشن کے ذریعے شروع کریں۔</string>
+    <string name="drawer_search_no_results_title">“%1$s” کے لیے کوئی نتیجہ نہیں</string>
+    <string name="drawer_search_no_results_message">ہجے چیک کریں یا نئی تلاش کریں۔</string>
+    <string name="drawer_load_more_description">مزید سیشنز لوڈ ہو رہے ہیں</string>
+    <string name="drawer_load_more_failed">مزید سیشنز لوڈ نہیں ہو سکے</string>
+
+    <!-- Selection bar -->
+    <string name="drawer_selection_cancel_description">انتخاب منسوخ کریں</string>
+    <plurals name="drawer_selection_count">
+        <item quantity="one">%1$d منتخب کردہ</item>
+        <item quantity="other">%1$d منتخب کردہ</item>
+    </plurals>
+    <string name="drawer_selection_more_options_description">مزید اختیارات</string>
+    <plurals name="drawer_delete_sessions_title">
+        <item quantity="one">%1$d سیشن حذف کریں؟</item>
+        <item quantity="other">%1$d سیشنز حذف کریں؟</item>
+    </plurals>
+    <string name="drawer_delete_sessions_message">اس سے یہ تمام کلائنٹس کے لیے سرور سے ہٹ جائیں گے۔</string>
+
+    <!-- Inbox Sidebar -->
+    <string name="drawer_inbox_needs_input">آپ کا ان پٹ درکار ہے</string>
+    <string name="drawer_inbox_working">کام جاری ہے</string>
+    <string name="drawer_inbox_unread">نہ پڑھے گئے</string>
+
+    <!-- Drawer button -->
+    <string name="drawer_button_open_sessions_description">سیشنز کھولیں</string>
+    <string name="drawer_button_hide_sidebar_description">سائیڈ بار چھپائیں</string>
+    <string name="drawer_button_show_sidebar_description">سائیڈ بار دکھائیں</string>
+    <string name="drawer_button_attention_state">ایک سیشن کو آپ کا ان پٹ درکار ہے</string>
+    <string name="drawer_button_unread_state">نہ پڑھے گئے سیشنز</string>
+
+    <!-- Search pill -->
+    <string name="drawer_search_description">سیشنز تلاش کریں</string>
+    <string name="drawer_search_cancel_description">تلاش منسوخ کریں</string>
+
+    <!-- Pin drop zone -->
+    <string name="drawer_drop_to_pin">پن کرنے کے لیے چھوڑیں</string>
+
+    <!-- Server title -->
+    <string name="drawer_server_connecting_state">منسلک ہو رہا ہے</string>
+    <string name="drawer_server_edit">سرور میں ترمیم کریں…</string>
+    <string name="drawer_server_manage">سرورز کا نظم کریں…</string>
+    <string name="drawer_server_reconnecting_state">دوبارہ منسلک ہو رہا ہے</string>
+    <string name="drawer_server_sign_in_failed">سائن ان ناکام ہو گیا</string>
+    <string name="drawer_server_offline">آف لائن</string>
+    <string name="drawer_server_connecting_to_state">%1$s سے منسلک ہو رہا ہے</string>
+    <string name="drawer_server_show_servers_hint">اپنے سرورز دکھائیں</string>
+    <string name="drawer_server_offer_edit_hint">سرور میں ترمیم کا اختیار دیں</string>
+    <string name="drawer_server_offer_try_again_hint">دوبارہ کوشش کا اختیار دیں</string>
+
+    <!-- Server flow: switch-back note and server menu status -->
+    <string name="drawer_server_switched_back_title">واپس %1$s پر منتقل ہو گیا</string>
+    <string name="drawer_server_timed_out_detail">%1$s نے %2$s سیکنڈ میں جواب نہیں دیا</string>
+    <string name="drawer_server_unreachable_detail">%1$s سے منسلک نہیں ہو سکا</string>
+    <string name="drawer_server_sign_in_failed_detail">%1$s میں سائن ان نہیں ہو سکا</string>
+    <string name="drawer_server_pair_again">دوبارہ جوڑیں</string>
+    <string name="drawer_server_menu_connected">منسلک</string>
+    <string name="drawer_server_menu_connecting">منسلک ہو رہا ہے…</string>
+    <string name="drawer_server_menu_unreachable">ناقابلِ رسائی</string>
+
+    <!-- Row selection menu -->
+    <string name="drawer_archive">آرکائیو کریں</string>
+    <string name="drawer_unarchive">آرکائیو سے نکالیں</string>
+    <string name="drawer_open_in_new_window">نئی ونڈو میں کھولیں</string>
+
+    <!-- Session row state for TalkBack -->
+    <string name="drawer_row_pinned_state">پن شدہ</string>
+    <string name="drawer_row_muted_state">خاموش</string>
+    <string name="drawer_row_hidden_state">پوشیدہ</string>
+    <string name="drawer_row_needs_input_state">آپ کا ان پٹ درکار ہے</string>
+    <string name="drawer_row_working_state">کام جاری ہے</string>
+    <string name="drawer_row_unread_state">نہ پڑھا ہوا</string>
+    <string name="drawer_row_unsent_failed_state">بھیجا نہیں جا سکا</string>
+    <string name="drawer_row_unsent_sending_state">بھیجا جا رہا ہے</string>
+
+    <!-- Errors -->
+    <string name="drawer_delete_session_error">“%1$s” کو حذف نہیں کیا جا سکا</string>
+    <plurals name="drawer_delete_sessions_error">
+        <item quantity="one">%1$d سیشن حذف نہیں کیا جا سکا</item>
+        <item quantity="other">%1$d سیشنز حذف نہیں کیے جا سکے</item>
+    </plurals>
+    <string name="drawer_archive_error">“%1$s” کو آرکائیو نہیں کیا جا سکا</string>
+    <plurals name="drawer_archive_sessions_error">
+        <item quantity="one">%1$d سیشن آرکائیو نہیں کیا جا سکا</item>
+        <item quantity="other">%1$d سیشنز آرکائیو نہیں کیے جا سکے</item>
+    </plurals>
+    <string name="drawer_unarchive_error">“%1$s” کو آرکائیو سے نہیں نکالا جا سکا</string>
+    <plurals name="drawer_unarchive_sessions_error">
+        <item quantity="one">%1$d سیشن آرکائیو سے نہیں نکالا جا سکا</item>
+        <item quantity="other">%1$d سیشنز آرکائیو سے نہیں نکالے جا سکے</item>
+    </plurals>
+
+    <!-- Session activity notification -->
+    <string name="drawer_session_activity_new_session">نیا سیشن</string>
+
+    <!-- Inbox ages and row dates -->
+    <string name="drawer_age_now">ابھی</string>
+    <plurals name="drawer_age_minutes">
+        <item quantity="one">%1$d منٹ</item>
+        <item quantity="other">%1$d منٹ</item>
+    </plurals>
+    <plurals name="drawer_age_hours">
+        <item quantity="one">%1$d گھنٹہ</item>
+        <item quantity="other">%1$d گھنٹے</item>
+    </plurals>
+    <plurals name="drawer_age_days">
+        <item quantity="one">%1$d دن</item>
+        <item quantity="other">%1$d دن</item>
+    </plurals>
+    <string name="drawer_date_yesterday">کل</string>
+
+    <!-- Appearance settings transcript preview -->
+    <string name="drawer_appearance_preview_user_text">سیشن اسکرین کو بہتر بنانے میں میری مدد کریں۔ جو کچھ آپ کو ملے وہ دکھائیں اور تبدیلیوں کی وضاحت کریں۔</string>
+    <string name="drawer_appearance_preview_assistant_text">مجھے `SessionView.swift` میں لے آؤٹ کا مسئلہ ملا ہے۔ ٹرانسکرپٹ اور کمپوزر دستیاب اونچائی آپس میں بانٹتے ہیں، اس لیے کی بورڈ ایک مفید اسٹریس ٹیسٹ ہے۔</string>
+    <string name="drawer_appearance_preview_changes_heading">میں کیا تبدیل کروں گا</string>
+    <string name="drawer_appearance_preview_change_composer">کمپوزر کو کی بورڈ کے اوپر رکھیں۔</string>
+    <string name="drawer_appearance_preview_change_scroll">متن آنے پر اسکرول کی پوزیشن برقرار رکھیں۔</string>
+    <string name="drawer_appearance_preview_change_tools">**ٹول کی پیش رفت** کو ایک نظر میں دیکھنا آسان بنائیں۔</string>
+    <string name="drawer_notifications_change_error">اطلاعات تبدیل نہیں کی جا سکیں۔ دوبارہ کوشش کریں۔</string>
+</resources>

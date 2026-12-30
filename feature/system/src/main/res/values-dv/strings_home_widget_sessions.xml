@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_sessions_title">ސެޝަންތައް</string>
+    <string name="system_home_widget_sessions_description">ތިބާގެ ސެޝަންތައް، ތިބާގެ ސަމާލުކަން ބޭނުންވާ ސެޝަންތައް ކުރީގައި</string>
+    <plurals name="system_home_widget_sessions_needs_you">
+        <item quantity="one">%d އަށް ސަމާލުކަން ބޭނުން</item>
+        <item quantity="other">%d އަށް ސަމާލުކަން ބޭނުން</item>
+    </plurals>
+    <plurals name="system_home_widget_sessions_working">
+        <item quantity="one">%d މަސައްކަތް ކުރަމުން</item>
+        <item quantity="other">%d މަސައްކަތް ކުރަމުން</item>
+    </plurals>
+    <!-- Joins "1 needs you" and "2 working" in the widget's header. -->
+    <string name="system_home_widget_sessions_summary">%1$s · %2$s</string>
+    <!-- %1$s is the clock time the list was last read from the computer. -->
+    <string name="system_home_widget_sessions_offline">އޮފްލައިން · %1$s</string>
+    <string name="system_home_widget_sessions_offline_short">އޮފްލައިން</string>
+    <string name="system_home_widget_sessions_refresh">ރިފްރެޝް</string>
+    <string name="system_home_widget_sessions_empty">އަދި ސެޝަނެއް ނެތް</string>
+    <string name="system_home_widget_sessions_needs_input">ތިބާގެ އިންޕުޓް ބޭނުން</string>
+    <string name="system_home_widget_sessions_working_now">މަސައްކަތް ކުރަމުން</string>
+    <string name="system_home_widget_sessions_last_seen_working">އެންމެ ފަހުން ފެނުނީ މަސައްކަތް ކުރަމުން</string>
+    <string name="system_home_widget_sessions_done">ނިމިއްޖެ</string>
+    <string name="system_home_widget_sessions_failed">ނާކާމިޔާބު</string>
+    <plurals name="system_home_widget_sessions_more">
+        <item quantity="one">އިތުރު +%d</item>
+        <item quantity="other">އިތުރު +%d</item>
+    </plurals>
+    <!-- The number of other sessions, below the top one in the smallest widget. -->
+    <string name="system_home_widget_sessions_others">+%1$d</string>
+</resources>

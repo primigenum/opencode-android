@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent picker -->
+    <string name="composer_agent_choose_description">ایجنٹ منتخب کریں</string>
+    <string name="composer_agent_loading">ایجنٹس لوڈ ہو رہے ہیں…</string>
+    <string name="composer_agent_server_default">سرور کا طے شدہ</string>
+    <string name="composer_agent_default_title">طے شدہ ایجنٹ</string>
+    <string name="composer_agent_default_footer">نئے سیشنز اس ایجنٹ کے ساتھ شروع ہوتے ہیں۔ ہر سیشن آپ کے منتخب کردہ ایجنٹ کو یاد رکھتا ہے۔</string>
+
+    <!-- Camera -->
+    <string name="composer_camera_viewfinder_description">ویو فائنڈر</string>
+    <string name="composer_camera_flash_description">فلیش</string>
+    <string name="composer_camera_focus_lock">AE/AF لاک</string>
+    <string name="composer_camera_close_description">کیمرہ بند کریں</string>
+    <string name="composer_camera_take_photo_description">تصویر کھینچیں</string>
+    <string name="composer_camera_switch_description">کیمرہ تبدیل کریں</string>
+
+    <!-- Plus button -->
+    <string name="composer_plus_cancel_dictation_description">ڈکٹیشن منسوخ کریں</string>
+    <string name="composer_plus_adding_attachment_description">منسلکہ شامل کیا جا رہا ہے</string>
+    <string name="composer_plus_add_attachment_description">منسلکہ شامل کریں</string>
+
+    <!-- Autocomplete -->
+    <string name="composer_autocomplete_suggestions_description">خودکار تکمیل کی تجاویز</string>
+
+    <!-- Composer -->
+    <string name="composer_message_placeholder">پیغام</string>
+
+    <!-- Dictation notification -->
+    <string name="composer_dictation_channel_name">ریکارڈنگ</string>
+    <string name="composer_dictation_notification_text">ریکارڈنگ</string>
+
+    <!-- File attachment chip -->
+    <string name="composer_file_retry_description">%1$s اپ لوڈ کرنے کی دوبارہ کوشش کریں</string>
+    <string name="composer_file_attachment_description">فائل منسلکہ %1$s</string>
+    <string name="composer_file_uploading_progress">%1$s اپ لوڈ ہو رہا ہے</string>
+
+    <!-- Pasted text -->
+    <string name="composer_pasted_text_open_action">متن کھولیں</string>
+    <string name="composer_pasted_text_unwrap_description">سطریں نہ لپیٹیں</string>
+    <string name="composer_pasted_text_wrap_description">سطریں لپیٹیں</string>
+
+    <!-- Permission request -->
+    <string name="composer_request_always_allow">ہمیشہ اجازت دیں</string>
+
+    <!-- Queued messages -->
+    <string name="composer_queued_title">قطار میں شامل پیغامات</string>
+    <string name="composer_queued_empty">قطار میں کوئی پیغام نہیں</string>
+    <string name="composer_queued_image">تصویر</string>
+    <plurals name="composer_queued_images">
+        <item quantity="one">%1$d تصویر</item>
+        <item quantity="other">%1$d تصاویر</item>
+    </plurals>
+    <string name="composer_queued_position">قطار میں شامل پیغام %1$d از %2$d</string>
+    <string name="composer_queued_send_now">ابھی بھیجیں</string>
+    <string name="composer_queued_cancel_message">پیغام منسوخ کریں</string>
+    <string name="composer_queued_show_less">کم دکھائیں</string>
+    <string name="composer_queued_show_more">مزید دکھائیں</string>
+    <string name="composer_queued_media_unavailable">%1$s · میڈیا دستیاب نہیں</string>
+
+    <!-- Request dock -->
+    <string name="composer_request_needs_input_description">آپ کا ان پٹ درکار ہے، %1$s</string>
+    <string name="composer_request_page_progress">%1$d از %2$d</string>
+    <string name="composer_request_page_progress_description">سوال %1$d از %2$d</string>
+    <string name="composer_request_dismiss_action">اس کے بجائے ایجنٹ کو اپنا جواب خود بتائیں</string>
+    <string name="composer_request_pending_description">زیرِ التوا درخواستیں</string>
+    <string name="composer_request_question">سوال</string>
+    <string name="composer_request_collapse_action">سمیٹیں</string>
+    <plurals name="composer_request_questions_left">
+        <item quantity="one">%1$d سوال باقی</item>
+        <item quantity="other">%1$d سوالات باقی</item>
+    </plurals>
+    <string name="composer_request_expand_action">سوال دکھائیں</string>
+    <string name="composer_request_choose_multiple">ایک یا زیادہ منتخب کریں</string>
+    <string name="composer_request_form">فارم</string>
+    <string name="composer_request_review">جائزہ</string>
+    <string name="composer_request_summary_expanded">پھیلا ہوا</string>
+    <string name="composer_request_summary_collapsed">سمٹا ہوا</string>
+    <string name="composer_request_summary_hide_action">تفصیلات چھپائیں</string>
+    <string name="composer_request_summary_show_command_action">مکمل کمانڈ دکھائیں</string>
+    <string name="composer_request_summary_show_details_action">مکمل تفصیلات دکھائیں</string>
+    <string name="composer_request_allow_once">ایک بار اجازت دیں</string>
+    <string name="composer_request_sending_description">بھیجا جا رہا ہے</string>
+
+    <!-- Request review sheet -->
+    <string name="composer_review_requested_by">%1$s کی طرف سے درخواست</string>
+    <string name="composer_review_open_step">مرحلہ کھولیں</string>
+    <string name="composer_review_completed">مکمل</string>
+    <string name="composer_review_add_own_placeholder">اپنا شامل کریں</string>
+    <string name="composer_review_own_words_placeholder">اپنے الفاظ میں جواب دیں</string>
+    <string name="composer_review_answer_placeholder">آپ کا جواب</string>
+    <string name="composer_review_answer_description">آپ کا جواب</string>
+
+    <!-- Shared location -->
+    <string name="composer_location_shared_title">شیئر کردہ مقام</string>
+    <string name="composer_location_card_with_address_description">مقام: %1$s، %2$s</string>
+    <string name="composer_location_card_description">مقام: %1$s</string>
+    <string name="composer_location_open_in_maps_action">میپس میں کھولیں</string>
+    <string name="composer_location_remove_description">مقام ہٹائیں</string>
+    <string name="composer_location_cancel_description">مقام منسوخ کریں</string>
+    <string name="composer_location_finding">مقام تلاش کیا جا رہا ہے…</string>
+    <string name="composer_location_current_coordinates">موجودہ کوآرڈینیٹس</string>
+
+    <!-- Model picker -->
+    <string name="composer_model_no_results_title">“%1$s” کے لیے کوئی نتیجہ نہیں</string>
+    <string name="composer_model_no_results_message">ہجے چیک کریں یا نئی تلاش کریں۔</string>
+    <string name="composer_model_load_failed_title">ماڈلز لوڈ نہیں ہو سکے</string>
+    <string name="composer_model_empty_title">کوئی ماڈل نہیں</string>
+    <string name="composer_model_empty_message">اپنے کمپیوٹر پر OpenCode میں کوئی فراہم کنندہ منسلک کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="composer_model_unfavorite">پسندیدہ سے ہٹائیں</string>
+    <string name="composer_model_favorite">پسندیدہ بنائیں</string>
+    <string name="composer_model_choose_description">ماڈل منتخب کریں</string>
+    <string name="composer_model_remove_favorite_action">پسندیدہ سے ہٹائیں</string>
+    <string name="composer_model_add_favorite_action">پسندیدہ میں شامل کریں</string>
+    <string name="composer_model_level_description">سوچ کی سطح: %1$s</string>
+    <string name="composer_model_level_higher_action">سوچ کی زیادہ سطح</string>
+    <string name="composer_model_level_lower_action">سوچ کی کم سطح</string>
+    <string name="composer_model_show_fewer">کم ماڈلز دکھائیں</string>
+    <string name="composer_model_show_all">تمام ماڈلز دکھائیں</string>
+    <plurals name="composer_model_hidden_count">
+        <item quantity="one">%1$d پوشیدہ</item>
+        <item quantity="other">%1$d پوشیدہ</item>
+    </plurals>
+    <string name="composer_sheet_grabber_description">شیٹ ہینڈل</string>
+    <string name="composer_model_grabber_compact_action">پکر کو مختصر کریں</string>
+    <string name="composer_model_grabber_expand_action">پکر کو پھیلائیں</string>
+    <string name="composer_model_search_placeholder">ماڈلز تلاش کریں</string>
+    <string name="composer_model_clear_search_description">تلاش صاف کریں</string>
+    <string name="composer_model_hide_keyboard_description">کی بورڈ چھپائیں</string>
+
+    <!-- Plus menu -->
+
+    <!-- Camera lenses and flash (AttachmentCameraLenses) -->
+    <string name="composer_camera_lens_ultra_wide_description">الٹرا وائیڈ</string>
+    <string name="composer_camera_lens_wide_description">وائیڈ</string>
+    <string name="composer_camera_lens_wide_zoom_description">وائیڈ %1$s×</string>
+    <string name="composer_camera_lens_telephoto_description">ٹیلی فوٹو %1$s×</string>
+    <string name="composer_camera_flash_off">آف</string>
+    <string name="composer_camera_flash_auto">آٹو</string>
+    <string name="composer_camera_flash_on">آن</string>
+    <!-- Camera messages (AttachmentCameraView) -->
+    <string name="composer_camera_opening">کیمرہ کھل رہا ہے…</string>
+    <string name="composer_camera_access_restricted">کیمرہ تک رسائی محدود ہے۔</string>
+    <string name="composer_camera_access_needed">تصویر کھینچنے کے لیے ترتیبات میں کیمرہ تک رسائی کی اجازت دیں۔</string>
+    <string name="composer_camera_open_failed">کیمرہ نہیں کھل سکا۔</string>
+    <string name="composer_camera_none_available">اس ڈیوائس پر کوئی کیمرہ دستیاب نہیں ہے۔</string>
+    <string name="composer_camera_unavailable">کیمرہ دستیاب نہیں ہے۔</string>
+    <string name="composer_camera_temporarily_unavailable">کیمرہ عارضی طور پر دستیاب نہیں ہے۔</string>
+    <string name="composer_camera_capture_failed">تصویر نہیں کھینچی جا سکی۔ دوبارہ کوشش کریں۔</string>
+    <string name="composer_camera_switch_failed">کیمرہ تبدیل نہیں ہو سکا۔</string>
+    <string name="composer_camera_interrupted">کیمرہ روک دیا گیا۔ دستیاب ہونے پر یہ دوبارہ شروع ہو جائے گا۔</string>
+    <string name="composer_camera_stopped">کیمرہ رک گیا۔ دوبارہ کوشش کریں۔</string>
+    <!-- Attachment menu (AttachmentPicker) -->
+    <string name="composer_attachment_menu_camera">کیمرہ</string>
+    <string name="composer_attachment_menu_photos">تصاویر</string>
+    <string name="composer_attachment_menu_files">فائلیں</string>
+    <string name="composer_attachment_menu_location">مقام</string>
+    <string name="composer_attachment_menu_paste">چسپاں کریں</string>
+    <!-- Autocomplete items (AutocompleteModels) -->
+    <string name="composer_autocomplete_new_session">نیا سیشن</string>
+    <string name="composer_autocomplete_skill">ہنر</string>
+    <string name="composer_autocomplete_subagent">ذیلی ایجنٹ</string>
+    <string name="composer_autocomplete_command">کمانڈ</string>
+    <string name="composer_autocomplete_btw">الگ سے سوال پوچھیں</string>
+    <string name="composer_autocomplete_connect">فراہم کنندہ منسلک کریں</string>
+    <string name="composer_autocomplete_no_matches">“%1$s” کے لیے کوئی مماثلت نہیں</string>
+    <string name="composer_autocomplete_skill_description">ہنر، %1$s</string>
+    <string name="composer_autocomplete_subagent_description">ذیلی ایجنٹ، %1$s</string>
+    <string name="composer_autocomplete_file_description">فائل، %1$s، %2$s</string>
+    <string name="composer_autocomplete_folder_description">فولڈر، %1$s</string>
+    <string name="composer_autocomplete_session_description">سیشن، %1$s، %2$s</string>
+    <string name="composer_autocomplete_command_description">کمانڈ، %1$s</string>
+    <string name="composer_autocomplete_command_with_label_description">کمانڈ، %1$s، %2$s</string>
+    <!-- Send and upload failures -->
+    <string name="composer_send_failed_with_reason">پیغام نہیں بھیجا جا سکا: %1$s</string>
+    <string name="composer_send_failed">پیغام نہیں بھیجا جا سکا</string>
+    <string name="composer_upload_failed">اپ لوڈ نہیں ہو سکا</string>
+
+    <!-- Photo viewer -->
+    <string name="composer_photo_viewer_image_label">تصویری منسلکہ %2$d میں سے %1$d</string>
+    <string name="composer_photo_viewer_image_format">تصویر</string>
+    <!-- Dictation errors -->
+    <string name="composer_dictation_microphone_denied">OpenCode کے لیے مائیکروفون تک رسائی بند ہے۔ اسے ترتیبات میں فعال کریں۔</string>
+    <string name="composer_dictation_locale_unsupported">آپ کی زبان کے لیے ڈکٹیشن ابھی دستیاب نہیں ہے۔</string>
+    <string name="composer_dictation_audio_unavailable">ڈکٹیشن آڈیو سیشن شروع نہیں کر سکا۔</string>
+    <string name="composer_dictation_recognizer_failed">ڈکٹیشن کو متن میں تبدیل نہیں کیا جا سکا (خرابی %1$d)</string>
+
+    <!-- File attachments -->
+    <string name="composer_file_uploading_description">اپ لوڈ ہو رہا ہے، %1$s</string>
+    <!-- Request dock -->
+    <string name="composer_request_dismiss_failed">درخواست خارج نہیں کی جا سکی</string>
+    <string name="composer_request_answer_failed">جواب نہیں بھیجا جا سکا</string>
+    <string name="composer_request_reply_failed">جواب نہیں بھیجا جا سکا</string>
+    <string name="composer_request_deny">انکار کریں</string>
+    <string name="composer_request_decline_placeholder">اسے بتائیں کہ اس کے بجائے کیا کرنا ہے</string>
+    <string name="composer_request_reason_description">وجہ</string>
+    <string name="composer_request_failed">درخواست ناکام ہو گئی</string>
+    <!-- Location -->
+    <string name="composer_location_denied">OpenCode کے لیے مقام تک رسائی بند ہے۔ اسے ترتیبات میں آن کریں۔</string>
+    <string name="composer_location_unavailable">آپ کا مقام نہیں مل سکا۔</string>
+    <string name="composer_request_yes">ہاں</string>
+    <string name="composer_request_no">نہیں</string>
+    <!-- Model picker -->
+    <string name="composer_model_level_default">طے شدہ</string>
+    <string name="composer_model_section_favorites">پسندیدہ</string>
+    <string name="composer_model_section_recent">حالیہ</string>
+    <string name="composer_model_section_all_models">تمام ماڈلز</string>
+    <string name="composer_model_placeholder">ماڈل</string>
+    <string name="composer_model_list_full_description">مکمل</string>
+    <string name="composer_model_list_half_description">نصف</string>
+    <string name="composer_model_favorite_description">پسندیدہ</string>
+</resources>

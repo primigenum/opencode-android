@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_new_session">جلسه جدید</string>
+    <string name="system_start_call">شروع تماس</string>
+    <string name="system_open_session">باز کردن جلسه</string>
+
+    <!-- Shared across screens -->
+    <string name="system_selected_description">انتخاب‌شده</string>
+    <string name="system_last_viewed_session">آخرین جلسه مشاهده‌شده</string>
+
+    <!-- Quick actions (launcher shortcuts) -->
+    <string name="system_quick_action_session_fallback">جلسه</string>
+    <!-- Long label: the session's title, then its project. -->
+    <string name="system_quick_action_long_label">%1$s · %2$s</string>
+
+    <!-- Shortcuts and Ask OpenCode -->
+    <string name="system_session_type_name">جلسه</string>
+    <string name="system_project_type_name">پروژه</string>
+    <string name="system_intent_open_session_description">یک جلسه را در OpenCode باز می‌کند.</string>
+    <string name="system_intent_new_session_description">یک جلسه جدید در OpenCode شروع می‌کند.</string>
+    <string name="system_intent_start_voice_call_title">شروع تماس صوتی</string>
+    <string name="system_intent_start_voice_call_description">یک تماس صوتی با OpenCode در یک جلسه شروع می‌کند. اگر جلسه‌ای انتخاب نشود، تماس در آخرین جلسه‌ای که دیده‌اید شروع می‌شود.</string>
+    <string name="system_intent_background_call_title">شروع تماس صوتی در پس‌زمینه</string>
+    <string name="system_intent_background_call_description">بدون باز کردن برنامه یک تماس صوتی با OpenCode شروع می‌کند. تماس در نوار وضعیت و صفحه قفل نمایش داده می‌شود.</string>
+    <string name="system_delivery_type_name">نحوه ارسال</string>
+    <string name="system_delivery_steer">هدایت</string>
+    <string name="system_delivery_queue">افزودن به صف</string>
+    <string name="system_ask_title">از OpenCode بپرسید</string>
+    <string name="system_ask_description">بدون باز کردن برنامه پیامی به یک جلسه OpenCode ارسال می‌کند.</string>
+    <string name="system_ask_message_title">پیام</string>
+    <string name="system_ask_message_placeholder">OpenCode چه کاری انجام دهد؟</string>
+    <string name="system_ask_session_title">جلسه</string>
+    <string name="system_ask_started_new_session">جلسه جدیدی در %1$s شروع شد</string>
+    <string name="system_ask_queued_for">برای «%1$s» در صف قرار گرفت</string>
+    <string name="system_ask_sent_to">به «%1$s» ارسال شد</string>
+    <string name="system_ask_your_session">جلسه شما</string>
+    <string name="system_ask_no_server">ابتدا OpenCode را باز کنید و به یک سرور متصل شوید.</string>
+    <string name="system_ask_no_project">ابتدا OpenCode را باز کنید و یک جلسه شروع کنید.</string>
+    <string name="system_ask_empty_message">چیزی برای ارسال وجود ندارد.</string>
+    <!-- The server's error message follows. -->
+    <string name="system_ask_send_failed">ارسال به OpenCode ممکن نشد. %1$s</string>
+
+    <!-- Live Updates: voice call -->
+    <string name="system_call_muted">بی‌صدا</string>
+    <string name="system_call_unmute">باصدا کردن</string>
+    <string name="system_call_mute">بی‌صدا کردن</string>
+    <string name="system_call_end">پایان تماس</string>
+    <string name="system_call_connecting">در حال اتصال…</string>
+    <string name="system_call_reconnecting">در حال اتصال دوباره…</string>
+    <string name="system_call_ended">تماس پایان یافت</string>
+    <string name="system_call_end_title">پایان تماس</string>
+    <string name="system_call_toggle_mute_title">بی‌صدا یا باصدا کردن تماس</string>
+
+    <!-- Live Updates: hands-free recording -->
+    <string name="system_recording_active">در حال ضبط صدا</string>
+    <string name="system_recording_stopped">ضبط صدا متوقف شد</string>
+    <string name="system_recording_stop">توقف ضبط صدا</string>
+    <string name="system_recording_stop_title">توقف ضبط صدا</string>
+    <string name="system_recording_new_session">جلسه جدید</string>
+
+    <!-- Live Updates: session run -->
+    <string name="system_session_working">در حال کار</string>
+    <string name="system_session_last_seen_working">آخرین بار در حال کار</string>
+    <!-- Where the run is (Working), then its current step (a tool name, Thinking or Replying). -->
+    <string name="system_session_status_with_step">%1$s · %2$s</string>
+    <string name="system_session_step_thinking">تفکر</string>
+    <string name="system_session_step_replying">پاسخ‌گویی</string>
+    <string name="system_session_needs_input">نیاز به ورودی شما</string>
+    <string name="system_session_input">ورودی</string>
+    <string name="system_session_done">انجام شد</string>
+    <string name="system_session_failed">ناموفق</string>
+
+    <!-- Session notifications -->
+    <string name="system_notification_placeholder_body">فعالیت جدید</string>
+
+    <!-- Notification channels -->
+    <string name="system_channel_voice_calls">تماس‌های صوتی</string>
+    <string name="system_channel_recording">ضبط صدا</string>
+    <string name="system_channel_session_runs">اجرای جلسات</string>
+    <string name="system_channel_session_updates">به‌روزرسانی‌های جلسه</string>
+    <string name="system_channel_shared_items">موارد اشتراک‌گذاری‌شده</string>
+    <string name="system_channel_push_attention">نیاز به شما</string>
+    <string name="system_channel_push_finished">پایان یافت</string>
+    <string name="system_channel_push_failed">ناموفق</string>
+
+    <!-- Push notifications -->
+    <plurals name="system_push_permission_shell">
+        <item quantity="one">می‌خواهد %1$d دستور اجرا کند</item>
+        <item quantity="other">می‌خواهد %1$d دستور اجرا کند</item>
+    </plurals>
+    <plurals name="system_push_permission_edit">
+        <item quantity="one">می‌خواهد %1$d فایل را ویرایش کند</item>
+        <item quantity="other">می‌خواهد %1$d فایل را ویرایش کند</item>
+    </plurals>
+    <plurals name="system_push_permission_read">
+        <item quantity="one">می‌خواهد %1$d فایل را بخواند</item>
+        <item quantity="other">می‌خواهد %1$d فایل را بخواند</item>
+    </plurals>
+    <string name="system_push_permission_webfetch">می‌خواهد یک صفحه را واکشی کند</string>
+    <string name="system_push_permission_websearch">می‌خواهد وب را جست‌وجو کند</string>
+    <string name="system_push_permission_external_directory">می‌خواهد از پوشه‌ای خارج از پروژه استفاده کند</string>
+    <string name="system_push_permission_other">می‌خواهد از %1$s استفاده کند</string>
+    <!-- %1$s is one of the "Wants to…" lines, %2$s the first command, path or address. -->
+    <string name="system_push_permission_collapsed">%1$s: %2$s</string>
+    <plurals name="system_push_more">
+        <item quantity="one">%1$d مورد دیگر</item>
+        <item quantity="other">%1$d مورد دیگر</item>
+    </plurals>
+    <string name="system_push_question_position">سؤال %1$d از %2$d</string>
+    <plurals name="system_push_question_options">
+        <item quantity="one">%1$d گزینه</item>
+        <item quantity="other">%1$d گزینه</item>
+    </plurals>
+    <plurals name="system_push_question_more_options">
+        <item quantity="one">%1$d گزینه دیگر</item>
+        <item quantity="other">%1$d گزینه دیگر</item>
+    </plurals>
+    <plurals name="system_push_background">
+        <item quantity="one">%1$d کار پس‌زمینه هنوز در حال اجراست</item>
+        <item quantity="other">%1$d کار پس‌زمینه هنوز در حال اجراست</item>
+    </plurals>
+    <string name="system_push_finished">پایان یافت</string>
+    <string name="system_push_failed">ناموفق</string>
+    <string name="system_push_failed_rate_limit">محدودیت نرخ درخواست</string>
+    <plurals name="system_push_failed_rate_limit_seconds">
+        <item quantity="one">محدودیت نرخ درخواست. %1$d ثانیه دیگر دوباره تلاش کنید.</item>
+        <item quantity="other">محدودیت نرخ درخواست. %1$d ثانیه دیگر دوباره تلاش کنید.</item>
+    </plurals>
+    <plurals name="system_push_failed_rate_limit_minutes">
+        <item quantity="one">محدودیت نرخ درخواست. %1$d دقیقه دیگر دوباره تلاش کنید.</item>
+        <item quantity="other">محدودیت نرخ درخواست. %1$d دقیقه دیگر دوباره تلاش کنید.</item>
+    </plurals>
+    <string name="system_push_failed_auth">ارائه‌دهنده ورود را نپذیرفت</string>
+    <string name="system_push_public_permission">نیاز به مجوز دارد</string>
+    <string name="system_push_public_question">سؤالی دارد</string>
+    <string name="system_push_action_allow">اجازه دادن</string>
+    <string name="system_push_action_always_allow">همیشه اجازه دهید</string>
+    <string name="system_push_action_deny">رد کردن</string>
+    <string name="system_push_action_reply">پاسخ</string>
+    <string name="system_push_action_open">باز کردن</string>
+    <string name="system_push_hint_answer">پاسخ خود را بنویسید</string>
+    <string name="system_push_hint_reply">پاسخ به OpenCode</string>
+    <string name="system_push_send_failed">ارسال نشد. برای باز کردن جلسه ضربه بزنید.</string>
+
+    <!-- Share sheet: notifications -->
+    <string name="system_share_continue_notification_body">برای ادامه در OpenCode ضربه بزنید</string>
+
+    <!-- Share sheet -->
+    <string name="system_share_your_server">سرور شما</string>
+    <string name="system_share_new_session_in_project">جلسه جدید · %1$s</string>
+    <string name="system_share_save_failed_message">دوباره تلاش کنید. اگر این مشکل ادامه داشت، کمی فضا در این دستگاه آزاد کنید.</string>
+    <!-- The session's title, then its project. -->
+    <string name="system_share_session_chip_description">%1$s، %2$s</string>
+    <string name="system_share_problem_unreachable">دسترسی به %1$s ممکن نشد</string>
+    <string name="system_share_problem_too_large">ارسال فایل‌های به این بزرگی از اینجا ممکن نیست</string>
+    <string name="system_share_problem_uploads_unsupported">بارگذاری فایل‌ها در %1$s ممکن نشد</string>
+    <string name="system_share_problem_sign_in">ورود به %1$s ممکن نشد</string>
+    <string name="system_share_problem_send">ارسال به %1$s ممکن نشد</string>
+    <string name="system_share_problem_no_credentials">برای ارسال از اینجا، یک بار OpenCode را باز کنید</string>
+    <plurals name="system_share_image_count">
+        <item quantity="one">%d تصویر</item>
+        <item quantity="other">%d تصویر</item>
+    </plurals>
+    <plurals name="system_share_file_count">
+        <item quantity="one">%d فایل</item>
+        <item quantity="other">%d فایل</item>
+    </plurals>
+    <plurals name="system_share_images_skipped">
+        <item quantity="one">%d تصویر اضافه نشد</item>
+        <item quantity="other">%d تصویر اضافه نشد</item>
+    </plurals>
+    <plurals name="system_share_files_skipped">
+        <item quantity="one">%d فایل اضافه نشد</item>
+        <item quantity="other">%d فایل اضافه نشد</item>
+    </plurals>
+    <string name="system_share_save_failed_title">ذخیره برای OpenCode ممکن نشد</string>
+    <string name="system_share_continue_description">ادامه در OpenCode</string>
+    <string name="system_share_no_server_title">ابتدا به یک سرور متصل شوید</string>
+    <string name="system_share_no_server_message">OpenCode را باز کنید و به کامپیوتر خود متصل شوید، سپس دوباره به اشتراک بگذارید.</string>
+    <string name="system_share_send_later">بعداً ارسال شود</string>
+    <string name="system_share_saved_continue">ذخیره شد. برای ادامه OpenCode را باز کنید</string>
+    <string name="system_share_loading_description">در حال بارگیری موارد اشتراک‌گذاری‌شده</string>
+    <string name="system_share_image_description">تصویر</string>
+    <string name="system_share_image_position_description">تصویر %1$d از %2$d</string>
+    <string name="system_share_search_sessions_description">جست‌وجوی جلسات</string>
+    <string name="system_share_new_session_in_project_description">جلسه جدید در %1$s</string>
+    <string name="system_share_choose_project_description">انتخاب پروژه آن</string>
+    <string name="system_share_message_placeholder">پیام</string>
+    <string name="system_share_sent_to">به %1$s ارسال شد</string>
+    <string name="system_share_sending_description">در حال ارسال</string>
+    <string name="system_share_sent_description">ارسال شد</string>
+    <string name="system_share_sessions_title">جلسات</string>
+    <string name="system_share_pinned_header">سنجاق‌شده</string>
+    <string name="system_share_recents_header">اخیر</string>
+</resources>

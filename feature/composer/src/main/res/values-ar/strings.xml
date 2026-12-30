@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent picker -->
+    <string name="composer_agent_choose_description">اختيار وكيل</string>
+    <string name="composer_agent_loading">جارٍ تحميل الوكلاء…</string>
+    <string name="composer_agent_server_default">افتراضي الخادم</string>
+    <string name="composer_agent_default_title">الوكيل الافتراضي</string>
+    <string name="composer_agent_default_footer">تبدأ الجلسات الجديدة بهذا الوكيل. وتتذكر كل جلسة الوكيل الذي تختاره.</string>
+
+    <!-- Camera -->
+    <string name="composer_camera_viewfinder_description">معاينة الكاميرا</string>
+    <string name="composer_camera_flash_description">الفلاش</string>
+    <string name="composer_camera_focus_lock">قفل AE/AF</string>
+    <string name="composer_camera_close_description">إغلاق الكاميرا</string>
+    <string name="composer_camera_take_photo_description">التقاط صورة</string>
+    <string name="composer_camera_switch_description">تبديل الكاميرا</string>
+
+    <!-- Plus button -->
+    <string name="composer_plus_cancel_dictation_description">إلغاء الإملاء</string>
+    <string name="composer_plus_adding_attachment_description">جارٍ إضافة مرفق</string>
+    <string name="composer_plus_add_attachment_description">إضافة مرفق</string>
+
+    <!-- Autocomplete -->
+    <string name="composer_autocomplete_suggestions_description">اقتراحات الإكمال التلقائي</string>
+
+    <!-- Composer -->
+    <string name="composer_message_placeholder">رسالة</string>
+
+    <!-- Dictation notification -->
+    <string name="composer_dictation_channel_name">التسجيل</string>
+    <string name="composer_dictation_notification_text">جارٍ التسجيل</string>
+
+    <!-- File attachment chip -->
+    <string name="composer_file_retry_description">إعادة محاولة رفع %1$s</string>
+    <string name="composer_file_attachment_description">الملف المرفق %1$s</string>
+    <string name="composer_file_uploading_progress">جارٍ رفع %1$s</string>
+
+    <!-- Pasted text -->
+    <string name="composer_pasted_text_open_action">فتح النص</string>
+    <string name="composer_pasted_text_unwrap_description">عدم التفاف الأسطر</string>
+    <string name="composer_pasted_text_wrap_description">التفاف الأسطر</string>
+
+    <!-- Permission request -->
+    <string name="composer_request_always_allow">السماح دائمًا</string>
+
+    <!-- Queued messages -->
+    <string name="composer_queued_title">الرسائل في قائمة الانتظار</string>
+    <string name="composer_queued_empty">لا توجد رسائل في قائمة الانتظار</string>
+    <string name="composer_queued_image">صورة</string>
+    <plurals name="composer_queued_images">
+        <item quantity="zero">%1$d صورة</item>
+        <item quantity="one">صورة واحدة (%1$d)</item>
+        <item quantity="two">صورتان (%1$d)</item>
+        <item quantity="few">%1$d صور</item>
+        <item quantity="many">%1$d صورة</item>
+        <item quantity="other">%1$d صورة</item>
+    </plurals>
+    <string name="composer_queued_position">الرسالة %1$d من %2$d في قائمة الانتظار</string>
+    <string name="composer_queued_send_now">إرسال الآن</string>
+    <string name="composer_queued_cancel_message">إلغاء الرسالة</string>
+    <string name="composer_queued_show_less">عرض أقل</string>
+    <string name="composer_queued_show_more">عرض المزيد</string>
+    <string name="composer_queued_media_unavailable">%1$s · الوسائط غير متاحة</string>
+
+    <!-- Request dock -->
+    <string name="composer_request_needs_input_description">يحتاج إلى إدخالك، %1$s</string>
+    <string name="composer_request_page_progress">%1$d من %2$d</string>
+    <string name="composer_request_page_progress_description">السؤال %1$d من %2$d</string>
+    <string name="composer_request_dismiss_action">أخبر الوكيل بإجابتك بدلًا من ذلك</string>
+    <string name="composer_request_pending_description">طلبات معلّقة</string>
+    <string name="composer_request_question">سؤال</string>
+    <string name="composer_request_collapse_action">طي</string>
+    <plurals name="composer_request_questions_left">
+        <item quantity="zero">لا توجد أسئلة متبقية (%1$d)</item>
+        <item quantity="one">تبقّى سؤال واحد (%1$d)</item>
+        <item quantity="two">تبقّى سؤالان (%1$d)</item>
+        <item quantity="few">تبقّت %1$d أسئلة</item>
+        <item quantity="many">تبقّى %1$d سؤالًا</item>
+        <item quantity="other">تبقّى %1$d سؤال</item>
+    </plurals>
+    <string name="composer_request_expand_action">إظهار السؤال</string>
+    <string name="composer_request_choose_multiple">اختر واحدًا أو أكثر</string>
+    <string name="composer_request_form">استمارة</string>
+    <string name="composer_request_review">مراجعة</string>
+    <string name="composer_request_summary_expanded">موسّع</string>
+    <string name="composer_request_summary_collapsed">مطوي</string>
+    <string name="composer_request_summary_hide_action">إخفاء التفاصيل</string>
+    <string name="composer_request_summary_show_command_action">إظهار الأمر بالكامل</string>
+    <string name="composer_request_summary_show_details_action">إظهار التفاصيل الكاملة</string>
+    <string name="composer_request_allow_once">السماح مرة واحدة</string>
+    <string name="composer_request_sending_description">جارٍ الإرسال</string>
+
+    <!-- Request review sheet -->
+    <string name="composer_review_requested_by">بطلب من %1$s</string>
+    <string name="composer_review_open_step">فتح الخطوة</string>
+    <string name="composer_review_completed">اكتمل</string>
+    <string name="composer_review_add_own_placeholder">أضف إجابتك</string>
+    <string name="composer_review_own_words_placeholder">أجب بكلماتك الخاصة</string>
+    <string name="composer_review_answer_placeholder">إجابتك</string>
+    <string name="composer_review_answer_description">إجابتك</string>
+
+    <!-- Shared location -->
+    <string name="composer_location_shared_title">موقع مشترك</string>
+    <string name="composer_location_card_with_address_description">الموقع: %1$s، %2$s</string>
+    <string name="composer_location_card_description">الموقع: %1$s</string>
+    <string name="composer_location_open_in_maps_action">فتح في الخرائط</string>
+    <string name="composer_location_remove_description">إزالة الموقع</string>
+    <string name="composer_location_cancel_description">إلغاء تحديد الموقع</string>
+    <string name="composer_location_finding">جارٍ تحديد الموقع…</string>
+    <string name="composer_location_current_coordinates">الإحداثيات الحالية</string>
+
+    <!-- Model picker -->
+    <string name="composer_model_no_results_title">لا توجد نتائج لـ «%1$s»</string>
+    <string name="composer_model_no_results_message">تحقق من الإملاء أو جرّب بحثًا جديدًا.</string>
+    <string name="composer_model_load_failed_title">تعذّر تحميل النماذج</string>
+    <string name="composer_model_empty_title">لا توجد نماذج</string>
+    <string name="composer_model_empty_message">اربط موفرًا في OpenCode على الكمبيوتر، ثم حاول مرة أخرى.</string>
+    <string name="composer_model_unfavorite">إزالة من المفضلة</string>
+    <string name="composer_model_favorite">إضافة إلى المفضلة</string>
+    <string name="composer_model_choose_description">اختيار نموذج</string>
+    <string name="composer_model_remove_favorite_action">إزالة من المفضلة</string>
+    <string name="composer_model_add_favorite_action">إضافة إلى المفضلة</string>
+    <string name="composer_model_level_description">مستوى التفكير: %1$s</string>
+    <string name="composer_model_level_higher_action">مستوى تفكير أعلى</string>
+    <string name="composer_model_level_lower_action">مستوى تفكير أقل</string>
+    <string name="composer_model_show_fewer">إظهار نماذج أقل</string>
+    <string name="composer_model_show_all">إظهار كل النماذج</string>
+    <plurals name="composer_model_hidden_count">
+        <item quantity="zero">%1$d مخفي</item>
+        <item quantity="one">%1$d مخفي</item>
+        <item quantity="two">%1$d مخفيان</item>
+        <item quantity="few">%1$d مخفية</item>
+        <item quantity="many">%1$d مخفيًا</item>
+        <item quantity="other">%1$d مخفي</item>
+    </plurals>
+    <string name="composer_sheet_grabber_description">مقبض اللوحة</string>
+    <string name="composer_model_grabber_compact_action">تصغير المنتقي</string>
+    <string name="composer_model_grabber_expand_action">توسيع المنتقي</string>
+    <string name="composer_model_search_placeholder">البحث عن نماذج</string>
+    <string name="composer_model_clear_search_description">مسح البحث</string>
+    <string name="composer_model_hide_keyboard_description">إخفاء لوحة المفاتيح</string>
+
+    <!-- Plus menu -->
+
+    <!-- Camera lenses and flash (AttachmentCameraLenses) -->
+    <string name="composer_camera_lens_ultra_wide_description">واسعة جدًا</string>
+    <string name="composer_camera_lens_wide_description">واسعة</string>
+    <string name="composer_camera_lens_wide_zoom_description">واسعة %1$s×</string>
+    <string name="composer_camera_lens_telephoto_description">مقرّبة %1$s×</string>
+    <string name="composer_camera_flash_off">إيقاف</string>
+    <string name="composer_camera_flash_auto">تلقائي</string>
+    <string name="composer_camera_flash_on">تشغيل</string>
+    <!-- Camera messages (AttachmentCameraView) -->
+    <string name="composer_camera_opening">جارٍ فتح الكاميرا…</string>
+    <string name="composer_camera_access_restricted">الوصول إلى الكاميرا مقيّد.</string>
+    <string name="composer_camera_access_needed">اسمح بالوصول إلى الكاميرا في الإعدادات لالتقاط صورة.</string>
+    <string name="composer_camera_open_failed">تعذّر فتح الكاميرا.</string>
+    <string name="composer_camera_none_available">لا توجد كاميرا متاحة على هذا الجهاز.</string>
+    <string name="composer_camera_unavailable">الكاميرا غير متاحة.</string>
+    <string name="composer_camera_temporarily_unavailable">الكاميرا غير متاحة مؤقتًا.</string>
+    <string name="composer_camera_capture_failed">تعذّر التقاط الصورة. حاول مرة أخرى.</string>
+    <string name="composer_camera_switch_failed">تعذّر تبديل الكاميرا.</string>
+    <string name="composer_camera_interrupted">تمت مقاطعة الكاميرا. ستُستأنف عند توفرها.</string>
+    <string name="composer_camera_stopped">توقفت الكاميرا. حاول مرة أخرى.</string>
+    <!-- Attachment menu (AttachmentPicker) -->
+    <string name="composer_attachment_menu_camera">الكاميرا</string>
+    <string name="composer_attachment_menu_photos">الصور</string>
+    <string name="composer_attachment_menu_files">الملفات</string>
+    <string name="composer_attachment_menu_location">الموقع</string>
+    <string name="composer_attachment_menu_paste">لصق</string>
+    <!-- Autocomplete items (AutocompleteModels) -->
+    <string name="composer_autocomplete_new_session">جلسة جديدة</string>
+    <string name="composer_autocomplete_skill">مهارة</string>
+    <string name="composer_autocomplete_subagent">وكيل فرعي</string>
+    <string name="composer_autocomplete_command">أمر</string>
+    <string name="composer_autocomplete_btw">طرح سؤال جانبي</string>
+    <string name="composer_autocomplete_connect">ربط موفر</string>
+    <string name="composer_autocomplete_no_matches">لا توجد مطابقات لـ «%1$s»</string>
+    <string name="composer_autocomplete_skill_description">مهارة، %1$s</string>
+    <string name="composer_autocomplete_subagent_description">وكيل فرعي، %1$s</string>
+    <string name="composer_autocomplete_file_description">ملف، %1$s، %2$s</string>
+    <string name="composer_autocomplete_folder_description">مجلد، %1$s</string>
+    <string name="composer_autocomplete_session_description">جلسة، %1$s، %2$s</string>
+    <string name="composer_autocomplete_command_description">أمر، %1$s</string>
+    <string name="composer_autocomplete_command_with_label_description">أمر، %1$s، %2$s</string>
+    <!-- Send and upload failures -->
+    <string name="composer_send_failed_with_reason">تعذّر إرسال الرسالة: %1$s</string>
+    <string name="composer_send_failed">تعذّر إرسال الرسالة</string>
+    <string name="composer_upload_failed">تعذّر الرفع</string>
+
+    <!-- Photo viewer -->
+    <string name="composer_photo_viewer_image_label">الصورة المرفقة %1$d من %2$d</string>
+    <string name="composer_photo_viewer_image_format">صورة</string>
+    <!-- Dictation errors -->
+    <string name="composer_dictation_microphone_denied">الوصول إلى الميكروفون متوقف لـ OpenCode. فعّله في الإعدادات.</string>
+    <string name="composer_dictation_locale_unsupported">الإملاء غير متاح للغتك بعد.</string>
+    <string name="composer_dictation_audio_unavailable">تعذّر بدء جلسة صوتية للإملاء.</string>
+    <string name="composer_dictation_recognizer_failed">تعذّر تحويل الإملاء إلى نص (خطأ %1$d)</string>
+
+    <!-- File attachments -->
+    <string name="composer_file_uploading_description">جارٍ الرفع، %1$s</string>
+    <!-- Request dock -->
+    <string name="composer_request_dismiss_failed">تعذّر إهمال الطلب</string>
+    <string name="composer_request_answer_failed">تعذّر إرسال الإجابة</string>
+    <string name="composer_request_reply_failed">تعذّر إرسال الرد</string>
+    <string name="composer_request_deny">رفض</string>
+    <string name="composer_request_decline_placeholder">أخبره بما يجب فعله بدلًا من ذلك</string>
+    <string name="composer_request_reason_description">السبب</string>
+    <string name="composer_request_failed">فشل الطلب</string>
+    <!-- Location -->
+    <string name="composer_location_denied">الوصول إلى الموقع متوقف لـ OpenCode. فعّله في الإعدادات.</string>
+    <string name="composer_location_unavailable">تعذّر تحديد موقعك.</string>
+    <string name="composer_request_yes">نعم</string>
+    <string name="composer_request_no">لا</string>
+    <!-- Model picker -->
+    <string name="composer_model_level_default">افتراضي</string>
+    <string name="composer_model_section_favorites">المفضلة</string>
+    <string name="composer_model_section_recent">الأخيرة</string>
+    <string name="composer_model_section_all_models">كل النماذج</string>
+    <string name="composer_model_placeholder">النموذج</string>
+    <string name="composer_model_list_full_description">كامل</string>
+    <string name="composer_model_list_half_description">نصف</string>
+    <string name="composer_model_favorite_description">المفضلة</string>
+</resources>

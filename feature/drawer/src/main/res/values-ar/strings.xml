@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catch Up -->
+    <plurals name="drawer_catch_up_remaining">
+        <item quantity="zero">المتبقي %1$d</item>
+        <item quantity="one">المتبقي %1$d</item>
+        <item quantity="two">المتبقي %1$d</item>
+        <item quantity="few">المتبقي %1$d</item>
+        <item quantity="many">المتبقي %1$d</item>
+        <item quantity="other">المتبقي %1$d</item>
+    </plurals>
+    <string name="drawer_catch_up_leave_description">مغادرة «ما فاتك»</string>
+    <string name="drawer_catch_up_keep_unread">إبقاء كغير مقروءة</string>
+    <string name="drawer_catch_up_undo">تراجع</string>
+    <string name="drawer_catch_up_title">ما فاتك</string>
+    <string name="drawer_catch_up_all_caught_up">اطّلعت على كل شيء</string>
+    <string name="drawer_catch_up_swipe_mark_read">تعليم\nكمقروءة</string>
+    <string name="drawer_catch_up_swipe_keep_unread">إبقاء\nغير مقروءة</string>
+
+    <!-- Drawer container -->
+    <string name="drawer_close_description">إغلاق قائمة الجلسات</string>
+
+    <!-- Drawer footer and delete confirmation -->
+    <string name="drawer_delete_session_title">حذف «%1$s»؟</string>
+    <string name="drawer_delete_session_message">سيزيل هذا الجلسة من الخادم لجميع العملاء.</string>
+    <string name="drawer_new_session">جلسة جديدة</string>
+    <string name="drawer_start_voice_call_description">بدء مكالمة صوتية</string>
+
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">الجلسات</string>
+    <string name="drawer_shortcut_search">البحث في الجلسات</string>
+    <string name="drawer_shortcut_previous">الجلسة السابقة</string>
+    <string name="drawer_shortcut_next">الجلسة التالية</string>
+
+    <!-- Archived page -->
+    <string name="drawer_archived">المؤرشفة</string>
+    <string name="drawer_archived_search_placeholder">البحث في المؤرشفة</string>
+    <string name="drawer_archived_empty">لا توجد جلسات مؤرشفة</string>
+    <string name="drawer_no_results">لا توجد نتائج</string>
+
+    <!-- Session row actions -->
+    <string name="drawer_row_selected">محددة</string>
+    <string name="drawer_row_not_selected">غير محددة</string>
+    <string name="drawer_row_select_action">تحديد</string>
+    <string name="drawer_pin">تثبيت</string>
+    <string name="drawer_unpin">إلغاء التثبيت</string>
+    <string name="drawer_mark_as_read">تعليم كمقروءة</string>
+    <string name="drawer_mark_as_unread">تعليم كغير مقروءة</string>
+    <string name="drawer_mute">كتم</string>
+    <string name="drawer_unmute">إلغاء الكتم</string>
+    <string name="drawer_unhide">إظهار</string>
+    <string name="drawer_move_up">نقل لأعلى</string>
+    <string name="drawer_move_down">نقل لأسفل</string>
+
+    <!-- Section headers, shortcut rows and list footer -->
+    <string name="drawer_section_pinned">مثبّتة</string>
+    <string name="drawer_section_recents">الأخيرة</string>
+    <string name="drawer_section_open">المفتوحة</string>
+    <string name="drawer_section_today">اليوم</string>
+    <string name="drawer_section_older">الأقدم</string>
+    <string name="drawer_show_all">إظهار الكل</string>
+    <string name="drawer_all_projects">كل المشاريع</string>
+    <string name="drawer_new_session_in_project">جلسة جديدة في %1$s</string>
+    <plurals name="drawer_catch_up_session_count">
+        <item quantity="zero">%1$d جلسات</item>
+        <item quantity="one">%1$d جلسة</item>
+        <item quantity="two">جلستان (%1$d)</item>
+        <item quantity="few">%1$d جلسات</item>
+        <item quantity="many">%1$d جلسة</item>
+        <item quantity="other">%1$d جلسة</item>
+    </plurals>
+    <string name="drawer_catch_up_open_action">اسحب لمراجعة الجلسات غير المقروءة وقيد الانتظار</string>
+    <string name="drawer_mark_all_read">تعليم الكل كمقروء</string>
+    <string name="drawer_whats_new">ما الجديد</string>
+    <string name="drawer_whats_new_hide">إخفاء</string>
+    <string name="drawer_empty_title">لا توجد جلسات</string>
+    <string name="drawer_empty_message">ابدأ واحدة عبر «جلسة جديدة».</string>
+    <string name="drawer_search_no_results_title">لا توجد نتائج لـ «%1$s»</string>
+    <string name="drawer_search_no_results_message">تحقّق من الإملاء أو جرّب بحثًا جديدًا.</string>
+    <string name="drawer_load_more_description">جارٍ تحميل المزيد من الجلسات</string>
+    <string name="drawer_load_more_failed">تعذّر تحميل المزيد من الجلسات</string>
+
+    <!-- Selection bar -->
+    <string name="drawer_selection_cancel_description">إلغاء التحديد</string>
+    <plurals name="drawer_selection_count">
+        <item quantity="zero">تم تحديد %1$d</item>
+        <item quantity="one">تم تحديد %1$d</item>
+        <item quantity="two">تم تحديد %1$d</item>
+        <item quantity="few">تم تحديد %1$d</item>
+        <item quantity="many">تم تحديد %1$d</item>
+        <item quantity="other">تم تحديد %1$d</item>
+    </plurals>
+    <string name="drawer_selection_more_options_description">مزيد من الخيارات</string>
+    <plurals name="drawer_delete_sessions_title">
+        <item quantity="zero">حذف %1$d جلسات؟</item>
+        <item quantity="one">حذف %1$d جلسة؟</item>
+        <item quantity="two">حذف جلستين (%1$d)؟</item>
+        <item quantity="few">حذف %1$d جلسات؟</item>
+        <item quantity="many">حذف %1$d جلسة؟</item>
+        <item quantity="other">حذف %1$d جلسة؟</item>
+    </plurals>
+    <string name="drawer_delete_sessions_message">سيزيل هذا الجلسات من الخادم لجميع العملاء.</string>
+
+    <!-- Inbox Sidebar -->
+    <string name="drawer_inbox_needs_input">تحتاج إلى إدخالك</string>
+    <string name="drawer_inbox_working">قيد العمل</string>
+    <string name="drawer_inbox_unread">غير مقروءة</string>
+
+    <!-- Drawer button -->
+    <string name="drawer_button_open_sessions_description">فتح الجلسات</string>
+    <string name="drawer_button_hide_sidebar_description">إخفاء الشريط الجانبي</string>
+    <string name="drawer_button_show_sidebar_description">إظهار الشريط الجانبي</string>
+    <string name="drawer_button_attention_state">جلسة تحتاج إلى إدخالك</string>
+    <string name="drawer_button_unread_state">جلسات غير مقروءة</string>
+
+    <!-- Search pill -->
+    <string name="drawer_search_description">البحث في الجلسات</string>
+    <string name="drawer_search_cancel_description">إلغاء البحث</string>
+
+    <!-- Pin drop zone -->
+    <string name="drawer_drop_to_pin">أفلت للتثبيت</string>
+
+    <!-- Server title -->
+    <string name="drawer_server_connecting_state">جارٍ الاتصال</string>
+    <string name="drawer_server_edit">تعديل الخادم…</string>
+    <string name="drawer_server_manage">إدارة الخوادم…</string>
+    <string name="drawer_server_reconnecting_state">جارٍ إعادة الاتصال</string>
+    <string name="drawer_server_sign_in_failed">فشل تسجيل الدخول</string>
+    <string name="drawer_server_offline">غير متصل</string>
+    <string name="drawer_server_connecting_to_state">جارٍ الاتصال بـ %1$s</string>
+    <string name="drawer_server_show_servers_hint">إظهار خوادمك</string>
+    <string name="drawer_server_offer_edit_hint">عرض خيار تعديل الخادم</string>
+    <string name="drawer_server_offer_try_again_hint">عرض خيار إعادة المحاولة</string>
+
+    <!-- Server flow: switch-back note and server menu status -->
+    <string name="drawer_server_switched_back_title">تمت العودة إلى %1$s</string>
+    <string name="drawer_server_timed_out_detail">لم يستجب %1$s خلال %2$s ث</string>
+    <string name="drawer_server_unreachable_detail">تعذّر الاتصال بـ %1$s</string>
+    <string name="drawer_server_sign_in_failed_detail">تعذّر تسجيل الدخول إلى %1$s</string>
+    <string name="drawer_server_pair_again">إعادة الإقران</string>
+    <string name="drawer_server_menu_connected">متصل</string>
+    <string name="drawer_server_menu_connecting">جارٍ الاتصال…</string>
+    <string name="drawer_server_menu_unreachable">يتعذر الوصول إليه</string>
+
+    <!-- Row selection menu -->
+    <string name="drawer_archive">أرشفة</string>
+    <string name="drawer_unarchive">إلغاء الأرشفة</string>
+    <string name="drawer_open_in_new_window">فتح في نافذة جديدة</string>
+
+    <!-- Session row state for TalkBack -->
+    <string name="drawer_row_pinned_state">مثبّتة</string>
+    <string name="drawer_row_muted_state">مكتومة</string>
+    <string name="drawer_row_hidden_state">مخفية</string>
+    <string name="drawer_row_needs_input_state">تحتاج إلى إدخالك</string>
+    <string name="drawer_row_working_state">قيد العمل</string>
+    <string name="drawer_row_unread_state">غير مقروءة</string>
+    <string name="drawer_row_unsent_failed_state">تعذّر الإرسال</string>
+    <string name="drawer_row_unsent_sending_state">جارٍ الإرسال</string>
+
+    <!-- Errors -->
+    <string name="drawer_delete_session_error">تعذّر حذف «%1$s»</string>
+    <plurals name="drawer_delete_sessions_error">
+        <item quantity="zero">تعذّر حذف %1$d جلسة</item>
+        <item quantity="one">تعذّر حذف جلسة واحدة (%1$d)</item>
+        <item quantity="two">تعذّر حذف جلستين (%1$d)</item>
+        <item quantity="few">تعذّر حذف %1$d جلسات</item>
+        <item quantity="many">تعذّر حذف %1$d جلسة</item>
+        <item quantity="other">تعذّر حذف %1$d جلسة</item>
+    </plurals>
+    <string name="drawer_archive_error">تعذّرت أرشفة «%1$s»</string>
+    <plurals name="drawer_archive_sessions_error">
+        <item quantity="zero">تعذّرت أرشفة %1$d جلسة</item>
+        <item quantity="one">تعذّرت أرشفة جلسة واحدة (%1$d)</item>
+        <item quantity="two">تعذّرت أرشفة جلستين (%1$d)</item>
+        <item quantity="few">تعذّرت أرشفة %1$d جلسات</item>
+        <item quantity="many">تعذّرت أرشفة %1$d جلسة</item>
+        <item quantity="other">تعذّرت أرشفة %1$d جلسة</item>
+    </plurals>
+    <string name="drawer_unarchive_error">تعذّر إلغاء أرشفة «%1$s»</string>
+    <plurals name="drawer_unarchive_sessions_error">
+        <item quantity="zero">تعذّر إلغاء أرشفة %1$d جلسة</item>
+        <item quantity="one">تعذّر إلغاء أرشفة جلسة واحدة (%1$d)</item>
+        <item quantity="two">تعذّر إلغاء أرشفة جلستين (%1$d)</item>
+        <item quantity="few">تعذّر إلغاء أرشفة %1$d جلسات</item>
+        <item quantity="many">تعذّر إلغاء أرشفة %1$d جلسة</item>
+        <item quantity="other">تعذّر إلغاء أرشفة %1$d جلسة</item>
+    </plurals>
+
+    <!-- Session activity notification -->
+    <string name="drawer_session_activity_new_session">جلسة جديدة</string>
+
+    <!-- Inbox ages and row dates -->
+    <string name="drawer_age_now">الآن</string>
+    <plurals name="drawer_age_minutes">
+        <item quantity="zero">%1$d د</item>
+        <item quantity="one">%1$d د</item>
+        <item quantity="two">%1$d د</item>
+        <item quantity="few">%1$d د</item>
+        <item quantity="many">%1$d د</item>
+        <item quantity="other">%1$d د</item>
+    </plurals>
+    <plurals name="drawer_age_hours">
+        <item quantity="zero">%1$d س</item>
+        <item quantity="one">%1$d س</item>
+        <item quantity="two">%1$d س</item>
+        <item quantity="few">%1$d س</item>
+        <item quantity="many">%1$d س</item>
+        <item quantity="other">%1$d س</item>
+    </plurals>
+    <plurals name="drawer_age_days">
+        <item quantity="zero">%1$d ي</item>
+        <item quantity="one">%1$d ي</item>
+        <item quantity="two">%1$d ي</item>
+        <item quantity="few">%1$d ي</item>
+        <item quantity="many">%1$d ي</item>
+        <item quantity="other">%1$d ي</item>
+    </plurals>
+    <string name="drawer_date_yesterday">أمس</string>
+
+    <!-- Appearance settings transcript preview -->
+    <string name="drawer_appearance_preview_user_text">ساعدني في تحسين شاشة الجلسة. أرني ما تجده واشرح التغييرات.</string>
+    <string name="drawer_appearance_preview_assistant_text">عثرت على مشكلة التخطيط في `SessionView.swift`. يتشارك السجل النصي والمحرّر الارتفاع المتاح، لذا تُعد لوحة المفاتيح اختبار تحمّل مفيدًا.</string>
+    <string name="drawer_appearance_preview_changes_heading">ما سأغيّره</string>
+    <string name="drawer_appearance_preview_change_composer">إبقاء المحرّر فوق لوحة المفاتيح.</string>
+    <string name="drawer_appearance_preview_change_scroll">الحفاظ على موضع التمرير أثناء وصول النص.</string>
+    <string name="drawer_appearance_preview_change_tools">جعل **تقدّم الأدوات** سهل التصفح.</string>
+    <string name="drawer_notifications_change_error">تعذّر تغيير الإشعارات. حاول مرة أخرى.</string>
+</resources>

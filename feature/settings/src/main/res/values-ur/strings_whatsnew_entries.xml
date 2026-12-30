@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
+
+    <!-- 2026-10-06-01-voice-messages -->
+    <string name="settings_whatsnew_entry_voice_messages_title">وائس پیغامات</string>
+    <string name="settings_whatsnew_entry_voice_messages_summary">وائس آپ کی طرف سے سیشن سے جو کچھ پوچھتی ہے، وہ ویو فارم کے نشان کے ساتھ ایک وائس پیغام کے طور پر دکھائی دیتا ہے۔</string>
+
+    <!-- 2026-10-07-01-attachment-menu-hold -->
+    <string name="settings_whatsnew_entry_attachment_menu_hold_title">+ کے ساتھ منسلک کریں</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_summary">پیغام کے خانے سے + مینو کھلتا ہے جس میں کیمرہ، تصاویر، اور فائلیں ہوتی ہیں۔ ایک ہی حرکت میں منتخب کرنے کے لیے + کو دبا کر رکھیں اور سلائیڈ کریں۔</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_1">تصاویر پیغام کے خانے کے عین اوپر کھلتی ہیں؛ تصاویر کو منسلک کرنے کے لیے ان پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_2">کیمرے میں لینز بٹن، زوم کے لیے پنچ، فوکس کے لیے ٹیپ، اور فلیش موجود ہیں۔</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_example">+ کو دبا کر رکھیں، تصاویر تک اوپر سلائیڈ کریں، اور چھوڑ دیں</string>
+
+    <!-- 2026-10-08-01-voice-webrtc-weak-connection -->
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_title">زیادہ مستحکم کالز</string>
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_summary">کمزور کنکشن کی صورت میں کال میں کئی سیکنڈ کی خاموشی کے بجائے محض ہلکا سا خلل آتا ہے۔</string>
+
+    <!-- 2026-10-08-02-mute-sessions -->
+    <string name="settings_whatsnew_entry_mute_sessions_title">سیشنز خاموش کریں</string>
+    <string name="settings_whatsnew_entry_mute_sessions_summary">خاموش سیشنز آپ کی فہرست میں رہتے ہیں لیکن کبھی فوری جائزہ میں شامل نہیں ہوتے اور نہ ہی ان پر نہ پڑھے ہونے کا نقطہ نظر آتا ہے۔</string>
+    <string name="settings_whatsnew_entry_mute_sessions_detail_1">سب کچھ پڑھا ہوا نشان زد کرنے کے لیے فوری جائزہ کو دبا کر رکھیں۔ آپ کے منتظر سیشنز باقی رہتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_mute_sessions_example">ڈراور میں کسی سیشن کو دبا کر رکھیں اور خاموش کریں پر ٹیپ کریں</string>
+
+    <!-- 2026-10-08-03-pair-from-anywhere -->
+    <string name="settings_whatsnew_entry_pair_from_anywhere_title">کہیں سے بھی جوڑیں</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_summary">مشترکہ Wi-Fi یا Tailscale کے بغیر کسی بھی نیٹ ورک سے منسلک ہونے کے لیے اپنے کمپیوٹر پر opencode pair --remote چلائیں۔</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">جو کوڈ نظر آئے اسے اسکین کریں، یا جو لنک پرنٹ ہو اسے چسپاں کریں۔</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote چلائیں، پھر اپنے %1$s پر سرور شامل کریں</string>
+
+    <!-- 2026-10-08-04-drawer-peek -->
+    <string name="settings_whatsnew_entry_drawer_peek_title">سیشنز کب فعال تھے</string>
+    <string name="settings_whatsnew_entry_drawer_peek_summary">یہ دیکھنے کے لیے کہ ہر سیشن آخری بار کب فعال تھا، سیشن کی فہرست کو سیشن کی طرف کھینچیں۔</string>
+    <string name="settings_whatsnew_entry_drawer_peek_detail_1">فہرست پر بائیں جانب سوائپ کرنے سے یہ بند ہو جاتی ہے۔</string>
+    <string name="settings_whatsnew_entry_drawer_peek_example">سیشن کی فہرست کھولیں اور اسے دائیں جانب کھینچیں</string>
+
+    <!-- 2026-10-08-05-dictation-keeps-going -->
+    <string name="settings_whatsnew_entry_dictation_keeps_going_title">بول کر لکھیں اور بھیجیں</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_summary">بول کر لکھنے کے لیے مائیک پر ٹیپ کریں، پھر سیدھا ریکارڈنگ بار سے بھیج دیں، یا پہلے جائزہ لینے کے لیے روکیں پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_1">بات کرنے کے لیے مائیک کو دبا کر رکھیں، لاک کرنے کے لیے اوپر سلائیڈ کریں، یا منسوخ کرنے کے لیے بائیں سلائیڈ کریں۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_2">ایپ سے باہر نکلنے پر بھی ریکارڈنگ جاری رہتی ہے، اور اسے روکنے کے لیے لائیو ایکٹیویٹی موجود ہوتی ہے۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_3">ریکارڈنگ کے دوران سیشن بدلیں تو بھیجیں اسکرین پر کھلے سیشن میں جاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_example">مائیک پر ٹیپ کریں، کوئی جملہ بولیں، اور بھیجیں پر ٹیپ کریں</string>
+
+    <!-- 2026-10-08-06-siri-shortcuts-spotlight -->
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">ایپ ایکشنز اور شارٹ کٹس</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant کے ایپ ایکشنز، ایپ شارٹ کٹس، یا فوری ترتیبات سے کال یا سیشن شروع کریں، یا پیغام بھیجیں۔</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">اپنے حالیہ سیشنز کے لیے ایپ آئیکن کو دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">کہیں “Hey Google، OpenCode میں وائس کال شروع کریں”</string>
+
+    <!-- 2026-10-09-01-working-orb -->
+    <string name="settings_whatsnew_entry_working_orb_title">حالت کا دائرہ</string>
+    <string name="settings_whatsnew_entry_working_orb_summary">کام جاری ہے کے ساتھ اور ذیلی ایجنٹ کارڈز پر موجود ایک دائرہ دکھاتا ہے کہ ایجنٹ کیا کر رہا ہے، اور کام مکمل ہونے پر کاپی بٹن میں بدل جاتا ہے۔</string>
+
+    <!-- 2026-10-09-02-shell-glyph -->
+    <string name="settings_whatsnew_entry_shell_glyph_title">شیل کی سرگرمی</string>
+    <string name="settings_whatsnew_entry_shell_glyph_summary">جاری شیل کا &gt;_ پرامپٹ آؤٹ پٹ آنے کے ساتھ حرکت کرتا ہے۔</string>
+
+    <!-- 2026-10-09-03-math-and-diagrams -->
+    <string name="settings_whatsnew_entry_math_and_diagrams_title">ریاضی اور ڈایاگرامز</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_summary">جوابات میں ریاضی صاف فارمیٹ میں دکھائی دیتی ہے اور Mermaid ڈایاگرامز بنتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_1">ڈایاگرام کو بڑا کرنے کے لیے اس پر ٹیپ کریں، یا اس کا ماخذ دیکھنے کے لیے اسے دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_2">ریاضی آپ کے متن کے سائز کے مطابق ڈھلتی ہے۔</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_example">پیغام بھیجے جانے کے طریقے کا فلو چارٹ مانگیں</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_prompt">پیغام بھیجے جانے کے طریقے کا ایک فلو چارٹ بنائیں</string>
+
+    <!-- 2026-10-09-05-server-switcher -->
+    <string name="settings_whatsnew_entry_server_switcher_title">سرورز تبدیل کریں</string>
+    <string name="settings_whatsnew_entry_server_switcher_summary">آپ جس سرور پر ہیں وہی ڈراور کا عنوان ہے۔ کسی دوسرے سرور پر جانے یا نیا شامل کرنے کے لیے اس پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_1">ترتیبات میں کنکشن لائیو دھڑکن کی طرح نظر آتا ہے، اور سرور کے نام کے ساتھ راؤنڈ ٹرپ دکھائی دیتا ہے۔</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">سرور کا نام تبدیل کریں؛ یہ نام صرف یہی %1$s استعمال کرتا ہے۔</string>
+    <string name="settings_whatsnew_entry_server_switcher_example">ڈراور کھولیں، سرور کے نام پر ٹیپ کریں، اور اپنا دوسرا کمپیوٹر شامل کریں</string>
+
+    <!-- 2026-10-10-01-share-opened-files -->
+    <string name="settings_whatsnew_entry_share_opened_files_title">تصاویر، تصاویر ایپ کی طرح</string>
+    <string name="settings_whatsnew_entry_share_opened_files_summary">سیشن میں تصاویر مکمل نظر آتی ہیں اور تصاویر ایپ کی طرح کھلتی ہیں: زوم کرنے کے لیے پنچ کریں، ان کے درمیان سوائپ کریں، اور بند کرنے کے لیے نیچے کھینچیں۔</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_1">ایجنٹ جس بھی فائل کا ذکر کرے، وہ ایپ میں کھلتی ہے۔</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_2">اشتراک کریں سے آپ کی کھولی ہوئی کوئی بھی چیز تصاویر یا فائلیں میں محفوظ ہو جاتی ہے، بشمول ویڈیوز اور آڈیو۔</string>
+    <string name="settings_whatsnew_entry_share_opened_files_example">ایجنٹ سے چند اسکرین شاٹس پڑھنے کو کہیں، پھر کسی ایک پر ٹیپ کر کے نیچے کھینچیں</string>
+
+    <!-- 2026-10-10-02-call-voice -->
+    <string name="settings_whatsnew_entry_call_voice_title">وائس کالز</string>
+    <string name="settings_whatsnew_entry_call_voice_summary">خالی پیغام کے خانے میں ویو فارم پر ٹیپ کریں اور بات کریں۔ آپ کے بات کرنے کے دوران وائس آپ کے سیشنز میں کام کرتی ہے اور کام مکمل ہونے پر آپ کو بتاتی ہے۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_1">کسی بھی سیشن کا نام لے کر کہیں: وائس اسے کھولتی ہے اور وہاں کام شروع کرتی ہے یا اس کی رہنمائی کرتی ہے۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_2">بات کاٹنے کے لیے درمیان میں بولیں، یا پوچھیں کہ کام کیسا چل رہا ہے۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_3">لائیو کیپشنز کے لیے کال بار پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_4">کال کے نوٹیفکیشن سے خاموش کریں اور ختم کریں، یہاں تک کہ لاک اسکرین پر بھی۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_5">ایجنٹ کے کام کے دوران کال کرنے کے لیے روکیں کو دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_6">ترتیبات ← آواز میں کوئی آواز منتخب کریں۔</string>
+    <string name="settings_whatsnew_entry_call_voice_example">کال شروع کریں اور کہیں “میرا اپ لوڈ فکسز سیشن کھولیں اور ٹیسٹس چیک کریں”</string>
+
+    <!-- 2026-10-10-03-drawer-one-edge -->
+    <string name="settings_whatsnew_entry_drawer_one_edge_title">زیادہ منظم ڈراور</string>
+    <string name="settings_whatsnew_entry_drawer_one_edge_summary">قطاریں ایک ہی کنارے سے شروع ہوتی ہیں، حالت کے نقطے ہر قطار کے آخر میں ہوتے ہیں، اور تلاش کا بٹن اوپر ہے۔</string>
+
+    <!-- 2026-10-11-01-paste-as-a-card -->
+    <string name="settings_whatsnew_entry_paste_as_a_card_title">لمبا چسپاں متن بطور کارڈ</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_summary">لمبا چسپاں متن آپ کی تصاویر کے ساتھ چسپاں شدہ متن کا کارڈ بن جاتا ہے، اور ایجنٹ پھر بھی اسے پورا پڑھتا ہے۔</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_1">پورا چسپاں متن پڑھنے کے لیے کارڈ پر ٹیپ کریں، جہاں کاپی کریں اور اشتراک کریں بھی موجود ہیں۔</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_2">لمبے پیغامات مزید دکھائیں کے ساتھ چند سطروں میں سمٹ جاتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_example">کوئی لمبا لاگ کاپی کریں، اسے پیغام کے خانے میں چسپاں کریں، اور کارڈ پر ٹیپ کریں</string>
+
+    <!-- 2026-10-11-02-ride-out-drops -->
+    <string name="settings_whatsnew_entry_ride_out_drops_title">کمزور سگنل پر بھی کام کرے</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_summary">چند سیکنڈ سگنل نہ ہونے سے اب کوئی کام ناکام نہیں ہوتا۔ بھیجے گئے پیغامات، سیشنز، اور کالز کنکشن کا انتظار کر کے آگے جاری رہتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_1">بھیجیں بٹن ہمیشہ تیار رہتا ہے، اور پیغامات اسی ترتیب سے جاتے ہیں جس میں آپ نے بھیجے ہوں۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_2">جو پیغام نہ جا سکے وہ دوبارہ کوشش کریں کے ساتھ اپنی جگہ پر رہتا ہے، اور دوبارہ کوشش کرنے پر کبھی دو بار نہیں جاتا۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_3">جب آپ کا سرور آف لائن ہو تو ڈراور میں اس کا نام مدھم ہو جاتا ہے۔ دوبارہ کوشش کریں کے لیے اس پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_example">جب آپ کی ٹرین سرنگ میں داخل ہو تو ایک سیشن کھولیں</string>
+
+    <!-- 2026-10-11-03-new-session-recent-projects -->
+    <string name="settings_whatsnew_entry_new_session_recent_projects_title">کسی بھی پروجیکٹ میں شروع کریں</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_summary">نیا سیشن پیغام کے خانے کے اوپر آپ کے حالیہ پروجیکٹس دکھاتا ہے، اور تمام پروجیکٹس سے آپ اپنے کمپیوٹر کا کوئی بھی فولڈر کھول سکتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_1">ٹائپ کرتے وقت آپ کا منتخب کردہ پروجیکٹ پیغام کے خانے کے اوپر رہتا ہے۔</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_2">نئے سیشن سے شروع کی گئی کال آپ کے منتخب کردہ پروجیکٹ میں کام کرتی ہے۔</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_example">نیا سیشن، پھر تمام پروجیکٹس، اور پھر فولڈر منتخب کریں… پر ٹیپ کریں</string>
+
+    <!-- 2026-10-11-04-stop-runs-your-steer -->
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_title">کام کے دوران رہنمائی کریں</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_summary">ایجنٹ کے کام کے دوران پیغام بھیجیں تو وہ پہلے طویل کمانڈز کو پس منظر میں منتقل کر کے اگلے مرحلے پر آپ کا پیغام پڑھتا ہے۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_1">ایک پیغام کے لیے رہنمائی کریں یا قطار میں رکھیں منتخب کرنے کی خاطر بھیجیں کو دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_2">انتظار میں موجود پیغام کو قطار میں منتقل کرنے یا حذف کرنے کے لیے اسے دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_3">روکیں فوراً روکا جا رہا ہے… دکھاتا ہے، اور آپ کا بھیجا ہوا رہنمائی کا پیغام اس کے بعد چلتا ہے۔</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_example">کوئی طویل کمانڈ چلتے ہوئے پیغام بھیجیں اور دیکھیں کہ کمانڈ پس منظر میں چلی جاتی ہے</string>
+
+    <!-- 2026-10-12-01-browser-push-in -->
+    <string name="settings_whatsnew_entry_browser_push_in_title">ایپ کے اندر براؤزر صفحات</string>
+    <string name="settings_whatsnew_entry_browser_push_in_summary">ایپ کے اندر براؤزر کا تجربہ آن ہونے پر، لنک اپنا صفحہ سیشن کے اوپر کھولتا ہے۔ واپس جانے کے لیے کنارے سے سوائپ کریں۔</string>
+
+    <!-- 2026-10-12-02-answer-from-the-bar -->
+    <string name="settings_whatsnew_entry_answer_from_the_bar_title">پیغام کے خانے سے جواب دیں</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_summary">سوالات اور اجازتیں پیغام کے خانے سے ہی کھلتی ہیں، اور آپ وہیں جواب دیتے ہیں: کوئی اختیار منتخب کریں، یا خود ٹائپ کریں یا بول کر لکھوائیں۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_1">اجازتوں میں آپ کے اجازت دینے سے پہلے کمانڈ یا ترمیم دکھائی جاتی ہے۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_2">انکار کریں آپ کا ٹائپ کردہ متن متبادل ہدایت کے طور پر لیتا ہے، تاکہ ایجنٹ کام جاری رکھے۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_3">جواب دینے کے بعد آپ کا ڈرافٹ واپس آ جاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_example">جب ایجنٹ کوئی سوال پوچھے، تو مائیک دبا کر رکھیں اور اپنا جواب بولیں</string>
+
+    <!-- 2026-10-12-03-new-messages-divider -->
+    <string name="settings_whatsnew_entry_new_messages_divider_title">جہاں چھوڑا تھا وہیں سے شروع کریں</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_summary">سیشن پر واپس آنے پر یہ نیچے سے کھلتا ہے، جہاں آپ کی غیر موجودگی میں آئے پیغامات پہلے سے موجود ہوتے ہیں۔ اس کے بجائے بہت سے نئے پیغامات کو نیا کی لکیر سے کھولنے کے لیے، ترتیبات › سیشنز میں نئے پیغامات کا تقسیم کار آن کریں۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_1">ڈراور کھلتے ہی وہ سیشنز ریفریش ہو جاتے ہیں جنہیں آپ کھول سکتے ہیں، تاکہ ٹیپ کرتے ہی تیار ملیں۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_2">واپس آنے پر ریفریش ہونے کے دوران سیشن کا پس منظر کا کام اور سیاق و سباق کا میٹر برقرار رہتا ہے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_example">کوئی طویل کام شروع کریں، دوسرے سیشن میں جائیں، اور جواب آنے پر واپس آئیں</string>
+
+    <!-- 2026-10-12-04-model-list-and-level-meter -->
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_title">نیا ماڈل انتخاب کار</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_summary">ماڈل شیٹ سے ماڈل اور اس کی سوچ کی سطح منتخب کریں، جہاں آپ کے پسندیدہ اوپر ہوتے ہیں۔ پیغام کے خانے سے کھلنے والی فہرست آزمانے کے لیے، ترتیبات → تجرباتی میں نیا ماڈل انتخاب کار آن کریں۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_1">جب کوئی ماڈل سطحیں فراہم کرے تو ماڈل شیٹ میں سوچ مینو استعمال کریں۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_2">کسی ماڈل کو پسندیدہ میں شامل کرنے کے لیے اسے سوائپ کریں۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_3">سیشن میں ایک ہلکی لکیر یہ نشان زد کرتی ہے کہ آپ نے ماڈل یا سطح کہاں بدلی۔</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_example">پیغام کے خانے میں ماڈل پر ٹیپ کریں اور سوچ کی سطح منتخب کریں</string>
+
+    <!-- 2026-10-12-05-run-error-line -->
+    <string name="settings_whatsnew_entry_run_error_line_title">جب کوئی عمل ناکام ہو</string>
+    <string name="settings_whatsnew_entry_run_error_line_summary">جو عمل وقت سے پہلے رک جائے وہ سادہ الفاظ میں وجہ بتاتا ہے اور آگے بڑھنے کا ایک راستہ دیتا ہے: ترمیم کریں، مختصر کریں، ماڈل بدلیں، یا دوبارہ کوشش کریں۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_1">ترمیم کریں آپ کا پیغام واپس لے کر دوبارہ لکھنے کے لیے پیغام کے خانے میں ڈال دیتا ہے۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_2">مکمل خرابی دیکھنے اور اسے کاپی کرنے کے لیے لکیر کو دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_3">جب ایجنٹ خود دوبارہ کوشش کرے گا، تو کام جاری ہے اگلی کوشش تک الٹی گنتی دکھاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_run_error_line_example">جب کوئی جواب رک جائے، تو ترمیم کریں پر ٹیپ کریں، پیغام دوبارہ لکھیں، اور پھر بھیجیں</string>
+
+    <!-- 2026-10-12-06-transcript-keyboard-space -->
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_title">کی بورڈ صفائی سے بند ہوتا ہے</string>
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_summary">کی بورڈ کو نیچے کھینچ کر بند کرنے پر اب آخری پیغام کے نیچے خالی جگہ نہیں رہتی۔</string>
+
+    <!-- 2026-10-12-07-share-sheet-sends -->
+    <string name="settings_whatsnew_entry_share_sheet_sends_title">شیئر شیٹ سے بھیجیں</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">OpenCode پر کچھ بھی شیئر کریں، سیشن منتخب کریں، پیغام شامل کریں، اور ایپ کھولے بغیر بھیج دیں۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">آپ کے حالیہ سیشنز شیئر شیٹ کی اوپری قطار میں نظر آتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON فائلیں اور برآمدات اپنے اصل ناموں کے ساتھ بطور فائلیں منسلک ہوتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">OpenCode میں جاری رکھیں وہ سیشن کھولتا ہے جس کے پیغام کے خانے میں آپ کی شیئر کردہ چیز موجود ہوتی ہے۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">اگر یہ نہ جا سکے، تو بعد میں بھیجیں اسے اگلی بار ایپ کھولنے پر بھیج دیتا ہے۔</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">OpenCode پر اسکرین شاٹ شیئر کریں، سوال ٹائپ کریں، اور بھیجیں پر ٹیپ کریں</string>
+
+    <!-- 2026-10-12-09-drawer-keeps-keyboard -->
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">کی بورڈ ڈراور کے ساتھ سرکتا ہے</string>
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_summary">ٹائپ کرتے ہوئے سیشن فہرست کھولنے پر آپ کا پیغام مرکوز رہتا ہے، اور کی بورڈ سیشن کے ساتھ ایک طرف سرک جاتا ہے۔</string>
+
+    <!-- 2026-10-12-10-whats-new-page -->
+    <string name="settings_whatsnew_entry_whats_new_page_title">نیا کیا ہے، اب مزید سادہ</string>
+    <string name="settings_whatsnew_entry_whats_new_page_summary">“نیا کیا ہے” اب ترتیبات کی طرح ایک صفحے کے طور پر کھلتا ہے، جہاں ہر فیچر کے لیے الگ صفحہ اور تمام اصلاحات یہاں جمع ہیں۔</string>
+
+    <!-- 2026-10-12-11-catch-up-returns-to-drawer -->
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_title">فوری جائزہ سے ڈراور پر واپسی</string>
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_summary">فوری جائزہ سے نکلنے پر آپ واپس سیشنز کی فہرست میں وہیں پہنچتے ہیں جہاں آپ نے اسے چھوڑا تھا۔</string>
+
+    <!-- 2026-10-12-12-transcript-day-stamps -->
+    <string name="settings_whatsnew_entry_transcript_day_stamps_title">ٹرانسکرپٹ میں دنوں کے نشان</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_summary">کئی دنوں تک چلنے والے سیشن میں ہر دن کے پہلے پیغام کے اوپر دن دکھایا جاتا ہے، جیسے “بدھ 8:24 صبح”، اور ایک گھنٹے کے وقفے کے بعد بھیجے گئے پیغام کے اوپر وقت نظر آتا ہے۔</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_1">دن کے لیے آج، کل، یا اسی ہفتے میں دن کا نام لکھا ہوتا ہے، ورنہ تاریخ دکھائی جاتی ہے۔</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_2">رہنمائی اور قطار میں شامل پیغامات پر انتظار کے دوران وقت یا دن کا نشان نہیں لگتا۔</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_example">کوئی سیشن کھولیں جو آپ نے اس ہفتے کے شروع میں چلایا تھا اور اوپر اسکرول کریں</string>
+
+    <!-- 2026-10-12-13-rich-link-previews -->
+    <string name="settings_whatsnew_entry_rich_link_previews_title">لنک کا پیش منظر</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_summary">جواب کے نیچے لنکس ایک ایک سطر میں بتاتے ہیں کہ وہ کیا ہیں: عنوان اور حیثیت کے ساتھ کوئی پل ریکویسٹ یا ایشو، کمٹ، ویڈیو یا صفحہ۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_1">GitHub پل ریکویسٹس، ایشوز، کمٹس اور ریپوزٹریز اپنا عنوان دکھاتی ہیں، اور کھلا، مرج شدہ یا بند کی حیثیت رنگ میں نظر آتی ہے۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_2">X پوسٹس میں پوسٹ کرنے والے کا نام اور تحریر، YouTube لنکس میں ان کا عنوان، اور دیگر صفحات پر لنک سے لیا گیا نام نظر آتا ہے۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_3">پہلے تین لنکس نظر آتے ہیں؛ باقی دیکھنے کے لیے “کاپی کریں” کے ساتھ “مزید” پر ٹیپ کریں، اور انہیں سمیٹنے کے لیے دوبارہ ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_4">بڑے پیش منظر، لنک کاپی کریں اور اشتراک کریں کے لیے کسی لنک کو دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_example">ایجنٹ سے پوچھیں کہ اس ہفتے کسی ریپوزٹری میں کیا تبدیلی آئی</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_prompt">اس ہفتے میری زیرِ استعمال کسی GitHub ریپوزٹری میں کیا تبدیلیاں آئیں؟ لنکس بھی شامل کریں۔</string>
+
+    <!-- 2026-10-13-01-rolling-numbers -->
+    <string name="settings_whatsnew_entry_rolling_numbers_title">گھومتے ہوئے نمبر</string>
+    <string name="settings_whatsnew_entry_rolling_numbers_summary">پس منظر کے کام کے کیپسول، سیشن شیٹ، “N استعمال کیے” سطروں، اور فوری جائزہ میں لائیو گنتی ہندسہ بہ ہندسہ بدلتی ہے۔</string>
+
+    <!-- 2026-10-13-02-grouped-steering -->
+    <string name="settings_whatsnew_entry_grouped_steering_title">گروپ کیے گئے پیغامات</string>
+    <string name="settings_whatsnew_entry_grouped_steering_summary">لگاتار بھیجے گئے پیغامات ایک بلاک کی صورت میں اکٹھے نظر آتے ہیں، اور ایجنٹ کے منتظر رہنمائی پیغامات پر ایک ہی “رہنمائی” لیبل ہوتا ہے۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_1">لگاتار ببلز ایک دوسرے کے قریب رہتے ہیں اور جہاں ملتے ہیں وہاں ان کے کونے جڑ جاتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_2">بلاک کے اندر تصاویر اور فائلیں اپنی گول شکل برقرار رکھتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_3">جیسے ہی ایجنٹ ہر پیغام لیتا ہے، وہ ایک ہی حرکت میں اوپر اپنی جگہ پر آ جاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_grouped_steering_example">جب ایجنٹ کام کر رہا ہو تو جلدی جلدی تین پیغامات بھیجیں، جن میں ایک تصویر بھی ہو</string>
+
+    <!-- 2026-10-13-03-inline-tool-rows -->
+    <string name="settings_whatsnew_entry_inline_tool_rows_title">ٹول اور سوال کی سادہ سطریں</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_summary">ٹول گروپس اور جواب دیے گئے سوالات کوڈ کی طرح پوری چوڑائی والی پٹی میں کھلتے ہیں، اور لگاتار پڑھنے کی کارروائیاں ایک ہی سطر میں ضم ہو جاتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_1">سمٹے ہوئے گروپس میں “N ٹولز استعمال کیے” لکھا ہوتا ہے اور ناکام ٹول کالز سرخ رنگ میں نمایاں ہوتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_2">“چلائیں” سطروں میں ان ٹولز کے نام ہوتے ہیں جنہیں اسکرپٹ نے کال کیا، اور “ہنر” سطروں میں ہنر کا نام ہوتا ہے۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_3">جواب دیے گئے سوالات میں پرامپٹ اور دیے گئے تمام اختیارات نظر آتے ہیں، اور آپ کے انتخاب پر نشان لگا ہوتا ہے۔</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_example">سیشن میں “N ٹولز استعمال کیے” کی سطر پر ٹیپ کر کے اس کی پٹی کھولیں</string>
+
+    <!-- 2026-10-13-04-mac-motion-playgrounds -->
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_title">Mac پر پلے گراؤنڈ کنٹرولز</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_summary">ڈویلپر موڈ آن ہونے پر اپنے Mac کے ساتھ ٹیوننگ جوڑیں تاکہ پلے گراؤنڈ اینیمیشنز کو سست رفتار میں دوبارہ چلا سکیں اور کیپچر کیے گئے فریمز کا معائنہ کر سکیں۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_1">Mac کے کنٹرولز صفحے پر پلے گراؤنڈ کا انتخاب، پری سیٹس اور ری پلے کنٹرولز ہوتے ہیں؛ فون پر صرف پلے گراؤنڈ نظر آتا ہے۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_2">مختصر کارڈز دکھاتے ہیں کہ اسکرین پر کون سے کنٹرولز ہیں، جن میں حرکت اور فاصلے کے لیے نامزد پری سیٹس اور اصل انداز بحال کرنے کے لیے Native شامل ہے؛ ہر پری سیٹ اپنی تمام قدریں ایک ہی اپ ڈیٹ میں لاگو کرتا ہے۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_3">Mac منسلک ہونے پر تیرتا ہوا ٹیوننگ پینل چھپ جاتا ہے؛ اسے ٹیوننگ اشارے سے واپس لائیں اور نکلنے کے لیے “پلے گراؤنڈ سے باہر نکلیں” منتخب کریں۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_4">مقررہ منظرنامے ایک ہی نمونہ سیشن دوبارہ چلاتے ہیں تاکہ آپ بلڈز کے درمیان حرکت کا موازنہ کر سکیں۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_5">ری پلے نئے سرے سے شروع ہوتے ہیں اور رہنمائی و قطار میں شامل پیغامات کو انتظار میں رکھنے کے بجائے پہنچا دیتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_6">Mac کا Review Player آپ کو کیپچر شدہ جیومیٹری مرحلہ وار دیکھنے، کسی فریم پر نشان لگانے اور اینیمیشن کی رائے بھیجنے دیتا ہے۔</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_example">ترتیبات ← ڈویلپر کھولیں، Mac ٹیوننگ صفحے سے جوڑیں، پھر 0.25× پر ٹرانسکرپٹ ← Stream Reply آزمائیں</string>
+
+    <!-- 2026-10-13-05-catch-up-flicks -->
+    <string name="settings_whatsnew_entry_catch_up_flicks_title">فوری جائزہ میں آسان سوائپس</string>
+    <string name="settings_whatsnew_entry_catch_up_flicks_summary">فوری جائزہ میں ہلکا سا جھٹکا یا مختصر ڈریگ کارڈ کو واپس لوٹانے کے بجائے آگے بڑھا دیتا ہے۔</string>
+
+    <!-- 2026-10-14-01-settings-grouped-by-purpose -->
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_title">زیادہ واضح ترتیبات</string>
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_summary">تجرباتی فیچرز اور ڈویلپر ٹولز ترتیبات ← تجرباتی میں، ایپ کی اطلاعات “اطلاعات” میں، اور کال ہسٹری “آواز” میں ملیں گی۔</string>
+
+    <!-- 2026-10-14-02-send-ats-recovery -->
+    <string name="settings_whatsnew_entry_send_ats_recovery_title">قابلِ اعتماد ترسیل</string>
+    <string name="settings_whatsnew_entry_send_ats_recovery_summary">اگر iOS پہلے سے کام کرنے والے سرور کنکشن کو لمحہ بھر کے لیے مسترد کر دے تو پیغامات خود بخود دوبارہ بھیجے جاتے ہیں۔</string>
+
+    <!-- 2026-10-14-03-keyboard-menus-and-header -->
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_title">زیادہ مستحکم کی بورڈ اور مینو</string>
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_summary">ٹائپنگ کے دوران کی بورڈ نیچے کیے یا کنٹرولز ہلائے بغیر منسلکات کھولنے کے لیے + پر ٹیپ کریں؛ کی بورڈ کی حرکت کے دوران ہیڈر کا بلر اپنی جگہ قائم رہتا ہے۔</string>
+
+    <!-- 2026-10-14-04-open-links-in-apps -->
+    <string name="settings_whatsnew_entry_open_links_in_apps_title">لنکس اپنی ایپس میں کھلتے ہیں</string>
+    <string name="settings_whatsnew_entry_open_links_in_apps_summary">لنک اپنی متعلقہ ایپ میں کھلتا ہے، جیسے GitHub یا YouTube؛ ایپ کے اندر براؤزر کا تجربہ آن ہونے پر لنک کو دبا کر رکھیں اور “ایپ براؤزر میں کھولیں” منتخب کریں۔</string>
+
+    <!-- 2026-10-14-05-session-list-quiet-hierarchy -->
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_title">آسانی سے پڑھی جانے والی سیشن فہرست</string>
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_summary">پن شدہ اور حالیہ کے عنوانات چھوٹے سرمئی فونٹ میں ہلکے رہتے ہیں، نہ پڑھے گئے اور منتظر سیشنز درمیانے وزن میں نمایاں ہوتے ہیں، اور پڑھے جا چکے سیشنز تھوڑے مدھم نظر آتے ہیں۔</string>
+
+    <!-- 2026-10-14-06-queued-messages-fitted-sheet -->
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_title">قطار میں شامل پیغامات کا بہتر انداز</string>
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_summary">قطار میں شامل پیغامات کی شیٹ صرف آپ کی قطار جتنی اونچی ہوتی ہے، جس میں نمبر والی سطریں اور پیغام ابھی بھیجنے یا منسوخ کرنے کے سادہ بٹن ہوتے ہیں۔</string>
+
+    <!-- 2026-10-14-07-control-center-sessions -->
+    <string name="settings_whatsnew_entry_control_center_sessions_title">سیشن کے لیے ٹائلز</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_summary">ایک ٹیپ میں کوئی سیشن کھولنے یا اس میں کال شروع کرنے کے لیے فوری ترتیبات کی ٹائل شامل کریں۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_1">نئی “سیشن کھولیں” ٹائل آپ کا منتخب کردہ سیشن کھولتی ہے۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_2">“کال شروع کریں” آپ کے منتخب کردہ یا کسی نئے سیشن میں کال کر سکتا ہے۔ جب تک آپ اسے تبدیل نہ کریں، یہ آخری بار دیکھے گئے سیشن میں کال کرتا ہے۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_3">اپنے پن شدہ اور حالیہ سیشنز میں سے انتخاب کریں؛ ٹائل پر سیشن کا موجودہ عنوان نظر آتا ہے۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ٹائلز صرف ایپ کھولتی ہیں: جب تک آپ بولیں یا ٹائپ نہ کریں، کچھ نہیں بھیجا جاتا۔</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">فوری ترتیبات کھولیں، ترمیم کریں پر ٹیپ کریں، اور OpenCode کی سیشن کھولیں ٹائل کو اپنی جگہ پر کھینچ کر رکھیں</string>
+
+    <!-- 2026-10-15-01-settings-keyboard-down -->
+    <string name="settings_whatsnew_entry_settings_keyboard_down_title">ترتیبات کے اوپر کی بورڈ نہیں</string>
+    <string name="settings_whatsnew_entry_settings_keyboard_down_summary">ٹائپ کرتے وقت ڈراور سے ترتیبات کھولنے پر کی بورڈ ترتیبات کے اوپر رہنے کے بجائے بند ہو جاتا ہے۔</string>
+
+    <!-- 2026-10-15-02-session-list-sidebar-grey -->
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_title">زیادہ کشادہ سیشن فہرست</string>
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_summary">سیشن فہرست کا عنوان اب بڑا ہے اور پن شدہ اور حالیہ کے سرمئی ہیڈرز بھی بڑے ہیں جن کے اوپر زیادہ جگہ ہے؛ اسے دیکھنے کے لیے ڈراور کھولیں۔</string>
+
+    <!-- 2026-10-15-03-voice-varied-acknowledgements -->
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_title">کالز پر بار بار “چیک کر رہا ہوں” نہیں</string>
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_summary">کال پر آواز ہر درخواست کے جواب میں “چیک کر رہا ہوں” کہنے کے بجائے آپ کی بات کے مطابق جواب دیتی ہے، اور جس درخواست کے دوران آپ بولتے رہیں وہ اب دو بار نہیں بھیجی جاتی۔</string>
+
+    <!-- 2026-10-15-04-smoother-streaming -->
+    <string name="settings_whatsnew_entry_smoother_streaming_title">زیادہ ہموار اسٹریمنگ جوابات</string>
+    <string name="settings_whatsnew_entry_smoother_streaming_summary">اسٹریمنگ جواب کی نئی سطر مدھم ہوئے یا جھپکے بغیر ظاہر ہوتی ہے، قطاریں اب اپنے متن سے آگے بڑھ کر واپس نہیں سمٹتیں، اور فہرست کے آئٹمز اور عنوانات فالتو ڈیش یا ہیش کے بجائے اپنی اصل شکل میں نظر آتے ہیں۔</string>
+
+    <!-- 2026-10-15-05-model-list-sheet -->
+    <string name="settings_whatsnew_entry_model_list_sheet_title">ماڈل فہرست بطور شیٹ</string>
+    <string name="settings_whatsnew_entry_model_list_sheet_summary">نیا ماڈل پکر تجربہ آن ہونے پر، پیغام کا خانہ کی بورڈ کی جگہ ماڈلز کی شیٹ میں بدل جاتا ہے، کی بورڈ نیچے چلا جاتا ہے، اور چاہے آپ اسے جتنی تیزی سے کھولیں اور بند کریں یہ ہمواری سے واپس سمٹ جاتا ہے۔</string>
+
+    <!-- 2026-10-15-06-queued-pill-whole-title -->
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_title">قطار میں شامل مکمل تعداد</string>
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_summary">کمپوزر کے اوپر قطار والا پِل کٹ کر “2 قطار…” بننے کے بجائے مکمل “2 قطار میں شامل” دکھاتا ہے، اور دیگر جگہوں پر مسلسل گنتی کے تمام حروف بھی پورے نظر آتے ہیں۔</string>
+
+    <!-- 2026-10-16-01-plus-menu-photo-sheet -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_title">کی بورڈ کی جگہ تصاویر</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_summary">نیا پلس مینو تجربہ آن ہونے پر، تصاویر پر ٹیپ کرنے سے + مینو کی بورڈ کی جگہ آپ کی تصاویر کی شیٹ بن جاتا ہے، اور + دبا کر رکھنے سے تازہ ترین تصاویر نظر آتی ہیں: کسی تصویر تک سلائیڈ کر کے چھوڑ دیں تو وہ شامل ہو جائے گی۔</string>
+
+    <!-- 2026-10-16-02-composer-large-text-targets -->
+    <string name="settings_whatsnew_entry_composer_large_text_targets_title">کمپوزر میں آسان ٹیپ</string>
+    <string name="settings_whatsnew_entry_composer_large_text_targets_summary">بڑے متن کے سائز میں کمپوزر کے بٹنوں پر ٹیپ کرنا اب زیادہ آسان ہے۔</string>
+
+    <!-- 2026-10-16-03-project-pick-haptic -->
+    <string name="settings_whatsnew_entry_project_pick_haptic_title">نئے پروجیکٹ پر ہلکا ٹِک</string>
+    <string name="settings_whatsnew_entry_project_pick_haptic_summary">نئے سیشن کے لیے پیغام کے خانے کے اوپر یا تمام پروجیکٹس میں کوئی دوسرا پروجیکٹ منتخب کرنے پر ہلکا سا ٹِک محسوس ہوتا ہے۔</string>
+
+    <!-- 2026-10-16-04-fork-opens-copy -->
+    <string name="settings_whatsnew_entry_fork_opens_copy_title">فورک کرنے پر کاپی کھلتی ہے</string>
+    <string name="settings_whatsnew_entry_fork_opens_copy_summary">سیشن کی تفصیلات میں فورک کریں پر ٹیپ کرنے سے اب دوبارہ اس کی کاپی کھلتی ہے۔</string>
+
+    <!-- 2026-10-16-05-transcript-row-targets -->
+    <string name="settings_whatsnew_entry_transcript_row_targets_title">آسان ٹیپ</string>
+    <string name="settings_whatsnew_entry_transcript_row_targets_summary">سیشن شیٹ کے عنوان پر ٹیپ کرنا اب زیادہ آسان ہے، اور VoiceOver اور Voice Control اب بول کر لکھواتے وقت چھپے ہوئے کمپوزر بٹنوں تک نہیں پہنچتے۔</string>
+
+    <!-- 2026-10-16-06-image-previews -->
+    <string name="settings_whatsnew_entry_image_previews_title">تصاویر کے پیش منظر</string>
+    <string name="settings_whatsnew_entry_image_previews_summary">ایجنٹ جن تصاویر کا ذکر کرتا ہے وہ بینٹو لے آؤٹ میں پیش منظر کے طور پر دکھائی دیتی ہیں، اور جو فائلیں موجود نہ ہوں ان کے بارے میں بتا دیا جاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_1">پیش منظر اسی پیراگراف کے نیچے نظر آتے ہیں جس میں ان کا ذکر ہو۔</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_2">کسی تصویر کو فل اسکرین پر کھولنے کے لیے اس پر ٹیپ کریں اور جواب کی تصاویر دیکھنے کے لیے سوائپ کریں۔</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_3">سیشن کے فولڈر سے باہر موجود تصاویر لوڈ ہونے سے پہلے آپ کے ٹیپ کا انتظار کرتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_image_previews_example">ایجنٹ سے اپنے پروجیکٹ کے اسکرین شاٹس دکھانے کو کہیں۔</string>
+    <string name="settings_whatsnew_entry_image_previews_prompt">مجھے اس پروجیکٹ کے اسکرین شاٹس دکھائیں۔</string>
+
+    <!-- 2026-10-16-07-connection-error-details -->
+    <string name="settings_whatsnew_entry_connection_error_details_title">کنکشن کی خرابیاں اصل وجہ بتاتی ہیں</string>
+    <string name="settings_whatsnew_entry_connection_error_details_summary">کنکشن کی خرابیوں میں خرابی کا کوڈ، آزمایا گیا پتہ، اور DNS کا نتیجہ دکھایا جاتا ہے، اور جب کوئی tailnet نام Tailscale سے باہر حل ہو تو مدد بھی ملتی ہے۔</string>
+
+    <!-- 2026-10-16-08-outage-reconnect-delay -->
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_title">تیز تر دوبارہ کنکشن</string>
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_summary">بندش کے بعد سرور واپس آنے پر سیشنز جلدی اپ ڈیٹ ہو جاتے ہیں۔</string>
+
+    <!-- 2026-10-17-01-every-running-subagent -->
+    <string name="settings_whatsnew_entry_every_running_subagent_title">ہر جاری ذیلی ایجنٹ</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_summary">کمپوزر کے اوپر ذیلی ایجنٹس کی گنتی میں دیگر ذیلی ایجنٹس کے اندر چلنے والے اور 100 سے زیادہ والے سیشنز کے ذیلی ایجنٹس بھی شامل ہیں، بالکل TUI کی طرح۔</string>
+
+    <!-- 2026-10-17-02-session-view-refined-standard -->
+    <string name="settings_whatsnew_entry_session_view_refined_standard_title">جوابات کی زیادہ واضح لکھائی</string>
+    <string name="settings_whatsnew_entry_session_view_refined_standard_summary">لیول 3 کے عنوانات بولڈ متن سے نمایاں ہو گئے ہیں، عام تحریر تھوڑی ہلکی کر دی گئی ہے تاکہ بولڈ متن ابھر کر نظر آئے، اور پیراگراف اور کوڈ بلاکس کے درمیان تھوڑی مزید کشادگی ہے۔</string>
+
+    <!-- 2026-10-17-03-bottom-follow-on-load -->
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_title">سب سے نیچے رہیں</string>
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_summary">تاخیر سے آنے والا مواد لوڈ ہوتے وقت سیشنز سب سے نیچے ہی رہتے ہیں۔</string>
+
+    <!-- 2026-10-17-04-drafts-stay-put -->
+    <string name="settings_whatsnew_entry_drafts_stay_put_title">ڈرافٹس محفوظ رہتے ہیں</string>
+    <string name="settings_whatsnew_entry_drafts_stay_put_summary">اگر ایپ پس منظر میں بند ہو جائے تب بھی ڈرافٹس، منسلک تصاویر اور مقامات، اور بھیجے جانے کے منتظر پیغامات اپنی جگہ محفوظ رہتے ہیں۔</string>
+
+    <!-- 2026-10-18-01-themes -->
+    <string name="settings_whatsnew_entry_themes_title">تھیمز</string>
+    <string name="settings_whatsnew_entry_themes_summary">سیشنز کو کوئی تھیم دیں، جیسے Tokyo Night، Catppuccin، Dracula، Rosé Pine یا GitHub، اور دیکھتے ہوئے لائیو پیش منظر پائیں۔</string>
+    <string name="settings_whatsnew_entry_themes_detail_1">تھیمز ٹرانسکرپٹ، آپ کے پیغامات، کوڈ، سنٹیکس، تبدیلیوں اور لنکس کو رنگین بناتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_themes_detail_2">ظاہری شکل میں موڈ سے روشن، تاریک یا سسٹم منتخب کیا جا سکتا ہے۔</string>
+    <string name="settings_whatsnew_entry_themes_detail_3">کنٹرولز ہر تھیم میں اپنی اصل Liquid Glass شکل برقرار رکھتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_themes_example">ترتیبات ← ظاہری شکل ← تھیم کھولیں اور Tokyo Night آزمائیں۔</string>
+
+    <!-- 2026-10-18-02-return-key-sends -->
+    <string name="settings_whatsnew_entry_return_key_sends_title">Return کلید کی ترتیب</string>
+    <string name="settings_whatsnew_entry_return_key_sends_summary">جب آپ چاہیں کہ Return سے نئی سطر شامل ہو تو ترتیبات میں “Return کلید سے بھیجیں” آف کر دیں، یا ہارڈویئر کی بورڈ پر Command-Return اور Shift-Return استعمال کریں۔</string>
+
+    <!-- 2026-10-18-03-quote-replies -->
+    <string name="settings_whatsnew_entry_quote_replies_title">جوابات کا اقتباس</string>
+    <string name="settings_whatsnew_entry_quote_replies_summary">اسسٹنٹ کے جواب میں متن منتخب کریں اور اقتباس پر ٹیپ کر کے اسے اقتباس کارڈ کے طور پر اپنے پیغام میں شامل کریں۔</string>
+
+    <!-- 2026-10-18-04-launch-bloom -->
+    <string name="settings_whatsnew_entry_launch_bloom_title">لانچ بلوم</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">ایپ کو نئے سرے سے کھولنے پر OpenCode کا نشان اندر سمٹ کر آپ کے سیشن میں کھِل اٹھتا ہے۔</string>
+
+    <!-- 2026-10-18-05-drag-to-pin -->
+    <string name="settings_whatsnew_entry_drag_to_pin_title">پن کرنے کے لیے سیشن کھینچیں</string>
+    <string name="settings_whatsnew_entry_drag_to_pin_summary">کسی بھی سیشن کو دبا کر رکھیں اور اوپر پن شدہ میں کھینچ کر لے جائیں تاکہ وہ وہیں پن ہو جائے، یا پن ہٹانے کے لیے کسی پن شدہ سیشن کو نیچے حالیہ میں کھینچ لائیں۔</string>
+
+    <!-- 2026-10-19-01-call-tray-colour-blend -->
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_title">زیادہ ہموار کال بٹن</string>
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_summary">کال ٹرے تجربہ آن ہونے پر، کال شروع ہوتے ہی کال بٹن پس منظر میں جھپکنے کے بجائے سیدھا سرخ ختم کریں بٹن میں گھل مل جاتا ہے، اور کال کاٹنے پر واپس بدل جاتا ہے۔</string>
+
+    <!-- 2026-10-19-02-optical-insets -->
+    <string name="settings_whatsnew_entry_optical_insets_title">متوازن کنٹرولز</string>
+    <string name="settings_whatsnew_entry_optical_insets_summary">کمپوزر کے + اور مائیک، پس منظر کے کام اور قطار میں شامل پِلز کے آئیکون، اور سائیڈ بار میں نیا سیشن کا نشان اب اپنے شیشے کے گول کناروں کے بالکل درمیان میں نظر آتے ہیں۔ شیل کا آئیکون اب ٹمٹماتے کرسر کے بغیر ذیلی ایجنٹ کے گولے جیسا ایک دائرہ ہے، اور جب دونوں جاری ہوں تو ساتھ ساتھ دکھائی دیتے ہیں۔</string>
+
+    <!-- 2026-10-19-03-smart-dictation-audio -->
+    <string name="settings_whatsnew_entry_smart_dictation_audio_title">موسیقی کے ساتھ بول کر لکھنے میں بہتری</string>
+    <string name="settings_whatsnew_entry_smart_dictation_audio_summary">موسیقی چلتے ہوئے بول کر لکھنے پر AirPods میں آواز اسٹیریو میں رہتی ہے اور ایک منٹ بعد کٹتی نہیں، اور صرف فون پر آواز ایئرپیس کے بجائے اسپیکر پر ہی رہتی ہے۔</string>
+
+    <!-- 2026-10-19-04-interrupted-hand -->
+    <string name="settings_whatsnew_entry_interrupted_hand_title">بیچ میں رکنے پر ہاتھ کا نشان</string>
+    <string name="settings_whatsnew_entry_interrupted_hand_summary">بیچ میں رکنے والے رن اور شیل پر اب اٹھا ہوا ہاتھ دکھائی دیتا ہے، اور جس شیل کو آپ روکتے ہیں اس پر «روک دیا گیا» کے بجائے «بیچ میں روکا گیا» لکھا آتا ہے۔</string>
+
+    <!-- 2026-10-19-05-autocomplete-fast-scroll -->
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_title">تیز تر خودکار تکمیل</string>
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_summary">کمپوزر میں خودکار تکمیل کا تجربہ آن ہونے پر ٹائپ کرتے وقت تجاویز فوراً ساتھ چلتی ہیں، اور فہرست کو کھینچنے سے کوئی قطار منتخب ہوئے بغیر اسکرول ہوتا ہے۔</string>
+
+    <!-- 2026-10-19-06-experimental-groups -->
+    <string name="settings_whatsnew_entry_experimental_groups_title">گروپ کردہ تجربات</string>
+    <string name="settings_whatsnew_entry_experimental_groups_summary">ترتیبات ← تجرباتی میں تجربات کو گروپوں میں تقسیم کر دیا گیا ہے، اور کالز کے لیے کال اسٹائل کا ایک ہی انتخاب ہے۔</string>
+
+    <!-- 2026-10-19-07-model-picker-standard-sheet -->
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_title">معیاری شیٹ میں ماڈل پکر</string>
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_summary">نئے ماڈل پکر کا تجربہ آن ہونے پر، پیغام باکس میں ماڈل پر ٹیپ کرنے سے ایک معیاری شیٹ کھلتی ہے جہاں ہر ماڈل کا اپنا سوچ کی سطح کا مینو ہوتا ہے۔ پرانا پکر اب ترتیبات › تجرباتی میں «حسب ضرورت ماڈل پکر» کے نام سے موجود ہے۔</string>
+
+    <!-- 2026-10-19-08-problem-reports-reach-session -->
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_title">رپورٹس سیشن تک پہنچتی ہیں</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_summary">مسئلہ رپورٹ کریں اب آپ کا نوٹ اسی سیشن میں بھی بھیجتا ہے جہاں سے آپ نے رپورٹ کی تھی، اور ایجنٹ کے پڑھنے کے لیے مکمل رپورٹ منسلک ہوتی ہے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_1">پیغام کے آغاز میں مسئلے کی رپورٹ کی سطر، آپ کا نوٹ، رپورٹ ID اور اپ لوڈ شدہ ٹریس کا لنک ہوتا ہے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_2">ڈیوائس، بلڈ، اسکرین، ٹائم لائن اور ایپ لاگ ایک منسلک فائل کے طور پر آتے ہیں، بالکل اسی طرح جیسے آپ خود کوئی فائل منسلک کرتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_3">ہوم سے یہ آپ کے حالیہ ترین سیشن میں جاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_4">اگر اپ لوڈ ناکام ہو جائے تو نوٹ اور خلاصہ پھر بھی پہنچ جاتے ہیں اور اس کی اطلاع دیتے ہیں؛ اس کے بعد «دوبارہ کوشش کریں» صرف ٹریس کا لنک بھیجتا ہے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_5">پہنچنے پر «سیشن میں بھیج دیا گیا» کی تصدیق دکھائی دیتی ہے۔</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_example">کسی سیشن کا مینو کھولیں، «مسئلہ رپورٹ کریں» منتخب کریں، نوٹ لکھیں اور «بھیجیں» پر ٹیپ کریں</string>
+
+    <!-- 2026-10-19-09-team-scrawl-feedback -->
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_title">ٹیم Scrawl فیڈبیک</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_summary">اپنے ذاتی لنک سے ٹیم فیڈبیک میں شامل ہوں تاکہ تین انگلیوں والی Scrawl ریکارڈنگز اور حساس معلومات کے بغیر تشخیصی ڈیٹا مسائل کے بورڈ کی مشترکہ قطار میں بھیج سکیں۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_1">اپنا opencode://team/join لنک کھولیں تاکہ جائزہ لے سکیں کہ کیا جمع کیا جاتا ہے اور اسے قبول کریں۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_2">تین مراحل پر مشتمل انٹرایکٹو ٹیوٹوریل آپ کو تین انگلیاں دبا کر رکھنے، بولنے اور ڈرائنگ کرنے، اور ٹیسٹ لین میں مشقی کلپ بھیجنے کا طریقہ سکھاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_3">ہر ریکارڈنگ کے ساتھ حساس معلومات کے بغیر وہی ٹائم لائن، ایپ لاگ اور Motion Watch تشخیصی ڈیٹا منسلک ہوتا ہے جو «مسئلہ رپورٹ کریں» میں ہوتا ہے۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_4">ترتیبات › ڈویلپر میں جا کر کسی بھی وقت ٹیوٹوریل دوبارہ دیکھیں یا ٹیم فیڈبیک چھوڑ دیں۔</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_example">اپنے ٹیم فیڈبیک کی حالت دیکھنے یا ٹیوٹوریل دوبارہ چلانے کے لیے ترتیبات › ڈویلپر کھولیں۔</string>
+
+    <!-- 2026-10-19-10-scrawl-faster-start -->
+    <string name="settings_whatsnew_entry_scrawl_faster_start_title">Scrawl کا تیز تر آغاز</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_summary">مائیکروفون اور ریکارڈر شروع ہوتے وقت ہی Scrawl کے کنٹرولز سامنے آ جاتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_1">ریکارڈنگ تیار ہوتے وقت ڈرا، بھیجیں اور مسترد کریں کے ٹیپس محفوظ رہتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_2">تین انگلیاں دبا کر رکھنے سے مائیکروفون وقت سے پہلے شروع ہوئے بغیر اوورلے تیار ہو جاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_3">آڈیو روٹ تبدیل ہونے کے دوران Scrawl کا مائیکروفون دوبارہ شروع ہونے پر آنے والا کریش ٹھیک کر دیا گیا ہے۔</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_example">منسلک ڈیوائس پر ریکارڈنگ شروع کرنے کے لیے تین انگلیاں دبا کر رکھیں</string>
+
+    <!-- 2026-10-20-01-call-tray-docks-in-drawer -->
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_title">ڈراور میں کال ٹرے</string>
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_summary">کال ٹرے کا تجربہ آن ہونے پر، کال کے دوران ڈراور کھولنے سے ٹرے «نیا سیشن» کے نیچے آ جاتی ہے، جس میں آواز کی سطح، «خاموش کریں» اور «ختم کریں» شامل ہوتے ہیں، اور بند کرنے پر یہ واپس اپنی جگہ آ جاتی ہے۔</string>
+
+    <!-- 2026-10-20-02-markdown-streams-smoothly -->
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_title">جوابات کی ہموار اسٹریمنگ</string>
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_summary">طویل جوابات اسٹریم ہوتے وقت تیز رہتے ہیں، اور ادھورا لکھا ہوا بولڈ متن، کوڈ اور لنکس خام Markdown کے بجائے فارمیٹ شدہ دکھائی دیتے ہیں۔</string>
+
+    <!-- 2026-10-20-04-return-newline-default -->
+    <string name="settings_whatsnew_entry_return_newline_default_title">Return سے نئی سطر شروع ہوتی ہے</string>
+    <string name="settings_whatsnew_entry_return_newline_default_summary">طے شدہ طور پر اب Return دبانے سے نئی سطر شروع ہوتی ہے۔ Return سے پیغام بھیجنے کے لیے ترتیبات › سیشنز میں «Return کلید سے بھیجیں» آن کریں، یا ہارڈویئر کی بورڈ پر Ctrl+Enter استعمال کریں۔</string>
+
+    <!-- 2026-10-20-05-drawer-session-alignment -->
+    <string name="settings_whatsnew_entry_drawer_session_alignment_title">سیدھ میں ڈراور کنٹرولز</string>
+    <string name="settings_whatsnew_entry_drawer_session_alignment_summary">فون اور ٹیبلیٹ پر تلاش کریں، نیا سیشن اور ترتیبات اب سیشن کے ہیڈر اور پیغام باکس کی سیدھ میں رہتے ہیں۔</string>
+
+    <!-- 2026-10-20-06-call-tray-switch-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_title">زیادہ مستحکم کال کنٹرولز</string>
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_summary">سیشن تبدیل کرنے پر کال کی آواز کی لہر چلتی رہتی ہے، اور سیشنز کی فہرست کھولتے وقت کنٹرولز اپنی سطح پر برقرار رہتے ہیں۔</string>
+
+    <!-- 2026-10-20-07-voice-delegation-visible-on-admission -->
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_title">آواز کے پیغامات فوراً ظاہر ہوتے ہیں</string>
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_summary">آواز کے ذریعے سیشن میں بھیجے گئے پیغامات سرور کے قبول کرتے ہی ظاہر ہو جاتے ہیں، چاہے سیشن کی اپ ڈیٹس میں تاخیر ہو۔</string>
+
+    <!-- 2026-10-20-08-inline-image-links -->
+    <string name="settings_whatsnew_entry_inline_image_links_title">تصویری لنکس کے پیش منظر</string>
+    <string name="settings_whatsnew_entry_inline_image_links_summary">جوابات میں لنک کی گئی تصاویر کا پیش منظر دیکھنے کے لیے ترتیبات › تجرباتی › ٹرانسکرپٹ میں «تصویری لنکس کے پیش منظر» آن کریں۔ کسی تھمب نیل پر ٹیپ کر کے اسے پوری اسکرین پر کھولیں اور زوم کریں۔</string>
+
+    <!-- 2026-10-20-09-smooth-link-preview-arrival -->
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_title">لنک کے ہموار پیش منظر</string>
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_summary">لنک کے پیش منظر لوڈ ہوتے وقت آہستہ سے نمایاں ہوتے ہیں، اور عنوان کی اونچائی بدلنے پر نیچے کی قطاریں نرمی سے سرکتی ہیں۔</string>
+
+    <!-- 2026-10-20-10-subagent-capsule-press -->
+    <string name="settings_whatsnew_entry_subagent_capsule_press_title">گول سرگرمی کیپسول</string>
+    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">دباتے وقت ذیلی ایجنٹ اور شیل کیپسول کے گول کنارے برقرار رہتے ہیں۔</string>
+
+    <!-- 2026-10-20-11-advanced-settings-open -->
+    <string name="settings_whatsnew_entry_advanced_settings_open_title">سادہ تر اعلیٰ ترتیبات</string>
+    <string name="settings_whatsnew_entry_advanced_settings_open_summary">ترتیبات › تجرباتی میں تمام تجربات کھلے گروپوں میں ہیں، ماڈل پکرز اب ایک ہی «ماڈل پکر» انتخاب میں شامل ہیں، اور آپ کسی بھی انتخاب کی قطار پر کہیں بھی ٹیپ کر کے اسے بدل سکتے ہیں۔</string>
+
+    <!-- 2026-10-20-12-revert-to-here -->
+    <string name="settings_whatsnew_entry_revert_to_here_title">یہاں تک واپس جائیں</string>
+    <string name="settings_whatsnew_entry_revert_to_here_summary">اپنے کسی پیغام کو دبا کر رکھیں اور اس مقام پر واپس جا کر اس میں ترمیم کرنے کے لیے «یہاں تک واپس جائیں» منتخب کریں۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_1">پیغام کے الفاظ، تصاویر اور فائلیں واپس پیغام باکس میں آ جاتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_2">نیا پیغام بھیجنے سے پہلے تک «کالعدم کریں» گفتگو کی باریاں اور ان کی فائل تبدیلیاں واپس لے آتا ہے۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_3">یہ اس وقت دستیاب ہوتا ہے جب ایجنٹ کام نہ کر رہا ہو۔</string>
+    <string name="settings_whatsnew_entry_revert_to_here_example">پہلے بھیجے گئے کسی پیغام کو دبا کر رکھیں اور «یہاں تک واپس جائیں» منتخب کریں۔</string>
+
+    <!-- 2026-10-20-13-drag-from-transcript -->
+    <string name="settings_whatsnew_entry_drag_from_transcript_title">سیشن سے گھسیٹیں</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_summary">کوڈ، تصاویر، فائلیں، لنکس اور پیغامات کو دبا کر رکھیں اور سیشن سے گھسیٹ کر دوسری ایپس میں لے جائیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_1">کوڈ بلاکس اپنی زبان کے ساتھ متن کے طور پر آتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_2">ایجنٹ کی لکھی ہوئی تصاویر اور فائلیں بطور فائل آتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_3">ان میں سے کسی کو بھی منسلک یا چسپاں کرنے کے لیے پیغام کے باکس میں چھوڑ دیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_4">اسکرول کرنا، متن منتخب کرنا اور مینیو پہلے کی طرح کام کرتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_example">کسی جواب میں کوڈ کی ایک سطر منتخب کریں، پھر منتخب حصے کو دبا کر رکھیں اور بلاک کو Notes میں کھینچ کر لے جائیں۔</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_prompt">ایک کوڈ بلاک میں Swift کا ایک مختصر فنکشن لکھیں جو کسی اسٹرنگ کو الٹ دے۔</string>
+
+    <!-- 2026-10-20-14-tuning-glass-tap-targets -->
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_title">آسان ٹیوننگ کنٹرولز</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_summary">سمیٹے ہوئے ٹیوننگ پِل اور کنارے کے ٹیب پر ٹیپ کرنے کی جگہ اب بڑی ہے۔</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_detail_1">ان کی شیشے جیسی سطح کا سائز وہی رہتا ہے۔</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_example">ٹیوننگ پینل کو سمیٹیں، پھر اس کے پِل یا ٹیب کے کنارے کے قریب ٹیپ کریں</string>
+
+    <!-- 2026-10-20-15-new-session-project-continuity -->
+    <string name="settings_whatsnew_entry_new_session_project_continuity_title">پروجیکٹ کا زیادہ مستحکم انتخاب</string>
+    <string name="settings_whatsnew_entry_new_session_project_continuity_summary">پروجیکٹ منتخب کرتے وقت حالیہ فولڈرز اپنی جگہ پر رہتے ہیں، ہیڈر کا نام نرمی سے بدلتا ہے، اور پروجیکٹ شیٹ میں فولڈرز کے راستے زیادہ واضح دکھائی دیتے ہیں۔</string>
+
+    <!-- 2026-10-20-16-simple-session-loading -->
+    <string name="settings_whatsnew_entry_simple_session_loading_title">سیشن کی پُرسکون لوڈنگ</string>
+    <string name="settings_whatsnew_entry_simple_session_loading_summary">جب سیشن لوڈ ہونے میں تھوڑا وقت لیتا ہے تبھی ایک چھوٹا سا ساکن لوگو آہستہ سے ظاہر ہوتا ہے، اور پھر اس کے پیغامات میں مدغم ہو جاتا ہے۔</string>
+
+    <!-- 2026-10-20-17-voice-route-consistency -->
+    <string name="settings_whatsnew_entry_voice_route_consistency_title">وائس کنکشن کی اصلاحات</string>
+    <string name="settings_whatsnew_entry_voice_route_consistency_summary">جب آپ کا سرور کالز چلاتا ہے تو Grok آپ کی xAI کلید استعمال کرتا رہتا ہے، اور Gemini اپنی صحیح شناخت کراتا ہے۔</string>
+
+    <!-- 2026-10-20-18-call-tray-edge-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_title">کال ٹرے کی حرکت</string>
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_summary">کال ٹرے کھلتے اور ڈراور کے اندر یا باہر جاتے وقت اس کی ویو فارم اس کے گول کنارے کے ساتھ ساتھ چلتی ہے۔</string>
+
+    <!-- 2026-10-21-01-call-tray-keyboard-return -->
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_title">کال ٹرے کی واپسی</string>
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_summary">ڈراور بند ہونے اور کی بورڈ واپس آنے پر بھی کال ٹرے نظر آتی رہتی ہے۔</string>
+
+    <!-- 2026-10-21-02-drawer-title-fade -->
+    <string name="settings_whatsnew_entry_drawer_title_fade_title">سیشن کے زیادہ مکمل عنوانات</string>
+    <string name="settings_whatsnew_entry_drawer_title_fade_summary">سائیڈ بار میں سیشن کے لمبے عنوانات نقطوں کے ساتھ جلدی رکنے کے بجائے کنارے تک جاتے ہیں اور آہستہ سے مدھم ہو جاتے ہیں۔</string>
+
+    <!-- 2026-10-21-03-call-sounds-from-the-tap -->
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_title">کال کی تیز تر آوازیں</string>
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_summary">کال منسلک ہونے کی آوازیں ٹیپ کرنے کے چند سیکنڈ بعد کے بجائے پہلی ہی لہر کے ساتھ شروع ہو جاتی ہیں۔</string>
+
+    <!-- 2026-10-21-04-calm-wireframe-launch -->
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_title">پُرسکون لوڈنگ</string>
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_summary">کیش کیے گئے سیشنز فوراً کھل جاتے ہیں؛ جو سیشن لوڈ ہونے میں تھوڑا وقت لے اس میں ہلکے سے چمکتے پیغام کے ببلز نظر آتے ہیں جو آہستہ سے آپ کے پیغامات میں بدل جاتے ہیں۔</string>
+
+    <!-- 2026-10-21-05-request-dictation-last-line -->
+    <string name="settings_whatsnew_entry_request_dictation_last_line_title">بول کر لکھنے کا آخری حصہ</string>
+    <string name="settings_whatsnew_entry_request_dictation_last_line_summary">iOS 26 پر، کسی زیرِ التوا درخواست کے جواب کے باکس میں طویل بول کر لکھنا روکنے پر درمیان کے متن کے بجائے اس کی آخری سطریں دکھائی دیتی ہیں۔</string>
+
+    <!-- 2026-10-21-06-first-run-pairing-fixes -->
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_title">پہلی بار جوڑنا مزید واضح</string>
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">اگر کلپ بورڈ خالی ہو تو چسپاں کرنے پر \"چسپاں کریں\" کے ساتھ یہ بات لکھی نظر آتی ہے، اور سیٹ اپ اب آدھے منٹ میں ریموٹ رسائی کا وعدہ نہیں کرتا۔</string>
+
+    <!-- 2026-10-21-07-welcome-pairing-copy -->
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode ایپ سے جوڑیں</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">خوش آمدید اسکرین آپ کو آپ کے کمپیوٹر پر OpenCode میں ترتیبات ← جوڑنا، یا ٹرمینل میں /pair کی طرف رہنمائی کرتی ہے، اور جن کے پاس ابھی OpenCode نہیں ہے ان کے لیے انسٹال کمانڈ بھی شامل ہے۔</string>
+
+    <!-- 2026-10-21-08-session-id-links -->
+    <string name="settings_whatsnew_entry_session_id_links_title">سیشن لنکس</string>
+    <string name="settings_whatsnew_entry_session_id_links_summary">جواب میں موجود سیشن ID اس سیشن کے عنوان کے طور پر دکھائی دیتی ہے۔ سیشن کھولنے کے لیے اس پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_1">ذیلی ایجنٹ کی ID آپ کے موجودہ سیشن کے اوپر کھلتی ہے، اور واپس سے آپ پیچھے لوٹ آتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_2">اس کی ID کاپی کرنے کے لیے اسے دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_3">جس ID کو یہ سرور نہیں جانتا وہ مختصر ہو کر دکھائی دیتی ہے۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_example">ایجنٹ سے کسی دوسرے سیشن کا نام اس کی ID کے ساتھ بتانے کو کہیں، پھر عنوان پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">میرے پانچ حالیہ OpenCode سیشنز کی فہرست ان کی سیشن IDs کے ساتھ بنائیں۔</string>
+
+    <!-- 2026-10-21-10-ipad-multiple-windows -->
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_title">ٹیبلیٹس پر متعدد ونڈوز</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_summary">ٹیبلیٹ پر سیشنز کو الگ الگ ونڈوز میں کھولیں اور دو ونڈوز ساتھ ساتھ رکھیں۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_1">سائیڈ بار میں کسی سیشن کو دبا کر رکھیں اور \"نئی ونڈو میں کھولیں\" منتخب کریں۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_2">ہر ونڈو کا اپنا سیشن، سائیڈ بار اور پیغام کا باکس ہوتا ہے۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_3">پن کیے گئے سیشنز، پڑھے ہوئے سیشنز اور آپ کے سرورز ہر ونڈو میں ایک جیسے رہتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_4">ونڈوز دوبارہ کھلنے پر وہی سیشن دکھاتی ہیں جو ان میں کھلا تھا۔</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_example">سائیڈ بار میں کسی سیشن کو دبا کر رکھیں، \"نئی ونڈو میں کھولیں\" منتخب کریں، اور اسے پہلی ونڈو کے ساتھ رکھ دیں۔</string>
+
+    <!-- 2026-10-21-11-plain-launch -->
+    <string name="settings_whatsnew_entry_plain_launch_title">سادہ آغاز</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode ایک سادہ اسکرین پر کھلتا ہے اور بغیر کسی لوڈنگ اینیمیشن کے تیار ہوتے ہی سیدھا آپ کے سیشن پر چلا جاتا ہے۔</string>
+
+    <!-- 2026-10-21-12-breath-ping-call-sounds -->
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">کال کی نرم آوازیں</string>
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_summary">کالز جڑنے، پنگ ہونے اور بند ہونے پر نرم اور دھیمی آوازیں آتی ہیں جو گفتگو کے پیچھے خاموشی سے گھل جاتی ہیں۔</string>
+
+    <!-- 2026-10-21-13-smoother-session-list -->
+    <string name="settings_whatsnew_entry_smoother_session_list_title">سیشن کی زیادہ ہموار فہرست</string>
+    <string name="settings_whatsnew_entry_smoother_session_list_summary">سیشنز کے کام کرنے کے دوران سائیڈ بار میں سیشنز کی فہرست ہمواری سے اسکرول ہوتی ہے، اور کسی سیشن کو دبا کر رکھنے پر اس کا مینیو کھلتا ہے جبکہ قطار کا سائز وہی رہتا ہے۔</string>
+
+    <!-- 2026-10-22-01-whats-new-actions -->
+    <string name="settings_whatsnew_entry_whats_new_actions_title">نیا کیا ہے سے کھولیں اور آزمائیں</string>
+    <string name="settings_whatsnew_entry_whats_new_actions_summary">\"نیا کیا ہے\" میں ہر اندراج کے صفحے پر ایک بٹن ہوتا ہے جو اس کی ترتیب، جیسے تھیمز، کھولتا ہے یا آزمانے کے لیے پہلے سے لکھے ہوئے پرامپٹ کے ساتھ نیا سیشن شروع کرتا ہے۔</string>
+
+    <!-- 2026-10-22-02-project-icons-current-discovery -->
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_title">پروجیکٹ آئیکن کی اصلاحات</string>
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_summary">پروجیکٹ آئیکنز فعال ہونے پر سائیڈ بار وہ آئیکنز بھی دکھاتا ہے جو آپ کے سرور کو Icon Composer بنڈلز میں ملتے ہیں۔</string>
+
+    <!-- 2026-10-22-03-new-divider-off-page -->
+    <string name="settings_whatsnew_entry_new_divider_off_page_title">\"نیا\" صرف ضرورت کے وقت</string>
+    <string name="settings_whatsnew_entry_new_divider_off_page_summary">نئے پیغامات کی لکیر کا تجربہ آن ہونے پر، \"نیا\" صرف تب نئے آنے والے پیغامات کو نمایاں کرتا ہے جب پیغامات اسکرین پر پورے نہ آ سکیں۔</string>
+
+    <!-- 2026-10-22-04-catch-up-all-caught-up-row -->
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_title">سب پڑھ لیا گیا</string>
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_summary">فوری جائزہ میں آخری سیشن پڑھنے کے بعد آپ سیدھے سائیڈ بار پر واپس آ جاتے ہیں، جہاں فوری جائزہ خود پر \"سب پڑھ لیا گیا\" کا نشان لگا لیتا ہے۔</string>
+
+    <!-- 2026-10-23-01-session-mentions -->
+    <string name="settings_whatsnew_entry_session_mentions_title">سیشنز کا ذکر کریں</string>
+    <string name="settings_whatsnew_entry_session_mentions_summary">کمپوزر خودکار تکمیل کا تجربہ آن ہونے پر، ڈیسک ٹاپ کی طرح کسی اور سیشن کا اس کے عنوان سے حوالہ دینے کے لیے @ ٹائپ کریں۔</string>
+
+    <!-- 2026-10-23-02-gpt-live-own-key -->
+    <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live کلیدیں</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live کالز آپ کی اپنی OpenAI کلید، آپ کے سرور کی OpenAI کلید، یا اس کے OpenCode Console کنکشن کو استعمال کر سکتی ہیں۔</string>
+
+    <!-- 2026-10-23-03-pair-opens-drawer -->
+    <string name="settings_whatsnew_entry_pair_opens_drawer_title">جہاں چھوڑا تھا وہیں سے شروع کریں</string>
+    <string name="settings_whatsnew_entry_pair_opens_drawer_summary">نیا کمپیوٹر جوڑنے کے بعد، آپ کو خالی سیشن پر چھوڑنے کے بجائے سائیڈ بار اس کے حالیہ سیشنز پر کھلتا ہے تاکہ آپ کوئی ایک منتخب کر سکیں۔</string>
+
+    <!-- 2026-10-23-04-voice-server-picker -->
+    <string name="settings_whatsnew_entry_voice_server_picker_title">وائس سرور منتخب کریں</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">ترتیبات › آواز › آواز فراہم کنندہ میں منتخب کریں کہ آپ کی کالز کس محفوظ شدہ سرور سے گزریں، یا اس %1$s پر اپنا OpenAI اکاؤنٹ استعمال کریں۔</string>
+
+    <!-- 2026-10-24-01-living-orb-floats -->
+    <string name="settings_whatsnew_entry_living_orb_floats_title">متحرک دائرہ ہر جگہ تیرتا ہے</string>
+    <string name="settings_whatsnew_entry_living_orb_floats_summary">ترتیبات › تجرباتی › کالز میں متحرک دائرہ اب تیرتا ہوا کال اسٹائل ہے۔ یہ بڑا ہے، ترتیبات اور ہر اسکرین کے اوپر رہتا ہے، اور دونوں آوازوں کے ساتھ حرکت کرتا ہے، جبکہ بیک وقت بولنے پر ہر آواز کا رنگ الگ ہوتا ہے۔ اسے کارڈ بنانے کے لیے ٹیپ کریں، پوری کال اور ٹرانسکرپٹ کے لیے اوپر کھینچیں، اور واپس چھوٹا کرنے کے لیے نیچے کھینچیں۔ کال اسٹائل کے نیچے موجود دائرہ اس کی شکل بدلتا ہے۔</string>
+
+    <!-- 2026-10-24-02-new-messages-divider-on -->
+    <string name="settings_whatsnew_entry_new_messages_divider_on_title">نئے پیغامات کی لکیر</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_summary">جب آپ کی غیر موجودگی میں آنے والا جواب اسکرین سے زیادہ لمبا ہو، تو سیشن اس کے شروع میں ”نیا“ کی لکیر پر کھلتا ہے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_1">اسکرین پر پورا آنے والا جواب بغیر کسی لکیر کے آخر پر کھلتا ہے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_2">آپ کے دیکھتے ہوئے آنے والے جوابات پر کبھی نشان نہیں لگتا۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_3">آخر تک پڑھ لینے سے یہ لکیر ہٹ جاتی ہے۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_4">اسے ترتیبات › سیشنز میں بند کریں۔</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_example">کسی لمبے جواب کا کہیں، اس کے مکمل ہونے تک دوسری ایپ پر جائیں، اور پھر واپس آئیں۔</string>
+
+    <!-- 2026-10-24-03-composer-keyboard-morph -->
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_title">کمپوزر کی بورڈ کے ساتھ حرکت کرتا ہے</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_summary">کمپوزر کے کنٹرولز کی بورڈ کے ساتھ کھلتے ہیں اور اوپر نیچے کھینچنے پر اس کے ساتھ حرکت کرتے ہیں۔</string>
+
+    <!-- 2026-10-24-04-composer-photo-viewer -->
+    <string name="settings_whatsnew_entry_composer_photo_viewer_title">کمپوزر میں فل اسکرین تصاویر</string>
+    <string name="settings_whatsnew_entry_composer_photo_viewer_summary">کمپوزر میں کسی تصویر کو فل اسکرین دیکھنے کے لیے اس پر ٹیپ کریں، تصاویر کے درمیان سوائپ کریں، اور بھیجنے سے پہلے کسی کو بھی ہٹا دیں۔</string>
+
+    <!-- 2026-10-24-05-plus-menu-photo-picker -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_title">نیا فوٹو پکر</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_summary">ترتیبات › تجرباتی › کمپوزر میں نیا پلس مینو آن کریں تاکہ آپ + مینو سے ہی 8 حالیہ تصاویر منتخب کر سکیں، تمام تصاویر براؤز کر سکیں، اور انہیں کمپوزر اور پھر سیشن میں جاتے دیکھ سکیں۔</string>
+
+    <!-- 2026-10-24-06-project-icons-lit -->
+    <string name="settings_whatsnew_entry_project_icons_lit_title">روشن پروجیکٹ آئیکنز</string>
+    <string name="settings_whatsnew_entry_project_icons_lit_summary">پروجیکٹ آئیکنز فعال ہونے پر سائیڈ بار کے آئیکنز پر ہلکی روشنی پڑتی ہے: اوپر سے نرم چمک، باریک شیشے جیسا کنارہ اور ہلکا سایہ۔</string>
+
+    <!-- 2026-10-24-07-session-live-activity -->
+    <string name="settings_whatsnew_entry_session_live_activity_title">سیشن کی براہ راست اپ ڈیٹس</string>
+    <string name="settings_whatsnew_entry_session_live_activity_summary">ترتیبات › تجرباتی › ڈراور میں سیشن کی براہ راست اپ ڈیٹس آن کریں تاکہ آپ اپنے بھیجے ہوئے کام کو لاک اسکرین سمیت براہ راست اطلاع میں دیکھ سکیں، جب تک وہ مکمل نہ ہو جائے یا اسے آپ کے ان پٹ کی ضرورت نہ ہو۔</string>
+
+    <!-- 2026-10-24-08-sign-in-failed-edit-server -->
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_title">مسترد شدہ سائن ان ٹھیک کریں</string>
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_summary">جب سرور آپ کا پاس ورڈ مسترد کر دے، تو سائیڈ بار کا سرور مینو دوبارہ کوشش کریں کے بجائے سرور میں ترمیم کریں… دکھاتا ہے۔ خوش آمدید اسکرین اب ٹرمینل میں opencode pair --remote کی رہنمائی کرتی ہے۔</string>
+
+    <!-- 2026-10-25-01-voice-app-screenshot -->
+    <string name="settings_whatsnew_entry_voice_app_screenshot_title">وائس اسکرین شاٹس</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_summary">وائس کال کے دوران ”اسے دیکھو“ کہیں تو ایپ کی اسکرین آپ کی رائے کے ساتھ ایک سیشن میں چلی جاتی ہے۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_1">یہ صرف ایپ کی اپنی اسکرین، اس کے نام اور کال و ایپ کی حالت کے ساتھ بھیجتا ہے۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_2">اس کے ساتھ کال لاگ یا حالیہ ایپ لاگز بھی بھیجنے کو کہہ سکتے ہیں؛ پتے اور لاگ ان تفصیلات چھپا دی جاتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_3">سائن ان اسکرین یا پاس ورڈ فیلڈ دکھائی دینے کے دوران یہ اسکرین شاٹ نہیں لیتا۔</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_example">وائس کال میں کہیں: ”اسکرین شاٹ لو، یہ قطار سیدھ میں نہیں ہے“</string>
+
+    <!-- 2026-10-25-02-voice-background-results -->
+    <string name="settings_whatsnew_entry_voice_background_results_title">کالز میں پس منظر کے نتائج</string>
+    <string name="settings_whatsnew_entry_voice_background_results_summary">جب کال کے دوران آپ کا کہا گیا سیشن پس منظر میں کام شروع کرتا ہے، تو مکمل ہوتے ہی کال آپ کو نتیجہ بتا دیتی ہے، چاہے آپ دوسرے کاموں میں مصروف ہو چکے ہوں۔</string>
+
+    <!-- 2026-10-25-03-sound-effects-experiment -->
+    <string name="settings_whatsnew_entry_sound_effects_experiment_title">صوتی اثرات</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_summary">ایک تجربہ جو جوابات، درخواستوں، فوری جائزہ اور ناکام پیغامات پر ہلکی تھرتھراہٹ کے ساتھ نرم آوازیں چلاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_1">سائلنٹ اور وائبریٹ موڈ میں یہ خاموش رہتی ہیں، اور موسیقی چلتی رہتی ہے۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_2">کال، بول کر لکھنے، میڈیا چلنے کے دوران اور پس منظر میں یہ خاموش رہتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_3">سوئچ کے نیچے والیوم اور اختیاری بھیجنے کی آواز موجود ہے۔</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_example">ترتیبات › تجرباتی میں صوتی اثرات آن کریں، پھر کسی اور سیشن میں جواب کا انتظار کریں</string>
+
+    <!-- 2026-10-25-90-session-title-first-prompt -->
+    <string name="settings_whatsnew_entry_session_title_first_prompt_title">پہلے پرامپٹ سے عنوانات</string>
+    <string name="settings_whatsnew_entry_session_title_first_prompt_summary">بغیر عنوان والے سیشنز اب ایک سطر میں اپنا پہلا پرامپٹ دکھاتے ہیں، جب تک سرور انہیں نام نہ دے دے۔</string>
+
+    <!-- 2026-10-26-01-settings-sessions-page -->
+    <string name="settings_whatsnew_entry_settings_sessions_page_title">سیشنز کی ترتیبات</string>
+    <string name="settings_whatsnew_entry_settings_sessions_page_summary">ترتیبات میں اب سیشنز کا نیا صفحہ ہے، جہاں نئے پیغامات کی لکیر، ریٹرن کلید سے بھیجیں کے اوپر ہے، اور اعلیٰ اب دو قطاروں میں ہے: تجرباتی اور ڈویلپر۔</string>
+
+    <!-- 2026-10-26-02-project-icons-default -->
+    <string name="settings_whatsnew_entry_project_icons_default_title">پروجیکٹ آئیکنز آن ہیں</string>
+    <string name="settings_whatsnew_entry_project_icons_default_summary">پروجیکٹ آئیکنز اب سیشن کے عنوانات کے ساتھ دکھائی دیتے ہیں۔ انہیں ترتیبات › تجرباتی میں آف کریں۔</string>
+
+    <!-- 2026-10-26-03-plus-menu-over-keyboard -->
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_title">کی بورڈ کے اوپر تصاویر</string>
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_summary">نیا پلس مینو آن ہونے پر، + مینو کی بورڈ کے اوپر کھلتا ہے، اور تصاویر اسی سے پھیل کر اسکرین کے کناروں تک ایک شیٹ بن جاتی ہیں، پھر کی بورڈ ہٹائے بغیر واپس سمٹ جاتی ہیں۔</string>
+
+    <!-- 2026-10-26-04-living-orb-connect-motion -->
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_title">دائرے کی کنیکٹ حرکت</string>
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_summary">متحرک دائرہ آن ہونے پر، کال بٹن اوپر اٹھ کر دائرہ بن جاتا ہے اور کال جڑتے وقت گھومتا ہے، پھر کال ختم ہونے پر واپس بٹن میں آ جاتا ہے۔ فوراً دوبارہ کال کرنے پر اٹکنے کے بجائے نئی کال شروع ہوتی ہے۔</string>
+
+    <!-- 2026-10-26-05-living-orb-presets -->
+    <string name="settings_whatsnew_entry_living_orb_presets_title">دائرے کے پری سیٹس اور فینسی</string>
+    <string name="settings_whatsnew_entry_living_orb_presets_summary">ترتیبات › تجرباتی › کالز میں کال اسٹائل کے نیچے موجود دائرہ اب فینسی پر کھلتا ہے، جس میں بڑا براہ راست پیش منظر اور پری سیٹس کی ایک قطار ہے۔ اپنے پری سیٹس محفوظ کریں، نام تبدیل کریں، اور اشتراک کے لیے سیٹ اپ کاپی یا چسپاں کریں۔</string>
+
+    <!-- 2026-10-26-06-send-after-a-pause -->
+    <string name="settings_whatsnew_entry_send_after_a_pause_title">وقفے کے بعد ہموار ترسیل</string>
+    <string name="settings_whatsnew_entry_send_after_a_pause_summary">وقفے کے بعد بھیجا گیا پیغام اب وقت کے نشان کے نیچے کمپوزر کی طرف جھکنے کے بجائے سیدھا کمپوزر سے اپنے ببل میں اوپر آتا ہے۔</string>
+
+    <!-- 2026-10-27-01-steadier-round-trip -->
+    <string name="settings_whatsnew_entry_steadier_round_trip_title">زیادہ مستحکم جوابی وقت</string>
+    <string name="settings_whatsnew_entry_steadier_round_trip_summary">کنکشن کارڈ کا ms نمبر اب پچھلی چند جانچوں کا مسلسل اوسط ہے، تاکہ کوئی ایک سست جواب اسے اچانک بڑھانے کے بجائے ہلکا سا بدلے۔</string>
+
+    <!-- 2026-10-27-02-drawer-drag-follows-finger -->
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_title">سائیڈ بار کی حرکت آپ کی انگلی کے ساتھ</string>
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_summary">سائیڈ بار میں گھسیٹا جانے والا سیشن اب بالکل آپ کی انگلی کے نیچے رہتا ہے، ہیڈر کے اوپر سے گزرتا ہے، کناروں پر فہرست کو اسکرول کرتا ہے، اور چھوڑنے پر اپنی جگہ بیٹھ جاتا ہے۔</string>
+
+    <!-- 2026-10-27-03-inbox-sidebar-experiment -->
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_title">ان باکس سائیڈ بار</string>
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_summary">اپنے سیشنز کو ان باکس کی طرح دیکھنے کے لیے ترتیبات › تجرباتی › ڈراور میں “ان باکس سائیڈ بار” آن کریں: پہلے وہ جن میں آپ کا ان پٹ درکار ہے، پھر نہ پڑھے گئے، ہر ایک اپنے پروجیکٹ اور تازہ ترین جواب کے ساتھ۔ کسی کو پڑھا ہوا نشان زد کرنے یا آرکائیو کرنے کے لیے سوائپ کریں۔</string>
+
+    <!-- 2026-10-28-01-first-pairing-ready-session -->
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_title">پہلا سیشن فوراً تیار</string>
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">اپنا پہلا کمپیوٹر جوڑنے پر اب اس کے حالیہ ترین پروجیکٹ میں ایک نیا سیشن کھل جاتا ہے، آزمانے کے لیے چند سوالات کے ساتھ، اور ایک ٹیپ تصدیق کر دیتا ہے کہ آپ منسلک ہیں۔ نئی انسٹالیشن میں “نیا کیا ہے” بھی پہلے سے پڑھا ہوا ہوتا ہے۔</string>
+
+    <!-- 2026-10-29-01-composer-text-selection -->
+    <string name="settings_whatsnew_entry_composer_text_selection_title">کمپوزر میں متن منتخب کریں</string>
+    <string name="settings_whatsnew_entry_composer_text_selection_summary">ڈرافٹ میں متن منتخب کرنے کے ہینڈلز یا میگنیفائر کو گھسیٹنے سے اب کی بورڈ بند نہیں ہوتا اور نہ ہی کمپوزر اوپر یا نیچے کھنچتا ہے۔</string>
+
+    <!-- 2026-10-30-01-voice-waits-for-you -->
+    <string name="settings_whatsnew_entry_voice_waits_for_you_title">کالز آپ کی بات پوری ہونے تک رکتی ہیں</string>
+    <string name="settings_whatsnew_entry_voice_waits_for_you_summary">وائس ایجنٹ اب آپ کی بات نہیں کاٹتا: اپ ڈیٹس آپ کے بولنا ختم کرنے تک رکتی ہیں، اور اس کے دوران بولنے پر وہ رک جاتا ہے۔</string>
+
+    <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">وائس کالز میں اب Wisp کی آوازیں</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_summary">کالز منسلک ہوتے وقت مدھم جھنکار پر ہلکی سانس سے شروع ہوتی ہیں، جڑنے پر گھنٹی بجتی ہے، ایجنٹ کے دیکھنے، کھولنے یا کچھ چلانے پر دھیمی ٹک ٹک ہوتی ہے، اور ختم ہونے پر ہلکی آہ سنائی دیتی ہے۔ ترتیبات › آواز › کال کی آوازیں میں دوسرا سیٹ منتخب کریں۔</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">آواز کا دائرہ اب Wisp ہے</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">کال کے دائرے کی شکل اب Wisp جیسی ہے: چمکتے نقطوں پر شیشے کا عدسہ جسے دونوں آوازیں روشن کرتی ہیں، اور منسلک ہونے، سننے، کام کرنے، بولنے اور آپ کے انتظار کے لیے Wisp کے مختلف انداز۔ اب دائرے کا یہی واحد انداز ہے، اس لیے پرانے انداز اور دائرے کی ترتیبات ہٹا دی گئی ہیں۔</string>
+
+    <!-- 2026-10-31-02-move-session-folder-gone -->
+    <string name="settings_whatsnew_entry_move_session_folder_gone_title">فولڈر ہٹنے پر بھی سیشنز برقرار</string>
+    <string name="settings_whatsnew_entry_move_session_folder_gone_summary">جب کسی سیشن کا فولڈر موجود نہ ہو، جیسے کوئی ہٹایا گیا ورک ٹری، تو پیغام بھیجنا ناکام ہونے پر اسے اس کے پروجیکٹ کے فولڈر میں منتقل کر کے دوبارہ بھیجنے کی پیشکش کی جاتی ہے۔</string>
+
+    <!-- 2026-11-01-01-call-card-takes-over -->
+    <string name="settings_whatsnew_entry_call_card_takes_over_title">کال کارڈ اب نیچے پورا پھیل جاتا ہے</string>
+    <string name="settings_whatsnew_entry_call_card_takes_over_summary">متحرک دائرے میں، کال کا کارڈ اب پیغام کے خانے کے اوپر اسکرین کے نچلے حصے کو چاروں طرف برابر حاشیے کے ساتھ بھر لیتا ہے، اس لیے کی بورڈ اسے اب تنگ نہیں کرتا۔ ٹائپ کرنے کے لیے اسے واپس دائرے میں سمیٹ دیں۔</string>
+
+    <!-- 2026-11-01-01-screenshot-shutter -->
+    <string name="settings_whatsnew_entry_screenshot_shutter_title">اسکرین شاٹ شٹر</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_summary">جب ایپ کسی سیشن کے لیے اپنا اسکرین شاٹ لیتی ہے، تو اسکرین چمکتی ہے اور شٹر کی آواز آتی ہے۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_1">فلیش تصویر لینے کے بعد چمکتا ہے، اس لیے یہ کبھی تصویر میں نہیں آتا۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_2">“حرکت کم کریں” اسے ہلکی مدھم روشنی میں بدل دیتا ہے، اور “چمکتی روشنی مدھم کریں” اسے آف کر دیتا ہے۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_3">کال کے دوران کلک کی آواز کال کے ذریعے سنائی دیتی ہے، اس لیے ایجنٹ اسے نہیں سنتا۔</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_example">وائس کال میں کہیں “اسے دیکھو”</string>
+
+    <!-- 2026-11-01-01-voice-says-whats-running -->
+    <string name="settings_whatsnew_entry_voice_says_whats_running_title">کالز بتاتی ہیں کہ کیا جاری ہے</string>
+    <string name="settings_whatsnew_entry_voice_says_whats_running_summary">جب آپ کی درخواست میں کچھ وقت لگے، تو وائس ایجنٹ خاموش ہونے کے بجائے آپ کو بتاتا ہے کہ وہ کس چیز پر کام کر رہا ہے۔</string>
+
+    <!-- 2026-11-01-02-living-orb-default -->
+    <string name="settings_whatsnew_entry_living_orb_default_title">کالز دائرے میں تیرتی ہیں</string>
+    <string name="settings_whatsnew_entry_living_orb_default_summary">وائس کالز اب سب کے لیے متحرک دائرے میں، ہر اسکرین کے اوپر تیرتی ہیں، جبکہ پیغام کا خانہ آپ کے استعمال کے لیے کھلا رہتا ہے۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_1">دائرے پر ٹیپ کر کے اسے کال کے کارڈ میں بڑا کریں، اور پوری کال اور اس کا ٹرانسکرپٹ دیکھنے کے لیے اوپر گھسیٹیں۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_2">دائرے کو کہیں بھی گھسیٹیں؛ جب آپ سیشنز بدلیں یا ترتیبات کھولیں تو یہ وہیں رہتا ہے۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_3">سیشن کی فہرست سے بھی کال شروع کریں، ترتیبات کے ساتھ موجود کال بٹن سے۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_4">ٹرے اب ہٹا دی گئی ہے: اگر آپ اسے استعمال کرتے تھے، تو اب کالز دائرے میں ہی تیرتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_5">اسے ترتیبات › تجرباتی › کالز › متحرک دائرہ میں آف کریں۔</string>
+    <string name="settings_whatsnew_entry_living_orb_default_example">کال شروع کریں، پھر سیشن کی فہرست کھولیں: دائرہ آپ کے ساتھ آتا ہے</string>
+
+    <!-- 2026-11-01-02-quicker-send -->
+    <string name="settings_whatsnew_entry_quicker_send_title">تیزی سے بھیجیں</string>
+    <string name="settings_whatsnew_entry_quicker_send_summary">آپ جو پیغام بھیجتے ہیں وہ اب پہلے کمپوزر پر رکنے کے بجائے فہرست کے ساتھ ہی فوراً اپنے ببل میں اوپر چلا جاتا ہے۔</string>
+
+    <!-- 2026-11-01-02-share-screen-with-agents -->
+    <string name="settings_whatsnew_entry_share_screen_with_agents_title">ایجنٹس کے ساتھ اسکرین کا اشتراک کریں</string>
+    <string name="settings_whatsnew_entry_share_screen_with_agents_summary">ترتیبات › تجرباتی › کالز میں “ایجنٹس کے ساتھ اسکرین کا اشتراک کریں” آن کریں، اور کال کے دوران کوئی ایجنٹ ایپ دیکھنے کے لیے کہہ سکتا ہے: اسے تصویر بھیجنے کے لیے اشتراک کریں پر ٹیپ کریں، یا ابھی نہیں منتخب کریں۔</string>
+
+    <!-- 2026-11-01-03-audio-in-calls -->
+    <string name="settings_whatsnew_entry_audio_in_calls_title">کالز میں آڈیو</string>
+    <string name="settings_whatsnew_entry_audio_in_calls_summary">ترتیبات › تجرباتی › کالز میں “کالز میں آڈیو” آن کریں، اور کال کے دوران کوئی ایجنٹ آپ کے لیے موسیقی یا کوئی کلپ چلا سکتا ہے۔ آپ میں سے کسی کے بولنے پر اس کی آواز دھیمی ہو جاتی ہے؛ اسے کمپوزر کے اوپر روکیں یا بند کریں۔</string>
+
+    <!-- 2026-11-01-03-open-links-from-calls -->
+    <string name="settings_whatsnew_entry_open_links_from_calls_title">کالز سے لنکس کھولیں</string>
+    <string name="settings_whatsnew_entry_open_links_from_calls_summary">ترتیبات › تجرباتی › کالز میں “کالز سے لنکس کھولیں” آن کریں، اور کال کے دوران کوئی ایجنٹ آپ کو کوئی لنک پیش کر سکتا ہے، جیسے Uber رائیڈ: اسے اس کی ایپ میں کھولنے کے لیے کھولیں پر ٹیپ کریں، یا ابھی نہیں منتخب کریں۔</string>
+
+    <!-- 2026-11-02-01-fold-questions -->
+    <string name="settings_whatsnew_entry_fold_questions_title">سوالات کو سمیٹ کر ہٹائیں</string>
+    <string name="settings_whatsnew_entry_fold_questions_summary">کسی سوال کو کمپوزر کے اوپر ایک چھوٹی پٹی میں سمیٹنے کے لیے نیچے گھسیٹیں، اور واپس لانے کے لیے اس پر ٹیپ کریں۔ ناکام جواب اب دوبارہ کوشش کریں کا انتظار کرتا ہے۔</string>
+
+    <!-- 2026-11-02-01-steadier-following -->
+    <string name="settings_whatsnew_entry_steadier_following_title">زیادہ مستحکم اسکرولنگ</string>
+    <string name="settings_whatsnew_entry_steadier_following_summary">آتا ہوا جواب “کام جاری ہے” کے اچھلے بغیر نیچے ہی ٹکا رہتا ہے، اور آپ کمپوزر کے اوپر کہیں سے بھی فہرست کو سوائپ کر سکتے ہیں۔</string>
+
+    <!-- 2026-11-02-40-model-display-names -->
+    <string name="settings_whatsnew_entry_model_display_names_title">ماڈلز کے نام</string>
+    <string name="settings_whatsnew_entry_model_display_names_summary">ماڈلز کی فہرست لوڈ ہونے یا دوبارہ منسلک ہونے کے دوران کمپوزر ماڈلز کے نام یاد رکھتا ہے۔</string>
+
+    <!-- 2026-11-02-41-all-experiments -->
+    <string name="settings_whatsnew_entry_all_experiments_title">تمام تجربات</string>
+    <string name="settings_whatsnew_entry_all_experiments_summary">ترتیبات › تجرباتی کے اوپر موجود ایک سوئچ ہر تجربے کو آن کر دیتا ہے، بشمول نئے تجربات کے جیسے ہی وہ آئیں۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_1">کسی تجربے کو چھوڑنے کے لیے اسے آف کر دیں؛ یہ اگلی بار بھی آف ہی رہتا ہے۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_2">“تمام تجربات” آف کرنے سے آپ کے پہلے والے سوئچ واپس آ جاتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_3">جو تجربات اجازت مانگتے ہیں وہ آپ کے اپنے اختیار میں رہتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_4">خودکار تکمیل، پلس مینو کی تصاویر والی شیٹ، نیا سرور سوئچ اور پروجیکٹ کے آئیکنز اب سب کے لیے آن ہیں۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_5">ون پکر اور متحرک دائرہ اب سادہ سوئچ ہیں، اور کال ٹرے ہٹا دی گئی ہے۔</string>
+    <string name="settings_whatsnew_entry_all_experiments_example">ترتیبات › تجرباتی کھولیں اور “تمام تجربات” آن کریں</string>
+
+    <!-- 2026-11-03-01-search-all-sessions -->
+    <string name="settings_whatsnew_entry_search_all_sessions_title">پرانے سیشنز تلاش کریں</string>
+    <string name="settings_whatsnew_entry_search_all_sessions_summary">سائیڈ بار میں تلاش اب صرف حالیہ ہی نہیں بلکہ ہر سیشن میں ڈھونڈتی ہے، اور نیچے تک اسکرول کرنے سے پرانے سیشنز لوڈ ہو جاتے ہیں۔</string>
+
+    <!-- 2026-11-03-01-voice-open-session -->
+    <string name="settings_whatsnew_entry_voice_open_session_title">آواز سے سیشنز بدلیں</string>
+    <string name="settings_whatsnew_entry_voice_open_session_summary">اپنے وائس ایجنٹ سے کوئی سیشن کھولنے کے لیے کہنے پر اب ڈراور بند ہو جاتا ہے اور آپ کی کال منسلک رہتی ہے۔</string>
+
+    <!-- 2026-11-03-02-orb-divider-image-links -->
+    <string name="settings_whatsnew_entry_orb_divider_image_links_title">تین تجربات اب مستقل ہیں</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_summary">متحرک دائرہ، “نیا” کی لکیر اور تصویری لنکس کے پیش منظر اب بغیر کسی سوئچ کے سب کے لیے آن ہیں۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_1">ہر کال متحرک دائرے میں تیرتی رہتی ہے؛ پرانا کال بار ختم کر دیا گیا ہے۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_2">سیشن میں واپس آنے پر، جب آپ کی غیر موجودگی میں آنے والے پیغامات اسکرین پر پورے نہ آئیں تو “نیا” کی لکیر انہیں الگ نشان زد کرتی ہے۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_3">سیدھے کسی تصویر کی طرف جانے والے لنکس پیغام کے نیچے تصویر دکھاتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_example">کمپوزر سے کال شروع کریں اور اسے دائرے میں تیرتے دیکھیں</string>
+
+    <!-- 2026-11-04-01-call-links-and-audio -->
+    <string name="settings_whatsnew_entry_call_links_and_audio_title">کالز میں لنکس اور آڈیو</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_summary">“کالز سے لنکس کھولیں” اور “کالز میں آڈیو” اب سب کے لیے بغیر کسی سوئچ کے آن ہیں۔</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_1">کال کے دوران ایجنٹ کوئی لنک تجویز کر سکتا ہے، جیسے Uber رائیڈ: اسے متعلقہ ایپ میں کھولنے کے لیے “کھولیں” یا “ابھی نہیں” پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_2">ایجنٹ کال پر موسیقی یا کوئی کلپ چلا سکتا ہے۔ آپ میں سے کسی کے بولنے پر اس کی آواز کم ہو جاتی ہے؛ کمپوزر کے اوپر اسے عارضی طور پر روکیں یا بند کریں۔</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_example">کال پر ایجنٹ سے کوئی موسیقی چلانے کو کہیں</string>
+
+    <!-- 2026-11-04-01-composer-editing-caret -->
+    <string name="settings_whatsnew_entry_composer_editing_caret_title">ڈرافٹس میں ترمیم</string>
+    <string name="settings_whatsnew_entry_composer_editing_caret_summary">ڈرافٹ کے بیچ کسی لفظ میں ترمیم کرتے وقت کرسر وہیں رہتا ہے جہاں آپ ٹائپ کر رہے ہوں۔</string>
+
+    <!-- 2026-11-04-01-loading-touch-recovery -->
+    <string name="settings_whatsnew_entry_loading_touch_recovery_title">لوڈنگ کے بعد اسکرولنگ</string>
+    <string name="settings_whatsnew_entry_loading_touch_recovery_summary">لوڈنگ کے دوران ایپ پر واپس آنے سے ٹرانسکرپٹ کی اسکرولنگ فوراً بحال ہو جاتی ہے۔</string>
+
+    <!-- 2026-11-05-01-composer-keyboard-width -->
+    <string name="settings_whatsnew_entry_composer_keyboard_width_title">ٹائپ کرتے وقت چوڑا کمپوزر</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_width_summary">کی بورڈ کھلنے پر کمپوزر ہلکے اور یکساں حاشیے کے ساتھ چوڑا ہو جاتا ہے، تاکہ لمبے ڈرافٹس کم سطروں میں ٹوٹیں۔</string>
+
+    <!-- 2026-11-05-02-plus-menu-touch-release -->
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_title">منسلکہ مینو بند کرنا</string>
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_summary">منسلکہ مینو بند کرنے پر، لے آؤٹ بدلنے کے دوران بھی نیچے والا سیشن فوراً قابلِ استعمال ہو جاتا ہے۔</string>
+
+    <!-- 2026-11-05-02-quiet-reconnecting-pill -->
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_title">زیادہ مستحکم آغاز</string>
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_summary">ایپ کھولنے پر اب کمپوزر کے اوپر “دوبارہ منسلک ہو رہا ہے…” جھلکتا نہیں اور نہ ہی سیشن ہلتا ہے؛ یہ پٹی صرف تب دکھتی ہے جب دوبارہ منسلک ہونے میں تھوڑا وقت لگے۔</string>
+
+    <!-- 2026-11-05-03-stuck-touch-recovery -->
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_title">اسکرولنگ کی خودکار بحالی</string>
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_summary">اگر کوئی نظر نہ آنے والی چیز ایک سیکنڈ سے زیادہ دیر تک سیشن کو اسکرول ہونے سے روکے تو ایپ اسے خود آزاد کر دیتی ہے۔</string>
+
+    <!-- 2026-11-05-04-reply-text-selection -->
+    <string name="settings_whatsnew_entry_reply_text_selection_title">پورے جواب میں متن منتخب کریں</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_summary">جواب میں کسی لفظ کو دبا کر رکھیں یا دو بار ٹیپ کریں، پھر ہینڈلز کو پیراگراف، فہرستوں، کوڈ اور ٹیبلز پر گھسیٹیں۔</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_1">ہینڈل کو ہیڈر کے ٹھیک نیچے یا کمپوزر کے ٹھیک اوپر روکے رکھیں تو جواب اسکرول ہونے لگتا ہے، اور کنارے کے جتنا قریب ہوں اتنا تیز چلتا ہے۔</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_2">کاپی کرنے پر فہرست کے بلٹس، نمبر اور ٹیبل کی قطاریں و کالم برقرار رہتے ہیں۔ اقتباس منتخب متن کو کمپوزر میں شامل کرتا ہے اور کوڈ کا فارمیٹ محفوظ رکھتا ہے۔</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_example">لمبے جواب کے شروع کے قریب کسی لفظ کو دبا کر رکھیں، پھر آخری ہینڈل کو نیچے کمپوزر تک گھسیٹ کر وہیں روکے رکھیں</string>
+
+    <!-- 2026-11-06-01-scrolling-unsticks -->
+    <string name="settings_whatsnew_entry_scrolling_unsticks_title">اٹکی اسکرولنگ خود کھل جاتی ہے</string>
+    <string name="settings_whatsnew_entry_scrolling_unsticks_summary">جو سیشن کبھی کبھار دوسرے سیشن پر جانے تک اسکرول نہیں ہوتا تھا، اب خود ہی دوبارہ اسکرول ہونے لگتا ہے۔</string>
+
+    <!-- 2026-11-06-02-server-addresses -->
+    <string name="settings_whatsnew_entry_server_addresses_title">زیادہ مستحکم سرور کنکشنز</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode سرور کے تمام پتوں پر ایک ساتھ کوشش کرتا ہے اور جو پہلے جواب دے اسے استعمال کرتا ہے، اس لیے گھر سے نکلتے وقت VPN بند اور آن کیے بغیر دوبارہ منسلک ہو جاتا ہے۔</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_1">جو پتہ آپ کے گھر کے نیٹ ورک پر کام کرتا تھا، اب ہر دوسری جگہ سب سے پہلے اسی پر کوشش نہیں کی جاتی۔</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">مختصر انقطاع، آپ کے %1$s کو ان لاک کرنے یا فوری ترتیبات نیچے کھینچنے پر اب بینر نہیں جھلکتا۔ “دوبارہ منسلک ہو رہا ہے” چند سیکنڈ بعد دکھائی دیتا ہے، اور “آف لائن” تقریباً 12 سیکنڈ بعد، یا جب آپ کے %1$s میں نیٹ ورک نہ ہو تو 4 سیکنڈ بعد۔</string>
+    <string name="settings_whatsnew_entry_server_addresses_example">Tailscale سے جڑے سرور پر سیشن کھلا رکھ کر Wi-Fi بند کریں اور کام جاری رکھیں</string>
+
+    <!-- 2026-11-07-01-server-voice -->
+    <string name="settings_whatsnew_entry_server_voice_title">آپ کے سرور کی کلیدوں پر کالز</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">سرور وائس اب سب کے لیے بغیر کسی سوئچ کے آن ہے۔ کالز آپ کے OpenCode سرور کی کلیدیں استعمال کر سکتی ہیں، اس لیے اس %1$s کو اپنی OpenAI کلید کی ضرورت نہیں رہتی۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">“خودکار منتخب کریں” آن ہونے پر، کالز پہلے آپ کے موجودہ سرور کو، پھر اس %1$s پر موجود آپ کی OpenAI کلید کو، اور پھر کسی دوسرے تیار محفوظ شدہ سرور کو استعمال کرتی ہیں۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">اگر اس %1$s اور آپ کے سرور دونوں میں OpenAI کلید موجود ہو، تو اب کالز سرور کی کلید استعمال کرتی ہیں۔ اپنی کلید استعمال کرتے رہنے کے لیے “وائس فراہم کنندہ” میں “آپ کا OpenAI اکاؤنٹ” کھولیں اور “کالز کے لیے استعمال کریں” پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_3">جن سرورز میں Gemini کی کلید موجود ہو، وہاں اب Gemini Live بھی ایک فراہم کنندہ ہے۔</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_4">جو کال شروع نہ ہو سکے، وہ وجہ بتاتی ہے اور اسے ٹھیک کرنے کا بٹن دکھاتی ہے۔</string>
+    <string name="settings_whatsnew_entry_server_voice_example">ترتیبات › آواز کھولیں اور وائس فراہم کنندہ پر ٹیپ کریں</string>
+
+    <!-- 2026-11-07-02-rename-clear-button -->
+    <string name="settings_whatsnew_entry_rename_clear_button_title">ایک ٹیپ میں عنوان صاف کریں</string>
+    <string name="settings_whatsnew_entry_rename_clear_button_summary">“سیشن کا نام تبدیل کریں” اور “سرور کا نام تبدیل کریں” میں اب صاف کرنے کا بٹن موجود ہے، تاکہ آپ پرانا عنوان مٹائے بغیر نیا عنوان لکھ سکیں۔</string>
+
+    <!-- 2026-11-07-03-one-picker -->
+    <string name="settings_whatsnew_entry_one_picker_title">نیا ماڈل پکر</string>
+    <string name="settings_whatsnew_entry_one_picker_summary">پیغام کے خانے میں ماڈل پر ٹیپ کریں تو فہرست وہیں سے کھلتی ہے، جس میں اوپر “پسندیدہ” اور “حالیہ” اور نیچے تمام فراہم کرنے والے ہوتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_1">فہرست سے باہر نکلے بغیر سوچ کی سطح بدلنے کے لیے کسی ماڈل کی قطار میں اس کی سطح، جیسے “زیادہ”، پر ٹیپ کریں۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_2">کسی قطار کو “پسندیدہ” میں شامل کرنے یا نکالنے کے لیے سوائپ کریں یا دبا کر رکھیں۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_3">تلاش نیچے ہے، اور نام کے بعد سطح ٹائپ کرنے سے، جیسے “opus high”، Return دبانے پر دونوں منتخب ہو جاتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_4">فہرست کو اونچا کرنے کے لیے ہینڈل اوپر گھسیٹیں، یا بند کرنے کے لیے نیچے کریں۔</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_5">نیا پکر پرانی ماڈل شیٹ کی جگہ لیتا ہے، اور “ترتیبات › تجرباتی” سے “ون پکر” سوئچ ہٹا دیا گیا ہے۔</string>
+    <string name="settings_whatsnew_entry_one_picker_example">پیغام کے خانے میں ماڈل پر ٹیپ کریں، پھر کسی قطار کو پسندیدہ بنانے کے لیے سوائپ کریں</string>
+
+    <!-- 2026-11-08-01-connecting-caption-glass -->
+    <string name="settings_whatsnew_entry_connecting_caption_glass_title">واضح “…کے ذریعے منسلک ہو رہا ہے”</string>
+    <string name="settings_whatsnew_entry_connecting_caption_glass_summary">جب کال کسی سرور کے ذریعے منسلک ہو رہی ہوتی ہے، تو “…کے ذریعے منسلک ہو رہا ہے” کی سطر شیشے جیسے پس منظر پر دکھتی ہے، تاکہ پیچھے موجود پیغامات سے نہ مل جائے۔</string>
+
+    <!-- 2026-11-08-02-default-model -->
+    <string name="settings_whatsnew_entry_default_model_title">نئے سیشنز آپ کا طے شدہ ماڈل استعمال کرتے ہیں</string>
+    <string name="settings_whatsnew_entry_default_model_summary">نئے سیشنز پچھلے سیشن کے ماڈل کے بجائے OpenCode میں آپ کے طے شدہ ماڈل پر، اسی سوچ کی سطح کے ساتھ شروع ہوتے ہیں جو آپ نے اس کے لیے آخری بار منتخب کی تھی۔</string>
+
+    <!-- 2026-11-11-01-streamed-reply-prefix -->
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_title">جاری جواب درمیان میں کھولیں</string>
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_summary">جب آپ جواب آتے ہوئے کوئی سیشن کھولتے ہیں، تو جواب جاری رہنے کے ساتھ ساتھ آپ پہلے سے آیا ہوا حصہ پڑھ سکتے ہیں۔</string>
+
+    <!-- 2026-11-13-01-draw-on-images -->
+    <string name="settings_whatsnew_entry_draw_on_images_title">تصاویر پر ڈرا کریں</string>
+    <string name="settings_whatsnew_entry_draw_on_images_summary">پوچھنے سے پہلے کسی تفصیل کی نشان دہی کریں۔</string>
+    <string name="settings_whatsnew_entry_draw_on_images_detail_1">کوئی تصویر فل اسکرین کھولیں اور قلم کے بٹن پر ٹیپ کریں۔ رنگ منتخب کریں، ڈرا کریں، پھر نشان زد تصویر اپنے پیغام میں منسلک کرنے کے لیے “شامل کریں” پر ٹیپ کریں۔ اصل تصویر ویسی ہی رہتی ہے۔</string>
+    <string name="settings_whatsnew_entry_draw_on_images_example">اسکرین شاٹ میں جس کنٹرول کو ہٹانا ہو اس کے گرد دائرہ بنائیں، پھر بتائیں کہ اسے کہاں جانا چاہیے۔</string>
+
+    <!-- 2026-11-14-01-fullscreen-viewer -->
+    <string name="settings_whatsnew_entry_fullscreen_viewer_title">تصاویر اور ویڈیوز کے درمیان سوائپ کریں</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_summary">کسی سیشن کی تصاویر اور ویڈیوز ایک ساتھ دیکھیں۔</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_detail_1">ویڈیو پر سوائپ کریں، پھر موجودہ فریم پر نشان لگانے کے لیے قلم کے بٹن پر ٹیپ کریں۔ “شامل کریں” نشان زدہ فریم کو بھیجے بغیر منسلک کر دیتا ہے۔</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_example">ڈیمو کو اس اسکرین پر روکیں جس میں تبدیلی درکار ہے، تفصیل کے گرد دائرہ بنائیں، اور اسے اپنے ڈرافٹ میں شامل کریں۔</string>
+
+    <!-- 2026-11-15-01-pairing-link-name -->
+    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console سے نام والے سرورز</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">جو سرور آپ OpenCode Console سے جوڑتے ہیں وہ اپنے نام کے ساتھ آتا ہے، جیسے “Anomaly Box”۔</string>
+
+    <!-- 2026-11-17-01-session-media -->
+    <string name="settings_whatsnew_entry_session_media_title">سیشن میڈیا</string>
+    <string name="settings_whatsnew_entry_session_media_summary">کسی سیشن کی تصاویر، ویڈیوز، آڈیو، فائلیں اور عوامی ویب لنکس دیکھیں۔</string>
+    <string name="settings_whatsnew_entry_session_media_detail_1">سیشن کے ⋮ مینو سے سیشن میڈیا منتخب کریں۔ میڈیا میں اس کی تصاویر، ویڈیوز اور آڈیو مہینے کے حساب سے ٹائلز یا فہرست کے طور پر دکھائے جاتے ہیں، اور فائلیں اور لنکس میں اس کی دستاویزات، چسپاں کردہ متن اور ویب لنکس شامل ہوتے ہیں۔</string>
+    <string name="settings_whatsnew_entry_session_media_example">پورا سیشن پیچھے اسکرول کیے بغیر وہ اسکرین شاٹ تلاش کریں جو آپ نے آج صبح بھیجا تھا۔</string>
+
+    <!-- 2026-11-18-02-drawer-call-phone -->
+    <string name="settings_whatsnew_entry_drawer_call_phone_title">ڈراور میں کالز کے لیے فون آئیکن</string>
+    <string name="settings_whatsnew_entry_drawer_call_phone_summary">سیشن کی فہرست میں ترتیبات کے ساتھ کال بٹن پر فون دکھائی دیتا ہے، بالکل ویسا ہی جیسا پیغام کے باکس میں ہے۔</string>
+
+    <!-- 2026-11-19-01-background-scripts -->
+    <string name="settings_whatsnew_entry_background_scripts_title">پس منظر کے کام میں اسکرپٹس</string>
+    <string name="settings_whatsnew_entry_background_scripts_summary">ایجنٹ جن اسکرپٹس کو پس منظر میں منتقل کرتا ہے وہ ذیلی ایجنٹس اور شیلز کے ساتھ نظر آتے ہیں، اور ذیلی ایجنٹ تب تک فہرست میں رہتا ہے جب تک اس کی تصاویر، ویڈیوز یا اسکرپٹس جاری ہوں۔ فہرست سے کسی کو بھی روکیں۔</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">جوڑنے کی نئی اسکرینیں</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">نئے فون کا سیٹ اپ اب “اپنے کمپیوٹر کے ساتھ جوڑیں” سے شروع ہوتا ہے: ڈیسک ٹاپ ایپ یا CLI کے مراحل، پھر کوڈ اسکین کریں، لنک چسپاں کریں یا خود سرور شامل کریں، ایک ایسے پس منظر پر جو آپ کی انگلی کے لمس پر ردعمل دیتا ہے۔</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">فراہم کرنے والے منسلک کریں</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">ترتیبات › کنکشنز کے ذریعے آپ اپنے %1$s سے اپنے OpenCode سرور پر ماڈل فراہم کرنے والوں کو منسلک کر سکتے ہیں، اور کمپوزر میں /connect اسے کھولتا ہے۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">قابلِ تلاش فہرست سے ایک ایک مرحلے میں فراہم کنندہ شامل کریں۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">اپنے براؤزر میں سائن ان کریں، API کلید محفوظ کریں، یا وہ لاگ ان استعمال کریں جو پہلے سے آپ کے OpenCode سرور پر موجود ہے۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">منسلک کرنے کے فوراً بعد نئے ماڈلز میں سے ایک منتخب کرنے کے لیے /connect سے شروع کریں۔ کسی بھی وقت اکاؤنٹس بدلیں، ان کا نام تبدیل کریں یا انہیں ہٹائیں۔</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">کمپوزر میں /connect ٹائپ کریں اور ایک فراہم کنندہ منتخب کریں</string>
+</resources>

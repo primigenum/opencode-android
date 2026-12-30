@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_home_widget_sessions_title">سیشن</string>
+    <string name="system_home_widget_sessions_description">تہاڈے سیشن، جیہناں نوں تہاڈی لوڑ اے اوہ پہلاں</string>
+    <plurals name="system_home_widget_sessions_needs_you">
+        <item quantity="one">%d نوں تہاڈی لوڑ اے</item>
+        <item quantity="other">%d نوں تہاڈی لوڑ اے</item>
+    </plurals>
+    <plurals name="system_home_widget_sessions_working">
+        <item quantity="one">%d کم کر رہیا اے</item>
+        <item quantity="other">%d کم کر رہے نیں</item>
+    </plurals>
+    <!-- Joins "1 needs you" and "2 working" in the widget's header. -->
+    <string name="system_home_widget_sessions_summary">%1$s · %2$s</string>
+    <!-- %1$s is the clock time the list was last read from the computer. -->
+    <string name="system_home_widget_sessions_offline">آف لائن · %1$s</string>
+    <string name="system_home_widget_sessions_offline_short">آف لائن</string>
+    <string name="system_home_widget_sessions_refresh">ریفریش کرو</string>
+    <string name="system_home_widget_sessions_empty">ہلے کوئی سیشن نئیں</string>
+    <string name="system_home_widget_sessions_needs_input">تہاڈا ان پٹ چاہیدا اے</string>
+    <string name="system_home_widget_sessions_working_now">کم ہو رہیا اے</string>
+    <string name="system_home_widget_sessions_last_seen_working">آخری واری کم ہو رہیا سی</string>
+    <string name="system_home_widget_sessions_done">ہو گیا</string>
+    <string name="system_home_widget_sessions_failed">ناکام</string>
+    <plurals name="system_home_widget_sessions_more">
+        <item quantity="one">+%d ہور</item>
+        <item quantity="other">+%d ہور</item>
+    </plurals>
+    <!-- The number of other sessions, below the top one in the smallest widget. -->
+    <string name="system_home_widget_sessions_others">+%1$d</string>
+</resources>

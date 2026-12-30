@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent picker -->
+    <string name="composer_agent_choose_description">އޭޖެންޓް ހޮވާ</string>
+    <string name="composer_agent_loading">އޭޖެންޓުން ލޯޑްކުރަމުން…</string>
+    <string name="composer_agent_server_default">ސަރވަރ ޑީފޯލްޓް</string>
+    <string name="composer_agent_default_title">ޑީފޯލްޓް އޭޖެންޓް</string>
+    <string name="composer_agent_default_footer">އައު ސެޝަންތައް ފެށޭނީ މި އޭޖެންޓާއެކު. ކޮންމެ ސެޝަނަކުންވެސް ތިބާ ހޮވާ އޭޖެންޓް ހަނދާން ބަހައްޓާނެ.</string>
+
+    <!-- Camera -->
+    <string name="composer_camera_viewfinder_description">ވިއުފައިންޑަރ</string>
+    <string name="composer_camera_flash_description">ފްލޭޝް</string>
+    <string name="composer_camera_focus_lock">AE/AF ލޮކް</string>
+    <string name="composer_camera_close_description">ކެމެރާ ބަންދުކުރާ</string>
+    <string name="composer_camera_take_photo_description">ފޮޓޯ ނަގާ</string>
+    <string name="composer_camera_switch_description">ކެމެރާ ބަދަލުކުރާ</string>
+
+    <!-- Plus button -->
+    <string name="composer_plus_cancel_dictation_description">އަޑުން ލިޔުން ކެންސަލްކުރާ</string>
+    <string name="composer_plus_adding_attachment_description">އެޓޭޗްމަންޓް އިތުރުކުރަމުން</string>
+    <string name="composer_plus_add_attachment_description">އެޓޭޗްމަންޓް އިތުރުކުރާ</string>
+
+    <!-- Autocomplete -->
+    <string name="composer_autocomplete_suggestions_description">އޮޓޯކޮމްޕްލީޓް ހުށަހެޅުންތައް</string>
+
+    <!-- Composer -->
+    <string name="composer_message_placeholder">މެސެޖް</string>
+
+    <!-- Dictation notification -->
+    <string name="composer_dictation_channel_name">ރެކޯޑިންގ</string>
+    <string name="composer_dictation_notification_text">ރެކޯޑްކުރަމުން</string>
+
+    <!-- File attachment chip -->
+    <string name="composer_file_retry_description">%1$s އަލުން އަޕްލޯޑްކުރާ</string>
+    <string name="composer_file_attachment_description">ފައިލް އެޓޭޗްމަންޓް %1$s</string>
+    <string name="composer_file_uploading_progress">%1$s އަޕްލޯޑްކުރަމުން</string>
+
+    <!-- Pasted text -->
+    <string name="composer_pasted_text_open_action">ލިޔުން ހުޅުވާ</string>
+    <string name="composer_pasted_text_unwrap_description">ލައިން ރެޕްނުކުރާ</string>
+    <string name="composer_pasted_text_wrap_description">ލައިން ރެޕްކުރާ</string>
+
+    <!-- Permission request -->
+    <string name="composer_request_always_allow">އަބަދުވެސް ހުއްދަ ދީ</string>
+
+    <!-- Queued messages -->
+    <string name="composer_queued_title">ކިއޫގައި ހުރި މެސެޖުތައް</string>
+    <string name="composer_queued_empty">ކިއޫގައި މެސެޖެއް ނެތް</string>
+    <string name="composer_queued_image">ފޮޓޯ</string>
+    <plurals name="composer_queued_images">
+        <item quantity="one">%1$d ފޮޓޯ</item>
+        <item quantity="other">%1$d ފޮޓޯ</item>
+    </plurals>
+    <string name="composer_queued_position">ކިއޫގައި ހުރި %2$d ގެ ތެރެއިން %1$d ވަނަ މެސެޖް</string>
+    <string name="composer_queued_send_now">މިހާރު ފޮނުވާ</string>
+    <string name="composer_queued_cancel_message">މެސެޖް ކެންސަލްކުރާ</string>
+    <string name="composer_queued_show_less">މަދުކޮށް ދައްކާ</string>
+    <string name="composer_queued_show_more">އިތުރަށް ދައްކާ</string>
+    <string name="composer_queued_media_unavailable">%1$s · މީޑިއާ ލިބެން ނެތް</string>
+
+    <!-- Request dock -->
+    <string name="composer_request_needs_input_description">ތިބާގެ އިންޕުޓް ބޭނުން، %1$s</string>
+    <string name="composer_request_page_progress">%2$d އިން %1$d</string>
+    <string name="composer_request_page_progress_description">%2$d ގެ ތެރެއިން %1$d ވަނަ ސުވާލު</string>
+    <string name="composer_request_dismiss_action">އޭގެ ބަދަލުގައި ތިބާގެ ޖަވާބު އޭޖެންޓަށް ބުނެދީ</string>
+    <string name="composer_request_pending_description">އިންތިޒާރުގައި ހުރި ރިކުއެސްޓްތައް</string>
+    <string name="composer_request_question">ސުވާލު</string>
+    <string name="composer_request_collapse_action">ކުޑަކުރާ</string>
+    <plurals name="composer_request_questions_left">
+        <item quantity="one">ބާކީ %1$d ސުވާލު</item>
+        <item quantity="other">ބާކީ %1$d ސުވާލު</item>
+    </plurals>
+    <string name="composer_request_expand_action">ސުވާލު ދައްކާ</string>
+    <string name="composer_request_choose_multiple">އެކެއް ނުވަތަ އެއަށްވުރެ ގިނަ ހޮވާ</string>
+    <string name="composer_request_form">ފޯމް</string>
+    <string name="composer_request_review">ރިވިއު</string>
+    <string name="composer_request_summary_expanded">ފުޅާކޮށްފައި</string>
+    <string name="composer_request_summary_collapsed">ކުޑަކޮށްފައި</string>
+    <string name="composer_request_summary_hide_action">ތަފްޞީލު ފޮރުވާ</string>
+    <string name="composer_request_summary_show_command_action">މުޅި ކޮމާންޑް ދައްކާ</string>
+    <string name="composer_request_summary_show_details_action">ފުރިހަމަ ތަފްޞީލު ދައްކާ</string>
+    <string name="composer_request_allow_once">އެއްފަހަރު ހުއްދަ ދީ</string>
+    <string name="composer_request_sending_description">ފޮނުވަމުން</string>
+
+    <!-- Request review sheet -->
+    <string name="composer_review_requested_by">ރިކުއެސްޓްކުރީ %1$s</string>
+    <string name="composer_review_open_step">ފިޔަވަޅު ހުޅުވާ</string>
+    <string name="composer_review_completed">ނިމިއްޖެ</string>
+    <string name="composer_review_add_own_placeholder">އަމިއްލައަށް އިތުރުކުރާ</string>
+    <string name="composer_review_own_words_placeholder">އަމިއްލަ އިބާރާތުން ޖަވާބުދީ</string>
+    <string name="composer_review_answer_placeholder">ތިބާގެ ޖަވާބު</string>
+    <string name="composer_review_answer_description">ތިބާގެ ޖަވާބު</string>
+
+    <!-- Shared location -->
+    <string name="composer_location_shared_title">ހިއްސާކުރި ސަރަހައްދު</string>
+    <string name="composer_location_card_with_address_description">ސަރަހައްދު: %1$s، %2$s</string>
+    <string name="composer_location_card_description">ސަރަހައްދު: %1$s</string>
+    <string name="composer_location_open_in_maps_action">މެޕްސްގައި ހުޅުވާ</string>
+    <string name="composer_location_remove_description">ސަރަހައްދު ނައްތާލާ</string>
+    <string name="composer_location_cancel_description">ސަރަހައްދު ކެންސަލްކުރާ</string>
+    <string name="composer_location_finding">ސަރަހައްދު ހޯދަމުން…</string>
+    <string name="composer_location_current_coordinates">މިހާރުގެ ކޯޑިނޭޓްތައް</string>
+
+    <!-- Model picker -->
+    <string name="composer_model_no_results_title">“%1$s” އަށް ނަތީޖާއެއް ނެތް</string>
+    <string name="composer_model_no_results_message">ސްޕެލިންގ ޗެކްކުރޭ ނުވަތަ އަލުން ހޯދާ.</string>
+    <string name="composer_model_load_failed_title">މޮޑެލްތައް ލޯޑް ނުކުރެވުނު</string>
+    <string name="composer_model_empty_title">މޮޑެލެއް ނެތް</string>
+    <string name="composer_model_empty_message">ކޮމްޕިއުޓަރުގައި ހުރި OpenCode އިން ޕްރޮވައިޑަރެއް ގުޅުވުމަށްފަހު އަލުން ޖައްސަވާ.</string>
+    <string name="composer_model_unfavorite">ފޭވަރިޓުން ނަގާ</string>
+    <string name="composer_model_favorite">ފޭވަރިޓް</string>
+    <string name="composer_model_choose_description">މޮޑެލް ހޮވާ</string>
+    <string name="composer_model_remove_favorite_action">ފޭވަރިޓްތަކުން ނައްތާލާ</string>
+    <string name="composer_model_add_favorite_action">ފޭވަރިޓްތަކަށް އިތުރުކުރާ</string>
+    <string name="composer_model_level_description">%1$s ވިސްނުމުގެ ލެވެލް</string>
+    <string name="composer_model_level_higher_action">މަތީ ވިސްނުމުގެ ލެވެލް</string>
+    <string name="composer_model_level_lower_action">ދަށް ވިސްނުމުގެ ލެވެލް</string>
+    <string name="composer_model_show_fewer">މަދު މޮޑެލްތައް ދައްކާ</string>
+    <string name="composer_model_show_all">ހުރިހާ މޮޑެލްތައް ދައްކާ</string>
+    <plurals name="composer_model_hidden_count">
+        <item quantity="one">%1$d ފޮރުވާފައި</item>
+        <item quantity="other">%1$d ފޮރުވާފައި</item>
+    </plurals>
+    <string name="composer_sheet_grabber_description">ޝީޓް ގްރެބަރ</string>
+    <string name="composer_model_grabber_compact_action">ޕިކަރ ކުރުކުރާ</string>
+    <string name="composer_model_grabber_expand_action">ޕިކަރ ފުޅާކުރާ</string>
+    <string name="composer_model_search_placeholder">މޮޑެލްތައް ހޯދާ</string>
+    <string name="composer_model_clear_search_description">ހޯދުން ސާފުކުރާ</string>
+    <string name="composer_model_hide_keyboard_description">ކީބޯޑް ފޮރުވާ</string>
+
+    <!-- Plus menu -->
+
+    <!-- Camera lenses and flash (AttachmentCameraLenses) -->
+    <string name="composer_camera_lens_ultra_wide_description">އަލްޓްރާ ވައިޑް</string>
+    <string name="composer_camera_lens_wide_description">ވައިޑް</string>
+    <string name="composer_camera_lens_wide_zoom_description">ވައިޑް %1$s×</string>
+    <string name="composer_camera_lens_telephoto_description">ޓެލެފޮޓޯ %1$s×</string>
+    <string name="composer_camera_flash_off">އޮފް</string>
+    <string name="composer_camera_flash_auto">އޮޓޯ</string>
+    <string name="composer_camera_flash_on">އޮން</string>
+    <!-- Camera messages (AttachmentCameraView) -->
+    <string name="composer_camera_opening">ކެމެރާ ހުޅުވަމުން…</string>
+    <string name="composer_camera_access_restricted">ކެމެރާ ބޭނުންކުރުން ވަނީ ހިފެހެއްޓިފައި.</string>
+    <string name="composer_camera_access_needed">ފޮޓޯ ނެގުމަށް ސެޓިންގްސްއިން ކެމެރާގެ ހުއްދަ ދީ.</string>
+    <string name="composer_camera_open_failed">ކެމެރާ ނުހުޅުވުނު.</string>
+    <string name="composer_camera_none_available">މި ޑިވައިސްގައި ކެމެރާއެއް ނެތް.</string>
+    <string name="composer_camera_unavailable">ކެމެރާ ލިބެން ނެތް.</string>
+    <string name="composer_camera_temporarily_unavailable">ކެމެރާ ވަގުތީގޮތުން ލިބެން ނެތް.</string>
+    <string name="composer_camera_capture_failed">ފޮޓޯ ނުނެގުނު. އަލުން ޖައްސަވާ.</string>
+    <string name="composer_camera_switch_failed">ކެމެރާ ބަދަލު ނުކުރެވުނު.</string>
+    <string name="composer_camera_interrupted">ކެމެރާ މެދުކެނޑިއްޖެ. ލިބޭ ވަގުތު އަލުން ފެށޭނެ.</string>
+    <string name="composer_camera_stopped">ކެމެރާ ހުއްޓިއްޖެ. އަލުން ޖައްސަވާ.</string>
+    <!-- Attachment menu (AttachmentPicker) -->
+    <string name="composer_attachment_menu_camera">ކެމެރާ</string>
+    <string name="composer_attachment_menu_photos">ފޮޓޯތައް</string>
+    <string name="composer_attachment_menu_files">ފައިލްތައް</string>
+    <string name="composer_attachment_menu_location">ސަރަހައްދު</string>
+    <string name="composer_attachment_menu_paste">ޕޭސްޓް</string>
+    <!-- Autocomplete items (AutocompleteModels) -->
+    <string name="composer_autocomplete_new_session">އައު ސެޝަން</string>
+    <string name="composer_autocomplete_skill">ހުނަރު</string>
+    <string name="composer_autocomplete_subagent">ސަބްއޭޖެންޓު</string>
+    <string name="composer_autocomplete_command">ކޮމާންޑް</string>
+    <string name="composer_autocomplete_btw">އިތުރު ސުވާލެއް ކުރާ</string>
+    <string name="composer_autocomplete_connect">ޕްރޮވައިޑަރެއް ގުޅުވާ</string>
+    <string name="composer_autocomplete_no_matches">“%1$s” އާ ދިމާވާ އެއްޗެއް ނެތް</string>
+    <string name="composer_autocomplete_skill_description">ހުނަރު، %1$s</string>
+    <string name="composer_autocomplete_subagent_description">ސަބްއޭޖެންޓު، %1$s</string>
+    <string name="composer_autocomplete_file_description">ފައިލް، %1$s، %2$s</string>
+    <string name="composer_autocomplete_folder_description">ފޯލްޑަރ، %1$s</string>
+    <string name="composer_autocomplete_session_description">ސެޝަން، %1$s، %2$s</string>
+    <string name="composer_autocomplete_command_description">ކޮމާންޑް، %1$s</string>
+    <string name="composer_autocomplete_command_with_label_description">ކޮމާންޑް، %1$s، %2$s</string>
+    <!-- Send and upload failures -->
+    <string name="composer_send_failed_with_reason">މެސެޖް ނުފޮނުވުނު: %1$s</string>
+    <string name="composer_send_failed">މެސެޖް ނުފޮނުވުނު</string>
+    <string name="composer_upload_failed">އަޕްލޯޑް ނުކުރެވުނު</string>
+
+    <!-- Photo viewer -->
+    <string name="composer_photo_viewer_image_label">%2$d ގެ ތެރެއިން %1$d ވަނަ ފޮޓޯ އެޓޭޗްމަންޓް</string>
+    <string name="composer_photo_viewer_image_format">ފޮޓޯ</string>
+    <!-- Dictation errors -->
+    <string name="composer_dictation_microphone_denied">OpenCode އަށް މައިކްރޮފޯން ބޭނުންކުރުން ވަނީ އޮފްކޮށްފައި. ސެޓިންގްސްއިން ހުއްދަ ދޭ.</string>
+    <string name="composer_dictation_locale_unsupported">ތިބާގެ ބަހަށް އަޑުން ލިޔުން އަދި ލިބެން ނެތް.</string>
+    <string name="composer_dictation_audio_unavailable">އަޑުން ލިޔުމަށް އޯޑިއޯ ސެޝަނެއް ނުފެށުނު.</string>
+    <string name="composer_dictation_recognizer_failed">އަޑު ލިޔުމަށް ބަދަލު ނުކުރެވުނު (އެރަރ %1$d)</string>
+
+    <!-- File attachments -->
+    <string name="composer_file_uploading_description">އަޕްލޯޑްކުރަމުން، %1$s</string>
+    <!-- Request dock -->
+    <string name="composer_request_dismiss_failed">ރިކުއެސްޓް ދުރުކޮށްނުލެވުނު</string>
+    <string name="composer_request_answer_failed">ޖަވާބު ނުފޮނުވުނު</string>
+    <string name="composer_request_reply_failed">ރިޕްލައި ނުފޮނުވުނު</string>
+    <string name="composer_request_deny">ހުއްދަ ނުދޭ</string>
+    <string name="composer_request_decline_placeholder">އޭގެ ބަދަލުގައި ކުރަންވީ ކަންތައް ބުނާ</string>
+    <string name="composer_request_reason_description">ސަބަބު</string>
+    <string name="composer_request_failed">ރިކުއެސްޓް ނާކާމިޔާބުވެއްޖެ</string>
+    <!-- Location -->
+    <string name="composer_location_denied">OpenCode އަށް ސަރަހައްދު ބޭނުންކުރުން ވަނީ އޮފްކޮށްފައި. ސެޓިންގްސްއިން އޮންކުރާ.</string>
+    <string name="composer_location_unavailable">ތިބާގެ ސަރަހައްދު ނުހޯދުނު.</string>
+    <string name="composer_request_yes">އާނ</string>
+    <string name="composer_request_no">ނޫން</string>
+    <!-- Model picker -->
+    <string name="composer_model_level_default">ޑީފޯލްޓް</string>
+    <string name="composer_model_section_favorites">ފޭވަރިޓްތައް</string>
+    <string name="composer_model_section_recent">ފަހުގެ</string>
+    <string name="composer_model_section_all_models">ހުރިހާ މޮޑެލްތައް</string>
+    <string name="composer_model_placeholder">މޮޑެލް</string>
+    <string name="composer_model_list_full_description">ފުރިހަމަ</string>
+    <string name="composer_model_list_half_description">ދެބައިކުޅަ އެއްބައި</string>
+    <string name="composer_model_favorite_description">ފޭވަރިޓް</string>
+</resources>

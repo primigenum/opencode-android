@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent activity glyph -->
+    <string name="session_activity_running_description">ހިނގަމުން</string>
+    <string name="session_subagent_main_session">މައި ސެޝަން</string>
+    <!-- Background work panel -->
+    <string name="session_background_work_show_label">ހިނގަމުންދާ ސަބްއޭޖެންޓްތަކާއި، ސްކްރިޕްޓްތަކާއި ޝެލްތައް ދައްކާ</string>
+    <string name="session_background_work_collapsed_description">ކުޑަކޮށްފައި</string>
+    <string name="session_background_work_expanded_description">ފުޅާކޮށްފައި</string>
+    <string name="session_background_work_open_subagent_label">ސަބްއޭޖެންޓުގެ ސެޝަން ހުޅުވާ</string>
+    <string name="session_background_work_show_shell_label">ޝެލްގެ އައުޓްޕުޓް ދައްކާ</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">ލަނޑުދަނޑި ދައްކާ</string>
+    <string name="session_goal_following">ލަނޑުދަނޑިއަށް ތަބާވަމުން</string>
+    <string name="session_goal_paused">ލަނޑުދަނޑި ޕޯޒްކޮށްފައި</string>
+    <string name="session_goal_reached">ލަނޑުދަނޑި ހާސިލުވެއްޖެ</string>
+    <string name="session_goal_pause">ޕޯޒް</string>
+    <string name="session_goal_resume">ކުރިއަށް ގެންދާ</string>
+    <string name="session_goal_clear">ސާފުކުރާ</string>
+    <string name="session_goal_command_failed">ލަނޑުދަނޑި އަޕްޑޭޓް ނުކުރެވުނު</string>
+    <string name="session_btw_show_label">އިތުރު ސުވާލުތައް ދައްކާ</string>
+    <string name="session_btw_summary">އިތުރު ސުވާލުތައް</string>
+    <string name="session_btw_summary_answering">އިތުރު ސުވާލަކަށް ޖަވާބުދެމުން</string>
+    <string name="session_btw_summary_unread">އިތުރު ސުވާލަކަށް އައު ޖަވާބެއް</string>
+    <string name="session_btw_summary_failed">އިތުރު ސުވާލަކަށް ޖަވާބު ނުދެވުނު</string>
+    <string name="session_btw_show_answer">ޖަވާބު ދައްކާ</string>
+    <string name="session_btw_answering">ޖަވާބުދެމުން</string>
+    <string name="session_btw_failed">އެ ސުވާލަށް ޖަވާބު ނުދެވުނު</string>
+    <string name="session_btw_empty">މޮޑެލް ޖަވާބުދިނީ އެއްވެސް ލިޔުމެއް ނެތިއެވެ.</string>
+    <string name="session_btw_copy">ޖަވާބު ކޮޕީކުރާ</string>
+    <string name="session_btw_forget">މި ސުވާލު ހަނދާންނައްތާލާ</string>
+    <!-- The session's images and videos, paged in the full-screen viewer -->
+    <string name="session_visual_attached_image">އެޓޭޗްކުރި ފޮޓޯ</string>
+    <string name="session_visual_tool_image">ޓޫލް ފޮޓޯ</string>
+    <string name="session_visual_image">ފޮޓޯ</string>
+    <!-- One image of several: the image's label, then its place, as “Attached image 2 of 3” -->
+    <string name="session_visual_image_page_label">%1$s، %3$d ގެ ތެރެއިން %2$d</string>
+    <!-- A diagram's label, read by TalkBack. %1$s is its kind, as “Diagram, Flowchart” -->
+    <string name="session_visual_diagram_label">ޑައިގްރާމް، %1$s</string>
+    <!-- Jump to latest -->
+    <string name="session_scroll_to_latest_description">އެންމެ ފަހަށް ސްކްރޯލްކުރާ</string>
+    <!-- Dictation bar -->
+    <string name="session_dictation_finishing_description">އަޑުން ލިޔުން ނިންމަމުން</string>
+    <string name="session_dictation_stop_recording_description">ރެކޯޑްކުރުން ހުއްޓާލާ</string>
+    <string name="session_dictation_stop_recording_hint">ބަސްތައް ތިބާގެ މެސެޖަށް ލާ</string>
+    <string name="session_sending_message_description">މެސެޖް ފޮނުވަމުން</string>
+    <string name="session_delivery_steer_label">ދެން އޮތް ފިޔަވަޅުގައި މަގުދައްކާ</string>
+    <string name="session_delivery_queue_label">މި ޖަވާބަށްފަހު ކިއޫކުރާ</string>
+    <string name="session_delivery_steer">މަގުދައްކާ</string>
+    <string name="session_delivery_queue">ކިއޫކުރާ</string>
+    <!-- Draft project picker -->
+    <string name="session_draft_project_choose_label">ސެޝަން ފެށޭނެ ތަން ހޮވާ</string>
+    <string name="session_project_choose_folder">ފޯލްޑަރ ހޮވާ…</string>
+    <string name="session_project_all_projects">ހުރިހާ ޕްރޮޖެކްޓްތައް</string>
+    <string name="session_project_selected_description">ހޮވާފައި</string>
+    <string name="session_project_picker_title">ޕްރޮޖެކްޓް</string>
+    <!-- Folder browser -->
+    <string name="session_folder_select_description">ފޯލްޑަރ ހޮވާ</string>
+    <string name="session_folder_path_description">ޕާތު</string>
+    <string name="session_folder_title">ފޯލްޑަރ</string>
+    <string name="session_folder_select">ހޮވާ</string>
+    <string name="session_folder_open_failed_title">ފޯލްޑަރ ނުހުޅުވުނު</string>
+    <string name="session_folder_empty_title">ފޯލްޑަރެއް ނެތް</string>
+    <string name="session_folder_search_empty_title">“%1$s” އަށް ނަތީޖާއެއް ނެތް</string>
+    <string name="session_folder_search_empty_message">ސްޕެލިންގ ޗެކްކުރާށެވެ، ނުވަތަ އަލުން ހޯދާށެވެ.</string>
+    <!-- Server connection pill -->
+    <string name="session_server_edit">ސަރވަރ އެޑިޓް ކުރާ…</string>
+    <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">މިގޮތަށް އަހާލާ</string>
+    <string name="session_starter_prompt_pick_label">މެސެޖުގައި ލިޔާ</string>
+    <!-- Session sheet -->
+    <string name="session_sheet_rename_failed">ނަން ބަދަލު ނުކުރެވުނު</string>
+    <string name="session_sheet_status_description">ސްޓޭޓަސް</string>
+    <string name="session_rename_title">ސެޝަންގެ ނަން ބަދަލުކުރާ</string>
+    <string name="session_untitled_title">ސެޝަން</string>
+    <string name="session_pin">ޕިން ކުރާ</string>
+    <string name="session_pinned">ޕިންކޮށްފައި</string>
+    <string name="session_unread">ނުކިޔާ</string>
+    <string name="session_mute">މިއުޓް ކުރާ</string>
+    <string name="session_muted">މިއުޓްކޮށްފައި</string>
+    <string name="session_compact">ކުރުކުރާ</string>
+    <string name="session_fork">ފޯކް ކުރާ</string>
+    <string name="session_toggle_on_description">އޮން</string>
+    <string name="session_toggle_off_description">އޮފް</string>
+    <string name="session_export">އެކްސްޕޯޓް</string>
+    <string name="session_export_markdown">Markdown</string>
+    <string name="session_export_json">JSON</string>
+    <string name="session_sheet_model">މޮޑެލް</string>
+    <string name="session_sheet_context">ކޮންޓެކްސްޓް</string>
+    <string name="session_sheet_unknown_description">ނޭނގޭ</string>
+    <string name="session_sheet_context_tokens">%1$s ޓޯކަން</string>
+    <string name="session_sheet_cost">ޚަރަދު</string>
+    <string name="session_sheet_media">މީޑިއާ</string>
+    <string name="session_sheet_media_value">ފައިލްތަކާއި ލިންކްތައް</string>
+    <string name="session_delete_session">ސެޝަން ފުހެލާ</string>
+    <string name="session_rename_placeholder">ސުރުޚީ</string>
+    <string name="session_auto_rename">އޮޓޯއިން ނަން ބަދަލުކުރާ</string>
+    <string name="session_delete_confirm_title">“%1$s” ފުހެލަންވީތަ؟</string>
+    <string name="session_delete_confirm_message">މިކަމުން ހުރިހާ ކްލައިންޓްތަކަށް ވެސް ސަރވަރުން ސެޝަން ނައްތާލާނެ.</string>
+    <!-- Transcript -->
+    <string name="session_move_to_background">ބެކްގްރައުންޑަށް ގެންދާ</string>
+    <string name="session_move_to_background_hint">އޭޖެންޓަށް ތިބާގެ ދެން އޮތް މެސެޖް ކިޔޭނެހެން، ހިނގަމުންދާ މަސައްކަތް ބެކްގްރައުންޑްގައި ކުރިއަށް ގެންދާ</string>
+    <!-- Attachments -->
+    <string name="session_attachment_add_image_failed_title">ފޮޓޯ އިތުރު ނުކުރެވުނު</string>
+    <string name="session_attachment_upload">އަޕްލޯޑް</string>
+    <string name="session_attachment_remove_image_description">ފޮޓޯ އެޓޭޗްމަންޓް %1$d ނައްތާލާ</string>
+    <string name="session_attachment_remove_description">%1$s ނައްތާލާ</string>
+    <string name="session_attachment_file_description">ފައިލް އެޓޭޗްމަންޓް %1$s</string>
+    <string name="session_attachment_cancel_upload_description">%1$s އަޕްލޯޑްކުރުން ކެންސަލްކުރާ</string>
+    <string name="session_attachment_open_photo_label">ފޮޓޯ ފުލް ސްކްރީންގައި ހުޅުވާ</string>
+    <string name="session_attachment_image_description">ފޮޓޯ އެޓޭޗްމަންޓް %1$d</string>
+    <string name="session_attachment_video_description">ވީޑިއޯ އެޓޭޗްމަންޓް %1$d</string>
+    <string name="session_attachment_video_file_description">ވީޑިއޯ އެޓޭޗްމަންޓް %1$s</string>
+    <string name="session_attachment_open_video_label">ވީޑިއޯ ފުލް ސްކްރީންގައި ޕްލޭކުރާ</string>
+    <!-- Composer controls -->
+    <string name="session_answer_own_description">ތިބާގެ އަމިއްލަ ޖަވާބު</string>
+    <string name="session_answer_own_type_label">ތިބާގެ އަމިއްލަ ޖަވާބު ޓައިޕްކުރާ ނުވަތަ އަޑުން ލިޔާ</string>
+    <string name="session_answer_own_clear_label">ތިބާގެ ބަސްތައް އެއްފަރާތްކުރާ</string>
+    <string name="session_answer_own_choose_label">ތިބާގެ ބަސްތަކުން ޖަވާބުދީ</string>
+    <string name="session_answer_decline_with_words_label">އޭގެ ބަދަލުގައި ކުރަންވީ ކަންތައް އޭޖެންޓަށް ބުނެދީ</string>
+    <string name="session_answer_required_description">ޖަވާބެއް ހޮވާ ނުވަތަ އަމިއްލައަށް ޓައިޕްކުރާ</string>
+    <string name="session_dictate_message_description">އަޑުން މެސެޖް ލިޔާ</string>
+    <string name="session_dictate_message_hint">މެސެޖްގައި އަޑުން ލިޔޭ، ނުވަތަ ރެކޯޑްކޮށް ފޮނުވަން އޮބާފައި ހިފަހައްޓާ</string>
+    <string name="session_send_waiting_for_uploads_description">އަޕްލޯޑްތައް ނިމުމުން ފޮނުވާނެ</string>
+    <string name="session_steer_message_description">މަގުދައްކާ މެސެޖް</string>
+    <string name="session_stopping_description">ހުއްޓާލަމުން</string>
+    <string name="session_start_voice_call">އަޑު ކޯލް ފަށާ</string>
+    <string name="session_dictation_stop_description">އަޑުން ލިޔުން ހުއްޓާލާ</string>
+    <!-- Composer -->
+    <string name="session_requests_load_failed_title">ރިކުއެސްޓްތައް ލޯޑް ނުކުރެވުނު</string>
+    <plurals name="session_queued_count">
+        <item quantity="one">%1$d ކިއޫގައި</item>
+        <item quantity="other">%1$d ކިއޫގައި</item>
+    </plurals>
+    <string name="session_queued_show_label">މި ޖަވާބު ނިމެންދެން އިންތިޒާރުގައި ހުރި މެސެޖްތައް ދައްކާ</string>
+    <plurals name="session_queued_messages_description">
+        <item quantity="one">ކިއޫގައި އޮތް %1$d މެސެޖް</item>
+        <item quantity="other">ކިއޫގައި ހުރި %1$d މެސެޖް</item>
+    </plurals>
+    <string name="session_dictation_preparing">އަޑުން ލިޔަން ތައްޔާރުވަނީ…</string>
+    <string name="session_message_placeholder">މެސެޖް</string>
+    <!-- Session header -->
+    <string name="session_back_to_main_description">އަނބުރާ މައި ސެޝަނަށް</string>
+    <string name="session_header_open_from_catch_up_label">ސެޝަން ހުޅުވައި ކެޗް އަޕްއިން ނުކުތުން</string>
+    <string name="session_header_show_details_label">ސެޝަންގެ ތަފްޞީލު ދައްކާ</string>
+    <string name="session_header_idle_description">ހަރަކާތެއް ނެތް</string>
+    <string name="session_header_syncing_description">ސިންކް ކުރަމުން</string>
+    <string name="session_header_last_known_description">އެންމެ ފަހުން އެނގުނު</string>
+    <string name="session_menu_more_description">އިތުރު</string>
+    <string name="session_unpin">ޕިން ނަގާ</string>
+    <string name="session_copy_session_id">ސެޝަން ID ކޮޕީކުރާ</string>
+    <string name="session_mark_as_read">ކިޔެވިއްޖެ ކަމަށް ފާހަގަކުރާ</string>
+    <string name="session_mark_as_unread">ނުކިޔާ ކަމަށް ފާހަގަކުރާ</string>
+    <string name="session_unmute">އަންމިއުޓް ކުރާ</string>
+    <string name="session_menu_export_expanded_description">ފުޅާކޮށްފައި</string>
+    <string name="session_menu_export_collapsed_description">ކުޑަކޮށްފައި</string>
+    <string name="session_info">ސެޝަންގެ މަޢުލޫމާތު</string>
+    <!-- Session screen -->
+    <string name="session_load_failed_title">ސެޝަން ލޯޑް ނުކުރެވުނު</string>
+    <string name="session_location_share_failed_title">ސަރަހައްދު ހިއްސާ ނުކުރެވުނު</string>
+    <!-- Shell output -->
+    <string name="session_shell_stop_confirm_title">މި ޝެލް ހުއްޓާލަންވީތަ؟</string>
+    <string name="session_shell_stop_confirm_message">ކޮމާންޑް މިހާރު ނިމޭނެ. ތިބާ ބަންދުކުރަންދެން މިތަނުގައި ދައްކާ އައުޓްޕުޓް ހުންނާނެ.</string>
+    <string name="session_shell_stop">ޝެލް ހުއްޓާލާ</string>
+    <string name="session_shell_copy_output">އައުޓްޕުޓް ކޮޕީކުރާ</string>
+    <string name="session_shell_share_output">އައުޓްޕުޓް ހިއްސާކުރާ</string>
+    <string name="session_shell_earlier_output_hidden">ކުރީގެ އައުޓްޕުޓް ފޮރުވާފައި</string>
+    <string name="session_shell_showing_last_output">އެންމެ ފަހުގެ 4 MB ދައްކަނީ</string>
+    <string name="session_shell_load_earlier">ކުރީގެ ބައި ލޯޑްކުރާ</string>
+    <string name="session_shell_output_unavailable_title">އައުޓްޕުޓް ލިބެން ނެތް</string>
+    <string name="session_shell_output_unavailable_message">މި ޝެލްގެ އައުޓްޕުޓް މިހާރު ސަރވަރުގައި ނެތް.</string>
+    <string name="session_shell_no_output_title">އައުޓްޕުޓެއް ނެތް</string>
+    <string name="session_shell_waiting_for_output">އައުޓްޕުޓަށް އިންތިޒާރު ކުރަމުން…</string>
+    <string name="session_shell_status_stopping">ހުއްޓާލަމުން…</string>
+    <string name="session_shell_status_unavailable">ލިބެން ނެތް</string>
+    <string name="session_shell_status_interrupted">މެދުކެނޑިއްޖެ</string>
+    <string name="session_shell_status_timed_out">ވަގުތު ހަމަވެއްޖެ</string>
+    <string name="session_shell_status_exited_with_code">ކޯޑް %1$d އާއެކު ނިމިއްޖެ</string>
+    <string name="session_shell_status_exited">ނިމިއްޖެ</string>
+    <plurals name="session_shell_elapsed_hours">
+        <item quantity="one">%1$d ގަޑިއިރު</item>
+        <item quantity="other">%1$d ގަޑިއިރު</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_minutes">
+        <item quantity="one">%1$d މިނެޓް</item>
+        <item quantity="other">%1$d މިނެޓް</item>
+    </plurals>
+    <plurals name="session_shell_elapsed_seconds">
+        <item quantity="one">%1$d ސިކުންތު</item>
+        <item quantity="other">%1$d ސިކުންތު</item>
+    </plurals>
+
+    <!-- Agent activity (glyph labels and titles) -->
+    <string name="session_activity_idle">ހަރަކާތެއް ނެތް</string>
+    <string name="session_activity_starting_up">ފަށަމުން</string>
+    <string name="session_activity_thinking">ވިސްނުން</string>
+    <string name="session_activity_long_work">ދިގު މަސައްކަތް</string>
+    <string name="session_activity_tool_burst">ޓޫލްތައް ހިންގަމުން</string>
+    <string name="session_activity_streaming_output">އައުޓްޕުޓް ސްޓްރީމް ކުރަމުން</string>
+    <string name="session_activity_waiting_for_input">އިންޕުޓަށް އިންތިޒާރު ކުރަމުން</string>
+    <string name="session_activity_handing_off">ހަވާލުކުރަމުން</string>
+    <string name="session_activity_done">ނިމިއްޖެ</string>
+    <string name="session_activity_failed">ނާކާމިޔާބު</string>
+    <string name="session_working_stopping">ހުއްޓާލަމުން…</string>
+    <string name="session_status_working">މަސައްކަތް ކުރަމުން</string>
+    <string name="session_status_needs_input">ތިބާގެ އިންޕުޓް ބޭނުން</string>
+    <string name="session_status_done">ނިމިއްޖެ</string>
+
+    <!-- Lists: joins two or three phrases -->
+    <string name="session_list_two">%1$s، %2$s</string>
+    <string name="session_list_three">%1$s، %2$s، %3$s</string>
+
+    <!-- Background work panel -->
+    <plurals name="session_background_work_subagent_count">
+        <item quantity="one">%1$d ސަބްއޭޖެންޓު</item>
+        <item quantity="other">%1$d ސަބްއޭޖެންޓު</item>
+    </plurals>
+    <plurals name="session_background_work_shell_count">
+        <item quantity="one">%1$d ޝެލް</item>
+        <item quantity="other">%1$d ޝެލް</item>
+    </plurals>
+    <plurals name="session_background_work_script_count">
+        <item quantity="one">%1$d ސްކްރިޕްޓް</item>
+        <item quantity="other">%1$d ސްކްރިޕްޓް</item>
+    </plurals>
+    <string name="session_background_work_summary">%1$s · %2$s</string>
+    <string name="session_background_work_elapsed_seconds">%1$d ސިކުންތު</string>
+    <string name="session_background_work_elapsed_minutes">%1$d މިނެޓް %2$s ސިކުންތު</string>
+    <string name="session_background_work_elapsed_hours">%1$d ގަޑި %2$s މިނެޓް</string>
+    <string name="session_background_work_stop_script_label">ސްކްރިޕްޓް ހުއްޓާލާ</string>
+    <string name="session_background_work_stop_subagent_label">ސަބްއޭޖެންޓު ހުއްޓާލާ</string>
+    <string name="session_background_work_stop_shell_label">ޝެލް ހުއްޓާލާ</string>
+    <string name="session_background_work_stop_script_failed">ސްކްރިޕްޓް ހުއްޓާނުލެވުނު</string>
+    <string name="session_background_work_stop_subagent_failed">ސަބްއޭޖެންޓު ހުއްޓާނުލެވުނު</string>
+
+    <!-- Composer buttons -->
+    <string name="session_send_message_description">މެސެޖް ފޮނުވާ</string>
+    <string name="session_stop_description">ހުއްޓާލާ</string>
+    <string name="session_start_voice_call_description">އަޑު ކޯލް ފަށާ</string>
+    <string name="session_model_level_default">ޑީފޯލްޓް</string>
+
+    <!-- Server connection pill -->
+    <string name="session_server_reconnecting">%1$s އާ އަލުން ގުޅުވަމުން…</string>
+    <string name="session_server_connect_failed">%1$s އާ ނުގުޅުވުނު</string>
+    <string name="session_server_sign_in_failed">%1$s އަށް ސައިން އިން ނުވެވުނު</string>
+    <string name="session_server_pair_again">އަލުން ޕެއަރ ކުރާ</string>
+    <string name="session_server_try_again_click_label">އަލުން ޖައްސަވާ</string>
+    <string name="session_server_pair_again_click_label">އަލުން ޕެއަރ ކުރާ</string>
+
+    <!-- Export -->
+    <string name="session_export_folder_failed">އެކްސްޕޯޓް ފޯލްޑަރ ނުހެދުނު</string>
+    <string name="session_export_save_failed">އެކްސްޕޯޓް ރައްކާ ނުކުރެވުނު</string>
+
+    <!-- Session errors -->
+    <string name="session_agent_fallback_name">އޭޖެންޓު</string>
+    <string name="session_something_went_wrong">ކަމެއް ގޯސްވެއްޖެ</string>
+    <string name="session_something_went_wrong_sentence">ކަމެއް ގޯސްވެއްޖެ.</string>
+    <string name="session_load_earlier_failed">ކުރީގެ މެސެޖްތައް ލޯޑް ނުކުރެވުނު</string>
+    <string name="session_move_to_background_failed">ބެކްގްރައުންޑަށް ނުގެންދެވުނު: %1$s</string>
+    <string name="session_move_failed_reason">ސެޝަން ނުގެންދެވުނު</string>
+    <string name="session_delivery_waiting_to_send">ފޮނުވަން އިންތިޒާރުގައި</string>
+    <string name="session_create_failed">ސެޝަން ނުހެދުނު.</string>
+    <string name="session_switch_agent_failed">އޭޖެންޓު ބަދަލު ނުކުރެވުނު: %1$s</string>
+    <string name="session_switch_model_failed">މޮޑެލް ބަދަލު ނުކުރެވުނު: %1$s</string>
+    <string name="session_pending_send_now_failed_details">އިންތިޒާރުގައި އޮތް މެސެޖް މިހާރު ނުފޮނުވުނު: %1$s</string>
+    <string name="session_pending_cancel_failed_details">އިންތިޒާރުގައި އޮތް މެސެޖް ކެންސަލް ނުކުރެވުނު: %1$s</string>
+    <string name="session_pending_queue_failed_details">އިންތިޒާރުގައި އޮތް މެސެޖް ކިއޫ ނުކުރެވުނު: %1$s</string>
+    <string name="session_stopped_before_sent">ފޮނުވުމުގެ ކުރިން މެދުކެނޑިއްޖެ</string>
+    <string name="session_stop_failed">ސެޝަން ހުއްޓާނުލެވުނު</string>
+    <string name="session_undo_message_failed">މެސެޖް އަންޑޯ ނުކުރެވުނު: %1$s</string>
+    <string name="session_revert_failed">އަނބުރާ ބަދަލު ނުކުރެވުނު</string>
+    <string name="session_revert_failed_details">އަނބުރާ ބަދަލު ނުކުރެވުނު: %1$s</string>
+
+    <!-- Session sheet errors -->
+    <string name="session_sheet_rename_failed_title">ސެޝަންގެ ނަން ބަދަލު ނުކުރެވުނު</string>
+    <string name="session_sheet_compact_failed_title">ސެޝަން ކުރު ނުކުރެވުނު</string>
+    <string name="session_sheet_fork_failed_title">ސެޝަން ފޯކް ނުކުރެވުނު</string>
+    <string name="session_sheet_save_export_failed">އެކްސްޕޯޓް ރައްކާ ނުކުރެވުނު</string>
+    <string name="session_sheet_export_failed_title">ސެޝަން އެކްސްޕޯޓް ނުކުރެވުނު</string>
+
+    <!-- Attachments -->
+    <string name="session_attachment_files_unsupported">ސަރވަރުން ފައިލްތައް ސަޕޯޓް ނުކުރޭ</string>
+    <string name="session_attachment_upload_failed">އަޕްލޯޑް ނުކުރެވުނު</string>
+    <string name="session_attachment_file_fallback_name">ފައިލް</string>
+    <string name="session_attachment_image_too_large">20 MB އަށްވުރެ ކުޑަ ފޮޓޯއެއް ހޮވާ.</string>
+    <string name="session_attachment_image_load_failed">މި ފޮޓޯ ލޯޑް ނުކުރެވުނު. އެހެން ފޮޓޯއެއް ހޮވާލާ.</string>
+    <string name="session_attachment_file_add_failed">މި ފައިލް އިތުރު ނުކުރެވުނު. އެހެން ފައިލެއް ހޮވާލާ.</string>
+    <plurals name="session_attachment_files_add_failed">
+        <item quantity="one">%1$d ފައިލް އިތުރު ނުކުރެވުނު.</item>
+        <item quantity="other">%1$d ފައިލް އިތުރު ނުކުރެވުނު.</item>
+    </plurals>
+    <string name="session_large_upload_title">%1$s އަޕްލޯޑް ކުރަންވީތަ؟</string>
+    <string name="session_large_upload_message_one">“%1$s” އަކީ ބޮޑު ފައިލެއް. ތިބާގެ ސަރވަރަށް އަޕްލޯޑް ނިމުމުން މެސެޖް ފޮނުވޭނެ.</string>
+    <plurals name="session_large_upload_message_many">
+        <item quantity="one">%1$d ފައިލްގެ ސައިޒު ބޮޑު. ތިބާގެ ސަރވަރަށް އަޕްލޯޑް ނިމުމުން މެސެޖް ފޮނުވޭނެ.</item>
+        <item quantity="other">%1$d ފައިލްގެ ސައިޒު ބޮޑު. ތިބާގެ ސަރވަރަށް އަޕްލޯޑް ނިމުމުން މެސެޖް ފޮނުވޭނެ.</item>
+    </plurals>
+
+    <!-- Header and screens -->
+    <string name="session_new_session_title">އައު ސެޝަން</string>
+    <string name="session_pasted_text_screen_title">ޕޭސްޓްކުރި ލިޔުން</string>
+    <string name="session_pasted_text_viewer_screen_title">ޕޭސްޓްކުރި ލިޔުން ވިއުއަރ</string>
+    <string name="session_context_summary">%2$s ގެ %1$d%%</string>
+    <string name="session_context_accessibility_value">%2$s ޓޯކަންގެ ތެރެއިން %1$d%% ބޭނުންކޮށްފައި</string>
+
+    <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_project_purpose">މި ޕްރޮޖެކްޓުން ކުރަނީ ކޮން ކަމެއް؟</string>
+    <string name="session_starter_code_tour">ކޯޑްގެ ކުރު ތަޢާރަފެއް ދީ</string>
+    <string name="session_starter_recent_changes">ދާދި ފަހުން މިތަނަށް އައި ބަދަލުތަކަކީ ކޮބާ؟</string>
+    <string name="session_starter_get_set_up">OpenCode ސެޓަޕްކުރަން އެހީވެދީ</string>
+    <string name="session_starter_what_can_you_do">އަހަންނަށް އެހީވެދެވޭނީ ކޮން ކަންކަމުގައި؟</string>
+    <string name="session_starter_organize_plan">ލިސްޓެއް ނުވަތަ ޕްލޭނެއް ރާވާލަން އެހީވެދީ</string>
+
+    <!-- Shell output -->
+    <string name="session_shell_refresh_failed">އައުޓްޕުޓް ރިފްރެޝް ނުކުރެވުނު</string>
+    <string name="session_shell_load_earlier_failed">ކުރީގެ އައުޓްޕުޓް ލޯޑް ނުކުރެވުނު</string>
+    <string name="session_shell_stop_failed">ޝެލް ހުއްޓާނުލެވުނު</string>
+    <string name="session_quote_remove_description">ކޯޓް ނައްތާލާ</string>
+    <string name="session_quote_comment_placeholder">އިޚްތިޔާރީ ކޮމެންޓެއް އިތުރުކުރާ…</string>
+    <string name="session_media_title">ސެޝަން މީޑިއާ</string>
+    <string name="session_media_filter_media">މީޑިއާ</string>
+    <string name="session_media_filter_files">ފައިލްތައް</string>
+    <string name="session_media_filter_links">ލިންކްތައް</string>
+    <string name="session_media_layout_description">މީޑިއާ ލޭއައުޓް</string>
+    <string name="session_media_layout_tiles">ޓައިލްސް</string>
+    <string name="session_media_layout_list">ލިސްޓް</string>
+    <string name="session_media_origin_user">ތިބާ ފޮނުވި</string>
+    <string name="session_media_origin_agent">އޭޖެންޓު ހިއްސާކުރި</string>
+    <string name="session_media_open_click_label">ހުޅުވާ</string>
+    <string name="session_media_open_link_click_label">ލިންކް ހުޅުވާ</string>
+    <string name="session_media_empty_media_title">މީޑިއާއެއް ނެތް</string>
+    <string name="session_media_empty_media_message">މި ސެޝަނުގައި ހިއްސާކުރާ ފޮޓޯ، ވީޑިއޯ އަދި އޯޑިއޯ މިތަނުން ފެންނާނެ.</string>
+    <string name="session_media_empty_files_title">ފައިލެއް ނެތް</string>
+    <string name="session_media_empty_files_message">މި ސެޝަނުގެ ޑޮކިއުމަންޓްތަކާއި ޕޭސްޓްކުރި ލިޔުންތައް މިތަނުން ފެންނާނެ.</string>
+    <string name="session_media_empty_links_title">ލިންކެއް ނެތް</string>
+    <string name="session_media_empty_links_message">މި ސެޝަނުގައި ހިއްސާކުރާ ވެބް ލިންކްތައް މިތަނުން ފެންނާނެ.</string>
+    <string name="session_media_earlier_note">ކުރީގެ މެސެޖުތައް އަދި ލޯޑްވެފައެއް ނުވޭ.</string>
+    <string name="session_media_load_earlier">ކުރީގެ މެސެޖުތައް ލޯޑްކުރާ</string>
+    <string name="session_media_loading_earlier">ލޯޑްވަމުން…</string>
+    <string name="session_media_earlier_failed">ކުރީގެ މެސެޖުތައް ލޯޑް ނުކުރެވުނު. ގުޅުން ޗެކްކޮށްފައި އަލުން ޖައްސަވާ.</string>
+    <string name="session_media_earlier_nothing_new">ދެންމެ ލޯޑްކުރި މެސެޖުތަކުގައި އައު އެއްޗެއް ނެތް. ކުރީގެ މެސެޖުތަކުގައި އިތުރަށް ހުރެދާނެ.</string>
+</resources>

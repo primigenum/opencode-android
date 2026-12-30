@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_add">شامل کریں</string>
+    <string name="common_back">واپس</string>
+    <string name="common_cancel">منسوخ کریں</string>
+    <string name="common_close">بند کریں</string>
+    <string name="common_copied">کاپی ہو گیا</string>
+    <string name="common_copy">کاپی کریں</string>
+    <string name="common_delete">حذف کریں</string>
+    <string name="common_dismiss">خارج کریں</string>
+    <string name="common_done">ہو گیا</string>
+    <string name="common_edit">ترمیم کریں</string>
+    <string name="common_next">اگلا</string>
+    <string name="common_not_now">ابھی نہیں</string>
+    <string name="common_ok">ٹھیک ہے</string>
+    <string name="common_open_settings">ترتیبات کھولیں</string>
+    <string name="common_remove">ہٹائیں</string>
+    <string name="common_rename">نام تبدیل کریں</string>
+    <string name="common_retry">دوبارہ کوشش کریں</string>
+    <string name="common_save">محفوظ کریں</string>
+    <string name="common_search">تلاش کریں</string>
+    <string name="common_send">بھیجیں</string>
+    <string name="common_settings">ترتیبات</string>
+    <string name="common_share">اشتراک کریں</string>
+    <string name="common_try_again">دوبارہ کوشش کریں</string>
+</resources>

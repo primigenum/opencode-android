@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Call ended and failure cards -->
+    <string name="voice_call_ended_title">انتهت المكالمة</string>
+    <string name="voice_call_ended_rejoin">إعادة الانضمام</string>
+    <string name="voice_failure_title">تعذّر توصيل الصوت</string>
+    <string name="voice_failure_check_api_key">التحقق من مفتاح API</string>
+    <string name="voice_failure_start_title">تعذّر بدء المكالمة</string>
+
+    <!-- Floating call -->
+    <string name="voice_floating_expand">توسيع</string>
+    <string name="voice_floating_orb_description">مكالمة صوتية</string>
+    <string name="voice_floating_orb_show_controls">إظهار عناصر تحكم المكالمة</string>
+    <string name="voice_floating_end_description">إنهاء المكالمة الصوتية</string>
+    <string name="voice_floating_control_placeholder_state">غير متاح في هذا النموذج الأولي</string>
+    <string name="voice_floating_duration_description">مدة المكالمة</string>
+
+    <!-- Floating call stage -->
+    <string name="voice_stage_talking_in">التحدث في</string>
+    <string name="voice_stage_minimize_description">تصغير</string>
+    <string name="voice_mute">كتم</string>
+    <string name="voice_unmute">إلغاء الكتم</string>
+    <string name="voice_stage_pause">إيقاف مؤقت</string>
+    <string name="voice_stage_camera">الكاميرا</string>
+    <string name="voice_transcript_empty">قل شيئًا لجلستك.</string>
+    <string name="voice_transcript_you">أنت</string>
+    <string name="voice_transcript_user_line_description">أنت: %1$s</string>
+
+    <!-- Call rows: screen request -->
+    <string name="voice_screen_request_detail">يريد المساعد الصوتي رؤية شاشتك</string>
+    <string name="voice_screen_request_spoken">يحتاج إلى إدخالك. يريد المساعد الصوتي رؤية شاشتك</string>
+    <string name="voice_screen_request_spoken_with_reason">يحتاج إلى إدخالك. يريد المساعد الصوتي رؤية شاشتك. %1$s</string>
+    <string name="voice_screen_request_title">مشاركة الشاشة؟</string>
+
+    <!-- Call rows: open link -->
+    <string name="voice_open_link_spoken">يحتاج إلى إدخالك. %1$s</string>
+    <string name="voice_open_link_spoken_with_host">يحتاج إلى إدخالك. %1$s %2$s</string>
+    <string name="voice_open_link_open">فتح</string>
+
+    <!-- Call rows: audio on the call -->
+    <string name="voice_audio_paused">متوقف مؤقتًا</string>
+    <string name="voice_audio_playing">قيد التشغيل في المكالمة</string>
+    <string name="voice_audio_play">تشغيل الصوت</string>
+    <string name="voice_audio_pause">إيقاف الصوت مؤقتًا</string>
+    <string name="voice_audio_stop">إيقاف الصوت</string>
+
+    <!-- Call history -->
+    <string name="voice_call_history_title">سجل المكالمات</string>
+    <string name="voice_call_history_options_description">خيارات السجل</string>
+    <string name="voice_call_history_delete_all">حذف الكل</string>
+    <string name="voice_call_history_empty_title">لا توجد مكالمات صوتية بعد</string>
+    <string name="voice_call_history_empty_message">تُحفظ المكالمات على هذا %1$s لتتمكن من إعادة تشغيلها.</string>
+    <string name="voice_call_history_delete_all_confirm_title">حذف كل المكالمات الصوتية؟</string>
+
+    <!-- Call replay -->
+    <string name="voice_replay_timeline_description">المخطط الزمني للمكالمة</string>
+    <string name="voice_replay_timeline_state">%1$s من %2$s</string>
+    <string name="voice_replay_pause">إيقاف مؤقت</string>
+    <string name="voice_replay_play">تشغيل</string>
+    <string name="voice_replay_position_description">الموضع</string>
+    <string name="voice_replay_speed_description">سرعة التشغيل</string>
+    <string name="voice_replay_empty">اضغط على تشغيل لإعادة تشغيل المكالمة.</string>
+
+    <!-- Call notification -->
+    <string name="voice_notification_channel_name">المكالمات</string>
+    <string name="voice_notification_channel_description">مكالمات OpenCode الجارية</string>
+    <string name="voice_notification_connecting">جارٍ الاتصال…</string>
+    <string name="voice_notification_reconnecting">جارٍ إعادة الاتصال…</string>
+    <string name="voice_notification_call_ended">انتهت المكالمة</string>
+    <string name="voice_notification_end">إنهاء</string>
+    <!-- Call status caption -->
+    <string name="voice_status_connecting_via">جارٍ الاتصال عبر %1$s…</string>
+    <string name="voice_status_weak_connection">اتصال ضعيف</string>
+    <string name="voice_status_paused">متوقفة مؤقتًا</string>
+    <string name="voice_status_needs_input">يحتاج إلى إدخالك</string>
+    <string name="voice_status_working">قيد العمل</string>
+    <string name="voice_status_speaking">يتحدث</string>
+    <string name="voice_status_muted">مكتومة</string>
+    <string name="voice_status_listening">يستمع</string>
+    <string name="voice_status_ending">جارٍ الإنهاء…</string>
+    <string name="voice_status_ended">انتهت</string>
+    <string name="voice_session_new_title">جلسة جديدة</string>
+    <string name="voice_call_note_builtin_fallback">يُستخدم المفوّض المضمّن لهذه المكالمة</string>
+
+    <!-- Floating call tag and spoken length -->
+    <string name="voice_floating_now_talking_in">تتحدث الآن في %1$s</string>
+    <string name="voice_floating_spoken_duration">%1$s، %2$s</string>
+    <plurals name="voice_floating_spoken_minutes">
+        <item quantity="zero">%1$d دقيقة</item>
+        <item quantity="one">%1$d دقيقة</item>
+        <item quantity="two">%1$d دقيقتان</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+    <plurals name="voice_floating_spoken_seconds">
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="one">%1$d ثانية</item>
+        <item quantity="two">%1$d ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+
+    <!-- Voice providers -->
+    <string name="voice_provider_state_ready">جاهز</string>
+    <string name="voice_provider_state_no_key">لا يوجد مفتاح</string>
+    <string name="voice_provider_state_needs_update">تحديث OpenCode</string>
+    <string name="voice_provider_state_offline">غير متصل</string>
+    <string name="voice_provider_place_phone">هذا الهاتف</string>
+    <string name="voice_provider_place_tablet">هذا الجهاز اللوحي</string>
+    <string name="voice_provider_brand_openai_account">حسابك في OpenAI</string>
+    <string name="voice_provider_name">%1$s على %2$s</string>
+    <string name="voice_provider_subtitle">على %1$s</string>
+    <string name="voice_provider_key_row_title">مفتاح %1$s</string>
+    <string name="voice_provider_key_placeholder">مفتاح API لـ %1$s</string>
+
+    <!-- Voice key source -->
+    <string name="voice_key_source_server_row_title">المفتاح على خادمك</string>
+    <string name="voice_key_source_phone_footer">تستخدم المكالمات مفتاح OpenAI أو xAI الخاص بك.</string>
+    <string name="voice_key_source_server_footer">تستخدم المكالمات مفتاح %1$s على خادمك.</string>
+    <string name="voice_key_source_opencode_footer">تُحتسب تكلفة المكالمات على مساحة عملك في OpenCode Console.</string>
+
+    <!-- Call failure fixes and diagnosis -->
+    <string name="voice_fix_set_up_on_phone">الإعداد على هذا الهاتف</string>
+    <string name="voice_fix_set_up_on_tablet">الإعداد على هذا الجهاز اللوحي</string>
+    <string name="voice_fix_choose_provider">اختيار موفر</string>
+    <string name="voice_fix_update_opencode">تحديث OpenCode</string>
+    <string name="voice_diagnosis_needs_update">يحتاج %1$s إلى إصدار أحدث من OpenCode للمكالمات الصوتية.</string>
+    <string name="voice_diagnosis_your_server_needs_update">يحتاج خادمك إلى إصدار أحدث من OpenCode للمكالمات الصوتية.</string>
+    <string name="voice_diagnosis_no_key">لا يحتوي %1$s على مفتاح للمكالمات الصوتية.</string>
+    <string name="voice_diagnosis_your_server_no_key">لا يحتوي خادمك على مفتاح للمكالمات الصوتية.</string>
+    <string name="voice_diagnosis_unreachable">تعذّر الوصول إلى %1$s.</string>
+    <string name="voice_diagnosis_your_server_unreachable">تعذّر الوصول إلى خادمك.</string>
+    <string name="voice_diagnosis_failed">تعذّر على %1$s بدء المكالمة.</string>
+    <string name="voice_diagnosis_your_server_failed">تعذّر على خادمك بدء المكالمة.</string>
+    <string name="voice_diagnosis_key_rejected">لم يقبل OpenAI المفتاح على هذا %1$s.</string>
+    <string name="voice_diagnosis_missing_phone_key">أضف مفتاح API لـ %1$s للاتصال من هذا %2$s.</string>
+
+    <!-- Call errors -->
+    <string name="voice_error_microphone_denied">اسمح بالوصول إلى الميكروفون في الإعدادات للتحدث إلى جلستك.</string>
+    <string name="voice_error_audio_format_unavailable">تنسيق الصوت في الجهاز غير مدعوم.</string>
+    <string name="voice_error_audio_engine_rejected">تعذّر بدء صوت المكالمة. حاول مرة أخرى بعد قليل.</string>
+    <string name="voice_error_server_unsupported">يحتاج هذا الخادم إلى إصدار أحدث من OpenCode للمكالمات الصوتية</string>
+    <string name="voice_error_invalid_server_url">تعذّر بدء الصوت: أدخل عنوان URL صالحًا للخادم (HTTP أو HTTPS).</string>
+    <string name="voice_error_invalid_response">تعذّر بدء الصوت: أعاد الخادم استجابة غير صالحة.</string>
+    <string name="voice_error_start_voice_detail">تعذّر بدء الصوت: %1$s</string>
+    <string name="voice_error_start_voice_http">تعذّر بدء الصوت (HTTP %1$d).</string>
+    <string name="voice_error_openai_rejected_key">رفض OpenAI مفتاح API.</string>
+    <string name="voice_error_openai_verify_http">تعذّر على OpenAI التحقق من هذا المفتاح (HTTP %1$d).</string>
+    <string name="voice_error_no_connection">لا يوجد اتصال.</string>
+    <string name="voice_error_model_address_invalid">عنوان نموذج الصوت غير صالح.</string>
+    <string name="voice_error_xai_rejected_key">رفض xAI مفتاح API.</string>
+    <string name="voice_error_xai_verify_http">تعذّر على xAI التحقق من هذا المفتاح (HTTP %1$d).</string>
+    <string name="voice_error_xai_key_disabled">مفتاح API هذا لـ xAI معطّل.</string>
+    <string name="voice_error_xai_key_blocked">مفتاح API هذا لـ xAI محظور.</string>
+    <string name="voice_error_service_address_invalid">عنوان خدمة الصوت غير صالح.</string>
+    <string name="voice_error_connection_lost">فُقد الاتصال الصوتي.</string>
+    <string name="voice_error_connection_closed">الاتصال الصوتي مغلق.</string>
+    <string name="voice_error_connection_setup">تعذّر إعداد الاتصال الصوتي.</string>
+    <string name="voice_error_safety_filter">أنهى مرشّح الأمان المكالمة الصوتية.</string>
+    <string name="voice_error_audio_reset">أعاد النظام تعيين الصوت. ابدأ المكالمة مرة أخرى.</string>
+    <string name="voice_error_missing_phone_key">أضف مفتاح API لـ %1$s في الإعدادات لاستخدام الصوت.</string>
+
+    <!-- Voice accents -->
+    <string name="voice_accent_australian_english">الإنجليزية الأسترالية</string>
+    <string name="voice_accent_british_english">الإنجليزية البريطانية</string>
+    <string name="voice_accent_irish_english">الإنجليزية الأيرلندية</string>
+    <string name="voice_accent_north_american_english">إنجليزية أمريكا الشمالية</string>
+    <string name="voice_accent_brazilian_portuguese">البرتغالية البرازيلية</string>
+    <string name="voice_accent_filipino_english">الإنجليزية الفلبينية</string>
+    <string name="voice_accent_southern_us_english">إنجليزية جنوب الولايات المتحدة</string>
+    <string name="voice_accent_indian_english">الإنجليزية الهندية</string>
+    <string name="voice_preview_error">تعذّر تشغيل المعاينة</string>
+
+    <!-- Call sound packs -->
+    <string name="voice_sound_pack_breath_ping">رنين هامس</string>
+    <string name="voice_sound_pack_crystal_glass">زجاج كريستالي</string>
+    <string name="voice_sound_pack_warm_analog">تناظري دافئ</string>
+    <string name="voice_sound_pack_aurora_pulse">نبض الشفق</string>
+    <string name="voice_sound_pack_velvet_bell">جرس مخملي</string>
+    <string name="voice_sound_pack_silent">صامت</string>
+
+    <!-- Open link card -->
+    <string name="voice_open_link_card_title_untitled">فتح الرابط؟</string>
+    <string name="voice_open_link_card_title">فتح %1$s؟</string>
+
+    <!-- Delegator choice -->
+    <string name="voice_delegator_session_fallback">جلسة</string>
+    <string name="voice_delegator_unavailable_gemini">يفوّض Gemini Live مباشرةً إلى الجلسة المعروضة على الشاشة. اختر موفر صوت من OpenAI لاستخدام جلسة OpenCode.</string>
+    <string name="voice_delegator_unavailable_engine">يفوّض %1$s مباشرةً إلى الجلسة المعروضة على الشاشة. بدّل نموذج الصوت إلى GPT-Live لاستخدام جلسة OpenCode.</string>
+
+    <!-- Call log list and replay -->
+    <string name="voice_call_log_duration_seconds">%1$d ث</string>
+    <string name="voice_call_log_duration_minutes">%1$d د %2$d ث</string>
+    <string name="voice_replay_to_delegator">← المفوّض</string>
+    <string name="voice_replay_to_voice">← الصوت</string>
+    <string name="voice_replay_audio">صوت</string>
+    <string name="voice_replay_track_user">أنت</string>
+    <string name="voice_replay_track_voice">الصوت</string>
+    <string name="voice_replay_track_delegator">المفوّض</string>
+    <string name="voice_replay_track_tools">الأدوات</string>
+</resources>

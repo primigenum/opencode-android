@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Call ended and failure cards -->
+    <string name="voice_call_ended_title">کال مُک گئی</string>
+    <string name="voice_call_ended_rejoin">فیر شامل ہوو</string>
+    <string name="voice_failure_title">آواز نئیں جُڑ سکی</string>
+    <string name="voice_failure_check_api_key">API کلید چیک کرو</string>
+    <string name="voice_failure_start_title">کال شروع نئیں ہو سکی</string>
+
+    <!-- Floating call -->
+    <string name="voice_floating_expand">ودھاؤ</string>
+    <string name="voice_floating_orb_description">وائس کال</string>
+    <string name="voice_floating_orb_show_controls">کال دے کنٹرول وکھاؤ</string>
+    <string name="voice_floating_end_description">وائس کال مکاؤ</string>
+    <string name="voice_floating_control_placeholder_state">ایس پروٹوٹائپ وچ دستیاب نئیں</string>
+    <string name="voice_floating_duration_description">کال دا دورانیہ</string>
+
+    <!-- Floating call stage -->
+    <string name="voice_stage_talking_in">گل ہو رہی اے</string>
+    <string name="voice_stage_minimize_description">چھوٹا کرو</string>
+    <string name="voice_mute">خاموش کرو</string>
+    <string name="voice_unmute">خاموشی ختم کرو</string>
+    <string name="voice_stage_pause">روکو</string>
+    <string name="voice_stage_camera">کیمرہ</string>
+    <string name="voice_transcript_empty">اپنے سیشن نوں کجھ کہو۔</string>
+    <string name="voice_transcript_you">تسیں</string>
+    <string name="voice_transcript_user_line_description">تسیں: %1$s</string>
+
+    <!-- Call rows: screen request -->
+    <string name="voice_screen_request_detail">وائس تہاڈی سکرین ویکھنا چاہندا اے</string>
+    <string name="voice_screen_request_spoken">تہاڈا ان پٹ چاہیدا اے۔ وائس تہاڈی سکرین ویکھنا چاہندا اے</string>
+    <string name="voice_screen_request_spoken_with_reason">تہاڈا ان پٹ چاہیدا اے۔ وائس تہاڈی سکرین ویکھنا چاہندا اے۔ %1$s</string>
+    <string name="voice_screen_request_title">سکرین سانجھی کریے؟</string>
+
+    <!-- Call rows: open link -->
+    <string name="voice_open_link_spoken">تہاڈا ان پٹ چاہیدا اے۔ %1$s</string>
+    <string name="voice_open_link_spoken_with_host">تہاڈا ان پٹ چاہیدا اے۔ %1$s %2$s</string>
+    <string name="voice_open_link_open">کھولو</string>
+
+    <!-- Call rows: audio on the call -->
+    <string name="voice_audio_paused">رُکیا ہویا</string>
+    <string name="voice_audio_playing">کال تے چل رہیا اے</string>
+    <string name="voice_audio_play">آڈیو چلاؤ</string>
+    <string name="voice_audio_pause">آڈیو روکو</string>
+    <string name="voice_audio_stop">آڈیو بند کرو</string>
+
+    <!-- Call history -->
+    <string name="voice_call_history_title">کال دی تاریخ</string>
+    <string name="voice_call_history_options_description">تاریخ دے اختیارات</string>
+    <string name="voice_call_history_delete_all">سب مٹاؤ</string>
+    <string name="voice_call_history_empty_title">ہلے کوئی وائس کال نئیں</string>
+    <string name="voice_call_history_empty_message">کالاں ایس %1$s تے محفوظ ہوندیاں نیں تاں جے تسیں اوہناں نوں فیر چلا سکو۔</string>
+    <string name="voice_call_history_delete_all_confirm_title">ساریاں وائس کالاں مٹا دیئیے؟</string>
+
+    <!-- Call replay -->
+    <string name="voice_replay_timeline_description">کال دی ٹائم لائن</string>
+    <string name="voice_replay_timeline_state">%2$s وچوں %1$s</string>
+    <string name="voice_replay_pause">روکو</string>
+    <string name="voice_replay_play">چلاؤ</string>
+    <string name="voice_replay_position_description">پوزیشن</string>
+    <string name="voice_replay_speed_description">چلن دی رفتار</string>
+    <string name="voice_replay_empty">کال فیر سنن لئی چلاؤ دباؤ۔</string>
+
+    <!-- Call notification -->
+    <string name="voice_notification_channel_name">کالاں</string>
+    <string name="voice_notification_channel_description">جاری OpenCode کالاں</string>
+    <string name="voice_notification_connecting">جڑ رہیا اے…</string>
+    <string name="voice_notification_reconnecting">فیر جڑ رہیا اے…</string>
+    <string name="voice_notification_call_ended">کال مُک گئی</string>
+    <string name="voice_notification_end">مکاؤ</string>
+    <!-- Call status caption -->
+    <string name="voice_status_connecting_via">%1$s راہیں جڑ رہیا اے…</string>
+    <string name="voice_status_weak_connection">کمزور کنکشن</string>
+    <string name="voice_status_paused">رُکیا ہویا</string>
+    <string name="voice_status_needs_input">تہاڈا ان پٹ چاہیدا اے</string>
+    <string name="voice_status_working">کم ہو رہیا اے</string>
+    <string name="voice_status_speaking">بول رہیا اے</string>
+    <string name="voice_status_muted">خاموش</string>
+    <string name="voice_status_listening">سُن رہیا اے</string>
+    <string name="voice_status_ending">مُک رہیا اے…</string>
+    <string name="voice_status_ended">مُک گئی</string>
+    <string name="voice_session_new_title">نواں سیشن</string>
+    <string name="voice_call_note_builtin_fallback">ایس کال لئی بلٹ ان ڈیلیگیٹر ورتیا جا رہیا اے</string>
+
+    <!-- Floating call tag and spoken length -->
+    <string name="voice_floating_now_talking_in">ہن %1$s وچ گل ہو رہی اے</string>
+    <string name="voice_floating_spoken_duration">%1$s، %2$s</string>
+    <plurals name="voice_floating_spoken_minutes">
+        <item quantity="one">%1$d منٹ</item>
+        <item quantity="other">%1$d منٹ</item>
+    </plurals>
+    <plurals name="voice_floating_spoken_seconds">
+        <item quantity="one">%1$d سیکنڈ</item>
+        <item quantity="other">%1$d سیکنڈ</item>
+    </plurals>
+
+    <!-- Voice providers -->
+    <string name="voice_provider_state_ready">تیار</string>
+    <string name="voice_provider_state_no_key">کوئی کلید نئیں</string>
+    <string name="voice_provider_state_needs_update">OpenCode اپ ڈیٹ کرو</string>
+    <string name="voice_provider_state_offline">آف لائن</string>
+    <string name="voice_provider_place_phone">ایہہ فون</string>
+    <string name="voice_provider_place_tablet">ایہہ ٹیبلٹ</string>
+    <string name="voice_provider_brand_openai_account">تہاڈا OpenAI اکاؤنٹ</string>
+    <string name="voice_provider_name">%2$s تے %1$s</string>
+    <string name="voice_provider_subtitle">%1$s تے</string>
+    <string name="voice_provider_key_row_title">%1$s کلید</string>
+    <string name="voice_provider_key_placeholder">%1$s API کلید</string>
+
+    <!-- Voice key source -->
+    <string name="voice_key_source_server_row_title">تہاڈے سرور تے کلید</string>
+    <string name="voice_key_source_phone_footer">کالاں تہاڈی اپنی OpenAI یا xAI کلید ورتدیاں نیں۔</string>
+    <string name="voice_key_source_server_footer">کالاں تہاڈے سرور دی %1$s کلید ورتدیاں نیں۔</string>
+    <string name="voice_key_source_opencode_footer">کالاں دا بل تہاڈی OpenCode Console ورک سپیس نوں پیندا اے۔</string>
+
+    <!-- Call failure fixes and diagnosis -->
+    <string name="voice_fix_set_up_on_phone">ایس فون تے سیٹ اپ کرو</string>
+    <string name="voice_fix_set_up_on_tablet">ایس ٹیبلٹ تے سیٹ اپ کرو</string>
+    <string name="voice_fix_choose_provider">پرووائیڈر چنو</string>
+    <string name="voice_fix_update_opencode">OpenCode اپ ڈیٹ کرو</string>
+    <string name="voice_diagnosis_needs_update">وائس کالاں لئی %1$s نوں نویں OpenCode دی لوڑ اے۔</string>
+    <string name="voice_diagnosis_your_server_needs_update">وائس کالاں لئی تہاڈے سرور نوں نویں OpenCode دی لوڑ اے۔</string>
+    <string name="voice_diagnosis_no_key">%1$s کول وائس کالاں لئی کوئی کلید نئیں۔</string>
+    <string name="voice_diagnosis_your_server_no_key">تہاڈے سرور کول وائس کالاں لئی کوئی کلید نئیں۔</string>
+    <string name="voice_diagnosis_unreachable">%1$s نال رابطہ نئیں ہو سکیا۔</string>
+    <string name="voice_diagnosis_your_server_unreachable">تہاڈے سرور نال رابطہ نئیں ہو سکیا۔</string>
+    <string name="voice_diagnosis_failed">%1$s کال شروع نئیں کر سکیا۔</string>
+    <string name="voice_diagnosis_your_server_failed">تہاڈا سرور کال شروع نئیں کر سکیا۔</string>
+    <string name="voice_diagnosis_key_rejected">OpenAI نے ایس %1$s تے موجود کلید قبول نئیں کیتی۔</string>
+    <string name="voice_diagnosis_missing_phone_key">ایس %2$s توں کال کرن لئی اپنی %1$s API کلید شامل کرو۔</string>
+
+    <!-- Call errors -->
+    <string name="voice_error_microphone_denied">اپنے سیشن نال گل کرن لئی ترتیبات وچ مائیکروفون دی اجازت دیو۔</string>
+    <string name="voice_error_audio_format_unavailable">آڈیو ہارڈویئر فارمیٹ سپورٹڈ نئیں اے۔</string>
+    <string name="voice_error_audio_engine_rejected">کال دا آڈیو شروع نئیں ہو سکیا۔ تھوڑی دیر بعد فیر کوشش کرو۔</string>
+    <string name="voice_error_server_unsupported">وائس کالاں لئی ایس سرور نوں نویں OpenCode دی لوڑ اے</string>
+    <string name="voice_error_invalid_server_url">آواز شروع نئیں ہو سکی: اک درست HTTP یا HTTPS سرور URL درج کرو۔</string>
+    <string name="voice_error_invalid_response">آواز شروع نئیں ہو سکی: سرور نے غلط جواب گھلیا۔</string>
+    <string name="voice_error_start_voice_detail">آواز شروع نئیں ہو سکی: %1$s</string>
+    <string name="voice_error_start_voice_http">آواز شروع نئیں ہو سکی (HTTP %1$d)۔</string>
+    <string name="voice_error_openai_rejected_key">OpenAI نے API کلید رد کر دتی۔</string>
+    <string name="voice_error_openai_verify_http">OpenAI ایس کلید دی تصدیق نئیں کر سکیا (HTTP %1$d)۔</string>
+    <string name="voice_error_no_connection">کوئی کنکشن نئیں۔</string>
+    <string name="voice_error_model_address_invalid">وائس ماڈل دا پتہ غلط اے۔</string>
+    <string name="voice_error_xai_rejected_key">xAI نے API کلید رد کر دتی۔</string>
+    <string name="voice_error_xai_verify_http">xAI ایس کلید دی تصدیق نئیں کر سکیا (HTTP %1$d)۔</string>
+    <string name="voice_error_xai_key_disabled">ایہہ xAI API کلید بند اے۔</string>
+    <string name="voice_error_xai_key_blocked">ایہہ xAI API کلید بلاک اے۔</string>
+    <string name="voice_error_service_address_invalid">وائس سروس دا پتہ غلط اے۔</string>
+    <string name="voice_error_connection_lost">وائس کنکشن ٹُٹ گیا۔</string>
+    <string name="voice_error_connection_closed">وائس کنکشن بند اے۔</string>
+    <string name="voice_error_connection_setup">وائس کنکشن سیٹ اپ نئیں ہو سکیا۔</string>
+    <string name="voice_error_safety_filter">اک سیفٹی فلٹر نے وائس کال مُکا دتی۔</string>
+    <string name="voice_error_audio_reset">سسٹم نے آڈیو ری سیٹ کر دتا۔ کال فیر شروع کرو۔</string>
+    <string name="voice_error_missing_phone_key">آواز ورتن لئی ترتیبات وچ اپنی %1$s API کلید شامل کرو۔</string>
+
+    <!-- Voice accents -->
+    <string name="voice_accent_australian_english">آسٹریلوی انگریزی</string>
+    <string name="voice_accent_british_english">برطانوی انگریزی</string>
+    <string name="voice_accent_irish_english">آئرش انگریزی</string>
+    <string name="voice_accent_north_american_english">شمالی امریکی انگریزی</string>
+    <string name="voice_accent_brazilian_portuguese">برازیلی پرتگالی</string>
+    <string name="voice_accent_filipino_english">فلپائنی انگریزی</string>
+    <string name="voice_accent_southern_us_english">جنوبی امریکی انگریزی</string>
+    <string name="voice_accent_indian_english">بھارتی انگریزی</string>
+    <string name="voice_preview_error">پیش نظارہ نئیں چل سکیا</string>
+
+    <!-- Call sound packs -->
+    <string name="voice_sound_pack_breath_ping">ساہ پنگ</string>
+    <string name="voice_sound_pack_crystal_glass">کرسٹل شیشہ</string>
+    <string name="voice_sound_pack_warm_analog">نرم اینالاگ</string>
+    <string name="voice_sound_pack_aurora_pulse">ارورا پلس</string>
+    <string name="voice_sound_pack_velvet_bell">مخملی گھنٹی</string>
+    <string name="voice_sound_pack_silent">خاموش</string>
+
+    <!-- Open link card -->
+    <string name="voice_open_link_card_title_untitled">لنک کھولیے؟</string>
+    <string name="voice_open_link_card_title">%1$s کھولیے؟</string>
+
+    <!-- Delegator choice -->
+    <string name="voice_delegator_session_fallback">سیشن</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live سدھا سکرین تے موجود سیشن نوں کم سونپدا اے۔ OpenCode سیشن ورتن لئی OpenAI وائس پرووائیڈر چنو۔</string>
+    <string name="voice_delegator_unavailable_engine">%1$s سدھا سکرین تے موجود سیشن نوں کم سونپدا اے۔ OpenCode سیشن ورتن لئی وائس ماڈل بدل کے GPT-Live کرو۔</string>
+
+    <!-- Call log list and replay -->
+    <string name="voice_call_log_duration_seconds">%1$d سیکنڈ</string>
+    <string name="voice_call_log_duration_minutes">%1$d منٹ %2$d سیکنڈ</string>
+    <string name="voice_replay_to_delegator">← ڈیلیگیٹر</string>
+    <string name="voice_replay_to_voice">← آواز</string>
+    <string name="voice_replay_audio">آڈیو</string>
+    <string name="voice_replay_track_user">تسیں</string>
+    <string name="voice_replay_track_voice">آواز</string>
+    <string name="voice_replay_track_delegator">ڈیلیگیٹر</string>
+    <string name="voice_replay_track_tools">ٹول</string>
+</resources>

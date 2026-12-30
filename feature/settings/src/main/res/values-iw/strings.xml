@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Appearance -->
+    <string name="settings_appearance_title">מראה</string>
+    <string name="settings_appearance_mode_header">מצב</string>
+    <string name="settings_appearance_theme">ערכת נושא</string>
+
+    <!-- Appearance › Themes -->
+    <string name="settings_themes_title">ערכות נושא</string>
+    <string name="settings_themes_search_placeholder">חפש ערכות נושא</string>
+    <string name="settings_themes_no_matches">אין ערכות נושא תואמות</string>
+    <string name="settings_themes_preview_description">תצוגה מקדימה של תמליל</string>
+    <string name="settings_themes_preview_user_message">עזור לי לשפר את מסך ההפעלה. הראה לי מה מצאת והסבר את השינויים.</string>
+    <string name="settings_themes_preview_reply">מצאתי את בעיית הפריסה ב-%1$s. התמליל ותיבת הכתיבה חולקים את הגובה הזמין, כך שהמקלדת היא מבחן עומס שימושי.</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">שפה</string>
+    <string name="settings_language_system_default">ברירת המחדל של המערכת</string>
+    <string name="settings_language_search_placeholder">חפש שפות</string>
+    <string name="settings_language_suggested_header">מוצעות</string>
+    <string name="settings_language_all_header">כל השפות</string>
+    <string name="settings_language_no_matches">אין שפות תואמות</string>
+
+    <!-- Experimental -->
+    <string name="settings_experimental_title">ניסיוני</string>
+    <string name="settings_experimental_all_footer">מפעיל גם ניסויים חדשים, למעט כאלה שרואים את המסך שלך או מאזינים ברקע.</string>
+    <string name="settings_experimental_all">כל הניסויים</string>
+    <string name="settings_experimental_all_on">הכל פעיל</string>
+    <plurals name="settings_experimental_on_count">
+        <item quantity="one">%d פעיל</item>
+        <item quantity="two">%d פעילים</item>
+        <item quantity="other">%d פעילים</item>
+    </plurals>
+
+    <!-- Models -->
+    <string name="settings_models_title">מודלים</string>
+    <string name="settings_models_mode_hide">הסתר</string>
+    <string name="settings_models_mode_only_show">הצג רק</string>
+    <string name="settings_models_mode_hide_footer">כבה את המודלים שאתה לא משתמש בהם.</string>
+    <string name="settings_models_mode_only_show_footer">הפעל רק את המודלים שאתה משתמש בהם.</string>
+    <string name="settings_models_providers_header">ספקים</string>
+    <string name="settings_models_stale_header">כבר לא מוצעים</string>
+    <string name="settings_models_forget_unavailable">שכח מודלים לא זמינים</string>
+    <string name="settings_models_show_every_model">הצג את כל המודלים</string>
+    <string name="settings_models_load_failed_title">לא ניתן לטעון מודלים</string>
+    <string name="settings_models_summary_hidden">מוסתר</string>
+    <string name="settings_models_summary_all">הכל</string>
+    <string name="settings_models_summary_count">%1$d מתוך %2$d</string>
+
+    <!-- Models › Provider -->
+    <string name="settings_models_search_placeholder">חפש מודלים</string>
+    <string name="settings_models_show_provider">הצג את %1$s</string>
+
+    <!-- Notifications -->
+    <string name="settings_notifications_title">התראות</string>
+    <string name="settings_notifications_notify_about">קבל התראות על</string>
+    <string name="settings_notifications_level_all">הכול</string>
+    <string name="settings_notifications_level_attention">רק כשצריך אותי</string>
+    <string name="settings_notifications_off_footer">קבל התראה כשהפעלה מסתיימת, שואלת שאלה או דורשת הרשאה.</string>
+    <string name="settings_notifications_blocked_footer">התראות עבור OpenCode כבויות בהגדרות Android.</string>
+    <string name="settings_notifications_unsupported_footer">השרת הזה לא תומך בהתראות. עדכן את OpenCode במחשב שלך.</string>
+    <string name="settings_notifications_open_android_settings">פתח את הגדרות Android</string>
+
+    <!-- Sessions -->
+    <string name="settings_sessions_title">הפעלות</string>
+    <string name="settings_sessions_composer_header">תיבת כתיבה</string>
+    <string name="settings_sessions_return_key_sends">מקש Enter שולח</string>
+    <string name="settings_sessions_dictation">הכתבה</string>
+    <string name="settings_sessions_send_voice_as_audio">שלח קול כאודיו</string>
+    <string name="settings_sessions_audio_footer">מודלים תואמים שומעים את ההקלטה שלך. עצור לפני השליחה כדי לערוך את הטקסט במקום זאת.</string>
+    <string name="settings_sessions_transcript_header">תמליל</string>
+    <string name="settings_sessions_verbosity">פירוט</string>
+    <string name="settings_sessions_verbosity_low">נמוך</string>
+    <string name="settings_sessions_verbosity_medium">בינוני</string>
+    <string name="settings_sessions_verbosity_high">גבוה</string>
+    <string name="settings_sessions_verbosity_low_summary">קריאות לכלים מתקפלות לשורה אחת.</string>
+    <string name="settings_sessions_verbosity_medium_summary">כל קריאה לכלי מקבלת שורה משלה.</string>
+    <string name="settings_sessions_verbosity_high_summary">פקודות מעטפת, עריכות ומחשבות מציגות גם את הפרטים שלהן.</string>
+    <string name="settings_sessions_show_thinking">הצג חשיבה</string>
+    <string name="settings_sessions_new_sessions_header">הפעלות חדשות</string>
+    <string name="settings_sessions_server_default">ברירת המחדל של השרת</string>
+    <string name="settings_sessions_default_agent">סוכן ברירת מחדל</string>
+    <string name="settings_sessions_start_in">התחל ב-</string>
+    <string name="settings_sessions_start_in_default_directory_footer">הפעלות חדשות מתחילות ב-%1$s, המקום שבו הופעל השרת.</string>
+    <string name="settings_sessions_start_in_default_directory_unknown_footer">הפעלות חדשות מתחילות בתיקייה שבה הופעל השרת.</string>
+    <string name="settings_sessions_start_in_recent_project_footer">הפעלות חדשות מתחילות בפרויקט האחרון שהשתמשת בו.</string>
+    <string name="settings_sessions_list_header">רשימת הפעלות</string>
+    <string name="settings_sessions_group_by">קיבוץ לפי</string>
+    <string name="settings_sessions_open_sessions">הפעלות פתוחות</string>
+    <string name="settings_sessions_open_sessions_footer">האפשרות \"הפעלות פתוחות\" משאירה את ההפעלות שפתחת בראש הרשימה עד שתסגור אותן.</string>
+    <string name="settings_sessions_servers_header">הצג הפעלות מ-</string>
+    <string name="settings_sessions_servers_footer">רשימת ההפעלות מציגה גם הפעלות מהשרתים האחרים שלך. פתיחת הפעלה תעבור לשרת שלה.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">הצג שרת %1$d</item>
+        <item quantity="two">הצג את %1$d השרתים</item>
+        <item quantity="other">הצג את כל %1$d השרתים</item>
+    </plurals>
+
+    <!-- Connections -->
+    <string name="settings_connections_title">חיבורים</string>
+    <string name="settings_connections_connected_header">מחוברים</string>
+    <string name="settings_connections_none">אין עדיין ספקים מחוברים</string>
+    <string name="settings_connections_add_provider">הוסף ספק</string>
+    <string name="settings_connections_saved_footer">מפתחות ופרטי התחברות נשמרים ב-%1$s.</string>
+    <string name="settings_connections_load_failed_title">לא ניתן לטעון חיבורים</string>
+    <string name="settings_connections_search_placeholder">חפש ספקים</string>
+    <string name="settings_connections_popular_header">פופולריים</string>
+    <string name="settings_connections_all_header">כל הספקים</string>
+    <string name="settings_connections_no_providers">אין ספקים</string>
+    <string name="settings_connections_no_results">אין תוצאות</string>
+    <plurals name="settings_connections_count">
+        <item quantity="one">חשבון %1$d</item>
+        <item quantity="two">%1$d חשבונות</item>
+        <item quantity="other">%1$d חשבונות</item>
+    </plurals>
+    <string name="settings_connections_method_sign_in">התחברות</string>
+    <string name="settings_connections_api_key">מפתח API</string>
+    <string name="settings_connections_method_external">חיצוני</string>
+    <string name="settings_connections_method_environment">סביבה</string>
+    <string name="settings_connections_key_from">מפתח מ-%1$s</string>
+    <string name="settings_connections_status_connected">מחובר</string>
+    <string name="settings_connections_account_default">ברירת מחדל</string>
+    <string name="settings_connections_key_footer">המפתח נשלח אל %1$s ונשמר שם, לא ב%2$s הזה.</string>
+    <string name="settings_connections_code_label">קוד הרשאה</string>
+    <string name="settings_connections_sign_in_expired">תוקף ההתחברות ל-%1$s פג. נסה שוב.</string>
+    <string name="settings_connections_connect_failed">לא ניתן לחבר את %1$s</string>
+    <string name="settings_connections_code_failed">לא ניתן להשלים את ההתחברות ל-%1$s</string>
+    <string name="settings_connections_recommended">מומלץ</string>
+    <string name="settings_connections_connect_title">חבר את %1$s</string>
+    <string name="settings_connections_methods_description">בחר איך לחבר את %1$s.</string>
+    <string name="settings_connections_environment_only">%1$s מוגדר באמצעות משתני סביבה ב-%2$s. אין מה לחבר מה%3$s הזה.</string>
+    <string name="settings_connections_key_description">הזן את מפתח ה-API שלך ל-%1$s כדי להשתמש במודלים של %1$s ב-OpenCode.</string>
+    <string name="settings_connections_key_label">מפתח API של %1$s</string>
+    <string name="settings_connections_continue">המשך</string>
+    <string name="settings_connections_skip">דלג</string>
+    <string name="settings_connections_cancel">בטל</string>
+    <string name="settings_connections_copy">העתק</string>
+    <string name="settings_connections_form_yes">כן</string>
+    <string name="settings_connections_form_no">לא</string>
+    <string name="settings_connections_form_other">אחר</string>
+    <string name="settings_connections_form_open_link">פתח קישור</string>
+    <string name="settings_connections_form_finished">סיימתי</string>
+    <string name="settings_connections_form_number">נדרש מספר</string>
+    <string name="settings_connections_connecting">מתחבר…</string>
+    <string name="settings_connections_browser_description">הדפדפן ייפתח כדי שתוכל להתחבר ל-%1$s. חזור לכאן כשתסיים.</string>
+    <string name="settings_connections_code_description">הדפדפן ייפתח כדי שתוכל להתחבר ל-%1$s. הדבק למטה את קוד ההרשאה שתקבל.</string>
+    <string name="settings_connections_waiting">ממתין להרשאה</string>
+    <string name="settings_connections_open_browser">פתח דפדפן</string>
+    <string name="settings_connections_device_code">קוד אישור</string>
+    <string name="settings_connections_paste_header">הדף לא נטען אחרי ההתחברות? הדבק את הכתובת שאליה הועברת.</string>
+    <string name="settings_connections_paste_label">כתובת הפניה</string>
+    <string name="settings_connections_external_note">משתמש בהתחברות שכבר קיימת ב-%1$s.</string>
+    <string name="settings_connections_connect">התחברות</string>
+    <string name="settings_connections_run_on">הרץ ב-%1$s</string>
+    <string name="settings_connections_command_note">%1$s מריץ את הפקודה הזו כדי להתחבר.</string>
+    <string name="settings_connections_run_command">הרץ פקודה</string>
+    <string name="settings_connections_command_waiting">ממתין לסיום הפקודה</string>
+    <string name="settings_connections_claude_description">השתמש בתוכנית Claude שלך או בהתחברות אחרת של Claude Code. התקן את Claude Code ב-%1$s והתחבר שם קודם.</string>
+    <string name="settings_connections_connected_title">%1$s מחובר</string>
+    <string name="settings_connections_loading_models">טוען מודלים…</string>
+    <string name="settings_connections_choose_model">בחר מודל</string>
+    <string name="settings_connections_available_models">מודלים זמינים</string>
+    <string name="settings_connections_models_note">המודלים שלו נמצאים עכשיו בבוחר המודלים.</string>
+    <string name="settings_connections_show_all_models">הצג הכל (%1$d)</string>
+    <string name="settings_connections_done">סיום</string>
+    <string name="settings_connections_accounts_header">חשבונות</string>
+    <string name="settings_connections_add_account">הוסף חשבון</string>
+    <string name="settings_connections_account_options">אפשרויות %1$s</string>
+    <string name="settings_connections_rename">שנה שם</string>
+    <string name="settings_connections_rename_label">שם החשבון</string>
+    <string name="settings_connections_save">שמור</string>
+    <string name="settings_connections_remove">הסר</string>
+    <string name="settings_connections_remove_title">להסיר את %1$s?</string>
+    <string name="settings_connections_sign_out_title">להתנתק מ-%1$s בכל מקום?</string>
+    <string name="settings_connections_remove_description">%1$s יפסיק להשתמש בחשבון הזה ב-%2$s.</string>
+    <string name="settings_connections_needs_sign_in">נדרשת התחברות</string>
+    <!-- Shared values -->
+    <string name="settings_value_on">פעיל</string>
+    <string name="settings_value_off">כבוי</string>
+
+    <!-- Sound Effects -->
+    <string name="settings_sound_effects_volume">עוצמת קול</string>
+    <string name="settings_sound_effects_volume_description">עוצמת אפקטים קוליים</string>
+    <string name="settings_sound_effects_send_sound">צליל שליחה</string>
+
+    <!-- Voice › Delegator -->
+    <string name="settings_delegator_title">מנתב משימות</string>
+    <string name="settings_delegator_other_server_note">\"%1$s\" נמצאת בשרת אחר. בחר הפעלה בשרת הזה, או החלף שרת.</string>
+    <string name="settings_delegator_mode_footer">מובנה פועל ב-OpenAI, ללא הפעלה. הפעלת OpenCode עובדת בהפעלה בשרת שלך.</string>
+    <string name="settings_delegator_built_in">מובנה</string>
+    <string name="settings_delegator_opencode_session">הפעלת OpenCode</string>
+    <string name="settings_delegator_target_header">הפעלת יעד</string>
+    <string name="settings_delegator_target_footer">אוטומטי משתמש בהפעלת \"קול\" בשרת הזה. ההפעלה המוצגת משתמשת בזו שעל המסך.</string>
+    <string name="settings_delegator_automatic">אוטומטי</string>
+    <string name="settings_delegator_viewed_session">ההפעלה המוצגת</string>
+    <string name="settings_delegator_search_placeholder">חפש הפעלות</string>
+    <string name="settings_delegator_sessions_header">בחר הפעלה</string>
+    <string name="settings_delegator_sessions_footer">הפעלה שנבחרה שומרת על המודל שלה.</string>
+    <string name="settings_delegator_no_sessions">אין הפעלות בשרת הזה</string>
+    <string name="settings_delegator_no_matching_sessions">אין הפעלות תואמות</string>
+    <string name="settings_delegator_new_session">הפעלה חדשה</string>
+    <string name="settings_delegator_direct">ישיר</string>
+    <string name="settings_delegator_direct_session_unavailable">ישיר · ההפעלה לא זמינה</string>
+    <string name="settings_delegator_another_server">%1$s · שרת אחר</string>
+
+    <!-- Voice › Key Editor -->
+    <string name="settings_voice_key_hide_description">הסתר מפתח</string>
+    <string name="settings_voice_key_show_description">הצג מפתח</string>
+    <string name="settings_voice_key_verify">אמת</string>
+
+    <!-- Voice › Voice Provider -->
+    <string name="settings_voice_provider_title">ספק קול</string>
+    <string name="settings_voice_provider_place">ב-%1$s</string>
+    <string name="settings_voice_api_key_title">מפתח API</string>
+    <string name="settings_voice_provider_automatic_footer">כש-%1$s לא מוכן, השיחות משתמשות בספק שכן מוכן.</string>
+    <string name="settings_voice_provider_choose_automatically">בחירה אוטומטית</string>
+    <string name="settings_voice_provider_others_header">ספקים אחרים</string>
+    <string name="settings_voice_provider_use_description">השתמש ב-%1$s</string>
+    <string name="settings_voice_provider_use">השתמש</string>
+    <string name="settings_voice_provider_set_up">הגדר</string>
+    <plurals name="settings_voice_provider_not_available_count">
+        <item quantity="one">%d לא זמין</item>
+        <item quantity="two">%d לא זמינים</item>
+        <item quantity="other">%d לא זמינים</item>
+    </plurals>
+
+    <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">חשבון ה-OpenAI שלך</string>
+    <string name="settings_voice_account_place">בטלפון הזה</string>
+    <string name="settings_voice_account_place_tablet">בטאבלט הזה</string>
+    <string name="settings_voice_account_key_footer">שיחות משתמשות בחשבון ה-OpenAI שלך במקום בשרת.</string>
+    <string name="settings_voice_account_use_for_calls">השתמש לשיחות</string>
+
+    <!-- Voice -->
+    <string name="settings_voice_title">קול</string>
+    <string name="settings_voice_call_setup_header">הגדרת שיחות</string>
+    <string name="settings_voice_calls_header">שיחות</string>
+    <string name="settings_voice_raise_to_talk_hint">הפעלה או השבתה של התחלת שיחה דרך האפרכסת כשמרימים את הטלפון לאוזן במהלך הפעלה</string>
+    <string name="settings_voice_enable">הפעל קול</string>
+    <string name="settings_voice_model">מודל</string>
+    <string name="settings_voice_model_description">מודל קול</string>
+    <string name="settings_voice_call_voice">קול</string>
+    <string name="settings_voice_raise_to_talk">הרם כדי לדבר</string>
+    <string name="settings_voice_call_sounds">צלילי שיחה</string>
+    <string name="settings_voice_call_history">היסטוריית שיחות</string>
+    <string name="settings_voice_edit_key_label">ערוך את מפתח ה-API שלך ל-%1$s</string>
+    <string name="settings_voice_key_verified">מאומת</string>
+    <string name="settings_voice_key_checking">בודק…</string>
+    <string name="settings_voice_key_saved">נשמר</string>
+    <string name="settings_voice_key_missing">חסר</string>
+    <string name="settings_voice_preview_disabled_hint">הוסף את המפתח שלך ל-%1$s כדי להאזין לדוגמאות קול</string>
+
+    <!-- Voice › Voice Picker -->
+    <string name="settings_voice_picker_add_key_footer">הוסף את המפתח שלך ל-%1$s כדי להאזין לדוגמאות קול.</string>
+    <string name="settings_voice_picker_unavailable_footer">%1$s לא זמין ב-%2$s, לכן שיחות משתמשות ב-%3$s.</string>
+    <string name="settings_voice_stop_preview_description">עצור דוגמה של %1$s</string>
+    <string name="settings_voice_preview_description">השמע דוגמה של %1$s</string>
+    <string name="settings_voice_preview_playing">מתנגן</string>
+    <string name="settings_voice_call_voice_unavailable">%1$s · %2$s לא זמין</string>
+
+    <!-- Settings root -->
+    <string name="settings_whats_new_title">מה חדש</string>
+    <string name="settings_developer_title">פיתוח</string>
+    <string name="settings_app_version">גרסה %1$s (%2$s)</string>
+    <string name="settings_app_version_commit">גרסה %1$s (%2$s) · %3$s</string>
+
+    <!-- Connection card -->
+    <string name="settings_connection_show_server_label">הצג את השרת</string>
+    <string name="settings_connection_milliseconds">%1$d מ״ש</string>
+    <string name="settings_connection_card_value_description">%1$s, %2$s, %3$s</string>
+    <string name="settings_connection_status_connected">מחובר</string>
+    <string name="settings_connection_status_slow">איטי</string>
+    <string name="settings_connection_status_unstable">לא יציב</string>
+    <string name="settings_connection_status_reconnecting">מתחבר מחדש</string>
+    <string name="settings_connection_status_offline">לא מקוון</string>
+    <string name="settings_connection_status_sign_in_failed">ההתחברות נכשלה</string>
+    <string name="settings_connection_status_switching">מחליף</string>
+    <string name="settings_connection_status_switching_to">עובר אל %1$s</string>
+    <string name="settings_connection_status_code">%1$s · %2$d</string>
+    <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
+    <plurals name="settings_connection_status_milliseconds_description">
+        <item quantity="one">%1$s, %2$d מילישנייה</item>
+        <item quantity="two">%1$s, %2$d מילישניות</item>
+        <item quantity="other">%1$s, %2$d מילישניות</item>
+    </plurals>
+
+    <!-- Server page -->
+    <string name="settings_server_title">שרת</string>
+    <string name="settings_server_address">כתובת</string>
+    <string name="settings_server_connection">חיבור</string>
+    <string name="settings_server_version">גרסה</string>
+    <string name="settings_server_edit_server">ערוך שרת…</string>
+    <string name="settings_server_rename_server_ellipsis">שנה שם שרת…</string>
+    <string name="settings_server_rename_title">שינוי שם השרת</string>
+    <string name="settings_server_rename_message">רק ה%1$s הזה משתמש בשם. השאר ריק עבור \"%2$s\".</string>
+    <string name="settings_server_status">מצב</string>
+    <string name="settings_server_status_milliseconds">%1$s · %2$d מ״ש</string>
+
+    <!-- Servers section -->
+    <string name="settings_servers_header">שרתים</string>
+    <string name="settings_servers_edit_server">עריכת %1$s…</string>
+    <string name="settings_servers_rename_message">רק ה%1$s הזה משתמש בשם. השאר ריק כדי להשתמש בשם של המחשב.</string>
+    <string name="settings_servers_remove_title">להסיר את %1$s?</string>
+    <string name="settings_servers_remove_message">פעולה זו תשכח את הכתובת והסיסמה ב%1$s הזה. ההפעלות בשרת לא יושפעו.</string>
+    <string name="settings_servers_remove_server">הסר שרת</string>
+    <string name="settings_servers_current_server_state">שרת נוכחי, %1$s</string>
+    <string name="settings_servers_switch_label">עבור לשרת הזה</string>
+    <string name="settings_servers_options_description">אפשרויות %1$s</string>
+    <string name="settings_servers_rename_menu">שנה שם…</string>
+    <string name="settings_servers_edit_menu">ערוך…</string>
+    <string name="settings_servers_remove_menu">הסר…</string>
+    <string name="settings_servers_add_server">הוסף שרת</string>
+    <string name="settings_servers_scan_pairing_code">סרוק קוד צימוד</string>
+    <string name="settings_servers_enter_address">הזן כתובת</string>
+
+    <!-- Pairing scanner -->
+    <string name="settings_pairing_paste">הדבק</string>
+    <string name="settings_pairing_no_camera_title">אין מצלמה זמינה</string>
+    <string name="settings_pairing_no_camera_message">העתק את הקישור שהפקודה `opencode pair` מדפיסה במחשב שלך, ואז הדבק אותו כאן.</string>
+    <string name="settings_pairing_camera_off_title">הגישה למצלמה כבויה</string>
+    <string name="settings_pairing_camera_off_message">אפשר גישה למצלמה בהגדרות כדי לסרוק את קוד ה-QR, או הדבק את הקישור שהפקודה `opencode pair` מדפיסה.</string>
+    <string name="settings_pairing_nothing_to_paste_title">אין מה להדביק</string>
+    <string name="settings_pairing_nothing_to_paste_message">אין קישור צימוד בלוח ההעתקה. העתק את הקישור שהפקודה opencode pair מדפיסה, ואז נסה שוב.</string>
+    <string name="settings_pairing_point_camera">כוון את המצלמה אל קוד ה-QR</string>
+    <string name="settings_pairing_paste_link">הדבק קישור צימוד</string>
+    <string name="settings_pairing_computer_hint">במחשב שלך, פתח את הגדרות ← צימוד ב-OpenCode, או הרץ %1$s במסוף.</string>
+</resources>

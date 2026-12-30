@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catch Up -->
+    <plurals name="drawer_catch_up_remaining">
+        <item quantity="one">ބާކީ %1$d</item>
+        <item quantity="other">ބާކީ %1$d</item>
+    </plurals>
+    <string name="drawer_catch_up_leave_description">ކެޗް އަޕްއިން ނުކުތުން</string>
+    <string name="drawer_catch_up_keep_unread">ނުކިޔާ ބަހައްޓާ</string>
+    <string name="drawer_catch_up_undo">އަންޑޯ</string>
+    <string name="drawer_catch_up_title">ކެޗް އަޕް</string>
+    <string name="drawer_catch_up_all_caught_up">ހުރިހާ އެއްޗެއް ބެލިއްޖެ</string>
+    <string name="drawer_catch_up_swipe_mark_read">ކިޔެވިއްޖެ ކަމަށް\nފާހަގަކުރާ</string>
+    <string name="drawer_catch_up_swipe_keep_unread">ނުކިޔާ\nބަހައްޓާ</string>
+
+    <!-- Drawer container -->
+    <string name="drawer_close_description">ސެޝަން ލިސްޓް ބަންދުކުރާ</string>
+
+    <!-- Drawer footer and delete confirmation -->
+    <string name="drawer_delete_session_title">“%1$s” ފުހެލަންވީތަ؟</string>
+    <string name="drawer_delete_session_message">މިކަމުން ހުރިހާ ކްލައިންޓްތަކަށް ވެސް ސަރވަރއިން މި ސެޝަން ނައްތާލެވޭނެ.</string>
+    <string name="drawer_new_session">އައު ސެޝަން</string>
+    <string name="drawer_start_voice_call_description">އަޑު ކޯލް ފަށާ</string>
+
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">ސެޝަންތައް</string>
+    <string name="drawer_shortcut_search">ސެޝަންތައް ހޯދާ</string>
+    <string name="drawer_shortcut_previous">ކުރީގެ ސެޝަން</string>
+    <string name="drawer_shortcut_next">ދެން އޮތް ސެޝަން</string>
+
+    <!-- Archived page -->
+    <string name="drawer_archived">އާކައިވްކޮށްފައި</string>
+    <string name="drawer_archived_search_placeholder">އާކައިވްކޮށްފައިވާ ތަކެތި ހޯދާ</string>
+    <string name="drawer_archived_empty">އާކައިވްކޮށްފައިވާ ސެޝަނެއް ނެތް</string>
+    <string name="drawer_no_results">ނަތީޖާއެއް ނެތް</string>
+
+    <!-- Session row actions -->
+    <string name="drawer_row_selected">ހޮވާފައި</string>
+    <string name="drawer_row_not_selected">ނުހޮވާ</string>
+    <string name="drawer_row_select_action">ހޮވާ</string>
+    <string name="drawer_pin">ޕިން ކުރާ</string>
+    <string name="drawer_unpin">ޕިން ނަގާ</string>
+    <string name="drawer_mark_as_read">ކިޔެވިއްޖެ ކަމަށް ފާހަގަކުރާ</string>
+    <string name="drawer_mark_as_unread">ނުކިޔާ ކަމަށް ފާހަގަކުރާ</string>
+    <string name="drawer_mute">މިއުޓް ކުރާ</string>
+    <string name="drawer_unmute">އަންމިއުޓް ކުރާ</string>
+    <string name="drawer_unhide">ފޮރުވުން ނަގާ</string>
+    <string name="drawer_move_up">މައްޗަށް ގެންދާ</string>
+    <string name="drawer_move_down">ތިރިއަށް ގެންދާ</string>
+
+    <!-- Section headers, shortcut rows and list footer -->
+    <string name="drawer_section_pinned">ޕިންކޮށްފައި</string>
+    <string name="drawer_section_recents">ފަހުގެ</string>
+    <string name="drawer_section_open">ހުޅުވާފައި</string>
+    <string name="drawer_section_today">މިއަދު</string>
+    <string name="drawer_section_older">ކުރީގެ</string>
+    <string name="drawer_show_all">ހުރިހާ އެއްޗެއް ދައްކާ</string>
+    <string name="drawer_all_projects">ހުރިހާ ޕްރޮޖެކްޓްތައް</string>
+    <string name="drawer_new_session_in_project">%1$s ގައި އައު ސެޝަން</string>
+    <plurals name="drawer_catch_up_session_count">
+        <item quantity="one">%1$d ސެޝަން</item>
+        <item quantity="other">%1$d ސެޝަން</item>
+    </plurals>
+    <string name="drawer_catch_up_open_action">ނުކިޔާ އަދި އިންތިޒާރުގައި ހުރި ސެޝަންތައް ސްވައިޕްކޮށްގެން ބަލާ</string>
+    <string name="drawer_mark_all_read">ހުރިހާ އެއްޗެއް ކިޔެވިއްޖެ ކަމަށް ފާހަގަކުރާ</string>
+    <string name="drawer_whats_new">އައު ކަންކަން</string>
+    <string name="drawer_whats_new_hide">ފޮރުވާ</string>
+    <string name="drawer_empty_title">ސެޝަނެއް ނެތް</string>
+    <string name="drawer_empty_message">އައު ސެޝަން އިން ސެޝަނެއް ފަށާ.</string>
+    <string name="drawer_search_no_results_title">“%1$s” އަށް ނަތީޖާއެއް ނެތް</string>
+    <string name="drawer_search_no_results_message">ސްޕެލިންގ ޗެކްކުރާ ނުވަތަ އަލުން ހޯދާ.</string>
+    <string name="drawer_load_more_description">އިތުރު ސެޝަންތައް ލޯޑްކުރަމުން</string>
+    <string name="drawer_load_more_failed">އިތުރު ސެޝަންތައް ލޯޑް ނުކުރެވުނު</string>
+
+    <!-- Selection bar -->
+    <string name="drawer_selection_cancel_description">ހޮވުން ކެންސަލްކުރާ</string>
+    <plurals name="drawer_selection_count">
+        <item quantity="one">%1$d ހޮވާފައި</item>
+        <item quantity="other">%1$d ހޮވާފައި</item>
+    </plurals>
+    <string name="drawer_selection_more_options_description">އިތުރު އޮޕްޝަންތައް</string>
+    <plurals name="drawer_delete_sessions_title">
+        <item quantity="one">%1$d ސެޝަން ފުހެލަންވީތަ؟</item>
+        <item quantity="other">%1$d ސެޝަން ފުހެލަންވީތަ؟</item>
+    </plurals>
+    <string name="drawer_delete_sessions_message">މިކަމުން ހުރިހާ ކްލައިންޓްތަކަށް ވެސް ސަރވަރއިން އެ ސެޝަންތައް ނައްތާލެވޭނެ.</string>
+
+    <!-- Inbox Sidebar -->
+    <string name="drawer_inbox_needs_input">ތިބާގެ އިންޕުޓް ބޭނުން</string>
+    <string name="drawer_inbox_working">މަސައްކަތް ކުރަމުން</string>
+    <string name="drawer_inbox_unread">ނުކިޔާ</string>
+
+    <!-- Drawer button -->
+    <string name="drawer_button_open_sessions_description">ސެޝަންތައް ހުޅުވާ</string>
+    <string name="drawer_button_hide_sidebar_description">ސައިޑްބާރ ފޮރުވާ</string>
+    <string name="drawer_button_show_sidebar_description">ސައިޑްބާރ ދައްކާ</string>
+    <string name="drawer_button_attention_state">ސެޝަނަކަށް ތިބާގެ އިންޕުޓް ބޭނުން</string>
+    <string name="drawer_button_unread_state">ނުކިޔާ ސެޝަންތައް</string>
+
+    <!-- Search pill -->
+    <string name="drawer_search_description">ސެޝަންތައް ހޯދާ</string>
+    <string name="drawer_search_cancel_description">ހޯދުން ކެންސަލްކުރާ</string>
+
+    <!-- Pin drop zone -->
+    <string name="drawer_drop_to_pin">ޕިންކުރަން ދޫކޮށްލާ</string>
+
+    <!-- Server title -->
+    <string name="drawer_server_connecting_state">ގުޅުވަމުން</string>
+    <string name="drawer_server_edit">ސަރވަރ އެޑިޓް ކުރާ…</string>
+    <string name="drawer_server_manage">ސަރވަރތައް މެނޭޖްކުރާ…</string>
+    <string name="drawer_server_reconnecting_state">އަލުން ގުޅުވަމުން</string>
+    <string name="drawer_server_sign_in_failed">ސައިން އިން ނާކާމިޔާބުވެއްޖެ</string>
+    <string name="drawer_server_offline">އޮފްލައިން</string>
+    <string name="drawer_server_connecting_to_state">%1$s އާ ގުޅުވަމުން</string>
+    <string name="drawer_server_show_servers_hint">ތިބާގެ ސަރވަރތައް ދައްކާ</string>
+    <string name="drawer_server_offer_edit_hint">ސަރވަރ އެޑިޓް ކުރަން ހުށަހަޅާ</string>
+    <string name="drawer_server_offer_try_again_hint">އަލުން މަސައްކަތް ކުރަން ހުށަހަޅާ</string>
+
+    <!-- Server flow: switch-back note and server menu status -->
+    <string name="drawer_server_switched_back_title">އަނބުރާ %1$s އަށް ބަދަލުކޮށްފި</string>
+    <string name="drawer_server_timed_out_detail">%1$s އިން %2$s ސިކުންތު ތެރޭގައި ޖަވާބެއް ނުދިން</string>
+    <string name="drawer_server_unreachable_detail">%1$s އާ ނުގުޅުނު</string>
+    <string name="drawer_server_sign_in_failed_detail">%1$s އަށް ސައިން އިން ނުކުރެވުނު</string>
+    <string name="drawer_server_pair_again">އަލުން ޕެއަރ ކުރާ</string>
+    <string name="drawer_server_menu_connected">ގުޅިފައި</string>
+    <string name="drawer_server_menu_connecting">ގުޅުވަމުން…</string>
+    <string name="drawer_server_menu_unreachable">ނުގުޅޭ</string>
+
+    <!-- Row selection menu -->
+    <string name="drawer_archive">އާކައިވް</string>
+    <string name="drawer_unarchive">އާކައިވުން ނަގާ</string>
+    <string name="drawer_open_in_new_window">އައު ވިންޑޯއެއްގައި ހުޅުވާ</string>
+
+    <!-- Session row state for TalkBack -->
+    <string name="drawer_row_pinned_state">ޕިންކޮށްފައި</string>
+    <string name="drawer_row_muted_state">މިއުޓްކޮށްފައި</string>
+    <string name="drawer_row_hidden_state">ފޮރުވާފައި</string>
+    <string name="drawer_row_needs_input_state">ތިބާގެ އިންޕުޓް ބޭނުން</string>
+    <string name="drawer_row_working_state">މަސައްކަތް ކުރަމުން</string>
+    <string name="drawer_row_unread_state">ނުކިޔާ</string>
+    <string name="drawer_row_unsent_failed_state">ނުފޮނުވުނު</string>
+    <string name="drawer_row_unsent_sending_state">ފޮނުވަމުން</string>
+
+    <!-- Errors -->
+    <string name="drawer_delete_session_error">“%1$s” ނުފުހެވުނު</string>
+    <plurals name="drawer_delete_sessions_error">
+        <item quantity="one">%1$d ސެޝަން ނުފުހެވުނު</item>
+        <item quantity="other">%1$d ސެޝަން ނުފުހެވުނު</item>
+    </plurals>
+    <string name="drawer_archive_error">“%1$s” އާކައިވް ނުކުރެވުނު</string>
+    <plurals name="drawer_archive_sessions_error">
+        <item quantity="one">%1$d ސެޝަން އާކައިވް ނުކުރެވުނު</item>
+        <item quantity="other">%1$d ސެޝަން އާކައިވް ނުކުރެވުނު</item>
+    </plurals>
+    <string name="drawer_unarchive_error">“%1$s” އާކައިވުން ނުނެގުނު</string>
+    <plurals name="drawer_unarchive_sessions_error">
+        <item quantity="one">%1$d ސެޝަން އާކައިވުން ނުނެގުނު</item>
+        <item quantity="other">%1$d ސެޝަން އާކައިވުން ނުނެގުނު</item>
+    </plurals>
+
+    <!-- Session activity notification -->
+    <string name="drawer_session_activity_new_session">އައު ސެޝަން</string>
+
+    <!-- Inbox ages and row dates -->
+    <string name="drawer_age_now">މިހާރު</string>
+    <plurals name="drawer_age_minutes">
+        <item quantity="one">%1$d މިނެޓް</item>
+        <item quantity="other">%1$d މިނެޓް</item>
+    </plurals>
+    <plurals name="drawer_age_hours">
+        <item quantity="one">%1$d ގަޑިއިރު</item>
+        <item quantity="other">%1$d ގަޑިއިރު</item>
+    </plurals>
+    <plurals name="drawer_age_days">
+        <item quantity="one">%1$d ދުވަސް</item>
+        <item quantity="other">%1$d ދުވަސް</item>
+    </plurals>
+    <string name="drawer_date_yesterday">އިއްޔެ</string>
+
+    <!-- Appearance settings transcript preview -->
+    <string name="drawer_appearance_preview_user_text">ސެޝަން ސްކްރީން ރަނގަޅުކުރަން އެހީވެދީ. ފެންނަ ކަންކަން ދައްކާފައި ބަދަލުތައް އޮޅުންފިލުވައިދީ.</string>
+    <string name="drawer_appearance_preview_assistant_text">`SessionView.swift` އިން ލޭއައުޓް މައްސަލަ ފެނިއްޖެ. ޓްރާންސްކްރިޕްޓާއި ކޮމްޕޯޒަރ ލިބެން ހުރި އުސްމިން ހިއްސާކުރާތީ، ކީބޯޑަކީ ސްޓްރެސް ޓެސްޓަކަށް ބޭނުންތެރި އެއްޗެއް.</string>
+    <string name="drawer_appearance_preview_changes_heading">އަހަރެން ބަދަލުކުރާނެ ކަންކަން</string>
+    <string name="drawer_appearance_preview_change_composer">ކޮމްޕޯޒަރ ކީބޯޑްގެ މަތީގައި ބެހެއްޓުން.</string>
+    <string name="drawer_appearance_preview_change_scroll">ލިޔުން އަންނަ ވަރަކަށް ސްކްރޯލް ހުރި ތަނުގައި ހިފެހެއްޓުން.</string>
+    <string name="drawer_appearance_preview_change_tools">**ޓޫލްގެ ކުރިއެރުން** ފަސޭހައިން ބަލައިލެވޭ ގޮތް ހެދުން.</string>
+    <string name="drawer_notifications_change_error">ނޮޓިފިކޭޝަންތައް ބަދަލު ނުކުރެވުނު. އަލުން ޖައްސަވާ.</string>
+</resources>

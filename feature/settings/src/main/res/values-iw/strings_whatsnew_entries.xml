@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
+
+    <!-- 2026-10-06-01-voice-messages -->
+    <string name="settings_whatsnew_entry_voice_messages_title">הודעות קוליות</string>
+    <string name="settings_whatsnew_entry_voice_messages_summary">מה ש\"קול\" מבקש מהפעלה בשבילך מוצג כהודעה קולית, מסומנת בגל קול.</string>
+
+    <!-- 2026-10-07-01-attachment-menu-hold -->
+    <string name="settings_whatsnew_entry_attachment_menu_hold_title">צירוף עם +</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_summary">תפריט ה-+ נפתח מתיבת ההודעה עם מצלמה, תמונות וקבצים. החזק את + והחלק כדי לבחור בתנועה אחת.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_1">התמונות נפתחות ממש מעל תיבת ההודעה; הקש על תמונות כדי לצרף אותן.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_detail_2">במצלמה יש כפתורי עדשות, צביטה לזום, הקשה למיקוד ומבזק.</string>
+    <string name="settings_whatsnew_entry_attachment_menu_hold_example">החזק את +, החלק למעלה לתמונות ושחרר</string>
+
+    <!-- 2026-10-08-01-voice-webrtc-weak-connection -->
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_title">שיחות יציבות יותר</string>
+    <string name="settings_whatsnew_entry_voice_webrtc_weak_connection_summary">חיבור לא יציב גורם בשיחה רק לקטיעה קצרה במקום שניות של שקט.</string>
+
+    <!-- 2026-10-08-02-mute-sessions -->
+    <string name="settings_whatsnew_entry_mute_sessions_title">השתקת הפעלות</string>
+    <string name="settings_whatsnew_entry_mute_sessions_summary">הפעלות מושתקות נשארות ברשימה שלך, אבל לא נכנסות להתעדכנות ולא מציגות נקודה להודעות שלא נקראו.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_detail_1">לחץ ארוכות על התעדכנות כדי לסמן הכול כנקרא. הפעלות שממתינות לך נשארות.</string>
+    <string name="settings_whatsnew_entry_mute_sessions_example">לחץ ארוכות על הפעלה במגירה והקש על השתק</string>
+
+    <!-- 2026-10-08-03-pair-from-anywhere -->
+    <string name="settings_whatsnew_entry_pair_from_anywhere_title">צימוד מכל מקום</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_summary">הרץ opencode pair --remote במחשב שלך כדי להתחבר מכל רשת, בלי Wi-Fi משותף או Tailscale.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">סרוק את הקוד שמוצג, או הדבק את הקישור שמודפס.</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">הרץ opencode pair --remote, ואז הוסף את השרת ב-%1$s שלך</string>
+
+    <!-- 2026-10-08-04-drawer-peek -->
+    <string name="settings_whatsnew_entry_drawer_peek_title">מתי הפעלות היו פעילות</string>
+    <string name="settings_whatsnew_entry_drawer_peek_summary">גרור את רשימת ההפעלות לכיוון ההפעלה כדי לראות מתי כל אחת הייתה פעילה לאחרונה.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_detail_1">החלקה שמאלה על הרשימה סוגרת אותה.</string>
+    <string name="settings_whatsnew_entry_drawer_peek_example">פתח את רשימת ההפעלות וגרור אותה ימינה</string>
+
+    <!-- 2026-10-08-05-dictation-keeps-going -->
+    <string name="settings_whatsnew_entry_dictation_keeps_going_title">הכתבה ושליחה</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_summary">הקש על המיקרופון כדי להכתיב, ואז שלח ישירות מסרגל ההקלטה, או הקש על עצור כדי לבדוק קודם.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_1">החזק את המיקרופון כדי לדבר, החלק למעלה לנעילה או שמאלה לביטול.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_2">ההקלטה ממשיכה גם כשיוצאים מהאפליקציה, עם פעילות חיה כדי לעצור אותה.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_detail_3">אם מחליפים הפעלה באמצע ההקלטה, לחיצה על שלח שולחת להפעלה שעל המסך.</string>
+    <string name="settings_whatsnew_entry_dictation_keeps_going_example">הקש על המיקרופון, אמור משפט והקש על שלח</string>
+
+    <!-- 2026-10-08-06-siri-shortcuts-spotlight -->
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">App Actions וקיצורי דרך</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">התחל שיחה או הפעלה, או שלח הודעה, דרך App Actions של Google Assistant, קיצורי הדרך של האפליקציה או ההגדרות המהירות.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">לחץ ארוכות על סמל האפליקציה כדי לראות את ההפעלות האחרונות שלך.</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">אמור \"Hey Google, התחל שיחה קולית ב-OpenCode\"</string>
+
+    <!-- 2026-10-09-01-working-orb -->
+    <string name="settings_whatsnew_entry_working_orb_title">כדור מצב</string>
+    <string name="settings_whatsnew_entry_working_orb_summary">כדור ליד \"בעבודה\" ובכרטיסי סוכני משנה מראה מה הסוכן עושה, והופך לכפתור ההעתקה כשהוא מסיים.</string>
+
+    <!-- 2026-10-09-02-shell-glyph -->
+    <string name="settings_whatsnew_entry_shell_glyph_title">פעילות מעטפת</string>
+    <string name="settings_whatsnew_entry_shell_glyph_summary">סמל &gt;_ של מעטפת פועלת פועם כשהפלט שלה מגיע.</string>
+
+    <!-- 2026-10-09-03-math-and-diagrams -->
+    <string name="settings_whatsnew_entry_math_and_diagrams_title">מתמטיקה ודיאגרמות</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_summary">התשובות מציגות נוסחאות מתמטיות ומציירות דיאגרמות Mermaid.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_1">הקש על דיאגרמה כדי להגדיל, או לחץ עליה ארוכות כדי לראות את המקור שלה.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_detail_2">גודל הנוסחאות מותאם לגודל הטקסט שלך.</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_example">בקש תרשים זרימה של איך הודעה נשלחת</string>
+    <string name="settings_whatsnew_entry_math_and_diagrams_prompt">צייר תרשים זרימה של איך הודעה נשלחת</string>
+
+    <!-- 2026-10-09-05-server-switcher -->
+    <string name="settings_whatsnew_entry_server_switcher_title">החלפת שרתים</string>
+    <string name="settings_whatsnew_entry_server_switcher_summary">השרת שאתה מחובר אליו הוא כותרת המגירה. הקש עליו כדי לעבור לשרת אחר או להוסיף שרת.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_1">בהגדרות החיבור מוצג כדופק חי, עם זמן התגובה ליד שם השרת.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">שנה שם של שרת; רק ה-%1$s הזה משתמש בשם.</string>
+    <string name="settings_whatsnew_entry_server_switcher_example">פתח את המגירה, הקש על שם השרת והוסף את המחשב השני שלך</string>
+
+    <!-- 2026-10-10-01-share-opened-files -->
+    <string name="settings_whatsnew_entry_share_opened_files_title">תמונות כמו ב\"תמונות\"</string>
+    <string name="settings_whatsnew_entry_share_opened_files_summary">תמונות מוצגות במלואן בהפעלה ונפתחות כמו ב\"תמונות\": צביטה לזום, החלקה ביניהן וגרירה למטה לסגירה.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_1">כל קובץ שהסוכן מציין נפתח באפליקציה.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_detail_2">\"שתף\" שומר כל מה שפתחת ב\"תמונות\" או ב\"קבצים\", כולל וידאו ואודיו.</string>
+    <string name="settings_whatsnew_entry_share_opened_files_example">בקש מהסוכן לקרוא כמה צילומי מסך, ואז הקש על אחד וגרור אותו למטה</string>
+
+    <!-- 2026-10-10-02-call-voice -->
+    <string name="settings_whatsnew_entry_call_voice_title">שיחות קוליות</string>
+    <string name="settings_whatsnew_entry_call_voice_summary">הקש על גל הקול בתיבת הודעה ריקה ודבר. \"קול\" עובד בהפעלות שלך תוך כדי שיחה ומעדכן אותך כשהעבודה מסתיימת.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_1">בקש כל הפעלה בשמה: \"קול\" פותח אותה ומתחיל או מכוון בה את העבודה.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_2">דבר באמצע כדי לקטוע, או שאל איך העבודה מתקדמת.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_3">הקש על סרגל השיחה לכתוביות בזמן אמת.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_4">השתק וסיים מהתראת השיחה, גם ממסך הנעילה.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_5">גע והחזק את עצור כדי להתקשר בזמן שהסוכן עובד.</string>
+    <string name="settings_whatsnew_entry_call_voice_detail_6">בחר קול בהגדרות ← קול.</string>
+    <string name="settings_whatsnew_entry_call_voice_example">התחל שיחה ואמור \"פתח את ההפעלה של תיקוני ההעלאה שלי ובדוק את הבדיקות\"</string>
+
+    <!-- 2026-10-10-03-drawer-one-edge -->
+    <string name="settings_whatsnew_entry_drawer_one_edge_title">מגירה מסודרת יותר</string>
+    <string name="settings_whatsnew_entry_drawer_one_edge_summary">השורות מתחילות בקו אחד, נקודות המצב בקצה כל שורה, והחיפוש הוא כפתור למעלה.</string>
+
+    <!-- 2026-10-11-01-paste-as-a-card -->
+    <string name="settings_whatsnew_entry_paste_as_a_card_title">הדבקות ארוכות ככרטיסים</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_summary">הדבקה ארוכה הופכת לכרטיס \"טקסט שהודבק\" לצד התמונות שלך, והסוכן עדיין קורא את כולה.</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_1">הקש על הכרטיס כדי לקרוא את כל הטקסט שהודבק, עם \"העתק\" ו\"שתף\".</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_detail_2">הודעות ארוכות מתקפלות לכמה שורות עם \"הצג עוד\".</string>
+    <string name="settings_whatsnew_entry_paste_as_a_card_example">העתק יומן ארוך, הדבק אותו בתיבת ההודעה והקש על הכרטיס</string>
+
+    <!-- 2026-10-11-02-ride-out-drops -->
+    <string name="settings_whatsnew_entry_ride_out_drops_title">עובד גם בקליטה חלשה</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_summary">כמה שניות בלי קליטה כבר לא מכשילות כלום. שליחות, הפעלות ושיחות מחכות לחיבור וממשיכות.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_1">כפתור \"שלח\" תמיד מוכן, וההודעות נשלחות לפי הסדר ששלחת אותן.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_2">הודעה שלא נשלחה נשארת במקומה עם \"נסה שוב\", וניסיון חוזר לעולם לא שולח אותה פעמיים.</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_detail_3">כשהשרת שלך לא מקוון, השם שלו במגירה מתעמעם. הקש עליו עבור \"נסה שוב\".</string>
+    <string name="settings_whatsnew_entry_ride_out_drops_example">פתח הפעלה בזמן שהרכבת נכנסת למנהרה</string>
+
+    <!-- 2026-10-11-03-new-session-recent-projects -->
+    <string name="settings_whatsnew_entry_new_session_recent_projects_title">התחל בכל פרויקט</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_summary">\"הפעלה חדשה\" מציגה את הפרויקטים האחרונים שלך מעל תיבת ההודעה, וב-\"כל הפרויקטים\" אפשר לפתוח כל תיקייה במחשב.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_1">הפרויקט שבחרת נשאר מעל תיבת ההודעה בזמן ההקלדה.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_detail_2">שיחה שמתחילה מהפעלה חדשה עובדת בפרויקט שבחרת.</string>
+    <string name="settings_whatsnew_entry_new_session_recent_projects_example">הקש על \"הפעלה חדשה\", אחר כך \"כל הפרויקטים\", ואז \"בחר תיקייה…\"</string>
+
+    <!-- 2026-10-11-04-stop-runs-your-steer -->
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_title">הכוונה בזמן העבודה</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_summary">שלח הודעה בזמן שהסוכן עובד והוא יקרא אותה בשלב הבא, אחרי שיעביר פקודות ארוכות לרקע.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_1">לחץ לחיצה ארוכה על \"שלח\" כדי לבחור \"הכוונה\" או \"הוספה לתור\" להודעה אחת.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_2">לחץ לחיצה ארוכה על הודעה ממתינה כדי להעביר אותה לתור או למחוק אותה.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_detail_3">כפתור \"עצור\" משתנה מיד ל-\"עוצר…\", והודעת ההכוונה ששלחת רצה מיד אחר כך.</string>
+    <string name="settings_whatsnew_entry_stop_runs_your_steer_example">בזמן שפקודה ארוכה רצה, שלח הודעה וראה איך היא עוברת לרקע</string>
+
+    <!-- 2026-10-12-01-browser-push-in -->
+    <string name="settings_whatsnew_entry_browser_push_in_title">דפי דפדפן בתוך האפליקציה</string>
+    <string name="settings_whatsnew_entry_browser_push_in_summary">כשהניסוי \"דפדפן בתוך האפליקציה\" פעיל, קישור פותח את הדף מעל ההפעלה. החלק מהקצה כדי לחזור.</string>
+
+    <!-- 2026-10-12-02-answer-from-the-bar -->
+    <string name="settings_whatsnew_entry_answer_from_the_bar_title">ענה מתיבת ההודעה</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_summary">שאלות והרשאות נפתחות מתוך תיבת ההודעה, ואתה עונה ישר משם: הקש על בחירה, הקלד או הכתב תשובה משלך.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_1">הרשאות מציגות את הפקודה או העריכה לפני שאתה מאשר אותה.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_2">\"דחה\" שולח את מה שהקלדת כהנחיה מה לעשות במקום, כך שהסוכן ממשיך לעבוד.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_detail_3">הטיוטה שלך חוזרת מיד אחרי שענית.</string>
+    <string name="settings_whatsnew_entry_answer_from_the_bar_example">כשהסוכן שואל שאלה, לחץ לחיצה ארוכה על המיקרופון ואמור את התשובה שלך</string>
+
+    <!-- 2026-10-12-03-new-messages-divider -->
+    <string name="settings_whatsnew_entry_new_messages_divider_title">המשך מאיפה שעצרת</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_summary">חזרה להפעלה פותחת אותה בתחתית, כשכל מה שהגיע בזמן שלא היית כבר שם. כדי לפתוח הצטברות הודעות ארוכה בקו \"חדש\", הפעל את \"מפריד הודעות חדשות\" בהגדרות ‹ הפעלות.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_1">הפעלות שסביר שתפתח מתרעננות כשהמגירה נפתחת, כדי שיהיו מוכנות ברגע שתקיש.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_detail_2">מעבר חזרה שומר על עבודת הרקע של ההפעלה ועל מד ההקשר בזמן הרענון.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_example">התחל משימה ארוכה, עבור להפעלה אחרת, וחזור אחרי שהתקבלה תשובה</string>
+
+    <!-- 2026-10-12-04-model-list-and-level-meter -->
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_title">בוחר מודלים חדש</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_summary">בחר מודל ורמת חשיבה מגיליון המודל, כשהמועדפים שלך למעלה. כדי לנסות את הרשימה שנפתחת מתוך תיבת ההודעה, הפעל את \"בוחר מודלים חדש\" בהגדרות ← ניסיוני.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_1">השתמש בתפריט \"חשיבה\" בגיליון המודל כשמודל מציע רמות.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_2">החלק מודל כדי להוסיף אותו למועדפים.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_detail_3">שורה עדינה בהפעלה מסמנת איפה החלפת מודל או רמה.</string>
+    <string name="settings_whatsnew_entry_model_list_and_level_meter_example">הקש על המודל בתיבת ההודעה ובחר רמת חשיבה</string>
+
+    <!-- 2026-10-12-05-run-error-line -->
+    <string name="settings_whatsnew_entry_run_error_line_title">כשהרצה נכשלת</string>
+    <string name="settings_whatsnew_entry_run_error_line_summary">הרצה שנעצרת מוקדם מסבירה למה במילים פשוטות, עם פעולה אחת להמשך: ערוך, צמצם, החלף מודל או נסה שוב.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_1">\"ערוך\" מבטל את שליחת ההודעה ומחזיר אותה לתיבת ההודעה כדי שתוכל לנסח מחדש.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_2">לחץ לחיצה ארוכה על השורה כדי לראות את השגיאה המלאה ולהעתיק אותה.</string>
+    <string name="settings_whatsnew_entry_run_error_line_detail_3">כשהסוכן ינסה שוב בעצמו, \"בעבודה\" סופר לאחור עד הניסיון הבא.</string>
+    <string name="settings_whatsnew_entry_run_error_line_example">כשתשובה נחסמת, הקש על \"ערוך\", נסח את ההודעה מחדש ושלח שוב</string>
+
+    <!-- 2026-10-12-06-transcript-keyboard-space -->
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_title">המקלדת נסגרת בצורה נקייה</string>
+    <string name="settings_whatsnew_entry_transcript_keyboard_space_summary">גרירת המקלדת למטה כבר לא משאירה רווח מתחת להודעה האחרונה.</string>
+
+    <!-- 2026-10-12-07-share-sheet-sends -->
+    <string name="settings_whatsnew_entry_share_sheet_sends_title">שלח מגיליון השיתוף</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">שתף כל דבר אל OpenCode, בחר הפעלה, הוסף הודעה ושלח בלי לפתוח את האפליקציה.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">ההפעלות האחרונות שלך מופיעות בשורה העליונה של גיליון השיתוף.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">קובצי JSON וייצואים מצורפים כקבצים עם השמות המקוריים שלהם.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">\"המשך ב-OpenCode\" פותח את ההפעלה כשהתוכן ששיתפת כבר בתיבת ההודעה.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">אם אי אפשר לשלוח כרגע, \"שלח מאוחר יותר\" שולח בפעם הבאה שתפתח את האפליקציה.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">שתף צילום מסך אל OpenCode, הקלד שאלה והקש על \"שלח\"</string>
+
+    <!-- 2026-10-12-09-drawer-keeps-keyboard -->
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">המקלדת מחליקה עם המגירה</string>
+    <string name="settings_whatsnew_entry_drawer_keeps_keyboard_summary">פתיחת רשימת ההפעלות בזמן ההקלדה שומרת על המיקוד בהודעה שלך, והמקלדת מחליקה הצידה יחד עם ההפעלה.</string>
+
+    <!-- 2026-10-12-10-whats-new-page -->
+    <string name="settings_whatsnew_entry_whats_new_page_title">מה חדש, פשוט יותר</string>
+    <string name="settings_whatsnew_entry_whats_new_page_summary">\"מה חדש\" נפתח כדף כמו \"הגדרות\", עם דף לכל תכונה ותיקונים שמרוכזים כאן.</string>
+
+    <!-- 2026-10-12-11-catch-up-returns-to-drawer -->
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_title">התעדכנות חוזרת למגירה</string>
+    <string name="settings_whatsnew_entry_catch_up_returns_to_drawer_summary">יציאה מ\"התעדכנות\" מחזירה אותך לרשימת ההפעלות בדיוק כפי שהשארת אותה.</string>
+
+    <!-- 2026-10-12-12-transcript-day-stamps -->
+    <string name="settings_whatsnew_entry_transcript_day_stamps_title">ימים בתמליל</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_summary">הפעלה שנמשכת על פני כמה ימים מציגה את היום מעל ההודעה הראשונה בכל יום, כמו \"יום רביעי 8:24\", ואת השעה מעל הודעה שנשלחה אחרי הפסקה של שעה.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_1">הימים מוצגים כ\"היום\", \"אתמול\", או יום בשבוע במהלך אותו שבוע, ואחרת כתאריך.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_detail_2">הודעות הכוונה והודעות בתור לא מקבלות חותמת זמן בזמן ההמתנה.</string>
+    <string name="settings_whatsnew_entry_transcript_day_stamps_example">פתח הפעלה שהתחלת מוקדם יותר השבוע וגלול למעלה</string>
+
+    <!-- 2026-10-12-13-rich-link-previews -->
+    <string name="settings_whatsnew_entry_rich_link_previews_title">תצוגה מקדימה לקישורים</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_summary">קישורים מתחת לתגובה מציגים מה הם, בשורה אחת לכל קישור: בקשת משיכה או בעיה עם הכותרת והמצב שלהן, commit, וידאו או דף.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_1">בקשות משיכה, בעיות, commits ומאגרים ב-GitHub מציגים את הכותרת שלהם, עם המצב פתוח, מוזג או סגור בצבע.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_2">פוסטים מ-X מציגים מי פרסם ומה נכתב; קישורי YouTube מציגים את הכותרת שלהם, ודפים אחרים מציגים שם שנקרא מהקישור.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_3">מוצגים שלושה קישורים; הקש על \"עוד\" ליד \"העתק\" כדי לראות את השאר, ושוב כדי לקפל אותם חזרה.</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_detail_4">לחיצה ארוכה על קישור פותחת תצוגה מקדימה גדולה יותר, \"העתק קישור\" ו\"שתף\".</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_example">שאל את הסוכן מה השתנה במאגר השבוע</string>
+    <string name="settings_whatsnew_entry_rich_link_previews_prompt">מה השתנה השבוע במאגר GitHub שאני משתמש בו? כלול קישורים.</string>
+
+    <!-- 2026-10-13-01-rolling-numbers -->
+    <string name="settings_whatsnew_entry_rolling_numbers_title">מספרים מתגלגלים</string>
+    <string name="settings_whatsnew_entry_rolling_numbers_summary">מונים חיים בקפסולת העבודה ברקע, בגיליון ההפעלה, בשורות \"הפעיל N\" וב\"התעדכנות\" מתגלגלים ספרה אחר ספרה.</string>
+
+    <!-- 2026-10-13-02-grouped-steering -->
+    <string name="settings_whatsnew_entry_grouped_steering_title">הודעות מקובצות</string>
+    <string name="settings_whatsnew_entry_grouped_steering_summary">הודעות ששלחת ברצף יושבות יחד כמקבץ אחד, והודעות הכוונה שממתינות לסוכן חולקות תווית \"הכוונה\" אחת.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_1">בועות ברצף צמודות זו לזו, והפינות שלהן מתחברות במקום המפגש.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_2">תמונות וקבצים שומרים על הצורה המעוגלת שלהם בתוך המקבץ.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_detail_3">כשהסוכן לוקח כל הודעה, היא עולה למקומה בתנועה אחת.</string>
+    <string name="settings_whatsnew_entry_grouped_steering_example">בזמן שהסוכן עובד, שלח שלוש הודעות מהירות, אחת מהן עם תמונה</string>
+
+    <!-- 2026-10-13-03-inline-tool-rows -->
+    <string name="settings_whatsnew_entry_inline_tool_rows_title">שורות כלים ושאלות שקטות</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_summary">קבוצות כלים ושאלות שנענו נפתחות לרצועה ברוחב מלא כמו קוד, כשקריאות רצופות מאוחדות לשורה אחת.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_1">קבוצות מכווצות מציגות \"הפעיל N כלים\" ומסמנות קריאות כלים שנכשלו באדום.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_2">שורות \"הפעל\" מציינות את הכלים שהסקריפט הפעיל, ושורות \"מיומנות\" מציינות את שם המיומנות.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_detail_3">שאלות שנענו מציגות את נוסח השאלה ואת כל האפשרויות שהוצעו, כשהבחירה שלך מסומנת.</string>
+    <string name="settings_whatsnew_entry_inline_tool_rows_example">הקש על שורת \"הפעיל N כלים\" בהפעלה כדי לפתוח את הרצועה שלה</string>
+
+    <!-- 2026-10-13-04-mac-motion-playgrounds -->
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_title">פקדי מגרש המשחקים ב-Mac</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_summary">כשמצב פיתוח פועל, צמד את הכוונון ל-Mac שלך כדי לנגן מחדש אנימציות במגרש המשחקים בהילוך איטי ולבחון פריימים שנלכדו.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_1">דף הפקדים ב-Mac כולל בחירת מגרש משחקים, ערכות מוכנות ופקדי ניגון מחדש; הטלפון מציג רק את מגרש המשחקים.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_2">כרטיסים מצומצמים מציגים אילו פקדים מופיעים על המסך, עם ערכות מוכנות לתנועה ולמרווחים ו-Native לשחזור התחושה המקורית; כל ערכה מחילה את הערכים שלה יחד בעדכון אחד.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_3">לוח הכוונון הצף מוסתר כשה-Mac מתחבר; זמן אותו באמצעות מחוות הכוונון ובחר \"יציאה ממגרש המשחקים\" כדי לצאת.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_4">תרחישים קבועים מנגנים מחדש את אותה הפעלה לדוגמה כדי שתוכל להשוות תנועה בין גרסאות בנייה.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_5">ניגונים מחדש מתחילים מאפס ומעבירים את הודעות ההכוונה וההודעות שבתור במקום להשאיר אותן בהמתנה.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_detail_6">נגן הסקירה ב-Mac מאפשר לעבור צעד אחר צעד בגאומטריה שנלכדה, לסמן פריים ולשלוח משוב על האנימציה.</string>
+    <string name="settings_whatsnew_entry_mac_motion_playgrounds_example">פתח הגדרות ← פיתוח, צמד לדף הכוונון ב-Mac, ואז נסה תמליל ← הזרמת תגובה במהירות 0.25×</string>
+
+    <!-- 2026-10-13-05-catch-up-flicks -->
+    <string name="settings_whatsnew_entry_catch_up_flicks_title">החלקות קלות יותר בהתעדכנות</string>
+    <string name="settings_whatsnew_entry_catch_up_flicks_summary">הנפה מהירה או גרירה קצרה יותר ב\"התעדכנות\" מעבירות את הכרטיס הלאה במקום להחזיר אותו למקום.</string>
+
+    <!-- 2026-10-14-01-settings-grouped-by-purpose -->
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_title">הגדרות ברורות יותר</string>
+    <string name="settings_whatsnew_entry_settings_grouped_by_purpose_summary">תכונות ניסיוניות וכלי פיתוח נמצאים ב\"הגדרות ← ניסיוני\", הודעות באפליקציה ב\"התראות\", והיסטוריית שיחות ב\"קול\".</string>
+
+    <!-- 2026-10-14-02-send-ats-recovery -->
+    <string name="settings_whatsnew_entry_send_ats_recovery_title">שליחה אמינה</string>
+    <string name="settings_whatsnew_entry_send_ats_recovery_summary">הודעות מנסות להישלח שוב אוטומטית אם iOS דוחה לרגע חיבור שרת שכבר עובד.</string>
+
+    <!-- 2026-10-14-03-keyboard-menus-and-header -->
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_title">מקלדת ותפריטים יציבים יותר</string>
+    <string name="settings_whatsnew_entry_keyboard_menus_and_header_summary">הקש על + בזמן ההקלדה כדי לפתוח קבצים מצורפים בלי לסגור את המקלדת או להזיז את הפקדים; טשטוש הכותרת נשאר במקומו כשהמקלדת זזה.</string>
+
+    <!-- 2026-10-14-04-open-links-in-apps -->
+    <string name="settings_whatsnew_entry_open_links_in_apps_title">קישורים נפתחים באפליקציות שלהם</string>
+    <string name="settings_whatsnew_entry_open_links_in_apps_summary">קישור נפתח באפליקציה שמטפלת בו, כמו GitHub או YouTube; כשהניסוי \"דפדפן באפליקציה\" פועל, לחץ לחיצה ארוכה על קישור ובחר \"פתח בדפדפן האפליקציה\".</string>
+
+    <!-- 2026-10-14-05-session-list-quiet-hierarchy -->
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_title">רשימת הפעלות קלה יותר לסריקה</string>
+    <string name="settings_whatsnew_entry_session_list_quiet_hierarchy_summary">הכותרות \"מוצמדות\" ו\"אחרונות\" נסוגות אחורה בגופן אפור וקטן יותר, הפעלות שלא נקראו וממתינות בולטות במשקל בינוני, ואלה שנקראו מעומעמות מעט.</string>
+
+    <!-- 2026-10-14-06-queued-messages-fitted-sheet -->
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_title">הודעות בתור מסודרות יותר</string>
+    <string name="settings_whatsnew_entry_queued_messages_fitted_sheet_summary">גיליון ההודעות שבתור מתאים את הגובה שלו לאורך התור, עם שורות ממוספרות וכפתורים שקטים לשליחת הודעה עכשיו או לביטול שלה.</string>
+
+    <!-- 2026-10-14-07-control-center-sessions -->
+    <string name="settings_whatsnew_entry_control_center_sessions_title">אריחים להפעלה</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_summary">הוסף אריח ב\"הגדרות מהירות\" כדי לפתוח הפעלה, או להתחיל בה שיחה, בהקשה אחת.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_1">האריח החדש \"פתח הפעלה\" פותח את ההפעלה שתבחר.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_2">\"התחל שיחה\" יכול להתקשר להפעלה שתבחר, או להפעלה חדשה. אם לא תשנה זאת, הוא יתקשר להפעלה האחרונה שצפית בה.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_3">בחר מההפעלות המוצמדות והאחרונות שלך; האריח מציג את הכותרת הנוכחית של ההפעלה.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_detail_4">האריחים רק פותחים את האפליקציה: שום דבר לא נשלח עד שתדבר או תקליד.</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">פתח את ההגדרות המהירות, הקש על \"ערוך\" וגרור למקומו את אריח \"פתח הפעלה\" של OpenCode</string>
+
+    <!-- 2026-10-15-01-settings-keyboard-down -->
+    <string name="settings_whatsnew_entry_settings_keyboard_down_title">בלי מקלדת מעל ההגדרות</string>
+    <string name="settings_whatsnew_entry_settings_keyboard_down_summary">פתיחת ההגדרות מהמגירה בזמן הקלדה מורידה את המקלדת במקום להשאיר אותה מעל מסך ההגדרות.</string>
+
+    <!-- 2026-10-15-02-session-list-sidebar-grey -->
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_title">רשימת הפעלות מרווחת יותר</string>
+    <string name="settings_whatsnew_entry_session_list_sidebar_grey_summary">לרשימת ההפעלות יש כותרת גדולה יותר, והכותרות האפורות \"מוצמדות\" ו\"אחרונות\" גדולות יותר ועם יותר מרווח מעליהן; פתח את המגירה כדי לראות.</string>
+
+    <!-- 2026-10-15-03-voice-varied-acknowledgements -->
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_title">פחות \"בודק\" בשיחות</string>
+    <string name="settings_whatsnew_entry_voice_varied_acknowledgements_summary">בשיחה, הקול מגיב למה שאמרת במקום לענות \"בודק\" על כל בקשה, ובקשה שאתה ממשיך לדבר במהלכה כבר לא נשלחת פעמיים.</string>
+
+    <!-- 2026-10-15-04-smoother-streaming -->
+    <string name="settings_whatsnew_entry_smoother_streaming_title">הזרמת תשובות חלקה יותר</string>
+    <string name="settings_whatsnew_entry_smoother_streaming_summary">השורה החדשה בתשובה שמוזרמת מופיעה בהדרגה בלי עמעום או הבהוב, שורות כבר לא נמתחות מעבר לטקסט וקופצות חזרה, ופריטי רשימה וכותרות מופיעים מיד כראוי במקום להתחיל במקף או סולמית מיותרים.</string>
+
+    <!-- 2026-10-15-05-model-list-sheet -->
+    <string name="settings_whatsnew_entry_model_list_sheet_title">רשימת מודלים כגיליון</string>
+    <string name="settings_whatsnew_entry_model_list_sheet_summary">כשהניסוי \"בוחר המודלים החדש\" פעיל, תיבת ההודעה הופכת לגיליון מודלים במקום המקלדת, המקלדת יורדת והגיליון מתקפל חזרה בצורה חלקה בכל מהירות שתפתח ותסגור אותו.</string>
+
+    <!-- 2026-10-15-06-queued-pill-whole-title -->
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_title">ספירת התור במלואה</string>
+    <string name="settings_whatsnew_entry_queued_pill_whole_title_summary">תווית התור שמעל תיבת הכתיבה מציגה \"2 בתור\" במלואו במקום לקטוע ל-\"2 בתו…\", וגם ספירות מתגלגלות במקומות אחרים שומרות על כל התווים.</string>
+
+    <!-- 2026-10-16-01-plus-menu-photo-sheet -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_title">תמונות במקום המקלדת</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_sheet_summary">כשהניסוי \"תפריט + החדש\" פעיל, \"תמונות\" מרחיב את תפריט + לגיליון של התמונות שלך במקום המקלדת, ולחיצה ממושכת על + מציגה את התמונות החדשות ביותר שלך: החלק אל תמונה ושחרר כדי להוסיף אותה.</string>
+
+    <!-- 2026-10-16-02-composer-large-text-targets -->
+    <string name="settings_whatsnew_entry_composer_large_text_targets_title">הקשה קלה יותר בתיבת הכתיבה</string>
+    <string name="settings_whatsnew_entry_composer_large_text_targets_summary">קל יותר להקיש על הכפתורים בתיבת הכתיבה בגדלי טקסט גדולים.</string>
+
+    <!-- 2026-10-16-03-project-pick-haptic -->
+    <string name="settings_whatsnew_entry_project_pick_haptic_title">רטט קל לפרויקט חדש</string>
+    <string name="settings_whatsnew_entry_project_pick_haptic_summary">בחירת פרויקט אחר להפעלה חדשה, מעל תיבת ההודעה או ב\"כל הפרויקטים\", נותנת רטט קל.</string>
+
+    <!-- 2026-10-16-04-fork-opens-copy -->
+    <string name="settings_whatsnew_entry_fork_opens_copy_title">פיצול פותח את העותק</string>
+    <string name="settings_whatsnew_entry_fork_opens_copy_summary">האפשרות \"פצל\" בפרטי ההפעלה שוב פותחת את העותק.</string>
+
+    <!-- 2026-10-16-05-transcript-row-targets -->
+    <string name="settings_whatsnew_entry_transcript_row_targets_title">הקשה קלה יותר</string>
+    <string name="settings_whatsnew_entry_transcript_row_targets_summary">קל יותר להקיש על הכותרת של גיליון ההפעלה, ו-VoiceOver ו-Voice Control כבר לא מגיעים לכפתורי תיבת הכתיבה שמוסתרים בזמן הכתבה.</string>
+
+    <!-- 2026-10-16-06-image-previews -->
+    <string name="settings_whatsnew_entry_image_previews_title">תצוגה מקדימה לתמונות</string>
+    <string name="settings_whatsnew_entry_image_previews_summary">תמונות שהסוכן מציין מופיעות בתצוגה מקדימה בפריסת בנטו, ועל קבצים חסרים מופיעה הודעה בהתאם.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_1">התצוגות המקדימות מופיעות מתחת לפסקה שמציינת אותן.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_2">הקש על תמונה כדי לפתוח אותה במסך מלא והחלק בין תמונות התשובה.</string>
+    <string name="settings_whatsnew_entry_image_previews_detail_3">תמונות מחוץ לתיקיית ההפעלה ממתינות להקשה שלך לפני שהן נטענות.</string>
+    <string name="settings_whatsnew_entry_image_previews_example">בקש מהסוכן להציג צילומי מסך מהפרויקט שלך.</string>
+    <string name="settings_whatsnew_entry_image_previews_prompt">הצג לי את צילומי המסך בפרויקט הזה.</string>
+
+    <!-- 2026-10-16-07-connection-error-details -->
+    <string name="settings_whatsnew_entry_connection_error_details_title">שגיאות חיבור מסבירות מה נכשל</string>
+    <string name="settings_whatsnew_entry_connection_error_details_summary">שגיאות חיבור מציגות את קוד השגיאה, את הכתובת שנוסתה ואת תוצאת ה-DNS, עם עזרה כאשר שם tailnet מפוענח מחוץ ל-Tailscale.</string>
+
+    <!-- 2026-10-16-08-outage-reconnect-delay -->
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_title">חיבור מחדש מהיר יותר</string>
+    <string name="settings_whatsnew_entry_outage_reconnect_delay_summary">הפעלות מתעדכנות מהר יותר כשהשרת חוזר לפעול אחרי תקלה.</string>
+
+    <!-- 2026-10-17-01-every-running-subagent -->
+    <string name="settings_whatsnew_entry_every_running_subagent_title">כל סוכני המשנה הפועלים</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_summary">ספירת סוכני המשנה שמעל תיבת הכתיבה כוללת גם סוכני משנה מקוננים תחת סוכני משנה אחרים וגם כאלה שבהפעלות עם יותר מ-100, בהתאמה ל-TUI.</string>
+
+    <!-- 2026-10-17-02-session-view-refined-standard -->
+    <string name="settings_whatsnew_entry_session_view_refined_standard_title">טיפוגרפיה ברורה יותר בתשובות</string>
+    <string name="settings_whatsnew_entry_session_view_refined_standard_summary">כותרות ברמה 3 בולטות יותר מטקסט מודגש, הטקסט הרגיל מעט עדין יותר כדי שהדגשות יבלטו, ולפסקאות ולבלוקי קוד יש מעט יותר מרווח נשימה.</string>
+
+    <!-- 2026-10-17-03-bottom-follow-on-load -->
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_title">נשארים בתחתית</string>
+    <string name="settings_whatsnew_entry_bottom_follow_on_load_summary">הפעלות נשארות בתחתית בזמן שתוכן מושהה נטען.</string>
+
+    <!-- 2026-10-17-04-drafts-stay-put -->
+    <string name="settings_whatsnew_entry_drafts_stay_put_title">הטיוטות נשמרות במקום</string>
+    <string name="settings_whatsnew_entry_drafts_stay_put_summary">טיוטות, תמונות ומיקומים שצורפו והודעות שממתינות לשליחה נשמרים במקומם גם אם האפליקציה נסגרת ברקע.</string>
+
+    <!-- 2026-10-18-01-themes -->
+    <string name="settings_whatsnew_entry_themes_title">ערכות נושא</string>
+    <string name="settings_whatsnew_entry_themes_summary">בחר להפעלות ערכת נושא, כמו Tokyo Night, Catppuccin, Dracula, Rosé Pine או GitHub, עם תצוגה מקדימה חיה תוך כדי דפדוף.</string>
+    <string name="settings_whatsnew_entry_themes_detail_1">ערכות הנושא צובעות את התמליל, ההודעות שלך, הקוד, הדגשת התחביר, תצוגות ה-diff והקישורים.</string>
+    <string name="settings_whatsnew_entry_themes_detail_2">\"מצב\" תחת \"מראה\" קובע בהיר, כהה או מערכת.</string>
+    <string name="settings_whatsnew_entry_themes_detail_3">הפקדים שומרים על מראה ה-Liquid Glass המקורי שלהם בכל ערכת נושא.</string>
+    <string name="settings_whatsnew_entry_themes_example">פתח הגדרות ← מראה ← ערכת נושא ונסה את Tokyo Night.</string>
+
+    <!-- 2026-10-18-02-return-key-sends -->
+    <string name="settings_whatsnew_entry_return_key_sends_title">הגדרת מקש Return</string>
+    <string name="settings_whatsnew_entry_return_key_sends_summary">כבה את \"מקש Return שולח\" בהגדרות כשאתה רוצה ש-Return יוסיף שורה חדשה, או השתמש ב-Command-Return ו-Shift-Return במקלדת פיזית.</string>
+
+    <!-- 2026-10-18-03-quote-replies -->
+    <string name="settings_whatsnew_entry_quote_replies_title">ציטוט תשובות</string>
+    <string name="settings_whatsnew_entry_quote_replies_summary">בחר טקסט בתשובה של העוזר והקש על \"ציטוט\" כדי להוסיף אותו להודעה שלך ככרטיס ציטוט.</string>
+
+    <!-- 2026-10-18-04-launch-bloom -->
+    <string name="settings_whatsnew_entry_launch_bloom_title">התרחבות בפתיחה</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">פתיחת האפליקציה מהתחלה מכווצת פנימה את סמל OpenCode ומרחיבה אותו אל תוך ההפעלה שלך.</string>
+
+    <!-- 2026-10-18-05-drag-to-pin -->
+    <string name="settings_whatsnew_entry_drag_to_pin_title">גרור הפעלה כדי להצמיד</string>
+    <string name="settings_whatsnew_entry_drag_to_pin_summary">לחץ לחיצה ממושכת וגרור כל הפעלה למעלה אל \"מוצמדות\" כדי להצמיד אותה במקום הזה, או גרור הפעלה מוצמדת למטה אל \"אחרונות\" כדי לבטל את ההצמדה.</string>
+
+    <!-- 2026-10-19-01-call-tray-colour-blend -->
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_title">כפתור שיחה חלק יותר</string>
+    <string name="settings_whatsnew_entry_call_tray_colour_blend_summary">כשהניסוי \"מגש השיחה\" פעיל, כפתור השיחה מתמזג ישירות אל כפתור \"סיים\" האדום בתחילת השיחה, וחזרה בניתוק, במקום להבהב דרך הרקע.</string>
+
+    <!-- 2026-10-19-02-optical-insets -->
+    <string name="settings_whatsnew_entry_optical_insets_title">פקדים ממורכזים באופן אחיד</string>
+    <string name="settings_whatsnew_entry_optical_insets_summary">כפתור + והמיקרופון בתיבת הכתיבה, הסמלים בתוויות עבודת הרקע והתור והסמל של \"הפעלה חדשה\" בסרגל הצד ממורכזים כעת אופטית בקצוות המעוגלים של הזכוכית שלהם. סמל המעטפת הוא כעת עיגול כמו הכדור של סוכן המשנה, בלי הסמן המהבהב, ושניהם מוצגים זה לצד זה כששניהם פועלים.</string>
+
+    <!-- 2026-10-19-03-smart-dictation-audio -->
+    <string name="settings_whatsnew_entry_smart_dictation_audio_title">הכתבה חלקה יותר עם מוזיקה</string>
+    <string name="settings_whatsnew_entry_smart_dictation_audio_summary">הכתבה בזמן שמתנגנת מוזיקה שומרת אותה בסטריאו ב-AirPods בלי קטיעה אחרי דקה, ובטלפון בלבד היא נשארת ברמקול במקום באפרכסת.</string>
+
+    <!-- 2026-10-19-04-interrupted-hand -->
+    <string name="settings_whatsnew_entry_interrupted_hand_title">סמל יד למצב ״נקטע״</string>
+    <string name="settings_whatsnew_entry_interrupted_hand_summary">ריצה שנקטעה ומעטפת שנקטעה מציגות עכשיו יד מורמת, ומעטפת שעצרת מציגה ״נקטע״ במקום ״נעצר״.</string>
+
+    <!-- 2026-10-19-05-autocomplete-fast-scroll -->
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_title">השלמה אוטומטית מהירה יותר</string>
+    <string name="settings_whatsnew_entry_autocomplete_fast_scroll_summary">כשניסוי ״השלמה אוטומטית בתיבת הכתיבה״ פעיל, ההצעות עומדות בקצב ההקלדה, וגרירת הרשימה גוללת אותה בלי לבחור שורה.</string>
+
+    <!-- 2026-10-19-06-experimental-groups -->
+    <string name="settings_whatsnew_entry_experimental_groups_title">ניסויים מקובצים</string>
+    <string name="settings_whatsnew_entry_experimental_groups_summary">הניסויים בהגדרות ← ניסיוני מקובצים יחד, ולשיחות יש בחירה אחת של ״סגנון שיחה״.</string>
+
+    <!-- 2026-10-19-07-model-picker-standard-sheet -->
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_title">בוחר מודלים בגיליון רגיל</string>
+    <string name="settings_whatsnew_entry_model_picker_standard_sheet_summary">כשניסוי ״בוחר מודלים חדש״ פעיל, לחיצה על המודל בתיבת ההודעה פותחת גיליון רגיל שבו לכל מודל יש תפריט רמת חשיבה משלו. הבוחר הקודם נקרא עכשיו ״בוחר מודלים מותאם אישית״ בהגדרות › ניסיוני.</string>
+
+    <!-- 2026-10-19-08-problem-reports-reach-session -->
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_title">דיווחים מגיעים להפעלה</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_summary">״דווח על בעיה״ שולח עכשיו את ההערה שלך גם אל ההפעלה שממנה דיווחת, כשהדיווח המלא מצורף כדי שהסוכן יוכל לקרוא אותו.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_1">ההודעה נפתחת בשורת דיווח בעיה, ההערה שלך, מזהה הדיווח וקישור ל-trace שהועלה.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_2">המכשיר, גרסת הבנייה, המסך, ציר הזמן ויומן האפליקציה מגיעים כקובץ מצורף, כמו קובץ שצירפת בעצמך.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_3">ממסך הבית הדיווח נשלח להפעלה האחרונה שלך.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_4">אם ההעלאה נכשלת, ההערה והסיכום עדיין מגיעים ומציינים זאת; לחיצה על ״נסה שוב״ תשלח רק את הקישור ל-trace.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_detail_5">כשהדיווח מגיע מוצג האישור ״נשלח להפעלה״.</string>
+    <string name="settings_whatsnew_entry_problem_reports_reach_session_example">פתח תפריט של הפעלה, בחר ״דווח על בעיה״, הוסף הערה והקש על ״שלח״</string>
+
+    <!-- 2026-10-19-09-team-scrawl-feedback -->
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_title">משוב צוות ב-Scrawl</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_summary">הצטרף ל״משוב צוות״ עם הקישור האישי שלך כדי לשלוח הקלטות Scrawl בשלוש אצבעות ונתוני אבחון מושחרים לתור המשותף בלוח הבעיות.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_1">פתח את הקישור opencode://team/join שלך כדי לבדוק מה נאסף ולאשר.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_2">מדריך אינטראקטיבי בן שלושה שלבים מדגים לחיצה ממושכת בשלוש אצבעות, דיבור וציור, ושליחת קטע תרגול למסלול הבדיקה.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_3">לכל הקלטה מצורפים אותם ציר זמן, יומן אפליקציה ונתוני אבחון של Motion Watch, מושחרים כמו ב״דווח על בעיה״.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_detail_4">אפשר להפעיל שוב את המדריך או לעזוב את ״משוב צוות״ בכל עת בהגדרות › פיתוח.</string>
+    <string name="settings_whatsnew_entry_team_scrawl_feedback_example">פתח את הגדרות › פיתוח כדי לבדוק את מצב ״משוב צוות״ שלך או להפעיל שוב את המדריך.</string>
+
+    <!-- 2026-10-19-10-scrawl-faster-start -->
+    <string name="settings_whatsnew_entry_scrawl_faster_start_title">התחלה מהירה יותר ל-Scrawl</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_summary">הפקדים של Scrawl מופיעים כבר בזמן שהמיקרופון וההקלטה מתחילים לפעול.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_1">לחיצות על ״צייר״, ״שלח״ ו״מחק״ נשמרות בזמן שההקלטה מתכוננת.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_2">לחיצה ממושכת בשלוש אצבעות מכינה את שכבת הציור בלי להפעיל את המיקרופון מוקדם מדי.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_detail_3">תוקנה קריסה כשהמיקרופון של Scrawl מופעל מחדש בזמן שינוי ניתוב השמע.</string>
+    <string name="settings_whatsnew_entry_scrawl_faster_start_example">במכשיר מצומד, החזק שלוש אצבעות כדי להתחיל הקלטה</string>
+
+    <!-- 2026-10-20-01-call-tray-docks-in-drawer -->
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_title">מגש השיחה במגירה</string>
+    <string name="settings_whatsnew_entry_call_tray_docks_in_drawer_summary">כשניסוי ״מגש שיחה״ פעיל, פתיחת המגירה במהלך שיחה מעבירה את המגש מתחת ל״הפעלה חדשה״, עם מד העוצמה, ״השתק״ ו״סיים״, וסגירתה מחזירה אותו למקומו.</string>
+
+    <!-- 2026-10-20-02-markdown-streams-smoothly -->
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_title">הזרמת תשובות חלקה יותר</string>
+    <string name="settings_whatsnew_entry_markdown_streams_smoothly_summary">תשובות ארוכות נשארות מהירות בזמן ההזרמה, וטקסט מודגש, קוד וקישורים שבאמצע כתיבה מוצגים מעוצבים במקום כ-Markdown גולמי.</string>
+
+    <!-- 2026-10-20-04-return-newline-default -->
+    <string name="settings_whatsnew_entry_return_newline_default_title">מקש Enter מוסיף שורה חדשה</string>
+    <string name="settings_whatsnew_entry_return_newline_default_summary">מקש Enter מוסיף עכשיו שורה חדשה כברירת מחדל. הפעל את ״שליחה במקש Enter״ בהגדרות › הפעלות כדי לשלוח בעזרת Enter, או השתמש ב-Ctrl+Enter במקלדת פיזית.</string>
+
+    <!-- 2026-10-20-05-drawer-session-alignment -->
+    <string name="settings_whatsnew_entry_drawer_session_alignment_title">פקדי מגירה מיושרים</string>
+    <string name="settings_whatsnew_entry_drawer_session_alignment_summary">״חיפוש״, ״הפעלה חדשה״ ו״הגדרות״ מיושרים עם כותרת ההפעלה ותיבת ההודעה בטלפונים ובטאבלטים.</string>
+
+    <!-- 2026-10-20-06-call-tray-switch-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_title">פקדי שיחה יציבים יותר</string>
+    <string name="settings_whatsnew_entry_call_tray_switch_continuity_summary">גל הקול של השיחה ממשיך לזוז כשמחליפים הפעלות, והפקדים נשארים באותו גובה כשפותחים את רשימת ההפעלות.</string>
+
+    <!-- 2026-10-20-07-voice-delegation-visible-on-admission -->
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_title">הודעות מ״קול״ מופיעות מיד</string>
+    <string name="settings_whatsnew_entry_voice_delegation_visible_on_admission_summary">הודעות ש״קול״ שולח להפעלה מופיעות מיד כשהשרת מקבל אותן, גם כשעדכוני ההפעלה מתעכבים.</string>
+
+    <!-- 2026-10-20-08-inline-image-links -->
+    <string name="settings_whatsnew_entry_inline_image_links_title">תצוגה מקדימה לקישורי תמונות</string>
+    <string name="settings_whatsnew_entry_inline_image_links_summary">הפעל את ״תצוגה מקדימה לקישורי תמונות״ בהגדרות › ניסיוני › תמליל כדי לראות תצוגה מקדימה של תמונות מקושרות בתשובות. הקש על תמונה ממוזערת כדי לפתוח אותה במסך מלא ולעשות זום.</string>
+
+    <!-- 2026-10-20-09-smooth-link-preview-arrival -->
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_title">תצוגה מקדימה חלקה יותר לקישורים</string>
+    <string name="settings_whatsnew_entry_smooth_link_preview_arrival_summary">תצוגות מקדימות של קישורים מופיעות בהדרגה בזמן הטעינה, והשורות שמתחת זזות בצורה חלקה כשגובה הכותרת משתנה.</string>
+
+    <!-- 2026-10-20-10-subagent-capsule-press -->
+    <string name="settings_whatsnew_entry_subagent_capsule_press_title">קפסולת פעילות מעוגלת</string>
+    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">קפסולת סוכן המשנה והמעטפת שומרת על הקצוות המעוגלים שלה גם בזמן הלחיצה.</string>
+
+    <!-- 2026-10-20-11-advanced-settings-open -->
+    <string name="settings_whatsnew_entry_advanced_settings_open_title">הגדרות מתקדמות פשוטות יותר</string>
+    <string name="settings_whatsnew_entry_advanced_settings_open_summary">כל הניסויים בהגדרות › ניסיוני מוצגים בקבוצות פתוחות, בוחרי המודלים אוחדו לאפשרות אחת בשם ״בוחר מודלים״, ואפשר להקיש בכל מקום בשורה של אפשרות כדי לשנות אותה.</string>
+
+    <!-- 2026-10-20-12-revert-to-here -->
+    <string name="settings_whatsnew_entry_revert_to_here_title">חזרה לכאן</string>
+    <string name="settings_whatsnew_entry_revert_to_here_summary">החזק לחיצה על אחת ההודעות שלך ובחר ״חזרה לכאן״ כדי לחזור לנקודה הזו ולערוך אותה.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_1">הטקסט, התמונות והקבצים של ההודעה חוזרים לתיבת ההודעה.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_2">״בטל״ מחזיר את חילופי ההודעות ואת שינויי הקבצים שלהם עד שתשלח הודעה חדשה.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_detail_3">האפשרות זמינה כשהסוכן לא עובד.</string>
+    <string name="settings_whatsnew_entry_revert_to_here_example">החזק לחיצה על הודעה ששלחת קודם ובחר ״חזרה לכאן״.</string>
+
+    <!-- 2026-10-20-13-drag-from-transcript -->
+    <string name="settings_whatsnew_entry_drag_from_transcript_title">גרירה מההפעלה</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_summary">החזק וגרור קוד, תמונות, קבצים, קישורים והודעות מתוך הפעלה אל אפליקציות אחרות.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_1">בלוקי קוד מגיעים כטקסט עם ציון השפה שלהם.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_2">תמונות וקבצים שהסוכן כתב מגיעים כקבצים.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_3">שחרר כל אחד מהם בתיבת ההודעה כדי לצרף או להדביק.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_detail_4">גלילה, בחירת טקסט ותפריטים עובדים כמו קודם.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_example">בחר שורת קוד בתגובה, לחץ ארוכות על הבחירה וגרור את הבלוק לפתקים.</string>
+    <string name="settings_whatsnew_entry_drag_from_transcript_prompt">כתוב פונקציית Swift קצרה שהופכת מחרוזת, בתוך בלוק קוד.</string>
+
+    <!-- 2026-10-20-14-tuning-glass-tap-targets -->
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_title">פקדי כוונון נוחים יותר</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_summary">לגלולת הכוונון המקופלת וללשונית הקצה יש אזורי הקשה גדולים יותר.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_detail_1">משטחי הזכוכית שלהם נשארים באותו גודל.</string>
+    <string name="settings_whatsnew_entry_tuning_glass_tap_targets_example">קפל את חלונית הכוונון, והקש ליד הקצה של הגלולה או הלשונית שלה</string>
+
+    <!-- 2026-10-20-15-new-session-project-continuity -->
+    <string name="settings_whatsnew_entry_new_session_project_continuity_title">בחירת פרויקט יציבה יותר</string>
+    <string name="settings_whatsnew_entry_new_session_project_continuity_summary">תיקיות אחרונות נשארות במקומן בזמן בחירת פרויקט, השם בכותרת משתנה ברכות, ובחלונית הפרויקט נתיבי התיקיות ברורים יותר.</string>
+
+    <!-- 2026-10-20-16-simple-session-loading -->
+    <string name="settings_whatsnew_entry_simple_session_loading_title">טעינת הפעלה שקטה יותר</string>
+    <string name="settings_whatsnew_entry_simple_session_loading_summary">לוגו קטן וסטטי מופיע בהדרגה רק כשטעינת הפעלה נמשכת רגע, ואז מתחלף בהדרגה בהודעות שלה.</string>
+
+    <!-- 2026-10-20-17-voice-route-consistency -->
+    <string name="settings_whatsnew_entry_voice_route_consistency_title">תיקוני חיבור קולי</string>
+    <string name="settings_whatsnew_entry_voice_route_consistency_summary">Grok ממשיך להשתמש במפתח ה-xAI שלך כשהשרת מפעיל שיחות, ו-Gemini מזדהה כראוי.</string>
+
+    <!-- 2026-10-20-18-call-tray-edge-continuity -->
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_title">תנועת מגש השיחה</string>
+    <string name="settings_whatsnew_entry_call_tray_edge_continuity_summary">גל הקול במגש השיחה עוקב אחר הקצה המעוגל שלו כשהוא נפתח ונכנס למגירה או יוצא ממנה.</string>
+
+    <!-- 2026-10-21-01-call-tray-keyboard-return -->
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_title">חזרת מגש השיחה</string>
+    <string name="settings_whatsnew_entry_call_tray_keyboard_return_summary">מגש השיחה נשאר גלוי כשהמגירה נסגרת והמקלדת חוזרת.</string>
+
+    <!-- 2026-10-21-02-drawer-title-fade -->
+    <string name="settings_whatsnew_entry_drawer_title_fade_title">כותרות הפעלה מלאות יותר</string>
+    <string name="settings_whatsnew_entry_drawer_title_fade_summary">כותרות הפעלה ארוכות בסרגל הצד נמשכות עד הקצה ונמוגות בהדרגה במקום להיקטע מוקדם עם שלוש נקודות.</string>
+
+    <!-- 2026-10-21-03-call-sounds-from-the-tap -->
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_title">צלילי שיחה מהירים יותר</string>
+    <string name="settings_whatsnew_entry_call_sounds_from_the_tap_summary">צלילי ההתחברות של שיחה מתחילים מיד בגל הראשון, במקום כמה שניות אחרי ההקשה.</string>
+
+    <!-- 2026-10-21-04-calm-wireframe-launch -->
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_title">טעינה רגועה יותר</string>
+    <string name="settings_whatsnew_entry_calm_wireframe_launch_summary">הפעלות שמורות במטמון נפתחות מיד; הפעלה שטעינתה נמשכת רגע מציגה בועות הודעה פועמות שמתחלפות בהדרגה בהודעות שלך.</string>
+
+    <!-- 2026-10-21-05-request-dictation-last-line -->
+    <string name="settings_whatsnew_entry_request_dictation_last_line_title">ההכתבה מציגה את סופה</string>
+    <string name="settings_whatsnew_entry_request_dictation_last_line_summary">ב-iOS 26, הכתבה ארוכה שנעצרת בתיבת התשובה של בקשה ממתינה מציגה את השורות האחרונות שלה במקום טקסט מאמצע ההכתבה.</string>
+
+    <!-- 2026-10-21-06-first-run-pairing-fixes -->
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_title">צימוד ראשון ברור יותר</string>
+    <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">הדבקה כשהלוח ריק מציינת זאת ליד ״הדבק״, וההגדרה כבר לא מבטיחה גישה מרחוק תוך חצי דקה.</string>
+
+    <!-- 2026-10-21-07-welcome-pairing-copy -->
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">צימוד מאפליקציית OpenCode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">מסך הפתיחה מפנה אל הגדרות ← צימוד ב-OpenCode במחשב, או אל /pair במסוף, יחד עם פקודת ההתקנה למי שעדיין אין לו OpenCode.</string>
+
+    <!-- 2026-10-21-08-session-id-links -->
+    <string name="settings_whatsnew_entry_session_id_links_title">קישורי הפעלות</string>
+    <string name="settings_whatsnew_entry_session_id_links_summary">מזהה הפעלה בתגובה מוצג ככותרת ההפעלה. הקש עליו כדי לפתוח את ההפעלה.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_1">מזהה של סוכן משנה נפתח מעל ההפעלה הנוכחית, ו״חזרה״ מחזירה אליה.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_2">לחץ ארוכות על קישור כדי להעתיק את המזהה שלו.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_3">מזהה שהשרת הזה לא מכיר מוצג בקיצור.</string>
+    <string name="settings_whatsnew_entry_session_id_links_example">בקש מהסוכן לציין הפעלה אחרת לפי המזהה שלה, ואז הקש על הכותרת.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">רשום את חמש הפעלות ה-OpenCode האחרונות שלי עם מזהי ההפעלה שלהן.</string>
+
+    <!-- 2026-10-21-10-ipad-multiple-windows -->
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_title">חלונות מרובים בטאבלטים</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_summary">בטאבלט אפשר לפתוח הפעלות בחלונות נפרדים ולהציג שתיים זו לצד זו.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_1">לחץ ארוכות על הפעלה בסרגל הצד ובחר ״פתח בחלון חדש״.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_2">לכל חלון יש הפעלה, סרגל צד ותיבת הודעה משלו.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_3">הצמדות, הפעלות שנקראו והשרתים שלך זהים בכל חלון.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_detail_4">חלונות נפתחים מחדש באותה הפעלה שהציגו.</string>
+    <string name="settings_whatsnew_entry_ipad_multiple_windows_example">לחץ ארוכות על הפעלה בסרגל הצד, בחר ״פתח בחלון חדש״, והצב אותו לצד הראשון.</string>
+
+    <!-- 2026-10-21-11-plain-launch -->
+    <string name="settings_whatsnew_entry_plain_launch_title">פתיחה פשוטה</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode נפתחת במסך נקי ועוברת ישירות להפעלה שלך ברגע שהיא מוכנה, בלי אנימציית טעינה.</string>
+
+    <!-- 2026-10-21-12-breath-ping-call-sounds -->
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">צלילי שיחה רכים יותר</string>
+    <string name="settings_whatsnew_entry_breath_ping_call_sounds_summary">התחברות, צלצולי המתנה וניתוק בשיחות משמיעים צלילים רכים ואווריריים שמשתלבים בשקט מתחת לשיחה.</string>
+
+    <!-- 2026-10-21-13-smoother-session-list -->
+    <string name="settings_whatsnew_entry_smoother_session_list_title">רשימת הפעלות חלקה יותר</string>
+    <string name="settings_whatsnew_entry_smoother_session_list_summary">רשימת ההפעלות בסרגל הצד נגללת בצורה חלקה בזמן שהפעלות עובדות, ולחיצה ארוכה על הפעלה פותחת את התפריט שלה בלי לשנות את גודל השורה.</string>
+
+    <!-- 2026-10-22-01-whats-new-actions -->
+    <string name="settings_whatsnew_entry_whats_new_actions_title">פתיחה וניסיון מתוך ״מה חדש״</string>
+    <string name="settings_whatsnew_entry_whats_new_actions_summary">לכל פריט ב״מה חדש״ יש כפתור שפותח את ההגדרה שלו, כמו ערכות נושא, או מתחיל הפעלה חדשה עם פרומפט מוכן כדי שתוכל לנסות.</string>
+
+    <!-- 2026-10-22-02-project-icons-current-discovery -->
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_title">תיקוני סמלי פרויקטים</string>
+    <string name="settings_whatsnew_entry_project_icons_current_discovery_summary">כש״סמלי פרויקטים״ מופעל, סרגל הצד מציג גם סמלים שהשרת שלך מוצא בחבילות Icon Composer.</string>
+
+    <!-- 2026-10-22-03-new-divider-off-page -->
+    <string name="settings_whatsnew_entry_new_divider_off_page_title">״חדש״ רק כשצריך</string>
+    <string name="settings_whatsnew_entry_new_divider_off_page_summary">כשניסוי מפריד ההודעות החדשות מופעל, הסימון ״חדש״ מופיע רק כשיש יותר הודעות ממה שנכנס במסך.</string>
+
+    <!-- 2026-10-22-04-catch-up-all-caught-up-row -->
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_title">התעדכנת בהכל</string>
+    <string name="settings_whatsnew_entry_catch_up_all_caught_up_row_summary">קריאת ההפעלה האחרונה ב״התעדכנות״ מחזירה אותך ישירות לסרגל הצד, שם ״התעדכנות״ מסתמנת כ״התעדכנת בהכל״.</string>
+
+    <!-- 2026-10-23-01-session-mentions -->
+    <string name="settings_whatsnew_entry_session_mentions_title">אזכור הפעלות</string>
+    <string name="settings_whatsnew_entry_session_mentions_summary">כשהניסוי השלמה אוטומטית בתיבת הכתיבה פעיל, הקלד @ כדי להזכיר הפעלה אחרת לפי הכותרת שלה, כמו בשולחן העבודה.</string>
+
+    <!-- 2026-10-23-02-gpt-live-own-key -->
+    <string name="settings_whatsnew_entry_gpt_live_own_key_title">מפתחות GPT-Live</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">שיחות GPT-Live יכולות להשתמש במפתח OpenAI שלך, במפתח OpenAI של השרת שלך, או בחיבור שלו ל-OpenCode Console.</string>
+
+    <!-- 2026-10-23-03-pair-opens-drawer -->
+    <string name="settings_whatsnew_entry_pair_opens_drawer_title">המשך מאיפה שהפסקת</string>
+    <string name="settings_whatsnew_entry_pair_opens_drawer_summary">לאחר צימוד של מחשב חדש, סרגל הצד נפתח על ההפעלות האחרונות שלו כדי שתוכל לבחור אחת, במקום להשאיר אותך בהפעלה ריקה.</string>
+
+    <!-- 2026-10-23-04-voice-server-picker -->
+    <string name="settings_whatsnew_entry_voice_server_picker_title">בחר שרת קול</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">בהגדרות › קול › ספק קול, בחר דרך איזה שרת שמור יעברו השיחות שלך, או בחשבון ה-OpenAI שלך ב-%1$s הזה.</string>
+
+    <!-- 2026-10-24-01-living-orb-floats -->
+    <string name="settings_whatsnew_entry_living_orb_floats_title">הכדור החי צף בכל מקום</string>
+    <string name="settings_whatsnew_entry_living_orb_floats_summary">כדור חי הוא עכשיו סגנון השיחה הצף בהגדרות › ניסיוני › שיחות. הוא גדול יותר, נשאר מעל ההגדרות וכל מסך אחר, ונע לפי שני הקולות — כל אחד בצבע משלו כשמדברים יחד. הקש עליו כדי להגדיל אותו לכרטיס, גרור למעלה לשיחה המלאה ולתמליל שלה, וגרור למטה כדי להקטין אותו חזרה. האפשרות כדור, מתחת לסגנון שיחה, משנה את המראה שלו.</string>
+
+    <!-- 2026-10-24-02-new-messages-divider-on -->
+    <string name="settings_whatsnew_entry_new_messages_divider_on_title">מפריד הודעות חדשות</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_summary">כשתשובה שהגיעה בזמן שלא היית כאן ארוכה מהמסך, ההפעלה נפתחת במפריד \"חדש\" בתחילתה.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_1">תשובה שנכנסת במסך נפתחת בסוף, ללא מפריד.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_2">תשובות שמגיעות בזמן שאתה צופה לא מסומנות לעולם.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_3">קריאה עד הסוף מסירה את המפריד.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_detail_4">אפשר לכבות זאת בהגדרות › הפעלות.</string>
+    <string name="settings_whatsnew_entry_new_messages_divider_on_example">בקש תשובה ארוכה, עבור לאפליקציה אחרת עד שהיא תסתיים, ואז חזור.</string>
+
+    <!-- 2026-10-24-03-composer-keyboard-morph -->
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_title">תיבת הכתיבה עוקבת אחרי המקלדת</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_morph_summary">הפקדים של תיבת הכתיבה נפתחים עם המקלדת וזזים איתה כשגוררים אותה למעלה ולמטה.</string>
+
+    <!-- 2026-10-24-04-composer-photo-viewer -->
+    <string name="settings_whatsnew_entry_composer_photo_viewer_title">תמונות מתיבת הכתיבה במסך מלא</string>
+    <string name="settings_whatsnew_entry_composer_photo_viewer_summary">הקש על תמונה בתיבת הכתיבה כדי לראות אותה במסך מלא, החלק בין תמונות והסר תמונה לפני השליחה.</string>
+
+    <!-- 2026-10-24-05-plus-menu-photo-picker -->
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_title">בורר תמונות חדש</string>
+    <string name="settings_whatsnew_entry_plus_menu_photo_picker_summary">הפעל את תפריט פלוס חדש בהגדרות › ניסיוני › תיבת כתיבה כדי לבחור עד 8 תמונות אחרונות ישירות מתפריט ה-+, לדפדף בכל התמונות ולראות אותן עפות לתיבת הכתיבה ומשם להפעלה.</string>
+
+    <!-- 2026-10-24-06-project-icons-lit -->
+    <string name="settings_whatsnew_entry_project_icons_lit_title">סמלי פרויקט מוארים</string>
+    <string name="settings_whatsnew_entry_project_icons_lit_summary">כשסמלי פרויקט מופעלים, הסמלים בסרגל הצד קולטים את האור: הברקה רכה מלמעלה, שוליים דקים דמויי זכוכית וצל עדין.</string>
+
+    <!-- 2026-10-24-07-session-live-activity -->
+    <string name="settings_whatsnew_entry_session_live_activity_title">עדכונים חיים להפעלות</string>
+    <string name="settings_whatsnew_entry_session_live_activity_summary">הפעל עדכונים חיים להפעלות בהגדרות › ניסיוני › מגירה כדי לעקוב אחרי הרצה ששלחת בהתראה חיה, גם במסך הנעילה, עד שהיא מסתיימת או דורשת את הקלט שלך.</string>
+
+    <!-- 2026-10-24-08-sign-in-failed-edit-server -->
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_title">תיקון התחברות שנדחתה</string>
+    <string name="settings_whatsnew_entry_sign_in_failed_edit_server_summary">כאשר שרת דוחה את הסיסמה שלך, תפריט השרת בסרגל הצד מציע ערוך שרת… במקום נסה שוב שלא יכול לעזור. מסך הפתיחה מפנה כעת אל opencode pair --remote במסוף.</string>
+
+    <!-- 2026-10-25-01-voice-app-screenshot -->
+    <string name="settings_whatsnew_entry_voice_app_screenshot_title">צילומי מסך בקול</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_summary">בשיחה קולית, אמור \"תסתכל על זה\" ומסך האפליקציה יישלח להפעלה יחד עם המשוב שלך.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_1">נשלח רק המסך של האפליקציה עצמה, יחד עם שם המסך ומצב השיחה והאפליקציה.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_2">אפשר לבקש לצרף גם את יומן השיחה או יומני אפליקציה אחרונים; כתובות ופרטי גישה מוסתרים.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_detail_3">לא יבוצע צילום בזמן שמוצג מסך התחברות או שדה סיסמה.</string>
+    <string name="settings_whatsnew_entry_voice_app_screenshot_example">בשיחה קולית, אמור \"צלם מסך, השורה הזאת לא מיושרת\"</string>
+
+    <!-- 2026-10-25-02-voice-background-results -->
+    <string name="settings_whatsnew_entry_voice_background_results_title">תוצאות מהרקע בשיחות</string>
+    <string name="settings_whatsnew_entry_voice_background_results_summary">כשהפעלה שביקשת בזמן שיחה מתחילה לעבוד ברקע, השיחה מעדכנת אותך במה שנמצא מיד עם הסיום, גם אחרי שכבר עברת לדברים אחרים.</string>
+
+    <!-- 2026-10-25-03-sound-effects-experiment -->
+    <string name="settings_whatsnew_entry_sound_effects_experiment_title">אפקטים קוליים</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_summary">ניסוי שמשמיע צלילים עדינים לצד הרטט עבור תשובות, בקשות, התעדכנות ושליחות שנכשלו.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_1">מצב שקט ומצב רטט משתיקים אותם, ומוזיקה ממשיכה להתנגן.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_2">הם נשארים שקטים בזמן שיחה, הכתבה או מדיה, וכן כשהאפליקציה ברקע.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_detail_3">עוצמת קול וצליל שליחה אופציונלי נמצאים מתחת למתג.</string>
+    <string name="settings_whatsnew_entry_sound_effects_experiment_example">הפעל אפקטים קוליים בהגדרות › ניסיוני, ואז המתן לתשובה בהפעלה אחרת</string>
+
+    <!-- 2026-10-25-90-session-title-first-prompt -->
+    <string name="settings_whatsnew_entry_session_title_first_prompt_title">כותרות מהפרומפט הראשון</string>
+    <string name="settings_whatsnew_entry_session_title_first_prompt_summary">הפעלות ללא כותרת מציגות עכשיו את הפרומפט הראשון שלהן, בשורה אחת, עד שהשרת נותן להן שם.</string>
+
+    <!-- 2026-10-26-01-settings-sessions-page -->
+    <string name="settings_whatsnew_entry_settings_sessions_page_title">הגדרות הפעלות</string>
+    <string name="settings_whatsnew_entry_settings_sessions_page_summary">להגדרות נוסף דף הפעלות חדש, שבו מפריד הודעות חדשות נמצא מעל מקש Enter שולח, ומתקדם מחולק עכשיו לשתי שורות: ניסיוני ופיתוח.</string>
+
+    <!-- 2026-10-26-02-project-icons-default -->
+    <string name="settings_whatsnew_entry_project_icons_default_title">סמלי פרויקט פעילים</string>
+    <string name="settings_whatsnew_entry_project_icons_default_summary">סמלי פרויקט מוצגים עכשיו לצד כותרות הפעלות. אפשר לכבות אותם בהגדרות › ניסיוני.</string>
+
+    <!-- 2026-10-26-03-plus-menu-over-keyboard -->
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_title">תמונות מעל המקלדת</string>
+    <string name="settings_whatsnew_entry_plus_menu_over_keyboard_summary">כשתפריט פלוס חדש פעיל, תפריט ה-+ נפתח מעל המקלדת, ותמונות מתרחב ממנו לגיליון שמגיע עד קצוות המסך, ואז מתקפל חזרה בלי להסתיר את המקלדת.</string>
+
+    <!-- 2026-10-26-04-living-orb-connect-motion -->
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_title">אנימציית חיבור לכדור</string>
+    <string name="settings_whatsnew_entry_living_orb_connect_motion_summary">כשכדור חי פעיל, כפתור השיחה מתרומם אל הכדור ומסתובב בזמן שהשיחה מתחברת, ואז נוחת חזרה בכפתור כשהיא מסתיימת. חיוג חוזר מיד לאחר מכן פותח שיחה חדשה במקום להיתקע.</string>
+
+    <!-- 2026-10-26-05-living-orb-presets -->
+    <string name="settings_whatsnew_entry_living_orb_presets_title">ערכות כדור ומצב מהודר</string>
+    <string name="settings_whatsnew_entry_living_orb_presets_summary">האפשרות כדור, מתחת לסגנון שיחה בהגדרות › ניסיוני › שיחות, נפתחת עכשיו במצב מהודר, עם תצוגה מקדימה חיה גדולה יותר ושורה של ערכות מוכנות. שמור ערכות משלך, שנה את שמן, והעתק או הדבק הגדרה כדי לשתף אותה.</string>
+
+    <!-- 2026-10-26-06-send-after-a-pause -->
+    <string name="settings_whatsnew_entry_send_after_a_pause_title">שליחה חלקה יותר אחרי הפסקה</string>
+    <string name="settings_whatsnew_entry_send_after_a_pause_summary">הודעה שאתה שולח אחרי הפסקה עולה עכשיו ישירות מתיבת הכתיבה אל הבועה שלה, במקום לצנוח קודם לכיוון תיבת הכתיבה מתחת לחותמת הזמן.</string>
+
+    <!-- 2026-10-27-01-steadier-round-trip -->
+    <string name="settings_whatsnew_entry_steadier_round_trip_title">זמן תגובה יציב יותר</string>
+    <string name="settings_whatsnew_entry_steadier_round_trip_summary">מספר ה-ms בכרטיס החיבור הוא עכשיו ממוצע מתגלגל של הבדיקות האחרונות, כך שתשובה איטית אחת מזיזה אותו בעדינות במקום לגרום לו לקפוץ.</string>
+
+    <!-- 2026-10-27-02-drawer-drag-follows-finger -->
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_title">גרירה בסרגל הצד עוקבת אחרי האצבע</string>
+    <string name="settings_whatsnew_entry_drawer_drag_follows_finger_summary">הפעלה שאתה גורר בסרגל הצד נשארת עכשיו ממש מתחת לאצבע, עוברת מעל הכותרת, גוללת את הרשימה בקצוות וקופצת למקומה כשאתה משחרר.</string>
+
+    <!-- 2026-10-27-03-inbox-sidebar-experiment -->
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_title">סרגל דואר נכנס</string>
+    <string name="settings_whatsnew_entry_inbox_sidebar_experiment_summary">הפעל את \"סרגל דואר נכנס\" בהגדרות › ניסיוני › מגירה כדי לראות את ההפעלות שלך כתיבת דואר נכנס: קודם מה שדורש ממך קלט, ואז אלה שלא נקראו, עם הפרויקט והתגובה האחרונה של כל הפעלה. החלק כדי לסמן כנקראה או להעביר לארכיון.</string>
+
+    <!-- 2026-10-28-01-first-pairing-ready-session -->
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_title">הפעלה ראשונה מוכנה</string>
+    <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">צימוד המחשב הראשון שלך פותח מעכשיו הפעלה חדשה בפרויקט האחרון שלו, עם כמה שאלות לנסות, והקשה אחת מאשרת שאתה מחובר. התקנה חדשה גם מתחילה כש\"מה חדש\" כבר מסומן כנקרא.</string>
+
+    <!-- 2026-10-29-01-composer-text-selection -->
+    <string name="settings_whatsnew_entry_composer_text_selection_title">בחירת טקסט בתיבת הכתיבה</string>
+    <string name="settings_whatsnew_entry_composer_text_selection_summary">גרירת ידיות הבחירה או זכוכית המגדלת בטיוטה כבר לא מורידה את המקלדת ולא מושכת את תיבת הכתיבה למעלה או למטה.</string>
+
+    <!-- 2026-10-30-01-voice-waits-for-you -->
+    <string name="settings_whatsnew_entry_voice_waits_for_you_title">השיחה מחכה שתסיים</string>
+    <string name="settings_whatsnew_entry_voice_waits_for_you_summary">הסוכן הקולי כבר לא קוטע אותך: עדכונים מחכים שתסיים לדבר, ואם תתחיל לדבר הוא עוצר.</string>
+
+    <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">שיחות קוליות עם צלילי Wisp</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_summary">שיחות נפתחות בנשימה רכה על רקע רחש התחברות שקט, מצלצלות בעדינות עם החיבור, מתקתקות בשקט כשהסוכן בודק, פותח או מריץ דברים, ונאנחות בסיום. אפשר לבחור ערכת צלילים אחרת בהגדרות › קול › צלילי שיחה.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">כדור הקול הוא מעכשיו Wisp</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">לכדור השיחה יש מעכשיו את המראה של Wisp: עדשת זכוכית מעל נקודות זוהרות ששני הקולות מאירים, עם מצבי הרוח של Wisp להתחברות, האזנה, עבודה, דיבור והמתנה לך. זהו סגנון הכדור היחיד, כך שהסגנונות הישנים והגדרות הכדור הוסרו.</string>
+
+    <!-- 2026-10-31-02-move-session-folder-gone -->
+    <string name="settings_whatsnew_entry_move_session_folder_gone_title">הפעלות שורדות גם בלי התיקייה שלהן</string>
+    <string name="settings_whatsnew_entry_move_session_folder_gone_summary">כשהתיקייה של הפעלה כבר לא קיימת, כמו עץ עבודה שהוסר, שליחה שנכשלה תציע להעביר אותה לתיקיית הפרויקט שלה ולשלוח שוב.</string>
+
+    <!-- 2026-11-01-01-call-card-takes-over -->
+    <string name="settings_whatsnew_entry_call_card_takes_over_title">כרטיס השיחה תופס את תחתית המסך</string>
+    <string name="settings_whatsnew_entry_call_card_takes_over_summary">בכדור חי, כרטיס השיחה ממלא מעכשיו את תחתית המסך מעל שדה ההודעה, עם שוליים אחידים מסביב, כך שהמקלדת כבר לא מצופפת אותו. כווץ אותו חזרה לכדור כדי להקליד.</string>
+
+    <!-- 2026-11-01-01-screenshot-shutter -->
+    <string name="settings_whatsnew_entry_screenshot_shutter_title">צמצם צילום מסך</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_summary">כשהאפליקציה מצלמת את המסך של עצמה עבור הפעלה, המסך מהבהב ונשמע קליק של צמצם.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_1">ההבזק מופיע אחרי הצילום, כך שהוא אף פעם לא מופיע בתמונה.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_2">\"הפחתת תנועה\" הופכת אותו לעמעום עדין, ו\"עמעום אורות מהבהבים\" מכבה אותו.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_detail_3">בשיחה הקליק מושמע דרך ערוץ השיחה, כך שהסוכן לא שומע אותו.</string>
+    <string name="settings_whatsnew_entry_screenshot_shutter_example">בשיחה קולית, אמור \"תסתכל על זה\"</string>
+
+    <!-- 2026-11-01-01-voice-says-whats-running -->
+    <string name="settings_whatsnew_entry_voice_says_whats_running_title">השיחה מעדכנת מה עדיין פועל</string>
+    <string name="settings_whatsnew_entry_voice_says_whats_running_summary">כשהבקשה שלך לוקחת זמן, הסוכן הקולי מספר לך על מה הוא עובד במקום להישאר שקט.</string>
+
+    <!-- 2026-11-01-02-living-orb-default -->
+    <string name="settings_whatsnew_entry_living_orb_default_title">שיחות צפות בכדור</string>
+    <string name="settings_whatsnew_entry_living_orb_default_summary">שיחות קוליות צפות מעכשיו בכדור חי אצל כולם, מעל כל מסך, בזמן ששדה ההודעה נשאר פנוי עבורך.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_1">הקש על הכדור כדי להרחיב אותו לכרטיס השיחה, וגרור למעלה למסך השיחה המלא והתמליל שלה.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_2">גרור את הכדור לכל מקום; הוא נשאר במקומו כשאתה עובר בין הפעלות או פותח את ההגדרות.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_3">אפשר להתחיל שיחה גם מרשימת ההפעלות, דרך כפתור השיחה שליד ההגדרות.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_4">המגש הוסר: אם השתמשת בו, השיחות שלך צפות עכשיו גם הן בכדור.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_detail_5">אפשר לכבות אותו בהגדרות › ניסיוני › שיחות › כדור חי.</string>
+    <string name="settings_whatsnew_entry_living_orb_default_example">התחל שיחה ופתח את רשימת ההפעלות: הכדור עובר איתך</string>
+
+    <!-- 2026-11-01-02-quicker-send -->
+    <string name="settings_whatsnew_entry_quicker_send_title">שליחה מהירה יותר</string>
+    <string name="settings_whatsnew_entry_quicker_send_summary">הודעה שאתה שולח עולה מעכשיו מיד לבועה שלה יחד עם הרשימה, במקום לחכות קודם בתיבת הכתיבה.</string>
+
+    <!-- 2026-11-01-02-share-screen-with-agents -->
+    <string name="settings_whatsnew_entry_share_screen_with_agents_title">שיתוף מסך עם סוכנים</string>
+    <string name="settings_whatsnew_entry_share_screen_with_agents_summary">הפעל את \"שיתוף מסך עם סוכנים\" בהגדרות › ניסיוני › שיחות, ובמהלך שיחה סוכן יוכל לבקש לראות את האפליקציה: הקש על \"שתף\" כדי לשלוח לו תמונה, או על \"לא עכשיו\".</string>
+
+    <!-- 2026-11-01-03-audio-in-calls -->
+    <string name="settings_whatsnew_entry_audio_in_calls_title">אודיו בשיחות</string>
+    <string name="settings_whatsnew_entry_audio_in_calls_summary">הפעל את \"אודיו בשיחות\" בהגדרות › ניסיוני › שיחות, ובמהלך שיחה סוכן יוכל להשמיע לך מוזיקה או קטע קול. העוצמה נחלשת כשאחד מכם מדבר; אפשר להשהות או לעצור מעל תיבת הכתיבה.</string>
+
+    <!-- 2026-11-01-03-open-links-from-calls -->
+    <string name="settings_whatsnew_entry_open_links_from_calls_title">פתיחת קישורים משיחות</string>
+    <string name="settings_whatsnew_entry_open_links_from_calls_summary">הפעל את \"פתיחת קישורים משיחות\" בהגדרות › ניסיוני › שיחות, ובמהלך שיחה סוכן יוכל להציע קישור, כמו נסיעה ב-Uber: הקש על \"פתח\" כדי לפתוח אותו באפליקציה שלו, או על \"לא עכשיו\".</string>
+
+    <!-- 2026-11-02-01-fold-questions -->
+    <string name="settings_whatsnew_entry_fold_questions_title">קיפול שאלות הצידה</string>
+    <string name="settings_whatsnew_entry_fold_questions_summary">גרור שאלה למטה כדי לקפל אותה לסרגל קטן מעל תיבת הכתיבה, והקש עליו כדי להחזיר אותה. תשובה שנכשלה מחכה מעכשיו ל\"נסה שוב\".</string>
+
+    <!-- 2026-11-02-01-steadier-following -->
+    <string name="settings_whatsnew_entry_steadier_following_title">מעקב יציב יותר</string>
+    <string name="settings_whatsnew_entry_steadier_following_summary">תגובה שזורמת בזמן אמת נשארת מוצמדת לתחתית בלי שהתווית \"בעבודה\" תקפוץ, ואפשר לגלול את הרשימה מכל מקום מעל תיבת הכתיבה.</string>
+
+    <!-- 2026-11-02-40-model-display-names -->
+    <string name="settings_whatsnew_entry_model_display_names_title">שמות מודלים</string>
+    <string name="settings_whatsnew_entry_model_display_names_summary">תיבת הכתיבה זוכרת את שמות המודלים בזמן שרשימת המודלים נטענת או מתחברת מחדש.</string>
+
+    <!-- 2026-11-02-41-all-experiments -->
+    <string name="settings_whatsnew_entry_all_experiments_title">כל הניסויים</string>
+    <string name="settings_whatsnew_entry_all_experiments_summary">מתג אחד בראש הגדרות › ניסיוני מפעיל את כל הניסויים, כולל חדשים שיצטרפו בהמשך.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_1">כבה ניסוי מסוים כדי לדלג עליו; הוא יישאר כבוי גם בפעם הבאה.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_2">כיבוי של \"כל הניסויים\" מחזיר את המתגים שהיו לך קודם.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_3">ניסויים שמבקשים הרשאה נשארים לבחירתך בנפרד.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_4">השלמה אוטומטית, גיליון התמונות בתפריט הפלוס, מחליף השרתים החדש וסמלי הפרויקטים פעילים מעכשיו אצל כולם.</string>
+    <string name="settings_whatsnew_entry_all_experiments_detail_5">\"בורר אחד\" ו\"כדור חי\" הם מתגים רגילים, ו\"מגש שיחה\" הוסר.</string>
+    <string name="settings_whatsnew_entry_all_experiments_example">פתח את הגדרות › ניסיוני והפעל את \"כל הניסויים\"</string>
+
+    <!-- 2026-11-03-01-search-all-sessions -->
+    <string name="settings_whatsnew_entry_search_all_sessions_title">מציאת הפעלות ישנות יותר</string>
+    <string name="settings_whatsnew_entry_search_all_sessions_summary">החיפוש בסרגל הצד עובר מעכשיו על כל ההפעלות, לא רק האחרונות, וגלילה לתחתית טוענת הפעלות ישנות יותר.</string>
+
+    <!-- 2026-11-03-01-voice-open-session -->
+    <string name="settings_whatsnew_entry_voice_open_session_title">מעבר בין הפעלות בקול</string>
+    <string name="settings_whatsnew_entry_voice_open_session_summary">כשאתה מבקש מהסוכן הקולי לפתוח הפעלה, המגירה נסגרת והשיחה נשארת מחוברת.</string>
+
+    <!-- 2026-11-03-02-orb-divider-image-links -->
+    <string name="settings_whatsnew_entry_orb_divider_image_links_title">שלושה ניסויים הופכים לקבועים</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_summary">הכדור החי, קו ההפרדה \"חדש\" ותצוגות מקדימות של קישורי תמונות פעילים מעכשיו אצל כולם, בלי מתג.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_1">כל שיחה צפה בכדור החי; סרגל השיחה הישן הוסר.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_2">כשחוזרים להפעלה, קו הפרדה \"חדש\" מסמן את מה שהגיע בזמן שלא היית, אם זה לא נכנס במסך.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_detail_3">קישורים ישירים לתמונה מציגים אותה מתחת להודעה.</string>
+    <string name="settings_whatsnew_entry_orb_divider_image_links_example">התחל שיחה מתיבת הכתיבה וראה אותה צפה בכדור</string>
+
+    <!-- 2026-11-04-01-call-links-and-audio -->
+    <string name="settings_whatsnew_entry_call_links_and_audio_title">קישורים ואודיו בשיחות</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_summary">\"פתיחת קישורים משיחות\" ו\"אודיו בשיחות\" פועלים עכשיו אצל כולם, בלי מתג.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_1">במהלך שיחה, סוכן יכול להציע קישור, כמו נסיעה ב-Uber: הקש על \"פתח\" כדי לפתוח אותו באפליקציה שלו, או על \"לא עכשיו\".</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_detail_2">סוכן יכול להשמיע מוזיקה או קטע שמע בשיחה. העוצמה יורדת כשאחד מכם מדבר; אפשר להשהות או לעצור מעל תיבת הכתיבה.</string>
+    <string name="settings_whatsnew_entry_call_links_and_audio_example">בשיחה, בקש מהסוכן להשמיע קצת מוזיקה</string>
+
+    <!-- 2026-11-04-01-composer-editing-caret -->
+    <string name="settings_whatsnew_entry_composer_editing_caret_title">עריכת טיוטות</string>
+    <string name="settings_whatsnew_entry_composer_editing_caret_summary">כשעורכים מילה באמצע טיוטה, הסמן נשאר במקום שבו מקלידים.</string>
+
+    <!-- 2026-11-04-01-loading-touch-recovery -->
+    <string name="settings_whatsnew_entry_loading_touch_recovery_title">גלילה אחרי טעינה</string>
+    <string name="settings_whatsnew_entry_loading_touch_recovery_summary">חזרה לאפליקציה בזמן מעבר טעינה משחזרת מיד את הגלילה בתמליל.</string>
+
+    <!-- 2026-11-05-01-composer-keyboard-width -->
+    <string name="settings_whatsnew_entry_composer_keyboard_width_title">תיבת כתיבה רחבה יותר בהקלדה</string>
+    <string name="settings_whatsnew_entry_composer_keyboard_width_summary">כשהמקלדת פתוחה, תיבת הכתיבה מתרחבת עם שוליים צרים ואחידים, כך שטיוטות ארוכות גולשות פחות שורות.</string>
+
+    <!-- 2026-11-05-02-plus-menu-touch-release -->
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_title">סגירת תפריט הקבצים המצורפים</string>
+    <string name="settings_whatsnew_entry_plus_menu_touch_release_summary">סגירת תפריט הקבצים המצורפים משחררת את ההפעלה שמתחתיו גם בזמן שינוי פריסה.</string>
+
+    <!-- 2026-11-05-02-quiet-reconnecting-pill -->
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_title">פתיחה יציבה יותר</string>
+    <string name="settings_whatsnew_entry_quiet_reconnecting_pill_summary">פתיחת האפליקציה כבר לא מהבהבת \"מתחבר מחדש…\" מעל תיבת הכתיבה ולא מזיזה את ההפעלה; התגית מופיעה רק כשחיבור מחדש לוקח רגע.</string>
+
+    <!-- 2026-11-05-03-stuck-touch-recovery -->
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_title">הגלילה מתאוששת לבד</string>
+    <string name="settings_whatsnew_entry_stuck_touch_recovery_summary">אם משהו בלתי נראה חוסם את הגלילה בהפעלה ליותר משנייה, האפליקציה משחררת אותו.</string>
+
+    <!-- 2026-11-05-04-reply-text-selection -->
+    <string name="settings_whatsnew_entry_reply_text_selection_title">בחירה לאורך תשובה</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_summary">לחץ לחיצה ארוכה או הקש פעמיים על מילה בתשובה, ואז גרור את הידיות על פני פסקאות, רשימות, קוד וטבלאות.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_1">החזק ידית ממש מתחת לכותרת או מעל תיבת הכתיבה והתשובה תיגלל — מהר יותר ככל שמתקרבים לקצה.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_detail_2">\"העתק\" שומר על תבליטים ומספור ברשימות ועל שורות ועמודות בטבלאות. \"ציטוט\" מוסיף את הבחירה לתיבת הכתיבה ושומר על תיחום הקוד.</string>
+    <string name="settings_whatsnew_entry_reply_text_selection_example">לחץ לחיצה ארוכה על מילה בתחילת תשובה ארוכה, גרור את ידית הסיום אל תיבת הכתיבה והחזק אותה שם</string>
+
+    <!-- 2026-11-06-01-scrolling-unsticks -->
+    <string name="settings_whatsnew_entry_scrolling_unsticks_title">הגלילה משתחררת לבד</string>
+    <string name="settings_whatsnew_entry_scrolling_unsticks_summary">הפעלה שלפעמים לא נגללה עד שעברת לאחרת חוזרת עכשיו להיגלל מעצמה.</string>
+
+    <!-- 2026-11-06-02-server-addresses -->
+    <string name="settings_whatsnew_entry_server_addresses_title">חיבורים יציבים יותר לשרת</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode מנסה את כל הכתובות של השרת במקביל ומשתמש בזו שעונה ראשונה, כך שהוא מתחבר מחדש כשאתה יוצא מהבית בלי שתצטרך לכבות ולהדליק את ה-VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_1">כתובת שעבדה ברשת הביתית שלך כבר לא מנוסה ראשונה בכל מקום אחר.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">ניתוק קצר, ביטול נעילת ה-%1$s שלך או פתיחת ההגדרות המהירות כבר לא מהבהבים באנר. \"מתחבר מחדש\" מופיע אחרי כמה שניות, ו\"לא מקוון\" אחרי כ-12 שניות, או 4 כשאין רשת ב-%1$s שלך.</string>
+    <string name="settings_whatsnew_entry_server_addresses_example">כשהפעלה פתוחה בשרת המוצמד עם Tailscale, כבה את ה-Wi-Fi והמשך לעבוד</string>
+
+    <!-- 2026-11-07-01-server-voice -->
+    <string name="settings_whatsnew_entry_server_voice_title">שיחות עם מפתחות השרת שלך</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">\"קול מהשרת\" פועל עכשיו אצל כולם, בלי מתג. שיחות יכולות להשתמש במפתחות של שרת ה-OpenCode שלך, כך שה-%1$s הזה לא צריך מפתח OpenAI משלו.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">כש\"בחירה אוטומטית\" פעילה, שיחות משתמשות בשרת שבו אתה נמצא, אחר כך במפתח ה-OpenAI שלך ב-%1$s הזה, ואחר כך בשרת שמור אחר שמוכן.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">אם גם ב-%1$s הזה וגם בשרת שלך יש מפתח OpenAI, שיחות משתמשות עכשיו במפתח של השרת. כדי להמשיך להשתמש בשלך, פתח את \"חשבון ה-OpenAI שלך\" תחת \"ספק קול\" והקש על \"השתמש לשיחות\".</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_3">גם Gemini Live זמין עכשיו כספק, בשרתים עם מפתח ל-Gemini.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_4">שיחה שלא מצליחה להתחיל מסבירה למה ומציגה את הכפתור שפותר את זה.</string>
+    <string name="settings_whatsnew_entry_server_voice_example">פתח הגדרות › קול והקש על \"ספק קול\"</string>
+
+    <!-- 2026-11-07-02-rename-clear-button -->
+    <string name="settings_whatsnew_entry_rename_clear_button_title">ניקוי כותרת בהקשה אחת</string>
+    <string name="settings_whatsnew_entry_rename_clear_button_summary">ב\"שנה שם הפעלה\" וב\"שנה שם שרת\" יש עכשיו כפתור ניקוי, כדי שתוכל לכתוב כותרת חדשה בלי למחוק את הישנה.</string>
+
+    <!-- 2026-11-07-03-one-picker -->
+    <string name="settings_whatsnew_entry_one_picker_title">בורר מודלים חדש</string>
+    <string name="settings_whatsnew_entry_one_picker_summary">הקש על המודל בתיבת ההודעה והרשימה נפתחת ממנה, עם \"מועדפים\" ו\"אחרונים\" למעלה וכל הספקים מתחת.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_1">הקש על רמת החשיבה בשורה של מודל, כמו \"גבוה\", כדי לשנות אותה בלי לצאת מהרשימה.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_2">החלק או לחץ לחיצה ארוכה על שורה כדי להוסיף אותה למועדפים או להסיר אותה.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_3">החיפוש נמצא למטה, והקלדת רמה אחרי שם, כמו \"opus high\", בוחרת את שניהם בלחיצה על Enter.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_4">גרור את הידית למעלה לרשימה גבוהה יותר, או למטה כדי לסגור אותה.</string>
+    <string name="settings_whatsnew_entry_one_picker_detail_5">הבורר החדש מחליף את גיליון המודל הישן, והמתג \"בורר אחד\" הוסר מהגדרות › ניסיוני.</string>
+    <string name="settings_whatsnew_entry_one_picker_example">הקש על המודל בתיבת ההודעה, ואז החלק שורה כדי להוסיף למועדפים</string>
+
+    <!-- 2026-11-08-01-connecting-caption-glass -->
+    <string name="settings_whatsnew_entry_connecting_caption_glass_title">\"מתחבר דרך…\" קריא יותר</string>
+    <string name="settings_whatsnew_entry_connecting_caption_glass_summary">בזמן ששיחה מתחברת דרך שרת, השורה \"מתחבר דרך…\" יושבת על רקע זכוכית, כך שהיא כבר לא מתנגשת עם ההודעות שמאחוריה.</string>
+
+    <!-- 2026-11-08-02-default-model -->
+    <string name="settings_whatsnew_entry_default_model_title">הפעלות חדשות משתמשות במודל ברירת המחדל</string>
+    <string name="settings_whatsnew_entry_default_model_summary">הפעלות חדשות נפתחות במודל שמוגדר כברירת המחדל שלך ב-OpenCode, ברמת החשיבה האחרונה שבחרת עבורו, במקום במודל של ההפעלה הקודמת.</string>
+
+    <!-- 2026-11-11-01-streamed-reply-prefix -->
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_title">פתיחת תשובה באמצע הזרמה</string>
+    <string name="settings_whatsnew_entry_streamed_reply_prefix_summary">כשפותחים הפעלה בזמן שתשובה מוזרמת, אפשר לקרוא את מה שכבר הגיע תוך כדי שהתשובה ממשיכה.</string>
+
+    <!-- 2026-11-13-01-draw-on-images -->
+    <string name="settings_whatsnew_entry_draw_on_images_title">ציור על תמונות</string>
+    <string name="settings_whatsnew_entry_draw_on_images_summary">סמן פרט בתמונה לפני ששואלים עליו.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_detail_1">פתח תמונה במסך מלא והקש על כפתור העט. בחר צבע, צייר, ואז הקש על \"הוסף\" כדי לצרף את התמונה המסומנת להודעה. התמונה המקורית נשארת ללא שינוי.</string>
+    <string name="settings_whatsnew_entry_draw_on_images_example">הקף בעיגול את הפקד שברצונך להזיז בצילום מסך, ואז תאר לאן הוא צריך לעבור.</string>
+
+    <!-- 2026-11-14-01-fullscreen-viewer -->
+    <string name="settings_whatsnew_entry_fullscreen_viewer_title">החלקה בין תמונות לסרטונים</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_summary">דפדף יחד בין התמונות והסרטונים של ההפעלה.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_detail_1">החלק לסרטון והקש על כפתור העט כדי לסמן על הפריים הנוכחי. \"הוסף\" מצרף את הפריים המסומן בלי לשלוח אותו.</string>
+    <string name="settings_whatsnew_entry_fullscreen_viewer_example">השהה הדגמה במסך שצריך שינוי, הקף בעיגול את הפרט והוסף אותו לטיוטה.</string>
+
+    <!-- 2026-11-15-01-pairing-link-name -->
+    <string name="settings_whatsnew_entry_pairing_link_name_title">שרתים עם שם מ-OpenCode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">שרת שצימדת מ-OpenCode Console מגיע עם השם שלו, למשל “Anomaly Box”.</string>
+
+    <!-- 2026-11-17-01-session-media -->
+    <string name="settings_whatsnew_entry_session_media_title">מדיית ההפעלה</string>
+    <string name="settings_whatsnew_entry_session_media_summary">דפדף בתמונות, בסרטונים, באודיו, בקבצים ובקישורי האינטרנט הציבוריים של ההפעלה.</string>
+    <string name="settings_whatsnew_entry_session_media_detail_1">בחר \"מדיית ההפעלה\" מתפריט ⋮ של הפעלה. \"מדיה\" מציגה את התמונות, הסרטונים והאודיו כאריחים מקובצים לפי חודש או כרשימה, ו\"קבצים\" ו\"קישורים\" מציגות את המסמכים, ההדבקות וקישורי האינטרנט.</string>
+    <string name="settings_whatsnew_entry_session_media_example">מצא את צילום המסך ששלחת הבוקר בלי לגלול חזרה לאורך כל ההפעלה.</string>
+
+    <!-- 2026-11-18-02-drawer-call-phone -->
+    <string name="settings_whatsnew_entry_drawer_call_phone_title">סמל טלפון לשיחות במגירה</string>
+    <string name="settings_whatsnew_entry_drawer_call_phone_summary">כפתור השיחה ליד \"הגדרות\" ברשימת ההפעלות מציג טלפון, כמו זה שבתיבת ההודעה.</string>
+
+    <!-- 2026-11-19-01-background-scripts -->
+    <string name="settings_whatsnew_entry_background_scripts_title">סקריפטים בעבודה ברקע</string>
+    <string name="settings_whatsnew_entry_background_scripts_summary">סקריפטים שהסוכן מעביר לרקע מופיעים ליד סוכני משנה ומעטפות, וסוכן משנה נשאר ברשימה כל עוד התמונות, הסרטונים או הסקריפטים שלו עדיין רצים. אפשר לעצור כל אחד מהם מהרשימה.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">מסכי צימוד חדשים</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">הגדרת טלפון חדש מתחילה עכשיו ב\"צימוד למחשב שלך\": שלבים לאפליקציית שולחן העבודה או ל-CLI, ואז סריקת הקוד, הדבקת הקישור או הוספת השרת ידנית, מעל שדה שמגיב לאצבע שלך.</string>
+
+    <!-- 2026-12-10-01-connect-providers -->
+    <string name="settings_whatsnew_entry_connect_providers_title">חיבור ספקים</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">ב\"הגדרות › חיבורים\" אפשר לחבר ספקי מודלים בשרת OpenCode שלך מה-%1$s שלך, ו-/connect בתיבת הכתיבה פותח את המסך הזה.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_1">הוסף ספק מרשימה עם חיפוש, שלב אחרי שלב.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">התחבר בדפדפן, שמור מפתח API או השתמש בהתחברות שכבר קיימת בשרת OpenCode שלך.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_3">התחל מ-/connect כדי לבחור אחד מהמודלים החדשים מיד אחרי החיבור. תוכל להחליף, לשנות שם או להסיר חשבונות בכל עת.</string>
+    <string name="settings_whatsnew_entry_connect_providers_example">הקלד /connect בתיבת הכתיבה ובחר ספק</string>
+</resources>
