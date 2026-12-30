@@ -3,7 +3,7 @@ package ai.opencode.feature.drawer
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 
-/** An archive, unarchive or delete the server refused, shown above New Session for a few seconds. */
+/** An archive, unarchive, delete or rename the server refused, shown above New Session for a few seconds. */
 data class DrawerFailure(
     val action: Action,
     /** The session that failed last. */
@@ -13,7 +13,7 @@ data class DrawerFailure(
     /** How many sessions failed this way while the notice showed. */
     val count: Int = 1,
 ) {
-    enum class Action { archive, unarchive, delete }
+    enum class Action { archive, unarchive, delete, rename }
 
     val title: String
         get() = when (action) {
@@ -26,6 +26,7 @@ data class DrawerFailure(
             Action.delete ->
                 if (count == 1) localized(R.string.drawer_delete_session_error, sessionTitle)
                 else localizedPlural(R.plurals.drawer_delete_sessions_error, count, count)
+            Action.rename -> localized(R.string.drawer_rename_session_error, sessionTitle)
         }
 
     /** Counts this failure with [shown] when it failed the same way, so a selection gets one notice. */

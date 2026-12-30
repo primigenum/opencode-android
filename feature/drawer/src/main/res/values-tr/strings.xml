@@ -148,6 +148,7 @@
         <item quantity="one">%1$d oturum silinemedi</item>
         <item quantity="other">%1$d oturum silinemedi</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” yeniden adlandırılamadı</string>
     <string name="drawer_archive_error">“%1$s” arşivlenemedi</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d oturum arşivlenemedi</item>

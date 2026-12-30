@@ -167,6 +167,7 @@
         <item quantity="many">تعذّر حذف %1$d جلسة</item>
         <item quantity="other">تعذّر حذف %1$d جلسة</item>
     </plurals>
+    <string name="drawer_rename_session_error">تعذّرت إعادة تسمية «%1$s»</string>
     <string name="drawer_archive_error">تعذّرت أرشفة «%1$s»</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="zero">تعذّرت أرشفة %1$d جلسة</item>

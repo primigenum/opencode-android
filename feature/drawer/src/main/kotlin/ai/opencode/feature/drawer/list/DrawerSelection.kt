@@ -258,6 +258,14 @@ internal fun selectionActions(
             },
         )
     }
+    if (ids.size == 1) {
+        overflow.add(
+            DrawerRowMenuItem(localized(CoreR.string.common_rename), SFSymbol.Pencil) {
+                store.send(HomeFeature.Action.RenameSessionTapped(ids[0]))
+                selection.clear()
+            },
+        )
+    }
     overflow.add(
         DrawerRowMenuItem(if (allHidden) localized(R.string.drawer_unhide) else localized(R.string.drawer_hide), if (allHidden) SFSymbol.Eye else SFSymbol.EyeSlash) {
             for (session in sessions) {

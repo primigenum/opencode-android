@@ -152,6 +152,7 @@
         <item quantity="two">לא ניתן למחוק %1$d הפעלות</item>
         <item quantity="other">לא ניתן למחוק %1$d הפעלות</item>
     </plurals>
+    <string name="drawer_rename_session_error">לא ניתן לשנות את השם של \"%1$s\"</string>
     <string name="drawer_archive_error">לא ניתן להעביר את \"%1$s\" לארכיון</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">לא ניתן להעביר הפעלה %1$d לארכיון</item>

@@ -1,6 +1,14 @@
 package ai.opencode.feature.drawer
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.AlertTextFields
+import ai.opencode.core.ui.OpenCodeTextField
+import ai.opencode.feature.session.R as SessionR
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.input.ImeAction
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.sharing.ExperimentalFeature
@@ -168,8 +176,8 @@ private val DrawerFooterBottom: Dp = ((ComposerTunables.barHeight - DrawerTunabl
  * [HomeViewState.shortcutMotion] and [HomeViewState.keyboardHold] when the container has set them.
  *
  * @param hostsDeleteConfirmation Shows the delete confirmation for
- *     [HomeFeature.State.pendingDeletion]. Pass `false` when the container places
- *     [HomeDeleteConfirmation] at Home's root instead.
+ *     [HomeFeature.State.pendingDeletion] and the Rename prompt. Pass `false` when the container
+ *     places [HomeDeleteConfirmation] and [HomeRenamePrompt] at Home's root instead.
  */
 @Composable
 fun HomeDrawer(
@@ -488,7 +496,10 @@ fun HomeDrawer(
         }
     }
 
-    if (hostsDeleteConfirmation) HomeDeleteConfirmation(store)
+    if (hostsDeleteConfirmation) {
+        HomeDeleteConfirmation(store)
+        HomeRenamePrompt(store)
+    }
     DeleteSelectionConfirmation(store, selection)
 }
 
@@ -527,6 +538,40 @@ fun HomeDeleteConfirmation(store: StoreOf<HomeFeature.State, HomeFeature.Action>
             TextButton(onClick = { store.send(HomeFeature.Action.DeleteSessionCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
         },
         modifier = Modifier.testTag("drawer-delete-confirmation"),
+    )
+}
+
+/** The drawer's Rename prompt for [HomeFeature.State.pendingRename]: Cancel and Rename. */
+@Composable
+fun HomeRenamePrompt(store: StoreOf<HomeFeature.State, HomeFeature.Action>) {
+    val pending by store.observe { it.pendingRename }
+    if (pending == null) return
+    val draft by store.observe { it.renameDraft }
+    // The alert's field takes the keyboard as it opens.
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    OpenCodeAlertDialog(
+        onDismissRequest = { store.send(HomeFeature.Action.RenameSessionCancelled) },
+        title = { Text(stringResource(SessionR.string.session_rename_title)) },
+        text = {
+            OpenCodeTextField(
+                value = draft,
+                onValueChange = { store.send(HomeFeature.Action.RenameDraftChanged(it)) },
+                placeholder = stringResource(SessionR.string.session_rename_placeholder),
+                trailingIcon = AlertTextFields.clearButton(draft) { store.send(HomeFeature.Action.RenameDraftChanged("")) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { store.send(HomeFeature.Action.RenameSessionSubmitted) }),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = { store.send(HomeFeature.Action.RenameSessionSubmitted) }) { Text(stringResource(CoreR.string.common_rename)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { store.send(HomeFeature.Action.RenameSessionCancelled) }) { Text(stringResource(CoreR.string.common_cancel)) }
+        },
+        modifier = Modifier.testTag("drawer-rename-prompt"),
     )
 }
 

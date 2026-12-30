@@ -148,6 +148,7 @@
         <item quantity="one">%1$d istunnon poistaminen epäonnistui</item>
         <item quantity="other">%1$d istunnon poistaminen epäonnistui</item>
     </plurals>
+    <string name="drawer_rename_session_error">Istunnon ”%1$s” nimeäminen epäonnistui.</string>
     <string name="drawer_archive_error">Istunnon ”%1$s” arkistointi epäonnistui.</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d istunnon arkistointi epäonnistui</item>

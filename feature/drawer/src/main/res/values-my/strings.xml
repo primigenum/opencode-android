@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">စက်ရှင် %1$d ခုကို မဖျက်နိုင်ပါ</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” ကို အမည် မပြောင်းနိုင်ပါ</string>
     <string name="drawer_archive_error">“%1$s” ကို မှတ်တမ်းမတင်နိုင်ပါ</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">စက်ရှင် %1$d ခုကို မှတ်တမ်းမတင်နိုင်ပါ</item>

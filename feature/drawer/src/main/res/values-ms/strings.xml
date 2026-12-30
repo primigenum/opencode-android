@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">Tidak dapat memadam %1$d sesi</item>
     </plurals>
+    <string name="drawer_rename_session_error">Tidak dapat menukar nama “%1$s”</string>
     <string name="drawer_archive_error">Tidak dapat mengarkibkan “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">Tidak dapat mengarkibkan %1$d sesi</item>

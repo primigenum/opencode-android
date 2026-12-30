@@ -147,6 +147,7 @@
         <item quantity="one">حذف %1$d جلسه ممکن نشد</item>
         <item quantity="other">حذف %1$d جلسه ممکن نشد</item>
     </plurals>
+    <string name="drawer_rename_session_error">تغییر نام «%1$s» ممکن نشد</string>
     <string name="drawer_archive_error">بایگانی کردن «%1$s» ممکن نشد</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">بایگانی کردن %1$d جلسه ممکن نشد</item>

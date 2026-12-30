@@ -328,6 +328,7 @@ internal fun State.adoptingSearchResultFor(action: Action): State {
         is Action.MarkRead -> action.sessionID
         is Action.MarkUnread -> action.sessionID
         is Action.DeleteSessionTapped -> action.sessionID
+        is Action.RenameSessionTapped -> action.sessionID
         is Action.DrawerRowDropReleased -> action.sessionID
         is Action.DrawerRowDropped -> action.sessionID
         else -> return this

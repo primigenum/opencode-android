@@ -158,6 +158,7 @@
         <item quantity="many">Не вдалося видалити %1$d сесій</item>
         <item quantity="other">Не вдалося видалити %1$d сесії</item>
     </plurals>
+    <string name="drawer_rename_session_error">Не вдалося перейменувати «%1$s»</string>
     <string name="drawer_archive_error">Не вдалося архівувати «%1$s»</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Не вдалося архівувати %1$d сесію</item>

@@ -153,6 +153,7 @@
         <item quantity="many">Impossibile eliminare %1$d sessioni</item>
         <item quantity="other">Impossibile eliminare %1$d sessioni</item>
     </plurals>
+    <string name="drawer_rename_session_error">Impossibile rinominare “%1$s”</string>
     <string name="drawer_archive_error">Impossibile archiviare “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Impossibile archiviare %1$d sessione</item>

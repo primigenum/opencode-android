@@ -158,6 +158,7 @@
         <item quantity="many">Nepodarilo sa odstrániť %1$d relácie</item>
         <item quantity="other">Nepodarilo sa odstrániť %1$d relácií</item>
     </plurals>
+    <string name="drawer_rename_session_error">Nepodarilo sa premenovať „%1$s“</string>
     <string name="drawer_archive_error">Nepodarilo sa archivovať „%1$s“</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Nepodarilo sa archivovať %1$d reláciu</item>

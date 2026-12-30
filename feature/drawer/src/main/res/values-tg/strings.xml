@@ -148,6 +148,7 @@
         <item quantity="one">Нест кардани %1$d сессия нашуд</item>
         <item quantity="other">Нест кардани %1$d сессия нашуд</item>
     </plurals>
+    <string name="drawer_rename_session_error">Номи «%1$s» иваз нашуд</string>
     <string name="drawer_archive_error">Ба архив гузоштани «%1$s» нашуд</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Ба архив гузоштани %1$d сессия нашуд</item>

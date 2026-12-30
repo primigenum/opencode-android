@@ -148,6 +148,7 @@
         <item quantity="one">Неуспешно изтриване на %1$d сесия</item>
         <item quantity="other">Неуспешно изтриване на %1$d сесии</item>
     </plurals>
+    <string name="drawer_rename_session_error">Неуспешно преименуване на „%1$s“</string>
     <string name="drawer_archive_error">Неуспешно архивиране на „%1$s“</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Неуспешно архивиране на %1$d сесия</item>

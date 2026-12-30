@@ -147,6 +147,7 @@
         <item quantity="one">%1$d سیشن نئیں مٹایا جا سکیا</item>
         <item quantity="other">%1$d سیشن نئیں مٹائے جا سکے</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” دا ناں نئیں بدلیا جا سکیا</string>
     <string name="drawer_archive_error">“%1$s” آرکائیو نئیں ہو سکیا</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d سیشن آرکائیو نئیں ہو سکیا</item>

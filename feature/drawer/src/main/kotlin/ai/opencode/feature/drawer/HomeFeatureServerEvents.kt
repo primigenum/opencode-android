@@ -286,26 +286,7 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             )
         }
 
-        is OpenCodeServerEvent.SessionRenamed -> {
-            val sessionID = event.sessionID
-            val title = event.title
-            val s = state.copy(
-                sessionSnapshots = state.sessionSnapshots.mapValues { (id, snapshot) ->
-                    snapshot.copy(
-                        session = if (id == sessionID) snapshot.session.copy(serverTitle = title) else snapshot.session,
-                        family = snapshot.family.map { if (it.id == sessionID) it.copy(serverTitle = title) else it },
-                    )
-                },
-            ).updatingSession(sessionID) { it.copy(serverTitle = title) }
-                .let { it.copy(sessionPages = it.sessionPages.renamingResult(sessionID, title)) }
-            val renamed = SessionFeature.Action.FamilySessionRenamed(sessionID, title)
-            val pushed = forwardToSubagentFamilies(s, sessionID, renamed)
-            val detail = s.sessionDetail
-            if (detail == null || (detail.familySessions.none { it.id == sessionID } && detail.voice?.target?.sessionID != sessionID)) {
-                return Reduced(s, pushed)
-            }
-            return Reduced(s, Effect.merge(sendToDetail(s, renamed), pushed))
-        }
+        is OpenCodeServerEvent.SessionRenamed -> return sessionRenamed(state, event.sessionID, event.title)
 
         is OpenCodeServerEvent.SessionDeleted -> {
             val sessionID = event.sessionID
@@ -414,6 +395,26 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
         OpenCodeServerEvent.CommandsChanged ->
             return Reduced(state, forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CommandsChanged)))
     }
+}
+
+/** A session's new title, everywhere Home shows it: the list, search, snapshots and open families. */
+internal fun HomeFeature.sessionRenamed(state: State, sessionID: String, title: String): HomeReduced {
+    val s = state.copy(
+        sessionSnapshots = state.sessionSnapshots.mapValues { (id, snapshot) ->
+            snapshot.copy(
+                session = if (id == sessionID) snapshot.session.copy(serverTitle = title) else snapshot.session,
+                family = snapshot.family.map { if (it.id == sessionID) it.copy(serverTitle = title) else it },
+            )
+        },
+    ).updatingSession(sessionID) { it.copy(serverTitle = title) }
+        .let { it.copy(sessionPages = it.sessionPages.renamingResult(sessionID, title)) }
+    val renamed = SessionFeature.Action.FamilySessionRenamed(sessionID, title)
+    val pushed = forwardToSubagentFamilies(s, sessionID, renamed)
+    val detail = s.sessionDetail
+    if (detail == null || (detail.familySessions.none { it.id == sessionID } && detail.voice?.target?.sessionID != sessionID)) {
+        return Reduced(s, pushed)
+    }
+    return Reduced(s, Effect.merge(sendToDetail(s, renamed), pushed))
 }
 
 /**

@@ -143,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">无法删除 %1$d 个会话</item>
     </plurals>
+    <string name="drawer_rename_session_error">无法重命名“%1$s”</string>
     <string name="drawer_archive_error">无法归档“%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">无法归档 %1$d 个会话</item>

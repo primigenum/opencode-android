@@ -368,6 +368,54 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         Action.ClearDeletionError -> return Reduced(state.copy(deletionError = null))
 
+        is Action.RenameSessionTapped -> {
+            val session = state.sessions.firstOrNull { it.id == action.sessionID } ?: return Reduced(state)
+            return Reduced(state.copy(pendingRename = session, renameDraft = session.title, deletionError = null))
+        }
+
+        is Action.RenameDraftChanged -> return Reduced(state.copy(renameDraft = action.draft))
+
+        Action.RenameSessionCancelled -> return Reduced(state.copy(pendingRename = null))
+
+        Action.RenameSessionSubmitted -> {
+            val session = state.pendingRename ?: return Reduced(state)
+            val s = state.copy(pendingRename = null)
+            val title = state.renameDraft.trim()
+            if (title.isEmpty() || title == session.title.trim()) return Reduced(s)
+            haptics.play(Haptic.tap)
+            val server = s.server
+            val client = dependency(OpenCodeClient)
+            return Reduced(
+                s,
+                Effect.run<Action> { send ->
+                    val error = try {
+                        client.renameSession(server, session.id, title)
+                        null
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (failure: OpenCodeClientError) {
+                        failure
+                    }
+                    send(Action.RenameSessionResponse(session.id, title, error))
+                }.cancellable(HomeFeature.CancelID.RenameSession(session.id), cancelInFlight = true),
+            )
+        }
+
+        is Action.RenameSessionResponse -> {
+            val error = action.error ?: return sessionRenamed(state, action.sessionID, action.title)
+            val title = state.sessions.firstOrNull { it.id == action.sessionID }?.title ?: action.title
+            val failure = DrawerFailure(DrawerFailure.Action.rename, title, error.message)
+            haptics.play(Haptic.error)
+            val clock = dependency(Clock)
+            return Reduced(
+                state.copy(deletionError = failure.joining(state.deletionError)),
+                Effect.run<Action> { send ->
+                    clock.sleep(5.seconds)
+                    send(Action.ClearDeletionError)
+                }.cancellable(HomeFeature.CancelID.DeletionError, cancelInFlight = true),
+            )
+        }
+
         is Action.MarkRead -> {
             val session = state.sessions.firstOrNull { it.id == action.sessionID } ?: return Reduced(state)
             haptics.play(Haptic.selection)

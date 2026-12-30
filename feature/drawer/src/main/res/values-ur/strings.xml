@@ -147,6 +147,7 @@
         <item quantity="one">%1$d سیشن حذف نہیں کیا جا سکا</item>
         <item quantity="other">%1$d سیشنز حذف نہیں کیے جا سکے</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” کا نام تبدیل نہیں کیا جا سکا</string>
     <string name="drawer_archive_error">“%1$s” کو آرکائیو نہیں کیا جا سکا</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d سیشن آرکائیو نہیں کیا جا سکا</item>

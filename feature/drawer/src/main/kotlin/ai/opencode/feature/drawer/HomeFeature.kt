@@ -175,6 +175,9 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val unsentDrafts: List<UnsentDraft> = emptyList(),
         val pendingDeletion: OpenCodeSession? = null,
         val deletionError: DrawerFailure? = null,
+        /** The session the drawer's Rename prompt is renaming, and the title typed so far. */
+        val pendingRename: OpenCodeSession? = null,
+        val renameDraft: String = "",
         val recentlyDeletedIDs: Set<String> = emptySet(),
         /**
          * Settings, pushed full screen over the drawer and the session; Back returns to whichever
@@ -466,6 +469,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
             get() = catchUp != null ||
                 isSettingsShown ||
                 pendingDeletion != null ||
+                pendingRename != null ||
                 selectedTranscriptFetch != null ||
                 pendingSubagentPush != null ||
                 pendingLinkedSessionOpen != null ||
@@ -719,6 +723,11 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object DeleteSessionConfirmed : Action
         data class DeleteSessionResponse(val sessionID: String, val backup: DeletionBackup, val error: OpenCodeClientError?) : Action
         data object ClearDeletionError : Action
+        data class RenameSessionTapped(val sessionID: String) : Action
+        data class RenameDraftChanged(val draft: String) : Action
+        data object RenameSessionCancelled : Action
+        data object RenameSessionSubmitted : Action
+        data class RenameSessionResponse(val sessionID: String, val title: String, val error: OpenCodeClientError?) : Action
         data class MarkRead(val sessionID: String) : Action
         data class ViewAcknowledged(val sessionID: String, val idle: Long) : Action
         data class MarkUnread(val sessionID: String) : Action
@@ -808,6 +817,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class CachedTranscript(val sessionID: String) : CancelID
         data object LinkedSessionOpen : CancelID
         data class DeleteSession(val sessionID: String) : CancelID
+        data class RenameSession(val sessionID: String) : CancelID
         data class ViewReceipt(val sessionID: String) : CancelID
         data object SessionSearch : CancelID
         data object OlderSessions : CancelID
