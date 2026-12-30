@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Hangeffektusok</string>
     <string name="core_experiment_server_address_links_title">Linkek megnyitása szervercím alapján</string>
     <string name="core_experiment_in_app_browser_title">Beépített böngésző</string>
+    <string name="core_experiment_media_carousel_title">Médiakörhinta</string>
     <string name="core_experiment_since_you_left_title">A távollétében</string>
     <string name="core_experiment_session_switcher_title">Munkamenetváltó</string>
     <string name="core_experiment_server_title_switch_title">Váltás a címmel</string>

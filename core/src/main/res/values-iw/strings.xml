@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">אפקטים קוליים</string>
     <string name="core_experiment_server_address_links_title">פתיחת קישורים לפי כתובת שרת</string>
     <string name="core_experiment_in_app_browser_title">דפדפן בתוך האפליקציה</string>
+    <string name="core_experiment_media_carousel_title">קרוסלת מדיה</string>
     <string name="core_experiment_since_you_left_title">מאז שעזבת</string>
     <string name="core_experiment_session_switcher_title">מעבר בין הפעלות</string>
     <string name="core_experiment_server_title_switch_title">הכותרת היא המתג</string>

@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">جلوه‌های صوتی</string>
     <string name="core_experiment_server_address_links_title">باز کردن پیوندها با آدرس سرور</string>
     <string name="core_experiment_in_app_browser_title">مرورگر درون‌برنامه‌ای</string>
+    <string name="core_experiment_media_carousel_title">کاروسل رسانه</string>
     <string name="core_experiment_since_you_left_title">در نبود شما</string>
     <string name="core_experiment_session_switcher_title">جابه‌جایی بین جلسات</string>
     <string name="core_experiment_server_title_switch_title">عنوان کلید جابه‌جایی است</string>

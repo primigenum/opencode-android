@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">ເອັບເຟັກສຽງ</string>
     <string name="core_experiment_server_address_links_title">ເປີດລິ້ງຕາມທີ່ຢູ່ເຊີບເວີ</string>
     <string name="core_experiment_in_app_browser_title">ເບຣາວເຊີໃນແອັບ</string>
+    <string name="core_experiment_media_carousel_title">ແຖບເລື່ອນສື່</string>
     <string name="core_experiment_since_you_left_title">ຕັ້ງແຕ່ເຈົ້າອອກໄປ</string>
     <string name="core_experiment_session_switcher_title">ຕົວສະຫຼັບເຊດຊັນ</string>
     <string name="core_experiment_server_title_switch_title">ໃຊ້ຫົວຂໍ້ເປັນປຸ່ມສະຫຼັບ</string>

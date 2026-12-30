@@ -3,6 +3,9 @@ package ai.opencode.feature.media
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.experimental
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
@@ -33,7 +36,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -283,6 +288,8 @@ fun AgentImageGallery(
     val block = LocalAgentImageBlock.current
     val gap = LocalAgentImageGap.current
     val gathering = LocalAgentImageGathering.current
+    val carouselStored by remember { shared(experimental(ExperimentalFeature.mediaCarousel)) }.flow.collectAsState()
+    val carouselOn = ExperimentalFeature.mediaCarousel.isActive(carouselStored)
     val serverID = server.persistenceID
     val targets = remember(files, directory) { files.map { it.target(directory) } }
     val notFoundState = stringResource(R.string.media_image_not_found)
@@ -385,45 +392,55 @@ fun AgentImageGallery(
                             val outer = TranscriptMetrics.cardCornerRadius
                             val inner = if (run.size == 1) outer else AgentImageTunables.innerRadius
                             val shape = RoundedCornerShape(outer)
-                            AgentImageBentoLayout(
-                                // The shapes it was decided for, whatever arrived since: nothing in it moves.
-                                aspects = run.map { (file, target) ->
-                                    batch?.aspect(target.absolutePath) ?: AgentImagePlan.aspect(previews.entry(key(target)).size, file)
-                                },
-                                spacing = AgentImageTunables.gutter,
-                                loneMaxHeight = AgentImagePlan.LONE_MAX_HEIGHT,
-                                // Its outer corners are a card's; inside, tiles meet at small ones.
-                                modifier = Modifier
-                                    .clip(shape)
-                                    .border(0.5.dp, imageOutline(), shape)
-                                    .testTag("agent-image-gallery"),
-                            ) {
-                                for ((n, pair) in run.withIndex()) {
-                                    val (file, target) = pair
-                                    key(file.id) {
-                                        val sighting = sighting(target)
-                                        val entry = previews.entry(sighting.key)
-                                        // Off screen a tile holds no pixels: only the cache keeps them.
-                                        val image = if (entry.phase == AgentImagePreviews.Phase.Loaded && previews.isVisible(sighting)) previews.image(sighting.key) else null
-                                        AgentImageGalleryTile(
-                                            file = file,
-                                            drag = MediaDragPayload.AgentFile(file, server, directory, cachedImage = image),
-                                            sighting = sighting,
-                                            entry = entry,
-                                            image = image,
-                                            radius = inner,
-                                            pixelsNotBefore = AgentImagePreviews.pixelsNotBefore(batch, n),
-                                            marker = { marker(target, Modifier.matchParentSize()) },
-                                            onClick = {
-                                                // Until a read has answered for this place, the viewer reads the file itself.
-                                                if (image != null && previews.isFresh(sighting)) {
-                                                    onPreviewImage(openPreview(previews, sighting, image, file, siblings, files, directory, ::sighting))
-                                                } else {
-                                                    onOpenFile(file)
-                                                }
-                                            },
-                                        )
-                                    }
+                            // The shapes it was decided for, whatever arrived since: nothing in it moves.
+                            val aspects = run.map { (file, target) ->
+                                batch?.aspect(target.absolutePath) ?: AgentImagePlan.aspect(previews.entry(key(target)).size, file)
+                            }
+                            val carousel = carouselOn && run.size > 1
+                            val tile: @Composable (Int, Dp) -> Unit = { n, radius ->
+                                val (file, target) = run[n]
+                                key(file.id) {
+                                    val sighting = sighting(target)
+                                    val entry = previews.entry(sighting.key)
+                                    // Off screen a tile holds no pixels: only the cache keeps them.
+                                    val image = if (entry.phase == AgentImagePreviews.Phase.Loaded && previews.isVisible(sighting)) previews.image(sighting.key) else null
+                                    AgentImageGalleryTile(
+                                        file = file,
+                                        drag = MediaDragPayload.AgentFile(file, server, directory, cachedImage = image),
+                                        sighting = sighting,
+                                        entry = entry,
+                                        image = image,
+                                        radius = radius,
+                                        pixelsNotBefore = AgentImagePreviews.pixelsNotBefore(batch, n),
+                                        fillsCard = carousel,
+                                        marker = { marker(target, Modifier.matchParentSize()) },
+                                        onClick = {
+                                            // Until a read has answered for this place, the viewer reads the file itself.
+                                            if (image != null && previews.isFresh(sighting)) {
+                                                onPreviewImage(openPreview(previews, sighting, image, file, siblings, files, directory, ::sighting))
+                                            } else {
+                                                onOpenFile(file)
+                                            }
+                                        },
+                                    )
+                                }
+                            }
+                            if (carousel) {
+                                MediaCarouselStrip(aspects.map { it.toFloat() }, run.map { it.first.id }, Modifier.testTag("agent-image-gallery")) { n ->
+                                    tile(n, MediaCarouselLayout.CORNER_RADIUS.dp)
+                                }
+                            } else {
+                                AgentImageBentoLayout(
+                                    aspects = aspects,
+                                    spacing = AgentImageTunables.gutter,
+                                    loneMaxHeight = AgentImagePlan.LONE_MAX_HEIGHT,
+                                    // Its outer corners are a card's; inside, tiles meet at small ones.
+                                    modifier = Modifier
+                                        .clip(shape)
+                                        .border(0.5.dp, imageOutline(), shape)
+                                        .testTag("agent-image-gallery"),
+                                ) {
+                                    for (n in run.indices) tile(n, inner)
                                 }
                             }
                         }
@@ -524,6 +541,7 @@ private fun AgentImageGalleryTile(
     image: Bitmap?,
     radius: Dp,
     pixelsNotBefore: Double,
+    fillsCard: Boolean,
     drag: MediaDragPayload,
     marker: @Composable BoxScope.() -> Unit,
     onClick: () -> Unit,
@@ -552,6 +570,7 @@ private fun AgentImageGalleryTile(
             aspect = entry.size?.let { it.width / max(it.height, 1.0) },
             radius = radius,
             pixelsNotBefore = pixelsNotBefore,
+            fillsCard = fillsCard,
         )
     }
 }
@@ -571,6 +590,7 @@ private fun AgentImageTile(
     aspect: Double?,
     radius: Dp,
     pixelsNotBefore: Double,
+    fillsCard: Boolean,
 ) {
     val shape = RoundedCornerShape(radius)
     BoxWithConstraints(
@@ -590,7 +610,8 @@ private fun AgentImageTile(
                 mediaID = mediaID,
                 image = image,
                 loadedAt = loadedAt,
-                fitsWhole = AgentImageBento.fits(maxWidth.value.toDouble(), maxHeight.value.toDouble(), shown),
+                // A carousel card always crops to fill, however far its shape is from the image's.
+                fitsWhole = !fillsCard && AgentImageBento.fits(maxWidth.value.toDouble(), maxHeight.value.toDouble(), shown),
                 radius = radius,
                 notBefore = pixelsNotBefore,
             )

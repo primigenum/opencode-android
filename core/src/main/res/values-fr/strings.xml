@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Effets sonores</string>
     <string name="core_experiment_server_address_links_title">Ouvrir les liens selon l’URL du serveur</string>
     <string name="core_experiment_in_app_browser_title">Navigateur intégré</string>
+    <string name="core_experiment_media_carousel_title">Carrousel de médias</string>
     <string name="core_experiment_since_you_left_title">Depuis votre départ</string>
     <string name="core_experiment_session_switcher_title">Changement de session</string>
     <string name="core_experiment_server_title_switch_title">Changer de serveur via le titre</string>

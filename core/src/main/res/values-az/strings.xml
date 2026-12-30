@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Səs effektləri</string>
     <string name="core_experiment_server_address_links_title">Linkləri server ünvanına görə aç</string>
     <string name="core_experiment_in_app_browser_title">Tətbiqdaxili brauzer</string>
+    <string name="core_experiment_media_carousel_title">Media karuseli</string>
     <string name="core_experiment_since_you_left_title">Siz gedəndən bəri</string>
     <string name="core_experiment_session_switcher_title">Sessiyalar arasında keçid</string>
     <string name="core_experiment_server_title_switch_title">Başlıqla keçid</string>

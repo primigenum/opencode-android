@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">Hljóðbrellur</string>
     <string name="core_experiment_server_address_links_title">Opna tengla eftir heimilisfangi netþjóns</string>
     <string name="core_experiment_in_app_browser_title">Vafri í forritinu</string>
+    <string name="core_experiment_media_carousel_title">Margmiðlunarhringekja</string>
     <string name="core_experiment_since_you_left_title">Síðan þú fórst</string>
     <string name="core_experiment_session_switcher_title">Setuskiptir</string>
     <string name="core_experiment_server_title_switch_title">Titillinn er rofinn</string>

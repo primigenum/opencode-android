@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">効果音</string>
     <string name="core_experiment_server_address_links_title">サーバーURLでリンクを開く</string>
     <string name="core_experiment_in_app_browser_title">アプリ内ブラウザー</string>
+    <string name="core_experiment_media_carousel_title">メディアカルーセル</string>
     <string name="core_experiment_since_you_left_title">離席中の更新</string>
     <string name="core_experiment_session_switcher_title">セッションの切り替え</string>
     <string name="core_experiment_server_title_switch_title">タイトルで切り替え</string>

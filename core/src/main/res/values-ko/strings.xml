@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">효과음</string>
     <string name="core_experiment_server_address_links_title">서버 URL로 링크 열기</string>
     <string name="core_experiment_in_app_browser_title">앱 내 브라우저</string>
+    <string name="core_experiment_media_carousel_title">미디어 캐러셀</string>
     <string name="core_experiment_since_you_left_title">자리를 비운 동안</string>
     <string name="core_experiment_session_switcher_title">세션 전환</string>
     <string name="core_experiment_server_title_switch_title">제목으로 전환</string>

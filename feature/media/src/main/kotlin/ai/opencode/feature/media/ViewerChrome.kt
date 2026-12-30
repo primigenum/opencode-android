@@ -108,6 +108,8 @@ internal class ViewerChromeModel(
     val onRemove: () -> Unit,
     val onToggle: () -> Unit,
     val actions: @Composable () -> Unit,
+    /** The Media Carousel experiment's filmstrip, in place of the page dots. */
+    val filmstrip: (@Composable () -> Unit)? = null,
 )
 
 /**
@@ -202,7 +204,11 @@ private fun ChromeBottom(model: ViewerChromeModel, safe: WindowInsets, onTouch: 
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         model.movie?.let { MovieSeekBar(it, onTouch) }
-        if (model.count > 1) PageDots(model.index, model.count, Modifier.padding(top = 8.dp, bottom = 4.dp))
+        if (model.filmstrip != null) {
+            Box(Modifier.padding(top = 4.dp)) { model.filmstrip.invoke() }
+        } else if (model.count > 1) {
+            PageDots(model.index, model.count, Modifier.padding(top = 8.dp, bottom = 4.dp))
+        }
         Row(
             Modifier.widthIn(max = TranscriptMetrics.readableColumnWidth).fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,

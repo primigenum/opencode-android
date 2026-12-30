@@ -65,6 +65,7 @@ enum class ExperimentalFeature(
 
     // Transcript
     inAppBrowser("in-app-browser", R.string.core_experiment_in_app_browser_title, ExperimentalGroup.transcript, "safari"),
+    mediaCarousel("media-carousel", R.string.core_experiment_media_carousel_title, ExperimentalGroup.transcript, "rectangle.stack"),
     ;
 
     val id: String get() = rawValue

@@ -28,6 +28,7 @@
     <string name="core_experiment_sound_effects_title">အသံသက်ရောက်မှု</string>
     <string name="core_experiment_server_address_links_title">ဆာဗာလိပ်စာအလိုက် လင့်ခ်များကို ဖွင့်ပါ</string>
     <string name="core_experiment_in_app_browser_title">အက်ပ်တွင်း ဘရောက်ဇာ</string>
+    <string name="core_experiment_media_carousel_title">မီဒီယာ ကာရိုဆယ်</string>
     <string name="core_experiment_since_you_left_title">သင်ထွက်သွားပြီးနောက်</string>
     <string name="core_experiment_session_switcher_title">စက်ရှင် ပြောင်းရန်</string>
     <string name="core_experiment_server_title_switch_title">ခေါင်းစဉ်မှ ပြောင်းရန်</string>

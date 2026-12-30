@@ -8,7 +8,9 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.experimental
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
@@ -181,6 +183,10 @@ class FullscreenViewerFeature(
     sealed interface Action {
         data object Task : Action
         data class PageSelected(val id: String) : Action
+        /** A drag began on the Media Carousel experiment's filmstrip. */
+        data object FilmstripScrubBegan : Action
+        data class FilmstripScrubbed(val id: String) : Action
+        data class FilmstripTapped(val id: String) : Action
         data class RetryPageTapped(val id: String) : Action
         data class MediaLoaded(val pageID: String, val image: Bitmap?, val unavailable: Boolean = false) : Action
         data class SourceLoaded(val pageID: String, val image: Bitmap?) : Action
@@ -242,6 +248,13 @@ class FullscreenViewerFeature(
             val next = loadSelection(state.copy(selectedID = action.id))
             Reduced(next.state, Effect.merge(Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID))), next.effect))
         } else Reduced(state)
+
+        Action.FilmstripScrubBegan -> {
+            dependency(HapticsClient).prepare(Haptic.selection)
+            Reduced(state)
+        }
+        is Action.FilmstripScrubbed -> filmstripSelected(state, action.id)
+        is Action.FilmstripTapped -> filmstripSelected(state, action.id)
 
         is Action.OpenFile -> if (state.selectedPage?.file != null) {
             val gallery = action.gallery
@@ -513,6 +526,13 @@ class FullscreenViewerFeature(
         if (isDismissed || isDiscarded || filePath.isNotEmpty() || selectedID != id) -1
         else preview.pages.indexOfFirst { it.id == id }
 
+    /** The filmstrip picks a page as a swipe does, and ticks when the page changes. */
+    private fun filmstripSelected(state: State, id: String): Reduced<State, Action> {
+        val next = reduceViewer(state, Action.PageSelected(id))
+        if (next.state.selectedID != state.selectedID) dependency(HapticsClient).play(Haptic.selection)
+        return next
+    }
+
     private fun loadSelection(state: State): Reduced<State, Action> {
         val selected = state.activePageIndex(state.selectedID)
         if (selected < 0) return Reduced(state)
@@ -750,6 +770,8 @@ fun FullscreenViewer(
             isHidden = state.handOff != null || tracksSource && viewer.mediaHidden && viewer.image != null)
     }
     val wrapsLines by remember { shared(SharedKeys.fileViewerWrapsLines) }.flow.collectAsState()
+    val carouselStored by remember { shared(experimental(ExperimentalFeature.mediaCarousel)) }.flow.collectAsState()
+    val filmstrip = gallery && state.preview.pages.size > 1 && ExperimentalFeature.mediaCarousel.isActive(carouselStored)
     val visible = pip?.isActive != true && controlsAreVisible(state.isShowingControls, talkBack, viewer.chromeHidden) &&
         state.drawing == null && state.handOff == null
     val safe = WindowInsets.systemBarsIgnoringVisibility.union(WindowInsets.displayCutout)
@@ -820,6 +842,15 @@ fun FullscreenViewer(
                     onRemove = { store.send(Action.RemoveTapped) },
                     onToggle = { store.send(Action.ImageTapped) },
                     actions = actions,
+                    filmstrip = if (filmstrip) ({
+                        MediaFilmstrip(
+                            pages = state.preview.pages,
+                            selectedIndex = state.preview.pages.indexOfFirst { it.id == page.id }.coerceAtLeast(0),
+                            onScrubBegan = { store.send(Action.FilmstripScrubBegan) },
+                            onScrubbed = { store.send(Action.FilmstripScrubbed(it)) },
+                            onTapped = { store.send(Action.FilmstripTapped(it)) },
+                        )
+                    }) else null,
                 ))
             } else {
                 AnimatedVisibility(visible, enter = enter, exit = exit, modifier = Modifier.align(Alignment.TopCenter)) {
