@@ -303,6 +303,7 @@
     <string name="session_undo_message_failed">Nepodařilo se vrátit zprávu: %1$s</string>
     <string name="session_revert_failed">Nepodařilo se vrátit změny</string>
     <string name="session_revert_failed_details">Nepodařilo se vrátit změny: %1$s</string>
+    <string name="session_request_reply_refused">Server tuto odpověď odmítl</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nepodařilo se přejmenovat relaci</string>

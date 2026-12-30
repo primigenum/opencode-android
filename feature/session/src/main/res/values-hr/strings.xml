@@ -294,6 +294,7 @@
     <string name="session_undo_message_failed">Nije moguće poništiti poruku: %1$s</string>
     <string name="session_revert_failed">Nije moguće vratiti</string>
     <string name="session_revert_failed_details">Nije moguće vratiti: %1$s</string>
+    <string name="session_request_reply_refused">Poslužitelj je odbio ovaj odgovor</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nije moguće preimenovati sesiju</string>

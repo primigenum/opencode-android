@@ -274,6 +274,7 @@
     <string name="session_undo_message_failed">سنیہا کالعدم نئیں ہو سکیا: %1$s</string>
     <string name="session_revert_failed">واپس نئیں پلٹیا جا سکیا</string>
     <string name="session_revert_failed_details">واپس نئیں پلٹیا جا سکیا: %1$s</string>
+    <string name="session_request_reply_refused">سرور نے ایہہ جواب رد کر دتا</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">سیشن دا ناں نئیں بدلیا جا سکیا</string>

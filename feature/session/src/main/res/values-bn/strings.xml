@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">বার্তাটি পূর্বাবস্থায় ফেরানো যায়নি: %1$s</string>
     <string name="session_revert_failed">পূর্বাবস্থায় ফেরানো যায়নি</string>
     <string name="session_revert_failed_details">পূর্বাবস্থায় ফেরানো যায়নি: %1$s</string>
+    <string name="session_request_reply_refused">সার্ভার এই জবাবটি প্রত্যাখ্যান করেছে</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">সেশনের নাম পরিবর্তন করা যায়নি</string>

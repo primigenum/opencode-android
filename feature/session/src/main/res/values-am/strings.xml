@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">መልእክቱን መቀልበስ አልተቻለም፦ %1$s</string>
     <string name="session_revert_failed">ወደነበረበት መመለስ አልተቻለም</string>
     <string name="session_revert_failed_details">ወደነበረበት መመለስ አልተቻለም፦ %1$s</string>
+    <string name="session_request_reply_refused">አገልጋዩ ይህን ምላሽ አልተቀበለም</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">የክፍለ ጊዜውን ስም መቀየር አልተቻለም</string>

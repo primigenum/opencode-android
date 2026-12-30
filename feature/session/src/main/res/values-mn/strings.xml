@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Мессежийг буцааж чадсангүй: %1$s</string>
     <string name="session_revert_failed">Буцааж чадсангүй</string>
     <string name="session_revert_failed_details">Буцааж чадсангүй: %1$s</string>
+    <string name="session_request_reply_refused">Сервер энэ хариуг хүлээж авсангүй</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Сессийн нэрийг өөрчилж чадсангүй</string>

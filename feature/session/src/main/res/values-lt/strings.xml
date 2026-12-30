@@ -303,6 +303,7 @@
     <string name="session_undo_message_failed">Nepavyko anuliuoti žinutės: %1$s</string>
     <string name="session_revert_failed">Nepavyko grąžinti</string>
     <string name="session_revert_failed_details">Nepavyko grąžinti: %1$s</string>
+    <string name="session_request_reply_refused">Serveris atmetė šį atsakymą</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nepavyko pervardyti seanso</string>

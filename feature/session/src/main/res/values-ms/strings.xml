@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">Tidak dapat mengundur mesej: %1$s</string>
     <string name="session_revert_failed">Tidak dapat mengembalikan</string>
     <string name="session_revert_failed_details">Tidak dapat mengembalikan: %1$s</string>
+    <string name="session_request_reply_refused">Pelayan menolak balasan ini</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Tidak dapat menukar nama sesi</string>

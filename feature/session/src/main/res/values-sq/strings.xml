@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Mesazhi nuk u zhbë dot: %1$s</string>
     <string name="session_revert_failed">Nuk u rikthye dot</string>
     <string name="session_revert_failed_details">Nuk u rikthye dot: %1$s</string>
+    <string name="session_request_reply_refused">Serveri e refuzoi këtë përgjigje</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sesioni nuk u riemërtua dot</string>

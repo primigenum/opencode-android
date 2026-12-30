@@ -303,6 +303,7 @@
     <string name="session_undo_message_failed">Nie udało się cofnąć wiadomości: %1$s</string>
     <string name="session_revert_failed">Nie udało się cofnąć zmian</string>
     <string name="session_revert_failed_details">Nie udało się cofnąć zmian: %1$s</string>
+    <string name="session_request_reply_refused">Serwer odrzucił tę odpowiedź</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nie udało się zmienić nazwy sesji</string>

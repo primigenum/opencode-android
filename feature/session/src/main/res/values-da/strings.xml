@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Kunne ikke fortryde beskeden: %1$s</string>
     <string name="session_revert_failed">Kunne ikke nulstille</string>
     <string name="session_revert_failed_details">Kunne ikke nulstille: %1$s</string>
+    <string name="session_request_reply_refused">Serveren afviste dette svar</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Kunne ikke omdøbe sessionen</string>

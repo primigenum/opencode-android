@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Viestin kumoaminen epäonnistui: %1$s</string>
     <string name="session_revert_failed">Palautus epäonnistui</string>
     <string name="session_revert_failed_details">Palautus epäonnistui: %1$s</string>
+    <string name="session_request_reply_refused">Palvelin hylkäsi tämän vastauksen</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Istunnon nimeäminen epäonnistui</string>

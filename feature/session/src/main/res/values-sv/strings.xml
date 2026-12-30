@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Kunde inte ångra meddelandet: %1$s</string>
     <string name="session_revert_failed">Kunde inte återställa</string>
     <string name="session_revert_failed_details">Kunde inte återställa: %1$s</string>
+    <string name="session_request_reply_refused">Servern avvisade det här svaret</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Kunde inte byta namn på sessionen</string>

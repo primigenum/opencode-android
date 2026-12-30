@@ -294,6 +294,7 @@
     <string name="session_undo_message_failed">Impossibile annullare il messaggio: %1$s</string>
     <string name="session_revert_failed">Impossibile annullare le modifiche</string>
     <string name="session_revert_failed_details">Impossibile annullare le modifiche: %1$s</string>
+    <string name="session_request_reply_refused">Il server ha rifiutato questa risposta</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Impossibile rinominare la sessione</string>

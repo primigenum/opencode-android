@@ -513,6 +513,29 @@ class RequestReviewTests {
         store.finish()
     }
 
+    @Test fun reply401WhileHealthySaysServerRefusedReply() = sessionTest { h ->
+        val shell = shell
+        for (healthy in listOf(true, false)) {
+            val store = h.store(
+                h.shellDockState().copy(streamIsHealthy = healthy),
+                h.client {
+                    copy(
+                        replyPermission = { _, _, _, _, _ ->
+                            throw OpenCodeClientError(message = "The server rejected these credentials.", statusCode = 401)
+                        },
+                        familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = listOf(shell), forms = emptyList()) },
+                    )
+                },
+            )
+            store.exhaustive = false
+            store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Once))
+            store.receive({ it is Action.RequestDock && it.action is RequestDockFeature.Action.ResponseFinished }, "requestResponseFinished")
+            val expected = if (healthy) "The server refused this reply" else "The server rejected these credentials."
+            assertEquals(expected, store.state.requestErrors[shell.id])
+            assertEquals(RequestDockFeature.State.RequestFailure.Reply, store.state.requestDock.requestFailures[shell.id])
+        }
+    }
+
     @Test fun severalQuestionsPageAndSubmitTogether() = sessionTest { h ->
         val form = threeQuestions
         val initial = h.dockState().withFormRequests(listOf(form)).withFormAnswers(mapOf(form.id to emptyMap()))

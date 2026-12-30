@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">မက်ဆေ့ဂျ်ကို ပြန်မရုပ်သိမ်းနိုင်ပါ: %1$s</string>
     <string name="session_revert_failed">နဂိုအတိုင်း ပြန်မပြောင်းနိုင်ပါ</string>
     <string name="session_revert_failed_details">နဂိုအတိုင်း ပြန်မပြောင်းနိုင်ပါ: %1$s</string>
+    <string name="session_request_reply_refused">ဆာဗာက ဤပြန်စာကို ငြင်းပယ်လိုက်သည်</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">စက်ရှင် အမည် မပြောင်းနိုင်ပါ</string>

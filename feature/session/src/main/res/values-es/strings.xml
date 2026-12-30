@@ -294,6 +294,7 @@
     <string name="session_undo_message_failed">No se pudo deshacer el mensaje: %1$s</string>
     <string name="session_revert_failed">No se pudo restablecer</string>
     <string name="session_revert_failed_details">No se pudo restablecer: %1$s</string>
+    <string name="session_request_reply_refused">El servidor rechazó esta respuesta</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">No se pudo renombrar la sesión</string>

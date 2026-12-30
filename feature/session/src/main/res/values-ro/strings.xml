@@ -294,6 +294,7 @@
     <string name="session_undo_message_failed">Nu s-a putut anula mesajul: %1$s</string>
     <string name="session_revert_failed">Nu s-a putut reveni</string>
     <string name="session_revert_failed_details">Nu s-a putut reveni: %1$s</string>
+    <string name="session_request_reply_refused">Serverul a refuzat acest răspuns</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nu s-a putut redenumi sesiunea</string>

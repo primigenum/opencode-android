@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">ຍົກເລີກຂໍ້ຄວາມບໍ່ໄດ້: %1$s</string>
     <string name="session_revert_failed">ກັບຄືນບໍ່ໄດ້</string>
     <string name="session_revert_failed_details">ກັບຄືນບໍ່ໄດ້: %1$s</string>
+    <string name="session_request_reply_refused">ເຊີບເວີປະຕິເສດຄຳຕອບນີ້</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">ປ່ຽນຊື່ເຊດຊັນບໍ່ໄດ້</string>

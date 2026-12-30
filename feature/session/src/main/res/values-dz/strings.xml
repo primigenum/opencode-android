@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">འཕྲིན་དོན་འབད་བཤོལ་འབད་མ་ཚུགས་: %1$s</string>
     <string name="session_revert_failed">ཕྱིར་ལོག་འབད་མ་ཚུགས།</string>
     <string name="session_revert_failed_details">ཕྱིར་ལོག་འབད་མ་ཚུགས་: %1$s</string>
+    <string name="session_request_reply_refused">སར་བར་གྱིས་ལན་འདེབས་འདི་ངོས་ལེན་མ་འབད།</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">ལཱ་ཡུན་གྱི་མིང་བསྒྱུར་མ་ཚུགས།</string>

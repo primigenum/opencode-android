@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">无法撤销消息：%1$s</string>
     <string name="session_revert_failed">无法撤销</string>
     <string name="session_revert_failed_details">无法撤销：%1$s</string>
+    <string name="session_request_reply_refused">服务器拒绝了此回复</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">无法重命名会话</string>

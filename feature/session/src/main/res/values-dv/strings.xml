@@ -274,6 +274,7 @@
     <string name="session_undo_message_failed">މެސެޖް އަންޑޯ ނުކުރެވުނު: %1$s</string>
     <string name="session_revert_failed">އަނބުރާ ބަދަލު ނުކުރެވުނު</string>
     <string name="session_revert_failed_details">އަނބުރާ ބަދަލު ނުކުރެވުނު: %1$s</string>
+    <string name="session_request_reply_refused">ސަރވަރުން މި ޖަވާބު ގަބޫލެއް ނުކުރި</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">ސެޝަންގެ ނަން ބަދަލު ނުކުރެވުނު</string>

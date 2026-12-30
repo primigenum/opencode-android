@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Αδυναμία αναίρεσης μηνύματος: %1$s</string>
     <string name="session_revert_failed">Αδυναμία επαναφοράς</string>
     <string name="session_revert_failed_details">Αδυναμία επαναφοράς: %1$s</string>
+    <string name="session_request_reply_refused">Ο διακομιστής απέρριψε αυτή την απάντηση</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Αδυναμία μετονομασίας συνεδρίας</string>

@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Не успеа враќањето на пораката: %1$s</string>
     <string name="session_revert_failed">Не успеа враќањето</string>
     <string name="session_revert_failed_details">Не успеа враќањето: %1$s</string>
+    <string name="session_request_reply_refused">Серверот го одби овој одговор</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Не успеа преименувањето на сесијата</string>

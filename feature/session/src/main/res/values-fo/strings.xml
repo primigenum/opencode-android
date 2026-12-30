@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Kundi ikki angra boðini: %1$s</string>
     <string name="session_revert_failed">Kundi ikki føra aftur</string>
     <string name="session_revert_failed_details">Kundi ikki føra aftur: %1$s</string>
+    <string name="session_request_reply_refused">Ambætarin avvísti hesum svarinum</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Kundi ikki umnevna setuna</string>

@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">შეტყობინების გაუქმება ვერ მოხერხდა: %1$s</string>
     <string name="session_revert_failed">დაბრუნება ვერ მოხერხდა</string>
     <string name="session_revert_failed_details">დაბრუნება ვერ მოხერხდა: %1$s</string>
+    <string name="session_request_reply_refused">სერვერმა ეს პასუხი უარყო</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">სესიის გადარქმევა ვერ მოხერხდა</string>

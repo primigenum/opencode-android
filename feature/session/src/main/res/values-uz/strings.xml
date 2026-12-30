@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Xabarni bekor qilib bo‘lmadi: %1$s</string>
     <string name="session_revert_failed">Ortga qaytarib bo‘lmadi</string>
     <string name="session_revert_failed_details">Ortga qaytarib bo‘lmadi: %1$s</string>
+    <string name="session_request_reply_refused">Server bu javobni rad etdi</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sessiya nomini o‘zgartirib bo‘lmadi</string>

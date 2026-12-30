@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">संदेश पूर्ववत नहीं किया जा सका: %1$s</string>
     <string name="session_revert_failed">पूर्ववत नहीं किया जा सका</string>
     <string name="session_revert_failed_details">पूर्ववत नहीं किया जा सका: %1$s</string>
+    <string name="session_request_reply_refused">सर्वर ने यह जवाब अस्वीकार कर दिया</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">सेशन का नाम नहीं बदला जा सका</string>

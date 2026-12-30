@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">පණිවිඩය අහෝසි කිරීමට නොහැකි විය: %1$s</string>
     <string name="session_revert_failed">ප්‍රතිවර්තනය කිරීමට නොහැකි විය</string>
     <string name="session_revert_failed_details">ප්‍රතිවර්තනය කිරීමට නොහැකි විය: %1$s</string>
+    <string name="session_request_reply_refused">සේවාදායකය මෙම පිළිතුර ප්‍රතික්ෂේප කළා</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">සැසිය නැවත නම් කිරීමට නොහැකි විය</string>

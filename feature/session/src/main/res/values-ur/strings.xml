@@ -274,6 +274,7 @@
     <string name="session_undo_message_failed">پیغام کالعدم نہیں کیا جا سکا: %1$s</string>
     <string name="session_revert_failed">واپس نہیں لوٹایا جا سکا</string>
     <string name="session_revert_failed_details">واپس نہیں لوٹایا جا سکا: %1$s</string>
+    <string name="session_request_reply_refused">سرور نے یہ جواب مسترد کر دیا</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">سیشن کا نام تبدیل نہیں کیا جا سکا</string>

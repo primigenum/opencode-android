@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Bericht ongedaan maken mislukt: %1$s</string>
     <string name="session_revert_failed">Terugdraaien mislukt</string>
     <string name="session_revert_failed_details">Terugdraaien mislukt: %1$s</string>
+    <string name="session_request_reply_refused">De server heeft deze reactie geweigerd</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sessie hernoemen mislukt</string>

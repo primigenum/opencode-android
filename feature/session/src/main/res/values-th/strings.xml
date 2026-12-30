@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">เลิกทำข้อความไม่ได้: %1$s</string>
     <string name="session_revert_failed">รีเซ็ตกลับไม่ได้</string>
     <string name="session_revert_failed_details">รีเซ็ตกลับไม่ได้: %1$s</string>
+    <string name="session_request_reply_refused">เซิร์ฟเวอร์ปฏิเสธคำตอบนี้</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">เปลี่ยนชื่อเซสชันไม่ได้</string>

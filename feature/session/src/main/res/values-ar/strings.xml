@@ -310,6 +310,7 @@
     <string name="session_undo_message_failed">تعذّر التراجع عن الرسالة: %1$s</string>
     <string name="session_revert_failed">تعذّر التراجع</string>
     <string name="session_revert_failed_details">تعذّر التراجع: %1$s</string>
+    <string name="session_request_reply_refused">رفض الخادم هذا الرد</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">تعذّرت إعادة تسمية الجلسة</string>

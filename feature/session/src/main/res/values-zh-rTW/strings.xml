@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">無法復原訊息：%1$s</string>
     <string name="session_revert_failed">無法重設</string>
     <string name="session_revert_failed_details">無法重設：%1$s</string>
+    <string name="session_request_reply_refused">伺服器拒絕此回覆</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">無法重新命名工作階段</string>

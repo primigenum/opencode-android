@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Неуспешна отмяна на съобщението: %1$s</string>
     <string name="session_revert_failed">Неуспешно възстановяване</string>
     <string name="session_revert_failed_details">Неуспешно възстановяване: %1$s</string>
+    <string name="session_request_reply_refused">Сървърът отхвърли този отговор</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Неуспешно преименуване на сесията</string>

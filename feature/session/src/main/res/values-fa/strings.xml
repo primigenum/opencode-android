@@ -274,6 +274,7 @@
     <string name="session_undo_message_failed">واگرد پیام ممکن نشد: %1$s</string>
     <string name="session_revert_failed">بازگردانی ممکن نشد</string>
     <string name="session_revert_failed_details">بازگردانی ممکن نشد: %1$s</string>
+    <string name="session_request_reply_refused">سرور این پاسخ را رد کرد</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">تغییر نام جلسه ممکن نشد</string>

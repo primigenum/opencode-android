@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">メッセージを元に戻せませんでした: %1$s</string>
     <string name="session_revert_failed">リセットできませんでした</string>
     <string name="session_revert_failed_details">リセットできませんでした: %1$s</string>
+    <string name="session_request_reply_refused">サーバーがこの返信を拒否しました</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">セッション名を変更できませんでした</string>

@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Sõnumi tagasivõtmine ebaõnnestus: %1$s</string>
     <string name="session_revert_failed">Taastamine ebaõnnestus</string>
     <string name="session_revert_failed_details">Taastamine ebaõnnestus: %1$s</string>
+    <string name="session_request_reply_refused">Server lükkas selle vastuse tagasi</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Seansi ümbernimetamine ebaõnnestus</string>

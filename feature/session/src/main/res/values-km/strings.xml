@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">មិនអាចមិនធ្វើសារនេះវិញបាន៖ %1$s</string>
     <string name="session_revert_failed">មិនអាចត្រឡប់វិញបាន</string>
     <string name="session_revert_failed_details">មិនអាចត្រឡប់វិញបាន៖ %1$s</string>
+    <string name="session_request_reply_refused">ម៉ាស៊ីនមេបានបដិសេធការឆ្លើយតបនេះ</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">មិនអាចប្តូរឈ្មោះសម័យបាន</string>

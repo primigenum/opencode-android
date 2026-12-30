@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Паём бекор нашуд: %1$s</string>
     <string name="session_revert_failed">Баргардонидан нашуд</string>
     <string name="session_revert_failed_details">Баргардонидан нашуд: %1$s</string>
+    <string name="session_request_reply_refused">Сервер ин ҷавобро рад кард</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Номи сессия иваз нашуд</string>

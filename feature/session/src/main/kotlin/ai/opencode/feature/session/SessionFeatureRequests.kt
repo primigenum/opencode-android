@@ -12,6 +12,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
+import ai.opencode.core.strings.localized
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.server.OpenCodeClientError
@@ -225,8 +226,12 @@ private fun SessionFeature.reduceRequestDock(action: RequestDockFeature.Action, 
     RequestDockFeature.Action.CustomMarkTapped -> Reduced(state.copy(requestDock = RequestReplies.customMarkTapped(state.requestDock, state.draft)))
 
     is RequestDockFeature.Action.ResponseFinished -> {
+        // A live event stream proves the credentials, so a 401 refused only this reply.
+        val error = action.error?.let {
+            if (it.statusCode == 401 && state.streamIsHealthy) it.copy(message = localized(R.string.session_request_reply_refused)) else it
+        }
         val settled = RequestReplies.responseFinished(
-            state.requestDock, action.sessionID, action.requestID, action.error, state.familySessions.map { it.id }.toSet(),
+            state.requestDock, action.sessionID, action.requestID, error, state.familySessions.map { it.id }.toSet(),
             dismissal = action.dismissal,
         )
         if (settled == null) {

@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Չհաջողվեց հետարկել հաղորդագրությունը՝ %1$s</string>
     <string name="session_revert_failed">Չհաջողվեց վերադարձնել</string>
     <string name="session_revert_failed_details">Չհաջողվեց վերադարձնել՝ %1$s</string>
+    <string name="session_request_reply_refused">Սերվերը մերժեց այս պատասխանը</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Չհաջողվեց վերանվանել նիստը</string>

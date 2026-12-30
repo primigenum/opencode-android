@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">Nachricht konnte nicht rückgängig gemacht werden: %1$s</string>
     <string name="session_revert_failed">Zurücksetzen fehlgeschlagen</string>
     <string name="session_revert_failed_details">Zurücksetzen fehlgeschlagen: %1$s</string>
+    <string name="session_request_reply_refused">Der Server hat diese Antwort abgelehnt</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sitzung konnte nicht umbenannt werden</string>

@@ -276,6 +276,7 @@
     <string name="session_undo_message_failed">Không thể hoàn tác tin nhắn: %1$s</string>
     <string name="session_revert_failed">Không thể hoàn nguyên</string>
     <string name="session_revert_failed_details">Không thể hoàn nguyên: %1$s</string>
+    <string name="session_request_reply_refused">Máy chủ đã từ chối phản hồi này</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Không thể đổi tên phiên</string>

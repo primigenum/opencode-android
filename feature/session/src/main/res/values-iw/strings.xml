@@ -283,6 +283,7 @@
     <string name="session_undo_message_failed">לא ניתן לבטל את ההודעה: %1$s</string>
     <string name="session_revert_failed">לא ניתן לשחזר</string>
     <string name="session_revert_failed_details">לא ניתן לשחזר: %1$s</string>
+    <string name="session_request_reply_refused">השרת דחה את התגובה הזו</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">לא ניתן לשנות את שם ההפעלה</string>

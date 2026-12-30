@@ -285,6 +285,7 @@
     <string name="session_undo_message_failed">सन्देश पूर्ववत गर्न सकिएन: %1$s</string>
     <string name="session_revert_failed">उल्टाउन सकिएन</string>
     <string name="session_revert_failed_details">उल्टाउन सकिएन: %1$s</string>
+    <string name="session_request_reply_refused">सर्भरले यो जवाफ अस्वीकार गर्‍यो</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">सत्र पुन: नामाकरण गर्न सकिएन</string>

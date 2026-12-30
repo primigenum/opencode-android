@@ -303,6 +303,7 @@
     <string name="session_undo_message_failed">Не вдалося скасувати повідомлення: %1$s</string>
     <string name="session_revert_failed">Не вдалося скинути зміни</string>
     <string name="session_revert_failed_details">Не вдалося скинути зміни: %1$s</string>
+    <string name="session_request_reply_refused">Сервер відхилив цю відповідь</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Не вдалося перейменувати сесію</string>
