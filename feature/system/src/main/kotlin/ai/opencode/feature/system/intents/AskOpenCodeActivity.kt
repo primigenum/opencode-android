@@ -93,7 +93,7 @@ class AskOpenCodeActivity : ComponentActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
-        applyOverrideConfiguration(LeftToRight.configuration())
+        LeftToRight.configuration(newBase)?.let(::applyOverrideConfiguration)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

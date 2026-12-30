@@ -225,10 +225,10 @@ private fun TopBarRow(
             val text = titleMeasurables.first().measure(loose.copy(maxWidth = max(titleWidth, 0)))
             val height = max(constraints.minHeight, maxOf(nav.height, text.height, action.height))
             layout(width, height) {
-                nav.place(0, (height - nav.height) / 2)
-                action.place(width - action.width, (height - action.height) / 2)
+                nav.placeRelative(0, (height - nav.height) / 2)
+                action.placeRelative(width - action.width, (height - action.height) / 2)
                 val x = if (centerTitle) (width - text.width) / 2 else navWidth + if (nav.width > 4.dp.roundToPx()) gap else 0
-                text.place(x, (height - text.height) / 2)
+                text.placeRelative(x, (height - text.height) / 2)
             }
         }
     }

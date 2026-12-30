@@ -77,6 +77,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -89,6 +90,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CoroutineScope
@@ -641,7 +643,8 @@ fun ComposerLocationAttachment(
     val appearing = remember { MutableTransitionState(false).apply { targetState = true } }
     val spec = Motion.layout.animation<Float>(MotionPhase.Enter, reduceMotion)
     var enter = fadeIn(spec)
-    if (!reduceMotion) enter += scaleIn(spec, initialScale = 0.965f, transformOrigin = TransformOrigin(0f, 1f))
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    if (!reduceMotion) enter += scaleIn(spec, initialScale = 0.965f, transformOrigin = TransformOrigin(if (rtl) 1f else 0f, 1f))
     AnimatedVisibility(appearing, modifier, enter = enter) {
         Box(contentAlignment = Alignment.TopEnd) {
             val progress = resolved.value

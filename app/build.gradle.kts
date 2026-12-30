@@ -68,6 +68,10 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    testOptions {
+        // MainActivity reads core_language_tag through its context when attaching under Robolectric.
+        unitTests.isIncludeAndroidResources = true
+    }
     androidResources {
         // Library (Material, AndroidX) translations are kept only for the app's own languages, so
         // their labels, e.g. a sheet's "Drag handle", never read in a language the app isn't in.

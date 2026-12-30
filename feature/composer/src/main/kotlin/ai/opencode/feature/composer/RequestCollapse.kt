@@ -187,8 +187,8 @@ internal fun RequestCollapseLayout(
         // The side it rests on is on top, so it alone takes touches.
         val openZ = if (collapsed) 0f else 1f
         layout(width, height) {
-            for (placeable in opens) placeable.place(0, 0, zIndex = openZ)
-            for (placeable in bars) placeable.place(0, 0, zIndex = 1f - openZ)
+            for (placeable in opens) placeable.placeRelative(0, 0, zIndex = openZ)
+            for (placeable in bars) placeable.placeRelative(0, 0, zIndex = 1f - openZ)
         }
     }
 }

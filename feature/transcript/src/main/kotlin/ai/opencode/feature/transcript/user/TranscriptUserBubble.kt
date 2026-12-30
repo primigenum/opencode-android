@@ -1,6 +1,8 @@
 package ai.opencode.feature.transcript.user
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.ProseDirection
+import ai.opencode.core.ui.toTextDirection
 import ai.opencode.feature.transcript.rows.LocalRowHeightMotion
 import ai.opencode.feature.transcript.rows.DisclosureMotion
 import androidx.compose.animation.core.Animatable
@@ -35,6 +37,7 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalTextToolbar
 import androidx.compose.ui.platform.TextToolbar
 import androidx.compose.ui.platform.TextToolbarStatus
@@ -92,9 +95,11 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.max
@@ -216,6 +221,8 @@ private fun UserBubbleFace(
     // Opacity rather than a secondary style, so promotion can animate it.
     val pendingAlpha by animateFloatAsState(if (isPending) 0.6f else 1f, PromotionMotion.animation(reduceMotion, morphs), label = "pending")
     val metrics = UserBubbleFold.Metrics.current()
+    val ambient = LocalLayoutDirection.current
+    val bubbleDirection = remember(text, ambient) { userBubbleTextDirection(text, ambient) }
     UserBubbleFoldView(
         metrics = metrics,
         fold = fold,
@@ -226,6 +233,7 @@ private fun UserBubbleFace(
                 UserBubbleText(
                     text,
                     maxLines,
+                    bubbleDirection,
                     Modifier
                         .graphicsLayer { alpha = (if (isSelecting) 0f else pendingAlpha) * reveal.text.toFloat() }
                         .then(if (isSelecting) Modifier.clearAndSetSemantics { } else Modifier),
@@ -235,6 +243,7 @@ private fun UserBubbleFace(
                         // The same characters the open fold shows, without its ellipsis; Copy has them all.
                         text = SessionMentions.shown(text.take(UserBubbleFold.openCharacters), LocalSessionLinks.current),
                         isPending = isPending,
+                        textDirection = bubbleDirection,
                         onCopy = onCopy,
                         onEndSelection = onEndSelection,
                         modifier = Modifier.matchParentSize().graphicsLayer { alpha = reveal.text.toFloat() },
@@ -431,8 +440,21 @@ private fun UserBubbleFoldView(
  * titles, at the bubble's line spacing; plain text when
  * it mentions none.
  */
+private fun userBubbleTextDirection(text: String, ambient: LayoutDirection): TextDirection {
+    val sample = text.take(UserBubbleFold.openCharacters)
+    fun detectLine(line: String): LayoutDirection? =
+        SessionLink.marked(line)?.proseDirection() ?: ProseDirection.detect(line)
+    if ('\n' !in sample) return (detectLine(sample) ?: ambient).toTextDirection()
+    var seen: LayoutDirection? = null
+    for (line in sample.split('\n')) {
+        val dir = detectLine(line) ?: continue
+        if (seen == null) seen = dir else if (seen != dir) return TextDirection.Content
+    }
+    return (seen ?: ambient).toTextDirection()
+}
+
 @Composable
-private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
+private fun UserBubbleText(text: String, maxLines: Int, textDirection: TextDirection, modifier: Modifier) {
     val colors = OpenCodeTheme.colors
     // An ellipsized last line runs to the end of the text, and Android measures and draws all of it.
     val isClosed = maxLines != Int.MAX_VALUE
@@ -440,8 +462,9 @@ private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
     val marked = remember(shown) { SessionLink.marked(shown) }
     // Android lays out every line past maxLines unless it ellipsizes; the ellipsis sits under the fold.
     val overflow = if (maxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis
+    val bubbleStyle = UserBubbleTextStyle.copy(textDirection = textDirection)
     if (marked == null) {
-        Text(shown, style = UserBubbleTextStyle, color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
+        Text(shown, style = bubbleStyle, color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
         return
     }
     val style = currentMarkdownStyle()
@@ -455,7 +478,7 @@ private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
             style, targets, density, listener, siteIcon = null,
         )
     }
-    ArrivingText(presented, emptyList(), UserBubbleTextStyle, colors.text, modifier, overflow = overflow, maxLines = maxLines)
+    ArrivingText(presented, emptyList(), bubbleStyle, colors.text, modifier, overflow = overflow, maxLines = maxLines)
     ReportsSessionLinks(presented.sessionIDs)
 }
 
@@ -474,7 +497,7 @@ private const val SELECTION_MENU_DELAY_MILLIS = 480L
  * [onCopy], `CopyTextTapped`).
  */
 @Composable
-private fun UserBubbleSelectableText(text: String, isPending: Boolean, onCopy: (String) -> Unit, onEndSelection: () -> Unit, modifier: Modifier) {
+private fun UserBubbleSelectableText(text: String, isPending: Boolean, textDirection: TextDirection, onCopy: (String) -> Unit, onEndSelection: () -> Unit, modifier: Modifier) {
     val state: TextFieldState = rememberTextFieldState(text)
     val focus = remember { FocusRequester() }
     val end by rememberUpdatedState(onEndSelection)
@@ -537,7 +560,10 @@ private fun UserBubbleSelectableText(text: String, isPending: Boolean, onCopy: (
         BasicTextField(
             state = state,
             readOnly = true,
-            textStyle = UserBubbleTextStyle.copy(color = OpenCodeTheme.colors.text.copy(alpha = if (isPending) 0.6f else 1f)),
+            textStyle = UserBubbleTextStyle.copy(
+                color = OpenCodeTheme.colors.text.copy(alpha = if (isPending) 0.6f else 1f),
+                textDirection = textDirection,
+            ),
             modifier = modifier
                 .focusRequester(focus)
                 .onFocusChanged {

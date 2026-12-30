@@ -1,6 +1,7 @@
 package ai.opencode.app
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.OpenCodeTextFieldDefaults
 import ai.opencode.feature.settings.R as SettingsR
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeShape
@@ -133,6 +134,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -719,6 +721,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
                 onValueChange = { store.send(AppFeature.Action.ServerURLChanged(it)) },
                 label = stringResource(R.string.app_server_form_address),
                 placeholder = "http://192.168.1.20:4096",
+                textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth(),
@@ -728,6 +731,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
                 onValueChange = { store.send(AppFeature.Action.UsernameChanged(it)) },
                 label = stringResource(R.string.app_server_form_username),
                 placeholder = "opencode",
+                textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth(),
@@ -748,6 +752,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
                         },
                         label = stringResource(R.string.app_server_form_password),
                         placeholder = stringResource(R.string.app_server_form_password),
+                        textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
                         singleLine = true,
                         visualTransformation = if (revealsPassword) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(
@@ -876,6 +881,7 @@ private fun HeaderFields(
                     value = header.name,
                     onValueChange = { value -> update(index) { it.copy(name = value) } },
                     placeholder = stringResource(R.string.app_server_form_header_name),
+                    textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                     modifier = modifier.semantics { contentDescription = nameDescription },
@@ -887,6 +893,7 @@ private fun HeaderFields(
                     value = header.value,
                     onValueChange = { value -> update(index) { it.copy(value = value) } },
                     placeholder = stringResource(R.string.app_server_form_header_value),
+                    textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                     modifier = modifier.semantics { contentDescription = valueDescription },

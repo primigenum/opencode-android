@@ -12,6 +12,7 @@ import ai.opencode.core.store.collectState
 import ai.opencode.core.store.scope
 import ai.opencode.core.ui.AlertTextFields
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeTextFieldDefaults
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
@@ -84,7 +85,9 @@ import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.ui.unit.sp
@@ -213,6 +216,7 @@ private fun CodeAlert(instructions: String, send: (ServerDetailsFeature.Action) 
                     onValueChange = { code = it },
                     label = "Code",
                     trailingIcon = AlertTextFields.clearButton(code) { code = "" },
+                    textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
                 )
@@ -486,8 +490,13 @@ internal fun tertiarySystemFill(): Color =
 internal fun Modifier.trailingFade(): Modifier = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
+        val rtl = layoutDirection == LayoutDirection.Rtl
         drawRect(
-            Brush.horizontalGradient(0f to Color.Black, 0.82f to Color.Black, 1f to Color.Transparent),
+            Brush.horizontalGradient(
+                0f to Color.Black, 0.82f to Color.Black, 1f to Color.Transparent,
+                startX = if (rtl) size.width else 0f,
+                endX = if (rtl) 0f else size.width,
+            ),
             blendMode = BlendMode.DstIn,
         )
     }

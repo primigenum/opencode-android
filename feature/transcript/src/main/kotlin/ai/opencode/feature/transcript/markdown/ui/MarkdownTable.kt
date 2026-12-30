@@ -1,20 +1,26 @@
 package ai.opencode.feature.transcript.markdown.ui
 
 import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.toTextDirection
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.markdown.InlineText
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock.TableAlignment
+import ai.opencode.feature.transcript.markdown.tableDirection
 import ai.opencode.feature.transcript.selection.TranscriptSelectionLeafKey
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /**
@@ -35,7 +41,11 @@ fun MarkdownTable(
     alignments: List<TableAlignment>,
     selection: TranscriptSelectionLeafKey? = null,
     modifier: Modifier = Modifier,
+    direction: LayoutDirection? = null,
 ) {
+    val ambient = LocalLayoutDirection.current
+    val resolvedDirection = direction ?: remember(header, rows) { tableDirection(header, rows) } ?: ambient
+    val isRtl = resolvedDirection == LayoutDirection.Rtl
     val style = currentMarkdownStyle()
     val colors = style.colors
     val density = LocalDensity.current
@@ -52,6 +62,7 @@ fun MarkdownTable(
             foreground = if (isHeader) colors.secondaryText else colors.text,
             textSize = cellStyle.fontSize,
             tonesBody = false,
+            isRtl = direction == LayoutDirection.Rtl,
         ),
         style, targets, density, listener, siteIcon = null,
     )
@@ -59,102 +70,110 @@ fun MarkdownTable(
     val shownRows = rows.map { row -> row.map { checkedFileLinks(it) } }
     val presentedHeader = remember(shownHeader, targets, colors, density) { shownHeader.map { present(it, true) } }
     val presentedRows = remember(shownRows, targets, colors, density) { shownRows.map { row -> row.map { present(it, false) } } }
+    val cellDirections = remember(shownHeader, shownRows) {
+        (listOf(shownHeader) + shownRows).map { row -> row.map { it.proseDirection() } }
+    }
     ReportsSessionLinks((presentedHeader + presentedRows.flatten()).flatMap { it.sessionIDs }.distinct())
     val columns = header.size
-    BoxWithConstraints(modifier) {
-        val viewport = maxWidth - TranscriptBandStyle.horizontalPadding * 2
-        MarkdownBand(rules = rules, fillsWidth = maxWidth < TranscriptMetrics.wideColumnWidth) {
-            Layout(
-                content = {
-                    for ((rowIndex, row) in (listOf(presentedHeader) + presentedRows).withIndex()) {
-                        for (column in 0 until columns) {
-                            val cell = row.getOrNull(column)
-                            val isHeader = row === presentedHeader
-                            if (cell == null) {
-                                Box(Modifier)
-                            } else {
-                                val key = selection?.copy(part = TranscriptSelectionLeafKey.tablePart(rowIndex, column))
-                                val textAlign = when (alignments[column]) {
-                                    TableAlignment.Left -> TextAlign.Left
-                                    TableAlignment.Center -> TextAlign.Center
-                                    TableAlignment.Right -> TextAlign.Right
+    CompositionLocalProvider(LocalLayoutDirection provides resolvedDirection) {
+        BoxWithConstraints(modifier.fillMaxWidth()) {
+            val viewport = maxWidth - TranscriptBandStyle.horizontalPadding * 2
+            MarkdownBand(rules = rules, fillsWidth = maxWidth < TranscriptMetrics.wideColumnWidth) {
+                Layout(
+                    content = {
+                        for ((rowIndex, row) in (listOf(presentedHeader) + presentedRows).withIndex()) {
+                            for (column in 0 until columns) {
+                                val cell = row.getOrNull(column)
+                                val isHeader = row === presentedHeader
+                                if (cell == null) {
+                                    Box(Modifier)
+                                } else {
+                                    val key = selection?.copy(part = TranscriptSelectionLeafKey.tablePart(rowIndex, column))
+                                    val textAlign = when (alignments[column]) {
+                                        TableAlignment.Default -> if (resolvedDirection == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
+                                        TableAlignment.Left -> TextAlign.Left
+                                        TableAlignment.Center -> TextAlign.Center
+                                        TableAlignment.Right -> TextAlign.Right
+                                    }
+                                    val cellDirection = (cellDirections.getOrNull(rowIndex)?.getOrNull(column) ?: resolvedDirection).toTextDirection()
+                                    ArrivingText(
+                                        cell, emptyList(), (if (isHeader) headerStyle else cellStyle).copy(textAlign = textAlign, textDirection = cellDirection),
+                                        if (isHeader) colors.secondaryText else colors.text,
+                                        selectionKey = key,
+                                    )
                                 }
-                                ArrivingText(
-                                    cell, emptyList(), (if (isHeader) headerStyle else cellStyle).copy(textAlign = textAlign),
-                                    if (isHeader) colors.secondaryText else colors.text,
-                                    selectionKey = key,
-                                )
+                            }
+                        }
+                    },
+                ) { measurables, _ ->
+                    val cap = 220.dp.roundToPx()
+                    val floor = 112.dp.roundToPx()
+                    val hSpacing = TranscriptMetrics.turn.roundToPx()
+                    val vSpacing = TranscriptMetrics.bubbleVertical.roundToPx()
+                    val rule = (0.5.dp).roundToPx().coerceAtLeast(1)
+                    val rowCount = measurables.size / maxOf(columns, 1)
+                    // Each column's natural width (its widest cell, capped) and its narrowest: its longest
+                    // word, and at least the readable floor, so a squeezed column never wraps word by word.
+                    val widest = IntArray(columns)
+                    val narrowest = IntArray(columns)
+                    for ((index, measurable) in measurables.withIndex()) {
+                        val column = index % maxOf(columns, 1)
+                        val natural = minOf(measurable.maxIntrinsicWidth(Constraints.Infinity), cap)
+                        val word = minOf(measurable.minIntrinsicWidth(Constraints.Infinity), natural)
+                        val readable = maxOf(word, minOf(natural, floor))
+                        widest[column] = maxOf(widest[column], natural)
+                        narrowest[column] = maxOf(narrowest[column], readable)
+                    }
+                    val room = viewport.roundToPx() - hSpacing * (columns - 1).coerceAtLeast(0)
+                    val widestTotal = widest.sum()
+                    val narrowestTotal = narrowest.sum()
+                    val columnWidths = IntArray(columns)
+                    for (column in 0 until columns) {
+                        columnWidths[column] = when {
+                            widestTotal <= room -> widest[column]
+                            narrowestTotal >= room -> narrowest[column]
+                            else -> {
+                                // Share the room past every column's longest word in proportion to how much more each wants.
+                                val share = (room - narrowestTotal).toFloat() / (widestTotal - narrowestTotal)
+                                narrowest[column] + ((widest[column] - narrowest[column]) * share).toInt()
                             }
                         }
                     }
-                },
-            ) { measurables, _ ->
-                val cap = 220.dp.roundToPx()
-                val floor = 112.dp.roundToPx()
-                val hSpacing = TranscriptMetrics.turn.roundToPx()
-                val vSpacing = TranscriptMetrics.bubbleVertical.roundToPx()
-                val rule = (0.5.dp).roundToPx().coerceAtLeast(1)
-                val rowCount = measurables.size / maxOf(columns, 1)
-                // Each column's natural width (its widest cell, capped) and its narrowest: its longest
-                // word, and at least the readable floor, so a squeezed column never wraps word by word.
-                val widest = IntArray(columns)
-                val narrowest = IntArray(columns)
-                for ((index, measurable) in measurables.withIndex()) {
-                    val column = index % maxOf(columns, 1)
-                    val natural = minOf(measurable.maxIntrinsicWidth(Constraints.Infinity), cap)
-                    val word = minOf(measurable.minIntrinsicWidth(Constraints.Infinity), natural)
-                    val readable = maxOf(word, minOf(natural, floor))
-                    widest[column] = maxOf(widest[column], natural)
-                    narrowest[column] = maxOf(narrowest[column], readable)
-                }
-                val room = viewport.roundToPx() - hSpacing * (columns - 1).coerceAtLeast(0)
-                val widestTotal = widest.sum()
-                val narrowestTotal = narrowest.sum()
-                val columnWidths = IntArray(columns)
-                for (column in 0 until columns) {
-                    columnWidths[column] = when {
-                        widestTotal <= room -> widest[column]
-                        narrowestTotal >= room -> narrowest[column]
-                        else -> {
-                            // Share the room past every column's longest word in proportion to how much more each wants.
-                            val share = (room - narrowestTotal).toFloat() / (widestTotal - narrowestTotal)
-                            narrowest[column] + ((widest[column] - narrowest[column]) * share).toInt()
-                        }
+                    val placeables = measurables.mapIndexed { index, measurable ->
+                        val width = columnWidths[index % maxOf(columns, 1)]
+                        measurable.measure(Constraints(minWidth = 0, maxWidth = width.coerceAtLeast(0)))
                     }
-                }
-                val placeables = measurables.mapIndexed { index, measurable ->
-                    val width = columnWidths[index % maxOf(columns, 1)]
-                    measurable.measure(Constraints(minWidth = 0, maxWidth = width.coerceAtLeast(0)))
-                }
-                val widths = IntArray(columns) { column -> (0 until rowCount).maxOfOrNull { placeables[it * columns + column].width } ?: 0 }
-                val heights = IntArray(rowCount) { row -> (0 until columns).maxOfOrNull { placeables[row * columns + it].height } ?: 0 }
-                val tops = IntArray(rowCount)
-                val ruleTops = mutableListOf<Float>()
-                var y = 0
-                for (row in 0 until rowCount) {
-                    if (row > 0) {
-                        y += vSpacing
-                        ruleTops += y.toFloat()
-                        y += rule + vSpacing
-                    }
-                    tops[row] = y
-                    y += heights[row]
-                }
-                val totalWidth = widths.sum() + hSpacing * (columns - 1).coerceAtLeast(0)
-                rules.offsets = ruleTops
-                layout(totalWidth, y) {
+                    val widths = IntArray(columns) { column -> (0 until rowCount).maxOfOrNull { placeables[it * columns + column].width } ?: 0 }
+                    val heights = IntArray(rowCount) { row -> (0 until columns).maxOfOrNull { placeables[row * columns + it].height } ?: 0 }
+                    val tops = IntArray(rowCount)
+                    val ruleTops = mutableListOf<Float>()
+                    var y = 0
                     for (row in 0 until rowCount) {
-                        var x = 0
-                        for (column in 0 until columns) {
-                            val placeable = placeables[row * columns + column]
-                            val spare = widths[column] - placeable.width
-                            val inset = when (alignments[column]) {
-                                TableAlignment.Left -> 0
-                                TableAlignment.Center -> spare / 2
-                                TableAlignment.Right -> spare
+                        if (row > 0) {
+                            y += vSpacing
+                            ruleTops += y.toFloat()
+                            y += rule + vSpacing
+                        }
+                        tops[row] = y
+                        y += heights[row]
+                    }
+                    val totalWidth = widths.sum() + hSpacing * (columns - 1).coerceAtLeast(0)
+                    rules.offsets = ruleTops
+                    layout(totalWidth, y) {
+                        for (row in 0 until rowCount) {
+                            var x = 0
+                            for (column in 0 until columns) {
+                                val placeable = placeables[row * columns + column]
+                                val spare = widths[column] - placeable.width
+                                val inset = when (alignments[column]) {
+                                    TableAlignment.Default -> 0
+                                    TableAlignment.Left -> if (isRtl) spare else 0
+                                    TableAlignment.Center -> spare / 2
+                                    TableAlignment.Right -> if (isRtl) 0 else spare
+                                }
+                                placeable.placeRelative(x + inset, tops[row])
+                                x += widths[column] + hSpacing
                             }
-                            placeable.place(x + inset, tops[row])
-                            x += widths[column] + hSpacing
                         }
                     }
                 }

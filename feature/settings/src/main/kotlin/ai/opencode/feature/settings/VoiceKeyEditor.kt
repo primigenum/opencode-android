@@ -31,6 +31,7 @@ import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 
 /**
@@ -54,7 +55,7 @@ internal fun VoiceKeyEditor(state: VoiceSettingsFeature.State, voice: VoiceStore
                 singleLine = true,
                 visualTransformation = if (state.revealsKey) VisualTransformation.None else PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-                textStyle = if (state.revealsKey) OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace) else SettingsText.title,
+                textStyle = (if (state.revealsKey) OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace) else SettingsText.title).copy(textDirection = TextDirection.Ltr),
                 trailingIcon = {
                     Box(
                         Modifier

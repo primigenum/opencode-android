@@ -6,8 +6,10 @@ import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.ProseDirection
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
+import ai.opencode.core.ui.toTextDirection
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -47,6 +50,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.MeasurePolicy
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -406,15 +410,18 @@ private class FloatingCallTranscriptGlide {
  */
 @Composable
 private fun FloatingCallCaptionLine(line: CaptionReveal.Line, now: () -> Double, reduceMotion: Boolean) {
-    val style = OpenCodeTextStyles.body
+    val ambient = LocalLayoutDirection.current
+    val direction = remember(line.text) { ProseDirection.detect(line.text) } ?: ambient
+    val style = OpenCodeTextStyles.body.copy(textDirection = direction.toTextDirection())
     val measurer = rememberTextMeasurer()
     val spaceWidth = remember(style, measurer) { measurer.measure(" ", style).size.width }
     val color = if (line.isUser) OpenCodeTheme.colors.secondaryText else OpenCodeTheme.colors.text
     val density = LocalDensity.current.density
     val composedAt = transcriptNow()
     val userLineDescription = stringResource(R.string.voice_transcript_user_line_description, line.text)
-    Layout(
-        modifier = Modifier.clearAndSetSemantics { contentDescription = if (line.isUser) userLineDescription else line.text },
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        Layout(
+            modifier = Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = if (line.isUser) userLineDescription else line.text },
         content = {
             for (index in line.revealedAt.indices) {
                 val at = line.revealedAt[index]
@@ -432,7 +439,8 @@ private fun FloatingCallCaptionLine(line: CaptionReveal.Line, now: () -> Double,
             }
         },
         measurePolicy = floatingCallWordFlow(spaceWidth),
-    )
+        )
+    }
 }
 
 /** Words wrapped greedily, one view each: a word never moves once placed. */
@@ -459,6 +467,6 @@ private fun floatingCallWordFlow(spaceWidth: Int) = MeasurePolicy { measurables,
     val maxX = placed.maxOfOrNull { (p, pos) -> pos.x + p.width } ?: 0
     val maxY = placed.maxOfOrNull { (p, pos) -> pos.y + p.height } ?: 0
     layout(maxX.coerceIn(constraints.minWidth, constraints.maxWidth), maxY.coerceAtLeast(constraints.minHeight)) {
-        for ((p, pos) in placed) p.place(pos.x, pos.y)
+        for ((p, pos) in placed) p.placeRelative(pos.x, pos.y)
     }
 }

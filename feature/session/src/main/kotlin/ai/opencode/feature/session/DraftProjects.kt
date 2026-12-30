@@ -73,6 +73,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -87,6 +88,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.text.Normalizer
 import kotlin.math.roundToInt
@@ -449,12 +451,13 @@ fun ProjectPickerSheet(
         BackHandler(enabled = routes.isNotEmpty()) {
             folderBrowser?.send(FolderBrowserFeature.Action.RoutesChanged(routes.dropLast(1)))
         }
+        val slideSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
         AnimatedContent(
             targetState = routes,
             transitionSpec = {
                 val forward = targetState.size >= initialState.size
-                (slideInHorizontally { if (forward) it else -it / 3 } + fadeIn()) togetherWith
-                    (slideOutHorizontally { if (forward) -it / 3 else it } + fadeOut())
+                (slideInHorizontally { (if (forward) it else -it / 3) * slideSign } + fadeIn()) togetherWith
+                    (slideOutHorizontally { (if (forward) -it / 3 else it) * slideSign } + fadeOut())
             },
             contentKey = { it.size to it.lastOrNull() },
             label = "projectPickerStack",

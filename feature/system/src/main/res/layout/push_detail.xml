@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The expanded body of a permission or question push, under the system's own header and above its buttons. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/push_detail_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
@@ -30,6 +31,7 @@
         android:ellipsize="end"
         android:fontFamily="monospace"
         android:maxLines="8"
+        android:textDirection="ltr"
         android:paddingStart="8dp"
         android:paddingTop="6dp"
         android:paddingEnd="8dp"

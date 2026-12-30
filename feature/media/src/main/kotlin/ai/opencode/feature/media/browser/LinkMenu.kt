@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -42,12 +43,14 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -61,7 +64,9 @@ import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -76,6 +81,7 @@ import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
@@ -692,21 +698,23 @@ fun LinkMenu(
     ) {
         content()
         chooser?.let { more ->
-            DropdownMenu(expanded = true, onDismissRequest = { chooser = null }) {
-                for (url in more) {
-                    DropdownMenuItem(
-                        text = { Text(LinkMenuText.chooserTitle(url, links, linkTexts::get), maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                        leadingIcon = {
-                            OpenCodeIcon(if (SessionLink.id(url) == null) "globe" else "bubble.left.and.text.bubble.right", contentDescription = null)
-                        },
-                        onClick = {
-                            chooser = null
-                            val layout = textLayout()
-                            val range = webRanges.firstOrNull { it.second == url }?.first
-                            val rects = if (layout != null && range != null) LinkHitLayout(layout, webRanges, slopX = slopX, slopY = slopY).rects(range) else emptyList()
-                            menu = LinkHitLayout.Hit(url, rects)
-                        },
-                    )
+            CompositionLocalProvider(LocalLayoutDirection provides appLayoutDirection()) {
+                DropdownMenu(expanded = true, onDismissRequest = { chooser = null }) {
+                    for (url in more) {
+                        DropdownMenuItem(
+                            text = { Text(LinkMenuText.chooserTitle(url, links, linkTexts::get), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                            leadingIcon = {
+                                OpenCodeIcon(if (SessionLink.id(url) == null) "globe" else "bubble.left.and.text.bubble.right", contentDescription = null)
+                            },
+                            onClick = {
+                                chooser = null
+                                val layout = textLayout()
+                                val range = webRanges.firstOrNull { it.second == url }?.first
+                                val rects = if (layout != null && range != null) LinkHitLayout(layout, webRanges, slopX = slopX, slopY = slopY).rects(range) else emptyList()
+                                menu = LinkHitLayout.Hit(url, rects)
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -714,7 +722,8 @@ fun LinkMenu(
             val anchor = hit.rects.firstOrNull() ?: Rect.Zero
             Box(
                 Modifier
-                    .offset { IntOffset(anchor.left.roundToInt(), anchor.top.roundToInt()) }
+                    .align(AbsoluteAlignment.TopLeft)
+                    .absoluteOffset { IntOffset(anchor.left.roundToInt(), anchor.top.roundToInt()) }
                     .size(with(density) { anchor.width.toDp() }, with(density) { anchor.height.toDp() }),
             ) {
                 LinkMenuPopup(
@@ -823,6 +832,10 @@ private class LinkDragShadow(
  * link or card.
  */
 @Composable
+private fun appLayoutDirection(): LayoutDirection =
+    if (LocalConfiguration.current.layoutDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
+
+@Composable
 fun LinkMenuPopup(
     url: String,
     actions: List<LinkMenuAction>,
@@ -832,15 +845,17 @@ fun LinkMenuPopup(
     onDismiss: () -> Unit,
     offset: DpOffset = DpOffset(0.dp, 4.dp),
 ) {
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, offset = offset) {
-        LinkPreviewCardContent(url, Modifier.clickable(onClick = onOpen))
-        if (actions.isNotEmpty()) HorizontalDivider()
-        for (action in actions) {
-            DropdownMenuItem(
-                text = { Text(action.title) },
-                leadingIcon = { OpenCodeIcon(action.systemImage, contentDescription = null) },
-                onClick = { onAction(action) },
-            )
+    CompositionLocalProvider(LocalLayoutDirection provides appLayoutDirection()) {
+        DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, offset = offset) {
+            LinkPreviewCardContent(url, Modifier.clickable(onClick = onOpen))
+            if (actions.isNotEmpty()) HorizontalDivider()
+            for (action in actions) {
+                DropdownMenuItem(
+                    text = { Text(action.title) },
+                    leadingIcon = { OpenCodeIcon(action.systemImage, contentDescription = null) },
+                    onClick = { onAction(action) },
+                )
+            }
         }
     }
 }

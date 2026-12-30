@@ -36,6 +36,15 @@ sealed interface OpenCodeFormValue {
             var cleaned = text.trim()
             cleaned = cleaned.replace(symbols.groupingSeparator.toString(), "")
             if (symbols.decimalSeparator != '.') cleaned = cleaned.replace(symbols.decimalSeparator, '.')
+            if (symbols.minusSign != '-') cleaned = cleaned.replace(symbols.minusSign, '-')
+            if (cleaned.any { it.isDigit() && it !in '0'..'9' }) {
+                cleaned = buildString(cleaned.length) {
+                    for (ch in cleaned) {
+                        val digit = Character.digit(ch, 10)
+                        append(if (digit in 0..9) ('0' + digit) else ch)
+                    }
+                }
+            }
             if (cleaned.isEmpty()) return null
             if (cleaned.endsWith(".")) cleaned = cleaned.dropLast(1)
             if (cleaned.isEmpty() || cleaned.last() in "dDfF") return null

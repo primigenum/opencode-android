@@ -17,9 +17,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.Clipboard
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.NativeClipboard
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.unit.dp
+import android.content.ClipData
 
 /** TalkBack's whole-block Quote action for the enclosing reply block. */
 internal val LocalQuoteAccessibilityAction = compositionLocalOf<CustomAccessibilityAction?> { null }
@@ -72,15 +77,96 @@ class QuoteSelectionBlockSource private constructor(private val kind: OpenCodeMa
  * `TranscriptAction.QuoteTextTapped` by the row's [LocalQuoteTextHandler]. Elsewhere (a compaction
  * summary, a file in the viewer) the block is selectable on its own.
  */
+internal fun PresentedText.syntheticIsolateOffsets(): IntArray {
+    if (atomics.isEmpty()) return IntArray(0)
+    val drawn = text.text
+    val result = ArrayList<Int>()
+    for (atomic in atomics) {
+        if (atomic.text.isEmpty() && atomic.end == atomic.start + 1 && atomic.start in drawn.indices) {
+            val c = drawn[atomic.start]
+            if (c == '\u2066' || c == '\u2068' || c == '\u2069') {
+                result.add(atomic.start)
+            }
+        }
+    }
+    return result.toIntArray()
+}
+
+internal fun stripSyntheticIsolates(copied: CharSequence, drawn: String, offsets: IntArray): String? {
+    if (offsets.isEmpty() || copied.isEmpty()) return null
+    val query = copied.toString()
+    var match = drawn.indexOf(query)
+    if (match < 0) return null
+    var expected: String? = null
+    while (match >= 0) {
+        val stripped = stripAt(query, match, offsets)
+        if (expected == null) {
+            expected = stripped
+        } else if (expected != stripped) {
+            return null
+        }
+        match = drawn.indexOf(query, match + 1)
+    }
+    return if (expected != null && expected != query) expected else null
+}
+
+private fun stripAt(query: String, start: Int, offsets: IntArray): String {
+    val end = start + query.length
+    var out: StringBuilder? = null
+    var cursor = 0
+    for (offset in offsets) {
+        if (offset < start) continue
+        if (offset >= end) break
+        if (out == null) out = StringBuilder(query.length)
+        val local = offset - start
+        if (local > cursor) out.append(query, cursor, local)
+        cursor = local + 1
+    }
+    if (out == null) return query
+    if (cursor < query.length) out.append(query, cursor, query.length)
+    return out.toString()
+}
+
+private class StripIsolatesClipboard(
+    private val delegate: Clipboard,
+    private val drawn: String,
+    private val offsets: IntArray,
+) : Clipboard {
+    override val nativeClipboard: NativeClipboard get() = delegate.nativeClipboard
+    override suspend fun getClipEntry(): ClipEntry? = delegate.getClipEntry()
+    override suspend fun setClipEntry(clipEntry: ClipEntry?) {
+        val data = clipEntry?.clipData
+        val text = if (data != null && data.itemCount == 1) data.getItemAt(0).text else null
+        val cleaned = if (data != null && text != null) stripSyntheticIsolates(text, drawn, offsets) else null
+        if (data != null && cleaned != null) {
+            delegate.setClipEntry(ClipEntry(ClipData.newPlainText(data.description.label, cleaned)))
+        } else {
+            delegate.setClipEntry(clipEntry)
+        }
+    }
+}
+
 @Composable
 fun QuoteSelectionContainer(
     kind: OpenCodeMarkdownBlock.Kind,
     inReply: Boolean,
     modifier: Modifier = Modifier,
+    presented: PresentedText? = null,
     content: @Composable () -> Unit,
 ) {
     if (!inReply) {
-        SelectionContainer(modifier) { content() }
+        val offsets = remember(presented) { presented?.syntheticIsolateOffsets() ?: IntArray(0) }
+        if (presented == null || offsets.isEmpty() || kind is OpenCodeMarkdownBlock.Kind.Code) {
+            SelectionContainer(modifier) { content() }
+        } else {
+            val platform = LocalClipboard.current
+            val clipboard = remember(platform, presented, offsets) {
+                StripIsolatesClipboard(platform, presented.text.text, offsets)
+            }
+            CompositionLocalProvider(LocalClipboard provides clipboard) {
+                SelectionContainer(modifier) { content() }
+            }
+        }
         return
     }
     val handler = LocalQuoteTextHandler.current

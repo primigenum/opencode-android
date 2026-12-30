@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /*
@@ -181,7 +183,7 @@ internal fun VoiceProviderDetailPage(store: SettingsStore, opensAccount: Boolean
                     OpenCodeIcon(
                         SFSymbol.ChevronRight,
                         contentDescription = null,
-                        modifier = Modifier.rotate(if (showsUnavailable) 90f else 0f),
+                        modifier = Modifier.rotate(if (showsUnavailable) (if (LocalLayoutDirection.current == LayoutDirection.Rtl) -90f else 90f) else 0f),
                         size = 18.dp,
                         tint = OpenCodeTheme.colors.tertiaryText,
                     )

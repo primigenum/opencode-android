@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -55,6 +56,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -66,6 +68,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -92,6 +95,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
@@ -409,6 +413,7 @@ private fun AskComposer(
         Row(verticalAlignment = Alignment.Bottom) {
             TextField(
                 value = page.askDraft,
+                textStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
                 onValueChange = { text ->
                     // A multi-line field's Send key types a newline: that's Send.
                     if (text == page.askDraft + "\n") {
@@ -593,7 +598,7 @@ fun BrowserWebViewHost(
         )
         held?.let { (link, x, y) ->
             val previewURL = OpenCodePairingLink.shareableURL(link) ?: link
-            Box(Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }.size(1.dp)) {
+            Box(Modifier.align(AbsoluteAlignment.TopLeft).absoluteOffset { IntOffset(x.roundToInt(), y.roundToInt()) }.size(1.dp)) {
                 LinkMenuPopup(
                     url = previewURL,
                     actions = pages.linkMenuActions(link),

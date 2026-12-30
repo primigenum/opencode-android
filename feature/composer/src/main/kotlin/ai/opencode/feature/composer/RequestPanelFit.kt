@@ -210,8 +210,8 @@ internal fun RequestPanelFallback(
         val stackHeight = stacks.sumOf { it.height }
         layout(width, stackHeight + footerHeight) {
             var y = 0
-            for (placeable in stacks) { placeable.place(0, y); y += placeable.height }
-            for (placeable in footers) { placeable.place(0, y); y += placeable.height }
+            for (placeable in stacks) { placeable.placeRelative(0, y); y += placeable.height }
+            for (placeable in footers) { placeable.placeRelative(0, y); y += placeable.height }
         }
     }
 }
@@ -282,7 +282,7 @@ private fun RequestPanelStack(modifier: Modifier = Modifier, content: @Composabl
         layout(width, height) {
             val offset = if (scrolls) holder.offset.roundToInt() else 0
             var y = -offset
-            for (placeable in placeables) { placeable.place(0, y); y += placeable.height }
+            for (placeable in placeables) { placeable.placeRelative(0, y); y += placeable.height }
         }
     }
 }

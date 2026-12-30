@@ -303,15 +303,15 @@ internal fun ResonancePinnedPage(
         if (overflows) onOverflow()
         if (bodyTop == null) onBodyTop(bodyY / density)
         layout(width, height) {
-            for (p in topP) p.place(0, topY)
+            for (p in topP) p.placeRelative(0, topY)
             var y = bodyY
             for (p in bodyP) {
-                p.place(0, y)
+                p.placeRelative(0, y)
                 y += p.height
             }
             y = actionsY
             for (p in actionsP) {
-                p.place(0, y)
+                p.placeRelative(0, y)
                 y += p.height
             }
         }

@@ -14,6 +14,7 @@ import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.ResolvedTextDirection
 
 /**
  * One piece of reply text (a paragraph, a list item, a code block, a table cell, a display formula)
@@ -191,13 +192,28 @@ internal class TranscriptSelectionAnchorNode(
         if (isEnd && offset > 0) {
             val before = result.getLineForOffset(offset - 1)
             if (before != result.getLineForOffset(offset)) {
-                val x = result.getLineRight(before)
+                val rtl = result.getParagraphDirection(offset - 1) == ResolvedTextDirection.Rtl
+                val x = if (rtl) result.getLineLeft(before) else result.getLineRight(before)
                 return Rect(x, result.getLineTop(before), x, result.getLineBottom(before))
             }
         }
         val line = result.getLineForOffset(offset)
-        val x = result.getHorizontalPosition(offset, usePrimaryDirection = true)
+        val usePrimary = if (length == 0) {
+            true
+        } else {
+            val probe = (if (isEnd) offset - 1 else offset).coerceIn(0, length - 1)
+            result.getBidiRunDirection(probe) == result.getParagraphDirection(probe)
+        }
+        val x = result.getHorizontalPosition(offset, usePrimaryDirection = usePrimary)
         return Rect(x, result.getLineTop(line), x, result.getLineBottom(line))
+    }
+
+    fun isRtlAt(drawn: Int, isEnd: Boolean): Boolean {
+        val result = textLayout() ?: return false
+        val length = result.layoutInput.text.length
+        if (length == 0) return false
+        val index = (if (isEnd) drawn - 1 else drawn).coerceIn(0, length - 1)
+        return result.getBidiRunDirection(index) == ResolvedTextDirection.Rtl
     }
 
     /** The bounds of [drawn] in this leaf's space (for the menu). */

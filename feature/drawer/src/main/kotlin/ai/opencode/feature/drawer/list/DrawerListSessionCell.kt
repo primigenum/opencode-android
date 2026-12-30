@@ -165,6 +165,7 @@ fun DrawerListSessionCell(
     val closes = row.closable && row.checked == null
     val closeInset = if (closes) 25.dp else 0.dp
     val rail = if (row.grouped) projectGroupTint(row.project, colors.isDark).copy(alpha = 0.8f) else null
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     // A row leaving the list mid-drag or mid-landing ends it.
     DisposableEffect(row.session.id) {
@@ -267,23 +268,27 @@ fun DrawerListSessionCell(
                     ramp = DrawerTunables.revealFadeRamp.toPx(),
                 )
                 val strength = veil.value.coerceIn(0f, 1f)
+                val isRtl = layoutDirection == LayoutDirection.Rtl
                 drawRect(
                     brush = Brush.horizontalGradient(
                         0f to Color.Black,
                         (solidEnd / rampEnd).coerceIn(0f, 1f) to Color.Black,
                         1f to Color.Black.copy(alpha = strength),
-                        startX = 0f,
-                        endX = rampEnd,
+                        startX = if (isRtl) size.width else 0f,
+                        endX = if (isRtl) size.width - rampEnd else rampEnd,
                     ),
                     blendMode = BlendMode.DstIn,
                 )
             }
             .drawBehind {
                 if (rail == null) return@drawBehind
+                val railWidth = DrawerListSessionCell.railWidth.toPx()
+                val railStart = DrawerListSessionCell.railStart.toPx()
+                val railX = if (layoutDirection == LayoutDirection.Rtl) size.width - railStart - railWidth else railStart
                 drawRect(
                     rail,
-                    topLeft = Offset(DrawerListSessionCell.railStart.toPx(), 0f),
-                    size = Size(DrawerListSessionCell.railWidth.toPx(), size.height),
+                    topLeft = Offset(railX, 0f),
+                    size = Size(railWidth, size.height),
                 )
             }
             .padding(
@@ -375,7 +380,7 @@ fun DrawerListSessionCell(
                 Modifier
                     .matchParentSize()
                     .graphicsLayer {
-                        translationX = if (row.reducedMotion) 0f else reveal.offset * density.density
+                        translationX = if (row.reducedMotion) 0f else (if (rtl) -1f else 1f) * reveal.offset * density.density
                     },
             ) {
                 SelectionMark(selection, cornerRadius)
@@ -386,7 +391,7 @@ fun DrawerListSessionCell(
                     .fillMaxWidth()
                     .heightIn(min = DrawerMetrics.rowHeight)
                     .graphicsLayer {
-                        translationX = if (row.reducedMotion) 0f else reveal.offset * density.density
+                        translationX = if (row.reducedMotion) 0f else (if (rtl) -1f else 1f) * reveal.offset * density.density
                     },
                 contentAlignment = Alignment.CenterStart,
             ) {

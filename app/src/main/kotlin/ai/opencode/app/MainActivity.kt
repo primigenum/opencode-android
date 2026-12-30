@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity(), SessionKeyboardShortcutHost {
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
-        applyOverrideConfiguration(LeftToRight.configuration())
+        LeftToRight.configuration(newBase)?.let(::applyOverrideConfiguration)
     }
 
     private class TouchModeExit(val at: Long, val hadFocus: Boolean)

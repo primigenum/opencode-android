@@ -138,7 +138,7 @@ fun BelowLayout(spacing: Dp, modifier: Modifier = Modifier, content: @Composable
     Layout(content, modifier) { measurables, constraints ->
         val child = measurables.firstOrNull()?.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
         val width = if (constraints.hasBoundedWidth) constraints.maxWidth else child?.width ?: 0
-        layout(width, 0) { child?.place(0, spacing.roundToPx()) }
+        layout(width, 0) { child?.placeRelative(0, spacing.roundToPx()) }
     }
 }
 

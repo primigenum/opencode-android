@@ -19,6 +19,11 @@ class RequestReviewTests {
         assertEquals(OpenCodeFormValue.Number(1234.5), OpenCodeFormValue.typedNumber("1.234,5", de))
         assertEquals(OpenCodeFormValue.Number(1234.5), OpenCodeFormValue.typedNumber(NumberFormat.getInstance(fr).format(1234.5), fr))
         assertEquals(OpenCodeFormValue.Number(1234.5), OpenCodeFormValue.typedNumber(NumberFormat.getInstance(appFormattingLocale()).format(1234.5)))
+        val ar = Locale.forLanguageTag("ar-EG")
+        val fa = Locale.forLanguageTag("fa-IR")
+        assertEquals(OpenCodeFormValue.Number(123.0), OpenCodeFormValue.typedNumber("١٢٣", ar))
+        assertEquals(OpenCodeFormValue.Number(123.0), OpenCodeFormValue.typedNumber("۱۲۳", fa))
+        assertEquals(OpenCodeFormValue.Number(12.5), OpenCodeFormValue.typedNumber(NumberFormat.getInstance(ar).format(12.5), ar))
         assertNull(OpenCodeFormValue.typedNumber("", us))
         assertNull(OpenCodeFormValue.typedNumber("abc", us))
     }

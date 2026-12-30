@@ -1,6 +1,7 @@
 package ai.opencode.feature.transcript.rows
 
 import ai.opencode.core.motion.rememberReduceMotion
+import androidx.compose.ui.platform.LocalLayoutDirection
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
@@ -92,6 +93,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 private val Kind = TranscriptDisclosureState.Kind.Tools
@@ -215,8 +217,9 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
             }
             // The desktop's disclosure chevron.
             val reducedMotion = rememberReduceMotion()
+            val chevronSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
             val rotation by animateFloatAsState(
-                if (!reducedMotion && expanded) 90f else 0f,
+                if (!reducedMotion && expanded) 90f * chevronSign else 0f,
                 if (reducedMotion) snap() else DisclosureMotion.animation(expanded),
                 label = "ToolGroupChevron",
             )

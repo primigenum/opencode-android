@@ -6,6 +6,7 @@ import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.ui.appFormattingLocale
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import ai.opencode.core.dependencies.dependency
@@ -81,6 +82,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -94,6 +96,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import java.util.Locale
@@ -435,7 +438,9 @@ private fun ReplayTimeline(log: VoiceCallLog, playback: VoiceCallReplayPlayback)
                 }
             }
         }
-        Box(Modifier.weight(1f).horizontalScroll(scroll)) {
+        Box(Modifier.weight(1f)) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Box(Modifier.fillMaxWidth().horizontalScroll(scroll)) {
             Canvas(
                 Modifier
                     .size(max(x(log.duration) + 40, 1f).dp, (rowHeight * 4).dp)
@@ -480,6 +485,8 @@ private fun ReplayTimeline(log: VoiceCallLog, playback: VoiceCallReplayPlayback)
                 }
                 drawRect(red, Offset((x(now) - 1) * d, 0f), Size(2f * d, size.height))
             }
+        }
+        }
         }
     }
 }

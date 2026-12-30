@@ -1,6 +1,9 @@
 package ai.opencode.feature.transcript.markdown
 
+import ai.opencode.core.ui.ProseDirection
+import ai.opencode.server.model.SessionLink
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.unit.LayoutDirection
 
 /**
  * Inline styled text. Pure data (no Compose styles) so it can be parsed off the main thread, cached
@@ -11,6 +14,32 @@ data class InlineText(val runs: List<InlineRun>) {
     val text: String by lazy(LazyThreadSafetyMode.PUBLICATION) { runs.joinToString("") { it.text } }
 
     val isEmpty: Boolean get() = runs.all { it.text.isEmpty() }
+
+    private val cachedDirection: LayoutDirection? by lazy(LazyThreadSafetyMode.PUBLICATION) { proseScore().direction }
+
+    fun proseScore(): ProseDirection.Score {
+        val scorer = ProseDirection.Scorer()
+        for (run in runs) {
+            val skipped = run.code || run.codeAutolink || run.sessionChip != null ||
+                run.languageIdentifier != null ||
+                (run.link != null && (run.text == run.link || SessionLink.id(run.link) != null))
+            if (skipped) {
+                scorer.flushBreak()
+                continue
+            }
+            scorer.add(run.text)
+        }
+        return scorer.finish()
+    }
+
+    fun proseDirection(): LayoutDirection? = cachedDirection
+
+    fun containsRtl(): Boolean {
+        for (run in runs) {
+            if (ProseDirection.containsRtl(run.text)) return true
+        }
+        return false
+    }
 
     override fun toString(): String = "InlineText(${text.length} chars, ${runs.size} runs)"
 
@@ -79,3 +108,26 @@ data class SessionChip(val id: String, val muted: Boolean, val isSubagent: Boole
 typealias SyntaxToken = ai.opencode.feature.media.SyntaxHighlighter.Token
 
 typealias SyntaxTokenKind = ai.opencode.feature.media.SyntaxHighlighter.TokenKind
+
+/** Majority direction across directed header and body cells, breaking ties by RTL char count. */
+fun tableDirection(header: List<InlineText>, rows: List<List<InlineText>>): LayoutDirection? {
+    var rtlCells = 0
+    var ltrCells = 0
+    var rtlChars = 0
+    var ltrChars = 0
+    fun count(cell: InlineText) {
+        val score = cell.proseScore()
+        rtlChars += score.rtlChars
+        ltrChars += score.ltrChars
+        if (score.direction == LayoutDirection.Rtl) rtlCells += 1
+        else if (score.direction == LayoutDirection.Ltr) ltrCells += 1
+    }
+    for (cell in header) count(cell)
+    for (row in rows) {
+        for (cell in row) count(cell)
+    }
+    if (rtlCells == 0 && ltrCells == 0) return null
+    if (rtlCells > ltrCells) return LayoutDirection.Rtl
+    if (ltrCells > rtlCells) return LayoutDirection.Ltr
+    return if (rtlChars >= ltrChars) LayoutDirection.Rtl else LayoutDirection.Ltr
+}

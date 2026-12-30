@@ -12,6 +12,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 
 /**
  * Seams between the session drawer and the screens on its card, which sit below it in the module
@@ -95,6 +97,7 @@ interface DrawerPanExclusion {
         coordinates: LayoutCoordinates?,
         canScrollBackward: () -> Boolean,
         canScrollForward: () -> Boolean,
+        isRtl: Boolean = false,
     ) {}
 
     /**
@@ -117,16 +120,17 @@ fun Modifier.drawerPanHorizontalScroller(state: ScrollState): Modifier =
 /** As [drawerPanHorizontalScroller] for any scroller (a `LazyRow`'s state, say). */
 fun Modifier.drawerPanHorizontalScroller(canScrollBackward: () -> Boolean, canScrollForward: () -> Boolean): Modifier = composed {
     val exclusion = LocalDrawerPanExclusion.current
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     if (exclusion == null) {
         Modifier
     } else {
         val id = remember { Any() }
         val backward = rememberUpdatedState(canScrollBackward)
         val forward = rememberUpdatedState(canScrollForward)
-        DisposableEffect(exclusion) {
+        DisposableEffect(exclusion, isRtl) {
             onDispose { exclusion.updateHorizontalScroller(id, null, { false }, { false }) }
         }
-        Modifier.onGloballyPositioned { exclusion.updateHorizontalScroller(id, it, { backward.value() }, { forward.value() }) }
+        Modifier.onGloballyPositioned { exclusion.updateHorizontalScroller(id, it, { backward.value() }, { forward.value() }, isRtl) }
     }
 }
 

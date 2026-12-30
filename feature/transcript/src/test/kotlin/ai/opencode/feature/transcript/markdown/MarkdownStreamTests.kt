@@ -336,6 +336,17 @@ class MarkdownStreamTests {
             return sections.joinToString("\n") + "\nThat's the whole reply."
         }
     }
+
+    @Test fun streamingPreservesHtmlDirAcrossParagraphsAndCodeFences() {
+        val source = "<div dir=\"rtl\">\n\nfirst paragraph\n\n```kotlin\nval x = 1\n```\n\n<p dir=\"ltr\">inline ltr</p>\n\nsecond paragraph\n\n</div>\n\nafter"
+        val stream = MarkdownStream(inlineCache = OpenCodeMarkdownBlock.InlineCache())
+        for (i in 1 until source.length) {
+            stream.update(source.substring(0, i), streaming = true)
+        }
+        val expected = OpenCodeMarkdownBlock.blocks(source, inlineCache = null)
+        val actual = stream.update(source, streaming = false)
+        assertEquals(expected, actual)
+    }
 }
 
 /** A deterministic 64-bit generator. */

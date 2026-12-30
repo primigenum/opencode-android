@@ -58,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -66,6 +67,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 internal typealias VoiceStore = StoreOf<VoiceSettingsFeature.State, VoiceSettingsFeature.Action>
@@ -237,8 +239,9 @@ private fun KeyRow(state: VoiceSettingsFeature.State, reduceMotion: Boolean, onT
         SettingsValueRow(state.keyRowTitle, state.keyBadgeTitle)
         return
     }
+    val chevronSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val rotation by animateFloatAsState(
-        if (state.isEditingKey) 90f else 0f,
+        if (state.isEditingKey) 90f * chevronSign else 0f,
         if (reduceMotion) snap() else MotionRole.Layout.animation(),
         label = "key-chevron",
     )

@@ -38,6 +38,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ai.opencode.core.motion.Motion
 
@@ -94,15 +95,18 @@ fun Modifier.horizontalOverflowFade(state: ScrollState, width: Dp = 40.dp): Modi
         .drawWithContent {
             drawContent()
             val w = width.toPx().coerceAtMost(size.width / 2)
-            if (leading > 0f) {
+            val rtl = layoutDirection == LayoutDirection.Rtl
+            val left = if (rtl) trailing else leading
+            val right = if (rtl) leading else trailing
+            if (left > 0f) {
                 drawRect(
-                    Brush.horizontalGradient(0f to Color.Black.copy(alpha = leading), 1f to Color.Transparent, startX = 0f, endX = w),
+                    Brush.horizontalGradient(0f to Color.Black.copy(alpha = left), 1f to Color.Transparent, startX = 0f, endX = w),
                     topLeft = Offset.Zero, size = Size(w, size.height), blendMode = BlendMode.DstOut,
                 )
             }
-            if (trailing > 0f) {
+            if (right > 0f) {
                 drawRect(
-                    Brush.horizontalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = trailing), startX = size.width - w, endX = size.width),
+                    Brush.horizontalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = right), startX = size.width - w, endX = size.width),
                     topLeft = Offset(size.width - w, 0f), size = Size(w, size.height), blendMode = BlendMode.DstOut,
                 )
             }
