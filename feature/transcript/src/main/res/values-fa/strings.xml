@@ -148,62 +148,6 @@
         <item quantity="other">از %1$d ابزار استفاده کرد</item>
     </plurals>
 
-    <!-- A Code Mode script's row, and what its calls did -->
-    <string name="transcript_tool_script">اسکریپت</string>
-    <!-- Before a connected tool's name: "Called browse.wait_for" -->
-    <string name="transcript_tool_called">فراخوانی کرد</string>
-    <string name="transcript_tool_view_script">مشاهده اسکریپت</string>
-    <plurals name="transcript_tool_script_calls">
-        <item quantity="one">%1$d فراخوانی</item>
-        <item quantity="other">%1$d فراخوانی</item>
-    </plurals>
-    <!-- The tool group's header: a verb, then what it covered ("Ran 1 command", "Read 2 files, 1 search") -->
-    <string name="transcript_activity_part">%1$s: %2$s</string>
-    <string name="transcript_activity_edited">ویرایش کرد</string>
-    <string name="transcript_activity_ran">اجرا کرد</string>
-    <string name="transcript_activity_used">استفاده کرد</string>
-    <string name="transcript_activity_explored">کاوش کرد</string>
-    <plurals name="transcript_activity_files">
-        <item quantity="one">%1$d فایل</item>
-        <item quantity="other">%1$d فایل</item>
-    </plurals>
-    <plurals name="transcript_activity_reads">
-        <item quantity="one">%1$d بار خواندن</item>
-        <item quantity="other">%1$d بار خواندن</item>
-    </plurals>
-    <plurals name="transcript_activity_searches">
-        <item quantity="one">%1$d جست‌وجو</item>
-        <item quantity="other">%1$d جست‌وجو</item>
-    </plurals>
-    <plurals name="transcript_activity_web_searches">
-        <item quantity="one">%1$d جست‌وجوی وب</item>
-        <item quantity="other">%1$d جست‌وجوی وب</item>
-    </plurals>
-    <plurals name="transcript_activity_pages">
-        <item quantity="one">%1$d صفحه</item>
-        <item quantity="other">%1$d صفحه</item>
-    </plurals>
-    <plurals name="transcript_activity_skills">
-        <item quantity="one">%1$d مهارت</item>
-        <item quantity="other">%1$d مهارت</item>
-    </plurals>
-    <plurals name="transcript_activity_commands">
-        <item quantity="one">%1$d دستور</item>
-        <item quantity="other">%1$d دستور</item>
-    </plurals>
-    <plurals name="transcript_activity_model_calls">
-        <item quantity="one">%1$d فراخوانی مدل</item>
-        <item quantity="other">%1$d فراخوانی مدل</item>
-    </plurals>
-    <plurals name="transcript_activity_subagents">
-        <item quantity="one">%1$d عامل فرعی</item>
-        <item quantity="other">%1$d عامل فرعی</item>
-    </plurals>
-    <plurals name="transcript_activity_edited_files">
-        <item quantity="one">%1$d فایل ویرایش‌شده</item>
-        <item quantity="other">%1$d فایل ویرایش‌شده</item>
-    </plurals>
-
     <!-- Question rows -->
     <string name="transcript_question">سؤال</string>
     <string name="transcript_question_no_answer">بدون پاسخ</string>

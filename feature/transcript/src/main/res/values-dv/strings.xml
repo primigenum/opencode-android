@@ -148,62 +148,6 @@
         <item quantity="other">%1$d ޓޫލް ބޭނުންކުރި</item>
     </plurals>
 
-    <!-- A Code Mode script's row, and what its calls did -->
-    <string name="transcript_tool_script">ސްކްރިޕްޓް</string>
-    <!-- Before a connected tool's name: "Called browse.wait_for" -->
-    <string name="transcript_tool_called">ކޯލްކުރި</string>
-    <string name="transcript_tool_view_script">ސްކްރިޕްޓް ބަލާ</string>
-    <plurals name="transcript_tool_script_calls">
-        <item quantity="one">%1$d ކޯލް</item>
-        <item quantity="other">%1$d ކޯލް</item>
-    </plurals>
-    <!-- The tool group's header: a verb, then what it covered ("Ran 1 command", "Read 2 files, 1 search") -->
-    <string name="transcript_activity_part">%2$s %1$s</string>
-    <string name="transcript_activity_edited">އެޑިޓް ކުރި</string>
-    <string name="transcript_activity_ran">ހިންގި</string>
-    <string name="transcript_activity_used">ބޭނުންކުރި</string>
-    <string name="transcript_activity_explored">އެކްސްޕްލޯރ ކުރި</string>
-    <plurals name="transcript_activity_files">
-        <item quantity="one">%1$d ފައިލް</item>
-        <item quantity="other">%1$d ފައިލް</item>
-    </plurals>
-    <plurals name="transcript_activity_reads">
-        <item quantity="one">%1$d ކިޔުން</item>
-        <item quantity="other">%1$d ކިޔުން</item>
-    </plurals>
-    <plurals name="transcript_activity_searches">
-        <item quantity="one">%1$d ހޯދުން</item>
-        <item quantity="other">%1$d ހޯދުން</item>
-    </plurals>
-    <plurals name="transcript_activity_web_searches">
-        <item quantity="one">%1$d ވެބް ސަރޗް</item>
-        <item quantity="other">%1$d ވެބް ސަރޗް</item>
-    </plurals>
-    <plurals name="transcript_activity_pages">
-        <item quantity="one">%1$d ޞަފްޙާ</item>
-        <item quantity="other">%1$d ޞަފްޙާ</item>
-    </plurals>
-    <plurals name="transcript_activity_skills">
-        <item quantity="one">%1$d ހުނަރު</item>
-        <item quantity="other">%1$d ހުނަރު</item>
-    </plurals>
-    <plurals name="transcript_activity_commands">
-        <item quantity="one">%1$d ކޮމާންޑް</item>
-        <item quantity="other">%1$d ކޮމާންޑް</item>
-    </plurals>
-    <plurals name="transcript_activity_model_calls">
-        <item quantity="one">%1$d މޮޑެލް ކޯލް</item>
-        <item quantity="other">%1$d މޮޑެލް ކޯލް</item>
-    </plurals>
-    <plurals name="transcript_activity_subagents">
-        <item quantity="one">%1$d ސަބްއޭޖެންޓު</item>
-        <item quantity="other">%1$d ސަބްއޭޖެންޓު</item>
-    </plurals>
-    <plurals name="transcript_activity_edited_files">
-        <item quantity="one">އެޑިޓްކުރި %1$d ފައިލް</item>
-        <item quantity="other">އެޑިޓްކުރި %1$d ފައިލް</item>
-    </plurals>
-
     <!-- Question rows -->
     <string name="transcript_question">ސުވާލު</string>
     <string name="transcript_question_no_answer">ޖަވާބެއް ނެތް</string>

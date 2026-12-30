@@ -170,7 +170,6 @@
     <string name="session_shell_output_unavailable_title">އައުޓްޕުޓް ލިބެން ނެތް</string>
     <string name="session_shell_output_unavailable_message">މި ޝެލްގެ އައުޓްޕުޓް މިހާރު ސަރވަރުގައި ނެތް.</string>
     <string name="session_shell_no_output_title">އައުޓްޕުޓެއް ނެތް</string>
-    <string name="session_shell_waiting_for_output">އައުޓްޕުޓަށް އިންތިޒާރު ކުރަމުން…</string>
     <string name="session_shell_status_stopping">ހުއްޓާލަމުން…</string>
     <string name="session_shell_status_unavailable">ލިބެން ނެތް</string>
     <string name="session_shell_status_interrupted">މެދުކެނޑިއްޖެ</string>

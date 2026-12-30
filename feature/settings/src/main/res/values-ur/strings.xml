@@ -65,8 +65,6 @@
     <string name="settings_sessions_composer_header">کمپوزر</string>
     <string name="settings_sessions_return_key_sends">ریٹرن کلید سے بھیجیں</string>
     <string name="settings_sessions_dictation">بول کر لکھنا</string>
-    <string name="settings_sessions_send_voice_as_audio">آواز بطور آڈیو بھیجیں</string>
-    <string name="settings_sessions_audio_footer">ہم آہنگ ماڈلز آپ کی ریکارڈنگ سنتے ہیں۔ متن میں ترمیم کرنے کے لیے بھیجنے سے پہلے روک دیں۔</string>
     <string name="settings_sessions_transcript_header">ٹرانسکرپٹ</string>
     <string name="settings_sessions_verbosity">تفصیل کی سطح</string>
     <string name="settings_sessions_verbosity_low">کم</string>

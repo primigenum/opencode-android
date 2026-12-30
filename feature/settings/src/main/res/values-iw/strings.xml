@@ -66,8 +66,6 @@
     <string name="settings_sessions_composer_header">תיבת כתיבה</string>
     <string name="settings_sessions_return_key_sends">מקש Enter שולח</string>
     <string name="settings_sessions_dictation">הכתבה</string>
-    <string name="settings_sessions_send_voice_as_audio">שלח קול כאודיו</string>
-    <string name="settings_sessions_audio_footer">מודלים תואמים שומעים את ההקלטה שלך. עצור לפני השליחה כדי לערוך את הטקסט במקום זאת.</string>
     <string name="settings_sessions_transcript_header">תמליל</string>
     <string name="settings_sessions_verbosity">פירוט</string>
     <string name="settings_sessions_verbosity_low">נמוך</string>

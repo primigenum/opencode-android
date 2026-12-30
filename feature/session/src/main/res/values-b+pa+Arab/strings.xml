@@ -170,7 +170,6 @@
     <string name="session_shell_output_unavailable_title">آؤٹ پٹ دستیاب نئیں</string>
     <string name="session_shell_output_unavailable_message">سرور کول ہن ایس شیل دا آؤٹ پٹ نئیں اے۔</string>
     <string name="session_shell_no_output_title">کوئی آؤٹ پٹ نئیں</string>
-    <string name="session_shell_waiting_for_output">آؤٹ پٹ دی اڈیک اے…</string>
     <string name="session_shell_status_stopping">رُک رہیا اے…</string>
     <string name="session_shell_status_unavailable">دستیاب نئیں</string>
     <string name="session_shell_status_interrupted">رُک گیا</string>

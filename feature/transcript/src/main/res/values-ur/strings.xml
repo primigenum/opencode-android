@@ -148,62 +148,6 @@
         <item quantity="other">%1$d ٹولز استعمال کیے</item>
     </plurals>
 
-    <!-- A Code Mode script's row, and what its calls did -->
-    <string name="transcript_tool_script">اسکرپٹ</string>
-    <!-- Before a connected tool's name: "Called browse.wait_for" -->
-    <string name="transcript_tool_called">کال کیا</string>
-    <string name="transcript_tool_view_script">اسکرپٹ دیکھیں</string>
-    <plurals name="transcript_tool_script_calls">
-        <item quantity="one">%1$d کال</item>
-        <item quantity="other">%1$d کالز</item>
-    </plurals>
-    <!-- The tool group's header: a verb, then what it covered ("Ran 1 command", "Read 2 files, 1 search") -->
-    <string name="transcript_activity_part">%1$s: %2$s</string>
-    <string name="transcript_activity_edited">ترمیم کی</string>
-    <string name="transcript_activity_ran">چلایا</string>
-    <string name="transcript_activity_used">استعمال کیا</string>
-    <string name="transcript_activity_explored">دریافت کیا</string>
-    <plurals name="transcript_activity_files">
-        <item quantity="one">%1$d فائل</item>
-        <item quantity="other">%1$d فائلیں</item>
-    </plurals>
-    <plurals name="transcript_activity_reads">
-        <item quantity="one">%1$d مطالعہ</item>
-        <item quantity="other">%1$d مطالعے</item>
-    </plurals>
-    <plurals name="transcript_activity_searches">
-        <item quantity="one">%1$d تلاش</item>
-        <item quantity="other">%1$d تلاشیں</item>
-    </plurals>
-    <plurals name="transcript_activity_web_searches">
-        <item quantity="one">%1$d ویب تلاش</item>
-        <item quantity="other">%1$d ویب تلاشیں</item>
-    </plurals>
-    <plurals name="transcript_activity_pages">
-        <item quantity="one">%1$d صفحہ</item>
-        <item quantity="other">%1$d صفحات</item>
-    </plurals>
-    <plurals name="transcript_activity_skills">
-        <item quantity="one">%1$d ہنر</item>
-        <item quantity="other">%1$d ہنر</item>
-    </plurals>
-    <plurals name="transcript_activity_commands">
-        <item quantity="one">%1$d کمانڈ</item>
-        <item quantity="other">%1$d کمانڈز</item>
-    </plurals>
-    <plurals name="transcript_activity_model_calls">
-        <item quantity="one">%1$d ماڈل کال</item>
-        <item quantity="other">%1$d ماڈل کالز</item>
-    </plurals>
-    <plurals name="transcript_activity_subagents">
-        <item quantity="one">%1$d ذیلی ایجنٹ</item>
-        <item quantity="other">%1$d ذیلی ایجنٹس</item>
-    </plurals>
-    <plurals name="transcript_activity_edited_files">
-        <item quantity="one">%1$d ترمیم شدہ فائل</item>
-        <item quantity="other">%1$d ترمیم شدہ فائلیں</item>
-    </plurals>
-
     <!-- Question rows -->
     <string name="transcript_question">سوال</string>
     <string name="transcript_question_no_answer">کوئی جواب نہیں</string>

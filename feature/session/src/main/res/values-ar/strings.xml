@@ -178,7 +178,6 @@
     <string name="session_shell_output_unavailable_title">المخرجات غير متاحة</string>
     <string name="session_shell_output_unavailable_message">لم يعد الخادم يحتفظ بمخرجات عملية shell هذه.</string>
     <string name="session_shell_no_output_title">لا توجد مخرجات</string>
-    <string name="session_shell_waiting_for_output">بانتظار المخرجات…</string>
     <string name="session_shell_status_stopping">جارٍ الإيقاف…</string>
     <string name="session_shell_status_unavailable">غير متاح</string>
     <string name="session_shell_status_interrupted">تمت المقاطعة</string>

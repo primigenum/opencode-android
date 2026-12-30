@@ -172,7 +172,6 @@
     <string name="session_shell_output_unavailable_title">הפלט לא זמין</string>
     <string name="session_shell_output_unavailable_message">לשרת כבר אין את הפלט של המעטפת הזו.</string>
     <string name="session_shell_no_output_title">אין פלט</string>
-    <string name="session_shell_waiting_for_output">ממתין לפלט…</string>
     <string name="session_shell_status_stopping">עוצר…</string>
     <string name="session_shell_status_unavailable">לא זמין</string>
     <string name="session_shell_status_interrupted">נקטע</string>

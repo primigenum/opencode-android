@@ -69,8 +69,6 @@
     <string name="settings_sessions_composer_header">المحرّر</string>
     <string name="settings_sessions_return_key_sends">الإرسال بمفتاح الإدخال</string>
     <string name="settings_sessions_dictation">الإملاء</string>
-    <string name="settings_sessions_send_voice_as_audio">إرسال الصوت كمقطع صوتي</string>
-    <string name="settings_sessions_audio_footer">تسمع النماذج المتوافقة تسجيلك. أوقف التسجيل قبل الإرسال لتعديل النص بدلًا من ذلك.</string>
     <string name="settings_sessions_transcript_header">السجل النصي</string>
     <string name="settings_sessions_verbosity">مستوى التفاصيل</string>
     <string name="settings_sessions_verbosity_low">منخفض</string>

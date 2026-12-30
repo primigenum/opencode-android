@@ -65,8 +65,6 @@
     <string name="settings_sessions_composer_header">ކޮމްޕޯޒަރ</string>
     <string name="settings_sessions_return_key_sends">ރިޓާން ކީއިން ފޮނުވާ</string>
     <string name="settings_sessions_dictation">އަޑުން ލިޔުން</string>
-    <string name="settings_sessions_send_voice_as_audio">އަޑު، އޯޑިއޯގެ ގޮތުގައި ފޮނުވާ</string>
-    <string name="settings_sessions_audio_footer">ސަޕޯޓްކުރާ މޮޑެލްތަކަށް ތިބާގެ ރެކޯޑިންގ އަޑުއިވޭނެ. އޭގެ ބަދަލުގައި ލިޔުން އެޑިޓްކުރަން ބޭނުންނަމަ ފޮނުވުމުގެ ކުރިން ހުއްޓާލާ.</string>
     <string name="settings_sessions_transcript_header">ޓްރާންސްކްރިޕްޓް</string>
     <string name="settings_sessions_verbosity">ތަފްޞީލު މިންވަރު</string>
     <string name="settings_sessions_verbosity_low">ދަށް</string>

@@ -170,7 +170,6 @@
     <string name="session_shell_output_unavailable_title">خروجی در دسترس نیست</string>
     <string name="session_shell_output_unavailable_message">سرور دیگر خروجی این پوسته را ندارد.</string>
     <string name="session_shell_no_output_title">بدون خروجی</string>
-    <string name="session_shell_waiting_for_output">در انتظار خروجی…</string>
     <string name="session_shell_status_stopping">در حال توقف…</string>
     <string name="session_shell_status_unavailable">در دسترس نیست</string>
     <string name="session_shell_status_interrupted">قطع شد</string>

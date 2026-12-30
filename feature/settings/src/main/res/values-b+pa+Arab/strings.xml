@@ -65,8 +65,6 @@
     <string name="settings_sessions_composer_header">کمپوزر</string>
     <string name="settings_sessions_return_key_sends">Return کنجی نال گھلو</string>
     <string name="settings_sessions_dictation">بول کے لکھوانا</string>
-    <string name="settings_sessions_send_voice_as_audio">آواز آڈیو دے طور تے گھلو</string>
-    <string name="settings_sessions_audio_footer">سپورٹ کرن آلے ماڈل تہاڈی ریکارڈنگ سُندے نیں۔ متن وچ ترمیم کرن لئی گھلن توں پہلاں روکو۔</string>
     <string name="settings_sessions_transcript_header">ٹرانسکرپٹ</string>
     <string name="settings_sessions_verbosity">تفصیل دی سطح</string>
     <string name="settings_sessions_verbosity_low">گھٹ</string>

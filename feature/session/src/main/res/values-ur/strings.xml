@@ -170,7 +170,6 @@
     <string name="session_shell_output_unavailable_title">آؤٹ پٹ دستیاب نہیں</string>
     <string name="session_shell_output_unavailable_message">سرور کے پاس اب اس شیل کا آؤٹ پٹ موجود نہیں ہے۔</string>
     <string name="session_shell_no_output_title">کوئی آؤٹ پٹ نہیں</string>
-    <string name="session_shell_waiting_for_output">آؤٹ پٹ کا انتظار ہے…</string>
     <string name="session_shell_status_stopping">روکا جا رہا ہے…</string>
     <string name="session_shell_status_unavailable">دستیاب نہیں</string>
     <string name="session_shell_status_interrupted">روک دیا گیا</string>

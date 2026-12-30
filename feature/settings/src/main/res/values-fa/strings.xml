@@ -65,8 +65,6 @@
     <string name="settings_sessions_composer_header">ویرایشگر پیام</string>
     <string name="settings_sessions_return_key_sends">ارسال با کلید Enter</string>
     <string name="settings_sessions_dictation">تایپ صوتی</string>
-    <string name="settings_sessions_send_voice_as_audio">ارسال گفتار به‌صورت صوتی</string>
-    <string name="settings_sessions_audio_footer">مدل‌های سازگار صدای ضبط‌شده شما را می‌شنوند. پیش از ارسال متوقف کنید تا به‌جای آن متن را ویرایش کنید.</string>
     <string name="settings_sessions_transcript_header">متن گفتگو</string>
     <string name="settings_sessions_verbosity">میزان جزئیات</string>
     <string name="settings_sessions_verbosity_low">کم</string>
