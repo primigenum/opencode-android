@@ -126,6 +126,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
 
@@ -242,7 +244,9 @@ fun HomeDrawer(
             viewState.showsArchived = false
         } catch (cancel: CancellationException) {
             // Let go before the system's threshold: the page settles back.
-            archivedTransition.back.animateTo(0f, MotionRole.Layout.animation(MotionPhase.Enter, reducedMotion))
+            withContext(NonCancellable) {
+                archivedTransition.back.animateTo(0f, MotionRole.Layout.animation(MotionPhase.Enter, reducedMotion))
+            }
             throw cancel
         }
     }
@@ -422,7 +426,9 @@ fun HomeDrawer(
             held = selection::toggle,
             onBack = { viewState.showsArchived = false },
             contentPadding = PaddingValues(top = insetTop + DrawerHeaderTop, bottom = listPadding.calculateBottomPadding()),
-            modifier = Modifier.archivedPage(archivedTransition, reducedMotion, rtl = LocalLayoutDirection.current == LayoutDirection.Rtl).swallowingTouches(),
+            modifier = Modifier
+                .archivedPage(archivedTransition, reducedMotion, rtl = LocalLayoutDirection.current == LayoutDirection.Rtl)
+                .then(if (viewState.showsArchived) Modifier.swallowingTouches() else Modifier),
             header = if (selection.isActive) {
                 { DrawerSelectionBar(count = selection.ids.size, onClose = selection::clear, actions = archivedSelectionActions(store, selection), overflow = emptyList()) }
             } else {

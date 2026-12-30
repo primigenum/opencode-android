@@ -40,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -105,21 +106,20 @@ internal fun InboxSidebarList(
     }
     val listState = rememberLazyListState()
     // As in DrawerListView: a list resting at its top stays there when a row arrives above the
-    // first one (Catch Up, a session that just got busy); LazyColumn would keep
-    // the old first row anchored by key and leave the new ones scrolled under the header.
-    val restsAtTop = remember { booleanArrayOf(true) }
-    LaunchedEffect(listState) {
-        snapshotFlow { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
-            .collect { restsAtTop[0] = it }
-    }
+    // first one (Catch Up, a session that just got busy), without cancelling an active scroll.
     val firstKey = when {
         catchUpCount > 0 -> "inbox-catch-up"
         else -> rows.firstOrNull()?.id
     }
     val shownFirstKey = remember { arrayOfNulls<String>(1) }
-    if (shownFirstKey[0] != firstKey) {
-        if (shownFirstKey[0] != null && restsAtTop[0]) listState.requestScrollToItem(0, 0)
-        shownFirstKey[0] = firstKey
+    SideEffect {
+        if (shownFirstKey[0] != firstKey) {
+            val atTop = !listState.isScrollInProgress &&
+                listState.firstVisibleItemIndex == 0 &&
+                listState.firstVisibleItemScrollOffset == 0
+            if (shownFirstKey[0] != null && atTop) listState.requestScrollToItem(0, 0)
+            shownFirstKey[0] = firstKey
+        }
     }
     val density = LocalDensity.current
     rememberDrawerHeaderScroll(listState, headerScroll, density)
