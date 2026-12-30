@@ -89,11 +89,14 @@ class MediaReferenceClient(
     private val loader: suspend (server: OpenCodeServer, hash: String) -> MediaReferenceLoadResult = { _, _ ->
         MediaReferenceLoadResult.Unavailable
     },
+    /** The blob's pixel size from memory, kept on disk across purges and launches. */
+    val cachedSize: (hash: String) -> AgentImageSize? = { null },
 ) {
     constructor(loader: MediaReferenceLoader) : this(
         cachedData = loader::cachedData,
         unavailable = loader::isUnavailable,
         loader = { server, hash -> loader.load(server, hash) },
+        cachedSize = loader::cachedSize,
     )
 
     fun isUnavailable(server: OpenCodeServer? = null, hash: String): Boolean = unavailable(server, hash)
@@ -103,6 +106,11 @@ class MediaReferenceClient(
     companion object Key : DependencyKey<MediaReferenceClient> {
         override val liveValue: MediaReferenceClient by lazy { MediaReferenceClient(MediaReferenceLoader.shared) }
         override val testValue: MediaReferenceClient get() = MediaReferenceClient()
+
+        /** Reads the remembered blob sizes off the main thread, once. */
+        fun warmLiveSizes() {
+            MediaReferenceLoader.shared.warmSizes()
+        }
 
         fun live(
             directory: File? = null,
@@ -155,6 +163,7 @@ class MediaReferenceLoader(
     private val fetch: Fetch = Fetch(MediaReferenceFetch::live),
     memoryWarnings: MemoryWarningCenter = MemoryWarningCenter.default,
     private val maxDiskBytes: Long = MAX_DISK_BYTES,
+    persistsSizes: Boolean = false,
 ) : CoalescedLoaderActor<MediaReferenceLoadResult>() {
     /** Throws [OpenCodeClientError]. */
     fun interface Fetch {
@@ -171,9 +180,25 @@ class MediaReferenceLoader(
     private val diskLock = Any()
     /** Bytes on disk, counted once from metadata, then kept by writes. */
     private var diskBytes: Long? = null
+    private val sizes = AgentImageSizeCache(if (persistsSizes) directory?.let { File(it, "sizes.json") } else null)
 
     init {
         memoryWarnings.observe(::purgeMemory)
+    }
+
+    fun warmSizes() = sizes.warm()
+
+    fun cachedSize(rawHash: String): AgentImageSize? {
+        val hash = rawHash.lowercase()
+        if (!OpenCodeMediaReference.isValidHash(hash)) return null
+        return sizes.size(sizeKey(hash))
+    }
+
+    private fun recordSize(hash: String, data: ByteArray) {
+        val key = sizeKey(hash)
+        if (sizes.size(key) != null) return
+        val size = CachedImage.pixelSize(data) ?: return
+        sizes.store(size, key)
     }
 
     fun purgeMemory() = synchronized(lock) {
@@ -238,6 +263,7 @@ class MediaReferenceLoader(
         }?.let { return it }
         readDisk(hash)?.let { data ->
             storeMemory(hash, data)
+            recordSize(hash, data)
             AppLog.network.info { "Media ref $prefix: cache hit (disk, ${data.size} bytes, status 200)" }
             return MediaReferenceLoadResult.Loaded(data)
         }
@@ -263,6 +289,7 @@ class MediaReferenceLoader(
             return MediaReferenceLoadResult.Failed("Couldn’t load media")
         }
         storeMemory(hash, response.data)
+        recordSize(hash, response.data)
         writeDisk(hash, response.data)
         AppLog.network.info { "Media ref $prefix: HTTP ${response.statusCode} (${response.data.size} bytes, cache miss)" }
         return MediaReferenceLoadResult.Loaded(response.data)
@@ -337,8 +364,13 @@ class MediaReferenceLoader(
         const val MAX_DISK_BYTES = 256L * 1024 * 1024
 
         internal val shared: MediaReferenceLoader by lazy {
-            MediaReferenceLoader(LinkPreviewLoader.cachesDirectory("media-references"))
+            MediaReferenceLoader(
+                LinkPreviewLoader.cachesDirectory("media-references"),
+                persistsSizes = LabLaunch.property("debug.opencode.lab_disable_transcript_disk_cache") != "1",
+            )
         }
+
+        private fun sizeKey(hash: String) = AgentImageKey(server = "media", path = hash)
 
         fun shortHash(hash: String): String = MediaReferenceFetch.shortHash(hash)
 
@@ -536,6 +568,11 @@ object MediaReferenceResolver {
     fun cachedData(hash: String?): ByteArray? {
         hash ?: return null
         return dependency(MediaReferenceClient).cachedData(hash)
+    }
+
+    fun cachedSize(hash: String?): AgentImageSize? {
+        hash ?: return null
+        return dependency(MediaReferenceClient).cachedSize(hash)
     }
 
     fun isUnavailable(attachment: OpenCodeImageAttachment, server: OpenCodeServer? = null): Boolean {
