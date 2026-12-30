@@ -5,6 +5,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.strings.localized
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.server.model.AgentFileReference
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -14,6 +15,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.io.File
 import kotlin.math.abs
 
 /** Android passes pixel sizes with `displayScale = 1`; the geometry is unit-free. */
@@ -145,6 +147,27 @@ class MediaZoomGeometryTests {
 
 class FullscreenViewerFeatureTests {
     @get:Rule val isolation = TestIsolationRule()
+
+    @Test
+    fun apkDoesNotRequestInstallation() = runTest {
+        val reference = AgentFileReference(path = "build.APK")
+        val page = TranscriptImagePreview.Page(AgentFileDestination(reference, "/fixture"))
+        val preview = TranscriptImagePreview(page.id, listOf(page))
+        val file = File(reference.name)
+        var saved: File? = null
+        val store = TestStore(FullscreenViewerFeature.State(preview), FullscreenViewerFeature(), this) {
+            this[AgentFileShareClient] = AgentFileShareClient(
+                share = { _, _ -> false },
+                view = { _, _ -> error("An APK must not launch the installer") },
+                saveToDownloads = { copy, _ -> saved = copy },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.ExternalOpenTapped(file)) { it.copy(documentStatus = DocumentStatus.Saving) }
+        store.receive(FullscreenViewerFeature.Action.DownloadFinished(true)) { it.copy(documentStatus = DocumentStatus.Saved) }
+        assertEquals(file, saved)
+        store.finish()
+    }
 
     @Test
     fun controlsStartShownAndToggleOnTap() = runTest {

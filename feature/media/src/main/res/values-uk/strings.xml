@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Завантаження для поширення</string>
     <string name="media_file_confirm_large_message">Розмір файлу — %1$s. Завантажити його для перегляду на цьому пристрої?</string>
     <string name="media_file_download">Завантажити</string>
+    <string name="media_file_save_to_downloads">Зберегти в «Завантаження»</string>
+    <string name="media_file_saved_to_downloads">Збережено в «Завантаження»</string>
+    <string name="media_file_save_failed">Не вдалося зберегти файл у «Завантаження».</string>
     <string name="media_file_open_in_another_app">Відкрити в іншому застосунку</string>
     <string name="media_file_no_app_message">Жоден застосунок на цьому пристрої не може відкрити цей файл. Натисніть «Поділитися», щоб зберегти його або надіслати деінде.</string>
     <string name="media_file_pdf_page_description">Сторінка %1$d з %2$d</string>

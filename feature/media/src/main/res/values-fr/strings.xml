@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Téléchargement pour le partage</string>
     <string name="media_file_confirm_large_message">Ce fichier fait %1$s. Le télécharger pour le consulter sur cet appareil ?</string>
     <string name="media_file_download">Télécharger</string>
+    <string name="media_file_save_to_downloads">Enregistrer dans Téléchargements</string>
+    <string name="media_file_saved_to_downloads">Enregistré dans Téléchargements</string>
+    <string name="media_file_save_failed">Impossible d’enregistrer le fichier dans Téléchargements.</string>
     <string name="media_file_open_in_another_app">Ouvrir dans une autre application</string>
     <string name="media_file_no_app_message">Aucune application sur cet appareil ne peut ouvrir ce fichier. Partagez-le pour l’enregistrer ou l’envoyer ailleurs.</string>
     <string name="media_file_pdf_page_description">Page %1$d sur %2$d</string>

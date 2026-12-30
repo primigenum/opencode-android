@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Preuzimanje za dijeljenje</string>
     <string name="media_file_confirm_large_message">Veličina datoteke je %1$s. Preuzeti je za pregled na ovom uređaju?</string>
     <string name="media_file_download">Preuzmi</string>
+    <string name="media_file_save_to_downloads">Spremi u Preuzimanja</string>
+    <string name="media_file_saved_to_downloads">Spremljeno u Preuzimanja</string>
+    <string name="media_file_save_failed">Nije moguće spremiti datoteku u Preuzimanja.</string>
     <string name="media_file_open_in_another_app">Otvori u drugoj aplikaciji</string>
     <string name="media_file_no_app_message">Nijedna aplikacija na ovom uređaju ne može otvoriti ovu datoteku. Podijelite je da biste je spremili ili poslali drugdje.</string>
     <string name="media_file_pdf_page_description">Stranica %1$d od %2$d</string>

@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">កំពុងទាញយកដើម្បីចែករំលែក</string>
     <string name="media_file_confirm_large_message">ឯកសារនេះមានទំហំ %1$s។ ទាញយកដើម្បីមើលលើឧបករណ៍នេះ?</string>
     <string name="media_file_download">ទាញយក</string>
+    <string name="media_file_save_to_downloads">រក្សាទុកក្នុងការទាញយក</string>
+    <string name="media_file_saved_to_downloads">បានរក្សាទុកក្នុងការទាញយក</string>
+    <string name="media_file_save_failed">មិនអាចរក្សាទុកឯកសារក្នុងការទាញយកបានទេ។</string>
     <string name="media_file_open_in_another_app">បើកក្នុងកម្មវិធីផ្សេង</string>
     <string name="media_file_no_app_message">គ្មានកម្មវិធីលើឧបករណ៍នេះអាចបើកឯកសារនេះបានទេ។ ចែករំលែកវាដើម្បីរក្សាទុក ឬផ្ញើទៅកន្លែងផ្សេង។</string>
     <string name="media_file_pdf_page_description">ទំព័រ %1$d ក្នុងចំណោម %2$d</string>

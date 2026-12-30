@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Скачивание для отправки</string>
     <string name="media_file_confirm_large_message">Размер файла — %1$s. Скачать его для просмотра на этом устройстве?</string>
     <string name="media_file_download">Скачать</string>
+    <string name="media_file_save_to_downloads">Сохранить в загрузки</string>
+    <string name="media_file_saved_to_downloads">Сохранено в загрузки</string>
+    <string name="media_file_save_failed">Не удалось сохранить файл в загрузки.</string>
     <string name="media_file_open_in_another_app">Открыть в другом приложении</string>
     <string name="media_file_no_app_message">На устройстве нет приложения для открытия этого файла. Нажмите «Поделиться», чтобы сохранить его или отправить куда-нибудь ещё.</string>
     <string name="media_file_pdf_page_description">Страница %1$d из %2$d</string>

@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">শেয়ার করতে ডাউনলোড হচ্ছে</string>
     <string name="media_file_confirm_large_message">এই ফাইলের আকার %1$s। এই ডিভাইসে দেখতে ডাউনলোড করবেন?</string>
     <string name="media_file_download">ডাউনলোড করুন</string>
+    <string name="media_file_save_to_downloads">ডাউনলোড ফোল্ডারে সংরক্ষণ করুন</string>
+    <string name="media_file_saved_to_downloads">ডাউনলোড ফোল্ডারে সংরক্ষণ করা হয়েছে</string>
+    <string name="media_file_save_failed">ফাইলটি ডাউনলোড ফোল্ডারে সংরক্ষণ করা যায়নি।</string>
     <string name="media_file_open_in_another_app">অন্য অ্যাপে খুলুন</string>
     <string name="media_file_no_app_message">এই ডিভাইসের কোনো অ্যাপ এই ফাইল খুলতে পারে না। সংরক্ষণ করতে বা অন্য কোথাও পাঠাতে শেয়ার করুন।</string>
     <string name="media_file_pdf_page_description">%2$d পাতার মধ্যে %1$d</string>

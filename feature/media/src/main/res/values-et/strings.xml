@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Allalaadimine jagamiseks</string>
     <string name="media_file_confirm_large_message">Faili suurus on %1$s. Kas laadida see alla, et seda selles seadmes vaadata?</string>
     <string name="media_file_download">Laadi alla</string>
+    <string name="media_file_save_to_downloads">Salvesta allalaadimistesse</string>
+    <string name="media_file_saved_to_downloads">Salvestatud allalaadimistesse</string>
+    <string name="media_file_save_failed">Faili salvestamine allalaadimistesse ebaõnnestus.</string>
     <string name="media_file_open_in_another_app">Ava teises rakenduses</string>
     <string name="media_file_no_app_message">Ükski selle seadme rakendus ei saa seda faili avada. Salvesta või saada see mujale jagamise kaudu.</string>
     <string name="media_file_pdf_page_description">Lehekülg %1$d / %2$d</string>

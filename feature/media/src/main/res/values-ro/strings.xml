@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Se descarcă pentru distribuire</string>
     <string name="media_file_confirm_large_message">Acest fișier are %1$s. Îl descarci pentru a-l vedea pe acest dispozitiv?</string>
     <string name="media_file_download">Descarcă</string>
+    <string name="media_file_save_to_downloads">Salvează în Descărcări</string>
+    <string name="media_file_saved_to_downloads">Salvat în Descărcări</string>
+    <string name="media_file_save_failed">Nu s-a putut salva fișierul în Descărcări.</string>
     <string name="media_file_open_in_another_app">Deschide în altă aplicație</string>
     <string name="media_file_no_app_message">Nicio aplicație de pe acest dispozitiv nu poate deschide fișierul. Distribuie-l pentru a-l salva sau a-l trimite în altă parte.</string>
     <string name="media_file_pdf_page_description">Pagina %1$d din %2$d</string>

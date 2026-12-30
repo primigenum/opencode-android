@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Atsiunčiama bendrinti</string>
     <string name="media_file_confirm_large_message">Šio failo dydis – %1$s. Atsisiųsti, kad galėtumėte peržiūrėti šiame įrenginyje?</string>
     <string name="media_file_download">Atsisiųsti</string>
+    <string name="media_file_save_to_downloads">Išsaugoti atsisiuntimuose</string>
+    <string name="media_file_saved_to_downloads">Išsaugota atsisiuntimuose</string>
+    <string name="media_file_save_failed">Nepavyko išsaugoti failo atsisiuntimuose.</string>
     <string name="media_file_open_in_another_app">Atidaryti kita programa</string>
     <string name="media_file_no_app_message">Jokia šio įrenginio programa negali atidaryti šio failo. Bendrinkite jį, kad išsaugotumėte arba išsiųstumėte kitur.</string>
     <string name="media_file_pdf_page_description">Puslapis %1$d iš %2$d</string>

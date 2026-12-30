@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Notiek lejupielāde kopīgošanai</string>
     <string name="media_file_confirm_large_message">Faila lielums ir %1$s. Lejupielādēt to, lai skatītu šajā ierīcē?</string>
     <string name="media_file_download">Lejupielādēt</string>
+    <string name="media_file_save_to_downloads">Saglabāt lejupielādēs</string>
+    <string name="media_file_saved_to_downloads">Saglabāts lejupielādēs</string>
+    <string name="media_file_save_failed">Neizdevās saglabāt failu lejupielādēs.</string>
     <string name="media_file_open_in_another_app">Atvērt citā lietotnē</string>
     <string name="media_file_no_app_message">Neviena lietotne šajā ierīcē nevar atvērt šo failu. Kopīgo to, lai saglabātu vai nosūtītu citur.</string>
     <string name="media_file_pdf_page_description">Lapa %1$d no %2$d</string>

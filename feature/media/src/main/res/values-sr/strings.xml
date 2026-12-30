@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Преузимање ради дељења</string>
     <string name="media_file_confirm_large_message">Величина ове датотеке је %1$s. Преузети је за приказ на овом уређају?</string>
     <string name="media_file_download">Преузми</string>
+    <string name="media_file_save_to_downloads">Сачувај у Преузимања</string>
+    <string name="media_file_saved_to_downloads">Сачувано у Преузимања</string>
+    <string name="media_file_save_failed">Није могуће сачувати датотеку у Преузимања.</string>
     <string name="media_file_open_in_another_app">Отвори у другој апликацији</string>
     <string name="media_file_no_app_message">Ниједна апликација на овом уређају не може да отвори ову датотеку. Поделите је да бисте је сачували или послали негде другде.</string>
     <string name="media_file_pdf_page_description">Страница %1$d од %2$d</string>

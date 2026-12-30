@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">ກຳລັງດາວໂຫຼດເພື່ອແບ່ງປັນ</string>
     <string name="media_file_confirm_large_message">ໄຟລ໌ນີ້ມີຂະໜາດ %1$s. ດາວໂຫຼດເພື່ອເບິ່ງໃນອຸປະກອນນີ້ບໍ?</string>
     <string name="media_file_download">ດາວໂຫຼດ</string>
+    <string name="media_file_save_to_downloads">ບັນທຶກໃສ່ດາວໂຫຼດ</string>
+    <string name="media_file_saved_to_downloads">ບັນທຶກໃສ່ດາວໂຫຼດແລ້ວ</string>
+    <string name="media_file_save_failed">ບັນທຶກໄຟລ໌ໃສ່ດາວໂຫຼດບໍ່ໄດ້.</string>
     <string name="media_file_open_in_another_app">ເປີດໃນແອັບອື່ນ</string>
     <string name="media_file_no_app_message">ບໍ່ມີແອັບໃນອຸປະກອນນີ້ທີ່ເປີດໄຟລ໌ນີ້ໄດ້. ແບ່ງປັນເພື່ອບັນທຶກ ຫຼືສົ່ງໄປບ່ອນອື່ນ.</string>
     <string name="media_file_pdf_page_description">ໜ້າ %1$d ຈາກ %2$d</string>

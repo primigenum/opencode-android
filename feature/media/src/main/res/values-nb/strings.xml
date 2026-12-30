@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Laster ned for å dele</string>
     <string name="media_file_confirm_large_message">Denne filen er på %1$s. Vil du laste den ned for å vise den på denne enheten?</string>
     <string name="media_file_download">Last ned</string>
+    <string name="media_file_save_to_downloads">Lagre i Nedlastinger</string>
+    <string name="media_file_saved_to_downloads">Lagret i Nedlastinger</string>
+    <string name="media_file_save_failed">Kunne ikke lagre filen i Nedlastinger.</string>
     <string name="media_file_open_in_another_app">Åpne i en annen app</string>
     <string name="media_file_no_app_message">Ingen app på denne enheten kan åpne filen. Del den for å lagre den eller sende den et annet sted.</string>
     <string name="media_file_pdf_page_description">Side %1$d av %2$d</string>

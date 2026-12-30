@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">မျှဝေရန် ဒေါင်းလုဒ်လုပ်နေသည်</string>
     <string name="media_file_confirm_large_message">ဒီဖိုင်က %1$s ရှိသည်။ ဒီစက်မှာ ကြည့်ရန် ဒေါင်းလုဒ်လုပ်မလား?</string>
     <string name="media_file_download">ဒေါင်းလုဒ်လုပ်ပါ</string>
+    <string name="media_file_save_to_downloads">ဒေါင်းလုဒ်များထဲ သိမ်းဆည်းပါ</string>
+    <string name="media_file_saved_to_downloads">ဒေါင်းလုဒ်များထဲ သိမ်းပြီးပါပြီ</string>
+    <string name="media_file_save_failed">ဖိုင်ကို ဒေါင်းလုဒ်များထဲ မသိမ်းဆည်းနိုင်ပါ။</string>
     <string name="media_file_open_in_another_app">အခြားအက်ပ်တွင် ဖွင့်ပါ</string>
     <string name="media_file_no_app_message">ဒီဖိုင်ကို ဖွင့်နိုင်သည့် အက်ပ် ဒီစက်မှာ မရှိပါ။ သိမ်းဆည်းရန် သို့မဟုတ် အခြားနေရာသို့ ပို့ရန် မျှဝေပါ။</string>
     <string name="media_file_pdf_page_description">စာမျက်နှာ %2$d မျက်နှာအနက် %1$d</string>

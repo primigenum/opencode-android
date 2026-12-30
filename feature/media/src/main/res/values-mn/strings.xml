@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Хуваалцахын тулд татаж байна</string>
     <string name="media_file_confirm_large_message">Энэ файл %1$s хэмжээтэй. Энэ төхөөрөмж дээр үзэхийн тулд татах уу?</string>
     <string name="media_file_download">Татах</string>
+    <string name="media_file_save_to_downloads">Татан авалт руу хадгалах</string>
+    <string name="media_file_saved_to_downloads">Татан авалт руу хадгалсан</string>
+    <string name="media_file_save_failed">Файлыг Татан авалт руу хадгалж чадсангүй.</string>
     <string name="media_file_open_in_another_app">Өөр аппд нээх</string>
     <string name="media_file_no_app_message">Энэ файлыг нээх апп төхөөрөмж дээр алга. Хадгалах эсвэл өөр газар илгээхийн тулд хуваалцана уу.</string>
     <string name="media_file_pdf_page_description">%2$d хуудасны %1$d</string>

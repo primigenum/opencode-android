@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Prenos za deljenje</string>
     <string name="media_file_confirm_large_message">Datoteka je velika %1$s. Jo prenesem za ogled v tej napravi?</string>
     <string name="media_file_download">Prenesi</string>
+    <string name="media_file_save_to_downloads">Shrani v prenose</string>
+    <string name="media_file_saved_to_downloads">Shranjeno v prenose</string>
+    <string name="media_file_save_failed">Datoteke ni bilo mogoče shraniti v prenose.</string>
     <string name="media_file_open_in_another_app">Odpri v drugi aplikaciji</string>
     <string name="media_file_no_app_message">Nobena aplikacija v tej napravi ne more odpreti te datoteke. Z deljenjem jo lahko shraniš ali pošlješ drugam.</string>
     <string name="media_file_pdf_page_description">Stran %1$d od %2$d</string>

@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">බෙදාගැනීමට බාගනිමින්</string>
     <string name="media_file_confirm_large_message">මෙම ගොනුවේ ප්‍රමාණය %1$s. මෙම උපාංගයෙන් බැලීමට එය බාගන්නද?</string>
     <string name="media_file_download">බාගන්න</string>
+    <string name="media_file_save_to_downloads">බාගැනීම් වෙත සුරකින්න</string>
+    <string name="media_file_saved_to_downloads">බාගැනීම් වෙත සුරැකුවා</string>
+    <string name="media_file_save_failed">ගොනුව බාගැනීම් වෙත සුරැකීමට නොහැකි විය.</string>
     <string name="media_file_open_in_another_app">වෙනත් යෙදුමක විවෘත කරන්න</string>
     <string name="media_file_no_app_message">මෙම ගොනුව විවෘත කළ හැකි යෙදුමක් මෙම උපාංගයේ නැහැ. එය සුරැකීමට හෝ වෙනත් තැනකට යැවීමට බෙදාගන්න.</string>
     <string name="media_file_pdf_page_description">පිටු %2$dන් %1$d</string>

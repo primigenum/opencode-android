@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Paýlaşmak üçin ýüklenýär</string>
     <string name="media_file_confirm_large_message">Bu faýlyň ölçegi %1$s. Ony bu enjamda görmek üçin ýükläp almalymy?</string>
     <string name="media_file_download">Ýükläp al</string>
+    <string name="media_file_save_to_downloads">Ýüklemelere saklaň</string>
+    <string name="media_file_saved_to_downloads">Ýüklemelere saklandy</string>
+    <string name="media_file_save_failed">Faýly Ýüklemelere saklap bolmady.</string>
     <string name="media_file_open_in_another_app">Başga programmada açyň</string>
     <string name="media_file_no_app_message">Bu enjamda bu faýly açyp bilýän programma ýok. Saklamak ýa-da başga ýere ibermek üçin paýlaşyň.</string>
     <string name="media_file_pdf_page_description">Sahypa %1$d / %2$d</string>

@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Sækir til að deila</string>
     <string name="media_file_confirm_large_message">Þessi skrá er %1$s. Viltu sækja hana til að skoða í þessu tæki?</string>
     <string name="media_file_download">Sækja</string>
+    <string name="media_file_save_to_downloads">Vista í Niðurhal</string>
+    <string name="media_file_saved_to_downloads">Vistað í Niðurhal</string>
+    <string name="media_file_save_failed">Ekki tókst að vista skrána í Niðurhal.</string>
     <string name="media_file_open_in_another_app">Opna í öðru forriti</string>
     <string name="media_file_no_app_message">Ekkert forrit í þessu tæki getur opnað skrána. Deildu henni til að vista hana eða senda annað.</string>
     <string name="media_file_pdf_page_description">Síða %1$d af %2$d</string>

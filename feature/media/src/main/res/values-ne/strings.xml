@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">साझा गर्न डाउनलोड गर्दै</string>
     <string name="media_file_confirm_large_message">यो फाइल %1$s छ। यो यन्त्रमा हेर्न डाउनलोड गर्ने?</string>
     <string name="media_file_download">डाउनलोड गर्नुहोस्</string>
+    <string name="media_file_save_to_downloads">डाउनलोडहरूमा बचत गर्नुहोस्</string>
+    <string name="media_file_saved_to_downloads">डाउनलोडहरूमा बचत गरियो</string>
+    <string name="media_file_save_failed">फाइल डाउनलोडहरूमा बचत गर्न सकिएन।</string>
     <string name="media_file_open_in_another_app">अर्को एपमा खोल्नुहोस्</string>
     <string name="media_file_no_app_message">यो यन्त्रको कुनै एपले यो फाइल खोल्न सक्दैन। बचत गर्न वा अन्यत्र पठाउन साझा गर्नुहोस्।</string>
     <string name="media_file_pdf_page_description">%2$d मध्ये पृष्ठ %1$d</string>

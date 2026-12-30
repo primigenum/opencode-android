@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">공유할 파일 다운로드 중</string>
     <string name="media_file_confirm_large_message">파일 크기는 %1$s예요. 다운로드해서 이 기기에서 볼까요?</string>
     <string name="media_file_download">다운로드</string>
+    <string name="media_file_save_to_downloads">다운로드에 저장</string>
+    <string name="media_file_saved_to_downloads">다운로드에 저장됨</string>
+    <string name="media_file_save_failed">파일을 다운로드에 저장할 수 없어요.</string>
     <string name="media_file_open_in_another_app">다른 앱에서 열기</string>
     <string name="media_file_no_app_message">이 기기에 파일을 열 수 있는 앱이 없어요. 공유해서 저장하거나 다른 곳으로 보내세요.</string>
     <string name="media_file_pdf_page_description">%2$d페이지 중 %1$d페이지</string>

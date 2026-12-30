@@ -8,8 +8,10 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import android.app.DownloadManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -17,6 +19,7 @@ import android.graphics.ImageDecoder
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.MediaStore
 import androidx.annotation.OptIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +39,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -542,13 +546,11 @@ class AgentPdfDocument private constructor(
     }
 }
 
-/**
- * Hands a downloaded file to the share sheet, or to another app for a document Android can't
- * preview, through this module's FileProvider.
- */
+/** Shares cached files through FileProvider or saves them to Downloads. */
 class AgentFileShareClient(
     val share: (file: File, mime: String) -> Boolean,
     val view: (file: File, mime: String) -> Boolean,
+    val saveToDownloads: suspend (file: File, mime: String) -> Unit = { _, _ -> },
 ) {
     companion object Key : DependencyKey<AgentFileShareClient> {
         override val liveValue: AgentFileShareClient by lazy {
@@ -574,6 +576,30 @@ class AgentFileShareClient(
                         send.clipData = ClipData.newRawUri(file.name, uri)
                         start(Intent.createChooser(send, null))
                     } ?: false
+                },
+                saveToDownloads = { file, mime ->
+                    withContext(Dispatchers.IO) {
+                        val resolver = context.contentResolver
+                        val values = ContentValues().apply {
+                            put(MediaStore.Downloads.DISPLAY_NAME, file.name)
+                            put(MediaStore.Downloads.MIME_TYPE, mime)
+                            put(MediaStore.Downloads.IS_PENDING, 1)
+                        }
+                        val item = checkNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values))
+                        try {
+                            checkNotNull(resolver.openOutputStream(item)).use { output ->
+                                file.inputStream().use { it.copyTo(output) }
+                            }
+                            ensureActive()
+                            values.clear()
+                            values.put(MediaStore.Downloads.IS_PENDING, 0)
+                            check(resolver.update(item, values, null, null) == 1)
+                        } catch (error: Throwable) {
+                            runCatching { resolver.delete(item, null, null) }
+                            throw error
+                        }
+                    }
+                    start(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
                 },
                 view = { file, mime ->
                     runCatching { uri(file) }.getOrNull()?.let { uri ->

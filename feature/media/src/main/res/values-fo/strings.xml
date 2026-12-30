@@ -59,6 +59,9 @@
     <string name="media_file_share_downloading_description">Tekur niður at deila</string>
     <string name="media_file_confirm_large_message">Henda skráin er %1$s. Vilt tú taka hana niður og vísa hana á hesum tólinum?</string>
     <string name="media_file_download">Tak niður</string>
+    <string name="media_file_save_to_downloads">Goym í Niðurtøkur</string>
+    <string name="media_file_saved_to_downloads">Goymt í Niðurtøkur</string>
+    <string name="media_file_save_failed">Kundi ikki goyma skránna í Niðurtøkur.</string>
     <string name="media_file_open_in_another_app">Opna í øðrum forriti</string>
     <string name="media_file_no_app_message">Einki forrit á hesum tólinum kann opna hesa skránna. Deil hana fyri at goyma hana ella senda hana aðrastaðni.</string>
     <string name="media_file_pdf_page_description">Síða %1$d av %2$d</string>
