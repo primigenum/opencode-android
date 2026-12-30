@@ -345,7 +345,10 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
             }
             if (newline < 0) return null to SwiftText.trimWhitespaceAndNewlines(segment)
             val hint = SwiftText.trimWhitespace(segment.substring(0, newline))
-            return (hint.ifEmpty { null }) to SwiftText.trimWhitespaceAndNewlines(segment.substring(newline + 1))
+            val code = segment.substring(newline + 1)
+                .trimStart(SwiftText::isNewline)
+                .trimEnd(SwiftText::isWhitespaceOrNewline)
+            return (hint.ifEmpty { null }) to code
         }
 
         private fun isTick(c: Char): Boolean = c == '`' || c == '\u1FEF' // U+1FEF GREEK VARIA is canonically "`".
