@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">Η πρόσβαση στο μικρόφωνο είναι ανενεργή για το OpenCode. Ενεργοποιήστε την στις Ρυθμίσεις.</string>
     <string name="composer_dictation_locale_unsupported">Η υπαγόρευση δεν είναι ακόμη διαθέσιμη στη γλώσσα σας.</string>
     <string name="composer_dictation_audio_unavailable">Η υπαγόρευση δεν μπόρεσε να ξεκινήσει συνεδρία ήχου.</string>
-    <string name="composer_dictation_recognizer_failed">Αδυναμία μεταγραφής υπαγόρευσης (σφάλμα %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Αδυναμία μεταγραφής υπαγόρευσης</string>
     <string name="composer_dictation_invalid_server_url">Η διεύθυνση URL του διακομιστή υπαγόρευσης δεν είναι έγκυρη. Ελέγξτε την στις Ρυθμίσεις.</string>
     <string name="composer_dictation_server_unreachable">Αδυναμία σύνδεσης με τον διακομιστή υπαγόρευσης.</string>
     <string name="composer_dictation_server_error">Ο διακομιστής υπαγόρευσης απάντησε με σφάλμα (%1$d).</string>

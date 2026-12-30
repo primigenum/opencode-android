@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">Atgongd til mikrofonina er sløkt fyri OpenCode. Virkja hana í innstillingunum.</string>
     <string name="composer_dictation_locale_unsupported">Taluinnsláttur er ikki tøkur á tínum máli enn.</string>
     <string name="composer_dictation_audio_unavailable">Taluinnslátturin kundi ikki byrja eina ljóðsetu.</string>
-    <string name="composer_dictation_recognizer_failed">Kundi ikki skriva taluna niður (feilur %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Kundi ikki skriva taluna niður</string>
     <string name="composer_dictation_invalid_server_url">Taluinnsláttarambætarans URL er ikki gild. Kanna hana í Innstillingum.</string>
     <string name="composer_dictation_server_unreachable">Fekk ikki samband við taluinnsláttarambætaran.</string>
     <string name="composer_dictation_server_error">Taluinnsláttarambætarin svaraði við feili (%1$d).</string>

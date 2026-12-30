@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">Der Mikrofonzugriff für OpenCode ist deaktiviert. Aktiviere ihn in den Einstellungen.</string>
     <string name="composer_dictation_locale_unsupported">Die Diktierfunktion ist für deine Sprache noch nicht verfügbar.</string>
     <string name="composer_dictation_audio_unavailable">Die Diktierfunktion konnte keine Audiositzung starten.</string>
-    <string name="composer_dictation_recognizer_failed">Diktat konnte nicht transkribiert werden (Fehler %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Diktat konnte nicht transkribiert werden</string>
     <string name="composer_dictation_invalid_server_url">Die URL des Diktat-Servers ist ungültig. Prüfe sie in den Einstellungen.</string>
     <string name="composer_dictation_server_unreachable">Der Diktat-Server ist nicht erreichbar.</string>
     <string name="composer_dictation_server_error">Der Diktat-Server hat einen Fehler (%1$d) gemeldet.</string>

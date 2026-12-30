@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode އަށް މައިކްރޮފޯން ބޭނުންކުރުން ވަނީ އޮފްކޮށްފައި. ސެޓިންގްސްއިން ހުއްދަ ދޭ.</string>
     <string name="composer_dictation_locale_unsupported">ތިބާގެ ބަހަށް އަޑުން ލިޔުން އަދި ލިބެން ނެތް.</string>
     <string name="composer_dictation_audio_unavailable">އަޑުން ލިޔުމަށް އޯޑިއޯ ސެޝަނެއް ނުފެށުނު.</string>
-    <string name="composer_dictation_recognizer_failed">އަޑު ލިޔުމަށް ބަދަލު ނުކުރެވުނު (އެރަރ %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">އަޑު ލިޔުމަށް ބަދަލު ނުކުރެވުނު</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">އަޕްލޯޑްކުރަމުން، %1$s</string>

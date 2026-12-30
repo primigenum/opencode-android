@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">دسترسی به میکروفون برای OpenCode خاموش است. آن را در تنظیمات فعال کنید.</string>
     <string name="composer_dictation_locale_unsupported">تایپ صوتی هنوز برای زبان شما در دسترس نیست.</string>
     <string name="composer_dictation_audio_unavailable">تایپ صوتی نتوانست جلسه صوتی را شروع کند.</string>
-    <string name="composer_dictation_recognizer_failed">تبدیل تایپ صوتی به متن ممکن نشد (خطای %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">تبدیل تایپ صوتی به متن ممکن نشد</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">در حال بارگذاری، %1$s</string>

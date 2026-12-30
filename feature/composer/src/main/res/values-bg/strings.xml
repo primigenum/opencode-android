@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">Достъпът до микрофона е изключен за OpenCode. Активирайте го в настройките.</string>
     <string name="composer_dictation_locale_unsupported">Диктуването все още не е налично за вашия език.</string>
     <string name="composer_dictation_audio_unavailable">Неуспешно стартиране на аудиосесия за диктуване.</string>
-    <string name="composer_dictation_recognizer_failed">Неуспешно разпознаване на диктувания текст (грешка %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Неуспешно разпознаване на диктувания текст</string>
     <string name="composer_dictation_invalid_server_url">URL адресът на сървъра за диктуване не е валиден. Проверете го в настройките.</string>
     <string name="composer_dictation_server_unreachable">Неуспешно свързване със сървъра за диктуване.</string>
     <string name="composer_dictation_server_error">Сървърът за диктуване върна грешка (%1$d).</string>

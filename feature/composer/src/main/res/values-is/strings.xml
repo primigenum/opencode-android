@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">Slökkt er á aðgangi OpenCode að hljóðnema. Virkjaðu hann í stillingum.</string>
     <string name="composer_dictation_locale_unsupported">Talinnsláttur er ekki enn í boði á þínu tungumáli.</string>
     <string name="composer_dictation_audio_unavailable">Ekki tókst að hefja hljóðupptöku fyrir talinnslátt.</string>
-    <string name="composer_dictation_recognizer_failed">Ekki tókst að breyta tali í texta (villa %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Ekki tókst að breyta tali í texta</string>
     <string name="composer_dictation_invalid_server_url">URL raddinnsláttarþjónsins er ekki gilt. Athugaðu það í Stillingum.</string>
     <string name="composer_dictation_server_unreachable">Ekki náðist samband við raddinnsláttarþjóninn.</string>
     <string name="composer_dictation_server_error">Raddinnsláttarþjónninn svaraði með villu (%1$d).</string>

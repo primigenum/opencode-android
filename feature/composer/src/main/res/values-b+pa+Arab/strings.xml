@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode لئی مائیکروفون دی رسائی بند اے۔ ایس نوں ترتیبات وچ چالو کرو۔</string>
     <string name="composer_dictation_locale_unsupported">تہاڈی بولی لئی ڈکٹیشن ہلے دستیاب نئیں اے۔</string>
     <string name="composer_dictation_audio_unavailable">ڈکٹیشن آڈیو سیشن شروع نئیں کر سکیا۔</string>
-    <string name="composer_dictation_recognizer_failed">ڈکٹیشن نوں لکھت وچ نئیں بدلیا جا سکیا (غلطی %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">ڈکٹیشن نوں لکھت وچ نئیں بدلیا جا سکیا</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">اپ لوڈ ہو رہیا اے، %1$s</string>

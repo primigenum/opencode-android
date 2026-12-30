@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode üçin mikrofona giriş ýapyk. Sazlamalarda açyň.</string>
     <string name="composer_dictation_locale_unsupported">Diliňiz üçin ses bilen ýazmak entek elýeterli däl.</string>
     <string name="composer_dictation_audio_unavailable">Ses bilen ýazmak üçin ses sessiýasyny başladyp bolmady.</string>
-    <string name="composer_dictation_recognizer_failed">Sesi tekste öwrüp bolmady (ýalňyşlyk %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Sesi tekste öwrüp bolmady</string>
     <string name="composer_dictation_invalid_server_url">Ses bilen ýazmak serweriniň URL-i dogry däl. Ony Sazlamalarda barlaň.</string>
     <string name="composer_dictation_server_unreachable">Ses bilen ýazmak serweri bilen birigip bolmady.</string>
     <string name="composer_dictation_server_error">Ses bilen ýazmak serweri ýalňyşlyk bilen jogap berdi (%1$d).</string>

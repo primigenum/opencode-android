@@ -8,6 +8,7 @@ import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
+import ai.opencode.core.strings.localized
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
@@ -421,10 +422,15 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
                     error is CancellationException -> Action.Stopped(errorMessage = null, recording = recording)
                     error is DictationNoSpeech ->
                         Action.Stopped(errorMessage = null, recording = recording, notice = Notice.NoSpeech)
-                    else -> Action.Stopped(
-                        errorMessage = (error as? DictationError)?.errorDescription ?: error.message,
-                        recording = recording,
-                    )
+                    error is DictationError -> Action.Stopped(errorMessage = error.errorDescription, recording = recording)
+                    else -> {
+                        // Never the system's own text: it goes to the log.
+                        AppLog.voice.error("Dictation failed (${error::class.java.name})")
+                        Action.Stopped(
+                            errorMessage = localized(R.string.composer_dictation_recognizer_failed),
+                            recording = recording,
+                        )
+                    }
                 }
                 send(stopped)
             },

@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">Microfoontoegang staat uit voor OpenCode. Schakel deze in via Instellingen.</string>
     <string name="composer_dictation_locale_unsupported">Dicteren is nog niet beschikbaar voor je taal.</string>
     <string name="composer_dictation_audio_unavailable">Dicteren kon geen audiosessie starten.</string>
-    <string name="composer_dictation_recognizer_failed">Dicteren omzetten naar tekst mislukt (fout %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Dicteren omzetten naar tekst mislukt</string>
     <string name="composer_dictation_invalid_server_url">De URL van de dicteerserver is ongeldig. Controleer deze in Instellingen.</string>
     <string name="composer_dictation_server_unreachable">Dicteerserver niet bereikbaar.</string>
     <string name="composer_dictation_server_error">De dicteerserver reageerde met een fout (%1$d).</string>

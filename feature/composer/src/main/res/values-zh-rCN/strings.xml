@@ -183,7 +183,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode 的麦克风权限已关闭，请在设置中开启。</string>
     <string name="composer_dictation_locale_unsupported">听写暂不支持你的语言。</string>
     <string name="composer_dictation_audio_unavailable">听写无法启动音频会话。</string>
-    <string name="composer_dictation_recognizer_failed">无法将听写转换为文字（错误 %1$d）</string>
+    <string name="composer_dictation_recognizer_failed">无法将听写转换为文字</string>
     <string name="composer_dictation_invalid_server_url">听写服务器的 URL 无效。请在设置中检查。</string>
     <string name="composer_dictation_server_unreachable">无法连接到听写服务器。</string>
     <string name="composer_dictation_server_error">听写服务器返回了错误（%1$d）。</string>

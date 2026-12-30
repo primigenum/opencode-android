@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode üçün mikrofona giriş bağlıdır. Tənzimləmələrdə aktivləşdirin.</string>
     <string name="composer_dictation_locale_unsupported">Diliniz üçün diktə hələ əlçatan deyil.</string>
     <string name="composer_dictation_audio_unavailable">Diktə üçün səs sessiyası başladıla bilmədi.</string>
-    <string name="composer_dictation_recognizer_failed">Diktəni mətnə çevirmək mümkün olmadı (xəta %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Diktəni mətnə çevirmək mümkün olmadı</string>
     <string name="composer_dictation_invalid_server_url">Diktə serverinin URL-i düzgün deyil. Onu Tənzimləmələrdə yoxlayın.</string>
     <string name="composer_dictation_server_unreachable">Diktə serveri ilə əlaqə qurmaq mümkün olmadı.</string>
     <string name="composer_dictation_server_error">Diktə serveri xəta ilə cavab verdi (%1$d).</string>

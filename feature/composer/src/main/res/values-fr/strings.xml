@@ -189,7 +189,7 @@
     <string name="composer_dictation_microphone_denied">L’accès au microphone est désactivé pour OpenCode. Activez-le dans les paramètres.</string>
     <string name="composer_dictation_locale_unsupported">La dictée n’est pas encore disponible dans votre langue.</string>
     <string name="composer_dictation_audio_unavailable">La dictée n’a pas pu démarrer de session audio.</string>
-    <string name="composer_dictation_recognizer_failed">Impossible de transcrire la dictée (erreur %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Impossible de transcrire la dictée</string>
     <string name="composer_dictation_invalid_server_url">L’URL du serveur de dictée n’est pas valide. Vérifiez-la dans les paramètres.</string>
     <string name="composer_dictation_server_unreachable">Impossible de joindre le serveur de dictée.</string>
     <string name="composer_dictation_server_error">Le serveur de dictée a renvoyé une erreur (%1$d).</string>

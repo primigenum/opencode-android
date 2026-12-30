@@ -192,7 +192,7 @@
     <string name="composer_dictation_microphone_denied">Dostop do mikrofona je za OpenCode izklopljen. Omogočite ga v nastavitvah.</string>
     <string name="composer_dictation_locale_unsupported">Narekovanje za vaš jezik še ni na voljo.</string>
     <string name="composer_dictation_audio_unavailable">Zvočne seje za narekovanje ni bilo mogoče začeti.</string>
-    <string name="composer_dictation_recognizer_failed">Narekovanja ni bilo mogoče prepisati (napaka %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Narekovanja ni bilo mogoče prepisati</string>
     <string name="composer_dictation_invalid_server_url">URL strežnika za narekovanje ni veljaven. Preverite ga v nastavitvah.</string>
     <string name="composer_dictation_server_unreachable">Strežnik za narekovanje ni dosegljiv.</string>
     <string name="composer_dictation_server_error">Strežnik za narekovanje je vrnil napako (%1$d).</string>

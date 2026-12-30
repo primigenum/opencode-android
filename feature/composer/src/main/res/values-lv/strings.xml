@@ -189,7 +189,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode piekļuve mikrofonam ir izslēgta. Iespējo to iestatījumos.</string>
     <string name="composer_dictation_locale_unsupported">Diktēšana tavā valodā vēl nav pieejama.</string>
     <string name="composer_dictation_audio_unavailable">Neizdevās sākt audio sesiju diktēšanai.</string>
-    <string name="composer_dictation_recognizer_failed">Neizdevās pārvērst diktēto tekstā (kļūda %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Neizdevās pārvērst diktēto tekstā</string>
     <string name="composer_dictation_invalid_server_url">Diktēšanas servera URL nav derīgs. Pārbaudi to iestatījumos.</string>
     <string name="composer_dictation_server_unreachable">Neizdevās sasniegt diktēšanas serveri.</string>
     <string name="composer_dictation_server_error">Diktēšanas serveris atbildēja ar kļūdu (%1$d).</string>

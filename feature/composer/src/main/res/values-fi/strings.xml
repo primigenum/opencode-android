@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode ei saa käyttää mikrofonia. Salli käyttö asetuksissa.</string>
     <string name="composer_dictation_locale_unsupported">Sanelu ei ole vielä käytettävissä kielelläsi.</string>
     <string name="composer_dictation_audio_unavailable">Sanelun ääni-istunnon aloitus epäonnistui.</string>
-    <string name="composer_dictation_recognizer_failed">Sanelun muuttaminen tekstiksi epäonnistui (virhe %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Sanelun muuttaminen tekstiksi epäonnistui</string>
     <string name="composer_dictation_invalid_server_url">Sanelupalvelimen URL ei ole kelvollinen. Tarkista se asetuksista.</string>
     <string name="composer_dictation_server_unreachable">Sanelupalvelimeen ei saatu yhteyttä.</string>
     <string name="composer_dictation_server_error">Sanelupalvelin palautti virheen (%1$d).</string>

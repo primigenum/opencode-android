@@ -186,7 +186,7 @@
     <string name="composer_dictation_microphone_denied">הגישה למיקרופון כבויה עבור OpenCode. הפעל אותה בהגדרות.</string>
     <string name="composer_dictation_locale_unsupported">הכתבה עדיין לא זמינה בשפה שלך.</string>
     <string name="composer_dictation_audio_unavailable">ההכתבה לא הצליחה להפעיל את האודיו.</string>
-    <string name="composer_dictation_recognizer_failed">לא ניתן לתמלל את ההכתבה (שגיאה %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">לא ניתן לתמלל את ההכתבה</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">מעלה, %1$s</string>
