@@ -1,5 +1,7 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.haptics.Haptic
+import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.transcript.TranscriptDisclosureState
@@ -361,6 +363,38 @@ class InlineRowsTests {
         state.finishTool(kind, "closed")
         assertFalse(state.isOpen(kind, "closed", startsOpen = true, running = false))
         assertFalse(state.isOpen(kind, "closed", startsOpen = true))
+    }
+
+    @Test fun expandingADisclosurePlaysSelectionAndClosingStaysQuiet() {
+        val log = mutableListOf<Haptic>()
+        val state = TranscriptDisclosureState(haptics = HapticsClient(play = { log.add(it) }))
+        var playedBeforeAnimating: List<Haptic>? = null
+        state.animateToggle = { _, _, _, toggle ->
+            playedBeforeAnimating = log.toList()
+            toggle()
+        }
+
+        state.toggle(TranscriptDisclosureState.Kind.ToolGroups, "group-1", entryID = "entry-1")
+        assertEquals("Plays at press time before the motion starts", listOf(Haptic.selection), playedBeforeAnimating)
+        assertEquals(listOf(Haptic.selection), log)
+
+        state.toggle(TranscriptDisclosureState.Kind.ToolGroups, "group-1", entryID = "entry-1")
+        assertEquals("Closing stays quiet", listOf(Haptic.selection), log)
+
+        val others = listOf(
+            TranscriptDisclosureState.Kind.Tools,
+            TranscriptDisclosureState.Kind.Compactions,
+            TranscriptDisclosureState.Kind.UserMessages,
+            TranscriptDisclosureState.Kind.LinkLists,
+        )
+        for (kind in others) state.toggle(kind, "id", entryID = "entry-2")
+        assertEquals(List(5) { Haptic.selection }, log)
+
+        for (kind in others) state.toggle(kind, "id", entryID = "entry-2")
+        assertEquals("Closing any disclosure kind stays quiet", 5, log.size)
+
+        state.toggle(TranscriptDisclosureState.Kind.Tools, "shown", entryID = "entry-3", startsOpen = true)
+        assertEquals("Closing a row that started open stays quiet", 5, log.size)
     }
 
     @Test fun aThoughtWithoutRunTrackingIsNotAutoClosed() {
