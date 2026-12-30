@@ -463,6 +463,31 @@ class DrawerSessionPagesTests {
         h.skipInFlightEffects()
     }
 
+    @Test
+    fun unexpectedExceptionInPageReadClearsLoadingInsteadOfLockingPagination() = homeTest { h ->
+        val first = session("s1", "First", updated = 2)
+        val initial = h.state(listOf(first)).let { s ->
+            s.copy(sessionPages = s.sessionPages.copy(older = SessionPageCursor(next = "cursor-1")))
+        }
+        val store = h.store(initial) {
+            this[Clock] = ImmediateClock()
+            this[OpenCodeClient] = client {
+                copy(
+                    sessionPage = { _, _, _ -> throw IllegalStateException("malformed payload") },
+                    homeSnapshot = { _ -> pageSnapshot(listOf(first), "cursor-1") },
+                    homeAttention = { _, _, _ -> emptySet() },
+                )
+            }
+        }
+        store.exhaustive = false
+        store.send(Action.SessionPages(SessionPagesAction.LoadMoreRequested))
+        store.receivePages(SessionPagesAction.OlderLoaded::class)
+        assertEquals(false, store.state.sessionPages.older.isLoading)
+        assertEquals(true, store.state.sessionPages.older.failed)
+        assertEquals(DrawerListFooter.failed, store.state.drawerListFooter)
+        h.skipInFlightEffects()
+    }
+
     private suspend fun <T : SessionPagesAction> TestStore<HomeFeature.State, Action>.receivePages(
         case: KClass<T>,
         update: ((HomeFeature.State) -> HomeFeature.State)? = null,

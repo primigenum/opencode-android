@@ -248,10 +248,13 @@ fun Modifier.drawerDirectionalPan(
                 var chosen = false
                 var revealing = false
                 var chosenAt = 0f
+                var finished = false
+                try {
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
                     val change = event.changes.firstOrNull { it.id == pointerId }
                     if (change == null || !change.pressed) {
+                        finished = true
                         if (chosen) {
                             if (change != null) {
                                 tracker.addPointerInputChange(change)
@@ -297,6 +300,9 @@ fun Modifier.drawerDirectionalPan(
                             onPan(DrawerPanEvent.Began(revealing, finger, 0f))
                         }
                     }
+                }
+                } finally {
+                    if (chosen && !finished) onPan(DrawerPanEvent.Cancelled(revealing))
                 }
             }
         }

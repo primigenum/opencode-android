@@ -312,6 +312,8 @@ class SessionDrawerController internal constructor(
         val wasSidebar = sidebarInitialized && sidebarShown != null
         sidebarInitialized = true
         sidebarShown = shown
+        // A drag under way belonged to the previous layout mode.
+        cancelPanInFlight()
         // A return to the drawer still landing hands over to the sidebar.
         finishModeTransition()
         motion.recedes = shown == null

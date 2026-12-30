@@ -254,7 +254,7 @@ private suspend fun readSessionPage(
         Result.success(client.sessionPage(server, request, HomeFeature.sessionPageSize))
     } catch (cancellation: CancellationException) {
         throw cancellation
-    } catch (failure: OpenCodeClientError) {
+    } catch (failure: Exception) {
         Result.failure(failure)
     }
 
