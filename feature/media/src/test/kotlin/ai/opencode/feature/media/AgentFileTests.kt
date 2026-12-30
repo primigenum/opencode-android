@@ -526,6 +526,8 @@ class AgentMovieRangeTests {
 }
 
 /** Whether a file the agent names in its folder is there before its card shows. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class AgentFileCheckTests {
     @get:Rule val isolation = TestIsolationRule()
 
@@ -594,6 +596,17 @@ class AgentFileCheckTests {
         }
         assertEquals(AgentFileChecks.Result.Missing, check("/gone/a.png", 404))
         assertEquals(AgentFileChecks.Result.Found(file("/old/a.png")), check("/old/a.png", 500))
+    }
+
+    @Test
+    fun aFoldersListingIsReadOnlyUpToTheFile() = runTest {
+        val entries = List(5_000) { """{"path":"../shots/$it.png","type":"file"}""" }
+        val body = Buffer().writeUtf8("""{"location":{"directory":"/work/app"},"data":[${entries.joinToString(",")}]}""")
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("").body(body.asResponseBody()).build()
+        }.build()
+        assertEquals(AgentFileChecks.Result.Found(file("/work/shots/5.png")), AgentFileChecks.check(server, directory, file("/work/shots/5.png"), client))
+        assertFalse(body.exhausted())
     }
 
     @Test

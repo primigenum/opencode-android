@@ -7,6 +7,7 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.MachinePath
+import android.util.JsonReader
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -28,10 +29,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
@@ -260,16 +257,29 @@ class AgentFileChecks(
                 val url = server.endpoint("/api/fs/list", listOf("location[directory]" to directory, "path" to target.location)) ?: return true
                 server.authorize(Request.Builder().url(url)).build()
             }
-            val body = withContext(Dispatchers.IO) {
+            return withContext(Dispatchers.IO) {
                 client.newCall(request).await().use { response ->
                     AgentFileError.from(response.code)?.let { throw it }
-                    response.body.string()
+                    lists(JsonReader(response.body.charStream()), target.relativePath)
                 }
             }
-            val entries = Json.parseToJsonElement(body).jsonObject.getValue("data").jsonArray
-            for (entry in entries) {
-                val path = entry.jsonObject.getValue("path").jsonPrimitive.content
-                if (path.substringAfterLast('/').substringAfterLast('\\') == target.relativePath) return true
+        }
+
+        /** Whether a `{data: [{path}]}` listing has a file called [name], read an entry at a time since a folder can hold any number. */
+        private fun lists(listing: JsonReader, name: String): Boolean {
+            listing.beginObject()
+            while (listing.nextName() != "data") listing.skipValue()
+            listing.beginArray()
+            while (listing.hasNext()) {
+                listing.beginObject()
+                while (listing.nextName() != "path") listing.skipValue()
+                val path = listing.nextString()
+                if (path.substringAfterLast('/').substringAfterLast('\\') == name) return true
+                while (listing.hasNext()) {
+                    listing.nextName()
+                    listing.skipValue()
+                }
+                listing.endObject()
             }
             return false
         }
