@@ -634,6 +634,8 @@ fun HomeFeature.State.purgingSession(sessionID: String): HomeFeature.State {
     ServerSharedKeys.cachedTranscriptSnapshots().update { it.removeEntry(serverID, sessionID) }
     // The deleted session's saved draft goes too.
     dependency(ComposerPersistence).removeSession(serverID, sessionID)
+    val agentModels = shared(ServerSharedKeys.sessionAgentModels)
+    if (sessionID in agentModels.value) agentModels.update { it - sessionID }
     val key = sessionKey(sessionID)
     s = s.updatingPinnedSessionKeys { keys -> keys.filterNot { it == key } }
         .updatingOpenSessionKeys { keys -> keys.filterNot { it == key } }

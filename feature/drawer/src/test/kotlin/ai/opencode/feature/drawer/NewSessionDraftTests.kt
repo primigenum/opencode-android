@@ -148,7 +148,7 @@ class NewSessionDraftTests {
                 "modelsResponse.success",
             ) {
                 it.detail { d ->
-                    d.copy(isLoadingModels = false, models = listOf(model), currentModel = model.ref, agentSelection = d.agentSelection.copy(defaultModel = model))
+                    d.copy(isLoadingModels = false, models = listOf(model), currentModel = model.ref, agentSelection = d.agentSelection.copy(defaultModel = model, automaticModel = model.ref))
                 }
             }
             store.receive(

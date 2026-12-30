@@ -500,6 +500,7 @@ class VoiceModelToolsTests {
         favorites: Set<String> = emptySet(),
         defaultModel: OpenCodeModel? = null,
         levels: Map<String, String> = emptyMap(),
+        recents: List<String> = emptyList(),
     ): VoiceDelegatorWorkspace {
         val catalog = OpenCodeModelCatalog(models = catalog.models, defaultModel = defaultModel)
         val sessions = listOf(fable, docs)
@@ -537,6 +538,7 @@ class VoiceModelToolsTests {
                 explained = emptySet(),
                 favoriteModelIDs = favorites,
                 modelVariants = levels,
+                recentModelIDs = recents,
             ),
             effects = VoiceDelegatorWorkspace.Effects(
                 open = {},
@@ -753,9 +755,13 @@ class VoiceModelToolsTests {
         obj(workspace(calls, viewing = docs, draftModel = gpt, defaultModel = opus), "create_session", create)
         assertEquals("ses_new anthropic/claude-opus-4-6 -", calls.switched.value.last())
 
+        // The last model picked by hand comes before the server's default.
+        obj(workspace(calls, viewing = docs, defaultModel = opus, recents = listOf("anthropic/claude-sonnet-4-6")), "create_session", create)
+        assertEquals("ses_new anthropic/claude-sonnet-4-6 -", calls.switched.value.last())
+
         // A server that names no default picks the model itself.
         obj(workspace(calls, viewing = docs), "create_session", create)
-        assertEquals(3, calls.switched.value.size)
+        assertEquals(4, calls.switched.value.size)
     }
 
     @Test fun aDraftWhoseModelHasntLoadedStartsOnTheServersDefault() = toolTest {

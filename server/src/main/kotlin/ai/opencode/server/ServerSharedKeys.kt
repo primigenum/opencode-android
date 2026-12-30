@@ -14,6 +14,7 @@ import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.sharing.installHistory
 import ai.opencode.core.sharing.shared
 import ai.opencode.server.model.OpenCodeHomeSnapshot
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.coroutines.CoroutineScope
@@ -474,6 +475,13 @@ object ServerSharedKeys {
 
     /** Agent Selection: the agent picked in each session. */
     val sessionAgents = SharedKey.fileStorage<Map<String, String>>(FileDirectory.Documents, "session-agents.json", emptyMap())
+
+    /** The model each agent left in a session goes back to, by session and then agent. */
+    val sessionAgentModels = SharedKey.fileStorage<Map<String, Map<String, OpenCodeModelRef>>>(
+        FileDirectory.Documents,
+        "session-agent-models.json",
+        emptyMap(),
+    )
 
     /** Each saved server's last Home snapshot, keyed by its persistence ID. */
     val cachedHomeSnapshots = SharedKey.fileStorage<Map<String, CachedHomeSnapshot>>(FileDirectory.Caches, "home-snapshots.json", emptyMap())

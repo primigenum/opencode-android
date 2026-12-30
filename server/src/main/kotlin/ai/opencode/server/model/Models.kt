@@ -208,17 +208,40 @@ object ModelVariant {
     }.map { it.value }
 }
 
-data class OpenCodeModelCatalog(val models: List<OpenCodeModel>, val defaultModel: OpenCodeModel?) {
+data class OpenCodeModelCatalog(
+    val models: List<OpenCodeModel>,
+    val defaultModel: OpenCodeModel?,
+    /** The `model` the person's OpenCode config sets. */
+    val configuredModel: OpenCodeModelRef? = null,
+) {
     /**
-     * The model a new session starts on: the server's default (`model` in the person's OpenCode
-     * config), at the level last picked for it, since the default carries no variant. Null when the
-     * server names none.
+     * The model a new session starts on, as on the desktop app: the `model` the person's OpenCode
+     * config sets, else the most recent pick this catalog still offers ([recents], by
+     * [OpenCodeModel.id]), else the server's default. Each at the level last picked for it; a
+     * configured model without one takes its own variant. Null when the server names none.
      */
-    fun newSessionModel(levels: Map<String, String>): OpenCodeModelRef? {
+    fun newSessionModel(levels: Map<String, String>, recents: List<String>): OpenCodeModelRef? {
+        val configured = models.offered(configuredModel, levels)
+        if (configured != null) return configured
+        for (id in recents) {
+            val recent = models.firstOrNull { it.id == id } ?: continue
+            return recent.ref(recent.savedLevel(levels))
+        }
         val named = defaultModel ?: return null
         val model = models.model(named.ref) ?: named
         return model.ref(model.savedLevel(levels))
     }
+}
+
+/**
+ * [ref]'s model while the catalog offers it. The level last picked for the model, its default
+ * included, wins over the ref's own variant.
+ */
+fun List<OpenCodeModel>.offered(ref: OpenCodeModelRef?, levels: Map<String, String>): OpenCodeModelRef? {
+    if (ref == null) return null
+    val model = model(ref) ?: return null
+    val level = if (levels[model.id] == null && ref.variant in model.variants) ref.variant else model.savedLevel(levels)
+    return model.ref(level)
 }
 
 /**

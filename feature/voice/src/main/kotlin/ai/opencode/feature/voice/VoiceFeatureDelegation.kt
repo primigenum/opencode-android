@@ -232,6 +232,7 @@ internal fun VoiceFeature.delegateToDelegator(
         appLog = VoiceAppLog::recentLines,
         favoriteModelIDs = next.favoriteModelIDs,
         modelVariants = next.modelVariants,
+        recentModelIDs = next.recentModelIDs,
     )
     val viewingText = delegatorContext(next, otherRequests = maxOf(0, next.delegatorWork.size - 1))
     val text = VoiceDelegator.requestText(viewing = viewingText, conversation = next.tail.lines, request = request)

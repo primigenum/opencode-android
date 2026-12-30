@@ -44,6 +44,7 @@ import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeModelCatalog
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
@@ -762,6 +763,8 @@ class HomeFeatureTestsNavigation {
         assertTrue(h.shared(ServerSharedKeys.savedServers).isEmpty())
         store.receive(Action.AttentionRefreshed(emptySet())) { it.copy(noticeReadiness = HomeFeature.State.NoticeReadiness.settled) }
         val deletedCache = CachedHomeSnapshot(server.persistenceID, snapshot(emptyList()), capturedAt)
+        val kept = mapOf("ses_2" to mapOf("build" to OpenCodeModelRef("mini", "opencode")))
+        h.setShared(ServerSharedKeys.sessionAgentModels, kept + ("ses_1" to kept.getValue("ses_2")))
         store.send(Action.ServerEvent(OpenCodeServerEvent.SessionDeleted(sessionID = "ses_1"))) {
             it.copy(
                 sessions = emptyList(),
@@ -771,6 +774,7 @@ class HomeFeatureTestsNavigation {
             )
         }
         assertEquals(deletedCache, cached())
+        assertEquals(kept, h.shared(ServerSharedKeys.sessionAgentModels))
     }
 
     @Test

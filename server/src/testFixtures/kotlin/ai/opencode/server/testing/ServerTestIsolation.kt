@@ -21,6 +21,7 @@ class ServerTestIsolation : TestIsolationGuard.Plugin {
                 reset = { TestNetworkBlock.clearMocks() },
             ),
             TestIsolationGuard.sharedProbe("Shared.sessionAgents", ServerSharedKeys.sessionAgents),
+            TestIsolationGuard.sharedProbe("Shared.sessionAgentModels", ServerSharedKeys.sessionAgentModels),
             TestIsolationGuard.sharedProbe("Shared.knownPrimaryAgents", ServerSharedKeys.knownPrimaryAgents),
         )
     }
