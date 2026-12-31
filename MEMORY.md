@@ -13,7 +13,7 @@ Fallo reportado desde el dispositivo:
 5. gate `scripts/check.sh :feature:session :app`;
 6. verificación visual en `emulator-5554` con capturas 390x844 y 1280x800;
 7. `tester` M2 en sesión limpia sobre el diff;
-8. release `vX.Y.Z` solo con aprobación explícita; tag desde rama si la PR sigue abierta; asset APK + sha256; actualización in-app.
+8. mergear a `dev` publica la release `vX.Y.Z` por `ci.yml` con el OK del merge (ver Releases); asset APK + sha256; actualización in-app.
 
 Prohibido adb al móvil real; instalación por updater in-app.
 
@@ -26,6 +26,7 @@ Prohibido adb al móvil real; instalación por updater in-app.
 ## Releases
 
 - SemVer `vX.Y.Z` por `ci.yml` desde último tag (no `GITHUB_RUN_NUMBER`); `versionCode = 100000 + X*1000000 + Y*1000 + Z` (contrato desde `v0.3.0`, sin mapeo anterior; `X<=2000`, `Y,Z` en 0..999).
+- Push a `dev` (merge con el OK del usuario) publica la release: `ci.yml` firma el sideload y crea `vX.Y.Z` con `--target $GITHUB_SHA`; el OK del merge incluye la publicación, sin OK de release aparte ni tag manual; tras el merge se verifica el run de `dev` y se comunica la versión publicada.
 - Workflow `Release` (Play) inactivo: única release es el sideload, firmado con `SIDELOAD_KEYSTORE_BASE64` (mantener la clave: cambiarla rompe actualizaciones de apps instaladas).
 - 25 tags heredados de upstream borrados en origin (el clon local conserva tags heredados; no usarlos para versionar); publicadas v0.3.0 a v0.3.16 (2026-12-17).
 
