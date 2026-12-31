@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Salvestatud allalaadimistesse</string>
     <string name="media_file_save_failed">Faili salvestamine allalaadimistesse ebaõnnestus.</string>
     <string name="media_file_open_in_another_app">Ava teises rakenduses</string>
+    <string name="media_file_install_apk">Paigalda APK</string>
+    <string name="media_file_install_permission_message">Luba OpenCode\'il seadetes tundmatuid rakendusi paigaldada, seejärel tule tagasi.</string>
+    <string name="media_file_install_failed">Paigaldamise alustamine ebaõnnestus.</string>
     <string name="media_file_no_app_message">Ükski selle seadme rakendus ei saa seda faili avada. Salvesta või saada see mujale jagamise kaudu.</string>
     <string name="media_file_pdf_page_description">Lehekülg %1$d / %2$d</string>
 

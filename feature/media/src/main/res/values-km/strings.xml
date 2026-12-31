@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">បានរក្សាទុកក្នុងការទាញយក</string>
     <string name="media_file_save_failed">មិនអាចរក្សាទុកឯកសារក្នុងការទាញយកបានទេ។</string>
     <string name="media_file_open_in_another_app">បើកក្នុងកម្មវិធីផ្សេង</string>
+    <string name="media_file_install_apk">ដំឡើង APK</string>
+    <string name="media_file_install_permission_message">អនុញ្ញាតឱ្យ OpenCode ដំឡើងកម្មវិធីមិនស្គាល់នៅក្នុងការកំណត់ រួចត្រឡប់មកវិញ។</string>
+    <string name="media_file_install_failed">មិនអាចចាប់ផ្តើមការដំឡើងបានទេ។</string>
     <string name="media_file_no_app_message">គ្មានកម្មវិធីលើឧបករណ៍នេះអាចបើកឯកសារនេះបានទេ។ ចែករំលែកវាដើម្បីរក្សាទុក ឬផ្ញើទៅកន្លែងផ្សេង។</string>
     <string name="media_file_pdf_page_description">ទំព័រ %1$d ក្នុងចំណោម %2$d</string>
 

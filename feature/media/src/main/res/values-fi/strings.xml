@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Tallennettu latauksiin</string>
     <string name="media_file_save_failed">Tiedoston tallentaminen latauksiin epäonnistui.</string>
     <string name="media_file_open_in_another_app">Avaa toisessa sovelluksessa</string>
+    <string name="media_file_install_apk">Asenna APK</string>
+    <string name="media_file_install_permission_message">Salli OpenCoden asentaa tuntemattomia sovelluksia asetuksissa ja palaa sitten takaisin.</string>
+    <string name="media_file_install_failed">Asennuksen aloittaminen epäonnistui.</string>
     <string name="media_file_no_app_message">Mikään tämän laitteen sovellus ei voi avata tätä tiedostoa. Voit tallentaa sen tai lähettää sen muualle jakamalla.</string>
     <string name="media_file_pdf_page_description">Sivu %1$d / %2$d</string>
 

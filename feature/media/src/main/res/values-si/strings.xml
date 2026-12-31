@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">බාගැනීම් වෙත සුරැකුවා</string>
     <string name="media_file_save_failed">ගොනුව බාගැනීම් වෙත සුරැකීමට නොහැකි විය.</string>
     <string name="media_file_open_in_another_app">වෙනත් යෙදුමක විවෘත කරන්න</string>
+    <string name="media_file_install_apk">APK ස්ථාපනය කරන්න</string>
+    <string name="media_file_install_permission_message">සැකසීම් තුළ OpenCode වෙත නොදන්නා යෙදුම් ස්ථාපනය කිරීමට ඉඩ දී, ඉන්පසු ආපසු එන්න.</string>
+    <string name="media_file_install_failed">ස්ථාපනය ඇරඹීමට නොහැකි විය.</string>
     <string name="media_file_no_app_message">මෙම ගොනුව විවෘත කළ හැකි යෙදුමක් මෙම උපාංගයේ නැහැ. එය සුරැකීමට හෝ වෙනත් තැනකට යැවීමට බෙදාගන්න.</string>
     <string name="media_file_pdf_page_description">පිටු %2$dන් %1$d</string>
 

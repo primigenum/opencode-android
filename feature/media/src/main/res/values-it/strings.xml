@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Salvato in Download</string>
     <string name="media_file_save_failed">Impossibile salvare il file in Download.</string>
     <string name="media_file_open_in_another_app">Apri in un\'altra app</string>
+    <string name="media_file_install_apk">Installa APK</string>
+    <string name="media_file_install_permission_message">Consenti a OpenCode di installare app sconosciute nelle impostazioni, poi torna qui.</string>
+    <string name="media_file_install_failed">Impossibile avviare l\'installazione.</string>
     <string name="media_file_no_app_message">Nessuna app su questo dispositivo può aprire il file. Condividilo per salvarlo o inviarlo altrove.</string>
     <string name="media_file_pdf_page_description">Pagina %1$d di %2$d</string>
 

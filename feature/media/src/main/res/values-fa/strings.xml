@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">در دانلودها ذخیره شد</string>
     <string name="media_file_save_failed">ذخیره فایل در دانلودها ممکن نشد.</string>
     <string name="media_file_open_in_another_app">باز کردن در برنامه دیگر</string>
+    <string name="media_file_install_apk">نصب APK</string>
+    <string name="media_file_install_permission_message">در تنظیمات به OpenCode اجازه دهید برنامه‌های ناشناخته را نصب کند، سپس برگردید.</string>
+    <string name="media_file_install_failed">شروع نصب ممکن نشد.</string>
     <string name="media_file_no_app_message">هیچ برنامه‌ای در این دستگاه نمی‌تواند این فایل را باز کند. برای ذخیره یا ارسال به جای دیگر، آن را به اشتراک بگذارید.</string>
     <string name="media_file_pdf_page_description">صفحه %1$d از %2$d</string>
 

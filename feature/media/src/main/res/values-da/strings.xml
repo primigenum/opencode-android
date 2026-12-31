@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Gemt i Downloads</string>
     <string name="media_file_save_failed">Kunne ikke gemme filen i Downloads.</string>
     <string name="media_file_open_in_another_app">Åbn i en anden app</string>
+    <string name="media_file_install_apk">Installer APK</string>
+    <string name="media_file_install_permission_message">Tillad OpenCode at installere ukendte apps i Indstillinger, og vend derefter tilbage.</string>
+    <string name="media_file_install_failed">Kunne ikke starte installationen.</string>
     <string name="media_file_no_app_message">Ingen app på denne enhed kan åbne filen. Del den for at gemme den eller sende den et andet sted hen.</string>
     <string name="media_file_pdf_page_description">Side %1$d af %2$d</string>
 

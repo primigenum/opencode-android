@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">נשמר בהורדות</string>
     <string name="media_file_save_failed">לא ניתן לשמור את הקובץ בהורדות.</string>
     <string name="media_file_open_in_another_app">פתח באפליקציה אחרת</string>
+    <string name="media_file_install_apk">התקן APK</string>
+    <string name="media_file_install_permission_message">אפשר ל-OpenCode להתקין אפליקציות לא ידועות בהגדרות, ואז חזור.</string>
+    <string name="media_file_install_failed">לא ניתן להתחיל את ההתקנה.</string>
     <string name="media_file_no_app_message">אין במכשיר הזה אפליקציה שיכולה לפתוח את הקובץ. שתף אותו כדי לשמור או לשלוח למקום אחר.</string>
     <string name="media_file_pdf_page_description">עמוד %1$d מתוך %2$d</string>
 

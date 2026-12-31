@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Yuklanmalarga saqlandi</string>
     <string name="media_file_save_failed">Faylni yuklanmalarga saqlab bo‘lmadi.</string>
     <string name="media_file_open_in_another_app">Boshqa ilovada ochish</string>
+    <string name="media_file_install_apk">APK o‘rnatish</string>
+    <string name="media_file_install_permission_message">OpenCode’ga noma’lum ilovalarni o‘rnatishga Sozlamalarda ruxsat bering, so‘ng qaytib keling.</string>
+    <string name="media_file_install_failed">O‘rnatishni boshlab bo‘lmadi.</string>
     <string name="media_file_no_app_message">Bu qurilmada faylni ocha oladigan ilova yo‘q. Saqlash yoki boshqa joyga yuborish uchun uni ulashing.</string>
     <string name="media_file_pdf_page_description">%2$d sahifadan %1$d-sahifa</string>
 

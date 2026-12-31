@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">In Downloads gespeichert</string>
     <string name="media_file_save_failed">Die Datei konnte nicht in Downloads gespeichert werden.</string>
     <string name="media_file_open_in_another_app">In anderer App öffnen</string>
+    <string name="media_file_install_apk">APK installieren</string>
+    <string name="media_file_install_permission_message">Erlaube OpenCode in den Einstellungen, unbekannte Apps zu installieren, und komm dann zurück.</string>
+    <string name="media_file_install_failed">Installation konnte nicht gestartet werden.</string>
     <string name="media_file_no_app_message">Keine App auf diesem Gerät kann diese Datei öffnen. Teile sie, um sie zu speichern oder anderswohin zu senden.</string>
     <string name="media_file_pdf_page_description">Seite %1$d von %2$d</string>
 

@@ -42,6 +42,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.view.accessibility.AccessibilityManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -140,6 +143,14 @@ val TranscriptImagePreview.Page.displayTitle: String?
 
 enum class DocumentStatus { Saving, Saved, SaveFailed, NoApp }
 
+/** Where installing the open APK stands. */
+sealed interface ApkInstallState {
+    data object Idle : ApkInstallState
+    data class PermissionRequired(val file: File) : ApkInstallState
+    data class Installing(val file: File) : ApkInstallState
+    data object Failed : ApkInstallState
+}
+
 data class DrawingHandOff(val target: String, val image: Bitmap, val drawing: ImageDrawing)
 
 /** What the viewer tells the person about the last save, shown as an accessible notice. */
@@ -159,6 +170,7 @@ class FullscreenViewerFeature(
         val filePath: List<TranscriptImagePreview.Page> = emptyList(),
         val shareError: MediaExportError? = null,
         val documentStatus: DocumentStatus? = null,
+        val apkInstall: ApkInstallState = ApkInstallState.Idle,
         val isShowingControls: Boolean = true,
         val isSaving: Boolean = false,
         val saveMessage: SaveMessage? = null,
@@ -207,6 +219,10 @@ class FullscreenViewerFeature(
         data object SourceTapped : Action
         data object WrapTapped : Action
         data class ExternalOpenTapped(val file: File) : Action
+        data class InstallApkTapped(val file: File) : Action
+        data object ApkInstallResumed : Action
+        data class ApkInstallResumeFinished(val launched: Boolean) : Action
+        data class ApkInstallFinished(val result: AgentFileInstallResult) : Action
         data class DownloadFinished(val saved: Boolean) : Action
         data class FileImageLoaded(val file: AgentFileDestination, val image: Bitmap) : Action
         data object RemoveTapped : Action
@@ -226,6 +242,7 @@ class FullscreenViewerFeature(
 
     private object ExportSlot
     private object DrawingSlot
+    private object ApkInstallSlot
 
     private val body: Reducer<State, Action> = ifLet(
         id = DrawingSlot,
@@ -245,8 +262,8 @@ class FullscreenViewerFeature(
         is Action.PageSelected -> if (!state.isDismissed && !state.isDiscarded && state.filePath.isEmpty() &&
             state.selectedID != action.id && state.preview.pages.any { it.id == action.id }
         ) {
-            val next = loadSelection(state.copy(selectedID = action.id))
-            Reduced(next.state, Effect.merge(Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID))), next.effect))
+            val next = loadSelection(state.copy(selectedID = action.id, apkInstall = ApkInstallState.Idle))
+            Reduced(next.state, Effect.merge(Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID), ApkInstallSlot)), next.effect))
         } else Reduced(state)
 
         Action.FilmstripScrubBegan -> {
@@ -261,8 +278,8 @@ class FullscreenViewerFeature(
             if (gallery != null && gallery.pages.any { it.id == gallery.id } && gallery.pages.all { gallery.pagesThrough(it) }) {
                 val back = DocumentReturn(state.preview, state.selectedID, state.filePath, state.isShowingControls)
                 val next = loadSelection(state.copy(preview = gallery, selectedID = gallery.id, filePath = emptyList(),
-                    coveredDocument = back, documentStatus = null, shareError = null, isShowingControls = true))
-                Reduced(next.state, Effect.merge(Effect.cancel(ExportSlot), next.effect))
+                    coveredDocument = back, documentStatus = null, apkInstall = ApkInstallState.Idle, shareError = null, isShowingControls = true))
+                Reduced(next.state, Effect.merge(Effect.cancel(listOf(ExportSlot, ApkInstallSlot)), next.effect))
             } else navigate(state, state.filePath + TranscriptImagePreview.Page(action.file))
         } else Reduced(state)
         Action.BackTapped -> when {
@@ -270,8 +287,9 @@ class FullscreenViewerFeature(
             state.coveredDocument != null -> {
                 val back = state.coveredDocument
                 Reduced(state.copy(preview = back.preview, selectedID = back.selectedID, filePath = back.path,
-                    coveredDocument = null, isShowingControls = back.controls, drawing = null, shareError = null, documentStatus = null),
-                    Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID))))
+                    coveredDocument = null, isShowingControls = back.controls, drawing = null, shareError = null,
+                    documentStatus = null, apkInstall = ApkInstallState.Idle),
+                    Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID), ApkInstallSlot)))
             }
             else -> Reduced(state)
         }
@@ -301,6 +319,44 @@ class FullscreenViewerFeature(
                     val opened = client.view(action.file, reference.mime)
                     Reduced(state.copy(documentStatus = if (opened) null else DocumentStatus.NoApp))
                 }
+            }
+        }
+        is Action.InstallApkTapped -> {
+            val reference = state.selectedPage?.file?.reference
+            when {
+                reference == null || !isApkFileName(reference.name) || state.isDismissed || state.isDiscarded -> Reduced(state)
+                state.apkInstall is ApkInstallState.Installing -> Reduced(state)
+                else -> startApkInstall(state, action.file)
+            }
+        }
+        Action.ApkInstallResumed -> when (val current = state.apkInstall) {
+            is ApkInstallState.PermissionRequired -> {
+                if (dependency(AgentFileInstallClient).canRequestPackageInstalls()) startApkInstall(state, current.file) else Reduced(state)
+            }
+            is ApkInstallState.Installing -> {
+                val client = dependency(AgentFileInstallClient)
+                Reduced(state, Effect.run { send -> send(Action.ApkInstallResumeFinished(client.launchPendingConfirmation())) })
+            }
+            else -> Reduced(state)
+        }
+        is Action.ApkInstallResumeFinished -> when {
+            // No deferred dialog left to show: the system dialog is gone (installed or dismissed),
+            // so go back to Idle to re-enable the install button for another try.
+            state.apkInstall is ApkInstallState.Installing && !action.launched ->
+                Reduced(state.copy(apkInstall = ApkInstallState.Idle))
+            else -> Reduced(state)
+        }
+        is Action.ApkInstallFinished -> {
+            val current = state.apkInstall as? ApkInstallState.Installing
+            when {
+                current == null -> Reduced(state)
+                action.result == AgentFileInstallResult.Started -> Reduced(state)
+                action.result == AgentFileInstallResult.PermissionRequired -> {
+                    val client = dependency(AgentFileInstallClient)
+                    Reduced(state.copy(apkInstall = ApkInstallState.PermissionRequired(current.file)),
+                        Effect.run { _ -> client.openInstallPermissionSettings() })
+                }
+                else -> Reduced(state.copy(apkInstall = ApkInstallState.Failed))
             }
         }
         is Action.DownloadFinished -> Reduced(state.copy(documentStatus = if (action.saved) DocumentStatus.Saved else DocumentStatus.SaveFailed))
@@ -351,7 +407,8 @@ class FullscreenViewerFeature(
 
         Action.ImageTapped -> Reduced(state.copy(isShowingControls = !state.isShowingControls))
 
-        Action.CloseTapped -> Reduced(state.copy(isDismissed = true, drawing = null), Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID))))
+        Action.CloseTapped -> Reduced(state.copy(isDismissed = true, drawing = null, apkInstall = ApkInstallState.Idle),
+            Effect.cancel(listOf(ExportSlot, PageLoadID(state.selectedID), ApkInstallSlot)))
 
         is Action.SaveTapped -> {
             val page = state.selectedPage
@@ -471,11 +528,12 @@ class FullscreenViewerFeature(
                 val removed = pages.removeAt(index)
                 val removedEffect = Effect.send(Action.Delegate(Action.DelegateAction.Removed(removed.id)))
                 if (pages.isEmpty()) {
-                    Reduced(state.copy(isDiscarded = true), Effect.merge(Effect.cancel(listOf(ExportSlot, PageLoadID(removed.id))), removedEffect))
+                    Reduced(state.copy(isDiscarded = true, apkInstall = ApkInstallState.Idle),
+                        Effect.merge(Effect.cancel(listOf(ExportSlot, PageLoadID(removed.id), ApkInstallSlot)), removedEffect))
                 } else {
                     val next = loadSelection(state.copy(preview = state.preview.copy(pages = pages),
-                        selectedID = pages[min(index, pages.lastIndex)].id))
-                    Reduced(next.state, Effect.merge(Effect.cancel(listOf(ExportSlot, PageLoadID(removed.id))), Effect.concatenate(removedEffect, next.effect)))
+                        selectedID = pages[min(index, pages.lastIndex)].id, apkInstall = ApkInstallState.Idle))
+                    Reduced(next.state, Effect.merge(Effect.cancel(listOf(ExportSlot, PageLoadID(removed.id), ApkInstallSlot)), Effect.concatenate(removedEffect, next.effect)))
                 }
             }
         }
@@ -512,14 +570,30 @@ class FullscreenViewerFeature(
         is Action.Delegate -> Reduced(state)
     }
 
+    private fun startApkInstall(state: State, file: File): Reduced<State, Action> {
+        val client = dependency(AgentFileInstallClient)
+        return if (!client.canRequestPackageInstalls()) {
+            Reduced(
+                state.copy(apkInstall = ApkInstallState.PermissionRequired(file)),
+                Effect.run { _ -> client.openInstallPermissionSettings() },
+            )
+        } else {
+            Reduced(
+                state.copy(apkInstall = ApkInstallState.Installing(file)),
+                Effect.run { send -> send(Action.ApkInstallFinished(client.install(file))) }
+                    .cancellable(ApkInstallSlot, cancelInFlight = true),
+            )
+        }
+    }
+
     private fun State.withSelectedFile(page: TranscriptImagePreview.Page): State = if (filePath.isEmpty()) {
         withPage(preview.pages.indexOfFirst { it.id == selectedID }, page)
     } else copy(filePath = filePath.dropLast(1) + page)
 
     private fun navigate(state: State, path: List<TranscriptImagePreview.Page>): Reduced<State, Action> = Reduced(
         state.copy(filePath = path, selectedID = path.lastOrNull()?.id ?: state.preview.id,
-            drawing = null, documentStatus = null, shareError = null),
-        Effect.cancel(ExportSlot),
+            drawing = null, documentStatus = null, apkInstall = ApkInstallState.Idle, shareError = null),
+        Effect.cancel(listOf(ExportSlot, ApkInstallSlot)),
     )
 
     private fun State.activePageIndex(id: String): Int =
@@ -721,6 +795,15 @@ fun FullscreenViewer(
         if (image != null && page.file != null) store.send(Action.FileImageLoaded(page.file, image))
     }
     OverlayBackHandler(enabled = !root && state.drawing == null) { store.send(Action.BackTapped) }
+    // Coming back from the unknown-apps settings screen retries a waiting install.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, store) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) store.send(Action.ApkInstallResumed)
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
 
     // The status bar and the image on screen, before the flight starts; again once a `media:<hash>`
     // page's image arrives.
@@ -823,7 +906,8 @@ fun FullscreenViewer(
                     contentAlignment = Alignment.Center,
                 ) {
                     AgentFilePage(file, wrapsLines, page.showsSource, state.documentStatus, background == Color.Transparent, pip,
-                        onOpen = { store.send(Action.OpenFile(it, documentGallery(it))) }, onExternalOpen = { store.send(Action.ExternalOpenTapped(it)) })
+                        onOpen = { store.send(Action.OpenFile(it, documentGallery(it))) }, onExternalOpen = { store.send(Action.ExternalOpenTapped(it)) },
+                        apkInstall = state.apkInstall, onInstallApk = { store.send(Action.InstallApkTapped(it)) })
                 }
                 else -> Unit
             }

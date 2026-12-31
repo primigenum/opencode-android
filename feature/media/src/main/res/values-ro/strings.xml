@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Salvat în Descărcări</string>
     <string name="media_file_save_failed">Nu s-a putut salva fișierul în Descărcări.</string>
     <string name="media_file_open_in_another_app">Deschide în altă aplicație</string>
+    <string name="media_file_install_apk">Instalează APK</string>
+    <string name="media_file_install_permission_message">Permite OpenCode să instaleze aplicații necunoscute din Setări, apoi revino.</string>
+    <string name="media_file_install_failed">Nu s-a putut porni instalarea.</string>
     <string name="media_file_no_app_message">Nicio aplicație de pe acest dispozitiv nu poate deschide fișierul. Distribuie-l pentru a-l salva sau a-l trimite în altă parte.</string>
     <string name="media_file_pdf_page_description">Pagina %1$d din %2$d</string>
 

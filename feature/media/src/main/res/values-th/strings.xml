@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">บันทึกลงในดาวน์โหลดแล้ว</string>
     <string name="media_file_save_failed">บันทึกไฟล์ลงในดาวน์โหลดไม่ได้</string>
     <string name="media_file_open_in_another_app">เปิดในแอปอื่น</string>
+    <string name="media_file_install_apk">ติดตั้ง APK</string>
+    <string name="media_file_install_permission_message">ไปที่การตั้งค่าเพื่ออนุญาตให้ OpenCode ติดตั้งแอปที่ไม่รู้จัก แล้วกลับมา</string>
+    <string name="media_file_install_failed">เริ่มการติดตั้งไม่ได้</string>
     <string name="media_file_no_app_message">ไม่มีแอปบนอุปกรณ์นี้ที่เปิดไฟล์นี้ได้ แชร์ไฟล์เพื่อบันทึกหรือส่งไปที่อื่น</string>
     <string name="media_file_pdf_page_description">หน้า %1$d จาก %2$d</string>
 

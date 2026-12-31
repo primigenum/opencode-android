@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Αποθηκεύτηκε στις λήψεις</string>
     <string name="media_file_save_failed">Αδυναμία αποθήκευσης του αρχείου στις λήψεις.</string>
     <string name="media_file_open_in_another_app">Άνοιγμα σε άλλη εφαρμογή</string>
+    <string name="media_file_install_apk">Εγκατάσταση APK</string>
+    <string name="media_file_install_permission_message">Επιτρέψτε στο OpenCode να εγκαθιστά άγνωστες εφαρμογές στις Ρυθμίσεις και μετά επιστρέψτε.</string>
+    <string name="media_file_install_failed">Αδυναμία έναρξης εγκατάστασης.</string>
     <string name="media_file_no_app_message">Καμία εφαρμογή σε αυτή τη συσκευή δεν μπορεί να ανοίξει το αρχείο. Κοινοποιήστε το για να το αποθηκεύσετε ή να το στείλετε αλλού.</string>
     <string name="media_file_pdf_page_description">Σελίδα %1$d από %2$d</string>
 

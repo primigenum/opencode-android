@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Запазено в Изтегляния</string>
     <string name="media_file_save_failed">Неуспешно запазване на файла в Изтегляния.</string>
     <string name="media_file_open_in_another_app">Отворете в друго приложение</string>
+    <string name="media_file_install_apk">Инсталирай APK</string>
+    <string name="media_file_install_permission_message">Разрешете на OpenCode да инсталира неизвестни приложения в Настройки, след което се върнете.</string>
+    <string name="media_file_install_failed">Инсталацията не можа да стартира.</string>
     <string name="media_file_no_app_message">Няма приложение на това устройство, което да отвори файла. Споделете го, за да го запазите или изпратите другаде.</string>
     <string name="media_file_pdf_page_description">Страница %1$d от %2$d</string>
 

@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Vistað í Niðurhal</string>
     <string name="media_file_save_failed">Ekki tókst að vista skrána í Niðurhal.</string>
     <string name="media_file_open_in_another_app">Opna í öðru forriti</string>
+    <string name="media_file_install_apk">Setja upp APK</string>
+    <string name="media_file_install_permission_message">Leyfðu OpenCode að setja upp óþekkt forrit í stillingum og komdu svo til baka.</string>
+    <string name="media_file_install_failed">Ekki tókst að hefja uppsetninguna.</string>
     <string name="media_file_no_app_message">Ekkert forrit í þessu tæki getur opnað skrána. Deildu henni til að vista hana eða senda annað.</string>
     <string name="media_file_pdf_page_description">Síða %1$d af %2$d</string>
 

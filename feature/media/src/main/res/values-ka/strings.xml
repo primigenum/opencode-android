@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">შენახულია ჩამოტვირთვებში</string>
     <string name="media_file_save_failed">ფაილის ჩამოტვირთვებში შენახვა ვერ მოხერხდა.</string>
     <string name="media_file_open_in_another_app">სხვა აპში გახსნა</string>
+    <string name="media_file_install_apk">APK-ის დაყენება</string>
+    <string name="media_file_install_permission_message">პარამეტრებში მისცით OpenCode-ს უცნობი აპების დაყენების ნება, შემდეგ დაბრუნდით.</string>
+    <string name="media_file_install_failed">დაყენების დაწყება ვერ მოხერხდა.</string>
     <string name="media_file_no_app_message">ამ მოწყობილობაზე ვერცერთი აპი ვერ ხსნის ამ ფაილს. გააზიარეთ, რომ შეინახოთ ან სხვაგან გაგზავნოთ.</string>
     <string name="media_file_pdf_page_description">გვერდი %1$d, სულ %2$d</string>
 

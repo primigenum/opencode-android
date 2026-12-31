@@ -8,6 +8,7 @@ import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodePrimaryButton
+import ai.opencode.core.ui.OpenCodeSecondaryButton
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -112,6 +113,8 @@ internal fun AgentFilePage(
     pip: AgentFilePictureInPicture?,
     onOpen: (AgentFileDestination) -> Unit,
     onExternalOpen: (java.io.File) -> Unit,
+    apkInstall: ApkInstallState = ApkInstallState.Idle,
+    onInstallApk: (java.io.File) -> Unit = {},
 ) {
     val reference = model.reference
     val markdown = LocalAgentFileMarkdown.current
@@ -138,7 +141,10 @@ internal fun AgentFilePage(
                 if (pdf != null) {
                     AgentPdfView(pdf, Modifier.testTag("agent-file-quick-look"))
                 } else {
-                    ExternalDocumentView(reference, status, { onExternalOpen(content.file) }, Modifier.testTag("agent-file-quick-look"))
+                    ExternalDocumentView(
+                        reference, status, { onExternalOpen(content.file) }, Modifier.testTag("agent-file-quick-look"),
+                        apkInstall, { onInstallApk(content.file) },
+                    )
                 }
             }
             is AgentFileViewerModel.Content.Text -> AgentCodeView(content.document, wrapsLines)
@@ -238,11 +244,17 @@ private fun FailedView(error: AgentFileError, onRetry: () -> Unit) {
 }
 
 internal val AgentFileReference.isApk: Boolean
-    get() = mime == AgentFileReference.mimeForExtension("apk")
+    get() = isApkFileName(name)
 
-/** Android requires install permission to open an APK directly. */
 @Composable
-private fun ExternalDocumentView(reference: AgentFileReference, status: DocumentStatus?, onOpen: () -> Unit, modifier: Modifier) {
+private fun ExternalDocumentView(
+    reference: AgentFileReference,
+    status: DocumentStatus?,
+    onOpen: () -> Unit,
+    modifier: Modifier,
+    apkInstall: ApkInstallState,
+    onInstallApk: () -> Unit,
+) {
     Column(
         modifier.padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -253,8 +265,26 @@ private fun ExternalDocumentView(reference: AgentFileReference, status: Document
             Text(reference.name, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center)
             Text(reference.typeLabel, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText)
         }
-        val label = if (reference.isApk) R.string.media_file_save_to_downloads else R.string.media_file_open_in_another_app
-        OpenCodePrimaryButton(text = stringResource(label), onClick = onOpen, enabled = status != DocumentStatus.Saving)
+        if (reference.isApk) {
+            OpenCodePrimaryButton(
+                text = stringResource(R.string.media_file_install_apk),
+                onClick = onInstallApk,
+                modifier = Modifier.testTag("apk-install-button"),
+                enabled = apkInstall !is ApkInstallState.Installing,
+            )
+            OpenCodeSecondaryButton(
+                text = stringResource(R.string.media_file_save_to_downloads),
+                onClick = onOpen,
+                modifier = Modifier.testTag("apk-save-button"),
+                enabled = status != DocumentStatus.Saving,
+            )
+        } else {
+            OpenCodePrimaryButton(
+                text = stringResource(R.string.media_file_open_in_another_app),
+                onClick = onOpen,
+                enabled = status != DocumentStatus.Saving,
+            )
+        }
         val message = when (status) {
             DocumentStatus.NoApp -> R.string.media_file_no_app_message
             DocumentStatus.Saved -> R.string.media_file_saved_to_downloads
@@ -271,6 +301,23 @@ private fun ExternalDocumentView(reference: AgentFileReference, status: Document
                     .widthIn(max = 280.dp)
                     .semantics { liveRegion = LiveRegionMode.Polite }
                     .testTag(if (status == DocumentStatus.NoApp) "agent-file-no-app" else "agent-file-save-status"),
+            )
+        }
+        val installMessage = when (apkInstall) {
+            is ApkInstallState.PermissionRequired -> R.string.media_file_install_permission_message
+            ApkInstallState.Failed -> R.string.media_file_install_failed
+            else -> null
+        }
+        if (reference.isApk && installMessage != null) {
+            Text(
+                stringResource(installMessage),
+                style = OpenCodeTextStyles.footnote,
+                color = OpenCodeTheme.colors.secondaryText,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .widthIn(max = 280.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite }
+                    .testTag("apk-install-message"),
             )
         }
     }

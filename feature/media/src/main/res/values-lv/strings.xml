@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Saglabāts lejupielādēs</string>
     <string name="media_file_save_failed">Neizdevās saglabāt failu lejupielādēs.</string>
     <string name="media_file_open_in_another_app">Atvērt citā lietotnē</string>
+    <string name="media_file_install_apk">Instalēt APK</string>
+    <string name="media_file_install_permission_message">Atļaujiet OpenCode iestatījumos instalēt nezināmas lietotnes, tad atgriezieties.</string>
+    <string name="media_file_install_failed">Neizdevās sākt instalēšanu.</string>
     <string name="media_file_no_app_message">Neviena lietotne šajā ierīcē nevar atvērt šo failu. Kopīgo to, lai saglabātu vai nosūtītu citur.</string>
     <string name="media_file_pdf_page_description">Lapa %1$d no %2$d</string>
 
