@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">በሌላ መተግበሪያ ክፈት</string>
     <string name="media_file_install_apk">APK ጫን</string>
     <string name="media_file_install_permission_message">OpenCode ያልታወቁ መተግበሪያዎችን እንዲጭን በቅንብሮች ውስጥ ፍቀድለት፣ ከዚያ ተመልስ።</string>
+    <string name="media_file_install_succeeded">APK ተጭኗል።</string>
     <string name="media_file_install_failed">መጫኑን መጀመር አልተቻለም።</string>
+    <string name="media_file_install_failed_blocked">ስርዓቱ መጫኑን አግዷል።</string>
+    <string name="media_file_install_failed_aborted">መጫኑ ተሰርዟል።</string>
+    <string name="media_file_install_failed_invalid">APK የተበላሸ ወይም ልክ ያልሆነ ነው።</string>
+    <string name="media_file_install_failed_conflict">ተመሳሳይ ፓኬጅ ያለው ሌላ መተግበሪያ አስቀድሞ ተጭኗል።</string>
+    <string name="media_file_install_failed_storage">APKን ለመጫን በቂ ማከማቻ የለም።</string>
+    <string name="media_file_install_failed_incompatible">ይህ APK ከዚህ መሣሪያ ጋር ተኳሃኝ አይደለም።</string>
     <string name="media_file_no_app_message">በዚህ መሣሪያ ላይ ይህን ፋይል የሚከፍት መተግበሪያ የለም። ለማስቀመጥ ወይም ወደ ሌላ ቦታ ለመላክ ያጋሩት።</string>
     <string name="media_file_pdf_page_description">ገጽ %1$d ከ%2$d</string>
 

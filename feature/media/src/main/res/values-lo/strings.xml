@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">ເປີດໃນແອັບອື່ນ</string>
     <string name="media_file_install_apk">ຕິດຕັ້ງ APK</string>
     <string name="media_file_install_permission_message">ອະນຸຍາດໃຫ້ OpenCode ຕິດຕັ້ງແອັບທີ່ບໍ່ຮູ້ຈັກໃນການຕັ້ງຄ່າ ແລ້ວກັບມາ.</string>
+    <string name="media_file_install_succeeded">ຕິດຕັ້ງ APK ແລ້ວ.</string>
     <string name="media_file_install_failed">ບໍ່ສາມາດເລີ່ມການຕິດຕັ້ງໄດ້.</string>
+    <string name="media_file_install_failed_blocked">ລະບົບໄດ້ຂັດຂວາງການຕິດຕັ້ງ.</string>
+    <string name="media_file_install_failed_aborted">ການຕິດຕັ້ງຖືກຍົກເລີກ.</string>
+    <string name="media_file_install_failed_invalid">APK ເສຍຫາຍ ຫຼື ບໍ່ຖືກຕ້ອງ.</string>
+    <string name="media_file_install_failed_conflict">ມີແອັບອື່ນທີ່ມີແພັກເກດດຽວກັນຕິດຕັ້ງຢູ່ແລ້ວ.</string>
+    <string name="media_file_install_failed_storage">ບ່ອນເກັບຂໍ້ມູນບໍ່ພໍສຳລັບຕິດຕັ້ງ APK.</string>
+    <string name="media_file_install_failed_incompatible">APK ນີ້ບໍ່ເຂົ້າກັນກັບອຸປະກອນນີ້.</string>
     <string name="media_file_no_app_message">ບໍ່ມີແອັບໃນອຸປະກອນນີ້ທີ່ເປີດໄຟລ໌ນີ້ໄດ້. ແບ່ງປັນເພື່ອບັນທຶກ ຫຼືສົ່ງໄປບ່ອນອື່ນ.</string>
     <string name="media_file_pdf_page_description">ໜ້າ %1$d ຈາກ %2$d</string>
 

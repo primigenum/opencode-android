@@ -16,6 +16,7 @@ import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.core.ui.rememberAppAppearance
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -246,6 +247,18 @@ private fun FailedView(error: AgentFileError, onRetry: () -> Unit) {
 internal val AgentFileReference.isApk: Boolean
     get() = isApkFileName(name)
 
+/** The sentence shown to the person for a PackageInstaller refusal. */
+@StringRes
+internal fun ApkInstallFailureReason.messageResource(): Int = when (this) {
+    ApkInstallFailureReason.Blocked -> R.string.media_file_install_failed_blocked
+    ApkInstallFailureReason.Aborted -> R.string.media_file_install_failed_aborted
+    ApkInstallFailureReason.Invalid -> R.string.media_file_install_failed_invalid
+    ApkInstallFailureReason.Conflict -> R.string.media_file_install_failed_conflict
+    ApkInstallFailureReason.Storage -> R.string.media_file_install_failed_storage
+    ApkInstallFailureReason.Incompatible -> R.string.media_file_install_failed_incompatible
+    ApkInstallFailureReason.Unknown -> R.string.media_file_install_failed
+}
+
 @Composable
 private fun ExternalDocumentView(
     reference: AgentFileReference,
@@ -304,13 +317,19 @@ private fun ExternalDocumentView(
             )
         }
         val installMessage = when (apkInstall) {
-            is ApkInstallState.PermissionRequired -> R.string.media_file_install_permission_message
-            ApkInstallState.Failed -> R.string.media_file_install_failed
+            is ApkInstallState.PermissionRequired -> R.string.media_file_install_permission_message to null
+            ApkInstallState.Succeeded -> R.string.media_file_install_succeeded to null
+            is ApkInstallState.Failed -> apkInstall.reason.messageResource() to apkInstall.systemMessage
             else -> null
         }
         if (reference.isApk && installMessage != null) {
+            val (messageRes, systemMessage) = installMessage
+            val message = listOfNotNull(
+                stringResource(messageRes),
+                systemMessage?.takeIf { it.isNotBlank() },
+            ).joinToString("\n")
             Text(
-                stringResource(installMessage),
+                message,
                 style = OpenCodeTextStyles.footnote,
                 color = OpenCodeTheme.colors.secondaryText,
                 textAlign = TextAlign.Center,

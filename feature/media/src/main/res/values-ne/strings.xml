@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">अर्को एपमा खोल्नुहोस्</string>
     <string name="media_file_install_apk">APK स्थापना गर्नुहोस्</string>
     <string name="media_file_install_permission_message">सेटिङहरूमा गएर OpenCode लाई अज्ञात एपहरू स्थापना गर्न अनुमति दिनुहोस्, त्यसपछि फर्कनुहोस्।</string>
+    <string name="media_file_install_succeeded">APK स्थापना भयो।</string>
     <string name="media_file_install_failed">स्थापना सुरु गर्न सकिएन।</string>
+    <string name="media_file_install_failed_blocked">प्रणालीले स्थापना रोक्यो।</string>
+    <string name="media_file_install_failed_aborted">स्थापना रद्द गरियो।</string>
+    <string name="media_file_install_failed_invalid">APK बिग्रिएको वा अवैध छ।</string>
+    <string name="media_file_install_failed_conflict">एउटै प्याकेज भएको अर्को एप पहिले नै स्थापना भइसकेको छ।</string>
+    <string name="media_file_install_failed_storage">APK स्थापना गर्न पर्याप्त भण्डारण छैन।</string>
+    <string name="media_file_install_failed_incompatible">यो APK यो यन्त्रसँग मिल्दो छैन।</string>
     <string name="media_file_no_app_message">यो यन्त्रको कुनै एपले यो फाइल खोल्न सक्दैन। बचत गर्न वा अन्यत्र पठाउन साझा गर्नुहोस्।</string>
     <string name="media_file_pdf_page_description">%2$d मध्ये पृष्ठ %1$d</string>
 

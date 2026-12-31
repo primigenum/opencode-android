@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Obre en una altra aplicació</string>
     <string name="media_file_install_apk">Instal·la l\'APK</string>
     <string name="media_file_install_permission_message">Permet a OpenCode instal·lar aplicacions desconegudes a la configuració i torna.</string>
+    <string name="media_file_install_succeeded">S\'ha instal·lat l\'APK.</string>
     <string name="media_file_install_failed">No s\'ha pogut iniciar la instal·lació.</string>
+    <string name="media_file_install_failed_blocked">El sistema ha bloquejat la instal·lació.</string>
+    <string name="media_file_install_failed_aborted">S\'ha cancel·lat la instal·lació.</string>
+    <string name="media_file_install_failed_invalid">L\'APK està malmès o no és vàlid.</string>
+    <string name="media_file_install_failed_conflict">Ja hi ha una altra aplicació instal·lada amb el mateix paquet.</string>
+    <string name="media_file_install_failed_storage">No hi ha prou espai per instal·lar l\'APK.</string>
+    <string name="media_file_install_failed_incompatible">Aquest APK no és compatible amb aquest dispositiu.</string>
     <string name="media_file_no_app_message">Cap aplicació d\'aquest dispositiu pot obrir aquest fitxer. Comparteix-lo per desar-lo o enviar-lo a un altre lloc.</string>
     <string name="media_file_pdf_page_description">Pàgina %1$d de %2$d</string>
 

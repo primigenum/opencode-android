@@ -806,4 +806,49 @@ class AgentFileInstallTests {
         assertEquals(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, intent.action)
         assertEquals("package:ai.opencode.android", intent.dataString)
     }
+
+    @Test
+    fun packageInstallerStatusesMapToReasonsAndMessages() {
+        assertEquals(ApkInstallFailureReason.Blocked, apkInstallFailureReason(PackageInstaller.STATUS_FAILURE_BLOCKED))
+        assertEquals(ApkInstallFailureReason.Aborted, apkInstallFailureReason(PackageInstaller.STATUS_FAILURE_ABORTED))
+        assertEquals(ApkInstallFailureReason.Invalid, apkInstallFailureReason(PackageInstaller.STATUS_FAILURE_INVALID))
+        assertEquals(ApkInstallFailureReason.Conflict, apkInstallFailureReason(PackageInstaller.STATUS_FAILURE_CONFLICT))
+        assertEquals(ApkInstallFailureReason.Storage, apkInstallFailureReason(PackageInstaller.STATUS_FAILURE_STORAGE))
+        assertEquals(ApkInstallFailureReason.Incompatible, apkInstallFailureReason(PackageInstaller.STATUS_FAILURE_INCOMPATIBLE))
+        assertEquals(ApkInstallFailureReason.Unknown, apkInstallFailureReason(PackageInstaller.STATUS_FAILURE))
+        assertEquals(ApkInstallFailureReason.Unknown, apkInstallFailureReason(123))
+
+        assertEquals(AgentFileInstallOutcome.Success, installOutcome(PackageInstaller.STATUS_SUCCESS, null))
+        assertEquals(
+            AgentFileInstallOutcome.Failure(
+                ApkInstallFailureReason.Incompatible,
+                "INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113",
+            ),
+            installOutcome(
+                PackageInstaller.STATUS_FAILURE_INCOMPATIBLE,
+                "  INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113  ",
+            ),
+        )
+        assertEquals(
+            AgentFileInstallOutcome.Failure(ApkInstallFailureReason.Conflict, null),
+            installOutcome(PackageInstaller.STATUS_FAILURE_CONFLICT, "   "),
+        )
+        assertEquals(
+            AgentFileInstallOutcome.Failure(ApkInstallFailureReason.Aborted, null),
+            installOutcome(PackageInstaller.STATUS_FAILURE_ABORTED, "INSTALL_FAILED_ABORTED: User rejected permissions"),
+        )
+
+        val messages = ApkInstallFailureReason.entries.map { it.messageResource() }
+        assertEquals(7, messages.distinct().size)
+        assertEquals(R.string.media_file_install_failed_incompatible, ApkInstallFailureReason.Incompatible.messageResource())
+        assertEquals(R.string.media_file_install_failed, ApkInstallFailureReason.Unknown.messageResource())
+    }
+
+    @Test
+    fun theReceiverOutcomeIsHeldUntilTheViewerTakesIt() {
+        val outcome = AgentFileInstallOutcome.Failure(ApkInstallFailureReason.Storage)
+        AgentFileInstallOutcomes.report(outcome)
+        assertEquals(outcome, AgentFileInstallOutcomes.take())
+        assertNull(AgentFileInstallOutcomes.take())
+    }
 }

@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">別のアプリで開く</string>
     <string name="media_file_install_apk">APKをインストール</string>
     <string name="media_file_install_permission_message">設定でOpenCodeに不明なアプリのインストールを許可してから、戻ってきてください。</string>
+    <string name="media_file_install_succeeded">APKをインストールしました。</string>
     <string name="media_file_install_failed">インストールを開始できませんでした。</string>
+    <string name="media_file_install_failed_blocked">システムによってインストールがブロックされました。</string>
+    <string name="media_file_install_failed_aborted">インストールがキャンセルされました。</string>
+    <string name="media_file_install_failed_invalid">APKが破損しているか、無効です。</string>
+    <string name="media_file_install_failed_conflict">同じパッケージの別のアプリがすでにインストールされています。</string>
+    <string name="media_file_install_failed_storage">APKをインストールするための空き容量が不足しています。</string>
+    <string name="media_file_install_failed_incompatible">このAPKはこのデバイスと互換性がありません。</string>
     <string name="media_file_no_app_message">このファイルを開けるアプリが端末にありません。共有して保存するか、別の場所に送信してください。</string>
     <string name="media_file_pdf_page_description">%2$dページ中%1$dページ目</string>
 

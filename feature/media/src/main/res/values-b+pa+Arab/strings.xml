@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">کسے ہور ایپ وچ کھولو</string>
     <string name="media_file_install_apk">APK انسٹال کرو</string>
     <string name="media_file_install_permission_message">ترتیبات وچ OpenCode نوں نامعلوم ایپاں انسٹال کرن دی اجازت دیو، فیر واپس آؤ۔</string>
+    <string name="media_file_install_succeeded">APK انسٹال ہو گیا۔</string>
     <string name="media_file_install_failed">انسٹالیشن شروع نئیں ہو سکی۔</string>
+    <string name="media_file_install_failed_blocked">سسٹم نے انسٹالیشن روک دتی۔</string>
+    <string name="media_file_install_failed_aborted">انسٹالیشن منسوخ ہو گئی۔</string>
+    <string name="media_file_install_failed_invalid">APK خراب یا غلط اے۔</string>
+    <string name="media_file_install_failed_conflict">اسی پیکج والی اک ہور ایپ پہلاں ای انسٹال اے۔</string>
+    <string name="media_file_install_failed_storage">APK انسٹال کرن لئی کافی سٹوریج نئیں اے۔</string>
+    <string name="media_file_install_failed_incompatible">ایہہ APK ایس ڈیوائس نال مطابقت نئیں رکھدا۔</string>
     <string name="media_file_no_app_message">ایس ڈیوائس تے کوئی وی ایپ ایہہ فائل نئیں کھول سکدی۔ اینوں محفوظ کرن یا کتے ہور گھلن لئی سانجھا کرو۔</string>
     <string name="media_file_pdf_page_description">صفحہ %2$d وچوں %1$d</string>
 

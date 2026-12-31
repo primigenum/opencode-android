@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">เปิดในแอปอื่น</string>
     <string name="media_file_install_apk">ติดตั้ง APK</string>
     <string name="media_file_install_permission_message">ไปที่การตั้งค่าเพื่ออนุญาตให้ OpenCode ติดตั้งแอปที่ไม่รู้จัก แล้วกลับมา</string>
+    <string name="media_file_install_succeeded">ติดตั้ง APK แล้ว</string>
     <string name="media_file_install_failed">เริ่มการติดตั้งไม่ได้</string>
+    <string name="media_file_install_failed_blocked">ระบบบล็อกการติดตั้ง</string>
+    <string name="media_file_install_failed_aborted">ยกเลิกการติดตั้งแล้ว</string>
+    <string name="media_file_install_failed_invalid">APK เสียหายหรือไม่ถูกต้อง</string>
+    <string name="media_file_install_failed_conflict">มีแอปอื่นที่ใช้แพ็กเกจเดียวกันติดตั้งอยู่แล้ว</string>
+    <string name="media_file_install_failed_storage">พื้นที่เก็บข้อมูลไม่พอสำหรับติดตั้ง APK</string>
+    <string name="media_file_install_failed_incompatible">APK นี้ไม่เข้ากับอุปกรณ์นี้</string>
     <string name="media_file_no_app_message">ไม่มีแอปบนอุปกรณ์นี้ที่เปิดไฟล์นี้ได้ แชร์ไฟล์เพื่อบันทึกหรือส่งไปที่อื่น</string>
     <string name="media_file_pdf_page_description">หน้า %1$d จาก %2$d</string>
 

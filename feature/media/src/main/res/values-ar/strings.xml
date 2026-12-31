@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">فتح في تطبيق آخر</string>
     <string name="media_file_install_apk">تثبيت APK</string>
     <string name="media_file_install_permission_message">اسمح لـ OpenCode بتثبيت التطبيقات غير المعروفة في الإعدادات، ثم عُد.</string>
+    <string name="media_file_install_succeeded">تم تثبيت APK.</string>
     <string name="media_file_install_failed">تعذّر بدء التثبيت.</string>
+    <string name="media_file_install_failed_blocked">منع النظام التثبيت.</string>
+    <string name="media_file_install_failed_aborted">أُلغي التثبيت.</string>
+    <string name="media_file_install_failed_invalid">ملف APK تالف أو غير صالح.</string>
+    <string name="media_file_install_failed_conflict">تطبيق آخر بالحزمة نفسها مثبّت بالفعل.</string>
+    <string name="media_file_install_failed_storage">لا توجد مساحة تخزين كافية لتثبيت APK.</string>
+    <string name="media_file_install_failed_incompatible">ملف APK هذا غير متوافق مع هذا الجهاز.</string>
     <string name="media_file_no_app_message">لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الملف. شاركه لحفظه أو إرساله إلى مكان آخر.</string>
     <string name="media_file_pdf_page_description">الصفحة %1$d من %2$d</string>
 

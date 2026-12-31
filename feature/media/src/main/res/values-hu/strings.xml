@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Megnyitás másik alkalmazásban</string>
     <string name="media_file_install_apk">APK telepítése</string>
     <string name="media_file_install_permission_message">Engedélyezze, hogy az OpenCode ismeretlen alkalmazásokat telepítsen a Beállításokban, majd térjen vissza.</string>
+    <string name="media_file_install_succeeded">Az APK telepítve.</string>
     <string name="media_file_install_failed">Nem sikerült elindítani a telepítést.</string>
+    <string name="media_file_install_failed_blocked">A rendszer blokkolta a telepítést.</string>
+    <string name="media_file_install_failed_aborted">A telepítés megszakítva.</string>
+    <string name="media_file_install_failed_invalid">Az APK sérült vagy érvénytelen.</string>
+    <string name="media_file_install_failed_conflict">Már telepítve van egy másik alkalmazás ugyanezzel a csomaggal.</string>
+    <string name="media_file_install_failed_storage">Nincs elég tárhely az APK telepítéséhez.</string>
+    <string name="media_file_install_failed_incompatible">Ez az APK nem kompatibilis ezzel az eszközzel.</string>
     <string name="media_file_no_app_message">Ezen az eszközön nincs alkalmazás a fájl megnyitásához. Megosztással mentheti vagy máshová küldheti.</string>
     <string name="media_file_pdf_page_description">%1$d. oldal (összesen %2$d)</string>
 

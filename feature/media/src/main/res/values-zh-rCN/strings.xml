@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">用其他应用打开</string>
     <string name="media_file_install_apk">安装 APK</string>
     <string name="media_file_install_permission_message">请在设置中允许 OpenCode 安装未知应用，然后返回。</string>
+    <string name="media_file_install_succeeded">APK 已安装。</string>
     <string name="media_file_install_failed">无法开始安装。</string>
+    <string name="media_file_install_failed_blocked">系统阻止了安装。</string>
+    <string name="media_file_install_failed_aborted">安装已取消。</string>
+    <string name="media_file_install_failed_invalid">APK 已损坏或无效。</string>
+    <string name="media_file_install_failed_conflict">已安装具有相同包名的其他应用。</string>
+    <string name="media_file_install_failed_storage">存储空间不足，无法安装 APK。</string>
+    <string name="media_file_install_failed_incompatible">此 APK 与此设备不兼容。</string>
     <string name="media_file_no_app_message">此设备上没有能打开此文件的应用。你可以通过分享来保存文件或发送到其他地方。</string>
     <string name="media_file_pdf_page_description">第 %1$d 页，共 %2$d 页</string>
 
