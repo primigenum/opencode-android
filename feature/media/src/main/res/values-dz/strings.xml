@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">ཕབ་ལེན་ཚུ་ནང་བསྲུངས་ཡོདཔ།</string>
     <string name="media_file_save_failed">ཡིག་སྣོད་འདི་ཕབ་ལེན་ཚུ་ནང་སྲུང་སྐྱོབས་འབད་མ་ཚུགས།</string>
     <string name="media_file_open_in_another_app">གློག་རིམ་གཞན་ནང་ཁ་ཕྱེ།</string>
+    <string name="media_file_install_apk">APK སྒྲིག་འཇུག</string>
+    <string name="media_file_install_permission_message">སྒྲིག་སྟངས་ཚུ་ནང་ OpenCode ལུ་ མ་ཤེས་པའི་གློག་རིམ་ཚུ་ སྒྲིག་འཇུག་འབད་བཅུག་ནིའི་གནང་བ་བྱིན་ཞིནམ་ ལོག་འོང་།</string>
+    <string name="media_file_install_failed">སྒྲིག་འཇུག་འགོ་བཙུགས་མ་ཚུགས།</string>
     <string name="media_file_no_app_message">ཐབས་འཕྲུལ་འདི་ནང་ཡིག་སྣོད་འདི་ཁ་ཕྱེ་ཚུགས་པའི་གློག་རིམ་མེད། སྲུང་བཞག་འབད་ནི་ཡང་ན་གཞན་ཁར་གཏང་ནི་ལུ་བགོ་བཤའ་རྐྱབས།</string>
     <string name="media_file_pdf_page_description">ཤོག་ངོས་ %2$d ལས་ %1$d</string>
 

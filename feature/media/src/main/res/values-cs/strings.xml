@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Uloženo do složky Stažené</string>
     <string name="media_file_save_failed">Nepodařilo se uložit soubor do složky Stažené.</string>
     <string name="media_file_open_in_another_app">Otevřít v jiné aplikaci</string>
+    <string name="media_file_install_apk">Nainstalovat APK</string>
+    <string name="media_file_install_permission_message">Povolte OpenCode instalovat aplikace z neznámých zdrojů v Nastavení a vraťte se zpět.</string>
+    <string name="media_file_install_failed">Instalaci se nepodařilo spustit.</string>
     <string name="media_file_no_app_message">Žádná aplikace na tomto zařízení neumí tento soubor otevřít. Pomocí sdílení ho můžete uložit nebo odeslat jinam.</string>
     <string name="media_file_pdf_page_description">Stránka %1$d z %2$d</string>
 

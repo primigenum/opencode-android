@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Disimpan ke Muat Turun</string>
     <string name="media_file_save_failed">Tidak dapat menyimpan fail ke Muat Turun.</string>
     <string name="media_file_open_in_another_app">Buka dalam aplikasi lain</string>
+    <string name="media_file_install_apk">Pasang APK</string>
+    <string name="media_file_install_permission_message">Benarkan OpenCode memasang aplikasi tidak diketahui dalam Tetapan, kemudian kembali.</string>
+    <string name="media_file_install_failed">Tidak dapat memulakan pemasangan.</string>
     <string name="media_file_no_app_message">Tiada aplikasi pada peranti ini yang boleh membuka fail ini. Kongsi untuk menyimpannya atau menghantarnya ke tempat lain.</string>
     <string name="media_file_pdf_page_description">Laman %1$d daripada %2$d</string>
 

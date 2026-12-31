@@ -356,4 +356,216 @@ class FullscreenViewerFeatureTests {
         assertTrue(copied.current.isEmpty())
         assertEquals(listOf(Haptic.error, Haptic.error), haptics.current)
     }
+
+    private fun documentPage(path: String): TranscriptImagePreview.Page =
+        TranscriptImagePreview.Page(AgentFileDestination(AgentFileReference(path = path), "/fixture"))
+
+    private fun documentPreview(vararg pages: TranscriptImagePreview.Page) =
+        TranscriptImagePreview(pages.first().id, pages.toList())
+
+    @Test
+    fun installingFromANonApkDocumentDoesNothing() = runTest {
+        val page = documentPage("report.pdf")
+        val calls = Locked(0)
+        val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { calls.update { it + 1 }; true },
+                openInstallPermissionSettings = { calls.update { it + 1 } },
+                install = { calls.update { it + 1 }; AgentFileInstallResult.Started },
+                launchPendingConfirmation = { calls.update { it + 1 }; true },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(File("report.pdf")))
+        assertEquals(ApkInstallState.Idle, store.state.apkInstall)
+        assertEquals(0, calls.current)
+        store.finish()
+    }
+
+    @Test
+    fun anApkWithoutPermissionOpensSettingsAndRetriesOnlyOnceGranted() = runTest {
+        val page = documentPage("build.APK")
+        val apk = File("build.APK")
+        var allowed = false
+        val settings = Locked(0)
+        val installs = Locked(listOf<File>())
+        val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { allowed },
+                openInstallPermissionSettings = { settings.update { it + 1 } },
+                install = { file -> installs.update { it + file }; AgentFileInstallResult.Started },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.PermissionRequired(apk))
+        }
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { settings.current == 1 })
+        assertEquals(emptyList<File>(), installs.current)
+
+        // Still denied: resuming leaves the same state and neither opens Settings again nor installs.
+        store.send(FullscreenViewerFeature.Action.ApkInstallResumed)
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { settings.current == 1 })
+        assertEquals(ApkInstallState.PermissionRequired(apk), store.state.apkInstall)
+
+        allowed = true
+        store.send(FullscreenViewerFeature.Action.ApkInstallResumed) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        store.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.Started))
+        assertEquals(listOf(apk), installs.current)
+        assertEquals(1, settings.current)
+
+        // A second tap while the session runs is ignored.
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk))
+        assertEquals(listOf(apk), installs.current)
+        store.finish()
+    }
+
+    @Test
+    fun aFailedInstallShowsTheFailure() = runTest {
+        val page = documentPage("build.apk")
+        val apk = File("build.apk")
+        val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { true },
+                install = { AgentFileInstallResult.Failed },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        store.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.Failed)) {
+            it.copy(apkInstall = ApkInstallState.Failed)
+        }
+        store.finish()
+    }
+
+    @Test
+    fun aPermissionRefusalFromTheInstallerOpensSettingsAndKeepsTheFile() = runTest {
+        val page = documentPage("build.apk")
+        val apk = File("build.apk")
+        val settings = Locked(0)
+        val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { true },
+                openInstallPermissionSettings = { settings.update { it + 1 } },
+                install = { AgentFileInstallResult.PermissionRequired },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        store.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.PermissionRequired)) {
+            it.copy(apkInstall = ApkInstallState.PermissionRequired(apk))
+        }
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { settings.current == 1 })
+        store.finish()
+    }
+
+    @Test
+    fun resumingWhileInstallingLaunchesADeferredConfirmation() = runTest {
+        val page = documentPage("build.apk")
+        val apk = File("build.apk")
+        val launches = Locked(0)
+        val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { true },
+                install = { AgentFileInstallResult.Started },
+                launchPendingConfirmation = { launches.update { it + 1 }; true },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.ApkInstallResumed)
+        assertEquals(0, launches.current)
+
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        store.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.Started))
+        store.send(FullscreenViewerFeature.Action.ApkInstallResumed)
+        store.receive(FullscreenViewerFeature.Action.ApkInstallResumeFinished(true))
+        assertEquals(1, launches.current)
+        assertEquals(ApkInstallState.Installing(apk), store.state.apkInstall)
+        store.finish()
+    }
+
+    @Test
+    fun aDismissedSystemDialogReturnsToIdleAndAllowsRetrying() = runTest {
+        val page = documentPage("build.apk")
+        val apk = File("build.apk")
+        var pending = true
+        val installs = Locked(listOf<File>())
+        val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { true },
+                install = { file -> installs.update { it + file }; AgentFileInstallResult.Started },
+                launchPendingConfirmation = { pending },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        store.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.Started))
+
+        // A deferred confirmation did launch: still installing.
+        store.send(FullscreenViewerFeature.Action.ApkInstallResumed)
+        store.receive(FullscreenViewerFeature.Action.ApkInstallResumeFinished(true)) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        assertEquals(ApkInstallState.Installing(apk), store.state.apkInstall)
+
+        // The system dialog is gone (dismissed or finished): back to Idle.
+        pending = false
+        store.send(FullscreenViewerFeature.Action.ApkInstallResumed) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        store.receive(FullscreenViewerFeature.Action.ApkInstallResumeFinished(false)) {
+            it.copy(apkInstall = ApkInstallState.Idle)
+        }
+        assertEquals(ApkInstallState.Idle, store.state.apkInstall)
+
+        // The button is usable again: a later tap starts another install.
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.Installing(apk))
+        }
+        store.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.Started))
+        assertEquals(listOf(apk, apk), installs.current)
+        store.finish()
+    }
+
+    @Test
+    fun changingThePageOrClosingClearsTheApkInstallState() = runTest {
+        val apkPage = documentPage("build.apk")
+        val pdfPage = documentPage("report.pdf")
+        val apk = File("build.apk")
+        val settings = Locked(0)
+        val store = TestStore(FullscreenViewerFeature.State(documentPreview(apkPage, pdfPage)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { false },
+                openInstallPermissionSettings = { settings.update { it + 1 } },
+            )
+        }
+
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.PermissionRequired(apk))
+        }
+        assertTrue(ai.opencode.core.testing.eventually(wallClock = true) { settings.current == 1 })
+        store.send(FullscreenViewerFeature.Action.PageSelected(pdfPage.id)) {
+            it.copy(selectedID = pdfPage.id, apkInstall = ApkInstallState.Idle)
+        }
+        store.send(FullscreenViewerFeature.Action.PageSelected(apkPage.id)) {
+            it.copy(selectedID = apkPage.id)
+        }
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+            it.copy(apkInstall = ApkInstallState.PermissionRequired(apk))
+        }
+        store.send(FullscreenViewerFeature.Action.CloseTapped) {
+            it.copy(isDismissed = true, apkInstall = ApkInstallState.Idle)
+        }
+        store.finish()
+    }
 }

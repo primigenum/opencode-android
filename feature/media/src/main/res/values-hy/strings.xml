@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Պահվեց ներբեռնումներում</string>
     <string name="media_file_save_failed">Չհաջողվեց պահել ֆայլը ներբեռնումներում։</string>
     <string name="media_file_open_in_another_app">Բացել այլ հավելվածում</string>
+    <string name="media_file_install_apk">Տեղադրել APK</string>
+    <string name="media_file_install_permission_message">Թույլատրեք OpenCode-ին տեղադրել անհայտ հավելվածներ Կարգավորումներում, ապա վերադարձեք։</string>
+    <string name="media_file_install_failed">Չհաջողվեց սկսել տեղադրումը։</string>
     <string name="media_file_no_app_message">Այս սարքում չկա այս ֆայլը բացող հավելված։ Կիսվեք ֆայլով՝ այն պահելու կամ այլ տեղ ուղարկելու համար։</string>
     <string name="media_file_pdf_page_description">Էջ %1$d՝ %2$d-ից</string>
 

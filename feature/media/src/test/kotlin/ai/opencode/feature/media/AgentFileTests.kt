@@ -13,6 +13,8 @@ import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.retry.ServerContact
 import androidx.compose.ui.unit.IntSize
+import android.content.pm.PackageInstaller
+import android.provider.Settings
 import androidx.media3.datasource.DataSpec
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -762,5 +764,46 @@ class AgentFileCheckTests {
         assertEquals(AgentFileChecks.Status.Found(outside), checks.status(server, directory, outside))
         checks.markMissing(server, "/elsewhere/x.mp4")
         assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, outside))
+    }
+}
+
+/** The APK installer asks the system for a package-agnostic session and its own permission. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class AgentFileInstallTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    private fun field(target: Any, name: String): Any? {
+        val field = target.javaClass.getDeclaredField(name)
+        field.isAccessible = true
+        return field.get(target)
+    }
+
+    @Test
+    fun apkDetectionReadsTheFileNameCaseInsensitively() {
+        assertTrue(isApkFileName("build.apk"))
+        assertTrue(isApkFileName("Release.APK"))
+        assertTrue(isApkFileName("/tmp/app.v2.Apk"))
+        assertFalse(isApkFileName("build.apk.txt"))
+        assertFalse(isApkFileName("spec.pdf"))
+        assertFalse(isApkFileName("apk"))
+        assertFalse(isApkFileName("build.apk/"))
+        assertFalse(isApkFileName(""))
+    }
+
+    @Test
+    fun anInstallSessionIsGenericForAnyPackage() {
+        val params = installSessionParams(4096L)
+        assertEquals(PackageInstaller.SessionParams.MODE_FULL_INSTALL, field(params, "mode"))
+        assertEquals(4096L, field(params, "sizeBytes"))
+        assertNull(field(params, "appPackageName"))
+        assertEquals(PackageInstaller.SessionParams.USER_ACTION_UNSPECIFIED, field(params, "requireUserAction"))
+    }
+
+    @Test
+    fun permissionSettingsTargetThisApp() {
+        val intent = installPermissionSettingsIntent("ai.opencode.android")
+        assertEquals(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, intent.action)
+        assertEquals("package:ai.opencode.android", intent.dataString)
     }
 }

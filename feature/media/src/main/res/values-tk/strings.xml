@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Ýüklemelere saklandy</string>
     <string name="media_file_save_failed">Faýly Ýüklemelere saklap bolmady.</string>
     <string name="media_file_open_in_another_app">Başga programmada açyň</string>
+    <string name="media_file_install_apk">APK-y gurnaň</string>
+    <string name="media_file_install_permission_message">Sazlamalarda OpenCode-yň näbelli programmalary gurmagyna rugsat beriň, soň yzyna dolanyň.</string>
+    <string name="media_file_install_failed">Gurnamagy başladyp bolmady.</string>
     <string name="media_file_no_app_message">Bu enjamda bu faýly açyp bilýän programma ýok. Saklamak ýa-da başga ýere ibermek üçin paýlaşyň.</string>
     <string name="media_file_pdf_page_description">Sahypa %1$d / %2$d</string>
 

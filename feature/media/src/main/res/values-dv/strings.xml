@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">ޑައުންލޯޑްސްއަށް ރައްކާކުރެވިއްޖެ</string>
     <string name="media_file_save_failed">ފައިލް ޑައުންލޯޑްސްއަށް ރައްކާ ނުކުރެވުނު.</string>
     <string name="media_file_open_in_another_app">އެހެން އެޕެއްގައި ހުޅުވާ</string>
+    <string name="media_file_install_apk">APK އިންސްޓޯލް ކުރާ</string>
+    <string name="media_file_install_permission_message">ސެޓިންގްސްގައި OpenCode އަށް ނޭނގޭ އެޕްތައް އިންސްޓޯލް ކުރުމުގެ ހުއްދަ ދީ، ދެން އަނބުރާ އަންނާށެވެ.</string>
+    <string name="media_file_install_failed">އިންސްޓޯލް ކުރުން ނުފެށުނެވެ.</string>
     <string name="media_file_no_app_message">މި ފައިލް ހުޅުވޭނެ އެޕެއް މި ޑިވައިސްގައި ނެތް. ރައްކާކުރަން ނުވަތަ އެހެން ތަނަކަށް ފޮނުވަން ހިއްސާކުރޭ.</string>
     <string name="media_file_pdf_page_description">%2$d ގެ ތެރެއިން %1$d ވަނަ ޞަފްޙާ</string>
 

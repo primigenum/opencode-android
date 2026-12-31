@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">በውርዶች ውስጥ ተቀምጧል</string>
     <string name="media_file_save_failed">ፋይሉን በውርዶች ውስጥ ማስቀመጥ አልተቻለም።</string>
     <string name="media_file_open_in_another_app">በሌላ መተግበሪያ ክፈት</string>
+    <string name="media_file_install_apk">APK ጫን</string>
+    <string name="media_file_install_permission_message">OpenCode ያልታወቁ መተግበሪያዎችን እንዲጭን በቅንብሮች ውስጥ ፍቀድለት፣ ከዚያ ተመልስ።</string>
+    <string name="media_file_install_failed">መጫኑን መጀመር አልተቻለም።</string>
     <string name="media_file_no_app_message">በዚህ መሣሪያ ላይ ይህን ፋይል የሚከፍት መተግበሪያ የለም። ለማስቀመጥ ወይም ወደ ሌላ ቦታ ለመላክ ያጋሩት።</string>
     <string name="media_file_pdf_page_description">ገጽ %1$d ከ%2$d</string>
 

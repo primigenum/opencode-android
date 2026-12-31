@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">ڈاؤن لوڈز وچ محفوظ</string>
     <string name="media_file_save_failed">فائل ڈاؤن لوڈز وچ محفوظ نئیں ہو سکی۔</string>
     <string name="media_file_open_in_another_app">کسے ہور ایپ وچ کھولو</string>
+    <string name="media_file_install_apk">APK انسٹال کرو</string>
+    <string name="media_file_install_permission_message">ترتیبات وچ OpenCode نوں نامعلوم ایپاں انسٹال کرن دی اجازت دیو، فیر واپس آؤ۔</string>
+    <string name="media_file_install_failed">انسٹالیشن شروع نئیں ہو سکی۔</string>
     <string name="media_file_no_app_message">ایس ڈیوائس تے کوئی وی ایپ ایہہ فائل نئیں کھول سکدی۔ اینوں محفوظ کرن یا کتے ہور گھلن لئی سانجھا کرو۔</string>
     <string name="media_file_pdf_page_description">صفحہ %2$d وچوں %1$d</string>
 

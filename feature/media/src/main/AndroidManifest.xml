@@ -29,5 +29,8 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/agent_file_drag_paths" />
         </provider>
+        <receiver
+            android:name="ai.opencode.feature.media.AgentFileInstallReceiver"
+            android:exported="false" />
     </application>
 </manifest>

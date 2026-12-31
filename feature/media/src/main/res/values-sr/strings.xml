@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Сачувано у Преузимања</string>
     <string name="media_file_save_failed">Није могуће сачувати датотеку у Преузимања.</string>
     <string name="media_file_open_in_another_app">Отвори у другој апликацији</string>
+    <string name="media_file_install_apk">Инсталирај APK</string>
+    <string name="media_file_install_permission_message">Дозволи OpenCode да инсталира непознате апликације у подешавањима, а затим се врати.</string>
+    <string name="media_file_install_failed">Покретање инсталације није успело.</string>
     <string name="media_file_no_app_message">Ниједна апликација на овом уређају не може да отвори ову датотеку. Поделите је да бисте је сачували или послали негде другде.</string>
     <string name="media_file_pdf_page_description">Страница %1$d од %2$d</string>
 

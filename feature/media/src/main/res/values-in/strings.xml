@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">Tersimpan di Unduhan</string>
     <string name="media_file_save_failed">Gagal menyimpan berkas ke Unduhan.</string>
     <string name="media_file_open_in_another_app">Buka di aplikasi lain</string>
+    <string name="media_file_install_apk">Pasang APK</string>
+    <string name="media_file_install_permission_message">Izinkan OpenCode memasang aplikasi tidak dikenal di Pengaturan, lalu kembali.</string>
+    <string name="media_file_install_failed">Gagal memulai instalasi.</string>
     <string name="media_file_no_app_message">Tidak ada aplikasi di perangkat ini yang dapat membuka berkas ini. Bagikan untuk menyimpan atau mengirimnya ke tempat lain.</string>
     <string name="media_file_pdf_page_description">Halaman %1$d dari %2$d</string>
 

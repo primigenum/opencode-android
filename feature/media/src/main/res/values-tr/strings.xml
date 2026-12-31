@@ -63,6 +63,9 @@
     <string name="media_file_saved_to_downloads">İndirilenlere kaydedildi</string>
     <string name="media_file_save_failed">Dosya İndirilenler klasörüne kaydedilemedi.</string>
     <string name="media_file_open_in_another_app">Başka uygulamada aç</string>
+    <string name="media_file_install_apk">APK\'yı yükle</string>
+    <string name="media_file_install_permission_message">OpenCode\'un bilinmeyen uygulamaları yüklemesine Ayarlar\'da izin verin, sonra geri dönün.</string>
+    <string name="media_file_install_failed">Yükleme başlatılamadı.</string>
     <string name="media_file_no_app_message">Bu cihazda bu dosyayı açabilecek bir uygulama yok. Kaydetmek veya başka bir yere göndermek için paylaşın.</string>
     <string name="media_file_pdf_page_description">Sayfa %1$d / %2$d</string>
 
