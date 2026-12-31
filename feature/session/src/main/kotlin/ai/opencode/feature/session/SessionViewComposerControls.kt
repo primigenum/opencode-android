@@ -241,40 +241,38 @@ internal fun SessionComposerEnv.AnswerLeadingControls(bar: RequestBar, recording
         }
         if (bar is RequestBar.Answer) {
             val draftEmpty = !s.draftShape.hasText
-            ComposerHidden(foldsComposerControls) {
-                Box(
-                    Modifier
-                        .size(SLOT.dp)
-                        .alpha(rowAlpha)
-                        .then(
-                            if (recording) {
-                                Modifier.clearAndSetSemantics { }.blockTouches()
-                            } else {
-                                Modifier
-                                    .clickable(
-                                        role = Role.Button,
-                                        // TalkBack's click label.
-                                        onClickLabel = when {
-                                            draftEmpty -> stringResource(R.string.session_answer_own_type_label)
-                                            bar.isCustom -> stringResource(R.string.session_answer_own_clear_label)
-                                            else -> stringResource(R.string.session_answer_own_choose_label)
-                                        },
-                                    ) {
-                                        if (!s.draftShape.hasText) focus() else store.send(Action.requestCustomMarkTapped)
-                                    }
-                                    .semantics(mergeDescendants = true) {
-                                        contentDescription = ownAnswerDescription
-                                        selected = bar.isCustom
-                                        testTag = "request-custom"
-                                    }
-                            },
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    // On the choices' marks, 20 dp in from the surface.
-                    Box(Modifier.offset(x = RequestDockMetrics.edge - 6.dp - (SLOT.dp - SelectionMarkWidth) / 2)) {
-                        SelectionMark(selected = bar.isCustom, multiple = bar.multiple)
-                    }
+            Box(
+                Modifier
+                    .size(SLOT.dp)
+                    .alpha(rowAlpha)
+                    .then(
+                        if (recording) {
+                            Modifier.clearAndSetSemantics { }
+                        } else {
+                            Modifier
+                                .clickable(
+                                    role = Role.Button,
+                                    // TalkBack's click label.
+                                    onClickLabel = when {
+                                        draftEmpty -> stringResource(R.string.session_answer_own_type_label)
+                                        bar.isCustom -> stringResource(R.string.session_answer_own_clear_label)
+                                        else -> stringResource(R.string.session_answer_own_choose_label)
+                                    },
+                                ) {
+                                    if (!s.draftShape.hasText) focus() else store.send(Action.requestCustomMarkTapped)
+                                }
+                                .semantics(mergeDescendants = true) {
+                                    contentDescription = ownAnswerDescription
+                                    selected = bar.isCustom
+                                    testTag = "request-custom"
+                                }
+                        },
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                // On the choices' marks, 20 dp in from the surface.
+                Box(Modifier.offset(x = RequestDockMetrics.edge - 6.dp - (SLOT.dp - SelectionMarkWidth) / 2)) {
+                    SelectionMark(selected = bar.isCustom, multiple = bar.multiple)
                 }
             }
         }
