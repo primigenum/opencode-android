@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Өөр аппд нээх</string>
     <string name="media_file_install_apk">APK суулгах</string>
     <string name="media_file_install_permission_message">Тохиргооноос OpenCode-д үл мэдэгдэх апп суулгахыг зөвшөөрөөд буцаж ирнэ үү.</string>
+    <string name="media_file_install_succeeded">APK суулгагдлаа.</string>
     <string name="media_file_install_failed">Суулгалтыг эхлүүлж чадсангүй.</string>
+    <string name="media_file_install_failed_blocked">Систем суулгалтыг хориглолоо.</string>
+    <string name="media_file_install_failed_aborted">Суулгалт цуцлагдлаа.</string>
+    <string name="media_file_install_failed_invalid">APK гэмтсэн эсвэл буруу байна.</string>
+    <string name="media_file_install_failed_conflict">Ижил пакеттай өөр апп аль хэдийн суулгасан байна.</string>
+    <string name="media_file_install_failed_storage">APK суулгах хангалттай зай байхгүй.</string>
+    <string name="media_file_install_failed_incompatible">Энэ APK энэ төхөөрөмжтэй нийцэхгүй байна.</string>
     <string name="media_file_no_app_message">Энэ файлыг нээх апп төхөөрөмж дээр алга. Хадгалах эсвэл өөр газар илгээхийн тулд хуваалцана уу.</string>
     <string name="media_file_pdf_page_description">%2$d хуудасны %1$d</string>
 

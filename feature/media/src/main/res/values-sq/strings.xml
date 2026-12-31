@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Hap në një aplikacion tjetër</string>
     <string name="media_file_install_apk">Instalo APK</string>
     <string name="media_file_install_permission_message">Lejo OpenCode të instalojë aplikacione të panjohura në Cilësimet, pastaj kthehu.</string>
+    <string name="media_file_install_succeeded">APK u instalua.</string>
     <string name="media_file_install_failed">Instalimi nuk u nis dot.</string>
+    <string name="media_file_install_failed_blocked">Sistemi e bllokoi instalimin.</string>
+    <string name="media_file_install_failed_aborted">Instalimi u anulua.</string>
+    <string name="media_file_install_failed_invalid">Skedari APK është i dëmtuar ose i pavlefshëm.</string>
+    <string name="media_file_install_failed_conflict">Një aplikacion tjetër me të njëjtën paketë është instaluar tashmë.</string>
+    <string name="media_file_install_failed_storage">Nuk ka hapësirë të mjaftueshme për të instaluar skedarin APK.</string>
+    <string name="media_file_install_failed_incompatible">Ky APK nuk është i përputhshëm me këtë pajisje.</string>
     <string name="media_file_no_app_message">Asnjë aplikacion në këtë pajisje nuk mund ta hapë këtë skedar. Ndaje për ta ruajtur ose për ta dërguar diku tjetër.</string>
     <string name="media_file_pdf_page_description">Faqja %1$d nga %2$d</string>
 

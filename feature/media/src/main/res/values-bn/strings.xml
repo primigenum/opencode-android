@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">অন্য অ্যাপে খুলুন</string>
     <string name="media_file_install_apk">APK ইনস্টল করুন</string>
     <string name="media_file_install_permission_message">সেটিংসে OpenCode-কে অজানা অ্যাপ ইনস্টল করার অনুমতি দিন, তারপর ফিরে আসুন।</string>
+    <string name="media_file_install_succeeded">APK ইনস্টল হয়েছে।</string>
     <string name="media_file_install_failed">ইনস্টলেশন শুরু করা যায়নি।</string>
+    <string name="media_file_install_failed_blocked">সিস্টেম ইনস্টলেশনটি আটকে দিয়েছে।</string>
+    <string name="media_file_install_failed_aborted">ইনস্টলেশন বাতিল করা হয়েছে।</string>
+    <string name="media_file_install_failed_invalid">APK নষ্ট বা অবৈধ।</string>
+    <string name="media_file_install_failed_conflict">একই প্যাকেজের আরেকটি অ্যাপ ইতিমধ্যে ইনস্টল করা আছে।</string>
+    <string name="media_file_install_failed_storage">APK ইনস্টল করার জন্য যথেষ্ট স্টোরেজ নেই।</string>
+    <string name="media_file_install_failed_incompatible">এই APK এই ডিভাইসের সঙ্গে সামঞ্জস্যপূর্ণ নয়।</string>
     <string name="media_file_no_app_message">এই ডিভাইসের কোনো অ্যাপ এই ফাইল খুলতে পারে না। সংরক্ষণ করতে বা অন্য কোথাও পাঠাতে শেয়ার করুন।</string>
     <string name="media_file_pdf_page_description">%2$d পাতার মধ্যে %1$d</string>
 

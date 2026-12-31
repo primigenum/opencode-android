@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">کسی دوسری ایپ میں کھولیں</string>
     <string name="media_file_install_apk">APK انسٹال کریں</string>
     <string name="media_file_install_permission_message">ترتیبات میں OpenCode کو نامعلوم ایپس انسٹال کرنے کی اجازت دیں، پھر واپس آئیں۔</string>
+    <string name="media_file_install_succeeded">APK انسٹال ہو گیا۔</string>
     <string name="media_file_install_failed">تنصیب شروع نہیں ہو سکی۔</string>
+    <string name="media_file_install_failed_blocked">سسٹم نے تنصیب روک دی۔</string>
+    <string name="media_file_install_failed_aborted">تنصیب منسوخ کر دی گئی۔</string>
+    <string name="media_file_install_failed_invalid">APK خراب یا غلط ہے۔</string>
+    <string name="media_file_install_failed_conflict">اسی پیکج والی دوسری ایپ پہلے ہی انسٹال ہے۔</string>
+    <string name="media_file_install_failed_storage">APK انسٹال کرنے کے لیے کافی اسٹوریج نہیں ہے۔</string>
+    <string name="media_file_install_failed_incompatible">یہ APK اس ڈیوائس کے ساتھ مطابقت نہیں رکھتا۔</string>
     <string name="media_file_no_app_message">اس ڈیوائس پر کوئی بھی ایپ یہ فائل نہیں کھول سکتی۔ اسے محفوظ کرنے یا کہیں اور بھیجنے کے لیے اشتراک کریں۔</string>
     <string name="media_file_pdf_page_description">صفحہ %1$d از %2$d</string>
 

@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Opna í öðru forriti</string>
     <string name="media_file_install_apk">Setja upp APK</string>
     <string name="media_file_install_permission_message">Leyfðu OpenCode að setja upp óþekkt forrit í stillingum og komdu svo til baka.</string>
+    <string name="media_file_install_succeeded">APK sett upp.</string>
     <string name="media_file_install_failed">Ekki tókst að hefja uppsetninguna.</string>
+    <string name="media_file_install_failed_blocked">Kerfið lokaði á uppsetninguna.</string>
+    <string name="media_file_install_failed_aborted">Hætt var við uppsetninguna.</string>
+    <string name="media_file_install_failed_invalid">APK-skráin er skemmd eða ógild.</string>
+    <string name="media_file_install_failed_conflict">Annað forrit með sama pakka er þegar uppsett.</string>
+    <string name="media_file_install_failed_storage">Ekki er nóg pláss til að setja upp APK.</string>
+    <string name="media_file_install_failed_incompatible">Þessi APK-skrá er ekki samhæf við þetta tæki.</string>
     <string name="media_file_no_app_message">Ekkert forrit í þessu tæki getur opnað skrána. Deildu henni til að vista hana eða senda annað.</string>
     <string name="media_file_pdf_page_description">Síða %1$d af %2$d</string>
 

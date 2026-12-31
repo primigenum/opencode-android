@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Openen in andere app</string>
     <string name="media_file_install_apk">APK installeren</string>
     <string name="media_file_install_permission_message">Sta OpenCode in Instellingen toe onbekende apps te installeren en kom dan terug.</string>
+    <string name="media_file_install_succeeded">APK geïnstalleerd.</string>
     <string name="media_file_install_failed">Installatie starten mislukt.</string>
+    <string name="media_file_install_failed_blocked">Het systeem heeft de installatie geblokkeerd.</string>
+    <string name="media_file_install_failed_aborted">De installatie is geannuleerd.</string>
+    <string name="media_file_install_failed_invalid">De APK is beschadigd of ongeldig.</string>
+    <string name="media_file_install_failed_conflict">Er is al een andere app met hetzelfde pakket geïnstalleerd.</string>
+    <string name="media_file_install_failed_storage">Onvoldoende opslag om de APK te installeren.</string>
+    <string name="media_file_install_failed_incompatible">Deze APK is niet compatibel met dit apparaat.</string>
     <string name="media_file_no_app_message">Geen app op dit apparaat kan dit bestand openen. Deel het om het op te slaan of ergens anders naartoe te sturen.</string>
     <string name="media_file_pdf_page_description">Pagina %1$d van %2$d</string>
 

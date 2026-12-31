@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">פתח באפליקציה אחרת</string>
     <string name="media_file_install_apk">התקן APK</string>
     <string name="media_file_install_permission_message">אפשר ל-OpenCode להתקין אפליקציות לא ידועות בהגדרות, ואז חזור.</string>
+    <string name="media_file_install_succeeded">ה-APK הותקן.</string>
     <string name="media_file_install_failed">לא ניתן להתחיל את ההתקנה.</string>
+    <string name="media_file_install_failed_blocked">המערכת חסמה את ההתקנה.</string>
+    <string name="media_file_install_failed_aborted">ההתקנה בוטלה.</string>
+    <string name="media_file_install_failed_invalid">ה-APK פגום או לא תקין.</string>
+    <string name="media_file_install_failed_conflict">כבר מותקנת אפליקציה אחרת עם אותה חבילה.</string>
+    <string name="media_file_install_failed_storage">אין מספיק מקום להתקנת ה-APK.</string>
+    <string name="media_file_install_failed_incompatible">ה-APK הזה לא תואם למכשיר הזה.</string>
     <string name="media_file_no_app_message">אין במכשיר הזה אפליקציה שיכולה לפתוח את הקובץ. שתף אותו כדי לשמור או לשלוח למקום אחר.</string>
     <string name="media_file_pdf_page_description">עמוד %1$d מתוך %2$d</string>
 

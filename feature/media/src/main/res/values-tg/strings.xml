@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Дар барномаи дигар кушоед</string>
     <string name="media_file_install_apk">Насб кардани APK</string>
     <string name="media_file_install_permission_message">Ба OpenCode иҷозат диҳед, ки дар Танзимот барномаҳои номаълумро насб кунад, сипас баргардед.</string>
+    <string name="media_file_install_succeeded">APK насб шуд.</string>
     <string name="media_file_install_failed">Насбкунӣ оғоз нашуд.</string>
+    <string name="media_file_install_failed_blocked">Система насбкуниро манъ кард.</string>
+    <string name="media_file_install_failed_aborted">Насбкунӣ бекор карда шуд.</string>
+    <string name="media_file_install_failed_invalid">APK вайрон ё нодуруст аст.</string>
+    <string name="media_file_install_failed_conflict">Барномаи дигаре бо ҳамин баста аллакай насб шудааст.</string>
+    <string name="media_file_install_failed_storage">Ҳофиза барои насби APK кофӣ нест.</string>
+    <string name="media_file_install_failed_incompatible">Ин APK ба ин дастгоҳ мувофиқ нест.</string>
     <string name="media_file_no_app_message">Ҳеҷ барнома дар ин дастгоҳ ин файлро кушода наметавонад. Барои захира кардан ё ба ҷои дигар фиристодан, онро мубодила кунед.</string>
     <string name="media_file_pdf_page_description">Саҳифаи %1$d аз %2$d</string>
 

@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Отвори во друга апликација</string>
     <string name="media_file_install_apk">Инсталирај APK</string>
     <string name="media_file_install_permission_message">Дозволете му на OpenCode да инсталира непознати апликации во Поставки, па вратете се.</string>
+    <string name="media_file_install_succeeded">APK е инсталиран.</string>
     <string name="media_file_install_failed">Не успеа започнувањето на инсталацијата.</string>
+    <string name="media_file_install_failed_blocked">Системот ја блокираше инсталацијата.</string>
+    <string name="media_file_install_failed_aborted">Инсталацијата е откажана.</string>
+    <string name="media_file_install_failed_invalid">APK е оштетен или неважечки.</string>
+    <string name="media_file_install_failed_conflict">Друга апликација со истиот пакет е веќе инсталирана.</string>
+    <string name="media_file_install_failed_storage">Нема доволно простор за инсталирање на APK.</string>
+    <string name="media_file_install_failed_incompatible">Овој APK не е компатибилен со овој уред.</string>
     <string name="media_file_no_app_message">Ниту една апликација на овој уред не може да ја отвори датотеката. Сподели ја за да ја зачуваш или испратиш на друго место.</string>
     <string name="media_file_pdf_page_description">Страница %1$d од %2$d</string>
 

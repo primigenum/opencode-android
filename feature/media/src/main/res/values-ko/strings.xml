@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">다른 앱에서 열기</string>
     <string name="media_file_install_apk">APK 설치</string>
     <string name="media_file_install_permission_message">설정에서 OpenCode가 알 수 없는 앱을 설치하도록 허용한 다음 다시 돌아오세요.</string>
+    <string name="media_file_install_succeeded">APK가 설치됐어요.</string>
     <string name="media_file_install_failed">설치를 시작할 수 없어요.</string>
+    <string name="media_file_install_failed_blocked">시스템이 설치를 차단했어요.</string>
+    <string name="media_file_install_failed_aborted">설치가 취소됐어요.</string>
+    <string name="media_file_install_failed_invalid">APK가 손상됐거나 유효하지 않아요.</string>
+    <string name="media_file_install_failed_conflict">같은 패키지의 다른 앱이 이미 설치되어 있어요.</string>
+    <string name="media_file_install_failed_storage">APK를 설치할 저장 공간이 부족해요.</string>
+    <string name="media_file_install_failed_incompatible">이 APK는 이 기기와 호환되지 않아요.</string>
     <string name="media_file_no_app_message">이 기기에 파일을 열 수 있는 앱이 없어요. 공유해서 저장하거나 다른 곳으로 보내세요.</string>
     <string name="media_file_pdf_page_description">%2$d페이지 중 %1$d페이지</string>
 

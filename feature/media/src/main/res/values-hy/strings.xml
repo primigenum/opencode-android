@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Բացել այլ հավելվածում</string>
     <string name="media_file_install_apk">Տեղադրել APK</string>
     <string name="media_file_install_permission_message">Թույլատրեք OpenCode-ին տեղադրել անհայտ հավելվածներ Կարգավորումներում, ապա վերադարձեք։</string>
+    <string name="media_file_install_succeeded">APK-ն տեղադրված է։</string>
     <string name="media_file_install_failed">Չհաջողվեց սկսել տեղադրումը։</string>
+    <string name="media_file_install_failed_blocked">Համակարգը արգելափակել է տեղադրումը։</string>
+    <string name="media_file_install_failed_aborted">Տեղադրումը չեղարկվել է։</string>
+    <string name="media_file_install_failed_invalid">APK-ն վնասված է կամ անվավեր։</string>
+    <string name="media_file_install_failed_conflict">Նույն փաթեթով մեկ այլ հավելված արդեն տեղադրված է։</string>
+    <string name="media_file_install_failed_storage">APK-ն տեղադրելու համար բավարար հիշողություն չկա։</string>
+    <string name="media_file_install_failed_incompatible">Այս APK-ն համատեղելի չէ այս սարքի հետ։</string>
     <string name="media_file_no_app_message">Այս սարքում չկա այս ֆայլը բացող հավելված։ Կիսվեք ֆայլով՝ այն պահելու կամ այլ տեղ ուղարկելու համար։</string>
     <string name="media_file_pdf_page_description">Էջ %1$d՝ %2$d-ից</string>
 

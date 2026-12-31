@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Άνοιγμα σε άλλη εφαρμογή</string>
     <string name="media_file_install_apk">Εγκατάσταση APK</string>
     <string name="media_file_install_permission_message">Επιτρέψτε στο OpenCode να εγκαθιστά άγνωστες εφαρμογές στις Ρυθμίσεις και μετά επιστρέψτε.</string>
+    <string name="media_file_install_succeeded">Το APK εγκαταστάθηκε.</string>
     <string name="media_file_install_failed">Αδυναμία έναρξης εγκατάστασης.</string>
+    <string name="media_file_install_failed_blocked">Το σύστημα εμπόδισε την εγκατάσταση.</string>
+    <string name="media_file_install_failed_aborted">Η εγκατάσταση ακυρώθηκε.</string>
+    <string name="media_file_install_failed_invalid">Το APK είναι κατεστραμμένο ή μη έγκυρο.</string>
+    <string name="media_file_install_failed_conflict">Έχει ήδη εγκατασταθεί άλλη εφαρμογή με το ίδιο πακέτο.</string>
+    <string name="media_file_install_failed_storage">Δεν υπάρχει αρκετός χώρος αποθήκευσης για την εγκατάσταση του APK.</string>
+    <string name="media_file_install_failed_incompatible">Αυτό το APK δεν είναι συμβατό με αυτή τη συσκευή.</string>
     <string name="media_file_no_app_message">Καμία εφαρμογή σε αυτή τη συσκευή δεν μπορεί να ανοίξει το αρχείο. Κοινοποιήστε το για να το αποθηκεύσετε ή να το στείλετε αλλού.</string>
     <string name="media_file_pdf_page_description">Σελίδα %1$d από %2$d</string>
 

@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Atidaryti kita programa</string>
     <string name="media_file_install_apk">Įdiegti APK</string>
     <string name="media_file_install_permission_message">Nustatymuose leiskite OpenCode įdiegti nežinomas programas, tada grįžkite.</string>
+    <string name="media_file_install_succeeded">APK įdiegtas.</string>
     <string name="media_file_install_failed">Nepavyko pradėti diegimo.</string>
+    <string name="media_file_install_failed_blocked">Sistema užblokavo diegimą.</string>
+    <string name="media_file_install_failed_aborted">Diegimas atšauktas.</string>
+    <string name="media_file_install_failed_invalid">APK sugadintas arba netinkamas.</string>
+    <string name="media_file_install_failed_conflict">Kita programa su tuo pačiu paketu jau įdiegta.</string>
+    <string name="media_file_install_failed_storage">Nepakanka vietos įdiegti APK.</string>
+    <string name="media_file_install_failed_incompatible">Šis APK nesuderinamas su šiuo įrenginiu.</string>
     <string name="media_file_no_app_message">Jokia šio įrenginio programa negali atidaryti šio failo. Bendrinkite jį, kad išsaugotumėte arba išsiųstumėte kitur.</string>
     <string name="media_file_pdf_page_description">Puslapis %1$d iš %2$d</string>
 

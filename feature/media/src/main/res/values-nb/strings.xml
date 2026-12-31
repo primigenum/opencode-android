@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Åpne i en annen app</string>
     <string name="media_file_install_apk">Installer APK</string>
     <string name="media_file_install_permission_message">Tillat at OpenCode installerer ukjente apper i Innstillinger, og kom deretter tilbake.</string>
+    <string name="media_file_install_succeeded">APK installert.</string>
     <string name="media_file_install_failed">Kunne ikke starte installasjonen.</string>
+    <string name="media_file_install_failed_blocked">Systemet blokkerte installasjonen.</string>
+    <string name="media_file_install_failed_aborted">Installasjonen ble avbrutt.</string>
+    <string name="media_file_install_failed_invalid">APK-en er skadet eller ugyldig.</string>
+    <string name="media_file_install_failed_conflict">En annen app med samme pakkenavn er allerede installert.</string>
+    <string name="media_file_install_failed_storage">Ikke nok lagringsplass til å installere APK-en.</string>
+    <string name="media_file_install_failed_incompatible">Denne APK-en er ikke kompatibel med denne enheten.</string>
     <string name="media_file_no_app_message">Ingen app på denne enheten kan åpne filen. Del den for å lagre den eller sende den et annet sted.</string>
     <string name="media_file_pdf_page_description">Side %1$d av %2$d</string>
 

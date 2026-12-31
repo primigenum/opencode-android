@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">အခြားအက်ပ်တွင် ဖွင့်ပါ</string>
     <string name="media_file_install_apk">APK ထည့်သွင်းရန်</string>
     <string name="media_file_install_permission_message">ဆက်တင်များတွင် OpenCode ကို အမည်မသိအက်ပ်များ ထည့်သွင်းခွင့်ပြုပြီး ပြန်လာပါ။</string>
+    <string name="media_file_install_succeeded">APK ထည့်သွင်းပြီးပါပြီ။</string>
     <string name="media_file_install_failed">ထည့်သွင်းမှုကို မစတင်နိုင်ပါ</string>
+    <string name="media_file_install_failed_blocked">စနစ်က ထည့်သွင်းမှုကို တားဆီးထားသည်။</string>
+    <string name="media_file_install_failed_aborted">ထည့်သွင်းမှုကို ပယ်ဖျက်လိုက်သည်။</string>
+    <string name="media_file_install_failed_invalid">APK ပျက်စီးနေသည် သို့မဟုတ် မမှန်ကန်ပါ။</string>
+    <string name="media_file_install_failed_conflict">တူညီသော package ပါသည့် အခြားအက်ပ်တစ်ခုကို ထည့်သွင်းပြီးပါပြီ။</string>
+    <string name="media_file_install_failed_storage">APK ထည့်သွင်းရန် နေရာလွတ် မလုံလောက်ပါ။</string>
+    <string name="media_file_install_failed_incompatible">ဤ APK သည် ဤစက်နှင့် မကိုက်ညီပါ။</string>
     <string name="media_file_no_app_message">ဒီဖိုင်ကို ဖွင့်နိုင်သည့် အက်ပ် ဒီစက်မှာ မရှိပါ။ သိမ်းဆည်းရန် သို့မဟုတ် အခြားနေရာသို့ ပို့ရန် မျှဝေပါ။</string>
     <string name="media_file_pdf_page_description">စာမျက်နှာ %2$d မျက်နှာအနက် %1$d</string>
 

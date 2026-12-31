@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Otvori u drugoj aplikaciji</string>
     <string name="media_file_install_apk">Instaliraj APK</string>
     <string name="media_file_install_permission_message">Dopusti OpenCodeu instalaciju nepoznatih aplikacija u postavkama, pa se vrati.</string>
+    <string name="media_file_install_succeeded">APK je instaliran.</string>
     <string name="media_file_install_failed">Nije moguće pokrenuti instalaciju.</string>
+    <string name="media_file_install_failed_blocked">Sustav je blokirao instalaciju.</string>
+    <string name="media_file_install_failed_aborted">Instalacija je otkazana.</string>
+    <string name="media_file_install_failed_invalid">APK je oštećen ili nevažeći.</string>
+    <string name="media_file_install_failed_conflict">Druga aplikacija s istim paketom već je instalirana.</string>
+    <string name="media_file_install_failed_storage">Nema dovoljno prostora za instalaciju APK-a.</string>
+    <string name="media_file_install_failed_incompatible">Ovaj APK nije kompatibilan s ovim uređajem.</string>
     <string name="media_file_no_app_message">Nijedna aplikacija na ovom uređaju ne može otvoriti ovu datoteku. Podijelite je da biste je spremili ili poslali drugdje.</string>
     <string name="media_file_pdf_page_description">Stranica %1$d od %2$d</string>
 

@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Ava teises rakenduses</string>
     <string name="media_file_install_apk">Paigalda APK</string>
     <string name="media_file_install_permission_message">Luba OpenCode\'il seadetes tundmatuid rakendusi paigaldada, seejärel tule tagasi.</string>
+    <string name="media_file_install_succeeded">APK on paigaldatud.</string>
     <string name="media_file_install_failed">Paigaldamise alustamine ebaõnnestus.</string>
+    <string name="media_file_install_failed_blocked">Süsteem blokeeris paigaldamise.</string>
+    <string name="media_file_install_failed_aborted">Paigaldamine tühistati.</string>
+    <string name="media_file_install_failed_invalid">APK on kahjustatud või vigane.</string>
+    <string name="media_file_install_failed_conflict">Sama paketiga teine rakendus on juba paigaldatud.</string>
+    <string name="media_file_install_failed_storage">APK paigaldamiseks pole piisavalt salvestusruumi.</string>
+    <string name="media_file_install_failed_incompatible">See APK ei ühildu selle seadmega.</string>
     <string name="media_file_no_app_message">Ükski selle seadme rakendus ei saa seda faili avada. Salvesta või saada see mujale jagamise kaudu.</string>
     <string name="media_file_pdf_page_description">Lehekülg %1$d / %2$d</string>
 

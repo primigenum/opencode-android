@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Відкрити в іншому застосунку</string>
     <string name="media_file_install_apk">Встановити APK</string>
     <string name="media_file_install_permission_message">Дозвольте OpenCode встановлювати невідомі застосунки в налаштуваннях, а потім поверніться.</string>
+    <string name="media_file_install_succeeded">APK встановлено.</string>
     <string name="media_file_install_failed">Не вдалося почати встановлення.</string>
+    <string name="media_file_install_failed_blocked">Система заблокувала встановлення.</string>
+    <string name="media_file_install_failed_aborted">Встановлення скасовано.</string>
+    <string name="media_file_install_failed_invalid">APK пошкоджено або він недійсний.</string>
+    <string name="media_file_install_failed_conflict">Інший застосунок із таким самим пакетом уже встановлено.</string>
+    <string name="media_file_install_failed_storage">Недостатньо місця для встановлення APK.</string>
+    <string name="media_file_install_failed_incompatible">Цей APK несумісний із цим пристроєм.</string>
     <string name="media_file_no_app_message">Жоден застосунок на цьому пристрої не може відкрити цей файл. Натисніть «Поділитися», щоб зберегти його або надіслати деінде.</string>
     <string name="media_file_pdf_page_description">Сторінка %1$d з %2$d</string>
 

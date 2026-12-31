@@ -148,7 +148,13 @@ sealed interface ApkInstallState {
     data object Idle : ApkInstallState
     data class PermissionRequired(val file: File) : ApkInstallState
     data class Installing(val file: File) : ApkInstallState
-    data object Failed : ApkInstallState
+    /** The confirmation dialog is gone; the system result is still on its way. */
+    data class AwaitingOutcome(val file: File) : ApkInstallState
+    data object Succeeded : ApkInstallState
+    data class Failed(
+        val reason: ApkInstallFailureReason = ApkInstallFailureReason.Unknown,
+        val systemMessage: String? = null,
+    ) : ApkInstallState
 }
 
 data class DrawingHandOff(val target: String, val image: Bitmap, val drawing: ImageDrawing)
@@ -223,6 +229,7 @@ class FullscreenViewerFeature(
         data object ApkInstallResumed : Action
         data class ApkInstallResumeFinished(val launched: Boolean) : Action
         data class ApkInstallFinished(val result: AgentFileInstallResult) : Action
+        data class ApkInstallOutcomeReported(val outcome: AgentFileInstallOutcome) : Action
         data class DownloadFinished(val saved: Boolean) : Action
         data class FileImageLoaded(val file: AgentFileDestination, val image: Bitmap) : Action
         data object RemoveTapped : Action
@@ -335,15 +342,24 @@ class FullscreenViewerFeature(
             }
             is ApkInstallState.Installing -> {
                 val client = dependency(AgentFileInstallClient)
-                Reduced(state, Effect.run { send -> send(Action.ApkInstallResumeFinished(client.launchPendingConfirmation())) })
+                val outcome = client.takeOutcome()
+                if (outcome != null) {
+                    Reduced(state.copy(apkInstall = installOutcomeState(outcome)))
+                } else {
+                    Reduced(state, Effect.run { send -> send(Action.ApkInstallResumeFinished(client.launchPendingConfirmation())) })
+                }
+            }
+            is ApkInstallState.AwaitingOutcome -> {
+                val outcome = dependency(AgentFileInstallClient).takeOutcome()
+                Reduced(if (outcome != null) state.copy(apkInstall = installOutcomeState(outcome)) else state)
             }
             else -> Reduced(state)
         }
         is Action.ApkInstallResumeFinished -> when {
-            // No deferred dialog left to show: the system dialog is gone (installed or dismissed),
-            // so go back to Idle to re-enable the install button for another try.
+            // No deferred dialog left to show: the system dialog is gone. Keep waiting for the
+            // system's result with the install button usable again for another try.
             state.apkInstall is ApkInstallState.Installing && !action.launched ->
-                Reduced(state.copy(apkInstall = ApkInstallState.Idle))
+                Reduced(state.copy(apkInstall = ApkInstallState.AwaitingOutcome(state.apkInstall.file)))
             else -> Reduced(state)
         }
         is Action.ApkInstallFinished -> {
@@ -356,7 +372,15 @@ class FullscreenViewerFeature(
                     Reduced(state.copy(apkInstall = ApkInstallState.PermissionRequired(current.file)),
                         Effect.run { _ -> client.openInstallPermissionSettings() })
                 }
-                else -> Reduced(state.copy(apkInstall = ApkInstallState.Failed))
+                else -> Reduced(state.copy(apkInstall = ApkInstallState.Failed()))
+            }
+        }
+        is Action.ApkInstallOutcomeReported -> {
+            dependency(AgentFileInstallClient).takeOutcome()
+            if (state.apkInstall is ApkInstallState.Installing || state.apkInstall is ApkInstallState.AwaitingOutcome) {
+                Reduced(state.copy(apkInstall = installOutcomeState(action.outcome)))
+            } else {
+                Reduced(state)
             }
         }
         is Action.DownloadFinished -> Reduced(state.copy(documentStatus = if (action.saved) DocumentStatus.Saved else DocumentStatus.SaveFailed))
@@ -572,6 +596,7 @@ class FullscreenViewerFeature(
 
     private fun startApkInstall(state: State, file: File): Reduced<State, Action> {
         val client = dependency(AgentFileInstallClient)
+        client.takeOutcome()
         return if (!client.canRequestPackageInstalls()) {
             Reduced(
                 state.copy(apkInstall = ApkInstallState.PermissionRequired(file)),
@@ -584,6 +609,11 @@ class FullscreenViewerFeature(
                     .cancellable(ApkInstallSlot, cancelInFlight = true),
             )
         }
+    }
+
+    private fun installOutcomeState(outcome: AgentFileInstallOutcome): ApkInstallState = when (outcome) {
+        AgentFileInstallOutcome.Success -> ApkInstallState.Succeeded
+        is AgentFileInstallOutcome.Failure -> ApkInstallState.Failed(outcome.reason, outcome.systemMessage)
     }
 
     private fun State.withSelectedFile(page: TranscriptImagePreview.Page): State = if (filePath.isEmpty()) {
@@ -795,6 +825,11 @@ fun FullscreenViewer(
         if (image != null && page.file != null) store.send(Action.FileImageLoaded(page.file, image))
     }
     OverlayBackHandler(enabled = !root && state.drawing == null) { store.send(Action.BackTapped) }
+    // The system reports the result of a confirmed install through the receiver, not the viewer.
+    val installClient = remember { dependency(AgentFileInstallClient) }
+    LaunchedEffect(installClient) {
+        installClient.outcomes.collect { store.send(Action.ApkInstallOutcomeReported(it)) }
+    }
     // Coming back from the unknown-apps settings screen retries a waiting install.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, store) {

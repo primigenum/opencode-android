@@ -65,7 +65,14 @@
     <string name="media_file_open_in_another_app">Otwórz w innej aplikacji</string>
     <string name="media_file_install_apk">Zainstaluj APK</string>
     <string name="media_file_install_permission_message">Zezwól OpenCode na instalowanie nieznanych aplikacji w ustawieniach, a następnie wróć.</string>
+    <string name="media_file_install_succeeded">Zainstalowano APK.</string>
     <string name="media_file_install_failed">Nie udało się rozpocząć instalacji.</string>
+    <string name="media_file_install_failed_blocked">System zablokował instalację.</string>
+    <string name="media_file_install_failed_aborted">Anulowano instalację.</string>
+    <string name="media_file_install_failed_invalid">Plik APK jest uszkodzony lub nieprawidłowy.</string>
+    <string name="media_file_install_failed_conflict">Aplikacja z tym samym pakietem jest już zainstalowana.</string>
+    <string name="media_file_install_failed_storage">Za mało miejsca na instalację APK.</string>
+    <string name="media_file_install_failed_incompatible">Ten APK nie jest zgodny z tym urządzeniem.</string>
     <string name="media_file_no_app_message">Żadna aplikacja na tym urządzeniu nie może otworzyć tego pliku. Udostępnij go, aby go zapisać lub wysłać gdzie indziej.</string>
     <string name="media_file_pdf_page_description">Strona %1$d z %2$d</string>
 
