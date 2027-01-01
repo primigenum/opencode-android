@@ -269,6 +269,7 @@ private fun SessionSheetContent(
     val state by sheet.collectState()
     val isListRow = context.isPinned != null
     LaunchedEffect(state.sessionID) { sheet.send(SessionSheetFeature.Action.CapabilitiesRequested) }
+    val renameTitle = details.session?.let { if (it.isUntitled) "" else it.title }.orEmpty()
     Column(
         Modifier
             .verticalScroll(rememberScrollState())
@@ -278,8 +279,8 @@ private fun SessionSheetContent(
             .testTag("session-sheet"),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Hero(state, details, context, statusOrb, onRename = { sheet.send(SessionSheetFeature.Action.RenameTapped(details.session?.let { if (it.isUntitled) "" else it.title }.orEmpty())) })
-        Tiles(state, isListRow, context, details.session?.title, sheet::send)
+        Hero(state, details, context, statusOrb, onRename = { sheet.send(SessionSheetFeature.Action.RenameTapped(renameTitle)) })
+        Tiles(state, isListRow, context, details.session?.title, renameTitle, sheet::send)
         DetailsCard(details, onModelTapped, providerIcon)
         MediaCard(onMediaTapped)
         if (isListRow) {
@@ -360,7 +361,7 @@ fun SessionSheetPrewarm(
                 1 -> Hero(warm.state, warm.details, warm.context, statusOrb = { _, size ->
                     AgentActivityGlyph(AgentActivitySource.Subagent(SubagentActivity(sessionID = null, phase = SubagentActivity.Phase.idle)), size = size)
                 }, onRename = { })
-                2 -> Tiles(warm.state, isListRow = true, warm.context, title = null, send = { })
+                2 -> Tiles(warm.state, isListRow = true, warm.context, title = null, renameTitle = "", send = { })
                 3 -> DetailsCard(warm.details, onModelTapped = { }, providerIcon)
                 else -> {
                     MediaCard { }
@@ -521,39 +522,72 @@ private fun DefaultStatusOrb(status: SessionSheetStatus, size: Dp) {
 
 // Tiles
 
+/** One tile of the Session sheet, in display order. */
+internal enum class SessionSheetTileKind { Pin, Rename, Read, Mute, Compact, Fork, Export }
+
+/**
+ * The sheet's tiles: the list actions (pin, rename, read, mute) only for a session in a list,
+ * rename always, then the session's own work. A subagent keeps rename and export and forks only
+ * once the server supports it.
+ */
+internal fun sessionSheetTiles(isListRow: Boolean, canFork: Boolean): List<SessionSheetTileKind> = buildList {
+    if (isListRow) {
+        add(SessionSheetTileKind.Pin)
+        add(SessionSheetTileKind.Rename)
+        add(SessionSheetTileKind.Read)
+        add(SessionSheetTileKind.Mute)
+    } else {
+        add(SessionSheetTileKind.Rename)
+    }
+    add(SessionSheetTileKind.Compact)
+    if (canFork) add(SessionSheetTileKind.Fork)
+    add(SessionSheetTileKind.Export)
+}
+
 @Composable
 private fun Tiles(
     state: SessionSheetFeature.State,
     isListRow: Boolean,
     context: SessionListContext,
     title: String?,
+    renameTitle: String,
     send: (SessionSheetFeature.Action) -> Unit,
 ) {
     val isBusy = state.operation != null
     val untitledSession = stringResource(R.string.session_untitled_title)
+    val kinds = sessionSheetTiles(isListRow = isListRow, canFork = state.canFork)
     val tiles = buildList<@Composable () -> Unit> {
-        if (isListRow) {
-            add { ToggleTile(stringResource(R.string.session_pin), stringResource(R.string.session_pinned), SFSymbol.Pin, SFSymbol.PinFill, context.isPinned == true, "pin") { send(SessionSheetFeature.Action.PinTapped) } }
-            add { ToggleTile(stringResource(R.string.session_unread), stringResource(R.string.session_unread), SFSymbol.EnvelopeOpen, SFSymbol.EnvelopeBadgeFill, context.isUnread, "read") { send(SessionSheetFeature.Action.ReadTapped) } }
-            add { ToggleTile(stringResource(R.string.session_mute), stringResource(R.string.session_muted), SFSymbol.Bell, SFSymbol.BellSlashFill, context.isMuted, "mute") { send(SessionSheetFeature.Action.MuteTapped) } }
-        }
-        add {
-            ActionTile(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical, state.operation == SessionSheetFeature.Operation.Compacting, isBusy, "compact") {
-                send(SessionSheetFeature.Action.CompactTapped)
-            }
-        }
-        if (state.canFork) {
+        for (kind in kinds) {
             add {
-                ActionTile(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch, state.operation == SessionSheetFeature.Operation.Forking, isBusy, "fork") {
-                    send(SessionSheetFeature.Action.ForkTapped)
+                when (kind) {
+                    SessionSheetTileKind.Pin -> ToggleTile(stringResource(R.string.session_pin), stringResource(R.string.session_pinned), SFSymbol.Pin, SFSymbol.PinFill, context.isPinned == true, "pin") {
+                        send(SessionSheetFeature.Action.PinTapped)
+                    }
+                    SessionSheetTileKind.Rename -> ActionTile(stringResource(CoreR.string.common_rename), SFSymbol.Pencil, inFlight = false, isBusy, "rename") {
+                        send(SessionSheetFeature.Action.RenameTapped(currentTitle = renameTitle))
+                    }
+                    SessionSheetTileKind.Read -> ToggleTile(stringResource(R.string.session_unread), stringResource(R.string.session_unread), SFSymbol.EnvelopeOpen, SFSymbol.EnvelopeBadgeFill, context.isUnread, "read") {
+                        send(SessionSheetFeature.Action.ReadTapped)
+                    }
+                    SessionSheetTileKind.Mute -> ToggleTile(stringResource(R.string.session_mute), stringResource(R.string.session_muted), SFSymbol.Bell, SFSymbol.BellSlashFill, context.isMuted, "mute") {
+                        send(SessionSheetFeature.Action.MuteTapped)
+                    }
+                    SessionSheetTileKind.Compact -> ActionTile(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical, state.operation == SessionSheetFeature.Operation.Compacting, isBusy, "compact") {
+                        send(SessionSheetFeature.Action.CompactTapped)
+                    }
+                    SessionSheetTileKind.Fork -> ActionTile(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch, state.operation == SessionSheetFeature.Operation.Forking, isBusy, "fork") {
+                        send(SessionSheetFeature.Action.ForkTapped)
+                    }
+                    SessionSheetTileKind.Export -> ExportTile(state.operation is SessionSheetFeature.Operation.Exporting, isBusy) {
+                        send(SessionSheetFeature.Action.ExportTapped(it, title ?: untitledSession))
+                    }
                 }
             }
         }
-        add { ExportTile(state.operation is SessionSheetFeature.Operation.Exporting, isBusy) { send(SessionSheetFeature.Action.ExportTapped(it, title ?: untitledSession)) } }
     }
-    // Six across; at accessibility sizes they wrap into rows of three, then two.
+    // Four across; at accessibility sizes they wrap into rows of three, then two.
     val fontScale = LocalDensity.current.fontScale
-    val across = minOf(tiles.size, if (fontScale >= 2f) 2 else if (isAccessibilityFontScale(fontScale)) 3 else tiles.size)
+    val across = minOf(tiles.size, if (fontScale >= 2f) 2 else if (isAccessibilityFontScale(fontScale)) 3 else 4)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         for (row in tiles.chunked(across)) {
             Row(Modifier.fillMaxWidth()) {
@@ -1003,6 +1037,64 @@ fun SessionActionPresentations(sheet: StoreOf<SessionSheetFeature.State, Session
             },
             dismissButton = {
                 TextButton(onClick = { sheet.send(SessionSheetFeature.Action.ConfirmsDeletionChanged(false)) }) { Text(stringResource(CoreR.string.common_cancel)) }
+            },
+        )
+    }
+    if (state.confirmsRestart) {
+        OpenCodeAlertDialog(
+            onDismissRequest = { sheet.send(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Cancel)) },
+            title = {
+                Text(stringResource(R.string.session_restart_title), modifier = Modifier.semantics { heading() })
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(OpenCodeSpacing.s8)) {
+                    Text(stringResource(R.string.session_restart_message))
+                    if (!state.canArchive) {
+                        Text(stringResource(R.string.session_restart_archive_unavailable))
+                    }
+                }
+            },
+            // One row when all three fit (Cancel, Archive, Delete); otherwise stacked with Cancel last.
+            confirmButton = {
+                Layout(
+                    content = {
+                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Cancel)) }) {
+                            Text(stringResource(CoreR.string.common_cancel))
+                        }
+                        TextButton(
+                            onClick = { sheet.send(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive)) },
+                            enabled = state.canArchive,
+                        ) {
+                            Text(stringResource(R.string.session_restart_archive))
+                        }
+                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete)) }) {
+                            Text(stringResource(CoreR.string.common_delete), color = OpenCodeTheme.colors.destructive)
+                        }
+                    },
+                ) { measurables, constraints ->
+                    val buttons = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
+                    val gap = OpenCodeSpacing.s8.roundToPx()
+                    val rowWidth = buttons.sumOf { it.width } + gap * (buttons.size - 1)
+                    if (rowWidth <= constraints.maxWidth) {
+                        layout(rowWidth, buttons.maxOf { it.height }) {
+                            var x = 0
+                            for (button in buttons) {
+                                button.placeRelative(x, 0)
+                                x += button.width + gap
+                            }
+                        }
+                    } else {
+                        val stacked = listOf(buttons[1], buttons[2], buttons[0])
+                        val width = buttons.maxOf { it.width }
+                        layout(width, buttons.sumOf { it.height }) {
+                            var y = 0
+                            for (button in stacked) {
+                                button.placeRelative(width - button.width, y)
+                                y += button.height
+                            }
+                        }
+                    }
+                }
             },
         )
     }

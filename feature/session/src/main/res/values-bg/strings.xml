@@ -80,7 +80,6 @@
     <string name="session_unread">Непрочетена</string>
     <string name="session_mute">Заглушаване</string>
     <string name="session_muted">Заглушена</string>
-    <string name="session_open_at_launch">Отваряне при стартиране</string>
     <string name="session_compact">Компактен</string>
     <string name="session_fork">Разклоняване</string>
     <string name="session_toggle_on_description">Включено</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Автоматично преименуване</string>
     <string name="session_delete_confirm_title">Изтриване на „%1$s“?</string>
     <string name="session_delete_confirm_message">Това премахва сесията от сървъра за всички клиенти.</string>
+    <string name="session_restart_title">Рестартиране на сесия</string>
+    <string name="session_restart_message">Ще се отвори нова сесия със същото заглавие и проект. Архивирането оставя тази сесия в „Архивирани“; изтриването я премахва от всички устройства.</string>
+    <string name="session_restart_archive">Архив</string>
+    <string name="session_restart_archive_unavailable">Този сървър не поддържа архивиране на сесии.</string>
+    <string name="session_restart_failed_title">Неуспешно рестартиране на сесия</string>
+    <string name="session_restart_archive_failed_title">Неуспешно архивиране на сесия</string>
+    <string name="session_restart_delete_failed_title">Неуспешно изтриване на сесия</string>
+    <string name="session_restart_remove_failed_message">Новата сесия е създадена, но тази остана непроменена: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Преместване във фонов режим</string>
     <string name="session_move_to_background_hint">Оставете текущата работа да продължи във фонов режим, за да може агентът да прочете следващото ви съобщение</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Синхронизиране</string>
     <string name="session_header_last_known_description">Последно известно състояние</string>
     <string name="session_menu_more_description">Още</string>
-    <string name="session_unpin">Откачане</string>
     <string name="session_copy_session_id">Копиране на идентификатора на сесията</string>
-    <string name="session_mark_as_read">Маркиране като прочетено</string>
-    <string name="session_mark_as_unread">Маркиране като непрочетено</string>
-    <string name="session_unmute">Отмяна на заглушаването</string>
-    <string name="session_menu_export_expanded_description">Разгънато</string>
-    <string name="session_menu_export_collapsed_description">Свито</string>
-    <string name="session_info">Информация за сесията</string>
+    <string name="session_report_problem">Докладване за проблем</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Неуспешно зареждане на сесията</string>
     <string name="session_location_share_failed_title">Неуспешно споделяне на местоположението</string>

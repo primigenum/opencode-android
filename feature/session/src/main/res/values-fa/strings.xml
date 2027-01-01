@@ -80,7 +80,6 @@
     <string name="session_unread">خوانده‌نشده</string>
     <string name="session_mute">بی‌صدا کردن</string>
     <string name="session_muted">بی‌صدا</string>
-    <string name="session_open_at_launch">باز کردن هنگام اجرا</string>
     <string name="session_compact">فشرده‌سازی</string>
     <string name="session_fork">ایجاد انشعاب</string>
     <string name="session_toggle_on_description">روشن</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">تغییر نام خودکار</string>
     <string name="session_delete_confirm_title">حذف «%1$s»؟</string>
     <string name="session_delete_confirm_message">این کار جلسه را برای همه کلاینت‌ها از سرور حذف می‌کند.</string>
+    <string name="session_restart_title">راه‌اندازی مجدد جلسه</string>
+    <string name="session_restart_message">یک جلسه جدید با همان عنوان و پروژه باز می‌شود. بایگانی این جلسه را در بایگانی‌شده نگه می‌دارد؛ حذف آن را از همه دستگاه‌ها پاک می‌کند.</string>
+    <string name="session_restart_archive">بایگانی</string>
+    <string name="session_restart_archive_unavailable">این سرور امکان بایگانی جلسات را ندارد.</string>
+    <string name="session_restart_failed_title">راه‌اندازی مجدد جلسه ممکن نشد</string>
+    <string name="session_restart_archive_failed_title">بایگانی جلسه ممکن نشد</string>
+    <string name="session_restart_delete_failed_title">حذف جلسه ممکن نشد</string>
+    <string name="session_restart_remove_failed_message">جلسه جدید ایجاد شد، اما این جلسه همان‌طور که بود باقی ماند: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">انتقال به پس‌زمینه</string>
     <string name="session_move_to_background_hint">کار در حال اجرا را در پس‌زمینه نگه دارید تا عامل پیام بعدی شما را بخواند</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">در حال همگام‌سازی</string>
     <string name="session_header_last_known_description">آخرین وضعیت</string>
     <string name="session_menu_more_description">بیشتر</string>
-    <string name="session_unpin">برداشتن سنجاق</string>
     <string name="session_copy_session_id">کپی شناسه جلسه</string>
-    <string name="session_mark_as_read">علامت‌گذاری به‌عنوان خوانده‌شده</string>
-    <string name="session_mark_as_unread">علامت‌گذاری به‌عنوان خوانده‌نشده</string>
-    <string name="session_unmute">باصدا کردن</string>
-    <string name="session_menu_export_expanded_description">بازشده</string>
-    <string name="session_menu_export_collapsed_description">جمع‌شده</string>
-    <string name="session_info">اطلاعات جلسه</string>
+    <string name="session_report_problem">گزارش مشکل</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">بارگیری جلسه ممکن نشد</string>
     <string name="session_location_share_failed_title">اشتراک‌گذاری مکان ممکن نشد</string>

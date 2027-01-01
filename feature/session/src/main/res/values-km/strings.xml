@@ -80,7 +80,6 @@
     <string name="session_unread">មិនទាន់អាន</string>
     <string name="session_mute">បិទការជូនដំណឹង</string>
     <string name="session_muted">បានបិទការជូនដំណឹង</string>
-    <string name="session_open_at_launch">បើកពេលចាប់ផ្តើម</string>
     <string name="session_compact">បង្រួម</string>
     <string name="session_fork">បំបែកទៅសម័យថ្មី</string>
     <string name="session_toggle_on_description">បើក</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">ប្តូរឈ្មោះដោយស្វ័យប្រវត្តិ</string>
     <string name="session_delete_confirm_title">លុប “%1$s”?</string>
     <string name="session_delete_confirm_message">វានឹងដកសម័យនេះចេញពីម៉ាស៊ីនមេសម្រាប់កម្មវិធីភ្ជាប់ទាំងអស់។</string>
+    <string name="session_restart_title">ចាប់ផ្ដើមសម័យឡើងវិញ</string>
+    <string name="session_restart_message">សម័យថ្មីនឹងបើកជាមួយចំណងជើង និងគម្រោងដូចគ្នា។ បណ្ណសារនឹងរក្សាសម័យនេះទុកក្នុងបណ្ណសារ រីឯលុបនឹងលុបវាចេញពីឧបករណ៍ទាំងអស់។</string>
+    <string name="session_restart_archive">បណ្ណសារ</string>
+    <string name="session_restart_archive_unavailable">ម៉ាស៊ីនមេនេះមិនគាំទ្រការដាក់សម័យក្នុងបណ្ណសារទេ។</string>
+    <string name="session_restart_failed_title">មិនអាចចាប់ផ្ដើមសម័យឡើងវិញបានទេ</string>
+    <string name="session_restart_archive_failed_title">មិនអាចដាក់សម័យក្នុងបណ្ណសារបានទេ</string>
+    <string name="session_restart_delete_failed_title">មិនអាចលុបសម័យបានទេ</string>
+    <string name="session_restart_remove_failed_message">សម័យថ្មីត្រូវបានបង្កើតរួចហើយ ប៉ុន្តែសម័យនេះនៅតែដូចដើម៖ %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ប្ដូរទៅដំណើរការផ្ទៃខាងក្រោយ</string>
     <string name="session_move_to_background_hint">ទុកឱ្យការងារបន្តនៅផ្ទៃខាងក្រោយ ដើម្បីឱ្យភ្នាក់ងារអានសារបន្ទាប់របស់អ្នក</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">កំពុងធ្វើសមកាលកម្ម</string>
     <string name="session_header_last_known_description">ដែលបានដឹងចុងក្រោយ</string>
     <string name="session_menu_more_description">ច្រើនទៀត</string>
-    <string name="session_unpin">ដោះខ្ទាស់</string>
     <string name="session_copy_session_id">ចម្លង ID សម័យ</string>
-    <string name="session_mark_as_read">សម្គាល់ថាបានអាន</string>
-    <string name="session_mark_as_unread">សម្គាល់ថាមិនទាន់អាន</string>
-    <string name="session_unmute">បើកការជូនដំណឹង</string>
-    <string name="session_menu_export_expanded_description">បានពង្រីក</string>
-    <string name="session_menu_export_collapsed_description">បានបង្រួម</string>
-    <string name="session_info">ព័ត៌មានសម័យ</string>
+    <string name="session_report_problem">រាយការណ៍អំពីបញ្ហា</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">មិនអាចផ្ទុកសម័យបាន</string>
     <string name="session_location_share_failed_title">មិនអាចចែករំលែកទីតាំងបាន</string>

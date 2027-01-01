@@ -80,7 +80,6 @@
     <string name="session_unread">Neperskaitytas</string>
     <string name="session_mute">Nutildyti</string>
     <string name="session_muted">Nutildytas</string>
-    <string name="session_open_at_launch">Atidaryti paleidžiant</string>
     <string name="session_compact">Glaudinti seansą</string>
     <string name="session_fork">Atskirti į naują seansą</string>
     <string name="session_toggle_on_description">Įjungta</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Pervardyti automatiškai</string>
     <string name="session_delete_confirm_title">Ištrinti „%1$s“?</string>
     <string name="session_delete_confirm_message">Seansas bus pašalintas iš serverio visiems klientams.</string>
+    <string name="session_restart_title">Paleisti seansą iš naujo</string>
+    <string name="session_restart_message">Bus atidarytas naujas seansas su tuo pačiu pavadinimu ir projektu. Archyvuojant šis seansas lieka archyve; ištrynus jis pašalinamas visuose įrenginiuose.</string>
+    <string name="session_restart_archive">Archyvuoti</string>
+    <string name="session_restart_archive_unavailable">Šis serveris nepalaiko seansų archyvavimo.</string>
+    <string name="session_restart_failed_title">Nepavyko paleisti seanso iš naujo</string>
+    <string name="session_restart_archive_failed_title">Nepavyko archyvuoti seanso</string>
+    <string name="session_restart_delete_failed_title">Nepavyko ištrinti seanso</string>
+    <string name="session_restart_remove_failed_message">Naujas seansas sukurtas, bet šis paliktas toks, koks buvo: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Perkelti į foną</string>
     <string name="session_move_to_background_hint">Tęsti vykdomą darbą fone, kad agentas perskaitytų kitą jūsų žinutę</string>
@@ -160,14 +167,8 @@
     <string name="session_header_syncing_description">Sinchronizuojama</string>
     <string name="session_header_last_known_description">Paskutinė žinoma būsena</string>
     <string name="session_menu_more_description">Daugiau</string>
-    <string name="session_unpin">Atsegti</string>
     <string name="session_copy_session_id">Kopijuoti seanso ID</string>
-    <string name="session_mark_as_read">Pažymėti kaip perskaitytą</string>
-    <string name="session_mark_as_unread">Pažymėti kaip neperskaitytą</string>
-    <string name="session_unmute">Įjungti garsą</string>
-    <string name="session_menu_export_expanded_description">Išskleista</string>
-    <string name="session_menu_export_collapsed_description">Sutraukta</string>
-    <string name="session_info">Seanso informacija</string>
+    <string name="session_report_problem">Pranešti apie problemą</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Nepavyko įkelti seanso</string>
     <string name="session_location_share_failed_title">Nepavyko bendrinti vietos</string>

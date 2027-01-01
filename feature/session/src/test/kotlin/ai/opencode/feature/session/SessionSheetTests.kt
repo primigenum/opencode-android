@@ -45,6 +45,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.ServerCapabilities
+import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.testing.WireFixture
 import android.os.Looper
 import androidx.activity.ComponentActivity
@@ -405,9 +406,16 @@ class SessionSheetTests {
     // region Sheet actions
 
     private suspend fun openSheet(store: TestStore<State, Action>, sessionID: String = "ses_sheet", isSubagent: Boolean = false) {
+        val shown = store.state.session
         store.send(Action.SessionInfoTapped) {
             it.copy(
-                sessionSheet = SessionSheetFeature.State(server = server, sessionID = sessionID, isSubagent = isSubagent),
+                sessionSheet = SessionSheetFeature.State(
+                    server = server,
+                    sessionID = sessionID,
+                    isSubagent = isSubagent,
+                    sessionTitle = shown?.serverTitle.orEmpty(),
+                    directory = shown?.directory.orEmpty(),
+                ),
                 activePicker = State.ActivePicker.session,
             )
         }
@@ -817,7 +825,15 @@ class SessionSheetTests {
             }
         }
         store.send(Action.SessionMenu(SessionSheetFeature.Action.CapabilitiesRequested)) {
-            it.copy(sessionSheet = SessionSheetFeature.State(server = server, sessionID = "ses_sub", isSubagent = true))
+            it.copy(
+                sessionSheet = SessionSheetFeature.State(
+                    server = server,
+                    sessionID = "ses_sub",
+                    isSubagent = true,
+                    sessionTitle = "Sheet",
+                    directory = "/work/app",
+                ),
+            )
         }
         store.receive(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
         store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(capabilities))) {
@@ -960,12 +976,415 @@ class SessionSheetTests {
             this[PasteboardClient] = PasteboardClient(setURL = {}, setString = { copied.append(it) })
         }
         store.send(Action.SessionMenu(SessionSheetFeature.Action.CopySessionIDTapped)) {
-            it.copy(sessionSheet = SessionSheetFeature.State(server = server, sessionID = "ses_copy_target"))
+            it.copy(
+                sessionSheet = SessionSheetFeature.State(
+                    server = server,
+                    sessionID = "ses_copy_target",
+                    sessionTitle = "Sheet",
+                    directory = "/work/app",
+                ),
+            )
         }
         store.receive(sheet(SessionSheetFeature.Action.CopySessionIDTapped))
         store.finish()
         assertEquals(listOf("ses_copy_target"), copied.value)
     }
+
+    // region Restart session
+
+    @Test fun sessionMenuEntriesFollowTheApprovedOrder() {
+        assertEquals(
+            listOf(SessionMenuEntry.Restart, SessionMenuEntry.CopySessionID, SessionMenuEntry.Terminal, SessionMenuEntry.Delete),
+            sessionMenuEntries(isSubagent = false, isListRow = true, developerMode = false),
+        )
+        assertEquals(
+            listOf(SessionMenuEntry.Restart, SessionMenuEntry.CopySessionID, SessionMenuEntry.Terminal, SessionMenuEntry.ReportProblem, SessionMenuEntry.Delete),
+            sessionMenuEntries(isSubagent = false, isListRow = true, developerMode = true),
+        )
+        assertEquals(
+            listOf(SessionMenuEntry.Restart, SessionMenuEntry.CopySessionID, SessionMenuEntry.Terminal),
+            sessionMenuEntries(isSubagent = false, isListRow = false, developerMode = false),
+        )
+        assertEquals(
+            listOf(SessionMenuEntry.CopySessionID, SessionMenuEntry.Terminal),
+            sessionMenuEntries(isSubagent = true, isListRow = false, developerMode = false),
+        )
+    }
+
+    @Test fun sessionSheetTilesFollowTheApprovedLayout() {
+        assertEquals(
+            listOf(
+                SessionSheetTileKind.Pin,
+                SessionSheetTileKind.Rename,
+                SessionSheetTileKind.Read,
+                SessionSheetTileKind.Mute,
+                SessionSheetTileKind.Compact,
+                SessionSheetTileKind.Fork,
+                SessionSheetTileKind.Export,
+            ),
+            sessionSheetTiles(isListRow = true, canFork = true),
+        )
+        assertEquals(
+            listOf(
+                SessionSheetTileKind.Pin,
+                SessionSheetTileKind.Rename,
+                SessionSheetTileKind.Read,
+                SessionSheetTileKind.Mute,
+                SessionSheetTileKind.Compact,
+                SessionSheetTileKind.Export,
+            ),
+            sessionSheetTiles(isListRow = true, canFork = false),
+        )
+        assertEquals(
+            listOf(SessionSheetTileKind.Rename, SessionSheetTileKind.Compact, SessionSheetTileKind.Export),
+            sessionSheetTiles(isListRow = false, canFork = false),
+        )
+    }
+
+    @Test fun renameTileOpensThePromptWithTheCurrentTitle() = sessionTest { h ->
+        val store = h.sheetStore()
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.RenameTapped(currentTitle = "Sheet"))) {
+            it.updatingSheet { copy(renameDraft = "Sheet", renameOriginalTitle = "Sheet", isRenaming = true) }
+        }
+        assertTrue(store.state.sessionSheet!!.isRenaming)
+        store.finish()
+    }
+
+    @Test fun restartConfirmationAsksCapabilitiesAndCancelLeavesTheSessionAlone() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val store = h.sheetStore {
+            client {
+                copy(
+                    capabilities = { _ ->
+                        calls.append("capabilities")
+                        ServerCapabilities.forVersion("2.1.0")
+                    },
+                    createSession = { _, _, _ -> calls.append("create"); session("ses_new") },
+                    renameSession = { _, _, _ -> calls.append("rename") },
+                    archiveSession = { _, _ -> calls.append("archive") },
+                    deleteSession = { _, _ -> calls.append("delete") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesRequested))
+        store.receive(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("2.1.0")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("2.1.0")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Cancel))) {
+            it.updatingSheet { copy(confirmsRestart = false) }
+        }
+        store.finish()
+        assertEquals(listOf("capabilities"), calls.value)
+        assertEquals(State.ActivePicker.session, store.state.activePicker)
+    }
+
+    @Test fun restartArchiveCreatesRenamesThenArchivesAndOpensTheNewSession() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val createdID = LockIsolated("")
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, directory, id ->
+                        val newID = requireNotNull(id)
+                        createdID.setValue(newID)
+                        calls.append("create $directory")
+                        session(newID, title = SessionTitle.placeholder)
+                    },
+                    renameSession = { _, id, title -> calls.append("rename $id $title") },
+                    archiveSession = { _, id -> calls.append("archive $id") },
+                    deleteSession = { _, id -> calls.append("delete $id") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("2.1.0")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("2.1.0")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet { copy(operation = null) }
+        }
+        val created = session(createdID.value, title = "Sheet")
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created))) { it.copy(activePicker = null) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.OpenSession(created)))
+        store.finish()
+        assertEquals(listOf("create /work/app", "rename ${createdID.value} Sheet", "archive ses_sheet"), calls.value)
+    }
+
+    @Test fun restartDeleteCreatesRenamesThenDeletesAndOpensTheNewSession() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val createdID = LockIsolated("")
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, directory, id ->
+                        val newID = requireNotNull(id)
+                        createdID.setValue(newID)
+                        calls.append("create $directory")
+                        session(newID, title = SessionTitle.placeholder)
+                    },
+                    renameSession = { _, id, title -> calls.append("rename $id $title") },
+                    archiveSession = { _, id -> calls.append("archive $id") },
+                    deleteSession = { _, id -> calls.append("delete $id") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("1.18.32")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("1.18.32")) }
+        }
+        assertFalse(store.state.sessionSheet!!.canArchive)
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet { copy(operation = null) }
+        }
+        val created = session(createdID.value, title = "Sheet")
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created))) { it.copy(activePicker = null) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.OpenSession(created)))
+        store.finish()
+        assertEquals(listOf("create /work/app", "rename ${createdID.value} Sheet", "delete ses_sheet"), calls.value)
+    }
+
+    @Test fun restartKeepsAPlaceholderTitleWithoutRenamingTheNewSession() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val createdID = LockIsolated("")
+        val store = h.sheetStore(session = session(title = SessionTitle.placeholder)) {
+            client {
+                copy(
+                    createSession = { _, _, id ->
+                        val newID = requireNotNull(id)
+                        createdID.setValue(newID)
+                        calls.append("create")
+                        session(newID, title = SessionTitle.placeholder)
+                    },
+                    renameSession = { _, _, _ -> calls.append("rename") },
+                    deleteSession = { _, id -> calls.append("delete $id") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("1.18.32")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("1.18.32")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet { copy(operation = null) }
+        }
+        val created = session(createdID.value, title = SessionTitle.placeholder)
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created))) { it.copy(activePicker = null) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.OpenSession(created)))
+        store.finish()
+        assertEquals(listOf("create", "delete ses_sheet"), calls.value)
+    }
+
+    @Test fun restartCreateFailureLeavesTheOldSessionAndWarns() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, _, _ ->
+                        calls.append("create")
+                        throw OpenCodeClientError(message = "Server busy", statusCode = 503)
+                    },
+                    renameSession = { _, _, _ -> calls.append("rename") },
+                    archiveSession = { _, _ -> calls.append("archive") },
+                    deleteSession = { _, _ -> calls.append("delete") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("2.1.0")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("2.1.0")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet {
+                copy(
+                    operation = null,
+                    failure = SessionSheetFeature.Failure(title = "Couldn’t Restart Session", message = "Server busy"),
+                )
+            }
+        }
+        store.finish()
+        assertEquals(listOf("create"), calls.value)
+        assertEquals(State.ActivePicker.session, store.state.activePicker)
+    }
+
+    @Test fun restartRenameFailureLeavesTheOldSessionAndWarns() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, _, id -> calls.append("create"); session(requireNotNull(id), title = SessionTitle.placeholder) },
+                    renameSession = { _, _, _ ->
+                        calls.append("rename")
+                        throw OpenCodeClientError(message = "Title rejected", statusCode = 400)
+                    },
+                    archiveSession = { _, _ -> calls.append("archive") },
+                    deleteSession = { _, _ -> calls.append("delete") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("2.1.0")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("2.1.0")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet {
+                copy(
+                    operation = null,
+                    failure = SessionSheetFeature.Failure(title = "Couldn’t Restart Session", message = "Title rejected"),
+                )
+            }
+        }
+        store.finish()
+        assertEquals(listOf("create", "rename"), calls.value)
+        assertEquals(State.ActivePicker.session, store.state.activePicker)
+    }
+
+    @Test fun restartArchiveFailureKeepsTheNewSessionAndWarns() = sessionTest { h ->
+        val createdID = LockIsolated("")
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, _, id ->
+                        val newID = requireNotNull(id)
+                        createdID.setValue(newID)
+                        session(newID, title = SessionTitle.placeholder)
+                    },
+                    renameSession = { _, _, _ -> },
+                    archiveSession = { _, _ -> throw OpenCodeClientError(message = "Archive unavailable") },
+                    deleteSession = { _, _ -> },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("2.1.0")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("2.1.0")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet {
+                copy(
+                    operation = null,
+                    failure = SessionSheetFeature.Failure(
+                        title = "Couldn’t Archive Session",
+                        message = "The new session was created, but this one was left as it was: Archive unavailable",
+                    ),
+                )
+            }
+        }
+        store.finish()
+        assertEquals(State.ActivePicker.session, store.state.activePicker)
+    }
+
+    @Test fun restartDeleteFailureKeepsTheNewSessionAndWarns() = sessionTest { h ->
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, _, id -> session(requireNotNull(id), title = SessionTitle.placeholder) },
+                    renameSession = { _, _, _ -> },
+                    deleteSession = { _, _ -> throw OpenCodeClientError(message = "Delete unavailable") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("1.18.32")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("1.18.32")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet {
+                copy(
+                    operation = null,
+                    failure = SessionSheetFeature.Failure(
+                        title = "Couldn’t Delete Session",
+                        message = "The new session was created, but this one was left as it was: Delete unavailable",
+                    ),
+                )
+            }
+        }
+        store.finish()
+        assertEquals(State.ActivePicker.session, store.state.activePicker)
+    }
+
+    @Test fun restartArchiveStaysDisabledWithoutTheCapability() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, _, _ -> calls.append("create"); session("ses_new") },
+                    renameSession = { _, _, _ -> calls.append("rename") },
+                    archiveSession = { _, _ -> calls.append("archive") },
+                    deleteSession = { _, _ -> calls.append("delete") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("1.18.32")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("1.18.32")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        assertFalse(store.state.sessionSheet!!.canArchive)
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive)))
+        assertTrue(store.state.sessionSheet!!.confirmsRestart)
+        assertNull(store.state.sessionSheet!!.operation)
+        store.finish()
+        assertEquals(emptyList<String>(), calls.value)
+    }
+
+    @Test fun restartIsIgnoredOnASubagentSession() = sessionTest { h ->
+        val store = h.sheetStore(session = session("ses_sub", parentID = "ses_root"))
+        openSheet(store, sessionID = "ses_sub", isSubagent = true)
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped))
+        assertFalse(store.state.sessionSheet!!.confirmsRestart)
+        store.finish()
+    }
+
+    // endregion
 
     // endregion
 

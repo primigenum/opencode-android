@@ -80,7 +80,6 @@
     <string name="session_unread">नपढिएका</string>
     <string name="session_mute">सूचना बन्द गर्नुहोस्</string>
     <string name="session_muted">सूचना बन्द गरिएका</string>
-    <string name="session_open_at_launch">सुरुमा खोल्नुहोस्</string>
     <string name="session_compact">सङ्क्षिप्त</string>
     <string name="session_fork">फोर्क</string>
     <string name="session_toggle_on_description">चालु</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">स्वतः पुन: नामाकरण</string>
     <string name="session_delete_confirm_title">“%1$s” मेट्ने?</string>
     <string name="session_delete_confirm_message">यसले सबै क्लाइन्टका लागि सर्भरबाट यो सत्र हटाउँछ।</string>
+    <string name="session_restart_title">सत्र पुन: सुरु गर्नुहोस्</string>
+    <string name="session_restart_message">उही शीर्षक र परियोजनासहित नयाँ सत्र खुल्नेछ। अभिलेखमा राख्दा यो सत्र अभिलेखमा रहन्छ; मेटाउँदा सबै यन्त्रबाट हट्छ।</string>
+    <string name="session_restart_archive">अभिलेख</string>
+    <string name="session_restart_archive_unavailable">यो सर्भरले सत्र अभिलेख गर्न समर्थन गर्दैन।</string>
+    <string name="session_restart_failed_title">सत्र पुन: सुरु गर्न सकिएन</string>
+    <string name="session_restart_archive_failed_title">सत्र अभिलेख गर्न सकिएन</string>
+    <string name="session_restart_delete_failed_title">सत्र मेट्न सकिएन</string>
+    <string name="session_restart_remove_failed_message">नयाँ सत्र सिर्जना भयो, तर यसलाई पहिलेकै अवस्थामा छोडियो: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">पृष्ठभूमिमा सार्नुहोस्</string>
     <string name="session_move_to_background_hint">एजेन्टले तपाईंको अर्को सन्देश पढ्न सकोस् भनेर चलिरहेको काम पृष्ठभूमिमा जारी राख्नुहोस्</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">सिङ्क गर्दै</string>
     <string name="session_header_last_known_description">पछिल्लो ज्ञात अवस्था</string>
     <string name="session_menu_more_description">थप</string>
-    <string name="session_unpin">पिन हटाउनुहोस्</string>
     <string name="session_copy_session_id">सत्र ID प्रतिलिपि गर्नुहोस्</string>
-    <string name="session_mark_as_read">पढिएको चिन्ह लगाउनुहोस्</string>
-    <string name="session_mark_as_unread">नपढिएको चिन्ह लगाउनुहोस्</string>
-    <string name="session_unmute">सूचना खोल्नुहोस्</string>
-    <string name="session_menu_export_expanded_description">विस्तारित</string>
-    <string name="session_menu_export_collapsed_description">संक्षिप्त</string>
-    <string name="session_info">सत्रको जानकारी</string>
+    <string name="session_report_problem">समस्या रिपोर्ट गर्नुहोस्</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">सत्र लोड गर्न सकिएन</string>
     <string name="session_location_share_failed_title">स्थान साझा गर्न सकिएन</string>

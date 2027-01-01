@@ -80,7 +80,6 @@
     <string name="session_unread">Sense llegir</string>
     <string name="session_mute">Silencia</string>
     <string name="session_muted">Silenciada</string>
-    <string name="session_open_at_launch">Obre a l\'inici</string>
     <string name="session_compact">Compacte</string>
     <string name="session_fork">Bifurca</string>
     <string name="session_toggle_on_description">Activat</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Canvia el nom automàticament</string>
     <string name="session_delete_confirm_title">Vols suprimir «%1$s»?</string>
     <string name="session_delete_confirm_message">Això elimina la sessió del servidor per a tots els clients.</string>
+    <string name="session_restart_title">Reinicia la sessió</string>
+    <string name="session_restart_message">S\'obrirà una sessió nova amb el mateix títol i projecte. L\'opció Arxiu conserva aquesta sessió a Arxivades; Suprimeix l\'elimina de tots els dispositius.</string>
+    <string name="session_restart_archive">Arxiu</string>
+    <string name="session_restart_archive_unavailable">Aquest servidor no admet arxivar sessions.</string>
+    <string name="session_restart_failed_title">No s\'ha pogut reiniciar la sessió</string>
+    <string name="session_restart_archive_failed_title">No s\'ha pogut arxivar la sessió</string>
+    <string name="session_restart_delete_failed_title">No s\'ha pogut suprimir la sessió</string>
+    <string name="session_restart_remove_failed_message">La sessió nova s\'ha creat, però aquesta s\'ha deixat tal com estava: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Mou al segon pla</string>
     <string name="session_move_to_background_hint">Mantén la feina en curs en segon pla perquè l\'agent llegeixi el teu pròxim missatge</string>
@@ -158,14 +165,8 @@
     <string name="session_header_syncing_description">S\'està sincronitzant</string>
     <string name="session_header_last_known_description">Últim estat conegut</string>
     <string name="session_menu_more_description">Més</string>
-    <string name="session_unpin">Desfixa</string>
     <string name="session_copy_session_id">Copia l\'ID de la sessió</string>
-    <string name="session_mark_as_read">Marca com a llegida</string>
-    <string name="session_mark_as_unread">Marca com a no llegida</string>
-    <string name="session_unmute">Deixa de silenciar</string>
-    <string name="session_menu_export_expanded_description">Desplegat</string>
-    <string name="session_menu_export_collapsed_description">Replegat</string>
-    <string name="session_info">Informació de la sessió</string>
+    <string name="session_report_problem">Informa d\'un problema</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">No s\'ha pogut carregar la sessió</string>
     <string name="session_location_share_failed_title">No s\'ha pogut compartir la ubicació</string>

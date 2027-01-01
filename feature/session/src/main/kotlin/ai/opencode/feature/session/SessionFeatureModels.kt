@@ -333,6 +333,11 @@ private fun SessionFeature.sessionSheetDelegate(delegate: SessionSheetFeature.De
             Reduced(next, Effect.send(Action.Delegate(SessionFeature.Delegate.OpenSession(delegate.session))))
         }
 
+        is SessionSheetFeature.Delegate.Restarted -> {
+            val next = if (state.activePicker == State.ActivePicker.session) state.copy(activePicker = null) else state
+            Reduced(next, Effect.send(Action.Delegate(SessionFeature.Delegate.OpenSession(delegate.session))))
+        }
+
         SessionSheetFeature.Delegate.TogglePin -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.TogglePin(sessionID))))
         SessionSheetFeature.Delegate.ToggleRead -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.ToggleRead(sessionID))))
         SessionSheetFeature.Delegate.ToggleMute -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.ToggleMute(sessionID))))

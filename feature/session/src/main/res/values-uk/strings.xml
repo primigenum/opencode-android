@@ -80,7 +80,6 @@
     <string name="session_unread">Непрочитані</string>
     <string name="session_mute">Вимкнути сповіщення</string>
     <string name="session_muted">Сповіщення вимкнено</string>
-    <string name="session_open_at_launch">Відкривати під час запуску</string>
     <string name="session_compact">Стиснути</string>
     <string name="session_fork">Відгалузити</string>
     <string name="session_toggle_on_description">Увімкнено</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Перейменувати автоматично</string>
     <string name="session_delete_confirm_title">Видалити «%1$s»?</string>
     <string name="session_delete_confirm_message">Сесію буде видалено із сервера для всіх клієнтів.</string>
+    <string name="session_restart_title">Перезапустити сесію</string>
+    <string name="session_restart_message">Нова сесія відкриється з тією самою назвою в тому самому проєкті. Архівування залишить цю сесію в архіві; видалення прибере її на всіх пристроях.</string>
+    <string name="session_restart_archive">Архівувати</string>
+    <string name="session_restart_archive_unavailable">Цей сервер не підтримує архівування сесій.</string>
+    <string name="session_restart_failed_title">Не вдалося перезапустити сесію</string>
+    <string name="session_restart_archive_failed_title">Не вдалося архівувати сесію</string>
+    <string name="session_restart_delete_failed_title">Не вдалося видалити сесію</string>
+    <string name="session_restart_remove_failed_message">Нову сесію створено, але цю залишено без змін: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Перевести у фоновий режим</string>
     <string name="session_move_to_background_hint">Продовжити роботу у фоні, щоб агент прочитав ваше наступне повідомлення</string>
@@ -160,14 +167,8 @@
     <string name="session_header_syncing_description">Синхронізація</string>
     <string name="session_header_last_known_description">Останній відомий стан</string>
     <string name="session_menu_more_description">Більше</string>
-    <string name="session_unpin">Відкріпити</string>
     <string name="session_copy_session_id">Копіювати ідентифікатор сеансу</string>
-    <string name="session_mark_as_read">Позначити як прочитану</string>
-    <string name="session_mark_as_unread">Позначити як непрочитану</string>
-    <string name="session_unmute">Увімкнути сповіщення</string>
-    <string name="session_menu_export_expanded_description">Розгорнуто</string>
-    <string name="session_menu_export_collapsed_description">Згорнуто</string>
-    <string name="session_info">Інформація про сесію</string>
+    <string name="session_report_problem">Повідомити про проблему</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Не вдалося завантажити сесію</string>
     <string name="session_location_share_failed_title">Не вдалося поділитися розташуванням</string>

@@ -80,7 +80,6 @@
     <string name="session_unread">མ་ལྷགཔ།</string>
     <string name="session_mute">བརྡ་བསྐུལ་བཀག</string>
     <string name="session_muted">བརྡ་བསྐུལ་བཀག་ཡོདཔ།</string>
-    <string name="session_open_at_launch">འགོ་འབྱེད་སྐབས་ཁ་ཕྱེ།</string>
     <string name="session_compact">བསྡུ་སྒྲིག།</string>
     <string name="session_fork">ཕོརཀ།</string>
     <string name="session_toggle_on_description">ཨཱོན།</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">རང་བཞིན་གྱིས་མིང་བསྒྱུར།</string>
     <string name="session_delete_confirm_title">“%1$s” བཏོན་གཏང་ནི་ཨིན་ན?</string>
     <string name="session_delete_confirm_message">འདི་གིས་སར་བར་ལས་ལཱ་ཡུན་བཏོན་གཏངམ་ལས་ ལག་ལེན་པ་ག་ར་གིས་ལག་ལེན་འཐབ་མི་ཚུགས།</string>
+    <string name="session_restart_title">ལཱ་ཡུན་ལོག་འགོ་བཙུགས།</string>
+    <string name="session_restart_message">མགོ་མིང་དང་ལས་གཞི་གཅིག་པ་སྦེ་ ལཱ་ཡུན་གསརཔ་ཅིག་ཁ་ཕྱེ་འོང་། གཏན་མཛོད་གདམ་ཁ་གིས་ ལཱ་ཡུན་འདི་ གཏན་མཛོད་ནང་བཞག་འོང་། བཏོན་གཏང་གདམ་ཁ་གིས་ ཐབས་འཕྲུལ་ཆ་མཉམ་ལས་ བཏོན་གཏང་འོང་།</string>
+    <string name="session_restart_archive">གཏན་མཛོད</string>
+    <string name="session_restart_archive_unavailable">སར་བར་འདི་གིས་ ལཱ་ཡུན་ཚུ་ གཏན་མཛོད་ནང་བཞག་ནི་ལུ་ རྒྱབ་སྐྱོར་མི་འབད།</string>
+    <string name="session_restart_failed_title">ལཱ་ཡུན་ལོག་འགོ་བཙུགས་མ་ཚུགས།</string>
+    <string name="session_restart_archive_failed_title">ལཱ་ཡུན་གཏན་མཛོད་ནང་བཞག་མ་ཚུགས།</string>
+    <string name="session_restart_delete_failed_title">ལཱ་ཡུན་བཏོན་གཏང་མ་ཚུགས།</string>
+    <string name="session_restart_remove_failed_message">ལཱ་ཡུན་གསརཔ་བཟོ་ཡོད་ཀྱང་ ལཱ་ཡུན་འདི་ཧེ་མ་ལྟར་བཞག་ཡོད། %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">རྒྱབ་ལུ་སྤོ།</string>
     <string name="session_move_to_background_hint">ལས་ཚབ་ཀྱིས་ཁྱོད་ཀྱི་འཕྲིན་དོན་ཤུལ་མམ་ལྷག་ཚུགས་ནི་ལུ་ ལཱ་འདི་རྒྱབ་ལུ་འཕྲོ་མཐུད་འབད་བཅུག</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">མཉམ་མཐུན་འབད་དོ།</string>
     <string name="session_header_last_known_description">མཇུག་ཤེས་ཡོདཔ།</string>
     <string name="session_menu_more_description">མང་སུ།</string>
-    <string name="session_unpin">གཏན་བཟུང་བཤོལ།</string>
     <string name="session_copy_session_id">ལཱ་ཡུན་གྱི་ཨའི་ཌི་འདྲ་བཤུས་འབད།</string>
-    <string name="session_mark_as_read">ལྷག་ཡོདཔ་སྦེ་རྟགས་བཀལ།</string>
-    <string name="session_mark_as_unread">མ་ལྷགཔ་སྦེ་རྟགས་བཀལ།</string>
-    <string name="session_unmute">བརྡ་བསྐུལ་ལོག་སྤྲོད།</string>
-    <string name="session_menu_export_expanded_description">རྒྱ་བསྐྱེད་ཡོདཔ།</string>
-    <string name="session_menu_export_collapsed_description">བརྡིབས་ཡོདཔ།</string>
-    <string name="session_info">ལཱ་ཡུན་གྱི་བརྡ་དོན།</string>
+    <string name="session_report_problem">གནད་དོན་ཅིག་སྙན་ཞུ་འབད།</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">ལཱ་ཡུན་མངོན་གསལ་འབད་མ་ཚུགས།</string>
     <string name="session_location_share_failed_title">ས་གནས་བགོ་བཤའ་རྐྱབ་མ་ཚུགས།</string>

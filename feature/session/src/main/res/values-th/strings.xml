@@ -80,7 +80,6 @@
     <string name="session_unread">ยังไม่อ่าน</string>
     <string name="session_mute">ปิดการแจ้งเตือน</string>
     <string name="session_muted">ปิดการแจ้งเตือนแล้ว</string>
-    <string name="session_open_at_launch">เปิดเมื่อเริ่มแอป</string>
     <string name="session_compact">บีบอัด</string>
     <string name="session_fork">แตกแขนง</string>
     <string name="session_toggle_on_description">เปิด</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">เปลี่ยนชื่ออัตโนมัติ</string>
     <string name="session_delete_confirm_title">ลบ “%1$s” ไหม?</string>
     <string name="session_delete_confirm_message">การดำเนินการนี้จะลบเซสชันออกจากเซิร์ฟเวอร์สำหรับทุกไคลเอนต์</string>
+    <string name="session_restart_title">เริ่มเซสชันใหม่</string>
+    <string name="session_restart_message">เซสชันใหม่จะเปิดด้วยชื่อและโปรเจกต์เดียวกัน จัดเก็บจะเก็บเซสชันนี้ไว้ในรายการที่จัดเก็บ ส่วนลบจะลบออกจากทุกอุปกรณ์</string>
+    <string name="session_restart_archive">จัดเก็บ</string>
+    <string name="session_restart_archive_unavailable">เซิร์ฟเวอร์นี้ไม่รองรับการจัดเก็บเซสชัน</string>
+    <string name="session_restart_failed_title">เริ่มเซสชันใหม่ไม่ได้</string>
+    <string name="session_restart_archive_failed_title">จัดเก็บเซสชันไม่ได้</string>
+    <string name="session_restart_delete_failed_title">ลบเซสชันไม่ได้</string>
+    <string name="session_restart_remove_failed_message">สร้างเซสชันใหม่แล้ว แต่เซสชันนี้ยังเป็นเหมือนเดิม: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ย้ายไปทำงานเบื้องหลัง</string>
     <string name="session_move_to_background_hint">ให้งานที่กำลังทำอยู่ทำต่อในเบื้องหลัง เพื่อให้เอเจนต์อ่านข้อความถัดไปของคุณ</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">กำลังซิงค์</string>
     <string name="session_header_last_known_description">ล่าสุดที่ทราบ</string>
     <string name="session_menu_more_description">เพิ่มเติม</string>
-    <string name="session_unpin">เลิกปักหมุด</string>
     <string name="session_copy_session_id">คัดลอก ID เซสชัน</string>
-    <string name="session_mark_as_read">ทำเครื่องหมายว่าอ่านแล้ว</string>
-    <string name="session_mark_as_unread">ทำเครื่องหมายว่ายังไม่อ่าน</string>
-    <string name="session_unmute">เปิดการแจ้งเตือน</string>
-    <string name="session_menu_export_expanded_description">ขยายแล้ว</string>
-    <string name="session_menu_export_collapsed_description">ย่อแล้ว</string>
-    <string name="session_info">ข้อมูลเซสชัน</string>
+    <string name="session_report_problem">รายงานปัญหา</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">โหลดเซสชันไม่ได้</string>
     <string name="session_location_share_failed_title">แชร์ตำแหน่งไม่ได้</string>

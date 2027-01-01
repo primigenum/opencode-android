@@ -80,7 +80,6 @@
     <string name="session_unread">ނުކިޔާ</string>
     <string name="session_mute">މިއުޓް ކުރާ</string>
     <string name="session_muted">މިއުޓްކޮށްފައި</string>
-    <string name="session_open_at_launch">ފެށޭއިރު ހުޅުވުން</string>
     <string name="session_compact">ކުރުކުރާ</string>
     <string name="session_fork">ފޯކް ކުރާ</string>
     <string name="session_toggle_on_description">އޮން</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">އޮޓޯއިން ނަން ބަދަލުކުރާ</string>
     <string name="session_delete_confirm_title">“%1$s” ފުހެލަންވީތަ؟</string>
     <string name="session_delete_confirm_message">މިކަމުން ހުރިހާ ކްލައިންޓްތަކަށް ވެސް ސަރވަރުން ސެޝަން ނައްތާލާނެ.</string>
+    <string name="session_restart_title">ސެޝަން އަލުން ފަށާށެވެ</string>
+    <string name="session_restart_message">އެއް ސުރުޚީއަކާއި ޕްރޮޖެކްޓަކުން އައު ސެޝަނެއް ހުޅުވާނެއެވެ. އާކައިވް ކުރުމުން މި ސެޝަން އާކައިވްކޮށްފައިވާ ތަކުގައި ބަހައްޓާނެއެވެ؛ ފުހެލުމުން ހުރިހާ ޑިވައިސްތަކުން ވެސް ނައްތާލާނެއެވެ.</string>
+    <string name="session_restart_archive">އާކައިވް</string>
+    <string name="session_restart_archive_unavailable">މި ސަރވަރު ސެޝަންތައް އާކައިވްކުރުން ސަޕޯޓް ނުކުރެއެވެ.</string>
+    <string name="session_restart_failed_title">ސެޝަން އަލުން ފެށުން ނުކުރެވުނު</string>
+    <string name="session_restart_archive_failed_title">ސެޝަން އާކައިވް ނުކުރެވުނު</string>
+    <string name="session_restart_delete_failed_title">ސެޝަން ފުހެލުން ނުކުރެވުނު</string>
+    <string name="session_restart_remove_failed_message">އައު ސެޝަން އުފައްދާފައިވެއެވެ، ނަމަވެސް މި ސެޝަން އޮތްގޮތަށް ބަހައްޓާފައިވެއެވެ: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ބެކްގްރައުންޑަށް ގެންދާ</string>
     <string name="session_move_to_background_hint">އޭޖެންޓަށް ތިބާގެ ދެން އޮތް މެސެޖް ކިޔޭނެހެން، ހިނގަމުންދާ މަސައްކަތް ބެކްގްރައުންޑްގައި ކުރިއަށް ގެންދާ</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">ސިންކް ކުރަމުން</string>
     <string name="session_header_last_known_description">އެންމެ ފަހުން އެނގުނު</string>
     <string name="session_menu_more_description">އިތުރު</string>
-    <string name="session_unpin">ޕިން ނަގާ</string>
     <string name="session_copy_session_id">ސެޝަން ID ކޮޕީކުރާ</string>
-    <string name="session_mark_as_read">ކިޔެވިއްޖެ ކަމަށް ފާހަގަކުރާ</string>
-    <string name="session_mark_as_unread">ނުކިޔާ ކަމަށް ފާހަގަކުރާ</string>
-    <string name="session_unmute">އަންމިއުޓް ކުރާ</string>
-    <string name="session_menu_export_expanded_description">ފުޅާކޮށްފައި</string>
-    <string name="session_menu_export_collapsed_description">ކުޑަކޮށްފައި</string>
-    <string name="session_info">ސެޝަންގެ މަޢުލޫމާތު</string>
+    <string name="session_report_problem">މައްސަލައެއް ރިޕޯޓްކުރުން</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">ސެޝަން ލޯޑް ނުކުރެވުނު</string>
     <string name="session_location_share_failed_title">ސަރަހައްދު ހިއްސާ ނުކުރެވުނު</string>

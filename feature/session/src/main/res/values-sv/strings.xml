@@ -80,7 +80,6 @@
     <string name="session_unread">Oläst</string>
     <string name="session_mute">Tysta</string>
     <string name="session_muted">Tystad</string>
-    <string name="session_open_at_launch">Öppna vid start</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Förgrena</string>
     <string name="session_toggle_on_description">På</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Byt namn automatiskt</string>
     <string name="session_delete_confirm_title">Radera ”%1$s”?</string>
     <string name="session_delete_confirm_message">Sessionen tas bort från servern för alla klienter.</string>
+    <string name="session_restart_title">Starta om session</string>
+    <string name="session_restart_message">En ny session öppnas med samma titel och projekt. Arkivera behåller den här sessionen i Arkiverade; Radera tar bort den på alla enheter.</string>
+    <string name="session_restart_archive">Arkivera</string>
+    <string name="session_restart_archive_unavailable">Den här servern stöder inte arkivering av sessioner.</string>
+    <string name="session_restart_failed_title">Kunde inte starta om sessionen</string>
+    <string name="session_restart_archive_failed_title">Kunde inte arkivera sessionen</string>
+    <string name="session_restart_delete_failed_title">Kunde inte ta bort sessionen</string>
+    <string name="session_restart_remove_failed_message">Den nya sessionen skapades, men den här lämnades oförändrad: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Flytta till bakgrunden</string>
     <string name="session_move_to_background_hint">Låt arbetet fortsätta i bakgrunden så att agenten kan läsa ditt nästa meddelande</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Synkroniserar</string>
     <string name="session_header_last_known_description">Senast kända</string>
     <string name="session_menu_more_description">Mer</string>
-    <string name="session_unpin">Lossa</string>
     <string name="session_copy_session_id">Kopiera sessions-ID</string>
-    <string name="session_mark_as_read">Markera som läst</string>
-    <string name="session_mark_as_unread">Markera som oläst</string>
-    <string name="session_unmute">Slå på aviseringar</string>
-    <string name="session_menu_export_expanded_description">Utfälld</string>
-    <string name="session_menu_export_collapsed_description">Hopfälld</string>
-    <string name="session_info">Sessionsinfo</string>
+    <string name="session_report_problem">Rapportera ett problem</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Kunde inte ladda sessionen</string>
     <string name="session_location_share_failed_title">Kunde inte dela platsen</string>

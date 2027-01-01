@@ -80,7 +80,6 @@
     <string name="session_unread">읽지 않음</string>
     <string name="session_mute">알림 끄기</string>
     <string name="session_muted">알림 꺼짐</string>
-    <string name="session_open_at_launch">시작 시 열기</string>
     <string name="session_compact">콤팩트</string>
     <string name="session_fork">분기</string>
     <string name="session_toggle_on_description">켜기</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">자동 이름 바꾸기</string>
     <string name="session_delete_confirm_title">“%1$s” 세션을 삭제할까요?</string>
     <string name="session_delete_confirm_message">서버에서 세션을 삭제하면 모든 클라이언트에서도 사라져요.</string>
+    <string name="session_restart_title">세션 다시 시작</string>
+    <string name="session_restart_message">같은 제목과 프로젝트로 새 세션이 열립니다. 보관하면 이 세션이 보관됨에 유지되고, 삭제하면 모든 기기에서 제거됩니다.</string>
+    <string name="session_restart_archive">보관</string>
+    <string name="session_restart_archive_unavailable">이 서버는 세션 보관을 지원하지 않아요.</string>
+    <string name="session_restart_failed_title">세션을 다시 시작할 수 없어요</string>
+    <string name="session_restart_archive_failed_title">세션을 보관할 수 없어요</string>
+    <string name="session_restart_delete_failed_title">세션을 삭제할 수 없어요</string>
+    <string name="session_restart_remove_failed_message">새 세션은 만들어졌지만 이 세션은 그대로 남아 있어요: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">백그라운드로 이동</string>
     <string name="session_move_to_background_hint">진행 중인 작업은 백그라운드에서 계속하고 에이전트가 다음 메시지를 읽게 해요</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">동기화 중</string>
     <string name="session_header_last_known_description">마지막 확인 상태</string>
     <string name="session_menu_more_description">더 보기</string>
-    <string name="session_unpin">고정 해제</string>
     <string name="session_copy_session_id">세션 ID 복사</string>
-    <string name="session_mark_as_read">읽음으로 표시</string>
-    <string name="session_mark_as_unread">읽지 않음으로 표시</string>
-    <string name="session_unmute">알림 켜기</string>
-    <string name="session_menu_export_expanded_description">펼쳐짐</string>
-    <string name="session_menu_export_collapsed_description">접힘</string>
-    <string name="session_info">세션 정보</string>
+    <string name="session_report_problem">문제 신고</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">세션을 불러올 수 없어요</string>
     <string name="session_location_share_failed_title">위치를 공유할 수 없어요</string>

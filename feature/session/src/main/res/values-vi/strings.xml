@@ -80,7 +80,6 @@
     <string name="session_unread">Chưa đọc</string>
     <string name="session_mute">Tắt thông báo</string>
     <string name="session_muted">Đã tắt thông báo</string>
-    <string name="session_open_at_launch">Mở khi khởi động</string>
     <string name="session_compact">Nhỏ gọn</string>
     <string name="session_fork">Tách nhánh</string>
     <string name="session_toggle_on_description">Bật</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Tự động đổi tên</string>
     <string name="session_delete_confirm_title">Xóa “%1$s”?</string>
     <string name="session_delete_confirm_message">Thao tác này xóa phiên khỏi máy chủ cho mọi ứng dụng khách.</string>
+    <string name="session_restart_title">Khởi động lại phiên</string>
+    <string name="session_restart_message">Một phiên mới sẽ mở với cùng tiêu đề và dự án. Lưu trữ sẽ giữ phiên này trong mục Đã lưu trữ; Xóa sẽ xóa phiên khỏi mọi thiết bị.</string>
+    <string name="session_restart_archive">Lưu trữ</string>
+    <string name="session_restart_archive_unavailable">Máy chủ này không hỗ trợ lưu trữ phiên.</string>
+    <string name="session_restart_failed_title">Không thể khởi động lại phiên</string>
+    <string name="session_restart_archive_failed_title">Không thể lưu trữ phiên</string>
+    <string name="session_restart_delete_failed_title">Không thể xóa phiên</string>
+    <string name="session_restart_remove_failed_message">Phiên mới đã được tạo, nhưng phiên này vẫn được giữ nguyên: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Chuyển sang chạy nền</string>
     <string name="session_move_to_background_hint">Tiếp tục công việc đang chạy ở chế độ nền để tác nhân đọc tin nhắn tiếp theo của bạn</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">Đang đồng bộ</string>
     <string name="session_header_last_known_description">Trạng thái gần nhất</string>
     <string name="session_menu_more_description">Nhiều lựa chọn hơn</string>
-    <string name="session_unpin">Bỏ ghim</string>
     <string name="session_copy_session_id">Sao chép ID phiên</string>
-    <string name="session_mark_as_read">Đánh dấu đã đọc</string>
-    <string name="session_mark_as_unread">Đánh dấu chưa đọc</string>
-    <string name="session_unmute">Bật thông báo</string>
-    <string name="session_menu_export_expanded_description">Đã mở rộng</string>
-    <string name="session_menu_export_collapsed_description">Đã thu gọn</string>
-    <string name="session_info">Thông tin phiên</string>
+    <string name="session_report_problem">Báo cáo sự cố</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Không thể tải phiên</string>
     <string name="session_location_share_failed_title">Không thể chia sẻ vị trí</string>

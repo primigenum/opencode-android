@@ -80,7 +80,6 @@
     <string name="session_unread">Necitită</string>
     <string name="session_mute">Dezactivează notificările</string>
     <string name="session_muted">Cu notificările oprite</string>
-    <string name="session_open_at_launch">Deschide la pornire</string>
     <string name="session_compact">Compactează</string>
     <string name="session_fork">Derivează</string>
     <string name="session_toggle_on_description">Activat</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Redenumește automat</string>
     <string name="session_delete_confirm_title">Ștergi „%1$s”?</string>
     <string name="session_delete_confirm_message">Sesiunea va fi eliminată de pe server pentru toți clienții.</string>
+    <string name="session_restart_title">Repornește sesiunea</string>
+    <string name="session_restart_message">Se va deschide o sesiune nouă cu același titlu și proiect. Arhivarea păstrează această sesiune în Arhivate; Ștergerea o elimină de pe toate dispozitivele.</string>
+    <string name="session_restart_archive">Arhivează</string>
+    <string name="session_restart_archive_unavailable">Acest server nu acceptă arhivarea sesiunilor.</string>
+    <string name="session_restart_failed_title">Repornirea sesiunii nu a reușit</string>
+    <string name="session_restart_archive_failed_title">Arhivarea sesiunii nu a reușit</string>
+    <string name="session_restart_delete_failed_title">Ștergerea sesiunii nu a reușit</string>
+    <string name="session_restart_remove_failed_message">Sesiunea nouă a fost creată, dar aceasta a rămas ca înainte: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Mută în fundal</string>
     <string name="session_move_to_background_hint">Lasă lucrul să continue în fundal, ca agentul să poată citi următorul tău mesaj</string>
@@ -158,14 +165,8 @@
     <string name="session_header_syncing_description">Se sincronizează</string>
     <string name="session_header_last_known_description">Ultima stare cunoscută</string>
     <string name="session_menu_more_description">Mai multe</string>
-    <string name="session_unpin">Anulează fixarea</string>
     <string name="session_copy_session_id">Copiază ID-ul sesiunii</string>
-    <string name="session_mark_as_read">Marchează ca citită</string>
-    <string name="session_mark_as_unread">Marchează ca necitită</string>
-    <string name="session_unmute">Activează notificările</string>
-    <string name="session_menu_export_expanded_description">Extins</string>
-    <string name="session_menu_export_collapsed_description">Restrâns</string>
-    <string name="session_info">Informații despre sesiune</string>
+    <string name="session_report_problem">Raportează o problemă</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sesiunea nu a putut fi încărcată</string>
     <string name="session_location_share_failed_title">Locația nu a putut fi distribuită</string>

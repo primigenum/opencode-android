@@ -80,7 +80,6 @@
     <string name="session_unread">Lukematon</string>
     <string name="session_mute">Mykistä</string>
     <string name="session_muted">Mykistetty</string>
-    <string name="session_open_at_launch">Avaa käynnistettäessä</string>
     <string name="session_compact">Tiivistä</string>
     <string name="session_fork">Haarauta</string>
     <string name="session_toggle_on_description">Käytössä</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Nimeä automaattisesti</string>
     <string name="session_delete_confirm_title">Poistetaanko ”%1$s”?</string>
     <string name="session_delete_confirm_message">Tämä poistaa istunnon palvelimelta kaikilta asiakkailta.</string>
+    <string name="session_restart_title">Käynnistä istunto uudelleen</string>
+    <string name="session_restart_message">Uusi istunto avautuu samalla otsikolla ja projektilla. Arkistoi säilyttää tämän istunnon kohdassa Arkistoidut; Poista poistaa sen kaikilta laitteilta.</string>
+    <string name="session_restart_archive">Arkistoi</string>
+    <string name="session_restart_archive_unavailable">Tämä palvelin ei tue istuntojen arkistointia.</string>
+    <string name="session_restart_failed_title">Istuntoa ei voitu käynnistää uudelleen</string>
+    <string name="session_restart_archive_failed_title">Istuntoa ei voitu arkistoida</string>
+    <string name="session_restart_delete_failed_title">Istuntoa ei voitu poistaa</string>
+    <string name="session_restart_remove_failed_message">Uusi istunto luotiin, mutta tämä istunto jätettiin ennalleen: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Siirrä taustalle</string>
     <string name="session_move_to_background_hint">Jatka työtä taustalla, jotta agentti voi lukea seuraavan viestisi</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Synkronoidaan</string>
     <string name="session_header_last_known_description">Viimeksi tunnettu</string>
     <string name="session_menu_more_description">Lisää</string>
-    <string name="session_unpin">Irrota</string>
     <string name="session_copy_session_id">Kopioi istunnon tunnus</string>
-    <string name="session_mark_as_read">Merkitse luetuksi</string>
-    <string name="session_mark_as_unread">Merkitse lukemattomaksi</string>
-    <string name="session_unmute">Poista mykistys</string>
-    <string name="session_menu_export_expanded_description">Laajennettu</string>
-    <string name="session_menu_export_collapsed_description">Kutistettu</string>
-    <string name="session_info">Istunnon tiedot</string>
+    <string name="session_report_problem">Ilmoita ongelmasta</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Istunnon lataaminen epäonnistui</string>
     <string name="session_location_share_failed_title">Sijainnin jakaminen epäonnistui</string>

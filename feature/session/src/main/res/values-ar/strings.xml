@@ -80,7 +80,6 @@
     <string name="session_unread">غير مقروءة</string>
     <string name="session_mute">كتم</string>
     <string name="session_muted">مكتومة</string>
-    <string name="session_open_at_launch">فتح عند بدء التشغيل</string>
     <string name="session_compact">إيجاز</string>
     <string name="session_fork">تفريع</string>
     <string name="session_toggle_on_description">تشغيل</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">إعادة تسمية تلقائية</string>
     <string name="session_delete_confirm_title">حذف «%1$s»؟</string>
     <string name="session_delete_confirm_message">سيزيل هذا الجلسة من الخادم لدى جميع العملاء.</string>
+    <string name="session_restart_title">إعادة تشغيل الجلسة</string>
+    <string name="session_restart_message">ستُفتح جلسة جديدة بالعنوان والمشروع نفسيهما. تُبقي الأرشفة هذه الجلسة في المؤرشفة، أما الحذف فيزيلها من جميع الأجهزة.</string>
+    <string name="session_restart_archive">أرشفة</string>
+    <string name="session_restart_archive_unavailable">هذا الخادم لا يدعم أرشفة الجلسات.</string>
+    <string name="session_restart_failed_title">تعذّر إعادة تشغيل الجلسة</string>
+    <string name="session_restart_archive_failed_title">تعذّرت أرشفة الجلسة</string>
+    <string name="session_restart_delete_failed_title">تعذّر حذف الجلسة</string>
+    <string name="session_restart_remove_failed_message">تم إنشاء الجلسة الجديدة، لكن هذه الجلسة تُركت كما هي: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">نقل إلى الخلفية</string>
     <string name="session_move_to_background_hint">اترك العمل الجاري قيد التشغيل في الخلفية ليقرأ الوكيل رسالتك التالية</string>
@@ -164,14 +171,8 @@
     <string name="session_header_syncing_description">جارٍ المزامنة</string>
     <string name="session_header_last_known_description">آخر حالة معروفة</string>
     <string name="session_menu_more_description">المزيد</string>
-    <string name="session_unpin">إلغاء التثبيت</string>
     <string name="session_copy_session_id">نسخ معرّف الجلسة</string>
-    <string name="session_mark_as_read">تعليم كمقروءة</string>
-    <string name="session_mark_as_unread">تعليم كغير مقروءة</string>
-    <string name="session_unmute">إلغاء الكتم</string>
-    <string name="session_menu_export_expanded_description">موسّع</string>
-    <string name="session_menu_export_collapsed_description">مطوي</string>
-    <string name="session_info">معلومات الجلسة</string>
+    <string name="session_report_problem">الإبلاغ عن مشكلة</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">تعذّر تحميل الجلسة</string>
     <string name="session_location_share_failed_title">تعذّرت مشاركة الموقع</string>

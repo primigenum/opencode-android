@@ -80,7 +80,6 @@
     <string name="session_unread">Непрочитана</string>
     <string name="session_mute">Исклучи известувања</string>
     <string name="session_muted">Без известувања</string>
-    <string name="session_open_at_launch">Отвори при стартување</string>
     <string name="session_compact">Компактен</string>
     <string name="session_fork">Разграни</string>
     <string name="session_toggle_on_description">Вклучено</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Автоматско преименување</string>
     <string name="session_delete_confirm_title">Да се избрише „%1$s“?</string>
     <string name="session_delete_confirm_message">Ова ја отстранува сесијата од серверот за сите клиенти.</string>
+    <string name="session_restart_title">Рестартирај ја сесијата</string>
+    <string name="session_restart_message">Ќе се отвори нова сесија со ист наслов и проект. Архивирањето ја задржува оваа сесија во Архивирани; Избриши ја отстранува од сите уреди.</string>
+    <string name="session_restart_archive">Архива</string>
+    <string name="session_restart_archive_unavailable">Овој сервер не поддржува архивирање на сесии.</string>
+    <string name="session_restart_failed_title">Не успеа рестартирањето на сесијата</string>
+    <string name="session_restart_archive_failed_title">Не успеа архивирањето на сесијата</string>
+    <string name="session_restart_delete_failed_title">Не успеа бришењето на сесијата</string>
+    <string name="session_restart_remove_failed_message">Новата сесија е создадена, но оваа остана како што беше: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Премести во заднина</string>
     <string name="session_move_to_background_hint">Остави ја тековната работа во заднина за агентот да ја прочита следната порака</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Се синхронизира</string>
     <string name="session_header_last_known_description">Последно познато</string>
     <string name="session_menu_more_description">Повеќе</string>
-    <string name="session_unpin">Откачи</string>
     <string name="session_copy_session_id">Копирај ID на сесијата</string>
-    <string name="session_mark_as_read">Означи како прочитано</string>
-    <string name="session_mark_as_unread">Означи како непрочитано</string>
-    <string name="session_unmute">Вклучи известувања</string>
-    <string name="session_menu_export_expanded_description">Проширено</string>
-    <string name="session_menu_export_collapsed_description">Склопено</string>
-    <string name="session_info">Информации за сесијата</string>
+    <string name="session_report_problem">Пријавете проблем</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Не успеа вчитувањето на сесијата</string>
     <string name="session_location_share_failed_title">Не успеа споделувањето на локацијата</string>

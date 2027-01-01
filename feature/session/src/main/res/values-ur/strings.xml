@@ -80,7 +80,6 @@
     <string name="session_unread">نہ پڑھا ہوا</string>
     <string name="session_mute">خاموش کریں</string>
     <string name="session_muted">خاموش</string>
-    <string name="session_open_at_launch">آغاز پر کھولیں</string>
     <string name="session_compact">مختصر کریں</string>
     <string name="session_fork">فورک کریں</string>
     <string name="session_toggle_on_description">آن</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">خودکار نام تبدیل کریں</string>
     <string name="session_delete_confirm_title">“%1$s” کو حذف کریں؟</string>
     <string name="session_delete_confirm_message">اس سے یہ سیشن تمام کلائنٹس کے لیے سرور سے ہٹ جائے گا۔</string>
+    <string name="session_restart_title">سیشن دوبارہ شروع کریں</string>
+    <string name="session_restart_message">ایک نیا سیشن اسی عنوان اور پروجیکٹ کے ساتھ کھلے گا۔ آرکائیو اس سیشن کو آرکائیو شدہ میں رکھتا ہے؛ حذف کرنے سے یہ تمام ڈیوائسز سے ہٹ جاتا ہے۔</string>
+    <string name="session_restart_archive">آرکائیو کریں</string>
+    <string name="session_restart_archive_unavailable">یہ سرور سیشنز کو آرکائیو کرنے کی سہولت نہیں دیتا۔</string>
+    <string name="session_restart_failed_title">سیشن دوبارہ شروع نہیں کیا جا سکا</string>
+    <string name="session_restart_archive_failed_title">سیشن آرکائیو نہیں کیا جا سکا</string>
+    <string name="session_restart_delete_failed_title">سیشن حذف نہیں کیا جا سکا</string>
+    <string name="session_restart_remove_failed_message">نیا سیشن بن گیا، لیکن یہ سیشن ویسے ہی رہ گیا: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">پس منظر میں منتقل کریں</string>
     <string name="session_move_to_background_hint">جاری کام کو پس منظر میں چلتے رہنے دیں تاکہ ایجنٹ آپ کا اگلا پیغام پڑھ سکے</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">سنک ہو رہا ہے</string>
     <string name="session_header_last_known_description">آخری معلوم</string>
     <string name="session_menu_more_description">مزید</string>
-    <string name="session_unpin">پن ہٹائیں</string>
     <string name="session_copy_session_id">سیشن ID کاپی کریں</string>
-    <string name="session_mark_as_read">پڑھا ہوا نشان زد کریں</string>
-    <string name="session_mark_as_unread">نہ پڑھا ہوا نشان زد کریں</string>
-    <string name="session_unmute">خاموشی ختم کریں</string>
-    <string name="session_menu_export_expanded_description">پھیلا ہوا</string>
-    <string name="session_menu_export_collapsed_description">سمٹا ہوا</string>
-    <string name="session_info">سیشن کی معلومات</string>
+    <string name="session_report_problem">مسئلے کی اطلاع دیں</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">سیشن لوڈ نہیں ہو سکا</string>
     <string name="session_location_share_failed_title">مقام شیئر نہیں ہو سکا</string>

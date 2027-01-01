@@ -80,7 +80,6 @@
     <string name="session_unread">অপঠিত</string>
     <string name="session_mute">মিউট করুন</string>
     <string name="session_muted">মিউট করা</string>
-    <string name="session_open_at_launch">শুরুতে খুলুন</string>
     <string name="session_compact">সংক্ষিপ্ত</string>
     <string name="session_fork">ফর্ক</string>
     <string name="session_toggle_on_description">চালু</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">স্বয়ংক্রিয় নাম পরিবর্তন</string>
     <string name="session_delete_confirm_title">“%1$s” মুছবেন?</string>
     <string name="session_delete_confirm_message">এতে সব ক্লায়েন্টের জন্য সার্ভার থেকে সেশনটি মুছে যাবে।</string>
+    <string name="session_restart_title">সেশন রিস্টার্ট করুন</string>
+    <string name="session_restart_message">একই শিরোনাম ও প্রকল্প নিয়ে নতুন সেশন খুলবে। সংরক্ষণাগারে রাখলে এই সেশনটি সংরক্ষণাগারে থাকবে; মুছে দিলে সব ডিভাইস থেকে সরবে।</string>
+    <string name="session_restart_archive">সংরক্ষণাগার</string>
+    <string name="session_restart_archive_unavailable">এই সার্ভার সেশন সংরক্ষণাগারভুক্ত করা সমর্থন করে না।</string>
+    <string name="session_restart_failed_title">সেশন রিস্টার্ট করা যায়নি</string>
+    <string name="session_restart_archive_failed_title">সেশন সংরক্ষণাগারভুক্ত করা যায়নি</string>
+    <string name="session_restart_delete_failed_title">সেশন মুছে ফেলা যায়নি</string>
+    <string name="session_restart_remove_failed_message">নতুন সেশন তৈরি হয়েছে, তবে এটিকে আগের মতোই রাখা হয়েছে: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ব্যাকগ্রাউন্ডে সরান</string>
     <string name="session_move_to_background_hint">চলমান কাজ ব্যাকগ্রাউন্ডে চালিয়ে যান, যাতে এজেন্ট আপনার পরের বার্তা পড়তে পারে</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">সিঙ্ক হচ্ছে</string>
     <string name="session_header_last_known_description">সর্বশেষ জানা</string>
     <string name="session_menu_more_description">আরও</string>
-    <string name="session_unpin">পিন সরান</string>
     <string name="session_copy_session_id">সেশনের ID কপি করুন</string>
-    <string name="session_mark_as_read">পঠিত হিসেবে চিহ্নিত করুন</string>
-    <string name="session_mark_as_unread">অপঠিত হিসেবে চিহ্নিত করুন</string>
-    <string name="session_unmute">আনমিউট করুন</string>
-    <string name="session_menu_export_expanded_description">প্রসারিত</string>
-    <string name="session_menu_export_collapsed_description">সঙ্কুচিত</string>
-    <string name="session_info">সেশনের তথ্য</string>
+    <string name="session_report_problem">সমস্যা রিপোর্ট করুন</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">সেশন লোড করা যায়নি</string>
     <string name="session_location_share_failed_title">অবস্থান শেয়ার করা যায়নি</string>

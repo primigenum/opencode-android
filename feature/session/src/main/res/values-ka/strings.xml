@@ -80,7 +80,6 @@
     <string name="session_unread">წაუკითხავი</string>
     <string name="session_mute">დადუმება</string>
     <string name="session_muted">დადუმებული</string>
-    <string name="session_open_at_launch">გაშვებისას გახსნა</string>
     <string name="session_compact">კომპაქტური</string>
     <string name="session_fork">განშტოება</string>
     <string name="session_toggle_on_description">ჩართული</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">ავტომატური გადარქმევა</string>
     <string name="session_delete_confirm_title">წაიშალოს „%1$s“?</string>
     <string name="session_delete_confirm_message">სესია სერვერიდან ყველა კლიენტისთვის წაიშლება.</string>
+    <string name="session_restart_title">სესიის გადატვირთვა</string>
+    <string name="session_restart_message">გაიხსნება ახალი სესია იმავე სათაურითა და პროექტით. დაარქივება ამ სესიას დაარქივებულებში ტოვებს; წაშლა კი მას ყველა მოწყობილობიდან შლის.</string>
+    <string name="session_restart_archive">არქივი</string>
+    <string name="session_restart_archive_unavailable">ეს სერვერი სესიების დაარქივებას არ უჭერს მხარს.</string>
+    <string name="session_restart_failed_title">სესიის გადატვირთვა ვერ მოხერხდა</string>
+    <string name="session_restart_archive_failed_title">სესიის დაარქივება ვერ მოხერხდა</string>
+    <string name="session_restart_delete_failed_title">სესიის წაშლა ვერ მოხერხდა</string>
+    <string name="session_restart_remove_failed_message">ახალი სესია შეიქმნა, მაგრამ ეს სესია უცვლელად დარჩა: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ფონზე გადატანა</string>
     <string name="session_move_to_background_hint">გააგრძელეთ მიმდინარე სამუშაო ფონზე, რომ აგენტმა თქვენი შემდეგი შეტყობინება წაიკითხოს</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">სინქრონდება</string>
     <string name="session_header_last_known_description">ბოლო ცნობილი</string>
     <string name="session_menu_more_description">მეტი</string>
-    <string name="session_unpin">ჩამაგრების მოხსნა</string>
     <string name="session_copy_session_id">სესიის ID-ის კოპირება</string>
-    <string name="session_mark_as_read">წაკითხულად მონიშვნა</string>
-    <string name="session_mark_as_unread">წაუკითხავად მონიშვნა</string>
-    <string name="session_unmute">დადუმების გაუქმება</string>
-    <string name="session_menu_export_expanded_description">გაშლილი</string>
-    <string name="session_menu_export_collapsed_description">ჩაკეცილი</string>
-    <string name="session_info">სესიის ინფორმაცია</string>
+    <string name="session_report_problem">პრობლემის მოხსენება</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">სესიის ჩატვირთვა ვერ მოხერხდა</string>
     <string name="session_location_share_failed_title">მდებარეობის გაზიარება ვერ მოხერხდა</string>

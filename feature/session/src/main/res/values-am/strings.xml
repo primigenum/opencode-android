@@ -80,7 +80,6 @@
     <string name="session_unread">ያልተነበቡ</string>
     <string name="session_mute">ድምፅ አጥፋ</string>
     <string name="session_muted">ድምፀ ከል የተደረገ</string>
-    <string name="session_open_at_launch">ሲጀምር ክፈት</string>
     <string name="session_compact">የታመቀ</string>
     <string name="session_fork">ቅርንጫፍ ፍጠር</string>
     <string name="session_toggle_on_description">በርቷል</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">ራስ-ሰር ስም ቀይር</string>
     <string name="session_delete_confirm_title">“%1$s” ይሰረዝ?</string>
     <string name="session_delete_confirm_message">ይህ ክፍለ ጊዜውን ለሁሉም ደንበኛ መተግበሪያዎች ከአገልጋዩ ያስወግዳል።</string>
+    <string name="session_restart_title">ክፍለ ጊዜን ዳግም አስጀምር</string>
+    <string name="session_restart_message">ተመሳሳይ ርዕስና ፕሮጀክት ያለው አዲስ ክፍለ ጊዜ ይከፈታል። በማህደር አስቀምጥ ይህን ክፍለ ጊዜ በተቀመጡት ውስጥ ያቆየዋል፤ ሰርዝ ግን ከሁሉም መሣሪያዎች ያስወግደዋል።</string>
+    <string name="session_restart_archive">በማህደር አስቀምጥ</string>
+    <string name="session_restart_archive_unavailable">ይህ አገልጋይ ክፍለ ጊዜዎችን በማህደር ማስቀመጥን አይደግፍም።</string>
+    <string name="session_restart_failed_title">ክፍለ ጊዜውን ዳግም ማስጀመር አልተቻለም</string>
+    <string name="session_restart_archive_failed_title">ክፍለ ጊዜውን በማህደር ማስቀመጥ አልተቻለም</string>
+    <string name="session_restart_delete_failed_title">ክፍለ ጊዜውን መሰረዝ አልተቻለም</string>
+    <string name="session_restart_remove_failed_message">አዲሱ ክፍለ ጊዜ ተፈጥሯል፣ ነገር ግን ይህ ክፍለ ጊዜ እንደነበረ ቀርቷል፦ %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ወደ ዳራ አንቀሳቅስ</string>
     <string name="session_move_to_background_hint">ወኪሉ ቀጣዩን መልእክትዎን እንዲያነብ እየተሠራ ያለውን ሥራ በዳራ ያስቀጥሉ</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">በማመሳሰል ላይ</string>
     <string name="session_header_last_known_description">ለመጨረሻ ጊዜ የታወቀ</string>
     <string name="session_menu_more_description">ተጨማሪ</string>
-    <string name="session_unpin">ከተሰኩት አስወግድ</string>
     <string name="session_copy_session_id">የክፍለ ጊዜ IDን ቅዳ</string>
-    <string name="session_mark_as_read">እንደተነበበ ምልክት አድርግ</string>
-    <string name="session_mark_as_unread">እንዳልተነበበ ምልክት አድርግ</string>
-    <string name="session_unmute">ድምፅ ክፈት</string>
-    <string name="session_menu_export_expanded_description">ተዘርግቷል</string>
-    <string name="session_menu_export_collapsed_description">ተሰብስቧል</string>
-    <string name="session_info">የክፍለ ጊዜ መረጃ</string>
+    <string name="session_report_problem">ችግር ሪፖርት አድርግ</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">ክፍለ ጊዜውን መጫን አልተቻለም</string>
     <string name="session_location_share_failed_title">አካባቢን ማጋራት አልተቻለም</string>

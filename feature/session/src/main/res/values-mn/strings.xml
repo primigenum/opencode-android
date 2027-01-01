@@ -80,7 +80,6 @@
     <string name="session_unread">Уншаагүй</string>
     <string name="session_mute">Мэдэгдлийг хаах</string>
     <string name="session_muted">Мэдэгдлийг хаасан</string>
-    <string name="session_open_at_launch">Эхлэхэд нээх</string>
     <string name="session_compact">Хураангуй</string>
     <string name="session_fork">Салаалах</string>
     <string name="session_toggle_on_description">Асаалттай</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Автоматаар нэрлэх</string>
     <string name="session_delete_confirm_title">“%1$s”-г устгах уу?</string>
     <string name="session_delete_confirm_message">Энэ сессийг серверээс бүх клиентэд устгана.</string>
+    <string name="session_restart_title">Сессийг дахин эхлүүлэх</string>
+    <string name="session_restart_message">Ижил гарчиг, төсөлтэйгээр шинэ сесс нээгдэнэ. Архив нь энэ сессийг Архивласан хэсэгт үлдээнэ; Устгах нь түүнийг бүх төхөөрөмжөөс устгана.</string>
+    <string name="session_restart_archive">Архив</string>
+    <string name="session_restart_archive_unavailable">Энэ сервер сессийг архивчлахыг дэмждэггүй.</string>
+    <string name="session_restart_failed_title">Сессийг дахин эхлүүлж чадсангүй</string>
+    <string name="session_restart_archive_failed_title">Сессийг архивчилж чадсангүй</string>
+    <string name="session_restart_delete_failed_title">Сессийг устгаж чадсангүй</string>
+    <string name="session_restart_remove_failed_message">Шинэ сесс үүслээ, гэхдээ энэ нь хэвээрээ үлдсэн: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Ард ажиллуулах</string>
     <string name="session_move_to_background_hint">Ажиллаж буйг ард үргэлжлүүлж, агент таны дараагийн мессежийг унших боломжтой болгоно</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Синк хийж байна</string>
     <string name="session_header_last_known_description">Сүүлд мэдэгдсэн</string>
     <string name="session_menu_more_description">Бусад</string>
-    <string name="session_unpin">Бэхэлгээг авах</string>
     <string name="session_copy_session_id">Сессийн ID-г хуулах</string>
-    <string name="session_mark_as_read">Уншсанаар тэмдэглэх</string>
-    <string name="session_mark_as_unread">Уншаагүйгээр тэмдэглэх</string>
-    <string name="session_unmute">Мэдэгдлийг нээх</string>
-    <string name="session_menu_export_expanded_description">Дэлгэсэн</string>
-    <string name="session_menu_export_collapsed_description">Хураасан</string>
-    <string name="session_info">Сессийн мэдээлэл</string>
+    <string name="session_report_problem">Асуудал мэдээлэх</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Сессийг ачаалж чадсангүй</string>
     <string name="session_location_share_failed_title">Байршлыг хуваалцаж чадсангүй</string>

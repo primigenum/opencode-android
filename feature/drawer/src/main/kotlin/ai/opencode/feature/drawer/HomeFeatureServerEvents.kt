@@ -315,6 +315,12 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
                 return Reduced(s, Effect.merge(cancelSelected, voiceDeleted, pushed))
             }
             if (detail.familyRootID == sessionID) {
+                val restarting = detail.sessionSheet?.let { sheet ->
+                    sheet.sessionID == sessionID && sheet.operation == SessionSheetFeature.Operation.Restarting
+                } == true
+                // A restart deletes this session before its effect answers; switching to a draft
+                // would cancel that effect and lose the new session it opens.
+                if (restarting) return Reduced(s, Effect.merge(cancelSelected, voiceDeleted))
                 return Reduced(s.openingDraft(reason = VoiceFeature.State.MoveReason.sessionWentAway), Effect.merge(cancelSelected, voiceDeleted))
             }
             return Reduced(s, Effect.merge(cancelSelected, voiceDeleted, sendToDetail(s, deleted), pushed))

@@ -80,7 +80,6 @@
     <string name="session_unread">Αδιάβαστη</string>
     <string name="session_mute">Σίγαση</string>
     <string name="session_muted">Σε σίγαση</string>
-    <string name="session_open_at_launch">Άνοιγμα κατά την εκκίνηση</string>
     <string name="session_compact">Συμπαγές</string>
     <string name="session_fork">Διακλάδωση</string>
     <string name="session_toggle_on_description">Ενεργό</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Αυτόματη μετονομασία</string>
     <string name="session_delete_confirm_title">Διαγραφή «%1$s»;</string>
     <string name="session_delete_confirm_message">Η συνεδρία αφαιρείται από τον διακομιστή για όλες τις εφαρμογές-πελάτες.</string>
+    <string name="session_restart_title">Επανεκκίνηση συνεδρίας</string>
+    <string name="session_restart_message">Η νέα συνεδρία θα ανοίξει με τον ίδιο τίτλο και έργο. Η επιλογή Αρχείο διατηρεί αυτή τη συνεδρία στις Αρχειοθετημένες· η Διαγραφή την αφαιρεί από όλες τις συσκευές.</string>
+    <string name="session_restart_archive">Αρχείο</string>
+    <string name="session_restart_archive_unavailable">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση συνεδριών.</string>
+    <string name="session_restart_failed_title">Αδυναμία επανεκκίνησης συνεδρίας</string>
+    <string name="session_restart_archive_failed_title">Αδυναμία αρχειοθέτησης συνεδρίας</string>
+    <string name="session_restart_delete_failed_title">Αδυναμία διαγραφής συνεδρίας</string>
+    <string name="session_restart_remove_failed_message">Η νέα συνεδρία δημιουργήθηκε, αλλά αυτή η συνεδρία έμεινε ως είχε: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Μεταφορά στο παρασκήνιο</string>
     <string name="session_move_to_background_hint">Συνεχίστε την εργασία στο παρασκήνιο ώστε ο πράκτορας να διαβάσει το επόμενο μήνυμά σας</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Συγχρονισμός</string>
     <string name="session_header_last_known_description">Τελευταία γνωστή κατάσταση</string>
     <string name="session_menu_more_description">Περισσότερα</string>
-    <string name="session_unpin">Ξεκαρφίτσωμα</string>
     <string name="session_copy_session_id">Αντιγραφή ID συνεδρίας</string>
-    <string name="session_mark_as_read">Σήμανση ως αναγνωσμένης</string>
-    <string name="session_mark_as_unread">Σήμανση ως αδιάβαστης</string>
-    <string name="session_unmute">Άρση σίγασης</string>
-    <string name="session_menu_export_expanded_description">Αναπτυγμένο</string>
-    <string name="session_menu_export_collapsed_description">Συμπτυγμένο</string>
-    <string name="session_info">Πληροφορίες συνεδρίας</string>
+    <string name="session_report_problem">Αναφορά προβλήματος</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Αδυναμία φόρτωσης συνεδρίας</string>
     <string name="session_location_share_failed_title">Αδυναμία κοινοποίησης τοποθεσίας</string>

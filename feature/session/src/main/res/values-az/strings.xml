@@ -80,7 +80,6 @@
     <string name="session_unread">Oxunmamış</string>
     <string name="session_mute">Səssizə al</string>
     <string name="session_muted">Səssizə alınmış</string>
-    <string name="session_open_at_launch">Açılışda aç</string>
     <string name="session_compact">Sıxlaşdır</string>
     <string name="session_fork">Fork et</string>
     <string name="session_toggle_on_description">Aktivdir</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Avtomatik adlandır</string>
     <string name="session_delete_confirm_title">“%1$s” silinsin?</string>
     <string name="session_delete_confirm_message">Bu, sessiyanı bütün müştərilər üçün serverdən silir.</string>
+    <string name="session_restart_title">Sessiyanı yenidən başlat</string>
+    <string name="session_restart_message">Eyni başlıq və layihə ilə yeni sessiya açılacaq. Arxivləmə bu sessiyanı Arxivlənmiş bölməsində saxlayır; Sil isə onu bütün cihazlardan silir.</string>
+    <string name="session_restart_archive">Arxivlə</string>
+    <string name="session_restart_archive_unavailable">Bu server sessiyaların arxivlənməsini dəstəkləmir.</string>
+    <string name="session_restart_failed_title">Sessiyanı yenidən başlatmaq mümkün olmadı</string>
+    <string name="session_restart_archive_failed_title">Sessiyanı arxivləmək mümkün olmadı</string>
+    <string name="session_restart_delete_failed_title">Sessiyanı silmək mümkün olmadı</string>
+    <string name="session_restart_remove_failed_message">Yeni sessiya yaradıldı, amma bu sessiya olduğu kimi qaldı: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Arxa plana keçir</string>
     <string name="session_move_to_background_hint">Agent növbəti mesajınızı oxuya bilsin deyə cari işi arxa planda davam etdirin</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Sinxronlaşdırılır</string>
     <string name="session_header_last_known_description">Son məlum vəziyyət</string>
     <string name="session_menu_more_description">Daha çox</string>
-    <string name="session_unpin">Bərkitməni ləğv et</string>
     <string name="session_copy_session_id">Sessiya ID-sini kopyala</string>
-    <string name="session_mark_as_read">Oxunmuş kimi işarələ</string>
-    <string name="session_mark_as_unread">Oxunmamış kimi işarələ</string>
-    <string name="session_unmute">Səsi aç</string>
-    <string name="session_menu_export_expanded_description">Genişləndirilib</string>
-    <string name="session_menu_export_collapsed_description">Yığılıb</string>
-    <string name="session_info">Sessiya məlumatı</string>
+    <string name="session_report_problem">Problemi bildir</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessiyanı yükləmək mümkün olmadı</string>
     <string name="session_location_share_failed_title">Yeri paylaşmaq mümkün olmadı</string>
