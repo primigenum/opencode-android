@@ -80,7 +80,6 @@
     <string name="session_unread">I palexuar</string>
     <string name="session_mute">Hesht</string>
     <string name="session_muted">Pa zë</string>
-    <string name="session_open_at_launch">Hap në nisje</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Degëzo</string>
     <string name="session_toggle_on_description">Aktivizuar</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Riemërto automatikisht</string>
     <string name="session_delete_confirm_title">Të fshihet “%1$s”?</string>
     <string name="session_delete_confirm_message">Kjo e heq sesionin nga serveri për të gjithë klientët.</string>
+    <string name="session_restart_title">Rinis sesionin</string>
+    <string name="session_restart_message">Një sesion i ri do të hapet me të njëjtin titull dhe projekt. Arkivimi e mban këtë sesion te Të arkivuara; fshirja e heq atë nga të gjitha pajisjet.</string>
+    <string name="session_restart_archive">Arkivi</string>
+    <string name="session_restart_archive_unavailable">Ky server nuk e mbështet arkivimin e sesioneve.</string>
+    <string name="session_restart_failed_title">Sesioni nuk u rinis dot</string>
+    <string name="session_restart_archive_failed_title">Sesioni nuk u arkivua dot</string>
+    <string name="session_restart_delete_failed_title">Sesioni nuk u fshi dot</string>
+    <string name="session_restart_remove_failed_message">Sesioni i ri u krijua, por ky mbeti ashtu siç ishte: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Kalo në sfond</string>
     <string name="session_move_to_background_hint">Lëre punën të vazhdojë në sfond që agjenti të lexojë mesazhin tënd të radhës</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Po sinkronizohet</string>
     <string name="session_header_last_known_description">I fundit i njohur</string>
     <string name="session_menu_more_description">Më shumë</string>
-    <string name="session_unpin">Hiq fiksimin</string>
     <string name="session_copy_session_id">Kopjo ID-në e sesionit</string>
-    <string name="session_mark_as_read">Shëno si të lexuar</string>
-    <string name="session_mark_as_unread">Shëno si të palexuar</string>
-    <string name="session_unmute">Hiq heshtjen</string>
-    <string name="session_menu_export_expanded_description">E zgjeruar</string>
-    <string name="session_menu_export_collapsed_description">E palosur</string>
-    <string name="session_info">Informacion për sesionin</string>
+    <string name="session_report_problem">Raportoni një problem</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sesioni nuk u ngarkua dot</string>
     <string name="session_location_share_failed_title">Vendndodhja nuk u nda dot</string>

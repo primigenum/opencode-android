@@ -80,7 +80,6 @@
     <string name="session_unread">未读</string>
     <string name="session_mute">静音</string>
     <string name="session_muted">已静音</string>
-    <string name="session_open_at_launch">启动时打开</string>
     <string name="session_compact">压缩会话</string>
     <string name="session_fork">创建分支会话</string>
     <string name="session_toggle_on_description">开启</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">自动重命名</string>
     <string name="session_delete_confirm_title">删除“%1$s”？</string>
     <string name="session_delete_confirm_message">这会从服务器删除此会话，所有客户端都将无法访问。</string>
+    <string name="session_restart_title">重启会话</string>
+    <string name="session_restart_message">新会话将使用相同标题和项目打开。归档会将会话保留在“已归档”中；删除会将其从所有设备上移除。</string>
+    <string name="session_restart_archive">归档</string>
+    <string name="session_restart_archive_unavailable">此服务器不支持归档会话。</string>
+    <string name="session_restart_failed_title">无法重启会话</string>
+    <string name="session_restart_archive_failed_title">无法归档会话</string>
+    <string name="session_restart_delete_failed_title">无法删除会话</string>
+    <string name="session_restart_remove_failed_message">新会话已创建，但此会话保持原样：%1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">移至后台</string>
     <string name="session_move_to_background_hint">让当前任务在后台继续运行，以便智能体读取你的下一条消息</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">正在同步</string>
     <string name="session_header_last_known_description">上次已知状态</string>
     <string name="session_menu_more_description">更多</string>
-    <string name="session_unpin">取消置顶</string>
     <string name="session_copy_session_id">复制会话 ID</string>
-    <string name="session_mark_as_read">标为已读</string>
-    <string name="session_mark_as_unread">标为未读</string>
-    <string name="session_unmute">取消静音</string>
-    <string name="session_menu_export_expanded_description">已展开</string>
-    <string name="session_menu_export_collapsed_description">已折叠</string>
-    <string name="session_info">会话信息</string>
+    <string name="session_report_problem">报告问题</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">无法加载会话</string>
     <string name="session_location_share_failed_title">无法分享位置</string>

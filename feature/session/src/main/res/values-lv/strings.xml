@@ -80,7 +80,6 @@
     <string name="session_unread">Nelasīta</string>
     <string name="session_mute">Apklusināt</string>
     <string name="session_muted">Apklusināta</string>
-    <string name="session_open_at_launch">Atvērt palaižot</string>
     <string name="session_compact">Saspiest</string>
     <string name="session_fork">Atzarot</string>
     <string name="session_toggle_on_description">Ieslēgts</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Automātiski pārdēvēt</string>
     <string name="session_delete_confirm_title">Dzēst “%1$s”?</string>
     <string name="session_delete_confirm_message">Sesija tiks dzēsta no servera visiem klientiem.</string>
+    <string name="session_restart_title">Restartēt sesiju</string>
+    <string name="session_restart_message">Tiks atvērta jauna sesija ar to pašu nosaukumu un projektu. Arhivēšana saglabā šo sesiju sadaļā Arhivētās; Dzēšana to noņem visās ierīcēs.</string>
+    <string name="session_restart_archive">Arhivēt</string>
+    <string name="session_restart_archive_unavailable">Šis serveris neatbalsta sesiju arhivēšanu.</string>
+    <string name="session_restart_failed_title">Neizdevās restartēt sesiju</string>
+    <string name="session_restart_archive_failed_title">Neizdevās arhivēt sesiju</string>
+    <string name="session_restart_delete_failed_title">Neizdevās dzēst sesiju</string>
+    <string name="session_restart_remove_failed_message">Jaunā sesija tika izveidota, bet šī palika tāda, kāda bija: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Pārvietot fonā</string>
     <string name="session_move_to_background_hint">Turpināt darbu fonā, lai aģents varētu izlasīt tavu nākamo ziņu</string>
@@ -158,14 +165,8 @@
     <string name="session_header_syncing_description">Notiek sinhronizācija</string>
     <string name="session_header_last_known_description">Pēdējais zināmais</string>
     <string name="session_menu_more_description">Vairāk</string>
-    <string name="session_unpin">Atspraust</string>
     <string name="session_copy_session_id">Kopēt sesijas ID</string>
-    <string name="session_mark_as_read">Atzīmēt kā lasītu</string>
-    <string name="session_mark_as_unread">Atzīmēt kā nelasītu</string>
-    <string name="session_unmute">Ieslēgt paziņojumus</string>
-    <string name="session_menu_export_expanded_description">Izvērsts</string>
-    <string name="session_menu_export_collapsed_description">Sakļauts</string>
-    <string name="session_info">Sesijas informācija</string>
+    <string name="session_report_problem">Ziņot par problēmu</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Neizdevās ielādēt sesiju</string>
     <string name="session_location_share_failed_title">Neizdevās kopīgot atrašanās vietu</string>

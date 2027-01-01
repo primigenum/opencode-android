@@ -80,7 +80,6 @@
     <string name="session_unread">ຍັງບໍ່ອ່ານ</string>
     <string name="session_mute">ປິດສຽງ</string>
     <string name="session_muted">ປິດສຽງໄວ້</string>
-    <string name="session_open_at_launch">ເປີດຕອນເປີດແອັບ</string>
     <string name="session_compact">ກະທັດຮັດ</string>
     <string name="session_fork">ແຍກເຊດຊັນ</string>
     <string name="session_toggle_on_description">ເປີດ</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">ປ່ຽນຊື່ອັດຕະໂນມັດ</string>
     <string name="session_delete_confirm_title">ລຶບ “%1$s” ບໍ?</string>
     <string name="session_delete_confirm_message">ການນີ້ຈະລຶບເຊດຊັນອອກຈາກເຊີບເວີສຳລັບທຸກແອັບທີ່ເຊື່ອມຕໍ່.</string>
+    <string name="session_restart_title">ຣີສະຕາດເຊດຊັນ</string>
+    <string name="session_restart_message">ເຊດຊັນໃໝ່ຈະເປີດດ້ວຍຊື່ ແລະໂຄງການດຽວກັນ. ການຮວບຮວມຈະເກັບເຊດຊັນນີ້ໄວ້ໃນຮວບຮວມແລ້ວ; ການລຶບຈະລຶບມັນອອກຈາກທຸກອຸປະກອນ.</string>
+    <string name="session_restart_archive">ຮວບຮວມ</string>
+    <string name="session_restart_archive_unavailable">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການຮວບຮວມເຊດຊັນ.</string>
+    <string name="session_restart_failed_title">ຣີສະຕາດເຊດຊັນບໍ່ໄດ້</string>
+    <string name="session_restart_archive_failed_title">ຮວບຮວມເຊດຊັນບໍ່ໄດ້</string>
+    <string name="session_restart_delete_failed_title">ລຶບເຊດຊັນບໍ່ໄດ້</string>
+    <string name="session_restart_remove_failed_message">ເຊດຊັນໃໝ່ຖືກສ້າງແລ້ວ, ແຕ່ເຊດຊັນນີ້ຍັງຄົງເໝືອນເດີມ: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">ຍ້າຍໄປເບື້ອງຫຼັງ</string>
     <string name="session_move_to_background_hint">ໃຫ້ວຽກເຮັດຕໍ່ໃນເບື້ອງຫຼັງ ເພື່ອໃຫ້ຕົວແທນອ່ານຂໍ້ຄວາມຕໍ່ໄປຂອງເຈົ້າ</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">ກຳລັງຊິງຂໍ້ມູນ</string>
     <string name="session_header_last_known_description">ທີ່ຮູ້ຫຼ້າສຸດ</string>
     <string name="session_menu_more_description">ເພີ່ມເຕີມ</string>
-    <string name="session_unpin">ຖອນໝຸດ</string>
     <string name="session_copy_session_id">ສຳເນົາ ID ເຊດຊັນ</string>
-    <string name="session_mark_as_read">ໝາຍວ່າອ່ານແລ້ວ</string>
-    <string name="session_mark_as_unread">ໝາຍວ່າຍັງບໍ່ອ່ານ</string>
-    <string name="session_unmute">ເປີດສຽງ</string>
-    <string name="session_menu_export_expanded_description">ຂະຫຍາຍແລ້ວ</string>
-    <string name="session_menu_export_collapsed_description">ຫຍໍ້ແລ້ວ</string>
-    <string name="session_info">ຂໍ້ມູນເຊດຊັນ</string>
+    <string name="session_report_problem">ລາຍງານບັນຫາ</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">ໂຫຼດເຊດຊັນບໍ່ໄດ້</string>
     <string name="session_location_share_failed_title">ແບ່ງປັນສະຖານທີ່ບໍ່ໄດ້</string>

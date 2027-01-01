@@ -80,7 +80,6 @@
     <string name="session_unread">Ólesið</string>
     <string name="session_mute">Þagga</string>
     <string name="session_muted">Þögguð</string>
-    <string name="session_open_at_launch">Opna við ræsingu</string>
     <string name="session_compact">Þjappa</string>
     <string name="session_fork">Kvísla</string>
     <string name="session_toggle_on_description">Kveikt</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Endurnefna sjálfvirkt</string>
     <string name="session_delete_confirm_title">Eyða „%1$s“?</string>
     <string name="session_delete_confirm_message">Þetta fjarlægir setuna af netþjóninum fyrir öll biðlaraforrit.</string>
+    <string name="session_restart_title">Endurræsa setu</string>
+    <string name="session_restart_message">Ný seta opnast með sama titli og í sama verkefni. „Setja í skjalasafn“ heldur þessari setu í skjalasafninu; „Eyða“ fjarlægir hana af öllum tækjum.</string>
+    <string name="session_restart_archive">Setja í skjalasafn</string>
+    <string name="session_restart_archive_unavailable">Þessi netþjónn styður ekki að setja setur í skjalasafn.</string>
+    <string name="session_restart_failed_title">Ekki tókst að endurræsa setu</string>
+    <string name="session_restart_archive_failed_title">Ekki tókst að setja setu í skjalasafn</string>
+    <string name="session_restart_delete_failed_title">Ekki tókst að eyða setu</string>
+    <string name="session_restart_remove_failed_message">Ný seta var búin til, en þessi var skilin eftir óbreytt: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Færa í bakgrunn</string>
     <string name="session_move_to_background_hint">Láttu vinnuna halda áfram í bakgrunni svo fulltrúinn lesi næstu skilaboð frá þér</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Samstillir</string>
     <string name="session_header_last_known_description">Síðast þekkt</string>
     <string name="session_menu_more_description">Meira</string>
-    <string name="session_unpin">Losa</string>
     <string name="session_copy_session_id">Afrita auðkenni setu</string>
-    <string name="session_mark_as_read">Merkja sem lesna</string>
-    <string name="session_mark_as_unread">Merkja sem ólesna</string>
-    <string name="session_unmute">Hætta að þagga</string>
-    <string name="session_menu_export_expanded_description">Útvíkkað</string>
-    <string name="session_menu_export_collapsed_description">Samandregið</string>
-    <string name="session_info">Upplýsingar um setu</string>
+    <string name="session_report_problem">Tilkynna vandamál</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Ekki tókst að hlaða setu</string>
     <string name="session_location_share_failed_title">Ekki tókst að deila staðsetningu</string>

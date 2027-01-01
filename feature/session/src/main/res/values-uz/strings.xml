@@ -80,7 +80,6 @@
     <string name="session_unread">O‘qilmagan</string>
     <string name="session_mute">Bildirishnomalarni o‘chirish</string>
     <string name="session_muted">Bildirishnomalar o‘chirilgan</string>
-    <string name="session_open_at_launch">Ishga tushganda ochish</string>
     <string name="session_compact">Ixcham</string>
     <string name="session_fork">Tarmoqlash</string>
     <string name="session_toggle_on_description">Yoqilgan</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Avtomatik nomlash</string>
     <string name="session_delete_confirm_title">“%1$s” o‘chirilsinmi?</string>
     <string name="session_delete_confirm_message">Bu sessiyani barcha mijozlar uchun serverdan olib tashlaydi.</string>
+    <string name="session_restart_title">Sessiyani qayta ishga tushirish</string>
+    <string name="session_restart_message">Bir xil sarlavha va loyiha bilan yangi sessiya ochiladi. Arxiv bu sessiyani Arxivlangan bo‘limida saqlaydi; O‘chirish esa uni barcha qurilmalardan olib tashlaydi.</string>
+    <string name="session_restart_archive">Arxiv</string>
+    <string name="session_restart_archive_unavailable">Bu server sessiyalarni arxivlashni qo‘llab-quvvatlamaydi.</string>
+    <string name="session_restart_failed_title">Sessiyani qayta ishga tushirib bo‘lmadi</string>
+    <string name="session_restart_archive_failed_title">Sessiyani arxivlab bo‘lmadi</string>
+    <string name="session_restart_delete_failed_title">Sessiyani o‘chirib bo‘lmadi</string>
+    <string name="session_restart_remove_failed_message">Yangi sessiya yaratildi, lekin bu sessiya avvalgidek qoldi: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Fonga o‘tkazish</string>
     <string name="session_move_to_background_hint">Agent keyingi xabaringizni o‘qishi uchun joriy ishni fonda davom ettiring</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Sinxronlanmoqda</string>
     <string name="session_header_last_known_description">Oxirgi ma’lum holat</string>
     <string name="session_menu_more_description">Yana</string>
-    <string name="session_unpin">Mahkamlashni bekor qilish</string>
     <string name="session_copy_session_id">Sessiya ID-sini nusxalash</string>
-    <string name="session_mark_as_read">O‘qilgan deb belgilash</string>
-    <string name="session_mark_as_unread">O‘qilmagan deb belgilash</string>
-    <string name="session_unmute">Bildirishnomalarni yoqish</string>
-    <string name="session_menu_export_expanded_description">Kengaytirilgan</string>
-    <string name="session_menu_export_collapsed_description">Yig\'ilgan</string>
-    <string name="session_info">Sessiya haqida</string>
+    <string name="session_report_problem">Muammo haqida xabar berish</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessiyani yuklab bo‘lmadi</string>
     <string name="session_location_share_failed_title">Joylashuvni ulashib bo‘lmadi</string>

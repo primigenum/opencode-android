@@ -80,7 +80,6 @@
     <string name="session_unread">Nieprzeczytane</string>
     <string name="session_mute">Wycisz</string>
     <string name="session_muted">Wyciszone</string>
-    <string name="session_open_at_launch">Otwieraj przy starcie</string>
     <string name="session_compact">Kompaktuj</string>
     <string name="session_fork">Rozwidlij</string>
     <string name="session_toggle_on_description">Włączone</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Nazwij automatycznie</string>
     <string name="session_delete_confirm_title">Usunąć „%1$s”?</string>
     <string name="session_delete_confirm_message">Spowoduje to usunięcie sesji z serwera dla wszystkich klientów.</string>
+    <string name="session_restart_title">Uruchom ponownie sesję</string>
+    <string name="session_restart_message">Nowa sesja otworzy się z tym samym tytułem i w tym samym projekcie. Archiwizuj zachowa tę sesję w archiwum, a Usuń usunie ją ze wszystkich urządzeń.</string>
+    <string name="session_restart_archive">Archiwizuj</string>
+    <string name="session_restart_archive_unavailable">Ten serwer nie obsługuje archiwizowania sesji.</string>
+    <string name="session_restart_failed_title">Nie udało się uruchomić ponownie sesji</string>
+    <string name="session_restart_archive_failed_title">Nie udało się zarchiwizować sesji</string>
+    <string name="session_restart_delete_failed_title">Nie udało się usunąć sesji</string>
+    <string name="session_restart_remove_failed_message">Nowa sesja została utworzona, ale ta pozostała bez zmian: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Przenieś do tła</string>
     <string name="session_move_to_background_hint">Kontynuuj pracę w tle, aby agent mógł przeczytać twoją następną wiadomość</string>
@@ -160,14 +167,8 @@
     <string name="session_header_syncing_description">Synchronizacja</string>
     <string name="session_header_last_known_description">Ostatni znany stan</string>
     <string name="session_menu_more_description">Więcej</string>
-    <string name="session_unpin">Odepnij</string>
     <string name="session_copy_session_id">Kopiuj identyfikator sesji</string>
-    <string name="session_mark_as_read">Oznacz jako przeczytane</string>
-    <string name="session_mark_as_unread">Oznacz jako nieprzeczytane</string>
-    <string name="session_unmute">Wyłącz wyciszenie</string>
-    <string name="session_menu_export_expanded_description">Rozwinięte</string>
-    <string name="session_menu_export_collapsed_description">Zwinięte</string>
-    <string name="session_info">Informacje o sesji</string>
+    <string name="session_report_problem">Zgłoś problem</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Nie udało się wczytać sesji</string>
     <string name="session_location_share_failed_title">Nie udało się udostępnić lokalizacji</string>

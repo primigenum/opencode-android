@@ -603,7 +603,14 @@ fun State.ensureSessionSheet(): Pair<State, Boolean> {
     val session = session ?: return this to false
     val existing = sessionSheet
     val sheet = if (existing?.sessionID == session.id) existing else SessionSheetFeature.State(server = server, sessionID = session.id)
-    return copy(sessionSheet = sheet.copy(pendingModel = pendingModel, isSubagent = session.parentID != null)) to true
+    return copy(
+        sessionSheet = sheet.copy(
+            pendingModel = pendingModel,
+            isSubagent = session.parentID != null,
+            sessionTitle = session.serverTitle,
+            directory = session.directory,
+        ),
+    ) to true
 }
 
 /** Records a session in this family as read up to its idle watermark. */

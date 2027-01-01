@@ -80,7 +80,6 @@
     <string name="session_unread">Ongelezen</string>
     <string name="session_mute">Dempen</string>
     <string name="session_muted">Gedempt</string>
-    <string name="session_open_at_launch">Openen bij opstarten</string>
     <string name="session_compact">Comprimeren</string>
     <string name="session_fork">Afsplitsen</string>
     <string name="session_toggle_on_description">Aan</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Automatisch hernoemen</string>
     <string name="session_delete_confirm_title">“%1$s” verwijderen?</string>
     <string name="session_delete_confirm_message">Dit verwijdert de sessie van de server voor alle clients.</string>
+    <string name="session_restart_title">Sessie opnieuw opstarten</string>
+    <string name="session_restart_message">Er wordt een nieuwe sessie geopend met dezelfde titel en hetzelfde project. Archiveren bewaart deze sessie in Gearchiveerd; verwijderen haalt hem op alle apparaten weg.</string>
+    <string name="session_restart_archive">Archiveren</string>
+    <string name="session_restart_archive_unavailable">Deze server ondersteunt het archiveren van sessies niet.</string>
+    <string name="session_restart_failed_title">Sessie opnieuw opstarten mislukt</string>
+    <string name="session_restart_archive_failed_title">Sessie archiveren mislukt</string>
+    <string name="session_restart_delete_failed_title">Sessie verwijderen mislukt</string>
+    <string name="session_restart_remove_failed_message">De nieuwe sessie is gemaakt, maar deze is ongewijzigd gebleven: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Naar de achtergrond verplaatsen</string>
     <string name="session_move_to_background_hint">Laat het werk op de achtergrond doorgaan zodat de agent je volgende bericht leest</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Synchroniseren</string>
     <string name="session_header_last_known_description">Laatst bekend</string>
     <string name="session_menu_more_description">Meer</string>
-    <string name="session_unpin">Losmaken</string>
     <string name="session_copy_session_id">Sessie-ID kopiëren</string>
-    <string name="session_mark_as_read">Markeren als gelezen</string>
-    <string name="session_mark_as_unread">Markeren als ongelezen</string>
-    <string name="session_unmute">Dempen opheffen</string>
-    <string name="session_menu_export_expanded_description">Uitgevouwen</string>
-    <string name="session_menu_export_collapsed_description">Samengevouwen</string>
-    <string name="session_info">Sessie-info</string>
+    <string name="session_report_problem">Een probleem melden</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessie laden mislukt</string>
     <string name="session_location_share_failed_title">Locatie delen mislukt</string>

@@ -80,7 +80,6 @@
     <string name="session_unread">Ulest</string>
     <string name="session_mute">Demp</string>
     <string name="session_muted">Dempet</string>
-    <string name="session_open_at_launch">Åpne ved oppstart</string>
     <string name="session_compact">Komprimer</string>
     <string name="session_fork">Forgren</string>
     <string name="session_toggle_on_description">På</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Gi navn automatisk</string>
     <string name="session_delete_confirm_title">Slette «%1$s»?</string>
     <string name="session_delete_confirm_message">Dette fjerner sesjonen fra serveren for alle klienter.</string>
+    <string name="session_restart_title">Start sesjonen på nytt</string>
+    <string name="session_restart_message">En ny sesjon åpnes med samme tittel og prosjekt. Hvis du arkiverer, blir denne sesjonen liggende under Arkivert. Hvis du sletter, fjernes den på alle enheter.</string>
+    <string name="session_restart_archive">Arkiver</string>
+    <string name="session_restart_archive_unavailable">Denne serveren støtter ikke arkivering av sesjoner.</string>
+    <string name="session_restart_failed_title">Kunne ikke starte sesjonen på nytt</string>
+    <string name="session_restart_archive_failed_title">Kunne ikke arkivere sesjonen</string>
+    <string name="session_restart_delete_failed_title">Kunne ikke slette sesjonen</string>
+    <string name="session_restart_remove_failed_message">Den nye sesjonen ble opprettet, men den opprinnelige ble stående som den var: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Flytt til bakgrunnen</string>
     <string name="session_move_to_background_hint">La arbeidet fortsette i bakgrunnen slik at agenten leser den neste meldingen din</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Synkroniserer</string>
     <string name="session_header_last_known_description">Sist kjent</string>
     <string name="session_menu_more_description">Mer</string>
-    <string name="session_unpin">Løsne</string>
     <string name="session_copy_session_id">Kopier sesjons-ID</string>
-    <string name="session_mark_as_read">Merk som lest</string>
-    <string name="session_mark_as_unread">Merk som ulest</string>
-    <string name="session_unmute">Opphev demping</string>
-    <string name="session_menu_export_expanded_description">Utvidet</string>
-    <string name="session_menu_export_collapsed_description">Sammenfoldet</string>
-    <string name="session_info">Sesjonsinfo</string>
+    <string name="session_report_problem">Rapporter et problem</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Kunne ikke laste inn sesjonen</string>
     <string name="session_location_share_failed_title">Kunne ikke dele beliggenhet</string>

@@ -80,7 +80,6 @@
     <string name="session_unread">未読</string>
     <string name="session_mute">ミュート</string>
     <string name="session_muted">ミュート中</string>
-    <string name="session_open_at_launch">起動時に開く</string>
     <string name="session_compact">コンパクト</string>
     <string name="session_fork">フォーク</string>
     <string name="session_toggle_on_description">オン</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">名前を自動設定</string>
     <string name="session_delete_confirm_title">「%1$s」を削除しますか？</string>
     <string name="session_delete_confirm_message">サーバーからセッションを削除します。すべてのクライアントから利用できなくなります。</string>
+    <string name="session_restart_title">セッションを再起動</string>
+    <string name="session_restart_message">同じタイトルとプロジェクトで新しいセッションが開きます。アーカイブするとこのセッションはアーカイブ済みに残り、削除するとすべてのデバイスから削除されます。</string>
+    <string name="session_restart_archive">アーカイブ</string>
+    <string name="session_restart_archive_unavailable">このサーバーはセッションのアーカイブに対応していません。</string>
+    <string name="session_restart_failed_title">セッションを再起動できませんでした</string>
+    <string name="session_restart_archive_failed_title">セッションをアーカイブできませんでした</string>
+    <string name="session_restart_delete_failed_title">セッションを削除できませんでした</string>
+    <string name="session_restart_remove_failed_message">新しいセッションは作成されましたが、このセッションはそのまま残りました: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">バックグラウンドに移動</string>
     <string name="session_move_to_background_hint">実行中の作業をバックグラウンドで続け、エージェントが次のメッセージを読めるようにします</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">同期中</string>
     <string name="session_header_last_known_description">前回確認時</string>
     <string name="session_menu_more_description">その他</string>
-    <string name="session_unpin">ピン留めを解除</string>
     <string name="session_copy_session_id">セッション ID をコピー</string>
-    <string name="session_mark_as_read">既読にする</string>
-    <string name="session_mark_as_unread">未読にする</string>
-    <string name="session_unmute">ミュートを解除</string>
-    <string name="session_menu_export_expanded_description">展開済み</string>
-    <string name="session_menu_export_collapsed_description">折りたたみ済み</string>
-    <string name="session_info">セッション情報</string>
+    <string name="session_report_problem">問題を報告</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">セッションを読み込めませんでした</string>
     <string name="session_location_share_failed_title">位置情報を共有できませんでした</string>

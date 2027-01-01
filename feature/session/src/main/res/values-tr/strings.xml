@@ -80,7 +80,6 @@
     <string name="session_unread">Okunmamış</string>
     <string name="session_mute">Sessize al</string>
     <string name="session_muted">Sessize alındı</string>
-    <string name="session_open_at_launch">Açılışta aç</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Dallandır</string>
     <string name="session_toggle_on_description">Açık</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Otomatik adlandır</string>
     <string name="session_delete_confirm_title">“%1$s” silinsin mi?</string>
     <string name="session_delete_confirm_message">Bu işlem, oturumu tüm istemciler için sunucudan kaldırır.</string>
+    <string name="session_restart_title">Oturumu yeniden başlat</string>
+    <string name="session_restart_message">Aynı başlık ve projeyle yeni bir oturum açılacak. Arşivleme bu oturumu Arşivlenenler bölümünde tutar; silme ise tüm cihazlardan kaldırır.</string>
+    <string name="session_restart_archive">Arşivle</string>
+    <string name="session_restart_archive_unavailable">Bu sunucu oturumları arşivlemeyi desteklemiyor.</string>
+    <string name="session_restart_failed_title">Oturum yeniden başlatılamadı</string>
+    <string name="session_restart_archive_failed_title">Oturum arşivlenemedi</string>
+    <string name="session_restart_delete_failed_title">Oturum silinemedi</string>
+    <string name="session_restart_remove_failed_message">Yeni oturum oluşturuldu, ancak bu oturum olduğu gibi bırakıldı: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Arka plana taşı</string>
     <string name="session_move_to_background_hint">Ajanın sonraki mesajınızı okuyabilmesi için devam eden işi arka planda sürdürün</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Eşitleniyor</string>
     <string name="session_header_last_known_description">Son bilinen</string>
     <string name="session_menu_more_description">Daha fazla</string>
-    <string name="session_unpin">Sabitlemeyi kaldır</string>
     <string name="session_copy_session_id">Oturum kimliğini kopyala</string>
-    <string name="session_mark_as_read">Okundu olarak işaretle</string>
-    <string name="session_mark_as_unread">Okunmadı olarak işaretle</string>
-    <string name="session_unmute">Sessizden çıkar</string>
-    <string name="session_menu_export_expanded_description">Genişletildi</string>
-    <string name="session_menu_export_collapsed_description">Daraltıldı</string>
-    <string name="session_info">Oturum bilgileri</string>
+    <string name="session_report_problem">Sorun bildir</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Oturum yüklenemedi</string>
     <string name="session_location_share_failed_title">Konum paylaşılamadı</string>

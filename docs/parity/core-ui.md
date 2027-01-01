@@ -153,7 +153,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `app.dashed` | `select` | `ms_select` | `SFSymbol.AppDashed` | ExperimentalFeatures |
 | `apple.terminal` | `terminal` | `ms_terminal` | `SFSymbol.AppleTerminal` | WhatsNewList |
 | `archivebox` | `archive` | `ms_archive` | `SFSymbol.Archivebox` | InboxSidebarList |
-| `arrow.clockwise` | `refresh` | `ms_refresh` | `SFSymbol.ArrowClockwise` | FileAttachmentViews, RunError, ServerSwitcher, TranscriptEntryView, TranscriptUserMessage, WhatsNewList |
+| `arrow.clockwise` | `refresh` | `ms_refresh` | `SFSymbol.ArrowClockwise` | FileAttachmentViews, RunError, ServerSwitcher, SessionView+Header, TranscriptEntryView, TranscriptUserMessage, WhatsNewList |
 | `arrow.counterclockwise` | `replay` | `ms_replay` | `SFSymbol.ArrowCounterclockwise` | OnboardingPlaygroundControls, TuningPanelView |
 | `arrow.down` | `arrow_downward` | `ms_arrow_downward` | `SFSymbol.ArrowDown` | ComposerViews, ShellOutputView, WhatsNewList |
 | `arrow.down.circle` | `arrow_circle_down` | `ms_arrow_circle_down` | `SFSymbol.ArrowDownCircle` | AgentImageGallery |
@@ -164,7 +164,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `arrow.left.arrow.right` | `swap_horiz` | `ms_swap_horiz` | `SFSymbol.ArrowLeftArrowRight` | ConnectionCard |
 | `arrow.right` | `arrow_forward` | `ms_arrow_forward` | `SFSymbol.ArrowRight` | AppView |
 | `arrow.triangle.2.circlepath` | `sync` | `ms_sync` | `SFSymbol.ArrowTriangle2Circlepath` | AttachmentCameraView |
-| `arrow.triangle.branch` | `call_split` | `ms_call_split` | `SFSymbol.ArrowTriangleBranch` | SessionSheetView, SessionView+Header, WhatsNewList |
+| `arrow.triangle.branch` | `call_split` | `ms_call_split` | `SFSymbol.ArrowTriangleBranch` | SessionSheetView, WhatsNewList |
 | `arrow.triangle.swap` | `swap_horiz` | `ms_swap_horiz` | `SFSymbol.ArrowTriangleSwap` | WhatsNewList (Switch Sessions by Voice) |
 | `arrow.triangle.merge` | `merge` | `ms_merge` | `SFSymbol.ArrowTriangleMerge` | LinkPreviewViews |
 | `arrow.triangle.pull` | `merge_type` | `ms_merge_type` | `SFSymbol.ArrowTrianglePull` | LinkPreviewViews, MarkdownBlockView |
@@ -180,10 +180,10 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `arrow.uturn.backward` | `undo` | `ms_undo` | `SFSymbol.ArrowUturnBackward` | RunErrorRow, SessionView+Header, TranscriptUserMessage, TuningPanelView, WhatsNewList |
 | `arrow.uturn.forward` | `redo` | `ms_redo` | `SFSymbol.ArrowUturnForward` | RunErrorRow |
 | `at` | `alternate_email` | `ms_alternate_email` | `SFSymbol.At` | ExperimentalFeatures, VoiceTranscript, WhatsNewList |
-| `bell` | `notifications` | `ms_notifications` | `SFSymbol.Bell` | HomeView+Drawer, SessionSheetView, SessionView+Header |
+| `bell` | `notifications` | `ms_notifications` | `SFSymbol.Bell` | HomeView+Drawer, SessionSheetView |
 | `bell.badge` | `notifications_unread` | `ms_notifications_unread` | `SFSymbol.BellBadge` | OnboardingPlaygroundView, WhatsNewList |
 | `bell.badge.fill` | `notifications_unread` (fill) | `ms_notifications_unread_fill` | `SFSymbol.BellBadgeFill` | SettingsView |
-| `bell.slash` | `notifications_off` | `ms_notifications_off` | `SFSymbol.BellSlash` | HomeView+Drawer, SessionView+Header, WhatsNewList |
+| `bell.slash` | `notifications_off` | `ms_notifications_off` | `SFSymbol.BellSlash` | HomeView+Drawer, WhatsNewList |
 | `bell.slash.fill` | `notifications_off` (fill) | `ms_notifications_off_fill` | `SFSymbol.BellSlashFill` | SessionSheetView |
 | `bolt` | `bolt` | `ms_bolt` | `SFSymbol.Bolt` | WhatsNewList |
 | `bolt.badge.automatic.fill` | `flash_auto` (fill) | `ms_flash_auto_fill` | `SFSymbol.BoltBadgeAutomaticFill` | AttachmentCameraLenses |
@@ -247,9 +247,9 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `ellipsis` | `more_vert` | `ms_more_vert` | `SFSymbol.Ellipsis` | OnboardingPlaygroundView, SessionSwitcher, SessionView+Header, SettingsView, TuningPanelView, VoiceCallLiveActivity, VoiceCallLogView |
 | `ellipsis.circle` | `pending` | `ms_pending` | `SFSymbol.EllipsisCircle` | SettingsServers |
 | `ellipsis.circle.fill` | `pending` (fill) | `ms_pending_fill` | `SFSymbol.EllipsisCircleFill` | SessionRunLiveActivity |
-| `envelope.badge` | `mark_email_unread` | `ms_mark_email_unread` | `SFSymbol.EnvelopeBadge` | HomeView+Drawer, SessionView+Header |
+| `envelope.badge` | `mark_email_unread` | `ms_mark_email_unread` | `SFSymbol.EnvelopeBadge` | HomeView+Drawer |
 | `envelope.badge.fill` | `mark_email_unread` (fill) | `ms_mark_email_unread_fill` | `SFSymbol.EnvelopeBadgeFill` | SessionSheetView |
-| `envelope.open` | `drafts` | `ms_drafts` | `SFSymbol.EnvelopeOpen` | DrawerListSupportCells, HomeView+Drawer, SessionSheetView, SessionView+Header |
+| `envelope.open` | `drafts` | `ms_drafts` | `SFSymbol.EnvelopeOpen` | DrawerListSupportCells, HomeView+Drawer, SessionSheetView |
 | `exclamationmark` | `priority_high` | `ms_priority_high` | `SFSymbol.Exclamationmark` | VoiceProviderViews |
 | `exclamationmark.bubble` | `feedback` | `ms_feedback` | `SFSymbol.ExclamationmarkBubble` | SessionView+Header, WhatsNewList |
 | `exclamationmark.circle` | `error` | `ms_error` | `SFSymbol.ExclamationmarkCircle` | ServerFlowTitle (ServerMenuStatus) |
@@ -281,7 +281,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `hand.tap.fill` | `touch_app` (fill) | `ms_touch_app_fill` | `SFSymbol.HandTapFill` | TraceTriggers |
 | `hand.wave` | `waving_hand` | `ms_waving_hand` | `SFSymbol.HandWave` | WelcomePreviewExperiment, WhatsNew/Entries |
 | `hourglass` | `hourglass` | `ms_hourglass` | `SFSymbol.Hourglass` | WhatsNewList |
-| `info.circle` | `info` | `ms_info` | `SFSymbol.InfoCircle` | ServerTitleView, SessionView+Header, SettingsView |
+| `info.circle` | `info` | `ms_info` | `SFSymbol.InfoCircle` | ServerTitleView, SettingsView |
 | `key` | `key` | `ms_key` | `SFSymbol.Key` | AgentFileReference, GeminiLiveClient, LinkPreview, ServerTitleView, TeamFeedback, VoiceDelegatorWorkspace, WhatsNewList |
 | `key.fill` | `key` (fill) | `ms_key_fill` | `SFSymbol.KeyFill` | ServerConnectionPill, DrawerServerNoteRow |
 | `keyboard` | `keyboard` | `ms_keyboard` | `SFSymbol.Keyboard` | MotionAudit, SettingsServers, TranscriptListViewController+ScrollFollow, TranscriptListViewController+Tracing, TranscriptScrollTrace, WhatsNewList |
@@ -319,7 +319,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `paperclip` | `attach_file` | `ms_attach_file` | `SFSymbol.Paperclip` | TranscriptUserMessage |
 | `paperplane` | `send` | `ms_send` | `SFSymbol.Paperplane` | WhatsNew/Entries |
 | `pause.fill` | `pause` (fill) | `ms_pause_fill` | `SFSymbol.PauseFill` | FloatingCall, VoiceCallCenterButton, VoiceCallLogView |
-| `pencil` | `edit` | `ms_edit` | `SFSymbol.Pencil` | AppView, RunError, ServerTitleView, SessionView+Header, SettingsServers, TranscriptUserMessage |
+| `pencil` | `edit` | `ms_edit` | `SFSymbol.Pencil` | AppView, RunError, ServerTitleView, SessionSheetView, SettingsServers, TranscriptUserMessage |
 | `pencil.and.scribble` | `signature` | `ms_signature` | `SFSymbol.PencilAndScribble` | TraceTriggers |
 | `person.2` | `group` | `ms_group` | `SFSymbol.Person2` | WhatsNewList |
 | `person.crop.circle` | `account_circle` | `ms_account_circle` | `SFSymbol.PersonCropCircle` | ExperimentalFeatures, ServerDetailsTrays |
@@ -336,9 +336,9 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `photo.badge.plus` | `add_photo_alternate` | `ms_add_photo_alternate` | `SFSymbol.PhotoBadgePlus` | — |
 | `photo.on.rectangle` | `photo_library` | `ms_photo_library` | `SFSymbol.PhotoOnRectangle` | AttachmentMenu, AttachmentPicker, WhatsNewList |
 | `photo.on.rectangle.angled` | `photo_library` | `ms_photo_library` | `SFSymbol.PhotoOnRectangleAngled` | WhatsNewList |
-| `pin` | `keep` | `ms_keep` | `SFSymbol.Pin` | DrawerStyle, HomeView+Drawer, SessionSheetView, SessionView+Header, VoiceActionClaim, WhatsNewList |
+| `pin` | `keep` | `ms_keep` | `SFSymbol.Pin` | DrawerStyle, HomeView+Drawer, SessionSheetView, VoiceActionClaim, WhatsNewList |
 | `pin.fill` | `keep` (fill) | `ms_keep_fill` | `SFSymbol.PinFill` | DrawerStyle, SessionSheetView |
-| `pin.slash` | `keep_off` | `ms_keep_off` | `SFSymbol.PinSlash` | HomeView+Drawer, SessionView+Header |
+| `pin.slash` | `keep_off` | `ms_keep_off` | `SFSymbol.PinSlash` | HomeView+Drawer |
 | `pip.enter` | `picture_in_picture_alt` | `ms_picture_in_picture_alt` | `SFSymbol.PipEnter` | AgentFileViewer (AVKit’s Picture in Picture button) |
 | `platter.filled.top.iphone` | `mobile_layout` | `ms_mobile_layout` | `SFSymbol.PlatterFilledTopIphone` | SessionLiveActivityExperiment, WhatsNew/Entries |
 | `play.fill` | `play_arrow` (fill) | `ms_play_arrow_fill` | `SFSymbol.PlayFill` | FileAttachmentViews, LinkPreviewViews, SettingsView, VoiceCallLogView |
@@ -352,7 +352,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `questionmark.folder` | `folder_off` | `ms_folder_off` | `SFSymbol.QuestionmarkFolder` | AgentFileViewer |
 | `record.circle` | `radio_button_checked` | `ms_radio_button_checked` | `SFSymbol.RecordCircle` | TraceTriggers |
 | `rectangle.bottomhalf.inset.filled` | `bottom_panel_open` | `ms_bottom_panel_open` | `SFSymbol.RectangleBottomhalfInsetFilled` | ExperimentalFeatures, WhatsNewList |
-| `rectangle.compress.vertical` | `compress` | `ms_compress` | `SFSymbol.RectangleCompressVertical` | RunError, SessionSheetView, SessionView+Header |
+| `rectangle.compress.vertical` | `compress` | `ms_compress` | `SFSymbol.RectangleCompressVertical` | RunError, SessionSheetView |
 | `rectangle.on.rectangle` | `filter_none` | `ms_filter_none` | `SFSymbol.RectangleOnRectangle` | AttachmentFileType |
 | `rectangle.split.1x2` | `splitscreen` | `ms_splitscreen` | `SFSymbol.RectangleSplit1x2` | WhatsNewList |
 | `rectangle.split.2x1` | `vertical_split` | `ms_vertical_split` | `SFSymbol.RectangleSplit2x1` | WhatsNewList |
@@ -375,7 +375,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `speaker.wave.3.fill` | `volume_up` (fill) | `ms_volume_up_fill` | `SFSymbol.SpeakerWave3Fill` | SoundEffectsSettings (Material has no three-wave speaker) |
 | `square` | `check_box_outline_blank` | `ms_check_box_outline_blank` | `SFSymbol.Square` | AgentImageGallery, MarkdownBlockView, ProjectIcon, RequestDockView |
 | `square.and.arrow.down` | `download` | `ms_download` | `SFSymbol.SquareAndArrowDown` | TranscriptImageViewer |
-| `square.and.arrow.up` | `share` | `ms_share` | `SFSymbol.SquareAndArrowUp` | AgentFileViewer, BrowserView, DiagnosticsView, LinkMenu, SessionSheetView, SessionView+Header, ShellOutputView, TranscriptImageViewer, VoiceCallLogView, WhatsNewList |
+| `square.and.arrow.up` | `share` | `ms_share` | `SFSymbol.SquareAndArrowUp` | AgentFileViewer, BrowserView, DiagnosticsView, LinkMenu, SessionSheetView, ShellOutputView, TranscriptImageViewer, VoiceCallLogView, WhatsNewList |
 | `square.and.pencil` | `edit_square` | `ms_edit_square` | `SFSymbol.SquareAndPencil` | AppShortcuts, HomeView+Drawer, OpenCodeControls, SystemEntities, WhatsNewList |
 | `square.grid.2x2` | `grid_view` | `ms_grid_view` | `SFSymbol.SquareGrid2x2` | WhatsNewList |
 | `square.on.square` | `content_copy` | `ms_content_copy` | `SFSymbol.SquareOnSquare` | AppView, LinkPreviewViews, RunErrorRow, SessionView+Header, ShellOutputView, TranscriptEntryView, TranscriptUserMessage |

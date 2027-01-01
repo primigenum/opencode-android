@@ -80,7 +80,6 @@
     <string name="session_unread">Okalmadyk</string>
     <string name="session_mute">Duýduryşlary öçür</string>
     <string name="session_muted">Bildirişleri öçürilen</string>
-    <string name="session_open_at_launch">Açylyşda aç</string>
     <string name="session_compact">Ykjam</string>
     <string name="session_fork">Şahalandyr</string>
     <string name="session_toggle_on_description">Işledilen</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Adyny awtomatik üýtgetmek</string>
     <string name="session_delete_confirm_title">“%1$s” pozulsynmy?</string>
     <string name="session_delete_confirm_message">Bu sessiýany ähli müşderiler üçin serwerden aýyrýar.</string>
+    <string name="session_restart_title">Sessiýany gaýtadan açyň</string>
+    <string name="session_restart_message">Täze sessiýa şol bir at we taslama bilen açylar. Arhiw bu sessiýany arhiwlenen bölüminde saklar; Poz bolsa ony ähli enjamlardan aýyrar.</string>
+    <string name="session_restart_archive">Arhiw</string>
+    <string name="session_restart_archive_unavailable">Bu serwer sessiýalary arhiwlemegi goldamaýar.</string>
+    <string name="session_restart_failed_title">Sessiýany gaýtadan açyp bolmady</string>
+    <string name="session_restart_archive_failed_title">Sessiýany arhiwläp bolmady</string>
+    <string name="session_restart_delete_failed_title">Sessiýany pozup bolmady</string>
+    <string name="session_restart_remove_failed_message">Täze sessiýa döredildi, ýöne bu sessiýa öňki ýagdaýynda galdy: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Fona geçir</string>
     <string name="session_move_to_background_hint">Agent indiki habaryňyzy okar ýaly, häzirki işi fonda dowam etdir</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Sinhronlanýar</string>
     <string name="session_header_last_known_description">Soňky belli ýagdaý</string>
     <string name="session_menu_more_description">Has köp</string>
-    <string name="session_unpin">Berkitmäni aýyr</string>
     <string name="session_copy_session_id">Sessiýa ID-sini nusgala</string>
-    <string name="session_mark_as_read">Okalan diýip belle</string>
-    <string name="session_mark_as_unread">Okalmadyk diýip belle</string>
-    <string name="session_unmute">Duýduryşlary aç</string>
-    <string name="session_menu_export_expanded_description">Giňeldilen</string>
-    <string name="session_menu_export_collapsed_description">Ýygnalan</string>
-    <string name="session_info">Sessiýa maglumatlary</string>
+    <string name="session_report_problem">Mesele barada habar beriň</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Sessiýany ýükläp bolmady</string>
     <string name="session_location_share_failed_title">Ýerleşişi paýlaşyp bolmady</string>

@@ -16,6 +16,7 @@ import ai.opencode.feature.session.sheet.clientResult
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerIDClient
 import ai.opencode.server.model.OpenCodeExportFormat
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeSession
@@ -42,6 +43,7 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         val isRenaming: Boolean = false,
         val operation: Operation? = null,
         val confirmsDeletion: Boolean = false,
+        val confirmsRestart: Boolean = false,
         val exportedFile: ExportedFile? = null,
         val failure: Failure? = null,
         /** Auto Rename failed: the title stays and says so briefly, no alert. */
@@ -50,12 +52,21 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         val pendingModel: OpenCodeModelRef? = null,
         /** True when this sheet belongs to a session started by a subagent tool call. */
         val isSubagent: Boolean = false,
+        /** The session's server title and working directory, as Restart reads them. */
+        val sessionTitle: String = "",
+        val directory: String = "",
         /** The server's version table; unknown until [Action.CapabilitiesRequested] resolves it. */
         val capabilities: ServerCapabilities = ServerCapabilities.unknown,
     ) {
         /** A subagent session forks only once the server is known to support it; root sessions fork on any server. */
         val canFork: Boolean get() = !isSubagent || capabilities.supports(ServerCapability.SubagentFork)
+
+        /** Archiving exists from 2.1.0; Restart falls back to Delete elsewhere. */
+        val canArchive: Boolean get() = capabilities.supports(ServerCapability.SessionArchive)
     }
+
+    /** The answer to the Restart confirmation: keep it, archive it or delete it once the new session opens. */
+    enum class RestartDecision { Cancel, Archive, Delete }
 
     sealed interface Operation {
         data object Renaming : Operation
@@ -64,6 +75,16 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         /** The server is writing a title; the title breathes until it arrives. */
         data object AutoRenaming : Operation
         data class Exporting(val format: OpenCodeExportFormat) : Operation
+        /** Creating the new session, renaming it and archiving or deleting this one. */
+        data object Restarting : Operation
+    }
+
+    sealed interface RestartResult {
+        data class Restarted(val session: OpenCodeSession) : RestartResult
+        /** The new session wasn't created or renamed: this one stays as it was. */
+        data class CreateFailed(val error: OpenCodeClientError) : RestartResult
+        /** The new session is ready but this one wasn't archived or deleted: it stays. */
+        data class ReplaceFailed(val session: OpenCodeSession, val decision: RestartDecision, val error: OpenCodeClientError) : RestartResult
     }
 
     /** A written export, by absolute path. */
@@ -104,6 +125,9 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         data object OpenAtLaunchTapped : Action
         data object DeleteTapped : Action
         data object DeleteConfirmed : Action
+        data object RestartTapped : Action
+        data class RestartChoice(val decision: RestartDecision) : Action
+        data class RestartFinished(val result: RestartResult) : Action
         data object FailureDismissed : Action
         data class Delegate(val delegate: SessionSheetFeature.Delegate) : Action
     }
@@ -113,6 +137,7 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         /** With the waiting pick it applied first, if any. */
         data class Compacted(val model: OpenCodeModelRef?) : Delegate
         data class Forked(val session: OpenCodeSession) : Delegate
+        data class Restarted(val session: OpenCodeSession) : Delegate
         data object TogglePin : Delegate
         data object ToggleRead : Delegate
         data object ToggleMute : Delegate
@@ -309,6 +334,82 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
 
             Action.DeleteTapped -> Reduced(state.copy(confirmsDeletion = true))
             Action.DeleteConfirmed -> Reduced(state.copy(confirmsDeletion = false), Effect.send(Action.Delegate(Delegate.DeleteSession)))
+
+            Action.RestartTapped -> {
+                if (state.operation != null || state.isSubagent) return Reduced(state)
+                val next = state.copy(confirmsRestart = true)
+                if (state.capabilities.isKnown) Reduced(next) else Reduced(next, Effect.send(Action.CapabilitiesRequested))
+            }
+
+            is Action.RestartChoice -> when (action.decision) {
+                RestartDecision.Cancel -> Reduced(state.copy(confirmsRestart = false))
+                RestartDecision.Archive, RestartDecision.Delete -> {
+                    if (!state.confirmsRestart || state.operation != null) return Reduced(state)
+                    if (action.decision == RestartDecision.Archive && !state.canArchive) return Reduced(state)
+                    val client = dependency(OpenCodeClient)
+                    val newSessionID = dependency(ServerIDClient).sessionID()
+                    val server = state.server
+                    val sessionID = state.sessionID
+                    val title = state.sessionTitle
+                    val directory = state.directory
+                    val decision = action.decision
+                    Reduced(
+                        state.copy(confirmsRestart = false, operation = Operation.Restarting),
+                        Effect.run { send ->
+                            val created = clientResult {
+                                val session = client.createSession(server, directory, newSessionID)
+                                if (SessionTitle.isPlaceholder(title)) {
+                                    session
+                                } else {
+                                    client.renameSession(server, newSessionID, title)
+                                    session.copy(serverTitle = title)
+                                }
+                            }
+                            val failure = created.exceptionOrNull()
+                            if (failure != null) {
+                                send(Action.RestartFinished(RestartResult.CreateFailed(failure.asClientError())))
+                            } else {
+                                val session = created.getOrThrow()
+                                val replaced = clientResult {
+                                    when (decision) {
+                                        RestartDecision.Archive -> client.archiveSession(server, sessionID)
+                                        RestartDecision.Delete -> client.deleteSession(server, sessionID)
+                                        RestartDecision.Cancel -> Unit
+                                    }
+                                }
+                                val replaceFailure = replaced.exceptionOrNull()
+                                send(
+                                    Action.RestartFinished(
+                                        if (replaceFailure == null) RestartResult.Restarted(session)
+                                        else RestartResult.ReplaceFailed(session, decision, replaceFailure.asClientError()),
+                                    ),
+                                )
+                            }
+                        },
+                    )
+                }
+            }
+
+            is Action.RestartFinished -> when (val result = action.result) {
+                is RestartResult.Restarted -> {
+                    haptics.play(Haptic.success)
+                    Reduced(
+                        state.copy(confirmsRestart = false, operation = null),
+                        Effect.send(Action.Delegate(Delegate.Restarted(result.session))),
+                    )
+                }
+                is RestartResult.CreateFailed ->
+                    fail(state.copy(confirmsRestart = false), localized(R.string.session_restart_failed_title), result.error, haptics)
+                is RestartResult.ReplaceFailed -> {
+                    val title = localized(
+                        if (result.decision == RestartDecision.Archive) R.string.session_restart_archive_failed_title
+                        else R.string.session_restart_delete_failed_title,
+                    )
+                    val message = localized(R.string.session_restart_remove_failed_message, result.error.message)
+                    fail(state.copy(confirmsRestart = false), title, OpenCodeClientError(message), haptics)
+                }
+            }
+
             Action.FailureDismissed -> Reduced(state.copy(failure = null))
         }
     }

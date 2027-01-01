@@ -80,7 +80,6 @@
     <string name="session_unread">Belum dibaca</string>
     <string name="session_mute">Bisukan</string>
     <string name="session_muted">Dibisukan</string>
-    <string name="session_open_at_launch">Buka saat dimulai</string>
     <string name="session_compact">Kompak</string>
     <string name="session_fork">Cabangkan</string>
     <string name="session_toggle_on_description">Aktif</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Ganti nama otomatis</string>
     <string name="session_delete_confirm_title">Hapus “%1$s”?</string>
     <string name="session_delete_confirm_message">Sesi ini akan dihapus dari server untuk semua klien.</string>
+    <string name="session_restart_title">Mulai ulang sesi</string>
+    <string name="session_restart_message">Sesi baru akan dibuka dengan judul dan proyek yang sama. Arsipkan menyimpan sesi ini di bagian Diarsipkan; Hapus menghapusnya dari semua perangkat.</string>
+    <string name="session_restart_archive">Arsipkan</string>
+    <string name="session_restart_archive_unavailable">Server ini tidak mendukung pengarsipan sesi.</string>
+    <string name="session_restart_failed_title">Gagal memulai ulang sesi</string>
+    <string name="session_restart_archive_failed_title">Gagal mengarsipkan sesi</string>
+    <string name="session_restart_delete_failed_title">Gagal menghapus sesi</string>
+    <string name="session_restart_remove_failed_message">Sesi baru telah dibuat, tetapi sesi ini dibiarkan seperti semula: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Pindahkan ke latar belakang</string>
     <string name="session_move_to_background_hint">Lanjutkan pekerjaan di latar belakang agar agen membaca pesan Anda berikutnya</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">Menyinkronkan</string>
     <string name="session_header_last_known_description">Terakhir diketahui</string>
     <string name="session_menu_more_description">Lainnya</string>
-    <string name="session_unpin">Lepas sematan</string>
     <string name="session_copy_session_id">Salin ID sesi</string>
-    <string name="session_mark_as_read">Tandai sudah dibaca</string>
-    <string name="session_mark_as_unread">Tandai belum dibaca</string>
-    <string name="session_unmute">Bunyikan</string>
-    <string name="session_menu_export_expanded_description">Dibentangkan</string>
-    <string name="session_menu_export_collapsed_description">Diciutkan</string>
-    <string name="session_info">Info sesi</string>
+    <string name="session_report_problem">Laporkan masalah</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Gagal memuat sesi</string>
     <string name="session_location_share_failed_title">Gagal membagikan lokasi</string>

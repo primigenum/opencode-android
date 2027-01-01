@@ -80,7 +80,6 @@
     <string name="session_unread">לא נקראה</string>
     <string name="session_mute">השתק</string>
     <string name="session_muted">מושתקת</string>
-    <string name="session_open_at_launch">פתח בהפעלת האפליקציה</string>
     <string name="session_compact">צמצם</string>
     <string name="session_fork">פצל</string>
     <string name="session_toggle_on_description">פעיל</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">שינוי שם אוטומטי</string>
     <string name="session_delete_confirm_title">למחוק את \"%1$s\"?</string>
     <string name="session_delete_confirm_message">פעולה זו תסיר את ההפעלה מהשרת עבור כל הלקוחות.</string>
+    <string name="session_restart_title">הפעל מחדש את ההפעלה</string>
+    <string name="session_restart_message">תיפתח הפעלה חדשה עם אותה כותרת ואותו פרויקט. העברה לארכיון משאירה את ההפעלה הזו בארכיון; מחיקה מסירה אותה מכל המכשירים.</string>
+    <string name="session_restart_archive">העבר לארכיון</string>
+    <string name="session_restart_archive_unavailable">השרת הזה לא תומך בהעברת הפעלות לארכיון.</string>
+    <string name="session_restart_failed_title">לא ניתן להפעיל מחדש את ההפעלה</string>
+    <string name="session_restart_archive_failed_title">לא ניתן להעביר את ההפעלה לארכיון</string>
+    <string name="session_restart_delete_failed_title">לא ניתן למחוק את ההפעלה</string>
+    <string name="session_restart_remove_failed_message">ההפעלה החדשה נוצרה, אבל ההפעלה הזו נשארה כמו שהייתה: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">העבר לרקע</string>
     <string name="session_move_to_background_hint">השאר את העבודה פועלת ברקע כדי שהסוכן יקרא את ההודעה הבאה שלך</string>
@@ -158,14 +165,8 @@
     <string name="session_header_syncing_description">מסנכרן</string>
     <string name="session_header_last_known_description">מצב אחרון שידוע</string>
     <string name="session_menu_more_description">עוד</string>
-    <string name="session_unpin">בטל הצמדה</string>
     <string name="session_copy_session_id">העתק מזהה הפעלה</string>
-    <string name="session_mark_as_read">סמן כנקרא</string>
-    <string name="session_mark_as_unread">סמן כלא נקרא</string>
-    <string name="session_unmute">בטל השתקה</string>
-    <string name="session_menu_export_expanded_description">מורחב</string>
-    <string name="session_menu_export_collapsed_description">מכווץ</string>
-    <string name="session_info">פרטי ההפעלה</string>
+    <string name="session_report_problem">דווח על בעיה</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">לא ניתן לטעון את ההפעלה</string>
     <string name="session_location_share_failed_title">לא ניתן לשתף מיקום</string>

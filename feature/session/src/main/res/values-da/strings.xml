@@ -80,7 +80,6 @@
     <string name="session_unread">Ulæst</string>
     <string name="session_mute">Slå notifikationer fra</string>
     <string name="session_muted">Lydløs</string>
-    <string name="session_open_at_launch">Åbn ved opstart</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Forgren</string>
     <string name="session_toggle_on_description">Til</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Omdøb automatisk</string>
     <string name="session_delete_confirm_title">Slet “%1$s”?</string>
     <string name="session_delete_confirm_message">Dette fjerner sessionen fra serveren for alle klienter.</string>
+    <string name="session_restart_title">Genstart session</string>
+    <string name="session_restart_message">En ny session åbnes med samme titel og projekt. Arkivér beholder denne session i Arkiveret; Slet fjerner den på alle enheder.</string>
+    <string name="session_restart_archive">Arkivér</string>
+    <string name="session_restart_archive_unavailable">Denne server understøtter ikke arkivering af sessioner.</string>
+    <string name="session_restart_failed_title">Kunne ikke genstarte sessionen</string>
+    <string name="session_restart_archive_failed_title">Kunne ikke arkivere sessionen</string>
+    <string name="session_restart_delete_failed_title">Kunne ikke slette sessionen</string>
+    <string name="session_restart_remove_failed_message">Den nye session blev oprettet, men denne blev ladt uændret: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Flyt til baggrunden</string>
     <string name="session_move_to_background_hint">Lad arbejdet fortsætte i baggrunden, så agenten kan læse din næste besked</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Synkroniserer</string>
     <string name="session_header_last_known_description">Sidst kendt</string>
     <string name="session_menu_more_description">Mere</string>
-    <string name="session_unpin">Frigør</string>
     <string name="session_copy_session_id">Kopier sessions-id</string>
-    <string name="session_mark_as_read">Markér som læst</string>
-    <string name="session_mark_as_unread">Markér som ulæst</string>
-    <string name="session_unmute">Slå notifikationer til</string>
-    <string name="session_menu_export_expanded_description">Udvidet</string>
-    <string name="session_menu_export_collapsed_description">Foldet sammen</string>
-    <string name="session_info">Sessionsinfo</string>
+    <string name="session_report_problem">Rapportér et problem</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Kunne ikke indlæse session</string>
     <string name="session_location_share_failed_title">Kunne ikke dele beliggenhed</string>

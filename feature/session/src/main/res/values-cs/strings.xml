@@ -80,7 +80,6 @@
     <string name="session_unread">Nepřečtené</string>
     <string name="session_mute">Ztlumit</string>
     <string name="session_muted">Ztlumené</string>
-    <string name="session_open_at_launch">Otevřít při spuštění</string>
     <string name="session_compact">Kompaktní</string>
     <string name="session_fork">Vytvořit větev</string>
     <string name="session_toggle_on_description">Zapnuto</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Automaticky přejmenovat</string>
     <string name="session_delete_confirm_title">Odstranit „%1$s“?</string>
     <string name="session_delete_confirm_message">Tím se relace odstraní ze serveru pro všechny klienty.</string>
+    <string name="session_restart_title">Restartovat relaci</string>
+    <string name="session_restart_message">Otevře se nová relace se stejným názvem a projektem. Archivace ponechá tuto relaci v Archivovaných; Odstranit ji odebere ze všech zařízení.</string>
+    <string name="session_restart_archive">Archivovat</string>
+    <string name="session_restart_archive_unavailable">Tento server nepodporuje archivaci relací.</string>
+    <string name="session_restart_failed_title">Nepodařilo se restartovat relaci</string>
+    <string name="session_restart_archive_failed_title">Nepodařilo se archivovat relaci</string>
+    <string name="session_restart_delete_failed_title">Nepodařilo se odstranit relaci</string>
+    <string name="session_restart_remove_failed_message">Nová relace byla vytvořena, ale tato zůstala v původním stavu: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Přesun na pozadí</string>
     <string name="session_move_to_background_hint">Nechte práci běžet na pozadí, aby si agent mohl přečíst vaši další zprávu</string>
@@ -160,14 +167,8 @@
     <string name="session_header_syncing_description">Synchronizace</string>
     <string name="session_header_last_known_description">Poslední známý stav</string>
     <string name="session_menu_more_description">Více</string>
-    <string name="session_unpin">Odepnout</string>
     <string name="session_copy_session_id">Kopírovat ID relace</string>
-    <string name="session_mark_as_read">Označit jako přečtené</string>
-    <string name="session_mark_as_unread">Označit jako nepřečtené</string>
-    <string name="session_unmute">Zrušit ztlumení</string>
-    <string name="session_menu_export_expanded_description">Rozbaleno</string>
-    <string name="session_menu_export_collapsed_description">Sbaleno</string>
-    <string name="session_info">Informace o relaci</string>
+    <string name="session_report_problem">Nahlásit problém</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Relaci se nepodařilo načíst</string>
     <string name="session_location_share_failed_title">Polohu se nepodařilo sdílet</string>

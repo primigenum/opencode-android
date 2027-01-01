@@ -80,7 +80,6 @@
     <string name="session_unread">Da leggere</string>
     <string name="session_mute">Silenzia</string>
     <string name="session_muted">Silenziata</string>
-    <string name="session_open_at_launch">Apri all\'avvio</string>
     <string name="session_compact">Compatta</string>
     <string name="session_fork">Crea una nuova sessione</string>
     <string name="session_toggle_on_description">Attivato</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Rinomina automaticamente</string>
     <string name="session_delete_confirm_title">Eliminare “%1$s”?</string>
     <string name="session_delete_confirm_message">La sessione verrà rimossa dal server per tutti i client.</string>
+    <string name="session_restart_title">Riavvia sessione</string>
+    <string name="session_restart_message">Si aprirà una nuova sessione con lo stesso titolo e lo stesso progetto. Archivia mantiene questa sessione tra le archiviate; Elimina la rimuove da tutti i dispositivi.</string>
+    <string name="session_restart_archive">Archivia</string>
+    <string name="session_restart_archive_unavailable">Questo server non supporta l\'archiviazione delle sessioni.</string>
+    <string name="session_restart_failed_title">Impossibile riavviare la sessione</string>
+    <string name="session_restart_archive_failed_title">Impossibile archiviare la sessione</string>
+    <string name="session_restart_delete_failed_title">Impossibile eliminare la sessione</string>
+    <string name="session_restart_remove_failed_message">La nuova sessione è stata creata, ma questa è rimasta com\'era: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Sposta in background</string>
     <string name="session_move_to_background_hint">Lascia proseguire il lavoro in background così l\'agente può leggere il tuo prossimo messaggio</string>
@@ -158,14 +165,8 @@
     <string name="session_header_syncing_description">Sincronizzazione</string>
     <string name="session_header_last_known_description">Ultimo stato noto</string>
     <string name="session_menu_more_description">Altro</string>
-    <string name="session_unpin">Non fissare più</string>
     <string name="session_copy_session_id">Copia ID sessione</string>
-    <string name="session_mark_as_read">Segna come letta</string>
-    <string name="session_mark_as_unread">Segna come da leggere</string>
-    <string name="session_unmute">Riattiva notifiche</string>
-    <string name="session_menu_export_expanded_description">Espanso</string>
-    <string name="session_menu_export_collapsed_description">Compresso</string>
-    <string name="session_info">Info sessione</string>
+    <string name="session_report_problem">Segnala un problema</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Impossibile caricare la sessione</string>
     <string name="session_location_share_failed_title">Impossibile condividere la posizione</string>

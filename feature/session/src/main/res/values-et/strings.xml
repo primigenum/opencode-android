@@ -80,7 +80,6 @@
     <string name="session_unread">Lugemata</string>
     <string name="session_mute">Vaigista</string>
     <string name="session_muted">Vaigistatud</string>
-    <string name="session_open_at_launch">Ava käivitamisel</string>
     <string name="session_compact">Kompaktne</string>
     <string name="session_fork">Hargne</string>
     <string name="session_toggle_on_description">Sees</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Nimeta automaatselt ümber</string>
     <string name="session_delete_confirm_title">Kas kustutada „%1$s”?</string>
     <string name="session_delete_confirm_message">See eemaldab seansi serverist kõigi klientide jaoks.</string>
+    <string name="session_restart_title">Taaskäivita seanss</string>
+    <string name="session_restart_message">Uus seanss avaneb sama pealkirja ja projektiga. Arhiveerimine jätab selle seansi jaotisse Arhiveeritud; Kustutamine eemaldab selle kõigist seadmetest.</string>
+    <string name="session_restart_archive">Arhiiv</string>
+    <string name="session_restart_archive_unavailable">See server ei toeta seansside arhiveerimist.</string>
+    <string name="session_restart_failed_title">Seansi taaskäivitamine ebaõnnestus</string>
+    <string name="session_restart_archive_failed_title">Seansi arhiveerimine ebaõnnestus</string>
+    <string name="session_restart_delete_failed_title">Seansi kustutamine ebaõnnestus</string>
+    <string name="session_restart_remove_failed_message">Uus seanss loodi, kuid praegune jäi endiseks: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Liiguta taustale</string>
     <string name="session_move_to_background_hint">Jäta käimasolev töö taustale, et agent saaks lugeda sinu järgmist sõnumit</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Sünkroonimine</string>
     <string name="session_header_last_known_description">Viimane teadaolev</string>
     <string name="session_menu_more_description">Veel</string>
-    <string name="session_unpin">Eemalda kinnitus</string>
     <string name="session_copy_session_id">Kopeeri seansi ID</string>
-    <string name="session_mark_as_read">Märgi loetuks</string>
-    <string name="session_mark_as_unread">Märgi lugematuks</string>
-    <string name="session_unmute">Luba märguanded</string>
-    <string name="session_menu_export_expanded_description">Laiendatud</string>
-    <string name="session_menu_export_collapsed_description">Ahendatud</string>
-    <string name="session_info">Seansi teave</string>
+    <string name="session_report_problem">Teata probleemist</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Seansi laadimine ebaõnnestus</string>
     <string name="session_location_share_failed_title">Asukoha jagamine ebaõnnestus</string>

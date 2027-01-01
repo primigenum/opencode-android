@@ -80,7 +80,6 @@
     <string name="session_unread">Ólisið</string>
     <string name="session_mute">Sløkk fráboðanir</string>
     <string name="session_muted">Fráboðanir sløktar</string>
-    <string name="session_open_at_launch">Opna við byrjan</string>
     <string name="session_compact">Kompakt</string>
     <string name="session_fork">Greina</string>
     <string name="session_toggle_on_description">Tendrað</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Umnevna sjálvvirkandi</string>
     <string name="session_delete_confirm_title">Strika „%1$s“?</string>
     <string name="session_delete_confirm_message">Hetta tekur setuna av ambætaranum hjá øllum brúkarum.</string>
+    <string name="session_restart_title">Endurbyrja setu</string>
+    <string name="session_restart_message">Nýggj seta opnast við sama heiti og sama verkætlan. Arkiv varðveitir hesa setuna í arkivinum; Strika tekur hana burtur á øllum eindum.</string>
+    <string name="session_restart_archive">Arkiv</string>
+    <string name="session_restart_archive_unavailable">Hesin ambætarin kann ikki arkivera setur.</string>
+    <string name="session_restart_failed_title">Kundi ikki endurbyrja setu</string>
+    <string name="session_restart_archive_failed_title">Kundi ikki arkivera setu</string>
+    <string name="session_restart_delete_failed_title">Kundi ikki strika setu</string>
+    <string name="session_restart_remove_failed_message">Nýggja setan varð stovnað, men henda varð latin óbroytt: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Flyt í bakgrundina</string>
     <string name="session_move_to_background_hint">Lat arbeiðið halda fram í bakgrundini, so agenturin lesur tíni næstu boð</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">Samstillir</string>
     <string name="session_header_last_known_description">Seinast kent</string>
     <string name="session_menu_more_description">Meira</string>
-    <string name="session_unpin">Loys</string>
     <string name="session_copy_session_id">Avrita setu-ID</string>
-    <string name="session_mark_as_read">Merk sum lisið</string>
-    <string name="session_mark_as_unread">Merk sum ólisið</string>
-    <string name="session_unmute">Tendra fráboðanir</string>
-    <string name="session_menu_export_expanded_description">Víðkað</string>
-    <string name="session_menu_export_collapsed_description">Samanlagt</string>
-    <string name="session_info">Upplýsingar um setuna</string>
+    <string name="session_report_problem">Melda ein trupulleika</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Kundi ikki heinta setuna</string>
     <string name="session_location_share_failed_title">Kundi ikki deila staðseting</string>

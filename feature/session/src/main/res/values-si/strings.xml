@@ -80,7 +80,6 @@
     <string name="session_unread">නොකියවූ</string>
     <string name="session_mute">නිහඬ කරන්න</string>
     <string name="session_muted">නිහඬ කළ</string>
-    <string name="session_open_at_launch">ආරම්භයේදී විවෘත කරන්න</string>
     <string name="session_compact">සංක්ෂිප්ත</string>
     <string name="session_fork">ෆෝක් කරන්න</string>
     <string name="session_toggle_on_description">සක්‍රියයි</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">ස්වයංක්‍රීයව නැවත නම් කරන්න</string>
     <string name="session_delete_confirm_title">“%1$s” මකන්නද?</string>
     <string name="session_delete_confirm_message">මෙය සියලු සේවාලාභීන් සඳහා සේවාදායකයෙන් සැසිය ඉවත් කරයි.</string>
+    <string name="session_restart_title">සැසිය යළි අරඹන්න</string>
+    <string name="session_restart_message">එම මාතෘකාව සහ ව්‍යාපෘතිය සමඟ නව සැසියක් විවෘත වේ. සංරක්ෂිතය මෙම සැසිය සංරක්ෂිතව තබයි; මකන්න සියලු උපාංගවලින් එය ඉවත් කරයි.</string>
+    <string name="session_restart_archive">සංරක්ෂිතය</string>
+    <string name="session_restart_archive_unavailable">මෙම සේවාදායකය සැසි සංරක්ෂණය කිරීමට සහාය නොදක්වයි.</string>
+    <string name="session_restart_failed_title">සැසිය යළි අරඹීමට නොහැකි විය</string>
+    <string name="session_restart_archive_failed_title">සැසිය සංරක්ෂණය කිරීමට නොහැකි විය</string>
+    <string name="session_restart_delete_failed_title">සැසිය මැකීමට නොහැකි විය</string>
+    <string name="session_restart_remove_failed_message">නව සැසිය සෑදුවත්, මෙය පෙර තිබූ පරිදිම තබා ඇත: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">පසුබිමට ගෙන යන්න</string>
     <string name="session_move_to_background_hint">නියෝජිතයාට ඔබේ ඊළඟ පණිවිඩය කියවීමට හැකි වන සේ දැනට කරන වැඩ පසුබිමේ කරගෙන යන්න</string>
@@ -156,14 +163,8 @@
     <string name="session_header_syncing_description">සමමුහුර්ත කරමින්</string>
     <string name="session_header_last_known_description">අවසන් වරට දැනගත්</string>
     <string name="session_menu_more_description">තවත්</string>
-    <string name="session_unpin">ඉහළින් ඉවත් කරන්න</string>
     <string name="session_copy_session_id">සැසි ID පිටපත් කරන්න</string>
-    <string name="session_mark_as_read">කියවූ ලෙස සලකුණු කරන්න</string>
-    <string name="session_mark_as_unread">නොකියවූ ලෙස සලකුණු කරන්න</string>
-    <string name="session_unmute">නිහඬ බව ඉවත් කරන්න</string>
-    <string name="session_menu_export_expanded_description">දිග හැර ඇත</string>
-    <string name="session_menu_export_collapsed_description">හකුළා ඇත</string>
-    <string name="session_info">සැසි තොරතුරු</string>
+    <string name="session_report_problem">ගැටලුවක් වාර්තා කරන්න</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">සැසිය පූරණය කිරීමට නොහැකි විය</string>
     <string name="session_location_share_failed_title">ස්ථානය බෙදාගැනීමට නොහැකි විය</string>

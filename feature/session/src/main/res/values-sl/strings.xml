@@ -80,7 +80,6 @@
     <string name="session_unread">Neprebrano</string>
     <string name="session_mute">Utišaj</string>
     <string name="session_muted">Utišano</string>
-    <string name="session_open_at_launch">Odpri ob zagonu</string>
     <string name="session_compact">Kompakten</string>
     <string name="session_fork">Odcepi</string>
     <string name="session_toggle_on_description">Vklopljeno</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Samodejno preimenuj</string>
     <string name="session_delete_confirm_title">Izbrišem »%1$s«?</string>
     <string name="session_delete_confirm_message">S tem se seja odstrani s strežnika za vse odjemalce.</string>
+    <string name="session_restart_title">Znova zaženi sejo</string>
+    <string name="session_restart_message">Nova seja se bo odprla z istim naslovom in projektom. Arhiviranje ohrani to sejo med arhiviranimi; brisanje jo odstrani z vseh naprav.</string>
+    <string name="session_restart_archive">Arhiv</string>
+    <string name="session_restart_archive_unavailable">Ta strežnik ne podpira arhiviranja sej.</string>
+    <string name="session_restart_failed_title">Seje ni bilo mogoče znova zagnati</string>
+    <string name="session_restart_archive_failed_title">Arhiviranje seje ni uspelo</string>
+    <string name="session_restart_delete_failed_title">Brisanje seje ni uspelo</string>
+    <string name="session_restart_remove_failed_message">Nova seja je bila ustvarjena, ta pa je ostala nespremenjena: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Premakni v ozadje</string>
     <string name="session_move_to_background_hint">Naj se delo nadaljuje v ozadju, da agent prebere vaše naslednje sporočilo</string>
@@ -160,14 +167,8 @@
     <string name="session_header_syncing_description">Sinhroniziranje</string>
     <string name="session_header_last_known_description">Zadnje znano stanje</string>
     <string name="session_menu_more_description">Več</string>
-    <string name="session_unpin">Odpni</string>
     <string name="session_copy_session_id">Kopiraj ID seje</string>
-    <string name="session_mark_as_read">Označi kot prebrano</string>
-    <string name="session_mark_as_unread">Označi kot neprebrano</string>
-    <string name="session_unmute">Vklopi obvestila</string>
-    <string name="session_menu_export_expanded_description">Razširjeno</string>
-    <string name="session_menu_export_collapsed_description">Strnjeno</string>
-    <string name="session_info">Podatki o seji</string>
+    <string name="session_report_problem">Prijavi težavo</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Seje ni bilo mogoče naložiti</string>
     <string name="session_location_share_failed_title">Lokacije ni bilo mogoče deliti</string>

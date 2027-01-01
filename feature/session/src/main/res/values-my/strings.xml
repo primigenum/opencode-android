@@ -80,7 +80,6 @@
     <string name="session_unread">မဖတ်ရသေး</string>
     <string name="session_mute">အသိပေးချက် ပိတ်ပါ</string>
     <string name="session_muted">အကြောင်းကြားချက် ပိတ်ထားသည်</string>
-    <string name="session_open_at_launch">စတင်ချိန်တွင် ဖွင့်ရန်</string>
     <string name="session_compact">ကျစ်လျစ်သော</string>
     <string name="session_fork">စက်ရှင်ခွဲပါ</string>
     <string name="session_toggle_on_description">ဖွင့်</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">အလိုအလျောက် အမည်ပြောင်း</string>
     <string name="session_delete_confirm_title">“%1$s” ကို ဖျက်မလား?</string>
     <string name="session_delete_confirm_message">ဤစက်ရှင်ကို ဆာဗာမှ ဖယ်ရှားမည်ဖြစ်ပြီး ချိတ်ဆက်ထားသည့် အက်ပ်အားလုံးမှပါ ပျောက်သွားပါမည်။</string>
+    <string name="session_restart_title">စက်ရှင်ကို ပြန်လည်စတင်ပါ</string>
+    <string name="session_restart_message">ခေါင်းစဉ်နှင့် ပရောဂျက် အတူတူဖြင့် စက်ရှင်အသစ်တစ်ခု ဖွင့်ပါမည်။ မှတ်တမ်းတင်ထားလျှင် ဤစက်ရှင်ကို မှတ်တမ်းတင်ထားသည်များတွင် ထားရှိမည်ဖြစ်ပြီး ဖျက်လိုက်လျှင် စက်ပစ္စည်းအားလုံးမှ ဖျက်ပါမည်။</string>
+    <string name="session_restart_archive">မှတ်တမ်း</string>
+    <string name="session_restart_archive_unavailable">ဤဆာဗာတွင် စက်ရှင်များကို မှတ်တမ်းတင်ခြင်းကို မပံ့ပိုးပါ။</string>
+    <string name="session_restart_failed_title">စက်ရှင်ကို ပြန်လည်စတင်၍ မရပါ</string>
+    <string name="session_restart_archive_failed_title">စက်ရှင်ကို မှတ်တမ်းတင်၍ မရပါ</string>
+    <string name="session_restart_delete_failed_title">စက်ရှင်ကို ဖျက်၍ မရပါ</string>
+    <string name="session_restart_remove_failed_message">စက်ရှင်အသစ်ကို ဖန်တီးပြီးပါပြီ၊ သို့သော် ဤစက်ရှင်ကိုမူ မူလအတိုင်း ထားခဲ့ပါသည်- %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">နောက်ကွယ်သို့ ရွှေ့ပါ</string>
     <string name="session_move_to_background_hint">အေးဂျင့်က သင့်နောက်မက်ဆေ့ဂျ်ကို ဖတ်နိုင်ရန် လက်ရှိအလုပ်ကို နောက်ကွယ်တွင် ဆက်လုပ်စေပါ</string>
@@ -154,14 +161,8 @@
     <string name="session_header_syncing_description">ထပ်တူပြုနေသည်</string>
     <string name="session_header_last_known_description">နောက်ဆုံးသိထားသည့် အခြေအနေ</string>
     <string name="session_menu_more_description">နောက်ထပ်</string>
-    <string name="session_unpin">ထိပ်တွင် ချိတ်ထားမှု ဖြုတ်ပါ</string>
     <string name="session_copy_session_id">ဆက်ရှင် ID ကို ကူးယူပါ</string>
-    <string name="session_mark_as_read">ဖတ်ပြီးဟု မှတ်ပါ</string>
-    <string name="session_mark_as_unread">မဖတ်ရသေးဟု မှတ်ပါ</string>
-    <string name="session_unmute">အသိပေးချက် ပြန်ဖွင့်ပါ</string>
-    <string name="session_menu_export_expanded_description">ချဲ့ထားသည်</string>
-    <string name="session_menu_export_collapsed_description">ခေါက်သိမ်းထားသည်</string>
-    <string name="session_info">စက်ရှင် အချက်အလက်</string>
+    <string name="session_report_problem">ပြဿနာတစ်ခုကို သတင်းပို့ပါ။</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">စက်ရှင်ကို မဖွင့်နိုင်ပါ</string>
     <string name="session_location_share_failed_title">တည်နေရာ မမျှဝေနိုင်ပါ</string>

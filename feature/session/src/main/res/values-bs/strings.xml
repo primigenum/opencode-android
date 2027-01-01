@@ -80,7 +80,6 @@
     <string name="session_unread">Nepročitano</string>
     <string name="session_mute">Utišaj</string>
     <string name="session_muted">Utišano</string>
-    <string name="session_open_at_launch">Otvori pri pokretanju</string>
     <string name="session_compact">Sažeto</string>
     <string name="session_fork">Forkaj</string>
     <string name="session_toggle_on_description">Uključeno</string>
@@ -100,6 +99,14 @@
     <string name="session_auto_rename">Automatski preimenuj</string>
     <string name="session_delete_confirm_title">Izbrisati „%1$s“?</string>
     <string name="session_delete_confirm_message">Ovim se sesija uklanja sa servera za sve klijente.</string>
+    <string name="session_restart_title">Ponovo pokreni sesiju</string>
+    <string name="session_restart_message">Nova sesija će se otvoriti s istim naslovom i projektom. Arhiviranje ostavlja ovu sesiju u arhivi; brisanje je uklanja sa svih uređaja.</string>
+    <string name="session_restart_archive">Arhiviraj</string>
+    <string name="session_restart_archive_unavailable">Ovaj server ne podržava arhiviranje sesija.</string>
+    <string name="session_restart_failed_title">Ponovno pokretanje sesije nije uspjelo</string>
+    <string name="session_restart_archive_failed_title">Arhiviranje sesije nije uspjelo</string>
+    <string name="session_restart_delete_failed_title">Brisanje sesije nije uspjelo</string>
+    <string name="session_restart_remove_failed_message">Nova sesija je kreirana, ali je ova ostala onakva kakva je bila: %1$s</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Premjesti u pozadinu</string>
     <string name="session_move_to_background_hint">Nastavi rad u pozadini kako bi agent pročitao tvoju sljedeću poruku</string>
@@ -158,14 +165,8 @@
     <string name="session_header_syncing_description">Sinhronizacija</string>
     <string name="session_header_last_known_description">Posljednje poznato</string>
     <string name="session_menu_more_description">Više</string>
-    <string name="session_unpin">Otkači</string>
     <string name="session_copy_session_id">Kopiraj ID sesije</string>
-    <string name="session_mark_as_read">Označi kao pročitano</string>
-    <string name="session_mark_as_unread">Označi kao nepročitano</string>
-    <string name="session_unmute">Uključi zvuk</string>
-    <string name="session_menu_export_expanded_description">Prošireno</string>
-    <string name="session_menu_export_collapsed_description">Sažeto</string>
-    <string name="session_info">Informacije o sesiji</string>
+    <string name="session_report_problem">Prijavi problem</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Nije moguće učitati sesiju</string>
     <string name="session_location_share_failed_title">Nije moguće podijeliti lokaciju</string>
