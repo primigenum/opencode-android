@@ -409,6 +409,7 @@ fun SessionView(
                     navigationIcon = navigationIcon,
                     onBack = onBack,
                     onCatchUpOpen = onCatchUpOpen,
+                    onGalleryTapped = { store.send(Action.SessionMediaTapped) },
                     onHeaderHeight = { headerHeight = it.roundToInt().toFloat() },
                     modifier = Modifier
                         .align(Alignment.TopCenter)

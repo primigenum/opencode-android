@@ -88,6 +88,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.PopupProperties
 import kotlin.math.max
 
@@ -197,6 +198,7 @@ internal fun SessionHeaderControls(
     navigationIcon: @Composable () -> Unit,
     onBack: (() -> Unit)?,
     onCatchUpOpen: (() -> Unit)?,
+    onGalleryTapped: () -> Unit,
     onHeaderHeight: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -235,13 +237,33 @@ internal fun SessionHeaderControls(
                 FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description)) { store.send(Action.FamilyPicked(rootID)) }
             }
             when {
-                // It fades into the slot a draft kept for it.
-                showsSessionMenu -> AnimatedVisibility(
-                    visibleState = remember { MutableTransitionState(false).apply { targetState = true } },
-                    enter = fadeIn(Motion.microIn.animation(MotionPhase.Enter, reducedMotion)),
-                    exit = fadeOut(Motion.microIn.animation(MotionPhase.Exit, reducedMotion)),
-                ) { SessionMenuButton(store, model, listContext) }
-                holdsSessionMenuSlot -> Spacer(Modifier.size(headerButtonSize).clearAndSetSemantics {})
+                // They fade into the slots a draft kept for them.
+                showsSessionMenu -> {
+                    AnimatedVisibility(
+                        visibleState = remember { MutableTransitionState(false).apply { targetState = true } },
+                        enter = fadeIn(Motion.microIn.animation(MotionPhase.Enter, reducedMotion)),
+                        exit = fadeOut(Motion.microIn.animation(MotionPhase.Exit, reducedMotion)),
+                    ) {
+                        OpenCodeIconButton(
+                            symbol = SFSymbol.PhotoOnRectangle,
+                            contentDescription = stringResource(R.string.session_media_title),
+                            onClick = onGalleryTapped,
+                            size = headerButtonSize,
+                            style = OpenCodeIconButtonStyle.Standard,
+                            modifier = Modifier.testTag("session-gallery"),
+                        )
+                    }
+                    AnimatedVisibility(
+                        visibleState = remember { MutableTransitionState(false).apply { targetState = true } },
+                        enter = fadeIn(Motion.microIn.animation(MotionPhase.Enter, reducedMotion)),
+                        exit = fadeOut(Motion.microIn.animation(MotionPhase.Exit, reducedMotion)),
+                    ) { SessionMenuButton(store, model, listContext) }
+                }
+                // A draft keeps both trailing slots, so creating the session moves nothing.
+                holdsSessionMenuSlot -> {
+                    Spacer(Modifier.size(headerButtonSize).clearAndSetSemantics {})
+                    Spacer(Modifier.size(headerButtonSize).clearAndSetSemantics {})
+                }
             }
         }
     }
@@ -292,6 +314,11 @@ private fun HeaderTitle(
     val project = listContext.project?.name ?: model.draftProjectName
     val projectColor = headerProjectColor(OpenCodeTheme.colors)
     val fontScale = LocalDensity.current.fontScale
+    // The header's two lines sit tighter than the global type scale: the visible gap between
+    // title and project is mostly their line boxes' leading. Line heights stay above font sizes
+    // so high font scales never clip.
+    val titleStyle = MaterialTheme.typography.titleMedium.copy(lineHeight = 18.sp)
+    val subtitleStyle = MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp)
     // TalkBack goes back to the title once Session Info, opened from it, closes, as VoiceOver
     // returns to the button that presented the sheet; with the keyboard up it landed on the
     // drawer button.
@@ -360,7 +387,7 @@ private fun HeaderTitle(
                         isSyncing = model.isSyncing,
                         isLastKnown = model.isLastKnown,
                         animates = animates,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = titleStyle,
                         modifier = Modifier.weight(1f, fill = false),
                     )
                     if (onCatchUpOpen != null) {
@@ -376,7 +403,7 @@ private fun HeaderTitle(
                     if (model.autoRenameFailed) {
                         Text(
                             shown,
-                            style = MaterialTheme.typography.labelMedium,
+                            style = subtitleStyle,
                             color = projectColor,
                             maxLines = 1,
                         )
@@ -384,7 +411,7 @@ private fun HeaderTitle(
                         ProjectHeaderSubtitle(shown, animates = animates) {
                             Text(
                                 it,
-                                style = MaterialTheme.typography.labelMedium,
+                                style = subtitleStyle,
                                 color = projectColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,

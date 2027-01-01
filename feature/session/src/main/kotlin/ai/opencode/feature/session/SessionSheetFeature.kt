@@ -137,7 +137,11 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         /** With the waiting pick it applied first, if any. */
         data class Compacted(val model: OpenCodeModelRef?) : Delegate
         data class Forked(val session: OpenCodeSession) : Delegate
-        data class Restarted(val session: OpenCodeSession) : Delegate
+        /** Restart of [sessionID] starts: Home snapshots its pin before the old session can be purged. */
+        data class RestartStarted(val sessionID: String) : Delegate
+        /** Restart of [sessionID] failed: Home drops its pin snapshot. */
+        data class RestartFailed(val sessionID: String) : Delegate
+        data class Restarted(val session: OpenCodeSession, val previousSessionID: String) : Delegate
         data object TogglePin : Delegate
         data object ToggleRead : Delegate
         data object ToggleMute : Delegate
@@ -355,37 +359,42 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
                     val decision = action.decision
                     Reduced(
                         state.copy(confirmsRestart = false, operation = Operation.Restarting),
-                        Effect.run { send ->
-                            val created = clientResult {
-                                val session = client.createSession(server, directory, newSessionID)
-                                if (SessionTitle.isPlaceholder(title)) {
-                                    session
-                                } else {
-                                    client.renameSession(server, newSessionID, title)
-                                    session.copy(serverTitle = title)
-                                }
-                            }
-                            val failure = created.exceptionOrNull()
-                            if (failure != null) {
-                                send(Action.RestartFinished(RestartResult.CreateFailed(failure.asClientError())))
-                            } else {
-                                val session = created.getOrThrow()
-                                val replaced = clientResult {
-                                    when (decision) {
-                                        RestartDecision.Archive -> client.archiveSession(server, sessionID)
-                                        RestartDecision.Delete -> client.deleteSession(server, sessionID)
-                                        RestartDecision.Cancel -> Unit
+                        // The notice goes out before the network call: the pin must be snapshotted
+                        // before deleting the old session can purge its key.
+                        Effect.merge(
+                            Effect.send(Action.Delegate(Delegate.RestartStarted(sessionID))),
+                            Effect.run<Action> { send ->
+                                val created = clientResult {
+                                    val session = client.createSession(server, directory, newSessionID)
+                                    if (SessionTitle.isPlaceholder(title)) {
+                                        session
+                                    } else {
+                                        client.renameSession(server, newSessionID, title)
+                                        session.copy(serverTitle = title)
                                     }
                                 }
-                                val replaceFailure = replaced.exceptionOrNull()
-                                send(
-                                    Action.RestartFinished(
-                                        if (replaceFailure == null) RestartResult.Restarted(session)
-                                        else RestartResult.ReplaceFailed(session, decision, replaceFailure.asClientError()),
-                                    ),
-                                )
-                            }
-                        },
+                                val failure = created.exceptionOrNull()
+                                if (failure != null) {
+                                    send(Action.RestartFinished(RestartResult.CreateFailed(failure.asClientError())))
+                                } else {
+                                    val session = created.getOrThrow()
+                                    val replaced = clientResult {
+                                        when (decision) {
+                                            RestartDecision.Archive -> client.archiveSession(server, sessionID)
+                                            RestartDecision.Delete -> client.deleteSession(server, sessionID)
+                                            RestartDecision.Cancel -> Unit
+                                        }
+                                    }
+                                    val replaceFailure = replaced.exceptionOrNull()
+                                    send(
+                                        Action.RestartFinished(
+                                            if (replaceFailure == null) RestartResult.Restarted(session)
+                                            else RestartResult.ReplaceFailed(session, decision, replaceFailure.asClientError()),
+                                        ),
+                                    )
+                                }
+                            },
+                        ),
                     )
                 }
             }
@@ -395,18 +404,21 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
                     haptics.play(Haptic.success)
                     Reduced(
                         state.copy(confirmsRestart = false, operation = null),
-                        Effect.send(Action.Delegate(Delegate.Restarted(result.session))),
+                        Effect.send(Action.Delegate(Delegate.Restarted(result.session, previousSessionID = state.sessionID))),
                     )
                 }
-                is RestartResult.CreateFailed ->
-                    fail(state.copy(confirmsRestart = false), localized(R.string.session_restart_failed_title), result.error, haptics)
+                is RestartResult.CreateFailed -> {
+                    val failed = fail(state.copy(confirmsRestart = false), localized(R.string.session_restart_failed_title), result.error, haptics)
+                    Reduced(failed.state, Effect.send(Action.Delegate(Delegate.RestartFailed(state.sessionID))))
+                }
                 is RestartResult.ReplaceFailed -> {
                     val title = localized(
                         if (result.decision == RestartDecision.Archive) R.string.session_restart_archive_failed_title
                         else R.string.session_restart_delete_failed_title,
                     )
                     val message = localized(R.string.session_restart_remove_failed_message, result.error.message)
-                    fail(state.copy(confirmsRestart = false), title, OpenCodeClientError(message), haptics)
+                    val failed = fail(state.copy(confirmsRestart = false), title, OpenCodeClientError(message), haptics)
+                    Reduced(failed.state, Effect.send(Action.Delegate(Delegate.RestartFailed(state.sessionID))))
                 }
             }
 

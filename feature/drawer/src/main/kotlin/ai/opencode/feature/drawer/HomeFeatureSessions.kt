@@ -25,6 +25,7 @@ import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.feature.voice.VoiceWorkClient
 import ai.opencode.feature.voice.tracksSessionDelegatorTools
 import ai.opencode.server.OpenCodeLiveContentEvent
+import ai.opencode.server.model.OpenCodeSession
 
 /*
  * What the open session and pushed subagents did that Home coordinates (sends, receipts, family
@@ -255,6 +256,17 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
     )
     is SessionFeature.Delegate.CancelSideQuestion -> Reduced(state, Effect.cancel(SessionFeature.CancelID.SideQuestion(delegate.id)))
     is SessionFeature.Delegate.OpenSession -> openSessionFromDelegate(state, delegate)
+    is SessionFeature.Delegate.RestartStarted -> {
+        val key = state.sessionKey(delegate.sessionID)
+        val index = state.pinnedSessionKeys.indexOf(key)
+        val snapshot = HomeFeature.RestartPinSnapshot(pinned = index >= 0, index = index.coerceAtLeast(0))
+        Reduced(state.copy(restartPinned = state.restartPinned + (delegate.sessionID to snapshot)))
+    }
+    is SessionFeature.Delegate.RestartFailed -> Reduced(state.copy(restartPinned = state.restartPinned - delegate.sessionID))
+    is SessionFeature.Delegate.Restarted -> {
+        val transferred = state.transferringRestartPin(delegate.session, delegate.previousSessionID)
+        openSessionFromDelegate(transferred, SessionFeature.Delegate.OpenSession(delegate.session))
+    }
     is SessionFeature.Delegate.OpenSubagent -> {
         // A Catch Up card swaps its family in place: its swipe is the deck's, so nothing is pushed over it.
         if (state.catchUp != null) {
@@ -428,6 +440,33 @@ internal fun notifyVoiceSnapshot(state: State, activeIDs: Set<String>): Reduced<
         Action.detail(SessionFeature.Action.voicePresented(VoiceFeature.Action.ReplyWatch(ReplyWatch.Event.ActiveSessionsSnapshot(activeIDs, ReplyWatch.SettlementSource.snapshot)))),
     )
     return Reduced(state, Effect.merge(settle, forward))
+}
+
+/**
+ * Moves the restarted session's pin from [previousSessionID] to [session], keeping its place in the
+ * pinned list. The snapshot taken when the restart began still has the pin after a delete event
+ * purged the old key; an unpinned old session leaves the new one unpinned and drops any old key
+ * (Archive doesn't purge it).
+ */
+private fun HomeFeature.State.transferringRestartPin(session: OpenCodeSession, previousSessionID: String): HomeFeature.State {
+    val snapshot = restartPinned[previousSessionID]
+    val oldKey = sessionKey(previousSessionID)
+    val newKey = sessionKey(session.id)
+    val pinned = snapshot?.pinned ?: (oldKey in pinnedSessionKeys)
+    val cleared = copy(restartPinned = restartPinned - previousSessionID)
+    return cleared.updatingPinnedSessionKeys { keys ->
+        val oldIndex = keys.indexOf(oldKey)
+        val withoutOld = if (oldIndex >= 0) keys.filterNot { it == oldKey } else keys
+        when {
+            !pinned -> withoutOld
+            newKey in withoutOld -> withoutOld
+            else -> {
+                val at = (if (oldIndex >= 0) oldIndex else (snapshot?.index ?: withoutOld.size))
+                    .coerceIn(0, withoutOld.size)
+                withoutOld.toMutableList().also { it.add(at, newKey) }
+            }
+        }
+    }
 }
 
 /**
