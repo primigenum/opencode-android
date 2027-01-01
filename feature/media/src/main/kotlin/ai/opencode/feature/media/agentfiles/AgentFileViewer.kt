@@ -283,7 +283,7 @@ private fun ExternalDocumentView(
                 text = stringResource(R.string.media_file_install_apk),
                 onClick = onInstallApk,
                 modifier = Modifier.testTag("apk-install-button"),
-                enabled = apkInstall !is ApkInstallState.Installing,
+                enabled = apkInstall.allowsInstallAttempt(),
             )
             OpenCodeSecondaryButton(
                 text = stringResource(R.string.media_file_save_to_downloads),
@@ -318,6 +318,7 @@ private fun ExternalDocumentView(
         }
         val installMessage = when (apkInstall) {
             is ApkInstallState.PermissionRequired -> R.string.media_file_install_permission_message to null
+            is ApkInstallState.Installing, is ApkInstallState.AwaitingOutcome -> R.string.media_file_install_installing to null
             ApkInstallState.Succeeded -> R.string.media_file_install_succeeded to null
             is ApkInstallState.Failed -> apkInstall.reason.messageResource() to apkInstall.systemMessage
             else -> null

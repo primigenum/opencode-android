@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">다른 앱에서 열기</string>
     <string name="media_file_install_apk">APK 설치</string>
     <string name="media_file_install_permission_message">설정에서 OpenCode가 알 수 없는 앱을 설치하도록 허용한 다음 다시 돌아오세요.</string>
+    <string name="media_file_install_installing">설치 중…</string>
     <string name="media_file_install_succeeded">APK가 설치됐어요.</string>
     <string name="media_file_install_failed">설치를 시작할 수 없어요.</string>
     <string name="media_file_install_failed_blocked">시스템이 설치를 차단했어요.</string>

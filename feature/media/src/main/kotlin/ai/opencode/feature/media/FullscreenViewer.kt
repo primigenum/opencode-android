@@ -157,6 +157,13 @@ sealed interface ApkInstallState {
     ) : ApkInstallState
 }
 
+/** Whether a tap on the install button may start a new attempt from this state. */
+internal fun ApkInstallState.allowsInstallAttempt(): Boolean = when (this) {
+    ApkInstallState.Idle, is ApkInstallState.PermissionRequired, is ApkInstallState.Failed -> true
+    // A running or finished session (Succeeded) must not be relaunched by another tap.
+    is ApkInstallState.Installing, is ApkInstallState.AwaitingOutcome, ApkInstallState.Succeeded -> false
+}
+
 data class DrawingHandOff(val target: String, val image: Bitmap, val drawing: ImageDrawing)
 
 /** What the viewer tells the person about the last save, shown as an accessible notice. */
@@ -332,7 +339,7 @@ class FullscreenViewerFeature(
             val reference = state.selectedPage?.file?.reference
             when {
                 reference == null || !isApkFileName(reference.name) || state.isDismissed || state.isDiscarded -> Reduced(state)
-                state.apkInstall is ApkInstallState.Installing -> Reduced(state)
+                !state.apkInstall.allowsInstallAttempt() -> Reduced(state)
                 else -> startApkInstall(state, action.file)
             }
         }
@@ -356,8 +363,8 @@ class FullscreenViewerFeature(
             else -> Reduced(state)
         }
         is Action.ApkInstallResumeFinished -> when {
-            // No deferred dialog left to show: the system dialog is gone. Keep waiting for the
-            // system's result with the install button usable again for another try.
+            // No deferred dialog left to show: the system dialog is gone. Wait for the system's
+            // result; a new attempt stays blocked until an outcome says this one failed.
             state.apkInstall is ApkInstallState.Installing && !action.launched ->
                 Reduced(state.copy(apkInstall = ApkInstallState.AwaitingOutcome(state.apkInstall.file)))
             else -> Reduced(state)

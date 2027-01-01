@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Otvoriť v inej aplikácii</string>
     <string name="media_file_install_apk">Nainštalovať APK</string>
     <string name="media_file_install_permission_message">Povoľte OpenCode inštalovať neznáme aplikácie v Nastaveniach a potom sa vráťte.</string>
+    <string name="media_file_install_installing">Inštalujem…</string>
     <string name="media_file_install_succeeded">APK bolo nainštalované.</string>
     <string name="media_file_install_failed">Inštaláciu sa nepodarilo spustiť.</string>
     <string name="media_file_install_failed_blocked">Systém zablokoval inštaláciu.</string>

@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">បើកក្នុងកម្មវិធីផ្សេង</string>
     <string name="media_file_install_apk">ដំឡើង APK</string>
     <string name="media_file_install_permission_message">អនុញ្ញាតឱ្យ OpenCode ដំឡើងកម្មវិធីមិនស្គាល់នៅក្នុងការកំណត់ រួចត្រឡប់មកវិញ។</string>
+    <string name="media_file_install_installing">កំពុងដំឡើង…</string>
     <string name="media_file_install_succeeded">បានដំឡើង APK។</string>
     <string name="media_file_install_failed">មិនអាចចាប់ផ្តើមការដំឡើងបានទេ។</string>
     <string name="media_file_install_failed_blocked">ប្រព័ន្ធបានទប់ស្កាត់ការដំឡើង។</string>

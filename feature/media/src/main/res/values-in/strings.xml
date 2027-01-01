@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Buka di aplikasi lain</string>
     <string name="media_file_install_apk">Pasang APK</string>
     <string name="media_file_install_permission_message">Izinkan OpenCode memasang aplikasi tidak dikenal di Pengaturan, lalu kembali.</string>
+    <string name="media_file_install_installing">Menginstal…</string>
     <string name="media_file_install_succeeded">APK terpasang.</string>
     <string name="media_file_install_failed">Gagal memulai instalasi.</string>
     <string name="media_file_install_failed_blocked">Sistem memblokir instalasi.</string>

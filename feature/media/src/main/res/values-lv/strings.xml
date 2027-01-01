@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Atvērt citā lietotnē</string>
     <string name="media_file_install_apk">Instalēt APK</string>
     <string name="media_file_install_permission_message">Atļaujiet OpenCode iestatījumos instalēt nezināmas lietotnes, tad atgriezieties.</string>
+    <string name="media_file_install_installing">Instalē…</string>
     <string name="media_file_install_succeeded">APK instalēts.</string>
     <string name="media_file_install_failed">Neizdevās sākt instalēšanu.</string>
     <string name="media_file_install_failed_blocked">Sistēma bloķēja instalēšanu.</string>

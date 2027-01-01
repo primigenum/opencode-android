@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">অন্য অ্যাপে খুলুন</string>
     <string name="media_file_install_apk">APK ইনস্টল করুন</string>
     <string name="media_file_install_permission_message">সেটিংসে OpenCode-কে অজানা অ্যাপ ইনস্টল করার অনুমতি দিন, তারপর ফিরে আসুন।</string>
+    <string name="media_file_install_installing">ইনস্টল করা হচ্ছে…</string>
     <string name="media_file_install_succeeded">APK ইনস্টল হয়েছে।</string>
     <string name="media_file_install_failed">ইনস্টলেশন শুরু করা যায়নি।</string>
     <string name="media_file_install_failed_blocked">সিস্টেম ইনস্টলেশনটি আটকে দিয়েছে।</string>

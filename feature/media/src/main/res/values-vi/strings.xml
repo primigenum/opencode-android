@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Mở bằng ứng dụng khác</string>
     <string name="media_file_install_apk">Cài đặt APK</string>
     <string name="media_file_install_permission_message">Cho phép OpenCode cài ứng dụng không xác định trong Cài đặt, sau đó quay lại.</string>
+    <string name="media_file_install_installing">Đang cài đặt…</string>
     <string name="media_file_install_succeeded">Đã cài đặt APK.</string>
     <string name="media_file_install_failed">Không thể bắt đầu cài đặt.</string>
     <string name="media_file_install_failed_blocked">Hệ thống đã chặn cài đặt.</string>

@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Obre en una altra aplicació</string>
     <string name="media_file_install_apk">Instal·la l\'APK</string>
     <string name="media_file_install_permission_message">Permet a OpenCode instal·lar aplicacions desconegudes a la configuració i torna.</string>
+    <string name="media_file_install_installing">S\'està instal·lant…</string>
     <string name="media_file_install_succeeded">S\'ha instal·lat l\'APK.</string>
     <string name="media_file_install_failed">No s\'ha pogut iniciar la instal·lació.</string>
     <string name="media_file_install_failed_blocked">El sistema ha bloquejat la instal·lació.</string>

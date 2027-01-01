@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">使用其他應用程式開啟</string>
     <string name="media_file_install_apk">安裝 APK</string>
     <string name="media_file_install_permission_message">在設定中允許 OpenCode 安裝不明應用程式，再返回。</string>
+    <string name="media_file_install_installing">安裝中…</string>
     <string name="media_file_install_succeeded">已安裝 APK。</string>
     <string name="media_file_install_failed">無法開始安裝。</string>
     <string name="media_file_install_failed_blocked">系統已封鎖安裝。</string>

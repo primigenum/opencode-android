@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Ava teises rakenduses</string>
     <string name="media_file_install_apk">Paigalda APK</string>
     <string name="media_file_install_permission_message">Luba OpenCode\'il seadetes tundmatuid rakendusi paigaldada, seejärel tule tagasi.</string>
+    <string name="media_file_install_installing">Installimine…</string>
     <string name="media_file_install_succeeded">APK on paigaldatud.</string>
     <string name="media_file_install_failed">Paigaldamise alustamine ebaõnnestus.</string>
     <string name="media_file_install_failed_blocked">Süsteem blokeeris paigaldamise.</string>

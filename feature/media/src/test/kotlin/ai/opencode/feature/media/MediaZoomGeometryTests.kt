@@ -444,14 +444,26 @@ class FullscreenViewerFeatureTests {
     }
 
     @Test
+    fun onlyIdlePermissionRequiredAndFailedAllowAnInstallAttempt() {
+        val apk = File("build.apk")
+        assertTrue(ApkInstallState.Idle.allowsInstallAttempt())
+        assertTrue(ApkInstallState.PermissionRequired(apk).allowsInstallAttempt())
+        assertTrue(ApkInstallState.Failed().allowsInstallAttempt())
+        assertFalse(ApkInstallState.Installing(apk).allowsInstallAttempt())
+        assertFalse(ApkInstallState.AwaitingOutcome(apk).allowsInstallAttempt())
+        assertFalse(ApkInstallState.Succeeded.allowsInstallAttempt())
+    }
+
+    @Test
     fun aConfirmedInstallReportsItsOutcomeThroughTheClient() = runTest {
         val page = documentPage("build.apk")
         val apk = File("build.apk")
         var pending: AgentFileInstallOutcome? = null
+        val installs = Locked(0)
         val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
             this[AgentFileInstallClient] = AgentFileInstallClient(
                 canRequestPackageInstalls = { true },
-                install = { AgentFileInstallResult.Started },
+                install = { installs.update { it + 1 }; AgentFileInstallResult.Started },
                 takeOutcome = { pending.also { pending = null } },
             )
         }
@@ -471,20 +483,37 @@ class FullscreenViewerFeatureTests {
             it.copy(apkInstall = ApkInstallState.Succeeded)
         }
         assertNull(pending)
+        assertEquals(1, installs.current)
 
-        // The button is usable again after a result.
-        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
+        // Succeeded blocks another attempt: the tap starts no session and leaves the state alone.
+        pending = AgentFileInstallOutcome.Success
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk))
+        assertEquals(1, installs.current)
+        assertEquals(ApkInstallState.Succeeded, store.state.apkInstall)
+        assertEquals(AgentFileInstallOutcome.Success, pending)
+        store.finish()
+
+        // The failure mapping still lands in Failed with the reason and the system's message.
+        var failed: AgentFileInstallOutcome? = null
+        val failing = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
+            this[AgentFileInstallClient] = AgentFileInstallClient(
+                canRequestPackageInstalls = { true },
+                install = { AgentFileInstallResult.Started },
+                takeOutcome = { failed.also { failed = null } },
+            )
+        }
+        failing.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
             it.copy(apkInstall = ApkInstallState.Installing(apk))
         }
-        store.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.Started))
+        failing.receive(FullscreenViewerFeature.Action.ApkInstallFinished(AgentFileInstallResult.Started))
 
         val failure = AgentFileInstallOutcome.Failure(ApkInstallFailureReason.Incompatible, "INSTALL_FAILED_NO_MATCHING_ABIS")
-        pending = failure
-        store.send(FullscreenViewerFeature.Action.ApkInstallOutcomeReported(failure)) {
+        failed = failure
+        failing.send(FullscreenViewerFeature.Action.ApkInstallOutcomeReported(failure)) {
             it.copy(apkInstall = ApkInstallState.Failed(ApkInstallFailureReason.Incompatible, "INSTALL_FAILED_NO_MATCHING_ABIS"))
         }
-        assertNull(pending)
-        store.finish()
+        assertNull(failed)
+        failing.finish()
     }
 
     @Test
@@ -611,16 +640,18 @@ class FullscreenViewerFeatureTests {
     }
 
     @Test
-    fun aDismissedSystemDialogReEnablesTheButtonAndAllowsRetrying() = runTest {
+    fun aDismissedSystemDialogWaitsForItsOutcomeBeforeAllowingRetry() = runTest {
         val page = documentPage("build.apk")
         val apk = File("build.apk")
         var pending = true
+        var outcome: AgentFileInstallOutcome? = null
         val installs = Locked(listOf<File>())
         val store = TestStore(FullscreenViewerFeature.State(documentPreview(page)), FullscreenViewerFeature(), this) {
             this[AgentFileInstallClient] = AgentFileInstallClient(
                 canRequestPackageInstalls = { true },
                 install = { file -> installs.update { it + file }; AgentFileInstallResult.Started },
                 launchPendingConfirmation = { pending },
+                takeOutcome = { outcome.also { outcome = null } },
             )
         }
 
@@ -646,7 +677,21 @@ class FullscreenViewerFeatureTests {
         }
         assertEquals(ApkInstallState.AwaitingOutcome(apk), store.state.apkInstall)
 
-        // The button is usable again: a later tap starts another install.
+        // While the system's result is on its way, a tap is ignored: no new session, no state
+        // change and the pending outcome stays untouched.
+        outcome = AgentFileInstallOutcome.Success
+        store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk))
+        assertEquals(listOf(apk), installs.current)
+        assertEquals(ApkInstallState.AwaitingOutcome(apk), store.state.apkInstall)
+        assertEquals(AgentFileInstallOutcome.Success, outcome)
+
+        // The system reports cancellation: the button is enabled again and a tap retries.
+        val aborted = AgentFileInstallOutcome.Failure(ApkInstallFailureReason.Aborted)
+        outcome = aborted
+        store.send(FullscreenViewerFeature.Action.ApkInstallOutcomeReported(aborted)) {
+            it.copy(apkInstall = ApkInstallState.Failed(ApkInstallFailureReason.Aborted))
+        }
+        assertNull(outcome)
         store.send(FullscreenViewerFeature.Action.InstallApkTapped(apk)) {
             it.copy(apkInstall = ApkInstallState.Installing(apk))
         }

@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">სხვა აპში გახსნა</string>
     <string name="media_file_install_apk">APK-ის დაყენება</string>
     <string name="media_file_install_permission_message">პარამეტრებში მისცით OpenCode-ს უცნობი აპების დაყენების ნება, შემდეგ დაბრუნდით.</string>
+    <string name="media_file_install_installing">ინსტალაცია…</string>
     <string name="media_file_install_succeeded">APK დაყენდა.</string>
     <string name="media_file_install_failed">დაყენების დაწყება ვერ მოხერხდა.</string>
     <string name="media_file_install_failed_blocked">სისტემამ დაყენება დაბლოკა.</string>

@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Başga programmada açyň</string>
     <string name="media_file_install_apk">APK-y gurnaň</string>
     <string name="media_file_install_permission_message">Sazlamalarda OpenCode-yň näbelli programmalary gurmagyna rugsat beriň, soň yzyna dolanyň.</string>
+    <string name="media_file_install_installing">Gurmak …</string>
     <string name="media_file_install_succeeded">APK guruldy.</string>
     <string name="media_file_install_failed">Gurnamagy başladyp bolmady.</string>
     <string name="media_file_install_failed_blocked">Ulgam gurnamagy petikladi.</string>

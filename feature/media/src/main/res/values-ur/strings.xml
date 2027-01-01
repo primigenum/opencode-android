@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">کسی دوسری ایپ میں کھولیں</string>
     <string name="media_file_install_apk">APK انسٹال کریں</string>
     <string name="media_file_install_permission_message">ترتیبات میں OpenCode کو نامعلوم ایپس انسٹال کرنے کی اجازت دیں، پھر واپس آئیں۔</string>
+    <string name="media_file_install_installing">انسٹال ہو رہا ہے…</string>
     <string name="media_file_install_succeeded">APK انسٹال ہو گیا۔</string>
     <string name="media_file_install_failed">تنصیب شروع نہیں ہو سکی۔</string>
     <string name="media_file_install_failed_blocked">سسٹم نے تنصیب روک دی۔</string>

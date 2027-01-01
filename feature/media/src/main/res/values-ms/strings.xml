@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Buka dalam aplikasi lain</string>
     <string name="media_file_install_apk">Pasang APK</string>
     <string name="media_file_install_permission_message">Benarkan OpenCode memasang aplikasi tidak diketahui dalam Tetapan, kemudian kembali.</string>
+    <string name="media_file_install_installing">Sedang memasang…</string>
     <string name="media_file_install_succeeded">APK dipasang.</string>
     <string name="media_file_install_failed">Tidak dapat memulakan pemasangan.</string>
     <string name="media_file_install_failed_blocked">Sistem menyekat pemasangan.</string>

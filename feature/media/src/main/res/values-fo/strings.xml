@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Opna í øðrum forriti</string>
     <string name="media_file_install_apk">Set APK upp</string>
     <string name="media_file_install_permission_message">Loyva OpenCode at seta ókend forrit upp í Innstillingum, og kom so aftur.</string>
+    <string name="media_file_install_installing">Seta upp…</string>
     <string name="media_file_install_succeeded">APK er sett upp.</string>
     <string name="media_file_install_failed">Kundi ikki byrja uppsetingina.</string>
     <string name="media_file_install_failed_blocked">Skipanin blokkaði uppsetingina.</string>
