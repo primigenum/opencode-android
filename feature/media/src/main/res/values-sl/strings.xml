@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Odpri v drugi aplikaciji</string>
     <string name="media_file_install_apk">Namesti APK</string>
     <string name="media_file_install_permission_message">V nastavitvah dovolite OpenCode, da namešča neznane aplikacije, nato se vrnite.</string>
+    <string name="media_file_install_installing">Nameščanje …</string>
     <string name="media_file_install_succeeded">APK je nameščen.</string>
     <string name="media_file_install_failed">Namestitve ni bilo mogoče začeti.</string>
     <string name="media_file_install_failed_blocked">Sistem je blokiral namestitev.</string>

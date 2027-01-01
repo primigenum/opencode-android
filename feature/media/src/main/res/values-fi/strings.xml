@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Avaa toisessa sovelluksessa</string>
     <string name="media_file_install_apk">Asenna APK</string>
     <string name="media_file_install_permission_message">Salli OpenCoden asentaa tuntemattomia sovelluksia asetuksissa ja palaa sitten takaisin.</string>
+    <string name="media_file_install_installing">Asennetaan…</string>
     <string name="media_file_install_succeeded">APK asennettu.</string>
     <string name="media_file_install_failed">Asennuksen aloittaminen epäonnistui.</string>
     <string name="media_file_install_failed_blocked">Järjestelmä esti asennuksen.</string>

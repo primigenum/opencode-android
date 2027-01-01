@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">በሌላ መተግበሪያ ክፈት</string>
     <string name="media_file_install_apk">APK ጫን</string>
     <string name="media_file_install_permission_message">OpenCode ያልታወቁ መተግበሪያዎችን እንዲጭን በቅንብሮች ውስጥ ፍቀድለት፣ ከዚያ ተመልስ።</string>
+    <string name="media_file_install_installing">በመጫን ላይ…</string>
     <string name="media_file_install_succeeded">APK ተጭኗል።</string>
     <string name="media_file_install_failed">መጫኑን መጀመር አልተቻለም።</string>
     <string name="media_file_install_failed_blocked">ስርዓቱ መጫኑን አግዷል።</string>

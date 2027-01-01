@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Բացել այլ հավելվածում</string>
     <string name="media_file_install_apk">Տեղադրել APK</string>
     <string name="media_file_install_permission_message">Թույլատրեք OpenCode-ին տեղադրել անհայտ հավելվածներ Կարգավորումներում, ապա վերադարձեք։</string>
+    <string name="media_file_install_installing">Տեղադրվում է…</string>
     <string name="media_file_install_succeeded">APK-ն տեղադրված է։</string>
     <string name="media_file_install_failed">Չհաջողվեց սկսել տեղադրումը։</string>
     <string name="media_file_install_failed_blocked">Համակարգը արգելափակել է տեղադրումը։</string>

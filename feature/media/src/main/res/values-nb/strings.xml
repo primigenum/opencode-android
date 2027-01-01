@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Åpne i en annen app</string>
     <string name="media_file_install_apk">Installer APK</string>
     <string name="media_file_install_permission_message">Tillat at OpenCode installerer ukjente apper i Innstillinger, og kom deretter tilbake.</string>
+    <string name="media_file_install_installing">Installerer…</string>
     <string name="media_file_install_succeeded">APK installert.</string>
     <string name="media_file_install_failed">Kunne ikke starte installasjonen.</string>
     <string name="media_file_install_failed_blocked">Systemet blokkerte installasjonen.</string>

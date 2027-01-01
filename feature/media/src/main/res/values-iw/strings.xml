@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">פתח באפליקציה אחרת</string>
     <string name="media_file_install_apk">התקן APK</string>
     <string name="media_file_install_permission_message">אפשר ל-OpenCode להתקין אפליקציות לא ידועות בהגדרות, ואז חזור.</string>
+    <string name="media_file_install_installing">מתקין…</string>
     <string name="media_file_install_succeeded">ה-APK הותקן.</string>
     <string name="media_file_install_failed">לא ניתן להתחיל את ההתקנה.</string>
     <string name="media_file_install_failed_blocked">המערכת חסמה את ההתקנה.</string>

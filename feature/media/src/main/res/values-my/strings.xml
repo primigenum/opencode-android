@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">အခြားအက်ပ်တွင် ဖွင့်ပါ</string>
     <string name="media_file_install_apk">APK ထည့်သွင်းရန်</string>
     <string name="media_file_install_permission_message">ဆက်တင်များတွင် OpenCode ကို အမည်မသိအက်ပ်များ ထည့်သွင်းခွင့်ပြုပြီး ပြန်လာပါ။</string>
+    <string name="media_file_install_installing">ထည့်သွင်းနေသည်…</string>
     <string name="media_file_install_succeeded">APK ထည့်သွင်းပြီးပါပြီ။</string>
     <string name="media_file_install_failed">ထည့်သွင်းမှုကို မစတင်နိုင်ပါ</string>
     <string name="media_file_install_failed_blocked">စနစ်က ထည့်သွင်းမှုကို တားဆီးထားသည်။</string>

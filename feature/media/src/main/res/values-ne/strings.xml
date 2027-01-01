@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">अर्को एपमा खोल्नुहोस्</string>
     <string name="media_file_install_apk">APK स्थापना गर्नुहोस्</string>
     <string name="media_file_install_permission_message">सेटिङहरूमा गएर OpenCode लाई अज्ञात एपहरू स्थापना गर्न अनुमति दिनुहोस्, त्यसपछि फर्कनुहोस्।</string>
+    <string name="media_file_install_installing">स्थापना गर्दै…</string>
     <string name="media_file_install_succeeded">APK स्थापना भयो।</string>
     <string name="media_file_install_failed">स्थापना सुरु गर्न सकिएन।</string>
     <string name="media_file_install_failed_blocked">प्रणालीले स्थापना रोक्यो।</string>

@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Başqa tətbiqdə aç</string>
     <string name="media_file_install_apk">APK quraşdır</string>
     <string name="media_file_install_permission_message">Tənzimləmələrdə OpenCode-un naməlum tətbiqləri quraşdırmasına icazə verin, sonra geri qayıdın.</string>
+    <string name="media_file_install_installing">Quraşdırılır…</string>
     <string name="media_file_install_succeeded">APK quraşdırıldı.</string>
     <string name="media_file_install_failed">Quraşdırmanı başlatmaq mümkün olmadı.</string>
     <string name="media_file_install_failed_blocked">Sistem quraşdırmanı blokladı.</string>

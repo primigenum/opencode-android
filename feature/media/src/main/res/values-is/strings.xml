@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Opna í öðru forriti</string>
     <string name="media_file_install_apk">Setja upp APK</string>
     <string name="media_file_install_permission_message">Leyfðu OpenCode að setja upp óþekkt forrit í stillingum og komdu svo til baka.</string>
+    <string name="media_file_install_installing">Setur upp…</string>
     <string name="media_file_install_succeeded">APK sett upp.</string>
     <string name="media_file_install_failed">Ekki tókst að hefja uppsetninguna.</string>
     <string name="media_file_install_failed_blocked">Kerfið lokaði á uppsetninguna.</string>

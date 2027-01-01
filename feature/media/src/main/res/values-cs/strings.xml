@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Otevřít v jiné aplikaci</string>
     <string name="media_file_install_apk">Nainstalovat APK</string>
     <string name="media_file_install_permission_message">Povolte OpenCode instalovat aplikace z neznámých zdrojů v Nastavení a vraťte se zpět.</string>
+    <string name="media_file_install_installing">Instalace…</string>
     <string name="media_file_install_succeeded">APK nainstalováno.</string>
     <string name="media_file_install_failed">Instalaci se nepodařilo spustit.</string>
     <string name="media_file_install_failed_blocked">Systém instalaci zablokoval.</string>

@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">فتح في تطبيق آخر</string>
     <string name="media_file_install_apk">تثبيت APK</string>
     <string name="media_file_install_permission_message">اسمح لـ OpenCode بتثبيت التطبيقات غير المعروفة في الإعدادات، ثم عُد.</string>
+    <string name="media_file_install_installing">جارٍ التثبيت…</string>
     <string name="media_file_install_succeeded">تم تثبيت APK.</string>
     <string name="media_file_install_failed">تعذّر بدء التثبيت.</string>
     <string name="media_file_install_failed_blocked">منع النظام التثبيت.</string>

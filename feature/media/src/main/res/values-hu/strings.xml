@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Megnyitás másik alkalmazásban</string>
     <string name="media_file_install_apk">APK telepítése</string>
     <string name="media_file_install_permission_message">Engedélyezze, hogy az OpenCode ismeretlen alkalmazásokat telepítsen a Beállításokban, majd térjen vissza.</string>
+    <string name="media_file_install_installing">Telepítés…</string>
     <string name="media_file_install_succeeded">Az APK telepítve.</string>
     <string name="media_file_install_failed">Nem sikerült elindítani a telepítést.</string>
     <string name="media_file_install_failed_blocked">A rendszer blokkolta a telepítést.</string>

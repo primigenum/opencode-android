@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Дар барномаи дигар кушоед</string>
     <string name="media_file_install_apk">Насб кардани APK</string>
     <string name="media_file_install_permission_message">Ба OpenCode иҷозат диҳед, ки дар Танзимот барномаҳои номаълумро насб кунад, сипас баргардед.</string>
+    <string name="media_file_install_installing">Насб карда мешавад…</string>
     <string name="media_file_install_succeeded">APK насб шуд.</string>
     <string name="media_file_install_failed">Насбкунӣ оғоз нашуд.</string>
     <string name="media_file_install_failed_blocked">Система насбкуниро манъ кард.</string>

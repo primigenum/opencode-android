@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">އެހެން އެޕެއްގައި ހުޅުވާ</string>
     <string name="media_file_install_apk">APK އިންސްޓޯލް ކުރާ</string>
     <string name="media_file_install_permission_message">ސެޓިންގްސްގައި OpenCode އަށް ނޭނގޭ އެޕްތައް އިންސްޓޯލް ކުރުމުގެ ހުއްދަ ދީ، ދެން އަނބުރާ އަންނާށެވެ.</string>
+    <string name="media_file_install_installing">އިންސްޓޯލް ކުރަމުން…</string>
     <string name="media_file_install_succeeded">APK އިންސްޓޯލް ކުރެވިއްޖެ.</string>
     <string name="media_file_install_failed">އިންސްޓޯލް ކުރުން ނުފެށުނެވެ.</string>
     <string name="media_file_install_failed_blocked">ސިސްޓަމުން އިންސްޓޯލްކުރުން މަނާކޮށްފިއެވެ.</string>

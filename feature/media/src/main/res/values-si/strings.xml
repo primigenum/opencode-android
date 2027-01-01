@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">වෙනත් යෙදුමක විවෘත කරන්න</string>
     <string name="media_file_install_apk">APK ස්ථාපනය කරන්න</string>
     <string name="media_file_install_permission_message">සැකසීම් තුළ OpenCode වෙත නොදන්නා යෙදුම් ස්ථාපනය කිරීමට ඉඩ දී, ඉන්පසු ආපසු එන්න.</string>
+    <string name="media_file_install_installing">ස්ථාපනය කරමින්…</string>
     <string name="media_file_install_succeeded">APK ස්ථාපනය කරන ලදී.</string>
     <string name="media_file_install_failed">ස්ථාපනය ඇරඹීමට නොහැකි විය.</string>
     <string name="media_file_install_failed_blocked">පද්ධතිය ස්ථාපනය අවහිර කළා.</string>

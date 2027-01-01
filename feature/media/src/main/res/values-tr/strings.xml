@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Başka uygulamada aç</string>
     <string name="media_file_install_apk">APK\'yı yükle</string>
     <string name="media_file_install_permission_message">OpenCode\'un bilinmeyen uygulamaları yüklemesine Ayarlar\'da izin verin, sonra geri dönün.</string>
+    <string name="media_file_install_installing">Kuruluyor…</string>
     <string name="media_file_install_succeeded">APK yüklendi.</string>
     <string name="media_file_install_failed">Yükleme başlatılamadı.</string>
     <string name="media_file_install_failed_blocked">Sistem yüklemeyi engelledi.</string>

@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">باز کردن در برنامه دیگر</string>
     <string name="media_file_install_apk">نصب APK</string>
     <string name="media_file_install_permission_message">در تنظیمات به OpenCode اجازه دهید برنامه‌های ناشناخته را نصب کند، سپس برگردید.</string>
+    <string name="media_file_install_installing">در حال نصب…</string>
     <string name="media_file_install_succeeded">APK نصب شد.</string>
     <string name="media_file_install_failed">شروع نصب ممکن نشد.</string>
     <string name="media_file_install_failed_blocked">سیستم نصب را مسدود کرد.</string>

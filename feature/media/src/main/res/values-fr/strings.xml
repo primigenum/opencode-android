@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Ouvrir dans une autre application</string>
     <string name="media_file_install_apk">Installer l’APK</string>
     <string name="media_file_install_permission_message">Autorisez OpenCode à installer des applications inconnues dans les paramètres, puis revenez.</string>
+    <string name="media_file_install_installing">Installation…</string>
     <string name="media_file_install_succeeded">APK installé.</string>
     <string name="media_file_install_failed">Impossible de démarrer l’installation.</string>
     <string name="media_file_install_failed_blocked">Le système a bloqué l’installation.</string>

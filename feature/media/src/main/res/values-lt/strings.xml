@@ -65,6 +65,7 @@
     <string name="media_file_open_in_another_app">Atidaryti kita programa</string>
     <string name="media_file_install_apk">Įdiegti APK</string>
     <string name="media_file_install_permission_message">Nustatymuose leiskite OpenCode įdiegti nežinomas programas, tada grįžkite.</string>
+    <string name="media_file_install_installing">Diegiama…</string>
     <string name="media_file_install_succeeded">APK įdiegtas.</string>
     <string name="media_file_install_failed">Nepavyko pradėti diegimo.</string>
     <string name="media_file_install_failed_blocked">Sistema užblokavo diegimą.</string>
