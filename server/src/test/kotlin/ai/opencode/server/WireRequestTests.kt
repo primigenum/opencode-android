@@ -607,6 +607,48 @@ class WireRequestTests {
         }
     }
 
+    private fun catalogModel(id: String, status: String, providerID: String = "acme", enabled: Boolean = true) =
+        """{"id":"$id","modelID":"$id","providerID":"$providerID","name":"$id","enabled":$enabled,"status":"$status"}"""
+
+    @Test fun modelCatalogListsEnabledModelsUnlessDeprecated() = runTest {
+        val models = listOf(
+            catalogModel("demo-active", "active"),
+            catalogModel("demo-beta", "beta"),
+            catalogModel("demo-alpha", "alpha"),
+            catalogModel("demo-deprecated", "deprecated"),
+            catalogModel("demo-disabled", "active", enabled = false),
+            catalogModel("demo-disabled-beta", "beta", enabled = false),
+        )
+        val fixture = WireFixture { request ->
+            if (request.route == "GET /api/model") Reply.Json(200, """{"data":[${models.joinToString(",")}]}""") else Reply.Json(404, "{}")
+        }
+        withFixture(fixture) {
+            val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
+            assertEquals(listOf("acme/demo-active", "acme/demo-beta", "acme/demo-alpha"), catalog.models.map { it.id })
+        }
+    }
+
+    @Test fun modelCatalogOffersABetaDefaultBesideAnotherProvidersCopy() = runTest {
+        val beta = catalogModel("demo-beta", "beta")
+        val copy = catalogModel("acme/demo-beta", "active", providerID = "gateway")
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/model" -> Reply.Json(200, """{"data":[$copy,$beta]}""")
+                "GET /api/model/default" -> Reply.Json(200, """{"data":$beta}""")
+                "GET /api/config" -> Reply.Json(200, """[{"type":"document","info":{"model":"acme/demo-beta"}}]""")
+                else -> Reply.Json(404, "{}")
+            }
+        }
+        withFixture(fixture) {
+            val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
+            assertEquals(listOf("gateway/acme/demo-beta", "acme/demo-beta"), catalog.models.map { it.id })
+            assertEquals(catalog.models[1], catalog.defaultModel)
+            val expected = OpenCodeModelRef(id = "demo-beta", providerID = "acme")
+            assertEquals(expected, catalog.newSessionModel(emptyMap(), listOf("gateway/acme/demo-beta")))
+            assertEquals(expected, catalog.copy(configuredModel = null, defaultModel = null).newSessionModel(emptyMap(), listOf("acme/demo-beta")))
+        }
+    }
+
     @Test fun modelCatalogUsesServerProviderNames() = runTest {
         val model = """{"modelID":"gemini-4-neon","providerID":"opencode","name":"Gemini 4 Neon","enabled":true,"status":"active"}"""
         for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode", "opencode" to "OpenCode")) {

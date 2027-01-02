@@ -169,11 +169,11 @@ internal suspend fun requestModelCatalog(server: OpenCodeServer, directory: Stri
             } catch (_: OpenCodeClientError) { emptyMap() }
         }
         val payload = request<DataPayload<List<ModelInfoPayload>>>("/api/model", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)
-        val active = payload.data.filter { it.enabled && it.status == "active" }
+        val available = payload.data.filter { it.enabled && it.status != "deprecated" }
         val names = providers.await()
         // An unread config counts as naming no model.
         OpenCodeModelCatalog(
-            active.map { it.model(names) },
+            available.map { it.model(names) },
             defaultPayload.await()?.data?.model(names),
             config.await()?.let(::configuredModel),
         )
