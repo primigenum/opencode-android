@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Սերվերն անսպասելի պատասխան ուղարկեց։</string>
     <string name="media_file_error_over_limit">Ֆայլը գերազանցում է ներբեռնման չափի սահմանաչափը։</string>
     <string name="media_file_error_size_unknown">Սերվերը չհայտնեց կցորդի չափը։</string>
+    <string name="media_file_error_cancelled">Ներբեռնումը չեղարկվեց։</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Ներբեռնումներ</string>
     <string name="media_file_downloading">Ներբեռնվում է…</string>
     <string name="media_file_downloading_size">Ներբեռնվում է %1$s</string>
     <string name="media_file_downloading_progress">Ներբեռնվում է %1$s՝ %2$s-ից</string>

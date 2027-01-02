@@ -18,7 +18,12 @@ import android.provider.Settings
 import androidx.media3.datasource.DataSpec
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -484,6 +489,128 @@ class AgentFileLoadingTests {
     fun aVeryTallPdfPageRendersWithinTheBitmapLimit() {
         assertEquals(IntSize(1017, 1316), AgentPdfDocument.bitmapSize(1017, 612f / 792))
         assertEquals(IntSize(4, 4096), AgentPdfDocument.bitmapSize(1017, 612f / 600_000))
+    }
+
+    private class RecordingKeeper : AgentFileDownloads.Keeper {
+        val started = mutableListOf<Int>()
+        val stopped = mutableListOf<Int>()
+
+        @Synchronized
+        override fun start(id: Int, name: String, progress: AgentFileDownloads.Progress) {
+            started += id
+        }
+
+        override fun update(id: Int, name: String, progress: AgentFileDownloads.Progress) = Unit
+
+        @Synchronized
+        override fun stop(id: Int) {
+            stopped += id
+        }
+    }
+
+    @Test
+    fun fastSmallDownloadDoesNotPromoteToBackgroundJob() = runTest {
+        val directory = temporaryDirectory("fast-download").apply { mkdirs() }
+        try {
+            val keeper = RecordingKeeper()
+            val downloads = AgentFileDownloads(keeper = keeper, promoteDelayMs = 60_000L)
+            val destination = File(directory, "small.txt")
+            val request = Request.Builder().url("https://box/small.txt").build()
+            val result = downloads.download(
+                request = request,
+                destination = destination,
+                name = "small.txt",
+                expectedBytes = 5L,
+                client = client { answered(it, 200, emptyMap(), "hello") },
+            ) { _, _ -> }
+            assertEquals("hello", result.file.readText())
+            assertEquals(200, result.status)
+            assertTrue(keeper.started.isEmpty())
+            assertTrue(keeper.stopped.isEmpty())
+            assertNull(downloads.active(destination))
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun closingCallerKeepsDownloadRunningAndReopenReattaches() = runTest {
+        val directory = temporaryDirectory("reattach-download").apply { mkdirs() }
+        val entered = CompletableDeferred<Unit>()
+        val release = CountDownLatch(1)
+        val requests = AtomicInteger(0)
+        try {
+            val keeper = RecordingKeeper()
+            val downloads = AgentFileDownloads(keeper = keeper, promoteDelayMs = 60_000L)
+            val destination = File(directory, "bundle.bin")
+            val request = Request.Builder().url("https://box/bundle.bin").build()
+            val http = client {
+                requests.incrementAndGet()
+                entered.complete(Unit)
+                release.await(5, TimeUnit.SECONDS)
+                answered(it, 200, emptyMap(), "payload")
+            }
+            val first = launch {
+                downloads.download(request, destination, "bundle.bin", expectedBytes = 7L, client = http) { _, _ -> }
+            }
+            entered.await()
+            assertTrue(keeper.started.isEmpty())
+            downloads.promoteAll()
+            downloads.promoteAll()
+            assertEquals(1, keeper.started.size)
+
+            first.cancel()
+            first.join()
+            assertNotNull(downloads.active(destination))
+
+            val second = async {
+                downloads.download(request, destination, "bundle.bin", expectedBytes = 7L, client = http) { _, _ -> }
+            }
+            testScheduler.runCurrent()
+            release.countDown()
+            val result = second.await()
+            assertEquals("payload", result.file.readText())
+            assertEquals(1, requests.get())
+            assertEquals(keeper.started, keeper.stopped)
+            assertNull(downloads.active(destination))
+        } finally {
+            release.countDown()
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun cancellingPromotedDownloadStopsJobAndNotifiesCaller() = runTest {
+        val directory = temporaryDirectory("cancel-download").apply { mkdirs() }
+        val entered = CompletableDeferred<Unit>()
+        val release = CountDownLatch(1)
+        try {
+            val keeper = RecordingKeeper()
+            val downloads = AgentFileDownloads(keeper = keeper, promoteBytes = 10L)
+            val destination = File(directory, "archive.apk")
+            val request = Request.Builder().url("https://box/archive.apk").build()
+            val http = client {
+                entered.complete(Unit)
+                release.await(5, TimeUnit.SECONDS)
+                answered(it, 200, emptyMap(), "0123456789ab")
+            }
+            val waiter = async {
+                runCatching {
+                    downloads.download(request, destination, "archive.apk", expectedBytes = 12L, client = http) { _, _ -> }
+                }
+            }
+            entered.await()
+            assertEquals(1, keeper.started.size)
+            downloads.cancel(keeper.started.single())
+            val outcome = waiter.await()
+            assertTrue(outcome.exceptionOrNull() is AgentFileDownloadCancelled)
+            assertEquals(keeper.started, keeper.stopped)
+            assertNull(downloads.active(destination))
+            assertFalse(destination.exists())
+        } finally {
+            release.countDown()
+            directory.deleteRecursively()
+        }
     }
 }
 

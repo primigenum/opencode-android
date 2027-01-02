@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Netþjónninn sendi óvænt svar.</string>
     <string name="media_file_error_over_limit">Skráin er stærri en hámarksstærð niðurhals.</string>
     <string name="media_file_error_size_unknown">Netþjónninn gaf ekki upp stærð viðhengisins.</string>
+    <string name="media_file_error_cancelled">Hætt var við niðurhalið.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Niðurhal</string>
     <string name="media_file_downloading">Sækir…</string>
     <string name="media_file_downloading_size">Sækir %1$s</string>
     <string name="media_file_downloading_progress">Sækir %1$s af %2$s</string>

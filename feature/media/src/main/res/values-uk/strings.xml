@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Сервер надіслав неочікувану відповідь.</string>
     <string name="media_file_error_over_limit">Файл перевищує ліміт розміру для завантаження.</string>
     <string name="media_file_error_size_unknown">Сервер не повідомив розмір вкладення.</string>
+    <string name="media_file_error_cancelled">Завантаження скасовано.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Завантаження</string>
     <string name="media_file_downloading">Завантаження…</string>
     <string name="media_file_downloading_size">Завантаження %1$s</string>
     <string name="media_file_downloading_progress">Завантаження %1$s з %2$s</string>

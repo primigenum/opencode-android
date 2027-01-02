@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Serveris nosūtīja negaidītu atbildi.</string>
     <string name="media_file_error_over_limit">Fails pārsniedz lejupielādes izmēra limitu.</string>
     <string name="media_file_error_size_unknown">Serveris nenorādīja pielikuma izmēru.</string>
+    <string name="media_file_error_cancelled">Lejupielāde tika atcelta.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Lejupielādes</string>
     <string name="media_file_downloading">Notiek lejupielāde…</string>
     <string name="media_file_downloading_size">Lejupielādē %1$s</string>
     <string name="media_file_downloading_progress">Lejupielādē %1$s no %2$s</string>

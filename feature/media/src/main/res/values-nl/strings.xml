@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">De server stuurde een onverwacht antwoord.</string>
     <string name="media_file_error_over_limit">Het bestand is groter dan de downloadlimiet.</string>
     <string name="media_file_error_size_unknown">De server heeft de grootte van de bijlage niet doorgegeven.</string>
+    <string name="media_file_error_cancelled">De download is geannuleerd.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Downloads</string>
     <string name="media_file_downloading">Downloaden…</string>
     <string name="media_file_downloading_size">%1$s downloaden</string>
     <string name="media_file_downloading_progress">%1$s van %2$s downloaden</string>

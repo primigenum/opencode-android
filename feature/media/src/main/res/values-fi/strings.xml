@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Palvelin lähetti odottamattoman vastauksen.</string>
     <string name="media_file_error_over_limit">Tiedosto ylittää latauksen kokorajan.</string>
     <string name="media_file_error_size_unknown">Palvelin ei ilmoittanut liitteen kokoa.</string>
+    <string name="media_file_error_cancelled">Lataus peruutettiin.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Lataukset</string>
     <string name="media_file_downloading">Ladataan…</string>
     <string name="media_file_downloading_size">Ladataan %1$s</string>
     <string name="media_file_downloading_progress">Ladataan %1$s / %2$s</string>

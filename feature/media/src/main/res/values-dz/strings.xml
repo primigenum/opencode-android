@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">སར་བར་གྱིས་རེ་བ་མེད་པའི་ལན་གསལ་ཅིག་བཏང་ནུག།</string>
     <string name="media_file_error_over_limit">ཡིག་སྣོད་འདི་ཕབ་ལེན་གྱི་ཚད་ལས་བརྒལ་ཡོདཔ།</string>
     <string name="media_file_error_size_unknown">སར་བར་གྱིས་མཉམ་སྦྲགས་ཀྱི་ཚད་མ་སླབ་པས།</string>
+    <string name="media_file_error_cancelled">ཕབ་ལེན་ཆ་མེད་བཏང་ཡོདཔ།</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">ཕབ་ལེན་ཚུ།</string>
     <string name="media_file_downloading">ཕབ་ལེན་འབད་དོ…</string>
     <string name="media_file_downloading_size">%1$s ཕབ་ལེན་འབད་དོ།</string>
     <string name="media_file_downloading_progress">%2$s ལས་ %1$s ཕབ་ལེན་འབད་དོ།</string>

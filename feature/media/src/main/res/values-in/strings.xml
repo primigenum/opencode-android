@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Server mengirim respons yang tidak terduga.</string>
     <string name="media_file_error_over_limit">Berkas melebihi batas ukuran unduhan.</string>
     <string name="media_file_error_size_unknown">Server tidak melaporkan ukuran lampiran.</string>
+    <string name="media_file_error_cancelled">Unduhan dibatalkan.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Unduhan</string>
     <string name="media_file_downloading">Mengunduh…</string>
     <string name="media_file_downloading_size">Mengunduh %1$s</string>
     <string name="media_file_downloading_progress">Mengunduh %1$s dari %2$s</string>

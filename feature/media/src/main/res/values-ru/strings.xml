@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Сервер отправил неожиданный ответ.</string>
     <string name="media_file_error_over_limit">Файл превышает допустимый размер для скачивания.</string>
     <string name="media_file_error_size_unknown">Сервер не сообщил размер вложения.</string>
+    <string name="media_file_error_cancelled">Загрузка отменена.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Загрузки</string>
     <string name="media_file_downloading">Скачивание…</string>
     <string name="media_file_downloading_size">Скачивание %1$s</string>
     <string name="media_file_downloading_progress">Скачивание %1$s из %2$s</string>

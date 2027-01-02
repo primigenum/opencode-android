@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">เซิร์ฟเวอร์ส่งคำตอบที่ไม่คาดคิด</string>
     <string name="media_file_error_over_limit">ไฟล์มีขนาดเกินขีดจำกัดการดาวน์โหลด</string>
     <string name="media_file_error_size_unknown">เซิร์ฟเวอร์ไม่ได้แจ้งขนาดไฟล์แนบ</string>
+    <string name="media_file_error_cancelled">การดาวน์โหลดถูกยกเลิก</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">การดาวน์โหลด</string>
     <string name="media_file_downloading">กำลังดาวน์โหลด…</string>
     <string name="media_file_downloading_size">กำลังดาวน์โหลด %1$s</string>
     <string name="media_file_downloading_progress">กำลังดาวน์โหลด %1$s จาก %2$s</string>

@@ -64,6 +64,7 @@ class AgentFileViewerModel(
     private val images: AgentImageCache = dependency(AgentImageCache),
     private val previews: AgentImagePreviews = dependency(AgentImagePreviews),
     private val client: OpenCodeClient = dependency(OpenCodeClient),
+    private val downloads: AgentFileDownloads = dependency(AgentFileDownloads),
 ) {
     /** The file's one identity across the transcript and the viewer. */
     private val identity: String? = if (reference.kind == AgentFileReference.Kind.Image) AgentImageCache.key(server, reference, directory) else null
@@ -220,6 +221,7 @@ class AgentFileViewerModel(
         }
         // A copy already on screen while the server is asked: a check never blanks it.
         var shown: Phase.Ready? = null
+        var knownSize: Long? = null
         try {
             val identity = identity
             val destination = AgentFileLoader.cacheURL(server, original.cacheKey, reference.name, context.cacheDir)
@@ -240,10 +242,15 @@ class AgentFileViewerModel(
                 shown = phase as? Phase.Ready
                 copyUnchecked = shown != null
             }
-            // A copy on screen is checked by the conditional GET alone.
-            val size = if (shown != null) null else {
+            // A copy on screen is checked by the conditional GET alone; an active download reattaches.
+            val active = if (shown == null && !reference.kind.isTimeBased) downloads.active(destination) else null
+            val size = if (shown != null) {
+                null
+            } else if (active != null) {
+                active.expected
+            } else {
                 if (!confirmed || probe == null) {
-                    if (shown == null) phase = Phase.Opening
+                    phase = Phase.Opening
                     probe = AgentFileLoader.probe(original.request, server)
                 }
                 val probe = probe ?: return
@@ -254,25 +261,31 @@ class AgentFileViewerModel(
                 }
                 val size = downloadSize(probe)
                 if (!confirmed && size != null && size > AgentFileLoader.confirmationBytes) {
-                    if (shown == null) phase = Phase.ConfirmLarge(size)
+                    phase = Phase.ConfirmLarge(size)
                     return
                 }
                 size
             }
-            if (shown == null) phase = Phase.Downloading(0, size)
-            val limit = maxOf(if (confirmed) size ?: 0 else 0, if (shown != null) destination.length() else 0, AgentFileLoader.confirmationBytes)
-            var status = 0
-            // One download per destination at a time: a second reader finds the first's copy fresh.
-            val file = images.exclusive(destination.path) {
-                if (identity != null && destination.isFile && images.isFresh(identity)) {
-                    status = 304
-                    destination
-                } else {
-                    AgentFileLoader.download(original.request, destination, server, maxBytes = limit, onStatus = { status = it }) { received, expected ->
-                        scope.launch { downloaded(received, expected) }
-                    }
+            knownSize = size
+            if (shown == null) phase = Phase.Downloading(active?.received ?: 0, size)
+            val limit = maxOf(if (confirmed || active != null) size ?: 0 else 0, if (shown != null) destination.length() else 0, AgentFileLoader.confirmationBytes)
+            val result = if (identity != null && destination.isFile && images.isFresh(identity)) {
+                AgentFileDownloads.Result(destination, 304)
+            } else {
+                downloads.download(
+                    request = original.request,
+                    destination = destination,
+                    name = reference.name,
+                    server = server,
+                    expectedBytes = size,
+                    maxBytes = limit,
+                    images = images,
+                ) { received, expected ->
+                    scope.launch { downloaded(received, expected) }
                 }
             }
+            val file = result.file
+            val status = result.status
             copyUnchecked = false
             if (identity != null) {
                 images.validated(identity)
@@ -285,6 +298,14 @@ class AgentFileViewerModel(
             }
         } catch (error: CancellationException) {
             throw error
+        } catch (_: AgentFileDownloadCancelled) {
+            if (shown != null) return
+            val total = knownSize
+            phase = if (total != null && total > AgentFileLoader.confirmationBytes) {
+                Phase.ConfirmLarge(total)
+            } else {
+                Phase.Failed(AgentFileError.Network(localized(R.string.media_file_error_cancelled)))
+            }
         } catch (error: AgentFileError) {
             if (error == AgentFileError.NotFound) target?.let { fileChecks.markMissing(server, it.absolutePath) }
             if (shown != null && error != AgentFileError.NotFound) return
@@ -306,8 +327,20 @@ class AgentFileViewerModel(
         shareProgress = ShareProgress(0, probe?.size)
         try {
             val destination = AgentFileLoader.cacheURL(server, original.cacheKey, reference.name, context.cacheDir)
-            val file = AgentFileLoader.download(original.request, destination, server, maxBytes = AgentFileLoader.confirmationBytes) { received, expected ->
-                scope.launch { shareDownloaded(received, expected) }
+            val file = try {
+                downloads.download(
+                    request = original.request,
+                    destination = destination,
+                    name = reference.name,
+                    server = server,
+                    expectedBytes = probe?.size,
+                    maxBytes = AgentFileLoader.confirmationBytes,
+                    images = images,
+                ) { received, expected ->
+                    scope.launch { shareDownloaded(received, expected) }
+                }.file
+            } catch (_: AgentFileDownloadCancelled) {
+                return null
             }
             if (phase !== ready || !scope.isActive) return null
             phase = ready.copy(localFile = file)

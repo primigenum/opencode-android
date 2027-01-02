@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Serwer garaşylmadyk jogap iberdi.</string>
     <string name="media_file_error_over_limit">Faýl ýükläp almagyň ölçeg çäginden uly.</string>
     <string name="media_file_error_size_unknown">Serwer goşundynyň ölçegini habar bermedi.</string>
+    <string name="media_file_error_cancelled">Ýükleme ýatyryldy.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Ýüklemeler</string>
     <string name="media_file_downloading">Ýüklenýär…</string>
     <string name="media_file_downloading_size">%1$s ýüklenýär</string>
     <string name="media_file_downloading_progress">%1$s / %2$s ýüklenýär</string>
