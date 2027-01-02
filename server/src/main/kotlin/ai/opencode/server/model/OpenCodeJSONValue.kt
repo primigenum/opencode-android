@@ -180,6 +180,43 @@ val String.firstLine: String
         return parts.firstOrNull() ?: this
     }
 
+private val INPUT_BLOCK_OPENER = Regex(
+    """^\s*//\s*@input:\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*<<\s*(['"]?)([A-Za-z_$][A-Za-z0-9_$]*)\2\s*$""",
+)
+
+/** The first non-blank line of a Code Mode script, skipping leading `// @input:` heredoc blocks. */
+val String.firstCodeLine: String?
+    get() {
+        var start = 0
+        var closingTag: String? = null
+        while (true) {
+            val newline = indexOf('\n', start)
+            var end = if (newline == -1) length else newline
+            if (end > start && this[end - 1] == '\r') end--
+            if (closingTag != null) {
+                var trimmedEnd = end
+                while (trimmedEnd > start && (this[trimmedEnd - 1] == ' ' || this[trimmedEnd - 1] == '\t')) {
+                    trimmedEnd--
+                }
+                if (trimmedEnd - start == closingTag.length && regionMatches(start, closingTag, 0, closingTag.length)) {
+                    closingTag = null
+                }
+            } else {
+                val trimmed = substring(start, end).trimmedWhitespace()
+                if (trimmed.isNotEmpty()) {
+                    val match = INPUT_BLOCK_OPENER.matchEntire(trimmed)
+                    if (match != null) {
+                        closingTag = match.groupValues[3]
+                    } else {
+                        return trimmed
+                    }
+                }
+            }
+            if (newline == -1) return null
+            start = newline + 1
+        }
+    }
+
 /** At most [limit] characters, then a truncation marker. */
 fun String.bounded(limit: Int): String {
     // UTF-8 length is never below the character count: a cheap first check.

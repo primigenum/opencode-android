@@ -17,6 +17,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.SessionActivity
+import ai.opencode.server.model.firstCodeLine
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -229,11 +230,9 @@ val State.backgroundScripts: List<BackgroundScript>
             val call = (item as? OpenCodeTranscriptItem.Tool)?.call ?: continue
             if (call.name != "execute" || call.status != OpenCodeToolCall.Status.Completed) continue
             val jobID = call.metadata["jobID"]?.string?.takeIf { it.isNotEmpty() } ?: continue
-            labels[jobID] = firstLine((call.input as? OpenCodeJSONValue.Object)?.values?.get("code")?.string)
+            labels[jobID] = (call.input as? OpenCodeJSONValue.Object)?.values?.get("code")?.string?.firstCodeLine
         }
         return running.filter { it.id in labels }
             .map { BackgroundScript(it.id, labels[it.id] ?: it.id, it.startedAt) }
             .sortedBy { it.startedAt }
     }
-
-private fun firstLine(code: String?): String? = code?.lineSequence()?.map { it.trim() }?.firstOrNull { it.isNotEmpty() }

@@ -947,6 +947,18 @@ class BackgroundWorkTests {
         assertTrue(state.hasBackgroundWork)
     }
 
+    @Test fun backgroundScriptsSkipLeadingInputHeredocs() = sessionTest { h ->
+        val state = h.state().copy(
+            items = listOf(
+                execute("cm_1", "// @input: prompt <<'END'\nhello\nEND\n\n  await agent(inputs.prompt)"),
+                execute("cm_2", "// @input: a <<'END'\nstill streaming"),
+                execute("cm_3", "// @input: a <<'END'\nx\nEND\n  \n"),
+            ),
+            jobs = listOf("cm_1", "cm_2", "cm_3").associateWith { job(it, OpenCodeJob.Kind.CodeMode) },
+        )
+        assertEquals(listOf("await agent(inputs.prompt)", "cm_2", "cm_3"), state.backgroundScripts.map { it.label })
+    }
+
     @Test fun aScriptStillBlockingTheTurnIsNotBackgroundWork() = sessionTest { h ->
         // Every script runs as a job; its execute call only ends with the job's ID once it moves to the background.
         val blocking = h.state().copy(jobs = mapOf("cm_1" to job("cm_1", OpenCodeJob.Kind.CodeMode)))
