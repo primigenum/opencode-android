@@ -9,6 +9,7 @@ import ai.opencode.feature.session.sheet.clientResult
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeDirectoryListing
+import ai.opencode.server.model.ServerPath
 
 /**
  * Browsing the connected server's folders for a new session, from the Project sheet. Each folder is
@@ -105,39 +106,14 @@ class FolderBrowserFeature : Reducer<FolderBrowserFeature.State, FolderBrowserFe
         /** The folders above [path], nearest last, for the title menu. */
         fun ancestors(path: String): List<String> {
             val result = mutableListOf<String>()
-            var current = deletingLastPathComponent(path)
-            while (current.isNotEmpty() && current != path && current !in result) {
+            var current = ServerPath.parent(path)
+            while (current != null && current != path && current !in result) {
                 result.add(0, current)
-                if (current == "/") break
-                current = deletingLastPathComponent(current)
+                current = ServerPath.parent(current)
             }
             return result
         }
 
-        fun name(path: String): String {
-            val name = lastPathComponent(path)
-            return name.ifEmpty { path }
-        }
-
-        /** `NSString.lastPathComponent`: trailing slashes ignored; "/" stays "/". */
-        private fun lastPathComponent(path: String): String {
-            if (path.isEmpty()) return ""
-            val trimmed = path.trimEnd('/')
-            if (trimmed.isEmpty()) return "/"
-            return trimmed.substringAfterLast('/')
-        }
-
-        /** `NSString.deletingLastPathComponent`: "/a/b" → "/a", "/a" → "/", "a" → "", "/" → "/". */
-        private fun deletingLastPathComponent(path: String): String {
-            if (path.isEmpty()) return ""
-            val trimmed = path.trimEnd('/')
-            if (trimmed.isEmpty()) return "/"
-            val slash = trimmed.lastIndexOf('/')
-            return when {
-                slash < 0 -> ""
-                slash == 0 -> "/"
-                else -> trimmed.substring(0, slash).trimEnd('/').ifEmpty { "/" }
-            }
-        }
+        fun name(path: String): String = ServerPath.name(path)
     }
 }

@@ -390,6 +390,11 @@ class NewSessionDraftTests {
         }
         assertEquals(listOf("/", "/Users", "/Users/sam"), FolderBrowserFeature.ancestors("/Users/sam/code"))
         assertTrue(FolderBrowserFeature.ancestors("/").isEmpty())
+        assertEquals(listOf("""C:\""", """C:\Users""", """C:\Users\sam"""), FolderBrowserFeature.ancestors("""C:\Users\sam\code"""))
+        assertTrue(FolderBrowserFeature.ancestors("""C:\""").isEmpty())
+        assertEquals(listOf("""\\nas\share"""), FolderBrowserFeature.ancestors("""\\nas\share\code"""))
+        assertEquals("sam", FolderBrowserFeature.name("""C:\Users\sam"""))
+        assertEquals("""C:\""", FolderBrowserFeature.name("""C:\"""))
         store.finish()
     }
 

@@ -15,6 +15,7 @@ import ai.opencode.core.text.compareLocalizedNatural
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeUploadEvent
+import ai.opencode.server.model.ServerPath
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
@@ -246,19 +247,13 @@ internal suspend fun requestListDirectory(server: OpenCodeServer, path: String?)
 
 /** Entry paths are relative to the location. Folders sort by name, hidden ones after the rest. */
 internal fun directoryListing(location: String, path: String?, entries: List<Pair<String, String>>): OpenCodeDirectoryListing {
-    val base = File(location)
-    fun resolve(relative: String): String {
-        val file = if (relative.startsWith("/")) File(relative) else File(base, relative)
-        val normalized = file.toPath().normalize().toString()
-        return normalized.ifEmpty { "/" }
-    }
+    fun resolve(relative: String) = ServerPath.resolve(relative, location)
     val directory = resolve(path ?: location)
     val folders = entries.filter { it.second == "directory" }.map { resolve(it.first) }.filter { it != directory }
-    fun name(path: String) = path.trimEnd('/').substringAfterLast('/')
     val collator = standardCollator()
     val sorted = folders.toSet().sortedWith { x, y ->
-        val a = name(x)
-        val b = name(y)
+        val a = ServerPath.name(x)
+        val b = ServerPath.name(y)
         if (a.startsWith(".") != b.startsWith(".")) (if (!a.startsWith(".")) -1 else 1) else naturalCompare(a, b, collator)
     }
     return OpenCodeDirectoryListing(directory, sorted)
