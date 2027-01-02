@@ -22,6 +22,8 @@ import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodePermissionAutomation
+import ai.opencode.server.model.OpenCodePermissionDetail
 import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodePromptSource
@@ -1025,12 +1027,185 @@ class OpenCodeClientDecodingTests {
         val text = """
             {"id":"per_edit","sessionID":"ses_child","action":"edit","resources":["App.swift"],"save":["*"],
              "metadata":{"files":[{"file":"App.swift","patch":"@@ -1 +1 @@\n-old\n+new","additions":1,"deletions":1,"status":"modified"}]},
-             "source":{"type":"tool","messageID":"msg_1","id":"call_1"},"message":"ignored"}
+             "source":{"type":"tool","messageID":"msg_1","id":"call_1"},"message":"Check the edit"}
         """.trimIndent()
         val request = WIRE_JSON.decodeFromString(OpenCodePermissionRequest.serializer(), text)
         assertEquals(OpenCodePermissionRequest.Source(messageID = "msg_1", id = "call_1"), request.source)
         assertEquals("App.swift", request.filePreview?.first)
         assertEquals(true, request.filePreview?.second?.contains("+new"))
+        assertEquals("Check the edit", request.message)
+    }
+
+    private fun permission(action: String, extra: String = "", resources: String = """["*"]"""): OpenCodePermissionRequest =
+        WIRE_JSON.decodeFromString(
+            OpenCodePermissionRequest.serializer(),
+            """{"id":"per_1","sessionID":"ses_1","action":"$action","resources":$resources$extra}""",
+        )
+
+    @Test
+    fun permissionRequestsDecodeTheirMessageTrimmed() {
+        assertEquals("Needs review", permission("shell", ""","message":"  Needs review\n"""").message)
+        assertNull(permission("shell", ""","message":"   """").message)
+        assertNull(permission("shell", ""","message":null""").message)
+        assertNull(permission("shell", ""","message":7""").message)
+        assertNull(permission("shell").message)
+        val decoded = permission("shell", ""","message":"Needs review"""")
+        assertEquals(decoded, WIRE_JSON.decodeFromString(OpenCodePermissionRequest.serializer(), WIRE_JSON.encodeToString(OpenCodePermissionRequest.serializer(), decoded)))
+        val encoded = WIRE_JSON.encodeToString(OpenCodePermissionRequest.serializer(), decoded.copy(message = "  Padded "))
+        assertTrue(encoded.contains("\"message\":\"Padded\""))
+    }
+
+    @Test
+    fun handoffRequestsKeepTheirOwnMessageBesideThePolicyMessage() {
+        val handoff = permission("handoff", ""","message":"Ask first","metadata":{"message":" Fix the build\n","required":true}""")
+        assertEquals("Ask first", handoff.message)
+        assertEquals("Fix the build", handoff.handoffMessage)
+        assertNull(permission("handoff", ""","metadata":{"message":"  "}""").handoffMessage)
+        assertNull(permission("handoff", ""","metadata":{"message":true}""").handoffMessage)
+        assertNull(permission("shell", ""","metadata":{"message":"Fix the build"}""").handoffMessage)
+    }
+
+    @Test
+    fun permissionRequestsDecodeEveryEditedFile() {
+        val files = """[{"file":"a.ts","patch":"+a"},{"file":"empty.ts","patch":""},"bad",{"file":"b.ts","patch":"+b"},{"file":"c.ts","patch":"+c"}]"""
+        val request = permission("edit", ""","metadata":{"files":$files}""", """["a.ts","empty.ts","b.ts","c.ts"]""")
+        assertEquals(
+            listOf(
+                OpenCodePermissionRequest.FilePreview("a.ts", "+a"),
+                OpenCodePermissionRequest.FilePreview("b.ts", "+b"),
+                OpenCodePermissionRequest.FilePreview("c.ts", "+c"),
+            ),
+            request.filePreviews,
+        )
+        assertEquals("a.ts" to "+a", request.filePreview)
+        assertEquals(emptyList<OpenCodePermissionRequest.FilePreview>(), permission("edit").filePreviews)
+        assertNull(permission("edit", ""","metadata":{"files":{}}""").filePreview)
+    }
+
+    @Test
+    fun unnamedEditsBorrowAResourceOnlyWhenItIsUnambiguous() {
+        fun names(files: String, resources: String) =
+            permission("edit", ""","metadata":{"files":$files}""", resources).filePreviews.map { it.file }
+
+        assertEquals(listOf("a.ts"), names("""[{"patch":"+a"}]""", """["a.ts"]"""))
+        assertEquals(listOf("a.ts"), names("""[{"file":"","patch":"+a"}]""", """["a.ts"]"""))
+        assertEquals(listOf("a.ts"), names("""[{"file":"  ","patch":"+a"}]""", """["a.ts"]"""))
+        assertEquals(listOf("b.ts", "a.ts"), names("""[{"file":"b.ts","patch":"+b"},{"patch":"+a"}]""", """["a.ts","b.ts"]"""))
+
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", """["*"]"""))
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", """["src/*"]"""))
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", "[]"))
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", """["a.ts","b.ts"]"""))
+        assertEquals(listOf("", ""), names("""[{"patch":"+a"},{"patch":"+b"}]""", """["a.ts"]"""))
+        assertEquals(listOf("", ""), names("""[{"patch":"+a"},{"patch":"+b"}]""", """["a.ts","b.ts"]"""))
+        assertEquals(listOf("other.ts", ""), names("""[{"file":"other.ts","patch":"+o"},{"patch":"+a"}]""", """["a.ts"]"""))
+    }
+
+    @Test
+    fun unattendedAutomationGrantsDecodeTheirTriggerAndWork() {
+        fun automation(fields: String, action: String = "shell") =
+            permission(action, ""","metadata":{"automation":"nightly","unattended":true$fields}""").automation!!
+
+        assertEquals(
+            OpenCodePermissionAutomation(
+                "nightly",
+                OpenCodePermissionAutomation.Trigger.Every("1 hour", "UTC"),
+                OpenCodePermissionAutomation.Work.Shell("git status"),
+            ),
+            automation(""","trigger":{"type":"every","every":"1 hour","tz":"UTC"},"command":"git status""""),
+        )
+        assertEquals(
+            OpenCodePermissionAutomation(
+                "nightly",
+                OpenCodePermissionAutomation.Trigger.Cron("0 9 * * *"),
+                OpenCodePermissionAutomation.Work.Code("return 1", listOf("acme.demo")),
+            ),
+            automation(""","trigger":{"type":"cron","cron":"0 9 * * *"},"code":"return 1","tools":["acme.demo","","  ",7]""", action = "external_directory"),
+        )
+        assertEquals(
+            OpenCodePermissionAutomation.Trigger.At("2026-10-27T09:00"),
+            automation(""","trigger":{"type":"at","at":"2026-10-27T09:00"}""").trigger,
+        )
+        assertEquals(
+            OpenCodePermissionAutomation.Trigger.Event("acme", "demo.done", mapOf("id" to OpenCodeJSONValue.Str("1"))),
+            automation(""","trigger":{"type":"event","server":"acme","event":"demo.done","args":{"id":"1"}}""").trigger,
+        )
+        assertEquals(OpenCodePermissionAutomation("nightly", null, null), automation(""","trigger":{"type":"later"}"""))
+        assertNull(permission("shell", ""","metadata":{"automation":"nightly","unattended":false,"command":"ls"}""").automation)
+        assertNull(permission("opencode_watch_mcp_event", ""","metadata":{"automation":"watch"}""").automation)
+    }
+
+    @Test
+    fun unattendedGrantsKeepTheirActionsDetail() {
+        val grant = ""","metadata":{"automation":"nightly","unattended":true,"title":"Plan","provider":"acme","destination":"acme:plan","visibility":"public"}"""
+        val outside = permission("external_directory", grant)
+        assertEquals("nightly", outside.automation?.name)
+        assertEquals(OpenCodePermissionDetail.ExternalDirectory.Anywhere, outside.detail)
+
+        val publish = permission("artifact_publish", grant)
+        assertEquals("nightly", publish.automation?.name)
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish("Plan", "acme", "acme:plan", OpenCodePermissionDetail.ArtifactPublish.Visibility.Public),
+            publish.detail,
+        )
+    }
+
+    @Test
+    fun unattendedGrantsWithoutANameStayUnattended() {
+        val expected = OpenCodePermissionAutomation(
+            null,
+            OpenCodePermissionAutomation.Trigger.Every("1 hour"),
+            OpenCodePermissionAutomation.Work.Shell("git status"),
+        )
+        val rest = """"unattended":true,"trigger":{"type":"every","every":"1 hour"},"command":"git status""""
+        for (name in listOf("", """"automation":null,""", """"automation":7,""", """"automation":"",""", """"automation":"   ",""")) {
+            assertEquals(name, expected, permission("shell", ""","metadata":{$name$rest}""").automation)
+        }
+        assertEquals("nightly", permission("shell", ""","metadata":{"automation":" nightly ",$rest}""").automation?.name)
+    }
+
+    @Test
+    fun artifactPublishRequestsDecodeWhereTheyPublish() {
+        fun publish(visibility: String) = permission(
+            "artifact_publish",
+            ""","metadata":{"title":"Plan","provider":"acme","destination":"acme:plan","visibility":"$visibility"}""",
+        ).detail
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish("Plan", "acme", "acme:plan", OpenCodePermissionDetail.ArtifactPublish.Visibility.Public),
+            publish("public"),
+        )
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish("Plan", "acme", "acme:plan", OpenCodePermissionDetail.ArtifactPublish.Visibility.Unknown("team")),
+            publish("team"),
+        )
+    }
+
+    @Test
+    fun artifactPublishRequestsKeepWhicheverFieldsTheyHave() {
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish(destination = "acme:plan", visibility = OpenCodePermissionDetail.ArtifactPublish.Visibility.Public),
+            permission("artifact_publish", ""","metadata":{"title":"  ","destination":"acme:plan","visibility":"public"}""").detail,
+        )
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish(title = "Plan"),
+            permission("artifact_publish", ""","metadata":{"title":"Plan","visibility":""}""").detail,
+        )
+        assertNull(permission("artifact_publish", ""","metadata":{"title":" "}""").detail)
+        assertNull(permission("artifact_publish").detail)
+    }
+
+    @Test
+    fun externalDirectoryRequestsDecodeTheirScope() {
+        assertEquals(OpenCodePermissionDetail.ExternalDirectory.Anywhere, permission("external_directory").detail)
+        for (resources in listOf("""["/opt/a/*","*"]""", """["*","/opt/a/*"]""", """["*","*"]""")) {
+            assertEquals(resources, OpenCodePermissionDetail.ExternalDirectory.Anywhere, permission("external_directory", resources = resources).detail)
+        }
+        assertEquals(
+            OpenCodePermissionDetail.ExternalDirectory.Within(listOf("/opt/a/*", "/opt/b/*")),
+            permission("external_directory", resources = """["/opt/a/*","/opt/b/*"]""").detail,
+        )
+        assertNull(permission("external_directory", resources = "[]").detail)
+        assertNull(permission("shell").detail)
     }
 
     @Test

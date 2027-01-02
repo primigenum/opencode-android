@@ -1,7 +1,9 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyValues
+import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.files.ComposerStagedFile
 import ai.opencode.core.sharing.SharedKeys
@@ -10,6 +12,7 @@ import ai.opencode.feature.composer.ComposerFileAttachment
 import ai.opencode.feature.composer.DictationClient
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.DraftState
+import ai.opencode.feature.composer.RequestArrivalGuard
 import ai.opencode.feature.composer.RequestBar
 import ai.opencode.feature.composer.RequestDockFeature
 import ai.opencode.feature.composer.SharedComposerDraft
@@ -38,6 +41,7 @@ import androidx.compose.ui.geometry.Offset
 import java.io.File
 import java.time.Instant
 import java.util.UUID
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.serialization.json.Json
@@ -835,6 +839,166 @@ class RequestAnswerTests {
         assertTrue(SessionComposerEnv.composerSwipeYields(requestPanelBottom = 600f, start = Offset(100f, 500f)))
         assertFalse(SessionComposerEnv.composerSwipeYields(requestPanelBottom = 600f, start = Offset(100f, 700f)))
         assertFalse(SessionComposerEnv.composerSwipeYields(start = Offset(100f, 500f)))
+    }
+
+    // endregion
+
+    // region Arrival guard
+
+    private fun guarded(clock: TestClock, sent: LockIsolated<List<String>>, waiting: OpenCodePendingRequests = empty): DependencyValues.Builder.() -> Unit = {
+        this[Clock] = clock
+        this[SessionTimers] = SessionTimers.testValue.copy(requestArrivalGuard = true)
+        this[OpenCodeClient] = this[OpenCodeClient].copy(
+            replyPermission = { _, _, id, reply, _ -> sent.append("$id:${reply.name}") },
+            replyForm = { _, _, id, _ -> sent.append(id) },
+            familyPendingRequests = { _, _, _ -> waiting },
+        )
+    }
+
+    private fun loaded(vararg permissions: OpenCodePermissionRequest, forms: List<OpenCodeFormRequest> = emptyList()): Action =
+        Action.PendingRequestsResponse(session.id, Result.success(OpenCodePendingRequests(permissions = permissions.toList(), forms = forms)))
+
+    @Test fun aNewPermissionIgnoresApprovalsForItsFirstMoment() = sessionTest { h ->
+        val clock = TestClock()
+        val sent = LockIsolated(listOf<String>())
+        val store = h.store(h.state(answering = false), guarded(clock, sent))
+        store.exhaustive = false
+        store.send(loaded(shell))
+        store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Once))
+        clock.advance(500.milliseconds)
+        store.send(loaded(shell))
+        clock.advance(299.milliseconds)
+        store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Always))
+        store.send(Action.SendTapped)
+        assertTrue(store.state.respondingRequestIDs.isEmpty())
+        assertTrue(sent.value.isEmpty())
+
+        clock.advance(1.milliseconds)
+        store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Once))
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        assertEquals(listOf("per_answer:Once"), sent.value)
+        assertEquals(RequestArrivalGuard.Open, store.state.requestDock.arrivalGuard)
+    }
+
+    @Test fun theNextQueuedRequestGetsItsOwnGuard() = sessionTest { h ->
+        val clock = TestClock()
+        val sent = LockIsolated(listOf<String>())
+        val next = shell.copy(id = "per_next")
+        val store = h.store(h.state(permissions = listOf(shell, next)), guarded(clock, sent, OpenCodePendingRequests(permissions = listOf(next))))
+        store.exhaustive = false
+        store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Once))
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        assertEquals(next.id, store.state.dockRequestID)
+        store.send(Action.permissionReplyTapped(next.id, OpenCodePermissionReply.Once))
+        assertTrue(store.state.respondingRequestIDs.isEmpty())
+
+        clock.advance(800.milliseconds)
+        store.send(Action.permissionReplyTapped(next.id, OpenCodePermissionReply.Once))
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        assertEquals(listOf("per_answer:Once", "per_next:Once"), sent.value)
+    }
+
+    @Test fun aNewQuestionHoldsSubmitUntilAnAnswerIsPicked() = sessionTest { h ->
+        val clock = TestClock()
+        val sent = LockIsolated(listOf<String>())
+        val question = form(fields = """[{"key":"q0","type":"string","title":"Pick","default":"A","options":[{"value":"A","label":"A"},{"value":"B","label":"B"}],"custom":true}]""")
+        val store = h.store(h.state(answering = false), guarded(clock, sent))
+        store.exhaustive = false
+        store.send(loaded(forms = listOf(question)))
+        store.send(draft("Stray"))
+        store.send(Action.SendTapped)
+        store.send(Action.formSubmitTapped(question.id))
+        assertTrue(store.state.respondingRequestIDs.isEmpty())
+
+        store.send(Action.formValueChanged(question.id, "q0", OpenCodeFormValue.Str("B")))
+        store.send(Action.SendTapped)
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        assertEquals(listOf(question.id), sent.value)
+    }
+
+    @Test fun dismissingANewQuestionIsNeverHeld() = sessionTest { h ->
+        val store = h.store(h.state(answering = false)) {
+            guarded(TestClock(), LockIsolated(emptyList()))(this)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(cancelForm = { _, _, _, _ -> })
+        }
+        store.exhaustive = false
+        store.send(loaded(forms = listOf(slack)))
+        store.send(Action.requestDismissTapped)
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        assertFalse(store.state.isAnsweringRequest)
+    }
+
+    @Test fun denyingANewPermissionIsNeverHeld() = sessionTest { h ->
+        for (deny in listOf(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Reject), Action.requestDismissTapped)) {
+            val sent = LockIsolated(listOf<String>())
+            val store = h.store(h.state(answering = false), guarded(TestClock(), sent))
+            store.exhaustive = false
+            store.send(loaded(shell))
+            assertTrue(store.state.requestDock.arrivalGuard is RequestArrivalGuard.Guarding)
+            store.send(deny)
+            store.receive(requestResponseFinished, "requestResponseFinished")
+            assertEquals(listOf("per_answer:Reject"), sent.value)
+        }
+    }
+
+    @Test fun aDifferentRequestIsGuardedEvenWhenTheBarAlreadyShowsItsTarget() = sessionTest { h ->
+        val sent = LockIsolated(listOf<String>())
+        val next = shell.copy(id = "per_next")
+        val initial = h.state(permissions = listOf(shell, next)).withAnswerShownTarget(next.id)
+        val store = h.store(initial, guarded(TestClock(), sent))
+        store.exhaustive = false
+        store.send(Action.reviewRequestSelected(next.id))
+        assertEquals(RequestArrivalGuard.Guarding(next.id, 800.milliseconds), store.state.requestDock.arrivalGuard)
+        store.send(Action.permissionReplyTapped(next.id, OpenCodePermissionReply.Once))
+        assertTrue(store.state.respondingRequestIDs.isEmpty())
+    }
+
+    @Test fun pagingWithinOneQuestionStartsNoGuard() = sessionTest { h ->
+        val store = h.store(h.state(forms = listOf(twoQuestions)), guarded(TestClock(), LockIsolated(emptyList())))
+        store.exhaustive = false
+        store.send(Action.questionPageChanged(twoQuestions.id, 1))
+        assertEquals("frm_answer/q1", store.state.answerShownTarget)
+        assertEquals(RequestArrivalGuard.Open, store.state.requestDock.arrivalGuard)
+    }
+
+    @Test fun aRequestRestoredWithItsScreenStartsUnguarded() = sessionTest { h ->
+        val next = shell.copy(id = "per_next")
+        val saved = h.state { requireNotNull(SessionFeature.SwitchSnapshot.from(h.state(permissions = listOf(shell, next)))) }
+        val restored = h.state { saved.restore(h.state(answering = false)) }
+        val opened = h.state(permissions = listOf(shell, next), answering = false)
+        for (initial in listOf(restored, opened)) {
+            val sent = LockIsolated(listOf<String>())
+            val store = h.store(initial, guarded(TestClock(), sent, OpenCodePendingRequests(permissions = listOf(next))))
+            store.exhaustive = false
+            store.send(Action.Task)
+            assertTrue(store.state.isAnsweringRequest)
+            assertEquals(RequestArrivalGuard.Open, store.state.requestDock.arrivalGuard)
+            store.send(Action.permissionReplyTapped(shell.id, OpenCodePermissionReply.Once))
+            store.receive(requestResponseFinished, "requestResponseFinished")
+            assertEquals(listOf("per_answer:Once"), sent.value)
+            assertEquals(RequestArrivalGuard.Guarding(next.id, 800.milliseconds), store.state.requestDock.arrivalGuard)
+        }
+    }
+
+    @Test fun openingTheSheetKeepsTheArrivalGuard() = sessionTest { h ->
+        val clock = TestClock()
+        val sent = LockIsolated(listOf<String>())
+        val question = form(fields = """[{"key":"q0","type":"string","title":"Pick","default":"A"}]""")
+        val other = form(id = "frm_other", fields = """[{"key":"q0","type":"string","title":"Pick","default":"A"}]""")
+        val store = h.store(h.state(answering = false), guarded(clock, sent))
+        store.exhaustive = false
+        store.send(loaded(forms = listOf(question, other)))
+        for (id in listOf(question.id, other.id)) {
+            store.send(Action.requestSheetTapped(id))
+            assertEquals(SessionFeature.State.ActivePicker.requests, store.state.activePicker)
+            assertEquals(RequestArrivalGuard.Guarding(id, 800.milliseconds), store.state.requestDock.arrivalGuard)
+            store.send(Action.formSubmitTapped(id))
+            assertTrue(store.state.respondingRequestIDs.isEmpty())
+        }
+        clock.advance(800.milliseconds)
+        store.send(Action.formSubmitTapped(other.id))
+        store.receive(requestResponseFinished, "requestResponseFinished")
+        assertEquals(listOf(other.id), sent.value)
     }
 
     // endregion

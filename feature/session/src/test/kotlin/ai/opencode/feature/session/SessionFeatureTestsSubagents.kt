@@ -235,9 +235,13 @@ class SessionFeatureTestsSubagents {
                 .withRequestArrivalsAreLive(true)
         }
         assertEquals(permission.id, store.state.dockRequestID)
-        store.send(Action.permissionReplyTapped(permission.id, OpenCodePermissionReply.Once)) { it.withRespondingRequestIDs(setOf(permission.id)) }
+        store.send(Action.permissionReplyTapped(permission.id, OpenCodePermissionReply.Once)) {
+            it.withRespondingRequestIDs(setOf(permission.id))
+                .updateRequestDock { dock -> dock.copy(sendingApprovals = mapOf(permission.id to OpenCodePermissionReply.Once)) }
+        }
         store.receive(Action.requestResponseFinished(sessionID = "ses_child", requestID = permission.id, error = null)) {
             it.withRespondingRequestIDs(emptySet())
+                .updateRequestDock { dock -> dock.copy(sendingApprovals = emptyMap()) }
                 .withCompletedRequestIDs(setOf(permission.id))
                 .withPermissionRequests(emptyList())
                 .withParkedComposer(null)

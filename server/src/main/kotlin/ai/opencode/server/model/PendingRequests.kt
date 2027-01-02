@@ -2,6 +2,7 @@ package ai.opencode.server.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import java.net.URI
 
 @Serializable
@@ -13,19 +14,33 @@ data class OpenCodePermissionRequest(
     val save: List<String>? = null,
     val metadata: Map<String, OpenCodeJSONValue>? = null,
     val source: Source? = null,
+    /** Why the server asks, as a permission policy hook gave it. */
+    @Serializable(with = PermissionMessageSerializer::class) val message: String? = null,
 ) {
     /** The tool call that asked, when a tool did. */
     @Serializable
     data class Source(val messageID: String, val id: String)
 
-    /** An edit's unified diff (`metadata.files[0].patch`) and its file. */
+    data class FilePreview(val file: String, val patch: String)
+
+    /** What a `handoff` would pass from a side thread to the main agent. */
+    @Transient
+    val handoffMessage: String? = if (action == "handoff") metadata?.get("message")?.string?.permissionText else null
+
+    /** Every edited file's unified diff (`metadata.files`), in the server's order. */
+    @Transient
+    val filePreviews: List<FilePreview> = parseFilePreviews(resources, metadata.orEmpty())
+
+    @Transient
+    val detail: OpenCodePermissionDetail? = OpenCodePermissionDetail.parse(action, resources, metadata.orEmpty())
+
+    /** Set when approval is a standing grant for an automation, beside what [detail] says it covers. */
+    @Transient
+    val automation: OpenCodePermissionAutomation? = OpenCodePermissionAutomation.parse(metadata.orEmpty())
+
+    /** The first of [filePreviews] as file to patch. */
     val filePreview: Pair<String, String>?
-        get() {
-            val files = (metadata?.get("files") as? OpenCodeJSONValue.Array)?.values ?: return null
-            val first = files.firstOrNull()?.obj ?: return null
-            val patch = first["patch"]?.string?.nonEmpty ?: return null
-            return (first["file"]?.string ?: resources.firstOrNull() ?: "") to patch
-        }
+        get() = filePreviews.firstOrNull()?.let { it.file to it.patch }
 }
 
 @Serializable

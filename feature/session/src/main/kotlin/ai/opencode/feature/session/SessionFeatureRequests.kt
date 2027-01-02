@@ -4,6 +4,7 @@ import ai.opencode.core.store.map
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.RequestAnswering
+import ai.opencode.feature.composer.RequestArrivalGuard
 import ai.opencode.feature.composer.RequestReplies
 import ai.opencode.feature.composer.RequestBar
 import ai.opencode.feature.composer.RequestDockFeature
@@ -268,7 +269,8 @@ private fun SessionFeature.dismissRequest(state: State): Reduced<State, Action> 
 
 /** Sends the bar while it answers a request: the next page, the answer, or Deny/Dismiss with its words as what to do instead. */
 internal fun SessionFeature.sendRequestBar(state: State): Reduced<State, Action> {
-    if (state.dockRequestID == null || state.respondingRequestIDs.isNotEmpty()) return Reduced(state)
+    val id = state.dockRequestID
+    if (id == null || state.respondingRequestIDs.isNotEmpty() || RequestReplies.holdsAnswer(state.requestDock, id)) return Reduced(state)
     // Deny/Dismiss carries the bar's words, and stops a recording into it, as × does.
     if (state.requestBar is RequestBar.Decline) return dismissRequest(state)
     return dock(state, RequestReplies.sendRequestBar(state.requestDock, state.draft, reason = null, state.server, state.effectiveDirectory))
@@ -279,10 +281,9 @@ internal fun SessionFeature.sendRequestBar(state: State): Reduced<State, Action>
  * the composer back. A recording into an answer never outlives it: it ends with the page or
  * request it was for.
  */
-@Suppress("UNUSED_PARAMETER")
 internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State): Reduced<State, Action> {
     val new = state.answerContext
-    if (new.wants && !state.isAnsweringRequest) return Reduced(state.beginAnswering())
+    if (new.wants && !state.isAnsweringRequest) return Reduced(guardArrival(state.beginAnswering()))
     if (!state.isAnsweringRequest) return Reduced(state)
     if (!new.wants) {
         var next = state
@@ -297,9 +298,9 @@ internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State)
         val sent = sendIfUploadsFinished(next)
         return Reduced(sent.state, Effect.merge(stop, sent.effect))
     }
+    var next = if (old.requestID == new.requestID) state else guardArrival(state)
     // Compared with what the bar shows, not the last context: a reduce nested in another sees the same change twice.
-    if (state.answerShownTarget == new.target) return Reduced(state)
-    var next = state
+    if (next.answerShownTarget == new.target) return Reduced(next)
     // A hands-free recording's words so far stay with the page they were said on.
     val hold = next.dictationHold
     if (hold != null && hold.isLocked) next = next.withHeldDictation(hold)
@@ -310,4 +311,10 @@ internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State)
         stop = stopped.effect
     }
     return Reduced(next.moveAnswer(), stop)
+}
+
+private fun SessionFeature.guardArrival(state: State): State {
+    val id = state.dockRequestID ?: return state
+    if (!sessionTimers.requestArrivalGuard) return state
+    return state.updateRequestDock { it.arrival(RequestArrivalGuard.Event.Docked(id, clock.now())) }
 }
