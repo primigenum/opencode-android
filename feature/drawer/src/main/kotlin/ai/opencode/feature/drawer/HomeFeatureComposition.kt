@@ -376,6 +376,8 @@ private fun connectionAction(action: Action): HomeConnectionFeature.Action? = wh
     Action.LastKnownActivityExpired -> HomeConnectionFeature.Action.LastKnownActivityExpired
     Action.NetworkRerouted -> HomeConnectionFeature.Action.NetworkRerouted
     Action.RetryConnectionTapped -> HomeConnectionFeature.Action.RetryConnectionTapped
+    Action.RetryConnectionAllowed -> HomeConnectionFeature.Action.RetryConnectionAllowed
+    Action.RetryConnectionBlocked -> HomeConnectionFeature.Action.RetryConnectionBlocked
     Action.SceneBecameActive -> HomeConnectionFeature.Action.SceneBecameActive
     Action.ReconnectingGraceElapsed -> HomeConnectionFeature.Action.ReconnectingGraceElapsed
     is Action.OfflineGraceElapsed -> HomeConnectionFeature.Action.OfflineGraceElapsed(action.pathDown)
@@ -395,6 +397,8 @@ private fun homeAction(action: HomeConnectionFeature.Action): Action = when (act
     HomeConnectionFeature.Action.LastKnownActivityExpired -> Action.LastKnownActivityExpired
     HomeConnectionFeature.Action.NetworkRerouted -> Action.NetworkRerouted
     HomeConnectionFeature.Action.RetryConnectionTapped -> Action.RetryConnectionTapped
+    HomeConnectionFeature.Action.RetryConnectionAllowed -> Action.RetryConnectionAllowed
+    HomeConnectionFeature.Action.RetryConnectionBlocked -> Action.RetryConnectionBlocked
     HomeConnectionFeature.Action.SceneBecameActive -> Action.SceneBecameActive
     HomeConnectionFeature.Action.ReconnectingGraceElapsed -> Action.ReconnectingGraceElapsed
     is HomeConnectionFeature.Action.OfflineGraceElapsed -> Action.OfflineGraceElapsed(action.pathDown)

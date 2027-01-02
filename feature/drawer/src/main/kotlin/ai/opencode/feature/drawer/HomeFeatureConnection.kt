@@ -172,6 +172,9 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
     Action.RetryConnectionTapped ->
         if (state.credentialsRejected) Reduced(state) else refreshSnapshot(state.unsettlingNotices())
 
+    Action.RetryConnectionAllowed ->
+        if (state.credentialsRejected || state.connection.isInBackground) Reduced(state) else refreshSnapshot(state.unsettlingNotices())
+
     Action.SceneBecameActive -> {
         val s = state.returnedToApp(dependency(AppAwayDate).now())
         // Decided on the connection's state before it settles this action.
@@ -179,7 +182,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
         if (!s.connection.resyncsWhenActive(silence)) Reduced(s, removeStaleNotifications(s)) else refreshSnapshot(s.unsettlingNotices())
     }
 
-    Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed -> Reduced(state)
+    Action.RetryConnectionBlocked, Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed -> Reduced(state)
 
     is Action.SnapshotRefreshed -> snapshotRefreshed(state, action)
 
@@ -380,6 +383,7 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
         Effect.cancel(HomeFeature.CancelID.SnapshotRetry),
         Effect.cancel(HomeFeature.CancelID.LastKnownActivity),
         Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+        Effect.cancel(HomeFeature.CancelID.LocalNetworkCheck),
         retry,
     )
     // The open screen hears the server is back, a draft too: a draft that becomes a session in

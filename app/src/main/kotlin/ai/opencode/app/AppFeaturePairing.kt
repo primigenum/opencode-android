@@ -15,6 +15,7 @@ import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeSnapshotDate
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
+import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodePairingLink
@@ -187,12 +188,12 @@ internal fun redeem(link: OpenCodePairingLink, state: AppFeature.State): Reduced
         connectionAttempt = attempt,
     )
     val client = dependency(OpenCodeClient)
+    val localNetwork = dependency(LocalNetworkPermission)
     return Reduced(
         next,
         Effect.run<AppFeature.Action> { send ->
-            requestLocalNetworkAccess(normalized.server)
-            val result = runClient { client.redeemPairing(normalized) }
-            send(AppFeature.Action.PairingRedeemed(attempt.id, result))
+            val outcome = localNetwork.attempting(attempt.server) { client.redeemPairing(normalized) }
+            send(AppFeature.Action.PairingRedeemed(attempt.id, outcome.result, outcome.isBlocked))
         }.cancellable(AppFeature.CancelID.Health, cancelInFlight = true),
     )
 }

@@ -683,6 +683,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** Last-known running state is too old to show while reconnecting. */
         data object LastKnownActivityExpired : Action
         data object RetryConnectionTapped : Action
+        data object RetryConnectionAllowed : Action
+        data object RetryConnectionBlocked : Action
         /** Grace timers and scene activation: see [HomeConnectionFeature.Action]. */
         data object SceneBecameActive : Action
         data object ReconnectingGraceElapsed : Action
@@ -830,6 +832,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object ConnectionGrace : CancelID
         data object LiveUpdatesAfterLeaving : CancelID
         data object RouteProbe : CancelID
+        data object LocalNetworkCheck : CancelID
         data object SessionActivityWait : CancelID
         data class CachedTranscript(val sessionID: String) : CancelID
         data object LinkedSessionOpen : CancelID
