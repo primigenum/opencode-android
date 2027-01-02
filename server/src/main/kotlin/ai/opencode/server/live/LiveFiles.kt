@@ -113,7 +113,7 @@ internal suspend fun requestMarkdownImage(
                 applyCapabilities(builder)
             }
             val response = try {
-                transport.measuredRequest.withTimeout(60.seconds).newCall(builder.build()).awaitResponse()
+                transport.measuredRequest.withTimeout(60.seconds).newCall(builder.build()).awaitResponse(maxBytes = minOf(MAX_IMAGE_BYTES.toLong(), MAX_RESPONSE_BYTES))
             } catch (error: IOException) {
                 val failure = if (isServerRead) TransportFailure.of(error, requestURL, ServerContact.shared) else TransportFailure.of(error)
                 throw transportError(error, failure)
@@ -125,7 +125,7 @@ internal suspend fun requestMarkdownImage(
     } catch (_: OpenCodeClientError) {
         return null
     }
-    if (data.size > MAX_IMAGE_BYTES || data.isEmpty()) return null
+    if (data.isEmpty()) return null
     cache.insert(data, cacheKey)
     return data
 }

@@ -1590,7 +1590,8 @@ class MediaExportTests {
             "ACCESS_MEDIA_LOCATION",
             "MANAGE_EXTERNAL_STORAGE",
         ).forEach { permission -> assertFalse("unexpected $permission", text.contains(permission)) }
-        assertFalse(text.contains("<uses-permission"))
+        val declared = Regex("""<uses-permission\s+android:name="([^"]+)"""").findAll(text).map { it.groupValues[1] }.toList()
+        assertEquals(listOf("android.permission.RUN_USER_INITIATED_JOBS"), declared)
     }
 
     private fun findModuleFile(projectPath: String, modulePath: String): File {

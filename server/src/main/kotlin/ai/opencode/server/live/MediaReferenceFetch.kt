@@ -23,6 +23,8 @@ object MediaReferenceFetch {
         override fun hashCode(): Int = 31 * statusCode + data.contentHashCode()
     }
 
+    const val MAX_BYTES = 25 * 1024 * 1024
+
     /** Enough of a hash to tell logs apart. */
     fun shortHash(hash: String): String = hash.take(12)
 
@@ -49,6 +51,7 @@ object MediaReferenceFetch {
                 noteTimeout = false,
                 noteAnswer = false,
                 log = AttemptLog.None,
+                maxBytes = minOf(MAX_BYTES.toLong(), MAX_RESPONSE_BYTES),
             )
             Response(result.response.code, result.response.body)
         }

@@ -356,7 +356,7 @@ class MediaReferenceLoader(
     companion object {
         const val MAX_MEMORY_BYTES = 48 * 1024 * 1024
         const val MAX_MEMORY_ENTRIES = 64
-        const val MAX_BLOB_BYTES = 25 * 1024 * 1024
+        const val MAX_BLOB_BYTES = MediaReferenceFetch.MAX_BYTES
         /**
          * The disk tier's budget. Past it, least recently used blobs go until a quarter of it is free.
          * Every blob here came from a server and can be fetched again.
