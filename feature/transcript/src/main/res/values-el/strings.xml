@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Ολοκληρώθηκε</string>
     <string name="transcript_task_not_done_description">Δεν ολοκληρώθηκε</string>
+    <string name="transcript_task_in_progress_description">Σε εξέλιξη</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Εικόνα</string>

@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Тайёр</string>
     <string name="transcript_task_not_done_description">Тайёр нест</string>
+    <string name="transcript_task_in_progress_description">Дар ҳоли иҷро</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Тасвир</string>

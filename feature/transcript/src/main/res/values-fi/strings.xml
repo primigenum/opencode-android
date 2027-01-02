@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Valmis</string>
     <string name="transcript_task_not_done_description">Kesken</string>
+    <string name="transcript_task_in_progress_description">Käynnissä</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Kuva</string>

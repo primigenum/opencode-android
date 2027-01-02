@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Klaar</string>
     <string name="transcript_task_not_done_description">Niet klaar</string>
+    <string name="transcript_task_in_progress_description">Bezig</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Afbeelding</string>

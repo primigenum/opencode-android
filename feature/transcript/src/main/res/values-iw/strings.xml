@@ -30,6 +30,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">בוצע</string>
     <string name="transcript_task_not_done_description">לא בוצע</string>
+    <string name="transcript_task_in_progress_description">בביצוע</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">תמונה</string>

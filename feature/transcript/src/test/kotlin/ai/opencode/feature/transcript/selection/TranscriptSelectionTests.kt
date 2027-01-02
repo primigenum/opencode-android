@@ -332,4 +332,13 @@ A second line in the same paragraph.
         assertEquals(body, document.copiedText(TextRange(0, document.length)))
         assertEquals(body, document.quotedText(TextRange(0, document.length)))
     }
+
+    @Test
+    fun selectionCopyAndQuotePreserveActiveTaskItems() {
+        val source = "- [ ] Open task\n- [~] Active task\n  - [~] Nested active task\n- [x] Done task"
+        val document = document(source)
+        val all = TextRange(0, document.length)
+        assertEquals(source, document.copiedText(all))
+        assertEquals(source, document.quotedText(all))
+    }
 }

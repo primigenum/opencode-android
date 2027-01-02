@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">হয়ে গেছে</string>
     <string name="transcript_task_not_done_description">হয়নি</string>
+    <string name="transcript_task_in_progress_description">চলমান</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">ছবি</string>

@@ -172,7 +172,7 @@ class MarkdownBlockTests {
             "Before\n\n```swift\nlet value = \"hello\"\n```\n\n| File | State |\n|---|---|\n| [report](reports/one.pdf) | **Ready** |\n\nAfter",
             "[one](reports/one.pdf)\n\n[again](reports/one.pdf)\n\n[scheme](opencode-file://open?path=reports/two.pdf)\n\n![clip](clips/one.mp4)\n\n---\n\nhttps://github.com/example/project/pull/42",
             "Escaped \\*text\\*, &amp; entities, <https://example.com>, ~~removed~~ and `a\\b`.\n\n- _Unfinished",
-            "- [ ] Open **task**\n  - [x] Done `Sources/One.swift`\n- [X] Uppercase\n\nSame **task**",
+            "- [ ] Open **task**\n- [~] Active *task*\n  - [x] Done `Sources/One.swift`\n- [X] Uppercase\n\nSame **task**",
         )
         for (document in documents) {
             val ends = codePointEnds(document)

@@ -385,7 +385,8 @@ private fun ListItem(
     val style = currentMarkdownStyle()
     val colors = style.colors
     val done = marker == OpenCodeMarkdownBlock.doneTask
-    val isTask = done || marker == OpenCodeMarkdownBlock.openTask
+    val active = marker == OpenCodeMarkdownBlock.activeTask
+    val isTask = done || active || marker == OpenCodeMarkdownBlock.openTask
     val bodyStyle = style.bodyStyle.copy(textDirection = direction.toTextDirection())
     val iconSize = with(LocalDensity.current) { (style.tuning.bodySize * 1.2f).sp.toDp() }
     // alignByBaseline() crashes Compose UI 1.12 here (b/549552303); restore it on 1.13.
@@ -402,10 +403,16 @@ private fun ListItem(
                     // An unseen line of body text carries the first baseline the icon sits on.
                     Text(" ", style = bodyStyle, color = Color.Transparent, onTextLayout = onMarkerLayout)
                     OpenCodeIcon(
-                        if (done) SFSymbol.CheckmarkSquareFill else SFSymbol.Square,
-                        contentDescription = if (done) stringResource(R.string.transcript_task_done_description) else stringResource(R.string.transcript_task_not_done_description),
+                        if (done) SFSymbol.CheckmarkSquareFill else if (active) SFSymbol.DotSquare else SFSymbol.Square,
+                        contentDescription = if (done) {
+                            stringResource(R.string.transcript_task_done_description)
+                        } else if (active) {
+                            stringResource(R.string.transcript_task_in_progress_description)
+                        } else {
+                            stringResource(R.string.transcript_task_not_done_description)
+                        },
                         size = iconSize,
-                        tint = colors.secondaryText,
+                        tint = if (active) colors.accent else colors.secondaryText,
                         modifier = Modifier.align(Alignment.CenterEnd),
                     )
                 } else {

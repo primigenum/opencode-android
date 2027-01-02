@@ -28,6 +28,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">ပြီးပါပြီ</string>
     <string name="transcript_task_not_done_description">မပြီးသေးပါ</string>
+    <string name="transcript_task_in_progress_description">လုပ်ဆောင်နေဆဲ</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">ပုံ</string>

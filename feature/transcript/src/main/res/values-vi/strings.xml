@@ -28,6 +28,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Xong</string>
     <string name="transcript_task_not_done_description">Chưa xong</string>
+    <string name="transcript_task_in_progress_description">Đang thực hiện</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Hình ảnh</string>

@@ -43,6 +43,7 @@ class QuoteSelectionBlockSource private constructor(private val kind: OpenCodeMa
         is OpenCodeMarkdownBlock.Kind.ListItem -> kind.text.text.takeIf { MarkdownQuote.blockquote(it) != null }?.let {
             val prefix = when (kind.marker) {
                 OpenCodeMarkdownBlock.doneTask -> "- [x]"
+                OpenCodeMarkdownBlock.activeTask -> "- [~]"
                 OpenCodeMarkdownBlock.openTask -> "- [ ]"
                 else -> "-"
             }

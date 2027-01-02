@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">დასრულება</string>
     <string name="transcript_task_not_done_description">არ არის დასრულებული</string>
+    <string name="transcript_task_in_progress_description">მიმდინარეობს</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">სურათი</string>

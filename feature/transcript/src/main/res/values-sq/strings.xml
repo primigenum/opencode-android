@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">U krye</string>
     <string name="transcript_task_not_done_description">Nuk u krye</string>
+    <string name="transcript_task_in_progress_description">Në proces</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Imazhi</string>

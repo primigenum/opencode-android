@@ -31,6 +31,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Готово</string>
     <string name="transcript_task_not_done_description">Не готово</string>
+    <string name="transcript_task_in_progress_description">В процессе</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Изображение</string>

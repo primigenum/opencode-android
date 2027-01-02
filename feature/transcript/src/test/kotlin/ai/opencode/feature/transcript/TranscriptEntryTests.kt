@@ -1,6 +1,7 @@
 package ai.opencode.feature.transcript
 
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
+import ai.opencode.feature.transcript.markdown.ui.QuoteSelectionBlockSource
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingInput
@@ -518,6 +519,72 @@ class TranscriptEntryTests {
         assertEquals(
             "- [ ] Book dinner\n- [x] Reply to Dmitriy\n  - [x] nested done\n- plain bullet\n1. [ ] numbered stays numbered",
             OpenCodeMarkdownBlock.markdown(blocks),
+        )
+    }
+
+    @Test
+    fun activeTaskItemsParseRoundTripAndIgnoreNonTaskSyntax() {
+        val source = """
+            |- [ ] Open item
+            |- [~] Wave 2 PR 3b
+            |* [~] Star active item
+            |  - [~] Nested active subitem
+            |- [x] Done item
+            |- [~]no-space stays bullet
+            |- [~]
+            |1. [~] Numbered stays numbered
+            |
+            |Inline foo[~]bar stays prose.
+            |
+            |[~] inline text stays prose.
+        """.trimMargin()
+        val blocks = OpenCodeMarkdownBlock.blocks(source)
+        val summary = mutableListOf<String>()
+        for (block in blocks) {
+            val kind = block.kind
+            if (kind is OpenCodeMarkdownBlock.Kind.ListItem) {
+                summary.add("list(${kind.level},${kind.marker}):${kind.text.text}")
+            } else if (kind is OpenCodeMarkdownBlock.Kind.NumberedItem) {
+                summary.add("num(${kind.marker}):${kind.text.text}")
+            } else if (kind is OpenCodeMarkdownBlock.Kind.Paragraph) {
+                summary.add("para:${kind.text.text}")
+            } else {
+                summary.add("other")
+            }
+        }
+        assertEquals(
+            listOf(
+                "list(0,[ ]):Open item",
+                "list(0,[~]):Wave 2 PR 3b",
+                "list(0,[~]):Star active item",
+                "list(1,[~]):Nested active subitem",
+                "list(0,[x]):Done item",
+                "list(0,•):[~]no-space stays bullet",
+                "list(0,•):[~]",
+                "num(1.):[~] Numbered stays numbered",
+                "para:Inline foo[~]bar stays prose.",
+                "para:[~] inline text stays prose.",
+            ),
+            summary,
+        )
+        assertEquals(source.replace("* [~] Star", "- [~] Star"), OpenCodeMarkdownBlock.markdown(blocks))
+    }
+
+    @Test
+    fun quoteSelectionPreservesActiveTaskPrefix() {
+        val blocks = OpenCodeMarkdownBlock.blocks(
+            """
+                |- [ ] Open item
+                |- [~] Active item
+                |  - [~] Nested active item
+                |- [x] Done item
+                |- Plain bullet
+            """.trimMargin(),
+        )
+        val quotes = blocks.map { QuoteSelectionBlockSource.of(it.kind)?.fullBlockQuoteText() }
+        assertEquals(
+            listOf("- [ ] Open item", "- [~] Active item", "- [~] Nested active item", "- [x] Done item", "- Plain bullet"),
+            quotes,
         )
     }
 

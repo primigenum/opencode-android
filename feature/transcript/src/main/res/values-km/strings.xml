@@ -28,6 +28,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">រួចរាល់</string>
     <string name="transcript_task_not_done_description">មិនទាន់រួចរាល់</string>
+    <string name="transcript_task_in_progress_description">កំពុងដំណើរការ</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">រូបភាព</string>
