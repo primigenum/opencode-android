@@ -16,6 +16,7 @@ import android.view.MotionEvent
 import android.view.SurfaceControl
 import android.view.View
 import android.view.accessibility.AccessibilityNodeProvider
+import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,7 +36,9 @@ import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.SoftwareKeyboardController
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
@@ -292,6 +295,47 @@ class ComposerKeyboardProgressTests {
         assertNull(root.accessibilityNodeProvider.createAccessibilityNodeInfo(field.id))
         assertNotNull(root.accessibilityNodeProvider.createAccessibilityNodeInfo(AccessibilityNodeProvider.HOST_VIEW_ID))
     }
+
+    @Test
+    fun longTextCommittedByTheKeyboardBecomesAPastedTextAttachment() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = ComposeView(activity)
+        activity.setContentView(view)
+        var text = "before "
+        val pasted = mutableListOf<String>()
+        val focusedWindow = object : WindowInfo {
+            override val isWindowFocused = true
+        }
+        view.setContent {
+            OpenCodeAppTheme {
+                CompositionLocalProvider(LocalWindowInfo provides focusedWindow) {
+                    ComposerTextInput(
+                        text = text,
+                        onTextChange = { text = it },
+                        isFocused = true,
+                        onFocusedChange = {},
+                        expanded = true,
+                        onImagePaste = {},
+                        onLongTextPaste = { pasted += it },
+                    )
+                }
+            }
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        val connection = view.getChildAt(0).onCreateInputConnection(EditorInfo())
+        assertNotNull(connection)
+        val longText = (1..13).joinToString("\n") { "line $it" }
+        connection!!.commitText(longText, 1)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("before ", text)
+        assertEquals(listOf(longText), pasted)
+
+        connection.commitText("ok", 1)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("before ok", text)
+        assertEquals(listOf(longText), pasted)
+    }
+
     @Implements(ClipboardManager::class)
     class DeadClipboardService : ShadowClipboardManager() {
         @Implementation
