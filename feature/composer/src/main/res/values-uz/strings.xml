@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">Qayta so\'ralmaydiganlarni ko\'rsatish</string>
     <string name="composer_request_allow_once">Bir marta ruxsat bering</string>
     <string name="composer_request_sending_description">Yuborilmoqda</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">Yana +%1$d ta</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">So\'rov yuboruvchi: %1$s</string>

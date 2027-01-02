@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">Engedélykérés alóli kivételek megjelenítése</string>
     <string name="composer_request_allow_once">Engedje meg egyszer</string>
     <string name="composer_request_sending_description">Küldés</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d további</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Kérte: %1$s</string>

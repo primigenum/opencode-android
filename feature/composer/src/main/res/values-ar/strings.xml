@@ -100,6 +100,8 @@
     <string name="composer_request_show_scope_action">إظهار ما لن يُطلب مرة أخرى</string>
     <string name="composer_request_allow_once">السماح مرة واحدة</string>
     <string name="composer_request_sending_description">جارٍ الإرسال</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d أخرى</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">بطلب من %1$s</string>

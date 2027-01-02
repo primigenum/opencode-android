@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">Ցույց տալ՝ ինչի համար այլևս չի հարցնի</string>
     <string name="composer_request_allow_once">Թույլատրել մեկ անգամ</string>
     <string name="composer_request_sending_description">Ուղարկվում է</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">Եվս +%1$d</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Հարցումն ուղարկել է %1$s</string>

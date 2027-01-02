@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">दिखाएँ कि किनके लिए दोबारा नहीं पूछा जाएगा</string>
     <string name="composer_request_allow_once">एक बार की अनुमति दें</string>
     <string name="composer_request_sending_description">भेजा जा रहा है</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d और</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s ने अनुरोध किया</string>

@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">Показване за какво няма да пита отново</string>
     <string name="composer_request_allow_once">Разрешете веднъж</string>
     <string name="composer_request_sending_description">Изпращане</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d още</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">По заявка на %1$s</string>

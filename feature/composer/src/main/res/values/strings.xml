@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">Show what won’t ask again</string>
     <string name="composer_request_allow_once">Allow Once</string>
     <string name="composer_request_sending_description">Sending</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d more</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Requested by %1$s</string>

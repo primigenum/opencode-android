@@ -90,6 +90,8 @@
     <string name="composer_request_show_scope_action">ສະແດງສິ່ງທີ່ຈະບໍ່ຖາມອີກ</string>
     <string name="composer_request_allow_once">ອະນຸຍາດຄັ້ງດຽວ</string>
     <string name="composer_request_sending_description">ກຳລັງສົ່ງ</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">ອີກ +%1$d</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">ຮ້ອງຂໍໂດຍ %1$s</string>

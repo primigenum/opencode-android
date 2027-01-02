@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">නැවත නොඅසන දේ පෙන්වන්න</string>
     <string name="composer_request_allow_once">වරක් ඉඩ දෙන්න</string>
     <string name="composer_request_sending_description">යවමින්</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+තවත් %1$dක්</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s විසින් ඉල්ලන ලදී</string>

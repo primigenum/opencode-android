@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">केका लागि फेरि सोधिने छैन देखाउनुहोस्</string>
     <string name="composer_request_allow_once">एक पटक अनुमति दिनुहोस्</string>
     <string name="composer_request_sending_description">पठाउँदै</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d थप</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s द्वारा अनुरोध गरिएको</string>

@@ -92,6 +92,8 @@
     <string name="composer_request_show_scope_action">Toon waarvoor niet meer wordt gevraagd</string>
     <string name="composer_request_allow_once">Eén keer toestaan</string>
     <string name="composer_request_sending_description">Verzenden</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d meer</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Aangevraagd door %1$s</string>

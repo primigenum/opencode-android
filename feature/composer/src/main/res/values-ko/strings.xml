@@ -90,6 +90,8 @@
     <string name="composer_request_show_scope_action">다시 묻지 않을 항목 보기</string>
     <string name="composer_request_allow_once">한 번만 허용</string>
     <string name="composer_request_sending_description">보내는 중</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d개 더</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">요청자: %1$s</string>

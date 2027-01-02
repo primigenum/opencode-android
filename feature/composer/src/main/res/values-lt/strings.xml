@@ -96,6 +96,8 @@
     <string name="composer_request_show_scope_action">Rodyti, dėl ko daugiau neklaus</string>
     <string name="composer_request_allow_once">Leisti vieną kartą</string>
     <string name="composer_request_sending_description">Siunčiama</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d daugiau</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Užklausą pateikė %1$s</string>

@@ -90,6 +90,8 @@
     <string name="composer_request_show_scope_action">Hiện những mục sẽ không hỏi lại</string>
     <string name="composer_request_allow_once">Cho phép một lần</string>
     <string name="composer_request_sending_description">Đang gửi</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d nữa</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Được yêu cầu bởi %1$s</string>
