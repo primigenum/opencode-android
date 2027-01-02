@@ -3,8 +3,9 @@ package ai.opencode.feature.transcript.markdown
 /**
  * TeX math in Markdown: inline `$…$`, `$$…$$` and `\(…\)` within text, and display `$$…$$` and
  * `\[…\]` on lines of their own. Code spans, code blocks, and escaped dollars are never math, and
- * neither is currency: an opening `$` is followed by a non-space, its closing `$` follows a
- * non-space and isn't followed by a digit, so “$5 and $10” stays text.
+ * neither is currency: an opening `$` is followed by a non-space and doesn't follow a letter or
+ * digit, its closing `$` follows a non-space and isn't followed by a word character, so
+ * “$5 and $10” and `$HOME/$USER` stay text.
  */
 object MathSyntax {
     /** How inline math was written, so copying a reply gives it back as is. */
@@ -181,6 +182,7 @@ object MathSyntax {
     /** The `$` closing one opened just before [start], by the currency rules. Only the next unescaped `$` can close it, and inline `$` math stays on one line. */
     internal fun closingDollar(c: String, start: Int): Int? {
         if (start >= c.length || SwiftText.isCharacterWhitespace(c[start]) || c[start] == '$') return null
+        if (start >= 2 && isAsciiAlphanumeric(c[start - 2])) return null
         var index = start
         while (index < c.length) {
             val character = c[index]
@@ -191,13 +193,15 @@ object MathSyntax {
             if (isCharacterNewline(character)) return null
             if (character == '$') {
                 if (SwiftText.isCharacterWhitespace(c[index - 1])) return null
-                if (index + 1 < c.length && SwiftText.isNumber(c[index + 1])) return null
+                if (index + 1 < c.length && (isAsciiAlphanumeric(c[index + 1]) || c[index + 1] == '_')) return null
                 return index
             }
             index++
         }
         return null
     }
+
+    private fun isAsciiAlphanumeric(c: Char): Boolean = c in 'a'..'z' || c in 'A'..'Z' || c in '0'..'9'
 
     private fun isCharacterNewline(c: Char): Boolean = c in '\n'..'\r' || c == '\u0085' || c == '\u2028' || c == '\u2029'
 

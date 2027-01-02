@@ -85,14 +85,14 @@ class MarkdownTableTests {
         assertEquals(listOf("a |"), split("""| a \|"""))
         assertEquals(listOf("""a \\"""), split("""| a \\|"""))
 
-        // Inline math spans stay intact across all delimiters (including spaced `$$ … $$` and trailing text).
+        // Inline math spans stay intact across all delimiters (including spaced `$$ … $$` and trailing punctuation).
         assertEquals(listOf("""${'$'}|dot(u, v)| \le \varepsilon${'$'}""", "ok"), split("""| ${'$'}|dot(u, v)| \le \varepsilon${'$'} | ok |"""))
         assertEquals(listOf("""\(|x| + |y|\)""", "ok"), split("""| \(|x| + |y|\) | ok |"""))
         assertEquals(listOf("$$|x| + |y|$$", "ok"), split("| $$|x| + |y|$$ | ok |"))
         assertEquals(listOf("$$ |x| + |y| $$", "ok"), split("| $$ |x| + |y| $$ | ok |"))
         assertEquals(listOf("""${'$'}\|v\|_2 \le 1${'$'}""", "norm"), split("""| ${'$'}\|v\|_2 \le 1${'$'} | norm |"""))
-        assertEquals(listOf("\$|x|\$th", "ok"), split("| \$|x|\$th | ok |"))
-        assertEquals(listOf("\$|A|\$B", "ok"), split("| \$|A|\$B | ok |"))
+        assertEquals(listOf("\$|x|\$'s", "ok"), split("| \$|x|\$'s | ok |"))
+        assertEquals(listOf("\$", "A", "\$B", "ok"), split("| \$|A|\$B | ok |"))
         assertEquals(listOf("\$|x|\$", "\$|y|\$"), split("|\$|x|\$|\$|y|\$|"))
         assertEquals(listOf("\$P(A | B)\$", "\$Q(C)\$"), split("|\$P(A | B)\$|\$Q(C)\$|"))
         assertEquals(listOf("\$P(A | B)\$", "\$HOME"), split("|\$P(A | B)\$|\$HOME|"))

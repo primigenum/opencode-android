@@ -218,6 +218,11 @@ class MarkdownStreamTests {
             "**Bold heading:** details" to "**Bold heading:** details",
             "***both" to "***both***",
             "~~gone" to "~~gone~~",
+            "~~gone~" to "~~gone~~",
+            "~~gone~ " to "~~gone~~",
+            "~~a ~" to "~~a~~",
+            "~~gone~`" to "~~gone~~",
+            "about ~5ms" to "about ~5ms",
             "snake_case_name" to "snake_case_name",
             "costs \$5 and **x" to "costs \$5 and **x**",
             "`a` and `b" to "`a` and `b`",
@@ -227,6 +232,17 @@ class MarkdownStreamTests {
         )) {
             assertEquals(raw, healed, MarkdownTailHeal.heal(raw))
         }
+    }
+
+    @Test fun onlyDoubleTildesStrikeThrough() {
+        for (markdown in listOf("~a~", "Takes ~5 or ~10~ minutes", "~~~a~~~", "~~a~")) {
+            val text = InlineMarkdownParser.parse(markdown)
+            assertEquals(markdown, text.text)
+            assertTrue(markdown, text.runs.none { it.strikethrough })
+        }
+        val struck = InlineMarkdownParser.parse("~~a ~b~ c~~")
+        assertEquals("a ~b~ c", struck.text)
+        assertTrue(struck.runs.all { it.strikethrough })
     }
 
     @Test fun healsOnlyTheLastBlock() {

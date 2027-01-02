@@ -216,6 +216,59 @@ class OpenCodeClientDecodingTests {
         }
     }
 
+    @Test
+    fun outOfRangeSessionTimesReadAsAbsent() = runTest {
+        fun row(id: String, value: String) =
+            """{"id":"$id","projectID":"p","location":{"directory":"/project"},"time":{"updated":2000,"busy":$value,"idle":$value,"viewed":$value,"archived":$value}}"""
+        val bad = listOf("1e20", "-1e20", "10000000000000000000", "281474976710655", "-5", "-0.5", "1e400", "null")
+        val good = mapOf("ses_ok" to ("1500.5" to 1500L), "ses_zero" to ("0" to 0L), "ses_max" to ("281474976710654" to 281474976710654L))
+        val rows = bad.mapIndexed { index, value -> row("ses_$index", value) } + row("ses_ok", "1500")
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/project" -> Reply.Json(200, "[]")
+                "GET /api/session/active" -> Reply.Json(200, """{"data":{}}""")
+                "GET /api/session" -> Reply.Json(200, """{"data":[${rows.joinToString(",")}]}""")
+                else -> good[request.route.removePrefix("GET /api/session/")]
+                    ?.let { (value, _) -> Reply.Json(200, """{"data":${row(request.route.removePrefix("GET /api/session/"), value)}}""") }
+                    ?: Reply.status(404)
+            }
+        }
+        fun times(session: OpenCodeSession) =
+            listOf(session.busyMilliseconds, session.idleMilliseconds, session.viewedMilliseconds, session.archivedMilliseconds)
+        withFixture(fixture) {
+            val sessions = OpenCodeClient.liveValue.homeSnapshot(fixture.server).sessions
+            assertEquals(bad.indices.map { "ses_$it" }, sessions.map { it.id })
+            for (session in sessions) assertEquals(session.id, listOf(null, null, null, null), times(session))
+            for ((id, expected) in good) assertEquals(id, List(4) { expected.second }, times(OpenCodeClient.liveValue.getSession(fixture.server, id)))
+        }
+    }
+
+    @Test
+    fun outOfRangeUpdatedTimesReadAsTheEpoch() = runTest {
+        val cases = listOf(
+            "1e20" to 0L, "-1e20" to 0L, "1e400" to 0L, "281474976710655" to 0L, "-5" to 0L, "-0.5" to 0L,
+            "0" to 0L, "1789440123456" to 1789440123456L, "281474976710654" to 281474976710654L,
+        )
+        val rows = cases.mapIndexed { index, (value, _) ->
+            """{"id":"ses_$index","projectID":"p","location":{"directory":"/project"},"time":{"updated":$value}}"""
+        }
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/project" -> Reply.Json(200, "[]")
+                "GET /api/session/active" -> Reply.Json(200, """{"data":{}}""")
+                "GET /api/session" -> Reply.Json(200, """{"data":[${rows.joinToString(",")}]}""")
+                else -> Reply.status(404)
+            }
+        }
+        withFixture(fixture) {
+            val sessions = OpenCodeClient.liveValue.homeSnapshot(fixture.server).sessions
+            assertEquals(
+                cases.mapIndexed { index, (_, expected) -> "ses_$index" to expected }.toMap(),
+                sessions.associate { it.id to it.updatedAt.toEpochMilli() },
+            )
+        }
+    }
+
     /**
      * Recents and search ask for unarchived roots, and drop any archived one
      * a server that ignores `archived=false` still lists.

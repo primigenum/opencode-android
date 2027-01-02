@@ -199,12 +199,11 @@ data class AgentFileReference(
 
         // Recognizing references
 
-        private val schemePrefix = Regex("^[A-Za-z][A-Za-z0-9+.-]*:(?!\\d+(?::\\d+)?$)")
+        private val schemePrefix = Regex("^[A-Za-z][A-Za-z0-9+.-]*:")
         private val windowsDriveInFileURL = Regex("^/[A-Za-z]:/")
-        private val lineAnchor = Regex("#L\\d+(?:-L?\\d+)?$")
         private val urlSchemePrefix = Regex("^[A-Za-z][A-Za-z0-9+.-]*://")
         private val codeBreakers = Regex("[\\s()\\[\\]{}*+=<>|&^\"';,$`]")
-        private val colonLocation = Regex(":(\\d+)(?::\\d+)?$")
+        private val colonLocation = Regex(":(\\d+)(?::\\d+)?(?:-\\d+(?::\\d+)?)?$")
         private val anchorLocation = Regex("#L(\\d+)(?:-L?\\d+)?$")
         private val windowsAbsolute = Regex("^[A-Za-z]:[\\\\/]")
 
@@ -214,26 +213,35 @@ data class AgentFileReference(
          * queries are not files.
          */
         fun fromLink(destination: String): AgentFileReference? {
-            var value = destination.trim { it.isWhitespace() }.replace('\\', '/')
+            val value = destination.trim { it.isWhitespace() }.replace('\\', '/')
             if (value.isEmpty() || value.startsWith("#") || value.startsWith("?") || value.startsWith("//")) return null
-            if (value.lowercase().startsWith("file:")) {
+            val fragmentLine = value.substringAfter('#', "").let { anchorLocation.matchEntire("#$it") }?.groupValues?.get(1)?.toIntOrNull()
+            val isFileURL = value.lowercase().startsWith("file:")
+            val raw = if (isFileURL) {
                 val parsed = parseFileURL(value) ?: return null
                 if (parsed.first != null && parsed.first != "" && parsed.first != "localhost") return null
-                value = parsed.second
-                // `file:///C:/Users/kit/a.pdf` names a Windows path.
-                if (windowsDriveInFileURL.containsMatchIn(value)) value = value.drop(1)
-            } else if (!isWindowsAbsolute(value) && schemePrefix.containsMatchIn(value) && MachinePath.parse(value) == null) {
+                parsed.second
+            } else {
+                value.substringBefore('#').substringBefore('?')
+            }
+            val decodes = percentDecode(raw) != null
+            if (isFileURL && !decodes) return null
+            val colon = colonLocation.find(raw)
+            val encoded = if (colon != null) raw.substring(0, colon.range.first) else raw
+            var path = (if (decodes) percentDecode(encoded) ?: encoded else encoded).replace('\\', '/')
+            if (path.any { isControl(it) }) return null
+            // `file:///C:/Users/kit/a.pdf` names a Windows path.
+            if (isFileURL && windowsDriveInFileURL.containsMatchIn(path)) path = path.drop(1)
+            val machine = MachinePath.parse(path)
+            if (machine != null) {
+                if (isFileURL || machine.machine == "sandbox" || !raw.startsWith("${machine.machine}:")) return null
+            } else if (!isFileURL && !isWindowsAbsolute(path)) {
                 // A scheme, but not `SessionView.swift:42` (a dot is legal in schemes), a Windows
                 // drive (`C:/Users/kit/a.pdf`) or a machine path (`lnx:/home/kit/a.mp4`).
-                return null
-            } else {
-                // Keep a GitHub-style `#L42` for `withLocation`; drop other fragments.
-                val anchor = lineAnchor.find(value)?.value ?: ""
-                value = value.substringBefore('#').substringBefore('?')
-                value = (percentDecode(value) ?: value) + anchor
+                val scheme = schemePrefix.find(raw)?.value?.dropLast(1)
+                if (scheme != null && (colon == null || colon.range.first != scheme.length || ('.' !in scheme && scheme.lowercase() !in knownFileNames))) return null
             }
-            if (value.isEmpty() || value.any { isControl(it) }) return null
-            return withLocation(value)
+            return located(path, colon?.groupValues?.get(1)?.toIntOrNull() ?: fragmentLine)
         }
 
         /**
@@ -257,7 +265,7 @@ data class AgentFileReference(
             return reference
         }
 
-        /** Splits a trailing `:line` or `:line:col` (also `#L42`) off a path. */
+        /** Splits a trailing `:line`, `:line:col` or `:line-end` (also `#L42`) off a path. */
         fun withLocation(raw: String): AgentFileReference? {
             var path = raw
             var line: Int? = null
@@ -272,6 +280,10 @@ data class AgentFileReference(
                     path = path.substring(0, anchor.range.first)
                 }
             }
+            return located(path, line)
+        }
+
+        private fun located(path: String, line: Int?): AgentFileReference? {
             if (path.isEmpty() || path == "/" || path == "~" || path == "." || path == "..") return null
             return AgentFileReference(path, line)
         }
@@ -468,7 +480,7 @@ data class AgentFileReference(
         /** `removingPercentEncoding`: null when a `%` escape is malformed or the bytes aren't UTF-8. */
         fun percentDecode(value: String): String? = percentDecodeOrNull(value)
 
-        /** A `file:` URL's host and percent-decoded path (`URL.host`, `URL.path`), or null when it isn't one. */
+        /** A `file:` URL's host and still-encoded path. */
         private fun parseFileURL(value: String): Pair<String?, String>? {
             var rest = value.substring("file:".length)
             var host: String? = null
@@ -478,10 +490,7 @@ data class AgentFileReference(
                 host = rest.substring(0, end).substringAfterLast('@').substringBefore(':')
                 rest = rest.substring(end)
             }
-            val rawPath = rest.substringBefore('#').substringBefore('?')
-            // Characters a URL can't hold are encoded instead of failing.
-            val path = percentDecode(rawPath) ?: return null
-            return host to path
+            return host to rest.substringBefore('#').substringBefore('?')
         }
     }
 }

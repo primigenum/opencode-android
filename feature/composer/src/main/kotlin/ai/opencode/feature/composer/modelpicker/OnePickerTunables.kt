@@ -6,7 +6,6 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.BrandAssets
 import ai.opencode.core.ui.TemplateAssetImage
 import ai.opencode.core.ui.rememberHighContrast
-import ai.opencode.server.model.ModelProviderGroup
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
@@ -131,8 +130,7 @@ object OnePickerProviderMark {
 
     /** The uppercase initial for the filled fallback mark. */
     fun fallbackInitial(providerID: String): String {
-        val title = ModelProviderGroup.canonicalVendorTitle(providerID).trim()
-        val first = title.firstOrNull { it.isLetterOrDigit() } ?: return "M"
+        val first = providerID.removePrefix("console-").firstOrNull { it.isLetterOrDigit() } ?: return "M"
         return first.toString().uppercase()
     }
 }

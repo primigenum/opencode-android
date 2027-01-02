@@ -57,6 +57,93 @@ class AgentFileReferenceTests {
     }
 
     @Test
+    fun lineRangesOpenAtTheirFirstLine() {
+        for (link in listOf("a.ts:84-92", "a.ts:84:2-92:5", "a.ts#L84-L92")) {
+            assertEquals(link, AgentFileReference("a.ts", 84), AgentFileReference.fromLink(link))
+        }
+        assertEquals(AgentFileReference("src/a.ts", 84), AgentFileReference.fromInlineCode("src/a.ts:84-92"))
+        assertEquals(AgentFileReference("/w/a.ts", 84), AgentFileReference.fromLink("file:///w/a.ts#L84"))
+        assertEquals(AgentFileReference("/w/a.ts", 84), AgentFileReference.fromLink("file:///w/a.ts#L84-L92"))
+        assertEquals(AgentFileReference("/w/a.ts"), AgentFileReference.fromLink("file:///w/a.ts#usage"))
+    }
+
+    @Test
+    fun encodedBackslashesOpenWindowsPaths() {
+        for (link in listOf("""C:\a.ts""", "C:%5Ca.ts", "C:%5ca.ts", "C:/a.ts")) {
+            assertEquals(link, AgentFileReference("C:/a.ts"), AgentFileReference.fromLink(link))
+        }
+        assertEquals(AgentFileReference("C:/w/a.ts", 84), AgentFileReference.fromLink("C:%5Cw%5Ca.ts:84-92"))
+        assertEquals("src/a.ts", AgentFileReference.fromLink("src%5Ca.ts")?.path)
+    }
+
+    @Test
+    fun imageRequestsReadTheFileTheLinkNames() {
+        val server = OpenCodeServer(url = "https://box.example:4096", username = "u", password = "p")
+        fun read(source: String, directory: String = "/w/app") =
+            server.imageRequest(source, directory)?.url?.encodedPath?.let { AgentFileReference.percentDecode(it.removePrefix("/api/fs/read/")) }
+        assertEquals("a shot.png", read("a%20shot.png"))
+        assertEquals("img/a shot.png", read("/w/app/img/a%20shot.png"))
+        assertEquals("a.png", read("./img/../a.png"))
+        assertNull(read("../other/a.png"))
+        assertNull(read("%2Fetc/a.png"))
+        assertEquals("a shot.png", read("""C:\w\app\a%20shot.png""", """C:\w\app"""))
+        assertEquals("a.png", read("file:///C:/w/app/a.png", """C:\w\app"""))
+        assertNull(read("""C:\other\a.png""", """C:\w\app"""))
+        assertEquals("lnx:/w/a shot.png", server.imageRequest("lnx:/w/a%20shot.png", null)?.url?.queryParameter("path"))
+    }
+
+    @Test
+    fun phoneNumbersAreNotFileLines() {
+        for (link in listOf("tel:555-1234", "sms:555-1234", "TEL:555-1234", "tel:5551234", "sms:911", "tel:+1-555-1234", "fax:555-1234", "tel:84-", "tel:555?body=hi")) {
+            assertNull(link, AgentFileReference.fromLink(link))
+        }
+        assertEquals(AgentFileReference("Makefile", 10), AgentFileReference.fromLink("Makefile:10-20"))
+        assertEquals(AgentFileReference("a.ts", 10), AgentFileReference.fromLink("a.ts:10-20?plain=1"))
+    }
+
+    @Test
+    fun encodedSeparatorsOpenWindowsPathsInEveryLinkForm() {
+        for (link in listOf("C:%2Fw%2Fa.ts", "C:%2fw/a.ts", "file:///C:%5Cw%5Ca.ts", "file:///C%3A%5Cw%5Ca.ts", "file:C:%5Cw%5Ca.ts")) {
+            assertEquals(link, AgentFileReference("C:/w/a.ts"), AgentFileReference.fromLink(link))
+        }
+        assertEquals("C:/w/app/a.png", AgentFileReference.fromLink("file:///C:%5Cw%5Capp%5Ca.png")?.target("""C:\w\app""")?.absolutePath)
+        assertEquals(AgentFileReference("win:C:/w/a.png"), AgentFileReference.fromLink("win:C:%5Cw%5Ca.png"))
+        assertEquals(AgentFileReference("win:C:/w/a.png"), AgentFileReference.fromLink("win:C:%2Fw%2Fa.png"))
+        assertNull(AgentFileReference.fromLink("http:%2F%2Fexample.com/a.png"))
+    }
+
+    @Test
+    fun onlyAWrittenMachineNameOpensAMachinePath() {
+        for (link in listOf("sandbox%3A/etc/passwd", "lnx%3A/w/a.png", "sandbox:/etc/passwd", "file:lnx:/w/a.png", "file%3A/w/a.png")) {
+            assertNull(link, AgentFileReference.fromLink(link))
+        }
+        assertEquals(AgentFileReference("wrk_a1:/w/a.png"), AgentFileReference.fromLink("wrk_a1:/w/a.png"))
+    }
+
+    @Test
+    fun encodedLineMarkersStayInTheFileName() {
+        assertEquals(AgentFileReference("shot#L1"), AgentFileReference.fromLink("shot%23L1"))
+        assertEquals(AgentFileReference("shot:12"), AgentFileReference.fromLink("shot%3A12"))
+        assertEquals(AgentFileReference("/w/shot#L1"), AgentFileReference.fromLink("file:///w/shot%23L1"))
+        assertEquals(AgentFileReference("shot#L1", 7), AgentFileReference.fromLink("shot%23L1#L7"))
+        assertEquals(AgentFileReference("100%.ts", 7), AgentFileReference.fromLink("100%.ts:7"))
+    }
+
+    @Test
+    fun machineImageRequestsFollowTheLinkRules() {
+        val server = OpenCodeServer(url = "https://box.example:4096", username = "u", password = "p")
+        fun machine(source: String) = server.imageRequest(source, "/w/app")?.url?.queryParameter("path")
+        for (source in listOf("sandbox%3A/etc/passwd", "sandbox:/etc/passwd", " sandbox:/etc/passwd", "sandbox:lnx:/w/a.png", "file:%2Fw/app/a.png", "lnx:/w/a%00.png")) {
+            assertNull(source, machine(source))
+        }
+        assertEquals("/api/fs/read/a.png", server.imageRequest("file:%2Fw/app/a.png", "/w/app")?.url?.encodedPath)
+        assertEquals("/api/fs/read/a.png", server.imageRequest("sandbox:/w/app/a.png", "/w/app")?.url?.encodedPath)
+        assertEquals("lnx:/w/a.png", machine("lnx:/w/a.png?raw=1#top"))
+        assertEquals("lnx:/w/a#b.png", machine("lnx:/w/a%23b.png"))
+        assertEquals("win:C:/w/a.png", machine("win:C:%5Cw%5Ca.png"))
+    }
+
+    @Test
     fun localLinksAreFilesAndWebLinksAreNot() {
         assertEquals("docs/spec.pdf", AgentFileReference.fromLink("docs/spec.pdf")?.path)
         assertEquals("/tmp/demo clip.mov", AgentFileReference.fromLink("/tmp/demo%20clip.mov")?.path)

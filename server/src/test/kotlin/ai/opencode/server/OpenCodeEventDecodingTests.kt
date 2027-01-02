@@ -67,6 +67,22 @@ class OpenCodeEventDecodingTests {
         assertTrue(OpenCodeLiveContentEvent.ToolSucceeded("msg_fixture", "tool_fixture", listOf("done"), emptyMap()) in content)
     }
 
+    @Test
+    fun aGlobalFormRefreshesRequestsWithoutNamingASession() {
+        fun created(owner: String) = decodeStreamFrame("""{"type":"form.created","data":{"form":{"id":"frm_1","sessionID":"$owner","title":"Sign in","fields":[]}}}""")
+        assertEquals(OpenCodeServerEvent.AttentionChanged(null), created("global"))
+        assertEquals(OpenCodeServerEvent.AttentionChanged("ses_root"), created("ses_root"))
+        assertNull(decodeStreamFrame("""{"type":"form.created","data":{}}"""))
+    }
+
+    @Test
+    fun outOfRangeViewedWatermarksAreDropped() {
+        fun viewed(idle: String) = decodeStreamFrame("""{"type":"session.viewed","data":{"sessionID":"ses_root","idle":$idle}}""")
+        for (idle in listOf("-0.5", "-5", "1e20", "-1e20", "1e400", "281474976710655", "null")) assertNull(idle, viewed(idle))
+        assertEquals(OpenCodeServerEvent.SessionViewChanged("ses_root", 0), viewed("0"))
+        assertEquals(OpenCodeServerEvent.SessionViewChanged("ses_root", 281474976710654), viewed("281474976710654"))
+    }
+
     /**
      * V2's `session.created`, `session.forked` and `session.viewed` frames
      * (packages/schema/src/session-event.ts), as `GET /api/event` sends them.

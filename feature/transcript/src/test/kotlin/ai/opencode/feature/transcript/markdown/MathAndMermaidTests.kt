@@ -66,6 +66,15 @@ class MathAndMermaidTests {
         assertEquals(listOf(Span("x", Delimiter.Dollar)), math(paragraph("\$5 and \$10 or \$x\$")))
     }
 
+    @Test fun shellVariablesAreNotMath() {
+        for (markdown in listOf("\$HOME/\$USER", "PATH=\$PATH:\$HOME", "\$A+\$B", "\$a/\$_b", "Costs US\$5/\$ each")) {
+            val text = paragraph(markdown)
+            assertTrue(markdown, math(text).isEmpty())
+            assertEquals(markdown, text?.text)
+        }
+        assertEquals(listOf("x", "y"), math(paragraph("\$HOME/\$USER then (\$x\$) and *\$y\$*")).map { it.source })
+    }
+
     @Test fun escapedDollarsAreText() {
         val text = paragraph("It costs \\\$5 and \\\$x\\\$ stays.")
         assertTrue(math(text).isEmpty())

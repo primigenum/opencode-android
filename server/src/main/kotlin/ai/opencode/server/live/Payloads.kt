@@ -6,6 +6,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
+import ai.opencode.server.internal.ElementSerializer
 import ai.opencode.server.internal.WireJson
 import ai.opencode.server.internal.dbl
 import ai.opencode.server.internal.int
@@ -40,6 +41,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.doubleOrNull
 import java.util.Base64
 
 // Wire payloads. Synthesized `Decodable`s are `@Serializable`; custom `init(from:)`s are
@@ -190,7 +193,7 @@ internal data class RevertPayload(val messageID: String)
 @Serializable
 internal data class ProviderInfoPayload(val id: String, val name: String? = null) {
     val displayName: String?
-        get() = name?.trim()?.takeUnless { it.isEmpty() || it == id || (id == "opencode" && it == "OpenCode Zen") }
+        get() = name?.trim()?.takeUnless { it.isEmpty() }
 }
 
 @Serializable
@@ -224,14 +227,34 @@ internal data class ModelInfoPayload(
         )
 }
 
+private fun mimeEssence(mime: String) = mime.substringBefore(';').trim().lowercase()
+
 @Serializable
 internal data class TimePayload(
-    val updated: Double,
-    val busy: Long? = null,
-    val idle: Long? = null,
-    val viewed: Long? = null,
+    @Serializable(with = EpochMillisSerializer::class) val updated: EpochMillis?,
+    @Serializable(with = EpochMillisSerializer::class) val busy: EpochMillis? = null,
+    @Serializable(with = EpochMillisSerializer::class) val idle: EpochMillis? = null,
+    @Serializable(with = EpochMillisSerializer::class) val viewed: EpochMillis? = null,
     /** Set (epoch milliseconds) while the session is archived. */
-    val archived: Double? = null,
+    @Serializable(with = EpochMillisSerializer::class) val archived: EpochMillis? = null,
+)
+
+@JvmInline
+internal value class EpochMillis private constructor(val value: Long) {
+    companion object {
+        // Desktop's timestamp range.
+        const val MAX = (1L shl 48) - 2
+
+        fun of(milliseconds: Double): EpochMillis? =
+            if (milliseconds.isFinite() && milliseconds >= 0 && milliseconds <= MAX) EpochMillis(milliseconds.toLong()) else null
+    }
+}
+
+internal object EpochMillisSerializer : ElementSerializer<EpochMillis?>(
+    decode = { element ->
+        (element as? JsonPrimitive)?.takeUnless { it.isString || it is JsonNull }?.doubleOrNull?.let(EpochMillis::of)
+    },
+    encode = { time -> time?.let { JsonPrimitive(it.value) } ?: JsonNull },
 )
 
 @Serializable
@@ -402,11 +425,11 @@ internal data class FilePayload(
 
     /**
      * Desktop's `attached()`: inline bytes or a media reference the user attached, not a
-     * mentioned or context file.
+     * context file or a mentioned file other than inline media.
      */
     val isAttached: Boolean
         get() {
-            if (mention != null) return false
+            if (mention != null && !isInlineMedia(mime)) return false
             if (mediaHash != null) return true
             val source = source ?: return data != null
             return source.type == "inline" || source.uri?.startsWith("data:") == true ||
@@ -419,6 +442,11 @@ internal data class FilePayload(
          * paste is never decoded just to rule it out.
          */
         const val MAX_PLACEHOLDER_DATA_LENGTH = 4096
+
+        private fun isInlineMedia(mime: String?): Boolean {
+            val type = mime?.let(::mimeEssence) ?: return false
+            return type.startsWith("image/") || type.startsWith("audio/") || type == "application/pdf"
+        }
 
         /** Attached images: inline base64, `media:<hash>`, or the unavailable placeholder. Indices count every file. */
         fun attachedImages(files: List<FilePayload>, messageID: String): List<OpenCodeImageAttachment> =
@@ -479,7 +507,7 @@ internal data class FilePayload(
                 val mime = file.mime ?: return@mapIndexedNotNull null
                 if (isImageMime(mime) || !file.isAttached) return@mapIndexedNotNull null
                 val name = cleanFileName(file.name).orEmpty()
-                val text = file.data?.let(::decodeBase64)?.let { PastedText.text(mime, it) }
+                val text = if (PastedText.isText(mime)) file.data?.let(::decodeBase64)?.let { PastedText.text(mime, it) } else null
                 OpenCodeTranscriptFile(
                     id = fileInlineAttachmentID(messageID, index),
                     name = name.ifEmpty { if (text == null) localized(R.string.server_transcript_file_fallback) else PastedText.NAME },

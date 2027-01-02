@@ -654,7 +654,7 @@ class WireRequestTests {
 
     @Test fun modelCatalogUsesServerProviderNames() = runTest {
         val model = """{"modelID":"gemini-4-neon","providerID":"opencode","name":"Gemini 4 Neon","enabled":true,"status":"active"}"""
-        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode", "opencode" to "OpenCode")) {
+        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode Zen", "opencode" to "opencode", " " to "opencode")) {
             val fixture = WireFixture { request ->
                 when (request.route) {
                     "GET /api/model" -> Reply.Json(200, """{"data":[$model]}""")
@@ -836,7 +836,7 @@ class WireRequestTests {
         withFixture(failing) {
             val catalog = OpenCodeClient.liveValue.modelCatalog(failing.server, "/work/no-default")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
-            assertEquals("OpenAI", catalog.models.single().providerTitle)
+            assertEquals("openai", catalog.models.single().providerTitle)
             assertNull(catalog.defaultModel)
         }
     }

@@ -2,7 +2,6 @@ package ai.opencode.feature.composer.modelpicker
 
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.composer.ComposerSwipeOwnership
-import ai.opencode.server.model.ModelProviderGroup
 import ai.opencode.server.model.ModelSearch
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.ambiguousShortNames
@@ -45,7 +44,7 @@ class ModelPickerTests {
 
     @Test fun favoritesThenOneSectionPerProviderInTheServersOrder() {
         val sections = ModelPickerSection.sections(listOf(cirrusZen, cirrusRouter, mini, basalt), setOf(basalt.id, cirrusRouter.id))
-        assertEquals(listOf("Favorites", "OpenCode", "OpenRouter", "Halcyon"), sections.map { it.title })
+        assertEquals(listOf("Favorites", "opencode", "openrouter", "halcyon"), sections.map { it.title })
         assertEquals(listOf(cirrusRouter, basalt), sections[0].models)
         assertEquals(listOf(cirrusZen, mini), sections[1].models)
         assertEquals("A favorite stays in its provider's section too", listOf(cirrusRouter), sections[2].models)
@@ -53,7 +52,7 @@ class ModelPickerTests {
 
     @Test fun aModelSeveralProvidersOfferIsListedUnderEach() {
         val sections = ModelPickerSection.sections(listOf(cirrusZen, cirrusRouter), emptySet())
-        assertEquals(listOf("OpenCode", "OpenRouter"), sections.map { it.title })
+        assertEquals(listOf("opencode", "openrouter"), sections.map { it.title })
         assertEquals(listOf("Cirrus 4", "Cirrus 4"), sections.flatMap { it.models }.map { it.name })
     }
 
@@ -67,7 +66,7 @@ class ModelPickerTests {
     @Test fun searchDropsFavoritesAndMatchesNamesAndProviders() {
         val models = listOf(cirrusZen, cirrusRouter, mini, basalt)
         val byName = ModelPickerSection.sections(models, setOf(basalt.id), filter = "basalt")
-        assertEquals(listOf("Halcyon"), byName.map { it.title })
+        assertEquals(listOf("halcyon"), byName.map { it.title })
         val byProvider = ModelPickerSection.sections(models, emptySet(), filter = "OpenRouter")
         assertEquals(listOf(cirrusRouter), byProvider.flatMap { it.models })
         assertTrue(ModelPickerSection.sections(models, emptySet(), filter = "zzz").isEmpty())
@@ -127,10 +126,10 @@ class ModelPickerTests {
     /** Off [ModelPickerState], which the session builds. */
     @Test fun bothPickersShareTheSearch() {
         val sections = ModelPickerSection.sections(catalog, setOf(opus.id), filter = "anthropic opus")
-        assertEquals(listOf("Anthropic", "OpenRouter"), sections.map { it.title })
+        assertEquals(listOf("anthropic", "openrouter"), sections.map { it.title })
         val plain = ModelPickerState(models = catalog, modelFilter = "anthropic opus")
         assertEquals(listOf(opus, routerOpus), plain.filteredModels)
-        assertEquals(listOf("Anthropic", "OpenRouter"), plain.modelSections.map { it.title })
+        assertEquals(listOf("anthropic", "openrouter"), plain.modelSections.map { it.title })
     }
 
     @Test fun levelsRunFromTheDefaultUpThroughTheSortedVariants() {
@@ -306,10 +305,7 @@ class ModelPickerTests {
         assertEquals("Zen", zenModel.shortName)
         val models = listOf(opus55, sonnet55Anthropic, sonnet55Zen, argon, astra)
         assertEquals("Only Sonnet 5.5 is offered by two providers", setOf("Sonnet 5.5"), models.ambiguousShortNames)
-        assertEquals("Google", ModelProviderGroup.canonicalVendorTitle("console-google"))
-        assertEquals("The old picker keeps main's titles", "Console Google", ModelProviderGroup.title("console-google"))
-        assertEquals("Fireworks Ai", ModelProviderGroup.title("fireworks-ai"))
-        assertEquals("Fireworks AI", ModelProviderGroup.canonicalVendorTitle("fireworks-ai"))
+        assertEquals("opencode", ModelPickerSection(ModelPickerSection.Kind.Provider("opencode"), emptyList()).title)
     }
 
     /**
@@ -320,7 +316,7 @@ class ModelPickerTests {
         val models = listOf(opus55, sonnet55Anthropic, argon, astra, haiku)
         val recents = listOf(opus55.id, "gone/model", argon.id, astra.id, haiku.id, sonnet55Anthropic.id)
         val sections = ModelPickerSection.sections(models, setOf(opus55.id), recents = recents, recentLimit = 3)
-        assertEquals(listOf("Favorites", "Recent", "Anthropic", "Console Google", "OpenAI"), sections.map { it.title })
+        assertEquals(listOf("Favorites", "Recent", "anthropic", "console-google", "openai"), sections.map { it.title })
         assertEquals(listOf(opus55), sections[0].models)
         assertEquals("Up to 3, most recent first, skipping favorites and models no longer listed", listOf(argon, astra, haiku), sections[1].models)
         assertEquals("Providers still list every model", listOf(opus55, sonnet55Anthropic, haiku), sections[2].models)
@@ -334,7 +330,7 @@ class ModelPickerTests {
         assertNotEquals(ModelPickerSection.Kind.Recent, ModelPickerSection.sections(models, emptySet(), recents = emptyList(), recentLimit = 3).firstOrNull()?.kind)
         assertEquals(
             "Without recents (the custom picker's list) nothing changes",
-            listOf("Anthropic", "Console Google", "OpenAI"),
+            listOf("anthropic", "console-google", "openai"),
             ModelPickerSection.sections(models, emptySet()).map { it.title },
         )
     }
