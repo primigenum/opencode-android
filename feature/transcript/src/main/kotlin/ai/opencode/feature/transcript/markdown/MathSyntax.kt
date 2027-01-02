@@ -165,21 +165,21 @@ object MathSyntax {
     }
 
     /** The first unescaped occurrence of [pattern]. */
-    private fun find(pattern: String, c: String, start: Int): Int? {
+    internal fun find(pattern: String, c: String, start: Int): Int? {
         var index = start
         while (index + pattern.length <= c.length) {
-            if (c[index] == '\\' && pattern[0] != '\\') {
+            if (c.regionMatches(index, pattern, 0, pattern.length)) return index
+            if (c[index] == '\\') {
                 index += 2
                 continue
             }
-            if (c.regionMatches(index, pattern, 0, pattern.length)) return index
             index++
         }
         return null
     }
 
     /** The `$` closing one opened just before [start], by the currency rules. Only the next unescaped `$` can close it, and inline `$` math stays on one line. */
-    private fun closingDollar(c: String, start: Int): Int? {
+    internal fun closingDollar(c: String, start: Int): Int? {
         if (start >= c.length || SwiftText.isCharacterWhitespace(c[start]) || c[start] == '$') return null
         var index = start
         while (index < c.length) {
@@ -201,7 +201,7 @@ object MathSyntax {
 
     private fun isCharacterNewline(c: Char): Boolean = c in '\n'..'\r' || c == '\u0085' || c == '\u2028' || c == '\u2029'
 
-    private fun isSource(c: String, start: Int, end: Int): Boolean {
+    internal fun isSource(c: String, start: Int, end: Int): Boolean {
         for (i in start until end) if (!SwiftText.isCharacterWhitespace(c[i])) return true
         return false
     }
