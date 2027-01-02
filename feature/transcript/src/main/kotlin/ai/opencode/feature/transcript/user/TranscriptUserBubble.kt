@@ -204,7 +204,7 @@ internal fun TranscriptUserBubble(
 }
 
 @Composable
-private fun UserBubbleFace(
+internal fun UserBubbleFace(
     text: String,
     isPending: Boolean,
     isSelecting: Boolean,
@@ -228,26 +228,36 @@ private fun UserBubbleFace(
         fold = fold,
         folds = folds,
         content = { maxLines ->
-            Box {
-                // Its selectable copy stands in while selecting; hidden from TalkBack then.
-                UserBubbleText(
-                    text,
-                    maxLines,
-                    bubbleDirection,
-                    Modifier
-                        .graphicsLayer { alpha = (if (isSelecting) 0f else pendingAlpha) * reveal.text.toFloat() }
-                        .then(if (isSelecting) Modifier.clearAndSetSemantics { } else Modifier),
-                )
-                if (isSelecting) {
-                    UserBubbleSelectableText(
-                        // The same characters the open fold shows, without its ellipsis; Copy has them all.
-                        text = SessionMentions.shown(text.take(UserBubbleFold.openCharacters), LocalSessionLinks.current),
-                        isPending = isPending,
-                        textDirection = bubbleDirection,
-                        onCopy = onCopy,
-                        onEndSelection = onEndSelection,
-                        modifier = Modifier.matchParentSize().graphicsLayer { alpha = reveal.text.toFloat() },
+            Layout(
+                content = {
+                    // Its selectable copy stands in while selecting; hidden from TalkBack then.
+                    UserBubbleText(
+                        text,
+                        maxLines,
+                        bubbleDirection,
+                        Modifier
+                            .graphicsLayer { alpha = (if (isSelecting) 0f else pendingAlpha) * reveal.text.toFloat() }
+                            .then(if (isSelecting) Modifier.clearAndSetSemantics { } else Modifier),
                     )
+                    if (isSelecting) {
+                        UserBubbleSelectableText(
+                            // The same characters the open fold shows, without its ellipsis; Copy has them all.
+                            text = SessionMentions.shown(text.take(UserBubbleFold.openCharacters), LocalSessionLinks.current),
+                            isPending = isPending,
+                            textDirection = bubbleDirection,
+                            onCopy = onCopy,
+                            onEndSelection = onEndSelection,
+                            modifier = Modifier.graphicsLayer { alpha = reveal.text.toFloat() },
+                        )
+                    }
+                },
+            ) { measurables, constraints ->
+                val shown = measurables[0].measure(constraints)
+                // Keep height unbounded: a tall open bubble can exceed Constraints' 262,142 px limit.
+                val selectable = measurables.getOrNull(1)?.measure(Constraints.fixedWidth(shown.width))
+                layout(shown.width, max(shown.height, selectable?.height ?: 0)) {
+                    shown.placeRelative(0, 0)
+                    selectable?.placeRelative(0, 0)
                 }
             }
         },
