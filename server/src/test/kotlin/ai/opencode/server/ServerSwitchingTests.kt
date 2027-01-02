@@ -133,6 +133,28 @@ class ServerSwitchingTests {
     }
 
     @Test
+    fun persistenceIDSurvivesSerializationAndFollowsCopy() {
+        val single = OpenCodeServer(url = "http://b.example", username = "user", password = "pw")
+        assertEquals(listOf("http://b.example"), single.candidateURLs)
+        assertEquals("user|http://b.example", single.persistenceID)
+
+        val several = single.copy(alternateURLs = listOf("http://a.example", "http://b.example", "http://a.example"))
+        assertEquals(listOf("http://b.example", "http://a.example"), several.candidateURLs)
+        assertEquals("user|http://a.example|http://b.example", several.persistenceID)
+        assertEquals("other|http://b.example", single.copy(username = "other").persistenceID)
+        assertEquals("user|http://c.example", single.copy(url = "http://c.example").persistenceID)
+
+        val encoded = Json.encodeToString(OpenCodeServer.serializer(), several)
+        assertEquals("""{"url":"http://b.example","username":"user","password":"pw","alternateURLs":["http://a.example","http://b.example","http://a.example"]}""", encoded)
+        val decoded = Json.decodeFromString(OpenCodeServer.serializer(), encoded)
+        assertEquals(several, decoded)
+        assertEquals(several.hashCode(), decoded.hashCode())
+        assertEquals(several.candidateURLs, decoded.candidateURLs)
+        assertEquals(several.persistenceID, decoded.persistenceID)
+        assertEquals(single.persistenceID, Json.decodeFromString(OpenCodeServer.serializer(), Json.encodeToString(OpenCodeServer.serializer(), single)).persistenceID)
+    }
+
+    @Test
     fun everyAddressTriedKeepsTheNameAndHeaders() {
         val server = OpenCodeServer(
             url = "http://a.example", username = "opencode", password = "", alternateURLs = listOf("http://b.example"),

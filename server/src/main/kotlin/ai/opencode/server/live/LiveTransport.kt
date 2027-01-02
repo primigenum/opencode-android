@@ -26,8 +26,10 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.serializer
 import okhttp3.Call
 import okhttp3.Callback
@@ -38,6 +40,7 @@ import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
@@ -89,14 +92,18 @@ internal inline fun <reified T> encodedBody(value: T, name: String = "request"):
 
 /** Decodes with a JSON-element walker; any shape mismatch is the V2-contract error. */
 internal fun <T> decoded(data: ByteArray, name: String = "server response", decode: (JsonElement) -> T): T =
-    try { decode(WireJson.parseToJsonElement(data.decodeToString())) } catch (_: Exception) {
+    mappingDecodeErrors(name) { decode(WireJson.parseToJsonElement(data.decodeToString())) }
+
+@OptIn(ExperimentalSerializationApi::class)
+internal fun <T> decoded(data: ByteArray, serializer: KSerializer<T>, name: String = "server response"): T =
+    mappingDecodeErrors(name) { WireJson.decodeFromStream(serializer, ByteArrayInputStream(data)) }
+
+private inline fun <T> mappingDecodeErrors(name: String, decode: () -> T): T =
+    try { decode() } catch (_: Exception) {
         throw OpenCodeClientError.contractMismatch(name)
     } catch (_: OutOfMemoryError) {
         throw OpenCodeClientError(localized(R.string.server_error_response_too_large))
     }
-
-internal fun <T> decoded(data: ByteArray, serializer: KSerializer<T>, name: String = "server response"): T =
-    decoded(data, name) { WireJson.decodeFromJsonElement(serializer, it) }
 
 internal inline fun <reified T> decodedAs(data: ByteArray, name: String = "server response"): T =
     decoded(data, serializer<T>(), name)

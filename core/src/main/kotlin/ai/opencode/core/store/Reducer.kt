@@ -32,8 +32,9 @@ fun <S, A, CS, CA> scope(
     child: Reducer<CS, CA>,
 ): Reducer<S, A> = Reducer { parent, parentAction ->
     val childAction = action(parentAction) ?: return@Reducer Reduced(parent)
-    val reduced = child.reduce(state(parent), childAction)
-    Reduced(setState(parent, reduced.state), reduced.effect.map(embed))
+    val before = state(parent)
+    val reduced = child.reduce(before, childAction)
+    Reduced(if (reduced.state !== before) setState(parent, reduced.state) else parent, reduced.effect.map(embed))
 }
 
 /**
@@ -58,7 +59,7 @@ fun <S, A, CS : Any, CA> ifLet(
     val beforeID = before?.let { PresentationCancelID(id, childID(it)) }
     if (presentation is PresentationAction.Presented && before != null) {
         val reduced = child.reduce(before, presentation.action)
-        next = setState(next, reduced.state)
+        if (reduced.state !== before) next = setState(next, reduced.state)
         effects += reduced.effect
             .map { embed(PresentationAction.Presented(it)) }
             .navigationScoped(beforeID!!)
@@ -98,7 +99,7 @@ fun <S, A, CS : Any, CA> ifLet(
     val beforeID = childState?.let { PresentationCancelID(slot, childID(it)) }
     if (childAction != null && childState != null) {
         val reduced = child.reduce(childState, childAction)
-        next = setState(next, reduced.state)
+        if (reduced.state !== childState) next = setState(next, reduced.state)
         effects += reduced.effect.map(embed).navigationScoped(beforeID!!).cancellable(beforeID)
     }
     val parentReduced = parent.reduce(next, parentAction)
@@ -136,18 +137,22 @@ fun <S, A, ID : Any, CS, CA> forEach(
         val list = elements(next)
         val index = list.indexOfFirst { elementID(it) == id }
         if (index >= 0) {
-            val reduced = child.reduce(list[index], childAction)
-            next = setElements(next, list.toMutableList().also { it[index] = reduced.state })
+            val before = list[index]
+            val reduced = child.reduce(before, childAction)
+            if (reduced.state !== before) next = setElements(next, list.toMutableList().also { it[index] = reduced.state })
             val navigationID = ForEachCancelID(slot, id)
             effects += reduced.effect.map { embed(id, it) }.navigationScoped(navigationID).cancellable(navigationID)
         }
     }
-    val before = elements(current).map(elementID).toSet()
+    val beforeList = elements(current)
     val parentReduced = parent.reduce(next, parentAction)
     next = parentReduced.state
     effects += parentReduced.effect
-    val removed = before - elements(next).map(elementID).toSet()
-    if (removed.isNotEmpty()) effects += Effect.cancel(removed.map { ForEachCancelID(slot, it) })
+    val afterList = elements(next)
+    if (beforeList !== afterList && beforeList.isNotEmpty()) {
+        val removed = beforeList.map(elementID).toSet() - afterList.map(elementID).toSet()
+        if (removed.isNotEmpty()) effects += Effect.cancel(removed.map { ForEachCancelID(slot, it) })
+    }
     Reduced(next, Effect.merge(effects))
 }
 

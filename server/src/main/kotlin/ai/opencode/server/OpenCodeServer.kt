@@ -7,6 +7,7 @@ import ai.opencode.server.internal.percentEncodeQueryComponent
 import ai.opencode.server.model.MachinePath
 import ai.opencode.server.model.trimmedWhitespace
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
@@ -77,14 +78,17 @@ data class OpenCodeServer(
     /** The address currently in use. Saved entries are deduplicated by [persistenceID]. */
     val id: String get() = url
 
+    /** Every address to try, primary first, deduplicated. */
+    @Transient
+    val candidateURLs: List<String> = if (alternateURLs.isEmpty()) listOf(url) else (listOf(url) + alternateURLs).distinct()
+
     /** Stable across whichever LAN/tailnet address won the latest connection. */
-    val persistenceID: String get() = (listOf(username) + candidateURLs.sorted()).joinToString("|")
+    @Transient
+    val persistenceID: String =
+        if (alternateURLs.isEmpty()) "$username|$url" else (listOf(username) + candidateURLs.sorted()).joinToString("|")
 
     /** The same server under a changed address set or username still replaces its old entry. */
     fun supersedes(saved: OpenCodeServer): Boolean = saved.persistenceID == persistenceID || saved.url == url
-
-    /** Every address to try, primary first, deduplicated. */
-    val candidateURLs: List<String> get() = (listOf(url) + alternateURLs).distinct()
 
     /**
      * Whether this server's origin is HTTPS: paired over HTTPS, or saved with an HTTPS address.

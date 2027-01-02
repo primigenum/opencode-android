@@ -105,7 +105,8 @@ fun <S, A> StoreOf<S, A>.collectState(): State<S> = states.collectAsState(initia
 @Composable
 fun <S, A, V> StoreOf<S, A>.observe(select: (S) -> V): State<V> {
     val flow = remember(this) { states.map(select).distinctUntilChanged() }
-    return flow.collectAsState(initial = select(state))
+    val initial = remember(this) { select(state) }
+    return flow.collectAsState(initial = initial)
 }
 
 /** [scope], remembered for this store: the form composables should use. */

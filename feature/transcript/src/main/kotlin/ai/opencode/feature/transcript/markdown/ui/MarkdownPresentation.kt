@@ -424,10 +424,16 @@ object MarkdownPresentation {
     /** Highlighted code: the source with its tokens' theme colours. */
     fun code(code: OpenCodeMarkdownBlock.HighlightedCode, colors: OpenCodeColors): AnnotatedString = buildAnnotatedString {
         append(breakJoinerRuns(code.source))
+        if (code.tokens.isEmpty()) return@buildAnnotatedString
+        val styles = arrayOfNulls<SpanStyle>(SyntaxTokenKind.entries.size)
         for (token in code.tokens) {
             val start = token.start.coerceIn(0, code.source.length)
             val end = token.end.coerceIn(start, code.source.length)
-            if (end > start) addStyle(SpanStyle(color = tokenColor(token.kind, colors)), start, end)
+            if (end > start) {
+                val style = styles[token.kind.ordinal]
+                    ?: SpanStyle(color = tokenColor(token.kind, colors)).also { styles[token.kind.ordinal] = it }
+                addStyle(style, start, end)
+            }
         }
     }
 

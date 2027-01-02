@@ -10,6 +10,7 @@ import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
 import ai.opencode.server.live.decoded
+import ai.opencode.server.live.decodedAs
 import ai.opencode.server.live.encodedPrompt
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeAgentMention
@@ -33,7 +34,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import org.junit.Assert.assertEquals
@@ -934,6 +937,41 @@ class WireRequestTests {
         assertEquals(tooLarge, expectClientError { call(streamed).awaitResponse(maxBytes = 16) }.message)
         assertEquals(16, call(ByteArray(16).toResponseBody()).awaitResponse(maxBytes = 16).body.size)
         assertEquals(tooLarge, expectClientError { decoded("{}".toByteArray()) { throw OutOfMemoryError() } }.message)
+    }
+
+    @Test
+    fun serializerDecodingMapsFailuresLikeElementDecoding() = runTest {
+        val body = """{"output":"caf\u00e9","cursor":5,"size":5,"extra":true}""".toByteArray()
+        assertEquals(OpenCodeShellOutputPage("caf\u00e9", 5, 5), decodedAs<OpenCodeShellOutputPage>(body))
+
+        val contract = OpenCodeClientError("The server response does not match the current OpenCode V2 contract.")
+        for (bad in listOf("", "{", """{"output":"x"}""", """{"output":"x","cursor":"many","size":1}""", "[]")) {
+            assertEquals(bad, contract, expectClientError { decodedAs<OpenCodeShellOutputPage>(bad.toByteArray()) })
+        }
+        assertEquals(
+            "The page does not match the current OpenCode V2 contract.",
+            expectClientError { decodedAs<OpenCodeShellOutputPage>("{}".toByteArray(), "page") }.message,
+        )
+
+        fun failing(error: Throwable) = object : KSerializer<String> by String.serializer() {
+            override fun deserialize(decoder: Decoder): String = throw error
+        }
+        assertEquals(contract, expectClientError { decoded("\"x\"".toByteArray(), failing(IllegalStateException())) })
+        assertEquals(
+            "The server\u2019s response is too large for this device.",
+            expectClientError { decoded("\"x\"".toByteArray(), failing(OutOfMemoryError())) }.message,
+        )
+    }
+
+    @Test
+    fun serializerDecodingReadsRawUtf8Bytes() {
+        val text = "café ☕ 🚀"
+        val bytes = "\"$text\"".encodeToByteArray()
+        assertEquals(16, bytes.size)
+        assertEquals(text, decoded(bytes, String.serializer()))
+
+        val body = """{"output":"$text","cursor":14,"size":14}""".encodeToByteArray()
+        assertEquals(OpenCodeShellOutputPage(text, 14, 14), decodedAs<OpenCodeShellOutputPage>(body))
     }
 
     @Test

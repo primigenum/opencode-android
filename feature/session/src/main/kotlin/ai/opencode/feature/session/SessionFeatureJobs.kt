@@ -13,6 +13,7 @@ import ai.opencode.feature.session.sheet.clientError
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeJob
+import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.SessionActivity
@@ -187,11 +188,25 @@ private fun State.ownsJob(job: OpenCodeJob): Boolean {
 }
 
 /** Running jobs owned by [sessionID] or any session below it; a subagent job belongs to the child it runs. */
-internal fun State.subagentJobIDs(sessionID: String, parents: Map<String, String> = familyParents): List<String> =
-    jobs.values.filter { job ->
+internal fun State.subagentJobIDs(sessionID: String): List<String> {
+    if (jobs.isEmpty()) return emptyList()
+    val parents = familyParents
+    return jobs.values.filter { job ->
         val owner = job.ownerSessionID
-        owner == sessionID || sessionID in SessionActivity.ancestors(setOf(owner), parents)
+        owner == sessionID || SessionActivity.hasAncestor(owner, sessionID, parents)
     }.map { it.id }
+}
+
+internal fun State.activeSubagentFilter(): ((OpenCodeSession) -> Boolean)? {
+    val selectedID = session?.id ?: return null
+    if (familySessions.isEmpty() || (activeFamilySessionIDs.isEmpty() && jobs.isEmpty())) return null
+    val parents = familyParents
+    val jobOwners = if (jobs.isEmpty()) emptySet() else SessionActivity.ancestors(jobs.values.mapTo(HashSet()) { it.ownerSessionID }, parents)
+    return { member ->
+        member.id != selectedID && (member.id in activeFamilySessionIDs || member.id in jobOwners) &&
+            SessionActivity.hasAncestor(member.id, selectedID, parents)
+    }
+}
 
 /** Drops the jobs a deleted session owned. */
 internal fun State.pruningJobs(ownedBy: String): State {
