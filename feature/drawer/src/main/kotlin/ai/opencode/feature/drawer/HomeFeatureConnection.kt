@@ -221,13 +221,15 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
     for ((sessionID, isRunning) in runChanges) {
         if (isRunning) snapshotActive += sessionID else snapshotActive -= sessionID
     }
-    s = s.copy(runChangesDuringRefresh = emptyMap())
+    val appliedAgents = s.agentsAppliedDuringRefresh
+    s = s.copy(runChangesDuringRefresh = emptyMap(), agentsAppliedDuringRefresh = emptyMap())
     snapshotActive.removeAll(recentlyDeleted)
     val previousUpdatedAt = s.sessions.associate { it.id to it.updatedAt }
     val localActivity = s.localActivity.toMutableMap()
     val locallyViewed = s.locallyViewedMilliseconds.toMutableMap()
     val snapshotSessions: List<OpenCodeSession> = incoming.sessions.filter { it.id !in recentlyDeleted }.map { listed ->
         var session = listed
+        appliedAgents[session.id]?.let { session = session.copy(agent = it) }
         localActivity[session.id]?.let { local ->
             if (session.updatedAt > local.serverUpdatedAt) {
                 localActivity -= session.id
@@ -367,7 +369,8 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
     val voiceNotified = notifyVoiceSnapshot(s, snapshotActive)
     s = voiceNotified.state
     var retry: Effect<Action> = Effect.none()
-    if (unattributed) {
+    val agentRaced = incoming.sessions.any { listed -> appliedAgents[listed.id]?.let { it != listed.agent } == true }
+    if (unattributed || agentRaced) {
         val refreshed = refreshSnapshot(s)
         s = refreshed.state
         retry = refreshed.effect
@@ -448,7 +451,7 @@ internal fun HomeFeature.refreshSnapshot(state: State): HomeReduced {
     val client = dependency(OpenCodeClient)
     val clock = dependency(Clock)
     return Reduced(
-        state,
+        if (state.agentsAppliedDuringRefresh.isEmpty()) state else state.copy(agentsAppliedDuringRefresh = emptyMap()),
         Effect.run<Action> { send ->
             clock.sleep(250.milliseconds)
             val snapshot = try {

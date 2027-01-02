@@ -809,7 +809,7 @@ class RequestAnswerTests {
                 familyPendingRequests = { _, _, directory ->
                     read.update { it + directory }
                     when (directory) {
-                        gone.directory -> throw OpenCodeClientError(message = OpenCodeClientError.FOLDER_GONE_MESSAGE)
+                        gone.directory -> throw OpenCodeClientError(message = OpenCodeClientError.FOLDER_GONE_MESSAGE, locationMissing = true)
                         running.directory -> OpenCodePendingRequests(permissions = listOf(childPermission), forms = emptyList())
                         else -> empty
                     }

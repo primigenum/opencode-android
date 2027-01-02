@@ -649,7 +649,7 @@ class SessionSheetTests {
         val store = h.sheetStore {
             client {
                 copy(
-                    forkSession = { _, id ->
+                    forkSession = { _, id, _ ->
                         assertEquals("ses_sheet", id)
                         forked
                     },
@@ -666,7 +666,7 @@ class SessionSheetTests {
 
     @Test fun failedForkStaysPut() = sessionTest { h ->
         val store = h.sheetStore {
-            client { copy(forkSession = { _, _ -> throw OpenCodeClientError(message = "Session not found", statusCode = 404) }) }
+            client { copy(forkSession = { _, _, _ -> throw OpenCodeClientError(message = "Session not found", statusCode = 404) }) }
         }
         openSheet(store)
         store.send(sheet(SessionSheetFeature.Action.ForkTapped)) { it.updatingSheet { copy(operation = SessionSheetFeature.Operation.Forking) } }
@@ -705,7 +705,7 @@ class SessionSheetTests {
             client {
                 copy(
                     capabilities = { _ -> throw OpenCodeClientError(message = "Offline") },
-                    forkSession = { _, _ ->
+                    forkSession = { _, _, _ ->
                         forks.update { it + 1 }
                         session("ses_fork", parentID = "ses_root")
                     },
@@ -732,7 +732,7 @@ class SessionSheetTests {
             client {
                 copy(
                     capabilities = { _ -> ServerCapabilities.forVersion("1.18.32") },
-                    forkSession = { _, _ ->
+                    forkSession = { _, _, _ ->
                         forks.update { it + 1 }
                         forked
                     },
@@ -765,7 +765,7 @@ class SessionSheetTests {
             client {
                 copy(
                     capabilities = { _ -> ServerCapabilities.forVersion("2.1.0") },
-                    forkSession = { _, _ ->
+                    forkSession = { _, _, _ ->
                         forks.update { it + 1 }
                         forked
                     },
@@ -795,7 +795,7 @@ class SessionSheetTests {
             client {
                 copy(
                     capabilities = { _ -> ServerCapabilities.forVersion("1.18.32") },
-                    forkSession = { _, _ ->
+                    forkSession = { _, _, _ ->
                         forks.update { it + 1 }
                         forked
                     },

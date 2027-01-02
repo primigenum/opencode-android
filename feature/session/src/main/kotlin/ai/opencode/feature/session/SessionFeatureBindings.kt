@@ -285,7 +285,7 @@ private fun SessionFeature.reduceVoice(state: State, action: PresentationAction<
         is VoiceFeature.DelegateAction.AgentApplied -> Reduced(state.agentApplied(delegate.agent, delegate.sessionID))
 
         is VoiceFeature.DelegateAction.AgentWaiting -> {
-            state.agentSelection.sessionAgents.update { it + (delegate.sessionID to delegate.agent) }
+            state.keepAgentWaiting(delegate.agent, delegate.sessionID)
             Reduced(state)
         }
 
@@ -428,7 +428,7 @@ internal fun applyAutocomplete(state: State, outcome: ComposerAutocompleteOutcom
     if (outcome.draft != next.draft) next = next.withDraft(outcome.draft)
     when (val command = outcome.command) {
         is ComposerCommandOutcome.Failed -> {
-            next = next.copy(isAwaitingReply = false)
+            next = next.copy(isAwaitingReply = false).droppingAgentApply(AgentApply.Source.Command)
             (command.failure.draft as? DraftState)?.let { next = next.keepAsDraft(it) }
             next = next.withDictationError(command.failure.error.message)
         }

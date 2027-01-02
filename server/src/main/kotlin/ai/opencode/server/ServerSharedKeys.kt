@@ -48,6 +48,10 @@ data class CachedHomeSnapshot(
     @Serializable(with = InstantSerializer::class) val capturedAt: Instant? = null,
 )
 
+/** An agent pick waiting for a session's next send. [over] is the agent the session ran as when it was picked. */
+@Serializable
+data class StoredAgentPick(val agent: String, val over: String? = null)
+
 /** The transcript cache: the last windows of recently opened sessions, bounded in count, age and bytes. */
 @Serializable
 data class CachedTranscriptSnapshots(
@@ -473,8 +477,11 @@ object ServerSharedKeys {
         emptyList(),
     )
 
-    /** Agent Selection: the agent picked in each session. */
-    val sessionAgents = SharedKey.fileStorage<Map<String, String>>(FileDirectory.Documents, "session-agents.json", emptyMap())
+    /** Agent Selection: the agent picked in each session that still waits to be applied. */
+    val sessionAgents = SharedKey.fileStorage<Map<String, StoredAgentPick>>(FileDirectory.Documents, "waiting-session-agents.json", emptyMap())
+
+    /** The picks builds before [sessionAgents] kept, applied ones included. */
+    val legacySessionAgents = SharedKey.fileStorage<Map<String, String>>(FileDirectory.Documents, "session-agents.json", emptyMap())
 
     /** The model each agent left in a session goes back to, by session and then agent. */
     val sessionAgentModels = SharedKey.fileStorage<Map<String, Map<String, OpenCodeModelRef>>>(

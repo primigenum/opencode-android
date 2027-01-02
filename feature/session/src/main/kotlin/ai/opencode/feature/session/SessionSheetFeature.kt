@@ -272,7 +272,7 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
                 val (server, sessionID) = state.server to state.sessionID
                 Reduced(
                     state.copy(operation = Operation.Forking),
-                    Effect.run { send -> send(Action.ForkFinished(clientResult { client.forkSession(server, sessionID) })) },
+                    Effect.run { send -> send(Action.ForkFinished(clientResult { client.forkSession(server, sessionID, null) })) },
                 )
             }
 

@@ -67,27 +67,41 @@ class RequestReviewTests {
         val permission = OpenCodePermissionRequest(id = "per_1", sessionID = "ses_1", action = "bash", resources = listOf("ls -la"), save = listOf("ls *", "git status *"))
         val dock = RequestDockFeature.State<Unit>(permissionRequests = listOf(permission), parkedComposer = Unit)
         val sent = mutableListOf<RequestDockFeature.Action>()
+        val frames = BroadcastFrameClock()
+        val recomposer = Recomposer(Dispatchers.Unconfined + frames)
+        val recomposing = CoroutineScope(Dispatchers.Unconfined + frames).launch { recomposer.runRecomposeAndApplyChanges() }
+        var frameTime = 0L
         val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         val view = ComposeView(controller.get())
+        view.setParentCompositionContext(recomposer)
         controller.get().setContentView(view)
+        fun settle() = repeat(4) {
+            Snapshot.sendApplyNotifications()
+            frameTime += 16_000_000L
+            frames.sendFrame(frameTime)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(16))
+            shadowOf(Looper.getMainLooper()).idle()
+        }
         try {
             view.setContent {
                 OpenCodeAppTheme {
                     RequestDockView(dock = dock, context = RequestDockContext(currentSessionID = "ses_1"), isKeyboardUp = false, send = { sent += it })
                 }
             }
-            pump(view)
-            val always = nodes(view, merging = true).single { it.tag() == "request-always" }
+            settle()
+            val always = singleTag(view, "request-always")
             assertEquals("ls *, git status *", always.config.getOrNull(SemanticsProperties.StateDescription))
             always.config[SemanticsActions.OnClick].action?.invoke()
-            pump(view)
+            settle()
             assertTrue("the fork's scope popover opens before sending", sent.isEmpty())
-            nodes(view, merging = true).single { it.tag() == "request-always-confirm" }
+            singleTag(view, "request-always-confirm")
                 .config[SemanticsActions.OnClick].action?.invoke()
-            pump(view)
+            settle()
             assertEquals(listOf(RequestDockFeature.Action.PermissionReplyTapped("per_1", OpenCodePermissionReply.Always)), sent)
         } finally {
             view.disposeComposition()
+            recomposer.cancel()
+            recomposing.cancel()
             controller.pause().stop().destroy()
             shadowOf(Looper.getMainLooper()).idle()
         }
@@ -173,26 +187,20 @@ class RequestReviewTests {
 
     private fun SemanticsNode.tag(): String? = config.getOrNull(SemanticsProperties.TestTag)
 
-    private fun pump(view: ComposeView) {
-        repeat(4) {
-            Snapshot.sendApplyNotifications()
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(16))
-            shadowOf(Looper.getMainLooper()).idle()
+    private fun singleTag(view: ComposeView, tag: String): SemanticsNode {
+        val all = nodes(view, merging = true)
+        val matches = all.filter { it.tag() == tag }
+        if (matches.size != 1) {
+            val tags = all.mapNotNull { it.tag() }
+            val windows = runCatching {
+                val cls = Class.forName("android.view.WindowManagerGlobal")
+                val instance = cls.getMethod("getInstance").invoke(null)
+                val field = cls.getDeclaredField("mViews").apply { isAccessible = true }
+                (field.get(instance) as List<*>).map { it?.javaClass?.name + ":" + (it as? View)?.width + "x" + (it as? View)?.height }
+            }.getOrElse { listOf("error:$it") }
+            throw AssertionError("expected one $tag, found ${matches.size}; tags=$tags; windows=$windows")
         }
-        relayout(view)
-    }
-
-    private fun relayout(view: ComposeView) {
-        if (view.width <= 0 || view.height <= 0) return
-        val widthSpec = View.MeasureSpec.makeMeasureSpec(view.width, View.MeasureSpec.EXACTLY)
-        val heightSpec = View.MeasureSpec.makeMeasureSpec(view.height, View.MeasureSpec.EXACTLY)
-        view.forceLayout()
-        view.measure(widthSpec, heightSpec)
-        view.layout(view.left, view.top, view.right, view.bottom)
-        val child = view.getChildAt(0) ?: return
-        child.forceLayout()
-        child.measure(widthSpec, heightSpec)
-        child.layout(0, 0, view.width, view.height)
+        return matches.single()
     }
 
     private fun nodes(view: ComposeView, merging: Boolean): List<SemanticsNode> {

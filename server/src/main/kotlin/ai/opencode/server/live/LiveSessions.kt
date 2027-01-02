@@ -22,6 +22,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.serialization.Serializable
 
 internal val WAIT_POLL_TIMEOUT = 120.seconds
+internal val REVERT_TIMEOUT = 30.seconds
+internal val FORK_TIMEOUT = 600.seconds
 
 /**
  * A long poll re-armed until the run settles. Each `/wait` and each active probe is sent
@@ -144,6 +146,7 @@ internal suspend fun requestGetSession(server: OpenCodeServer, sessionID: String
 @Serializable private data class ArchiveBody(val archived: Boolean)
 @Serializable private data class IdleBody(val idle: Long)
 @Serializable private data class MessageIDBody(val messageID: String)
+@Serializable private data class ForkBody(val before: String? = null)
 @Serializable private data class CreateBody(val id: String? = null, val location: Location) {
     @Serializable data class Location(val directory: String)
 }
@@ -218,16 +221,37 @@ internal suspend fun requestCompactSession(server: OpenCodeServer, sessionID: St
 internal suspend fun requestStageRevert(server: OpenCodeServer, sessionID: String, messageID: String) {
     // Staging the same boundary again restores the same snapshot, but a repeat behind a newer
     // one would move it: sent again only if it never left.
-    perform("/api/session/$sessionID/revert/stage", method = "POST", body = encodedBody(MessageIDBody(messageID)), server = server)
+    perform(
+        "/api/session/$sessionID/revert/stage",
+        method = "POST",
+        body = encodedBody(MessageIDBody(messageID)),
+        timeout = REVERT_TIMEOUT,
+        server = server,
+    )
 }
 
 internal suspend fun requestClearRevert(server: OpenCodeServer, sessionID: String) {
     // With nothing staged, clearing again changes nothing.
-    perform("/api/session/$sessionID/revert", method = "DELETE", idempotency = RequestIdempotency.Idempotent, server = server)
+    perform(
+        "/api/session/$sessionID/revert",
+        method = "DELETE",
+        timeout = REVERT_TIMEOUT,
+        idempotency = RequestIdempotency.Idempotent,
+        server = server,
+    )
 }
 
-internal suspend fun requestForkSession(server: OpenCodeServer, sessionID: String): OpenCodeSession =
-    session(request<DataPayload<SessionPayload>>("/api/session/$sessionID/fork", method = "POST", body = EMPTY_JSON_OBJECT, server = server).data)
+internal suspend fun requestForkSession(server: OpenCodeServer, sessionID: String, before: String?): OpenCodeSession =
+    session(
+        request<DataPayload<SessionPayload>>(
+            "/api/session/$sessionID/fork",
+            method = "POST",
+            body = encodedBody(ForkBody(before)),
+            timeout = FORK_TIMEOUT,
+            connectTimeout = DEFAULT_TIMEOUT,
+            server = server,
+        ).data,
+    )
 
 internal suspend fun requestExportSession(server: OpenCodeServer, sessionID: String): ByteArray =
     perform("/api/experimental/session/$sessionID/export", timeout = 60.seconds, server = server).data

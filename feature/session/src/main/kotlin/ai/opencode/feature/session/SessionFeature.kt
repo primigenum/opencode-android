@@ -415,6 +415,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             val revertChanged: Boolean = false,
             /** The session moved folders while this read was in flight. */
             val directoryChanged: Boolean = false,
+            val agentChanged: Boolean = false,
         )
 
         // region Nested types
@@ -719,6 +720,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ModelApplied(val sessionID: String, val model: OpenCodeModelRef) : Action
         /** Agent Selection (`SessionFeatureAgents.kt`). */
         data class AgentApplied(val sessionID: String, val agent: String) : Action
+        data class AgentApplyDropped(val source: AgentApply.Source) : Action
         data object AgentsRequested : Action
         /** The server's agents changed (`agent.updated`). */
         data object AgentsChanged : Action

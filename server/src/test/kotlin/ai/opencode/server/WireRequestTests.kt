@@ -944,7 +944,7 @@ class WireRequestTests {
         val body = """{"output":"caf\u00e9","cursor":5,"size":5,"extra":true}""".toByteArray()
         assertEquals(OpenCodeShellOutputPage("caf\u00e9", 5, 5), decodedAs<OpenCodeShellOutputPage>(body))
 
-        val contract = OpenCodeClientError("The server response does not match the current OpenCode V2 contract.")
+        val contract = OpenCodeClientError.contractMismatch()
         for (bad in listOf("", "{", """{"output":"x"}""", """{"output":"x","cursor":"many","size":1}""", "[]")) {
             assertEquals(bad, contract, expectClientError { decodedAs<OpenCodeShellOutputPage>(bad.toByteArray()) })
         }

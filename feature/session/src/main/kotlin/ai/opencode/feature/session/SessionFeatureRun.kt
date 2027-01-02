@@ -61,8 +61,8 @@ internal fun SessionFeature.reduceRunLifecycle(
         }
     }
     is Action.SessionCreated -> sessionCreated(state, action)
-    is Action.PromptFailed -> promptFailed(state, action)
-    is Action.PromptAdmitted -> promptAdmitted(state, action)
+    is Action.PromptFailed -> promptFailed(state.droppingAgentApply(AgentApply.Source.Send(action.pending.messageID)), action)
+    is Action.PromptAdmitted -> promptAdmitted(state.droppingAgentApply(AgentApply.Source.Send(action.messageID)), action)
     is Action.ReplyCompleted ->
         // A successful idle wait is the same boundary as the SSE execution ending. Serialize its
         // final read behind any older refresh too.

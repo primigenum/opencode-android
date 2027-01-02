@@ -37,6 +37,7 @@ import ai.opencode.feature.voice.VoiceWorkTarget
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.StoredAgentPick
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
@@ -670,7 +671,7 @@ class VoiceFeatureTestsScreenSession {
     @Test fun agentSelectionOffSendsACallsRequestWithoutAnAgent() = sessionTest { h ->
         val calls = LockIsolated(listOf<String>())
         val state = h.makeState(session = session.copy(agent = "build"))
-        state.agentSelection.sessionAgents.set(mapOf("ses_voice" to "plan"))
+        state.agentSelection.sessionAgents.set(mapOf("ses_voice" to StoredAgentPick(agent = "plan", over = "build")))
         state.agentSelection.isEnabled.set(false)
         val store = h.agentCallStore(state, calls)
         store.send(delegate("c1", "Fix the test"))

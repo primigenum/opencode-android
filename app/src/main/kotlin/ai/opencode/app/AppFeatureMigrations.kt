@@ -15,6 +15,7 @@ import ai.opencode.feature.settings.whatsnew.all
 import ai.opencode.feature.transcript.SessionSeenWatermarks
 import ai.opencode.feature.transcript.sessionSeenWatermarks
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
 
 // Preferences saved by earlier builds, moved once at launch.
 
@@ -55,7 +56,13 @@ private fun recordInstallHistory(store: SharedStore, savedServers: List<OpenCode
 
 /** Runs in [AppFeature.State.initial], before Home restores the saved server. */
 internal fun migrateBeforeRestore() {
-    retireNewMessagesDivider(dependency(SharedStore))
+    val store = dependency(SharedStore)
+    retireNewMessagesDivider(store)
+    retireLegacySessionAgents(store)
+}
+
+internal fun retireLegacySessionAgents(store: SharedStore) {
+    if (store.contains(ServerSharedKeys.legacySessionAgents)) store.remove(ServerSharedKeys.legacySessionAgents)
 }
 
 /** Clears the stale seen watermarks once, so they fall back to the server's viewed time. */

@@ -81,6 +81,8 @@ class WireFixture(
         val body: ByteArray,
         /** The client's read timeout, in seconds. */
         val timeoutInterval: Double = 0.0,
+        val connectTimeoutInterval: Double = 0.0,
+        val writeTimeoutInterval: Double = 0.0,
         val url: HttpUrl,
     ) {
         /** `"GET /api/info"`: the method and path, for matching and assertions. */
@@ -133,6 +135,8 @@ class WireFixture(
             headers = headers,
             body = body,
             timeoutInterval = chain.readTimeoutMillis() / 1000.0,
+            connectTimeoutInterval = chain.connectTimeoutMillis() / 1000.0,
+            writeTimeoutInterval = chain.writeTimeoutMillis() / 1000.0,
             url = urlRequest.url,
         )
         synchronized(lock) { captured += request }

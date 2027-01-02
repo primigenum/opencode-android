@@ -606,6 +606,13 @@ private fun SessionFeature.refreshResponse(
         } else if (refresh.observedIsRead) {
             s = s.adoptServerModel(observed.model)
         }
+        if (!refresh.observedIsRead || inFlight.agentChanged) {
+            observed = observed.copy(agent = current.agent)
+        } else {
+            val (adopted, kept) = s.adoptServerAgent(observed)
+            s = adopted
+            observed = kept
+        }
     }
     s = s.updateObservedSession(observed)
     return Reduced(
@@ -745,7 +752,7 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
         if (sessionTimers.watchdog || s.watchdogSchedule != null) {
             s = s.copy(watchdogSchedule = null, watchdogGeneration = s.watchdogGeneration + 1)
         }
-        s = s.copy(isUndoingLastMessage = false, familyRead = CoalescedRead()).supersedeRunWork()
+        s = s.copy(isUndoingLastMessage = false, familyRead = CoalescedRead()).supersedeRunWork().droppingAgentApply(AgentApply.Source.Command)
     }
     s = s.copy(inheritsLiveWork = false)
     val dictation = dictation

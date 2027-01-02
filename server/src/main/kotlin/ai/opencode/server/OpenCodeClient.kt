@@ -264,8 +264,8 @@ data class OpenCodeClient(
     val stageRevert: suspend (server: OpenCodeServer, sessionID: String, messageID: String) -> Unit,
     /** Redo: brings back what `stageRevert` hid, files included. */
     val clearRevert: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
-    /** Copies the whole session into a new root session. */
-    val forkSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
+    /** Copies the session, or its history before message `before`, into a new root session. */
+    val forkSession: suspend (server: OpenCodeServer, sessionID: String, before: String?) -> OpenCodeSession,
     /** The `SessionTransfer` JSON body (`{"data": {"info", "messages"}}`). */
     val exportSession: suspend (server: OpenCodeServer, sessionID: String) -> ByteArray,
     val historyPage: suspend (server: OpenCodeServer, sessionID: String, cursor: String?) -> OpenCodeTranscriptPage,
@@ -548,7 +548,7 @@ data class OpenCodeClient(
                     compactSession = { _, _ -> unimplemented("compactSession") },
                     stageRevert = { _, _, _ -> unimplemented("stageRevert") },
                     clearRevert = { _, _ -> unimplemented("clearRevert") },
-                    forkSession = { _, _ -> unimplemented("forkSession") },
+                    forkSession = { _, _, _ -> unimplemented("forkSession") },
                     exportSession = { _, _ -> unimplemented("exportSession") },
                     historyPage = { _, _, _ -> unimplemented("historyPage") },
                     serverCapabilities = { OpenCodeServerCapabilities.empty },

@@ -268,7 +268,8 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
         if (selected == null || selected.id != action.session.id) {
             Reduced(state)
         } else {
-            val next = state.updateObservedSession(action.session)
+            val (adopted, observed) = state.adoptServerAgent(action.session)
+            val next = adopted.updateObservedSession(observed)
             // Home's list snapshot is metadata only. The event/reconnect/resume that caused it
             // already routes through the single content owner.
             if (next.streamIsHealthy) Reduced(next) else Reduced(next, Effect.send(Action.RefreshRequested(RefreshReason.Snapshot)))

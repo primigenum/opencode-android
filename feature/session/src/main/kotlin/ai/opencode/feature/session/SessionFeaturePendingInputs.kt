@@ -137,7 +137,11 @@ internal fun SessionFeature.reducePendingInputs(state: State, action: Action): R
             }
             val effects = mutableListOf(change)
             if (pick != null && pick == next.pendingModel) effects += applyQueuedPick(pick, session.id, next.server)
-            if (agentPick != null && agentPick == next.sendAgent) effects += applyQueuedAgentPick(agentPick, session.id, next.server)
+            if (agentPick != null && agentPick == next.sendAgent) {
+                val applied = applyQueuedAgentPick(agentPick, session.id, next)
+                next = applied.state
+                effects += applied.effect
+            }
             return Reduced(next, Effect.merge(effects))
         }
 
