@@ -175,7 +175,7 @@ private suspend fun stopFailed(calls: List<suspend () -> Unit>): Boolean = corou
 }
 
 /** The session's parents, as far as its family is known. */
-private val State.familyParents: Map<String, String>
+internal val State.familyParents: Map<String, String>
     get() = HashMap<String, String>().also { parents -> for (member in familySessions) member.parentID?.let { parents[member.id] = it } }
 
 /**

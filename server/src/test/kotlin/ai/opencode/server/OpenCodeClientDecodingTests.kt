@@ -300,6 +300,31 @@ class OpenCodeClientDecodingTests {
         }
     }
 
+    @Test
+    fun sessionDecodesCodemodeRunIDOnlyForMatchingChildID() = runTest {
+        fun body(id: String, metadata: String?) = buildString {
+            append("""{"id":"$id","projectID":"p","title":"Worker","location":{"directory":"/project"},"time":{"updated":2000}""")
+            if (metadata != null) append(""","metadata":$metadata""")
+            append("}")
+        }
+        val payloads = mapOf(
+            "ses_worker" to body("ses_worker", """{"codemodeAgent":{"childID":"ses_worker","kind":"worker","runID":"cm_1","structured":false},"other":1}"""),
+            "ses_child" to body("ses_child", """{"codemodeAgent":{"childID":"ses_worker","kind":"worker","runID":"cm_1","structured":false}}"""),
+            "ses_empty" to body("ses_empty", """{"codemodeAgent":{"childID":"ses_empty","runID":""}}"""),
+            "ses_plain" to body("ses_plain", null),
+        )
+        val fixture = WireFixture { request ->
+            val id = request.route.removePrefix("GET /api/session/")
+            payloads[id]?.let { Reply.Json(200, """{"data":$it}""") } ?: Reply.status(404)
+        }
+        withFixture(fixture) {
+            assertEquals("cm_1", OpenCodeClient.liveValue.getSession(fixture.server, "ses_worker").codemodeRunID)
+            assertNull(OpenCodeClient.liveValue.getSession(fixture.server, "ses_child").codemodeRunID)
+            assertNull(OpenCodeClient.liveValue.getSession(fixture.server, "ses_empty").codemodeRunID)
+            assertNull(OpenCodeClient.liveValue.getSession(fixture.server, "ses_plain").codemodeRunID)
+        }
+    }
+
     /** The Archived page asks for archived roots, searched on the server; Unarchive patches `archived: false`. */
     @Test
     fun archivedSessionsListAndUnarchive() = runTest {

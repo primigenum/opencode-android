@@ -9,6 +9,7 @@
     <string name="session_background_work_collapsed_description">جمع‌شده</string>
     <string name="session_background_work_expanded_description">بازشده</string>
     <string name="session_background_work_open_subagent_label">باز کردن جلسه عامل فرعی</string>
+    <string name="session_background_work_subagent_of">عامل فرعی %1$s</string>
     <string name="session_background_work_show_shell_label">نمایش خروجی پوسته</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">نمایش هدف</string>

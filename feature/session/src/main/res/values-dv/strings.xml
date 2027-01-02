@@ -9,6 +9,7 @@
     <string name="session_background_work_collapsed_description">ކުޑަކޮށްފައި</string>
     <string name="session_background_work_expanded_description">ފުޅާކޮށްފައި</string>
     <string name="session_background_work_open_subagent_label">ސަބްއޭޖެންޓުގެ ސެޝަން ހުޅުވާ</string>
+    <string name="session_background_work_subagent_of">%1$s ގެ ސަބްއޭޖެންޓު</string>
     <string name="session_background_work_show_shell_label">ޝެލްގެ އައުޓްޕުޓް ދައްކާ</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">ލަނޑުދަނޑި ދައްކާ</string>

@@ -185,10 +185,17 @@ internal data class SessionPayload(
     val agent: String? = null,
     val cost: Double? = null,
     val revert: RevertPayload? = null,
+    val metadata: SessionMetadataPayload? = null,
 )
 
 @Serializable
 internal data class RevertPayload(val messageID: String)
+
+@Serializable
+internal data class SessionMetadataPayload(val codemodeAgent: CodemodeAgentPayload? = null)
+
+@Serializable
+internal data class CodemodeAgentPayload(val childID: String? = null, val runID: String? = null)
 
 @Serializable
 internal data class ProviderInfoPayload(val id: String, val name: String? = null) {

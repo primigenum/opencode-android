@@ -9,6 +9,7 @@
     <string name="session_background_work_collapsed_description">ჩაკეცილი</string>
     <string name="session_background_work_expanded_description">გაშლილი</string>
     <string name="session_background_work_open_subagent_label">ქვეაგენტის სესიის გახსნა</string>
+    <string name="session_background_work_subagent_of">%1$s-ის ქვეაგენტი</string>
     <string name="session_background_work_show_shell_label">გარსის შედეგის ჩვენება</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">მიზნის ჩვენება</string>

@@ -9,6 +9,7 @@
     <string name="session_background_work_collapsed_description">Zbalené</string>
     <string name="session_background_work_expanded_description">Rozbalené</string>
     <string name="session_background_work_open_subagent_label">Otvoriť reláciu subagenta</string>
+    <string name="session_background_work_subagent_of">Subagent pre %1$s</string>
     <string name="session_background_work_show_shell_label">Zobraziť výstup shellu</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Zobraziť cieľ</string>

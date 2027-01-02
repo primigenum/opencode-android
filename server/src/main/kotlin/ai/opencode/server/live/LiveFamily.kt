@@ -420,4 +420,8 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     cost = payload.cost,
     revertMessageID = payload.revert?.messageID,
     archivedMilliseconds = payload.time.archived?.value,
+    codemodeRunID = payload.metadata?.codemodeAgent
+        ?.takeIf { it.childID == payload.id }
+        ?.runID
+        ?.takeIf { it.isNotEmpty() },
 )

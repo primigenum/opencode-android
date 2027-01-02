@@ -9,6 +9,7 @@
     <string name="session_background_work_collapsed_description">Diruntuhkan</string>
     <string name="session_background_work_expanded_description">Dikembangkan</string>
     <string name="session_background_work_open_subagent_label">Buka sesi subagen</string>
+    <string name="session_background_work_subagent_of">Subagen bagi %1$s</string>
     <string name="session_background_work_show_shell_label">Tunjukkan keluaran shell</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Tunjukkan matlamat</string>
