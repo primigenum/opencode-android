@@ -73,7 +73,10 @@ internal fun SessionFeature.reduceHistory(
         if (state.isLoadingEarlier || !state.hasEarlierItems || state.session == null) {
             Reduced(state)
         } else {
-            val loaded = loadEarlierHistory(state.copy(visibleLimit = state.visibleLimit + 40).pinBrowsingWindowIfNeeded())
+            // From the row the window really starts at: a tool group longer than a page is already
+            // whole, so counting inside it would show nothing new.
+            val shown = maxOf(state.visibleLimit, state.items.size - state.windowStart)
+            val loaded = loadEarlierHistory(state.copy(visibleLimit = shown + 40).pinBrowsingWindowIfNeeded())
             // Paging back in is browsing: the window mustn't settle under it.
             Reduced(loaded.state, Effect.merge(Effect.cancel(CancelID.WindowReset), loaded.effect))
         }
