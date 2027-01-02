@@ -1,9 +1,11 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.dependencies.BackgroundTimeClient
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.LockIsolated
@@ -14,6 +16,7 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveBounded
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
 import ai.opencode.feature.drawer.VoiceHomeTestSupport.copy
 import ai.opencode.feature.drawer.VoiceHomeTestSupport.live
+import ai.opencode.feature.drawer.VoiceHomeTestSupport.openingScreens
 import ai.opencode.feature.drawer.VoiceHomeTestSupport.receiveVoice
 import ai.opencode.feature.drawer.VoiceHomeTestSupport.voice
 import ai.opencode.feature.drawer.VoiceHomeTestSupport.voiceCall
@@ -30,6 +33,7 @@ import ai.opencode.feature.voice.DotScopeSimulation
 import ai.opencode.feature.voice.RealtimePreflightClient
 import ai.opencode.feature.voice.VoiceCallEvent
 import ai.opencode.feature.voice.VoiceFeature
+import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -198,6 +202,90 @@ class VoiceLiveActivityTests {
         assertNull(store.state.sessionDetail?.voice)
         settle()
         assertEquals(1, ends.value)
+        h.skipInFlightEffects()
+    }
+
+    private suspend fun HomeFeatureTestSupport.Harness.leftDuringACall(
+        clock: TestClock,
+        closed: LockIsolated<Int>,
+    ): TestStore<HomeFeature.State, HomeFeature.Action> {
+        val state = state {
+            home().withCall(VoiceFeature.State(server, session).live())
+                .let { it.copy(connection = it.connection.copy(isStreaming = true)) }
+        }
+        val store = store(state) {
+            this[DateClient] = DateClient.constant(t0)
+            this[Clock] = clock
+            this[BackgroundTimeClient] = BackgroundTimeClient { _, seconds -> clock.sleep(seconds) }
+            val stream = flow<OpenCodeServerEvent> {
+                try {
+                    emit(OpenCodeServerEvent.Connected)
+                    awaitCancellation()
+                } finally {
+                    closed.increment()
+                }
+            }
+            this[OpenCodeClient] = OpenCodeClient.testValue.openingScreens { session }.copy(
+                events = { stream },
+                homeSnapshot = { OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session), activeSessionIDs = emptySet()) },
+                homeAttention = { _, _, _ -> emptySet() },
+            )
+        }
+        store.exhaustive = false
+        store.send(HomeFeature.Action.NetworkRerouted)
+        store.receive(HomeFeature.Action.ServerConnected(server))
+        store.send(HomeFeature.Action.SceneEnteredBackground)
+        settle()
+        assertTrue(store.state.hasLiveCall)
+        return store
+    }
+
+    @Test fun aLiveCallKeepsTheStreamInTheBackgroundUntilItEnds() = homeTest { h ->
+        val clock = TestClock()
+        val closed = LockIsolated(0)
+        val store = h.leftDuringACall(clock, closed)
+
+        clock.advance(HomeFeature.liveUpdatesAfterLeaving)
+        store.receive(HomeFeature.Action.LiveUpdatesHoldEnded(1))
+        settle()
+        assertTrue(store.state.connection.liveUpdatesHoldExpired)
+        assertTrue(store.state.isEventStreamLive)
+        assertEquals(0, closed.value)
+
+        store.send(HomeFeature.Action.detail(SessionFeature.Action.Voice(PresentationAction.Dismiss)))
+        store.receive(HomeFeature.Action.LiveUpdatesHoldEnded(1))
+        settle()
+        assertEquals(false, store.state.isEventStreamLive)
+        assertEquals(1, closed.value)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aCallEndingDuringTheBackgroundHoldLeavesTheStreamUntilTheHoldEnds() = homeTest { h ->
+        val clock = TestClock()
+        val closed = LockIsolated(0)
+        val store = h.leftDuringACall(clock, closed)
+
+        store.send(HomeFeature.Action.LiveUpdatesHoldEnded(0))
+        assertEquals(false, store.state.connection.liveUpdatesHoldExpired)
+
+        clock.advance(10.seconds)
+        store.send(HomeFeature.Action.detail(SessionFeature.Action.Voice(PresentationAction.Dismiss)))
+        settle()
+        store.skipReceivedActions()
+        assertEquals(false, store.state.hasLiveCall)
+        assertTrue(store.state.isEventStreamLive)
+
+        clock.advance(HomeFeature.liveUpdatesAfterLeaving - 11.seconds)
+        settle()
+        store.skipReceivedActions()
+        assertTrue(store.state.isEventStreamLive)
+        assertEquals(0, closed.value)
+
+        clock.advance(1.seconds)
+        store.receive(HomeFeature.Action.LiveUpdatesHoldEnded(1))
+        settle()
+        assertEquals(false, store.state.isEventStreamLive)
+        assertEquals(1, closed.value)
         h.skipInFlightEffects()
     }
 

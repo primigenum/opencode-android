@@ -36,6 +36,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.isActive
@@ -118,6 +119,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         val offlineGraceElapsed: Boolean = false,
         /** Left for the background and not yet active again. */
         val isInBackground: Boolean = false,
+        val backgroundGeneration: Int = 0,
+        val liveUpdatesHoldExpired: Boolean = false,
     ) {
         @Suppress("EnumEntryName")
         enum class ConnectionStatus { reconnecting, connected, disconnected }
@@ -150,6 +153,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
     sealed interface Action {
         data object Task : Action
         data object SceneEnteredBackground : Action
+        data class LiveUpdatesHoldEnded(val generation: Int) : Action
 
         /** The app became active again (from the background, or from a brief interruption such as the notification shade). */
         data object SceneBecameActive : Action
@@ -193,7 +197,11 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
         Action.SceneEnteredBackground -> {
             // Nothing reads as Offline while nobody is looking; coming back starts the reconnect over.
-            val next = state.copy(isInBackground = true).settleRecovery()
+            val next = state.copy(
+                isInBackground = true,
+                backgroundGeneration = state.backgroundGeneration + 1,
+                liveUpdatesHoldExpired = false,
+            ).settleRecovery()
             val grace: Effect<Action> = Effect.merge(
                 Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
                 Effect.cancel(HomeFeature.CancelID.RouteProbe),
@@ -203,28 +211,39 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             } else {
                 // Hold the live stream briefly so a quick return has already caught up.
                 val backgroundTime = dependency(BackgroundTimeClient)
+                val generation = next.backgroundGeneration
                 Reduced(
                     next,
                     Effect.merge(
                         grace,
-                        Effect.run<Action> { backgroundTime.hold("Live updates", HomeFeature.liveUpdatesAfterLeaving) }
-                            .cancellable(HomeFeature.CancelID.LiveUpdatesAfterLeaving, cancelInFlight = true),
+                        Effect.run<Action> { send ->
+                            backgroundTime.hold("Live updates", HomeFeature.liveUpdatesAfterLeaving)
+                            currentCoroutineContext().ensureActive()
+                            send(Action.LiveUpdatesHoldEnded(generation))
+                        }.cancellable(HomeFeature.CancelID.LiveUpdatesAfterLeaving, cancelInFlight = true),
                     ),
                 )
             }
         }
 
+        is Action.LiveUpdatesHoldEnded ->
+            if (!state.isInBackground || action.generation != state.backgroundGeneration) {
+                Reduced(state)
+            } else {
+                Reduced(state.copy(isEventStreamLive = false), Effect.cancel(HomeFeature.CancelID.Events))
+            }
+
         Action.SceneBecameActive -> {
             val silence = dependency(ServerLinkClient).streamSilence(state.server.persistenceID)
             val resyncs = state.resyncsWhenActive(silence)
-            val next = state.copy(isInBackground = false)
+            val next = state.copy(isInBackground = false, liveUpdatesHoldExpired = false)
             if (resyncs) {
                 resync(next, visible = false, reason = ServerLinkReset.Foreground)
             } else {
                 // A healthy stream stays up, but the route may have changed while the app was
                 // covered: probe the addresses beside it instead of restarting it blindly.
                 val probe = if (next.isStreaming && next.isEventStreamLive) probeRoute(next.server) else Effect.none()
-                Reduced(next, probe)
+                Reduced(next, Effect.merge(Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving), probe))
             }
         }
 

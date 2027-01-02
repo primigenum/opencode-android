@@ -30,11 +30,14 @@ import ai.opencode.server.retry.NetworkPathClient
 import ai.opencode.server.retry.RetryPolicy
 import ai.opencode.server.retry.TransportFailure
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -516,7 +519,7 @@ class ServerLinkConnectionTests {
         store.receive(HomeConnectionFeature.Action.ServerConnected(server)) {
             it.copy(hasConnected = true, isEventStreamLive = true)
         }
-        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true) }
+        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true, backgroundGeneration = 1) }
         live.close(IOException("The network connection was lost."))
         store.receive(HomeConnectionFeature.Action.ConnectionLost) {
             it.copy(
@@ -530,6 +533,168 @@ class ServerLinkConnectionTests {
         assertFalse(store.state.isRecovering)
         clock.advance(HomeFeature.lastKnownActivityLifetime)
         store.receive(HomeConnectionFeature.Action.LastKnownActivityExpired) { it.copy(lastKnownActivityDeadline = null) }
+        store.finish()
+    }
+
+    private class OpenStreams(private val connects: Boolean = true) {
+        val opened = AtomicInteger(0)
+        val closed = AtomicInteger(0)
+
+        fun open(): Flow<OpenCodeServerEvent> = flow {
+            opened.incrementAndGet()
+            try {
+                if (connects) emit(OpenCodeServerEvent.Connected)
+                awaitCancellation()
+            } finally {
+                closed.incrementAndGet()
+            }
+        }
+    }
+
+    private fun TestScope.heldStore(
+        clock: TestClock,
+        streams: OpenStreams,
+        holdCancelled: AtomicBoolean = AtomicBoolean(false),
+        state: HomeConnectionFeature.State = HomeConnectionFeature.State(server = server, isStreaming = true),
+    ) = TestStore(state, HomeConnectionFeature(), this) {
+        this[Clock] = clock
+        this[ServerLinkClient] = this[ServerLinkClient].copy(streamSilence = { 1.seconds })
+        this[BackgroundTimeClient] = BackgroundTimeClient { _, seconds ->
+            try {
+                clock.sleep(seconds)
+            } catch (cancelled: CancellationException) {
+                holdCancelled.set(true)
+                throw cancelled
+            }
+        }
+        this[OpenCodeClient] = this[OpenCodeClient].copy(events = { streams.open() })
+    }
+
+    private suspend fun TestStore<HomeConnectionFeature.State, HomeConnectionFeature.Action>.connectAndLeave() {
+        send(HomeConnectionFeature.Action.NetworkRerouted)
+        receive(HomeConnectionFeature.Action.ServerConnected(server)) {
+            it.copy(hasConnected = true, isEventStreamLive = true)
+        }
+        send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true, backgroundGeneration = 1) }
+    }
+
+    @Test fun theStreamClosesWhenTheBackgroundHoldEndsAndTheReturnReconnects() = runTest {
+        val clock = TestClock()
+        val streams = OpenStreams()
+        val store = heldStore(clock, streams)
+        store.connectAndLeave()
+
+        clock.advance(HomeFeature.liveUpdatesAfterLeaving - 1.seconds)
+        assertTrue(store.state.isEventStreamLive)
+        assertEquals(0, streams.closed.get())
+
+        clock.advance(1.seconds)
+        store.receive(HomeConnectionFeature.Action.LiveUpdatesHoldEnded(1)) { it.copy(isEventStreamLive = false) }
+        assertEquals(1, streams.closed.get())
+        assertEquals(HomeConnectionFeature.State.ConnectionStatus.connected, store.state.displayedStatus)
+        clock.advance(HomeFeature.lastKnownActivityLifetime)
+        assertEquals("No background reconnect loop", 1, streams.opened.get())
+
+        store.send(HomeConnectionFeature.Action.SceneBecameActive) { it.copy(isInBackground = false) }
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server)) { it.copy(isEventStreamLive = true) }
+        assertEquals(2, streams.opened.get())
+        store.skipInFlightEffects()
+    }
+
+    @Test fun returningBeforeTheBackgroundHoldEndsCancelsIt() = runTest {
+        val clock = TestClock()
+        val streams = OpenStreams()
+        val holdCancelled = AtomicBoolean(false)
+        val store = heldStore(clock, streams, holdCancelled)
+        store.connectAndLeave()
+
+        clock.advance(10.seconds)
+        store.send(HomeConnectionFeature.Action.SceneBecameActive) {
+            it.copy(isInBackground = false, isEventStreamLive = false)
+        }
+        assertTrue(holdCancelled.get())
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server)) { it.copy(isEventStreamLive = true) }
+        assertEquals(2, streams.opened.get())
+
+        clock.advance(HomeFeature.liveUpdatesAfterLeaving)
+        store.send(HomeConnectionFeature.Action.SceneBecameActive)
+        assertTrue(store.state.isEventStreamLive)
+        assertEquals(2, streams.opened.get())
+        assertEquals(1, streams.closed.get())
+        store.skipInFlightEffects()
+    }
+
+    @Test fun becomingActiveWithoutAResyncAlsoCancelsTheBackgroundHold() = runTest {
+        val holdCancelled = AtomicBoolean(false)
+        val state = HomeConnectionFeature.State(server = server, isStreaming = true, isEventStreamLive = true, credentialsRejected = true)
+        val store = heldStore(TestClock(), OpenStreams(), holdCancelled, state)
+        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true, backgroundGeneration = 1) }
+        store.send(HomeConnectionFeature.Action.SceneBecameActive) { it.copy(isInBackground = false) }
+        assertTrue(holdCancelled.get())
+        store.finish()
+    }
+
+    @Test fun aBackgroundHoldEndingAfterTheReturnChangesNothing() = runTest {
+        val streams = OpenStreams()
+        val store = heldStore(TestClock(), streams)
+        store.connectAndLeave()
+        store.send(HomeConnectionFeature.Action.SceneBecameActive) {
+            it.copy(isInBackground = false, isEventStreamLive = false)
+        }
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server)) { it.copy(isEventStreamLive = true) }
+
+        store.send(HomeConnectionFeature.Action.LiveUpdatesHoldEnded(1))
+        assertTrue(store.state.isEventStreamLive)
+        assertEquals(1, streams.closed.get())
+        store.skipInFlightEffects()
+    }
+
+    @Test fun anEarlierBackgroundHoldEndingAfterLeavingAgainChangesNothing() = runTest {
+        val clock = TestClock()
+        val streams = OpenStreams()
+        val store = heldStore(clock, streams)
+        store.connectAndLeave()
+        store.send(HomeConnectionFeature.Action.SceneBecameActive) {
+            it.copy(isInBackground = false, isEventStreamLive = false)
+        }
+        store.receive(HomeConnectionFeature.Action.ServerConnected(server)) { it.copy(isEventStreamLive = true) }
+        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) {
+            it.copy(isInBackground = true, backgroundGeneration = 2)
+        }
+
+        store.send(HomeConnectionFeature.Action.LiveUpdatesHoldEnded(1))
+        assertTrue(store.state.isEventStreamLive)
+        assertEquals(1, streams.closed.get())
+
+        clock.advance(HomeFeature.liveUpdatesAfterLeaving)
+        store.receive(HomeConnectionFeature.Action.LiveUpdatesHoldEnded(2)) { it.copy(isEventStreamLive = false) }
+        assertEquals(2, streams.closed.get())
+        store.finish()
+    }
+
+    @Test fun leavingAndReturningForgetAnExpiredBackgroundHold() = runTest {
+        val state = HomeConnectionFeature.State(server = server, liveUpdatesHoldExpired = true)
+        val store = heldStore(TestClock(), OpenStreams(), state = state)
+        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) {
+            it.copy(isInBackground = true, backgroundGeneration = 1, liveUpdatesHoldExpired = false)
+        }
+        store.finish()
+
+        val expired = state.copy(isInBackground = true, backgroundGeneration = 1)
+        val returning = heldStore(TestClock(), OpenStreams(), state = expired)
+        returning.send(HomeConnectionFeature.Action.SceneBecameActive) {
+            it.copy(isInBackground = false, liveUpdatesHoldExpired = false)
+        }
+        returning.finish()
+    }
+
+    @Test fun leavingBeforeTheStreamConnectsClosesItAtOnce() = runTest {
+        val streams = OpenStreams(connects = false)
+        val store = heldStore(TestClock(), streams)
+        store.send(HomeConnectionFeature.Action.NetworkRerouted)
+        assertEquals(1, streams.opened.get())
+        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true, backgroundGeneration = 1) }
+        assertEquals(1, streams.closed.get())
         store.finish()
     }
 

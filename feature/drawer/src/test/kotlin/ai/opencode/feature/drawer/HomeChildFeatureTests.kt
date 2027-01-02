@@ -170,7 +170,7 @@ class HomeChildFeatureTests {
         }
         store.send(HomeConnectionFeature.Action.NetworkRerouted)
         store.receive(HomeConnectionFeature.Action.ConnectionLost)
-        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true) }
+        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true, backgroundGeneration = 1) }
         clock.advance(120.seconds)
         store.finish()
         assertEquals(1, subscriptions)
@@ -426,7 +426,7 @@ class HomeChildFeatureTests {
             it.copy(isEventStreamLive = false, isRecovering = true, recoveryFailures = 1)
         }
         store.send(HomeConnectionFeature.Action.SceneEnteredBackground) {
-            it.copy(isInBackground = true, isRecovering = false, recoveryFailures = 0)
+            it.copy(isInBackground = true, backgroundGeneration = 1, isRecovering = false, recoveryFailures = 0)
         }
         clock.advance(HomeFeature.lastKnownActivityLifetime)
         store.receive(HomeConnectionFeature.Action.LastKnownActivityExpired) { it.copy(lastKnownActivityDeadline = null) }

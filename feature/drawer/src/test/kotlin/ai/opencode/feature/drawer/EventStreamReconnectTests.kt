@@ -224,7 +224,7 @@ class EventStreamReconnectTests {
         store.send(HomeFeature.Action.NetworkRerouted)
         store.receive(connectionLost)
         store.send(HomeFeature.Action.SceneEnteredBackground) {
-            it.copy(connection = it.connection.copy(isInBackground = true))
+            it.copy(connection = it.connection.copy(isInBackground = true, backgroundGeneration = 1))
         }
         clock.advance(120.seconds)
         assertEquals(1, subscriptions.get())

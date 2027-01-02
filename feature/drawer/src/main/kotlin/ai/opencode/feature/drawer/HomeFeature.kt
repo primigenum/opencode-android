@@ -769,6 +769,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class DrawerRowPressed(val sessionID: String) : Action
         /** The app left the screen: the stream stays live a little longer. */
         data object SceneEnteredBackground : Action
+        data class LiveUpdatesHoldEnded(val generation: Int) : Action
         data class SessionNavigationReady(val sessionID: String) : Action
         data class SelectedTranscriptResponse(
             val sessionID: String,
