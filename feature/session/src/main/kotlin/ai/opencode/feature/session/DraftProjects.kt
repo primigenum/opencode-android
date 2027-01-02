@@ -55,6 +55,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -442,11 +443,13 @@ fun ProjectPickerSheet(
     // Half of it there showed only the title, the search and a row under the gesture bar.
     val compactHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = compactHeight)
-    val imeVisible = WindowInsets.isImeVisible
-    LaunchedEffect(imeVisible) {
-        if (imeVisible) sheetState.expand()
-    }
-    OpenCodeBottomSheet(onDismissRequest = onCancel, sheetState = sheetState, modifier = Modifier.imePadding()) {
+    OpenCodeBottomSheet(onDismissRequest = onCancel, sheetState = sheetState) {
+        val imeVisible = WindowInsets.isImeVisible
+        LaunchedEffect(imeVisible) {
+            if (imeVisible && sheetState.currentValue == SheetValue.PartiallyExpanded && sheetState.targetValue != SheetValue.Hidden) {
+                sheetState.expand()
+            }
+        }
         val routes = folderBrowser?.let { browser -> browser.collectState().value.routes }.orEmpty()
         BackHandler(enabled = routes.isNotEmpty()) {
             folderBrowser?.send(FolderBrowserFeature.Action.RoutesChanged(routes.dropLast(1)))
@@ -454,6 +457,7 @@ fun ProjectPickerSheet(
         val slideSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
         AnimatedContent(
             targetState = routes,
+            modifier = Modifier.fillMaxSize().imePadding(),
             transitionSpec = {
                 val forward = targetState.size >= initialState.size
                 (slideInHorizontally { (if (forward) it else -it / 3) * slideSign } + fadeIn()) togetherWith

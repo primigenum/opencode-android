@@ -47,7 +47,10 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.ServerCapabilities
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.testing.WireFixture
+import android.graphics.Insets
 import android.os.Looper
+import android.view.View
+import android.view.WindowInsets
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -1600,6 +1603,75 @@ class SessionSheetFrameworkTests {
             controller.pause().stop().destroy()
             store.close()
             storeScope.cancel()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @org.robolectric.annotation.Config(qualifiers = "w412dp-h915dp-xxhdpi")
+    @Test fun projectPickerSheetSurvivesImeClosingWithShortProjectList() = runTest {
+        val projects = listOf(
+            OpenCodeProject(id = "prj_opencode", name = "opencode", directory = "/root/.config/opencode"),
+            OpenCodeProject(id = "prj_root", name = "root", directory = "/root"),
+        )
+        val clock = BroadcastFrameClock()
+        val recomposer = Recomposer(coroutineContext + clock)
+        val recomposeJob = launch(clock) { recomposer.runRecomposeAndApplyChanges() }
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java)
+        try {
+            controller.setup()
+            val activity = controller.get()
+            val width = 1080
+            val height = 2268
+            fun dispatchIme(bottom: Int) {
+                val insets = WindowInsets.Builder()
+                    .setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, bottom))
+                    .setVisible(WindowInsets.Type.ime(), bottom > 0)
+                    .build()
+                activity.window.decorView.dispatchApplyWindowInsets(insets)
+            }
+            fun layoutDecor() {
+                val decor = activity.window.decorView
+                decor.measure(
+                    View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY),
+                )
+                decor.layout(0, 0, width, height)
+            }
+            activity.setContent(recomposer) {
+                OpenCodeAppTheme {
+                    OpenCodeSheetHost {
+                        ProjectPickerSheet(
+                            projects = projects,
+                            draftProject = projects.first(),
+                            projectFilter = "",
+                            onProjectFilterChange = {},
+                            onProjectPicked = {},
+                            onCancel = {},
+                            folderBrowser = null,
+                        )
+                    }
+                }
+            }
+            dispatchIme(1000)
+            var frameTime = 0L
+            fun stepFrame() {
+                frameTime += 16_000_000L
+                Snapshot.sendApplyNotifications()
+                runCurrent()
+                clock.sendFrame(frameTime)
+                runCurrent()
+                layoutDecor()
+                shadowOf(Looper.getMainLooper()).idle()
+            }
+            repeat(4) { stepFrame() }
+            dispatchIme(0)
+            repeat(40) { stepFrame() }
+            assertTrue(activity.window.decorView.height == height)
+        } finally {
+            recomposer.cancel()
+            recomposeJob.cancel()
+            controller.pause().stop().destroy()
             shadowOf(Looper.getMainLooper()).idle()
         }
     }
