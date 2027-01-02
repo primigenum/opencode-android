@@ -788,6 +788,38 @@ class RequestAnswerTests {
         assertEquals(1, replies.value)
     }
 
+    @Test fun requestsOfARunningSubagentInAnotherWorktreeAreRead() = sessionTest { h ->
+        val running = OpenCodeSession(id = "ses_child_running", serverTitle = "Running", projectID = "proj", directory = "/tmp/wt-running", parentID = session.id, updatedAt = Instant.EPOCH)
+        val gone = OpenCodeSession(id = "ses_child_gone", serverTitle = "Gone", projectID = "proj", directory = "/tmp/wt-gone", parentID = session.id, updatedAt = Instant.EPOCH)
+        val idle = OpenCodeSession(id = "ses_child_idle", serverTitle = "Idle", projectID = "proj", directory = "/tmp/wt-idle", parentID = session.id, updatedAt = Instant.EPOCH)
+        val childPermission = shell.copy(id = "per_child", sessionID = running.id)
+        val read = LockIsolated(listOf<String>())
+        val initial = h.state {
+            h.state(answering = false).copy(
+                familySessions = listOf(session, running, gone, idle),
+                activeFamilySessionIDs = setOf(running.id, gone.id),
+            )
+        }
+        val store = h.store(initial) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                familyPendingRequests = { _, _, directory ->
+                    read.update { it + directory }
+                    when (directory) {
+                        gone.directory -> throw OpenCodeClientError(message = OpenCodeClientError.FOLDER_GONE_MESSAGE)
+                        running.directory -> OpenCodePendingRequests(permissions = listOf(childPermission), forms = emptyList())
+                        else -> empty
+                    }
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.RequestsChanged)
+        store.receive(Action.PendingRequestsResponse::class)
+        // The session's own folder, then the running subagent's; an idle subagent's old worktree isn't touched.
+        assertEquals(listOf(session.directory, running.directory, gone.directory), read.value)
+        assertEquals(listOf(childPermission.id), store.state.permissionRequests.map { it.id })
+    }
+
     @Test fun aFoldedFormsValidationErrorUnfoldsIt() = sessionTest { h ->
         val required = form("frm_required", fields = """[{"key":"answer","type":"string","title":"Name","required":true}]""")
         val store = h.store(h.state(forms = listOf(required)))
