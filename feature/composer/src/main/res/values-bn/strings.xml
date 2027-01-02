@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">পাঠ্য খুলুন</string>
+    <string name="composer_pasted_text_open_edit_action">দেখতে বা সম্পাদনা করতে পাঠ্য খুলুন</string>
     <string name="composer_pasted_text_unwrap_description">লাইন মোড়াবেন না</string>
     <string name="composer_pasted_text_wrap_description">লাইন মোড়ান</string>
+    <string name="composer_pasted_text_edited">সম্পাদিত</string>
+    <string name="composer_pasted_text_more_description">আরও</string>
+    <string name="composer_pasted_text_discard_title">পরিবর্তন বাদ দেবেন?</string>
+    <string name="composer_pasted_text_discard_confirm">পরিবর্তন বাদ দিন</string>
+    <string name="composer_pasted_text_keep_editing">সম্পাদনা চালিয়ে যান</string>
+    <string name="composer_pasted_text_save_failed_title">পরিবর্তন সংরক্ষণ করা যায়নি</string>
+    <string name="composer_pasted_text_save_failed_message">খসড়ায় এই পেস্ট করা পাঠ্য আর সম্পাদনা করা যাবে না। আপনার সম্পাদনাগুলো রাখতে বন্ধ করার আগে কপি করে নিন।</string>
+    <string name="composer_pasted_text_copy_text">পাঠ্য কপি করুন</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">যার জন্য আর জিজ্ঞেস করা হবে না</string>

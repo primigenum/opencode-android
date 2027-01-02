@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Apri il testo</string>
+    <string name="composer_pasted_text_open_edit_action">Apri il testo per visualizzarlo o modificarlo</string>
     <string name="composer_pasted_text_unwrap_description">Non andare a capo</string>
     <string name="composer_pasted_text_wrap_description">Vai a capo</string>
+    <string name="composer_pasted_text_edited">Modificato</string>
+    <string name="composer_pasted_text_more_description">Altro</string>
+    <string name="composer_pasted_text_discard_title">Scartare le modifiche?</string>
+    <string name="composer_pasted_text_discard_confirm">Scarta modifiche</string>
+    <string name="composer_pasted_text_keep_editing">Continua a modificare</string>
+    <string name="composer_pasted_text_save_failed_title">Impossibile salvare le modifiche</string>
+    <string name="composer_pasted_text_save_failed_message">Questo testo incollato non può più essere modificato nella bozza. Copia le tue modifiche prima di chiudere per conservarle.</string>
+    <string name="composer_pasted_text_copy_text">Copia testo</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Non verrà più chiesto per</string>

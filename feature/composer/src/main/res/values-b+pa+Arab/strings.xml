@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">متن کھولو</string>
+    <string name="composer_pasted_text_open_edit_action">ویکھن یا ترمیم کرن لئی متن کھولو</string>
     <string name="composer_pasted_text_unwrap_description">سطراں نہ لپیٹو</string>
     <string name="composer_pasted_text_wrap_description">سطراں لپیٹو</string>
+    <string name="composer_pasted_text_edited">ترمیم کیتی</string>
+    <string name="composer_pasted_text_more_description">ہور</string>
+    <string name="composer_pasted_text_discard_title">تبدیلیاں رد کریئے؟</string>
+    <string name="composer_pasted_text_discard_confirm">تبدیلیاں رد کرو</string>
+    <string name="composer_pasted_text_keep_editing">ترمیم جاری رکھو</string>
+    <string name="composer_pasted_text_save_failed_title">تبدیلیاں محفوظ نئیں ہو سکیاں</string>
+    <string name="composer_pasted_text_save_failed_message">ہن ڈرافٹ وچ ایس پیسٹ کیتے متن دی ترمیم نئیں ہو سکدی۔ اپنیاں تبدیلیاں محفوظ رکھن لئی بند کرن توں پہلاں کاپی کر لوو۔</string>
+    <string name="composer_pasted_text_copy_text">متن کاپی کرو</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">ایہدے لئی فیر نئیں پچھاں گے</string>

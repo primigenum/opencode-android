@@ -14,15 +14,26 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.ComposerQuote
+import ai.opencode.feature.composer.R as ComposerR
 import ai.opencode.feature.transcript.R as TranscriptR
 import ai.opencode.feature.transcript.user.QuoteCard
 import ai.opencode.feature.transcript.user.QuotePreview
+import ai.opencode.feature.transcript.user.TwoLineCard
+import ai.opencode.feature.transcript.user.TwoLineCardDetail
+import ai.opencode.server.model.PastedText
+import ai.opencode.server.model.PastedTextSummary
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -59,6 +70,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -71,7 +83,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun ComposerQuoteCard(quote: ComposerQuote, radius: Dp, onOpen: () -> Unit) {
+internal fun ComposerQuoteCard(quote: ComposerQuote, height: Dp, radius: Dp, onOpen: () -> Unit) {
     QuoteCard(
         quote.text,
         quote.comment,
@@ -79,8 +91,32 @@ internal fun ComposerQuoteCard(quote: ComposerQuote, radius: Dp, onOpen: () -> U
         onOpen = onOpen,
         // The × sits over the top trailing corner.
         titleEndPadding = 26.dp,
-        modifier = Modifier.clip(RoundedCornerShape(radius)).background(MaterialTheme.colorScheme.surfaceContainerHighest),
+        modifier = Modifier.height(height).clip(RoundedCornerShape(radius)).background(MaterialTheme.colorScheme.surfaceContainerHighest),
     )
+}
+
+/** A long paste, styled as the quote card beside it: its first line over how long it is. */
+@Composable
+internal fun ComposerPastedTextCard(summary: PastedTextSummary, height: Dp, radius: Dp, isEditable: Boolean, onOpen: () -> Unit) {
+    val firstLine = summary.preview.firstOrNull() ?: PastedText.title
+    val openLabel = stringResource(
+        if (isEditable) ComposerR.string.composer_pasted_text_open_edit_action else ComposerR.string.composer_pasted_text_open_action,
+    )
+    TwoLineCard(
+        title = firstLine,
+        description = "${PastedText.title}, ${summary.summary}",
+        openLabel = openLabel,
+        onOpen = onOpen,
+        titleEndPadding = 26.dp,
+        modifier = Modifier
+            .testTag("pasted-text-card")
+            .height(height)
+            .clip(RoundedCornerShape(radius))
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+    ) { iconSize ->
+        OpenCodeIcon(SFSymbol.DocPlaintext, contentDescription = null, size = iconSize, tint = OpenCodeTheme.colors.secondaryText)
+        TwoLineCardDetail(summary.length)
+    }
 }
 
 @Composable

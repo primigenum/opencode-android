@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Матнро кушоед</string>
+    <string name="composer_pasted_text_open_edit_action">Матнро барои дидан ё таҳрир кушоед</string>
     <string name="composer_pasted_text_unwrap_description">Сатрҳоро нашиканед</string>
     <string name="composer_pasted_text_wrap_description">Сатрҳоро шиканед</string>
+    <string name="composer_pasted_text_edited">Таҳрир шуд</string>
+    <string name="composer_pasted_text_more_description">Бештар</string>
+    <string name="composer_pasted_text_discard_title">Тағйиротро бекор мекунед?</string>
+    <string name="composer_pasted_text_discard_confirm">Бекор кардани тағйирот</string>
+    <string name="composer_pasted_text_keep_editing">Таҳрирро идома диҳед</string>
+    <string name="composer_pasted_text_save_failed_title">Тағйирот захира нашуд</string>
+    <string name="composer_pasted_text_save_failed_message">Ин матни часпондашударо дигар дар пешнавис таҳрир кардан мумкин нест. Барои нигоҳ доштани таҳрирҳои худ, пеш аз бастан онҳоро нусхабардорӣ кунед.</string>
+    <string name="composer_pasted_text_copy_text">Матнро нусхабардорӣ кунед</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Барои инҳо дигар намепурсад</string>

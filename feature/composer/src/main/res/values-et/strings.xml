@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Ava tekst</string>
+    <string name="composer_pasted_text_open_edit_action">Ava tekst vaatamiseks või muutmiseks</string>
     <string name="composer_pasted_text_unwrap_description">Ära murra ridu</string>
     <string name="composer_pasted_text_wrap_description">Murra ridu</string>
+    <string name="composer_pasted_text_edited">Muudetud</string>
+    <string name="composer_pasted_text_more_description">Veel</string>
+    <string name="composer_pasted_text_discard_title">Kas loobuda muudatustest?</string>
+    <string name="composer_pasted_text_discard_confirm">Loobu muudatustest</string>
+    <string name="composer_pasted_text_keep_editing">Jätka muutmist</string>
+    <string name="composer_pasted_text_save_failed_title">Muudatuste salvestamine ebaõnnestus</string>
+    <string name="composer_pasted_text_save_failed_message">Seda kleebitud teksti ei saa enam mustandis muuta. Kopeeri oma muudatused enne sulgemist, et need alles hoida.</string>
+    <string name="composer_pasted_text_copy_text">Kopeeri tekst</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Enam ei küsi järgmise kohta</string>

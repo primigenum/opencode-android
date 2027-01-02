@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">စာသားကို ဖွင့်ပါ</string>
+    <string name="composer_pasted_text_open_edit_action">ကြည့်ရန် သို့မဟုတ် တည်းဖြတ်ရန် စာသားကို ဖွင့်ပါ</string>
     <string name="composer_pasted_text_unwrap_description">စာကြောင်း မချိုးပါနှင့်</string>
     <string name="composer_pasted_text_wrap_description">စာကြောင်း ချိုးပါ</string>
+    <string name="composer_pasted_text_edited">ပြင်ဆင်ခဲ့သည်</string>
+    <string name="composer_pasted_text_more_description">နောက်ထပ်</string>
+    <string name="composer_pasted_text_discard_title">ပြောင်းလဲမှုများကို ပယ်မလား?</string>
+    <string name="composer_pasted_text_discard_confirm">ပြောင်းလဲမှုများကို ပယ်ပါ</string>
+    <string name="composer_pasted_text_keep_editing">ဆက်တည်းဖြတ်ပါ</string>
+    <string name="composer_pasted_text_save_failed_title">ပြောင်းလဲမှုများကို မသိမ်းဆည်းနိုင်ပါ</string>
+    <string name="composer_pasted_text_save_failed_message">ဤကူးထည့်ထားသော စာသားကို မူကြမ်းတွင် ဆက်လက်တည်းဖြတ်၍ မရတော့ပါ။ သင့်တည်းဖြတ်မှုများကို သိမ်းထားရန် မပိတ်မီ ကူးယူထားပါ။</string>
+    <string name="composer_pasted_text_copy_text">စာသားကို ကူးယူပါ</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">ထပ်မမေးတော့မည့် အရာများ</string>

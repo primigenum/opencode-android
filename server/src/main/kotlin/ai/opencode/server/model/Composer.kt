@@ -284,9 +284,12 @@ object PastedText {
     /** Lines as an editor numbers them: a trailing newline adds none. */
     fun lineCount(text: String): Int = scanPastedText(text).lineCount
 
+    fun normalizeLineEndings(text: String): String =
+        if (text.contains('\r')) text.replace("\r\n", "\n").replace("\r", "\n") else text
+
     /** The composer attachment for a paste, line endings normalised like desktop's. */
     fun attachment(text: String, id: String = java.util.UUID.randomUUID().toString()): OpenCodeOutgoingAttachment {
-        val normalized = if (text.contains('\r')) text.replace("\r\n", "\n").replace("\r", "\n") else text
+        val normalized = normalizeLineEndings(text)
         return OpenCodeOutgoingAttachment(
             id = id, data = normalized.toByteArray(Charsets.UTF_8), mime = MIME, name = NAME,
             pastedText = normalized, pasted = PastedTextSummary(normalized),
@@ -347,9 +350,14 @@ data class PastedTextSummary(
     /** Too big, or a line too long, for the numbered code viewer. */
     val opensAsPlainText: Boolean get() = byteCount > PLAIN_TEXT_BYTES || longestLineBytes > PLAIN_LINE_BYTES
 
+    /** Whether an unsent paste can open in the inline editor without stalling initial layout. */
+    val isEditable: Boolean get() = byteCount <= EDITABLE_BYTES && longestLineBytes <= PLAIN_LINE_BYTES
+
     companion object {
         const val PLAIN_TEXT_BYTES = 2 * 1024 * 1024
         const val PLAIN_LINE_BYTES = 16 * 1024
+        // EditText builds DynamicLayout eagerly on open, so cap editable pastes below the 1 s stall.
+        const val EDITABLE_BYTES = 512 * 1024
 
         internal fun formatFileSize(bytes: Long): String {
             if (bytes == 0L) return localized(R.string.server_file_size_zero)

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">ເປີດຂໍ້ຄວາມ</string>
+    <string name="composer_pasted_text_open_edit_action">ເປີດຂໍ້ຄວາມເພື່ອເບິ່ງ ຫຼື ແກ້ໄຂ</string>
     <string name="composer_pasted_text_unwrap_description">ບໍ່ຕັດແຖວ</string>
     <string name="composer_pasted_text_wrap_description">ຕັດແຖວ</string>
+    <string name="composer_pasted_text_edited">ແກ້ໄຂແລ້ວ</string>
+    <string name="composer_pasted_text_more_description">ເພີ່ມເຕີມ</string>
+    <string name="composer_pasted_text_discard_title">ຍົກເລີກການປ່ຽນແປງບໍ?</string>
+    <string name="composer_pasted_text_discard_confirm">ຍົກເລີກການປ່ຽນແປງ</string>
+    <string name="composer_pasted_text_keep_editing">ແກ້ໄຂຕໍ່</string>
+    <string name="composer_pasted_text_save_failed_title">ບັນທຶກການປ່ຽນແປງບໍ່ໄດ້</string>
+    <string name="composer_pasted_text_save_failed_message">ບໍ່ສາມາດແກ້ໄຂຂໍ້ຄວາມທີ່ວາງນີ້ໃນຮ່າງໄດ້ອີກແລ້ວ. ສຳເນົາການແກ້ໄຂຂອງເຈົ້າກ່ອນປິດເພື່ອເກັບໄວ້.</string>
+    <string name="composer_pasted_text_copy_text">ສຳເນົາຂໍ້ຄວາມ</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">ຈະບໍ່ຖາມອີກສຳລັບ</string>

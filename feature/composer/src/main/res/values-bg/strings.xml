@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Отворете текста</string>
+    <string name="composer_pasted_text_open_edit_action">Отворете текста за преглед или редактиране</string>
     <string name="composer_pasted_text_unwrap_description">Без пренасяне на редовете</string>
     <string name="composer_pasted_text_wrap_description">Пренасяне на редовете</string>
+    <string name="composer_pasted_text_edited">Редактирано</string>
+    <string name="composer_pasted_text_more_description">Още</string>
+    <string name="composer_pasted_text_discard_title">Отхвърляне на промените?</string>
+    <string name="composer_pasted_text_discard_confirm">Отхвърляне</string>
+    <string name="composer_pasted_text_keep_editing">Продължете редактирането</string>
+    <string name="composer_pasted_text_save_failed_title">Неуспешно запазване на промените</string>
+    <string name="composer_pasted_text_save_failed_message">Този поставен текст вече не може да се редактира в черновата. Копирайте редакциите си преди затваряне, за да ги запазите.</string>
+    <string name="composer_pasted_text_copy_text">Копиране на текста</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Няма да пита отново за</string>

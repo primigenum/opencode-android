@@ -71,6 +71,7 @@ class ComposerAttachmentsFeature : Reducer<ComposerAttachmentsFeature.State, Com
          */
         data class AttachmentLanded(val attachment: OpenCodeOutgoingAttachment) : Action
         data class AttachmentRemoved(val index: Int) : Action
+        data class PastedTextUpdated(val id: String, val text: String) : Action
         data class FilesStaged(val files: List<ComposerStagedFile>) : Action
         data class FileUploadProgress(val id: UUID, val sent: Long) : Action
         data class FileUploadFinished(val id: UUID, val result: Outcome<String, OpenCodeClientError>) : Action
@@ -156,6 +157,7 @@ class ComposerAttachmentsFeature : Reducer<ComposerAttachmentsFeature.State, Com
 
             is Action.AttachmentAdded,
             is Action.AttachmentLanded,
+            is Action.PastedTextUpdated,
             is Action.FilesStaged,
             Action.QueuedUploadsStarted,
             is Action.FileUploadProgress,

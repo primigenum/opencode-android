@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">පෙළ විවෘත කරන්න</string>
+    <string name="composer_pasted_text_open_edit_action">බැලීමට හෝ සංස්කරණය කිරීමට පෙළ විවෘත කරන්න</string>
     <string name="composer_pasted_text_unwrap_description">පේළි නවන්න එපා</string>
     <string name="composer_pasted_text_wrap_description">පේළි නවන්න</string>
+    <string name="composer_pasted_text_edited">සංස්කරණය කළා</string>
+    <string name="composer_pasted_text_more_description">තවත්</string>
+    <string name="composer_pasted_text_discard_title">වෙනස්කම් ඉවත දමන්නද?</string>
+    <string name="composer_pasted_text_discard_confirm">වෙනස්කම් ඉවත දමන්න</string>
+    <string name="composer_pasted_text_keep_editing">දිගටම සංස්කරණය කරන්න</string>
+    <string name="composer_pasted_text_save_failed_title">වෙනස්කම් සුරැකීමට නොහැකි විය</string>
+    <string name="composer_pasted_text_save_failed_message">මෙම ඇලවූ පෙළ තවදුරටත් කෙටුම්පතේ සංස්කරණය කළ නොහැක. ඔබේ සංස්කරණ තබා ගැනීම සඳහා වැසීමට පෙර ඒවා පිටපත් කරන්න.</string>
+    <string name="composer_pasted_text_copy_text">පෙළ පිටපත් කරන්න</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">මේවා සඳහා නැවත අසන්නේ නැහැ</string>

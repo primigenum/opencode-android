@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Tekst openen</string>
+    <string name="composer_pasted_text_open_edit_action">Tekst openen om te bekijken of bewerken</string>
     <string name="composer_pasted_text_unwrap_description">Regels niet afbreken</string>
     <string name="composer_pasted_text_wrap_description">Regels afbreken</string>
+    <string name="composer_pasted_text_edited">Bewerkt</string>
+    <string name="composer_pasted_text_more_description">Meer</string>
+    <string name="composer_pasted_text_discard_title">Wijzigingen weggooien?</string>
+    <string name="composer_pasted_text_discard_confirm">Wijzigingen weggooien</string>
+    <string name="composer_pasted_text_keep_editing">Verder bewerken</string>
+    <string name="composer_pasted_text_save_failed_title">Wijzigingen opslaan mislukt</string>
+    <string name="composer_pasted_text_save_failed_message">Deze geplakte tekst kan niet meer in het concept worden bewerkt. Kopieer je bewerkingen voordat je sluit om ze te bewaren.</string>
+    <string name="composer_pasted_text_copy_text">Tekst kopiëren</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Niet meer vragen voor</string>

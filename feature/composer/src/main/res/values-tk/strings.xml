@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Teksti açyň</string>
+    <string name="composer_pasted_text_open_edit_action">Görmek ýa-da redaktirlemek üçin teksti açyň</string>
     <string name="composer_pasted_text_unwrap_description">Setirleri bölme</string>
     <string name="composer_pasted_text_wrap_description">Setirleri böl</string>
+    <string name="composer_pasted_text_edited">Redaktirlendi</string>
+    <string name="composer_pasted_text_more_description">Has köp</string>
+    <string name="composer_pasted_text_discard_title">Üýtgeşmeler taşlansynmy?</string>
+    <string name="composer_pasted_text_discard_confirm">Üýtgeşmeleri taşla</string>
+    <string name="composer_pasted_text_keep_editing">Redaktirlemegi dowam et</string>
+    <string name="composer_pasted_text_save_failed_title">Üýtgeşmeleri saklap bolmady</string>
+    <string name="composer_pasted_text_save_failed_message">Bu goýlan teksti garalamada indi redaktirläp bolmaýar. Üýtgetmeleriňizi saklamak üçin ýapmazdan öň olary göçüriň.</string>
+    <string name="composer_pasted_text_copy_text">Teksti göçüriň</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Şular üçin gaýtadan soralmaz</string>

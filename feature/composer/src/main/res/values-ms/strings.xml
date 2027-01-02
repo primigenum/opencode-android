@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Buka teks</string>
+    <string name="composer_pasted_text_open_edit_action">Buka teks untuk melihat atau menyunting</string>
     <string name="composer_pasted_text_unwrap_description">Jangan balut baris</string>
     <string name="composer_pasted_text_wrap_description">Balut baris</string>
+    <string name="composer_pasted_text_edited">Disunting</string>
+    <string name="composer_pasted_text_more_description">Lagi</string>
+    <string name="composer_pasted_text_discard_title">Buang perubahan?</string>
+    <string name="composer_pasted_text_discard_confirm">Buang perubahan</string>
+    <string name="composer_pasted_text_keep_editing">Teruskan menyunting</string>
+    <string name="composer_pasted_text_save_failed_title">Tidak dapat menyimpan perubahan</string>
+    <string name="composer_pasted_text_save_failed_message">Teks yang ditampal ini tidak lagi boleh disunting dalam draf. Salin suntingan anda sebelum menutup untuk menyimpannya.</string>
+    <string name="composer_pasted_text_copy_text">Salin teks</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Tidak akan tanya lagi untuk</string>

@@ -945,6 +945,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             fun attachmentAdded(attachment: OpenCodeOutgoingAttachment): Action =
                 ComposerAttachments(ComposerAttachmentsFeature.Action.AttachmentAdded(attachment))
             fun attachmentRemoved(index: Int): Action = ComposerAttachments(ComposerAttachmentsFeature.Action.AttachmentRemoved(index))
+            fun pastedTextUpdated(id: String, text: String): Action =
+                ComposerAttachments(ComposerAttachmentsFeature.Action.PastedTextUpdated(id, text))
             fun filesStaged(files: List<ComposerStagedFile>): Action = ComposerAttachments(ComposerAttachmentsFeature.Action.FilesStaged(files))
             fun fileUploadProgress(id: UUID, sent: Long): Action =
                 ComposerAttachments(ComposerAttachmentsFeature.Action.FileUploadProgress(id, sent))

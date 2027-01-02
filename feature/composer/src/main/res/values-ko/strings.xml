@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">텍스트 열기</string>
+    <string name="composer_pasted_text_open_edit_action">텍스트를 열어 보거나 편집하기</string>
     <string name="composer_pasted_text_unwrap_description">자동 줄바꿈 끄기</string>
     <string name="composer_pasted_text_wrap_description">자동 줄바꿈</string>
+    <string name="composer_pasted_text_edited">편집함</string>
+    <string name="composer_pasted_text_more_description">더 보기</string>
+    <string name="composer_pasted_text_discard_title">변경 사항을 버릴까요?</string>
+    <string name="composer_pasted_text_discard_confirm">변경 사항 버리기</string>
+    <string name="composer_pasted_text_keep_editing">계속 편집하기</string>
+    <string name="composer_pasted_text_save_failed_title">변경 사항을 저장할 수 없어요</string>
+    <string name="composer_pasted_text_save_failed_message">붙여넣은 이 텍스트는 초안에서 더 이상 편집할 수 없어요. 편집한 내용을 유지하려면 닫기 전에 복사해 두세요.</string>
+    <string name="composer_pasted_text_copy_text">텍스트 복사</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">다시 묻지 않을 항목</string>

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Åbn teksten</string>
+    <string name="composer_pasted_text_open_edit_action">Åbn teksten for at se eller redigere den</string>
     <string name="composer_pasted_text_unwrap_description">Ombryd ikke linjer</string>
     <string name="composer_pasted_text_wrap_description">Ombryd linjer</string>
+    <string name="composer_pasted_text_edited">Redigeret</string>
+    <string name="composer_pasted_text_more_description">Mere</string>
+    <string name="composer_pasted_text_discard_title">Kassér ændringer?</string>
+    <string name="composer_pasted_text_discard_confirm">Kassér ændringer</string>
+    <string name="composer_pasted_text_keep_editing">Fortsæt redigering</string>
+    <string name="composer_pasted_text_save_failed_title">Kunne ikke gemme ændringer</string>
+    <string name="composer_pasted_text_save_failed_message">Denne indsatte tekst kan ikke længere redigeres i kladden. Kopier dine ændringer, før du lukker, for at beholde dem.</string>
+    <string name="composer_pasted_text_copy_text">Kopier tekst</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Spørger ikke igen om</string>

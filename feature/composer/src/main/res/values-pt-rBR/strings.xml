@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Abrir texto</string>
+    <string name="composer_pasted_text_open_edit_action">Abrir o texto para ver ou editar</string>
     <string name="composer_pasted_text_unwrap_description">Não quebrar linhas</string>
     <string name="composer_pasted_text_wrap_description">Quebrar linhas</string>
+    <string name="composer_pasted_text_edited">Editado</string>
+    <string name="composer_pasted_text_more_description">Mais</string>
+    <string name="composer_pasted_text_discard_title">Descartar alterações?</string>
+    <string name="composer_pasted_text_discard_confirm">Descartar alterações</string>
+    <string name="composer_pasted_text_keep_editing">Continuar editando</string>
+    <string name="composer_pasted_text_save_failed_title">Não foi possível salvar as alterações</string>
+    <string name="composer_pasted_text_save_failed_message">Este texto colado não pode mais ser editado no rascunho. Copie suas edições antes de fechar para mantê-las.</string>
+    <string name="composer_pasted_text_copy_text">Copiar texto</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Não perguntar de novo para</string>

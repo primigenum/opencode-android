@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Otvori tekst</string>
+    <string name="composer_pasted_text_open_edit_action">Otvori tekst za pregled ili uređivanje</string>
     <string name="composer_pasted_text_unwrap_description">Ne prelamaj retke</string>
     <string name="composer_pasted_text_wrap_description">Prelomi retke</string>
+    <string name="composer_pasted_text_edited">Uređeno</string>
+    <string name="composer_pasted_text_more_description">Više</string>
+    <string name="composer_pasted_text_discard_title">Odbaciti promjene?</string>
+    <string name="composer_pasted_text_discard_confirm">Odbaci promjene</string>
+    <string name="composer_pasted_text_keep_editing">Nastavi uređivati</string>
+    <string name="composer_pasted_text_save_failed_title">Nije moguće spremiti promjene</string>
+    <string name="composer_pasted_text_save_failed_message">Ovaj zalijepljeni tekst više se ne može uređivati u skici. Kopirajte svoje promjene prije zatvaranja da ih sačuvate.</string>
+    <string name="composer_pasted_text_copy_text">Kopiraj tekst</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Neće ponovno pitati za</string>

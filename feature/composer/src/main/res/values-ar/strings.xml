@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">فتح النص</string>
+    <string name="composer_pasted_text_open_edit_action">فتح النص لعرضه أو تعديله</string>
     <string name="composer_pasted_text_unwrap_description">عدم التفاف الأسطر</string>
     <string name="composer_pasted_text_wrap_description">التفاف الأسطر</string>
+    <string name="composer_pasted_text_edited">معدّل</string>
+    <string name="composer_pasted_text_more_description">المزيد</string>
+    <string name="composer_pasted_text_discard_title">تجاهل التغييرات؟</string>
+    <string name="composer_pasted_text_discard_confirm">تجاهل التغييرات</string>
+    <string name="composer_pasted_text_keep_editing">متابعة التعديل</string>
+    <string name="composer_pasted_text_save_failed_title">تعذّر حفظ التغييرات</string>
+    <string name="composer_pasted_text_save_failed_message">لم يعد بالإمكان تعديل هذا النص الملصق في المسودة. انسخ تعديلاتك قبل الإغلاق للاحتفاظ بها.</string>
+    <string name="composer_pasted_text_copy_text">نسخ النص</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">لن يسأل مرة أخرى عن</string>

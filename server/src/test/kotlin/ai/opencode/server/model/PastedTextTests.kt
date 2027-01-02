@@ -80,6 +80,43 @@ class PastedTextThresholdTests {
         assertTrue(attachment.dataURL.startsWith("data:text/plain;base64,"))
         assertNull(OpenCodeOutgoingAttachment(data = "%PDF".toByteArray(), mime = "application/pdf", name = "Spec.pdf").pastedText)
     }
+
+    @Test
+    fun editableGuardRejectsLongLinesAndOversizedPastes() {
+        assertTrue(PastedTextSummary("hello\nworld").isEditable)
+        assertTrue(
+            PastedTextSummary(
+                lineCount = 1,
+                byteCount = PastedTextSummary.PLAIN_LINE_BYTES,
+                longestLineBytes = PastedTextSummary.PLAIN_LINE_BYTES,
+                preview = listOf("a"),
+            ).isEditable,
+        )
+        assertFalse(
+            PastedTextSummary(
+                lineCount = 1,
+                byteCount = PastedTextSummary.PLAIN_LINE_BYTES + 1,
+                longestLineBytes = PastedTextSummary.PLAIN_LINE_BYTES + 1,
+                preview = listOf("a"),
+            ).isEditable,
+        )
+        assertTrue(
+            PastedTextSummary(
+                lineCount = 10_000,
+                byteCount = PastedTextSummary.EDITABLE_BYTES,
+                longestLineBytes = 64,
+                preview = listOf("a"),
+            ).isEditable,
+        )
+        assertFalse(
+            PastedTextSummary(
+                lineCount = 10_000,
+                byteCount = PastedTextSummary.EDITABLE_BYTES + 1,
+                longestLineBytes = 64,
+                preview = listOf("a"),
+            ).isEditable,
+        )
+    }
 }
 
 /** What the app posts is what V2 stores. */

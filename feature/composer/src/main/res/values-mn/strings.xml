@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Текстийг нээх</string>
+    <string name="composer_pasted_text_open_edit_action">Харах эсвэл засварлахын тулд текстийг нээх</string>
     <string name="composer_pasted_text_unwrap_description">Мөр шилжүүлэхгүй</string>
     <string name="composer_pasted_text_wrap_description">Мөр шилжүүлэх</string>
+    <string name="composer_pasted_text_edited">Зассан</string>
+    <string name="composer_pasted_text_more_description">Бусад</string>
+    <string name="composer_pasted_text_discard_title">Өөрчлөлтүүдийг хаях уу?</string>
+    <string name="composer_pasted_text_discard_confirm">Өөрчлөлтүүдийг хаях</string>
+    <string name="composer_pasted_text_keep_editing">Үргэлжлүүлэн засварлах</string>
+    <string name="composer_pasted_text_save_failed_title">Өөрчлөлтүүдийг хадгалж чадсангүй</string>
+    <string name="composer_pasted_text_save_failed_message">Энэ буулгасан текстийг ноорогт цаашид засварлах боломжгүй. Засваруудаа хадгалж үлдэхийн тулд хаахаасаа өмнө хуулж авна уу.</string>
+    <string name="composer_pasted_text_copy_text">Текстийг хуулах</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Дахин асуухгүй зүйлс</string>

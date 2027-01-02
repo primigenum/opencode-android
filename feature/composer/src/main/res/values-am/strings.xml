@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">ጽሑፉን ክፈት</string>
+    <string name="composer_pasted_text_open_edit_action">ለማየት ወይም ለማርትዕ ጽሑፉን ክፈት</string>
     <string name="composer_pasted_text_unwrap_description">መስመሮችን አታጥፍ</string>
     <string name="composer_pasted_text_wrap_description">መስመሮችን አጥፍ</string>
+    <string name="composer_pasted_text_edited">ተስተካክሏል</string>
+    <string name="composer_pasted_text_more_description">ተጨማሪ</string>
+    <string name="composer_pasted_text_discard_title">ለውጦቹ ይጣሉ?</string>
+    <string name="composer_pasted_text_discard_confirm">ለውጦቹን ጣል</string>
+    <string name="composer_pasted_text_keep_editing">ማርትዕ ቀጥል</string>
+    <string name="composer_pasted_text_save_failed_title">ለውጦችን ማስቀመጥ አልተቻለም</string>
+    <string name="composer_pasted_text_save_failed_message">ይህን የተለጠፈ ጽሑፍ ከእንግዲህ በረቂቁ ውስጥ ማርትዕ አይቻልም። አርትዖቶችዎን ለማቆየት ከመዝጋትዎ በፊት ኮፒ ያድርጓቸው።</string>
+    <string name="composer_pasted_text_copy_text">ጽሑፉን ኮፒ አድርግ</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">ለእነዚህ ዳግም አይጠይቅም</string>

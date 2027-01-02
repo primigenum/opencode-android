@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Atidaryti tekstą</string>
+    <string name="composer_pasted_text_open_edit_action">Atidaryti tekstą peržiūrai ar redagavimui</string>
     <string name="composer_pasted_text_unwrap_description">Nelaužyti eilučių</string>
     <string name="composer_pasted_text_wrap_description">Laužyti eilutes</string>
+    <string name="composer_pasted_text_edited">Redaguota</string>
+    <string name="composer_pasted_text_more_description">Daugiau</string>
+    <string name="composer_pasted_text_discard_title">Atmesti pakeitimus?</string>
+    <string name="composer_pasted_text_discard_confirm">Atmesti pakeitimus</string>
+    <string name="composer_pasted_text_keep_editing">Tęsti redagavimą</string>
+    <string name="composer_pasted_text_save_failed_title">Nepavyko išsaugoti pakeitimų</string>
+    <string name="composer_pasted_text_save_failed_message">Šio įklijuoto teksto juodraštyje redaguoti nebegalima. Prieš uždarydami nukopijuokite pakeitimus, kad juos išsaugotumėte.</string>
+    <string name="composer_pasted_text_copy_text">Kopijuoti tekstą</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Daugiau neklaus dėl</string>

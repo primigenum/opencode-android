@@ -878,6 +878,7 @@ private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExp
     val location by store.observe { it.pendingLocation }
     val isLocating by store.observe { it.isLocating }
     val quotes by store.observe { it.pendingQuotes }
+    val isWaitingForUploads by store.observe { it.isWaitingForUploads }
     val presenter = LocalMediaPresenter.current
     val reducedMotion = rememberReduceMotion()
     val context = LocalContext.current
@@ -897,10 +898,18 @@ private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExp
         onRemoveQuote = { store.send(Action.quoteRemoved(it)) },
         commentingQuoteID = host?.commentingQuoteID,
         onOpenQuote = { host?.commentingQuoteID = it },
+        canEditPastedText = !isWaitingForUploads,
         onOpenPastedText = { attachment ->
             val text = attachment.pastedText
             val summary = attachment.pasted
             if (text != null && summary != null) {
+                val attachmentID = attachment.id
+                val onSave: ((String) -> Boolean)? = if (store.state.isWaitingForUploads) {
+                    null
+                } else {
+                    { updated -> applyPastedTextEdit(attachmentID, updated, store) }
+                }
+                host?.dismissComposerKeyboard()
                 presenter?.present(sourceID = null, isMedia = false, reducesMotion = reducedMotion, screenName = localized(R.string.session_pasted_text_screen_title)) { viewer ->
                     PastedTextViewer(
                         text = text,
@@ -908,6 +917,7 @@ private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExp
                         onCopy = { store.send(Action.CopyTextTapped(it)) },
                         onShare = { shareText(context, it) },
                         onDone = { viewer.dismiss() },
+                        onSave = onSave,
                     )
                 }
             }

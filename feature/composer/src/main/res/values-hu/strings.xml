@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Szöveg megnyitása</string>
+    <string name="composer_pasted_text_open_edit_action">Szöveg megnyitása megtekintéshez vagy szerkesztéshez</string>
     <string name="composer_pasted_text_unwrap_description">Sortördelés kikapcsolása</string>
     <string name="composer_pasted_text_wrap_description">Sortördelés</string>
+    <string name="composer_pasted_text_edited">Szerkesztve</string>
+    <string name="composer_pasted_text_more_description">Továbbiak</string>
+    <string name="composer_pasted_text_discard_title">Elveti a módosításokat?</string>
+    <string name="composer_pasted_text_discard_confirm">Módosítások elvetése</string>
+    <string name="composer_pasted_text_keep_editing">Szerkesztés folytatása</string>
+    <string name="composer_pasted_text_save_failed_title">Nem sikerült menteni a módosításokat</string>
+    <string name="composer_pasted_text_save_failed_message">Ez a beillesztett szöveg már nem szerkeszthető a piszkozatban. Bezárás előtt másolja ki a módosításait, hogy megmaradjanak.</string>
+    <string name="composer_pasted_text_copy_text">Szöveg másolása</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Ezekhez nem kér újra engedélyt</string>

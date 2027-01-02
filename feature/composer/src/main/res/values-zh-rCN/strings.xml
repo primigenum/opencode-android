@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">打开文本</string>
+    <string name="composer_pasted_text_open_edit_action">打开文本以查看或编辑</string>
     <string name="composer_pasted_text_unwrap_description">不自动换行</string>
     <string name="composer_pasted_text_wrap_description">自动换行</string>
+    <string name="composer_pasted_text_edited">已编辑</string>
+    <string name="composer_pasted_text_more_description">更多</string>
+    <string name="composer_pasted_text_discard_title">放弃更改？</string>
+    <string name="composer_pasted_text_discard_confirm">放弃更改</string>
+    <string name="composer_pasted_text_keep_editing">继续编辑</string>
+    <string name="composer_pasted_text_save_failed_title">无法保存更改</string>
+    <string name="composer_pasted_text_save_failed_message">此粘贴的文本已无法在草稿中编辑。请在关闭前复制你的修改以保留内容。</string>
+    <string name="composer_pasted_text_copy_text">复制文本</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">以下操作不再询问</string>

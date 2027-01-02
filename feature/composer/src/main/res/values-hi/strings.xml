@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">टेक्स्ट खोलें</string>
+    <string name="composer_pasted_text_open_edit_action">देखने या संपादित करने के लिए टेक्स्ट खोलें</string>
     <string name="composer_pasted_text_unwrap_description">पंक्तियाँ रैप न करें</string>
     <string name="composer_pasted_text_wrap_description">पंक्तियाँ रैप करें</string>
+    <string name="composer_pasted_text_edited">संपादित</string>
+    <string name="composer_pasted_text_more_description">और</string>
+    <string name="composer_pasted_text_discard_title">परिवर्तन हटाएँ?</string>
+    <string name="composer_pasted_text_discard_confirm">परिवर्तन हटाएँ</string>
+    <string name="composer_pasted_text_keep_editing">संपादन जारी रखें</string>
+    <string name="composer_pasted_text_save_failed_title">परिवर्तन सहेजे नहीं जा सके</string>
+    <string name="composer_pasted_text_save_failed_message">इस पेस्ट किए गए टेक्स्ट को अब ड्राफ़्ट में संपादित नहीं किया जा सकता। अपने संपादन सुरक्षित रखने के लिए बंद करने से पहले उन्हें कॉपी कर लें।</string>
+    <string name="composer_pasted_text_copy_text">टेक्स्ट कॉपी करें</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">इनके लिए दोबारा नहीं पूछा जाएगा</string>

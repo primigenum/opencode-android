@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Відкрити текст</string>
+    <string name="composer_pasted_text_open_edit_action">Відкрити текст для перегляду або редагування</string>
     <string name="composer_pasted_text_unwrap_description">Не переносити рядки</string>
     <string name="composer_pasted_text_wrap_description">Переносити рядки</string>
+    <string name="composer_pasted_text_edited">Змінено</string>
+    <string name="composer_pasted_text_more_description">Більше</string>
+    <string name="composer_pasted_text_discard_title">Відхилити зміни?</string>
+    <string name="composer_pasted_text_discard_confirm">Відхилити зміни</string>
+    <string name="composer_pasted_text_keep_editing">Продовжити редагування</string>
+    <string name="composer_pasted_text_save_failed_title">Не вдалося зберегти зміни</string>
+    <string name="composer_pasted_text_save_failed_message">Цей вставлений текст більше не можна редагувати в чернетці. Скопіюйте зміни перед закриттям, щоб зберегти їх.</string>
+    <string name="composer_pasted_text_copy_text">Копіювати текст</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Більше не запитувати для</string>

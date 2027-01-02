@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">باز کردن متن</string>
+    <string name="composer_pasted_text_open_edit_action">باز کردن متن برای مشاهده یا ویرایش</string>
     <string name="composer_pasted_text_unwrap_description">بدون شکستن خطوط</string>
     <string name="composer_pasted_text_wrap_description">شکستن خطوط</string>
+    <string name="composer_pasted_text_edited">ویرایش‌شده</string>
+    <string name="composer_pasted_text_more_description">بیشتر</string>
+    <string name="composer_pasted_text_discard_title">تغییرات کنار گذاشته شود؟</string>
+    <string name="composer_pasted_text_discard_confirm">کنار گذاشتن تغییرات</string>
+    <string name="composer_pasted_text_keep_editing">ادامه ویرایش</string>
+    <string name="composer_pasted_text_save_failed_title">ذخیره تغییرات ممکن نشد</string>
+    <string name="composer_pasted_text_save_failed_message">این متن جای‌گذاری‌شده دیگر در پیش‌نویس قابل ویرایش نیست. برای حفظ ویرایش‌های خود، پیش از بستن آن‌ها را کپی کنید.</string>
+    <string name="composer_pasted_text_copy_text">کپی متن</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">دیگر برای این‌ها نمی‌پرسد</string>

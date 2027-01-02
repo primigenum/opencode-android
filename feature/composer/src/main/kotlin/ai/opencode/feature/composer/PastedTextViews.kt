@@ -1,171 +1,90 @@
 package ai.opencode.feature.composer
 
 import ai.opencode.core.R as CoreR
-import androidx.compose.foundation.lazy.rememberLazyListState
-import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
-import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticEffect
+import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
-import ai.opencode.core.ui.OpenCodeIconSize
-import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
+import ai.opencode.feature.media.LocalMediaViewer
 import ai.opencode.server.model.PastedText
 import ai.opencode.server.model.PastedTextSummary
+import android.graphics.text.LineBreaker
+import android.text.Editable
+import android.text.InputType
+import android.text.Layout
+import android.text.TextWatcher
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * A long paste ([PastedText]) as a card: its name and length over its first lines. In the composer
- * it sits with images and files; on a sent message, where its images go. A tap opens the whole text
- * ([onOpen] presents [PastedTextViewer]; the media area's presenter owns the zoom from the card).
- *
- * [summary] is computed once with the text; the card never reads the text itself.
- */
-@Composable
-fun PastedTextCard(
-    summary: PastedTextSummary,
-    onOpen: () -> Unit,
-    modifier: Modifier = Modifier,
-    width: Dp = 240.dp,
-    height: Dp? = null,
-    fill: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    shape: Shape = RoundedCornerShape(OpenCodeRadius.fill),
-    /** Room on the header's trailing end for a remove button over the corner. */
-    headerTrailingInset: Dp = 0.dp,
-) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = modifier
-            .width(width)
-            .heightIn(min = height ?: 0.dp)
-            .background(fill, shape)
-            .clickable(onClickLabel = stringResource(R.string.composer_pasted_text_open_action), role = Role.Button, onClick = onOpen)
-            .semantics {
-                contentDescription = PastedText.title
-                stateDescription = summary.summary
-                testTag = "pasted-text-card"
-            }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(end = headerTrailingInset)) {
-            OpenCodeIcon(
-                SFSymbol.DocPlaintext,
-                contentDescription = null,
-                size = OpenCodeIconSize.small,
-                tint = OpenCodeTheme.colors.secondaryText,
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(
-                PastedText.title,
-                style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
-                color = OpenCodeTheme.colors.text,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                // The spacer gives way before the title does.
-                modifier = Modifier.weight(1f),
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(
-                summary.length,
-                style = OpenCodeTextStyles.caption1.copy(fontFeatureSettings = "tnum"),
-                color = OpenCodeTheme.colors.secondaryText,
-                maxLines = 1,
-            )
-        }
-        // The text goes on past the card.
-        Column(
-            verticalArrangement = Arrangement.spacedBy(1.dp),
-            modifier = Modifier
-                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                .drawWithContent {
-                    drawContent()
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            0f to Color.Black,
-                            0.45f to Color.Black,
-                            1f to Color.Black.copy(alpha = 0.25f),
-                        ),
-                        blendMode = BlendMode.DstIn,
-                    )
-                },
-        ) {
-            for (line in summary.preview) {
-                Text(
-                    line,
-                    style = OpenCodeTextStyles.caption2.copy(fontFamily = OpenCodeFonts.monospace),
-                    color = OpenCodeTheme.colors.secondaryText,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
-/**
- * The whole paste, with Copy and Share: numbered lines (wrapped, or not), built off the main
+ * The whole paste, with Copy and Share. Pending composer pastes (with [onSave] and
+ * [PastedTextSummary.isEditable]) open directly in an editable text view without raising the
+ * keyboard until tapped. Read-only pastes show numbered lines (wrapped, or not), built off the main
  * thread; past the code viewer's 2 MB limit, or with a line longer than 16 KB, as plain selectable
  * text laid out a chunk at a time.
  *
@@ -181,19 +100,92 @@ fun PastedTextViewer(
     onShare: (String) -> Unit,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
+    onSave: ((String) -> Boolean)? = null,
 ) {
+    val isEditable = onSave != null && summary.isEditable
+    val viewer = LocalMediaViewer.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focus = LocalFocusManager.current
+    val editor = remember(text) { PastedTextEditorBuffer() }
     var document by remember(text) { mutableStateOf<PastedTextDocument?>(null) }
     var wrapsLines by remember { mutableStateOf(true) }
     var copied by remember { mutableStateOf(false) }
     var copyPresses by remember { mutableIntStateOf(0) }
+    var isDirty by remember(text) { mutableStateOf(false) }
+    var isEditing by remember(text) { mutableStateOf(false) }
+    var isConfirmingDiscard by remember(text) { mutableStateOf(false) }
+    var saveFailed by remember(text) { mutableStateOf(false) }
+    var moreOpen by remember { mutableStateOf(false) }
+
+    fun close() {
+        editor.endEditing()
+        keyboard?.hide()
+        focus.clearFocus(force = true)
+        onDone()
+    }
+
+    fun cancelTapped() {
+        if (moreOpen) {
+            moreOpen = false
+            return
+        }
+        if (!isDirty || editor.currentText(text) == text) {
+            close()
+            return
+        }
+        isConfirmingDiscard = true
+    }
+
+    fun copyCurrentText() {
+        copyPresses += 1
+        onCopy(if (isEditable) editor.currentText(text) else text)
+        copied = true
+    }
+
+    fun shareCurrentText() {
+        onShare(if (isEditable) editor.currentText(text) else text)
+    }
+
+    fun save() {
+        if (!editor.commit(text, onSave)) {
+            saveFailed = true
+            return
+        }
+        close()
+    }
+
+    val blocksInteractiveDismiss = isEditable && (isDirty || isEditing || moreOpen)
+    val interceptsBack = isEditable && (isDirty || moreOpen)
+    val currentCancel by rememberUpdatedState(::cancelTapped)
+    DisposableEffect(viewer, blocksInteractiveDismiss, interceptsBack) {
+        if (viewer != null) {
+            viewer.isInteractiveDismissDisabled = blocksInteractiveDismiss
+            viewer.onBack = if (interceptsBack) ({ currentCancel() }) else null
+        }
+        onDispose {
+            if (viewer != null) {
+                viewer.isInteractiveDismissDisabled = false
+                viewer.onBack = null
+            }
+        }
+    }
+
     HapticEffect(Haptic.tap, copyPresses) { _, new -> new > 0 }
+    LaunchedEffect(isDirty) {
+        if (!isDirty) {
+            isConfirmingDiscard = false
+            moreOpen = false
+        }
+    }
     LaunchedEffect(copied) {
         if (!copied) return@LaunchedEffect
         delay(1_500)
         copied = false
     }
-    LaunchedEffect(text) {
-        if (document == null) document = withContext(Dispatchers.Default) { PastedTextDocument.make(text, summary.opensAsPlainText) }
+    LaunchedEffect(text, isEditable) {
+        if (!isEditable && document == null) {
+            document = withContext(Dispatchers.Default) { PastedTextDocument.make(text, summary.opensAsPlainText) }
+        }
     }
     Scaffold(
         modifier = modifier.semantics { testTag = "pasted-text-viewer" },
@@ -206,51 +198,290 @@ fun PastedTextViewer(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.semantics(mergeDescendants = true) { heading() },
                     ) {
-                        Text(PastedText.title, style = OpenCodeTextStyles.headline)
-                        Text(summary.summary, style = OpenCodeTextStyles.caption1, color = OpenCodeTheme.colors.secondaryText)
+                        Text(PastedText.title, style = OpenCodeTextStyles.headline, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            if (isDirty) stringResource(R.string.composer_pasted_text_edited) else summary.summary,
+                            style = OpenCodeTextStyles.caption1,
+                            color = OpenCodeTheme.colors.secondaryText,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 },
                 navigation = {
-                    TextButton(onClick = onDone, modifier = Modifier.semantics { testTag = "pasted-text-done" }) { Text(stringResource(CoreR.string.common_done)) }
-                },
-                actions = {
-                    if (!summary.opensAsPlainText) {
-                        IconButton(onClick = { wrapsLines = !wrapsLines }) {
-                            OpenCodeIcon(
-                                if (wrapsLines) SFSymbol.ArrowLeftAndRightTextVertical else SFSymbol.TextWordSpacing,
-                                contentDescription = if (wrapsLines) stringResource(R.string.composer_pasted_text_unwrap_description) else stringResource(R.string.composer_pasted_text_wrap_description),
-                            )
+                    if (isDirty) {
+                        TextButton(onClick = ::cancelTapped, modifier = Modifier.semantics { testTag = "pasted-text-cancel" }) {
+                            Text(stringResource(CoreR.string.common_cancel))
+                        }
+                    } else {
+                        TextButton(onClick = ::close, modifier = Modifier.semantics { testTag = "pasted-text-done" }) {
+                            Text(stringResource(CoreR.string.common_done))
                         }
                     }
-                    IconButton(
-                        onClick = {
-                            copyPresses += 1
-                            onCopy(text)
-                            copied = true
-                        },
-                        modifier = Modifier.semantics { testTag = "pasted-text-copy" },
-                    ) {
-                        OpenCodeIcon(
-                            if (copied) SFSymbol.Checkmark else SFSymbol.DocOnDoc,
-                            contentDescription = if (copied) stringResource(CoreR.string.common_copied) else stringResource(CoreR.string.common_copy),
-                        )
-                    }
-                    IconButton(onClick = { onShare(text) }) {
-                        OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = stringResource(CoreR.string.common_share))
+                },
+                actions = {
+                    if (isDirty) {
+                        Box {
+                            IconButton(
+                                onClick = { moreOpen = true },
+                                modifier = Modifier.semantics { testTag = "pasted-text-more" },
+                            ) {
+                                OpenCodeIcon(
+                                    SFSymbol.Ellipsis,
+                                    contentDescription = stringResource(R.string.composer_pasted_text_more_description),
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = moreOpen,
+                                onDismissRequest = { moreOpen = false },
+                                properties = PopupProperties(focusable = false),
+                            ) {
+                                if (!summary.opensAsPlainText) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                if (wrapsLines) {
+                                                    stringResource(R.string.composer_pasted_text_unwrap_description)
+                                                } else {
+                                                    stringResource(R.string.composer_pasted_text_wrap_description)
+                                                },
+                                            )
+                                        },
+                                        leadingIcon = {
+                                            OpenCodeIcon(
+                                                if (wrapsLines) SFSymbol.ArrowLeftAndRightTextVertical else SFSymbol.TextWordSpacing,
+                                                contentDescription = null,
+                                            )
+                                        },
+                                        onClick = {
+                                            moreOpen = false
+                                            wrapsLines = !wrapsLines
+                                        },
+                                    )
+                                }
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(if (copied) stringResource(CoreR.string.common_copied) else stringResource(CoreR.string.common_copy))
+                                    },
+                                    leadingIcon = {
+                                        OpenCodeIcon(if (copied) SFSymbol.Checkmark else SFSymbol.DocOnDoc, contentDescription = null)
+                                    },
+                                    onClick = {
+                                        moreOpen = false
+                                        copyCurrentText()
+                                    },
+                                    modifier = Modifier.semantics { testTag = "pasted-text-copy" },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(CoreR.string.common_share)) },
+                                    leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = null) },
+                                    onClick = {
+                                        moreOpen = false
+                                        shareCurrentText()
+                                    },
+                                )
+                            }
+                        }
+                        TextButton(onClick = ::save, modifier = Modifier.semantics { testTag = "pasted-text-done" }) {
+                            Text(stringResource(CoreR.string.common_done))
+                        }
+                    } else {
+                        if (!summary.opensAsPlainText) {
+                            IconButton(onClick = { wrapsLines = !wrapsLines }) {
+                                OpenCodeIcon(
+                                    if (wrapsLines) SFSymbol.ArrowLeftAndRightTextVertical else SFSymbol.TextWordSpacing,
+                                    contentDescription = if (wrapsLines) stringResource(R.string.composer_pasted_text_unwrap_description) else stringResource(R.string.composer_pasted_text_wrap_description),
+                                )
+                            }
+                        }
+                        IconButton(
+                            onClick = ::copyCurrentText,
+                            modifier = Modifier.semantics { testTag = "pasted-text-copy" },
+                        ) {
+                            OpenCodeIcon(
+                                if (copied) SFSymbol.Checkmark else SFSymbol.DocOnDoc,
+                                contentDescription = if (copied) stringResource(CoreR.string.common_copied) else stringResource(CoreR.string.common_copy),
+                            )
+                        }
+                        IconButton(onClick = ::shareCurrentText) {
+                            OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = stringResource(CoreR.string.common_share))
+                        }
                     }
                 },
             )
         },
     ) { padding ->
         val current = document
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .consumeWindowInsets(padding)
+                .imePadding(),
+        ) {
             when {
+                isEditable -> EditableTextContent(
+                    text = text,
+                    wrapsLines = wrapsLines,
+                    buffer = editor,
+                    onDirtyChange = { isDirty = it },
+                    onEditingChange = { isEditing = it },
+                )
                 current == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 summary.opensAsPlainText -> Box(Modifier.semantics { testTag = "pasted-text-plain" }) { PlainTextContent(current) }
                 else -> NumberedTextContent(current, wrapsLines)
             }
         }
     }
+
+    if (isConfirmingDiscard) {
+        OpenCodeAlertDialog(
+            onDismissRequest = { isConfirmingDiscard = false },
+            title = { Text(stringResource(R.string.composer_pasted_text_discard_title)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        isConfirmingDiscard = false
+                        close()
+                    },
+                ) {
+                    Text(stringResource(R.string.composer_pasted_text_discard_confirm), color = OpenCodeTheme.colors.destructive)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { isConfirmingDiscard = false }) {
+                    Text(stringResource(R.string.composer_pasted_text_keep_editing))
+                }
+            },
+        )
+    }
+
+    if (saveFailed) {
+        OpenCodeAlertDialog(
+            onDismissRequest = { saveFailed = false },
+            title = { Text(stringResource(R.string.composer_pasted_text_save_failed_title)) },
+            text = { Text(stringResource(R.string.composer_pasted_text_save_failed_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        copyCurrentText()
+                        saveFailed = false
+                    },
+                ) {
+                    Text(stringResource(R.string.composer_pasted_text_copy_text))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { saveFailed = false }) {
+                    Text(stringResource(CoreR.string.common_ok))
+                }
+            },
+        )
+    }
+}
+
+internal class PastedTextEditorBuffer {
+    var editText: EditText? = null
+    var isDirty: Boolean = false
+
+    fun currentText(fallback: String): String = editText?.text?.toString() ?: fallback
+
+    fun commit(original: String, onSave: ((String) -> Boolean)?): Boolean {
+        val current = currentText(original)
+        if (current == original || onSave == null) return true
+        return onSave(current)
+    }
+
+    fun endEditing() {
+        editText?.clearFocus()
+    }
+
+    companion object {
+        const val EXACT_COMPARE_CHAR_LIMIT = 64 * 1024
+
+        fun isDirty(current: CharSequence, original: String): Boolean {
+            if (current.length != original.length) return true
+            if (original.length > EXACT_COMPARE_CHAR_LIMIT) return true
+            return !current.contentEquals(original)
+        }
+    }
+}
+
+// Native EditText clips drawing to the visible viewport and uses DynamicLayout; Compose's
+// BasicTextField draws every line on each draw and cursor blink.
+@Composable
+private fun EditableTextContent(
+    text: String,
+    wrapsLines: Boolean,
+    buffer: PastedTextEditorBuffer,
+    onDirtyChange: (Boolean) -> Unit,
+    onEditingChange: (Boolean) -> Unit,
+) {
+    val density = LocalDensity.current
+    val style = OpenCodeTextStyles.footnote
+    val fontSizeSp = style.fontSize.value
+    val lineHeightPx = with(density) { style.lineHeight.roundToPx() }
+    val paddingPx = with(density) { 12.dp.roundToPx() }
+    val textColor = OpenCodeTheme.colors.text.toArgb()
+    val selection = OpenCodeTheme.colors.selection
+    val cursorColor = selection.toArgb()
+    val highlightColor = selection.copy(alpha = 0.3f).toArgb()
+    val currentOnDirtyChange by rememberUpdatedState(onDirtyChange)
+    val currentOnEditingChange by rememberUpdatedState(onEditingChange)
+
+    AndroidView(
+        factory = { context ->
+            EditText(context).apply {
+                background = null
+                // Avoid saving large pasted buffers into the Activity's instance-state Bundle.
+                isSaveEnabled = false
+                gravity = Gravity.TOP or Gravity.START
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
+                typeface = context.resources.getFont(CoreR.font.openmono_regular)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
+                lineHeight = lineHeightPx
+                setPadding(paddingPx, paddingPx, paddingPx, paddingPx)
+                isVerticalScrollBarEnabled = true
+                scrollBarStyle = View.SCROLLBARS_INSIDE_OVERLAY
+                overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+                breakStrategy = LineBreaker.BREAK_STRATEGY_SIMPLE
+                hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
+                setHorizontallyScrolling(!wrapsLines)
+                isHorizontalScrollBarEnabled = !wrapsLines
+                setText(text)
+                setOnFocusChangeListener { _, hasFocus -> currentOnEditingChange(hasFocus) }
+                addTextChangedListener(object : TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+                    override fun afterTextChanged(s: Editable?) {
+                        val dirty = PastedTextEditorBuffer.isDirty(s ?: "", text)
+                        if (dirty != buffer.isDirty) {
+                            buffer.isDirty = dirty
+                            currentOnDirtyChange(dirty)
+                        }
+                    }
+                })
+                buffer.editText = this
+            }
+        },
+        update = { view ->
+            view.setTextColor(textColor)
+            view.highlightColor = highlightColor
+            view.textCursorDrawable?.mutate()?.setTint(cursorColor)
+            if (view.lineHeight != lineHeightPx) view.lineHeight = lineHeightPx
+            val scrollHorizontally = !wrapsLines
+            if (view.isHorizontalScrollBarEnabled != scrollHorizontally) {
+                view.setHorizontallyScrolling(scrollHorizontally)
+                view.isHorizontalScrollBarEnabled = scrollHorizontally
+                if (!scrollHorizontally) view.scrollTo(0, view.scrollY)
+            }
+            buffer.editText = view
+        },
+        modifier = Modifier
+            .fillMaxSize()
+            .semantics { testTag = "pasted-text-plain" },
+    )
 }
 
 /** Plain lines, never highlighted; very long lines are split into chunks so only what's on screen is laid out. */

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Atvērt tekstu</string>
+    <string name="composer_pasted_text_open_edit_action">Atvērt tekstu, lai skatītu vai rediģētu</string>
     <string name="composer_pasted_text_unwrap_description">Nelauzt rindas</string>
     <string name="composer_pasted_text_wrap_description">Lauzt rindas</string>
+    <string name="composer_pasted_text_edited">Rediģēts</string>
+    <string name="composer_pasted_text_more_description">Vairāk</string>
+    <string name="composer_pasted_text_discard_title">Atmest izmaiņas?</string>
+    <string name="composer_pasted_text_discard_confirm">Atmest izmaiņas</string>
+    <string name="composer_pasted_text_keep_editing">Turpināt rediģēt</string>
+    <string name="composer_pasted_text_save_failed_title">Neizdevās saglabāt izmaiņas</string>
+    <string name="composer_pasted_text_save_failed_message">Šo ielīmēto tekstu melnrakstā vairs nevar rediģēt. Pirms aizvēršanas nokopē savus labojumus, lai tos saglabātu.</string>
+    <string name="composer_pasted_text_copy_text">Kopēt tekstu</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Vairs nejautāt par</string>

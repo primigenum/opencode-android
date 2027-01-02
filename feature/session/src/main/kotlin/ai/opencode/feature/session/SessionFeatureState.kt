@@ -682,7 +682,7 @@ fun State.learningFirstPrompt(preview: String?): State {
 }
 
 /** Whether [id] (an attachment's `UUID` string) was among the attachments the undo restored. */
-private fun UndoSnapshot.hasAttachment(id: String): Boolean =
+internal fun UndoSnapshot.hasAttachment(id: String): Boolean =
     runCatching { UUID.fromString(id) }.getOrNull()?.let { it in attachmentIDs } == true
 
 fun State.clearUntouchedUndoDraft(): State {

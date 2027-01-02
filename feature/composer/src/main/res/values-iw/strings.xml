@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">פתח את הטקסט</string>
+    <string name="composer_pasted_text_open_edit_action">פתח את הטקסט לצפייה או עריכה</string>
     <string name="composer_pasted_text_unwrap_description">ללא גלישת שורות</string>
     <string name="composer_pasted_text_wrap_description">גלישת שורות</string>
+    <string name="composer_pasted_text_edited">נערך</string>
+    <string name="composer_pasted_text_more_description">עוד</string>
+    <string name="composer_pasted_text_discard_title">לבטל את השינויים?</string>
+    <string name="composer_pasted_text_discard_confirm">בטל שינויים</string>
+    <string name="composer_pasted_text_keep_editing">המשך לערוך</string>
+    <string name="composer_pasted_text_save_failed_title">לא ניתן לשמור את השינויים</string>
+    <string name="composer_pasted_text_save_failed_message">כבר לא ניתן לערוך את הטקסט שהודבק בטיוטה. העתק את העריכות שלך לפני הסגירה כדי לשמור אותן.</string>
+    <string name="composer_pasted_text_copy_text">העתק טקסט</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">לא לשאול שוב עבור</string>

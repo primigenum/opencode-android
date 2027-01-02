@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Otvoriť text</string>
+    <string name="composer_pasted_text_open_edit_action">Otvoriť text na zobrazenie alebo úpravu</string>
     <string name="composer_pasted_text_unwrap_description">Nezalamovať riadky</string>
     <string name="composer_pasted_text_wrap_description">Zalamovať riadky</string>
+    <string name="composer_pasted_text_edited">Upravené</string>
+    <string name="composer_pasted_text_more_description">Viac</string>
+    <string name="composer_pasted_text_discard_title">Zahodiť zmeny?</string>
+    <string name="composer_pasted_text_discard_confirm">Zahodiť zmeny</string>
+    <string name="composer_pasted_text_keep_editing">Upravovať ďalej</string>
+    <string name="composer_pasted_text_save_failed_title">Nepodarilo sa uložiť zmeny</string>
+    <string name="composer_pasted_text_save_failed_message">Tento vložený text sa už v koncepte nedá upravovať. Ak si chcete úpravy ponechať, pred zatvorením ich skopírujte.</string>
+    <string name="composer_pasted_text_copy_text">Kopírovať text</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Znova sa nepýtať na</string>

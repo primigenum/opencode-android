@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">បើកអត្ថបទ</string>
+    <string name="composer_pasted_text_open_edit_action">បើកអត្ថបទដើម្បីមើល ឬកែសម្រួល</string>
     <string name="composer_pasted_text_unwrap_description">កុំបំបែកបន្ទាត់ស្វ័យប្រវត្តិ</string>
     <string name="composer_pasted_text_wrap_description">បំបែកបន្ទាត់ស្វ័យប្រវត្តិ</string>
+    <string name="composer_pasted_text_edited">បានកែសម្រួល</string>
+    <string name="composer_pasted_text_more_description">ច្រើនទៀត</string>
+    <string name="composer_pasted_text_discard_title">បោះបង់ការផ្លាស់ប្តូរ?</string>
+    <string name="composer_pasted_text_discard_confirm">បោះបង់ការផ្លាស់ប្តូរ</string>
+    <string name="composer_pasted_text_keep_editing">បន្តកែសម្រួល</string>
+    <string name="composer_pasted_text_save_failed_title">មិនអាចរក្សាទុកការផ្លាស់ប្តូរបាន</string>
+    <string name="composer_pasted_text_save_failed_message">អត្ថបទដែលបានបិទភ្ជាប់នេះមិនអាចកែសម្រួលក្នុងសេចក្តីព្រាងទៀតបានទេ។ ចម្លងការកែសម្រួលរបស់អ្នកមុនពេលបិទ ដើម្បីរក្សាទុក។</string>
+    <string name="composer_pasted_text_copy_text">ចម្លងអត្ថបទ</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">នឹងមិនសួរម្តងទៀតសម្រាប់</string>

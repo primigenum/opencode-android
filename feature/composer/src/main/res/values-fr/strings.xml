@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Ouvrir le texte</string>
+    <string name="composer_pasted_text_open_edit_action">Ouvrir le texte pour le voir ou le modifier</string>
     <string name="composer_pasted_text_unwrap_description">Désactiver le retour à la ligne</string>
     <string name="composer_pasted_text_wrap_description">Activer le retour à la ligne</string>
+    <string name="composer_pasted_text_edited">Modifié</string>
+    <string name="composer_pasted_text_more_description">Plus</string>
+    <string name="composer_pasted_text_discard_title">Abandonner les modifications ?</string>
+    <string name="composer_pasted_text_discard_confirm">Abandonner les modifications</string>
+    <string name="composer_pasted_text_keep_editing">Continuer à modifier</string>
+    <string name="composer_pasted_text_save_failed_title">Impossible d’enregistrer les modifications</string>
+    <string name="composer_pasted_text_save_failed_message">Ce texte collé ne peut plus être modifié dans le brouillon. Copiez vos modifications avant de fermer pour les conserver.</string>
+    <string name="composer_pasted_text_copy_text">Copier le texte</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Ne plus demander pour</string>

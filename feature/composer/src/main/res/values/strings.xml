@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Open the text</string>
+    <string name="composer_pasted_text_open_edit_action">Open the text to view or edit</string>
     <string name="composer_pasted_text_unwrap_description">Don’t Wrap Lines</string>
     <string name="composer_pasted_text_wrap_description">Wrap Lines</string>
+    <string name="composer_pasted_text_edited">Edited</string>
+    <string name="composer_pasted_text_more_description">More</string>
+    <string name="composer_pasted_text_discard_title">Discard changes?</string>
+    <string name="composer_pasted_text_discard_confirm">Discard Changes</string>
+    <string name="composer_pasted_text_keep_editing">Keep Editing</string>
+    <string name="composer_pasted_text_save_failed_title">Couldn’t Save Changes</string>
+    <string name="composer_pasted_text_save_failed_message">This pasted text can no longer be edited in the draft. Copy your edits before closing to keep them.</string>
+    <string name="composer_pasted_text_copy_text">Copy Text</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Won’t ask again for</string>
