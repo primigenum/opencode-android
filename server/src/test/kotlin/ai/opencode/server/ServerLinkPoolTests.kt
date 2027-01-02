@@ -134,6 +134,37 @@ class ServerLinkPoolTests {
         assertEquals(0, resets.get())
     }
 
+    @Test fun timeoutsDoNotResetPoolsWhileAStreamIsFresh() {
+        val resets = AtomicInteger(0)
+        val offset = AtomicReference(Duration.ZERO)
+        val store = store(resets, offset)
+        val server = ServerLinkTests.saved
+        store.noteAnswer(server.persistenceID)
+        store.noteStreamActivity(server)
+
+        // Two timeouts landing together between 15 s heartbeats keep the healthy stream alive.
+        offset.set(10.seconds)
+        store.noteTimeout()
+        store.noteTimeout()
+        assertEquals(0, resets.get())
+
+        // Once the stream goes silent past the window, two timeouts reset the pools again.
+        offset.set(ServerLinkStore.liveStreamWindow)
+        store.noteTimeout()
+        assertEquals(0, resets.get())
+        store.noteTimeout()
+        assertEquals(1, resets.get())
+
+        // An ended stream stops shielding immediately, even if its last line was recent.
+        offset.set(30.seconds)
+        store.noteAnswer(server.persistenceID)
+        store.noteStreamActivity(server)
+        store.noteStreamEnded(server)
+        store.noteTimeout()
+        store.noteTimeout()
+        assertEquals(2, resets.get())
+    }
+
     /**
      * Home's resume can arrive before the app's own activation is observed: the trip away still
      * counts. On Android [ServerLinkStore.followAppPhases] relays `AppPhases`, so the phases are

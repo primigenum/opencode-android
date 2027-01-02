@@ -726,6 +726,28 @@ class WireRequestTests {
         }
     }
 
+    @Test
+    fun connectTimeLocationReadsUseLocationBootTimeout() = runTest {
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/location" -> Reply.Json(200, """{"directory":"/work/cold-boot"}""")
+                "GET /api/shell" -> Reply.Json(200, """{"data":[]}""")
+                "POST /api/rpc/opencode.goal/get" -> Reply.Json(200, """{"output":null}""")
+                else -> Reply.Json(404, "{}")
+            }
+        }
+        withFixture(fixture) {
+            assertEquals("/work/cold-boot", OpenCodeClient.liveValue.defaultDirectory(fixture.server))
+            assertEquals(emptyList<Any>(), OpenCodeClient.liveValue.runningShells(fixture.server, "/work/cold-boot"))
+            assertEquals(null, OpenCodeClient.liveValue.goal(fixture.server, "/work/cold-boot", "ses_1"))
+            assertEquals(
+                listOf("GET /api/location", "GET /api/shell", "POST /api/rpc/opencode.goal/get"),
+                fixture.requests.map { it.route },
+            )
+            assertTrue(fixture.requests.all { it.timeoutInterval == LOCATION_BOOT_TIMEOUT.inWholeMilliseconds / 1000.0 })
+        }
+    }
+
     @Test fun homeAttentionAsksHotDirectoriesAtOnce() = runBlocking {
         val fixture = WireFixture { request ->
             if (request.queryValue("location[directory]") == "/booting") {
