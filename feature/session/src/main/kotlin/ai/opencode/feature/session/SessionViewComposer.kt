@@ -232,9 +232,7 @@ class SessionComposerHost {
     var orbClearance by mutableFloatStateOf(0f)
     /** The composer surface's top in the window, in px (NaN when it isn't shown), for `SessionBottomScrollEdge`. */
     var surfaceTopInWindow by mutableFloatStateOf(Float.NaN)
-    /** The composer surface's bounds in the window (null when it isn't shown), which a quote's comment panel spans. */
-    var surfaceInWindow by mutableStateOf<Rect?>(null)
-    /** The quote whose comment panel is open over the composer. */
+    /** The quote whose comment editor currently replaces the composer. */
     var commentingQuoteID by mutableStateOf<String?>(null)
     /** Toggles the attachment menu (VIEW-PICKERS); null opens nothing. */
     var onPlusTapped: (() -> Unit)? by mutableStateOf(null)
@@ -259,13 +257,13 @@ class SessionComposerHost {
     internal var floatingCallCovers by mutableStateOf(false)
     /** No request panel holds the composer's glass, so its suggestions can be drawn there. Set by the capsule. */
     internal var showsAutocomplete by mutableStateOf(true)
-    /** A panel grown out of the composer (One Picker, suggestions, a quote's comment panel), or the Living Orb's card, stands over what sits above it. */
-    val composerPanelCovers: Boolean get() = modelPanels?.covers == true || autocompleteCovers || floatingCallCovers || commentingQuoteID != null
+    /** A panel grown out of the composer (One Picker, suggestions), or the Living Orb's card, stands over what sits above it. */
+    val composerPanelCovers: Boolean get() = modelPanels?.covers == true || autocompleteCovers || floatingCallCovers
     /** One Picker is shown: the composer stays expanded under it. */
     val keepsComposerExpanded: Boolean get() = modelPanels?.keepsComposerExpanded == true
     val keepsDraftProjectsFolded: Boolean get() = modelPanels?.keepsDraftProjectsFolded == true
     /** A panel or overlay owns downward drags now. */
-    val swipeYields: Boolean get() = modelPanels?.swipeYields == true
+    val swipeYields: Boolean get() = modelPanels?.swipeYields == true || commentingQuoteID != null
     /** Accessibility announcement, set by the composer (the view announces). */
     internal var announcer: (String) -> Unit = {}
 
@@ -618,7 +616,7 @@ fun SessionComposer(
     host.sideQuestionsAnchor?.motion = host.backgroundWorkAnchor?.motion ?: { 0f }
     host.dismissAction = env.dismissKeyboard
     SideEffect {
-        host.autocompleteCovers = autocomplete.isOpen
+        host.autocompleteCovers = autocomplete.isOpen && host.commentingQuoteID == null
     }
     // A request docking, or dictation taking the composer, closes what grew out of it.
     LaunchedEffect(env.docksRequest) { if (env.docksRequest) host.modelPanels?.closeModelPanels() }
@@ -1001,7 +999,7 @@ private fun SessionComposerEnv.ComposerArea(modifier: Modifier) {
     // Only this subtree follows the keyboard's frames. The field's focus opens the row on the
     // keyboard's spring.
     ComposerKeyboardMorph(
-        focused = messageFieldFocused,
+        focused = messageFieldFocused || host.commentingQuoteID != null,
         expanded = composerPresentation.expanded,
         pinned = composerPinnedExpanded,
         reducedMotion = reducedMotion,
@@ -1371,8 +1369,9 @@ private fun SessionComposerEnv.QueuedActivity(hasQueued: Boolean) {
 private fun SessionComposerEnv.ComposerCapsule() {
     RequestPanelPresence()
     val showsRequestPanel = holdsRequestPanelRoom || lingersRequestPanel
+    val commentingQuote = rememberCommentingQuote(store, host).takeIf { !showsRequestPanel && !docksRequest && s.subagent == null }
     // With no panel, Composer Autocomplete's suggestions grow there instead.
-    val showsAutocomplete = !showsRequestPanel && s.subagent == null
+    val showsAutocomplete = !showsRequestPanel && s.subagent == null && commentingQuote == null
     SideEffect { if (host.showsAutocomplete != showsAutocomplete) host.showsAutocomplete = showsAutocomplete }
     // Read where it's used (layout, or the panel's own scope), never here: the room under the
     // header changes on every frame of the keyboard's animation.
@@ -1382,16 +1381,13 @@ private fun SessionComposerEnv.ComposerCapsule() {
     DisposableEffect(Unit) {
         onDispose {
             host.surfaceTopInWindow = Float.NaN
-            host.surfaceInWindow = null
         }
     }
     Box(
         Modifier
             .fillMaxWidth()
             .onGloballyPositioned {
-                val bounds = it.boundsInWindow()
-                host.surfaceTopInWindow = bounds.top
-                host.surfaceInWindow = bounds
+                host.surfaceTopInWindow = it.boundsInWindow().top
             }
             .layout { measurable, constraints ->
                 val bar = measurable.measure(constraints.offset(vertical = -room().dp.roundToPx()))
@@ -1461,6 +1457,7 @@ private fun SessionComposerEnv.ComposerCapsule() {
             // Under Reduce Motion the surface keeps its reach while the panel fades.
             panelReveal = { if (showsRequestPanel) activeHeight() * view.requestPanelReveal.value else autocompleteExtent() },
             panelShown = docksRequest || (showsAutocomplete && autocomplete.isOpen),
+            commentingQuote = commentingQuote,
         )
     }
 }
@@ -1599,6 +1596,7 @@ private fun SessionComposerEnv.ComposerSurface(
     panelExtent: () -> Float,
     panelReveal: () -> Float,
     panelShown: Boolean,
+    commentingQuote: ai.opencode.feature.composer.ComposerQuote?,
 ) {
     val density = LocalDensity.current
     val current by rememberUpdatedState(this)
@@ -1624,7 +1622,30 @@ private fun SessionComposerEnv.ComposerSurface(
             controlsTakeTouches = composerPresentation.expanded,
             panelHidden = host.floatingCallCovers,
         ) {
-            Box(Modifier.fillMaxWidth()) { Composer() }
+            Box(Modifier.fillMaxWidth()) {
+                Box(
+                    if (commentingQuote != null) {
+                        Modifier.layout { _, _ -> layout(0, 0) {} }.clearAndSetSemantics {}
+                    } else {
+                        Modifier.fillMaxWidth()
+                    },
+                ) {
+                    Composer()
+                }
+                QuoteCommentComposer(
+                    quote = commentingQuote,
+                    onKeep = { id, comment -> store.send(Action.quoteCommented(id, comment)) },
+                    onSave = { id, comment ->
+                        store.send(Action.quoteCommented(id, comment))
+                        host.commentingQuoteID = null
+                        host.focusComposer()
+                    },
+                    onCancel = {
+                        host.commentingQuoteID = null
+                        host.focusComposer()
+                    },
+                )
+            }
         }
         // The drop highlight: decoration, taking no touches (accent stroke, 2 dp, on swap).
         val dropAlpha by animateFloatAsState(
@@ -2336,7 +2357,7 @@ private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boole
             isHoldingMic = s.dictationHold != null,
             fieldLink = host.fieldLink,
             // One Picker in the keyboard's place keeps the field from taking it back.
-            refusesFocus = { host.modelPanels?.onePicker?.isOpen == true },
+            refusesFocus = { host.modelPanels?.onePicker?.isOpen == true || host.commentingQuoteID != null },
             // The + menu draws over the field, which keeps the keyboard.
             isCovered = host.isAttachmentMenuOpen,
         )

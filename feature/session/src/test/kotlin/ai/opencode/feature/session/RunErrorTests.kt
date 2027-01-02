@@ -483,7 +483,7 @@ class RunErrorTests {
         store.send(Action.QuoteTextTapped("Hello")) {
             it.withPendingQuotes(listOf(ComposerQuote(id = quoteID, text = "Hello")))
                 .withUndoSnapshot(null)
-                .copy(composerFocusRequest = 3)
+                .copy(quoteCommentRequest = quoteID)
         }
         store.send(Action.quoteRemoved(quoteID)) { it.withPendingQuotes(emptyList()) }
         store.send(Action.Binding(BindingAction.Draft("Earlier"))) { it.withDraft("Earlier") }
@@ -493,7 +493,7 @@ class RunErrorTests {
 
         // 4. External revert clear (`session.revert.cleared` or session snapshot with nil)
         // and external commit (`committed: true`) restore the untouched pre-revert draft.
-        revert("Earlier\n\nTighten the drawer", "Earlier", 4)
+        revert("Earlier\n\nTighten the drawer", "Earlier", 3)
 
         val clearedSnapshot = OpenCodeSession(
             id = "ses_1", serverTitle = "Chat", projectID = "p", directory = "/project",
@@ -501,7 +501,7 @@ class RunErrorTests {
         )
         store.send(Action.SessionSnapshotUpdated(clearedSnapshot)) { it.updateObservedSession(clearedSnapshot) }
 
-        revert("Earlier\n\nTighten the drawer", "Earlier", 5)
+        revert("Earlier\n\nTighten the drawer", "Earlier", 4)
 
         // Another client commits the revert by sending a message: untouched reverted
         // words leave this composer before `dropUndone()` trims the transcript.

@@ -470,7 +470,6 @@ fun SessionView(
                 if (!isInertPreview) {
                     RequestPanelRoomProbe(composerHost, Modifier.matchParentSize())
                     SessionModelPickerOverlays(store, headerHeight)
-                    QuoteCommentOverlay(store, Modifier.matchParentSize())
                 }
             }
             }

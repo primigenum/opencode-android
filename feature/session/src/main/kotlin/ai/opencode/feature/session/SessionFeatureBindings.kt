@@ -118,7 +118,7 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
             } else {
                 val quote = ComposerQuote(id = uuid.next().toString(), text = cleaned)
                 var next = state.withPendingQuotes(state.pendingQuotes + quote).withUndoSnapshot(null)
-                next = next.copy(composerFocusRequest = next.composerFocusRequest + 1)
+                next = next.copy(quoteCommentRequest = quote.id)
                 haptics.play(Haptic.tap)
                 Reduced(next)
             }

@@ -278,6 +278,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val composerAttachments: ComposerAttachmentsFeature.State = ComposerAttachmentsFeature.State(),
         /** Bumped when something asks for the keyboard in this composer. */
         val composerFocusRequest: Int = 0,
+        val quoteCommentRequest: String? = null,
         /** A Send Later share the composer took while empty. */
         val sharedSend: SharedComposerDraft.Send? = null,
         /** The IDs the shared send goes under. */

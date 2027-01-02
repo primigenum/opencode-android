@@ -1,43 +1,31 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.R as CoreR
-import ai.opencode.core.motion.MotionPhase
-import ai.opencode.core.motion.MotionPose
-import ai.opencode.core.motion.MotionRole
-import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeMinTapTarget
+import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OverlayBackHandler
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.ComposerQuote
+import ai.opencode.feature.transcript.R as TranscriptR
 import ai.opencode.feature.transcript.user.QuoteCard
 import ai.opencode.feature.transcript.user.QuotePreview
-import ai.opencode.feature.transcript.R as TranscriptR
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -47,7 +35,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.placeCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -61,20 +48,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.layout
+import kotlinx.coroutines.delay
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInWindow
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -83,10 +67,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 
 @Composable
 internal fun ComposerQuoteCard(quote: ComposerQuote, radius: Dp, onOpen: () -> Unit) {
@@ -101,169 +83,163 @@ internal fun ComposerQuoteCard(quote: ComposerQuote, radius: Dp, onOpen: () -> U
     )
 }
 
-private val PanelPadding = 12.dp
-private val PanelGap = 8.dp
-private val PanelHeaderRoom = 72.dp
-
-/**
- * Desktop's quote comment editor, drawn in the composer's own window so the keyboard stays up as
- * focus moves between its field and the composer's.
- */
 @Composable
-internal fun QuoteCommentOverlay(store: StoreOf<SessionFeature.State, SessionFeature.Action>, modifier: Modifier) {
-    val host = LocalSessionComposerHost.current ?: return
+internal fun rememberCommentingQuote(
+    store: StoreOf<SessionFeature.State, SessionFeature.Action>,
+    host: SessionComposerHost,
+): ComposerQuote? {
     val quotes by store.observe { it.pendingQuotes }
+    val requestedID by store.observe { it.quoteCommentRequest }
+    var handledRequest by remember { mutableStateOf(requestedID) }
+    LaunchedEffect(requestedID) {
+        if (requestedID == null || requestedID == handledRequest) return@LaunchedEffect
+        handledRequest = requestedID
+        if (!host.isCatchUpCard && !host.floatingCallCovers) {
+            host.commentingQuoteID = requestedID
+        }
+    }
     val openedID = host.commentingQuoteID
     val quote = quotes.firstOrNull { it.id == openedID }
     LaunchedEffect(openedID, quote == null) {
-        if (openedID != null && quote == null) host.commentingQuoteID = null
+        if (openedID != null && quote == null) {
+            host.commentingQuoteID = null
+        } else if (quote != null) {
+            host.messageFieldFocused = false
+        }
     }
-    fun close() {
-        host.commentingQuoteID = null
-        host.focusComposer()
-    }
-    QuoteCommentPanel(
-        quote = quote,
-        surfaceInWindow = { host.surfaceInWindow },
-        onSave = { id, comment ->
-            store.send(SessionFeature.Action.quoteCommented(id, comment))
-            close()
-        },
-        onClose = ::close,
-        onKeysLeft = { host.commentingQuoteID = null },
-        modifier = modifier,
-    )
+    return quote
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun QuoteCommentPanel(
+internal fun QuoteCommentComposer(
     quote: ComposerQuote?,
-    surfaceInWindow: () -> androidx.compose.ui.geometry.Rect?,
+    onKeep: (id: String, comment: String) -> Unit,
     onSave: (id: String, comment: String) -> Unit,
-    onClose: () -> Unit,
-    onKeysLeft: () -> Unit,
-    modifier: Modifier,
+    onCancel: () -> Unit,
 ) {
-    val visible = remember { MutableTransitionState(false) }
-    visible.targetState = quote != null
     var shown by remember { mutableStateOf(quote) }
+    var focused by remember { mutableStateOf(false) }
     if (quote != null) shown = quote
-    val current = shown
-    var origin by remember { mutableStateOf(Offset.Zero) }
-    Box(modifier.onGloballyPositioned { origin = it.positionInWindow() }) {
-        if (current == null || (!visible.currentState && !visible.targetState)) return@Box
-        val surface = surfaceInWindow() ?: return@Box
-        val density = LocalDensity.current
-        val reduceMotion = rememberReduceMotion()
-        val statusBarTop = WindowInsets.statusBars.getTop(density)
-
-        val field = remember(current.id) { TextFieldState(current.comment.orEmpty()).apply { edit { placeCursorAtEnd() } } }
-        val saved = current.comment.orEmpty()
-        val unchanged = field.text.toString().trim() == saved.trim()
-        val open = quote != null
-        val currentOnSave by rememberUpdatedState(onSave)
-        val save = { if (open) currentOnSave(current.id, field.text.toString()) }
-
-        OverlayBackHandler(enabled = open, onBack = onClose)
-        // The keys going down on their own (swiped away) take the panel with them.
-        val imeVisible = WindowInsets.isImeVisible
-        var keysWereUp by remember(current.id) { mutableStateOf(false) }
-        LaunchedEffect(imeVisible, open) {
-            if (imeVisible) keysWereUp = true else if (keysWereUp && open) onKeysLeft()
+    val current = shown ?: return
+    val open = quote != null
+    // Stay attached until Message takes focus so disposing the field doesn't drop the keyboard.
+    LaunchedEffect(open, focused) {
+        if (!open) {
+            if (focused) delay(300)
+            shown = null
         }
+    }
 
-        if (open) {
-            // A tap outside closes the panel only while that loses nothing; either way it stays here.
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .pointerInput(unchanged) {
-                        awaitEachGesture {
-                            awaitFirstDown(requireUnconsumed = false).consume()
-                            if (unchanged) onClose()
-                        }
-                    },
-            )
+    val field = remember(current.id) {
+        TextFieldState(current.comment.orEmpty()).apply { edit { placeCursorAtEnd() } }
+    }
+    val currentOnKeep by rememberUpdatedState(onKeep)
+    val currentOnSave by rememberUpdatedState(onSave)
+    val currentOnCancel by rememberUpdatedState(onCancel)
+    var active by remember { mutableStateOf<Pair<ComposerQuote, TextFieldState>?>(null) }
+    LaunchedEffect(current.id, open) {
+        if (!open) {
+            active = null
+            return@LaunchedEffect
         }
-
-        val transform = TransformOrigin(0.5f, 1f)
-        val enter = if (reduceMotion) {
-            fadeIn(MotionRole.Reduced.animation(reduceMotion = true))
-        } else {
-            fadeIn(MotionRole.MicroIn.animation(MotionPhase.Enter)) +
-                scaleIn(MotionRole.MicroIn.animation(MotionPhase.Enter), initialScale = MotionPose.microIn.scale, transformOrigin = transform)
-        }
-        val exit = if (reduceMotion) {
-            fadeOut(MotionRole.Reduced.animation(reduceMotion = true))
-        } else {
-            fadeOut(MotionRole.MicroOut.animation(MotionPhase.Exit)) +
-                scaleOut(MotionRole.MicroOut.animation(MotionPhase.Exit), targetScale = MotionPose.swap.scale, transformOrigin = transform)
-        }
-        val gap = with(density) { PanelGap.roundToPx() }
-        val headerRoom = with(density) { PanelHeaderRoom.roundToPx() }
-        AnimatedVisibility(
-            visibleState = visible,
-            enter = enter,
-            exit = exit,
-            modifier = Modifier.layout { measurable, _ ->
-                val bottom = (surface.top - origin.y).roundToInt() - gap
-                val room = (surface.top - statusBarTop).roundToInt() - headerRoom - gap
-                val width = surface.width.roundToInt()
-                val maxHeight = room.coerceAtLeast((OpenCodeMinTapTarget * 2).roundToPx())
-                val placeable = measurable.measure(Constraints(minWidth = width, maxWidth = width, maxHeight = maxHeight))
-                layout(placeable.width, placeable.height) {
-                    placeable.place((surface.left - origin.x).roundToInt(), bottom - placeable.height)
-                }
-            },
-        ) {
-            Surface(
-                shape = OpenCodeSurfaces.popoverShape,
-                color = OpenCodeSurfaces.color,
-                border = OpenCodeSurfaces.border,
-                shadowElevation = OpenCodeSurfaces.popoverShadow,
-            ) {
-                Column(
-                    Modifier
-                        .heightIn(max = 480.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(start = PanelPadding, top = PanelPadding),
-                ) {
-                    QuotePreview(current.text, Modifier.padding(end = PanelPadding), maxLines = 4)
-                    CommentField(field, saved = saved, onSave = save)
-                }
+        val previous = active
+        if (previous != null && previous.first.id != current.id) {
+            val typed = previous.second.text.toString()
+            if (typed.trim() != previous.first.comment.orEmpty().trim()) {
+                currentOnKeep(previous.first.id, typed)
             }
         }
+        active = current to field
+    }
+
+    OverlayBackHandler(enabled = open, onBack = { if (open) currentOnCancel() })
+
+    Box(
+        if (open) {
+            Modifier.fillMaxWidth()
+        } else {
+            Modifier.layout { _, _ -> layout(0, 0) {} }.clearAndSetSemantics {}
+        },
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(ComposerTunables.cornerRadius.dp))
+                .verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 4.dp),
+        ) {
+            QuotePreview(
+                current.text,
+                modifier = Modifier.fillMaxWidth().padding(end = 12.dp, bottom = 4.dp),
+                maxLines = 4,
+            )
+            CommentField(
+                field = field,
+                saved = current.comment.orEmpty(),
+                onFocusedChange = { focused = it },
+                onSave = { if (open) currentOnSave(current.id, field.text.toString()) },
+                onCancel = { if (open) currentOnCancel() },
+            )
+        }
     }
 }
 
-// The field's row stands a tap target tall, so it also holds the gaps above and below its line.
 @Composable
-private fun CommentField(field: TextFieldState, saved: String, onSave: () -> Unit) {
+private fun CommentField(
+    field: TextFieldState,
+    saved: String,
+    onFocusedChange: (Boolean) -> Unit,
+    onSave: () -> Unit,
+    onCancel: () -> Unit,
+) {
     val colors = OpenCodeTheme.colors
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(field) {
+        focus.requestFocus()
+        keyboard?.show()
+    }
     val placeholder = stringResource(R.string.session_quote_comment_placeholder)
+    val cancelLabel = stringResource(CoreR.string.common_cancel)
+    val hasText = field.text.isNotBlank()
+    val changed = field.text.toString().trim() != saved.trim()
     val saveLabel = when {
         saved.isNotBlank() -> stringResource(CoreR.string.common_save)
-        field.text.isNotBlank() -> stringResource(TranscriptR.string.transcript_quote_add_comment)
+        hasText -> stringResource(TranscriptR.string.transcript_quote_add_comment)
         else -> stringResource(CoreR.string.common_done)
     }
-    Row(Modifier.heightIn(min = OpenCodeMinTapTarget), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f).padding(vertical = 4.dp)) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = OpenCodeMinTapTarget),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        Box(
+            Modifier
+                .weight(1f)
+                .heightIn(min = OpenCodeMinTapTarget)
+                .padding(vertical = 10.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
             if (field.text.isEmpty()) {
-                Text(placeholder, style = OpenCodeTextStyles.subheadline, color = colors.tertiaryText, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
+                Text(
+                    placeholder,
+                    style = OpenCodeTextStyles.body,
+                    color = colors.tertiaryText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
             }
             BasicTextField(
                 state = field,
-                textStyle = OpenCodeTextStyles.subheadline.copy(color = colors.text),
+                textStyle = OpenCodeTextStyles.body.copy(color = colors.text),
                 cursorBrush = SolidColor(colors.accent),
                 lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 1, maxHeightInLines = 4),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                 onKeyboardAction = { onSave() },
                 modifier = Modifier
+                    .fillMaxWidth()
                     .focusRequester(focus)
-                    // A hardware Enter saves, as desktop's does; Shift+Enter starts a new line.
+                    .onFocusChanged { onFocusedChange(it.isFocused) }
                     .onPreviewKeyEvent { event ->
                         val saves = event.key == Key.Enter && !event.isShiftPressed
                         if (saves && event.type == KeyEventType.KeyDown) onSave()
@@ -274,12 +250,36 @@ private fun CommentField(field: TextFieldState, saved: String, onSave: () -> Uni
         }
         Box(
             Modifier
+                .clickable(role = Role.Button, onClickLabel = cancelLabel, onClick = onCancel)
+                .openCodeTapTarget()
+                .semantics { contentDescription = cancelLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            OpenCodeIcon(SFSymbol.Xmark, contentDescription = null, size = 18.dp, tint = colors.secondaryText)
+        }
+        val emphasized = hasText || changed
+        Box(
+            Modifier
                 .clickable(role = Role.Button, onClickLabel = saveLabel, onClick = onSave)
                 .openCodeTapTarget()
                 .semantics { contentDescription = saveLabel },
             contentAlignment = Alignment.Center,
         ) {
-            OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 16.dp, tint = colors.secondaryText)
+            Box(
+                Modifier
+                    .size(ComposerTunables.buttonDiameter.dp)
+                    .clip(OpenCodeShape.control)
+                    .background(OpenCodeSurfaces.neutralFill)
+                    .then(if (emphasized) Modifier.openCodeHairline(OpenCodeShape.control) else Modifier),
+                contentAlignment = Alignment.Center,
+            ) {
+                OpenCodeIcon(
+                    SFSymbol.Checkmark,
+                    contentDescription = null,
+                    size = 18.dp,
+                    tint = if (emphasized) colors.text else colors.secondaryText,
+                )
+            }
         }
     }
 }
