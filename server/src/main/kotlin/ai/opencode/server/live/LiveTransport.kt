@@ -469,14 +469,16 @@ internal suspend fun attemptHttp(
         if (uploadNotFound && response.code == 404 && !response.body.decodeToString().contains("Location")) {
             throw OpenCodeClientError.uploadsUnsupported
         }
-        val locationMissing = reportLocationMissing && OpenCodeClientError.isLocationMissing(response.code, response.body)
+        val notFoundTag = if (reportLocationMissing) OpenCodeClientError.notFoundTag(response.code, response.body) else null
+        val locationMissing = notFoundTag == "LocationNotFoundError"
         if (log == AttemptLog.Route) {
             AppLog.network.notice {
                 "$label: HTTP ${response.code}${if (locationMissing) " (location missing)" else ""} after ${(clock.now() - started).logSummary}"
             }
         }
         val requestFailure = if (reportLocationMissing) OpenCodeClientError.requestFailureMessage(response.body) else null
-        throw statusError(response.code, response.headers["Retry-After"], locationMissing, requestFailure)
+        val error = statusError(response.code, response.headers["Retry-After"], locationMissing, requestFailure)
+        throw if (notFoundTag == null) error else error.copy(notFoundTag = notFoundTag)
     }
     ServerContact.shared.heard(server.persistenceID, if (heardOrigin) response.url else null)
     if (noteAnswer) link.noteAnswer(if (isConnectionProbe) null else server.persistenceID)

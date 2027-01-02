@@ -76,6 +76,7 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
+import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeSession
@@ -153,6 +154,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val readsOnView: Boolean = true,
         /** Whether a pending-request snapshot has arrived for this screen yet. */
         val hasLoadedPendingRequests: Boolean = false,
+        val autoAcceptAttempts: Map<String, AutoAcceptAttempt> = emptyMap(),
         val viewedIdle: Map<String, Long> = emptyMap(),
         /** Null while drafting a new session; set once the first message creates it. */
         val session: OpenCodeSession? = null,
@@ -825,6 +827,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** The server staged an undo, redid it, or made it final (any client's). */
         data class RevertChanged(val sessionID: String, val messageID: String?, val committed: Boolean) : Action
         data class PendingRequestsResponse(val sessionID: String, val result: Result<OpenCodePendingRequests>) : Action
+        data class AutoAcceptFailed(
+            val sessionID: String,
+            val permission: OpenCodePermissionRequest,
+            val arrival: RequestArrival = RequestArrival.Waiting,
+        ) : Action
         data class RequestsConnectionChanged(val isAvailable: Boolean) : Action
         data class PendingInputsResponse(val sessionID: String, val inputs: List<OpenCodePendingInput>) : Action
         data class PendingInputsRequested(val sessionID: String) : Action
@@ -1075,6 +1082,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object PromptEcho : CancelID
         data object RequestsRetry : CancelID
         data object RequestsChanged : CancelID
+        data object AutoAccept : CancelID
         data object Freshness : CancelID
         data object Watchdog : CancelID
         data object EarlierHistory : CancelID

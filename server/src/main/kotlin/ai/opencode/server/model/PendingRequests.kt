@@ -21,6 +21,14 @@ data class OpenCodePermissionRequest(
     @Serializable
     data class Source(val messageID: String, val id: String)
 
+    /** Policy or the tool marked this request (`metadata.required`) as one only a person may approve. */
+    val requiresApproval: Boolean
+        get() = when (val required = metadata?.get("required")) {
+            null, OpenCodeJSONValue.Null -> false
+            is OpenCodeJSONValue.Bool -> required.value
+            is OpenCodeJSONValue.Number, is OpenCodeJSONValue.Str, is OpenCodeJSONValue.Array, is OpenCodeJSONValue.Object -> true
+        }
+
     data class FilePreview(val file: String, val patch: String)
 
     /** What a `handoff` would pass from a side thread to the main agent. */

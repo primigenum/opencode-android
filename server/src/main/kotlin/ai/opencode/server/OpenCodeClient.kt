@@ -59,6 +59,7 @@ import ai.opencode.server.live.requestOffersPush
 import ai.opencode.server.live.requestRegisterPushDevice
 import ai.opencode.server.live.requestRemovePushDevice
 import ai.opencode.server.live.requestRemovePty
+import ai.opencode.server.live.requestGetPermission
 import ai.opencode.server.live.requestReplyPermission
 import ai.opencode.server.live.requestRunMessages
 import ai.opencode.server.live.requestRunReply
@@ -120,6 +121,7 @@ import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePty
 import ai.opencode.server.model.OpenCodePtyCreateInput
 import ai.opencode.server.model.OpenCodePtySession
+import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
@@ -222,6 +224,7 @@ data class OpenCodeClient(
     val setPendingInputDelivery: suspend (server: OpenCodeServer, sessionID: String, inputID: String, delivery: OpenCodeDelivery) -> Unit,
     /** Withdraws an undelivered message. Already delivered items are a no-op. */
     val cancelPendingInput: suspend (server: OpenCodeServer, sessionID: String, inputID: String) -> Unit,
+    val getPermission: suspend (server: OpenCodeServer, sessionID: String, requestID: String) -> OpenCodePermissionRequest,
     /** `message` tells the agent what to do instead; with one, a denial lets it continue. */
     val replyPermission: suspend (server: OpenCodeServer, sessionID: String, requestID: String, reply: OpenCodePermissionReply, message: String?) -> Unit,
     val replyForm: suspend (server: OpenCodeServer, sessionID: String, formID: String, answer: Map<String, OpenCodeFormValue>) -> Unit,
@@ -415,6 +418,7 @@ data class OpenCodeClient(
             pendingInputs = ::requestPendingInputs,
             setPendingInputDelivery = ::requestSetPendingInputDelivery,
             cancelPendingInput = ::requestCancelPendingInput,
+            getPermission = ::requestGetPermission,
             replyPermission = ::requestReplyPermission,
             replyForm = ::requestReplyForm,
             cancelForm = ::requestCancelForm,
@@ -524,6 +528,7 @@ data class OpenCodeClient(
                     pendingInputs = { _, _ -> unimplemented("pendingInputs") },
                     setPendingInputDelivery = { _, _, _, _ -> unimplemented("setPendingInputDelivery") },
                     cancelPendingInput = { _, _, _ -> unimplemented("cancelPendingInput") },
+                    getPermission = { _, _, _ -> unimplemented("getPermission") },
                     replyPermission = { _, _, _, _, _ -> unimplemented("replyPermission") },
                     replyForm = { _, _, _, _ -> unimplemented("replyForm") },
                     cancelForm = { _, _, _, _ -> unimplemented("cancelForm") },

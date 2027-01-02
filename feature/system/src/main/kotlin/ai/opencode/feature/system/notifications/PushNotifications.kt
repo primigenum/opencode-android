@@ -14,6 +14,7 @@ import ai.opencode.feature.system.widgets.home.HomeWidgetData
 import ai.opencode.feature.system.widgets.home.HomeWidgetStore
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodePermissionReply
 import android.annotation.SuppressLint
 import android.app.NotificationManager
@@ -26,6 +27,8 @@ import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.RemoteInput
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
@@ -94,21 +97,17 @@ internal object PushNotifications {
         }
         val permission = message.permission
         val replyTo = SessionNotifications.shared.server(ref)
-        if (permission != null && replyTo != null && dependency(ExperimentalFeatures)(ExperimentalFeature.autoAcceptPermissions)) {
+        if (permission != null && replyTo != null && shown.kind == PushShown.Kind.Permission &&
+            dependency(ExperimentalFeatures)(ExperimentalFeature.autoAcceptPermissions)
+        ) {
             val client = dependency(OpenCodeClient)
             // Blocks FCM's thread, which is what keeps the process alive until the reply is sent.
-            val accepted = runBlocking {
-                withTimeoutOrNull(9.seconds) {
-                    try {
-                        client.replyPermission(replyTo, permission.replySessionID, permission.requestID, OpenCodePermissionReply.Once, null)
-                        true
-                    } catch (error: OpenCodeClientError) {
-                        error.statusCode == 404 || error.statusCode == 409
-                    }
-                }
+            val outcome = runBlocking { autoAccept(client, replyTo, permission) }
+            AppLog.app.info { "Push permission auto-accept=$outcome" }
+            when (outcome) {
+                AutoAcceptOutcome.Accepted, AutoAcceptOutcome.Settled -> return
+                AutoAcceptOutcome.NeedsApproval, AutoAcceptOutcome.Failed -> Unit
             }
-            AppLog.app.info { "Push permission auto-accepted=$accepted" }
-            if (accepted == true) return
         }
         SessionNotifications.shared.server(ref)?.let { server ->
             val request = HomeWidgetData.Request(key, ref, message)
@@ -116,6 +115,33 @@ internal object PushNotifications {
         }
         post(context, ref, key, tag, message, shown)
     }
+
+    internal enum class AutoAcceptOutcome { Accepted, Settled, NeedsApproval, Failed }
+
+    // FCM gives a handler about 10 s; the read's share leaves the reply at least 5 s.
+    private val AUTO_ACCEPT_BUDGET = 9.seconds
+    private val AUTO_ACCEPT_READ_BUDGET = 4.seconds
+
+    internal suspend fun autoAccept(client: OpenCodeClient, server: OpenCodeServer, permission: PushMessage.Permission): AutoAcceptOutcome =
+        withTimeoutOrNull(AUTO_ACCEPT_BUDGET) { acceptIfAutomatic(client, server, permission) } ?: AutoAcceptOutcome.Failed
+
+    private suspend fun acceptIfAutomatic(client: OpenCodeClient, server: OpenCodeServer, permission: PushMessage.Permission): AutoAcceptOutcome =
+        try {
+            val request = withTimeoutOrNull(AUTO_ACCEPT_READ_BUDGET) {
+                client.getPermission(server, permission.replySessionID, permission.requestID)
+            } ?: return AutoAcceptOutcome.Failed
+            when (val approval = permission.approval(request)) {                PushMessage.Approval.Required -> AutoAcceptOutcome.NeedsApproval
+                is PushMessage.Approval.Automatic -> {
+                    client.replyPermission(server, approval.request.sessionID, approval.request.id, OpenCodePermissionReply.Once, null)
+                    AutoAcceptOutcome.Accepted
+                }
+            }
+        } catch (error: OpenCodeClientError) {
+            if (error.requestSettled) AutoAcceptOutcome.Settled else AutoAcceptOutcome.Failed
+        } catch (_: Exception) {
+            currentCoroutineContext().ensureActive()
+            AutoAcceptOutcome.Failed
+        }
 
     /** How many monospaced characters fit across the code block at this screen width and font size. */
     private fun codeColumns(context: Context): Int {

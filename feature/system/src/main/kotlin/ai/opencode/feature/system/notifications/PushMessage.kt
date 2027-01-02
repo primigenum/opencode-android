@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.notifications
 
+import ai.opencode.server.model.OpenCodePermissionRequest
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -41,8 +42,20 @@ data class PushMessage(
         val resourceCount: Int? = null,
         val decisions: List<String> = emptyList(),
         val truncated: Boolean = false,
-    )
+    ) {
+        /** The push contract never carries `metadata`, so only the full [request] read from the server decides. */
+        fun approval(request: OpenCodePermissionRequest): Approval =
+            if (request.id == requestID && request.sessionID == replySessionID && !request.requiresApproval) {
+                Approval.Automatic(request)
+            } else {
+                Approval.Required
+            }
+    }
 
+    sealed interface Approval {
+        data object Required : Approval
+        data class Automatic(val request: OpenCodePermissionRequest) : Approval
+    }
     @Serializable
     data class Option(val label: String, val value: String? = null, val description: String? = null)
 

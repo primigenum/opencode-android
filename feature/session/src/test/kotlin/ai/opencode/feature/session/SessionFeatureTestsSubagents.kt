@@ -34,6 +34,7 @@ import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -262,11 +263,254 @@ class SessionFeatureTestsSubagents {
         }
 
         store.send(Action.PendingRequestsResponse(sessionID = root.id, result = Result.success(OpenCodePendingRequests(permissions = listOf(permission), forms = emptyList())))) {
-            it.withRequestArrivalsAreLive(true)
+            it.withRequestArrivalsAreLive(true).copy(autoAcceptAttempts = mapOf(permission.id to AutoAcceptAttempt.Sent))
         }
         store.finish()
         assertEquals(listOf("ses_root per_1 Once"), replies.value)
         assertFalse(store.state.hasPendingRequests)
+    }
+
+    private fun permission(id: String, required: Boolean? = null) = json.decodeFromString(
+        OpenCodePermissionRequest.serializer(),
+        """{"id":"$id","sessionID":"ses_root","action":"shell","resources":["git status"]""" +
+            (if (required == null) "}" else ""","metadata":{"required":$required}}"""),
+    )
+
+    private fun loaded(vararg permissions: OpenCodePermissionRequest) =
+        Action.PendingRequestsResponse(sessionID = "ses_root", result = Result.success(OpenCodePendingRequests(permissions = permissions.toList())))
+
+    private fun State.docking(permission: OpenCodePermissionRequest): State =
+        withPermissionRequests(listOf(permission)).withParkedComposer(DraftState()).withAnswerShownTarget(permission.id)
+
+    @Test fun autoAcceptKeepsARequiredPermissionInTheDock() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val required = permission("per_required", required = true)
+        val optional = permission("per_optional", required = false)
+        val replies = LockIsolated(listOf<String>())
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, requestID, reply, _ -> replies.append("$requestID $reply") },
+            )
+        }
+
+        store.send(loaded(required)) { it.docking(required).withRequestArrivalsAreLive(true) }
+        assertEquals(required.id, store.state.dockRequestID)
+        store.send(loaded(required, optional)) { it.copy(autoAcceptAttempts = mapOf(optional.id to AutoAcceptAttempt.Sent)) }
+        store.finish()
+        assertEquals(listOf("per_optional Once"), replies.value)
+        assertEquals(listOf(required), store.state.requestDock.permissionRequests)
+    }
+
+    @Test fun aFailedAutoAcceptRestoresThePermissionWithoutTryingAgain() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val failing = permission("per_failing")
+        val passing = permission("per_passing")
+        val replies = LockIsolated(listOf<String>())
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, requestID, _, _ ->
+                    replies.append(requestID)
+                    if (requestID == failing.id) throw OpenCodeClientError("Unreachable")
+                },
+            )
+        }
+
+        store.send(loaded(failing, passing)) {
+            it.withRequestArrivalsAreLive(true)
+                .copy(autoAcceptAttempts = mapOf(failing.id to AutoAcceptAttempt.Sent, passing.id to AutoAcceptAttempt.Sent))
+        }
+        store.receive(Action.AutoAcceptFailed(root.id, failing)) {
+            it.docking(failing).copy(autoAcceptAttempts = it.autoAcceptAttempts + (failing.id to AutoAcceptAttempt.Failed))
+        }
+        store.send(loaded(failing)) { it.copy(autoAcceptAttempts = mapOf(failing.id to AutoAcceptAttempt.Failed)) }
+        store.finish()
+        assertEquals(listOf("per_failing", "per_passing"), replies.value)
+        assertEquals(failing.id, store.state.dockRequestID)
+    }
+
+    @Test fun anUnexpectedAutoAcceptErrorAlsoRestoresThePermission() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val failing = permission("per_failing")
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(replyPermission = { _, _, _, _, _ -> throw IllegalStateException("broken") })
+        }
+
+        store.send(loaded(failing)) { it.withRequestArrivalsAreLive(true).copy(autoAcceptAttempts = mapOf(failing.id to AutoAcceptAttempt.Sent)) }
+        store.receive(Action.AutoAcceptFailed(root.id, failing)) {
+            it.docking(failing).copy(autoAcceptAttempts = mapOf(failing.id to AutoAcceptAttempt.Failed))
+        }
+        store.finish()
+    }
+
+    @Test fun autoAcceptLeavesAnAlreadyDockedPermissionAndIgnoresAStaleFailure() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val docked = permission("per_docked")
+        val gone = permission("per_gone")
+        val gate = CompletableDeferred<Unit>()
+        val replies = LockIsolated(listOf<String>())
+        val state = h.makeState(session = root, hasRenderedFirstContentFrame = false).docking(docked).withRequestArrivalsAreLive(true)
+        val store = h.store(state) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, requestID, _, _ ->
+                    replies.append(requestID)
+                    gate.await()
+                    throw OpenCodeClientError("Unreachable")
+                },
+            )
+        }
+
+        store.send(loaded(docked, gone)) { it.copy(autoAcceptAttempts = mapOf(gone.id to AutoAcceptAttempt.Sent)) }
+        store.send(loaded(docked, gone))
+        store.send(loaded(docked)) { it.copy(autoAcceptAttempts = emptyMap()) }
+        gate.complete(Unit)
+        store.receive(Action.AutoAcceptFailed(root.id, gone, RequestArrival.Live))
+        store.finish()
+        assertEquals(listOf("per_gone"), replies.value)
+        assertEquals(listOf(docked), store.state.requestDock.permissionRequests)
+    }
+
+    @Test fun aFailedAutoAcceptSurvivesASwitchWithinTheFamily() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root")
+        val child = testSession(id = "ses_child", title = "Child", parentID = root.id)
+        val failing = permission("per_failing")
+        val gate = CompletableDeferred<Unit>()
+        val state = h.makeState(session = root, hasRenderedFirstContentFrame = false).copy(familySessions = listOf(root, child))
+        val store = h.store(state) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                getSession = { _, id -> if (id == child.id) child else root },
+                transcript = { _, _, _ -> emptyList() },
+                runningShells = { _, _ -> emptyList() },
+                pendingInputs = { _, _ -> emptyList() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = listOf(failing)) },
+                replyPermission = { _, _, _, _, _ ->
+                    gate.await()
+                    throw OpenCodeClientError("Unreachable")
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(loaded(failing))
+        store.send(Action.FamilyPicked(child.id))
+        assertEquals(child.id, store.state.session?.id)
+        gate.complete(Unit)
+        store.receive(Action.AutoAcceptFailed::class)
+        assertEquals(mapOf(failing.id to AutoAcceptAttempt.Failed), store.state.autoAcceptAttempts)
+        assertEquals(listOf(failing), store.state.requestDock.permissionRequests)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aFailedAutoAcceptFromAnotherFamilyIsIgnored() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val failing = permission("per_failing")
+        val state = h.makeState(session = root, hasRenderedFirstContentFrame = false)
+            .copy(familySessions = listOf(root), autoAcceptAttempts = mapOf(failing.id to AutoAcceptAttempt.Sent))
+        val store = h.store(state)
+
+        store.send(Action.AutoAcceptFailed("ses_other", failing))
+        store.finish()
+        assertFalse(store.state.hasPendingRequests)
+    }
+
+    @Test fun anAutoAcceptSettledElsewhereIsNotDocked() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val gone = permission("per_gone")
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, _, _, _ -> throw OpenCodeClientError("Gone", statusCode = 404, requestSettled = true) },
+            )
+        }
+
+        store.send(loaded(gone)) { it.withRequestArrivalsAreLive(true).copy(autoAcceptAttempts = mapOf(gone.id to AutoAcceptAttempt.Sent)) }
+        store.finish()
+        assertFalse(store.state.hasPendingRequests)
+    }
+
+    @Test fun switchingAutoAcceptOffMidBatchDocksTheRest() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val first = permission("per_first")
+        val second = permission("per_second")
+        val enabled = LockIsolated(true)
+        val gate = CompletableDeferred<Unit>()
+        val replies = LockIsolated(listOf<String>())
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures { it == ExperimentalFeature.autoAcceptPermissions && enabled.value }
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, requestID, _, _ ->
+                    replies.append(requestID)
+                    gate.await()
+                },
+            )
+        }
+
+        store.send(loaded(first, second)) {
+            it.withRequestArrivalsAreLive(true)
+                .copy(autoAcceptAttempts = mapOf(first.id to AutoAcceptAttempt.Sent, second.id to AutoAcceptAttempt.Sent))
+        }
+        assertTrue(eventually { replies.value.isNotEmpty() })
+        enabled.setValue(false)
+        gate.complete(Unit)
+        store.receive(Action.AutoAcceptFailed(root.id, second)) {
+            it.docking(second).copy(autoAcceptAttempts = it.autoAcceptAttempts + (second.id to AutoAcceptAttempt.Failed))
+        }
+        store.finish()
+        assertEquals(listOf("per_first"), replies.value)
+    }
+
+    @Test fun aSnapshotAfterAutoAcceptIsSwitchedOffStopsTheBatch() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val first = permission("per_first")
+        val enabled = LockIsolated(true)
+        val cancelled = LockIsolated(false)
+        val replies = LockIsolated(listOf<String>())
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures { it == ExperimentalFeature.autoAcceptPermissions && enabled.value }
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, requestID, _, _ ->
+                    replies.append(requestID)
+                    try { awaitCancellation() } finally { cancelled.setValue(true) }
+                },
+            )
+        }
+
+        store.send(loaded(first)) { it.withRequestArrivalsAreLive(true).copy(autoAcceptAttempts = mapOf(first.id to AutoAcceptAttempt.Sent)) }
+        assertTrue(eventually { replies.value.isNotEmpty() })
+        enabled.setValue(false)
+        store.send(loaded(first)) { it.docking(first).copy(autoAcceptAttempts = mapOf(first.id to AutoAcceptAttempt.Failed)) }
+        store.finish()
+        assertTrue(cancelled.value)
+    }
+
+    @Test fun inheritingLiveWorkStopsThePreviousSessionsAutoAccept() = sessionTest { h ->
+        val root = testSession(id = "ses_root")
+        val cancelled = LockIsolated(false)
+        val replies = LockIsolated(listOf<String>())
+        val state = h.makeState(session = root, initialTranscriptRequestIsExternal = true).copy(inheritsLiveWork = true)
+        val store = h.store(state) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                runningShells = { _, _ -> emptyList() },
+                replyPermission = { _, _, requestID, _, _ ->
+                    replies.append(requestID)
+                    try { awaitCancellation() } finally { cancelled.setValue(true) }
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(loaded(permission("per_first"), permission("per_second")))
+        assertTrue(eventually { replies.value.isNotEmpty() })
+        store.send(Action.Task)
+        assertTrue(eventually { cancelled.value })
+        assertEquals(listOf("per_first"), replies.value)
+        assertTrue(store.state.autoAcceptAttempts.isEmpty())
+        h.skipInFlightEffects()
     }
 
     @Test fun formsInitializeDefaultsAndSubmitActiveAnswers() = sessionTest { h ->

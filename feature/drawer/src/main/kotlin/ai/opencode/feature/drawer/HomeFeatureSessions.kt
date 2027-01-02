@@ -65,7 +65,7 @@ internal fun HomeFeature.reduceSubagent(state: State, id: Int, action: SessionFe
         }
         is SessionFeature.Action.ModelPicked, is SessionFeature.Action.ModelPickedWithLevel, is SessionFeature.Action.VariantPicked,
         is SessionFeature.Action.AgentPicked,
-        is SessionFeature.Action.PendingRequestsResponse, is SessionFeature.Action.RequestDock,
+        is SessionFeature.Action.PendingRequestsResponse, is SessionFeature.Action.AutoAcceptFailed, is SessionFeature.Action.RequestDock,
         -> Reduced(state.syncingTopSubagentVoiceTarget(id))
         is SessionFeature.Action.ViewAcknowledged -> Reduced(state.notingViewAcknowledged(action.sessionID, action.idle))
         is SessionFeature.Action.MissingFolderMoved -> sessionMoved(state, action.sessionID, action.directory)
