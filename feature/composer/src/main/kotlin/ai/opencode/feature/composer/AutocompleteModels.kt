@@ -465,7 +465,9 @@ object AutocompleteFuzzy {
         sessions: List<OpenCodeAutocompleteSession> = emptyList(),
         limit: Int = 8,
     ): List<AutocompleteItem> {
-        val rows = fixedRows(mode, query, skills, agents, files, commands, limit)
+        // `/` lists every command; only `@` stops at `limit`.
+        val rowLimit = if (mode == AutocompleteTrigger.Mode.Command) Int.MAX_VALUE else limit
+        val rows = fixedRows(mode, query, skills, agents, files, commands, rowLimit)
         if (mode != AutocompleteTrigger.Mode.Mention) return rows
         // Sessions come already title-matched (`OpenCodeAutocompleteSession.matches`).
         // Like desktop (`editor/interaction.ts`), only session titles hold spaces,
