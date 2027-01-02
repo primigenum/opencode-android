@@ -56,6 +56,7 @@ import androidx.compose.runtime.BroadcastFrameClock
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -1111,12 +1112,14 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive))) {
             it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
             it.updatingSheet { copy(operation = null) }
         }
         val created = session(createdID.value, title = "Sheet")
-        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created))) { it.copy(activePicker = null) }
-        store.receive(Action.Delegate(SessionFeature.Delegate.OpenSession(created)))
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet"))) { it.copy(activePicker = null) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet")))
         store.finish()
         assertEquals(listOf("create /work/app", "rename ${createdID.value} Sheet", "archive ses_sheet"), calls.value)
     }
@@ -1150,12 +1153,14 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
             it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
             it.updatingSheet { copy(operation = null) }
         }
         val created = session(createdID.value, title = "Sheet")
-        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created))) { it.copy(activePicker = null) }
-        store.receive(Action.Delegate(SessionFeature.Delegate.OpenSession(created)))
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet"))) { it.copy(activePicker = null) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet")))
         store.finish()
         assertEquals(listOf("create /work/app", "rename ${createdID.value} Sheet", "delete ses_sheet"), calls.value)
     }
@@ -1187,12 +1192,14 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
             it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
             it.updatingSheet { copy(operation = null) }
         }
         val created = session(createdID.value, title = SessionTitle.placeholder)
-        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created))) { it.copy(activePicker = null) }
-        store.receive(Action.Delegate(SessionFeature.Delegate.OpenSession(created)))
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet"))) { it.copy(activePicker = null) }
+        store.receive(Action.Delegate(SessionFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet")))
         store.finish()
         assertEquals(listOf("create", "delete ses_sheet"), calls.value)
     }
@@ -1222,6 +1229,8 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive))) {
             it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
             it.updatingSheet {
                 copy(
@@ -1230,6 +1239,8 @@ class SessionSheetTests {
                 )
             }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartFailed("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartFailed("ses_sheet")))
         store.finish()
         assertEquals(listOf("create"), calls.value)
         assertEquals(State.ActivePicker.session, store.state.activePicker)
@@ -1260,6 +1271,8 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
             it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
             it.updatingSheet {
                 copy(
@@ -1268,6 +1281,8 @@ class SessionSheetTests {
                 )
             }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartFailed("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartFailed("ses_sheet")))
         store.finish()
         assertEquals(listOf("create", "rename"), calls.value)
         assertEquals(State.ActivePicker.session, store.state.activePicker)
@@ -1299,6 +1314,8 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Archive))) {
             it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
             it.updatingSheet {
                 copy(
@@ -1310,6 +1327,8 @@ class SessionSheetTests {
                 )
             }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartFailed("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartFailed("ses_sheet")))
         store.finish()
         assertEquals(State.ActivePicker.session, store.state.activePicker)
     }
@@ -1334,6 +1353,8 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
             it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
             it.updatingSheet {
                 copy(
@@ -1345,6 +1366,8 @@ class SessionSheetTests {
                 )
             }
         }
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartFailed("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartFailed("ses_sheet")))
         store.finish()
         assertEquals(State.ActivePicker.session, store.state.activePicker)
     }
@@ -1382,6 +1405,68 @@ class SessionSheetTests {
         store.send(sheet(SessionSheetFeature.Action.RestartTapped))
         assertFalse(store.state.sessionSheet!!.confirmsRestart)
         store.finish()
+    }
+
+    @Test fun restartStartedNoticeGoesOutBeforeTheNetworkCallAnswers() = sessionTest { h ->
+        val gate = CompletableDeferred<Unit>()
+        val createdID = LockIsolated("")
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, _, id ->
+                        val newID = requireNotNull(id)
+                        createdID.setValue(newID)
+                        gate.await()
+                        session(newID, title = SessionTitle.placeholder)
+                    },
+                    renameSession = { _, _, _ -> },
+                    deleteSession = { _, _ -> },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.CapabilitiesLoaded(ServerCapabilities.forVersion("1.18.32")))) {
+            it.updatingSheet { copy(capabilities = ServerCapabilities.forVersion("1.18.32")) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartTapped)) {
+            it.updatingSheet { copy(confirmsRestart = true) }
+        }
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete))) {
+            it.updatingSheet { copy(confirmsRestart = false, operation = SessionSheetFeature.Operation.Restarting) }
+        }
+
+        // The pin snapshot notice arrives while the create call is still blocked on the network.
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.RestartStarted("ses_sheet")))
+        store.receive(Action.Delegate(SessionFeature.Delegate.RestartStarted("ses_sheet")))
+        assertFalse(gate.isCompleted)
+        assertEquals(SessionSheetFeature.Operation.Restarting, store.state.sessionSheet!!.operation)
+
+        gate.complete(Unit)
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RestartFinished>()) {
+            it.updatingSheet { copy(operation = null) }
+        }
+        val created = session(createdID.value, title = "Sheet")
+        store.receive(sheetDelegate(SessionSheetFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet"))) {
+            it.copy(activePicker = null)
+        }
+        store.receive(Action.Delegate(SessionFeature.Delegate.Restarted(created, previousSessionID = "ses_sheet")))
+        store.finish()
+    }
+
+    @Test fun restartChoiceWithoutConfirmationEmitsNoNotice() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val store = h.sheetStore {
+            client {
+                copy(
+                    createSession = { _, _, _ -> calls.append("create"); session("ses_new") },
+                    deleteSession = { _, _ -> calls.append("delete") },
+                )
+            }
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.RestartChoice(SessionSheetFeature.RestartDecision.Delete)))
+        store.finish()
+        assertEquals(emptyList<String>(), calls.value)
     }
 
     // endregion

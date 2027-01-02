@@ -333,9 +333,22 @@ private fun SessionFeature.sessionSheetDelegate(delegate: SessionSheetFeature.De
             Reduced(next, Effect.send(Action.Delegate(SessionFeature.Delegate.OpenSession(delegate.session))))
         }
 
+        is SessionSheetFeature.Delegate.RestartStarted ->
+            Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.RestartStarted(delegate.sessionID))))
+
+        is SessionSheetFeature.Delegate.RestartFailed ->
+            Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.RestartFailed(delegate.sessionID))))
+
         is SessionSheetFeature.Delegate.Restarted -> {
             val next = if (state.activePicker == State.ActivePicker.session) state.copy(activePicker = null) else state
-            Reduced(next, Effect.send(Action.Delegate(SessionFeature.Delegate.OpenSession(delegate.session))))
+            Reduced(
+                next,
+                Effect.send(
+                    Action.Delegate(
+                        SessionFeature.Delegate.Restarted(session = delegate.session, previousSessionID = delegate.previousSessionID),
+                    ),
+                ),
+            )
         }
 
         SessionSheetFeature.Delegate.TogglePin -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.TogglePin(sessionID))))

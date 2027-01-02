@@ -183,6 +183,11 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val renameDraft: String = "",
         val recentlyDeletedIDs: Set<String> = emptySet(),
         /**
+         * Each restarting session's pin as it stood when Restart began, by its old session ID, so
+         * the new session can take it over even after the delete event purges the old key.
+         */
+        val restartPinned: Map<String, RestartPinSnapshot> = emptyMap(),
+        /**
          * Settings, pushed full screen over the drawer and the session; Back returns to whichever
          * was showing. Presented: its effects end when it closes. What's New from the drawer's row
          * is this with `root = whatsNew`.
@@ -602,6 +607,9 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The detail move it belongs to ([State.detailGeneration]). */
         val transition: Int,
     )
+
+    /** A restarting session's pin: whether it was pinned and its position in the pinned list. */
+    data class RestartPinSnapshot(val pinned: Boolean, val index: Int)
 
     /** The row a pending deletion hid: a failure only needs to put the row back. */
     data class DeletionBackup(

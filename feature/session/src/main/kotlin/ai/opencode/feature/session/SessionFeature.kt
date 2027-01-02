@@ -964,6 +964,12 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class CancelSideQuestion(val id: String) : Delegate
         /** [toolID]: a voice open (`android_voice_open_session`) App authorized; Home navigates only for it. */
         data class OpenSession(val session: OpenCodeSession, val toolID: String? = null) : Delegate
+        /** The sheet began restarting [sessionID]: Home snapshots its pin before the old session can be purged. */
+        data class RestartStarted(val sessionID: String) : Delegate
+        /** The sheet's restart of [sessionID] failed: Home drops its pin snapshot. */
+        data class RestartFailed(val sessionID: String) : Delegate
+        /** [previousSessionID] restarted into [session]: Home moves its pin across and opens [session]. */
+        data class Restarted(val session: OpenCodeSession, val previousSessionID: String) : Delegate
         /** Push a subagent of this session's family over this screen. */
         data class OpenSubagent(val session: OpenCodeSession) : Delegate
         /** Titles for linked session IDs the family doesn't hold. */
