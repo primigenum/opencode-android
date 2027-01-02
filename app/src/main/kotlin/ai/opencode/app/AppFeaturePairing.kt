@@ -11,7 +11,9 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.ThisDevice
+import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
+import ai.opencode.feature.drawer.HomeSnapshotDate
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -133,6 +135,37 @@ internal fun beginPairing(link: OpenCodePairingLink, state: AppFeature.State): R
     val next = preparingPairing(cleared)
     dependency(HapticsClient).play(Haptic.tap)
     return redeem(link, next)
+}
+
+/**
+ * Back from a failed pairing goes to the server that was open before. If that server is what just
+ * failed to connect, its cached Home opens offline, as at launch, rather than failing again.
+ */
+internal fun AppFeature.returnToPreviousServer(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
+    val server = state.returnServer ?: return Reduced(state)
+    val phase = state.errorPhase
+    val failedToConnect = phase == AppFeature.FailureContext.Phase.Connect || phase == AppFeature.FailureContext.Phase.LoadSessions
+    if (!failedToConnect || state.server.persistenceID != server.persistenceID) return selectServer(server, state)
+    val rejected = state.errorContext?.details.orEmpty().any { it.statusCode == HomeFeature.credentialsRejectedStatus }
+    val entry = state.knownServers.firstOrNull { it.persistenceID == server.persistenceID } ?: server
+    val cancelled = cancelConnection(
+        state.copy(isScanningPairingCode = false, isEditingServer = false, editingSavedServer = null, returnServer = null),
+        connection = AppFeature.State.Connection.Connected,
+    )
+    if (state.savedServer.value != entry) state.savedServer.set(entry)
+    val cache = state.cachedHomeSnapshots.value[entry.persistenceID]
+    val restored = cancelled.state.load(entry).withHome(entry, cache?.snapshot)
+    val home = restored.home?.let {
+        it.copy(
+            connection = it.connection.copy(
+                connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected,
+                connectionErrorMessage = state.errorMessage,
+                credentialsRejected = rejected,
+                lastKnownActivityDeadline = HomeFeature.lastKnownActivityDeadline(cache?.capturedAt, dependency(HomeSnapshotDate).now()),
+            ),
+        )
+    }
+    return Reduced(restored.copy(home = home), cancelled.effect)
 }
 
 /** Exchange a one-time pairing link for a token, then connect normally. */

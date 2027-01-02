@@ -699,7 +699,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             }
         }
         is Action.ServerTapped -> selectServer(action.server, state)
-        Action.ReturnToServerTapped -> state.returnServer?.let { selectServer(it, state) } ?: Reduced(state)
+        Action.ReturnToServerTapped -> returnToPreviousServer(state)
         is Action.ServerDeleted -> serverDeleted(state, action.server)
         Action.ScanPairingCodeTapped -> cancelConnection(beginScanningPairingCode(state.copy(pasteError = null)))
         Action.ScannerDismissed -> {
