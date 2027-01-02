@@ -66,21 +66,14 @@ object MermaidSyntax {
      * diagram”. Null when the source doesn't name a known kind.
      */
     fun diagramType(source: String): String? {
-        var inFrontMatter = false
-        for ((index, line) in source.split("\n").withIndex()) {
-            val trimmed = line.trim(' ', '\t')
-            if (trimmed == "---") {
-                if (index == 0 || inFrontMatter) {
-                    inFrontMatter = !inFrontMatter
-                    continue
-                }
+        var name = MermaidRepair.firstDiagramKeyword(source.split("\n"))?.let { names[it.first] }
+        if (name == null) {
+            val unwrapped = MermaidRepair.unwrapEnvelope(source)
+            if (unwrapped != source) {
+                name = MermaidRepair.firstDiagramKeyword(unwrapped.split("\n"))?.let { names[it.first] }
             }
-            if (inFrontMatter || trimmed.isEmpty() || trimmed.startsWith("%%")) continue
-            val keyword = trimmed.takeWhile { !it.isWhitespace() && it != ';' && it != ':' && it != '{' }
-            val name = names[keyword.lowercase()] ?: return null
-            return localized(name)
         }
-        return null
+        return name?.let { localized(it) }
     }
 
     private val names: Map<String, Int> = mapOf(
