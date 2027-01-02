@@ -9,6 +9,7 @@ import ai.opencode.core.store.Store
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.ui.OpenCodeAppTheme
+import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.session.FailedSendsSupport.expectOptimisticSend
@@ -26,6 +27,7 @@ import ai.opencode.feature.session.SessionTestSupport.testSession
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
+import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
@@ -267,6 +269,23 @@ class SessionFeatureTestsAgentSelection {
         store.receive(Action.PromptAdmitted(sessionID = "ses_1", messageID = sentID, requestEpoch = 1)) { it.admitted() }
         assertEquals(listOf("agent ses_1 plan", "prompt hello steer"), calls.value)
         assertNull("The session has it now", store.state.sendAgent)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun aPickedAgentIsAppliedBeforeACommand() = sessionTest { h ->
+        val calls = LockIsolated(listOf<String>())
+        val state = h.makeState(session = agentSession(), draft = "/review check main")
+        val commands = listOf(OpenCodeAutocompleteCommand(name = "review", description = "Review changes"))
+        val store = h.agentStore(state.copy(autocomplete = state.autocomplete.copy(commands = commands)), calls = calls)
+        store.updateDependencies {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(sendCommand = { _, _, name, _, _, _ -> calls.append("command $name") })
+        }
+        store.exhaustive = false
+        store.send(Action.AgentPicked("plan"))
+        store.send(Action.SendTapped)
+        store.receive({ (it as? Action.Autocomplete)?.action is ComposerAutocompleteAction.CommandFinished }, "autocomplete.commandFinished")
+        assertEquals(listOf("agent ses_1 plan", "command review"), calls.value)
+        assertNull(store.state.sendAgent)
         h.skipInFlightEffects()
     }
 

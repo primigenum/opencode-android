@@ -427,7 +427,6 @@ internal fun applyAutocomplete(state: State, outcome: ComposerAutocompleteOutcom
     var next = state.copy(autocomplete = outcome.autocomplete)
     if (outcome.draft != next.draft) next = next.withDraft(outcome.draft)
     when (val command = outcome.command) {
-        ComposerCommandOutcome.Succeeded -> if (next.session != null) next = next.copy(pendingModel = null)
         is ComposerCommandOutcome.Failed -> {
             next = next.copy(isAwaitingReply = false)
             (command.failure.draft as? DraftState)?.let { next = next.keepAsDraft(it) }
