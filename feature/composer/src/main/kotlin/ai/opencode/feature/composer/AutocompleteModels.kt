@@ -454,6 +454,8 @@ object AutocompleteFuzzy {
         return scored.map { it.item }
     }
 
+    const val fileLimit = 50
+
     /** Builds the ordered row list for `mode` and `query` matching `model.js` `rowsFor`/`displayRows`. */
     fun displayRows(
         mode: AutocompleteTrigger.Mode,
@@ -463,14 +465,14 @@ object AutocompleteFuzzy {
         files: List<OpenCodeAutocompleteFile>,
         commands: List<OpenCodeAutocompleteCommand>,
         sessions: List<OpenCodeAutocompleteSession> = emptyList(),
-        limit: Int = 8,
+        filesAnswerQuery: Boolean = true,
     ): List<AutocompleteItem> {
-        val rows = fixedRows(mode, query, skills, agents, files, commands, limit)
+        val rows = fixedRows(mode, query, skills, agents, files, commands, filesAnswerQuery)
         if (mode != AutocompleteTrigger.Mode.Mention) return rows
         // Sessions come already title-matched (`OpenCodeAutocompleteSession.matches`).
         // Like desktop (`editor/interaction.ts`), only session titles hold spaces,
         // and sessions sit after skills and subagents, before files.
-        val sessionRows = sessions.map(AutocompleteItem::session)
+        val sessionRows = sessions.map(AutocompleteItem::session).distinctBy { it.id }
         if (query.any { it.isWhitespace() }) return sessionRows
         if (sessionRows.isEmpty()) return rows
         if (rows.firstOrNull()?.kind == AutocompleteItem.Kind.Empty) return sessionRows
@@ -485,37 +487,30 @@ object AutocompleteFuzzy {
         agents: List<OpenCodeAutocompleteAgent>,
         files: List<OpenCodeAutocompleteFile>,
         commands: List<OpenCodeAutocompleteCommand>,
-        limit: Int,
+        filesAnswerQuery: Boolean,
     ): List<AutocompleteItem> {
+        val fileRows = if (mode == AutocompleteTrigger.Mode.Mention) files.map(AutocompleteItem::file) else emptyList()
         val pool: List<AutocompleteItem> = when (mode) {
             // Still loading: the list opens once, with every command.
             AutocompleteTrigger.Mode.Command -> (if (commands.isEmpty()) commands else commands.withAppCommands()).map(AutocompleteItem::command)
             AutocompleteTrigger.Mode.Mention ->
                 skills.map(AutocompleteItem::skill) +
                     agents.filter { !it.hidden && it.mode != "primary" }.map(AutocompleteItem::agent) +
-                    files.map(AutocompleteItem::file)
-        }
+                    fileRows
+        }.distinctBy { it.id }
 
-        val matched: List<AutocompleteItem> = if (query.isEmpty()) {
-            pool.take(limit)
-        } else {
-            val filtered = results(pool, query)
-            if (filtered.isEmpty()) {
-                listOf(AutocompleteItem.empty(query))
-            } else {
-                val fileMatches = if (mode == AutocompleteTrigger.Mode.Mention) files.map(AutocompleteItem::file) else emptyList()
-                val combined = filtered.take(limit).toMutableList()
-                // A file `/api/fs/find` matched on the server stays even if its fuzzy score is low.
-                if (mode == AutocompleteTrigger.Mode.Mention && fileMatches.isNotEmpty()) {
-                    for (fileItem in fileMatches) {
-                        if (combined.none { it.id == fileItem.id } && combined.size < limit) combined += fileItem
-                    }
-                }
-                combined
-            }
-        }
         // In `bottom` order, index 0 is the best match and sits nearest the composer.
-        return matched
+        if (query.isEmpty()) return cappingFiles(pool)
+        val filtered = results(pool, query)
+        // A file `/api/fs/find` matched on the server stays even if its fuzzy score is low.
+        val matched = if (filesAnswerQuery) (filtered + fileRows).distinctBy { it.id } else filtered
+        if (matched.isEmpty()) return listOf(AutocompleteItem.empty(query))
+        return cappingFiles(matched)
+    }
+
+    private fun cappingFiles(rows: List<AutocompleteItem>): List<AutocompleteItem> {
+        var files = 0
+        return rows.filter { it.kind != AutocompleteItem.Kind.File || ++files <= fileLimit }
     }
 }
 

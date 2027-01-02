@@ -14,6 +14,7 @@ import ai.opencode.feature.composer.SharedComposerDraft
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.SessionSheetFeature
 import ai.opencode.feature.session.isVoiceAvailable
+import ai.opencode.feature.session.agentApplied
 import ai.opencode.feature.session.modelApplied
 import ai.opencode.feature.session.reconcileInvariants
 import ai.opencode.feature.session.restoreSessionData
@@ -53,6 +54,8 @@ internal fun HomeFeature.reduceSubagent(state: State, id: Int, action: SessionFe
         }
         is SessionFeature.Action.ModelApplied ->
             Reduced(state.notingModel(action.model, action.sessionID).updatingDetail { it.modelApplied(action.model, action.sessionID) })
+        is SessionFeature.Action.AgentApplied ->
+            Reduced(state.notingAgent(action.agent, action.sessionID).updatingDetail { it.agentApplied(action.agent, action.sessionID) }.syncingTopSubagentVoiceTarget(id))
         is SessionFeature.Action.SessionSheet -> {
             val compacted = (action.action as? SessionSheetFeature.Action.Delegate)?.delegate as? SessionSheetFeature.Delegate.Compacted
             val model = compacted?.model
@@ -61,8 +64,8 @@ internal fun HomeFeature.reduceSubagent(state: State, id: Int, action: SessionFe
             else Reduced(state.notingModel(model, sessionID).updatingDetail { it.modelApplied(model, sessionID) })
         }
         is SessionFeature.Action.ModelPicked, is SessionFeature.Action.ModelPickedWithLevel, is SessionFeature.Action.VariantPicked,
-        is SessionFeature.Action.AgentPicked, is SessionFeature.Action.AgentApplied,
-        is SessionFeature.Action.PendingRequestsResponse, is SessionFeature.Action.RequestDock,
+        is SessionFeature.Action.AgentPicked,
+        is SessionFeature.Action.PendingRequestsResponse, is SessionFeature.Action.AutoAcceptFailed, is SessionFeature.Action.RequestDock,
         -> Reduced(state.syncingTopSubagentVoiceTarget(id))
         is SessionFeature.Action.ViewAcknowledged -> Reduced(state.notingViewAcknowledged(action.sessionID, action.idle))
         is SessionFeature.Action.MissingFolderMoved -> sessionMoved(state, action.sessionID, action.directory)
@@ -220,6 +223,8 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
         }
 
         is SessionFeature.Action.ModelApplied -> return Reduced(state.notingModel(action.model, action.sessionID))
+
+        is SessionFeature.Action.AgentApplied -> return Reduced(state.notingAgent(action.agent, action.sessionID))
 
         is SessionFeature.Action.SessionSheet -> {
             val compacted = (action.action as? SessionSheetFeature.Action.Delegate)?.delegate as? SessionSheetFeature.Delegate.Compacted

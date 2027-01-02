@@ -13,7 +13,7 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
     sealed interface Kind {
         data class Paragraph(val text: InlineText) : Kind
         data class NumberedItem(val marker: String, val text: InlineText) : Kind
-        /** A bullet (`•`), a task box (`[ ]`, `[x]`) or a nested numbered item; `level` 0 is top level. */
+        /** A bullet (`•`), a task box (`[ ]`, `[~]`, `[x]`) or a nested numbered item; `level` 0 is top level. */
         data class ListItem(val marker: String, val level: Int, val text: InlineText) : Kind
         data class Blockquote(val text: InlineText) : Kind
         data class Heading(val level: Int, val text: InlineText) : Kind
@@ -80,8 +80,8 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
             is Kind.Blockquote -> markdown(kind.text).split('\n').joinToString("\n") { "> $it" }
             is Kind.Heading -> "#".repeat(kind.level) + " " + markdown(kind.text)
             is Kind.Code -> "```${kind.code.language ?: ""}\n${kind.code.source}\n```"
-            is Kind.Table -> (listOf(kind.header.map(::markdown), kind.alignments.map { it.separator }) + kind.rows.map { row -> row.map(::markdown) })
-                .joinToString("\n") { cells -> "| " + cells.joinToString(" | ") { it.replace("|", "\\|") } + " |" }
+            is Kind.Table -> (listOf(kind.header.map(::tableCellMarkdown), kind.alignments.map { it.separator }) + kind.rows.map { row -> row.map(::tableCellMarkdown) })
+                .joinToString("\n") { cells -> "| " + cells.joinToString(" | ") + " |" }
             is Kind.Image -> "![${kind.alt}](${kind.source})"
             Kind.Divider -> "---"
             is Kind.Math -> kind.math.raw
@@ -197,10 +197,11 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
     }
 
     companion object {
-        /** List markers of open and done task items. */
+        /** List markers of open, in-progress and done task items. */
         const val openTask = "[ ]"
+        const val activeTask = "[~]"
         const val doneTask = "[x]"
-        val taskMarkers: List<String> = listOf(openTask, doneTask)
+        val taskMarkers: List<String> = listOf(openTask, activeTask, doneTask)
 
         /** The blocks back as Markdown, for copying a reply. */
         fun markdown(blocks: List<OpenCodeMarkdownBlock>): String {
@@ -217,7 +218,12 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
         }
 
         /** Inline formatting back as Markdown: bold, italic, code, and links. */
-        fun markdown(inline: InlineText): String {
+        fun markdown(inline: InlineText): String = markdown(inline, escapingPipes = false)
+
+        private fun tableCellMarkdown(inline: InlineText): String = markdown(inline, escapingPipes = true)
+
+        /** With [escapingPipes], every pipe outside math is escaped so the text stays in one table cell. */
+        private fun markdown(inline: InlineText, escapingPipes: Boolean): String {
             val result = StringBuilder()
             var i = 0
             while (i < inline.runs.size) {
@@ -235,14 +241,16 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
                         span.append(next.text)
                         i++
                     }
-                    result.append(codeSpanMarkdown(span.toString()))
+                    val code = span.toString()
+                    result.append(codeSpanMarkdown(if (escapingPipes) code.replace("|", "\\|") else code))
                     continue
                 }
                 var piece = run.text
                 if (math != null) piece = math.open + piece + math.close
                 if (run.code && math == null) {
-                    piece = codeSpanMarkdown(piece)
+                    piece = codeSpanMarkdown(if (escapingPipes) piece.replace("|", "\\|") else piece)
                 } else {
+                    if (escapingPipes && math == null) piece = escapeTablePipes(piece)
                     if (run.emphasized) piece = "*$piece*"
                     if (run.strong) piece = "**$piece**"
                 }
@@ -252,6 +260,27 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
                 }
                 result.append(piece)
                 i++
+            }
+            return result.toString()
+        }
+
+        /** [text] with each pipe escaped, doubling the backslashes before it so they stay literal. */
+        private fun escapeTablePipes(text: String): String {
+            if (text.indexOf('|') < 0) return text
+            val result = StringBuilder(text.length + 4)
+            var backslashes = 0
+            for (character in text) {
+                if (character == '\\') {
+                    backslashes++
+                    result.append(character)
+                } else if (character == '|') {
+                    result.append("\\".repeat(backslashes))
+                    backslashes = 0
+                    result.append("\\|")
+                } else {
+                    backslashes = 0
+                    result.append(character)
+                }
             }
             return result.toString()
         }
@@ -444,7 +473,7 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
                 paragraph.clear()
                 try {
                     if (text.isEmpty()) return
-                    // A task item (`- [ ] ...`, `- [x] ...`) takes its box as the marker.
+                    // A task item (`- [ ] ...`, `- [~] ...`, `- [x] ...`) takes its box as the marker.
                     if (listMarker == "•") {
                         val lowered = text.lowercase()
                         val box = taskMarkers.firstOrNull { lowered.startsWith("$it ") }
@@ -798,30 +827,133 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
         }
 
         fun uncachedTableRow(line: String, cache: InlineCache?): InlineCache.TableRowEntry {
-            val sources = ArrayList<String>()
-            var start = if (line.startsWith("|")) 1 else 0
-            var index = start
-            while (index < line.length) {
-                if (line[index] == '\\') {
-                    index += 2
-                    continue
-                }
-                if (line[index] == '|') {
-                    sources.add(line.substring(start, index))
-                    start = index + 1
-                }
-                index++
-            }
-            if (start < line.length || sources.isEmpty()) sources.add(line.substring(start))
             val cardFiles = ArrayList<AgentFileReference>()
-            val cells = sources.map { cell ->
-                val parsed = inlineEntry(SwiftText.trimWhitespace(cell).replace("\\|", "|"), cache)
+            val cells = splitTableCells(line).map { cell ->
+                val parsed = inlineEntry(cell, cache)
                 if (parsed.cardFiles.isNotEmpty()) cardFiles.addAll(parsed.cardFiles)
                 tableCellLineBreaks(parsed.attributed)
             }
             return InlineCache.TableRowEntry(cells, cardFiles)
         }
 
+        /**
+         * The trimmed cells of a pipe-table row, split in one pass. Pipes inside closed code
+         * spans, inline math (`$…$`, `$$…$$`, `\(…\)`) and escaped `\|` stay in their cell.
+         */
+        fun splitTableCells(line: String): List<String> {
+            val c = SwiftText.trimWhitespace(line)
+            if (c.indexOf('|') < 0) return listOf(c)
+            val count = c.length
+            val scan = TableRowScan(c)
+            val cells = ArrayList<String>()
+            val current = StringBuilder(count)
+            var index = if (c.startsWith("|")) 1 else 0
+            while (index < count) {
+                val character = c[index]
+                if (character == '`') {
+                    var end = index + 1
+                    while (end < count && c[end] == '`') end++
+                    val run = end - index
+                    val close = scan.closingBackticks(run, end)
+                    current.append(c, index, end)
+                    if (close == null) {
+                        index = end
+                        continue
+                    }
+                    // A bare `|` stays literal in a closed code span, and `\|` unescapes to `|` (GFM).
+                    var inner = end
+                    while (inner < close) {
+                        if (c[inner] == '\\' && inner + 1 < close && c[inner + 1] == '|') {
+                            current.append('|')
+                            inner += 2
+                        } else {
+                            current.append(c[inner])
+                            inner++
+                        }
+                    }
+                    current.append(c, close, close + run)
+                    index = close + run
+                    continue
+                }
+                if (character == '\\' && index + 1 < count) {
+                    val next = c[index + 1]
+                    if (next == '|') {
+                        current.append('|')
+                        index += 2
+                        continue
+                    }
+                    if (next == '(') {
+                        val end = scan.parenMathEnd(index)
+                        if (end != null) {
+                            current.append(c, index, end)
+                            index = end
+                            continue
+                        }
+                    }
+                    // Other escapes stay for the inline parser; after `\\` a `|` still splits.
+                    current.append(character).append(next)
+                    index += 2
+                    continue
+                }
+                if (character == '$') {
+                    val end = scan.dollarEnd(index)
+                    current.append(c, index, end)
+                    index = end
+                    continue
+                }
+                if (character == '|') {
+                    if (index == count - 1) break
+                    cells.add(SwiftText.trimWhitespace(current))
+                    current.setLength(0)
+                    index++
+                    continue
+                }
+                current.append(character)
+                index++
+            }
+            cells.add(SwiftText.trimWhitespace(current))
+            return cells
+        }
+
+        /**
+         * The index of the last pipe in a table row that separates cells, skipping code spans,
+         * math and escaped `\|`. A code span still streaming in belongs to the last cell.
+         */
+        fun lastTableSeparatorIndex(line: String): Int? {
+            val count = line.length
+            val scan = TableRowScan(line)
+            var lastBar: Int? = null
+            var index = 0
+            while (index < count) {
+                val character = line[index]
+                if (character == '`') {
+                    var end = index + 1
+                    while (end < count && line[end] == '`') end++
+                    val run = end - index
+                    val close = scan.closingBackticks(run, end) ?: break
+                    index = close + run
+                    continue
+                }
+                if (character == '\\' && index + 1 < count) {
+                    if (line[index + 1] == '(') {
+                        val end = scan.parenMathEnd(index)
+                        if (end != null) {
+                            index = end
+                            continue
+                        }
+                    }
+                    index += 2
+                    continue
+                }
+                if (character == '$') {
+                    index = scan.dollarEnd(index)
+                    continue
+                }
+                if (character == '|') lastBar = index
+                index++
+            }
+            return lastBar
+        }
         private val tableCellBreak = Regex("<br\\s*/?>", RegexOption.IGNORE_CASE)
 
         /**
@@ -1038,5 +1170,212 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
                 items.add(InlineCache.SegmentItem.Block(Kind.PullRequest("$owner/$repo #$number", match.value), emptyList()))
             }
         }
+    }
+}
+
+/**
+ * Finds code spans and inline math in one table row for [OpenCodeMarkdownBlock.splitTableCells].
+ * Its lookups remember what they found, so a whole row stays linear; use one per row and only
+ * move forward through it.
+ */
+private class TableRowScan(private val c: String) {
+    private val count = c.length
+    private var backtickRuns: HashMap<Int, ArrayDeque<Int>>? = null
+    private val parityCache = HashMap<Int, Boolean>()
+    private var hasClosingParen = true
+
+    /** The start of the next run of exactly [run] backticks at or after [start]. */
+    fun closingBackticks(run: Int, start: Int): Int? {
+        var runs = backtickRuns
+        if (runs == null) {
+            runs = HashMap()
+            var scan = start
+            while (scan < count) {
+                if (c[scan] != '`') {
+                    scan++
+                    continue
+                }
+                var end = scan + 1
+                while (end < count && c[end] == '`') end++
+                runs.getOrPut(end - scan) { ArrayDeque() }.addLast(scan)
+                scan = end
+            }
+            backtickRuns = runs
+        }
+        val candidates = runs[run] ?: return null
+        while (candidates.isNotEmpty()) {
+            val candidate = candidates.removeFirst()
+            if (candidate >= start) return candidate
+        }
+        return null
+    }
+
+    /** The end of the `\(…\)` math opening at [index], or null when it doesn't close. */
+    fun parenMathEnd(index: Int): Int? {
+        if (!hasClosingParen) return null
+        val close = MathSyntax.find("\\)", c, index + 2)
+        if (close == null) {
+            hasClosingParen = false
+            return null
+        }
+        if (!MathSyntax.isSource(c, index + 2, close)) return null
+        return close + 2
+    }
+
+    /** The end of the `$…$` or `$$…$$` math opening at [index], or just past its `$` run when it isn't math. */
+    fun dollarEnd(index: Int): Int {
+        var runEnd = index + 1
+        while (runEnd < count && c[runEnd] == '$') runEnd++
+        val run = runEnd - index
+        if (run > 2) return runEnd
+        val doubleDollar = run == 2
+        val close = mathClose(index, doubleDollar) ?: return runEnd
+        if (!isValidMathSpan(index, close, doubleDollar, checkParity = true)) return runEnd
+        return close + run
+    }
+
+    private fun mathClose(open: Int, doubleDollar: Boolean): Int? {
+        if (!doubleDollar) return MathSyntax.closingDollar(c, open + 1)
+        val close = exactDoubleDollar(open + 2) ?: return null
+        if (!MathSyntax.isSource(c, open + 2, close)) return null
+        return close
+    }
+
+    /** The first unescaped run of exactly two `$`, so price tiers like `$$$` never close `$$`. */
+    private fun exactDoubleDollar(start: Int): Int? {
+        var index = start
+        while (index < count) {
+            if (c[index] == '\\') {
+                index += 2
+                continue
+            }
+            if (c[index] == '$') {
+                var end = index + 1
+                while (end < count && c[end] == '$') end++
+                if (end - index == 2) return index
+                index = end
+                continue
+            }
+            index++
+        }
+        return null
+    }
+
+    private fun isMathContent(character: Char): Boolean =
+        !SwiftText.isCharacterWhitespace(character) && character !in "|$*_~()[]\"'"
+
+    private fun containsMath(start: Int, end: Int): Boolean {
+        for (i in start until end) {
+            if (isMathContent(c[i])) return true
+        }
+        return false
+    }
+
+    /** Whether math from [open] to [close] that crosses a pipe is really math and not two cells. */
+    private fun isValidMathSpan(open: Int, close: Int, doubleDollar: Boolean, checkParity: Boolean): Boolean {
+        val delimiterLength = if (doubleDollar) 2 else 1
+        val openEnd = open + delimiterLength
+        var pipeCount = 0
+        var firstPipe = -1
+        var lastPipe = -1
+        var scan = openEnd
+        while (scan < close) {
+            if (c[scan] == '\\') {
+                scan += 2
+                continue
+            }
+            if (c[scan] == '|') {
+                pipeCount++
+                if (firstPipe < 0) firstPipe = scan
+                lastPipe = scan
+            }
+            scan++
+        }
+        if (firstPipe < 0) return true
+
+        // Prose or Markdown just before a single `$` closer means it opens math in a later cell,
+        // except a TeX superscript like `$|x|^*$`.
+        if (!doubleDollar && !isEscaped(close - 1)) {
+            val previous = c[close - 1]
+            if (previous in "([{_~\"") return false
+            if (previous == '*' && !(close >= openEnd + 2 && c[close - 2] == '^')) return false
+        }
+
+        if (!containsMath(openEnd, close)) {
+            // Only bars, as in `$|$` or `$||$`, and not touching a cell pipe or a word.
+            var pureBars = true
+            for (i in openEnd until close) {
+                if (c[i] != '|') pureBars = false
+            }
+            var previousBad = false
+            if (open > 0) {
+                val previous = c[open - 1]
+                previousBad = previous == '|' || previous == ')' || previous.isLetter() || SwiftText.isNumber(previous)
+            }
+            var nextBad = false
+            if (close + delimiterLength < count) {
+                val next = c[close + delimiterLength]
+                nextBad = next == '|' || next.isLetter() || SwiftText.isNumber(next)
+            }
+            if (!pureBars || previousBad || nextBad) return false
+        } else {
+            val beforeHasMath = containsMath(openEnd, firstPipe)
+            val afterHasMath = containsMath(lastPipe + 1, close)
+            if (!beforeHasMath || !afterHasMath) {
+                // Bars around math, as in `$|x|$`: an even count, math between them, and tight inner edges.
+                if (pipeCount % 2 != 0 || firstPipe >= lastPipe || !containsMath(firstPipe + 1, lastPipe)) return false
+                val afterFirst = c[firstPipe + 1]
+                if (!beforeHasMath && (SwiftText.isCharacterWhitespace(afterFirst) || afterFirst == '|')) return false
+                val beforeLast = c[lastPipe - 1]
+                if (!afterHasMath && (SwiftText.isCharacterWhitespace(beforeLast) || beforeLast == '|')) return false
+            }
+        }
+
+        if (!checkParity) return true
+        return hasOddDelimiterChain(close, doubleDollar)
+    }
+
+    private fun isEscaped(index: Int): Boolean {
+        var backslashes = 0
+        var cursor = index - 1
+        while (cursor >= 0 && c[cursor] == '\\') {
+            backslashes++
+            cursor--
+        }
+        return backslashes % 2 == 1
+    }
+
+    /**
+     * Whether [close] really closes: it starts a chain of valid math steps of odd length. An even
+     * chain means the `$` opens math in a later cell (`| $5 | word/$x$ |`). Remembered per position
+     * so long rows stay linear.
+     */
+    private fun hasOddDelimiterChain(close: Int, doubleDollar: Boolean): Boolean {
+        parityCache[close]?.let { return it }
+        val chain = arrayListOf(close)
+        var cursor = close
+        while (true) {
+            val next = mathClose(cursor, doubleDollar) ?: break
+            if (!isValidMathSpan(cursor, next, doubleDollar, checkParity = false)) break
+            val cached = parityCache[next]
+            if (cached != null) {
+                var parity = !cached
+                for (position in chain.asReversed()) {
+                    parityCache[position] = parity
+                    parity = !parity
+                }
+                return parityCache.getValue(close)
+            }
+            chain.add(next)
+            cursor = next
+        }
+        if (chain.size > 1) {
+            var parity = true
+            for (position in chain.asReversed()) {
+                parityCache[position] = parity
+                parity = !parity
+            }
+        }
+        return chain.size % 2 == 1
     }
 }

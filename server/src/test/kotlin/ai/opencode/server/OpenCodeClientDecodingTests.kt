@@ -22,6 +22,8 @@ import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodePermissionAutomation
+import ai.opencode.server.model.OpenCodePermissionDetail
 import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodePromptSource
@@ -214,6 +216,59 @@ class OpenCodeClientDecodingTests {
         }
     }
 
+    @Test
+    fun outOfRangeSessionTimesReadAsAbsent() = runTest {
+        fun row(id: String, value: String) =
+            """{"id":"$id","projectID":"p","location":{"directory":"/project"},"time":{"updated":2000,"busy":$value,"idle":$value,"viewed":$value,"archived":$value}}"""
+        val bad = listOf("1e20", "-1e20", "10000000000000000000", "281474976710655", "-5", "-0.5", "1e400", "null")
+        val good = mapOf("ses_ok" to ("1500.5" to 1500L), "ses_zero" to ("0" to 0L), "ses_max" to ("281474976710654" to 281474976710654L))
+        val rows = bad.mapIndexed { index, value -> row("ses_$index", value) } + row("ses_ok", "1500")
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/project" -> Reply.Json(200, "[]")
+                "GET /api/session/active" -> Reply.Json(200, """{"data":{}}""")
+                "GET /api/session" -> Reply.Json(200, """{"data":[${rows.joinToString(",")}]}""")
+                else -> good[request.route.removePrefix("GET /api/session/")]
+                    ?.let { (value, _) -> Reply.Json(200, """{"data":${row(request.route.removePrefix("GET /api/session/"), value)}}""") }
+                    ?: Reply.status(404)
+            }
+        }
+        fun times(session: OpenCodeSession) =
+            listOf(session.busyMilliseconds, session.idleMilliseconds, session.viewedMilliseconds, session.archivedMilliseconds)
+        withFixture(fixture) {
+            val sessions = OpenCodeClient.liveValue.homeSnapshot(fixture.server).sessions
+            assertEquals(bad.indices.map { "ses_$it" }, sessions.map { it.id })
+            for (session in sessions) assertEquals(session.id, listOf(null, null, null, null), times(session))
+            for ((id, expected) in good) assertEquals(id, List(4) { expected.second }, times(OpenCodeClient.liveValue.getSession(fixture.server, id)))
+        }
+    }
+
+    @Test
+    fun outOfRangeUpdatedTimesReadAsTheEpoch() = runTest {
+        val cases = listOf(
+            "1e20" to 0L, "-1e20" to 0L, "1e400" to 0L, "281474976710655" to 0L, "-5" to 0L, "-0.5" to 0L,
+            "0" to 0L, "1789440123456" to 1789440123456L, "281474976710654" to 281474976710654L,
+        )
+        val rows = cases.mapIndexed { index, (value, _) ->
+            """{"id":"ses_$index","projectID":"p","location":{"directory":"/project"},"time":{"updated":$value}}"""
+        }
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/project" -> Reply.Json(200, "[]")
+                "GET /api/session/active" -> Reply.Json(200, """{"data":{}}""")
+                "GET /api/session" -> Reply.Json(200, """{"data":[${rows.joinToString(",")}]}""")
+                else -> Reply.status(404)
+            }
+        }
+        withFixture(fixture) {
+            val sessions = OpenCodeClient.liveValue.homeSnapshot(fixture.server).sessions
+            assertEquals(
+                cases.mapIndexed { index, (_, expected) -> "ses_$index" to expected }.toMap(),
+                sessions.associate { it.id to it.updatedAt.toEpochMilli() },
+            )
+        }
+    }
+
     /**
      * Recents and search ask for unarchived roots, and drop any archived one
      * a server that ignores `archived=false` still lists.
@@ -242,6 +297,31 @@ class OpenCodeClientDecodingTests {
         val fetched = WireFixture { Reply.Json(200, "{\"data\":$archived}") }
         withFixture(fetched) {
             assertTrue(OpenCodeClient.liveValue.getSession(fetched.server, "ses_archived").isArchived)
+        }
+    }
+
+    @Test
+    fun sessionDecodesCodemodeRunIDOnlyForMatchingChildID() = runTest {
+        fun body(id: String, metadata: String?) = buildString {
+            append("""{"id":"$id","projectID":"p","title":"Worker","location":{"directory":"/project"},"time":{"updated":2000}""")
+            if (metadata != null) append(""","metadata":$metadata""")
+            append("}")
+        }
+        val payloads = mapOf(
+            "ses_worker" to body("ses_worker", """{"codemodeAgent":{"childID":"ses_worker","kind":"worker","runID":"cm_1","structured":false},"other":1}"""),
+            "ses_child" to body("ses_child", """{"codemodeAgent":{"childID":"ses_worker","kind":"worker","runID":"cm_1","structured":false}}"""),
+            "ses_empty" to body("ses_empty", """{"codemodeAgent":{"childID":"ses_empty","runID":""}}"""),
+            "ses_plain" to body("ses_plain", null),
+        )
+        val fixture = WireFixture { request ->
+            val id = request.route.removePrefix("GET /api/session/")
+            payloads[id]?.let { Reply.Json(200, """{"data":$it}""") } ?: Reply.status(404)
+        }
+        withFixture(fixture) {
+            assertEquals("cm_1", OpenCodeClient.liveValue.getSession(fixture.server, "ses_worker").codemodeRunID)
+            assertNull(OpenCodeClient.liveValue.getSession(fixture.server, "ses_child").codemodeRunID)
+            assertNull(OpenCodeClient.liveValue.getSession(fixture.server, "ses_empty").codemodeRunID)
+            assertNull(OpenCodeClient.liveValue.getSession(fixture.server, "ses_plain").codemodeRunID)
         }
     }
 
@@ -1025,12 +1105,257 @@ class OpenCodeClientDecodingTests {
         val text = """
             {"id":"per_edit","sessionID":"ses_child","action":"edit","resources":["App.swift"],"save":["*"],
              "metadata":{"files":[{"file":"App.swift","patch":"@@ -1 +1 @@\n-old\n+new","additions":1,"deletions":1,"status":"modified"}]},
-             "source":{"type":"tool","messageID":"msg_1","id":"call_1"},"message":"ignored"}
+             "source":{"type":"tool","messageID":"msg_1","id":"call_1"},"message":"Check the edit"}
         """.trimIndent()
         val request = WIRE_JSON.decodeFromString(OpenCodePermissionRequest.serializer(), text)
         assertEquals(OpenCodePermissionRequest.Source(messageID = "msg_1", id = "call_1"), request.source)
         assertEquals("App.swift", request.filePreview?.first)
         assertEquals(true, request.filePreview?.second?.contains("+new"))
+        assertEquals("Check the edit", request.message)
+    }
+
+    private fun permission(action: String, extra: String = "", resources: String = """["*"]"""): OpenCodePermissionRequest =
+        WIRE_JSON.decodeFromString(
+            OpenCodePermissionRequest.serializer(),
+            """{"id":"per_1","sessionID":"ses_1","action":"$action","resources":$resources$extra}""",
+        )
+
+    @Test
+    fun permissionRequestsDecodeTheirMessageTrimmed() {
+        assertEquals("Needs review", permission("shell", ""","message":"  Needs review\n"""").message)
+        assertNull(permission("shell", ""","message":"   """").message)
+        assertNull(permission("shell", ""","message":null""").message)
+        assertNull(permission("shell", ""","message":7""").message)
+        assertNull(permission("shell").message)
+        val decoded = permission("shell", ""","message":"Needs review"""")
+        assertEquals(decoded, WIRE_JSON.decodeFromString(OpenCodePermissionRequest.serializer(), WIRE_JSON.encodeToString(OpenCodePermissionRequest.serializer(), decoded)))
+        val encoded = WIRE_JSON.encodeToString(OpenCodePermissionRequest.serializer(), decoded.copy(message = "  Padded "))
+        assertTrue(encoded.contains("\"message\":\"Padded\""))
+    }
+
+    @Test
+    fun handoffRequestsKeepTheirOwnMessageBesideThePolicyMessage() {
+        val handoff = permission("handoff", ""","message":"Ask first","metadata":{"message":" Fix the build\n","required":true}""")
+        assertEquals("Ask first", handoff.message)
+        assertEquals("Fix the build", handoff.handoffMessage)
+        assertNull(permission("handoff", ""","metadata":{"message":"  "}""").handoffMessage)
+        assertNull(permission("handoff", ""","metadata":{"message":true}""").handoffMessage)
+        assertNull(permission("shell", ""","metadata":{"message":"Fix the build"}""").handoffMessage)
+    }
+
+    @Test
+    fun permissionRequestsDecodeEveryEditedFile() {
+        val files = """[{"file":"a.ts","patch":"+a"},{"file":"empty.ts","patch":""},"bad",{"file":"b.ts","patch":"+b"},{"file":"c.ts","patch":"+c"}]"""
+        val request = permission("edit", ""","metadata":{"files":$files}""", """["a.ts","empty.ts","b.ts","c.ts"]""")
+        assertEquals(
+            listOf(
+                OpenCodePermissionRequest.FilePreview("a.ts", "+a"),
+                OpenCodePermissionRequest.FilePreview("b.ts", "+b"),
+                OpenCodePermissionRequest.FilePreview("c.ts", "+c"),
+            ),
+            request.filePreviews,
+        )
+        assertEquals("a.ts" to "+a", request.filePreview)
+        assertEquals(emptyList<OpenCodePermissionRequest.FilePreview>(), permission("edit").filePreviews)
+        assertNull(permission("edit", ""","metadata":{"files":{}}""").filePreview)
+    }
+
+    @Test
+    fun unnamedEditsBorrowAResourceOnlyWhenItIsUnambiguous() {
+        fun names(files: String, resources: String) =
+            permission("edit", ""","metadata":{"files":$files}""", resources).filePreviews.map { it.file }
+
+        assertEquals(listOf("a.ts"), names("""[{"patch":"+a"}]""", """["a.ts"]"""))
+        assertEquals(listOf("a.ts"), names("""[{"file":"","patch":"+a"}]""", """["a.ts"]"""))
+        assertEquals(listOf("a.ts"), names("""[{"file":"  ","patch":"+a"}]""", """["a.ts"]"""))
+        assertEquals(listOf("b.ts", "a.ts"), names("""[{"file":"b.ts","patch":"+b"},{"patch":"+a"}]""", """["a.ts","b.ts"]"""))
+
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", """["*"]"""))
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", """["src/*"]"""))
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", "[]"))
+        assertEquals(listOf(""), names("""[{"patch":"+a"}]""", """["a.ts","b.ts"]"""))
+        assertEquals(listOf("", ""), names("""[{"patch":"+a"},{"patch":"+b"}]""", """["a.ts"]"""))
+        assertEquals(listOf("", ""), names("""[{"patch":"+a"},{"patch":"+b"}]""", """["a.ts","b.ts"]"""))
+        assertEquals(listOf("other.ts", ""), names("""[{"file":"other.ts","patch":"+o"},{"patch":"+a"}]""", """["a.ts"]"""))
+    }
+
+    @Test
+    fun unattendedAutomationGrantsDecodeTheirTriggerAndWork() {
+        fun automation(fields: String, action: String = "shell") =
+            permission(action, ""","metadata":{"automation":"nightly","unattended":true$fields}""").automation!!
+
+        assertEquals(
+            OpenCodePermissionAutomation(
+                "nightly",
+                OpenCodePermissionAutomation.Trigger.Every("1 hour", "UTC"),
+                OpenCodePermissionAutomation.Work.Shell("git status"),
+            ),
+            automation(""","trigger":{"type":"every","every":"1 hour","tz":"UTC"},"command":"git status""""),
+        )
+        assertEquals(
+            OpenCodePermissionAutomation(
+                "nightly",
+                OpenCodePermissionAutomation.Trigger.Cron("0 9 * * *"),
+                OpenCodePermissionAutomation.Work.Code("return 1", listOf("acme.demo")),
+            ),
+            automation(""","trigger":{"type":"cron","cron":"0 9 * * *"},"code":"return 1","tools":["acme.demo","","  ",7]""", action = "external_directory"),
+        )
+        assertEquals(
+            OpenCodePermissionAutomation.Trigger.At("2026-10-27T09:00"),
+            automation(""","trigger":{"type":"at","at":"2026-10-27T09:00"}""").trigger,
+        )
+        assertEquals(
+            OpenCodePermissionAutomation.Trigger.Event("acme", "demo.done", mapOf("id" to OpenCodeJSONValue.Str("1"))),
+            automation(""","trigger":{"type":"event","server":"acme","event":"demo.done","args":{"id":"1"}}""").trigger,
+        )
+        assertEquals(OpenCodePermissionAutomation("nightly", null, null), automation(""","trigger":{"type":"later"}"""))
+        assertNull(permission("shell", ""","metadata":{"automation":"nightly","unattended":false,"command":"ls"}""").automation)
+        assertNull(permission("opencode_watch_mcp_event", ""","metadata":{"automation":"watch"}""").automation)
+    }
+
+    @Test
+    fun unattendedGrantsKeepTheirActionsDetail() {
+        val grant = ""","metadata":{"automation":"nightly","unattended":true,"title":"Plan","provider":"acme","destination":"acme:plan","visibility":"public"}"""
+        val outside = permission("external_directory", grant)
+        assertEquals("nightly", outside.automation?.name)
+        assertEquals(OpenCodePermissionDetail.ExternalDirectory.Anywhere, outside.detail)
+
+        val publish = permission("artifact_publish", grant)
+        assertEquals("nightly", publish.automation?.name)
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish("Plan", "acme", "acme:plan", OpenCodePermissionDetail.ArtifactPublish.Visibility.Public),
+            publish.detail,
+        )
+    }
+
+    @Test
+    fun unattendedGrantsWithoutANameStayUnattended() {
+        val expected = OpenCodePermissionAutomation(
+            null,
+            OpenCodePermissionAutomation.Trigger.Every("1 hour"),
+            OpenCodePermissionAutomation.Work.Shell("git status"),
+        )
+        val rest = """"unattended":true,"trigger":{"type":"every","every":"1 hour"},"command":"git status""""
+        for (name in listOf("", """"automation":null,""", """"automation":7,""", """"automation":"",""", """"automation":"   ",""")) {
+            assertEquals(name, expected, permission("shell", ""","metadata":{$name$rest}""").automation)
+        }
+        assertEquals("nightly", permission("shell", ""","metadata":{"automation":" nightly ",$rest}""").automation?.name)
+    }
+
+    @Test
+    fun artifactPublishRequestsDecodeWhereTheyPublish() {
+        fun publish(visibility: String) = permission(
+            "artifact_publish",
+            ""","metadata":{"title":"Plan","provider":"acme","destination":"acme:plan","visibility":"$visibility"}""",
+        ).detail
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish("Plan", "acme", "acme:plan", OpenCodePermissionDetail.ArtifactPublish.Visibility.Public),
+            publish("public"),
+        )
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish("Plan", "acme", "acme:plan", OpenCodePermissionDetail.ArtifactPublish.Visibility.Unknown("team")),
+            publish("team"),
+        )
+    }
+
+    @Test
+    fun artifactPublishRequestsKeepWhicheverFieldsTheyHave() {
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish(destination = "acme:plan", visibility = OpenCodePermissionDetail.ArtifactPublish.Visibility.Public),
+            permission("artifact_publish", ""","metadata":{"title":"  ","destination":"acme:plan","visibility":"public"}""").detail,
+        )
+        assertEquals(
+            OpenCodePermissionDetail.ArtifactPublish(title = "Plan"),
+            permission("artifact_publish", ""","metadata":{"title":"Plan","visibility":""}""").detail,
+        )
+        assertNull(permission("artifact_publish", ""","metadata":{"title":" "}""").detail)
+        assertNull(permission("artifact_publish").detail)
+    }
+
+    @Test
+    fun externalDirectoryRequestsDecodeTheirScope() {
+        assertEquals(OpenCodePermissionDetail.ExternalDirectory.Anywhere, permission("external_directory").detail)
+        for (resources in listOf("""["/opt/a/*","*"]""", """["*","/opt/a/*"]""", """["*","*"]""")) {
+            assertEquals(resources, OpenCodePermissionDetail.ExternalDirectory.Anywhere, permission("external_directory", resources = resources).detail)
+        }
+        assertEquals(
+            OpenCodePermissionDetail.ExternalDirectory.Within(listOf("/opt/a/*", "/opt/b/*")),
+            permission("external_directory", resources = """["/opt/a/*","/opt/b/*"]""").detail,
+        )
+        assertNull(permission("external_directory", resources = "[]").detail)
+        assertNull(permission("shell").detail)
+    }
+
+    @Test
+    fun permissionRequestsDecodeWhetherTheyRequireApproval() {
+        fun requiresApproval(extra: String) = WIRE_JSON.decodeFromString(
+            OpenCodePermissionRequest.serializer(),
+            """{"id":"per_1","sessionID":"ses_1","action":"shell","resources":[]$extra}""",
+        ).requiresApproval
+
+        assertTrue(requiresApproval(""","metadata":{"required":true}"""))
+        for (malformed in listOf(""""true"""", """"false"""", "1", "0", "{}", "[]")) {
+            assertTrue(malformed, requiresApproval(""","metadata":{"required":$malformed}"""))
+        }
+        assertFalse(requiresApproval(""","metadata":{"required":false}"""))
+        assertFalse(requiresApproval(""","metadata":{"required":null}"""))
+        assertFalse(requiresApproval(""","metadata":null"""))
+        assertFalse(requiresApproval(""","metadata":{}"""))
+        assertFalse(requiresApproval(""","requiresApproval":true"""))
+        assertFalse(requiresApproval(""))
+    }
+
+    @Test
+    fun onePermissionRequestIsReadByIDAndAGoneOneIsSettled() = runTest {
+        val body = """{"data":{"id":"per_1","sessionID":"ses_1","action":"shell","resources":[],"metadata":{"required":true}}}"""
+        val fixture = WireFixture {
+            when (it.route) {
+                "GET /api/session/ses_1/permission/per_1" -> Reply.Json(200, body)
+                "GET /api/session/ses_1/permission/per_gone" ->
+                    Reply.Json(404, """{"_tag":"PermissionNotFoundError","requestID":"per_gone","message":"Permission request not found"}""")
+                else -> Reply.Json(404, """{"_tag":"SessionNotFoundError","sessionID":"ses_gone","message":"Session not found"}""")
+            }
+        }
+        withFixture(fixture) {
+            assertTrue(OpenCodeClient.liveValue.getPermission(fixture.server, "ses_1", "per_1").requiresApproval)
+            for ((sessionID, requestID) in listOf("ses_1" to "per_gone", "ses_gone" to "per_1")) {
+                val error = expectClientError { OpenCodeClient.liveValue.getPermission(fixture.server, sessionID, requestID) }
+                assertTrue(error.requestSettled)
+                assertEquals("No longer waiting", error.message)
+            }
+        }
+    }
+
+    @Test
+    fun aNotFoundThatNamesNoPermissionDoesNotSettleIt() = runTest {
+        for (reply in listOf(
+            Reply.status(404),
+            Reply.Json(404, "404 Not Found"),
+            Reply.Json(404, "{}"),
+            Reply.Json(404, """{"_tag":"NotFoundError"}"""),
+            Reply.Json(404, """{"_tag":"LocationNotFoundError"}"""),
+            Reply.Json(500, """{"_tag":"PermissionNotFoundError"}"""),
+        )) {
+            withFixture(WireFixture { reply }) { fixture ->
+                val error = expectClientError { OpenCodeClient.liveValue.getPermission(fixture.server, "ses_1", "per_1") }
+                assertFalse("$reply", error.requestSettled)
+            }
+        }
+    }
+
+    @Test
+    fun unsafePermissionPathSegmentsAreNeverSent() = runTest {
+        withFixture(WireFixture { Reply.status(204) }) { fixture ->
+            val client = OpenCodeClient.liveValue
+            for (unsafe in listOf("", ".", "..", "per_1/../../interrupt", "per\\1", "per%2F1", "per?x=1", "per#1", "per 1")) {
+                for ((sessionID, requestID) in listOf("ses_1" to unsafe, unsafe to "per_1")) {
+                    val read = expectClientError { client.getPermission(fixture.server, sessionID, requestID) }
+                    val reply = expectClientError { client.replyPermission(fixture.server, sessionID, requestID, OpenCodePermissionReply.Once, null) }
+                    assertFalse(read.requestSettled || reply.requestSettled)
+                }
+            }
+            assertEquals(emptyList<String>(), fixture.requests.map { it.route })
+        }
     }
 
     @Test

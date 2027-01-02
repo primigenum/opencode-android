@@ -54,10 +54,10 @@ class ModelPickerTests {
     @Test
     fun bothPickersShareTheSearch() = sessionTest { h ->
         val sections = ModelPickerSection.sections(models = catalog, favorites = setOf(opus.id), filter = "anthropic opus")
-        assertEquals(listOf("Anthropic", "OpenRouter"), sections.map { it.title })
+        assertEquals(listOf("anthropic", "openrouter"), sections.map { it.title })
         val plain = h.state(model = null).copy(models = catalog, modelFilter = "anthropic opus")
         assertEquals(listOf(opus, routerOpus), plain.filteredModels)
-        assertEquals(listOf("Anthropic", "OpenRouter"), plain.modelPicker.modelSections.map { it.title })
+        assertEquals(listOf("anthropic", "openrouter"), plain.modelPicker.modelSections.map { it.title })
     }
 
     private fun Harness.state(model: OpenCodeModelRef?): State {

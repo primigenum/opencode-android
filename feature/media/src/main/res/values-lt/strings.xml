@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Serveris atsiuntė netikėtą atsakymą.</string>
     <string name="media_file_error_over_limit">Failas viršija atsisiuntimo dydžio limitą.</string>
     <string name="media_file_error_size_unknown">Serveris nenurodė priedo dydžio.</string>
+    <string name="media_file_error_cancelled">Atsisiuntimas atšauktas.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Atsisiuntimai</string>
     <string name="media_file_downloading">Atsiunčiama…</string>
     <string name="media_file_downloading_size">Atsiunčiama %1$s</string>
     <string name="media_file_downloading_progress">Atsiunčiama %1$s iš %2$s</string>

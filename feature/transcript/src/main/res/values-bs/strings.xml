@@ -30,6 +30,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Gotovo</string>
     <string name="transcript_task_not_done_description">Nije gotovo</string>
+    <string name="transcript_task_in_progress_description">U toku</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Slika</string>

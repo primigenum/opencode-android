@@ -947,6 +947,18 @@ class BackgroundWorkTests {
         assertTrue(state.hasBackgroundWork)
     }
 
+    @Test fun backgroundScriptsSkipLeadingInputHeredocs() = sessionTest { h ->
+        val state = h.state().copy(
+            items = listOf(
+                execute("cm_1", "// @input: prompt <<'END'\nhello\nEND\n\n  await agent(inputs.prompt)"),
+                execute("cm_2", "// @input: a <<'END'\nstill streaming"),
+                execute("cm_3", "// @input: a <<'END'\nx\nEND\n  \n"),
+            ),
+            jobs = listOf("cm_1", "cm_2", "cm_3").associateWith { job(it, OpenCodeJob.Kind.CodeMode) },
+        )
+        assertEquals(listOf("await agent(inputs.prompt)", "cm_2", "cm_3"), state.backgroundScripts.map { it.label })
+    }
+
     @Test fun aScriptStillBlockingTheTurnIsNotBackgroundWork() = sessionTest { h ->
         // Every script runs as a job; its execute call only ends with the job's ID once it moves to the background.
         val blocking = h.state().copy(jobs = mapOf("cm_1" to job("cm_1", OpenCodeJob.Kind.CodeMode)))
@@ -1202,6 +1214,106 @@ class BackgroundWorkTests {
         store.send(Action.JobUpdated(pending)) {
             it.copy(jobs = mapOf(pending.id to pending), jobChangesDuringRefresh = mapOf(pending.id to pending))
         }
+    }
+
+    private fun subagent(id: String, title: String, parentID: String, codemodeRunID: String? = null) =
+        OpenCodeSession(
+            id = id,
+            serverTitle = title,
+            projectID = "p",
+            directory = "/p",
+            updatedAt = Instant.EPOCH,
+            parentID = parentID,
+            codemodeRunID = codemodeRunID,
+        )
+
+    @Test fun subagentTreeKeepsFlatListsUnchanged() {
+        val a = subagent(id = "ses_1", title = "First", parentID = "ses_root")
+        val b = subagent(id = "ses_2", title = "Second", parentID = "ses_root")
+        val rows = SubagentTree.rows(listOf(a, b))
+        assertEquals(listOf("ses_1", "ses_2"), rows.map { it.id })
+        assertTrue(rows.all { it.depth == 0 && !it.drawsGuides && it.parentTitle == null })
+        assertTrue(SubagentTree.rows(emptyList()).isEmpty())
+    }
+
+    @Test fun subagentTreeOrdersNestedRowsDepthFirstWithRails() {
+        val top0 = subagent(id = "ses_1", title = "Top A", parentID = "ses_root")
+        val top1 = subagent(id = "ses_2", title = "Top B", parentID = "ses_root")
+        val top2 = subagent(id = "ses_3", title = "Top C", parentID = "ses_root")
+        val child0 = subagent(id = "ses_4", title = "Child A1", parentID = top0.id)
+        val grand0 = subagent(id = "ses_5", title = "Grand A1a", parentID = child0.id)
+        val child0b = subagent(id = "ses_6", title = "Child A2", parentID = top0.id)
+        val child1 = subagent(id = "ses_7", title = "Child B1", parentID = top1.id)
+
+        val rows = SubagentTree.rows(listOf(top0, top1, top2, child0, grand0, child0b, child1))
+        assertEquals(listOf("ses_1", "ses_4", "ses_5", "ses_6", "ses_2", "ses_7", "ses_3"), rows.map { it.id })
+        assertEquals(listOf(0, 1, 2, 1, 0, 1, 0), rows.map { it.depth })
+        assertEquals(listOf(null, "Top A", "Child A1", "Top A", null, "Top B", null), rows.map { it.parentTitle })
+        assertEquals(listOf(true, true, false, false, true, false, false), rows.map { it.hasVisibleChildren })
+        assertEquals(listOf(false, true, false, false, false, false, false), rows.map { it.hasFollowingSibling })
+        assertEquals(
+            listOf(emptyList(), emptyList(), listOf(true), emptyList(), emptyList(), emptyList(), emptyList()),
+            rows.map { it.ancestorContinues },
+        )
+    }
+
+    @Test fun subagentTreeSkipsUnlistedIntermediateParentsAndHandlesOrphans() {
+        val top = subagent(id = "ses_top", title = "Orchestrator", parentID = "ses_root")
+        val grand = subagent(id = "ses_grand", title = "Worker", parentID = "ses_idle_mid")
+        val orphan = subagent(id = "ses_orphan", title = "Standalone", parentID = "ses_idle_top")
+        val parents = mapOf(
+            "ses_top" to "ses_root",
+            "ses_idle_mid" to "ses_top",
+            "ses_grand" to "ses_idle_mid",
+            "ses_idle_top" to "ses_root",
+            "ses_orphan" to "ses_idle_top",
+        )
+        val rows = SubagentTree.rows(listOf(grand, orphan, top), parents = parents)
+        assertEquals(listOf("ses_orphan", "ses_top", "ses_grand"), rows.map { it.id })
+        assertEquals(listOf(0, 0, 1), rows.map { it.depth })
+        assertEquals("Orchestrator", rows[2].parentTitle)
+        assertFalse(rows[0].drawsGuides)
+        assertTrue(rows[1].hasVisibleChildren)
+    }
+
+    @Test fun subagentTreeCapsVisualDepthWithoutBreakingRailsAndSurvivesCycles() {
+        val d0 = subagent(id = "s0", title = "0", parentID = "root")
+        val d1 = subagent(id = "s1", title = "1", parentID = "s0")
+        val d2 = subagent(id = "s2", title = "2", parentID = "s1")
+        val d3 = subagent(id = "s3", title = "3", parentID = "s2")
+        val d4 = subagent(id = "s4", title = "4", parentID = "s3")
+        val d5 = subagent(id = "s5", title = "5", parentID = "s4")
+        val d4b = subagent(id = "s6", title = "4b", parentID = "s3")
+        val rows = SubagentTree.rows(listOf(d0, d1, d2, d3, d4, d5, d4b))
+        assertEquals(listOf(0, 1, 2, 3, 4, 4, 4), rows.map { it.visualDepth })
+        assertFalse(rows[4].hasVisibleChildren)
+        assertTrue(rows[4].hasFollowingSibling)
+        assertTrue(rows[5].hasFollowingSibling)
+        assertFalse(rows[6].hasFollowingSibling)
+        assertEquals(5, rows[5].depth)
+
+        val c1 = subagent(id = "c1", title = "Cycle 1", parentID = "c2")
+        val c2 = subagent(id = "c2", title = "Cycle 2", parentID = "c1")
+        val cycled = SubagentTree.rows(listOf(c1, c2))
+        assertEquals(listOf("c1", "c2"), cycled.map { it.id })
+        assertEquals(listOf(0, 1), cycled.map { it.depth })
+    }
+
+    @Test fun subagentTreeNestsScriptSpawnedAgentsUnderTheirScript() {
+        val top = subagent(id = "ses_top", title = "Review", parentID = "ses_root")
+        val worker1 = subagent(id = "ses_w1", title = "Docs worker", parentID = "ses_root", codemodeRunID = "cm_1")
+        val worker2 = subagent(id = "ses_w2", title = "Tests worker", parentID = "ses_root", codemodeRunID = "cm_1")
+        val helper = subagent(id = "ses_h1", title = "Check links", parentID = worker1.id)
+        val foreground = subagent(id = "ses_fg", title = "Quick scan", parentID = top.id, codemodeRunID = "cm_unlisted")
+        val script = BackgroundScript(id = "cm_1", label = "const w = await agent.start()", startedAt = Instant.EPOCH)
+
+        val rows = SubagentTree.rows(listOf(worker1, top, helper, worker2, foreground), scripts = listOf(script))
+        assertEquals(listOf("ses_top", "ses_fg", "cm_1", "ses_w1", "ses_h1", "ses_w2"), rows.map { it.id })
+        assertEquals(listOf(0, 1, 0, 1, 2, 1), rows.map { it.depth })
+        assertEquals(listOf(null, "Review", null, script.label, "Docs worker", script.label), rows.map { it.parentTitle })
+        assertEquals(listOf(true, false, true, true, false, false), rows.map { it.hasVisibleChildren })
+        assertEquals(listOf(false, false, false, true, false, false), rows.map { it.hasFollowingSibling })
+        assertEquals(listOf(true), rows[4].ancestorContinues)
     }
 
     // endregion

@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Pelayan menghantar respons yang tidak dijangka.</string>
     <string name="media_file_error_over_limit">Fail melebihi had saiz muat turun.</string>
     <string name="media_file_error_size_unknown">Pelayan tidak melaporkan saiz lampiran.</string>
+    <string name="media_file_error_cancelled">Muat turun dibatalkan.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Muat turun</string>
     <string name="media_file_downloading">Memuat turun…</string>
     <string name="media_file_downloading_size">Memuat turun %1$s</string>
     <string name="media_file_downloading_progress">Memuat turun %1$s daripada %2$s</string>

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Mətni aç</string>
+    <string name="composer_pasted_text_open_edit_action">Baxmaq və ya redaktə etmək üçün mətni aç</string>
     <string name="composer_pasted_text_unwrap_description">Sətirləri bölmə</string>
     <string name="composer_pasted_text_wrap_description">Sətirləri böl</string>
+    <string name="composer_pasted_text_edited">Redaktə edildi</string>
+    <string name="composer_pasted_text_more_description">Daha çox</string>
+    <string name="composer_pasted_text_discard_title">Dəyişikliklər ləğv edilsin?</string>
+    <string name="composer_pasted_text_discard_confirm">Dəyişiklikləri ləğv et</string>
+    <string name="composer_pasted_text_keep_editing">Redaktəyə davam et</string>
+    <string name="composer_pasted_text_save_failed_title">Dəyişikliklər saxlanıla bilmədi</string>
+    <string name="composer_pasted_text_save_failed_message">Bu yapışdırılmış mətn artıq qaralamada redaktə edilə bilməz. Redaktələrinizi saxlamaq üçün bağlamazdan əvvəl kopyalayın.</string>
+    <string name="composer_pasted_text_copy_text">Mətni kopyala</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Bunlar üçün bir daha soruşulmayacaq</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Bir daha soruşulmayacaqları göstər</string>
     <string name="composer_request_allow_once">Bir dəfə icazə ver</string>
     <string name="composer_request_sending_description">Göndərilir</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d daha</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Sorğu göndərən: %1$s</string>

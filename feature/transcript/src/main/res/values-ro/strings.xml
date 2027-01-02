@@ -30,6 +30,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Gata</string>
     <string name="transcript_task_not_done_description">Nefinalizat</string>
+    <string name="transcript_task_in_progress_description">În curs</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Imagine</string>

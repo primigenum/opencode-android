@@ -22,6 +22,7 @@ import androidx.media3.datasource.DataSpec
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.Call
@@ -275,9 +276,13 @@ object AgentFileLoader {
         }
         val authorized = builder.build()
         val temporary = File(temporaryDirectory, "agent-file-${UUID.randomUUID().toString().uppercase()}")
+        val call = client.newCall(authorized)
+        val cancelHandle = coroutineContext.job.invokeOnCompletion { error ->
+            if (error is CancellationException) call.cancel()
+        }
         try {
             val response = try {
-                client.newCall(authorized).await()
+                call.await()
             } catch (error: CancellationException) {
                 throw error
             } catch (error: IOException) {
@@ -321,6 +326,7 @@ object AgentFileLoader {
                 destination
             }
         } finally {
+            cancelHandle.dispose()
             // Moved into the cache on success; removed on every other path.
             temporary.delete()
         }

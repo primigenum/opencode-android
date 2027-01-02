@@ -164,6 +164,28 @@ class SoundEffectsTests {
         h.skipInFlightEffects()
     }
 
+    @Test fun aFailedAutoAcceptIsAnnouncedAsItsSnapshotWouldHaveBeen() {
+        for ((readsOnView, live, expected) in listOf(
+            Triple(true, false, listOf("attention")),
+            Triple(true, true, listOf("attention", "sound.needsInput")),
+            Triple(false, false, emptyList()),
+        )) sessionTest { h ->
+            val log = LockIsolated(listOf<String>())
+            val store = h.store(h.initial().copy(readsOnView = readsOnView).withRequestArrivalsAreLive(live)) {
+                this[HapticsClient] = haptics(log)
+                this[SoundEffectsClient] = recording(log)
+                this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.soundEffects, ExperimentalFeature.autoAcceptPermissions))
+                this[OpenCodeClient] = this[OpenCodeClient].copy(replyPermission = { _, _, _, _, _ -> throw OpenCodeClientError("Unreachable") })
+            }
+            store.exhaustive = false
+            store.send(Action.PendingRequestsResponse(session.id, Result.success(OpenCodePendingRequests(permissions = listOf(permission)))))
+            store.receive(Action.AutoAcceptFailed::class)
+            assertEquals(listOf(permission), store.state.permissionRequests)
+            assertEquals("readsOnView=$readsOnView live=$live", expected, log.value)
+            h.skipInFlightEffects()
+        }
+    }
+
     // endregion
 
     // region Error

@@ -89,6 +89,7 @@ data class ComposerAutocompleteState(
             files = files,
             commands = commands,
             sessions = matchingSessions(trigger),
+            filesAnswerQuery = !isSearchingFiles && lastFileSearchQuery == trigger.query,
         )
         val current = selectedRowID
         if (userMovedSelection && current != null && nextRows.any { it.id == current && it.isSelectable }) {
@@ -251,12 +252,6 @@ data class ComposerAutocompleteHost(
  */
 sealed interface ComposerCommandOutcome {
     /**
-     * `if state.session != nil { state.pendingModel = nil }` (the refresh and idle wait are in the
-     * effect).
-     */
-    data object Succeeded : ComposerCommandOutcome
-
-    /**
      * `state.isAwaitingReply = false; state.keepAsDraft(failure.draft); state.dictationError =
      * failure.error.message` (the error haptic and log already happened).
      */
@@ -298,7 +293,7 @@ class ComposerAutocompleteEnvironment<A>(
 /** Pure reducer helpers for Composer Autocomplete, called from `SessionFeature`. */
 object ComposerAutocompleteReducer {
     val fileSearchDebounce: Duration = 120.milliseconds
-    const val fileSearchLimit = 20
+    const val fileSearchLimit = AutocompleteFuzzy.fileLimit
     /** Desktop waits this long before a typed session search; an empty one goes at once. */
     val sessionSearchDebounce: Duration = 100.milliseconds
     const val sessionSearchLimit = 50
@@ -565,7 +560,7 @@ object ComposerAutocompleteReducer {
 
             is ComposerAutocompleteAction.FilesFailed -> {
                 if (action.generation != state.fileSearchGeneration) return outcome(state, draft, Effect.none())
-                outcome(state.copy(isSearchingFiles = false), draft, Effect.none())
+                outcome(state.copy(isSearchingFiles = false, lastFileSearchQuery = null), draft, Effect.none())
             }
 
             is ComposerAutocompleteAction.SessionsLoaded -> {
@@ -656,7 +651,6 @@ object ComposerAutocompleteReducer {
                                 send(env.replyCompleted(sessionID))
                             }.cancellable(env.cancelCommandWaitID, cancelInFlight = true),
                         ),
-                        command = ComposerCommandOutcome.Succeeded,
                     )
                 }
 

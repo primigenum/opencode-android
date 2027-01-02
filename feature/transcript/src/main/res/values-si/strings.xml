@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">අවසන්</string>
     <string name="transcript_task_not_done_description">අවසන් නැත</string>
+    <string name="transcript_task_in_progress_description">සිදුවෙමින් පවතී</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">රූපය</string>

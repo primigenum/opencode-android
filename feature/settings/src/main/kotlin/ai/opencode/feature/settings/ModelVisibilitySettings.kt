@@ -21,7 +21,6 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
-import ai.opencode.server.model.ModelProviderGroup
 import ai.opencode.server.model.ModelSearch
 import ai.opencode.server.model.ModelVisibility
 import ai.opencode.server.model.OpenCodeModel
@@ -91,7 +90,7 @@ class ModelVisibilityFeature : Reducer<ModelVisibilityFeature.State, ModelVisibi
     }
 
     data class Provider(val id: String, val models: List<OpenCodeModel>) {
-        val title: String get() = models.firstOrNull()?.providerTitle ?: ModelProviderGroup.title(id)
+        val title: String get() = models.firstOrNull()?.providerTitle ?: id
         val canonicalID: String? get() = models.firstOrNull()?.canonicalProviderID
     }
 
@@ -285,7 +284,7 @@ fun ModelVisibilityProviderView(store: SettingsStore, providerID: String) {
     val byServer by remember { shared(ModelVisibility.modelVisibilityByServer).flow }.collectAsState()
     val visibility = state.visibility(byServer)
     val provider = state.provider(providerID)
-    val providerTitle = provider?.title ?: ModelProviderGroup.title(providerID)
+    val providerTitle = provider?.title ?: providerID
     val providerShown = providerID !in visibility.hiddenProviderIDs
     var filter by rememberSaveable { mutableStateOf("") }
     val list = provider?.let { ModelSearch.rank(it.models, filter) }.orEmpty()

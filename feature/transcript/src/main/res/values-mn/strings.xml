@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Болсон</string>
     <string name="transcript_task_not_done_description">Дуусаагүй</string>
+    <string name="transcript_task_in_progress_description">Хийгдэж байна</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Зураг</string>

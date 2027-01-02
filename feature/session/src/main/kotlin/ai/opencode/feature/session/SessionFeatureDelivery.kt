@@ -178,12 +178,15 @@ internal fun SessionFeature.Companion.deliveryJob(
                 }
             }
 
+            // The agent this delivery switched the session to, however it ends.
+            var agentApplied: String? = null
+
             // Kept until Retry, Edit, or Delete: if this screen is gone, reopening the session (or its
             // unsent draft from the session list) shows it again.
             fun failed(sessionID: String?, created: OpenCodeSession?, error: OpenCodeClientError): DeliveryOutcome {
-                if (handle.intent().cancelled) return DeliveryOutcome.Withdrawn(sessionID, created)
+                if (handle.intent().cancelled) return DeliveryOutcome.Withdrawn(sessionID, created, agentApplied)
                 undeliveredPrompts.keep(handle.current(), error.message, server.persistenceID, sessionID ?: created?.id)
-                return DeliveryOutcome.Failed(sessionID, created, error)
+                return DeliveryOutcome.Failed(sessionID, created, error, agentApplied)
             }
 
             suspend fun moveBackgroundWorkIfNeeded(sessionID: String) {
@@ -196,9 +199,6 @@ internal fun SessionFeature.Companion.deliveryJob(
                 }
             }
 
-            // The agent this delivery switched the session to, for `Sent`.
-            var agentApplied: String? = null
-
             // The server has it: what was asked meanwhile reaches it now. A change the server refused
             // leaves the send as the server has it: still there (a refused DELETE) or as it was
             // posted (a refused PATCH).
@@ -208,7 +208,7 @@ internal fun SessionFeature.Companion.deliveryJob(
                 if (intent.cancelled) {
                     return try {
                         openCodeClient.cancelPendingInput(server, sessionID, id)
-                        DeliveryOutcome.Withdrawn(sessionID, created)
+                        DeliveryOutcome.Withdrawn(sessionID, created, agentApplied)
                     } catch (error: OpenCodeClientError) {
                         handle.report(PromptOutbox.Status.UpdateFailed(sessionID, null, error))
                         DeliveryOutcome.Sent(sessionID, created, appliedModel, agentApplied)
@@ -300,7 +300,7 @@ internal fun SessionFeature.Companion.deliveryJob(
                 // deleted or stopped meanwhile.
                 val pending = when (val attempt = handle.begin()) {
                     is PromptOutbox.Attempt.Post -> attempt.pending
-                    PromptOutbox.Attempt.Cancelled, PromptOutbox.Attempt.Superseded -> return DeliveryOutcome.Withdrawn(sessionID, created)
+                    PromptOutbox.Attempt.Cancelled, PromptOutbox.Attempt.Superseded -> return DeliveryOutcome.Withdrawn(sessionID, created, agentApplied)
                     PromptOutbox.Attempt.Stopped -> {
                         log.info { "$sendID stopped before it was sent" }
                         return failed(sessionID, created, OpenCodeClientError(SessionFeature.stoppedReason))
@@ -318,6 +318,7 @@ internal fun SessionFeature.Companion.deliveryJob(
                     try {
                         openCodeClient.switchAgent(server, sessionID, agent)
                         agentApplied = agent
+                        handle.agentApplied(sessionID, agent)
                         skippedLastWait = false
                     } catch (thrown: OpenCodeClientError) {
                         attempts += 1

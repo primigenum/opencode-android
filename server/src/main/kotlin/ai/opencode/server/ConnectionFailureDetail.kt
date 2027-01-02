@@ -151,8 +151,7 @@ data class ConnectionFailureDetail(
         fun isTailnetAddress(address: String): Boolean = HostAddress.of(address)?.route == ConnectionRoute.Tailscale
 
         /**
-         * Best-effort system DNS, only after a failed connection probe: at most one
-         * second, empty on cancellation or failure. No IP fallback.
+         * Best-effort system DNS: at most one second, empty on cancellation or failure. No IP fallback.
          */
         suspend fun resolve(host: String): List<String> {
             if (host.isEmpty()) return emptyList()

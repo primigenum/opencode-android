@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Valmis</string>
     <string name="transcript_task_not_done_description">Tegemata</string>
+    <string name="transcript_task_in_progress_description">Pooleli</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Pilt</string>

@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Ο διακομιστής έστειλε μη αναμενόμενη απάντηση.</string>
     <string name="media_file_error_over_limit">Το αρχείο υπερβαίνει το όριο μεγέθους λήψης.</string>
     <string name="media_file_error_size_unknown">Ο διακομιστής δεν ανέφερε το μέγεθος του συνημμένου.</string>
+    <string name="media_file_error_cancelled">Η λήψη ακυρώθηκε.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Λήψεις</string>
     <string name="media_file_downloading">Λήψη…</string>
     <string name="media_file_downloading_size">Λήψη %1$s</string>
     <string name="media_file_downloading_progress">Λήψη %1$s από %2$s</string>

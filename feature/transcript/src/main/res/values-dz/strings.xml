@@ -28,6 +28,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">འབད་ཚར།</string>
     <string name="transcript_task_not_done_description">འབད་མ་ཚར།</string>
+    <string name="transcript_task_in_progress_description">འགྱོ་བཞིན་པ</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">པར</string>

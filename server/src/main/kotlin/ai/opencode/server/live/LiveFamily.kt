@@ -10,7 +10,6 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionDescendants
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.SessionTitle
-import ai.opencode.server.model.instantFromMillis
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.model.trimmedWhitespace
 import ai.opencode.server.model.walkAncestors
@@ -25,6 +24,7 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import java.time.Instant
 
 /** Concurrent `/api/session/{id}` metadata reads while walking unknown active ancestry. */
 internal const val ACTIVE_ANCESTRY_CONCURRENCY = 2
@@ -410,14 +410,18 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     serverTitle = payload.title?.trimmedWhitespace()?.nonEmpty ?: SessionTitle.placeholder,
     projectID = payload.projectID,
     directory = payload.location.directory,
-    updatedAt = instantFromMillis(payload.time.updated),
-    busyMilliseconds = payload.time.busy,
-    idleMilliseconds = payload.time.idle,
-    viewedMilliseconds = payload.time.viewed,
+    updatedAt = Instant.ofEpochMilli(payload.time.updated?.value ?: 0L),
+    busyMilliseconds = payload.time.busy?.value,
+    idleMilliseconds = payload.time.idle?.value,
+    viewedMilliseconds = payload.time.viewed?.value,
     model = payload.model,
     parentID = payload.parentID,
     agent = payload.agent,
     cost = payload.cost,
     revertMessageID = payload.revert?.messageID,
-    archivedMilliseconds = payload.time.archived?.toLong(),
+    archivedMilliseconds = payload.time.archived?.value,
+    codemodeRunID = payload.metadata?.codemodeAgent
+        ?.takeIf { it.childID == payload.id }
+        ?.runID
+        ?.takeIf { it.isNotEmpty() },
 )

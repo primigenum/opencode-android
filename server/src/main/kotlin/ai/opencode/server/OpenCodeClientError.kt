@@ -51,6 +51,8 @@ data class OpenCodeClientError(
     val locationMissing: Boolean = false,
     /** The wait failure this error represents, if any; null means a retryable wait error. */
     val waitFailure: WaitFailure? = null,
+    /** The `_tag` of a 404's body, such as `PermissionNotFoundError`. */
+    val notFoundTag: String? = null,
 ) : Exception(message) {
     /** The kind of failure, fixed when the error is built: classification never reads UI text. */
     enum class Kind { Http, Transport, ResponseContract, UnclassifiedConnection, Client }
@@ -104,13 +106,14 @@ data class OpenCodeClientError(
         val FOLDER_GONE_MESSAGE: String get() = localized(R.string.server_error_folder_gone)
 
         /** A 404 whose body is the server's tagged `LocationNotFoundError`. */
-        fun isLocationMissing(status: Int, body: ByteArray): Boolean {
-            if (status != 404) return false
-            val tag = runCatching {
+        fun isLocationMissing(status: Int, body: ByteArray): Boolean = notFoundTag(status, body) == "LocationNotFoundError"
+
+        internal fun notFoundTag(status: Int, body: ByteArray): String? {
+            if (status != 404) return null
+            return runCatching {
                 ((Json.parseToJsonElement(body.decodeToString()) as? JsonObject)?.get("_tag") as? JsonPrimitive)
                     ?.takeIf { it.isString }?.content
             }.getOrNull()
-            return tag == "LocationNotFoundError"
         }
 
         /**

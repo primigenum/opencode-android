@@ -430,8 +430,13 @@ internal fun SessionFeature.sendComposer(
         next = next.copy(sharedSessionID = null)
         val (settled, cancelRevert) = if (shadow) next to Effect.none() else next.settleRevertForNewPrompt()
         next = settled.noteOwnSend().supersedeRunWork()
+        // A queued command waits behind the run, which its picks mustn't switch.
+        val waitsBehindRun = next.isRunning && delivery == OpenCodeDelivery.Queue
+        val agent = if (waitsBehindRun) null else next.waitingAgent
+        val model = if (waitsBehindRun) null else next.sendModel
         val windowReset = if (!shadow && next.browsingWindowStartID != null) scheduleWindowReset(next) else Effect.none()
-        next = next.copy(browsingWindowStartID = null, isAwaitingReply = true)
+        next = next.copy(browsingWindowStartID = null, isAwaitingReply = true).droppingAgentApply(AgentApply.Source.Command)
+        if (agent != null && (existingSessionID != null || draftDirectory != null)) next = next.startingAgentApply(AgentApply(AgentApply.Source.Command, existingSessionID, agent))
         val server = next.server
         val client = openCodeClient
         AppLog.send.info { "command send: session=${existingSessionID ?: clientSessionID ?: "none"} length=${command.argumentsText.length}" }
@@ -452,6 +457,22 @@ internal fun SessionFeature.sendComposer(
                             created.id
                         } else {
                             return@run
+                        }
+                        if (agent != null) {
+                            try {
+                                client.switchAgent(server, sessionID, agent)
+                            } catch (error: OpenCodeClientError) {
+                                throw if (error.isLocationMissing) error else error.copy(message = localized(R.string.session_switch_agent_failed, error.message))
+                            }
+                            send(Action.AgentApplied(sessionID, agent))
+                        }
+                        if (model != null) {
+                            try {
+                                client.switchModel(server, sessionID, model)
+                            } catch (error: OpenCodeClientError) {
+                                throw if (error.isLocationMissing) error else error.copy(message = localized(R.string.session_switch_model_failed, error.message))
+                            }
+                            send(Action.ModelApplied(sessionID, model))
                         }
                         client.sendCommand(server, sessionID, command.name, command.argumentsText, command.mentions, delivery)
                         send(Action.Autocomplete(ComposerAutocompleteAction.CommandFinished(ComposerCommandResult.Success(sessionID))))
@@ -686,6 +707,7 @@ internal fun SessionFeature.submit(
     // Not waiting behind a run (a retry once it ended), it applies its own model.
     if (!pending.waitsBehindRun) {
         next = next.copy(queuedPicks = next.queuedPicks - messageID).withQueuedAgentPicks(next.queuedAgentPicks - messageID)
+        next = next.trackingAgentApply(pending)
     }
     var backgroundKey: String? = null
     if (delivery == OpenCodeDelivery.Steer) {
@@ -813,21 +835,31 @@ internal fun SessionFeature.follow(
                     send(Action.PendingInputUpdateFailed(status.sessionID, messageID, status.restoring, status.error))
                 is PromptOutbox.Status.Settled -> settled = status
                 is PromptOutbox.Status.BackgroundUnused -> send(Action.AutoBackgroundClaimLapsed(messageID, requestEpoch))
+                is PromptOutbox.Status.AgentApplied -> send(Action.AgentApplied(status.sessionID, status.agent))
                 PromptOutbox.Status.Withdrawn, PromptOutbox.Status.Stopped -> ended = true
             }
             !ended
         }.collect()
-        if (ended) return@run
-        val outcome = settled ?: return@run
+        val outcome = settled
+        if (ended || outcome == null) {
+            if (pending.agent != null && !pending.waitsBehindRun) send(Action.AgentApplyDropped(AgentApply.Source.Send(messageID)))
+            return@run
+        }
         val latest = outcome.pending.copy(requestEpoch = requestEpoch)
         val sessionID: String
         when (val result = outcome.outcome) {
             is DeliveryOutcome.Failed -> {
                 result.created?.let { send(Action.SessionCreated(it, messageID = messageID, draftID = draftID)) }
+                val failedIn = result.sessionID
+                val applied = result.appliedAgent
+                if (failedIn != null && applied != null) send(Action.AgentApplied(failedIn, applied))
                 send(Action.PromptFailed(result.sessionID, result.error, latest))
                 return@run
             }
-            is DeliveryOutcome.Withdrawn -> return@run
+            is DeliveryOutcome.Withdrawn -> {
+                send(Action.AgentApplyDropped(AgentApply.Source.Send(messageID)))
+                return@run
+            }
             is DeliveryOutcome.Sent -> {
                 result.created?.let { send(Action.SessionCreated(it, messageID = messageID, draftID = draftID)) }
                 result.appliedModel?.let { send(Action.ModelApplied(result.sessionID, it)) }

@@ -88,7 +88,7 @@ data class OpenCodeModel(
     val canonicalProviderID: String? = null,
     val providerName: String? = null,
 ) {
-    val providerTitle: String get() = providerName ?: ModelProviderGroup.title(providerID)
+    val providerTitle: String get() = providerName ?: providerID
 
     /** The catalog key: unique per provider, unlike [modelID]. */
     val key: String get() = catalogID ?: modelID
@@ -104,12 +104,12 @@ data class OpenCodeModel(
 
     companion object {
         private val vendorPrefixes = listOf(
-            "OpenCode Zen", "OpenCode", "GitHub Copilot", "OpenRouter",
+            "OpenCode Zen", "OpenCode Go", "OpenCode", "GitHub Copilot", "OpenRouter",
             "Amazon Bedrock", "Amazon", "Google Vertex", "Google",
             "Anthropic", "OpenAI", "Meta AI", "Meta", "Microsoft", "Azure",
             "xAI", "Cohere", "Alibaba", "Moonshot AI", "Moonshot",
             "Zhipu AI", "Zhipu", "Fireworks AI", "Fireworks", "Novita", "NVIDIA",
-            "DeepSeek", "Mistral AI", "Mistral",
+            "DeepSeek", "Mistral AI", "Mistral", "Groq",
         )
 
         private val familyPrefixes = listOf("Claude", "Gemini", "Mistral", "DeepSeek", "Grok", "Llama", "Qwen")
@@ -125,8 +125,8 @@ data class OpenCodeModel(
             var result = raw.trimmedWhitespace()
             if (result.isEmpty()) return raw
             val dynamicVendors = listOfNotNull(
-                ModelProviderGroup.canonicalVendorTitle(providerID),
-                canonicalProviderID?.let(ModelProviderGroup::canonicalVendorTitle),
+                vendorWord(providerID),
+                canonicalProviderID?.let(::vendorWord),
             )
             for (prefix in dynamicVendors + vendorPrefixes) {
                 val stripped = stripPrefix(prefix, result, requireAlphabeticSubmodel = false)
@@ -144,6 +144,9 @@ data class OpenCodeModel(
             }
             return result
         }
+
+        private fun vendorWord(providerID: String): String =
+            providerID.removePrefix("console-").split("-").filter { it.isNotEmpty() }.joinToString(" ")
 
         private fun stripPrefix(prefix: String, text: String, requireAlphabeticSubmodel: Boolean): String? {
             if (text.length <= prefix.length || !text.regionMatches(0, prefix, 0, prefix.length, ignoreCase = true)) return null
@@ -287,6 +290,7 @@ data class OpenCodeSession(
     /** When the session was archived (`time.archived`); null while it isn't. */
     val archivedMilliseconds: Long? = null,
     val busyMilliseconds: Long? = null,
+    val codemodeRunID: String? = null,
 ) {
     /** What every surface calls this session: the server's title, else its first prompt ([SessionTitle.display]). */
     val title: String get() = SessionTitle.display(serverTitle, firstPrompt)
@@ -431,9 +435,20 @@ object SessionActivity {
         walkAncestors(sessionID) { parents[it] }.ids.last()
 
     fun ancestors(active: Set<String>, parents: Map<String, String>): Set<String> {
+        if (active.isEmpty()) return emptySet()
         val busy = active.toMutableSet()
         for (id in active) busy += walkAncestors(id) { parents[it] }.ids
         return busy
+    }
+
+    fun hasAncestor(sessionID: String, ancestor: String, parents: Map<String, String>): Boolean {
+        if (sessionID == ancestor) return false
+        var current = sessionID
+        repeat(parents.size) {
+            current = parents[current] ?: return false
+            if (current == ancestor) return true
+        }
+        return false
     }
 
     /** The parent links on the chains above [active]: all a cache needs. */

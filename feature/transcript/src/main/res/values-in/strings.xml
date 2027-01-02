@@ -28,6 +28,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Selesai</string>
     <string name="transcript_task_not_done_description">Belum selesai</string>
+    <string name="transcript_task_in_progress_description">Dalam proses</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Gambar</string>

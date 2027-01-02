@@ -30,6 +30,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Fet</string>
     <string name="transcript_task_not_done_description">No fet</string>
+    <string name="transcript_task_in_progress_description">En curs</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Imatge</string>

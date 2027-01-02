@@ -78,4 +78,46 @@ class MediaDismissDragTests {
         store.send(FullscreenViewerFeature.Action.CloseTapped) { it.copy(isDismissed = true) }
         store.finish()
     }
+
+    @Test
+    fun mediaViewerControllerBlocksInteractiveDismissAndForwardsBack() = runTest {
+        val state = MediaViewerState(sourceID = null)
+        var backCalls = 0
+        val controller = MediaViewerController(
+            state = state,
+            isMedia = false,
+            reducesMotion = true,
+            scope = backgroundScope,
+            density = androidx.compose.ui.unit.Density(1f),
+            onDismissed = {},
+        )
+        controller.bounds = androidx.compose.ui.geometry.Rect(0f, 0f, 400f, 900f)
+        val downward = androidx.compose.ui.geometry.Offset(0f, 100f)
+
+        assertTrue(controller.shouldBegin(downward, fromContent = true))
+        assertTrue(controller.backBegan())
+        controller.backCancelled()
+
+        state.isInteractiveDismissDisabled = true
+        state.onBack = { backCalls += 1 }
+        assertFalse(controller.shouldBegin(downward, fromContent = true))
+        assertEquals(
+            androidx.compose.ui.geometry.Offset.Zero,
+            controller.documentDismissConnection.onPostScroll(
+                consumed = androidx.compose.ui.geometry.Offset.Zero,
+                available = downward,
+                source = androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput,
+            ),
+        )
+        assertFalse(controller.backBegan())
+        controller.backCommitted()
+        assertEquals(1, backCalls)
+        assertFalse(controller.isLeaving)
+
+        state.isInteractiveDismissDisabled = false
+        state.onBack = null
+        assertTrue(controller.shouldBegin(downward, fromContent = true))
+        controller.backCommitted()
+        assertTrue(controller.isLeaving)
+    }
 }

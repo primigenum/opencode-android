@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Отвори текст</string>
+    <string name="composer_pasted_text_open_edit_action">Отвори текст за преглед или уређивање</string>
     <string name="composer_pasted_text_unwrap_description">Не преламај редове</string>
     <string name="composer_pasted_text_wrap_description">Преломи редове</string>
+    <string name="composer_pasted_text_edited">Измењено</string>
+    <string name="composer_pasted_text_more_description">Више</string>
+    <string name="composer_pasted_text_discard_title">Одбацити промене?</string>
+    <string name="composer_pasted_text_discard_confirm">Одбаци промене</string>
+    <string name="composer_pasted_text_keep_editing">Настави уређивање</string>
+    <string name="composer_pasted_text_save_failed_title">Није могуће сачувати промене</string>
+    <string name="composer_pasted_text_save_failed_message">Овај налепљени текст више не може да се уређује у нацрту. Копирајте своје измене пре затварања да бисте их сачували.</string>
+    <string name="composer_pasted_text_copy_text">Копирај текст</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Неће поново тражити дозволу за</string>
@@ -85,6 +94,8 @@
     <string name="composer_request_show_scope_action">Прикажи за шта више неће тражити дозволу</string>
     <string name="composer_request_allow_once">Дозволи једном</string>
     <string name="composer_request_sending_description">Слање</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d више</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Захтев од %1$s</string>

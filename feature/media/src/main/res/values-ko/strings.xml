@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">서버가 예상치 못한 응답을 보냈어요.</string>
     <string name="media_file_error_over_limit">파일이 다운로드 크기 한도를 초과해요.</string>
     <string name="media_file_error_size_unknown">서버가 첨부 파일 크기를 알려 주지 않았어요.</string>
+    <string name="media_file_error_cancelled">다운로드가 취소됐어요.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">다운로드</string>
     <string name="media_file_downloading">다운로드 중…</string>
     <string name="media_file_downloading_size">%1$s 다운로드 중</string>
     <string name="media_file_downloading_progress">%2$s 중 %1$s 다운로드 중</string>

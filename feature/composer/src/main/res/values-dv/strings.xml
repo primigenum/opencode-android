@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">ލިޔުން ހުޅުވާ</string>
+    <string name="composer_pasted_text_open_edit_action">ބެލުމަށް ނުވަތަ އެޑިޓްކުރުމަށް ލިޔުން ހުޅުވާ</string>
     <string name="composer_pasted_text_unwrap_description">ލައިން ރެޕްނުކުރާ</string>
     <string name="composer_pasted_text_wrap_description">ލައިން ރެޕްކުރާ</string>
+    <string name="composer_pasted_text_edited">އެޑިޓް ކުރި</string>
+    <string name="composer_pasted_text_more_description">އިތުރު</string>
+    <string name="composer_pasted_text_discard_title">ބަދަލުތައް ދޫކޮށްލަންތަ؟</string>
+    <string name="composer_pasted_text_discard_confirm">ބަދަލުތައް ދޫކޮށްލާ</string>
+    <string name="composer_pasted_text_keep_editing">އެޑިޓްކުރަމުން ގެންދާ</string>
+    <string name="composer_pasted_text_save_failed_title">ބަދަލުތައް ރައްކާ ނުކުރެވުނު</string>
+    <string name="composer_pasted_text_save_failed_message">ޕޭސްޓްކުރި މި ލިޔުން ޑްރާފްޓުގައި މިހާރު އެޑިޓެއް ނުކުރެވޭނެ. ތިބާގެ އެޑިޓްތައް ގެއްލުނަ ނުދިނުމަށް ލެއްޕުމުގެ ކުރިން ކޮޕީކުރާ.</string>
+    <string name="composer_pasted_text_copy_text">ލިޔުން ކޮޕީކުރާ</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">އަލުން ސުވާލު ނުކުރާނެ</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">އަލުން ސުވާލު ނުކުރާނެ ކަންކަން ދައްކާ</string>
     <string name="composer_request_allow_once">އެއްފަހަރު ހުއްދަ ދީ</string>
     <string name="composer_request_sending_description">ފޮނުވަމުން</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d އިތުރު</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">ރިކުއެސްޓްކުރީ %1$s</string>

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Text öffnen</string>
+    <string name="composer_pasted_text_open_edit_action">Text zum Anzeigen oder Bearbeiten öffnen</string>
     <string name="composer_pasted_text_unwrap_description">Zeilen nicht umbrechen</string>
     <string name="composer_pasted_text_wrap_description">Zeilen umbrechen</string>
+    <string name="composer_pasted_text_edited">Bearbeitet</string>
+    <string name="composer_pasted_text_more_description">Mehr</string>
+    <string name="composer_pasted_text_discard_title">Änderungen verwerfen?</string>
+    <string name="composer_pasted_text_discard_confirm">Änderungen verwerfen</string>
+    <string name="composer_pasted_text_keep_editing">Weiterbearbeiten</string>
+    <string name="composer_pasted_text_save_failed_title">Änderungen konnten nicht gespeichert werden</string>
+    <string name="composer_pasted_text_save_failed_message">Dieser eingefügte Text kann im Entwurf nicht mehr bearbeitet werden. Kopiere deine Änderungen vor dem Schließen, um sie zu behalten.</string>
+    <string name="composer_pasted_text_copy_text">Text kopieren</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Nicht erneut fragen für</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Anzeigen, wofür nicht erneut gefragt wird</string>
     <string name="composer_request_allow_once">Einmal erlauben</string>
     <string name="composer_request_sending_description">Wird gesendet</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d weitere</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Angefragt von %1$s</string>

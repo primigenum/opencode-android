@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Hazırdır</string>
     <string name="transcript_task_not_done_description">Hazır deyil</string>
+    <string name="transcript_task_in_progress_description">Davam edir</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Şəkil</string>

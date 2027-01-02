@@ -4,6 +4,7 @@ import ai.opencode.feature.transcript.SessionSeenWatermark
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.CatchUpPreviewStores
+import ai.opencode.feature.drawer.HomeDrawer
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.notingUnopenedCopy
 import ai.opencode.feature.session.SessionFeature
@@ -21,7 +22,9 @@ import org.junit.Rule
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.MotionTunables
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Store
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.tuning.TuneValue
@@ -29,12 +32,17 @@ import ai.opencode.core.tuning.TuningStore
 import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.feature.drawer.HomeLifecycle
 import ai.opencode.feature.drawer.HomeLifecycleTracker
+import ai.opencode.feature.drawer.HomeViewState
+import ai.opencode.feature.drawer.InboxSidebarFeature
 import ai.opencode.feature.drawer.HomeSnapshotDate
+import ai.opencode.feature.drawer.container.SessionDrawerContainer
+import ai.opencode.feature.drawer.container.rememberSessionDrawerController
 import ai.opencode.feature.drawer.list.DrawerListShortcutKind
 import ai.opencode.feature.drawer.list.DrawerListShortcutRow
 import ai.opencode.feature.drawer.list.DrawerListShortcuts
 import ai.opencode.feature.drawer.makeDetail
 import ai.opencode.feature.drawer.motion.DrawerShortcutMotion
+import ai.opencode.feature.drawer.motion.rememberDrawerKeyboardHold
 import ai.opencode.feature.drawer.rememberHomeViewState
 import ai.opencode.feature.session.from
 import ai.opencode.feature.drawer.openingCatchUpCard
@@ -47,14 +55,23 @@ import android.app.Activity
 import android.app.Application
 import android.os.Bundle
 import android.os.Looper
+import android.os.SystemClock
+import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.BroadcastFrameClock
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -511,6 +528,87 @@ class CatchUpPreviewStoresTests {
             tuning.reset(bounce)
             tuning.setEnabled(wasEnabled)
             shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    @Test
+    fun theListScrollsAgainAfterTheDrawerClosesUnderAFinger() {
+        for ((inbox, sidebar) in listOf(false to false, true to false, false to true, true to true)) {
+            val case = "inbox=$inbox sidebar=$sidebar"
+            DependencyValues.withValues(DependencyValues.testing()) {
+                shared(InboxSidebarFeature.experiment.key).set(inbox)
+                val sessions = (0 until 40).map { session("s$it", updated = it.toLong()) }
+                val state = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = emptyList(), sessions = sessions, activeSessionIDs = emptySet()))
+                val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+                val store = Store(state, HomeFeature(), dependencies = DependencyValues.current, scope = scope)
+                val home = HomeViewState(store, initiallyOpenDrawer = true)
+                val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+                val view = ComposeView(controller.get())
+                controller.get().setContentView(view)
+                fun pump(milliseconds: Long) {
+                    repeat((milliseconds / 16).toInt()) {
+                        Snapshot.sendApplyNotifications()
+                        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(16))
+                        (view.getChildAt(0) as? RootForTest)?.measureAndLayoutForTest()
+                    }
+                }
+                var downAt = 0L
+                fun touch(action: Int, y: Float) {
+                    if (action == MotionEvent.ACTION_DOWN) downAt = SystemClock.uptimeMillis()
+                    val event = MotionEvent.obtain(downAt, SystemClock.uptimeMillis(), action, 60f, y, 0)
+                    view.dispatchTouchEvent(event)
+                    event.recycle()
+                    pump(16)
+                }
+                try {
+                    view.setContent {
+                        OpenCodeAppTheme {
+                            SessionDrawerContainer(
+                                controller = rememberSessionDrawerController(initiallyPresented = !sidebar),
+                                isPresented = !sidebar && home.isSessionDrawerPresented,
+                                onPresentationChanged = { home.isSessionDrawerPresented = it },
+                                width = 260.dp,
+                                sidebarShown = if (sidebar) home.isSessionDrawerPresented else null,
+                                reducedMotion = false,
+                                catchUp = null,
+                                catchUpProxy = remember { CatchUpStageProxy() },
+                                keyboardHold = rememberDrawerKeyboardHold(home.keyboardMonitor),
+                                panRegions = home.panRegions,
+                                content = { Box(Modifier.fillMaxSize()) },
+                                drawer = { HomeDrawer(store, home) },
+                                chrome = {},
+                                preview = { _, _ -> },
+                            )
+                        }
+                    }
+                    pump(1_000)
+                    assertEquals("$case: at the top", 0f, home.headerScroll.scrolledUnderHeader)
+
+                    touch(MotionEvent.ACTION_DOWN, 200f)
+                    touch(MotionEvent.ACTION_MOVE, 230f)
+                    home.isSessionDrawerPresented = false
+                    touch(MotionEvent.ACTION_MOVE, 260f)
+                    pump(2_000)
+                    touch(MotionEvent.ACTION_UP, 260f)
+                    pump(500)
+
+                    home.isSessionDrawerPresented = true
+                    pump(2_000)
+                    assertEquals("$case: still at the top", 0f, home.headerScroll.scrolledUnderHeader)
+
+                    touch(MotionEvent.ACTION_DOWN, 300f)
+                    for (y in listOf(260f, 220f, 180f, 140f)) touch(MotionEvent.ACTION_MOVE, y)
+                    touch(MotionEvent.ACTION_UP, 140f)
+                    pump(1_000)
+                    assertTrue("$case: the swipe scrolls the list", home.headerScroll.scrolledUnderHeader > 0f)
+                } finally {
+                    controller.pause().stop().destroy()
+                    store.close()
+                    scope.cancel()
+                    shared(InboxSidebarFeature.experiment.key).set(false)
+                    shadowOf(Looper.getMainLooper()).idle()
+                }
+            }
         }
     }
 }

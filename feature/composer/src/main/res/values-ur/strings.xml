@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">متن کھولیں</string>
+    <string name="composer_pasted_text_open_edit_action">دیکھنے یا ترمیم کرنے کے لیے متن کھولیں</string>
     <string name="composer_pasted_text_unwrap_description">سطریں نہ لپیٹیں</string>
     <string name="composer_pasted_text_wrap_description">سطریں لپیٹیں</string>
+    <string name="composer_pasted_text_edited">ترمیم کی</string>
+    <string name="composer_pasted_text_more_description">مزید</string>
+    <string name="composer_pasted_text_discard_title">تبدیلیاں مسترد کریں؟</string>
+    <string name="composer_pasted_text_discard_confirm">تبدیلیاں مسترد کریں</string>
+    <string name="composer_pasted_text_keep_editing">ترمیم جاری رکھیں</string>
+    <string name="composer_pasted_text_save_failed_title">تبدیلیاں محفوظ نہیں کی جا سکیں</string>
+    <string name="composer_pasted_text_save_failed_message">ڈرافٹ میں اس پیسٹ کیے گئے متن میں اب ترمیم نہیں کی جا سکتی۔ اپنی ترامیم محفوظ رکھنے کے لیے بند کرنے سے پہلے انہیں کاپی کر لیں۔</string>
+    <string name="composer_pasted_text_copy_text">متن کاپی کریں</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">جن کے لیے دوبارہ نہیں پوچھا جائے گا</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">دکھائیں کہ کس کے لیے دوبارہ نہیں پوچھا جائے گا</string>
     <string name="composer_request_allow_once">ایک بار اجازت دیں</string>
     <string name="composer_request_sending_description">بھیجا جا رہا ہے</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d مزید</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s کی طرف سے درخواست</string>

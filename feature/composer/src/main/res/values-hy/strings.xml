@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Բացել տեքստը</string>
+    <string name="composer_pasted_text_open_edit_action">Բացել տեքստը՝ դիտելու կամ խմբագրելու համար</string>
     <string name="composer_pasted_text_unwrap_description">Չտողադարձել</string>
     <string name="composer_pasted_text_wrap_description">Տողադարձել</string>
+    <string name="composer_pasted_text_edited">Խմբագրել է</string>
+    <string name="composer_pasted_text_more_description">Ավելին</string>
+    <string name="composer_pasted_text_discard_title">Չեղարկե՞լ փոփոխությունները</string>
+    <string name="composer_pasted_text_discard_confirm">Չեղարկել փոփոխությունները</string>
+    <string name="composer_pasted_text_keep_editing">Շարունակել խմբագրել</string>
+    <string name="composer_pasted_text_save_failed_title">Չհաջողվեց պահել փոփոխությունները</string>
+    <string name="composer_pasted_text_save_failed_message">Այս տեղադրված տեքստն այլևս հնարավոր չէ խմբագրել սևագրում։ Փակելուց առաջ պատճենեք ձեր խմբագրումները՝ դրանք պահպանելու համար։</string>
+    <string name="composer_pasted_text_copy_text">Պատճենել տեքստը</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Այլևս չի հարցնի հետևյալի համար</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Ցույց տալ՝ ինչի համար այլևս չի հարցնի</string>
     <string name="composer_request_allow_once">Թույլատրել մեկ անգամ</string>
     <string name="composer_request_sending_description">Ուղարկվում է</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">Եվս +%1$d</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Հարցումն ուղարկել է %1$s</string>

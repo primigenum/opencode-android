@@ -275,7 +275,8 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
 
     is Action.Delegate -> Reduced(state)
 
-    Action.AgentsRequested, Action.AgentsChanged, is Action.AgentsResponse, is Action.AgentPicked, is Action.AgentApplied -> reduceAgents(state, action)
+    Action.AgentsRequested, Action.AgentsChanged, is Action.AgentsResponse, is Action.AgentPicked, is Action.AgentApplied, is Action.AgentApplyDropped ->
+        reduceAgents(state, action)
 
     else -> null
 }
@@ -425,7 +426,7 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
         isUndoingLastMessage = false,
     )
     next = next.supersedeRunWork()
-    next = next.copy(autocomplete = ComposerAutocompleteState())
+    next = next.copy(autocomplete = ComposerAutocompleteState()).droppingAgentApply(AgentApply.Source.Command)
     next = next.setSessionComposer(next.familyDrafts[selected.id] ?: DraftState())
     // Answering, the bar and its recording stay as they are.
     if (carried != null && !next.isAnsweringRequest) next = next.adoptDictation(carried)

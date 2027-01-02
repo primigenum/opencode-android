@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">ཡིག་གུ་ཁ་ཕྱེ།</string>
+    <string name="composer_pasted_text_open_edit_action">བལྟ་ནི་ཡང་ན་ཞུན་དག་འབད་ནིའི་དོན་ལུ་ཡིག་གུ་ཁ་ཕྱེ།</string>
     <string name="composer_pasted_text_unwrap_description">གྲལ་ཐིག་མ་བལྟབ།</string>
     <string name="composer_pasted_text_wrap_description">གྲལ་ཐིག་བལྟབ།</string>
+    <string name="composer_pasted_text_edited">ཞུན་དག་འབད་ཡོདཔ</string>
+    <string name="composer_pasted_text_more_description">མང་སུ།</string>
+    <string name="composer_pasted_text_discard_title">བསྒྱུར་བཅོས་ཚུ་བཏོན་གཏང་ནི་ཨིན་ན?</string>
+    <string name="composer_pasted_text_discard_confirm">བསྒྱུར་བཅོས་ཚུ་བཏོན་གཏང་།</string>
+    <string name="composer_pasted_text_keep_editing">ཞུན་དག་འཕྲོ་མཐུད་འབད།</string>
+    <string name="composer_pasted_text_save_failed_title">བསྒྱུར་བཅོས་ཚུ་སྲུང་སྐྱོབས་འབད་མ་ཚུགས།</string>
+    <string name="composer_pasted_text_save_failed_message">སྦྱར་ཡོད་པའི་ཡིག་གུ་འདི་ ཟིན་བྲིས་ནང་ད་ལས་ཕར་ཞུན་དག་འབད་མི་ཚུགས། ཁྱོད་ཀྱི་ཞུན་དག་ཚུ་བཞག་ནིའི་དོན་ལུ་ ཁ་མ་བསྡམ་པའི་ཧེ་མ་འདྲ་བཤུས་འབད།</string>
+    <string name="composer_pasted_text_copy_text">ཡིག་གུ་འདྲ་བཤུས།</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">འདི་ཚུ་གི་དོན་ལུ་ལོག་མི་འདྲི།</string>
@@ -81,6 +90,8 @@
     <string name="composer_request_show_scope_action">ལོག་མི་འདྲི་མི་ཚུ་སྟོན།</string>
     <string name="composer_request_allow_once">ཚར་གཅིག་འབད་བཅུག།</string>
     <string name="composer_request_sending_description">གཏང་དོ།</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d མང་སུ།</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s གིས་ཞུ་བ་འབད་ཡོདཔ།</string>

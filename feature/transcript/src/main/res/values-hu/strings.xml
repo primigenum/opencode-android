@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Kész</string>
     <string name="transcript_task_not_done_description">Nincs kész</string>
+    <string name="transcript_task_in_progress_description">Folyamatban</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Kép</string>

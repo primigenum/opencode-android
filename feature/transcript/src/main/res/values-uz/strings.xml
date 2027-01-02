@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Tayyor</string>
     <string name="transcript_task_not_done_description">Bajarilmagan</string>
+    <string name="transcript_task_in_progress_description">Bajarilmoqda</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Rasm</string>

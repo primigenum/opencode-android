@@ -108,9 +108,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -152,6 +158,7 @@ import androidx.compose.ui.util.lerp
 import java.text.NumberFormat
 import java.time.Duration
 import java.time.Instant
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -484,7 +491,13 @@ private class Retained<T> {
     var value: T? = null
 }
 
-private data class BackgroundWork(val agents: List<OpenCodeSession>, val shells: List<OpenCodeShell>, val scripts: List<BackgroundScript>)
+private data class BackgroundWork(
+    val agents: List<OpenCodeSession>,
+    val parents: Map<String, String>,
+    val idleSessionIDs: Set<String>,
+    val shells: List<OpenCodeShell>,
+    val scripts: List<BackgroundScript>,
+)
 
 /**
  * The background-work capsule and its panel. Wraps [content] (the session screen) and draws the
@@ -520,6 +533,8 @@ fun BackgroundWorkPresentation(
     onOpenSubagent: (String) -> Unit,
     onOpenShell: (String) -> Unit,
     modifier: Modifier = Modifier,
+    parents: Map<String, String> = emptyMap(),
+    idleSessionIDs: Set<String> = emptySet(),
     scripts: List<BackgroundScript> = emptyList(),
     onStopScript: (String) -> Unit = {},
     onStopSubagent: (String) -> Unit = {},
@@ -537,7 +552,7 @@ fun BackgroundWorkPresentation(
     CapsulePresentation(
         anchor = anchor,
         sessionID = sessionID,
-        value = if (hasWork) BackgroundWork(agents, shells, scripts) else null,
+        value = if (hasWork) BackgroundWork(agents, parents, idleSessionIDs, shells, scripts) else null,
         isPresented = isPresented,
         onPresentedChange = onPresentedChange,
         summary = { BackgroundWorkSummary.summary(it.agents, it.shells, it.scripts) },
@@ -576,6 +591,8 @@ fun BackgroundWorkPresentation(
         panel = { work ->
             BackgroundWorkPanel(
                 agents = work.agents,
+                parents = work.parents,
+                idleSessionIDs = work.idleSessionIDs,
                 waitingSessionIDs = waitingSessionIDs,
                 shells = work.shells,
                 scripts = work.scripts,
@@ -1319,6 +1336,8 @@ fun BackgroundWorkPanel(
     onOpenSubagent: (String) -> Unit,
     onOpenShell: (String) -> Unit,
     modifier: Modifier = Modifier,
+    parents: Map<String, String> = emptyMap(),
+    idleSessionIDs: Set<String> = emptySet(),
     scripts: List<BackgroundScript> = emptyList(),
     onStopScript: (String) -> Unit = {},
     onStopSubagent: (String) -> Unit = {},
@@ -1330,53 +1349,68 @@ fun BackgroundWorkPanel(
     animatesSize: Boolean = false,
     focusRequest: AccessibilityFocusRequest? = null,
 ) {
-    val firstID = agents.firstOrNull()?.id ?: scripts.firstOrNull()?.id ?: shells.firstOrNull()?.id
+    val treeRows = remember(agents, scripts, parents) { SubagentTree.rows(agents, parents, scripts) }
+    val firstKey = treeRows.firstOrNull()?.key ?: shells.firstOrNull()?.let { "shell:${it.id}" }
     val resize = if (animatesSize) Modifier.animateContentSize(BackgroundWorkMotion.resize(), Alignment.BottomStart) else Modifier
     Column(modifier.then(resize).width(IntrinsicSize.Max).widthIn(max = BackgroundWorkMotion.panelMaxWidth.dp).verticalScroll(scrollState).padding(BackgroundWorkRowMetrics.listPadding.dp)) {
-        for (agent in agents) {
-            key("subagent", agent.id) {
-                BackgroundWorkRow(
-                    title = agent.title,
-                    accessibilityHint = stringResource(R.string.session_background_work_open_subagent_label),
-                    onTap = { onOpenSubagent(agent.id) },
-                    stopLabel = stringResource(R.string.session_background_work_stop_subagent_label),
-                    onStop = { onStopSubagent(agent.id) },
-                    isStopping = agent.id in stoppingIDs,
-                    modifier = Modifier
-                        .testTag("background-subagent-${agent.id}")
-                        .then(if (agent.id == firstID) Modifier.accessibilityFocusRequest(focusRequest) else Modifier),
-                ) {
-                    AgentActivityGlyph(
-                        source = AgentActivitySource.Subagent(
-                            SubagentActivity(sessionID = agent.id, phase = SubagentActivity.Phase.running, needsInput = agent.id in waitingSessionIDs),
-                        ),
-                        isPaused = !isLive,
-                    )
+        for (row in treeRows) {
+            when (val entry = row.entry) {
+                is SubagentTreeEntry.Subagent -> {
+                    val agent = entry.session
+                    val isIdle = agent.id in idleSessionIDs
+                    key("subagent", agent.id) {
+                        BackgroundWorkRow(
+                            title = agent.title,
+                            accessibilityHint = stringResource(R.string.session_background_work_open_subagent_label),
+                            accessibilityState = row.parentTitle?.let { stringResource(R.string.session_background_work_subagent_of, it) },
+                            onTap = { onOpenSubagent(agent.id) },
+                            tree = row,
+                            isIdle = isIdle,
+                            stopLabel = stringResource(R.string.session_background_work_stop_subagent_label),
+                            onStop = { onStopSubagent(agent.id) },
+                            isStopping = agent.id in stoppingIDs,
+                            modifier = Modifier
+                                .testTag("background-subagent-${agent.id}")
+                                .then(if (row.key == firstKey) Modifier.accessibilityFocusRequest(focusRequest) else Modifier),
+                        ) {
+                            val phase = if (isIdle) SubagentActivity.Phase.idle else SubagentActivity.Phase.running
+                            AgentActivityGlyph(
+                                source = AgentActivitySource.Subagent(
+                                    SubagentActivity(sessionID = agent.id, phase = phase, needsInput = agent.id in waitingSessionIDs),
+                                ),
+                                isPaused = !isLive,
+                            )
+                        }
+                    }
                 }
-            }
-        }
-        for (script in scripts) {
-            key("script", script.id) {
-                val stopLabel = stringResource(R.string.session_background_work_stop_script_label)
-                BackgroundWorkRow(
-                    title = script.label,
-                    isCommand = true,
-                    startedAt = script.startedAt,
-                    isLive = isLive,
-                    accessibilityHint = stopLabel,
-                    onTap = null,
-                    stopLabel = stopLabel,
-                    onStop = { onStopScript(script.id) },
-                    isStopping = script.id in stoppingIDs,
-                    modifier = Modifier
-                        .testTag("background-script-${script.id}")
-                        .then(if (script.id == firstID) Modifier.accessibilityFocusRequest(focusRequest) else Modifier),
-                ) {
-                    RowGlyph(SFSymbol.ChevronLeftForwardslashChevronRight)
+
+                is SubagentTreeEntry.Script -> {
+                    val script = entry.script
+                    key("script", script.id) {
+                        val stopLabel = stringResource(R.string.session_background_work_stop_script_label)
+                        BackgroundWorkRow(
+                            title = script.label,
+                            isCommand = true,
+                            startedAt = script.startedAt,
+                            isLive = isLive,
+                            tree = row,
+                            accessibilityHint = stopLabel,
+                            onTap = null,
+                            stopLabel = stopLabel,
+                            onStop = { onStopScript(script.id) },
+                            isStopping = script.id in stoppingIDs,
+                            modifier = Modifier
+                                .testTag("background-script-${script.id}")
+                                .then(if (row.key == firstKey) Modifier.accessibilityFocusRequest(focusRequest) else Modifier),
+                        ) {
+                            RowGlyph(SFSymbol.ChevronLeftForwardslashChevronRight)
+                        }
+                    }
                 }
             }
         }
         for (shell in shells) {
+            val shellKey = "shell:${shell.id}"
             key("shell", shell.id) {
                 BackgroundWorkRow(
                     title = shell.title,
@@ -1390,13 +1424,240 @@ fun BackgroundWorkPanel(
                     isStopping = shell.id in stoppingIDs,
                     modifier = Modifier
                         .testTag("background-shell-${shell.id}")
-                        .then(if (shell.id == firstID) Modifier.accessibilityFocusRequest(focusRequest) else Modifier),
+                        .then(if (shellKey == firstKey) Modifier.accessibilityFocusRequest(focusRequest) else Modifier),
                 ) {
                     RowGlyph(SFSymbol.Terminal)
                 }
             }
         }
     }
+}
+
+internal sealed interface SubagentTreeEntry {
+    val id: String
+    val key: String
+    val title: String
+
+    data class Subagent(val session: OpenCodeSession) : SubagentTreeEntry {
+        override val id: String get() = session.id
+        override val key: String get() = "subagent:${session.id}"
+        override val title: String get() = session.title
+    }
+
+    data class Script(val script: BackgroundScript) : SubagentTreeEntry {
+        override val id: String get() = script.id
+        override val key: String get() = "script:${script.id}"
+        override val title: String get() = script.label
+    }
+}
+
+internal data class SubagentTreeRow(
+    val entry: SubagentTreeEntry,
+    val depth: Int,
+    val parentTitle: String?,
+    val ancestorContinues: List<Boolean>,
+    val hasFollowingSibling: Boolean,
+    val hasVisibleChildren: Boolean,
+) {
+    val id: String get() = entry.id
+    val key: String get() = entry.key
+    val visualDepth: Int get() = min(depth, MAX_VISUAL_DEPTH)
+    val drawsGuides: Boolean get() = visualDepth > 0 || hasVisibleChildren
+
+    companion object {
+        const val MAX_VISUAL_DEPTH = 4
+    }
+}
+
+internal object SubagentTree {
+    fun rows(
+        agents: List<OpenCodeSession>,
+        parents: Map<String, String> = emptyMap(),
+        scripts: List<BackgroundScript> = emptyList(),
+    ): List<SubagentTreeRow> {
+        if (agents.isEmpty() && scripts.isEmpty()) return emptyList()
+
+        val uniqueAgents = ArrayList<OpenCodeSession>(agents.size)
+        val listedAgentIDs = HashSet<String>(agents.size)
+        for (agent in agents) {
+            if (listedAgentIDs.add(agent.id)) uniqueAgents.add(agent)
+        }
+
+        val uniqueScripts = ArrayList<BackgroundScript>(scripts.size)
+        val listedScriptIDs = HashSet<String>(scripts.size)
+        for (script in scripts) {
+            if (listedScriptIDs.add(script.id)) uniqueScripts.add(script)
+        }
+
+        val roots = ArrayList<SubagentTreeEntry>(uniqueAgents.size + uniqueScripts.size)
+        val childrenByParent = HashMap<String, MutableList<SubagentTreeEntry>>()
+        for (agent in uniqueAgents) {
+            val entry = SubagentTreeEntry.Subagent(agent)
+            val parentKey = parentKeyFor(agent, listedAgentIDs, listedScriptIDs, parents)
+            if (parentKey != null) {
+                childrenByParent.getOrPut(parentKey) { ArrayList() }.add(entry)
+            } else {
+                roots.add(entry)
+            }
+        }
+        for (script in uniqueScripts) {
+            roots.add(SubagentTreeEntry.Script(script))
+        }
+
+        if (childrenByParent.isEmpty()) {
+            val flat = ArrayList<SubagentTreeRow>(roots.size)
+            for (entry in roots) {
+                flat.add(SubagentTreeRow(entry, 0, null, emptyList(), hasFollowingSibling = false, hasVisibleChildren = false))
+            }
+            return flat
+        }
+
+        val total = uniqueAgents.size + uniqueScripts.size
+        val orderedEntries = ArrayList<SubagentTreeEntry>(total)
+        val orderedDepths = IntArray(total)
+        val orderedParents = arrayOfNulls<String>(total)
+        val visited = HashSet<String>(total)
+
+        fun visit(entry: SubagentTreeEntry, depth: Int, parentTitle: String?) {
+            if (!visited.add(entry.key)) return
+            val index = orderedEntries.size
+            orderedEntries.add(entry)
+            orderedDepths[index] = depth
+            orderedParents[index] = parentTitle
+            val children = childrenByParent[entry.key] ?: return
+            for (child in children) {
+                visit(child, depth + 1, entry.title)
+            }
+        }
+
+        for (root in roots) visit(root, 0, null)
+        // Keep every subagent visible even if malformed parent links form a cycle.
+        for (agent in uniqueAgents) {
+            val entry = SubagentTreeEntry.Subagent(agent)
+            if (entry.key !in visited) visit(entry, 0, null)
+        }
+
+        val count = orderedEntries.size
+        val visualDepths = IntArray(count) { min(orderedDepths[it], SubagentTreeRow.MAX_VISUAL_DEPTH) }
+        val result = ArrayList<SubagentTreeRow>(count)
+        for (index in 0 until count) {
+            val visualDepth = visualDepths[index]
+            val hasVisibleChildren = index + 1 < count && visualDepths[index + 1] == visualDepth + 1
+            val ancestorContinues = if (visualDepth > 1) {
+                val list = ArrayList<Boolean>(visualDepth - 1)
+                for (column in 0 until visualDepth - 1) {
+                    list.add(continuesBelow(visualDepths, index, column))
+                }
+                list
+            } else {
+                emptyList()
+            }
+            val hasFollowingSibling = visualDepth > 0 && continuesBelow(visualDepths, index, visualDepth - 1)
+            result.add(
+                SubagentTreeRow(
+                    entry = orderedEntries[index],
+                    depth = orderedDepths[index],
+                    parentTitle = orderedParents[index],
+                    ancestorContinues = ancestorContinues,
+                    hasFollowingSibling = hasFollowingSibling,
+                    hasVisibleChildren = hasVisibleChildren,
+                ),
+            )
+        }
+        return result
+    }
+
+    private fun parentKeyFor(
+        agent: OpenCodeSession,
+        listedAgentIDs: Set<String>,
+        listedScriptIDs: Set<String>,
+        parents: Map<String, String>,
+    ): String? {
+        val runID = agent.codemodeRunID
+        if (runID != null && runID in listedScriptIDs) return "script:$runID"
+        var current = agent.parentID ?: parents[agent.id]
+        val visited = HashSet<String>()
+        visited.add(agent.id)
+        while (current != null && visited.add(current)) {
+            if (current in listedAgentIDs) return "subagent:$current"
+            current = parents[current]
+        }
+        return null
+    }
+
+    private fun continuesBelow(visualDepths: IntArray, index: Int, column: Int): Boolean {
+        var next = index + 1
+        while (next < visualDepths.size && visualDepths[next] > column) {
+            if (visualDepths[next] == column + 1) return true
+            next += 1
+        }
+        return false
+    }
+}
+
+private object SubagentTreeGuideMetrics {
+    const val glyphWidth = 18f
+    const val indentStep = 20f
+    const val lineWidth = 1f
+    const val cornerRadius = 5f
+    const val armLength = 8f
+    const val stemTopOffset = 12f
+}
+
+private fun DrawScope.drawSubagentTreeGuides(row: SubagentTreeRow, color: Color) {
+    val strokeWidth = max(1f, SubagentTreeGuideMetrics.lineWidth.dp.toPx().roundToInt().toFloat())
+    val half = strokeWidth / 2f
+    fun snap(value: Float): Float = floor(value - half) + half
+    val leadingPx = BackgroundWorkRowMetrics.leading.dp.toPx()
+    val glyphHalfPx = SubagentTreeGuideMetrics.glyphWidth.dp.toPx() / 2f
+    val indentPx = SubagentTreeGuideMetrics.indentStep.dp.toPx()
+    fun trunkX(column: Int): Float = snap(leadingPx + glyphHalfPx + column * indentPx)
+    val midY = snap(size.height / 2f)
+    val bleed = strokeWidth
+    val path = Path()
+
+    for (column in row.ancestorContinues.indices) {
+        if (!row.ancestorContinues[column]) continue
+        val x = trunkX(column)
+        path.moveTo(x, -bleed)
+        path.lineTo(x, size.height + bleed)
+    }
+
+    val depth = row.visualDepth
+    if (depth > 0) {
+        val x = trunkX(depth - 1)
+        val armLengthPx = SubagentTreeGuideMetrics.armLength.dp.toPx()
+        val armEnd = x + armLengthPx
+        val radius = min(SubagentTreeGuideMetrics.cornerRadius.dp.toPx(), min(armLengthPx, max(0f, midY)))
+        if (row.hasFollowingSibling) {
+            path.moveTo(x, -bleed)
+            path.lineTo(x, size.height + bleed)
+            path.moveTo(x, midY - radius)
+        } else {
+            path.moveTo(x, -bleed)
+            path.lineTo(x, midY - radius)
+        }
+        if (radius > 0f) {
+            path.arcTo(
+                rect = Rect(x, midY - 2f * radius, x + 2f * radius, midY),
+                startAngleDegrees = 180f,
+                sweepAngleDegrees = -90f,
+                forceMoveTo = false,
+            )
+        }
+        path.lineTo(armEnd, midY)
+    }
+
+    if (row.hasVisibleChildren) {
+        val x = trunkX(depth)
+        val stemTop = midY + SubagentTreeGuideMetrics.stemTopOffset.dp.toPx()
+        if (stemTop < size.height) {
+            path.moveTo(x, stemTop)
+            path.lineTo(x, size.height + bleed)
+        }
+    }
+
+    drawPath(path, color = color, style = Stroke(width = strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
 
 private object BackgroundWorkRowMetrics {
@@ -1414,6 +1675,9 @@ private fun BackgroundWorkRow(
     accessibilityHint: String,
     onTap: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    accessibilityState: String? = null,
+    tree: SubagentTreeRow? = null,
+    isIdle: Boolean = false,
     isCommand: Boolean = false,
     startedAt: Instant? = null,
     isLive: Boolean = true,
@@ -1422,14 +1686,33 @@ private fun BackgroundWorkRow(
     isStopping: Boolean = false,
     leading: @Composable () -> Unit,
 ) {
+    val drawsGuides = tree != null && tree.drawsGuides
+    val guideColor = if (drawsGuides) OpenCodeTheme.colors.rowDivider.compositeOver(OpenCodeSurfaces.color) else Color.Unspecified
+    val startPadding = BackgroundWorkRowMetrics.leading + (tree?.visualDepth ?: 0) * SubagentTreeGuideMetrics.indentStep
     Row(
         modifier
             .fillMaxWidth()
             .heightIn(min = BackgroundWorkRowMetrics.rowHeight.dp)
+            .then(
+                if (drawsGuides) {
+                    Modifier.drawBehind {
+                        clipRect {
+                            if (layoutDirection == LayoutDirection.Rtl) {
+                                scale(scaleX = -1f, scaleY = 1f) { drawSubagentTreeGuides(tree, guideColor) }
+                            } else {
+                                drawSubagentTreeGuides(tree, guideColor)
+                            }
+                        }
+                    }
+                } else {
+                    Modifier
+                },
+            )
             .clip(RoundedCornerShape(OpenCodeRadius.sm))
             .then(if (onTap != null) Modifier.clickable(role = Role.Button, onClickLabel = accessibilityHint, onClick = onTap) else Modifier)
             .semantics(mergeDescendants = true) {
                 contentDescription = title
+                if (accessibilityState != null) stateDescription = accessibilityState
                 if (onTap != null) {
                     onClick(label = accessibilityHint) { onTap(); true }
                     if (onStop != null && stopLabel != null && !isStopping) {
@@ -1439,14 +1722,15 @@ private fun BackgroundWorkRow(
                     onClick(label = stopLabel ?: accessibilityHint) { onStop(); true }
                 }
             }
-            .padding(start = BackgroundWorkRowMetrics.leading.dp),
+            .padding(start = startPadding.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.width(18.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) { leading() }
+        Box(Modifier.width(SubagentTreeGuideMetrics.glyphWidth.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) { leading() }
         Spacer(Modifier.width(PILL_GLYPH_GAP.dp))
         Text(
             title,
             style = if (isCommand) OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace) else OpenCodeTextStyles.subheadline,
+            color = if (isIdle) OpenCodeTheme.colors.secondaryText else Color.Unspecified,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).clearAndSetSemantics { },
@@ -1467,7 +1751,8 @@ private fun BackgroundWorkRow(
                 onClick = onStop,
                 isBusy = isStopping,
                 // The row's semantics carry Open's custom Stop action; a script row's own Stop stays its button.
-                modifier = if (onTap != null) Modifier.clearAndSetSemantics { } else Modifier,
+                modifier = (if (onTap != null) Modifier.clearAndSetSemantics { } else Modifier)
+                    .then(if (isIdle) Modifier.alpha(0.6f) else Modifier),
             )
         }
     }

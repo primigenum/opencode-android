@@ -133,6 +133,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val attentionSessionIDs: Set<String> = emptySet(),
         /** Runs that started (true) or ended (false) since the last snapshot landed, re-applied over the next one. */
         val runChangesDuringRefresh: Map<String, Boolean> = emptyMap(),
+        /** Agents applied since the snapshot read in flight started, re-applied over it. */
+        val agentsAppliedDuringRefresh: Map<String, String> = emptyMap(),
         /** Mirror of `SharedKeys.pinnedSessionKeys`. */
         val pinnedSessionKeys: List<String> = emptyList(),
         /** Mirror of `SharedKeys.openSessionKeys`. */
@@ -681,6 +683,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** Last-known running state is too old to show while reconnecting. */
         data object LastKnownActivityExpired : Action
         data object RetryConnectionTapped : Action
+        data object RetryConnectionAllowed : Action
+        data object RetryConnectionBlocked : Action
         /** Grace timers and scene activation: see [HomeConnectionFeature.Action]. */
         data object SceneBecameActive : Action
         data object ReconnectingGraceElapsed : Action
@@ -769,6 +773,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class DrawerRowPressed(val sessionID: String) : Action
         /** The app left the screen: the stream stays live a little longer. */
         data object SceneEnteredBackground : Action
+        data class LiveUpdatesHoldEnded(val generation: Int) : Action
         data class SessionNavigationReady(val sessionID: String) : Action
         data class SelectedTranscriptResponse(
             val sessionID: String,
@@ -827,6 +832,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object ConnectionGrace : CancelID
         data object LiveUpdatesAfterLeaving : CancelID
         data object RouteProbe : CancelID
+        data object LocalNetworkCheck : CancelID
         data object SessionActivityWait : CancelID
         data class CachedTranscript(val sessionID: String) : CancelID
         data object LinkedSessionOpen : CancelID
@@ -1137,7 +1143,8 @@ fun HomeFeature.State.notingModel(model: OpenCodeModelRef, sessionID: String, re
 
 /** The server has [agent] for [sessionID]: the list, the pushed subagents and its snapshot say so. */
 internal fun HomeFeature.State.notingAgent(agent: String, sessionID: String): HomeFeature.State =
-    updatingSession(sessionID) { it.copy(agent = agent) }
+    copy(agentsAppliedDuringRefresh = agentsAppliedDuringRefresh + (sessionID to agent))
+        .updatingSession(sessionID) { it.copy(agent = agent) }
         .updatingSubagents { it.agentApplied(agent, sessionID) }
         .updatingSnapshot(sessionID) { snapshot ->
             snapshot.copy(

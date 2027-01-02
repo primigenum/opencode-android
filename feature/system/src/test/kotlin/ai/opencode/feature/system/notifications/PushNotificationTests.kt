@@ -1,10 +1,26 @@
 package ai.opencode.feature.system.notifications
 
+import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.withDependencies
+import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.ExperimentalFeatures
+import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.system.R
+import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.model.OpenCodeJSONValue
+import ai.opencode.server.model.OpenCodePermissionRequest
 import android.app.NotificationManager
 import android.content.ContextWrapper
 import android.content.SharedPreferences
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -303,5 +319,128 @@ class PushLedgerStorageTests {
         PushNotifications.handle(context, "ref", clear)
         assertTrue(app.getSharedPreferences("push-notifications", 0).getString("ledger", null)!!.contains("ref:per_1"))
         assertEquals(emptyList<String>(), applied)
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class PushAutoAcceptTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    private val app = RuntimeEnvironment.getApplication()
+    private val server = OpenCodeServer(url = "http://localhost:9", username = "", password = "")
+    private val replies = mutableListOf<String>()
+    private val message = PushMessage.parse(
+        """{"v":1,"type":"permission","id":"per_1","time":1000,"sessionID":"ses_root","title":"Ship","body":"Needs permission: shell",
+        "data":{"requestID":"per_1","replySessionID":"ses_child","action":"shell","resources":["git status"],"decisions":["once","reject"]}}""",
+    )!!
+
+    private fun request(id: String = "per_1", required: Boolean = false) = OpenCodePermissionRequest(
+        id = id, sessionID = "ses_child", action = "shell", resources = listOf("git status"),
+        metadata = if (required) mapOf("required" to OpenCodeJSONValue.Bool(true)) else null,
+    )
+
+    private fun push(read: () -> OpenCodePermissionRequest, reply: () -> Unit = {}, pushed: PushMessage = message): Boolean = withDependencies({
+        this[AppContext] = app
+        this[SharedStore] = SharedStore.inMemory()
+        this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+        this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+            getPermission = { _, sessionID, requestID ->
+                assertEquals("ses_child" to "per_1", sessionID to requestID)
+                read()
+            },
+            replyPermission = { _, sessionID, requestID, decision, _ ->
+                replies += "$sessionID $requestID $decision"
+                reply()
+            },
+        )
+    }) {
+        shared(ServerSharedKeys.savedServers).set(listOf(server))
+        val ref = SessionNotifications.shared.ref(server.persistenceID)
+        PushNotifications.handle(app, ref, pushed)
+        app.getSystemService(NotificationManager::class.java).activeNotifications.any {
+            it.notification.extras.getString(PushNotifications.EXTRA_KEY) == "$ref:${pushed.id}"
+        }
+    }
+
+    @Test fun anOrdinaryPermissionIsAcceptedWithoutANotification() {
+        assertFalse(push(read = { request() }))
+        assertEquals(listOf("ses_child per_1 Once"), replies)
+    }
+
+    @Test fun aRequiredPermissionShowsItsNotification() {
+        assertTrue(push(read = { request(required = true) }))
+        assertEquals(emptyList<String>(), replies)
+    }
+
+    @Test fun aPermissionThatCannotBeReadShowsItsNotification() {
+        assertTrue(push(read = { throw OpenCodeClientError("Unreachable") }))
+        assertEquals(emptyList<String>(), replies)
+    }
+
+    @Test fun anotherRequestThanThePushedOneIsNotAccepted() {
+        assertTrue(push(read = { request(id = "per_2") }))
+        assertEquals(emptyList<String>(), replies)
+    }
+
+    @Test fun aFailedReplyShowsTheNotification() {
+        assertTrue(push(read = { request() }, reply = { throw OpenCodeClientError("Unreachable") }))
+        assertEquals(listOf("ses_child per_1 Once"), replies)
+    }
+
+    @Test fun anUnexpectedReplyErrorShowsTheNotification() {
+        assertTrue(push(read = { request() }, reply = { throw IllegalStateException("broken") }))
+    }
+
+    @Test fun aPermissionSettledElsewhereShowsNothing() {
+        assertFalse(push(read = { request() }, reply = { throw OpenCodeClientError("Gone", statusCode = 404, requestSettled = true) }))
+    }
+
+    @Test fun aPermissionFromAnotherSessionIsNotAccepted() {
+        assertTrue(push(read = { request().copy(sessionID = "ses_other") }))
+        assertEquals(emptyList<String>(), replies)
+    }
+
+    @Test fun aPermissionGoneBeforeItIsReadShowsNothing() {
+        assertFalse(push(read = { throw OpenCodeClientError("Gone", statusCode = 404, requestSettled = true) }))
+        assertEquals(emptyList<String>(), replies)
+    }
+
+    @Test fun aNotFoundThatSettlesNothingShowsTheNotification() {
+        assertTrue(push(read = { throw OpenCodeClientError("Not found", statusCode = 404) }))
+        assertEquals(emptyList<String>(), replies)
+    }
+
+    private suspend fun timedAutoAccept(read: suspend () -> OpenCodePermissionRequest, reply: suspend () -> Unit) =
+        PushNotifications.autoAccept(
+            OpenCodeClient.testValue.copy(
+                getPermission = { _, _, _ -> read() },
+                replyPermission = { _, _, requestID, _, _ ->
+                    replies += requestID
+                    reply()
+                },
+            ),
+            server,
+            message.permission!!,
+        )
+
+    @Test fun aSlowReadGivesUpBeforeAnyReplyIsSent() = runTest {
+        assertEquals(PushNotifications.AutoAcceptOutcome.Failed, timedAutoAccept(read = { awaitCancellation() }, reply = {}))
+        assertEquals(4_000L, testScheduler.currentTime)
+        assertEquals(emptyList<String>(), replies)
+    }
+
+    @Test fun theReplyKeepsItsShareOfTheBudgetAfterASlowRead() = runTest {
+        val slowRead: suspend () -> OpenCodePermissionRequest = { delay(3_900); request() }
+        assertEquals(PushNotifications.AutoAcceptOutcome.Accepted, timedAutoAccept(slowRead) { delay(5_000) })
+        val started = testScheduler.currentTime
+        assertEquals(PushNotifications.AutoAcceptOutcome.Failed, timedAutoAccept(slowRead) { awaitCancellation() })
+        assertEquals(9_000L, testScheduler.currentTime - started)
+    }
+
+    @Test fun aMessageOfAnUnknownVersionIsNotAccepted() {
+        assertTrue(push(read = { request() }, pushed = message.copy(version = 2)))
+        assertEquals(emptyList<String>(), replies)
     }
 }

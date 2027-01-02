@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Obre el text</string>
+    <string name="composer_pasted_text_open_edit_action">Obre el text per veure\'l o editar-lo</string>
     <string name="composer_pasted_text_unwrap_description">No ajustis les línies</string>
     <string name="composer_pasted_text_wrap_description">Ajusta les línies</string>
+    <string name="composer_pasted_text_edited">Editat</string>
+    <string name="composer_pasted_text_more_description">Més</string>
+    <string name="composer_pasted_text_discard_title">Vols descartar els canvis?</string>
+    <string name="composer_pasted_text_discard_confirm">Descarta els canvis</string>
+    <string name="composer_pasted_text_keep_editing">Continua editant</string>
+    <string name="composer_pasted_text_save_failed_title">No s\'han pogut desar els canvis</string>
+    <string name="composer_pasted_text_save_failed_message">Aquest text enganxat ja no es pot editar a l\'esborrany. Copia els canvis abans de tancar per conservar-los.</string>
+    <string name="composer_pasted_text_copy_text">Copia el text</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">No es tornarà a preguntar per</string>
@@ -85,6 +94,8 @@
     <string name="composer_request_show_scope_action">Mostra per què no es tornarà a preguntar</string>
     <string name="composer_request_allow_once">Permet una vegada</string>
     <string name="composer_request_sending_description">S\'està enviant</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d més</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Sol·licitat per %1$s</string>

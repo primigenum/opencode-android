@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">伺服器傳回了非預期的回覆。</string>
     <string name="media_file_error_over_limit">檔案超過下載大小上限。</string>
     <string name="media_file_error_size_unknown">伺服器未提供附件大小。</string>
+    <string name="media_file_error_cancelled">下載已取消。</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">下載</string>
     <string name="media_file_downloading">正在下載…</string>
     <string name="media_file_downloading_size">正在下載 %1$s</string>
     <string name="media_file_downloading_progress">正在下載 %1$s，共 %2$s</string>

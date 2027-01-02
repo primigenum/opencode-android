@@ -88,6 +88,8 @@ internal suspend fun requestMessage(server: OpenCodeServer, sessionID: String, m
 
 /** Messages per older page: two of the reader's top-edge steps (`showEarlierTapped`), so every other step pages from memory. */
 internal const val HISTORY_PAGE_LIMIT = 80
+/** Room for a 4 MB page at about 270 kbit/s. */
+internal val HISTORY_PAGE_DEADLINE = 120.seconds
 
 internal suspend fun requestHistoryPage(server: OpenCodeServer, sessionID: String, cursor: String?): OpenCodeTranscriptPage {
     LabMarks.mark("history_page_request", sessionID)
@@ -97,6 +99,7 @@ internal suspend fun requestHistoryPage(server: OpenCodeServer, sessionID: Strin
         // 80 messages can be a few hundred KB on a slow link.
         timeout = 20.seconds,
         server = server,
+        deadline = HISTORY_PAGE_DEADLINE,
     )
     LabMarks.mark("history_page_response", sessionID)
     LabMarks.mark("history_page_bytes(${data.data.size})", sessionID)

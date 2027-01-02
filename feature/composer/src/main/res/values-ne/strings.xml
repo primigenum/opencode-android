@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">पाठ खोल्नुहोस्</string>
+    <string name="composer_pasted_text_open_edit_action">हेर्न वा सम्पादन गर्न पाठ खोल्नुहोस्</string>
     <string name="composer_pasted_text_unwrap_description">लाइनहरू नबेर्नुहोस्</string>
     <string name="composer_pasted_text_wrap_description">लाइनहरू बेर्नुहोस्</string>
+    <string name="composer_pasted_text_edited">सम्पादन गरियो</string>
+    <string name="composer_pasted_text_more_description">थप</string>
+    <string name="composer_pasted_text_discard_title">परिवर्तनहरू खारेज गर्ने?</string>
+    <string name="composer_pasted_text_discard_confirm">परिवर्तनहरू खारेज गर्नुहोस्</string>
+    <string name="composer_pasted_text_keep_editing">सम्पादन जारी राख्नुहोस्</string>
+    <string name="composer_pasted_text_save_failed_title">परिवर्तनहरू बचत गर्न सकिएन</string>
+    <string name="composer_pasted_text_save_failed_message">यो टाँसिएको पाठ अब मस्यौदामा सम्पादन गर्न सकिँदैन। आफ्ना सम्पादनहरू राख्न बन्द गर्नुअघि प्रतिलिपि गर्नुहोस्।</string>
+    <string name="composer_pasted_text_copy_text">पाठ प्रतिलिपि गर्नुहोस्</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">यिनका लागि फेरि सोधिने छैन</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">केका लागि फेरि सोधिने छैन देखाउनुहोस्</string>
     <string name="composer_request_allow_once">एक पटक अनुमति दिनुहोस्</string>
     <string name="composer_request_sending_description">पठाउँदै</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d थप</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s द्वारा अनुरोध गरिएको</string>

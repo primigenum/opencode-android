@@ -30,6 +30,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Listo</string>
     <string name="transcript_task_not_done_description">Pendiente</string>
+    <string name="transcript_task_in_progress_description">En progreso</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Imagen</string>

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Άνοιγμα κειμένου</string>
+    <string name="composer_pasted_text_open_edit_action">Άνοιγμα κειμένου για προβολή ή επεξεργασία</string>
     <string name="composer_pasted_text_unwrap_description">Χωρίς αναδίπλωση γραμμών</string>
     <string name="composer_pasted_text_wrap_description">Αναδίπλωση γραμμών</string>
+    <string name="composer_pasted_text_edited">Επεξεργάστηκε</string>
+    <string name="composer_pasted_text_more_description">Περισσότερα</string>
+    <string name="composer_pasted_text_discard_title">Απόρριψη αλλαγών;</string>
+    <string name="composer_pasted_text_discard_confirm">Απόρριψη αλλαγών</string>
+    <string name="composer_pasted_text_keep_editing">Συνέχεια επεξεργασίας</string>
+    <string name="composer_pasted_text_save_failed_title">Αδυναμία αποθήκευσης αλλαγών</string>
+    <string name="composer_pasted_text_save_failed_message">Δεν μπορείτε πλέον να επεξεργαστείτε αυτό το επικολλημένο κείμενο στο πρόχειρο. Αντιγράψτε τις αλλαγές σας πριν κλείσετε για να τις διατηρήσετε.</string>
+    <string name="composer_pasted_text_copy_text">Αντιγραφή κειμένου</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Δεν θα ζητηθεί ξανά άδεια για</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Εμφάνιση όσων δεν θα ζητήσουν ξανά άδεια</string>
     <string name="composer_request_allow_once">Να επιτρέπεται μία φορά</string>
     <string name="composer_request_sending_description">Αποστολή</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d ακόμη</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Ζητήθηκε από %1$s</string>

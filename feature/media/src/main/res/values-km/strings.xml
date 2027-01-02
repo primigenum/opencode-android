@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">ម៉ាស៊ីនមេបានផ្ញើការឆ្លើយតបដែលមិនបានរំពឹងទុក។</string>
     <string name="media_file_error_over_limit">ឯកសារនេះលើសដែនកំណត់ទំហំទាញយក។</string>
     <string name="media_file_error_size_unknown">ម៉ាស៊ីនមេមិនបានប្រាប់ទំហំឯកសារភ្ជាប់ទេ។</string>
+    <string name="media_file_error_cancelled">ការទាញយកត្រូវបានបោះបង់។</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">ការទាញយក</string>
     <string name="media_file_downloading">កំពុងទាញយក…</string>
     <string name="media_file_downloading_size">កំពុងទាញយក %1$s</string>
     <string name="media_file_downloading_progress">កំពុងទាញយក %1$s ក្នុងចំណោម %2$s</string>

@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.cachedHomeSnapshot
@@ -17,6 +18,7 @@ import ai.opencode.feature.media.LinkPreviewPolicy
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.NotificationDestination
+import ai.opencode.feature.system.SystemIntegrationClient
 import ai.opencode.feature.system.liveactivity.DictationActivityAttributes
 import ai.opencode.feature.system.liveactivity.DictationLiveActivityClient
 import ai.opencode.feature.system.liveactivity.VoiceCallActivityAttributes
@@ -606,6 +608,8 @@ class AppFeatureTests {
         )
         state = state.copy(editingSavedServer = paired).load(paired)
         assertEquals("Old Mac", shared.run { state.credentialNamePrompt })
+        state = state.copy(serverURL = "192.168.1.20:4096/")
+        assertEquals("Old Mac", shared.run { state.credentialNamePrompt })
         state = state.copy(serverURL = "http://10.0.0.5:4096")
         assertEquals("Server 5", shared.run { state.credentialNamePrompt })
     }
@@ -949,6 +953,50 @@ class AppFeatureTests {
     }
 
     @Test
+    fun backFromAFailedPairingOpensTheUnreachablePreviousServerOffline() = runTest {
+        val tunnel = OpenCodeServer(
+            url = "https://tunnel.example", username = "opencode", password = "token",
+            alternateURLs = listOf("http://192.168.1.50:4096"),
+        )
+        val other = OpenCodeServer(url = "https://other.example", username = "opencode", password = "token")
+        val session = OpenCodeSession(id = "ses_1", serverTitle = "Cached work", projectID = "proj", directory = "/work", updatedAt = Instant.ofEpochSecond(50))
+        val snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session), activeSessionIDs = emptySet())
+        save(other)
+        saveAll(listOf(tunnel))
+        shared.run { shared(ServerSharedKeys.cachedHomeSnapshots).set(mapOf(tunnel.persistenceID to cache(tunnel, snapshot))) }
+        // Pairing another server failed: Back first tries the previous server live.
+        val state = shared.appState().copy(
+            home = null,
+            returnServer = tunnel,
+            connection = AppFeature.State.Connection.Failed(
+                message = "Couldn’t pair",
+                context = AppFeature.FailureContext.of(other, AppFeature.FailureContext.Phase.Pair, 1),
+            ),
+        )
+        val store = store(
+            state,
+            OpenCodeClient.testValue.copy(health = {}, homeSnapshot = { throw OpenCodeClientError("Couldn’t load sessions", statusCode = 502) }),
+        )
+        store.exhaustive = false
+        store.send(AppFeature.Action.ReturnToServerTapped) { it.copy(connection = AppFeature.State.Connection.Connecting) }
+        store.receiveCase<AppFeature.Action.HealthResponse>()
+        store.receiveCase<AppFeature.Action.HomeResponse>()
+        assertEquals(AppFeature.FailureContext.Phase.LoadSessions, store.state.errorPhase)
+
+        // It failed too: Back again opens its cached Home offline instead of retrying.
+        store.send(AppFeature.Action.ReturnToServerTapped)
+        assertNull(store.state.returnServer)
+        assertEquals(AppFeature.State.Connection.Connected, store.state.connection)
+        assertEquals(tunnel, savedServer)
+        assertEquals(tunnel, store.state.home?.server)
+        assertEquals(listOf("ses_1"), store.state.home?.sessions?.map { it.id })
+        assertEquals(HomeConnectionFeature.State.ConnectionStatus.disconnected, store.state.home?.connectionStatus)
+        assertEquals("Couldn’t load sessions", store.state.home?.connectionErrorMessage)
+        assertEquals(false, store.state.home?.credentialsRejected)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun failedManualEntryKeepsFormOpenWithValuesAndClosesOnSuccess() = runTest {
         val snapshot = emptySnapshot
         val gate = GatedHome()
@@ -1142,6 +1190,94 @@ class AppFeatureTests {
         store.receiveCase<AppFeature.Action.HealthResponse>()
         assertEquals(listOf(renamed, other), savedServers)
         store.receiveCase<AppFeature.Action.HomeResponse>()
+        store.finish()
+    }
+
+    @Test
+    fun aTrailingSlashReusesTheSavedServer() = runTest {
+        for ((saved, typed) in listOf("http://192.168.1.20:4096" to "192.168.1.20:4096//", "http://192.168.1.20:4096/" to "http://192.168.1.20:4096")) {
+            val old = OpenCodeServer(url = saved, username = "opencode", password = "old")
+            val initialState = shared.appState().load(old.copy(url = typed, password = "new"))
+            save(old)
+            saveAll(listOf(old))
+            val store = store(initialState, OpenCodeClient.testValue.copy(health = {}, homeSnapshot = { emptySnapshot }))
+            store.exhaustive = false
+
+            store.send(AppFeature.Action.ConnectButtonTapped)
+            store.receiveCase<AppFeature.Action.HealthResponse>()
+            assertEquals(listOf(old.copy(password = "new")), savedServers)
+            assertEquals(old.persistenceID, savedServers.single().persistenceID)
+            store.receiveCase<AppFeature.Action.HomeResponse>()
+            store.finish()
+        }
+    }
+
+    @Test
+    fun rePairingAServerSavedWithATrailingSlashKeepsItsIdentity() = runTest {
+        val old = OpenCodeServer(url = "http://box:4096/", username = "opencode", password = "old")
+        val paired = OpenCodeServer(url = "http://box:4096", username = "opencode", password = "1790000000.sig", preferredURLs = listOf("http://box:4096"))
+        val forgotten = Locked<List<String>>(emptyList())
+        val initialState = shared.appState()
+        save(old)
+        saveAll(listOf(old))
+        val store = store(
+            initialState,
+            OpenCodeClient.testValue.copy(redeemPairing = { paired }, health = {}, homeSnapshot = { emptySnapshot }),
+        ) {
+            this[ComposerPersistence] = ComposerPersistence(removeServer = { id -> forgotten.update { it + id } })
+            val system = SystemIntegrationClient.testValue
+            this[SystemIntegrationClient] = SystemIntegrationClient(
+                actions = system.actions,
+                publish = system.publish,
+                removeServer = { key -> forgotten.update { it + key } },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.PairingCodeScanned("""{"code":"abc","urls":["http://box:4096"]}"""))
+        store.receiveCase<AppFeature.Action.PairingRedeemed>()
+        assertEquals(old.persistenceID, store.state.connectionAttempt?.server?.persistenceID)
+        store.receiveCase<AppFeature.Action.HealthResponse>()
+        store.receiveCase<AppFeature.Action.HomeResponse>()
+        assertEquals(listOf(old.copy(password = paired.password, preferredURLs = listOf(old.url))), savedServers)
+        assertEquals(old.persistenceID, savedServers.single().persistenceID)
+        assertEquals(old.persistenceID, store.state.home?.server?.persistenceID)
+        store.finish()
+        assertEquals(emptyList<String>(), forgotten.value)
+    }
+
+    @Test
+    fun aNewServerAddressDropsTrailingSlashes() = runTest {
+        val store = store(
+            shared.appState().copy(serverURL = " https://box.example:4096/ "),
+            OpenCodeClient.testValue.copy(health = { throw OpenCodeClientError("Offline") }),
+        )
+        store.exhaustive = false
+        store.send(AppFeature.Action.ConnectButtonTapped) { it.copy(serverURL = "https://box.example:4096") }
+        store.receiveCase<AppFeature.Action.HealthResponse>()
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun editingKeepsItsOwnSpellingBesideADuplicate() = runTest {
+        val edited = OpenCodeServer(
+            url = "http://192.168.1.20:4096/", username = "opencode", password = "old",
+            alternateURLs = listOf("http://192.168.1.21:4096"), preferredURLs = listOf("http://192.168.1.21:4096"),
+            reportedHostname = "Old Mac",
+        )
+        val duplicate = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "older")
+        save(duplicate)
+        saveAll(listOf(duplicate, edited))
+        val state = shared.appState().copy(editingSavedServer = edited).load(edited).copy(serverURL = duplicate.url)
+        assertEquals("Old Mac", shared.run { state.credentialNamePrompt })
+        val store = store(state, OpenCodeClient.testValue.copy(health = {}, homeSnapshot = { emptySnapshot }))
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.ConnectButtonTapped)
+        assertEquals(edited, store.state.connectionAttempt?.server)
+        store.receiveCase<AppFeature.Action.HealthResponse>()
+        store.receiveCase<AppFeature.Action.HomeResponse>()
+        assertEquals(listOf(edited), savedServers)
         store.finish()
     }
 

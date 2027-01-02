@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">हो गया</string>
     <string name="transcript_task_not_done_description">पूरा नहीं हुआ</string>
+    <string name="transcript_task_in_progress_description">जारी है</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">छवि</string>

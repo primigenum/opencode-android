@@ -9,7 +9,7 @@ package ai.opencode.feature.transcript.markdown
  * - backslash escapes, entity and numeric character references;
  * - code spans (line endings become spaces, one padding space stripped);
  * - emphasis and strong emphasis by the delimiter-run rules (left/right flanking, `_` never
- *   intraword, the rule of three), and GFM `~strike~` / `~~strike~~` (runs of equal length);
+ *   intraword, the rule of three), and `~~strike~~` (exactly two tildes);
  * - inline links and images `[text](dest "title")` with balanced parentheses and `<dest>`;
  *   images keep only their alt text (no block, so nothing to draw);
  * - autolinks `<https://…>` and `<name@host>`;
@@ -247,7 +247,7 @@ object InlineMarkdownParser {
             var end = pos
             while (end < n && s[end] == c) end++
             val count = end - pos
-            if (c == '~' && count > 2) {
+            if (c == '~' && count != 2) {
                 buffer.append(s, pos, end)
                 pos = end
                 return

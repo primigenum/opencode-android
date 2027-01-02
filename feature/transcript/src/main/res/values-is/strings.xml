@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Lokið</string>
     <string name="transcript_task_not_done_description">Ólokið</string>
+    <string name="transcript_task_in_progress_description">Í vinnslu</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Mynd</string>

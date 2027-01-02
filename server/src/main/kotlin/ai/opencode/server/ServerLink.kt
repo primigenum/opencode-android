@@ -260,16 +260,29 @@ class ServerLinkStore(
     }
 
     /**
-     * Two timeouts in a row reset the pools, but only once these pools have answered something:
-     * timeouts from a host that's simply away would otherwise throw fresh pools away every two
-     * requests.
+     * Two timeouts in a row reset the pools, but only once these pools have answered something and
+     * no live event stream has delivered a line within [liveStreamWindow]: timeouts from a host
+     * that's away or a slow endpoint shouldn't tear down a healthy stream.
      */
     fun noteTimeout() {
+        val now = now()
         val resets = synchronized(lock) {
+            if (hasFreshStream(now)) {
+                timeouts = 0
+                return@synchronized false
+            }
             timeouts += 1
             timeouts >= 2 && answeredSinceReset
         }
         if (resets) reset(ServerLinkReset.Timeouts)
+    }
+
+    private fun hasFreshStream(now: Duration): Boolean {
+        for (server in streams.keys) {
+            val heard = activity[server] ?: continue
+            if (now - heard < liveStreamWindow) return true
+        }
+        return false
     }
 
     fun noteAnswer(server: String? = null) {
@@ -453,6 +466,9 @@ class ServerLinkStore(
 
         /** Resets closer together than this are one (every window reroutes). */
         val resetSpacing: Duration = 1.seconds
+
+        /** A live stream silent this long has missed its 15 s heartbeat, so timeouts may reset the pools. */
+        val liveStreamWindow: Duration = 20.seconds
 
         /** Failures in a row on an address with a live stream before it's forgotten anyway. */
         const val failuresBeforeForgetting = 2

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Åbn teksten</string>
+    <string name="composer_pasted_text_open_edit_action">Åbn teksten for at se eller redigere den</string>
     <string name="composer_pasted_text_unwrap_description">Ombryd ikke linjer</string>
     <string name="composer_pasted_text_wrap_description">Ombryd linjer</string>
+    <string name="composer_pasted_text_edited">Redigeret</string>
+    <string name="composer_pasted_text_more_description">Mere</string>
+    <string name="composer_pasted_text_discard_title">Kassér ændringer?</string>
+    <string name="composer_pasted_text_discard_confirm">Kassér ændringer</string>
+    <string name="composer_pasted_text_keep_editing">Fortsæt redigering</string>
+    <string name="composer_pasted_text_save_failed_title">Kunne ikke gemme ændringer</string>
+    <string name="composer_pasted_text_save_failed_message">Denne indsatte tekst kan ikke længere redigeres i kladden. Kopier dine ændringer, før du lukker, for at beholde dem.</string>
+    <string name="composer_pasted_text_copy_text">Kopier tekst</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Spørger ikke igen om</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Vis, hvad der ikke spørges om igen</string>
     <string name="composer_request_allow_once">Tillad én gang</string>
     <string name="composer_request_sending_description">Sender</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d flere</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Anmodet af %1$s</string>

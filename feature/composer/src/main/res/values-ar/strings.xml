@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">فتح النص</string>
+    <string name="composer_pasted_text_open_edit_action">فتح النص لعرضه أو تعديله</string>
     <string name="composer_pasted_text_unwrap_description">عدم التفاف الأسطر</string>
     <string name="composer_pasted_text_wrap_description">التفاف الأسطر</string>
+    <string name="composer_pasted_text_edited">معدّل</string>
+    <string name="composer_pasted_text_more_description">المزيد</string>
+    <string name="composer_pasted_text_discard_title">تجاهل التغييرات؟</string>
+    <string name="composer_pasted_text_discard_confirm">تجاهل التغييرات</string>
+    <string name="composer_pasted_text_keep_editing">متابعة التعديل</string>
+    <string name="composer_pasted_text_save_failed_title">تعذّر حفظ التغييرات</string>
+    <string name="composer_pasted_text_save_failed_message">لم يعد بالإمكان تعديل هذا النص الملصق في المسودة. انسخ تعديلاتك قبل الإغلاق للاحتفاظ بها.</string>
+    <string name="composer_pasted_text_copy_text">نسخ النص</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">لن يسأل مرة أخرى عن</string>
@@ -91,6 +100,8 @@
     <string name="composer_request_show_scope_action">إظهار ما لن يُطلب مرة أخرى</string>
     <string name="composer_request_allow_once">السماح مرة واحدة</string>
     <string name="composer_request_sending_description">جارٍ الإرسال</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d أخرى</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">بطلب من %1$s</string>

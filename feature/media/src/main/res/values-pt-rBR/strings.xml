@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">O servidor enviou uma resposta inesperada.</string>
     <string name="media_file_error_over_limit">O arquivo excede o limite de tamanho para download.</string>
     <string name="media_file_error_size_unknown">O servidor não informou o tamanho do anexo.</string>
+    <string name="media_file_error_cancelled">O download foi cancelado.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Downloads</string>
     <string name="media_file_downloading">Baixando…</string>
     <string name="media_file_downloading_size">Baixando %1$s</string>
     <string name="media_file_downloading_progress">Baixando %1$s de %2$s</string>

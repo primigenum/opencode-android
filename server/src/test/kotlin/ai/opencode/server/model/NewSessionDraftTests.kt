@@ -37,4 +37,24 @@ class NewSessionDraftTests {
         )
         assertEquals(listOf("/Users/kit/dir 2", "/Users/kit/dir 02", "/Users/kit/dir 10"), numeric.folders)
     }
+
+    @Test
+    fun listedEntriesFromAWindowsServerKeepTheirDrive() {
+        // A Windows server's default location and entries use backslashes.
+        val home = directoryListing(
+            location = """C:\Users\logan""", path = null,
+            entries = listOf("""Documents\""" to "directory", """AppData\""" to "directory", "NTUSER.DAT" to "file"),
+        )
+        assertEquals("""C:\Users\logan""", home.directory)
+        assertEquals(listOf("""C:\Users\logan\AppData""", """C:\Users\logan\Documents"""), home.folders)
+        val documents = directoryListing(
+            location = """C:\Users\logan""", path = """C:\Users\logan\Documents""",
+            entries = listOf("""Documents\code\""" to "directory", """Documents\""" to "directory", """..\Public\""" to "directory"),
+        )
+        assertEquals("""C:\Users\logan\Documents""", documents.directory)
+        assertEquals(listOf("""C:\Users\logan\Documents\code""", """C:\Users\Public"""), documents.folders)
+        val share = directoryListing(location = """\\nas\share""", path = null, entries = listOf("""repo\""" to "directory"))
+        assertEquals("""\\nas\share""", share.directory)
+        assertEquals(listOf("""\\nas\share\repo"""), share.folders)
+    }
 }

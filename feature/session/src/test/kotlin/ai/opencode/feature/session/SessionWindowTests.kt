@@ -186,6 +186,26 @@ class SessionWindowTests {
         store.finish()
     }
 
+    /**
+     * A tool group longer than a page back already shows whole: paging back shows what's above
+     * it rather than the same rows again.
+     */
+    @Test fun pagingBackMovesPastAGroupLongerThanAPage() = sessionTest { h ->
+        val tools = (0 until 60).map {
+            OpenCodeTranscriptItem.Tool(
+                "t$it",
+                OpenCodeToolCall(callID = "c$it", name = "read", status = OpenCodeToolCall.Status.Completed, input = OpenCodeJSONValue.Object(emptyMap()), output = emptyList(), metadata = emptyMap()),
+            )
+        }
+        val state = h.state { State.session(testServer, session, cachedItems = messages(1) + tools) }
+            .copy(hasRenderedFirstContentFrame = true, earlierHistory = State.EarlierHistory.Exhausted, browsingWindowStartID = "t0")
+        assertEquals("t0", state.visibleItems.first().id)
+        val store = h.store(state)
+        store.send(Action.ShowEarlierTapped) { it.copy(visibleLimit = 100, browsingWindowStartID = "m0") }
+        assertEquals("m0", store.state.visibleItems.first().id)
+        store.finish()
+    }
+
     @Test fun aWindowAlreadySmallIsLeftAlone() = sessionTest { h ->
         val clock = TestClock()
         val state = h.state { State.session(testServer, session, cachedItems = messages(30)) }

@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Серверээс гэнэтийн хариу ирлээ.</string>
     <string name="media_file_error_over_limit">Файл татах хэмжээний хязгаараас хэтэрсэн байна.</string>
     <string name="media_file_error_size_unknown">Сервер хавсралтын хэмжээг мэдээлсэнгүй.</string>
+    <string name="media_file_error_cancelled">Татан авалт цуцлагдлаа.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Татан авалтууд</string>
     <string name="media_file_downloading">Татаж байна…</string>
     <string name="media_file_downloading_size">%1$s татаж байна</string>
     <string name="media_file_downloading_progress">%2$s-аас %1$s татаж байна</string>

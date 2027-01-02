@@ -3,6 +3,7 @@ package ai.opencode.feature.session
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.map
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.session.SessionFeature.Action
@@ -11,6 +12,49 @@ import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.feature.composer.ComposerAttachmentsFeature
 import ai.opencode.feature.composer.ComposerFileAttachment
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
+import ai.opencode.server.model.PastedText
+
+internal fun State.pendingPastedText(id: String): String? {
+    if (isWaitingForUploads) return null
+    val attachments = parkedComposer?.attachments ?: pendingAttachments
+    return attachments.firstOrNull { it.id == id }?.pastedText
+}
+
+internal fun applyPastedTextEdit(id: String, text: String, store: StoreOf<State, Action>): Boolean {
+    val current = store.state.pendingPastedText(id) ?: return false
+    if (PastedText.normalizeLineEndings(text) == PastedText.normalizeLineEndings(current)) return true
+    store.send(Action.pastedTextUpdated(id, text))
+    val attachments = store.state.parkedComposer?.attachments ?: store.state.pendingAttachments
+    return attachments.none { it.id == id }
+}
+
+private fun SessionFeature.updatePastedText(id: String, text: String, state: State): Reduced<State, Action> {
+    if (state.isWaitingForUploads) return Reduced(state)
+    val attachments = state.parkedComposer?.attachments ?: state.pendingAttachments
+    val index = attachments.indexOfFirst { it.id == id }
+    if (index < 0) return Reduced(state)
+    val currentText = attachments[index].pastedText ?: return Reduced(state)
+    val normalized = PastedText.normalizeLineEndings(text)
+    if (normalized == PastedText.normalizeLineEndings(currentText)) return Reduced(state)
+    var next = state
+    if (next.undoSnapshot?.hasAttachment(id) == true) {
+        next = next.withUndoSnapshot(null)
+    }
+    val updated = attachments.toMutableList()
+    if (normalized.isEmpty()) {
+        updated.removeAt(index)
+    } else {
+        // Fresh ID keeps persisted attachment blobs immutable and clears any stale mediaHash.
+        updated[index] = PastedText.attachment(normalized, id = uuid.next().toString())
+    }
+    val parked = next.parkedComposer
+    next = if (parked != null) {
+        next.withParkedComposer(parked.copy(attachments = updated))
+    } else {
+        next.withPendingAttachments(updated)
+    }
+    return Reduced(next)
+}
 
 // Attachments, uploads, and Location as the session sees them. `:feature:composer`'s
 // `ComposerAttachmentsFeature` reduces the rest of each action first.
@@ -45,6 +89,8 @@ internal fun SessionFeature.reduceAttachments(state: State, action: Action): Red
 
         // Add already answered the press: one haptic per Add, not one per photo.
         is ComposerAttachmentsFeature.Action.AttachmentLanded -> appendAttachment(state, attachments.attachment, haptic = false)
+
+        is ComposerAttachmentsFeature.Action.PastedTextUpdated -> updatePastedText(attachments.id, attachments.text, state)
 
         is ComposerAttachmentsFeature.Action.AttachmentRemoved,
         ComposerAttachmentsFeature.Action.LocationTapped,

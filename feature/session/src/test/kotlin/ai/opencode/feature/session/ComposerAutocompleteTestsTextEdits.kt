@@ -151,17 +151,18 @@ class ComposerAutocompleteTestsTextEdits {
         assertFalse(isConnectText("/connected"))
     }
 
-    @Test fun bareSlashIncludesConnectEvenWithMoreThanEightServerCommands() {
+    @Test fun slashListsEveryMatchingCommand() {
         val many = (1..10).map { OpenCodeAutocompleteCommand(name = "cmd$it", description = "Server command $it") }
-        val rows = AutocompleteFuzzy.displayRows(
+        fun rows(query: String) = AutocompleteFuzzy.displayRows(
             mode = AutocompleteTrigger.Mode.Command,
-            query = "",
+            query = query,
             skills = emptyList(),
             agents = emptyList(),
             files = emptyList(),
             commands = many,
-        )
-        assertEquals(8, rows.size)
-        assertTrue(rows.any { it.id == "command:connect" })
+        ).map { it.title }
+        val serverCommands = many.map { "/${it.name}" }
+        assertEquals(listOf("/btw", "/connect", "/compact") + serverCommands, rows(""))
+        assertEquals(serverCommands.toSet(), rows("cmd").toSet())
     }
 }

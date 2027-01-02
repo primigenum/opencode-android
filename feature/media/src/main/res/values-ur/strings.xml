@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">سرور نے غیر متوقع جواب بھیجا۔</string>
     <string name="media_file_error_over_limit">فائل ڈاؤن لوڈ سائز کی حد سے زیادہ ہے۔</string>
     <string name="media_file_error_size_unknown">سرور نے منسلکہ کا سائز نہیں بتایا۔</string>
+    <string name="media_file_error_cancelled">ڈاؤن لوڈ منسوخ کر دیا گیا۔</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">ڈاؤن لوڈز</string>
     <string name="media_file_downloading">ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="media_file_downloading_size">%1$s ڈاؤن لوڈ ہو رہا ہے</string>
     <string name="media_file_downloading_progress">%2$s میں سے %1$s ڈاؤن لوڈ ہو رہا ہے</string>

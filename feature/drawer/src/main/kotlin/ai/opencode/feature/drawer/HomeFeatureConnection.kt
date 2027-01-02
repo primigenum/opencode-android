@@ -172,6 +172,9 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
     Action.RetryConnectionTapped ->
         if (state.credentialsRejected) Reduced(state) else refreshSnapshot(state.unsettlingNotices())
 
+    Action.RetryConnectionAllowed ->
+        if (state.credentialsRejected || state.connection.isInBackground) Reduced(state) else refreshSnapshot(state.unsettlingNotices())
+
     Action.SceneBecameActive -> {
         val s = state.returnedToApp(dependency(AppAwayDate).now())
         // Decided on the connection's state before it settles this action.
@@ -179,7 +182,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
         if (!s.connection.resyncsWhenActive(silence)) Reduced(s, removeStaleNotifications(s)) else refreshSnapshot(s.unsettlingNotices())
     }
 
-    Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed -> Reduced(state)
+    Action.RetryConnectionBlocked, Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed -> Reduced(state)
 
     is Action.SnapshotRefreshed -> snapshotRefreshed(state, action)
 
@@ -221,13 +224,15 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
     for ((sessionID, isRunning) in runChanges) {
         if (isRunning) snapshotActive += sessionID else snapshotActive -= sessionID
     }
-    s = s.copy(runChangesDuringRefresh = emptyMap())
+    val appliedAgents = s.agentsAppliedDuringRefresh
+    s = s.copy(runChangesDuringRefresh = emptyMap(), agentsAppliedDuringRefresh = emptyMap())
     snapshotActive.removeAll(recentlyDeleted)
     val previousUpdatedAt = s.sessions.associate { it.id to it.updatedAt }
     val localActivity = s.localActivity.toMutableMap()
     val locallyViewed = s.locallyViewedMilliseconds.toMutableMap()
     val snapshotSessions: List<OpenCodeSession> = incoming.sessions.filter { it.id !in recentlyDeleted }.map { listed ->
         var session = listed
+        appliedAgents[session.id]?.let { session = session.copy(agent = it) }
         localActivity[session.id]?.let { local ->
             if (session.updatedAt > local.serverUpdatedAt) {
                 localActivity -= session.id
@@ -367,7 +372,8 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
     val voiceNotified = notifyVoiceSnapshot(s, snapshotActive)
     s = voiceNotified.state
     var retry: Effect<Action> = Effect.none()
-    if (unattributed) {
+    val agentRaced = incoming.sessions.any { listed -> appliedAgents[listed.id]?.let { it != listed.agent } == true }
+    if (unattributed || agentRaced) {
         val refreshed = refreshSnapshot(s)
         s = refreshed.state
         retry = refreshed.effect
@@ -377,6 +383,7 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
         Effect.cancel(HomeFeature.CancelID.SnapshotRetry),
         Effect.cancel(HomeFeature.CancelID.LastKnownActivity),
         Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+        Effect.cancel(HomeFeature.CancelID.LocalNetworkCheck),
         retry,
     )
     // The open screen hears the server is back, a draft too: a draft that becomes a session in
@@ -448,7 +455,7 @@ internal fun HomeFeature.refreshSnapshot(state: State): HomeReduced {
     val client = dependency(OpenCodeClient)
     val clock = dependency(Clock)
     return Reduced(
-        state,
+        if (state.agentsAppliedDuringRefresh.isEmpty()) state else state.copy(agentsAppliedDuringRefresh = emptyMap()),
         Effect.run<Action> { send ->
             clock.sleep(250.milliseconds)
             val snapshot = try {

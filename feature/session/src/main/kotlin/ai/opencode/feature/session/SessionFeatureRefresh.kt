@@ -17,6 +17,7 @@ import ai.opencode.feature.transcript.list.TranscriptScan
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeContextReading
+import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -206,10 +207,11 @@ internal fun SessionFeature.pollPendingWork(
     val repeats = state.pollsServer
     val server = state.server
     val family = state.familySessions.map { it.id }
+    val extraDirectories = activeChildDirectories(state, session.directory)
     val clock = watchdogClock ?: Clock.liveValue
     val requests = Effect.run<Action> { send ->
         while (currentCoroutineContext().isActive) {
-            readPendingRequests(server, session, family, send)
+            readPendingRequests(server, session, family, extraDirectories, send)
             if (!repeats) return@run
             clock.sleep(seconds.seconds)
         }
@@ -260,23 +262,54 @@ internal fun SessionFeature.pendingWorkAfterStreamConnected(
 ): Reduced<SessionFeature.State, Action> =
     if (state.pendingWorkPollSeconds == SETTLED_PENDING_WORK_SECONDS) pollPendingWork(state) else retunePendingWork(state)
 
+/** The other folders (worktrees) of family members that are running or waiting on the user, whose requests the session's own folder doesn't list. */
+private fun activeChildDirectories(state: SessionFeature.State, rootDirectory: String): List<String> {
+    val hotIDs = state.activeFamilySessionIDs + state.waitingSessionIDs
+    val seen = mutableSetOf(rootDirectory)
+    val result = mutableListOf<String>()
+    for (member in state.familySessions) {
+        if (member.id !in hotIDs || member.directory.isEmpty()) continue
+        if (seen.add(member.directory)) result.add(member.directory)
+    }
+    return result
+}
+
 internal fun SessionFeature.refreshRequests(state: SessionFeature.State): Effect<Action> {
     val session = state.session ?: return Effect.none()
     val server = state.server
     val family = state.familySessions.map { it.id }
-    return Effect.run<Action> { send -> readPendingRequests(server, session, family, send) }
+    val extraDirectories = activeChildDirectories(state, session.directory)
+    return Effect.run<Action> { send -> readPendingRequests(server, session, family, extraDirectories, send) }
         .cancellable(CancelID.RequestsChanged, cancelInFlight = true)
 }
 
-/** Reads the requests pending anywhere in the selected session's family. */
+/** Reads the requests pending anywhere in the selected session's family, including subagents running in another worktree folder. */
 private suspend fun SessionFeature.readPendingRequests(
     server: OpenCodeServer,
     session: OpenCodeSession,
     family: List<String>,
+    extraDirectories: List<String>,
     send: Send<Action>,
 ) {
     val result = try {
-        Result.success(openCodeClient.familyPendingRequests(server, family, session.directory))
+        val requests = openCodeClient.familyPendingRequests(server, family, session.directory)
+        val permissions = requests.permissions.toMutableList()
+        val forms = requests.forms.toMutableList()
+        for (directory in extraDirectories) {
+            val extra = try {
+                openCodeClient.familyPendingRequests(server, family, directory)
+            } catch (error: OpenCodeClientError) {
+                if (error.isLocationMissing) continue
+                throw error
+            }
+            for (permission in extra.permissions) {
+                if (permissions.none { it.id == permission.id }) permissions.add(permission)
+            }
+            for (form in extra.forms) {
+                if (forms.none { it.id == form.id }) forms.add(form)
+            }
+        }
+        Result.success(OpenCodePendingRequests(permissions, forms))
     } catch (error: OpenCodeClientError) {
         Result.failure(error)
     }

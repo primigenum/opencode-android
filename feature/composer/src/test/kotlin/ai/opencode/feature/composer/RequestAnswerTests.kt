@@ -1,9 +1,14 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.dependencies.Clock
+import ai.opencode.core.dependencies.TestClock
+import ai.opencode.core.dependencies.withDependencies
 import ai.opencode.core.store.TestStore
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePermissionRequest
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -12,6 +17,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Only `RequestDockFeature`'s own suite, with the fold's pure rules (`RequestCollapse`,
@@ -130,5 +137,112 @@ class RequestAnswerTests {
         // The settle carries on at the finger's speed, in distances per second.
         assertEquals(4f, RequestCollapse.settleVelocity(400f, from = 0.5f, to = 1f, travel = 200f))
         assertEquals(1, RequestCollapse.remaining(twoQuestions, mapOf("q0" to OpenCodeFormValue.Str("Native"))))
+    }
+
+    @Test fun theArrivalGuardHoldsOnlyTheRequestThatJustDocked() {
+        val start = 5.seconds
+        val guarding = RequestArrivalGuard.Open.step(RequestArrivalGuard.Event.Docked(shell.id, start))
+        assertTrue(guarding.blocks(shell.id, start + 799.milliseconds))
+        assertFalse(guarding.blocks(shell.id, start + 800.milliseconds))
+        assertFalse(guarding.blocks("per_other", start))
+        assertEquals(guarding, guarding.step(RequestArrivalGuard.Event.Docked(shell.id, start + 500.milliseconds)))
+        assertEquals(guarding, guarding.step(RequestArrivalGuard.Event.Interacted("per_other")))
+        assertEquals(RequestArrivalGuard.Open, guarding.step(RequestArrivalGuard.Event.Interacted(shell.id)))
+        assertEquals(RequestArrivalGuard.Open, guarding.step(RequestArrivalGuard.Event.Left))
+        assertEquals(
+            RequestArrivalGuard.Guarding("per_other", start + 1300.milliseconds),
+            guarding.step(RequestArrivalGuard.Event.Docked("per_other", start + 500.milliseconds)),
+        )
+    }
+
+    @Test fun pickingAnAnswerOrLeavingReleasesTheArrivalGuard() = runTest {
+        val twoQuestions = twoQuestions
+        val guarding = RequestArrivalGuard.Guarding(twoQuestions.id, 800.milliseconds)
+        val dock = RequestDockFeature.State(
+            formRequests = listOf(twoQuestions),
+            formAnswers = mapOf(twoQuestions.id to twoQuestions.defaultAnswers),
+            parkedComposer = Unit,
+            arrivalGuard = guarding,
+        )
+        val store = TestStore(dock, RequestDockFeature(), this)
+        store.send(RequestDockFeature.Action.FormValueChanged(twoQuestions.id, "q0", OpenCodeFormValue.Str("Native"))) {
+            it.copy(formAnswers = mapOf(twoQuestions.id to mapOf("q0" to OpenCodeFormValue.Str("Native"))), arrivalGuard = RequestArrivalGuard.Open)
+        }
+        store.finish()
+        assertEquals(RequestArrivalGuard.Open, dock.endAnswering()?.first?.arrivalGuard)
+    }
+
+    private fun guardedQuestion(form: OpenCodeFormRequest = twoQuestions) = RequestDockFeature.State(
+        formRequests = listOf(form),
+        formAnswers = mapOf(form.id to form.defaultAnswers),
+        parkedComposer = Unit,
+        arrivalGuard = RequestArrivalGuard.Guarding(form.id, 800.milliseconds),
+    )
+
+    private fun guardedPermission() = RequestDockFeature.State(
+        permissionRequests = listOf(shell),
+        parkedComposer = Unit,
+        arrivalGuard = RequestArrivalGuard.Guarding(shell.id, 800.milliseconds),
+    )
+
+    @Test fun theCustomMarkReleasesTheArrivalGuardOnlyWhenItChangesAnAnswer() {
+        val permission = guardedPermission()
+        assertEquals(permission.arrivalGuard, RequestReplies.customMarkTapped(permission, "Stray").arrivalGuard)
+
+        val responding = guardedQuestion().copy(respondingRequestIDs = setOf(twoQuestions.id))
+        assertEquals(responding.arrivalGuard, RequestReplies.customMarkTapped(responding, "Mine").arrivalGuard)
+
+        val unchanged = guardedQuestion().copy(questionPageIndices = mapOf(twoQuestions.id to 1))
+            .setFormAnswer(twoQuestions.id, "q1", OpenCodeFormValue.Strings(emptyList()))
+        assertEquals(unchanged.arrivalGuard, RequestReplies.customMarkTapped(unchanged, "").arrivalGuard)
+
+        assertEquals(RequestArrivalGuard.Open, RequestReplies.customMarkTapped(guardedQuestion(), "Mine").arrivalGuard)
+    }
+
+    @Test fun pagingReleasesTheArrivalGuardOnlyWhenThePageMoves() = runTest {
+        val id = twoQuestions.id
+        val store = TestStore(guardedQuestion(), RequestDockFeature(), this)
+        store.send(RequestDockFeature.Action.QuestionPageChanged(id, 2))
+        store.send(RequestDockFeature.Action.QuestionPageChanged(id, -1))
+        store.send(RequestDockFeature.Action.QuestionPageChanged(id, 0)) { it.copy(questionPageIndices = mapOf(id to 0)) }
+        store.send(RequestDockFeature.Action.QuestionPageChanged(id, 1)) {
+            it.copy(questionPageIndices = mapOf(id to 1), arrivalGuard = RequestArrivalGuard.Open)
+        }
+        store.finish()
+
+        val responding = TestStore(guardedQuestion().copy(respondingRequestIDs = setOf(id)), RequestDockFeature(), this)
+        responding.send(RequestDockFeature.Action.QuestionPageChanged(id, 1))
+        responding.finish()
+
+        val permission = TestStore(guardedPermission(), RequestDockFeature(), this)
+        permission.send(RequestDockFeature.Action.QuestionPageChanged(shell.id, 1))
+        permission.finish()
+    }
+
+    @Test fun anAnswerForAnUnknownFormKeepsTheArrivalGuard() = runTest {
+        val store = TestStore(guardedPermission(), RequestDockFeature(), this)
+        store.send(RequestDockFeature.Action.FormValueChanged(shell.id, "q0", OpenCodeFormValue.Str("Native")))
+        store.finish()
+    }
+
+    @Test fun onlyAnAcceptedApprovalIsRememberedAsSending() {
+        val server = OpenCodeServer(url = "http://127.0.0.1:4105", username = "", password = "")
+        withDependencies({ this[Clock] = TestClock() }) {
+            val held = RequestReplies.replyPermission(guardedPermission(), shell.id, OpenCodePermissionReply.Once, null, server).state
+            assertTrue(held.respondingRequestIDs.isEmpty())
+            assertTrue(held.sendingApprovals.isEmpty())
+
+            val denied = RequestReplies.dismissRequest(held, null, server, null).state
+            assertEquals(setOf(shell.id), denied.respondingRequestIDs)
+            assertTrue(denied.sendingApprovals.isEmpty())
+
+            val open = held.copy(arrivalGuard = RequestArrivalGuard.Open)
+            val approved = RequestReplies.replyPermission(open, shell.id, OpenCodePermissionReply.Always, null, server).state
+            assertEquals(mapOf(shell.id to OpenCodePermissionReply.Always), approved.sendingApprovals)
+            val failed = RequestReplies.responseFinished(approved, shell.sessionID, shell.id, OpenCodeClientError("Offline"), emptySet())!!.state
+            assertTrue(failed.sendingApprovals.isEmpty())
+            val deniedAfter = RequestReplies.replyPermission(failed, shell.id, OpenCodePermissionReply.Reject, null, server).state
+            assertTrue(deniedAfter.sendingApprovals.isEmpty())
+        }
     }
 }

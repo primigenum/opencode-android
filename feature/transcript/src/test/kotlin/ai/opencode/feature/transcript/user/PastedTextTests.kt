@@ -16,6 +16,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.util.Base64
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.ComposeView
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 
 class PastedTextTests {
     @get:Rule
@@ -132,5 +143,72 @@ class PastedTextTests {
         val messages = entries.mapNotNull(TranscriptUserMessage::from)
         assertEquals(listOf("Check the upload retry schedule.", foldedText), messages.map { it.displayText })
         assertEquals(1, messages.last().files.size)
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "xxhdpi")
+class UserBubbleSelectionViewTests {
+    @get:Rule
+    val isolation = TestIsolationRule()
+
+    @Test
+    fun selectingAVeryTallUserBubbleDoesNotCrash() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = ComposeView(activity)
+        activity.setContentView(view)
+        val tall = (1..5_000).joinToString("\n") { "Line $it" }
+        assertTrue(tall.length <= UserBubbleFold.openCharacters)
+        view.setContent {
+            UserBubbleFace(
+                text = tall,
+                isPending = false,
+                isSelecting = true,
+                reveal = AgentMessageReveal.Frame.rest,
+                corners = UserSurfaceCorners.round,
+                fold = UserBubbleFold.State(isExpanded = true),
+                folds = BooleanArray(1),
+                reduceMotion = true,
+                onCopy = {},
+                onEndSelection = {},
+                modifier = Modifier,
+            )
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        view.disposeComposition()
+    }
+
+    @Test
+    fun selectingAShortUserBubbleKeepsItsWidth() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        fun measureWidth(selecting: Boolean): Int {
+            val view = ComposeView(activity)
+            activity.setContentView(view)
+            var width = 0
+            view.setContent {
+                Box {
+                    UserBubbleFace(
+                        text = "hi",
+                        isPending = false,
+                        isSelecting = selecting,
+                        reveal = AgentMessageReveal.Frame.rest,
+                        corners = UserSurfaceCorners.round,
+                        fold = UserBubbleFold.State(isExpanded = false),
+                        folds = BooleanArray(1),
+                        reduceMotion = true,
+                        onCopy = {},
+                        onEndSelection = {},
+                        modifier = Modifier.onSizeChanged { width = it.width },
+                    )
+                }
+            }
+            shadowOf(Looper.getMainLooper()).idle()
+            view.disposeComposition()
+            return width
+        }
+        val idleWidth = measureWidth(selecting = false)
+        val selectingWidth = measureWidth(selecting = true)
+        assertTrue(idleWidth > 0)
+        assertEquals(idleWidth, selectingWidth)
     }
 }

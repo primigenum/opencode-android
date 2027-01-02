@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Open the text</string>
+    <string name="composer_pasted_text_open_edit_action">Open the text to view or edit</string>
     <string name="composer_pasted_text_unwrap_description">Don’t Wrap Lines</string>
     <string name="composer_pasted_text_wrap_description">Wrap Lines</string>
+    <string name="composer_pasted_text_edited">Edited</string>
+    <string name="composer_pasted_text_more_description">More</string>
+    <string name="composer_pasted_text_discard_title">Discard changes?</string>
+    <string name="composer_pasted_text_discard_confirm">Discard Changes</string>
+    <string name="composer_pasted_text_keep_editing">Keep Editing</string>
+    <string name="composer_pasted_text_save_failed_title">Couldn’t Save Changes</string>
+    <string name="composer_pasted_text_save_failed_message">This pasted text can no longer be edited in the draft. Copy your edits before closing to keep them.</string>
+    <string name="composer_pasted_text_copy_text">Copy Text</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Won’t ask again for</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Show what won’t ask again</string>
     <string name="composer_request_allow_once">Allow Once</string>
     <string name="composer_request_sending_description">Sending</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d more</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Requested by %1$s</string>

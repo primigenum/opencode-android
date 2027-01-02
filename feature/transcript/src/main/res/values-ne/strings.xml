@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">सकियो</string>
     <string name="transcript_task_not_done_description">सकिएको छैन</string>
+    <string name="transcript_task_in_progress_description">प्रगतिमा</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">छवि</string>

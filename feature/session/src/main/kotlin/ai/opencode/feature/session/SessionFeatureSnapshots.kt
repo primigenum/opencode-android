@@ -162,6 +162,7 @@ fun SessionFeature.SwitchSnapshot.restoreSessionData(state: State): State {
         // The agents may have changed meanwhile: the chip lists them again.
         agentSelection = agentSelection.copy(
             queuedPicks = agentSelection.queuedPicks + state.queuedAgentPicks,
+            applying = state.agentSelection.applying,
             listedDirectory = null,
         ),
         contextUsage = context,

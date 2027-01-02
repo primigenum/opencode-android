@@ -28,7 +28,6 @@ import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeCompaction
-import ai.opencode.server.model.SessionActivity
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.isUntitled
 import ai.opencode.server.model.keepingFirstPrompt
@@ -554,17 +553,18 @@ val State.isRunning: Boolean get() = isAwaitingReply || isExternallyActive || is
  */
 val State.activeSubagents: List<OpenCodeSession>
     get() {
-        val selectedID = session?.id ?: return emptyList()
-        val parents = HashMap<String, String>()
-        for (member in familySessions) member.parentID?.let { parents[member.id] = it }
-        return familySessions.filter {
-            it.id != selectedID && selectedID in SessionActivity.ancestors(setOf(it.id), parents) &&
-                (it.id in activeFamilySessionIDs || (jobs.isNotEmpty() && subagentJobIDs(it.id, parents).isNotEmpty()))
-        }.sortedBy { it.id }
+        val isActive = activeSubagentFilter() ?: return emptyList()
+        return familySessions.filter(isActive).sortedBy { it.id }
     }
 
-val State.isBusy: Boolean get() = isRunning || activeSubagents.isNotEmpty()
-val State.hasBackgroundWork: Boolean get() = activeSubagents.isNotEmpty() || backgroundShells.isNotEmpty() || backgroundScripts.isNotEmpty()
+private val State.hasActiveSubagents: Boolean
+    get() {
+        val isActive = activeSubagentFilter() ?: return false
+        return familySessions.any(isActive)
+    }
+
+val State.isBusy: Boolean get() = isRunning || hasActiveSubagents
+val State.hasBackgroundWork: Boolean get() = hasActiveSubagents || backgroundShells.isNotEmpty() || backgroundScripts.isNotEmpty()
 
 val State.transcriptSubagents: Map<String, TranscriptSubagent>
     get() {
@@ -682,7 +682,7 @@ fun State.learningFirstPrompt(preview: String?): State {
 }
 
 /** Whether [id] (an attachment's `UUID` string) was among the attachments the undo restored. */
-private fun UndoSnapshot.hasAttachment(id: String): Boolean =
+internal fun UndoSnapshot.hasAttachment(id: String): Boolean =
     runCatching { UUID.fromString(id) }.getOrNull()?.let { it in attachmentIDs } == true
 
 fun State.clearUntouchedUndoDraft(): State {

@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">השרת שלח תגובה לא צפויה.</string>
     <string name="media_file_error_over_limit">הקובץ חורג ממגבלת הגודל להורדה.</string>
     <string name="media_file_error_size_unknown">השרת לא דיווח על גודל הקובץ המצורף.</string>
+    <string name="media_file_error_cancelled">ההורדה בוטלה.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">הורדות</string>
     <string name="media_file_downloading">מוריד…</string>
     <string name="media_file_downloading_size">מוריד %1$s</string>
     <string name="media_file_downloading_progress">מוריד %1$s מתוך %2$s</string>

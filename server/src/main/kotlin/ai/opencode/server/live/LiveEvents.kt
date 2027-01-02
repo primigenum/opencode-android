@@ -450,7 +450,7 @@ internal data class EventPayload(
     val sessionID: String? = null,
     val parentID: String? = null,
     /** `session.viewed`'s idle watermark, in epoch milliseconds. */
-    val idle: Double? = null,
+    @Serializable(with = EpochMillisSerializer::class) val idle: EpochMillis? = null,
     val inboxID: String? = null,
     val title: String? = null,
     val form: Form? = null,
@@ -583,6 +583,17 @@ private fun decodeGoalChanged(element: JsonElement?): OpenCodeServerEvent? =
 private fun decodePayload(element: JsonElement): EventPayload? =
     try { WireJson.decodeFromJsonElement(EventPayload.serializer(), element) } catch (_: Exception) { null }
 
+private sealed interface RequestOwner {
+    data object Global : RequestOwner
+    data class Session(val id: String) : RequestOwner
+
+    val sessionID: String? get() = (this as? Session)?.id
+
+    companion object {
+        fun of(raw: String): RequestOwner = if (raw == "global") Global else Session(raw)
+    }
+}
+
 private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent? {
     fun content(make: (String) -> OpenCodeLiveContentEvent): OpenCodeServerEvent? {
         val sessionID = data?.sessionID ?: return null
@@ -613,7 +624,7 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
         "session.viewed" -> {
             val id = data?.sessionID ?: return null
             val idle = data.idle ?: return null
-            OpenCodeServerEvent.SessionViewChanged(id, idle.toLong())
+            OpenCodeServerEvent.SessionViewChanged(id, idle.value)
         }
         "session.revert.staged" -> {
             val id = data?.sessionID ?: return null
@@ -716,8 +727,8 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
         "session.compaction.ended", "session.compaction.failed", "session.shell.started", "session.shell.ended",
         -> data?.sessionID?.let(OpenCodeServerEvent::MessageInvalidated)
         "permission.asked", "form.created" -> {
-            val id = data?.sessionID ?: data?.form?.sessionID ?: return null
-            if (id == "global") null else OpenCodeServerEvent.AttentionChanged(id)
+            val owner = RequestOwner.of(data?.sessionID ?: data?.form?.sessionID ?: return null)
+            OpenCodeServerEvent.AttentionChanged(owner.sessionID)
         }
         "permission.replied", "form.replied", "form.cancelled" ->
             if (data?.sessionID != null) OpenCodeServerEvent.AttentionChanged(null) else null

@@ -3,12 +3,15 @@ package ai.opencode.feature.session
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.store.TestStore
+import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.DictationClient
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.Gate
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.failedSendStore
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.hang
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.sentID
+import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
 import ai.opencode.feature.session.SessionTestSupport.distantPast
@@ -21,6 +24,7 @@ import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.ServerIDClient
+import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
@@ -33,6 +37,7 @@ import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertEqual
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertFalse
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertNull
 import ai.opencode.feature.session.SessionFeatureTestsSendingSupport.assertTrue
+import kotlinx.coroutines.awaitCancellation
 import org.junit.Test
 
 class SessionFeatureTestsModelPicks {
@@ -702,4 +707,85 @@ class SessionFeatureTestsModelPicks {
 
     private fun refreshResponse(sessionID: String, refresh: SessionFeature.AuthoritativeRefresh): Action =
         Action.RefreshResponse(sessionID = sessionID, requestID = 1, result = Result.success(refresh))
+
+    /** A command that creates its session runs on the draft's model, like a first prompt. */
+    @Test
+    fun aDraftsModelIsAppliedBeforeItsFirstCommand() = sessionTest { h ->
+        val project = OpenCodeProject(id = "proj_1", name = "demo", directory = "/tmp/demo")
+        val created = testSession(id = "ses_new", title = "Untitled session", directory = "/tmp/demo")
+        val fast = OpenCodeModelRef(id = "fast-frank", providerID = "opencode")
+        val calls = LockIsolated<List<String>>(emptyList())
+        val draft = h.state {
+            SessionFeature.State.draft(server = testServer, draftProject = project, projects = listOf(project)).copy(currentModel = fast)
+        }
+        val store = h.commandStore(draft, calls)
+        store.updateDependencies {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(createSession = { _, _, _ -> created }, getSession = { _, _ -> created })
+        }
+
+        store.send(Action.SendTapped)
+        store.receive(commandFinished, "autocomplete.commandFinished")
+        assertEquals(listOf("model ses_new fast-frank", "command ses_new review"), calls.value)
+        assertNull(store.state.pendingModel)
+        assertEquals(fast, store.state.session?.model)
+        h.skipInFlightEffects()
+    }
+
+    /** A queued command never switches the run it waits behind: the pick waits for the next send. */
+    @Test
+    fun aQueuedCommandLeavesThePickWaiting() = sessionTest { h ->
+        val fast = OpenCodeModel(modelID = "fast-frank", providerID = "opencode", name = "Fast Frank")
+        val calls = LockIsolated<List<String>>(emptyList())
+        val store = h.commandStore(h.makeState(session = testSession()).copy(isExternallyActive = true), calls)
+
+        store.send(Action.ModelPicked(fast))
+        store.send(Action.QueueTapped)
+        store.receive(commandFinished, "autocomplete.commandFinished")
+        assertEquals(listOf("command ses_1 review"), calls.value)
+        assertEquals(fast.ref, store.state.pendingModel)
+        h.skipInFlightEffects()
+    }
+
+    @Test
+    fun aRefusedModelFailsTheCommandWithoutRunningIt() = sessionTest { h ->
+        val fast = OpenCodeModel(modelID = "fast-frank", providerID = "opencode", name = "Fast Frank")
+        val calls = LockIsolated<List<String>>(emptyList())
+        val store = h.commandStore(h.makeState(session = testSession()), calls)
+        store.updateDependencies {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                switchModel = { _, _, _ -> throw OpenCodeClientError(message = "Unknown model", statusCode = 400) },
+            )
+        }
+
+        store.send(Action.ModelPicked(fast))
+        store.send(Action.SendTapped)
+        store.receive(commandFinished, "autocomplete.commandFinished")
+        assertTrue(calls.value.isEmpty())
+        assertEquals("Couldn’t switch model: Unknown model", store.state.dictationError)
+        assertEquals("/review check main", store.state.draft)
+        assertEquals(fast.ref, store.state.pendingModel)
+        h.skipInFlightEffects()
+    }
+
+    private val commandFinished: (Action) -> Boolean = { (it as? Action.Autocomplete)?.action is ComposerAutocompleteAction.CommandFinished }
+
+    /** Has "/review check main" typed, and records each model switch and command. */
+    private fun Harness.commandStore(state: SessionFeature.State, calls: LockIsolated<List<String>>): TestStore<SessionFeature.State, Action> {
+        val typed = state.withDraft("/review check main")
+        val commands = listOf(OpenCodeAutocompleteCommand(name = "review", description = "Review changes"))
+        val store = store(typed.copy(autocomplete = typed.autocomplete.copy(commands = commands))) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                switchModel = { _, sessionID, ref -> calls.append("model $sessionID ${ref.id}") },
+                sendCommand = { _, sessionID, name, _, _, _ -> calls.append("command $sessionID $name") },
+                getSession = { _, _ -> awaitCancellation() },
+                transcript = { _, _, _ -> awaitCancellation() },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+                waitForIdle = { _, _ -> hang() },
+            )
+        }
+        store.exhaustive = false
+        return store
+    }
 }

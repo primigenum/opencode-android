@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Taýýar</string>
     <string name="transcript_task_not_done_description">Taýýar däl</string>
+    <string name="transcript_task_in_progress_description">Dowam edýär</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Surat</string>

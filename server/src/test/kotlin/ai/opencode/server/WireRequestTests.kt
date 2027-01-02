@@ -7,10 +7,17 @@ import ai.opencode.core.diagnostics.DiagnosticsEvent
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
+import ai.opencode.server.live.MarkdownImageCache
+import ai.opencode.server.live.MediaReferenceFetch
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
 import ai.opencode.server.live.decoded
+import ai.opencode.server.live.decodedAs
 import ai.opencode.server.live.encodedPrompt
+import ai.opencode.server.live.perform
+import ai.opencode.server.live.requestHistoryPage
+import ai.opencode.server.live.requestMarkdownImage
+import ai.opencode.server.live.requestTranscript
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
@@ -24,6 +31,10 @@ import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeSkillMention
+import ai.opencode.server.retry.NetworkRetry
+import ai.opencode.server.retry.RetryEnvironment
+import ai.opencode.server.retry.RetryPolicy
+import ai.opencode.server.retry.TransportFailure
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import ai.opencode.server.testing.expectClientError
@@ -33,7 +44,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import org.junit.Assert.assertEquals
@@ -46,12 +59,18 @@ import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.time.Instant
 import java.util.Base64
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.GZIPOutputStream
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import okhttp3.Request
 import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okio.buffer
 
 /** Exact request bodies and failure handling for the live HTTP transport, captured below OkHttp. */
 class WireRequestTests {
@@ -607,9 +626,51 @@ class WireRequestTests {
         }
     }
 
+    private fun catalogModel(id: String, status: String, providerID: String = "acme", enabled: Boolean = true) =
+        """{"id":"$id","modelID":"$id","providerID":"$providerID","name":"$id","enabled":$enabled,"status":"$status"}"""
+
+    @Test fun modelCatalogListsEnabledModelsUnlessDeprecated() = runTest {
+        val models = listOf(
+            catalogModel("demo-active", "active"),
+            catalogModel("demo-beta", "beta"),
+            catalogModel("demo-alpha", "alpha"),
+            catalogModel("demo-deprecated", "deprecated"),
+            catalogModel("demo-disabled", "active", enabled = false),
+            catalogModel("demo-disabled-beta", "beta", enabled = false),
+        )
+        val fixture = WireFixture { request ->
+            if (request.route == "GET /api/model") Reply.Json(200, """{"data":[${models.joinToString(",")}]}""") else Reply.Json(404, "{}")
+        }
+        withFixture(fixture) {
+            val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
+            assertEquals(listOf("acme/demo-active", "acme/demo-beta", "acme/demo-alpha"), catalog.models.map { it.id })
+        }
+    }
+
+    @Test fun modelCatalogOffersABetaDefaultBesideAnotherProvidersCopy() = runTest {
+        val beta = catalogModel("demo-beta", "beta")
+        val copy = catalogModel("acme/demo-beta", "active", providerID = "gateway")
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/model" -> Reply.Json(200, """{"data":[$copy,$beta]}""")
+                "GET /api/model/default" -> Reply.Json(200, """{"data":$beta}""")
+                "GET /api/config" -> Reply.Json(200, """[{"type":"document","info":{"model":"acme/demo-beta"}}]""")
+                else -> Reply.Json(404, "{}")
+            }
+        }
+        withFixture(fixture) {
+            val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
+            assertEquals(listOf("gateway/acme/demo-beta", "acme/demo-beta"), catalog.models.map { it.id })
+            assertEquals(catalog.models[1], catalog.defaultModel)
+            val expected = OpenCodeModelRef(id = "demo-beta", providerID = "acme")
+            assertEquals(expected, catalog.newSessionModel(emptyMap(), listOf("gateway/acme/demo-beta")))
+            assertEquals(expected, catalog.copy(configuredModel = null, defaultModel = null).newSessionModel(emptyMap(), listOf("acme/demo-beta")))
+        }
+    }
+
     @Test fun modelCatalogUsesServerProviderNames() = runTest {
         val model = """{"modelID":"gemini-4-neon","providerID":"opencode","name":"Gemini 4 Neon","enabled":true,"status":"active"}"""
-        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode", "opencode" to "OpenCode")) {
+        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode Zen", "opencode" to "opencode", " " to "opencode")) {
             val fixture = WireFixture { request ->
                 when (request.route) {
                     "GET /api/model" -> Reply.Json(200, """{"data":[$model]}""")
@@ -726,6 +787,28 @@ class WireRequestTests {
         }
     }
 
+    @Test
+    fun connectTimeLocationReadsUseLocationBootTimeout() = runTest {
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /api/location" -> Reply.Json(200, """{"directory":"/work/cold-boot"}""")
+                "GET /api/shell" -> Reply.Json(200, """{"data":[]}""")
+                "POST /api/rpc/opencode.goal/get" -> Reply.Json(200, """{"output":null}""")
+                else -> Reply.Json(404, "{}")
+            }
+        }
+        withFixture(fixture) {
+            assertEquals("/work/cold-boot", OpenCodeClient.liveValue.defaultDirectory(fixture.server))
+            assertEquals(emptyList<Any>(), OpenCodeClient.liveValue.runningShells(fixture.server, "/work/cold-boot"))
+            assertEquals(null, OpenCodeClient.liveValue.goal(fixture.server, "/work/cold-boot", "ses_1"))
+            assertEquals(
+                listOf("GET /api/location", "GET /api/shell", "POST /api/rpc/opencode.goal/get"),
+                fixture.requests.map { it.route },
+            )
+            assertTrue(fixture.requests.all { it.timeoutInterval == LOCATION_BOOT_TIMEOUT.inWholeMilliseconds / 1000.0 })
+        }
+    }
+
     @Test fun homeAttentionAsksHotDirectoriesAtOnce() = runBlocking {
         val fixture = WireFixture { request ->
             if (request.queryValue("location[directory]") == "/booting") {
@@ -769,7 +852,7 @@ class WireRequestTests {
         withFixture(failing) {
             val catalog = OpenCodeClient.liveValue.modelCatalog(failing.server, "/work/no-default")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
-            assertEquals("OpenAI", catalog.models.single().providerTitle)
+            assertEquals("openai", catalog.models.single().providerTitle)
             assertNull(catalog.defaultModel)
         }
     }
@@ -873,6 +956,41 @@ class WireRequestTests {
     }
 
     @Test
+    fun serializerDecodingMapsFailuresLikeElementDecoding() = runTest {
+        val body = """{"output":"caf\u00e9","cursor":5,"size":5,"extra":true}""".toByteArray()
+        assertEquals(OpenCodeShellOutputPage("caf\u00e9", 5, 5), decodedAs<OpenCodeShellOutputPage>(body))
+
+        val contract = OpenCodeClientError.contractMismatch()
+        for (bad in listOf("", "{", """{"output":"x"}""", """{"output":"x","cursor":"many","size":1}""", "[]")) {
+            assertEquals(bad, contract, expectClientError { decodedAs<OpenCodeShellOutputPage>(bad.toByteArray()) })
+        }
+        assertEquals(
+            "The page does not match the current OpenCode V2 contract.",
+            expectClientError { decodedAs<OpenCodeShellOutputPage>("{}".toByteArray(), "page") }.message,
+        )
+
+        fun failing(error: Throwable) = object : KSerializer<String> by String.serializer() {
+            override fun deserialize(decoder: Decoder): String = throw error
+        }
+        assertEquals(contract, expectClientError { decoded("\"x\"".toByteArray(), failing(IllegalStateException())) })
+        assertEquals(
+            "The server\u2019s response is too large for this device.",
+            expectClientError { decoded("\"x\"".toByteArray(), failing(OutOfMemoryError())) }.message,
+        )
+    }
+
+    @Test
+    fun serializerDecodingReadsRawUtf8Bytes() {
+        val text = "café ☕ 🚀"
+        val bytes = "\"$text\"".encodeToByteArray()
+        assertEquals(16, bytes.size)
+        assertEquals(text, decoded(bytes, String.serializer()))
+
+        val body = """{"output":"$text","cursor":14,"size":14}""".encodeToByteArray()
+        assertEquals(OpenCodeShellOutputPage(text, 14, 14), decodedAs<OpenCodeShellOutputPage>(body))
+    }
+
+    @Test
     fun aMessageTooLargeToEncodeIsAnError() = runTest {
         val tooLarge = "This message is too large to send from this device."
         val pdf = OpenCodeOutgoingAttachment(data = ByteArray(17), mime = "application/pdf", name = "Big.pdf")
@@ -880,5 +998,158 @@ class WireRequestTests {
         assertEquals(tooLarge, expectClientError { encodedPrompt(listOf(pdf), maxBytes = 16) { fail("encoded"); ByteArray(0) } }.message)
         assertEquals(tooLarge, expectClientError { encodedPrompt(emptyList(), maxBytes = 16) { throw OutOfMemoryError() } }.message)
         assertEquals(1, encodedPrompt(listOf(reference), maxBytes = 16) { ByteArray(1) }.size)
+    }
+
+    private fun transportOf(client: okhttp3.OkHttpClient) = OpenCodeTransport(client, client, client, client)
+
+    @Test
+    fun aDeadlineEndsACallThatKeepsTrickling() = runBlocking {
+        MockWebServer().use { http ->
+            http.enqueue(MockResponse().setBody("x".repeat(200)).throttleBody(1, 50, TimeUnit.MILLISECONDS))
+            http.start()
+            val server = OpenCodeServer(url = "http://127.0.0.1:${http.port}", username = "user", password = "secret")
+            val started = System.nanoTime()
+            val error = expectClientError {
+                perform("/api/session", timeout = 5.seconds, retry = RetryPolicy.once, server = server, deadline = 300.milliseconds)
+            }
+            assertEquals(TransportFailure.TimedOut, error.transport)
+            assertEquals(1, http.requestCount)
+            assertTrue((System.nanoTime() - started) / 1_000_000 < 5_000)
+        }
+    }
+
+    @Test
+    fun aDeadlineSpansRetriesAndLeavesTheLinkAlone() = runBlocking {
+        val budgets = mutableListOf<Long>()
+        val client = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            budgets += TimeUnit.NANOSECONDS.toMillis(chain.call().timeout().timeoutNanos())
+            if (budgets.size == 1) {
+                Thread.sleep(100)
+                throw java.net.SocketException("reset")
+            }
+            Thread.sleep(budgets.last() + 20)
+            throw java.io.InterruptedIOException("timeout")
+        }.build()
+        val server = OpenCodeServer(url = "http://127.0.0.1:9", username = "user", password = "secret")
+        var failures = 0
+        val link = ServerLinkClient.testValue.copy(requestFailed = { _, _, _ -> failures++ }, noteTimeout = { fail("The deadline is not a link timeout") })
+        val retry = RetryPolicy(maxAttempts = 5, baseDelay = Duration.ZERO, maxDelay = Duration.ZERO, retryWindow = null)
+        withDependenciesSuspending({ this[OpenCodeTransport] = transportOf(client); this[ServerLinkClient] = link; this[Clock] = ImmediateClock() }) {
+            NetworkRetry.environment.withValue(RetryEnvironment.online()) {
+                val error = expectClientError { perform("/api/session", retry = retry, server = server, deadline = 400.milliseconds) }
+                assertEquals(TransportFailure.TimedOut, error.transport)
+            }
+            assertEquals(2, budgets.size)
+            assertEquals("Only the reset counts against the link", 1, failures)
+            assertTrue("$budgets", budgets[1] <= budgets[0] - 90)
+            for (invalid in listOf(Duration.ZERO, (-1).seconds)) {
+                assertTrue(runCatching { perform("/api/session", server = server, deadline = invalid) }.exceptionOrNull() is IllegalArgumentException)
+            }
+        }
+    }
+
+    @Test
+    fun aRetryWaitThatOutlastsTheDeadlineTimesOutAtOnce() = runBlocking {
+        var calls = 0
+        var status: Int? = null
+        val client = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            calls++
+            val code = status ?: throw java.net.SocketException("reset")
+            okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
+                .code(code).message("").header("Retry-After", "30").body("".toResponseBody()).build()
+        }.build()
+        val server = OpenCodeServer(url = "http://127.0.0.1:9", username = "user", password = "secret")
+        val clock = ImmediateClock()
+        val slow = RetryPolicy(maxAttempts = 5, baseDelay = 60.seconds, maxDelay = 60.seconds, retryWindow = null)
+        val quick = slow.copy(baseDelay = 1.seconds, maxDelay = 1.seconds)
+        withDependenciesSuspending({ this[OpenCodeTransport] = transportOf(client); this[Clock] = clock }) {
+            NetworkRetry.environment.withValue(RetryEnvironment.online()) {
+                val backoff = expectClientError { perform("/api/session", retry = slow, server = server, deadline = 20.seconds) }
+                assertEquals(TransportFailure.TimedOut, backoff.transport)
+                assertEquals(1, calls)
+
+                status = 503
+                val retryAfter = expectClientError { perform("/api/session", retry = quick, server = server, deadline = 20.seconds) }
+                assertEquals(TransportFailure.TimedOut, retryAfter.transport)
+                assertEquals(2, calls)
+                assertEquals("No wait was started", Duration.ZERO, clock.now())
+
+                val unbounded = expectClientError { perform("/api/session", retry = quick.copy(maxAttempts = 2), server = server) }
+                assertEquals(503, unbounded.statusCode)
+                assertEquals(30.seconds, clock.now())
+            }
+            val offline = RetryEnvironment(random = { 0.5 }, isOffline = { true }, networkAvailable = { kotlinx.coroutines.awaitCancellation() })
+            NetworkRetry.environment.withValue(offline) {
+                val before = clock.now()
+                val error = expectClientError { perform("/api/session", retry = quick.copy(retryWindow = 300.seconds), server = server, deadline = 20.seconds) }
+                assertEquals(TransportFailure.TimedOut, error.transport)
+                assertTrue("${clock.now() - before}", clock.now() - before in 1.seconds..20.seconds)
+            }
+        }
+    }
+
+    @Test
+    fun onlyHistoryPagesCarryADeadline() = runBlocking {
+        val deadlines = mutableListOf<Long>()
+        val client = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            deadlines += Math.round(chain.call().timeout().timeoutNanos() / 1e9)
+            okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
+                .code(200).message("").body("""{"data":[]}""".toResponseBody()).build()
+        }.build()
+        val server = OpenCodeServer(url = "http://127.0.0.1:9", username = "user", password = "secret")
+        withDependenciesSuspending({ this[OpenCodeTransport] = transportOf(client) }) {
+            requestHistoryPage(server, "ses_1", "c1")
+            requestTranscript(server, "ses_1", 30)
+        }
+        assertEquals(listOf(120L, 0L), deadlines)
+    }
+    private class EndlessBody(private val size: Long) : okio.Source {
+        var read = 0L
+        private val chunk = ByteArray(8192)
+
+        override fun read(sink: okio.Buffer, byteCount: Long): Long {
+            if (read == size) return -1
+            val count = minOf(size - read, byteCount, chunk.size.toLong())
+            sink.write(chunk, 0, count.toInt())
+            read += count
+            return count
+        }
+
+        override fun timeout(): okio.Timeout = okio.Timeout.NONE
+        override fun close() {}
+    }
+
+    private suspend fun <T> serving(body: EndlessBody, declared: Long = -1, block: suspend (OpenCodeServer) -> T): T {
+        val client = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
+                .code(200).message("").body(body.buffer().asResponseBody(contentLength = declared)).build()
+        }.build()
+        return withDependenciesSuspending({ this[OpenCodeTransport] = transportOf(client) }) {
+            block(OpenCodeServer(url = "http://127.0.0.1:9", username = "user", password = "secret"))
+        }
+    }
+
+    /** Okio fills whole 8 KiB segments. */
+    private fun assertStoppedAtCap(cap: Long, read: Long) = assertTrue("read $read", read in cap + 1..cap + 8192)
+
+    @Test
+    fun mediaAndMarkdownImagesStopReadingPast25MiB() = runBlocking {
+        val cap = 25L * 1024 * 1024
+        val hash = "a".repeat(64)
+
+        val media = EndlessBody(cap * 4)
+        val error = expectClientError { serving(media) { MediaReferenceFetch.live(it, hash) } }
+        assertEquals("The server\u2019s response is too large for this device.", error.message)
+        assertStoppedAtCap(cap, media.read)
+
+        val image = EndlessBody(cap * 4)
+        assertNull(serving(image) { requestMarkdownImage(it, "/work", "a.png", null, MarkdownImageCache()) })
+        assertStoppedAtCap(cap, image.read)
+
+        val declared = EndlessBody(cap * 4)
+        assertNull(serving(declared, cap * 4) { requestMarkdownImage(it, "/work", "a.png", null, MarkdownImageCache()) })
+        assertEquals(0L, declared.read)
+
+        assertEquals(cap, serving(EndlessBody(cap)) { MediaReferenceFetch.live(it, hash) }.data.size.toLong())
     }
 }

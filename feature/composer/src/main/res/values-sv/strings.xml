@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Öppna texten</string>
+    <string name="composer_pasted_text_open_edit_action">Öppna texten för att visa eller redigera</string>
     <string name="composer_pasted_text_unwrap_description">Bryt inte rader</string>
     <string name="composer_pasted_text_wrap_description">Bryt rader</string>
+    <string name="composer_pasted_text_edited">Redigerad</string>
+    <string name="composer_pasted_text_more_description">Mer</string>
+    <string name="composer_pasted_text_discard_title">Släng ändringarna?</string>
+    <string name="composer_pasted_text_discard_confirm">Släng ändringarna</string>
+    <string name="composer_pasted_text_keep_editing">Fortsätt redigera</string>
+    <string name="composer_pasted_text_save_failed_title">Kunde inte spara ändringarna</string>
+    <string name="composer_pasted_text_save_failed_message">Den här inklistrade texten kan inte längre redigeras i utkastet. Kopiera dina ändringar innan du stänger för att behålla dem.</string>
+    <string name="composer_pasted_text_copy_text">Kopiera text</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Frågar inte igen för</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Visa vad agenten inte frågar om igen</string>
     <string name="composer_request_allow_once">Tillåt en gång</string>
     <string name="composer_request_sending_description">Skickar</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d till</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Begärt av %1$s</string>

@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">सर्वर ने अनपेक्षित प्रतिक्रिया भेजी।</string>
     <string name="media_file_error_over_limit">फ़ाइल डाउनलोड की आकार सीमा से बड़ी है।</string>
     <string name="media_file_error_size_unknown">सर्वर ने अटैचमेंट का आकार नहीं बताया।</string>
+    <string name="media_file_error_cancelled">डाउनलोड रद्द कर दिया गया।</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">डाउनलोड</string>
     <string name="media_file_downloading">डाउनलोड हो रहा है…</string>
     <string name="media_file_downloading_size">%1$s डाउनलोड हो रहा है</string>
     <string name="media_file_downloading_progress">%2$s में से %1$s डाउनलोड हो रहा है</string>

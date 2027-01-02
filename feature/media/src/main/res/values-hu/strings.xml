@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">A kiszolgáló váratlan választ küldött.</string>
     <string name="media_file_error_over_limit">A fájl meghaladja a letöltési méretkorlátot.</string>
     <string name="media_file_error_size_unknown">A kiszolgáló nem adta meg a melléklet méretét.</string>
+    <string name="media_file_error_cancelled">A letöltés megszakítva.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Letöltések</string>
     <string name="media_file_downloading">Letöltés…</string>
     <string name="media_file_downloading_size">Letöltés: %1$s</string>
     <string name="media_file_downloading_progress">Letöltés: %1$s / %2$s</string>

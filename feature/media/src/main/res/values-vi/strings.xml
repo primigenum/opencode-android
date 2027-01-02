@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Máy chủ gửi phản hồi không như mong đợi.</string>
     <string name="media_file_error_over_limit">Tệp vượt quá giới hạn dung lượng tải xuống.</string>
     <string name="media_file_error_size_unknown">Máy chủ không cho biết kích thước tệp đính kèm.</string>
+    <string name="media_file_error_cancelled">Quá trình tải xuống đã bị hủy.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Tải xuống</string>
     <string name="media_file_downloading">Đang tải xuống…</string>
     <string name="media_file_downloading_size">Đang tải xuống %1$s</string>
     <string name="media_file_downloading_progress">Đang tải xuống %1$s trên %2$s</string>

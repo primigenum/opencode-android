@@ -28,6 +28,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">เสร็จสิ้น</string>
     <string name="transcript_task_not_done_description">ยังไม่เสร็จ</string>
+    <string name="transcript_task_in_progress_description">กำลังดำเนินการ</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">รูปภาพ</string>

@@ -1,14 +1,20 @@
 package ai.opencode.server
 
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.server.live.awaitResponse
 import ai.opencode.server.live.decodeContextUsage
+import ai.opencode.server.live.perform
+import ai.opencode.server.live.withTimeout
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeContextUsage
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.model
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import org.junit.Assert.assertArrayEquals
@@ -18,7 +24,15 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import org.junit.Test
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.SocketTimeoutException
+import kotlin.concurrent.thread
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 class SessionSheetWireTests {
     @get:Rule val isolation = TestIsolationRule()
@@ -75,7 +89,7 @@ class SessionSheetWireTests {
             val client = OpenCodeClient.liveValue
             client.renameSession(fixture.server, "ses_1", "New title")
             client.compactSession(fixture.server, "ses_1")
-            val forked = client.forkSession(fixture.server, "ses_1")
+            val forked = client.forkSession(fixture.server, "ses_1", null)
             val exported = client.exportSession(fixture.server, "ses_1")
             val context = client.contextUsage(fixture.server, "ses_1")
 
@@ -95,6 +109,64 @@ class SessionSheetWireTests {
             assertEquals(json("{}"), requests[2].json())
             assertEquals("desc", requests[4].queryValue("order"))
             assertEquals("8", requests[4].queryValue("limit"))
+        } finally {
+            fixture.close()
+        }
+    }
+
+    @Test fun aForkSendsItsBoundaryAndWaitsAsLongAsDesktop() = runTest {
+        val info = """{"id":"ses_fork","projectID":"prj","title":"Forked","time":{"created":1,"updated":2},"location":{"directory":"/work/app"}}"""
+        val fixture = WireFixture { Reply.Json(200, """{"data":$info}""") }
+        try {
+            val client = OpenCodeClient.liveValue
+            assertEquals("ses_fork", client.forkSession(fixture.server, "ses_1", "msg_2").id)
+            client.forkSession(fixture.server, "ses_1", null)
+            val requests = fixture.requests
+            assertEquals(listOf("POST /api/session/ses_1/fork", "POST /api/session/ses_1/fork"), requests.map { it.route })
+            assertEquals(listOf(json("""{"before":"msg_2"}"""), json("{}")), requests.map { it.json() })
+            assertEquals(listOf(600.0, 600.0), requests.map { it.timeoutInterval })
+            assertEquals(listOf(10.0, 10.0), requests.map { it.connectTimeoutInterval })
+            assertEquals(listOf(10.0, 10.0), requests.map { it.writeTimeoutInterval })
+        } finally {
+            fixture.close()
+        }
+    }
+
+    @Test(timeout = 10_000) fun aStalledHandshakeGivesUpBeforeALongRead() = runBlocking {
+        ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { silent ->
+            val client = OkHttpClient().withTimeout(600.seconds, connectTimeout = 200.milliseconds)
+            val request = Request.Builder().url("https://127.0.0.1:${silent.localPort}/").build()
+            val error = runCatching { client.awaitResponse(request, handshakeTimeout = 200.milliseconds) }.exceptionOrNull()
+            assertTrue("$error", error is SocketTimeoutException)
+        }
+    }
+
+    @Test fun aSlowAnswerOutlastsTheConnectTimeout() = runBlocking {
+        ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { slow ->
+            thread(isDaemon = true) {
+                slow.accept().use { socket ->
+                    socket.getInputStream().read(ByteArray(4096))
+                    Thread.sleep(600)
+                    socket.getOutputStream().write("HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok".toByteArray())
+                }
+            }
+            val server = OpenCodeServer(url = "http://127.0.0.1:${slow.localPort}", username = "user", password = "secret")
+            val response = withContext(Dispatchers.Default) {
+                perform("/slow", method = "POST", timeout = 20.seconds, connectTimeout = 200.milliseconds, server = server)
+            }
+            assertEquals("ok", response.data.decodeToString())
+        }
+    }
+
+    @Test fun stagingAndClearingARevertWaitAsLongAsDesktop() = runTest {
+        val fixture = WireFixture { Reply.status(204) }
+        try {
+            val client = OpenCodeClient.liveValue
+            client.stageRevert(fixture.server, "ses_1", "msg_2")
+            client.clearRevert(fixture.server, "ses_1")
+            val requests = fixture.requests
+            assertEquals(listOf("POST /api/session/ses_1/revert/stage", "DELETE /api/session/ses_1/revert"), requests.map { it.route })
+            assertEquals(listOf(30.0, 30.0), requests.map { it.timeoutInterval })
         } finally {
             fixture.close()
         }

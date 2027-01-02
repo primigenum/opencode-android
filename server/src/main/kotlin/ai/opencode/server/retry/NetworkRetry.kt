@@ -26,6 +26,7 @@ import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeMark
 
 // The app's one retry policy for talking to the OpenCode server. Rationale, parameters, and the
 // audit of every call site.
@@ -385,6 +386,16 @@ class RetryPause internal constructor(
         }
     }
 
+    /** This pause when the next attempt can still start within [remaining]; a network wait is cut to fit. */
+    internal fun within(remaining: Duration): RetryPause? = when (kind) {
+        is Kind.Sleep -> if (remaining > kind.delay) this else null
+        is Kind.Network -> when {
+            remaining <= Duration.ZERO -> null
+            kind.limit != null && kind.limit <= remaining -> this
+            else -> RetryPause(Kind.Network(remaining), clock, environment)
+        }
+    }
+
     internal companion object {
         /** The first of two waits to finish; the other is cancelled. */
         suspend fun first(a: suspend () -> Boolean, b: suspend () -> Boolean): Boolean = coroutineScope {
@@ -460,7 +471,8 @@ object NetworkRetry {
      * throws is the last attempt's, with `attempts` counting every attempt. [reachable]
      * returns once the server answers again: after a connection failure it ends the wait
      * early. A wait after an HTTP status always runs its course. [label] names the request
-     * in the log ("POST /api/session/…/prompt").
+     * in the log ("POST /api/session/…/prompt"). No wait runs past [expiresAt]: one that
+     * would ends the loop as timed out.
      */
     suspend fun <T> run(
         policy: RetryPolicy? = null,
@@ -469,6 +481,7 @@ object NetworkRetry {
         clock: Clock? = null,
         environment: RetryEnvironment? = null,
         reachable: (suspend () -> Unit)? = null,
+        expiresAt: TimeMark? = null,
         operation: suspend (attempt: Int) -> T,
     ): T {
         val resolvedPolicy = policy ?: currentPolicy()
@@ -500,15 +513,27 @@ object NetworkRetry {
                     if (logs) AppLog.network.error { "$label gave up: ${error.logSummary} (${verdict.logSummary})" }
                     throw error
                 }
-                if (logs) AppLog.network.notice { "$label attempt $attempt failed: ${error.logSummary}; ${pause.kind.logSummary}" }
-                if (!pause.run(wake = if (error.transport == null) null else reachable)) {
+                val bounded = if (expiresAt == null) pause else pause.within(-expiresAt.elapsedNow())
+                if (bounded == null) {
+                    if (logs) AppLog.network.error { "$label gave up at its deadline: ${error.logSummary}" }
+                    throw error.pastDeadline()
+                }
+                if (logs) AppLog.network.notice { "$label attempt $attempt failed: ${error.logSummary}; ${bounded.kind.logSummary}" }
+                if (!bounded.run(wake = if (error.transport == null) null else reachable)) {
                     currentCoroutineContext().ensureActive()
                     if (logs) AppLog.network.error { "$label gave up waiting: ${error.logSummary}" }
-                    throw error
+                    throw if (bounded === pause) error else error.pastDeadline()
                 }
+                if (expiresAt?.hasPassedNow() == true) throw error.pastDeadline()
             }
         }
     }
+
+    private fun OpenCodeClientError.pastDeadline() = OpenCodeClientError.unreachable(TransportFailure.TimedOut).copy(
+        urlErrorCode = UrlErrorCode.TIMED_OUT,
+        attempts = attempts,
+        earlierAttemptMayHaveArrived = earlierAttemptMayHaveArrived,
+    )
 }
 
 /** Runs [block] with every `OpenCodeClient` request in it on [policy]. */

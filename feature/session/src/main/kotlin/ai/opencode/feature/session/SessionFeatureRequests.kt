@@ -4,6 +4,7 @@ import ai.opencode.core.store.map
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.RequestAnswering
+import ai.opencode.feature.composer.RequestArrivalGuard
 import ai.opencode.feature.composer.RequestReplies
 import ai.opencode.feature.composer.RequestBar
 import ai.opencode.feature.composer.RequestDockFeature
@@ -19,6 +20,8 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePermissionRequest
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlin.time.Duration.Companion.seconds
 import ai.opencode.core.sound.SoundEffect
 import ai.opencode.core.experiments.ExperimentalFeature
@@ -58,13 +61,18 @@ internal fun SessionFeature.reduceRequests(state: State, action: Action): Reduce
             val result = action.result
             val requests = result.getOrNull()
             return if (requests != null) {
-                pendingRequestsLoaded(requests, state)
+                pendingRequestsLoaded(action.sessionID, requests, state)
             } else {
                 val error = result.exceptionOrNull()
                     ?.let { it as? OpenCodeClientError ?: it.message?.let(::OpenCodeClientError) }
                     ?: OpenCodeClientError.unreachable()
                 pendingRequestsFailed(error, state)
             }
+        }
+
+        is Action.AutoAcceptFailed -> {
+            val inFamily = state.session?.id == action.sessionID || state.familySessions.any { it.id == action.sessionID }
+            return if (inFamily) autoAcceptFailed(action.permission, action.arrival, state) else Reduced(state)
         }
 
         is Action.RequestsConnectionChanged -> {
@@ -114,40 +122,110 @@ internal fun SessionFeature.reduceRequests(state: State, action: Action): Reduce
     }
 }
 
-private fun SessionFeature.pendingRequestsLoaded(fetched: OpenCodePendingRequests, state: State): Reduced<State, Action> {
+/** Where an automatic reply to one permission request stands. A failed one is left to the person. */
+enum class AutoAcceptAttempt { Sent, Failed }
+
+/** How a request's arrival in the dock is announced. */
+enum class RequestArrival { Quiet, Waiting, Live }
+
+private fun SessionFeature.pendingRequestsLoaded(sessionID: String, fetched: OpenCodePendingRequests, state: State): Reduced<State, Action> {
+    // Requests dock in the composer's place; nothing opens on its own. A catch-up card's waiting
+    // requests were already there.
+    val arrival = when {
+        !state.readsOnView && !state.hasLoadedPendingRequests -> RequestArrival.Quiet
+        state.requestArrivalsAreLive -> RequestArrival.Live
+        else -> RequestArrival.Waiting
+    }
     var requests = fetched
     var accepting: Effect<Action> = Effect.none()
-    if (fetched.permissions.isNotEmpty() && experimentalFeatures(ExperimentalFeature.autoAcceptPermissions)) {
-        requests = fetched.copy(permissions = emptyList())
-        val server = state.server
-        accepting = Effect.run {
-            for (permission in fetched.permissions) {
-                try {
-                    openCodeClient.replyPermission(server, permission.sessionID, permission.id, OpenCodePermissionReply.Once, null)
-                } catch (error: OpenCodeClientError) {
-                    AppLog.app.notice { "Auto-accept failed: ${error.logSummary}" }
+    var attempts = state.autoAcceptAttempts
+    if (attempts.isNotEmpty()) {
+        val pending = fetched.permissions.mapTo(HashSet()) { it.id }
+        attempts = attempts.filterKeys { it in pending }
+    }
+    val features = experimentalFeatures
+    val autoAccepts = fetched.permissions.isNotEmpty() && features(ExperimentalFeature.autoAcceptPermissions)
+    if (!autoAccepts && AutoAcceptAttempt.Sent in attempts.values) {
+        attempts = attempts.mapValues { AutoAcceptAttempt.Failed }
+        accepting = Effect.cancel(SessionFeature.CancelID.AutoAccept)
+    }
+    if (autoAccepts) {
+        val docked = state.requestDock.permissionRequests.mapTo(HashSet()) { it.id }
+        val (asking, accepted) = fetched.permissions.partition {
+            it.requiresApproval || it.id in docked || attempts[it.id] == AutoAcceptAttempt.Failed
+        }
+        requests = fetched.copy(permissions = asking)
+        val sending = accepted.filter { it.id !in attempts && it.id !in state.requestDock.completedRequestIDs }
+        if (sending.isNotEmpty()) {
+            attempts = attempts + sending.associate { it.id to AutoAcceptAttempt.Sent }
+            val server = state.server
+            accepting = Effect.run<Action> { send ->
+                for (permission in sending) {
+                    currentCoroutineContext().ensureActive()
+                    val failed = if (!features(ExperimentalFeature.autoAcceptPermissions)) {
+                        true
+                    } else {
+                        try {
+                            openCodeClient.replyPermission(server, permission.sessionID, permission.id, OpenCodePermissionReply.Once, null)
+                            false
+                        } catch (error: OpenCodeClientError) {
+                            currentCoroutineContext().ensureActive()
+                            AppLog.app.notice { "Auto-accept failed: ${error.logSummary}" }
+                            !error.requestSettled
+                        } catch (error: Exception) {
+                            currentCoroutineContext().ensureActive()
+                            AppLog.app.notice { "Auto-accept failed: ${error::class.java.simpleName}" }
+                            true
+                        }
+                    }
+                    if (failed) send(Action.AutoAcceptFailed(sessionID, permission, arrival))
                 }
-            }
+            }.cancellable(SessionFeature.CancelID.AutoAccept)
         }
     }
     val reconciled = state.requestDock.reconciled(requests, state.familySessions.map { it.id }.toSet()) { dock ->
         restoringPersistedAnswers(dock, state)
     }
-    var next = state.copy(requestDock = reconciled.state)
+    var next = state.copy(requestDock = reconciled.state, autoAcceptAttempts = attempts)
     if (reconciled.clearedSelection && next.activePicker == State.ActivePicker.requests) next = next.copy(activePicker = null)
-    // Requests dock in the composer's place; nothing opens on its own. A catch-up card's waiting
-    // requests were already there.
-    val announcesArrivals = next.readsOnView || next.hasLoadedPendingRequests
     if (!next.readsOnView) next = next.copy(hasLoadedPendingRequests = true)
-    val arrivedLive = next.requestArrivalsAreLive
-    if (!arrivedLive) next = next.withRequestArrivalsAreLive(true)
+    if (!next.requestArrivalsAreLive) next = next.withRequestArrivalsAreLive(true)
+    announceArrival(reconciled.arrived, arrival, next)
+    return Reduced(next, accepting)
+}
+
+private fun SessionFeature.autoAcceptFailed(
+    permission: OpenCodePermissionRequest,
+    arrival: RequestArrival,
+    state: State,
+): Reduced<State, Action> {
+    if (state.autoAcceptAttempts[permission.id] != AutoAcceptAttempt.Sent) return Reduced(state)
+    val dock = state.requestDock
+    val requests = OpenCodePendingRequests(dock.permissionRequests.filter { it.id != permission.id } + permission, dock.formRequests)
+    val reconciled = dock.reconciled(requests, state.familySessions.map { it.id }.toSet()) { restoringPersistedAnswers(it, state) }
+    var next = state.copy(
+        requestDock = reconciled.state.copy(
+            requestLoadAttempt = dock.requestLoadAttempt,
+            requestFailureAwaitingReconnect = dock.requestFailureAwaitingReconnect,
+            requestLoadError = dock.requestLoadError,
+        ),
+        autoAcceptAttempts = state.autoAcceptAttempts + (permission.id to AutoAcceptAttempt.Failed),
+    )
+    if (reconciled.clearedSelection && next.activePicker == State.ActivePicker.requests) next = next.copy(activePicker = null)
+    announceArrival(reconciled.arrived, arrival, next)
+    return Reduced(next)
+}
+
+private fun SessionFeature.announceArrival(arrived: Boolean, arrival: RequestArrival, state: State) {
     // A call's bar takes the dock's place and has its own cues.
-    if (RequestAnswering.announcesArrival(reconciled.arrived, announcesArrivals, next.callOwnsAudio, next.isCovered, sceneWindow.isFront)) {
+    val announcesArrivals = arrival != RequestArrival.Quiet
+    if (RequestAnswering.announcesArrival(arrived, announcesArrivals, state.callOwnsAudio, state.isCovered, sceneWindow.isFront)) {
         haptics.play(Haptic.attention)
         // Never for what was already waiting when the screen opened or reconnected.
-        if (arrivedLive && experimentalFeatures(ExperimentalFeature.soundEffects)) soundEffects.play(SoundEffect.needsInput)
+        if (arrival == RequestArrival.Live && state.requestArrivalsAreLive && experimentalFeatures(ExperimentalFeature.soundEffects)) {
+            soundEffects.play(SoundEffect.needsInput)
+        }
     }
-    return Reduced(next, accepting)
 }
 
 private fun SessionFeature.pendingRequestsFailed(error: OpenCodeClientError, state: State): Reduced<State, Action> {
@@ -268,7 +346,8 @@ private fun SessionFeature.dismissRequest(state: State): Reduced<State, Action> 
 
 /** Sends the bar while it answers a request: the next page, the answer, or Deny/Dismiss with its words as what to do instead. */
 internal fun SessionFeature.sendRequestBar(state: State): Reduced<State, Action> {
-    if (state.dockRequestID == null || state.respondingRequestIDs.isNotEmpty()) return Reduced(state)
+    val id = state.dockRequestID
+    if (id == null || state.respondingRequestIDs.isNotEmpty() || RequestReplies.holdsAnswer(state.requestDock, id)) return Reduced(state)
     // Deny/Dismiss carries the bar's words, and stops a recording into it, as × does.
     if (state.requestBar is RequestBar.Decline) return dismissRequest(state)
     return dock(state, RequestReplies.sendRequestBar(state.requestDock, state.draft, reason = null, state.server, state.effectiveDirectory))
@@ -279,10 +358,9 @@ internal fun SessionFeature.sendRequestBar(state: State): Reduced<State, Action>
  * the composer back. A recording into an answer never outlives it: it ends with the page or
  * request it was for.
  */
-@Suppress("UNUSED_PARAMETER")
 internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State): Reduced<State, Action> {
     val new = state.answerContext
-    if (new.wants && !state.isAnsweringRequest) return Reduced(state.beginAnswering())
+    if (new.wants && !state.isAnsweringRequest) return Reduced(guardArrival(state.beginAnswering()))
     if (!state.isAnsweringRequest) return Reduced(state)
     if (!new.wants) {
         var next = state
@@ -297,9 +375,9 @@ internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State)
         val sent = sendIfUploadsFinished(next)
         return Reduced(sent.state, Effect.merge(stop, sent.effect))
     }
+    var next = if (old.requestID == new.requestID) state else guardArrival(state)
     // Compared with what the bar shows, not the last context: a reduce nested in another sees the same change twice.
-    if (state.answerShownTarget == new.target) return Reduced(state)
-    var next = state
+    if (next.answerShownTarget == new.target) return Reduced(next)
     // A hands-free recording's words so far stay with the page they were said on.
     val hold = next.dictationHold
     if (hold != null && hold.isLocked) next = next.withHeldDictation(hold)
@@ -310,4 +388,10 @@ internal fun SessionFeature.reconcileAnswering(old: AnswerContext, state: State)
         stop = stopped.effect
     }
     return Reduced(next.moveAnswer(), stop)
+}
+
+private fun SessionFeature.guardArrival(state: State): State {
+    val id = state.dockRequestID ?: return state
+    if (!sessionTimers.requestArrivalGuard) return state
+    return state.updateRequestDock { it.arrival(RequestArrivalGuard.Event.Docked(id, clock.now())) }
 }

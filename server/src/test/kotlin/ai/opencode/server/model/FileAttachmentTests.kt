@@ -106,6 +106,24 @@ class PromptPresentationTests {
     }
 
     @Test
+    fun mentionedInlinePdfAndAudioStayAttached() {
+        fun file(name: String, mime: String, source: String = """{"type":"inline"}""") =
+            """{"data":"aGk=","mime":"$mime","source":$source,"name":"$name","mention":{"start":0,"end":2,"text":"@f"}}"""
+        val files = listOf(
+            file("a.pdf", "application/pdf"),
+            file("b.mp3", "audio/mpeg"),
+            file("f.pdf", "Application/PDF; version=1.7"),
+            file("c.txt", "text/plain"),
+            file("d.zip", "application/zip"),
+            file("e.pdf", "application/pdf", """{"type":"uri","uri":"file:///p/e.pdf"}"""),
+        )
+        val items = OpenCodeClient.decodeTranscript(
+            """{"data":[{"id":"msg_1","type":"user","text":"@f","files":[${files.joinToString(",")}]}]}""".toByteArray(),
+        )
+        assertEquals(listOf("a.pdf", "b.mp3", "f.pdf"), items.filterIsInstance<OpenCodeTranscriptItem.UserFiles>().single().files.map { it.name })
+    }
+
+    @Test
     fun fileOnlyMessagesHaveNoBubble() {
         val items = OpenCodeClient.decodeTranscript(
             """

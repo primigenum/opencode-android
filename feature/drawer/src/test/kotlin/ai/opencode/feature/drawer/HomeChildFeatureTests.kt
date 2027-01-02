@@ -6,6 +6,9 @@ import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.drawer.HomeFeatureTestSupport.homeTest
+import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
+import ai.opencode.feature.drawer.HomeFeatureTestSupport.snapshot
 import ai.opencode.feature.settings.NotificationsStatus
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
@@ -13,21 +16,28 @@ import ai.opencode.feature.system.notifications.PushLevel
 import ai.opencode.feature.system.notifications.PushSetting
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.server.EventStreamOverflow
+import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.retry.NetworkPathClient
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -170,7 +180,7 @@ class HomeChildFeatureTests {
         }
         store.send(HomeConnectionFeature.Action.NetworkRerouted)
         store.receive(HomeConnectionFeature.Action.ConnectionLost)
-        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true) }
+        store.send(HomeConnectionFeature.Action.SceneEnteredBackground) { it.copy(isInBackground = true, backgroundGeneration = 1) }
         clock.advance(120.seconds)
         store.finish()
         assertEquals(1, subscriptions)
@@ -359,6 +369,148 @@ class HomeChildFeatureTests {
         assertEquals(1, subscriptions)
     }
 
+    @Test fun retryingAHostNameOnTheLocalNetworkAsksForAccessFirst() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val state = HomeConnectionFeature.State(server = server, connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected)
+            var answer = false
+            var asked = 0
+            var settings = 0
+            var address = "192.168.1.20"
+            val permission = LocalNetworkPermission(isGranted = { false }, openSettings = { settings += 1 }) { listOf(address) }
+            permission.register { asked += 1; answer }
+            val store = TestStore(state, HomeConnectionFeature(), this) {
+                this[Clock] = TestClock()
+                this[LocalNetworkPermission] = permission
+            }
+            store.send(HomeConnectionFeature.Action.RetryConnectionTapped)
+            store.receive(HomeConnectionFeature.Action.RetryConnectionBlocked)
+            store.finish()
+            assertEquals(1 to 1, asked to settings)
+
+            answer = true
+            store.send(HomeConnectionFeature.Action.RetryConnectionTapped)
+            store.receive(HomeConnectionFeature.Action.RetryConnectionBlocked)
+            store.receive(HomeConnectionFeature.Action.RetryConnectionAllowed) {
+                it.copy(connectionStatus = HomeConnectionFeature.State.ConnectionStatus.reconnecting, showsRecovery = true, isRecovering = true)
+            }
+            assertEquals(2 to 1, asked to settings)
+
+            address = "203.0.113.9"
+            store.send(HomeConnectionFeature.Action.RetryConnectionTapped)
+            store.receive(HomeConnectionFeature.Action.RetryConnectionAllowed)
+            assertEquals(2 to 1, asked to settings)
+            store.skipInFlightEffects()
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test fun leavingOrReconnectingCancelsTheLocalNetworkCheck() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val offline = HomeConnectionFeature.State(
+                server = server,
+                isStreaming = true,
+                connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected,
+            )
+            val resets = listOf(
+                offline to HomeConnectionFeature.Action.SceneEnteredBackground,
+                offline.copy(isEventStreamLive = true) to HomeConnectionFeature.Action.SceneEnteredBackground,
+                offline to HomeConnectionFeature.Action.SceneBecameActive,
+                offline.copy(isStreaming = false) to HomeConnectionFeature.Action.SceneBecameActive,
+                offline to HomeConnectionFeature.Action.RetryConnectionAllowed,
+                offline to HomeConnectionFeature.Action.ServerConnected(server),
+                offline to HomeConnectionFeature.Action.NetworkRerouted,
+                offline.copy(isStreaming = false) to HomeConnectionFeature.Action.NetworkRerouted,
+                offline to HomeConnectionFeature.Action.Task,
+                offline to HomeConnectionFeature.Action.EventStreamFailed(OpenCodeClientError("Sign-in failed", statusCode = 401)),
+            )
+            for ((state, reset) in resets) {
+                val answer = CompletableDeferred<List<String>>()
+                var checking = false
+                var prompted = 0
+                val permission = LocalNetworkPermission(isGranted = { false }, openSettings = { prompted += 1 }) {
+                    checking = true
+                    try { answer.await() } finally { checking = false }
+                }
+                permission.register { prompted += 1; false }
+                val store = TestStore(state, HomeConnectionFeature(), this) {
+                    this[Clock] = TestClock()
+                    this[LocalNetworkPermission] = permission
+                    this[OpenCodeClient] = this[OpenCodeClient].copy(events = { flow { awaitCancellation() } })
+                }
+                store.exhaustive = false
+                store.send(HomeConnectionFeature.Action.RetryConnectionTapped)
+                store.send(HomeConnectionFeature.Action.SnapshotFailed)
+                store.send(HomeConnectionFeature.Action.ConnectionLost)
+                assertTrue("A failed attempt keeps the check", checking)
+
+                store.send(reset)
+                assertFalse("$reset cancels the check", checking)
+                answer.complete(listOf("192.168.1.20"))
+                store.skipReceivedActions()
+                assertEquals("$reset", 0, prompted)
+                store.skipInFlightEffects()
+            }
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test fun aLoadedSnapshotCancelsTheLocalNetworkCheck() = homeTest { h ->
+        val state = h.state {
+            val base = HomeFeature.State(server, snapshot(emptyList()))
+            base.copy(connection = base.connection.copy(connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected))
+        }
+        var checking = false
+        val store = h.store(state) {
+            this[Clock] = TestClock()
+            this[LocalNetworkPermission] = LocalNetworkPermission(isGranted = { false }, openSettings = {}) {
+                checking = true
+                try { awaitCancellation() } finally { checking = false }
+            }
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(homeAttention = { _, _, _ -> emptySet() })
+        }
+        store.exhaustive = false
+        store.send(HomeFeature.Action.RetryConnectionTapped)
+        settle()
+        assertTrue(checking)
+        store.send(HomeFeature.Action.SnapshotRefreshed(snapshot(emptyList())))
+        settle()
+        assertTrue(store.state.isConnected)
+        assertFalse(checking)
+        store.skipInFlightEffects()
+    }
+
+    @Test fun closingTheLocalNetworkPromptKeepsItsAnswer() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val state = HomeConnectionFeature.State(server = server, connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected)
+            for (allowed in listOf(false, true)) {
+                val answer = CompletableDeferred<Boolean>()
+                var settings = 0
+                val permission = LocalNetworkPermission(isGranted = { false }, openSettings = { settings += 1 }) { listOf("192.168.1.20") }
+                permission.register { answer.await() }
+                val store = TestStore(state, HomeConnectionFeature(), this) {
+                    this[Clock] = TestClock()
+                    this[LocalNetworkPermission] = permission
+                }
+                store.send(HomeConnectionFeature.Action.RetryConnectionTapped)
+                store.receive(HomeConnectionFeature.Action.RetryConnectionBlocked)
+                store.send(HomeConnectionFeature.Action.SceneBecameActive) {
+                    it.copy(connectionStatus = HomeConnectionFeature.State.ConnectionStatus.reconnecting, isRecovering = true)
+                }
+                answer.complete(allowed)
+                if (allowed) store.receive(HomeConnectionFeature.Action.RetryConnectionAllowed) { it.copy(showsRecovery = true) }
+                store.skipInFlightEffects()
+                assertEquals(if (allowed) 0 else 1, settings)
+            }
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     @Test fun reconnectingClearsRejectedCredentials() = runTest {
         val state = HomeConnectionFeature.State(
             server = server,
@@ -426,7 +578,7 @@ class HomeChildFeatureTests {
             it.copy(isEventStreamLive = false, isRecovering = true, recoveryFailures = 1)
         }
         store.send(HomeConnectionFeature.Action.SceneEnteredBackground) {
-            it.copy(isInBackground = true, isRecovering = false, recoveryFailures = 0)
+            it.copy(isInBackground = true, backgroundGeneration = 1, isRecovering = false, recoveryFailures = 0)
         }
         clock.advance(HomeFeature.lastKnownActivityLifetime)
         store.receive(HomeConnectionFeature.Action.LastKnownActivityExpired) { it.copy(lastKnownActivityDeadline = null) }

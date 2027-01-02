@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Deschide textul</string>
+    <string name="composer_pasted_text_open_edit_action">Deschide textul pentru a-l vedea sau edita</string>
     <string name="composer_pasted_text_unwrap_description">Nu împărți textul pe rânduri</string>
     <string name="composer_pasted_text_wrap_description">Împarte textul pe rânduri</string>
+    <string name="composer_pasted_text_edited">Editat</string>
+    <string name="composer_pasted_text_more_description">Mai multe</string>
+    <string name="composer_pasted_text_discard_title">Renunți la modificări?</string>
+    <string name="composer_pasted_text_discard_confirm">Renunță la modificări</string>
+    <string name="composer_pasted_text_keep_editing">Continuă editarea</string>
+    <string name="composer_pasted_text_save_failed_title">Nu s-au putut salva modificările</string>
+    <string name="composer_pasted_text_save_failed_message">Acest text lipit nu mai poate fi editat în ciornă. Copiază modificările înainte de a închide pentru a le păstra.</string>
+    <string name="composer_pasted_text_copy_text">Copiază textul</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Nu se va mai cere permisiunea pentru</string>
@@ -85,6 +94,8 @@
     <string name="composer_request_show_scope_action">Arată pentru ce nu se va mai cere permisiunea</string>
     <string name="composer_request_allow_once">Permite o dată</string>
     <string name="composer_request_sending_description">Se trimite</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d în plus</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Solicitat de %1$s</string>

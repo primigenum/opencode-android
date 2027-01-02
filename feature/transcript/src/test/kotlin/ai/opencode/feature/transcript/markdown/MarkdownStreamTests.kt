@@ -218,6 +218,11 @@ class MarkdownStreamTests {
             "**Bold heading:** details" to "**Bold heading:** details",
             "***both" to "***both***",
             "~~gone" to "~~gone~~",
+            "~~gone~" to "~~gone~~",
+            "~~gone~ " to "~~gone~~",
+            "~~a ~" to "~~a~~",
+            "~~gone~`" to "~~gone~~",
+            "about ~5ms" to "about ~5ms",
             "snake_case_name" to "snake_case_name",
             "costs \$5 and **x" to "costs \$5 and **x**",
             "`a` and `b" to "`a` and `b`",
@@ -227,6 +232,17 @@ class MarkdownStreamTests {
         )) {
             assertEquals(raw, healed, MarkdownTailHeal.heal(raw))
         }
+    }
+
+    @Test fun onlyDoubleTildesStrikeThrough() {
+        for (markdown in listOf("~a~", "Takes ~5 or ~10~ minutes", "~~~a~~~", "~~a~")) {
+            val text = InlineMarkdownParser.parse(markdown)
+            assertEquals(markdown, text.text)
+            assertTrue(markdown, text.runs.none { it.strikethrough })
+        }
+        val struck = InlineMarkdownParser.parse("~~a ~b~ c~~")
+        assertEquals("a ~b~ c", struck.text)
+        assertTrue(struck.runs.all { it.strikethrough })
     }
 
     @Test fun healsOnlyTheLastBlock() {
@@ -267,7 +283,7 @@ class MarkdownStreamTests {
         /** Tricky Markdown whose block boundaries can move as text arrives. */
         val corpus: List<String> = listOf(
             "## Plan\n\nKeep **stable identities** while the reply grows. Read `Sources/Session.swift` and [the spec](docs/spec.pdf).\nA second line of the *same* paragraph.\n\nThird paragraph with [a link that is long](https://example.com/a/long/path?query=1) inside.",
-            "1. **First**\n   - `Sources/One.swift`\n   - nested two\n     - deeper\n2. Second\n\n- [ ] Open **task**\n  - [x] Done `Sources/One.swift`\n- [X] Uppercase\n\nAfter list\n  - indented after a paragraph\n",
+            "1. **First**\n   - `Sources/One.swift`\n   - nested two\n     - deeper\n2. Second\n\n- [ ] Open **task**\n- [~] Active *task*\n  - [x] Done `Sources/One.swift`\n- [X] Uppercase\n\nAfter list\n  - indented after a paragraph\n",
             "- a\n\n  - b after a blank\n\n> quote between\n\n  - c keeps the nesting\n\nPara resets\n\n  - d starts fresh\n\n12. twelve\n13. thirteen\n\n    deep continuation\n",
             "| File | State |\n|---|---|\n| [report](reports/one.pdf) | **Ready** |\n| `a.swift` | done |\nAfter table\n\n| x |\n|--|\n| y |\n\n| not | a table\nbecause no separator",
             "Before\n\n```swift\nlet value = \"hello\"\n```\n\n```mermaid\ngraph TD; A-->B\n```\n\nText ```inline``` mid\n\n````\nfour\n````\n\n```\n```\n\n``````\n\nAfter\n\n```python\nprint('unclosed')\n",

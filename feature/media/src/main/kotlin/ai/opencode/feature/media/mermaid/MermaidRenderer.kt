@@ -219,24 +219,37 @@ class MermaidRenderer private constructor() {
     /** Pele's SVG and natural size (theme-independent). */
     private class PreparedDiagram(val svg: String, val width: Float, val height: Float)
 
-    /** Pele's layout of [source], from the cache or the page; a rejection is cached. */
+    /**
+     * Pele's layout of [source], from the cache or the page. A rejected source is tried once more
+     * as [MermaidRepair] fixes it; either result is cached under the original source.
+     */
     private suspend fun prepare(webView: WebView, source: String): PreparedDiagram {
         val hash = MermaidSyntax.hash(source)
         prepared[hash]?.let { return it.getOrThrow() }
+        var diagram = layOut(webView, source)
+        if (diagram == null) {
+            val repaired = MermaidRepair.repair(source)
+            if (repaired != source) diagram = layOut(webView, repaired)
+        }
+        if (diagram == null) {
+            rememberPrepared(Result.failure(MermaidRenderError.InvalidDiagram), hash)
+            throw MermaidRenderError.InvalidDiagram
+        }
+        rememberPrepared(Result.success(diagram), hash)
+        return diagram
+    }
+
+    /** Pele's layout of [source] in the page; null when Pele rejects it. */
+    private suspend fun layOut(webView: WebView, source: String): PreparedDiagram? {
         val call = "(() => { try { return window.__renderPele(${JSONObject.quote(source)}); } " +
             "catch (e) { return { failed: true }; } })()"
         val job = evaluateJSON(webView, call)
         val svg = job.optString("svg")
         val width = job.optDouble("width", 0.0)
         val height = job.optDouble("height", 0.0)
-        if (job.optBoolean("failed") || svg.isEmpty() || !(width > 0) || !(height > 0)) {
-            rememberPrepared(Result.failure(MermaidRenderError.InvalidDiagram), hash)
-            throw MermaidRenderError.InvalidDiagram
-        }
+        if (job.optBoolean("failed") || svg.isEmpty() || !(width > 0) || !(height > 0)) return null
         val fit = min(1.0, min(4000.0 / width, 4000.0 / height))
-        val diagram = PreparedDiagram(svg, ceil(width * fit + 32).toFloat(), ceil(height * fit + 32).toFloat())
-        rememberPrepared(Result.success(diagram), hash)
-        return diagram
+        return PreparedDiagram(svg, ceil(width * fit + 32).toFloat(), ceil(height * fit + 32).toFloat())
     }
 
     private fun rememberPrepared(result: Result<PreparedDiagram>, hash: String) {

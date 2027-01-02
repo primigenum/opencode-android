@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Серверот испрати неочекуван одговор.</string>
     <string name="media_file_error_over_limit">Датотеката го надминува ограничувањето за преземање.</string>
     <string name="media_file_error_size_unknown">Серверот не ја пријави големината на прилогот.</string>
+    <string name="media_file_error_cancelled">Преземањето е откажано.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Преземања</string>
     <string name="media_file_downloading">Се презема…</string>
     <string name="media_file_downloading_size">Се презема %1$s</string>
     <string name="media_file_downloading_progress">Се презема %1$s од %2$s</string>

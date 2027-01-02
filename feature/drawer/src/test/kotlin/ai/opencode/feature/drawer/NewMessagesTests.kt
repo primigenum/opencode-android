@@ -111,8 +111,10 @@ class NewMessagesTests {
         }
         store.exhaustive = false
         store.send(HomeFeature.Action.SceneEnteredBackground)
+        store.receive(HomeFeature.Action.LiveUpdatesHoldEnded(1))
         store.finish()
         assertEquals(listOf(HomeFeature.liveUpdatesAfterLeaving), held.toList())
+        assertEquals(false, store.state.isEventStreamLive)
     }
 
     // region The read watermarks, Catch Up and the covered screen

@@ -31,6 +31,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Gotowe</string>
     <string name="transcript_task_not_done_description">Niegotowe</string>
+    <string name="transcript_task_in_progress_description">W toku</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Obraz</string>

@@ -606,6 +606,13 @@ private fun SessionFeature.refreshResponse(
         } else if (refresh.observedIsRead) {
             s = s.adoptServerModel(observed.model)
         }
+        if (!refresh.observedIsRead || inFlight.agentChanged) {
+            observed = observed.copy(agent = current.agent)
+        } else {
+            val (adopted, kept) = s.adoptServerAgent(observed)
+            s = adopted
+            observed = kept
+        }
     }
     s = s.updateObservedSession(observed)
     return Reduced(
@@ -731,7 +738,7 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
             Effect.cancel(
                 listOf(
                     CancelID.Models, CancelID.Requests, CancelID.Inbox, CancelID.InboxFetch, CancelID.PromptEcho,
-                    CancelID.RequestsRetry, CancelID.RequestsChanged, CancelID.Freshness, CancelID.Watchdog,
+                    CancelID.RequestsRetry, CancelID.RequestsChanged, CancelID.AutoAccept, CancelID.Freshness, CancelID.Watchdog,
                     CancelID.EarlierHistory, CancelID.FamilyRefresh, CancelID.Shells, CancelID.Jobs, CancelID.Goal, CancelID.Revert,
                     CancelID.BackgroundHint, CancelID.ViewReceipt, CancelID.ResyncDelay, CancelID.ResyncMinimum,
                     CancelID.AutocompleteCatalog, CancelID.AutocompleteCommands,
@@ -745,7 +752,8 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
         if (sessionTimers.watchdog || s.watchdogSchedule != null) {
             s = s.copy(watchdogSchedule = null, watchdogGeneration = s.watchdogGeneration + 1)
         }
-        s = s.copy(isUndoingLastMessage = false, familyRead = CoalescedRead()).supersedeRunWork()
+        s = s.copy(isUndoingLastMessage = false, familyRead = CoalescedRead()).supersedeRunWork().droppingAgentApply(AgentApply.Source.Command)
+        if (s.autoAcceptAttempts.isNotEmpty()) s = s.copy(autoAcceptAttempts = s.autoAcceptAttempts.filterValues { it == AutoAcceptAttempt.Failed })
     }
     s = s.copy(inheritsLiveWork = false)
     val dictation = dictation

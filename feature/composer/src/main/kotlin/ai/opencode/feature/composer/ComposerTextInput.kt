@@ -818,18 +818,27 @@ fun ComposerTextInput(
         )
     }
 
-    // Under the open drawer no edit reaches the composer.
-    val holdTransformation = remember {
+    // Under the open drawer no edit reaches the composer; long edits become Pasted Text cards.
+    val editTransformation = remember {
         object : InputTransformation {
             override fun TextFieldBuffer.transformInput() {
                 if (held) {
                     revertAllChanges()
                     return
                 }
+                val longPaste = currentOnLongTextPaste ?: return
+                if (changes.changeCount != 1) return
+                val range = changes.getRange(0)
+                if (range.length <= PastedText.LINE_LIMIT) return
+                val replacement = asCharSequence().subSequence(range.start, range.end).toString()
+                if (PastedText.isLong(replacement)) {
+                    revertAllChanges()
+                    longPaste(replacement)
+                }
             }
         }
     }
-    val inputTransformation = (autocompleteBridge?.let { holdTransformation.then(it.inputTransformation) } ?: holdTransformation)
+    val inputTransformation = (autocompleteBridge?.let { editTransformation.then(it.inputTransformation) } ?: editTransformation)
         .then(PerfKeystroke)
 
     fun insertNonSendNewline() {

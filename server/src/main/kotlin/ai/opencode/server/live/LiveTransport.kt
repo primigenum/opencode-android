@@ -26,25 +26,38 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.serializer
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.Connection
+import okhttp3.EventListener
+import okhttp3.Handshake
 import okhttp3.HttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import okio.AsyncTimeout
+import java.io.ByteArrayInputStream
 import java.io.IOException
+import java.net.InetSocketAddress
+import java.net.Proxy
+import java.net.SocketTimeoutException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /** Response bytes with the identity of the request that fetched them. */
 internal class MeasuredResponse(val data: ByteArray, val requestID: String, val correlation: NetworkRetry.Correlation) {
@@ -89,14 +102,18 @@ internal inline fun <reified T> encodedBody(value: T, name: String = "request"):
 
 /** Decodes with a JSON-element walker; any shape mismatch is the V2-contract error. */
 internal fun <T> decoded(data: ByteArray, name: String = "server response", decode: (JsonElement) -> T): T =
-    try { decode(WireJson.parseToJsonElement(data.decodeToString())) } catch (_: Exception) {
+    mappingDecodeErrors(name) { decode(WireJson.parseToJsonElement(data.decodeToString())) }
+
+@OptIn(ExperimentalSerializationApi::class)
+internal fun <T> decoded(data: ByteArray, serializer: KSerializer<T>, name: String = "server response"): T =
+    mappingDecodeErrors(name) { WireJson.decodeFromStream(serializer, ByteArrayInputStream(data)) }
+
+private inline fun <T> mappingDecodeErrors(name: String, decode: () -> T): T =
+    try { decode() } catch (_: Exception) {
         throw OpenCodeClientError.contractMismatch(name)
     } catch (_: OutOfMemoryError) {
         throw OpenCodeClientError(localized(R.string.server_error_response_too_large))
     }
-
-internal fun <T> decoded(data: ByteArray, serializer: KSerializer<T>, name: String = "server response"): T =
-    decoded(data, name) { WireJson.decodeFromJsonElement(serializer, it) }
 
 internal inline fun <reified T> decodedAs(data: ByteArray, name: String = "server response"): T =
     decoded(data, serializer<T>(), name)
@@ -137,15 +154,75 @@ internal suspend fun Call.awaitResponse(maxBytes: Long = MAX_RESPONSE_BYTES): Ra
     })
 }
 
-internal fun OkHttpClient.withTimeout(timeout: Duration, followsRedirects: Boolean = true): OkHttpClient {
+internal val DEFAULT_TIMEOUT = 10.seconds
+
+internal fun OkHttpClient.withTimeout(timeout: Duration, followsRedirects: Boolean = true, connectTimeout: Duration = timeout): OkHttpClient {
     val millis = timeout.inWholeMilliseconds
+    val connectMillis = connectTimeout.inWholeMilliseconds
     return newBuilder()
-        .connectTimeout(millis, TimeUnit.MILLISECONDS)
+        .connectTimeout(connectMillis, TimeUnit.MILLISECONDS)
         .readTimeout(millis, TimeUnit.MILLISECONDS)
-        .writeTimeout(millis, TimeUnit.MILLISECONDS)
+        .writeTimeout(connectMillis, TimeUnit.MILLISECONDS)
         .followRedirects(followsRedirects)
         .followSslRedirects(followsRedirects)
         .build()
+}
+
+/** OkHttp bounds the TLS handshake by the read timeout, so a long read needs its own limit there. */
+private class HandshakeDeadline(private val call: Call, limit: Duration) : EventListener() {
+    @Volatile var expired = false
+        private set
+    private var armed = false
+    private val deadline = object : AsyncTimeout() {
+        override fun timedOut() {
+            expired = true
+            call.cancel()
+        }
+    }.apply { timeout(limit.inWholeMilliseconds, TimeUnit.MILLISECONDS) }
+
+    override fun secureConnectStart(call: Call) = synchronized(this) {
+        if (!armed && !expired) {
+            armed = true
+            deadline.enter()
+        }
+    }
+
+    override fun secureConnectEnd(call: Call, handshake: Handshake?) = disarm()
+
+    override fun connectFailed(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy, protocol: Protocol?, ioe: IOException) = disarm()
+
+    override fun connectionAcquired(call: Call, connection: Connection) = disarm()
+
+    fun disarm() = synchronized(this) {
+        if (armed) {
+            armed = false
+            deadline.exit()
+        }
+    }
+}
+
+private fun OkHttpClient.newCall(request: Request, expiresAt: TimeMark?): Call = newCall(request).also { call ->
+    if (expiresAt != null) {
+        // OkHttp reads a zero timeout as none.
+        call.timeout().timeout((-expiresAt.elapsedNow()).inWholeMilliseconds.coerceAtLeast(0) + 1, TimeUnit.MILLISECONDS)
+    }
+}
+internal suspend fun OkHttpClient.awaitResponse(request: Request, handshakeTimeout: Duration?, expiresAt: TimeMark? = null, maxBytes: Long = MAX_RESPONSE_BYTES): RawResponse {
+    if (handshakeTimeout == null) return newCall(request, expiresAt).awaitResponse(maxBytes)
+    var deadline: HandshakeDeadline? = null
+    val previous = eventListenerFactory
+    val client = newBuilder().eventListenerFactory { call ->
+        previous.create(call) + HandshakeDeadline(call, handshakeTimeout).also { deadline = it }
+    }.build()
+    val call = client.newCall(request, expiresAt)
+    try {
+        return call.awaitResponse(maxBytes)
+    } catch (error: IOException) {
+        if (deadline?.expired == true) throw SocketTimeoutException("TLS handshake timed out").apply { initCause(error) }
+        throw error
+    } finally {
+        deadline?.disarm()
+    }
 }
 
 internal fun requestBody(method: String, body: ByteArray?): RequestBody? = when {
@@ -184,16 +261,17 @@ internal suspend inline fun <reified T> request(
     query: List<Pair<String, String>> = emptyList(),
     method: String = "GET",
     body: ByteArray? = null,
-    timeout: Duration = 10.seconds,
+    timeout: Duration = DEFAULT_TIMEOUT,
     idempotency: RequestIdempotency? = null,
     retry: RetryPolicy? = null,
     followsRedirects: Boolean = true,
     isConnectionProbe: Boolean = false,
+    connectTimeout: Duration = timeout,
     server: OpenCodeServer,
 ): T {
     val response = perform(
         path, query, method, body, timeout, idempotency, retry, followsRedirects,
-        isConnectionProbe = isConnectionProbe, server = server,
+        isConnectionProbe = isConnectionProbe, connectTimeout = connectTimeout, server = server,
     )
     return decodedAs(response.data)
 }
@@ -211,21 +289,26 @@ internal suspend inline fun <reified T> capturedRequest(
 /**
  * Sends one request under the shared retry policy ([NetworkRetry]): transient failures are
  * sent again with backoff, a non-idempotent request only when it provably never reached the
- * server. [idempotency] defaults from the method; POSTs the server dedupes opt in.
+ * server. [idempotency] defaults from the method; POSTs the server dedupes opt in. [deadline]
+ * bounds every attempt together.
  */
 internal suspend fun perform(
     path: String,
     query: List<Pair<String, String>> = emptyList(),
     method: String = "GET",
     body: ByteArray? = null,
-    timeout: Duration = 10.seconds,
+    timeout: Duration = DEFAULT_TIMEOUT,
     idempotency: RequestIdempotency? = null,
     retry: RetryPolicy? = null,
     followsRedirects: Boolean = true,
     longPoll: Boolean = false,
     isConnectionProbe: Boolean = false,
+    connectTimeout: Duration = timeout,
     server: OpenCodeServer,
+    deadline: Duration? = null,
 ): MeasuredResponse {
+    require(deadline == null || deadline > Duration.ZERO) { "A deadline must be positive" }
+    val expiresAt = deadline?.let { TimeSource.Monotonic.markNow() + it }
     val url = server.endpoint(path, query) ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
     val contact = server.persistenceID
     val idempotency = idempotency ?: RequestIdempotency.forMethod(method)
@@ -241,6 +324,7 @@ internal suspend fun perform(
             idempotency = idempotency,
             label = "$method ${loggablePath(path)}",
             reachable = { ServerContact.shared.next(contact) },
+            expiresAt = expiresAt,
         ) {
             // Each attempt goes to whichever address answers now, so a retry follows the server
             // to the address a race just found. A probe tests the one address it was given.
@@ -251,8 +335,8 @@ internal suspend fun perform(
             val sentAt = clock.now()
             try {
                 performOnce(
-                    targetURL, path, method, body, timeout, followsRedirects, longPoll, isConnectionProbe,
-                    interruptibleSince = if (interruptible) epoch else null, server = target,
+                    targetURL, path, method, body, timeout, connectTimeout, followsRedirects, longPoll, isConnectionProbe,
+                    interruptibleSince = if (interruptible) epoch else null, server = target, expiresAt = expiresAt,
                 )
             } catch (error: OpenCodeClientError) {
                 // The address in use didn't answer: the next attempt races again.
@@ -278,8 +362,13 @@ internal suspend fun perform(
             }
         }
         throw failure
+    } catch (passed: DeadlinePassed) {
+        throw passed.error
     }
 }
+
+/** Leaves [NetworkRetry] without another attempt. */
+private class DeadlinePassed(val error: OpenCodeClientError) : Exception()
 
 private suspend fun performOnce(
     url: HttpUrl,
@@ -287,11 +376,13 @@ private suspend fun performOnce(
     method: String,
     body: ByteArray?,
     timeout: Duration,
+    connectTimeout: Duration,
     followsRedirects: Boolean,
     longPoll: Boolean,
     isConnectionProbe: Boolean,
     interruptibleSince: ServerLinkEpoch?,
     server: OpenCodeServer,
+    expiresAt: TimeMark?,
 ): MeasuredResponse {
     val result = attemptHttp(
         server = server,
@@ -301,10 +392,12 @@ private suspend fun performOnce(
         body = requestBody(method, body),
         pool = { if (longPoll) it.longPoll else it.request },
         timeout = timeout,
+        connectTimeout = connectTimeout,
         followsRedirects = followsRedirects,
         longPoll = longPoll,
         isConnectionProbe = isConnectionProbe,
         interruptibleSince = interruptibleSince,
+        expiresAt = expiresAt,
     )
     return MeasuredResponse(result.response.body, result.requestID, result.correlation)
 }
@@ -330,6 +423,7 @@ internal suspend fun attemptHttp(
     accept: String = "application/json",
     pool: (OpenCodeTransport) -> OkHttpClient = { it.request },
     timeout: Duration? = null,
+    connectTimeout: Duration? = null,
     followsRedirects: Boolean = true,
     longPoll: Boolean = false,
     isConnectionProbe: Boolean = false,
@@ -341,6 +435,8 @@ internal suspend fun attemptHttp(
     noteAnswer: Boolean = true,
     heardOrigin: Boolean = true,
     log: AttemptLog = AttemptLog.Route,
+    expiresAt: TimeMark? = null,
+    maxBytes: Long = MAX_RESPONSE_BYTES,
 ): AttemptResult {
     // Never contact a server that requires HTTPS over cleartext, password or not.
     if (server.requiresHTTPS && !url.isHttps) throw OpenCodeClientError("This server requires HTTPS.")
@@ -363,8 +459,9 @@ internal suspend fun attemptHttp(
     val response = try {
         val send: suspend () -> RawResponse = {
             val base = pool(transport)
-            val client = if (timeout != null) base.withTimeout(timeout, followsRedirects) else base
-            client.newCall(builder.build()).awaitResponse()
+            val connect = connectTimeout ?: timeout
+            val client = if (timeout != null) base.withTimeout(timeout, followsRedirects, connect ?: timeout) else base
+            client.awaitResponse(builder.build(), handshakeTimeout = connect?.takeIf { timeout != null && it < timeout }, expiresAt = expiresAt, maxBytes = maxBytes)
         }
         if (interruptibleSince != null) untilLinkChanges(interruptibleSince, server, link, send) else send()
     } catch (changed: LinkChanged) {
@@ -373,6 +470,9 @@ internal suspend fun attemptHttp(
         }
         throw OpenCodeClientError.unreachable(TransportFailure.Interrupted)
     } catch (error: IOException) {
+        if (expiresAt?.hasPassedNow() == true) {
+            throw DeadlinePassed(transportError(error, TransportFailure.TimedOut))
+        }
         val failure = if (contactFailure) TransportFailure.of(error, url, ServerContact.shared) else TransportFailure.of(error)
         if (noteTimeout && failure == TransportFailure.TimedOut && !longPoll && !isConnectionProbe && !NetworkRetry.environment.current().isOffline()) {
             link.noteTimeout()
@@ -394,14 +494,16 @@ internal suspend fun attemptHttp(
         if (uploadNotFound && response.code == 404 && !response.body.decodeToString().contains("Location")) {
             throw OpenCodeClientError.uploadsUnsupported
         }
-        val locationMissing = reportLocationMissing && OpenCodeClientError.isLocationMissing(response.code, response.body)
+        val notFoundTag = if (reportLocationMissing) OpenCodeClientError.notFoundTag(response.code, response.body) else null
+        val locationMissing = notFoundTag == "LocationNotFoundError"
         if (log == AttemptLog.Route) {
             AppLog.network.notice {
                 "$label: HTTP ${response.code}${if (locationMissing) " (location missing)" else ""} after ${(clock.now() - started).logSummary}"
             }
         }
         val requestFailure = if (reportLocationMissing) OpenCodeClientError.requestFailureMessage(response.body) else null
-        throw statusError(response.code, response.headers["Retry-After"], locationMissing, requestFailure)
+        val error = statusError(response.code, response.headers["Retry-After"], locationMissing, requestFailure)
+        throw if (notFoundTag == null) error else error.copy(notFoundTag = notFoundTag)
     }
     ServerContact.shared.heard(server.persistenceID, if (heardOrigin) response.url else null)
     if (noteAnswer) link.noteAnswer(if (isConnectionProbe) null else server.persistenceID)

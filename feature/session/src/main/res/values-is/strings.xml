@@ -9,6 +9,7 @@
     <string name="session_background_work_collapsed_description">Samandregið</string>
     <string name="session_background_work_expanded_description">Útvíkkað</string>
     <string name="session_background_work_open_subagent_label">Opna setu undirfulltrúans</string>
+    <string name="session_background_work_subagent_of">Undirfulltrúi fyrir %1$s</string>
     <string name="session_background_work_show_shell_label">Sýna úttak skeljarinnar</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Sýna markmiðið</string>

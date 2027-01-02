@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">පෙළ විවෘත කරන්න</string>
+    <string name="composer_pasted_text_open_edit_action">බැලීමට හෝ සංස්කරණය කිරීමට පෙළ විවෘත කරන්න</string>
     <string name="composer_pasted_text_unwrap_description">පේළි නවන්න එපා</string>
     <string name="composer_pasted_text_wrap_description">පේළි නවන්න</string>
+    <string name="composer_pasted_text_edited">සංස්කරණය කළා</string>
+    <string name="composer_pasted_text_more_description">තවත්</string>
+    <string name="composer_pasted_text_discard_title">වෙනස්කම් ඉවත දමන්නද?</string>
+    <string name="composer_pasted_text_discard_confirm">වෙනස්කම් ඉවත දමන්න</string>
+    <string name="composer_pasted_text_keep_editing">දිගටම සංස්කරණය කරන්න</string>
+    <string name="composer_pasted_text_save_failed_title">වෙනස්කම් සුරැකීමට නොහැකි විය</string>
+    <string name="composer_pasted_text_save_failed_message">මෙම ඇලවූ පෙළ තවදුරටත් කෙටුම්පතේ සංස්කරණය කළ නොහැක. ඔබේ සංස්කරණ තබා ගැනීම සඳහා වැසීමට පෙර ඒවා පිටපත් කරන්න.</string>
+    <string name="composer_pasted_text_copy_text">පෙළ පිටපත් කරන්න</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">මේවා සඳහා නැවත අසන්නේ නැහැ</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">නැවත නොඅසන දේ පෙන්වන්න</string>
     <string name="composer_request_allow_once">වරක් ඉඩ දෙන්න</string>
     <string name="composer_request_sending_description">යවමින්</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+තවත් %1$dක්</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s විසින් ඉල්ලන ලදී</string>

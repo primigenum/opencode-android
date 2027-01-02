@@ -138,7 +138,7 @@ class SessionFeatureTestsRendering {
     }
 
     @Test
-    fun quotingSelectionAddsQuoteCardsAndFocusesComposer() = sessionTest { h ->
+    fun quotingSelectionAddsQuoteCardsAndOpensComment() = sessionTest { h ->
         val haptics = HapticsRecorder()
         val store = h.store(h.makeState()) {
             this[HapticsClient] = haptics.client
@@ -147,7 +147,7 @@ class SessionFeatureTestsRendering {
         val first = ComposerQuote(id = UUID(0, 0).toString(), text = "First line\nSecond line")
 
         store.send(Action.QuoteTextTapped("\nFirst line\nSecond line\n\n")) {
-            it.withPendingQuotes(listOf(first)).copy(composerFocusRequest = 1)
+            it.withPendingQuotes(listOf(first)).copy(quoteCommentRequest = first.id)
         }
         assertEquals(listOf(Haptic.tap), haptics.log)
 
@@ -158,7 +158,7 @@ class SessionFeatureTestsRendering {
         val fenced = MarkdownQuote.fencedCode("let x = 1\nreturn x", language = "swift")
         val second = ComposerQuote(id = UUID(0, 1).toString(), text = fenced)
         store.send(Action.QuoteTextTapped(fenced)) {
-            it.withPendingQuotes(listOf(first, second)).copy(composerFocusRequest = 2)
+            it.withPendingQuotes(listOf(first, second)).copy(quoteCommentRequest = second.id)
         }
         assertEquals("I agree with this part.", store.state.draft)
         assertEquals(listOf(Haptic.tap, Haptic.tap), haptics.log)
@@ -194,7 +194,7 @@ class SessionFeatureTestsRendering {
 
         // 1. Quoting while an attachment is staged keeps the attachment and adds a quote card.
         store.send(Action.QuoteTextTapped("Staged note")) {
-            it.withPendingQuotes(listOf(staged)).copy(composerFocusRequest = 1)
+            it.withPendingQuotes(listOf(staged)).copy(quoteCommentRequest = staged.id)
         }
         assertEquals(listOf(attachment), store.state.pendingAttachments)
         assertEquals(listOf(Haptic.tap), haptics.log)
@@ -219,7 +219,7 @@ class SessionFeatureTestsRendering {
             it.withDraft("> Use the safe flag\n\n")
                 .withAnswerBarBaseline("> Use the safe flag\n\n")
                 .withFormAnswers(it.formAnswers + (form.id to mapOf("answer" to OpenCodeFormValue.Str("> Use the safe flag\n\n"))))
-                .copy(composerFocusRequest = 2)
+                .copy(composerFocusRequest = 1)
         }
         assertEquals(listOf(staged), store.state.parkedComposer?.quotes)
         assertEquals(listOf(attachment), store.state.parkedComposer?.attachments)

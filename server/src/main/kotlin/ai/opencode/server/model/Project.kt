@@ -132,37 +132,3 @@ object ProjectMark {
         return text
     }
 }
-
-/** Readable display names for model provider IDs. */
-object ModelProviderGroup {
-    fun title(providerID: String): String = when (providerID) {
-        "opencode" -> "OpenCode"
-        "opencode-go" -> "OpenCode Go"
-        "openai" -> "OpenAI"
-        "anthropic" -> "Anthropic"
-        "google" -> "Google"
-        "openrouter" -> "OpenRouter"
-        "github-copilot" -> "GitHub Copilot"
-        "xai" -> "xAI"
-        "deepseek" -> "DeepSeek"
-        "mistral" -> "Mistral"
-        "groq" -> "Groq"
-        "amazon-bedrock" -> "Amazon Bedrock"
-        "google-vertex" -> "Google Vertex"
-        "azure" -> "Azure"
-        else -> providerID.split("-").filter { it.isNotEmpty() }
-            .joinToString(" ") { it.take(1).uppercase() + it.drop(1) }
-    }
-
-    /** Drops a `console-` connection prefix and names a few more vendors. */
-    fun canonicalVendorTitle(providerID: String): String {
-        val cleaned = providerID.removePrefix("console-")
-        return when (cleaned) {
-            "meta" -> "Meta"
-            "fireworks-ai" -> "Fireworks AI"
-            "nvidia" -> "NVIDIA"
-            "novita", "novita-chat-completion" -> "Novita"
-            else -> title(cleaned)
-        }
-    }
-}

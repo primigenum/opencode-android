@@ -108,7 +108,7 @@ internal fun SessionFeature.restoreOutbox(state: State): Reduced<State, Action> 
         if (next.promptStates[id] != null || next.failedSends.withID(id) != null || next.queuedInputs.any { it.id == id }) continue
         val statuses = promptOutbox.statuses(id) ?: continue
         val (shown, restored) = showRestored(pending, State.PromptState.Admission.sent, next)
-        next = shown
+        next = shown.trackingAgentApply(restored)
         next = next.copy(isAwaitingReply = true)
         effects += follow(statuses, restored, next.server, draftID)
     }

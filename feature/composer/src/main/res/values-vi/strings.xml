@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Mở văn bản</string>
+    <string name="composer_pasted_text_open_edit_action">Mở văn bản để xem hoặc chỉnh sửa</string>
     <string name="composer_pasted_text_unwrap_description">Không tự động xuống dòng</string>
     <string name="composer_pasted_text_wrap_description">Tự động xuống dòng</string>
+    <string name="composer_pasted_text_edited">Đã sửa</string>
+    <string name="composer_pasted_text_more_description">Nhiều lựa chọn hơn</string>
+    <string name="composer_pasted_text_discard_title">Bỏ thay đổi?</string>
+    <string name="composer_pasted_text_discard_confirm">Bỏ thay đổi</string>
+    <string name="composer_pasted_text_keep_editing">Tiếp tục chỉnh sửa</string>
+    <string name="composer_pasted_text_save_failed_title">Không thể lưu thay đổi</string>
+    <string name="composer_pasted_text_save_failed_message">Văn bản đã dán này không thể chỉnh sửa trong bản nháp nữa. Hãy sao chép nội dung đã sửa trước khi đóng để giữ lại.</string>
+    <string name="composer_pasted_text_copy_text">Sao chép văn bản</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Sẽ không hỏi lại với</string>
@@ -81,6 +90,8 @@
     <string name="composer_request_show_scope_action">Hiện những mục sẽ không hỏi lại</string>
     <string name="composer_request_allow_once">Cho phép một lần</string>
     <string name="composer_request_sending_description">Đang gửi</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d nữa</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Được yêu cầu bởi %1$s</string>

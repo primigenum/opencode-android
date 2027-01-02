@@ -5,7 +5,17 @@ import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.TestStore
+import ai.opencode.feature.composer.ComposerPersistence
+import ai.opencode.feature.composer.ComposerPersistenceStorage
+import ai.opencode.feature.composer.ComposerQuote
+import ai.opencode.feature.composer.UndoSnapshot
 import ai.opencode.feature.session.SessionFeature.Action
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import java.nio.file.Files
+import java.util.Base64
+import java.util.UUID
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.HapticsRecorder
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
@@ -156,5 +166,204 @@ class UserBubbleFoldTests {
         store.finish()
         assertEquals(listOf("Check the upload retry schedule.", foldedText), copied.value)
         assertEquals("Each copy plays .tap", listOf("tap", "tap"), haptics.log.map { it.name })
+    }
+}
+
+class PastedTextEditingTests {
+    private val original = (1..15).joinToString("\n") { "line $it" }
+    private val pasteID = "00000000-0000-0000-0000-000000000111"
+
+    @Test fun editingReplacesInPlaceWithFreshIDNormalizesLineEndingsAndKeepsNeighbours() = sessionTest { h ->
+        val before = OpenCodeOutgoingAttachment(id = "00000000-0000-0000-0000-000000000101", data = byteArrayOf(1), mime = "image/png")
+        val paste = PastedText.attachment(original, id = pasteID).let {
+            OpenCodeOutgoingAttachment(
+                id = it.id, data = it.data, mime = it.mime, name = it.name,
+                pastedText = it.pastedText, pasted = it.pasted, mediaHash = "stale-hash", byteCount = 999,
+            )
+        }
+        val after = OpenCodeOutgoingAttachment(id = "00000000-0000-0000-0000-000000000102", data = byteArrayOf(2), mime = "image/png")
+        val quote = ComposerQuote(id = "q1", text = "quoted line", comment = "note")
+        val state = h.state {
+            SessionFeature.State.session(server = pasteServer, session = pasteSession, cachedItems = emptyList())
+                .withPendingAttachments(listOf(before, paste, after))
+                .withPendingQuotes(listOf(quote))
+        }
+        val store = h.store(state) { this[UuidClient] = UuidClient.incrementing() }
+        store.exhaustive = false
+
+        store.send(Action.pastedTextUpdated(pasteID, "short\r\nedit\rnow"))
+
+        val attachments = store.state.pendingAttachments
+        assertEquals(3, attachments.size)
+        assertEquals(before, attachments[0])
+        assertEquals(after, attachments[2])
+        assertNotEquals(pasteID, attachments[1].id)
+        assertEquals("short\nedit\nnow", attachments[1].pastedText)
+        assertEquals(3, attachments[1].pasted?.lineCount)
+        assertNull(attachments[1].mediaHash)
+        assertNull(attachments[1].byteCount)
+        assertEquals(listOf(quote), store.state.pendingQuotes)
+    }
+
+    @Test fun savingUnchangedTextAndMissingOrNonPastedAttachmentsAreNoOps() = sessionTest { h ->
+        val paste = PastedText.attachment(original, id = pasteID)
+        val image = OpenCodeOutgoingAttachment(id = "00000000-0000-0000-0000-000000000102", data = byteArrayOf(1), mime = "image/png")
+        val state = h.state {
+            SessionFeature.State.session(server = pasteServer, session = pasteSession, cachedItems = emptyList())
+                .withPendingAttachments(listOf(paste, image))
+        }
+        val store = h.store(state) { this[UuidClient] = UuidClient.incrementing() }
+
+        store.send(Action.pastedTextUpdated(pasteID, original.replace("\n", "\r\n")))
+        store.send(Action.pastedTextUpdated("00000000-0000-0000-0000-000000000999", "new"))
+        store.send(Action.pastedTextUpdated(image.id, "new"))
+        store.finish()
+        assertEquals(listOf(paste, image), store.state.pendingAttachments)
+    }
+
+    @Test fun clearingAllTextRemovesTheAttachment() = sessionTest { h ->
+        val paste = PastedText.attachment(original, id = pasteID)
+        val image = OpenCodeOutgoingAttachment(id = "00000000-0000-0000-0000-000000000102", data = byteArrayOf(1), mime = "image/png")
+        val state = h.state {
+            SessionFeature.State.session(server = pasteServer, session = pasteSession, cachedItems = emptyList())
+                .withPendingAttachments(listOf(paste, image))
+        }
+        val store = h.store(state)
+        store.send(Action.pastedTextUpdated(pasteID, "")) { it.withPendingAttachments(listOf(image)) }
+        store.finish()
+    }
+
+    @Test fun editingWhileParkedUpdatesParkedDraftAndClearsUndoSnapshot() = sessionTest { h ->
+        val paste = PastedText.attachment(original, id = pasteID)
+        val snapshot = UndoSnapshot(restoredDraft = "why?", attachmentIDs = setOf(UUID.fromString(pasteID)))
+        val state = h.state {
+            SessionFeature.State.session(server = pasteServer, session = pasteSession, cachedItems = emptyList())
+                .withDraft("why?")
+                .withPendingAttachments(listOf(paste))
+                .withUndoSnapshot(snapshot)
+                .beginAnswering()
+        }
+        val store = h.store(state) { this[UuidClient] = UuidClient.incrementing() }
+        store.exhaustive = false
+
+        store.send(Action.pastedTextUpdated(pasteID, "updated while parked"))
+
+        val parked = store.state.parkedComposer
+        assertNotNull(parked)
+        assertEquals(listOf("updated while parked"), parked?.attachments?.map { it.pastedText })
+        assertNull(parked?.undoSnapshot)
+        assertTrue(store.state.pendingAttachments.isEmpty())
+
+        val newID = parked!!.attachments.single().id
+        store.send(Action.pastedTextUpdated(newID, ""))
+        assertEquals(emptyList<OpenCodeOutgoingAttachment>(), store.state.parkedComposer?.attachments)
+    }
+
+    @Test fun editingIsRejectedWhileWaitingForUploadsOrWhenRemoved() = sessionTest { h ->
+        val paste = PastedText.attachment(original, id = pasteID)
+        val waiting = h.state {
+            SessionFeature.State.session(server = pasteServer, session = pasteSession, cachedItems = emptyList())
+                .withPendingAttachments(listOf(paste))
+                .withSendAfterUploads(OpenCodeDelivery.Steer)
+        }
+        val testStore = h.store(waiting) { this[UuidClient] = UuidClient.incrementing() }
+        testStore.send(Action.pastedTextUpdated(pasteID, "changed"))
+        testStore.finish()
+
+        val deps = DependencyValues.testing().update { this[UuidClient] = UuidClient.incrementing() }
+        val reducer = DependencyValues.withValues(deps) { SessionFeature() }
+        fun syncStore(initial: SessionFeature.State, dropActions: Boolean = false) = object : ai.opencode.core.store.StoreOf<SessionFeature.State, Action> {
+            override var state: SessionFeature.State = initial
+            override val states = kotlinx.coroutines.flow.flowOf(initial)
+            override fun send(action: Action) {
+                if (!dropActions) state = DependencyValues.withValues(deps) { reducer.reduce(state, action).state }
+            }
+        }
+
+        val waitingStore = syncStore(waiting)
+        assertFalse(applyPastedTextEdit(pasteID, "changed", waitingStore))
+        assertFalse(applyPastedTextEdit("00000000-0000-0000-0000-000000000999", "changed", waitingStore))
+
+        val editable = waiting.withSendAfterUploads(null)
+        assertFalse(applyPastedTextEdit(pasteID, "changed", syncStore(editable, dropActions = true)))
+
+        val editableStore = syncStore(editable)
+        assertTrue(applyPastedTextEdit(pasteID, original, editableStore))
+        assertEquals(pasteID, editableStore.state.pendingAttachments.single().id)
+        assertTrue(applyPastedTextEdit(pasteID, "changed", editableStore))
+        assertEquals("changed", editableStore.state.pendingAttachments.single().pastedText)
+        assertNotEquals(pasteID, editableStore.state.pendingAttachments.single().id)
+    }
+
+    @Test fun editedPastePersistsWithFreshBlobAcrossReload() = sessionTest { h ->
+        val dir = Files.createTempDirectory("pasted-edit-persist").toFile()
+        try {
+            val storage = ComposerPersistenceStorage.live(dir)
+            val first = ComposerPersistence.make(storage, debounce = 60.seconds)
+            val paste = PastedText.attachment(original, id = pasteID)
+            val state = h.state {
+                SessionFeature.State.session(server = pasteServer, session = pasteSession, cachedItems = emptyList())
+            }
+            val store = h.store(state) {
+                this[UuidClient] = UuidClient.incrementing()
+                this[ComposerPersistence] = first
+            }
+            store.exhaustive = false
+
+            store.send(Action.attachmentAdded(paste))
+            first.flush()
+            assertNotNull(storage.readAttachment(UUID.fromString(pasteID)))
+
+            // Same line count and byte length as original, still persisted under a fresh ID.
+            val sameSize = original.replace("line 1\n", "LINE 1\n")
+            store.send(Action.pastedTextUpdated(pasteID, sameSize))
+            first.flush()
+
+            val updated = store.state.pendingAttachments.single()
+            assertNotEquals(pasteID, updated.id)
+            val reloaded = ComposerPersistence.make(ComposerPersistenceStorage.live(dir), debounce = 60.seconds)
+            val restored = reloaded.loadDraft(pasteServer.persistenceID, pasteSession.id)
+            assertEquals(listOf(updated), restored?.draft?.attachments)
+            assertNull(storage.readAttachment(UUID.fromString(pasteID)))
+            assertTrue(storage.readAttachment(UUID.fromString(updated.id))!!.contentEquals(updated.data))
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test fun sendingAfterEditingPostsTheEditedText() = sessionTest { h ->
+        val sent = LockIsolated(listOf<List<OpenCodeOutgoingAttachment>>())
+        val paste = PastedText.attachment(original, id = pasteID).let {
+            OpenCodeOutgoingAttachment(
+                id = it.id, data = it.data, mime = it.mime, name = it.name,
+                pastedText = it.pastedText, pasted = it.pasted, mediaHash = "stale-hash",
+            )
+        }
+        val state = h.state {
+            SessionFeature.State.session(server = pasteServer, session = pasteSession, cachedItems = emptyList())
+                .withPendingAttachments(listOf(paste))
+        }
+        val store = h.store(state) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, _, attachments, _, _, _ -> sent.append(attachments) },
+                waitForIdle = { _, _ -> awaitCancellation() },
+                transcript = { _, _, _ -> emptyList() },
+                pendingInputs = { _, _ -> emptyList() },
+                message = { _, _, _ -> throw OpenCodeClientError(message = "Missing", statusCode = 404) },
+            )
+        }
+        store.exhaustive = false
+
+        val edited = "edited prompt\nwith fresh bytes"
+        store.send(Action.pastedTextUpdated(pasteID, edited))
+        store.send(Action.SendTapped)
+        store.receive(Action.PromptAdmitted::class, timeout = 2.seconds)
+
+        val posted = sent.value.single().single()
+        assertEquals(edited, posted.pastedText)
+        assertNull(posted.mediaHash)
+        assertEquals("data:text/plain;base64," + Base64.getEncoder().encodeToString(edited.toByteArray()), posted.promptURI)
+        h.skipInFlightEffects()
     }
 }

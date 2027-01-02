@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Opna tekstin</string>
+    <string name="composer_pasted_text_open_edit_action">Opna tekstin fyri at síggja ella rætta</string>
     <string name="composer_pasted_text_unwrap_description">Umbrót ikki linjur</string>
     <string name="composer_pasted_text_wrap_description">Umbrót linjur</string>
+    <string name="composer_pasted_text_edited">Rættaði</string>
+    <string name="composer_pasted_text_more_description">Meira</string>
+    <string name="composer_pasted_text_discard_title">Vraka broytingar?</string>
+    <string name="composer_pasted_text_discard_confirm">Vraka broytingar</string>
+    <string name="composer_pasted_text_keep_editing">Rætta víðari</string>
+    <string name="composer_pasted_text_save_failed_title">Kundi ikki goyma broytingar</string>
+    <string name="composer_pasted_text_save_failed_message">Hesin innsetti teksturin kann ikki longur rættast í uppkastinum. Avrita tínar rættingar, áðrenn tú letur aftur, fyri at varðveita tær.</string>
+    <string name="composer_pasted_text_copy_text">Avrita tekst</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Spyr ikki aftur um</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Vís, hvat ikki verður spurt um aftur</string>
     <string name="composer_request_allow_once">Loyva einaferð</string>
     <string name="composer_request_sending_description">Sendir</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d afturat</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s bað um hetta</string>

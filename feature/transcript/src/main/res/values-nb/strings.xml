@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Ferdig</string>
     <string name="transcript_task_not_done_description">Ikke ferdig</string>
+    <string name="transcript_task_in_progress_description">Pågår</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Bilde</string>

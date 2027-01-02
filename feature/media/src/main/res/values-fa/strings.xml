@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">سرور پاسخ غیرمنتظره‌ای ارسال کرد.</string>
     <string name="media_file_error_over_limit">حجم فایل از حد مجاز دانلود بیشتر است.</string>
     <string name="media_file_error_size_unknown">سرور حجم پیوست را گزارش نکرد.</string>
+    <string name="media_file_error_cancelled">دانلود لغو شد.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">دانلودها</string>
     <string name="media_file_downloading">در حال دانلود…</string>
     <string name="media_file_downloading_size">در حال دانلود %1$s</string>
     <string name="media_file_downloading_progress">در حال دانلود %1$s از %2$s</string>

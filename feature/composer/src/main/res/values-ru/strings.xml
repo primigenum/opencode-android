@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Открыть текст</string>
+    <string name="composer_pasted_text_open_edit_action">Открыть текст для просмотра или редактирования</string>
     <string name="composer_pasted_text_unwrap_description">Не переносить строки</string>
     <string name="composer_pasted_text_wrap_description">Переносить строки</string>
+    <string name="composer_pasted_text_edited">Изменено</string>
+    <string name="composer_pasted_text_more_description">Ещё</string>
+    <string name="composer_pasted_text_discard_title">Отменить изменения?</string>
+    <string name="composer_pasted_text_discard_confirm">Отменить изменения</string>
+    <string name="composer_pasted_text_keep_editing">Продолжить редактирование</string>
+    <string name="composer_pasted_text_save_failed_title">Не удалось сохранить изменения</string>
+    <string name="composer_pasted_text_save_failed_message">Этот вставленный текст больше нельзя редактировать в черновике. Скопируйте правки перед закрытием, чтобы сохранить их.</string>
+    <string name="composer_pasted_text_copy_text">Копировать текст</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Больше не спрашивать для</string>
@@ -87,6 +96,8 @@
     <string name="composer_request_show_scope_action">Показать, для чего больше не спрашивать</string>
     <string name="composer_request_allow_once">Разрешить один раз</string>
     <string name="composer_request_sending_description">Отправка</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+ ещё %1$d</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Запрос от %1$s</string>

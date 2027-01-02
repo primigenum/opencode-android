@@ -16,6 +16,7 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.feature.session.ServerFlowTunables
 import ai.opencode.server.ConnectionRoute
 import ai.opencode.server.EventStreamOverflow
+import ai.opencode.server.LocalNetworkAccess
 import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -36,6 +37,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.isActive
@@ -118,6 +120,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         val offlineGraceElapsed: Boolean = false,
         /** Left for the background and not yet active again. */
         val isInBackground: Boolean = false,
+        val backgroundGeneration: Int = 0,
+        val liveUpdatesHoldExpired: Boolean = false,
     ) {
         @Suppress("EnumEntryName")
         enum class ConnectionStatus { reconnecting, connected, disconnected }
@@ -150,6 +154,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
     sealed interface Action {
         data object Task : Action
         data object SceneEnteredBackground : Action
+        data class LiveUpdatesHoldEnded(val generation: Int) : Action
 
         /** The app became active again (from the background, or from a brief interruption such as the notification shade). */
         data object SceneBecameActive : Action
@@ -161,6 +166,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         data object LastKnownActivityExpired : Action
         data object NetworkRerouted : Action
         data object RetryConnectionTapped : Action
+        data object RetryConnectionAllowed : Action
+        data object RetryConnectionBlocked : Action
         data object ReconnectingGraceElapsed : Action
 
         /** [pathDown]: the phone has had no network path for `ServerFlowTunables.unsatisfiedOfflineGrace`. */
@@ -181,6 +188,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             Reduced(
                 next,
                 Effect.merge(
+                    Effect.cancel(HomeFeature.CancelID.LocalNetworkCheck),
                     eventStream(next.server),
                     Effect.run<Action> { send ->
                         networkPath.reroutes().collect { send(Action.NetworkRerouted) }
@@ -193,38 +201,58 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
         Action.SceneEnteredBackground -> {
             // Nothing reads as Offline while nobody is looking; coming back starts the reconnect over.
-            val next = state.copy(isInBackground = true).settleRecovery()
-            val grace: Effect<Action> = Effect.merge(
-                Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
-                Effect.cancel(HomeFeature.CancelID.RouteProbe),
+            val next = state.copy(
+                isInBackground = true,
+                backgroundGeneration = state.backgroundGeneration + 1,
+                liveUpdatesHoldExpired = false,
+            ).settleRecovery()
+            val grace: Effect<Action> = Effect.cancel(
+                listOf(
+                    HomeFeature.CancelID.ConnectionGrace,
+                    HomeFeature.CancelID.RouteProbe,
+                    HomeFeature.CancelID.LocalNetworkCheck,
+                ),
             )
             if (!next.isEventStreamLive) {
                 Reduced(next, Effect.merge(grace, Effect.cancel(HomeFeature.CancelID.Events)))
             } else {
                 // Hold the live stream briefly so a quick return has already caught up.
                 val backgroundTime = dependency(BackgroundTimeClient)
+                val generation = next.backgroundGeneration
                 Reduced(
                     next,
                     Effect.merge(
                         grace,
-                        Effect.run<Action> { backgroundTime.hold("Live updates", HomeFeature.liveUpdatesAfterLeaving) }
-                            .cancellable(HomeFeature.CancelID.LiveUpdatesAfterLeaving, cancelInFlight = true),
+                        Effect.run<Action> { send ->
+                            backgroundTime.hold("Live updates", HomeFeature.liveUpdatesAfterLeaving)
+                            currentCoroutineContext().ensureActive()
+                            send(Action.LiveUpdatesHoldEnded(generation))
+                        }.cancellable(HomeFeature.CancelID.LiveUpdatesAfterLeaving, cancelInFlight = true),
                     ),
                 )
             }
         }
 
+        is Action.LiveUpdatesHoldEnded ->
+            if (!state.isInBackground || action.generation != state.backgroundGeneration) {
+                Reduced(state)
+            } else {
+                Reduced(state.copy(isEventStreamLive = false), Effect.cancel(listOf(HomeFeature.CancelID.Events, HomeFeature.CancelID.LocalNetworkCheck)))
+            }
+
         Action.SceneBecameActive -> {
             val silence = dependency(ServerLinkClient).streamSilence(state.server.persistenceID)
             val resyncs = state.resyncsWhenActive(silence)
-            val next = state.copy(isInBackground = false)
+            val next = state.copy(isInBackground = false, liveUpdatesHoldExpired = false)
             if (resyncs) {
                 resync(next, visible = false, reason = ServerLinkReset.Foreground)
             } else {
                 // A healthy stream stays up, but the route may have changed while the app was
                 // covered: probe the addresses beside it instead of restarting it blindly.
+                val cancelled = listOf(HomeFeature.CancelID.LiveUpdatesAfterLeaving)
+                val cancels = if (state.isInBackground || state.credentialsRejected) cancelled + HomeFeature.CancelID.LocalNetworkCheck else cancelled
                 val probe = if (next.isStreaming && next.isEventStreamLive) probeRoute(next.server) else Effect.none()
-                Reduced(next, probe)
+                Reduced(next, Effect.merge(Effect.cancel(cancels), probe))
             }
         }
 
@@ -243,19 +271,20 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     server = server, connectionStatus = status, hasConnected = true, isEventStreamLive = true,
                     connectionErrorMessage = null, credentialsRejected = false,
                 ).settleRecovery(),
-                Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+                Effect.cancel(listOf(HomeFeature.CancelID.ConnectionGrace, HomeFeature.CancelID.LocalNetworkCheck)),
             )
         }
 
         is Action.EventStreamFailed -> {
             if (state.isEventStreamLive) PerfTimeline.streamLost()
-            goOffline(
+            val offline = goOffline(
                 state.copy(
                     connectionErrorMessage = action.error.message,
                     credentialsRejected = action.error.statusCode == HomeFeature.credentialsRejectedStatus,
                     isEventStreamLive = false,
                 ),
             )
+            Reduced(offline.state, Effect.merge(offline.effect, Effect.cancel(HomeFeature.CancelID.LocalNetworkCheck)))
         }
 
         Action.ConnectionLost -> {
@@ -276,8 +305,13 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     next,
                     Effect.merge(
                         expiry,
-                        Effect.cancel(HomeFeature.CancelID.Events),
-                        Effect.cancel(HomeFeature.CancelID.RouteProbe),
+                        Effect.cancel(
+                            listOf(
+                                HomeFeature.CancelID.Events,
+                                HomeFeature.CancelID.RouteProbe,
+                                HomeFeature.CancelID.LocalNetworkCheck,
+                            ),
+                        ),
                         Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving),
                     ),
                 )
@@ -310,7 +344,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         Action.NetworkRerouted -> {
             AppLog.stream.info("Network route changed")
             if (!state.isStreaming || state.credentialsRejected) {
-                Reduced(state)
+                Reduced(state, Effect.cancel(HomeFeature.CancelID.LocalNetworkCheck))
             } else if (state.isInBackground) {
                 // A stream on the old route is stranded; reconnecting waits for the app to be
                 // active again. What runs meanwhile (a call's requests) still gets fresh pools and
@@ -319,9 +353,14 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                 Reduced(
                     state.copy(isEventStreamLive = false),
                     Effect.merge(
-                        Effect.cancel(HomeFeature.CancelID.Events),
-                        Effect.cancel(HomeFeature.CancelID.RouteProbe),
-                        Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving),
+                        Effect.cancel(
+                            listOf(
+                                HomeFeature.CancelID.Events,
+                                HomeFeature.CancelID.RouteProbe,
+                                HomeFeature.CancelID.LiveUpdatesAfterLeaving,
+                                HomeFeature.CancelID.LocalNetworkCheck,
+                            ),
+                        ),
                     ),
                 )
             } else if (state.isEventStreamLive && state.server.allowedURLs.size > 1) {
@@ -333,7 +372,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             } else {
                 val next = state.copy(isEventStreamLive = false)
                 startConnectionsOver(next.server, ServerLinkReset.Reroute)
-                Reduced(next, eventStream(next.server))
+                Reduced(next, Effect.merge(Effect.cancel(HomeFeature.CancelID.LocalNetworkCheck), eventStream(next.server)))
             }
         }
 
@@ -341,13 +380,28 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             val localNetwork = dependency(LocalNetworkPermission)
             if (state.credentialsRejected) {
                 Reduced(state)
-            } else if (localNetwork.blocks(state.server)) {
-                // Android 17 local network access is off: ask again, else open Settings.
-                Reduced(state, Effect.run { send -> if (localNetwork.request()) send(Action.RetryConnectionTapped) else localNetwork.openSettings() })
-            } else {
-                resync(state, visible = true, reason = ServerLinkReset.Retry)
+            } else when (val access = localNetwork.access(state.server)) {
+                LocalNetworkAccess.Open -> resync(state, visible = true, reason = ServerLinkReset.Retry)
+                LocalNetworkAccess.Blocked ->
+                    Reduced(state, Effect.merge(Effect.cancel(HomeFeature.CancelID.LocalNetworkCheck), askForLocalNetwork()))
+                is LocalNetworkAccess.Unresolved -> Reduced(
+                    state,
+                    Effect.run<Action> { send ->
+                        when (access.resolve()) {
+                            LocalNetworkAccess.Open -> send(Action.RetryConnectionAllowed)
+                            LocalNetworkAccess.Blocked -> send(Action.RetryConnectionBlocked)
+                        }
+                    }.cancellable(HomeFeature.CancelID.LocalNetworkCheck, cancelInFlight = true),
+                )
             }
         }
+
+        Action.RetryConnectionBlocked ->
+            if (state.credentialsRejected || state.isInBackground) Reduced(state) else Reduced(state, askForLocalNetwork())
+
+        Action.RetryConnectionAllowed ->
+            if (state.credentialsRejected || state.isInBackground) Reduced(state)
+            else resync(state, visible = true, reason = ServerLinkReset.Retry)
 
         Action.ReconnectingGraceElapsed -> {
             if (!state.isRecovering || state.connectionStatus != State.ConnectionStatus.reconnecting) {
@@ -371,6 +425,15 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
     }
 
     /**
+     * Android 17 local network access is off: ask again, else open Settings. Never cancelled: the
+     * system dialog pauses the app, and closing it resyncs.
+     */
+    private fun askForLocalNetwork(): Effect<Action> {
+        val localNetwork = dependency(LocalNetworkPermission)
+        return Effect.run { send -> if (localNetwork.request()) send(Action.RetryConnectionAllowed) else localNetwork.openSettings() }
+    }
+
+    /**
      * Restarts the stream and, unless connected, the reconnect. [visible] skips the quiet grace:
      * the person asked (Try Again) and expects to see it.
      */
@@ -383,18 +446,19 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             next = begun.state
             recovery = begun.effect
         }
-        if (!next.isStreaming) {
-            return Reduced(
-                next,
-                Effect.merge(Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving), Effect.cancel(HomeFeature.CancelID.RouteProbe), recovery),
-            )
-        }
+        val cancelled = Effect.cancel(
+            listOf(
+                HomeFeature.CancelID.LiveUpdatesAfterLeaving,
+                HomeFeature.CancelID.RouteProbe,
+                HomeFeature.CancelID.LocalNetworkCheck,
+            ),
+        )
+        if (!next.isStreaming) return Reduced(next, Effect.merge(cancelled, recovery))
         startConnectionsOver(next.server, reason)
         return Reduced(
             next,
             Effect.merge(
-                Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving),
-                Effect.cancel(HomeFeature.CancelID.RouteProbe),
+                cancelled,
                 recovery,
                 eventStream(next.server),
             ),

@@ -433,6 +433,12 @@ class MediaViewerState(sourceID: String?) {
     var discard: () -> Unit = {}
         internal set
 
+    /** Blocks swipe-to-dismiss and predictive back preview while hosted content has unsaved edits or an active editor. */
+    var isInteractiveDismissDisabled by mutableStateOf(false)
+
+    /** Handles system back when hosted content guards dismissal (for example, to confirm discarding edits). */
+    var onBack: (() -> Unit)? = null
+
     var handOff: (handOff: DrawingHandOff, frame: Rect?) -> Unit = { _, _ -> }
         internal set
 
@@ -894,7 +900,7 @@ internal class MediaViewerController(
      * [documentDismissConnection].
      */
     fun shouldBegin(translation: Offset, fromContent: Boolean): Boolean {
-        if (isLeaving || !shown) return false
+        if (isLeaving || !shown || state.isInteractiveDismissDisabled) return false
         if (translation.y <= abs(translation.x)) return false
         if (!isMedia) return fromContent
         if (fromContent) return false
@@ -978,7 +984,7 @@ internal class MediaViewerController(
      * the commit still closes.
      */
     fun backBegan(): Boolean {
-        if (isLeaving || !shown) return false
+        if (isLeaving || !shown || state.isInteractiveDismissDisabled) return false
         if (isMedia && state.isZoomed) return false
         dragBegan(bounds.center)
         backPreviewing = true
@@ -1000,7 +1006,8 @@ internal class MediaViewerController(
     /** The gesture (or a button) committed: the media goes away from wherever it is. */
     fun backCommitted() {
         backPreviewing = false
-        close()
+        val onBack = state.onBack
+        if (onBack != null) onBack() else close()
     }
 
     /** The gesture was abandoned: the media springs back to rest. */
@@ -1175,7 +1182,7 @@ internal class MediaViewerController(
         }
 
         override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-            if (isMedia || isLeaving || dragging || source != NestedScrollSource.UserInput) return Offset.Zero
+            if (isMedia || isLeaving || state.isInteractiveDismissDisabled || dragging || source != NestedScrollSource.UserInput) return Offset.Zero
             if (consumed.y != 0f) scrolled = true
             if (scrolled || available.y <= 0f || available.y <= abs(available.x + consumed.x)) return Offset.Zero
             dragging = true

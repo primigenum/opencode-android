@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">انجام‌شده</string>
     <string name="transcript_task_not_done_description">انجام‌نشده</string>
+    <string name="transcript_task_in_progress_description">در حال انجام</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">تصویر</string>

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Matnni ochish</string>
+    <string name="composer_pasted_text_open_edit_action">Ko‘rish yoki tahrirlash uchun matnni ochish</string>
     <string name="composer_pasted_text_unwrap_description">Qatorlarni bo\'lmaslik</string>
     <string name="composer_pasted_text_wrap_description">Qatorlarni bo\'lish</string>
+    <string name="composer_pasted_text_edited">Tahrirlandi</string>
+    <string name="composer_pasted_text_more_description">Yana</string>
+    <string name="composer_pasted_text_discard_title">O‘zgarishlar bekor qilinsinmi?</string>
+    <string name="composer_pasted_text_discard_confirm">O‘zgarishlarni bekor qilish</string>
+    <string name="composer_pasted_text_keep_editing">Tahrirlashni davom ettirish</string>
+    <string name="composer_pasted_text_save_failed_title">O‘zgarishlarni saqlab bo‘lmadi</string>
+    <string name="composer_pasted_text_save_failed_message">Bu joylangan matnni endi qoralamada tahrirlab bo‘lmaydi. O‘zgarishlaringizni saqlab qolish uchun yopishdan oldin ularni nusxalab oling.</string>
+    <string name="composer_pasted_text_copy_text">Matnni nusxalash</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Quyidagilar uchun qayta so\'ralmaydi</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Qayta so\'ralmaydiganlarni ko\'rsatish</string>
     <string name="composer_request_allow_once">Bir marta ruxsat bering</string>
     <string name="composer_request_sending_description">Yuborilmoqda</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">Yana +%1$d ta</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">So\'rov yuboruvchi: %1$s</string>

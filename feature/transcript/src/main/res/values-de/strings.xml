@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">Fertig</string>
     <string name="transcript_task_not_done_description">Nicht fertig</string>
+    <string name="transcript_task_in_progress_description">In Bearbeitung</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">Bild</string>

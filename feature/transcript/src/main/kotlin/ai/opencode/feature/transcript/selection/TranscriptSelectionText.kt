@@ -494,6 +494,7 @@ class TranscriptSelectionDocument(val leaves: List<TranscriptSelectionLeaf>) {
                         is OpenCodeMarkdownBlock.Kind.ListItem -> {
                             val bullet = when (kind.marker) {
                                 OpenCodeMarkdownBlock.doneTask -> "- [x] "
+                                OpenCodeMarkdownBlock.activeTask -> "- [~] "
                                 OpenCodeMarkdownBlock.openTask -> "- [ ] "
                                 "•" -> "- "
                                 else -> "${kind.marker} "

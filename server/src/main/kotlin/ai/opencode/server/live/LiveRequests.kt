@@ -105,6 +105,30 @@ private suspend fun requestRootSessionID(server: OpenCodeServer, sessionID: Stri
 @Serializable private data class PermissionReplyBody(val decision: OpenCodePermissionReply, val message: String? = null)
 @Serializable private data class FormReplyBody(val answer: Map<String, OpenCodeFormValue>)
 
+private val PERMISSION_GONE_TAGS = setOf("PermissionNotFoundError", "SessionNotFoundError")
+
+private fun permissionPath(sessionID: String, requestID: String): String {
+    if (!isSafeSegment(sessionID) || !isSafeSegment(requestID)) {
+        throw OpenCodeClientError("The permission request does not match the current OpenCode V2 contract.")
+    }
+    return "/api/session/$sessionID/permission/$requestID"
+}
+
+private fun isSafeSegment(id: String): Boolean =
+    id.isNotEmpty() && id != "." && id != ".." &&
+        id.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '_' || it == '-' || it == '.' || it == '~' }
+
+/** Only the server's own tagged 404 settles: a bare one may be a missing route or a proxy. */
+internal suspend fun requestGetPermission(server: OpenCodeServer, sessionID: String, requestID: String): OpenCodePermissionRequest {
+    val path = permissionPath(sessionID, requestID)
+    return try {
+        request<DataPayload<OpenCodePermissionRequest>>(path, server = server).data
+    } catch (error: OpenCodeClientError) {
+        val gone = isGone(error) && error.notFoundTag in PERMISSION_GONE_TAGS
+        throw if (gone) settled(error, localized(R.string.server_request_no_longer_waiting)) else error
+    }
+}
+
 internal suspend fun requestReplyPermission(
     server: OpenCodeServer,
     sessionID: String,
@@ -112,9 +136,10 @@ internal suspend fun requestReplyPermission(
     reply: OpenCodePermissionReply,
     message: String?,
 ) {
+    val path = permissionPath(sessionID, requestID)
     val body = encodedBody(PermissionReplyBody(reply, message?.nonEmpty), "permission response")
-    settlePermission(server, sessionID, requestID) {
-        perform("/api/session/$sessionID/permission/$requestID/reply", method = "POST", body = body, server = server)
+    settlePermission(server, path) {
+        perform("$path/reply", method = "POST", body = body, server = server)
     }
 }
 
@@ -123,7 +148,7 @@ internal suspend fun requestReplyPermission(
  * When the connection broke after sending, the permission says whether it took: still pending
  * sends once more, gone means it settled.
  */
-private suspend fun settlePermission(server: OpenCodeServer, sessionID: String, requestID: String, send: suspend () -> Unit) {
+private suspend fun settlePermission(server: OpenCodeServer, path: String, send: suspend () -> Unit) {
     var resent = false
     while (true) {
         val error = try {
@@ -135,7 +160,7 @@ private suspend fun settlePermission(server: OpenCodeServer, sessionID: String, 
         if (isGone(error)) throw settled(error, localized(R.string.server_request_no_longer_waiting))
         if (!error.mayHaveReachedServer) throw error
         val pending = try {
-            request<DataPayload<OpenCodePermissionRequest>>("/api/session/$sessionID/permission/$requestID", server = server)
+            request<DataPayload<OpenCodePermissionRequest>>(path, server = server)
             true
         } catch (read: OpenCodeClientError) {
             if (!isGone(read)) throw error
@@ -288,6 +313,7 @@ internal suspend fun requestGoal(server: OpenCodeServer, directory: String, sess
         query = locationQuery(directory),
         method = "POST",
         body = encodedBody(GoalGetBody(GoalGetBody.Input(sessionID))),
+        timeout = LOCATION_BOOT_TIMEOUT,
         idempotency = RequestIdempotency.Idempotent,
         server = server,
     ).output?.goal()
@@ -335,7 +361,7 @@ internal suspend fun requestStartShell(server: OpenCodeServer, directory: String
     ).data.shell(isListed = true)
 
 internal suspend fun requestRunningShells(server: OpenCodeServer, directory: String): List<OpenCodeShell> =
-    request<DataPayload<List<ShellInfo>>>("/api/shell", query = locationQuery(directory), server = server)
+    request<DataPayload<List<ShellInfo>>>("/api/shell", query = locationQuery(directory), timeout = LOCATION_BOOT_TIMEOUT, server = server)
         .data.filter { it.status == "running" }.map { it.shell(isListed = true) }
 
 internal suspend fun requestShell(server: OpenCodeServer, directory: String, shellID: String): OpenCodeShell =

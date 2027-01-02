@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">ტექსტის გახსნა</string>
+    <string name="composer_pasted_text_open_edit_action">ტექსტის გახსნა სანახავად ან რედაქტირებისთვის</string>
     <string name="composer_pasted_text_unwrap_description">სტრიქონების გადატანის გამორთვა</string>
     <string name="composer_pasted_text_wrap_description">სტრიქონების გადატანა</string>
+    <string name="composer_pasted_text_edited">რედაქტირებულია</string>
+    <string name="composer_pasted_text_more_description">მეტი</string>
+    <string name="composer_pasted_text_discard_title">გაუქმდეს ცვლილებები?</string>
+    <string name="composer_pasted_text_discard_confirm">ცვლილებების გაუქმება</string>
+    <string name="composer_pasted_text_keep_editing">რედაქტირების გაგრძელება</string>
+    <string name="composer_pasted_text_save_failed_title">ცვლილებების შენახვა ვერ მოხერხდა</string>
+    <string name="composer_pasted_text_save_failed_message">ამ ჩასმული ტექსტის რედაქტირება მონახაზში აღარ არის შესაძლებელი. თქვენი ცვლილებების შესანარჩუნებლად დახურვამდე დააკოპირეთ ისინი.</string>
+    <string name="composer_pasted_text_copy_text">ტექსტის კოპირება</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">აღარ გკითხავთ შემდეგზე</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">ჩვენება, რაზე აღარ გკითხავთ</string>
     <string name="composer_request_allow_once">დაშვება ერთხელ</string>
     <string name="composer_request_sending_description">იგზავნება</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d მეტი</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">მომთხოვნი: %1$s</string>

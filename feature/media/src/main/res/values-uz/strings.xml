@@ -108,8 +108,10 @@
     <string name="media_file_error_unexpected_response">Server kutilmagan javob yubordi.</string>
     <string name="media_file_error_over_limit">Fayl yuklab olish hajmi chegarasidan oshib ketdi.</string>
     <string name="media_file_error_size_unknown">Server biriktirma hajmini bildirmadi.</string>
+    <string name="media_file_error_cancelled">Yuklab olish bekor qilindi.</string>
 
     <!-- File viewer: download progress. %1$s and %2$s are file sizes, as “1.2 MB” -->
+    <string name="media_file_downloads_channel_name">Yuklanmalar</string>
     <string name="media_file_downloading">Yuklab olinmoqda…</string>
     <string name="media_file_downloading_size">%1$s yuklab olinmoqda</string>
     <string name="media_file_downloading_progress">%2$s dan %1$s yuklab olinmoqda</string>

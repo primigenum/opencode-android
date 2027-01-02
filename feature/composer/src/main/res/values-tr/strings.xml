@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Metni aç</string>
+    <string name="composer_pasted_text_open_edit_action">Görüntülemek veya düzenlemek için metni aç</string>
     <string name="composer_pasted_text_unwrap_description">Satırları kaydırma</string>
     <string name="composer_pasted_text_wrap_description">Satırları kaydır</string>
+    <string name="composer_pasted_text_edited">Düzenlendi</string>
+    <string name="composer_pasted_text_more_description">Daha fazla</string>
+    <string name="composer_pasted_text_discard_title">Değişiklikler atılsın mı?</string>
+    <string name="composer_pasted_text_discard_confirm">Değişiklikleri at</string>
+    <string name="composer_pasted_text_keep_editing">Düzenlemeye devam et</string>
+    <string name="composer_pasted_text_save_failed_title">Değişiklikler kaydedilemedi</string>
+    <string name="composer_pasted_text_save_failed_message">Yapıştırılan bu metin artık taslakta düzenlenemez. Düzenlemelerinizi korumak için kapatmadan önce kopyalayın.</string>
+    <string name="composer_pasted_text_copy_text">Metni kopyala</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Şunlar için tekrar sorulmaz</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Tekrar sorulmayacakları göster</string>
     <string name="composer_request_allow_once">Bir kez izin ver</string>
     <string name="composer_request_sending_description">Gönderiliyor</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d tane daha</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">İsteyen: %1$s</string>

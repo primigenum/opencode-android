@@ -39,6 +39,26 @@ class AgentFileMarkdownTests {
         assertEquals("https://opencode.ai", urls[2])
     }
 
+    @Test fun windowsAndLineRangeLinksBecomeFileLinks() {
+        val blocks = OpenCodeMarkdownBlock.blocks("""See [one](C:\work\a.ts) and [two](a.ts:84-92).""")
+        val text = (blocks.firstOrNull()?.kind as? Kind.Paragraph)?.text ?: return fail("Expected a paragraph")
+        assertEquals(
+            listOf(AgentFileReference("C:/work/a.ts"), AgentFileReference("a.ts", 84)),
+            text.runs.mapNotNull { run -> run.link?.let(AgentFileReference::fromLinkURL) }.distinct(),
+        )
+    }
+
+    @Test fun phoneLinksStayLinksWithoutACard() {
+        val blocks = OpenCodeMarkdownBlock.blocks("Call [us](tel:555-1234) or [text](sms:555-1234).")
+        val text = (blocks.firstOrNull()?.kind as? Kind.Paragraph)?.text ?: return fail("Expected a paragraph")
+        assertEquals(listOf("tel:555-1234", "sms:555-1234"), text.runs.mapNotNull { it.link }.distinct())
+        assertTrue(cards(blocks).isEmpty())
+    }
+
+    @Test fun aDottedAppSchemeWithAPortIsNotAFile() {
+        assertNull(AgentFileReference.fromLink("com.example.app://localhost:8080"))
+    }
+
     @Test fun mediaAndDocumentsGetOneCardRowAfterTheirFirstMention() {
         val blocks = OpenCodeMarkdownBlock.blocks(
             """

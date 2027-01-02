@@ -28,6 +28,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">완료</string>
     <string name="transcript_task_not_done_description">미완료</string>
+    <string name="transcript_task_in_progress_description">진행 중</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">이미지</string>

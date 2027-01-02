@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Opna textann</string>
+    <string name="composer_pasted_text_open_edit_action">Opna textann til að skoða eða breyta</string>
     <string name="composer_pasted_text_unwrap_description">Ekki skipta línum</string>
     <string name="composer_pasted_text_wrap_description">Skipta línum</string>
+    <string name="composer_pasted_text_edited">Breytt</string>
+    <string name="composer_pasted_text_more_description">Meira</string>
+    <string name="composer_pasted_text_discard_title">Henda breytingum?</string>
+    <string name="composer_pasted_text_discard_confirm">Henda breytingum</string>
+    <string name="composer_pasted_text_keep_editing">Halda áfram að breyta</string>
+    <string name="composer_pasted_text_save_failed_title">Ekki tókst að vista breytingar</string>
+    <string name="composer_pasted_text_save_failed_message">Ekki er lengur hægt að breyta þessum innlímda texta í drögunum. Afritaðu breytingarnar þínar áður en þú lokar til að halda þeim.</string>
+    <string name="composer_pasted_text_copy_text">Afrita texta</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Spyr ekki aftur um</string>
@@ -83,6 +92,8 @@
     <string name="composer_request_show_scope_action">Sýna hvað verður ekki spurt um aftur</string>
     <string name="composer_request_allow_once">Leyfðu einu sinni</string>
     <string name="composer_request_sending_description">Sendir</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d í viðbót</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">%1$s óskaði eftir þessu</string>

@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
@@ -273,12 +274,27 @@ fun SessionDrawerContainer(
     // focus had landed. Moving the focus to this target instead leaves the view's focus alone.
     val focusSink = remember { FocusRequester() }
     var holdsFocus by remember { mutableStateOf(false) }
+    // An unplaced drawer gets no touches, so one touched while open stays placed until the finger lifts.
+    var drawerTouched by remember { mutableStateOf(false) }
 
     Box(
         modifier
             .fillMaxSize()
             .background(colors.canvas)
             .onFocusChanged { holdsFocus = it.hasFocus }
+            // Watched here, not on the drawer, so it adds no touch target over the scrim.
+            .pointerInput(controller) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        if (event.changes.none { it.pressed }) {
+                            drawerTouched = false
+                        } else if (motion.isPresented || motion.isCardMoving || controller.isSidebarComposed) {
+                            drawerTouched = true
+                        }
+                    }
+                }
+            }
             .drawerDirectionalPan(
                 regions = panRegions,
                 isDrawerPresented = { motion.isPresented },
@@ -323,7 +339,8 @@ fun SessionDrawerContainer(
                     .drawerPanDrawer(panRegions)
                     .layout { measurable, constraints ->
                         val placeable = measurable.measure(constraints)
-                        val placed = drawerShows && (!modal || entering || drawerHeldOpen || motion.isPresented || motion.isCardMoving)
+                        val placed = drawerTouched ||
+                            drawerShows && (!modal || entering || drawerHeldOpen || motion.isPresented || motion.isCardMoving)
                         if (placed) {
                             layout(constraints.maxWidth, constraints.maxHeight) { placeable.placeRelative(0, 0) }
                         } else {

@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Buka teks</string>
+    <string name="composer_pasted_text_open_edit_action">Buka teks untuk dilihat atau disunting</string>
     <string name="composer_pasted_text_unwrap_description">Jangan lipat baris</string>
     <string name="composer_pasted_text_wrap_description">Lipat baris</string>
+    <string name="composer_pasted_text_edited">Disunting</string>
+    <string name="composer_pasted_text_more_description">Lainnya</string>
+    <string name="composer_pasted_text_discard_title">Buang perubahan?</string>
+    <string name="composer_pasted_text_discard_confirm">Buang perubahan</string>
+    <string name="composer_pasted_text_keep_editing">Lanjut menyunting</string>
+    <string name="composer_pasted_text_save_failed_title">Gagal menyimpan perubahan</string>
+    <string name="composer_pasted_text_save_failed_message">Teks yang ditempel ini tidak dapat lagi disunting di draf. Salin perubahan Anda sebelum menutup untuk menyimpannya.</string>
+    <string name="composer_pasted_text_copy_text">Salin teks</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Tidak akan bertanya lagi untuk</string>
@@ -81,6 +90,8 @@
     <string name="composer_request_show_scope_action">Tampilkan yang tidak akan ditanyakan lagi</string>
     <string name="composer_request_allow_once">Izinkan sekali</string>
     <string name="composer_request_sending_description">Mengirim</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d lagi</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Diminta oleh %1$s</string>

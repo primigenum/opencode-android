@@ -300,6 +300,8 @@ fun SessionView(
             anchor = backgroundWorkAnchor,
             sessionID = work.sessionID,
             agents = work.agents,
+            parents = work.parents,
+            idleSessionIDs = work.idleSessionIDs,
             shells = work.shells,
             scripts = work.scripts,
             onStopScript = { store.send(Action.BackgroundScriptStopTapped(it)) },
@@ -470,7 +472,6 @@ fun SessionView(
                 if (!isInertPreview) {
                     RequestPanelRoomProbe(composerHost, Modifier.matchParentSize())
                     SessionModelPickerOverlays(store, headerHeight)
-                    QuoteCommentOverlay(store, Modifier.matchParentSize())
                 }
             }
             }
@@ -539,6 +540,8 @@ private fun SessionBottomScrollEdge(surfaceTopInWindow: () -> Float, modifier: M
 private data class BackgroundWorkModel(
     val sessionID: String?,
     val agents: List<OpenCodeSession>,
+    val parents: Map<String, String>,
+    val idleSessionIDs: Set<String>,
     val shells: List<OpenCodeShell>,
     val scripts: List<BackgroundScript>,
     val stoppingIDs: Set<String>,
@@ -547,16 +550,25 @@ private data class BackgroundWorkModel(
     val inCall: Boolean,
 ) {
     companion object {
-        fun from(state: State) = BackgroundWorkModel(
-            sessionID = state.session?.id,
-            agents = state.activeSubagents,
-            shells = state.backgroundShells,
-            scripts = state.backgroundScripts,
-            stoppingIDs = state.stoppingIDs,
-            waitingSessionIDs = state.waitingSessionIDs,
-            probe = state.shellGlyphProbe,
-            inCall = state.voice != null,
-        )
+        fun from(state: State): BackgroundWorkModel {
+            val agents = state.activeSubagents
+            val idle = HashSet<String>()
+            for (agent in agents) {
+                if (agent.id !in state.activeFamilySessionIDs) idle.add(agent.id)
+            }
+            return BackgroundWorkModel(
+                sessionID = state.session?.id,
+                agents = agents,
+                parents = state.familyParents,
+                idleSessionIDs = idle,
+                shells = state.backgroundShells,
+                scripts = state.backgroundScripts,
+                stoppingIDs = state.stoppingIDs,
+                waitingSessionIDs = state.waitingSessionIDs,
+                probe = state.shellGlyphProbe,
+                inCall = state.voice != null,
+            )
+        }
     }
 }
 
@@ -866,6 +878,7 @@ private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExp
     val location by store.observe { it.pendingLocation }
     val isLocating by store.observe { it.isLocating }
     val quotes by store.observe { it.pendingQuotes }
+    val isWaitingForUploads by store.observe { it.isWaitingForUploads }
     val presenter = LocalMediaPresenter.current
     val reducedMotion = rememberReduceMotion()
     val context = LocalContext.current
@@ -885,10 +898,18 @@ private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExp
         onRemoveQuote = { store.send(Action.quoteRemoved(it)) },
         commentingQuoteID = host?.commentingQuoteID,
         onOpenQuote = { host?.commentingQuoteID = it },
+        canEditPastedText = !isWaitingForUploads,
         onOpenPastedText = { attachment ->
             val text = attachment.pastedText
             val summary = attachment.pasted
             if (text != null && summary != null) {
+                val attachmentID = attachment.id
+                val onSave: ((String) -> Boolean)? = if (store.state.isWaitingForUploads) {
+                    null
+                } else {
+                    { updated -> applyPastedTextEdit(attachmentID, updated, store) }
+                }
+                host?.dismissComposerKeyboard()
                 presenter?.present(sourceID = null, isMedia = false, reducesMotion = reducedMotion, screenName = localized(R.string.session_pasted_text_screen_title)) { viewer ->
                     PastedTextViewer(
                         text = text,
@@ -896,6 +917,7 @@ private fun SessionPendingAttachments(store: StoreOf<State, Action>, composerExp
                         onCopy = { store.send(Action.CopyTextTapped(it)) },
                         onShare = { shareText(context, it) },
                         onDone = { viewer.dismiss() },
+                        onSave = onSave,
                     )
                 }
             }

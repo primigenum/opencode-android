@@ -37,8 +37,17 @@
 
     <!-- Pasted text -->
     <string name="composer_pasted_text_open_action">Otvoriť text</string>
+    <string name="composer_pasted_text_open_edit_action">Otvoriť text na zobrazenie alebo úpravu</string>
     <string name="composer_pasted_text_unwrap_description">Nezalamovať riadky</string>
     <string name="composer_pasted_text_wrap_description">Zalamovať riadky</string>
+    <string name="composer_pasted_text_edited">Upravené</string>
+    <string name="composer_pasted_text_more_description">Viac</string>
+    <string name="composer_pasted_text_discard_title">Zahodiť zmeny?</string>
+    <string name="composer_pasted_text_discard_confirm">Zahodiť zmeny</string>
+    <string name="composer_pasted_text_keep_editing">Upravovať ďalej</string>
+    <string name="composer_pasted_text_save_failed_title">Nepodarilo sa uložiť zmeny</string>
+    <string name="composer_pasted_text_save_failed_message">Tento vložený text sa už v koncepte nedá upravovať. Ak si chcete úpravy ponechať, pred zatvorením ich skopírujte.</string>
+    <string name="composer_pasted_text_copy_text">Kopírovať text</string>
 
     <!-- Permission request -->
     <string name="composer_request_scope_title">Znova sa nepýtať na</string>
@@ -87,6 +96,8 @@
     <string name="composer_request_show_scope_action">Zobraziť, na čo sa už nebude pýtať</string>
     <string name="composer_request_allow_once">Povoliť raz</string>
     <string name="composer_request_sending_description">Odosiela sa</string>
+    <!-- Last row of a tool call's arguments when some are left out; %1$d is how many -->
+    <string name="composer_permission_more_arguments">+%1$d ďalších</string>
 
     <!-- Request review sheet -->
     <string name="composer_review_requested_by">Na žiadosť %1$s</string>

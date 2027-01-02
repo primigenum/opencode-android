@@ -3,7 +3,6 @@ package ai.opencode.feature.composer.modelpicker
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.composer.R
 import ai.opencode.server.model.ModelVisibility
-import ai.opencode.server.model.ModelProviderGroup
 import ai.opencode.server.model.ModelSearch
 import ai.opencode.server.model.ModelVariant
 import ai.opencode.server.model.OpenCodeModel
@@ -41,7 +40,7 @@ data class ModelPickerSection(val kind: Kind, val models: List<OpenCodeModel>) {
             Kind.Recent -> localized(R.string.composer_model_section_recent)
             Kind.AllModels -> localized(R.string.composer_model_section_all_models)
             Kind.SearchResults -> ""
-            is Kind.Provider -> models.firstOrNull()?.providerTitle ?: ModelProviderGroup.title(kind.id)
+            is Kind.Provider -> models.firstOrNull()?.providerTitle ?: kind.id
         }
 
     companion object {

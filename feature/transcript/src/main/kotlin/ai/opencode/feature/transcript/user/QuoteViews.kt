@@ -129,6 +129,35 @@ fun QuoteCard(
         comment != null -> stringResource(R.string.transcript_quote_edit_comment)
         else -> stringResource(R.string.transcript_quote_add_comment)
     }
+    TwoLineCard(
+        title = comment ?: line,
+        description = description,
+        openLabel = openLabel,
+        onOpen = onOpen,
+        modifier = modifier,
+        titleEndPadding = titleEndPadding,
+    ) { iconSize ->
+        if (offersComment && comment == null) {
+            OpenCodeIcon(SFSymbol.BubbleLeft, contentDescription = null, size = iconSize, tint = colors.secondaryText)
+            TwoLineCardDetail(stringResource(R.string.transcript_quote_add_comment))
+        } else {
+            Icon(QuoteGlyph, contentDescription = null, modifier = Modifier.size(iconSize), tint = colors.secondaryText)
+            TwoLineCardDetail(if (comment != null) line else stringResource(R.string.transcript_quote))
+        }
+    }
+}
+
+/** The small card quotes and the composer's pasted text share: a title over a muted icon and [detail]. */
+@Composable
+fun TwoLineCard(
+    title: String,
+    description: String,
+    openLabel: String,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    titleEndPadding: Dp = QuoteCardStart,
+    detail: @Composable (iconSize: Dp) -> Unit,
+) {
     val density = LocalDensity.current
     val iconSize = with(density) { 12.sp.toDp() }
     // Larger text widens the card a little so its second line still reads.
@@ -143,12 +172,13 @@ fun QuoteCard(
                 onClick(openLabel) { onOpen(); true }
             }
             .padding(start = QuoteCardStart, top = QuoteCardPadding, bottom = QuoteCardPadding),
-        verticalArrangement = Arrangement.spacedBy(QuoteCardGap),
+        // Centered when the caller makes the card taller than its lines.
+        verticalArrangement = Arrangement.spacedBy(QuoteCardGap, Alignment.CenterVertically),
     ) {
         Text(
-            comment ?: line,
+            title,
             style = QuoteCardStyle.copy(fontWeight = FontWeight.Medium),
-            color = colors.text,
+            color = OpenCodeTheme.colors.text,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(end = titleEndPadding),
@@ -158,21 +188,14 @@ fun QuoteCard(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (offersComment && comment == null) {
-                OpenCodeIcon(SFSymbol.BubbleLeft, contentDescription = null, size = iconSize, tint = colors.secondaryText)
-                Text(stringResource(R.string.transcript_quote_add_comment), style = QuoteCardStyle, color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            } else {
-                Icon(QuoteGlyph, contentDescription = null, modifier = Modifier.size(iconSize), tint = colors.secondaryText)
-                Text(
-                    if (comment != null) line else stringResource(R.string.transcript_quote),
-                    style = QuoteCardStyle,
-                    color = colors.secondaryText,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            detail(iconSize)
         }
     }
+}
+
+@Composable
+fun TwoLineCardDetail(text: String) {
+    Text(text, style = QuoteCardStyle, color = OpenCodeTheme.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable

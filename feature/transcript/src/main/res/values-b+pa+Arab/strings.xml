@@ -29,6 +29,7 @@
     <!-- Markdown task lists -->
     <string name="transcript_task_done_description">ہو گیا</string>
     <string name="transcript_task_not_done_description">نئیں ہویا</string>
+    <string name="transcript_task_in_progress_description">جاری اے</string>
 
     <!-- Markdown images -->
     <string name="transcript_image">تصویر</string>

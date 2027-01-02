@@ -60,9 +60,7 @@ object MarkdownTailHeal {
         var first = lines.size - 1
         // A table row heals only its last cell.
         if (lastTrimmed.startsWith("|")) {
-            var bar = last.lastIndexOf('|')
-            while (bar > 0 && last[bar - 1] == '\\') bar = last.lastIndexOf('|', bar - 1)
-            if (bar < 0) return null
+            val bar = OpenCodeMarkdownBlock.lastTableSeparatorIndex(last) ?: return null
             return starts[first] + bar + 1
         }
         val quoted = lastTrimmed.startsWith(">")
@@ -202,7 +200,8 @@ object MarkdownTailHeal {
                     !(isSingleStar && isAlnum(prev) && !wordHadEm)
                 val canClose = !isSpace(prev) && !(isUnderscore && isAlnum(next))
                 if (c == '*' && (run >= 2 || canOpen)) wordHadEm = true
-                if (c == '~' && run > 2) {
+                val halfClosed = c == '~' && run == 1 && next == null && canClose && (counts[c] ?: 0) > 0
+                if (c == '~' && run != 2 && !halfClosed) {
                     i += run
                     continue
                 }
@@ -282,6 +281,9 @@ object MarkdownTailHeal {
         if (append.isNotEmpty() && !codeClosed) {
             var cut = n - strip
             while (cut > 0 && isSpace(text[cut - 1])) cut--
+            if (append.startsWith("~~") && cut > 1 && text[cut - 1] == '~' && text[cut - 2] != '~' && text[cut - 2] != '\\') {
+                append.deleteCharAt(0)
+            }
             strip = n - cut
         }
 
@@ -357,6 +359,7 @@ object MarkdownTailHeal {
         }
         // \$(?=[^\s$])((?:\\.|[^\\\n$])*?(?:\\\S|[^\s\\$]))\$(?!\w)
         if (i + 1 >= n || isRegexSpace(text[i + 1]) || text[i + 1] == '$') return null
+        if (i > 0 && isAlnum(text[i - 1])) return null
         var j = i + 1
         var lastValid = false
         while (j < n) {
